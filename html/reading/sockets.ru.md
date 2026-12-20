@@ -374,21 +374,58 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Сети и защищённая связь / Сетевой обмен](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-transport) · [Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru#reading-connection-sockets) · [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-sockets) · [Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru#reading-connection-sockets) · [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-sockets)
+<details>
+<summary>К разделам занимательного чтения (8)</summary>
+
+**index.ru.md**
+
+- [Сети и защищённая связь / Сетевой обмен](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-transport)
+
+**names-addresses.ru.md**
+
+- [Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru#reading-connection-sockets)
+
+**http.ru.md**
+
+- [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-sockets)
+
+**ssh-files.ru.md**
+
+- [Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru#reading-connection-sockets)
+
+**binary-messages.ru.md**
+
+- [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-sockets)
+
+**events-async.ru.md**
+
+- [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-sockets)
+
+**memory.ru.md**
+
+- [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-sockets)
+
+**threads-locks.ru.md**
+
+- [Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru#reading-connection-sockets)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как sockets, TCP streams и UDP datagrams передают данные
 
-Две программы хотят разговаривать, хотя между ними кабель, Wi-Fi и несколько маршрутизаторов. Socket даёт программе точку доступа к этому обмену.
+Две программы хотят обменяться сообщениями через сеть. Socket — созданная операционной системой точка такого обмена: программа обращается к ней, чтобы отправить данные или прочитать пришедшие. Проследим путь короткого сообщения от выбора получателя до ответа.
 
-## Адресовать нужного собеседника
+## Куда отправить сообщение
 
-IP address помогает найти узел сети, port — нужную точку сервиса, а transport protocol задаёт правила передачи. Socket создаётся и используется через API операционной системы. Соединение может не установиться сразу, а чтение — вернуть только часть ожидаемых данных. Поэтому состояние обмена нужно хранить отдельно от одного вызова функции.
+IP address — числовой сетевой адрес. Его назначают network interface, точке подключения устройства к сети, например через Wi-Fi. Port — число, помогающее транспортному протоколу направить данные нужной службе на этом устройстве. Transport protocol задаёт правила передачи; вместе эти три значения позволяют адресовать сетевой обмен. Данные идут в packets — порциях со служебной информацией; router передаёт их дальше между сетями.
+
+Программа работает с socket через API — набор вызовов операционной системы. Сам socket можно создать до выбора адреса: это объект обмена, а не просто запись адреса и port. [Модель адресации](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.1) и [создание socket](https://man7.org/linux/man-pages/man2/socket.2.html#DESCRIPTION).
 
 <a id="reading-connection-names-addresses"></a>
 
-Перед соединением имя часто нужно разрешить в [network address](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru#reading-content); успешный lookup ещё не подтверждает доступность службы.
+[DNS lookup](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru#reading-content) ищет сетевые сведения по имени; полученный адрес затем используется для отдельной попытки соединения.
 
 <a id="reading-figure-1"></a>
 
@@ -403,9 +440,22 @@ IP address помогает найти узел сети, port — нужную 
 перевод [Network socket — software structure внутри network node…](https://en.wikipedia.org/wiki/Network_socket#:~:text=A%20network%20socket%20is%20a%20software%20structure).
 
 
-## Stream и datagram
+<a id="reading-quote-4"></a>
 
-TCP представляет упорядоченный stream bytes: границы отдельных записей отправителя не обязаны совпасть с чтениями получателя. Приложению нужен собственный framing — правило выделения границ сообщений, например по записанной перед ними длине. UDP передаёт datagrams, отдельные сообщения с сохранёнными границами, но не обещает их доставку и порядок. Эти модели решают разные задачи; надёжность приложения зависит от выбранного protocol, а не от похожести имён send и receive.
+> IPv6 addresses всех типов назначаются interfaces, а не узлам.
+
+перевод [IPv6…](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.1).
+
+
+## Как получатель узнаёт границы сообщения
+
+После выбора адреса нужно выбрать модель обмена. TCP, Transmission Control Protocol, предоставляет byte stream — последовательность байтов с сохранением порядка. Если отправитель записал сначала три байта, затем пять, получатель не обязан прочитать их теми же двумя порциями. Framing — правило выделения сообщений из stream — может, например, записывать длину перед каждым сообщением.
+
+UDP, User Datagram Protocol, передаёт отдельные datagrams, сообщения с сохранёнными границами, но сам не обещает доставку, порядок и отсутствие повторов. Приложение выбирает, что делать с пропуском: повторить запрос, дождаться более свежего значения или сообщить об ошибке. Эти различия описаны в [TCP](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2) и [UDP](https://www.rfc-editor.org/rfc/rfc768.html).
+
+<a id="reading-connection-http"></a>
+
+[HTTP](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-content), protocol запросов и ответов, задаёт устройство обмена; выбранный transport переносит bytes этих сообщений.
 
 <a id="reading-connection-binary-messages"></a>
 
@@ -424,28 +474,6 @@ TCP представляет упорядоченный stream bytes: грани
 перевод [Из-за стандартизации TCP/IP protocols при развитии Internet выражение…](https://en.wikipedia.org/wiki/Network_socket#:~:text=Because%20of%20the%20standardization%20of%20the%20TCP%2FIP%20protocols).
 
 
-## Медленный читатель влияет на отправителя
-
-Buffers конечны. Когда получатель не успевает, отправка может замедлиться или потребовать ожидания готовности. Timeout, разрыв соединения и повтор запроса должны иметь явный смысл. Повтор особенно важен для действий с побочным эффектом: отсутствие ответа ещё не означает, что сервер не выполнил работу. Прикладной protocol должен различать новый запрос и повтор прежнего.
-
-<a id="reading-connection-http"></a>
-
-[HTTP](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-content) задаёт структуру запросов и ответов поверх передачи данных; socket сам по себе этого смысла не знает.
-
-<a id="reading-connection-ssh-files"></a>
-
-Защищённый обмен добавляет к передаче bytes проверки из [SSH](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru#reading-content): шифрование канала и установление личности другой стороны.
-
-<a id="reading-figure-3"></a>
-
-![Полный buffer заставляет отправителя ждать](images/sockets-3.ru.svg)
-
-Верхний buffer почти заполнен; в нижнем свободных мест уже нет. Если выбранный API сообщает ожидание готовности, отправитель сохраняет остаток данных и продолжает позже: медленное чтение ограничивает продвижение записи.
-
-## Граница message определяется выбранным уровнем
-
-TCP предоставляет упорядоченный byte stream: один write не обязан совпадать с одним read. UDP сохраняет datagram boundaries, границы отдельных сообщений, но не обещает доставку или порядок. Reliable UDP libraries, например ENet, добавляют выбранные guarantees поверх UDP. lwIP — network stack для ограниченных систем, то есть реализация сетевых protocols; он не превращает TCP bytes в application messages. Для них нужен собственный framing. [TCP specification](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2).
-
 <a id="reading-quote-3"></a>
 
 > TCP предоставляет приложениям надёжный упорядоченный byte stream.
@@ -453,11 +481,44 @@ TCP предоставляет упорядоченный byte stream: один 
 перевод [TCP предоставляет приложениям надёжный упорядоченный byte stream…](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2).
 
 
+<a id="reading-quote-5"></a>
+
+> TCP не сохраняет границы отдельных записей.
+
+перевод [TCP не…](https://man7.org/linux/man-pages/man7/tcp.7.html#DESCRIPTION).
+
+
+## Почему отправитель иногда должен подождать
+
+Между вызовом отправки и чтением на другой стороне данные временно лежат в buffers — областях памяти для ожидающих данных. Их размер конечен. Если читатель отстаёт, buffer заполняется и отправителю приходится замедлиться; такую обратную связь называют backpressure. Вызов может принять только часть данных или попросить дождаться readiness — готовности продолжить обмен.
+
+Поэтому программа хранит уже переданную длину и остаток сообщения между вызовами. Timeout, установленный предел ожидания, помогает закончить ожидание, но не объясняет судьбу запроса: сервер мог успеть выполнить его до разрыва связи. Повторы требуют правила, по которому получатель узнаёт уже обработанный запрос.
+
+<a id="reading-connection-threads-locks"></a>
+
+Ожидание свободного места в queue связано с [coordination](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru#reading-content), согласованием действий читающего и записывающего участников.
+
+<a id="reading-figure-3"></a>
+
+![Полный buffer заставляет отправителя ждать](images/sockets-3.ru.svg)
+
+Верхний buffer почти заполнен; в нижнем свободных мест уже нет. Если выбранный API сообщает ожидание готовности, отправитель сохраняет остаток данных и продолжает позже: медленное чтение ограничивает продвижение записи.
+
+## Как library продолжает обмен между вызовами
+
+Library может взять часть этой работы на себя. ENet организует обмен сообщениями поверх UDP и позволяет выбирать надёжную доставку для нужных packets. Peer в его API — удалённый участник соединения, а channel — отдельная логическая последовательность сообщений. Ниже `PING` — короткое сообщение приложения; flags `0` не запрашивают для него reliable delivery, доставку с предусмотренными ENet подтверждениями и повторами.
+
+Event loop — цикл обслуживания событий — регулярно даёт library возможность принять данные, отправить ожидающие packets и сообщить о завершении или ошибке. `enet_host_service` выполняет такую работу. Другой уровень представляет lwIP: это network stack, реализация сетевых protocols для ограниченных систем. Общие правила TCP остаются теми же независимо от выбранной реализации. [ENet: обмен и события](https://github.com/lsalzman/enet/blob/master/docs/tutorial.dox).
+
+<a id="reading-connection-events-async"></a>
+
+[Event loop](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-content), цикл обработки готовой работы, регулярно обслуживает обмен между отдельными действиями приложения.
+
 <a id="reading-example-sockets-service"></a>
 
 ### Обслужить transport без ожидания
 
-Фрагмент готовит ENetEvent. host — созданный ENetHost; timeout 0 не ждёт новое событие.
+`host` — заранее созданный объект ENetHost, управляющий соединениями. `event` принимает описание события; timeout `0` просит вернуть управление без ожидания нового события.
 
 ```lmx
 net.enet\enet_initialize()
@@ -465,7 +526,7 @@ event :net.enet\ENetEvent
 net.enet\enet_host_service(host @event 0)
 ```
 
-Положительный результат сообщает event, ноль — отсутствие готового event, отрицательный — ошибку. Service также продвигает работу transport.
+Положительный результат означает готовое событие, ноль — его отсутствие, отрицательный — ошибку. Даже без нового события этот вызов обслуживает текущий обмен.
 
 <a id="reading-figure-4"></a>
 
@@ -477,14 +538,14 @@ net.enet\enet_host_service(host @event 0)
 
 ### Собрать одно application message
 
-payload содержит четыре bytes PING. Flags 0 выбирают обычный packet без флага reliable.
+`payload` содержит коды четырёх букв `PING`. Library создаёт packet из этих данных; последний аргумент `0` не запрашивает надёжную доставку.
 
 ```lmx
 payload :[]uchar [80 73 78 71]
 net.enet\enet_packet_create(@payload[0] 4 0)
 ```
 
-Проверенный ненулевой result — packet. Граница этого message задана library; её нельзя автоматически переносить на произвольный TCP stream.
+После проверки ненулевого результата packet можно передать ENet. Граница сообщения задана этой library; в обычном TCP stream её пришлось бы обозначить собственным framing.
 
 <a id="reading-figure-5"></a>
 
@@ -492,15 +553,25 @@ net.enet\enet_packet_create(@payload[0] 4 0)
 
 Этот пример не запрашивает reliable delivery.
 
-## Queue ещё не означает доставку
+## Когда можно считать работу законченной
 
-Send operation может только принять bytes в локальную queue. Delivery, получение на другой стороне, и application acknowledgement, подтверждение обработки, происходят позже и на разных уровнях. Для event-based library обслуживание transport должно продолжаться после send. Полезно заранее определить, когда buffer передаётся library, когда его можно переиспользовать и что означает отказ: эти правила связывают ownership с действительным движением сообщения.
+Успешный send может означать лишь приём данных в локальную queue — очередь ожидающей отправки. Затем сообщение должно дойти до другой стороны, а приложение-получатель — обработать его. Application acknowledgement, отдельный ответ о выполнении действия, подтверждает именно этот последний шаг. Для команды изменить запись он значит больше, чем успешное помещение bytes в queue.
+
+С этим связан ownership — обязанность хранить объект и затем освобождать его. После успешного `enet_peer_send` packet принадлежит ENet; при ошибке за него отвечает вызывающая программа. Пока обмен продолжается, нельзя преждевременно освобождать нужные library данные. Завершение сообщения, освобождение его памяти и закрытие соединения — три разных события.
+
+<a id="reading-connection-ssh-files"></a>
+
+[SSH](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru#reading-content), protocol защищённого сетевого обмена, добавляет проверку сервера и защиту соединения; завершение прикладной операции проверяется отдельно.
+
+<a id="reading-connection-memory"></a>
+
+Правило [ownership](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content), ответственности за сохранность и освобождение объекта, определяет, кто распоряжается packet после передачи library.
 
 <a id="reading-example-sockets-send"></a>
 
 ### Передать packet в channel
 
-payload — четыре bytes PING. packet создан с flags 0. peer — connected ENet peer.
+Соберём то же сообщение `PING` и поставим его в channel `0`. `peer` должен обозначать уже подключённого участника, а результат создания packet нужно проверить до отправки.
 
 ```lmx
 payload :[]uchar [80 73 78 71]
@@ -508,7 +579,7 @@ packet :@net.enet\ENetPacket net.enet\enet_packet_create(@payload[0] 4 0)
 net.enet\enet_peer_send(peer 0 packet)
 ```
 
-При успехе ENet принимает ownership packet. При ошибке caller всё ещё отвечает за него. Очередь продвигается последующими service calls.
+При успехе ENet принимает ownership packet. При ошибке packet остаётся у вызывающей программы. Последующие вызовы обслуживания продвигают очередь; ответ приложения нужен отдельно.
 
 <a id="reading-figure-6"></a>
 
@@ -518,7 +589,42 @@ net.enet\enet_peer_send(peer 0 packet)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Сети и защищённая связь / Сетевой обмен](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-transport) · [Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru#reading-connection-sockets) · [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-sockets) · [Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru#reading-connection-sockets) · [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-sockets)
+<details>
+<summary>К разделам занимательного чтения (8)</summary>
+
+**index.ru.md**
+
+- [Сети и защищённая связь / Сетевой обмен](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-transport)
+
+**names-addresses.ru.md**
+
+- [Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru#reading-connection-sockets)
+
+**http.ru.md**
+
+- [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-sockets)
+
+**ssh-files.ru.md**
+
+- [Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru#reading-connection-sockets)
+
+**binary-messages.ru.md**
+
+- [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-sockets)
+
+**events-async.ru.md**
+
+- [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-sockets)
+
+**memory.ru.md**
+
+- [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-sockets)
+
+**threads-locks.ru.md**
+
+- [Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru#reading-connection-sockets)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (1294)</summary>
@@ -1898,6 +2004,14 @@ net.enet\enet_peer_send(peer 0 packet)
 
 3. RFC 9293 — Key TCP Concepts — перевод [TCP предоставляет приложениям надёжный упорядоченный byte stream…](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2).
 
+<a id="reading-source-4"></a>
+
+4. RFC 4291 — Addressing Model — перевод [IPv6…](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.1).
+
+<a id="reading-source-5"></a>
+
+5. Linux man-pages — tcp(7) — перевод [TCP не…](https://man7.org/linux/man-pages/man7/tcp.7.html#DESCRIPTION).
+
 <details>
 <summary>Связанные материалы (368)</summary>
 
@@ -2276,5 +2390,9 @@ net.enet\enet_peer_send(peer 0 packet)
 Wikipedia contributors: [Network socket — авторы и история изменений](https://en.wikipedia.org/wiki/Network_socket?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Wesley Eddy, editor; IETF: [RFC 9293 — Key TCP Concepts](https://www.rfc-editor.org/rfc/rfc9293.html). [Условия источника](https://trustee.ietf.org/license-info/).
+
+Robert Hinden and Stephen Deering; IETF: [RFC 4291 — Addressing Model](https://www.rfc-editor.org/rfc/rfc4291.html). [Условия источника](https://www.rfc-editor.org/copyright/).
+
+Linux man-pages project: [Linux man-pages — tcp(7)](https://man7.org/linux/man-pages/man7/tcp.7.html). [Условия источника](https://man7.org/linux/man-pages/man7/tcp.7.html#COLOPHON).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

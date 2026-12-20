@@ -1282,17 +1282,84 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Text, documents and formats / Structured documents](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-structured) · [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-binary-messages) · [How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-connection-binary-messages)
+<details>
+<summary>Back to Reading for the Curious (13)</summary>
+
+**index.en.md**
+
+- [Text, documents and formats / Structured documents](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-structured)
+
+**json.en.md**
+
+- [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-binary-messages)
+
+**sockets.en.md**
+
+- [How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-connection-binary-messages)
+
+**portable-c.en.md**
+
+- [What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-connection-binary-messages)
+
+**fieldbus.en.md**
+
+- [How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-connection-binary-messages)
+
+**xml.en.md**
+
+- [How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en#reading-connection-binary-messages)
+
+**compression.en.md**
+
+- [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-binary-messages)
+
+**checksums.en.md**
+
+- [How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-connection-binary-messages)
+
+**encryption.en.md**
+
+- [How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-connection-binary-messages)
+
+**hash-authentication.en.md**
+
+- [How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-connection-binary-messages)
+
+**base64.en.md**
+
+- [How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en#reading-connection-binary-messages)
+
+**big-integers.en.md**
+
+- [How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-connection-binary-messages)
+
+**barcodes.en.md**
+
+- [How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en#reading-connection-binary-messages)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How compact binary messages carry records and arrays
 
-A sensor sends a thousand similarly shaped records. Repeating long field names is optional when both sides agree on a compact representation.
+A sensor sends a thousand records with the same structure. Long field names need not be repeated if sender and receiver agree on a representation. A compact record must still make clear where one value ends and the next begins.
 
-## Data gets a travelling form
+## Data takes a transferable form
 
-Serialization turns values and structure into a sequence that can be stored or transmitted. Copying raw memory is often unsuitable: addresses belong to one process, while byte order and field padding depend on the implementation. A message format explicitly describes how the receiver recovers numbers, strings, arrays and nested records.
+Serialization turns values and their relationships into bytes for storage or transfer. A serializer performs that conversion; deserialization reconstructs data at the other end. The diagram calls these parts encoder and decoder: the part that creates the representation and the part that reconstructs it. Simply copying memory is generally unsuitable: a pointer, an object’s address, makes sense in its own program, while another process will place the object elsewhere. The format defines a wire format, the representation actually transmitted. It must reconstruct numbers, strings of text, arrays of elements and nested records.
+
+<a id="reading-connection-portable-c"></a>
+
+Before sending, separate [buffer operations](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-content), operations on a memory region, from format rules: copying bytes does not explain field types or boundaries to the receiver.
+
+<a id="reading-connection-big-integers"></a>
+
+A [big integer has an expandable representation](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-content) whose internal parts can depend on the library. A transferable format must separately specify sign and byte order.
+
+<a id="reading-connection-barcodes"></a>
+
+A [barcode](../read.html?doc=html/reading/barcodes.en.md&lang=en#reading-content) transports a message through an image. The pattern delivers bytes; the internal format determines the values extracted from them.
 
 <a id="reading-figure-1"></a>
 
@@ -1309,17 +1376,17 @@ Serialization and deserialization are opposite directions across the same repres
 [extracting a data structure from a series of…](https://en.wikipedia.org/wiki/Serialization#:~:text=This%20process%20of%20serializing%20an%20object%20is%20also%20called).
 
 
-## A schema or tags inside
+## Where knowledge of the fields lives
 
-Some formats rely on a schema known beforehand—a description of fields, their types and how they fit together; others carry more type information beside the values. Protocol Buffers, MessagePack, CBOR and BSON make different tradeoffs. Compactness should be considered alongside skipping unknown fields and accessing individual parts. A short file is unhelpful if the next version can no longer interpret its meaning.
+A schema describes fields and their types in advance. Protocol Buffers connects that description to field numbers; MessagePack and CBOR (Concise Binary Object Representation) include type markers alongside values. BSON (Binary JSON) also retains document field names. The chosen format also specifies endianness, the byte order within a multibyte number; both sides must follow that rule. The next passage explains why a memory layout, the arrangement of fields and gaps on one machine, cannot simply become a universal format.
 
 <a id="reading-connection-json"></a>
 
-[JSON](../read.html?doc=html/reading/json.en.md&lang=en#reading-content) provides a useful textual comparison for the same record represented in binary.
+[JSON](../read.html?doc=html/reading/json.en.md&lang=en#reading-content) represents nested records as readable text, making a useful comparison with a binary form of the same information.
 
-<a id="reading-connection-sockets"></a>
+<a id="reading-connection-base64"></a>
 
-Message fields need not match [socket](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-content) read boundaries; the protocol reconstructs framing.
+[Base64](../read.html?doc=html/reading/base64.en.md&lang=en#reading-content), a textual representation of binary data, carries a record through a text channel while leaving its inner structure as a separate concern.
 
 <a id="reading-figure-2"></a>
 
@@ -1336,9 +1403,21 @@ Portable wire formats must define representation instead of inheriting the sende
 [copying the memory layout of the data structure…](https://en.wikipedia.org/wiki/Serialization#:~:text=For%20some%20of%20these%20features%20to%20be%20useful).
 
 
-## Boundaries and evolution
+## Find the boundary before reading
 
-The receiver needs message boundaries and size limits before allocating large buffers. Evolving a record should not casually reuse an old field identifier for a new meaning. Nesting limits, field presence and truncated input require rules of their own. These decisions turn a byte sequence into a dependable exchange between programs updated independently.
+A header is a record’s leading control information; its payload is the content. A declared payload length does not establish that all its bytes arrived. Framing identifies whole-message boundaries in a stream, a sequence of incoming bytes. The receiver checks lengths and nesting limits before large allocations of memory. Format evolution needs equal care: giving a deleted field’s number a new meaning can misread an old record. Protocol Buffers therefore explicitly forbids reusing a tag number, the field’s number.
+
+<a id="reading-connection-sockets"></a>
+
+Reads from a [socket](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-content), a network communication endpoint, need not match whole messages. Framing recovers boundaries using format rules.
+
+<a id="reading-connection-fieldbus"></a>
+
+In a [fieldbus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-content), communication with devices, record boundaries and values are closely related: the right byte count must still describe the intended registers.
+
+<a id="reading-connection-xml"></a>
+
+An event-based [XML parser](../read.html?doc=html/reading/xml.en.md&lang=en#reading-content) also reads a large record incrementally. In both cases, the consumer must distinguish a partial structure from a completed one.
 
 <a id="reading-figure-3"></a>
 
@@ -1346,9 +1425,16 @@ The receiver needs message boundaries and size limits before allocating large bu
 
 The header declares six payload bytes, but input ended after four. Two empty positions expose truncation: reading the declared length alone does not make the record complete.
 
-## Schemas and type markers help differently
+<a id="reading-quote-4"></a>
 
-MessagePack and CBOR carry type markers inside a message. Protocol Buffers relies on a schema with field numbers; BSON also preserves document member names and types. These are different representation agreements. The receiver still checks the expected structure and size limits. “Binary” describes the byte representation, not an absence of metadata or automatic compatibility between arbitrary implementations. [CMP](https://github.com/camgunz/cmp#readme).
+> Never re-use a tag number.
+
+[Never re-use…](https://protobuf.dev/best-practices/dos-donts/#dont-re-use-a-tag-number).
+
+
+## A header promises the following values
+
+CMP is a C library for MessagePack. In the example, the writer stores encoding state, while a write callback, a function supplied to the library, delivers bytes to the output buffer, the result’s memory region. An array header promises two elements without writing them for the application. Only successful writes of 42 and 7 complete the array [42,7]. Callback errors matter too: the right format is insufficient if some bytes never reach the destination. CMP keeps this contract separate from the transport itself.
 
 <a id="reading-quote-3"></a>
 
@@ -1401,9 +1487,25 @@ After checking both results, the MessagePack array is [42,7]. Its wire format, t
 
 Both values follow one array header.
 
-## A header promises what must follow
+## A decoded value has conditions
 
-A container header states a length or element count. If it announces two values but only one is sent before an error, the message is incomplete. Framing marks message boundaries and answers the neighbouring question of where a whole document ends in a transport stream. A serializer converts values to bytes; a write callback carries them to a buffer or connection. Both stages’ failures must be preserved.
+The reader, the component that reads data, follows the same record: first the header, then the required number of values. A successful read establishes that a value was decoded into the expected type; it does not establish suitability for the application. For example, 42 may be a valid integer but an unacceptable temperature for a device. End of input, a type mismatch and the ordinary number 0 remain different outcomes. Check status, the operation’s outcome, before using value.
+
+<a id="reading-connection-compression"></a>
+
+For compressed contents, the header supplies information to the [decoder](../read.html?doc=html/reading/compression.en.md&lang=en#reading-content), the part of the program that reconstructs the original bytes.
+
+<a id="reading-connection-checksums"></a>
+
+A [checksum](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-content), a check value computed over contents, needs an exact checked region so both sides use the same byte sequence.
+
+<a id="reading-connection-encryption"></a>
+
+[AEAD](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-content), encryption that verifies both the message and associated public data, can also verify a header; both sides must supply identical bytes.
+
+<a id="reading-connection-hash-authentication"></a>
+
+For a [digest, a data fingerprint, or MAC, a shared-secret check](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-content), both sides select the same message byte sequence.
 
 <a id="reading-example-binary-messages-read"></a>
 
@@ -1429,7 +1531,62 @@ Type, length and input state are checked before using the result.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Text, documents and formats / Structured documents](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-structured) · [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-binary-messages) · [How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-connection-binary-messages)
+<details>
+<summary>Back to Reading for the Curious (13)</summary>
+
+**index.en.md**
+
+- [Text, documents and formats / Structured documents](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-structured)
+
+**json.en.md**
+
+- [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-binary-messages)
+
+**sockets.en.md**
+
+- [How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-connection-binary-messages)
+
+**portable-c.en.md**
+
+- [What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-connection-binary-messages)
+
+**fieldbus.en.md**
+
+- [How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-connection-binary-messages)
+
+**xml.en.md**
+
+- [How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en#reading-connection-binary-messages)
+
+**compression.en.md**
+
+- [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-binary-messages)
+
+**checksums.en.md**
+
+- [How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-connection-binary-messages)
+
+**encryption.en.md**
+
+- [How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-connection-binary-messages)
+
+**hash-authentication.en.md**
+
+- [How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-connection-binary-messages)
+
+**base64.en.md**
+
+- [How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en#reading-connection-binary-messages)
+
+**big-integers.en.md**
+
+- [How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-connection-binary-messages)
+
+**barcodes.en.md**
+
+- [How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en#reading-connection-binary-messages)
+
+</details>
 
 <details>
 <summary>Back to the full reference (1956)</summary>
@@ -3468,6 +3625,10 @@ Sources, translations and rights
 
 3. CMP — MessagePack implementation — [CMP is a C implementation of the MessagePack…](https://github.com/camgunz/cmp#readme).
 
+<a id="reading-source-4"></a>
+
+4. Protocol Buffers — Don’t Re-use a Tag Number — [Never re-use…](https://protobuf.dev/best-practices/dos-donts/#dont-re-use-a-tag-number).
+
 <details>
 <summary>Related materials (1276)</summary>
 
@@ -4754,5 +4915,7 @@ Sources, translations and rights
 Wikipedia contributors: [Serialization — contributors and revision history](https://en.wikipedia.org/wiki/Serialization?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Charles Gunyon and CMP contributors: [CMP — MessagePack implementation](https://github.com/camgunz/cmp). [Source terms](https://github.com/camgunz/cmp#readme).
+
+Protocol Buffers contributors: [Protocol Buffers — Don’t Re-use a Tag Number](https://protobuf.dev/best-practices/dos-donts/). [Source terms](https://developers.google.com/terms/site-policies).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

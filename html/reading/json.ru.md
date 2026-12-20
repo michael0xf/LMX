@@ -175,21 +175,76 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Текст, документы и форматы / Структурированные документы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-structured) · [Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-connection-json) · [Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru#reading-connection-json) · [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-json) · [Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-connection-json)
+<details>
+<summary>К разделам занимательного чтения (11)</summary>
+
+**index.ru.md**
+
+- [Текст, документы и форматы / Структурированные документы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-structured)
+
+**patterns-parsing.ru.md**
+
+- [Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-connection-json)
+
+**configuration.ru.md**
+
+- [Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru#reading-connection-json)
+
+**binary-messages.ru.md**
+
+- [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-json)
+
+**document-database.ru.md**
+
+- [Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-connection-json)
+
+**memory.ru.md**
+
+- [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-json)
+
+**maps-hashes.ru.md**
+
+- [Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-connection-json)
+
+**floating-point.ru.md**
+
+- [Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-connection-json)
+
+**unicode-text.ru.md**
+
+- [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-json)
+
+**http.ru.md**
+
+- [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-json)
+
+**mqtt.ru.md**
+
+- [Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-connection-json)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как JSON описывает вложенные objects и arrays
 
-Список персонажей должен перейти из редактора в игру. JSON позволяет записать их свойства и вложенные коллекции так, чтобы файл можно было прочитать глазами.
+Список персонажей должен перейти из редактора в игру. JSON (JavaScript Object Notation) — текстовый формат хранения и обмена структурированными данными — позволяет записать имена, свойства и вложенные коллекции в читаемый файл. Но понятная запись ещё не гарантирует, что обе программы понимают значения одинаково.
 
-## Небольшой набор строительных деталей
+## Из небольших деталей получается запись
 
-JSON object объединяет имена и значения, а array сохраняет последовательность. Внутри встречаются strings, numbers, booleans и null — соответственно текст, числа, логические значения и специальное пустое значение. Вложенность собирает из этих деталей сложную запись. При этом JSON описывает данные, а не действия: запись number не устанавливает единицу измерения, допустимый диапазон или роль в программе.
+Object объединяет пары name–value, имя и значение; array сохраняет последовательность элементов. String хранит текст, number — число, boolean — true или false, а null обозначает специальное пустое значение. Из этих частей строятся вложенные objects и arrays. Serialization — запись данных в передаваемую форму; deserialization восстанавливает их представление в программе. JSON задаёт форму этой записи, но имя moons только подсказывает человеку смысл: формат сам не устанавливает, что число означает количество спутников.
 
-<a id="reading-connection-patterns-parsing"></a>
+<a id="reading-connection-maps-hashes"></a>
 
-Проверка скобок и типов токенов относится к [parsing](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-content); требования к полям записи задаются отдельно.
+Object похож на [map](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-content) по вопросу «найти value по имени». Способ хранения и правило повторяющихся имён всё равно надо определить отдельно.
+
+<a id="reading-connection-unicode-text"></a>
+
+Имена полей тоже являются текстом. Если приложение хочет считать некоторые написания одинаковыми, правила [Unicode normalization](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content) задаются поверх JSON.
+
+<a id="reading-connection-mqtt"></a>
+
+В [MQTT](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-content), protocol передачи сообщений подписчикам через посредника, topic — имя маршрута подписки; JSON описывает передаваемые данные.
 
 <a id="reading-figure-1"></a>
 
@@ -204,13 +259,21 @@ JSON object объединяет имена и значения, а array сох
 перевод [JSON, сокращение от JavaScript Object Notation, — открытый…](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20%28JavaScript%20Object%20Notation).
 
 
-## Прочитать ещё не значит принять
+## Прочитать, затем проверить договор
 
-Parsing проверяет кавычки, разделители и структуру. Затем приложение проверяет содержание: обязательные поля, типы и отношения между значениями. Отсутствующее поле и поле со значением null могут означать разные вещи. Schema — описание допустимого устройства данных, которое можно проверить автоматически, — помогает выразить часть требований, но правила вроде «конец позже начала» всё равно требуют явного решения.
+Parsing разбирает кавычки, разделители и вложенность; parser — выполняющая это программа. Validation проверяет, подходят ли данные приложению. Schema описывает допустимые поля и типы, например обязательный number moons. JSON Schema позволяет записать такие требования в самом JSON. Отдельное правило совместимости относится к именам: RFC 8259 рекомендует не повторять одно имя внутри object. Иначе разные программы могут оставить первое значение, последнее, все значения или отвергнуть запись.
+
+<a id="reading-connection-patterns-parsing"></a>
+
+Проверка скобок и tokens, отдельных единиц записи, относится к [parsing](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-content). Требования к полям и значениям добавляются следующим шагом.
 
 <a id="reading-connection-document-database"></a>
 
-[Document database](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-content) хранит вложенные записи, но добавляет правила поиска, индексации и обновления.
+[Document database](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-content) хранит вложенные записи как документы и добавляет правила их поиска, обновления и совместного использования.
+
+<a id="reading-connection-http"></a>
+
+У [HTTP response](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-content), ответа сервера на запрос ресурса, отдельно проверяют передачу, status и пригодность полученных данных.
 
 <a id="reading-figure-2"></a>
 
@@ -220,22 +283,33 @@ Parsing проверяет кавычки, разделители и струк�
 
 <a id="reading-quote-2"></a>
 
-> JSON Schema задаёт основанный на JSON формат описания структуры JSON data для validation, documentation и interaction control. Он предоставляет contract для данных, требуемых приложению, и способов их изменения. JSON Schema основан на идеях XML Schema, или XSD, но использует JSON. Как и XSD, он допускает общие средства serialization и deserialization для schema и data и является self-describing.
+> JSON Schema задаёт основанный на JSON формат описания структуры JSON data для validation, documentation и interaction control. Он предоставляет contract для данных, требуемых приложению, и способов их изменения.
 
 перевод [JSON Schema задаёт основанный на JSON формат описания…](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20Schema%20specifies%20a%20JSON-based%20format).
 
 
-## Передача между разными программами
+<a id="reading-quote-4"></a>
 
-Большое целое число может потерять точность в принимающей среде с другим числовым представлением. Даты, двоичные блоки и ссылки на общие objects требуют отдельного соглашения. При изменении формата полезно сохранять смысл старых полей и документировать новые. Читаемый текст облегчает отладку, но совместимость создаётся договором отправителя и получателя.
+> Имена внутри object следует делать уникальными.
+
+перевод [Имена внутри…](https://www.rfc-editor.org/rfc/rfc8259.html#section-4).
+
+
+## Сохранённые цифры и полученное число
+
+JSON сохраняет десятичную запись number, но программа выбирает собственный числовой тип. Floating-point — представление с ограниченным числом значащих цифр — может округлить большое целое, как на рисунке. Поэтому отправитель и получатель согласуют диапазон и точность. Даты, двоичные данные и связи с общими objects тоже требуют соглашений поверх JSON. Изменяя формат, полезно сохранить смысл прежних полей: новое имя не должно незаметно менять старую единицу измерения.
 
 <a id="reading-connection-configuration"></a>
 
-В [configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru#reading-content) синтаксически корректный JSON всё ещё может задавать неприемлемую громкость или отсутствующий путь.
+В [configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru#reading-content), наборе настроек, корректный JSON всё ещё может задавать неприемлемую громкость или несуществующий путь.
 
 <a id="reading-connection-binary-messages"></a>
 
-Те же записи можно передавать как [binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content); компактность не отменяет согласование схемы и версий.
+Те же записи можно передавать как [binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content), сообщения с явно заданным представлением bytes. Компактность не отменяет согласование schema и версий.
+
+<a id="reading-connection-floating-point"></a>
+
+Разница между написанными цифрами и полученным числом становится яснее через [floating-point](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-content): у числового представления есть ограниченная точность.
 
 <a id="reading-figure-3"></a>
 
@@ -243,9 +317,9 @@ Parsing проверяет кавычки, разделители и струк�
 
 В числовом примере получатель с недостаточной точностью округляет 9007199254740993 до 9007199254740992. JSON сохранил написанные цифры, но успешный parsing ещё не гарантирует, что числовой тип получателя сохранит их значение.
 
-## Отсутствие, null и значение
+## Отсутствие, null и ноль различаются
 
-Schema — договор о допустимых полях и types. В JSON object может вообще не быть moons, поле может содержать null, либо число 0. Эти случаи часто означают «не сообщено», «явно пусто» и «известный ноль». Parser не выбирает между такими значениями за приложение. Полезно сначала проверить наличие и type, затем диапазон и только после этого записать результат в модель программы.
+Moons может отсутствовать, содержать null или number 0. Это три разных состояния: «не сообщено», «явно пусто» и «известный ноль» — если приложение выбрало именно такие значения. В примерах cJSON строит parse tree, дерево результата разбора, в памяти. Root — его корень; lookup ищет поле по имени. Сначала проверяют успех parsing, затем наличие и тип поля, затем диапазон. Buffer хранит исходные bytes, pointer указывает на элемент дерева, а C string с именем поля заканчивается нулевым byte. Memory leak возникает, когда выделенная дереву память больше не нужна, но не освобождена.
 
 <a id="reading-quote-3"></a>
 
@@ -295,9 +369,13 @@ if: document.json\cjson\IsNumber(item) = 0
 
 Отсутствие, null и число ноль нельзя бездумно сводить к одному значению.
 
-## Tree имеет owner, найденное поле — нет
+## Найденное поле живёт вместе с деревом
 
-Parse tree — дерево, построенное parser. Lookup возвращает доступ к его части, не обязательно создавая независимую копию. Для cJSON владение children связано с parent, родительским элементом дерева. Это удобно: один Delete освобождает всё принадлежащее root. Но pointer, сохранённый для отложенной работы, не переживёт это удаление. Если часть данных нужна дольше, заранее выбирают документированную операцию копирования или переноса ownership. [cJSON](https://github.com/DaveGamble/cJSON#working-with-the-data-structure).
+Owner отвечает за освобождение данных; ownership описывает эту ответственность. В показанном cJSON tree parent, родительский элемент, владеет обычными children, дочерними элементами. Поэтому Delete для root освобождает принадлежащие ему части. Item, найденный lookup, здесь borrowed: доступ к нему заимствован, отдельного owner не появилось. После удаления root сохранённый pointer на item недействителен. Если поле нужно дольше, до удаления выбирают документированное копирование или перенос ownership. [Правила cJSON](https://github.com/DaveGamble/cJSON#working-with-the-data-structure).
+
+<a id="reading-connection-memory"></a>
+
+Borrowed item показывает разницу между адресом и [lifetime памяти](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content): доступ к части дерева заканчивается вместе с её owner.
 
 <a id="reading-example-json-delete"></a>
 
@@ -320,7 +398,54 @@ Lookup не создаёт второго независимого owner.
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Текст, документы и форматы / Структурированные документы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-structured) · [Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-connection-json) · [Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru#reading-connection-json) · [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-json) · [Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-connection-json)
+<details>
+<summary>К разделам занимательного чтения (11)</summary>
+
+**index.ru.md**
+
+- [Текст, документы и форматы / Структурированные документы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-structured)
+
+**patterns-parsing.ru.md**
+
+- [Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-connection-json)
+
+**configuration.ru.md**
+
+- [Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru#reading-connection-json)
+
+**binary-messages.ru.md**
+
+- [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-json)
+
+**document-database.ru.md**
+
+- [Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-connection-json)
+
+**memory.ru.md**
+
+- [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-json)
+
+**maps-hashes.ru.md**
+
+- [Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-connection-json)
+
+**floating-point.ru.md**
+
+- [Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-connection-json)
+
+**unicode-text.ru.md**
+
+- [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-json)
+
+**http.ru.md**
+
+- [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-json)
+
+**mqtt.ru.md**
+
+- [Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-connection-json)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (164)</summary>
@@ -519,6 +644,10 @@ Lookup не создаёт второго независимого owner.
 
 3. cJSON — Working with the data structure — перевод [Их необходимо удалить, иначе возникнет memory leak…](https://github.com/DaveGamble/cJSON#working-with-the-data-structure).
 
+<a id="reading-source-4"></a>
+
+4. RFC 8259 — Objects — перевод [Имена внутри…](https://www.rfc-editor.org/rfc/rfc8259.html#section-4).
+
 <details>
 <summary>Связанные материалы (169)</summary>
 
@@ -698,5 +827,7 @@ Lookup не создаёт второго независимого owner.
 Wikipedia contributors: [JSON — авторы и история изменений](https://en.wikipedia.org/wiki/JSON?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Dave Gamble and cJSON contributors: [cJSON — Working with the data structure](https://github.com/DaveGamble/cJSON). [Условия источника](https://github.com/DaveGamble/cJSON#working-with-the-data-structure).
+
+Tim Bray, editor; IETF: [RFC 8259 — Objects](https://www.rfc-editor.org/rfc/rfc8259.html). [Условия источника](https://trustee.ietf.org/license-info/).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

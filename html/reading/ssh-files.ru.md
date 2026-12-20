@@ -219,21 +219,27 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Сети и защищённая связь / Прикладные протоколы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-protocols) · [Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-connection-ssh-files)
+**К разделам занимательного чтения:** [Сети и защищённая связь / Прикладные протоколы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-protocols) · [Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-connection-ssh-files) · [Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-connection-ssh-files) · [Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-connection-ssh-files) · [Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-connection-ssh-files) · [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-ssh-files)
 
 <a id="reading-content"></a>
 
 # Как SSH и TLS проверяют identity и защищают обмен
 
-Установить шифрованный канал недостаточно: нужно убедиться, что на другом конце именно нужная машина. SSH и TLS решают это вместе с защитой обмена. SFTP добавляет поверх SSH операции с удалёнными файлами: чтение, запись и работу с каталогами.
+Нужно прочитать файл на удалённой машине и убедиться, что общаемся именно с ней. SSH, Secure Shell, защищает такое соединение; SFTP, SSH File Transfer Protocol, задаёт внутри него операции с файлами и каталогами. Начнём с узнавания сервера, затем проследим чтение файла до завершения.
 
-## Сначала identity собеседника
+## Как клиент узнаёт сервер
 
-SSH связывает сервер с host key — ключом, по которому клиент узнаёт сервер. TLS обычно использует certificate: подписанную запись, связывающую имя сервера с его public key. Проверка имени и certificate опирается на trust model — правила, каким подтверждениям личности и их издателям доверяет клиент. Механизмы различаются, но вопрос общий: почему этот ключ принадлежит нужному собеседнику? Автоматически принимать любой неизвестный ключ означает отказаться от существенной части проверки.
+Host key — ключ SSH-сервера, по которому клиент его узнаёт. Public key, открытая часть ключевой пары, доступна клиенту для проверки; private key остаётся у сервера. Первый контакт требует доверенного способа подтвердить public key, а при следующих подключениях клиент может сравнивать его с сохранённым.
+
+Для веб-соединений часто применяется TLS, Transport Layer Security. В обычной схеме TLS сервер предъявляет certificate — подписанную запись, связывающую его имя с public key. Trust model — правила доверия — определяет, какие подтверждения клиент принимает. Форматы SSH и TLS различаются, но в обоих случаях нужно ответить на вопрос «почему это нужный сервер?» до передачи ему секретных данных.
 
 <a id="reading-connection-sockets"></a>
 
-До защищённого обмена нужен транспортный канал; его поведение разбирается в теме [sockets](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-content).
+Защищённому обмену нужен транспортный канал; программа работает с ним через [socket](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-content), объект отправки и приёма данных.
+
+<a id="reading-connection-public-key"></a>
+
+[Public-key verification](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-content), проверка с открытым ключом, подтверждает нужный сервер только вместе с правилом доверия этому ключу.
 
 <a id="reading-figure-1"></a>
 
@@ -248,9 +254,11 @@ SSH host keys и TLS certificates используют разные trust mechan
 перевод [Secure Shell, или SSH, — cryptographic network protocol…](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=The%20Secure%20Shell%20%28SSH%29%20protocol%20is%20a%20cryptographic%20network%20protocol).
 
 
-## Защита канала и права пользователя
+## Кто подключился и что ему разрешено
 
-После установления защищённого соединения остаётся authentication — подтверждение личности пользователя — и authorization, проверка разрешений на конкретные действия. Право подключиться не обязательно даёт право читать любой файл или запускать любую команду. В SSH несколько channels, отдельных логических потоков обмена, могут использовать одно соединение. Отмена одного действия и закрытие всего transport поэтому не обязаны быть одной операцией.
+После проверки сервера он тоже должен узнать пользователя. Authentication — подтверждение личности — отвечает на вопрос «кто это?». Authorization — проверка разрешений — определяет, можно ли этому пользователю читать выбранный файл или выполнять команду. Доступ к соединению сам по себе не открывает все файлы.
+
+В одном SSH connection могут работать несколько channels — независимых логических потоков обмена: например, командная строка и передача файла. Завершение одного channel не обязательно закрывает остальные. Это помогает связать права и время жизни с конкретным действием, а не смешивать все действия в одно соединение.
 
 <a id="reading-figure-3"></a>
 
@@ -265,9 +273,11 @@ SSH host keys и TLS certificates используют разные trust mechan
 перевод [SSH был разработан для Unix-like operating systems как…](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=SSH%20was%20designed%20for%20Unix-like%20operating%20systems).
 
 
-## Файл передаётся по собственному договору
+## Что означает передать файл целиком
 
-SFTP задаёт операции над удалёнными файлами поверх SSH. Это отдельный protocol, а не просто FTP внутри encryption. При передаче важны partial writes, права, временные файлы и завершение операции. Защищённый канал сохраняет конфиденциальность и целостность обмена в рамках protocol, но не делает усечённый файл полным и не решает конфликт двух записывающих клиентов.
+SFTP предлагает отдельные операции: открыть удалённый файл, читать или записывать части, затем закрыть его. Handle — возвращённый library объект, через который последующие вызовы обращаются к тому же открытому файлу. Успешная операция чтения может вернуть меньше запрошенных bytes; это partial read, частичное чтение, а не автоматически ошибка. При записи действует похожее правило.
+
+Поэтому передача хранит текущую позицию и фактическое число обработанных bytes. Защита канала сохраняет конфиденциальность и целостность обмена по правилам SSH, но полнота итогового файла зависит от этой последовательности операций. SFTP имеет собственный протокол; его не следует путать с FTP, другим протоколом передачи файлов.
 
 <a id="reading-figure-2"></a>
 
@@ -275,9 +285,15 @@ SFTP задаёт операции над удалёнными файлами п
 
 Надёжность итогового файла требует правил передачи и завершения поверх защищённого transport.
 
-## SSH identity и TLS certificate — разные договоры
+## Чтение продолжается с того места, где остановилось
 
-SSH обычно проверяет server через host key, key конкретного узла, и согласованное правило доверия ему. TLS часто использует X.509 certificates, документы, связывающие public key с identity через цепочку доверия. Оба protocol могут защищать channel, но их форматы, проверки и API не взаимозаменяемы. Отдельно проверяется право пользователя на выбранный файл: защищённый channel не предоставляет это право автоматически.
+Buffer — область памяти для получаемых bytes — имеет capacity, вместимость. Если она равна 1024, а read вернул 300, получены только первые 300 bytes. Оставшаяся память не становится частью файла. Именно возвращённое число определяет, что можно обработать.
+
+Nonblocking operation не удерживает программу в ожидании: если пока нет возможности продолжить, она возвращает управление. В libssh2 значение `LIBSSH2_ERROR_EAGAIN` просит дождаться readiness, готовности сетевого обмена, и продолжить по правилам API. Другие ошибки разбираются отдельно. Состояние операции и нужные ей buffers остаются живы между попытками. [Правила чтения libssh2](https://libssh2.org/libssh2_sftp_read.html).
+
+<a id="reading-connection-memory"></a>
+
+После частичного чтения [buffer capacity](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content), вместимость выделенной области памяти, остаётся пределом; фактическую длину сообщает результат вызова.
 
 <a id="reading-quote-3"></a>
 
@@ -290,14 +306,14 @@ SSH обычно проверяет server через host key, key конкре
 
 ### Прочитать до 1024 bytes
 
-buffer вмещает 1024 bytes. handle — открытый SFTP file.
+`handle` обозначает уже открытый SFTP file. `buffer` предоставляет 1024 bytes: это верхний предел одного чтения, а не обещанный размер результата.
 
 ```lmx
 buffer :[1024]char
 net.ssh\libssh2\sftp_read(handle @buffer[0] 1024)
 ```
 
-Положительный result — фактическое число bytes; ноль — конец файла. LIBSSH2_ERROR_EAGAIN означает, что нужно дождаться readiness и повторить согласно API.
+Положительный результат — фактическое число полученных bytes, ноль — конец файла. `EAGAIN` требует продолжить после готовности обмена; остальные отрицательные результаты означают ошибки.
 
 <a id="reading-figure-4"></a>
 
@@ -309,14 +325,14 @@ net.ssh\libssh2\sftp_read(handle @buffer[0] 1024)
 
 ### Передать следующий кусок файла
 
-payload — пять bytes hello. handle открыт для записи.
+`payload` содержит пять bytes слова `hello`. `handle` открыт для записи, а вызывающая программа знает, какая часть файла уже принята.
 
 ```lmx
 payload :[]char "hello"
 net.ssh\libssh2\sftp_write(handle @payload[0] 5)
 ```
 
-Положительный result может быть меньше size. Продолжение учитывает принятый префикс; buffer сохраняют на весь срок, требуемый API при незавершённом write.
+Положительный результат может быть меньше пяти. Следующий шаг учитывает принятую часть; buffer сохраняется на срок, требуемый libssh2 для незавершённой записи. [Write ahead](https://libssh2.org/libssh2_sftp_write.html).
 
 <a id="reading-figure-5"></a>
 
@@ -324,21 +340,31 @@ net.ssh\libssh2\sftp_write(handle @payload[0] 5)
 
 Числа иллюстративны; приложение использует фактический return value.
 
-## SFTP — последовательность operations, не один send
+## Закрытие завершает отдельную удалённую операцию
 
-SFTP, SSH File Transfer Protocol, предлагает file operations внутри SSH channel; SCP — иной способ копирования файлов через SSH. Для SFTP read и write могут завершить только часть requested bytes. Nonblocking operation возвращает управление, когда дальнейшая работа пока невозможна, и требует продолжения при readiness. Ошибка close тоже важна: она относится к завершению remote operation, а не просто к освобождению локальной переменной. [libssh2 SFTP read](https://libssh2.org/libssh2_sftp_read.html).
+Когда все части записаны, остаётся проверить результат close. При nonblocking режиме закрытие тоже может потребовать ожидания и продолжения: удалённый сервер должен обработать запрос. Успешный локальный вызов освобождения переменной не заменяет этот шаг. [Результат SFTP close](https://libssh2.org/libssh2_sftp_close_handle.html).
+
+Если файл должен появиться для других читателей только целиком, приложение может сначала писать во временное имя, а затем переименовать завершённый файл по правилам удалённой системы. Это уже правило публикации результата, поверх SFTP. Права доступа, возможные конкурирующие записи и нужная надёжность хранения определяются отдельно от защиты соединения.
+
+<a id="reading-connection-archives"></a>
+
+Набор файлов можно упаковать в [archive](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-content), один файл с именованными записями, а затем передать с отдельной проверкой завершения.
+
+<a id="reading-connection-files-paths"></a>
+
+Переименование завершённого файла связано с [atomic replacement](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-content), заменой имени целиком по правилам filesystem.
 
 <a id="reading-example-ssh-files-close"></a>
 
 ### Подтвердить закрытие remote handle
 
-Все transfers закончены; handle больше не должен принимать новую работу.
+Все чтения или записи завершены. Теперь `handle` закрывается и больше не используется для новых операций.
 
 ```lmx
 net.ssh\libssh2\sftp_close_handle(handle)
 ```
 
-Проверяют result: nonblocking close тоже может потребовать продолжения после EAGAIN. Только завершённое закрытие освобождает этот этап protocol.
+Проверяется результат close. После `EAGAIN` закрытие ещё не закончено; его продолжают согласно API. Завершённый close заканчивает работу с этим открытым файлом.
 
 <a id="reading-figure-6"></a>
 
@@ -348,7 +374,7 @@ net.ssh\libssh2\sftp_close_handle(handle)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Сети и защищённая связь / Прикладные протоколы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-protocols) · [Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-connection-ssh-files)
+**К разделам занимательного чтения:** [Сети и защищённая связь / Прикладные протоколы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-protocols) · [Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-connection-ssh-files) · [Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-connection-ssh-files) · [Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-connection-ssh-files) · [Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-connection-ssh-files) · [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-ssh-files)
 
 <details>
 <summary>К разделам полной справки (1700)</summary>

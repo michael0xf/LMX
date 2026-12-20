@@ -1429,21 +1429,27 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Звук, сигналы и передача / Обработка сигналов](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-processing) · [Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-connection-fourier) · [Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-connection-fourier) · [Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru#reading-connection-fourier)
+**К разделам занимательного чтения:** [Звук, сигналы и передача / Обработка сигналов](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-processing) · [Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-connection-fourier) · [Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-connection-fourier) · [Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru#reading-connection-fourier) · [Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-connection-fourier) · [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-fourier)
 
 <a id="reading-content"></a>
 
 # Как Fourier transform и wavelets показывают частоты и масштабы сигнала
 
-Spectrum — представление сигнала через частотные составляющие. Оно помогает увидеть, из каких колебаний складывается сложная волна, подобно разбору аккорда на отдельные ноты.
+На графике звука видна одна сложная волна, хотя на слух мы можем различить несколько нот. Spectrum — частотное представление сигнала — помогает рассмотреть составляющие по отдельности. Оно отвечает на другой вопрос, чем временной график: не «каково значение сейчас», а «какие колебания участвуют в этом отрезке».
 
 ## Два взгляда на один сигнал
 
-На временном графике видно изменение samples, а spectrum показывает вклад разных частот. Discrete Fourier transform, или DFT, вычисляет такое представление для конечного набора данных. FFT — семейство быстрых способов вычислить DFT. Оно меняет стоимость расчёта, но не превращает измеренный короткий фрагмент в бесконечную запись без погрешностей.
+Sample — одно измеренное значение сигнала; последовательность samples показывает его изменение во времени. Discrete Fourier transform, или DFT, представляет конечный набор этих значений через колебания выбранных частот. Frequency domain в цитате означает такое описание по частотам вместо исходного time domain, описания по времени. IDFT — обратное преобразование — возвращает последовательность значений при согласованных правилах.
+
+FFT, fast Fourier transform, — семейство быстрых способов вычислить DFT. Оно сокращает работу для того же преобразования, а не добавляет сведения, которых не было в записи. Поэтому нужно различать скорость алгоритма и содержательность измерения: короткий отрезок остаётся коротким, даже если его spectrum вычислен почти мгновенно.
 
 <a id="reading-connection-digital-audio"></a>
 
-Для цифрового анализа исходными данными служат [samples](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-content); длительность записи и sample rate влияют на интерпретацию spectrum.
+В [digital audio](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-content) sample rate, число samples за секунду, связывает частотные позиции результата с реальным временем. Одних чисел без этой шкалы недостаточно.
+
+<a id="reading-connection-elementary-functions"></a>
+
+[Sine и cosine](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-content) описывают простые периодические колебания. Их сочетание даёт строительные элементы, через которые Fourier representation описывает более сложный ряд.
 
 <a id="reading-figure-1"></a>
 
@@ -1460,11 +1466,13 @@ Spectrum — представление сигнала через частотн
 
 ## Край выбранного фрагмента тоже важен
 
-В анализ попадает ограниченный отрезок сигнала. Window function задаёт веса samples, обычно уменьшая вклад значений около краёв отрезка. Это позволяет управлять spectral leakage — появлением вклада исходного колебания на соседних частотах из-за ограничения записи конечным отрезком, — но влияет на различимость близких частот. Более длинный фрагмент даёт другой частотный масштаб, одновременно охватывая больше времени и возможных изменений самого сигнала.
+Выбранный отрезок имеет края. Для DFT его удобно мыслить повторяющимся; если конец плохо стыкуется с началом, в spectrum появляются составляющие этого искусственного стыка. Spectral leakage — распределение вклада колебания по соседним частотным позициям — связано с таким ограничением наблюдения. Window function умножает samples на веса, часто уменьшая вклад краёв и меняя характер leakage.
+
+Это не бесплатное улучшение: меняются ширина peaks, пиков spectrum, и измеряемые amplitudes, величины составляющих. Более длинный отрезок даёт более частую сетку частот, но охватывает больше времени, за которое сам сигнал может измениться. Следующая выдержка описывает разложение по частотам; при чтении его результата эти условия наблюдения остаются частью смысла.
 
 <a id="reading-connection-filters"></a>
 
-[Filter](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-content) меняет вклад частот; spectrum помогает понять, что именно он оставил или ослабил.
+[Filter](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-content) изменяет выбранные свойства сигнала; spectrum позволяет увидеть, какие частоты он оставил или ослабил. Но влияние window на саму картину нужно учитывать отдельно.
 
 <a id="reading-figure-2"></a>
 
@@ -1481,11 +1489,13 @@ Spectrum — представление сигнала через частотн
 
 ## Когда важен момент события
 
-Короткий щелчок и устойчивый тон требуют разных вопросов к данным. Последовательность окон показывает изменение spectrum во времени. Wavelet transform сопоставляет сигнал с короткими колебаниями — wavelets, — сдвинутыми по времени и растянутыми до разных масштабов. Так можно рассматривать и краткие, и протяжённые особенности. Ни один рисунок не сообщает всё сразу: нужно заранее решить, ищем ли частоту, время события, энергию или изменение формы.
+Один spectrum всего фрагмента не сообщает, какой тон прозвучал раньше. Последовательность коротких окон сохраняет этот порядок: каждому окну соответствует свой spectrum. Wavelet transform использует другой набор локальных форм — wavelets, коротких колебаний, сдвигаемых по времени и растягиваемых до разных масштабов. Эти способы выбирают по вопросу: искать устойчивый тон или момент краткого изменения.
+
+Первый пример начинает с восьми samples [1, 0, −1, 0, 1, 0, −1, 0], двух полных периодов. Bin — позиция в частотном результате. Её complex coefficient, комплексный коэффициент с real и imaginary частями, хранит сведения о величине и фазе колебания; фаза описывает его сдвиг относительно начала отсчёта. Real FFT использует симметрию результата для вещественного входа и хранит здесь пять bins вместо полного ряда из восьми.
 
 <a id="reading-connection-modems"></a>
 
-[Modems](../read.html?doc=html/reading/modems.ru.md&lang=ru#reading-content) используют различимые формы колебаний для передачи данных; spectrum помогает оценить их частотное размещение.
+[Modems](../read.html?doc=html/reading/modems.ru.md&lang=ru#reading-content) передают данные изменениями колебаний и восстанавливают их при приёме. Частотное представление помогает рассматривать такие изменения вместе с шумом канала.
 
 <a id="reading-figure-3"></a>
 
@@ -1497,7 +1507,7 @@ Spectrum — представление сигнала через частотн
 
 ### Узнать bin чистого тона
 
-input содержит [1,0,−1,0,1,0,−1,0], spectrum имеет пять complex bins.
+input содержит [1,0,−1,0,1,0,−1,0]. Для real FFT заранее выделен spectrum на пять complex bins.
 
 ```lmx
 math.transform\kissfft\kiss_fftr_cfg:
@@ -1520,7 +1530,13 @@ math.transform\kiss_fftr(forward @input[0] @spectrum[0])
 
 ## Восемь samples, два полных периода
 
-Последовательность [1, 0, −1, 0, 1, 0, −1, 0] содержит два периода на восемь samples. В real FFT примера энергия попадает в bin 2, а его real coefficient равен 4. Bin — номер frequency component; его частота равна k × sample_rate / N. У KissFFT floating-point forward и inverse не нормированы, поэтому после обратного преобразования результат делят на N.
+Для sample rate — числа samples за секунду — и N входных значений частота bin k равна k × sample_rate / N. У нашего ряда заметен bin 2: его real coefficient равен 4. Это коэффициент в соглашении данной FFT, а не автоматически амплитуда 4 у исходной волны. Исходная волна достигала только +1 и −1.
+
+Normalization задаёт множитель преобразования. KissFFT в floating-point builds, вариантах с числами с плавающей точкой, не нормирует ни forward, прямое, ни inverse, обратное направление, как сказано ниже. Поэтому после round trip — прямого и обратного преобразования — значения делят на N = 8. FFT plan в примере — заранее подготовленные данные для выполнения операции. Правила масштаба проверяют у своей библиотеки, прежде чем сравнивать результаты разных реализаций. [FFTW: соглашения DFT](https://www.fftw.org/fftw3_doc/What-FFTW-Really-Computes.html).
+
+<a id="reading-connection-scientific-arrays"></a>
+
+В [scientific dataset](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-content) — наборе измерений с описанием — нужно сохранить sample rate и единицы оси. Без них номера bins не сообщают физические частоты.
 
 <a id="reading-quote-3"></a>
 
@@ -1533,7 +1549,7 @@ math.transform\kiss_fftr(forward @input[0] @spectrum[0])
 
 ### Вернуть amplitudes после inverse
 
-inverse — подготовленный plan; spectrum получен из восьми samples.
+inverse — готовый plan, а spectrum получен из восьми исходных samples. Теперь проверяется обратное восстановление с учётом масштаба.
 
 ```lmx
 math.transform\kiss_fftri(inverse @spectrum[0] @restored[0])
@@ -1555,13 +1571,15 @@ while: i < 8
 
 ## Window и wavelet отвечают на разные вопросы
 
-Window function — веса внутри выбранного отрезка — смягчает искусственный стык его краёв, но также меняет ширину peaks и amplitudes. Wavelet transform разлагает сигнал по локальным формам разных масштабов; это помогает связать изменение с местом во времени. Haar-пример показывает обратимость такого разложения. Ни более гладкий spectrum, ни успешный inverse сами по себе не доказывают, что выбран удобный способ анализа конкретного события.
+Последний пример показывает ещё одну обратимую смену представления: один level, шаг, Haar wavelet decomposition. В основе Haar — сравнение соседних значений через их общую часть и различие. Обратная операция собирает исходный ряд; схема ниже показывает именно восстановленные sample positions, моменты исходной сетки.
+
+Успешный inverse подтверждает согласованность операций, но не выбирает за нас способ анализа. Window меняет выделенный отрезок перед вычислением spectrum; wavelet transform рассматривает локальные формы разных масштабов. Более гладкий график сам по себе не означает более верного ответа. Для тона, щелчка и меняющегося во времени звука могут быть нужны разные способы показать одни и те же данные.
 
 <a id="reading-example-fourier-lmx-3"></a>
 
 ### Сохранить сигнал через Haar
 
-input = [1,2,3,4,5,6,7,8]; output выделен для восьми double.
+input содержит [1,2,3,4,5,6,7,8]. Output располагает памятью для восьми double, чисел с плавающей точкой выбранной точности.
 
 ```lmx
 wave :math.transform\wavelib\wave_object math.transform\wave_init("haar")
@@ -1584,7 +1602,7 @@ math.transform\idwt(transform @output[0])
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Звук, сигналы и передача / Обработка сигналов](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-processing) · [Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-connection-fourier) · [Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-connection-fourier) · [Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru#reading-connection-fourier)
+**К разделам занимательного чтения:** [Звук, сигналы и передача / Обработка сигналов](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-processing) · [Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-connection-fourier) · [Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-connection-fourier) · [Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru#reading-connection-fourier) · [Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-connection-fourier) · [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-fourier)
 
 <details>
 <summary>К разделам полной справки (3004)</summary>

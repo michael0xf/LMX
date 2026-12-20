@@ -161,21 +161,58 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Measurements, space and learning / Maps and coordinates](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-earth) · [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-geodata) · [How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-connection-geodata) · [How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-connection-geodata)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Measurements, space and learning / Maps and coordinates](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-earth)
+
+**scientific-arrays.en.md**
+
+- [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-geodata)
+
+**geodesy.en.md**
+
+- [How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-connection-geodata)
+
+**spatial-index.en.md**
+
+- [How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-connection-geodata)
+
+**sql.en.md**
+
+- [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-geodata)
+
+**files-paths.en.md**
+
+- [How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-connection-geodata)
+
+**pixels.en.md**
+
+- [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-geodata)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How geographic data connects object shapes with attributes
 
-A geographic information system, or GIS, connects locations with object descriptions. A road is both a line on a map and a collection of properties available for search and analysis.
+A geographic information system, or GIS, connects object locations with their descriptions. A road is more than a line on a map: it has a name, a type and other properties. Linking shape and description lets us move from looking at a map to asking what is present at a location.
 
-## Geometry and attributes belong together
+## Two sides of one object
 
-Geometry stores points, lines or regions, while attributes describe their properties. An identifier links a shape to its record. Editing or sorting must preserve that relationship. A road’s displayed colour often comes from an attribute-based styling rule; it is not inherently part of its coordinates or geometry.
+Geometry stores the spatial shape: a point, line or polygon, a region with a polygonal boundary. Attributes store properties such as road name and speed limit. A feature is one geographic object linking its geometry to the matching attribute record.
+
+A layer groups such objects for display or analysis. They can be stored in a spatial database, a database with spatial data and operations, but a GIS is broader than one storage method. A road’s colour often comes from a styling rule applied to an attribute.
 
 <a id="reading-connection-scientific-arrays"></a>
 
-[Scientific arrays](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-content) help store gridded measurements with coordinates and units.
+Measurements on a regular grid fit [scientific arrays, multidimensional collections of numbers](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-content). Axis coordinates and units connect the values to places on a map.
+
+<a id="reading-connection-pixels"></a>
+
+[Pixels](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-content) explains a raster layer as a grid of values. Geographic referencing gives that grid’s coordinates spatial meaning.
 
 <a id="reading-figure-1"></a>
 
@@ -192,13 +229,15 @@ A GIS combines data handling with tools and practices for reasoning about places
 [store, manage, analyze, edit, output, and visualize geographic…](https://en.wikipedia.org/w/index.php?title=Geographic_information_system&oldid=1389605085#mw-content-text).
 
 
-## Numbers need a CRS
+## Understanding what coordinates mean
 
-A coordinate reference system, or CRS, specifies units and a reference frame. Projected coordinates also use a map projection, the rule for mapping a curved surface onto a plane. Two layers can contain similar numbers yet describe different locations. Check their CRS before overlaying them and transform when needed. Distance and area calculations also require an appropriate model; a flat map is not distortion-free.
+A coordinate reference system, CRS, specifies coordinate units and a reference frame. A map projection, a rule mapping Earth’s curved surface onto a plane, is part of a projected coordinate description. Two layers with similar numbers can describe entirely different places.
+
+Reconcile their CRS before overlaying layers. Measurements also require a suitable model: a projection may preserve some properties well while distorting others. A visually convincing overlay does not make every distance or area accurate.
 
 <a id="reading-connection-geodesy"></a>
 
-[Geodesy](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-content) explains why the Earth model and coordinate system affect measured distances.
+[Geodesy studies Earth’s shape and positioning](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-content). It explains why the chosen surface and reference conventions change the meaning of distances.
 
 <a id="reading-figure-2"></a>
 
@@ -206,22 +245,22 @@ A coordinate reference system, or CRS, specifies units and a reference frame. Pr
 
 Reconciling coordinate reference systems precedes meaningful layer overlay.
 
-<a id="reading-quote-2"></a>
+<a id="reading-quote-3"></a>
 
-The same geographic framework supports both practical planning and investigation of natural systems.
+> Each map projection has advantages and disadvantages.
 
-> multiple technologies, processes, techniques and methods
-
-[multiple technologies, processes, techniques and methods…](https://en.wikipedia.org/w/index.php?title=Geographic_information_system&oldid=1389605085#mw-content-text).
+[Each map…](https://docs.qgis.org/3.44/en/docs/gentle_gis_introduction/coordinate_reference_systems.html#map-projection-in-detail).
 
 
-## A format may span several files
+## Transferring the complete dataset
 
-A shapefile usually consists of related files for geometry, indexing and attributes. Transfer must retain necessary companions and coordinate information. Also check text encoding, missing values and polygon validity. Successfully parsing bytes demonstrates format readability; useful geographic data additionally requires consistent and meaningful content.
+A dataset is a coordinated collection of data. In a Shapefile it spans related files: .shp holds geometry, .shx an index for record access, and .dbf the attribute table. A .prj file commonly describes the CRS. Moving one part does not automatically preserve the others.
 
-<a id="reading-connection-spatial-index"></a>
+DBF can also exist as a standalone table. A field is a named column; width determines its stored field width and precision the number of fractional decimal places in this format. The next example stores only the HEIGHT attribute to isolate table handling.
 
-A [spatial index](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-content) speeds map-object queries when its coordinates agree with those of the query.
+<a id="reading-connection-files-paths"></a>
+
+The Shapefile bundle shows why [saving a file](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-content) and saving a whole dataset have different operation boundaries. All related parts must remain consistent after transfer.
 
 <a id="reading-figure-3"></a>
 
@@ -229,11 +268,18 @@ A [spatial index](../read.html?doc=html/reading/spatial-index.en.md&lang=en#read
 
 The illustrative set combines geometry, index, attributes and CRS information. These parts describe one dataset; moving only the geometry does not automatically preserve its properties or coordinate meaning.
 
+<a id="reading-quote-2"></a>
+
+> An ESRI Shapefile format dataset consists of several files.
+
+[An ESRI Shapefile format dataset consists of several…](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst#esri-shapefile-format).
+
+
 <a id="reading-example-geodata-lmx-1"></a>
 
 ### Store a HEIGHT attribute
 
-The example creates its own temporary attributes.dbf.
+A separate temporary attributes.dbf is created. HEIGHT has width ten and precision two, allowing 31.25 to be stored.
 
 ```lmx
 table :geo.shapelib\DBFHandle geo.DBFCreate("attributes.dbf")
@@ -243,7 +289,7 @@ Standard\assert(geo.DBFWriteDoubleAttribute(table 0 0 31.25))
 geo.DBFClose(table)
 ```
 
-Field width ten and precision two store 31.25.
+The value is written to the first row’s first field and the file is closed. This example does not create geometry.
 
 Full example: [more\_science\_attribute\_table\_roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_attribute_table_roundtrip.lm3&lang=en#line-7).
 
@@ -253,22 +299,21 @@ Full example: [more\_science\_attribute\_table\_roundtrip.lm3](../read.html?doc=
 
 Field width ten and precision two store 31.25.
 
-## An attribute table contains data, not map labels
+## Keeping shapes connected to properties
 
-The DBF example writes HEIGHT = 31.25 and reads it after reopening the file. A field is a named attribute-table column with a type, width and precision, which can affect stored values. A feature, one geographic object, connects geometry with attributes. Reordering one part of a dataset while leaving the other unchanged breaks that relationship.
+After saving, reopen the data and check both values and table structure. The example expects one record with one field holding 31.25. This small test dataset, a fixture, is removed afterwards.
 
-<a id="reading-quote-3"></a>
+In a full dataset, geometry and attributes must stay aligned. Independently reordering table rows can attach properties to the wrong road. Matching object counts alone therefore do not establish that their relationships survived.
 
-> An ESRI Shapefile format dataset consists of several files.
+<a id="reading-connection-sql"></a>
 
-[An ESRI Shapefile format dataset consists of several…](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst#esri-shapefile-format).
-
+The link between geometry and attributes resembles an [SQL relation, a table of records and fields](../read.html?doc=html/reading/sql.en.md&lang=en#reading-content). A retained identifier reconnects shapes and properties after selection or sorting.
 
 <a id="reading-example-geodata-lmx-2"></a>
 
 ### Reopen the same attribute
 
-The file was created and closed by the preceding excerpt.
+Reopen the created file so the check reads the saved data.
 
 ```lmx
 table := geo.DBFOpen("attributes.dbf" "rb")
@@ -279,7 +324,7 @@ geo.DBFClose(table)
 Standard\assert(Standard\remove("attributes.dbf") = 0)
 ```
 
-Both table dimensions and value are checked before removing the fixture.
+The checks establish one row, one field and the value 31.25. The temporary file is removed after closing.
 
 Full example: [more\_science\_attribute\_table\_roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_attribute_table_roundtrip.lm3&lang=en#line-12).
 
@@ -289,15 +334,21 @@ Full example: [more\_science\_attribute\_table\_roundtrip.lm3](../read.html?doc=
 
 Both table dimensions and value are checked before removing the fixture.
 
-## Check the CRS before measuring
+## Turning coordinates into a distance
 
-A coordinate reference system, CRS, tells us how to interpret coordinates. A longitude difference in degrees is not a distance in metres. To compare layers, choose a compatible CRS or calculate geodesic distance on an ellipsoid. Shapefile’s .shp, .shx and .dbf files have distinct roles; .prj may describe the CRS. A standalone .dbf can be a valid table without containing geometry.
+Latitude and longitude are angular coordinates rather than distances in metres. An ellipsoid, a slightly flattened Earth-surface model, supports geodesic distance: the length of a shortest path on that surface.
+
+Along the equator, a longitude change from 0° to 1° gives about 111,319.491 m in the next example. At another latitude the value changes. The CRS and surface model are therefore part of the answer itself, not a note attached to a finished map.
+
+<a id="reading-connection-spatial-index"></a>
+
+A [spatial index selects objects by regions](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-content) to accelerate nearby-object searches. Afterwards, distance still needs the appropriate coordinates and surface model.
 
 <a id="reading-example-geodata-lmx-3"></a>
 
 ### Get metres from coordinates
 
-The ellipsoid and outputs are declared; inputs use degrees.
+earth and the output variables are declared; the first line specifies WGS84 ellipsoid parameters and the input coordinates use degrees.
 
 ```lmx
 geo.geod_init(@earth 6378137.0 1.0 / 298.257223563)
@@ -306,7 +357,7 @@ Standard\assert(math.fabs(distance - 111319.49079327357) < 1e-6)
 Standard\assert(math.fabs(bearing - 90.0) < 1e-12)
 ```
 
-The geodesic calculation uses an Earth model instead of one universal degree-to-metre factor.
+The distance is calculated on the surface. The bearing, a direction measured from north, is 90°, pointing east.
 
 Full example: [geodesic-equator-roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=en#line-15).
 
@@ -318,7 +369,38 @@ The geodesic calculation uses an Earth model instead of one universal degree-to-
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Measurements, space and learning / Maps and coordinates](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-earth) · [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-geodata) · [How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-connection-geodata) · [How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-connection-geodata)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Measurements, space and learning / Maps and coordinates](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-earth)
+
+**scientific-arrays.en.md**
+
+- [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-geodata)
+
+**geodesy.en.md**
+
+- [How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-connection-geodata)
+
+**spatial-index.en.md**
+
+- [How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-connection-geodata)
+
+**sql.en.md**
+
+- [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-geodata)
+
+**files-paths.en.md**
+
+- [How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-connection-geodata)
+
+**pixels.en.md**
+
+- [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-geodata)
+
+</details>
 
 <details>
 <summary>Back to the full reference (152)</summary>
@@ -493,11 +575,11 @@ Sources, translations and rights
 
 <a id="reading-source-2"></a>
 
-2. Geographic information system — [multiple technologies, processes, techniques and methods…](https://en.wikipedia.org/w/index.php?title=Geographic_information_system&oldid=1389605085#mw-content-text).
+2. QGIS: ESRI Shapefile format — [An ESRI Shapefile format dataset consists of several…](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst#esri-shapefile-format).
 
 <a id="reading-source-3"></a>
 
-3. QGIS: ESRI Shapefile format — [An ESRI Shapefile format dataset consists of several…](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst#esri-shapefile-format).
+3. QGIS: coordinate reference systems — [Each map…](https://docs.qgis.org/3.44/en/docs/gentle_gis_introduction/coordinate_reference_systems.html#map-projection-in-detail).
 
 <details>
 <summary>Related materials (155)</summary>
@@ -664,5 +746,7 @@ Sources, translations and rights
 Wikipedia contributors: [Geographic information system — contributors and revision history](https://en.wikipedia.org/wiki/Geographic_information_system?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 QGIS contributors: [QGIS: ESRI Shapefile format](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst). [Source terms](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst#esri-shapefile-format).
+
+QGIS Documentation contributors: [QGIS: coordinate reference systems](https://docs.qgis.org/3.44/en/docs/gentle_gis_introduction/coordinate_reference_systems.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

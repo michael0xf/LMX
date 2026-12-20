@@ -835,17 +835,58 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Хранение, упаковка и поиск / Сжатие и целостность](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-packing) · [Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-connection-compression) · [Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-connection-compression) · [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-compression) · [Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-connection-compression)
+<details>
+<summary>К разделам занимательного чтения (9)</summary>
+
+**index.ru.md**
+
+- [Хранение, упаковка и поиск / Сжатие и целостность](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-packing)
+
+**archives.ru.md**
+
+- [Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-connection-compression)
+
+**audio-formats.ru.md**
+
+- [Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-connection-compression)
+
+**pixels.ru.md**
+
+- [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-compression)
+
+**video-frames.ru.md**
+
+- [Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-connection-compression)
+
+**binary-messages.ru.md**
+
+- [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-compression)
+
+**scientific-arrays.ru.md**
+
+- [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-compression)
+
+**memory.ru.md**
+
+- [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-compression)
+
+**http.ru.md**
+
+- [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-compression)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как lossless и lossy compression уменьшают данные
 
-Десять одинаковых строк необязательно записывать десять раз. Иногда короче сохранить одну строку и указать, где она повторяется.
+Десять одинаковых строк необязательно записывать десять раз: иногда достаточно одной строки и указаний, где она повторяется. Compression — сжатие представления данных — использует подобные закономерности. Главное заранее решить, нужно ли затем вернуть каждый исходный byte или допустима потеря части деталей.
 
-## Lossless: восстановить точно
+## Lossless: вернуть исходные данные
 
-Lossless compression уменьшает запись так, чтобы исходные bytes можно было восстановить без изменений. Повторяющиеся фрагменты заменяют ссылками, а частым значениям иногда дают более короткие коды. Decoder должен знать те же правила, что encoder. Уже сжатые или непредсказуемые данные могут почти не уменьшиться и даже вырасти из-за служебных сведений.
+Lossless compression допускает точное восстановление исходных bytes. Encoder — программа, создающая сжатую запись, — заменяет повторения более коротким описанием. Decoder выполняет обратное преобразование по тем же правилам. Например, вместо второй копии фрагмента можно записать, где найти уже встречавшуюся копию.
+
+В цитате ниже это называется устранением redundancy: повторяющейся информации в представлении. Сжатие не обязано уменьшать любой файл. Если подходящих закономерностей мало или данные уже сжаты, служебные сведения формата могут сделать результат даже немного больше.
 
 <a id="reading-connection-pixels"></a>
 
@@ -864,17 +905,19 @@ Lossless compression уменьшает запись так, чтобы исхо
 перевод [В information theory data compression, source coding или…](https://en.wikipedia.org/wiki/Data_compression#:~:text=In%20information%20theory%2C%20data%20compression%2C%20source%20coding).
 
 
-## Lossy: выбрать допустимую потерю
+## Lossy: какие детали можно потерять
 
-Lossy compression отбрасывает часть различий, которые считаются менее важными для задачи. Для фотографии это может быть приемлемо, для исходного текста программы — нет. Размер, скорость и точность образуют компромисс. Сравнивать алгоритмы полезно на своих данных: гладкая картинка, шумная запись и таблица повторяющихся значений ведут себя совершенно по-разному.
+Lossy compression намеренно не сохраняет все исходные различия. Для фотографии можно пожертвовать едва заметными деталями ради меньшего файла; для исходного текста программы такая потеря меняет саму программу. Поэтому допустимость потерь задаёт задача.
 
-<a id="reading-connection-archives"></a>
+Размер, скорость обработки и fidelity, точность сохранения значимых деталей, оценивают вместе. Гладкий рисунок, шумная звукозапись и таблица повторяющихся значений ведут себя по-разному. Один показатель на случайном файле не объясняет, что получит читатель или слушатель на настоящем материале.
 
-[Archive](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-content) отвечает за набор файлов и их имена; compression может применяться к содержимому этого набора.
+<a id="reading-connection-audio-formats"></a>
+
+[Audio codec](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-content) — программа записи и восстановления звука — определяет, какие детали сохраняет выбранный формат.
 
 <a id="reading-connection-video-frames"></a>
 
-[Video codec](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-content) может сохранять изменение относительно другого frame, поэтому выбранный frame иногда нельзя восстановить отдельно.
+[Video codec](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-content) — способ записи и восстановления video — может хранить изменения относительно других frames, отдельных изображений последовательности.
 
 <a id="reading-figure-2"></a>
 
@@ -889,13 +932,19 @@ Lossy compression отбрасывает часть различий, котор
 перевод [Lossy compression уменьшает число bits, удаляя ненужную или…](https://en.wikipedia.org/wiki/Data_compression#:~:text=Lossy%20compression%20reduces%20bits%20by%20removing%20unnecessary).
 
 
-## Поток тоже нужно ограничивать
+## Почему маленький вход не обещает маленький результат
 
-Streaming позволяет обрабатывать данные частями, однако decoder может хранить history window — недавно восстановленные bytes — или dictionary, таблицу соответствий между кодами и фрагментами данных. Маленький вход иногда разворачивается в огромный результат. Поэтому заранее задают предел размера и учитывают стоимость восстановления. Compression не заменяет checksum, encryption или archive: эти механизмы отвечают за другие свойства и могут применяться вместе.
+Streaming — обработка данных последовательными частями — позволяет не держать весь файл в памяти. Но decoder всё равно может сохранять history window, недавно восстановленный фрагмент, или dictionary, таблицу известных последовательностей. На них ссылаются следующие части записи.
 
-<a id="reading-connection-audio-formats"></a>
+Если короткое описание повторяется много раз, общий output, восстановленный результат, может быть большим. Поэтому ограничивают не только входной кусок, но и суммарный размер и время восстановления. Checksum, контрольное значение для обнаружения повреждений, encryption, защита содержимого ключом, и archive, упаковка нескольких файлов, решают другие задачи. Их можно применять вместе с compression, выбирая каждое свойство отдельно.
 
-Для звука важно различать lossless compression и [audio codec](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-content), который может намеренно отбрасывать часть информации.
+<a id="reading-connection-archives"></a>
+
+[Archive](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-content), один файл с набором именованных записей, отвечает за упаковку; compression может применяться к содержимому этого набора.
+
+<a id="reading-connection-scientific-arrays"></a>
+
+[Scientific dataset](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-content), набор измерений вместе с их описанием, можно хранить сжатыми частями: чтение участка восстанавливает затронутые части.
 
 <a id="reading-figure-3"></a>
 
@@ -903,9 +952,11 @@ Streaming позволяет обрабатывать данные частям�
 
 Маленький сжатый input может породить большой output. Вертикальная отметка ограничивает суммарный результат, а не размер очередного входного куска; блоки справа от неё показывают данные, которые уже не должны безусловно увеличивать buffer.
 
-## Dictionary и entropy coding решают разные задачи
+## Два способа сделать описание короче
 
-Dictionary coder заменяет повторяющиеся фрагменты ссылками на уже известные bytes. Семейство LZ, включая LZSS, использует эту идею; LZMA добавляет свою модель и entropy coding, короткую запись более вероятных символов. DEFLATE сочетает LZ77 и Huffman coding. LZ4 выбирает иной баланс скорости и размера, а Zstandard соединяет несколько приёмов. Названия algorithms объясняют устройство, но реальный выбор проверяют на характерных данных.
+Dictionary coding заменяет повторившиеся фрагменты ссылками на уже известные данные. Семейство LZ использует эту идею. Entropy coding решает другую задачу: чаще встречающимся значениям даёт более короткие коды, чтобы уменьшить всю запись. Huffman coding — один из таких способов; DEFLATE сочетает его с LZ77. [Устройство DEFLATE](https://www.rfc-editor.org/rfc/rfc1951.html#section-3.2).
+
+LZSS, LZMA, LZ4 и Zstandard по-разному развивают и сочетают приёмы сжатия. Название подсказывает семейство метода, но скорость и размер проверяют на своих данных. В примерах LZ4 сначала вычисляется bound — верхняя граница нужного места под результат, — чтобы encoder получил достаточно памяти.
 
 <a id="reading-quote-3"></a>
 
@@ -918,13 +969,13 @@ Dictionary coder заменяет повторяющиеся фрагменты 
 
 ### Оценить запас output buffer
 
-input_size — допустимый размер исходного LZ4 block, например 64 bytes.
+`input_size` — допустимый размер исходного LZ4 block, например 64 bytes. До вызова сжатия нужно узнать, сколько места выделить для результата.
 
 ```lmx
 capacity :int archive.lz4\compressBound(input_size)
 ```
 
-Возвращается верхняя граница output size, а не ожидаемая степень сжатия. Buffer выделяют по этой границе до compression.
+`capacity` — верхняя граница размера, а не прогноз степени сжатия. По ней выделяют output buffer, даже если ожидают намного меньший результат.
 
 <a id="reading-figure-4"></a>
 
@@ -936,7 +987,7 @@ capacity :int archive.lz4\compressBound(input_size)
 
 ### Сжать block в готовый buffer
 
-source содержит source_size bytes; compressed имеет capacity из compressBound. Вмещающая операция возвращает int, где 1 означает отказ.
+`source` указывает на `source_size` исходных bytes. Для `compressed` выделена вместимость из `compressBound`; окружающая операция возвращает `1` при отказе.
 
 ```lmx
 compressed_size :int archive.lz4\compress_default(source compressed source_size capacity)
@@ -944,7 +995,7 @@ if: compressed_size = 0
     return: 1
 ```
 
-После проверки compressed_size — число действительно записанных bytes. Передавайте эту длину вместе с содержимым, а не всю capacity.
+После проверки `compressed_size` сообщает фактическую длину. Сохраняют эту длину и соответствующие bytes, а не весь незаполненный хвост buffer.
 
 <a id="reading-figure-5"></a>
 
@@ -952,15 +1003,29 @@ if: compressed_size = 0
 
 Оставшийся свободный хвост buffer не является частью compressed block.
 
-## Block, stream и container несут разные сведения
+## Какие сведения нужны для обратного пути
 
-Raw block — сжатые bytes без всей оболочки обмена. Container может добавить длины, checksum и сведения о нескольких blocks; stream определяет последовательную обработку. zlib format, например, обрамляет DEFLATE своим header и checksum, а LZ4 frame добавляет metadata к LZ4 blocks. Memory bound, предел нужной памяти, выбирают до обработки. Успех compression не оправдывает неограниченное выделение памяти при последующем decode. [LZ4 API](https://github.com/lz4/lz4/blob/dev/lib/lz4.h).
+Raw block — сжатая порция без полной внешней оболочки — не обязательно хранит всё, что потребуется decoder. Container, формат-оболочка, может добавить длины, checksum и описание нескольких blocks. Например, zlib format обрамляет DEFLATE служебным header и checksum; LZ4 frame добавляет сведения к LZ4 blocks.
+
+Buffer — выделенная область памяти — имеет capacity, вместимость, и фактическую длину записанных данных. В примерах передаётся именно фактическая длина compressed block. При восстановлении отдельно задаётся вместимость destination buffer и проверяется результат вызова. [Договор LZ4 API](https://github.com/lz4/lz4/blob/dev/lib/lz4.h).
+
+<a id="reading-connection-binary-messages"></a>
+
+[Binary message format](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content), правила записи полей в bytes, указывает длины и границу сжатого блока для decoder.
+
+<a id="reading-connection-memory"></a>
+
+Различие между вместимостью и использованной длиной buffer подробно связывается с [управлением памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content).
+
+<a id="reading-connection-http"></a>
+
+При [передаче по HTTP](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-content), protocol запросов и ответов, размер сжатых данных и размер восстановленного документа могут сильно различаться.
 
 <a id="reading-example-compression-decompress"></a>
 
 ### Восстановить block в ограниченном buffer
 
-compressed_size — точная длина сохранённого блока; restored имеет известную capacity. Вмещающая операция возвращает int, где 1 означает отказ.
+`compressed_size` — точная длина сохранённого блока. `restored` имеет заранее выбранную `restored_capacity`; окружающая операция возвращает `1` при отказе.
 
 ```lmx
 restored_size :int archive.lz4\decompress_safe(compressed restored compressed_size restored_capacity)
@@ -968,7 +1033,7 @@ if: restored_size < 0
     return: 1
 ```
 
-После проверки restored_size — длина восстановленных bytes; отрицательное значение не попадает в роль длины. Raw LZ4 block не хранит оба размера: container должен хранить их или выводить по своему договору.
+Неотрицательный результат — число восстановленных bytes. Отрицательное значение означает ошибку и не используется как длина. Размеры передаются по договору container: raw LZ4 block сам не хранит оба.
 
 <a id="reading-figure-6"></a>
 
@@ -978,7 +1043,46 @@ if: restored_size < 0
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Хранение, упаковка и поиск / Сжатие и целостность](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-packing) · [Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-connection-compression) · [Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-connection-compression) · [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-compression) · [Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-connection-compression)
+<details>
+<summary>К разделам занимательного чтения (9)</summary>
+
+**index.ru.md**
+
+- [Хранение, упаковка и поиск / Сжатие и целостность](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-packing)
+
+**archives.ru.md**
+
+- [Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-connection-compression)
+
+**audio-formats.ru.md**
+
+- [Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-connection-compression)
+
+**pixels.ru.md**
+
+- [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-compression)
+
+**video-frames.ru.md**
+
+- [Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-connection-compression)
+
+**binary-messages.ru.md**
+
+- [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-compression)
+
+**scientific-arrays.ru.md**
+
+- [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-compression)
+
+**memory.ru.md**
+
+- [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-compression)
+
+**http.ru.md**
+
+- [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-compression)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (1664)</summary>

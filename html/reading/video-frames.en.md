@@ -368,21 +368,62 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Images, interfaces and games / Pixels and shapes](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-pictures) · [How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-connection-video-frames) · [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-video-frames) · [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-video-frames)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Images, interfaces and games / Pixels and shapes](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-pictures)
+
+**audio-formats.en.md**
+
+- [How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-connection-video-frames)
+
+**pixels.en.md**
+
+- [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-video-frames)
+
+**compression.en.md**
+
+- [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-video-frames)
+
+**events-async.en.md**
+
+- [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-video-frames)
+
+**sprites.en.md**
+
+- [How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-connection-video-frames)
+
+**memory.en.md**
+
+- [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-video-frames)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How frames, a codec and timestamps create moving pictures
 
-A little planet rolls across the screen. Smooth motion requires the player to reconstruct pictures, preserve their dependencies and present each one on time. Follow that route from bytes in a file to pixels on the screen.
+A small planet rolls across the screen. A player, a video-playback program, must prepare the images and present each at its intended moment. It reads file bytes, reconstructs frames—the sequence’s individual pictures—and turns their data into screen pixels. Reconstruction order and display order may differ.
 
 ## Frames, frame rate and time
 
-A frame is one video picture; frame rate counts those pictures per second. At a constant 25 fps, presentation times are 40 ms apart. A decoder reconstructs pictures from compressed data and may prepare them early: decoding speed differs from presentation cadence. A presentation timestamp, or PTS, places a frame on the shared playback timeline. With variable frame rate, the intervals may differ; 1 / fps does not describe those individual intervals. [WebCodecs: timestamp](https://www.w3.org/TR/webcodecs/#dom-videoframe-timestamp).
+Frame rate specifies frames per second, abbreviated fps. At a constant twenty-five fps, neighbouring presentation times are forty milliseconds apart. A decoder reconstructs images from compressed data and may prepare frames in advance. Its processing time is not the duration for which an image should remain on screen.
+
+A presentation timestamp, or PTS, specifies when a particular frame should appear on a shared timeline. Variable frame rate has unequal intervals, which a single 1 / fps formula cannot describe. The example below therefore calculates only a constant-rate period. PTS belongs to the presentation schedule, not decoder speed. [WebCodecs: timestamp](https://www.w3.org/TR/webcodecs/#dom-videoframe-timestamp).
 
 <a id="reading-connection-audio-formats"></a>
 
-Video and [digital audio](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-content) have different data units, but their shared presentation moment is expressed as time.
+Synchronizing with [audio](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-content) needs shared timestamps: video-frame and sound-sample counts differ, but both streams must arrive at their intended moments.
+
+<a id="reading-connection-events-async"></a>
+
+An [event loop](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content) handles ready events and waits. In a player, a prepared frame and its scheduled presentation time are likewise separate conditions.
+
+<a id="reading-connection-sprites"></a>
+
+[Sprite animation](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content), changing small character pictures, uses a similar distinction: frame data describes appearance, while duration locates it in time.
 
 <a id="reading-example-video-frame-period"></a>
 
@@ -406,11 +447,13 @@ The green object moves between frames. Labels mark presentation times at a const
 
 ## Reference frames: reuse what is already known
 
-A codec defines how media is encoded and reconstructed. Neighbouring pictures often resemble each other, so a video codec can predict part of a new picture from a reference frame, an already reconstructed picture. A motion vector locates the displaced region; a residual supplies the remaining difference. A prediction of 24 plus a reconstructed residual of +1 produces 25. This models one value, not an entire codec. [PL_MPEG: prediction](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L3286). A reference may be later in presentation time, so it must be decoded early. In this MPEG example, an I-frame is independently coded, a P-frame uses an earlier reference, and a B-frame may use both directions. Display order I0, B1, B2, P3 therefore differs from decode order I0, P3, B1, B2. Those letter categories and constraints depend on the codec. [Matroska: coding order](https://www.matroska.org/technical/notes.html#cluster-blocks).
+Neighbouring pictures are often similar. A codec—a set of rules for encoding and reconstructing media—can exploit that similarity by predicting a region from a reference frame, a previously reconstructed picture. A motion vector identifies the region’s displacement, while a residual stores the remaining difference. Once reconstructed, the residual is added to the prediction: twenty-four plus one gives twenty-five. A complete codec also uses transforms, changes of representation, and quantization, rounding to a selected value grid; the illustration shows only the final addition. [PL_MPEG: prediction](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L3286).
+
+A reference picture may occur later in presentation time, so it must be prepared early. In the illustrated MPEG sequence, an I-frame is reconstructed independently, a P-frame uses an earlier reference, and B-frames use both sides. Display order I0, B1, B2, P3 becomes decode order I0, P3, B1, B2. Names and constraints depend on the codec; the Matroska quotation explains the general dependency-aware storage rule.
 
 <a id="reading-connection-compression"></a>
 
-Video [compression](../read.html?doc=html/reading/compression.en.md&lang=en#reading-content) uses similarities both within a frame and between neighbouring frames.
+[Compression](../read.html?doc=html/reading/compression.en.md&lang=en#reading-content) uses similarities for shorter representations. In video, similarities between frames create reconstruction-order dependencies as well as savings.
 
 <a id="reading-figure-2"></a>
 
@@ -433,11 +476,13 @@ The residual supplies a difference from the prediction. These numbers illustrate
 
 ## YCbCr: separate light detail from colour detail
 
-YCbCr separates a picture into Y′, called luma, and two chroma components, Cb and Cr. Luma describes the brightness-related component of nonlinear RGB; chroma represents colour differences. In 4:2:0, a 2 × 2 region has four luma samples plus one Cb and one Cr: six values rather than twelve RGB components. This reduces colour detail. Display conversion must also respect the value range. In PL_MPEG, Cb = Cr = 128 produces neutral colours, while Y = 16 and 235 becomes black and near-white. Stride is the byte distance between successive output row starts. [Microsoft: YUV sampling](https://learn.microsoft.com/en-us/windows/win32/medfound/recommended-8-bit-yuv-formats-for-video-rendering#yuv-sampling).
+A reconstructed picture may still use a representation different from the screen’s. YCbCr separates it into Y′, or luma, and two chroma components, Cb and Cr. Luma describes the brightness-related component of nonlinearly represented RGB—red, green and blue—while chroma carries colour differences. Here a sample is one stored component value. With 4:2:0, a 2 × 2 region contains four luma samples and one each of Cb and Cr: six values instead of twelve RGB components. This saves data by reducing colour detail.
+
+Planes, separate component-value regions, must be converted to the output format using the correct ranges. In PL_MPEG, Cb = Cr = 128 gives neutral colours; Y = 16 and 235 becomes black and near-white. Stride is the byte distance between the starts of output rows. Two RGB pixels of three bytes each give a stride of six. [Microsoft: YUV sampling](https://learn.microsoft.com/en-us/windows/win32/medfound/recommended-8-bit-yuv-formats-for-video-rendering#yuv-sampling).
 
 <a id="reading-connection-pixels"></a>
 
-After decoding, a frame becomes [an image of pixels](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-content); channel order and row stride still matter.
+[Pixels](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-content) continues this path in memory: component count and row stride determine where the reconstructed frame’s values reside.
 
 <a id="reading-example-video-ycbcr-rgb"></a>
 
@@ -462,7 +507,9 @@ This 2 × 2 teaching frame uses 4:2:0 and neutral chroma. Each right-hand number
 
 ## Containers group streams; codecs reconstruct media
 
-A container packages several streams, such as video, audio and subtitles, with timing and other metadata. A demuxer separates those streams; a decoder then interprets the compressed data for its codec. These are separate stages. Recognizing WebM from its header does not validate the whole file, discover every track or display a frame. EBML is the structured element representation underlying WebM; its DocType names the document type. The miniature example below checks that particular identifier. When selecting a library, look beyond a filename extension: PL_MPEG handles MPEG-1 video and MP2 audio in MPEG-PS; an H.264 API concerns a different codec. [Matroska: container](https://www.matroska.org/what_is_matroska.html#what-is-a-container) · [PL_MPEG](https://github.com/phoboslab/pl_mpeg#pl_mpeg).
+How does the decoder learn which data belong to it? A container is a shared packaging format for streams, sequences of media data such as video, audio and subtitles, together with timing and descriptive information. A demuxer separates the package into those streams, and each decoder receives data for its codec. A track identifies a particular contained stream. [Matroska: container](https://www.matroska.org/what_is_matroska.html#what-is-a-container).
+
+WebM uses EBML, a structured representation of elements with identifiers and sizes. Its DocType field names the document type. The miniature header below contains that marker; a field’s payload is its contents. Recognizing `webm` does not validate the whole file, locate every track or reconstruct a frame. Library capabilities are similarly distinct: PL_MPEG reads MPEG-1 video and MP2 audio in MPEG-PS, while H.264 is another codec. [PL_MPEG](https://github.com/phoboslab/pl_mpeg#pl_mpeg).
 
 <a id="reading-example-video-webm-header"></a>
 
@@ -488,7 +535,13 @@ Full example: [more\_systems\_webm\_signature.lm3](../read.html?doc=docs%2Fcore_
 
 ## Seeking: reconstruct the route to the target frame
 
-Seek means moving to a chosen time. If the target frame depends on earlier pictures, decoding cannot start with that frame alone. The player finds a suitable entry point, reconstructs the necessary frames along the way, then presents the target. A key frame does not depend on other frames for decoding, although codec configuration is still required. Frequent entry points usually help seeking but can reduce temporal compression gains. A buffer temporarily holds input bytes, reference pictures or frames awaiting presentation. Each has a lifetime. In PL_MPEG, a plm_decode_video result remains valid until the next such call or decoder destruction. Keeping a picture longer requires preserving its data separately. [PL_MPEG: decoding and seeking](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L424).
+Now imagine jumping into the middle of the recording. Seek means selecting a new playback time. If the target frame depends on others, the player finds a suitable entry point and reconstructs the required frames along the way. A key frame needs no other frames for reconstruction, although codec configuration must still be known. A chunk in the WebCodecs quotation is a portion of encoded data. Frequent entry points usually simplify seeking but may reduce the benefit of temporal compression.
+
+Buffers, temporary stores, serve several stages: incoming bytes, reference frames and the display queue. Each has a lifetime, a period of valid use. In PL_MPEG, a plm_decode_video result remains available until the next such call or decoder destruction. Keeping a picture longer requires retaining its data separately. Dependencies determine what to prepare, PTS when to show it, and lifetime how long the prepared result can be used. [PL_MPEG: decoding and seeking](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L424).
+
+<a id="reading-connection-memory"></a>
+
+Access to a completed frame follows [memory lifetime](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content). If the decoder reuses its storage on the next call, an old reference does not preserve the previous picture.
 
 <a id="reading-figure-6"></a>
 
@@ -505,7 +558,38 @@ In this simple chain, each P-frame uses the previous frame. Seeking to 80 ms fir
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Images, interfaces and games / Pixels and shapes](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-pictures) · [How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-connection-video-frames) · [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-video-frames) · [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-video-frames)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Images, interfaces and games / Pixels and shapes](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-pictures)
+
+**audio-formats.en.md**
+
+- [How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-connection-video-frames)
+
+**pixels.en.md**
+
+- [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-video-frames)
+
+**compression.en.md**
+
+- [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-video-frames)
+
+**events-async.en.md**
+
+- [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-video-frames)
+
+**sprites.en.md**
+
+- [How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-connection-video-frames)
+
+**memory.en.md**
+
+- [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-video-frames)
+
+</details>
 
 <details>
 <summary>Back to the full reference (502)</summary>

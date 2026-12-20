@@ -184,21 +184,27 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Диалог с пользователем](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-interaction) · [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-terminal) · [Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-connection-terminal)
+**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Диалог с пользователем](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-interaction) · [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-terminal) · [Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-connection-terminal) · [Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-connection-terminal) · [Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-connection-terminal)
 
 <a id="reading-content"></a>
 
 # Как terminal и command-line interface ведут диалог с программой
 
-Terminal — средство текстового взаимодействия с программами. Современный terminal interface умеет двигать курсор, менять цвет и обновлять части экрана. Поток переданных данных и его видимое представление выполняют разные роли.
+В текстовом окне можно вводить команды, читать ответы и наблюдать постоянно обновляющуюся таблицу. Terminal — средство такого взаимодействия; современный terminal emulator, программа, воспроизводящая его поведение, хранит экран и положение cursor, места следующей записи. Переданные bytes и видимые буквы поэтому не всегда соответствуют друг другу напрямую.
 
 ## Команда запускает работу
 
-Shell — командная оболочка — разбирает введённую строку и запускает программу с аргументами. Кавычки, подстановки и перенаправления относятся к правилам этой shell. Сама программа обычно получает уже подготовленные аргументы. Для повторяемых действий удобно сохранять команды, но при построении строки из внешних данных нужно помнить, какие символы shell интерпретирует как управляющие.
+CLI, command-line interface, выражает запрос строкой команды. Shell — программа разбора таких строк — читает её по своим правилам: выделяет имя программы и аргументы, обрабатывает кавычки, подстановки и перенаправления. Запущенная программа обычно получает уже подготовленные аргументы, а terminal показывает ввод и вывод. Это связанные, но разные участники.
 
-<a id="reading-connection-portable-c"></a>
+Следующая выдержка описывает историю текстового общения с программами. Для практики важнее граница ролей: заменить terminal emulator не значит заменить язык shell. Когда команда строится из внешних данных, нужно учитывать именно правила shell, чтобы символ из имени файла не оказался неожиданно оператором команды.
 
-Standard input и output относятся к [library contracts](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-content), поэтому их поведение нужно отличать от возможностей конкретного terminal.
+<a id="reading-connection-gui"></a>
+
+[GUI](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-content) связывает ввод с кнопками и полями. Terminal использует другую экранную модель, но также хранит состояние, от которого зависит следующее действие.
+
+<a id="reading-connection-files-paths"></a>
+
+[File path](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-content), путь к файлу, сначала должен пройти разбор shell как данные. Пробелы и специальные знаки в имени не должны случайно менять структуру команды.
 
 <a id="reading-figure-2"></a>
 
@@ -215,7 +221,13 @@ Terminal работа чередует ввод команды и показ о�
 
 ## Вывод может идти другой программе
 
-Standard input, standard output и standard error позволяют соединять программы. Одна выдаёт данные, другая их читает; диагностика при этом может идти отдельно. Удобный для машины вывод требует устойчивого формата. Цветные украшения и перемещение курсора уместны на интерактивном экране, но могут помешать обработке сохранённого текста или конвейера.
+Standard input — обычный поток ввода, standard output — обычный вывод, standard error — отдельный поток диагностики. Shell может соединить вывод одной программы со входом другой через pipe, канал последовательной передачи данных. Тогда результат первой программы читает уже программа, а не человек перед экраном. Устойчивый текстовый формат помогает этому соединению работать.
+
+Scripting сохраняет последовательность команд в файле, чтобы повторять действия. Shell script и batch file из цитаты — такие файлы для соответствующих командных интерпретаторов. Цвет и движения cursor удобны при живом просмотре, но управляющие bytes не должны случайно попасть в машинный результат: тот же вывод может оказаться в pipe или обычном файле. [GNU C Library: standard streams](https://sourceware.org/glibc/manual/latest/html_node/Standard-Streams.html).
+
+<a id="reading-connection-portable-c"></a>
+
+Свойства standard input и output задаются также [контрактами C library](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-content), правилами библиотечных операций. Поэтому их нужно отличать от возможностей конкретного terminal emulator.
 
 <a id="reading-figure-1"></a>
 
@@ -232,11 +244,9 @@ Standard input, standard output и standard error позволяют соеди�
 
 ## Экран хранит состояние
 
-Эмулятор terminal читает escape sequences — управляющие последовательности — и обновляет экранные клетки. Число байтов строки, число символов и занятая ширина могут различаться. Редактирование ввода добавляет историю и перемещение курсора. При изменении размера окна интерфейс должен пересчитать размещение; нельзя навсегда привязывать его к ширине, которую программа увидела при запуске.
+Экран terminal emulator состоит из cells, позиций для отображения текста, и собственного состояния. Escape sequence — последовательность управляющих знаков — может менять цвет или положение cursor вместо печати букв. Поэтому новый текст зависит от того, что уже показано и где находится cursor. После изменения размера окна расположение нужно пересчитать: прежняя ширина строк больше не гарантирована.
 
-<a id="reading-connection-unicode-text"></a>
-
-Для корректного отображения строк terminal должен учитывать [Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content), а не только считать bytes.
+Первый пример создаёт экран из двух строк и восьми колонок. Последовательность `abc\rX` содержит carriage return, знак `\r`: он возвращает cursor в начало текущей строки. Он не удаляет её и не переводит вниз. Следующий X заменяет a, а b и c остаются. Так пять входных bytes приводят к трём видимым буквам `Xbc`.
 
 <a id="reading-figure-3"></a>
 
@@ -248,7 +258,7 @@ Cursor уже установлен в первую cell строки. При п�
 
 ### Пять bytes меняют экран
 
-Создаётся terminal с двумя строками и восемью columns.
+Создаётся terminal с двумя строками и восемью колонками. На таком маленьком экране легко проверить и буквы, и положение cursor.
 
 ```lmx
 terminal :@ui.terminal\libvterm\VTerm ui.terminal\libvterm\vterm_new(2 8)
@@ -268,9 +278,11 @@ abc, carriage return и X оставляют на первой строке Xbc.
 
 abc, carriage return и X оставляют на первой строке Xbc.
 
-## Carriage return меняет место записи
+## Где продолжится следующий вывод
 
-В terminal 2 × 8 последовательность `abc\rX` оставляет `Xbc`. Carriage return, управляющий знак `\r`, возвращает cursor в начало строки; он не удаляет строку и не переводит вниз. Terminal emulator хранит и cells, и cursor. Поэтому поток bytes полезно проверять через состояние экрана: одинаковое число входных bytes ещё не означает одинаковое число видимых символов.
+Второй пример смотрит на тот же экран с другой стороны: спрашивает, где теперь cursor. После X он находится в row 0, column 1 — первая строка, вторая колонка при отсчёте с нуля. Это место следующей записи. Проверка содержимого cells и проверка cursor дополняют друг друга: одинаковая картинка ещё не гарантирует одинакового результата следующего ввода.
+
+Libvterm — библиотека поведения terminal emulator. Названия VT220, xterm и ECMA-48 в её описании указывают на семейство terminal и соглашения управляющих последовательностей. Библиотека позволяет проверить состояние без настоящего окна. Но число колонок всё ещё не говорит, где проходят границы текста в памяти: к этому вопросу ведёт последний пример.
 
 <a id="reading-quote-3"></a>
 
@@ -283,7 +295,7 @@ abc, carriage return и X оставляют на первой строке Xbc.
 
 ### Cursor останавливается после X
 
-Состояние terminal получено предыдущей записью abc\rX.
+Используется состояние terminal после предыдущей записи `abc\rX`. Теперь проверяется место, с которого продолжится вывод.
 
 ```lmx
 cursor :ui.terminal\libvterm\VTermPos
@@ -304,13 +316,19 @@ Cursor находится в row 0, column 1; это позиция следую
 
 ## Позиция в UTF-8 и колонка экрана различаются
 
-В `Aé猫` границы UTF-8 code points находятся на offsets 0, 1, 3 и 6. Offset — смещение в bytes — полезен для работы с buffer, но не отвечает, сколько колонок займёт текст. Combining marks могут добавляться к предыдущему glyph; некоторые symbols занимают две колонки. Перемещение по UTF-8, редактирование grapheme clusters и расчёт terminal width — связанные, но разные операции.
+Unicode задаёт code points, числовые позиции символов, а UTF-8 записывает их последовательностями разной длины. В `Aé猫` они занимают соответственно один, два и три bytes. Offset — смещение от начала buffer, области памяти, — поэтому проходит границы 0, 1, 3 и 6. Эти числа помогают читать целые code points, но не измеряют ширину строки на экране.
+
+Glyph — видимая форма символа — может объединять несколько code points. Combining mark добавляет знак к предыдущей букве, а grapheme cluster группирует такую последовательность как один воспринимаемый знак. Некоторые знаки занимают две terminal columns. Поэтому переход по UTF-8, редактирование grapheme clusters и расчёт экранной ширины требуют отдельных правил, хотя работают с одним текстом.
+
+<a id="reading-connection-unicode-text"></a>
+
+[Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content) подробнее разделяет bytes, code points и grapheme clusters. Эти границы помогают выбрать правильную единицу для чтения, удаления или перемещения cursor.
 
 <a id="reading-example-terminal-lmx-3"></a>
 
 ### Шагать по UTF-8 boundaries
 
-Строка содержит Latin A, é и 猫.
+Строка содержит A, é и 猫: три code points с разной длиной записи в UTF-8.
 
 ```lmx
 text :[]char "Aé猫"
@@ -332,7 +350,7 @@ Offsets 0 → 1 → 3 → 6 учитывают разную длину code poin
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Диалог с пользователем](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-interaction) · [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-terminal) · [Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-connection-terminal)
+**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Диалог с пользователем](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-interaction) · [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-terminal) · [Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-connection-terminal) · [Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-connection-terminal) · [Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-connection-terminal)
 
 <details>
 <summary>К разделам полной справки (312)</summary>

@@ -12,17 +12,21 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Text, documents and formats / Documents for people](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-publishing) · [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-markdown) · [How PDF preserves the arrangement of text and pictures on a page](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-connection-markdown)
+**Back to Reading for the Curious:** [Text, documents and formats / Documents for people](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-publishing) · [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-markdown) · [How PDF preserves the arrangement of text and pictures on a page](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-connection-markdown) · [How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-connection-markdown) · [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-markdown) · [How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en#reading-connection-markdown)
 
 <a id="reading-content"></a>
 
 # How lightweight markup helps write connected documents
 
-A draft should remain readable both in an editor and on its finished page. Markdown uses familiar marks to support both ways of reading.
+A draft should remain understandable both in an editor and on its published page. Markdown represents document structure with familiar text marks, keeping the content readable before publication. The marks help reveal the argument rather than merely decorate the result.
 
-## Structure before decoration
+## Structure is visible in the source
 
-Headings divide a text into meaningful parts, lists collect parallel items, and links connect documents. These marks are converted into a representation a site can display. A good source exposes the reasoning without requiring rendering first. Heading levels should reflect the topic hierarchy rather than merely the desired size of the letters.
+A heading introduces a section, a list groups comparable items, and a link leads elsewhere. Markdown marks these without many explicit markup tags like those in HTML. Rendering turns the source into a displayable representation, but a coherent document should already read well before that step. Heading levels reflect topic nesting. Readability in the quotation concerns the source text itself; HTML and wikitext are other ways of representing markup.
+
+<a id="reading-connection-unicode-text"></a>
+
+Markdown source remains [Unicode text](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content), text represented by numeric character codes. A visible sign, a code point—one such numeric code—and a byte position can therefore differ even before markup parsing.
 
 <a id="reading-figure-1"></a>
 
@@ -39,13 +43,17 @@ Markdown aims to preserve readability in its unrendered source, not only in the 
 [the language be readable as-is…](https://en.wikipedia.org/wiki/Markdown#:~:text=Another%20key%20design%20goal%20was%20readability).
 
 
-## One text, several dialects
+## The dialect determines the features
 
-Tables, notes and special blocks are not supported identically everywhere. Check the document with the processor actually used for publication. Code fragments are separated from prose so their punctuation does not become markup. Relative links are convenient in a repository, but resolving them depends on file location and the site’s build rules.
+A dialect is a particular set of Markdown rules. CommonMark provides a detailed specification of such rules. An extension adds features, such as tables or footnotes. A parser reads the source, the input text, using those rules; a renderer turns the result into HTML or another format. The diagram’s processor is a tool performing that processing. A pleasing preview in one editor therefore does not promise an identical website page. Check with the same parser and options used for publication, especially for lists, tables and embedded HTML blocks.
 
 <a id="reading-connection-html-dom"></a>
 
-After Markdown conversion, the browser works with [HTML and the DOM](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-content), not the original asterisks and indentation.
+After conversion, a browser uses [HTML and the DOM](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-content), the page markup and object tree, rather than Markdown’s original asterisks.
+
+<a id="reading-connection-configuration"></a>
+
+Choosing a dialect resembles choosing a [configuration format](../read.html?doc=html/reading/configuration.en.md&lang=en#reading-content): identical visible marks do not guarantee the same parsing rules or resulting types.
 
 <a id="reading-figure-3"></a>
 
@@ -62,13 +70,13 @@ Extensions explain why different processors may support different document featu
 [many Markdown implementations appeared…](https://en.wikipedia.org/wiki/Markdown#:~:text=As%20Markdown%27s%20popularity%20grew%20rapidly).
 
 
-## Navigation makes writing connected
+## Links continue the argument
 
-A link that describes its subject helps readers choose a next step more effectively than “here”. Illustrations need captions and alternative descriptions. When several sections lead to one article, preserve routes back to their contexts. The reference becomes a network of explanations while each text remains readable in its own sequence.
+An anchor identifies a specific place within a document, such as a heading. A relative link gives a path from the current file; publication may change the path rules. Naming the explanation awaiting the reader is more useful than “here.” When several topics lead to one article, return links retain those relationships without duplicating text. An illustration needs an explanation and alt text, a textual alternative when it cannot be seen. Navigation then supports both sequential reading and useful detours.
 
 <a id="reading-connection-pdf-print"></a>
 
-Printing adds another transformation: [PDF](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-content) fixes the document's arrangement on pages.
+For printing, [PDF](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-content) fixes layout, the placement of a document on pages. Moving from Markdown structure to that arrangement requires another step.
 
 <a id="reading-figure-2"></a>
 
@@ -76,9 +84,13 @@ Printing adds another transformation: [PDF](../read.html?doc=html/reading/pdf-pr
 
 A shared article avoids copying the explanation; explicit return links preserve the reader’s context.
 
-## The same marks change role with context
+## Context changes the role of marks
 
-Inline parsing recognizes emphasis, links and code spans within a text block. Block parsing first identifies headings, lists, paragraphs and code blocks. Backticks can therefore turn asterisks into literal content. This sequence explains more than symbol-replacement tricks: structure comes first, followed by the marks’ roles within it. When changing dialects, check representative fragments, particularly lists and embedded HTML. [CommonMark](https://spec.commonmark.org/0.31.2/#characters-and-lines).
+Block parsing first identifies paragraphs, headings, lists and code blocks. Inline parsing then recognizes emphasis, links and code spans, short fragments of code within those blocks. Backticks make asterisks literal contents of a code span. In the MD4C examples, output arrives through a callback, a function supplied to the library; output chunks are portions of the result, and userdata is application state passed to the callback. Lengths are explicit: an individual chunk need not be a string ending with NUL, a zero byte.
+
+<a id="reading-connection-patterns-parsing"></a>
+
+Separating blocks and inline parts is a concrete case of [grammar-based parsing](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-content): context determines which rule applies to the next mark.
 
 <a id="reading-quote-3"></a>
 
@@ -127,9 +139,9 @@ Now *moon* belongs to a code span, an inline-code fragment. Its asterisks remain
 
 A code span changes the role of the marks inside it.
 
-## One Markdown source can feed different tools
+## One tree can produce different results
 
-A renderer converts parsed structure to HTML or another format. The same parser can instead collect a navigation tree, headings and nested sections, or inspect links. There is no need to emit HTML only to parse it again for that information. Reproducible documents fix the dialect, parser options and heading-anchor rules because those rules determine whether internal links survive the next build.
+CommonMark permits parsing any character sequence, but this does not guarantee the author’s intention: an unsupported table may remain an ordinary paragraph. The resulting structure serves more than rendering. Parser events, reports of recognized parts, can build a navigation tree of headings and nested sections or check links before HTML is emitted. Stable links need a fixed dialect, options and anchor-generation rules. One source document can then feed several coordinated tools.
 
 <a id="reading-example-markdown-events"></a>
 
@@ -153,7 +165,7 @@ Callbacks let an application choose the result without intermediate HTML.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Text, documents and formats / Documents for people](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-publishing) · [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-markdown) · [How PDF preserves the arrangement of text and pictures on a page](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-connection-markdown)
+**Back to Reading for the Curious:** [Text, documents and formats / Documents for people](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-publishing) · [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-markdown) · [How PDF preserves the arrangement of text and pictures on a page](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-connection-markdown) · [How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-connection-markdown) · [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-markdown) · [How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en#reading-connection-markdown)
 
 **Back to the full reference:** [md\_html](../read.html?doc=docs/core_catalog/bindings/help/documents_md4c.md&lang=en#method-capi_cc00007eea7cd145) · [md\_parse](../read.html?doc=docs/core_catalog/bindings/help/documents_md4c.md&lang=en#method-capi_30bf1b1fd3228f1f) · [md\_parse](../read.html?doc=html/operators/document-markup.en.md&lang=en#reading-method-capi_30bf1b1fd3228f1f) · [md\_html](../read.html?doc=html/operators/document-markup.en.md&lang=en#reading-method-capi_cc00007eea7cd145)
 

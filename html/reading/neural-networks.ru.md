@@ -1257,17 +1257,23 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Измерения, пространство и обучение / Машинное обучение](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-learning) · [Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-connection-neural-networks) · [Как embeddings и vector search находят похожие слова и объекты](../read.html?doc=html/reading/embeddings.ru.md&lang=ru#reading-connection-neural-networks)
+**К разделам занимательного чтения:** [Измерения, пространство и обучение / Машинное обучение](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-learning) · [Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-connection-neural-networks) · [Как embeddings и vector search находят похожие слова и объекты](../read.html?doc=html/reading/embeddings.ru.md&lang=ru#reading-connection-neural-networks) · [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-neural-networks) · [Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-connection-neural-networks)
 
 <a id="reading-content"></a>
 
 # Как tensors, layers и learning формируют neural-network predictions
 
-Neural network преобразует входные числа через слои вычислений. Learning меняет параметры этих слоёв по примерам, чтобы улучшать выбранный критерий, например точность предсказания.
+Neural network — сеть числовых вычислений, параметры которой можно подбирать по примерам. На входе могут быть изображение, измерения или текстовое представление; на выходе — оценка, категория или другое числовое описание. Чтобы понять сеть, полезно раздельно увидеть вычисление ответа и изменение параметров.
 
-## Tensor задаёт форму данных
+## Малые вычисления складываются в слои
 
-Tensor — многомерная таблица чисел — может описывать изображение, набор наблюдений или промежуточный результат. Layer читает tensor определённой формы и выдаёт следующий. Activation function добавляет нелинейность; без неё цепочка линейных преобразований остаётся линейной. Совпадение размеров важно, но ещё не гарантирует правильный смысл: порядок channels и нормализация входа тоже входят в договорённость.
+Artificial neuron получает числа по connections, умножает их на weights — настраиваемые коэффициенты — и складывает. Bias добавляет постоянное смещение. Activation function преобразует эту сумму; нелинейная activation позволяет строить зависимости сложнее одной линейной формулы.
+
+Layer объединяет такие вычисления в слой. Tensor — многомерная таблица чисел — хранит вход и выход слоя; shape сообщает размеры её осей. Названия neurons и connections пришли из аналогии с нервными клетками и synapses, их соединениями, но здесь речь идёт о конкретных числовых операциях.
+
+<a id="reading-connection-scientific-arrays"></a>
+
+Правила shape становятся особенно наглядными в [scientific arrays — многомерных измерениях](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-content). Переставленные оси могут сохранить количество элементов, но изменить смысл входа сети.
 
 <a id="reading-figure-1"></a>
 
@@ -1282,20 +1288,6 @@ Tensor — многомерная таблица чисел — может оп�
 перевод [Neural network состоит из связанных units или nodes…](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
 
 
-## Обучение направляет ошибка
-
-Forward pass вычисляет ответ. Loss function сравнивает его с целью, а backpropagation вычисляет производные loss по параметрам через цепочку операций. Вместе эти производные образуют gradient: они показывают, как небольшие изменения параметров влияют на loss. Optimizer использует gradient для обновления параметров. Повторение по batches, группам примеров, постепенно изменяет модель. Это не доказательство понимания предмета: сеть подбирает параметры в пределах данных, архитектуры и выбранной задачи.
-
-<a id="reading-connection-embeddings"></a>
-
-[Embedding](../read.html?doc=html/reading/embeddings.ru.md&lang=ru#reading-content) может быть промежуточным представлением neural network, удобным для сравнения объектов.
-
-<a id="reading-figure-2"></a>
-
-![Как меняются параметры](images/neural-networks-2.ru.svg)
-
-Learning связывает ошибку предсказания с направлением изменения параметров.
-
 <a id="reading-quote-2"></a>
 
 > Signal представляет собой real number, а output каждого neuron вычисляется некоторой нелинейной функцией совокупности его inputs, называемой activation function. Сила signal на каждой connection определяется weight, который изменяется в ходе training.
@@ -1303,13 +1295,27 @@ Learning связывает ошибку предсказания с напра�
 перевод [Signal представляет собой real number, а output каждого…](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
 
 
-## Структура отражает свойства задачи
+## Ошибка подсказывает, что менять
 
-Convolution применяет один набор весов к разным локальным областям данных; pooling сводит каждую область к небольшому числу значений, например максимуму. Recurrent layers передают состояние между шагами последовательности. Выбор архитектуры должен соответствовать данным и ограничениям исполнения. Качество оценивают на примерах, не участвовавших в обучении, и проверяют типичные ошибки. Softmax превращает набор чисел в положительные доли с суммой 1. Большая доля сама по себе не гарантирует правильного ответа на незнакомом входе.
+Forward pass проводит вход через сеть и получает ответ. Loss function оценивает отличие от нужного результата. Backpropagation вычисляет производные loss по параметрам, двигаясь назад по цепочке зависимостей. Gradient — набор этих производных — показывает чувствительность loss к малым изменениям weights и bias.
 
-<a id="reading-connection-optimization"></a>
+Optimizer использует gradient для изменения параметров. Learning повторяет этот цикл по примерам, часто объединённым в batches, группы. Это отличается от одного forward pass с параметрами, которые мы задали вручную.
 
-[Optimization](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-content) объясняет, как gradients используются для последовательного изменения параметров модели.
+<a id="reading-connection-embeddings"></a>
+
+Промежуточный tensor может стать [embedding — числовым представлением объекта для сравнения](../read.html?doc=html/reading/embeddings.ru.md&lang=ru#reading-content). Learning тогда подбирает координаты, в которых близость отражает выбранную задачу.
+
+<a id="reading-figure-2"></a>
+
+![Как меняются параметры](images/neural-networks-2.ru.svg)
+
+Learning связывает ошибку предсказания с направлением изменения параметров.
+
+## Повторное использование связей
+
+Convolution применяет одни weights к соседним локальным окнам данных. CNN, convolutional neural network, использует эту структуру, например для изображений. Pooling сводит локальное окно к нескольким значениям, часто к максимуму или среднему. Recurrent layer переносит state, внутреннее состояние, между шагами последовательности; LSTM, long short-term memory, управляет сохранением и обновлением такого состояния.
+
+Сначала рассмотрим один linear neuron: activation оставляет сумму без изменения. При input 3, weight 2 и bias 1 ответ равен 7. Этот пример проверяет арифметику, ещё не обучение.
 
 <a id="reading-figure-3"></a>
 
@@ -1321,7 +1327,7 @@ Convolution применяет один набор весов к разным л
 
 ### Один neuron: 2×3+1
 
-net создан с linear activation; input=[3].
+net создан с linear activation, input=[3]. Weight и bias назначаются явно, чтобы увидеть каждое действие.
 
 ```lmx
 net\layers[1]\neurons[0]\weights[0] := 2
@@ -1331,7 +1337,7 @@ Standard\assert(net\layers[1]\neurons[0]\output = 7)
 ml.free_network(net)
 ```
 
-Forward pass даёт 7; weights здесь заданы вручную.
+Forward pass вычисляет 2 × 3 + 1 = 7. После проверки память сети освобождается.
 
 Полный пример: [more\_science\_linear\_neuron.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_neuron.lm3&lang=ru#line-11).
 
@@ -1341,9 +1347,15 @@ Forward pass даёт 7; weights здесь заданы вручную.
 
 Forward pass даёт 7; weights здесь заданы вручную.
 
-## Маленькая сеть позволяет увидеть каждый шаг
+## Одно обновление и качество всей модели
 
-Linear neuron вычисляет weighted sum — взвешенную сумму — и bias, постоянное смещение. При weight 2, input 3 и bias 1 получается 7. Activation function затем может изменить результат: ReLU оставляет положительные значения и заменяет отрицательные нулём; sigmoid плавно переводит real input в диапазон (0, 1). Это вычисления, а не готовое доказательство того, что сеть чему-то научилась.
+В следующей сети нет hidden layers — промежуточных слоёв между входом и выходом. Все weights изначально нулевые. Для input 2 требуется ответ 4; один learning step меняет prediction с 0 на 2 и уменьшает ошибку этого примера.
+
+Это локальный результат. О качестве судят на новых данных, которые не использовали при подборе. Важен и смысл входов: channels, отдельные компоненты вроде цветовых каналов изображения, должны идти в ожидаемом порядке. Normalization приводит значения к принятому масштабу; совпадения одного shape для этого недостаточно.
+
+<a id="reading-connection-optimization"></a>
+
+[Optimization объясняет поиск параметров по objective](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-content). Один шаг, уменьшающий ошибку, ещё не показывает, насколько хороша модель на других примерах.
 
 <a id="reading-quote-3"></a>
 
@@ -1356,7 +1368,7 @@ Linear neuron вычисляет weighted sum — взвешенную сумм�
 
 ### Один learning step
 
-Network: один input, без hidden layers, один linear output, нулевые weights; input=[2], desired=[4].
+У network один input, один linear output и нет hidden layers. Начальные weights равны нулю; desired=[4] задаёт цель для input=[2].
 
 ```lmx
 prediction :@double ml.genann_run(network @input[0])
@@ -1369,7 +1381,7 @@ Standard\assert(math.fabs(after - 2.0) < 1e-12)
 Standard\assert(math.fabs(desired[0] - after) < math.fabs(desired[0] - before))
 ```
 
-Prediction меняется 0 → 2; это локальное улучшение одного примера.
+genann_train выполняет одно обновление. Новый ответ 2 ближе к 4, но этот единственный опыт не оценивает обобщение на другие входы.
 
 Полный пример: [genann-one-learning-step.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-one-learning-step.lm3&lang=ru#line-17).
 
@@ -1379,15 +1391,28 @@ Prediction меняется 0 → 2; это локальное улучшени�
 
 Prediction меняется 0 → 2; это локальное улучшение одного примера.
 
-## Архитектура выбирает, какие связи повторяются
+## Activation меняет значения по известному правилу
 
-CNN, convolutional neural network, повторяет small filters по пространству; pooling объединяет соседние responses. LSTM, long short-term memory, использует управляемое внутреннее state для sequences. Softmax переводит набор scores в положительные доли с суммой 1; эти доли не гарантируют calibrated probabilities. Backpropagation переносит sensitivity loss к weights. Поэтому полезно отдельно смотреть shapes tensors, forward computation, learning step и качество на новых данных.
+ReLU, rectified linear unit, возвращает max(0, x): положительное значение сохраняется, отрицательное заменяется нулём. Правило применяется element-wise, отдельно к каждому элементу tensor. Поэтому форма выхода сохраняется, а [-2, 0, 3, -0.5] превращается в [0, 0, 3, 0].
+
+Другие правила решают другие задачи. Sigmoid плавно переводит одно число в диапазон (0, 1). Softmax переводит несколько scores, числовых оценок, в положительные доли с суммой 1. Интерпретация долей как надёжных вероятностей требует отдельной проверки на данных.
+
+<a id="reading-connection-floating-point"></a>
+
+Числа tensor хранятся с конечной точностью. [Floating-point форматы](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-content) помогают понять, что меняется при уменьшении памяти на каждое значение, даже если shape остаётся тем же.
+
+<a id="reading-quote-4"></a>
+
+> Поэлементно применяет функцию rectified linear unit.
+
+перевод [Поэлементно применяет…](https://docs.pytorch.org/docs/2.16/generated/torch.nn.ReLU.html#torch.nn.ReLU).
+
 
 <a id="reading-example-neural-networks-lmx-3"></a>
 
 ### ReLU работает над tensor
 
-operation уже связывает float tensors [-2,0,3,-0.5] и output shape [4].
+operation связывает входной float tensor [-2, 0, 3, -0.5] и выход с shape [4], то есть четырьмя элементами.
 
 ```lmx
 Standard\assert(ml.nnabla\allocate_relu_local_context(@operation) = NnablaNative.success())
@@ -1399,7 +1424,7 @@ while: i < 4
 Standard\assert(ml.nnabla\free_relu_local_context(@operation) = NnablaNative.success())
 ```
 
-Expected [0,0,3,0] проверяется по всем четырём элементам.
+Проверка проходит все четыре ожидаемые значения [0, 0, 3, 0], затем освобождает рабочие данные ReLU.
 
 Полный пример: [more\_science\_relu\_tensor.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_relu_tensor.lm3&lang=ru#line-36).
 
@@ -1411,7 +1436,7 @@ Expected [0,0,3,0] проверяется по всем четырём элем�
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Измерения, пространство и обучение / Машинное обучение](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-learning) · [Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-connection-neural-networks) · [Как embeddings и vector search находят похожие слова и объекты](../read.html?doc=html/reading/embeddings.ru.md&lang=ru#reading-connection-neural-networks)
+**К разделам занимательного чтения:** [Измерения, пространство и обучение / Машинное обучение](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-learning) · [Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-connection-neural-networks) · [Как embeddings и vector search находят похожие слова и объекты](../read.html?doc=html/reading/embeddings.ru.md&lang=ru#reading-connection-neural-networks) · [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-neural-networks) · [Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-connection-neural-networks)
 
 <details>
 <summary>К разделам полной справки (1530)</summary>
@@ -2997,6 +3022,10 @@ Expected [0,0,3,0] проверяется по всем четырём элем�
 
 3. Genann: training ANNs — перевод [genann\_train() выполняет один update с использованием standard backpropagation…](https://github.com/codeplea/genann#training-anns).
 
+<a id="reading-source-4"></a>
+
+4. PyTorch: ReLU — перевод [Поэлементно применяет…](https://docs.pytorch.org/docs/2.16/generated/torch.nn.ReLU.html#torch.nn.ReLU).
+
 <details>
 <summary>Связанные материалы (1251)</summary>
 
@@ -4258,5 +4287,7 @@ Expected [0,0,3,0] проверяется по всем четырём элем�
 Wikipedia contributors: [Neural network (machine learning) — авторы и история изменений](https://en.wikipedia.org/wiki/Neural_network_(machine_learning)?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Lewis Van Winkle / Genann contributors: [Genann: training ANNs](https://github.com/codeplea/genann). [Условия источника](https://github.com/codeplea/genann#training-anns).
+
+PyTorch contributors: [PyTorch: ReLU](https://docs.pytorch.org/docs/2.16/generated/torch.nn.ReLU.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

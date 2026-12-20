@@ -20,21 +20,62 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Networks and secure communication / Cryptographic mechanisms](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-security) · [How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-connection-keys-randomness) · [How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en#reading-connection-keys-randomness)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Networks and secure communication / Cryptographic mechanisms](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-security)
+
+**encryption.en.md**
+
+- [How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-connection-keys-randomness)
+
+**random-sampling.en.md**
+
+- [How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en#reading-connection-keys-randomness)
+
+**public-key.en.md**
+
+- [How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-connection-keys-randomness)
+
+**hash-authentication.en.md**
+
+- [How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-connection-keys-randomness)
+
+**memory.en.md**
+
+- [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-keys-randomness)
+
+**configuration.en.md**
+
+- [How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en#reading-connection-keys-randomness)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Where keys come from and why security needs special randomness
 
-Random dots in a picture and a secret key have different requirements. An attractive distribution does not establish that the next result is unpredictable.
+Random dots in a picture and a secret key serve different purposes. A picture needs visible variation; a key needs a source intended for cryptographic use. We follow how to obtain the required bytes, separate their purposes and finish using them.
 
-## Unpredictability matters more than appearance
+## Choosing a source for its purpose
 
-A PRNG (pseudorandom number generator) computes a sequence of apparently random values from an internal state. This suits simulations and reproducible experiments. A CSPRNG (cryptographically secure PRNG) additionally aims to prevent an observer from predicting future values from past output, under the algorithm’s assumptions and with suitable initialisation. Its starting state needs sufficient entropy: uncertainty from that observer’s perspective. Keys need an appropriate system randomness source, not startup time or a short manually chosen seed. Statistical distribution tests do not establish resistance to an observer attempting to recover the generator’s internal state.
+A PRNG, pseudorandom number generator, computes a sequence from internal state. This is useful in a simulation: saving its seed, the initial value, lets an experiment be repeated. A CSPRNG, cryptographically secure PRNG, provides a contract suitable for cryptographic tasks. Secret keys use the system or library API intended for that purpose.
+
+Entropy here means uncertainty in the input material. Startup time or a short manually chosen sequence does not replace it. In the libsodium example, the library obtains data from a suitable platform source; the application selects the right call and checks initialisation. See [generating random data](https://doc.libsodium.org/generating_random_data).
 
 <a id="reading-connection-encryption"></a>
 
-[Encryption](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-content) is a case where predictable keys or incorrect nonce use can break the scheme's guarantees.
+An [encryption API](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-content), a library’s encryption functions, defines the key and nonce, a parameter for a particular encryption operation, with their separate lengths and lifetimes.
+
+<a id="reading-connection-random-sampling"></a>
+
+[Random sampling](../read.html?doc=html/reading/random-sampling.en.md&lang=en#reading-content), selecting observations or values at random, shows why a reproducible simulation generator and a secret-key source serve different purposes.
+
+<a id="reading-connection-public-key"></a>
+
+For a [public-key pair](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-content), a related public and private key, the initial seed can reproduce the same pair and is therefore kept secret.
 
 <a id="reading-figure-1"></a>
 
@@ -51,13 +92,19 @@ Cryptographic use imposes a stronger contract than merely producing values that 
 [with properties that make it suitable for use…](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=A%20cryptographically%20secure%20pseudorandom%20number%20generator%20%28CSPRNG%29).
 
 
-## A KDF transforms input material
+## Deriving separate keys for separate purposes
 
-A key derivation function (KDF) derives keys from input material with specified parameters and purposes. HKDF derives separate keys from one input secret using labels for their intended contexts; a password-based KDF increases password-guessing cost. A salt need not be secret: it separates identical passwords across records. No KDF can turn an input already known to an adversary into an unknown secret.
+A KDF, key derivation function, obtains keys from input material under defined rules. A master key, the source secret, can supply several subkeys, derived keys. A context is a purpose label distinguishing, for example, sending data from storing a file. Purpose becomes part of the function’s input.
 
-<a id="reading-connection-random-sampling"></a>
+HKDF is one standardised derivation method for key material. A password KDF starts with another kind of input, a password. A salt is a separate, usually public derivation input stored alongside the record’s parameters. These concepts help interpret the passage below: a value’s role determines its requirements. See [key-derivation purposes](https://doc.libsodium.org/key_derivation). The one-time pad mentioned in the passage uses separate one-use key material for the whole message; it is a distinct scheme with its own contract.
 
-[Random sampling](../read.html?doc=html/reading/random-sampling.en.md&lang=en#reading-content) shows why a reproducible simulation generator and a secret-key source serve different purposes.
+<a id="reading-connection-hash-authentication"></a>
+
+For a [MAC](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-content), a shared-secret message check, keep the key’s purpose and selected verification function together so both sides perform the same operation.
+
+<a id="reading-connection-configuration"></a>
+
+Derivation parameters belong to [configuration](../read.html?doc=html/reading/configuration.en.md&lang=en#reading-content), validated settings with defined purposes.
 
 <a id="reading-figure-2"></a>
 
@@ -74,9 +121,18 @@ Uniqueness, unpredictability and entropy are different requirements; the role of
 [creating a nonce in some protocols needs only…](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=The%20%22quality%22%20of%20the%20randomness%20required%20for%20these%20applications%20varies.).
 
 
-## Each parameter has its own requirement
+<a id="reading-quote-4"></a>
 
-Keys, nonces, salts and identifiers can look like similar byte blocks while having different requirements. Some need unpredictability, some uniqueness, and some both. Check the specific construction, then consider the lifecycle: storage, access, renewal and destruction. A good randomness source addresses only the beginning of that story.
+> Multiple secret subkeys can be derived from a single master key.
+
+[Multiple…](https://doc.libsodium.org/key_derivation#deriving-keys-from-a-single-high-entropy-key).
+
+
+## Equal length does not mean equal role
+
+A key holds the secret for a selected operation. A nonce is an additional parameter for one use of a construction; its API defines how to prepare it. A salt separates derivation records, while an identifier names an object or event. These byte blocks may look alike but have different contracts.
+
+Before filling a buffer, a memory area, the application records the role, length, reuse rules and secrecy requirement. It then defines the lifecycle: who reads the data, when it is replaced and when it is no longer needed. A suitable generator is only one step in that process.
 
 <a id="reading-figure-3"></a>
 
@@ -84,9 +140,11 @@ Keys, nonces, salts and identifiers can look like similar byte blocks while havi
 
 A key requires suitable unpredictability, nonce rules come from the selected scheme, and a salt separates records with identical passwords. These are different roles, not permission to apply one generation rule to every byte block.
 
-## A uniform range is not any remainder operation
+## Choosing one of six outcomes
 
-A uniform distribution gives every permitted outcome the same probability. If the source integer range is not divisible by 6, taking remainder modulo 6 favours some outcomes slightly. randombytes_uniform handles this issue. A CSPRNG, Cryptographically Secure Pseudorandom Number Generator, also provides unpredictability: a uniform-looking histogram alone does not prove the next value cannot be guessed. [libsodium randomness](https://doc.libsodium.org/generating_random_data).
+A uniform distribution gives every permitted outcome equal probability. A six-element array needs indices `0` through `5`. `randombytes_uniform(6)` directly expresses that requirement; adding one turns the index into a die face from `1` through `6`.
+
+This is clearer than a custom transformation of a large random integer: the API defines both bounds and uniform selection. Its upper bound is excluded. Filling a secret key uses a different call, `randombytes_buf`, receiving a buffer and its exact length.
 
 <a id="reading-quote-3"></a>
 
@@ -99,7 +157,7 @@ A uniform distribution gives every permitted outcome the same probability. If th
 
 ### Obtain secret material
 
-The fragment initializes libsodium and fills key with 32 bytes.
+After successful libsodium initialisation, allocate a 32-byte `key`. `randombytes_buf` receives its address and exact length.
 
 ```lmx
 crypto.libsodium\init()
@@ -107,7 +165,7 @@ key :[32]uchar
 random.libsodium\randombytes_buf(@key[0] 32)
 ```
 
-The library fills the buffer with unpredictable bytes. This operation does not require a homemade seed based on time or a process identifier.
+The library fills the region from its designated source. This call does not need a homemade seed from time or a process number.
 
 <a id="reading-figure-4"></a>
 
@@ -119,14 +177,14 @@ A binary key has an explicit length and may include zero bytes.
 
 ### Choose one of six indices
 
-A uniformly distributed index is needed for a six-element array.
+After library initialisation, choose an index for six elements. The upper bound `6` in `randombytes_uniform` is excluded.
 
 ```lmx
 index :uint32_t random.libsodium\randombytes_uniform(6)
 face :uint32_t (index + 1)
 ```
 
-index can be 0, 1, 2, 3, 4 or 5; 6 is excluded. Adding one gives face from 1 through 6 for an ordinary die.
+The possibilities are `0, 1, 2, 3, 4, 5`. The next line adds one to produce ordinary die faces from `1` to `6`.
 
 <a id="reading-figure-5"></a>
 
@@ -134,15 +192,21 @@ index can be 0, 1, 2, 3, 4 or 5; 6 is excluded. Adding one gives face from 1 thr
 
 All six indices are equally eligible; faces 1–6 need a separate shift.
 
-## HKDF and password KDFs start from different inputs
+## Keeping parameters and clearing unneeded copies
 
-HKDF derives keys from sufficiently strong key material; context labels separate purposes such as sending and receiving. PBKDF2 starts from a password and deliberately repeats computation to increase guessing cost. A salt is a separate, usually public derivation input; it does not turn a weak password into a random secret key. Select a KDF according to the input’s origin rather than merely the desired output length.
+Reproducible derivation needs agreed parameters: the KDF scheme, salt, context and output size. A password KDF also uses the library’s specified work and memory parameters. PBKDF2 and HKDF start from different assumptions and are not interchangeable merely because output lengths match.
+
+Once a particular key copy is no longer needed, clear it with the library’s intended operation. That call knows only the specified region; temporary copies and logs live separately. Avoid unnecessary copies of secret material. A cleared buffer is no longer used as the previous key.
+
+<a id="reading-connection-memory"></a>
+
+[Memory ownership](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content) defines responsibility for keeping and releasing memory: who is responsible for each copy and when it is no longer needed.
 
 <a id="reading-example-keys-randomness-erase"></a>
 
 ### End a secret buffer’s lifetime
 
-key is the same writable 32-byte buffer; this copy is no longer needed.
+The teaching values identify one writable 32-byte buffer. `memzero` then clears precisely that region when its former contents are no longer needed.
 
 ```lmx
 key :[32]uchar
@@ -153,7 +217,7 @@ while: i < 32
 crypto.libsodium\memzero(@key[0] 32)
 ```
 
-The specified region is cleared. Temporary copies and logs do not disappear because of this call; avoid unnecessary copies of secret material.
+Clearing does not search for other copies. Manage their lifetimes separately; after the call this buffer no longer represents its former key.
 
 <a id="reading-figure-6"></a>
 
@@ -163,7 +227,38 @@ After clearing, the buffer is not used as the previous key.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Networks and secure communication / Cryptographic mechanisms](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-security) · [How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-connection-keys-randomness) · [How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en#reading-connection-keys-randomness)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Networks and secure communication / Cryptographic mechanisms](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-security)
+
+**encryption.en.md**
+
+- [How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-connection-keys-randomness)
+
+**random-sampling.en.md**
+
+- [How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en#reading-connection-keys-randomness)
+
+**public-key.en.md**
+
+- [How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-connection-keys-randomness)
+
+**hash-authentication.en.md**
+
+- [How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-connection-keys-randomness)
+
+**memory.en.md**
+
+- [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-keys-randomness)
+
+**configuration.en.md**
+
+- [How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en#reading-connection-keys-randomness)
+
+</details>
 
 <details>
 <summary>Back to the full reference (86)</summary>
@@ -293,6 +388,10 @@ Sources, translations and rights
 
 3. libsodium — Generating random data — [The randombytes\_uniform() function returns an unpredictable value between…](https://doc.libsodium.org/generating_random_data#:~:text=The%20randombytes_uniform%28%29%20function%20returns%20an%20unpredictable%20value%20between%200%20and%20upper_bound%20%28excluded%29.).
 
+<a id="reading-source-4"></a>
+
+4. libsodium — Key derivation — [Multiple…](https://doc.libsodium.org/key_derivation#deriving-keys-from-a-single-high-entropy-key).
+
 <details>
 <summary>Related materials (14)</summary>
 
@@ -317,5 +416,7 @@ Sources, translations and rights
 Wikipedia contributors: [Cryptographically secure pseudorandom number generator — contributors and revision history](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 libsodium contributors: [libsodium — Generating random data](https://doc.libsodium.org/generating_random_data). [Source terms](https://doc.libsodium.org/generating_random_data).
+
+libsodium contributors: [libsodium — Key derivation](https://doc.libsodium.org/key_derivation). [Source terms](https://doc.libsodium.org/key_derivation).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

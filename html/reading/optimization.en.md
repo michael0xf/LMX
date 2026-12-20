@@ -73,17 +73,19 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Numbers and numerical methods / Numerical algorithms](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-algorithms) · [How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-connection-optimization) · [How numerical solvers follow a system from its rate of change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-connection-optimization) · [How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en#reading-connection-optimization)
+**Back to Reading for the Curious:** [Numbers and numerical methods / Numerical algorithms](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-algorithms) · [How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-connection-optimization) · [How numerical solvers follow a system from its rate of change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-connection-optimization) · [How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en#reading-connection-optimization) · [How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-connection-optimization) · [How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en#reading-connection-optimization)
 
 <a id="reading-content"></a>
 
 # How optimisation fits parameters and reduces error step by step
 
-Optimization searches for allowed parameters that improve a chosen objective. Fitting a curve to measurements starts by deciding precisely which discrepancies count as small.
+Optimization searches for parameters that improve a chosen score. For example, an instrument supplies readings and we want to fit a relationship converting them into the measured quantity. The search begins with two questions: what may change, and which discrepancies count as small?
 
-## Make the objective explicit
+## Writing down what “better” means
 
-An objective function assigns a score to a parameter set. Least squares adds squared residuals: differences between predictions and observations. Measurement weights may reflect uncertainty. Parameters with different units or scales can make a problem difficult numerically even when its mathematical formula is short.
+An objective function assigns a numerical score to a parameter set. A residual is the difference between a model prediction and an observation. Least squares sums squared residuals, combining several discrepancies into one objective. Measurement weights can account for unequal uncertainties.
+
+The allowed choices are also part of the problem. Discrete optimization selects among separate possibilities; continuous optimization allows parameters to vary continuously within a region. A minimum has the lowest score and a maximum the highest.
 
 <a id="reading-figure-1"></a>
 
@@ -100,13 +102,11 @@ Optimization needs both a criterion of quality and a set of allowed choices.
 [the selection of a best element…](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
 
 
-## Each step proposes another answer
+## Choosing the next step’s direction
 
-The algorithm estimates an improving direction and selects a step size. A gradient collects derivatives with respect to the parameters: it describes how the objective changes when each parameter changes slightly. L-BFGS estimates how gradients change from a limited history of previous steps to choose another direction. Levenberg–Marquardt addresses nonlinear least-squares problems. The method must fit available derivatives, constraints, problem size and the cost of evaluating the model.
+A gradient collects derivatives of the objective with respect to its parameters: it describes how small changes in each parameter alter the score. A derivative here measures sensitivity to a small input change. A solver, a numerical solution procedure, uses this information to choose a direction and step size.
 
-<a id="reading-connection-differential-equations"></a>
-
-Fitting a dynamic model may require solving [differential equations](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-content) at each parameter trial.
+L-BFGS keeps a limited history of gradient changes to refine its direction. Levenberg–Marquardt uses the structure of a least-squares problem. Neither method makes input units irrelevant: parameters on very different scales can make the search difficult.
 
 <a id="reading-figure-2"></a>
 
@@ -123,17 +123,15 @@ An objective connects candidate inputs to scores that a search can compare.
 [maximizing or minimizing a real function…](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
 
 
-## Stopping does not prove perfection
+## Understanding why the search stopped
 
-A local minimum may differ from the best solution across the whole domain. A tiny step can indicate numerical difficulty rather than a good model. Inspect residuals, constraints and sensitivity to initialization. Test the fitted model on data excluded from fitting: matching observed points does not guarantee useful predictions.
+A local minimum is better than nearby choices; a global minimum is better than every allowed choice. On a complicated surface, different starting guesses can lead into different valleys. A small step may indicate approach to a solution, or difficulty making progress.
+
+Inspect the objective, residuals and constraints after termination, not only the status. SciPy describes its status field as a termination reason. The following example deliberately uses a simple bowl-shaped surface whose minimum is already known.
 
 <a id="reading-connection-floating-point"></a>
 
-Numerical implementations must account for [floating-point](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content): a tiny parameter update may not change the stored value.
-
-<a id="reading-connection-neural-networks"></a>
-
-Training a [neural network](../read.html?doc=html/reading/neural-networks.en.md&lang=en#reading-content) is parameter fitting against a loss, with gradients connecting error to weights.
+[Floating-point uses a finite grid of numbers](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content). If a step is smaller than the local spacing, a parameter can remain unchanged even after an update is calculated.
 
 <a id="reading-figure-3"></a>
 
@@ -141,11 +139,18 @@ Training a [neural network](../read.html?doc=html/reading/neural-networks.en.md&
 
 Two illustrative descent paths end in different valleys. The right endpoint has a lower objective within the shown region, so stopping on the left does not establish the best result over the whole domain; checking sensitivity to initialization is useful.
 
+<a id="reading-quote-4"></a>
+
+> The reason for algorithm termination:
+
+[The reason for algorithm termination…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html#:~:text=The%20reason%20for%20algorithm%20termination).
+
+
 <a id="reading-example-optimization-lmx-1"></a>
 
 ### Find a bowl’s minimum
 
-x is allocated with lbfgs_malloc(2), starts at (0,0), and the callback supplies (x₀−3)²+(x₁+2)² and its gradient.
+x is created with lbfgs_malloc(2) and starts at (0, 0). The callback, a function invoked by the solver, supplies the objective (x₀−3)²+(x₁+2)² and its gradient.
 
 ```lmx
 parameters :math.optimize\liblbfgs\lbfgs_parameter_t
@@ -157,7 +162,7 @@ Standard\assert(value < 1e-12)
 math.optimize\lbfgs_free(x)
 ```
 
-The result is (3,−2); the objective is checked independently of success status.
+The checks obtain (3, −2), where both squared terms vanish. A small objective is checked independently of status.
 
 Full example: [more\_science\_quadratic\_minimum.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quadratic_minimum.lm3&lang=en#line-12).
 
@@ -167,9 +172,27 @@ Full example: [more\_science\_quadratic\_minimum.lm3](../read.html?doc=docs%2Fco
 
 The result is (3,−2); the objective is checked independently of success status.
 
-## Parameters and residuals play different roles
+## Fitting a line returns parameters
 
-For a calibration line y = a + bx, the optimizer changes a and b. Residuals are differences between predictions and observations. Least squares combines their squared values into an objective. For data on y = 1 + 2x, the example finds a = 1 and b = 2. Check parameters in the original units as well as checking the solver’s status.
+In a calibration line y = a + bx, a is the intercept, the value at x = 0; b is the slope, the change in y per unit change in x. The solver changes a and b, while a separate residual evaluates each observation.
+
+For points on y = 1 + 2x, the expected parameters are a = 1 and b = 2. With measured data, inspect how residuals vary along x and check new observations. A small total error can hide a systematic discrepancy over part of the range.
+
+<a id="reading-connection-differential-equations"></a>
+
+Fitting a dynamical model can require solving an [ODE, an equation governing state change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-content), for each prediction. That computation’s accuracy then affects the residuals.
+
+<a id="reading-connection-neural-networks"></a>
+
+A [neural network is a network of adjustable numerical computations](../read.html?doc=html/reading/neural-networks.en.md&lang=en#reading-content) that also fits parameters using error. Both small calibration models and large networks need checks on new data.
+
+<a id="reading-connection-sensor-fusion"></a>
+
+Calibration can precede [sensor fusion, combining observations](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-content). Fitting scale and bias reduces systematic discrepancies before a filter estimates the state.
+
+<a id="reading-connection-splines"></a>
+
+When a line is too simple, a [spline, a curve of coordinated pieces](../read.html?doc=html/reading/splines.en.md&lang=en#reading-content), offers a more flexible model. Its control points can be fitted using residuals at the observations.
 
 <a id="reading-quote-3"></a>
 
@@ -182,7 +205,7 @@ For a calibration line y = a + bx, the optimizer changes a and b. Residuals are 
 
 ### Fit a slope and intercept
 
-calibrationResidual supplies the full program’s four observations.
+calibrationResidual computes four discrepancies for the full program’s observations; the parameters start at [0, 0].
 
 ```lmx
 parameters :[2]double [0, 0]
@@ -194,7 +217,7 @@ Standard\assert(math.fabs(parameters[0] - 1) < 1e-9 && math.fabs(parameters[1] -
 Standard\assert(result\bestnorm < 1e-18)
 ```
 
-Parameters become [1,2], meaning y = 1 + 2x.
+The result [1, 2] means y = 1 + 2x. bestnorm also checks the remaining sum of squares.
 
 Full example: [more\_science\_fit\_calibration\_line.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fit_calibration_line.lm3&lang=en#line-7).
 
@@ -204,15 +227,17 @@ Full example: [more\_science\_fit\_calibration\_line.lm3](../read.html?doc=docs%
 
 Parameters become [1,2], meaning y = 1 + 2x.
 
-## A gradient describes local improvement
+## Finding a zero asks a different question
 
-The gradient collects an objective’s derivatives with respect to its parameters and describes small local changes. L-BFGS uses a history of changes without storing a full curvature matrix. Levenberg–Marquardt exploits least-squares structure and adjusts step caution. Both can suffer from poor scaling: parameters measured in thousands and millionths may benefit from more comparable working units.
+A root, or zero, is an input at which a function is zero. For residual x² − 2, the roots are ±√2. This is an equation-solving task; minimizing an arbitrary objective does not require a zero objective value.
+
+The starting guess one directs this example towards the positive root. Both x and the residual are checked. This brings the numerical procedure back to the original question: does the computed number satisfy the equation?
 
 <a id="reading-example-optimization-lmx-3"></a>
 
 ### Solve residual = 0
 
-The squareRootResidual callback computes x² − 2.
+The squareRootResidual callback supplies x² − 2; starting at x = 1 selects the positive side.
 
 ```lmx
 [1]double:
@@ -225,7 +250,7 @@ Standard\assert(math.fabs(x[0] - math.sqrt(2.0)) < 1e-10)
 Standard\assert(math.fabs(residual[0]) < 1e-12)
 ```
 
-Starting at one finds the positive root √2, a different task from general minimization.
+The answer is compared with √2, and the nearly zero residual checks the original equation.
 
 Full example: [more\_science\_nonlinear\_square\_root.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_nonlinear_square_root.lm3&lang=en#line-7).
 
@@ -237,7 +262,7 @@ Starting at one finds the positive root √2, a different task from general mini
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Numbers and numerical methods / Numerical algorithms](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-algorithms) · [How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-connection-optimization) · [How numerical solvers follow a system from its rate of change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-connection-optimization) · [How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en#reading-connection-optimization)
+**Back to Reading for the Curious:** [Numbers and numerical methods / Numerical algorithms](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-algorithms) · [How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-connection-optimization) · [How numerical solvers follow a system from its rate of change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-connection-optimization) · [How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en#reading-connection-optimization) · [How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-connection-optimization) · [How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en#reading-connection-optimization)
 
 <details>
 <summary>Back to the full reference (62)</summary>
@@ -337,6 +362,10 @@ Sources, translations and rights
 
 3. libLBFGS: introduction — [The L-BFGS method solves the unconstrainted minimization problem…](https://www.chokkan.org/software/liblbfgs/#:~:text=The%20L-BFGS%20method%20solves%20the%20unconstrainted%20minimization%20problem).
 
+<a id="reading-source-4"></a>
+
+4. SciPy: least\_squares result status — [The reason for algorithm termination…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html#:~:text=The%20reason%20for%20algorithm%20termination).
+
 <details>
 <summary>Related materials (67)</summary>
 
@@ -414,5 +443,7 @@ Sources, translations and rights
 Wikipedia contributors: [Mathematical optimization — contributors and revision history](https://en.wikipedia.org/wiki/Mathematical_optimization?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Naoaki Okazaki: [libLBFGS: introduction](https://www.chokkan.org/software/liblbfgs/). [Source terms](https://www.chokkan.org/software/liblbfgs/).
+
+SciPy community: [SciPy: least\_squares result status](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

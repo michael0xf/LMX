@@ -175,21 +175,76 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Text, documents and formats / Structured documents](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-structured) · [How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-connection-json) · [How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en#reading-connection-json) · [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-json) · [How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-connection-json)
+<details>
+<summary>Back to Reading for the Curious (11)</summary>
+
+**index.en.md**
+
+- [Text, documents and formats / Structured documents](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-structured)
+
+**patterns-parsing.en.md**
+
+- [How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-connection-json)
+
+**configuration.en.md**
+
+- [How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en#reading-connection-json)
+
+**binary-messages.en.md**
+
+- [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-json)
+
+**document-database.en.md**
+
+- [How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-connection-json)
+
+**memory.en.md**
+
+- [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-json)
+
+**maps-hashes.en.md**
+
+- [How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-connection-json)
+
+**floating-point.en.md**
+
+- [How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-connection-json)
+
+**unicode-text.en.md**
+
+- [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-json)
+
+**http.en.md**
+
+- [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-json)
+
+**mqtt.en.md**
+
+- [How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-connection-json)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How JSON represents nested data as readable text
 
-A character list must travel from an editor into a game. JSON records properties and nested collections in a file that people can also inspect.
+A character list must travel from an editor to a game. JSON (JavaScript Object Notation), a text format for storing and exchanging structured data, puts names, properties and nested collections in a readable file. Readable notation alone does not ensure that both programs interpret the values alike.
 
-## A small set of building blocks
+## Small pieces form a record
 
-An object associates names with values; an array preserves a sequence. Strings, numbers, booleans and null supply the remaining basic values. Nesting combines them into richer records. JSON describes data rather than actions: writing a number does not establish its unit, acceptable range or meaning within the program.
+An object groups name–value pairs; an array preserves a sequence of elements. A string stores text, a number a numeric value, a boolean true or false, and null a special empty value. These pieces form nested objects and arrays. Serialization writes data into a transferable form; deserialization reconstructs its program representation. JSON specifies the notation, but the name moons merely suggests a meaning to a person: the format itself does not establish that the number counts satellites.
 
-<a id="reading-connection-patterns-parsing"></a>
+<a id="reading-connection-maps-hashes"></a>
 
-Bracket and token rules belong to [parsing](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-content); application field requirements are separate.
+An object resembles a [map](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-content) in answering “find a value by name.” Its storage method and duplicate-name behavior still need separate decisions.
+
+<a id="reading-connection-unicode-text"></a>
+
+Field names are text too. If an application wants certain spellings treated alike, [Unicode normalization](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) is an additional agreement beyond JSON.
+
+<a id="reading-connection-mqtt"></a>
+
+In [MQTT](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-content), a protocol delivering messages to subscribers through an intermediary, a topic names the subscription route; JSON describes the delivered data.
 
 <a id="reading-figure-1"></a>
 
@@ -206,13 +261,21 @@ A small set of textual data forms can carry nested records between independent p
 [human-readable text to store and transmit data objects…](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20%28JavaScript%20Object%20Notation).
 
 
-## Parsing is not acceptance
+## Read, then check the agreement
 
-Parsing checks quotation marks, separators and structure. The application then validates content: required fields, types and relationships between values. An absent field and a field containing null may have different meanings. A schema, a description of the allowed data structure that software can check, can express some requirements, but rules such as “end must follow start” still need an explicit decision.
+Parsing recognizes quotes, separators and nesting; a parser performs that work. Validation checks whether the data suits the application. A schema describes allowed fields and types, such as a required numeric moons field. JSON Schema expresses such requirements in JSON itself. A separate interoperability rule concerns names: RFC 8259 recommends avoiding duplicate names within an object. Otherwise programs may keep the first value, the last, every value, or reject the record.
+
+<a id="reading-connection-patterns-parsing"></a>
+
+Brackets and tokens, individual notation units, are checked during [parsing](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-content). Field and value requirements follow as another step.
 
 <a id="reading-connection-document-database"></a>
 
-A [document database](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-content) stores nested records and adds lookup, indexing and update rules.
+A [document database](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-content) stores nested records as documents and adds rules for finding, updating and sharing them.
+
+<a id="reading-connection-http"></a>
+
+For an [HTTP response](../read.html?doc=html/reading/http.en.md&lang=en#reading-content), a server’s answer to a resource request, transfer completion, status and data suitability are separate checks.
 
 <a id="reading-figure-2"></a>
 
@@ -229,17 +292,28 @@ A schema adds explicit expectations to a representation whose syntax alone leave
 [It provides a contract for the JSON data…](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20Schema%20specifies%20a%20JSON-based%20format).
 
 
-## Crossing between programs
+<a id="reading-quote-4"></a>
 
-A large integer can lose precision in a receiver with a different numeric representation. Dates, binary blocks and references to shared objects require additional conventions. When evolving a format, preserve existing field meanings and document additions. Readable text helps debugging, but compatibility comes from an agreement between the producer and the consumer.
+> The names within an object SHOULD be unique.
+
+[The names…](https://www.rfc-editor.org/rfc/rfc8259.html#section-4).
+
+
+## Written digits and the received number
+
+JSON retains a number’s decimal spelling, but a program chooses its own numeric type. Floating-point, a representation with a limited number of significant digits, may round a large integer, as the diagram shows. Sender and receiver therefore agree on range and precision. Dates, binary data and references to shared objects also need conventions beyond JSON. When a format evolves, existing fields should keep their meaning: a new name should not silently change an old unit of measurement.
 
 <a id="reading-connection-configuration"></a>
 
-A syntactically valid JSON [configuration](../read.html?doc=html/reading/configuration.en.md&lang=en#reading-content) can still contain an invalid volume or a missing path.
+In [configuration](../read.html?doc=html/reading/configuration.en.md&lang=en#reading-content), a collection of settings, valid JSON can still specify an unacceptable volume or a nonexistent path.
 
 <a id="reading-connection-binary-messages"></a>
 
-The same records can travel as [binary messages](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content); compactness does not remove schema and version agreements.
+The same records can travel as [binary messages](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content), with a specified byte representation. Compactness does not remove schema and version agreements.
+
+<a id="reading-connection-floating-point"></a>
+
+The difference between written digits and the received number becomes clearer through [floating-point](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content), whose numeric representation has finite precision.
 
 <a id="reading-figure-3"></a>
 
@@ -247,9 +321,9 @@ The same records can travel as [binary messages](../read.html?doc=html/reading/b
 
 In this numeric example, a receiver with insufficient precision rounds 9007199254740993 to 9007199254740992. JSON preserved the written digits, but successful parsing does not guarantee that the receiver's numeric type preserves their value.
 
-## Missing, null and a value
+## Absence, null and zero differ
 
-A schema is an agreement about permitted members and types. A JSON object may omit moons, contain moons: null, or contain the number 0. Those often mean “not supplied”, “explicitly empty” and “a known zero”. The parser does not choose these meanings for an application. Check presence and type first, then range, and only then update the program’s model.
+Moons may be absent, contain null, or contain the number 0. These are three states: “not supplied,” “explicitly empty” and “known zero,” if those are the meanings the application chooses. The cJSON examples build a parse tree, the in-memory result of parsing. Its root is the top element; lookup finds a field by name. Check parsing success first, then field presence and type, then range. A buffer holds input bytes, a pointer addresses a tree element, and the field-name C string ends with a zero byte. A memory leak occurs when allocated tree storage is no longer needed but is not released.
 
 <a id="reading-quote-3"></a>
 
@@ -299,9 +373,13 @@ Lookup distinguishes moons from Moons. The string "2" and a missing member fail 
 
 Missing, null and zero should not be silently collapsed into one value.
 
-## The tree has an owner; a lookup borrows
+## A found field lives with its tree
 
-A parse tree is the tree built by the parser. A lookup provides access to part of it without necessarily creating an independent copy. In cJSON, children belong to their parent. One Delete can therefore release everything owned by root. A pointer saved for later work will not survive that deletion. If data must live longer, choose a documented copy or ownership-transfer operation beforehand. [cJSON](https://github.com/DaveGamble/cJSON#working-with-the-data-structure).
+An owner is responsible for releasing data; ownership describes that responsibility. In this cJSON tree, a parent owns its ordinary children. Deleting root therefore releases the parts belonging to it. The item returned by lookup is borrowed here: access is borrowed without creating another owner. After root is deleted, a saved pointer to item is invalid. If the field must survive longer, documented copying or ownership transfer must happen before deletion. [cJSON ownership rules](https://github.com/DaveGamble/cJSON#working-with-the-data-structure).
+
+<a id="reading-connection-memory"></a>
+
+A borrowed item illustrates the difference between an address and [memory lifetime](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content): access to part of a tree ends with its owner.
 
 <a id="reading-example-json-delete"></a>
 
@@ -324,7 +402,54 @@ A lookup does not create a second independent owner.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Text, documents and formats / Structured documents](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-structured) · [How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-connection-json) · [How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en#reading-connection-json) · [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-json) · [How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-connection-json)
+<details>
+<summary>Back to Reading for the Curious (11)</summary>
+
+**index.en.md**
+
+- [Text, documents and formats / Structured documents](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-structured)
+
+**patterns-parsing.en.md**
+
+- [How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-connection-json)
+
+**configuration.en.md**
+
+- [How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en#reading-connection-json)
+
+**binary-messages.en.md**
+
+- [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-json)
+
+**document-database.en.md**
+
+- [How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-connection-json)
+
+**memory.en.md**
+
+- [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-json)
+
+**maps-hashes.en.md**
+
+- [How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-connection-json)
+
+**floating-point.en.md**
+
+- [How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-connection-json)
+
+**unicode-text.en.md**
+
+- [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-json)
+
+**http.en.md**
+
+- [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-json)
+
+**mqtt.en.md**
+
+- [How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-connection-json)
+
+</details>
 
 <details>
 <summary>Back to the full reference (164)</summary>
@@ -523,6 +648,10 @@ Sources, translations and rights
 
 3. cJSON — Working with the data structure — [Note that you have to delete them at…](https://github.com/DaveGamble/cJSON#working-with-the-data-structure).
 
+<a id="reading-source-4"></a>
+
+4. RFC 8259 — Objects — [The names…](https://www.rfc-editor.org/rfc/rfc8259.html#section-4).
+
 <details>
 <summary>Related materials (169)</summary>
 
@@ -702,5 +831,7 @@ Sources, translations and rights
 Wikipedia contributors: [JSON — contributors and revision history](https://en.wikipedia.org/wiki/JSON?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Dave Gamble and cJSON contributors: [cJSON — Working with the data structure](https://github.com/DaveGamble/cJSON). [Source terms](https://github.com/DaveGamble/cJSON#working-with-the-data-structure).
+
+Tim Bray, editor; IETF: [RFC 8259 — Objects](https://www.rfc-editor.org/rfc/rfc8259.html). [Source terms](https://trustee.ietf.org/license-info/).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

@@ -124,21 +124,58 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Хранение, упаковка и поиск / Сжатие и целостность](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-packing) · [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-archives) · [Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-connection-archives) · [Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-connection-archives)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Хранение, упаковка и поиск / Сжатие и целостность](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-packing)
+
+**compression.ru.md**
+
+- [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-archives)
+
+**files-paths.ru.md**
+
+- [Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-connection-archives)
+
+**checksums.ru.md**
+
+- [Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-connection-archives)
+
+**spreadsheets.ru.md**
+
+- [Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-connection-archives)
+
+**ssh-files.ru.md**
+
+- [Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru#reading-connection-archives)
+
+**sql.ru.md**
+
+- [Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-connection-archives)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как archive объединяет файлы и возвращает их при extraction
 
-Папка с картинками, звуками и описанием игры должна переехать одним файлом. Archive сохраняет не только содержимое, но и список его частей.
+Папка с картинками, звуками и описанием игры должна переехать одним файлом. Archive — упаковка отдельных записей с их именами и содержимым — сохраняет этот набор вместе. Рассмотрим, как он собирается и как затем вернуть нужные файлы в нужные места.
 
-## Упаковка и сжатие решают разные задачи
+## Из чего складывается archive
 
-Archive объединяет записи с именами и дополнительными сведениями. Compression уменьшает их представление. Эти действия могут сочетаться, но не обязаны: ZIP допускает разные способы хранения записей, а tar прежде всего описывает последовательность файлов и их metadata. Поэтому расширение само по себе не объясняет, можно ли быстро извлечь один маленький элемент.
+Каждая entry, отдельная запись archive, имеет имя, содержимое и metadata — дополнительные сведения, например время изменения или права доступа. Compression уменьшает запись данных; archiving объединяет записи в один пакет. Эти операции можно сочетать, но одна не требует другой.
+
+ZIP позволяет хранить каждую запись отдельно, со своим способом compression или без него. Из цитаты ниже следует полезное свойство: для чтения одного файла не всегда нужно распаковывать соседние. Формат и способ упаковки определяют это поведение надёжнее, чем одно расширение имени.
 
 <a id="reading-connection-compression"></a>
 
-Объединение файлов и [compression](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-content) — разные операции: archive может существовать и без сжатия.
+Объединение файлов и [compression, сжатие данных](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-content), — разные операции: archive может существовать и без сжатия.
+
+<a id="reading-connection-spreadsheets"></a>
+
+[XLSX workbook](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-content), файл электронной таблицы, — пример документа, чьи внутренние части упакованы в ZIP archive.
 
 <a id="reading-figure-1"></a>
 
@@ -153,13 +190,15 @@ Archive объединяет записи с именами и дополнит�
 перевод [ZIP files — archives, хранящие несколько файлов. ZIP…](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=.ZIP%20files%20are%20archives%20that%20store%20multiple%20files.).
 
 
-## Имена становятся путями
+## Когда имя записи становится путём
 
-При извлечении имя записи превращается в путь на диске. Его нужно проверить до создания файла: переход к родительской папке или абсолютный путь не должен неожиданно вывести запись за выбранное место. Отдельного решения требуют symbolic links — записи, ссылающиеся на другой path, — совпадающие имена и права доступа. Сохранить байты и безопасно восстановить дерево файлов — разные этапы.
+При извлечении entry name превращается в path — маршрут через каталоги к создаваемому файлу. Программа заранее выбирает корневую directory, место распаковки. Абсолютное имя или переход к родительской папке внутри archive не должны самовольно менять это место.
+
+Отдельные правила нужны для symbolic links, записей со ссылкой на другой path, для повторяющихся имён и прав доступа. Сначала определяется допустимое действие, затем создаётся файл. Такой порядок позволяет распаковать содержимое без неожиданной записи за пределами выбранной папки.
 
 <a id="reading-connection-files-paths"></a>
 
-Имя записи при извлечении превращается в [filesystem path](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-content), поэтому его нужно рассматривать относительно выбранного каталога.
+Имя записи при извлечении превращается в [filesystem path](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-content), путь к объекту файловой системы; его рассматривают относительно выбранного каталога.
 
 <a id="reading-figure-2"></a>
 
@@ -167,20 +206,19 @@ Archive объединяет записи с именами и дополнит�
 
 Содержимое archive не должно само выбирать произвольное место записи на машине получателя.
 
-<a id="reading-quote-2"></a>
+## Как проверить, что посылка полна
 
-> В конце ZIP file расположен directory. Он указывает, какие файлы входят в ZIP и где каждый находится. Благодаря этому ZIP reader может загрузить список файлов, не читая весь archive. ZIP archives могут также включать дополнительные данные, не относящиеся к самому ZIP archive.
+Listing — перечень записей — позволяет сравнить archive с ожидаемым набором до извлечения. Если игре нужны изображение, звук и описание, а listing содержит только две части, успешная распаковка не вернёт третью. Checksum, вычисленное контрольное значение, помогает обнаружить повреждение сохранённых bytes, но не подтверждает отправителя.
 
-перевод [В конце ZIP file расположен directory. Он указывает…](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=A%20directory%20is%20placed%20at%20the%20end%20of%20a%20ZIP%20file.).
-
-
-## Проверка завершённой посылки
-
-Список записей помогает обнаружить пропуски ещё до распаковки. Сверка checksum замечает часть повреждений, но не подтверждает надёжность отправителя. Для больших архивов нужны пределы общего размера и количества файлов, особенно после decompression. При резервном копировании полезно проверять восстановление: существование archive ещё не доказывает, что нужные данные удастся вернуть.
+Для backup, резервной копии, полезна пробная restoration — восстановление данных в отдельное место. Она проверяет не только наличие файла archive, но и возможность прочитать записи, их полноту и нужные metadata. На рисунке показаны эти два шага: сравнить состав и попробовать вернуть содержимое.
 
 <a id="reading-connection-checksums"></a>
 
-[Checksum](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-content) помогает заметить повреждение записи, но не доказывает, что archive прислал доверенный автор.
+[Checksum](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-content), контрольное значение по содержимому, помогает заметить повреждение записи, но не подтверждает доверенного автора archive.
+
+<a id="reading-connection-sql"></a>
+
+Для копии работающей database нужен её [backup protocol](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-content), документированный порядок получения согласованных данных.
 
 <a id="reading-figure-3"></a>
 
@@ -188,9 +226,18 @@ Archive объединяет записи с именами и дополнит�
 
 В нужном наборе три части, а в listing архива видны только две. Такое сравнение обнаруживает пропуск ещё до извлечения; затем пробное восстановление проверяет, что сохранённые части действительно удаётся вернуть.
 
-## Tar идёт последовательно, ZIP хранит свой index
+## Как записи размещены внутри файла
 
-Tar последовательно располагает headers и содержимое файлов; традиционный block занимает 512 bytes. ZIP хранит отдельные members и central directory, перечень записей для навигации по archive. Оба формата могут содержать много файлов, но упаковка и compression остаются разными операциями. Небольшой tar member может занимать намного больше своего payload из-за header, padding и завершающих blocks. [microtar](https://github.com/rxi/microtar#basic-usage).
+Tar последовательно размещает header каждой записи — служебную часть с именем и размером — и её payload, собственно содержимое. Традиционный block tar занимает 512 bytes; padding дополняет короткую запись до границы block. Поэтому файл из пяти bytes занимает в archive больше пяти.
+
+ZIP располагает central directory, перечень записей и их местоположений, ближе к концу archive. Это позволяет сначала найти запись, затем перейти к её данным. Примеры microtar ниже показывают последовательный путь: описать `moon.txt`, записать `hello`, завершить archive. [Работа с microtar](https://github.com/rxi/microtar#basic-usage).
+
+<a id="reading-quote-2"></a>
+
+> В конце ZIP file расположен directory. Он указывает, какие файлы входят в ZIP и где каждый находится. Благодаря этому ZIP reader может загрузить список файлов, не читая весь archive. ZIP archives могут также включать дополнительные данные, не относящиеся к самому ZIP archive.
+
+перевод [В конце ZIP file расположен directory. Он указывает…](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=A%20directory%20is%20placed%20at%20the%20end%20of%20a%20ZIP%20file.).
+
 
 <a id="reading-quote-3"></a>
 
@@ -203,7 +250,7 @@ Tar последовательно располагает headers и содер�
 
 ### Объявить файл внутри tar
 
-tar — открытый для записи microtar handle; name — C string moon.txt. Payload будет состоять из пяти bytes hello.
+Создаётся `notes.tar` для записи. Первая entry получит имя `moon.txt`; число `5` обещает пять bytes содержимого `hello`.
 
 ```lmx
 tar :archive.microtar\mtar_t
@@ -212,7 +259,7 @@ archive.microtar\mtar_open(@tar "notes.tar" "w")
 archive.microtar\mtar_write_file_header(@tar @name[0] 5)
 ```
 
-Header сохраняет имя и длину payload. Значение 5 относится к содержимому файла, а не ко всему размеру archive.
+После проверки открытия и записи header можно передавать payload. Его длина не включает header, padding и остальные части archive.
 
 <a id="reading-figure-4"></a>
 
@@ -224,7 +271,7 @@ Header сохраняет имя и длину payload. Значение 5 от�
 
 ### Записать обещанные bytes
 
-Предыдущий header записан успешно; payload указывает на пять bytes hello.
+Фрагмент открывает archive, описывает `moon.txt` и передаёт пять bytes `hello`. Каждый следующий шаг выполняется после проверки предыдущего.
 
 ```lmx
 tar :archive.microtar\mtar_t
@@ -234,7 +281,7 @@ archive.microtar\mtar_write_file_header(@tar "moon.txt" 5)
 archive.microtar\mtar_write_data(@tar @payload[0] 5)
 ```
 
-После успеха записано ровно заявленное содержимое. Tar дополняет запись до границы block; padding не является частью извлекаемого hello.
+Tar дополняет запись до границы block. При извлечении вернутся только пять заявленных bytes; padding не добавляет пробелы или нули к файлу.
 
 <a id="reading-figure-5"></a>
 
@@ -242,15 +289,21 @@ archive.microtar\mtar_write_data(@tar @payload[0] 5)
 
 Padding заполняет block; при извлечении возвращаются только пять bytes payload.
 
-## Извлечение превращает metadata в действия
+## Завершение и извлечение требуют своих проверок
 
-Member name, имя записи внутри archive, становится path при извлечении. Поэтому extractor заранее определяет корневую directory, допустимые имена, поведение links и предел суммарного output. Проверка checksum относится к целостности bytes, но не разрешает записывать файл в любое место. Для чтения без извлечения можно просматривать members по одному: так легче сохранить контроль над памятью и понять ошибку конкретной записи.
+Finalize записывает предусмотренный форматом конец archive. Close освобождает открытый handle, объект доступа к файлу. Это разные шаги, и их успех не отменяет ошибку более ранней записи. Только проверенная последовательность даёт завершённую посылку.
+
+При чтении можно обрабатывать entries по одной, не извлекая всё сразу на диск. При этом ограничивают число записей и суммарный output, размер восстановленных данных, в том числе после decompression — обратного развёртывания сжатой записи. Тогда даже большая посылка не заставляет безусловно увеличивать память и место на диске.
+
+<a id="reading-connection-ssh-files"></a>
+
+Готовый archive можно передать через [SFTP](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru#reading-content), protocol передачи файлов по защищённому соединению; завершение упаковки и удалённой записи проверяются отдельно.
 
 <a id="reading-example-archives-finish"></a>
 
 ### Поставить конец archive
 
-Все tar members уже записаны успешно; новых файлов не будет.
+После записи последней entry вызывается `finalize`: добавлять новые файлы в этот archive больше не планируется.
 
 ```lmx
 tar :archive.microtar\mtar_t
@@ -261,7 +314,7 @@ archive.microtar\mtar_write_data(@tar @payload[0] 5)
 archive.microtar\mtar_finalize(@tar)
 ```
 
-Finalize добавляет завершающие blocks. Затем проверяют результат и отдельно закрывают handle; формирование конца archive и освобождение ресурса — разные шаги.
+Finalize добавляет завершающие blocks. Проверяют результат и отдельно закрывают handle; завершённая структура archive и освобождённый ресурс — разные результаты.
 
 <a id="reading-figure-6"></a>
 
@@ -271,7 +324,38 @@ Finalize и close не подменяют проверку успеха пред
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Хранение, упаковка и поиск / Сжатие и целостность](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-packing) · [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-archives) · [Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-connection-archives) · [Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-connection-archives)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Хранение, упаковка и поиск / Сжатие и целостность](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-packing)
+
+**compression.ru.md**
+
+- [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-archives)
+
+**files-paths.ru.md**
+
+- [Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-connection-archives)
+
+**checksums.ru.md**
+
+- [Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-connection-archives)
+
+**spreadsheets.ru.md**
+
+- [Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-connection-archives)
+
+**ssh-files.ru.md**
+
+- [Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru#reading-connection-archives)
+
+**sql.ru.md**
+
+- [Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-connection-archives)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (232)</summary>

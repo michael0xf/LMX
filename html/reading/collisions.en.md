@@ -109,21 +109,27 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Images, interfaces and games / Geometry and game worlds](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-worlds) · [How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-connection-collisions) · [How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-connection-collisions)
+**Back to Reading for the Curious:** [Images, interfaces and games / Geometry and game worlds](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-worlds) · [How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-connection-collisions) · [How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-connection-collisions) · [How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-connection-collisions) · [How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-connection-collisions)
 
 <a id="reading-content"></a>
 
 # How programs detect shape intersections and triangulate contours
 
-Collision detection determines whether objects intersect. To keep a ball from passing through a wall, a program must determine whether their shapes meet. In a large world, it first pays to reject obviously distant pairs.
+A ball is moving towards a wall. Before stopping it or calculating a bounce, the program must determine whether their shapes meet. This is collision detection, the task of finding intersections. In a large scene, an accurate answer starts with a simple observation: objects far apart can be excluded from detailed testing.
 
 ## Start with a broad test
 
-A complex object can be enclosed in a simple box or another bounding volume. If the bounds do not intersect, the enclosed shapes cannot intersect. Overlapping bounds only identify candidates. A spatial structure finds these candidates without comparing every object against every other object on each scene update.
+The broad phase is a preliminary selection of pairs. It surrounds each object with a simple bounding shape, an enclosing outline or volume. A flat shape might use a rectangle containing it completely. If the bounds do not overlap, the enclosed shapes cannot overlap either. Overlapping bounds identify candidates only: empty corners may meet before the actual shapes do.
+
+A spatial structure finds such pairs quickly instead of comparing everything with everything on every update. The following passages place this step within computational geometry, computation about shapes and their arrangement. Besides a yes-or-no answer, collision detection can find where and when objects meet; physical simulation then uses that information to calculate motion.
 
 <a id="reading-connection-spatial-index"></a>
 
-A [spatial index](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-content) rejects distant objects early, leaving fewer pairs for exact testing.
+A [spatial index](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-content), a position-based lookup structure, helps the broad phase reject distant objects and leave fewer pairs for detailed tests.
+
+<a id="reading-connection-tilemaps"></a>
+
+In a [tile map](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-content), a cell-based game world, visible artwork and obstacles may belong to different layers. Game rules choose collision shapes, not decorative outlines.
 
 <a id="reading-figure-1"></a>
 
@@ -140,20 +146,6 @@ Contact testing can ask about place and time as well as a simple yes-or-no inter
 [if, when, and where two or more objects…](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#mw-content-text).
 
 
-## Then inspect the actual shape
-
-The next stage tests the geometry of selected pairs. In a convex shape, the line segment between any two of its points stays entirely within the shape. This simplifies geometric tests, so complex objects are often decomposed into convex parts. Triangulation turns contours into triangles, preserving the intended region when holes are handled correctly. These triangles serve rendering and geometric calculations, but do not themselves define physical behaviour.
-
-<a id="reading-connection-vectors-transforms"></a>
-
-Comparing shapes requires compatible coordinates, which is a job for [transformations](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content).
-
-<a id="reading-figure-2"></a>
-
-![Two testing stages](images/collisions-2.en.svg)
-
-Pair selection, geometric testing and physical response solve different problems.
-
 <a id="reading-quote-2"></a>
 
 A broad phase earns its speed by cheaply excluding pairs that cannot need a detailed test.
@@ -163,9 +155,38 @@ A broad phase earns its speed by cheaply excluding pairs that cannot need a deta
 [no further collision test is needed…](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#Broad_phase).
 
 
+## Then inspect the actual shape
+
+The narrow phase refines the selected pairs by testing the required geometry. A convex shape contains the whole line segment between any two of its points. That property simplifies testing. A complicated polygon, a many-sided shape, can be divided into convex pieces; triangulation divides its region into triangles while preserving boundaries and holes.
+
+The meaning of a solid must also be agreed. A closed outline may describe a filled object or only a thin boundary. The Box2D documentation below explicitly says its polygons are solid. That is a convention of this particular representation; drawing an outline does not establish it. Two objects that look identical may therefore obey different collision rules.
+
+<a id="reading-connection-vectors-transforms"></a>
+
+Before comparing objects, coordinate conventions must agree. [Transformations](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content), rules mapping between coordinate systems, let shapes be compared in one space.
+
+<a id="reading-connection-raster-vector"></a>
+
+In [rasterization](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-content), the same simple pieces determine covered pixels. Prepared geometry can therefore serve testing and drawing, although subsequent operations differ.
+
+<a id="reading-figure-2"></a>
+
+![Two testing stages](images/collisions-2.en.svg)
+
+Pair selection, geometric testing and physical response solve different problems.
+
+<a id="reading-quote-4"></a>
+
+> Polygons are solid and never hollow.
+
+[Polygons are…](https://box2d.org/documentation/md_collision.html#:~:text=Polygons%20are%20solid%20and%20never%20hollow).
+
+
 ## Contact has timing and consequences
 
-Testing only the current frame can miss an object that crosses a thin wall between updates. Continuous methods consider motion over an interval. After detection, a separate response determines stopping, sliding or bouncing. Consistent units, tolerances and contact conventions help avoid jitter and ambiguous boundary cases.
+Even an exact test of one instant can miss a meeting. A fast ball is before a thin wall in one frame—a scene state for a step—and beyond it in the next. Continuous collision detection considers motion over the interval and seeks a contact between those states. Finding contact still does not choose the response: stopping, sliding or bouncing.
+
+For a simple example, take circles, filled circular regions, of radius one with centres 1.5 apart. Their overlap, or penetration depth along the line of centres, is 2 − 1.5 = 0.5. A contact manifold describes the contact and may contain contact points, depth and a normal, their separating direction. The example checks geometry; velocities and masses are needed to calculate subsequent motion.
 
 <a id="reading-figure-3"></a>
 
@@ -177,7 +198,7 @@ The circle overlaps the wall in neither illustrated frame, but its path crosses 
 
 ### Moving changes the overlap
 
-Circles have radius 1 and centres (0,0), (1.5,0); contact is declared.
+The circles have radius one and centres (0,0), (1.5,0). Contact is already declared to receive the detected contact description.
 
 ```lmx
 Standard\assert(geo.collision\cute_c2\c2CircletoCircle(a b))
@@ -198,9 +219,11 @@ Full example: [more\_systems\_circle\_contact.lm3](../read.html?doc=docs%2Fcore_
 
 Penetration is initially 0.5; after moving x to 3 there is no overlap.
 
-## An overlap has a depth
+## From overlap to distance
 
-Two radius-one circles whose centres are 1.5 apart overlap by 0.5. A contact manifold adds a normal and penetration depth to a yes/no result. The normal indicates a separation direction, not a rebound velocity. Velocities, masses and material response are still needed. Detecting an overlap and simulating a collision therefore answer different questions.
+After the second circle moves to x = 3, its centre is farther away than the sum of the radii, so there is no overlap. This small example separates the geometric test from simulation. Similarly, the SDL operation finds the shared area of two rectangles without deciding how their associated objects move.
+
+Distance is another useful question before contact occurs. In the next fragment, a segment runs from (0, 0) to (4, 0), and the tested point is (2, 3). Its nearest point on the segment is (2, 0). The API returns squared distance, nine, which is convenient for comparisons without a square root. The distance itself is three.
 
 <a id="reading-quote-3"></a>
 
@@ -213,7 +236,7 @@ Two radius-one circles whose centres are 1.5 apart overlap by 0.5. A contact man
 
 ### The closest point below an object
 
-a, b, point and nearest are declared ccd_vec3_t values.
+a, b, point and nearest are already declared as ccd_vec3_t. The first two define the segment, and nearest will hold the closest point.
 
 ```lmx
 geo.collision\ccdVec3Set(@a 0 0 0)
@@ -237,13 +260,15 @@ The nearest point is (2,0,0); the API returns squared distance 9.
 
 ## Distance and triangulation answer other questions
 
-Point-to-segment distance is useful before contact, for example when checking clearance, the available gap. The closest point to (2, 3) on the segment from (0, 0) to (4, 0) is (2, 0), giving distance² = 9. Triangulation decomposes a polygon into triangles for subsequent work. Decomposition itself is neither a collision test nor a motion simulation.
+Distance supports clearance tests: checking the free space available for movement. Triangulation prepares a complicated region for later tests; the final example turns a square of area four into two triangles with the same total area. Neither a clearance measurement nor subdivision is a complete physics simulation.
+
+The chain is now complete. The broad phase keeps possible pairs, the narrow phase refines their geometry, and time-aware testing checks motion between states. Simulation can then use the contacts. Consistent units, small numerical tolerances and a clear convention for touching boundaries matter throughout; otherwise different parts of the program may disagree about whether objects met.
 
 <a id="reading-example-collisions-lmx-3"></a>
 
 ### Prepare a polygon for later tests
 
-Four corners describe a square of area 4.
+Four corners describe a square of area four. This prepares its subdivision rather than calculating body motion.
 
 ```lmx
 contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]
@@ -267,7 +292,7 @@ Two triangles describe the same region, without simulating motion.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Images, interfaces and games / Geometry and game worlds](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-worlds) · [How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-connection-collisions) · [How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-connection-collisions)
+**Back to Reading for the Curious:** [Images, interfaces and games / Geometry and game worlds](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-worlds) · [How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-connection-collisions) · [How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-connection-collisions) · [How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-connection-collisions) · [How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-connection-collisions)
 
 <details>
 <summary>Back to the full reference (260)</summary>
@@ -565,6 +590,10 @@ Sources, translations and rights
 
 3. SDL\_GetRectIntersection — [Calculate the intersection of two rectangles…](https://wiki.libsdl.org/SDL3/SDL_GetRectIntersection#:~:text=Calculate%20the%20intersection%20of%20two%20rectangles.).
 
+<a id="reading-source-4"></a>
+
+4. Box2D — Collision / Polygons — [Polygons are…](https://box2d.org/documentation/md_collision.html#:~:text=Polygons%20are%20solid%20and%20never%20hollow).
+
 <details>
 <summary>Related materials (103)</summary>
 
@@ -678,5 +707,7 @@ Sources, translations and rights
 Wikipedia contributors: [Collision detection — contributors and revision history](https://en.wikipedia.org/wiki/Collision_detection?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 SDL contributors: [SDL\_GetRectIntersection](https://wiki.libsdl.org/SDL3/SDL_GetRectIntersection). [Source terms](https://creativecommons.org/licenses/by/4.0/).
+
+Box2D contributors: [Box2D — Collision / Polygons](https://box2d.org/documentation/md_collision.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

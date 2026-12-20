@@ -2188,21 +2188,58 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Диалог с пользователем](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-interaction) · [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-gui) · [Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-connection-gui)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Изображения, интерфейсы и игры / Диалог с пользователем](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-interaction)
+
+**events-async.ru.md**
+
+- [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-gui)
+
+**html-dom.ru.md**
+
+- [Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-connection-gui)
+
+**configuration.ru.md**
+
+- [Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru#reading-connection-gui)
+
+**unicode-text.ru.md**
+
+- [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-gui)
+
+**fonts.ru.md**
+
+- [Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-connection-gui)
+
+**terminal.ru.md**
+
+- [Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru#reading-connection-gui)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как GUI, controls и устройства ввода связывают человека с программой
 
-GUI, graphical user interface, — графический способ взаимодействия с программой. Одну кнопку можно активировать мышью, клавишей или пальцем; разные события должны приводить к одному понятному действию и показывать его результат.
+Нажатие на кнопку должно вызывать понятное действие независимо от того, выбрана ли она мышью, клавиатурой или пальцем. GUI, graphical user interface, — графический способ общения с программой — связывает такие действия с видимыми controls: кнопками, полями и списками. Чтобы интерфейс ощущался цельным, нужно согласовать ввод, состояние программы и то, что человек видит после действия.
 
 ## Событие меняет состояние
 
-Окно получает события ввода. Программа определяет, какому элементу они предназначены, меняет состояние и перерисовывает нужное представление. Координаты указателя, нажатия клавиш и текстовый ввод — разные данные. Например, ввод буквы может включать раскладку и композицию символов, поэтому обработка только физических клавиш ещё не создаёт полноценное текстовое поле.
+Event — сообщение о произошедшем действии — приходит окну. Программа определяет получателя, меняет состояние и обновляет изображение. Координаты pointer, экранного указателя, нажатая клавиша и введённый текст сообщают разные вещи. Key event говорит о нажатии или отпускании клавиши; text input — о получившемся тексте с учётом раскладки и способа ввода. Для «é» может понадобиться несколько действий, поэтому одна клавиша не равна одной букве. Focus означает, что конкретный control выбран получателем клавиатурного ввода.
+
+Видимые знаки тоже выполняют разные роли. Icon — маленькое изображение действия или объекта; indicator показывает состояние, например ход загрузки. Secondary notation в следующей цитате означает дополнительные визуальные подсказки, такие как цвет или расположение. Они помогают прочитать экран, но само действие по-прежнему определяется состоянием программы.
 
 <a id="reading-connection-events-async"></a>
 
-Обработчик клика — один из участников [event loop](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-content); длительная работа в нём задерживает другие события.
+События обслуживает [event loop](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-content), повторяющийся цикл их получения и обработки. Долгая работа внутри обработчика клика задерживает и следующие действия пользователя.
+
+<a id="reading-connection-terminal"></a>
+
+[Terminal](../read.html?doc=html/reading/terminal.ru.md&lang=ru#reading-content), текстовое окно с состоянием экрана, предлагает другой вид взаимодействия. И там, и в GUI событие ввода нужно отличать от уже показанного результата.
 
 <a id="reading-figure-1"></a>
 
@@ -2219,11 +2256,13 @@ GUI, graphical user interface, — графический способ взаи�
 
 ## Два способа описать элементы
 
-Controls — элементы взаимодействия, например кнопки и текстовые поля. В retained mode библиотека сохраняет их дерево и свойства между обновлениями. В immediate mode — модели текущего описания controls — программа регулярно описывает, что следует показать сейчас. В обоих случаях состояние приложения должно оставаться согласованным. Выбранный файл, выделенный текст или открытая панель не должны неожиданно исчезать только из-за очередной перерисовки окна.
+Один и тот же экран можно описать по-разному. В retained mode библиотека хранит дерево controls и их свойства между обновлениями; программа сообщает, что изменилось. В immediate mode программа заново описывает нужные controls во время очередного обновления. Это различие способа описания интерфейса, а не права забывать введённые данные.
+
+Выбранный файл, текст поля и открытая панель должны сохраняться столько, сколько нужно задаче. Меняется только путь от этого состояния к экрану. Поэтому direct manipulation, непосредственное действие над видимыми элементами из следующей выдержки, возможно в обеих моделях: пользователь передвигает ползунок, а программа устойчиво хранит выбранное значение.
 
 <a id="reading-connection-html-dom"></a>
 
-В web interface [DOM](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-content) хранит структуру элементов, которую обновляет отображение состояния.
+В web page эту структуру хранит [DOM](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-content), дерево элементов документа. Обновлять дерево и сохранять данные пользователя — связанные, но разные обязанности.
 
 <a id="reading-figure-2"></a>
 
@@ -2240,7 +2279,9 @@ Controls — элементы взаимодействия, например к�
 
 ## Понятное действие имеет обратную связь
 
-Focus показывает, куда попадёт клавиатурная команда. Недоступные действия, ошибки и длительная работа требуют ясного отображения. Буфер обмена и системный выбор файла связывают программу с окружением. Полезно проверять не только красивый экран, но и весь путь: выбрать элемент, выполнить действие, увидеть результат и при необходимости повторить его другим устройством ввода.
+Видимое выделение focus помогает понять, куда попадёт следующая буква; положение мыши само по себе этого не определяет. Modifier keys — Shift, Ctrl и подобные клавиши — меняют смысл команд, но их состояние нужно отличать от уже составленного текста.
+
+В примере MicroUI context — объект с состоянием работы интерфейса — принимает text и состояния клавиш раздельно. После частей «hel» и «lo» в тексте оказывается «hello»; Ctrl остаётся нажатым, а Shift отпущен. Такой небольшой результат показывает связь события со состоянием лучше, чем неподвижный снимок красивого окна. Сообщение об ошибке или недоступная кнопка также должны объяснять, что изменилось и какое действие возможно дальше.
 
 <a id="reading-figure-3"></a>
 
@@ -2252,7 +2293,7 @@ Focus показывает, куда попадёт клавиатурная к�
 
 ### Text и modifiers идут отдельно
 
-Создаётся MicroUI context для событий из примера.
+Сначала создаётся MicroUI context, в котором будут собраны текст и состояния клавиш из примера.
 
 ```lmx
 context :ui.microui\mu_Context
@@ -2274,9 +2315,19 @@ Text становится hello; Ctrl остаётся held, а Shift отпущ
 
 Text становится hello; Ctrl остаётся held, а Shift отпущен.
 
-## Text input не равен нажатой клавише
+## От text input к редактируемому тексту
 
-Key event сообщает о физическом действии, а text input — о введённом тексте. Для «é» может понадобиться несколько действий или input method, система составления символов. MicroUI отдельно принимает text и key state; Nuklear отдельно хранит UTF-8 bytes и число code points. Поэтому удаление одного символа нельзя автоматически превращать в удаление одного byte. Focus, выбранный получатель ввода, решает, какому control достанется событие.
+Полученный текст нужно ещё правильно хранить и редактировать. Unicode задаёт code points, числовые позиции в общей системе символов. UTF-8 записывает один code point одним или несколькими bytes. Поэтому «AéB» занимает четыре bytes, хотя содержит три code points: удаление одного byte внутри «é» испортило бы запись. Пример Nuklear удаляет весь этот code point и получает «AB».
+
+Но и code point не всегда равен тому, что человек видит как один знак: буква с отдельным знаком ударения может состоять из нескольких. Grapheme cluster объединяет такую последовательность в единицу пользовательского редактирования. Наконец, callback — функция, вызываемая библиотекой при событии, — доставляет текст отдельно от физических клавиш; документация GLFW ниже подчёркивает именно это назначение.
+
+<a id="reading-connection-unicode-text"></a>
+
+[Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content) подробнее объясняет, почему code point, byte и воспринимаемый знак имеют разные границы. Это помогает выбрать единицу удаления в текстовом поле.
+
+<a id="reading-connection-fonts"></a>
+
+После text input начинается [shaping](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-content): выбор и размещение glyphs по введённому тексту. Принять правильные code points и красиво показать их — последовательные этапы.
 
 <a id="reading-quote-3"></a>
 
@@ -2285,11 +2336,18 @@ Key event сообщает о физическом действии, а text inp
 перевод [Небольшая библиотека immediate-mode UI…](https://github.com/rxi/microui#readme).
 
 
+<a id="reading-quote-4"></a>
+
+> Character callback предназначен для ввода текста Unicode.
+
+перевод [Character callback…](https://www.glfw.org/docs/latest/group__input.html#:~:text=The%20character%20callback%20is%20intended%20for%20Unicode%20text%20input).
+
+
 <a id="reading-example-gui-lmx-2"></a>
 
 ### Удалить é целиком
 
-Nuklear string использует заранее выделенные 32 bytes.
+Nuklear string получает buffer, область памяти на 32 bytes. В ней достаточно места для текста и операций примера.
 
 ```lmx
 memory :[32]char
@@ -2314,13 +2372,19 @@ AéB занимает 4 bytes и 3 code points; после удаления по
 
 ## Mouse, touch и controller выражают намерение по-разному
 
-Pointer — управляемая позиция — удобен для mouse и touch, а controller часто перемещает focus между controls. Clipboard переносит данные через системный обмен, file dialog возвращает выбор файла; оба действия должны завершаться понятным результатом, включая отмену. Immediate-mode GUI, интерфейс, заново описываемый при обновлении, всё равно хранит состояние редактирования и focus. «Рисовать каждый раз» не означает «забывать введённый текст».
+Mouse и touch дают pointer, управляемую позицию, а controller часто передвигает focus от одного control к другому. Оба пути должны приводить к тем же действиям. Clipboard — системный обмен данными между программами — переносит выбранное содержимое; file dialog — окно выбора файла — возвращает выбор или отмену. Отмена тоже полноценный результат, после которого прежнее состояние обычно остаётся доступным.
+
+Последний пример не открывает dialog, а временно меняет настройку библиотеки tinyfiledialogs и возвращает её прежнее значение. Это маленькая иллюстрация общей заботы о состоянии: локальное действие не должно незаметно менять поведение следующих действий. Такая предсказуемость связывает отдельные controls в понятный интерфейс.
+
+<a id="reading-connection-configuration"></a>
+
+Поле интерфейса часто меняет [configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru#reading-content). Проверка диапазона и согласованное применение набора нужны и при вводе мышью или клавиатурой.
 
 <a id="reading-example-gui-lmx-3"></a>
 
 ### Предпочтение dialog можно восстановить
 
-Это изменение настройки tinyfiledialogs; dialog не открывается.
+Фрагмент временно меняет настройку tinyfiledialogs. Само окно выбора здесь не открывается: проверяется сохранение и восстановление предпочтения.
 
 ```lmx
 original :int ui.tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole")
@@ -2343,7 +2407,38 @@ Standard\assert(ui.tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" ori
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Диалог с пользователем](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-interaction) · [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-gui) · [Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-connection-gui)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Изображения, интерфейсы и игры / Диалог с пользователем](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-interaction)
+
+**events-async.ru.md**
+
+- [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-gui)
+
+**html-dom.ru.md**
+
+- [Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-connection-gui)
+
+**configuration.ru.md**
+
+- [Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru#reading-connection-gui)
+
+**unicode-text.ru.md**
+
+- [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-gui)
+
+**fonts.ru.md**
+
+- [Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-connection-gui)
+
+**terminal.ru.md**
+
+- [Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru#reading-connection-gui)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (3524)</summary>
@@ -6001,6 +6096,10 @@ Standard\assert(ui.tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" ori
 
 3. MicroUI — перевод [Небольшая библиотека immediate-mode UI…](https://github.com/rxi/microui#readme).
 
+<a id="reading-source-4"></a>
+
+4. GLFW — Character callback — перевод [Character callback…](https://www.glfw.org/docs/latest/group__input.html#:~:text=The%20character%20callback%20is%20intended%20for%20Unicode%20text%20input).
+
 <details>
 <summary>Связанные материалы (2182)</summary>
 
@@ -8193,5 +8292,7 @@ Standard\assert(ui.tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" ori
 Wikipedia contributors: [Graphical user interface — авторы и история изменений](https://en.wikipedia.org/wiki/Graphical_user_interface?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 rxi: [MicroUI](https://github.com/rxi/microui). [Условия источника](https://github.com/rxi/microui/blob/master/LICENSE).
+
+GLFW contributors: [GLFW — Character callback](https://www.glfw.org/docs/latest/group__input.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

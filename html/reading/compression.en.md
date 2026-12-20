@@ -835,17 +835,58 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Storage, packaging and search / Compression and integrity](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-packing) · [How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en#reading-connection-compression) · [How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-connection-compression) · [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-compression) · [How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-connection-compression)
+<details>
+<summary>Back to Reading for the Curious (9)</summary>
+
+**index.en.md**
+
+- [Storage, packaging and search / Compression and integrity](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-packing)
+
+**archives.en.md**
+
+- [How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en#reading-connection-compression)
+
+**audio-formats.en.md**
+
+- [How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-connection-compression)
+
+**pixels.en.md**
+
+- [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-compression)
+
+**video-frames.en.md**
+
+- [How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-connection-compression)
+
+**binary-messages.en.md**
+
+- [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-compression)
+
+**scientific-arrays.en.md**
+
+- [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-compression)
+
+**memory.en.md**
+
+- [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-compression)
+
+**http.en.md**
+
+- [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-compression)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How repetition and probability help compress data
 
-Ten identical lines need not be written ten times. It can be shorter to store one line and describe where it repeats.
+Ten identical lines need not be stored ten times: one line and indications of where it repeats may suffice. Compression makes a representation smaller by using patterns like these. First decide whether every original byte must be recovered or whether losing some detail is acceptable.
 
-## Lossless: recover exactly
+## Lossless: recovering the original data
 
-Lossless compression reduces a representation while allowing every original byte to be recovered. Repeated fragments can be replaced by references, and frequent values can receive shorter codes. The decoder needs the same rules as the encoder. Already compressed or unpredictable input may barely shrink and can grow because of additional format metadata.
+Lossless compression permits exact recovery of the original bytes. An encoder creates the compressed representation, replacing repetition with a shorter description. A decoder reverses that transformation under the same rules. For example, instead of a second copy of a fragment, the encoder can record where an earlier copy can be found.
+
+The passage below describes this as removing redundancy, repeated information in the representation. Compression need not make every file smaller. With few useful patterns, or with data already compressed, the format’s bookkeeping can even make the result slightly larger.
 
 <a id="reading-connection-pixels"></a>
 
@@ -866,17 +907,19 @@ Lossless methods shorten a representation by exploiting redundancy while preserv
 [No information is lost in lossless compression…](https://en.wikipedia.org/wiki/Data_compression#:~:text=In%20information%20theory%2C%20data%20compression%2C%20source%20coding).
 
 
-## Lossy: choose an acceptable loss
+## Lossy: deciding which details may be lost
 
-Lossy compression discards distinctions considered less important for a particular task. This may be acceptable for a photograph but unsuitable for program source. Size, speed and fidelity form a tradeoff. Compare algorithms on representative inputs: a smooth image, a noisy recording and a table of repeated values behave very differently.
+Lossy compression deliberately does not preserve every original distinction. A photograph may lose barely visible detail in exchange for a smaller file; losing characters from source code changes the program itself. The task determines which losses are acceptable.
 
-<a id="reading-connection-archives"></a>
+Size, processing speed and fidelity, preservation of meaningful detail, are assessed together. A smooth drawing, a noisy recording and a table of repeated values behave differently. One measurement on an arbitrary file does not explain what a reader or listener will receive with real material.
 
-An [archive](../read.html?doc=html/reading/archives.en.md&lang=en#reading-content) organises files and names; compression may then encode their contents more compactly.
+<a id="reading-connection-audio-formats"></a>
+
+An [audio codec](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-content), a program encoding and reconstructing sound, determines which details the selected format preserves.
 
 <a id="reading-connection-video-frames"></a>
 
-A [video codec](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-content) can store changes relative to another frame, so a selected frame may not be independently decodable.
+A [video codec](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-content), a way to encode and reconstruct video, may store changes relative to other frames, the sequence’s individual images.
 
 <a id="reading-figure-2"></a>
 
@@ -893,13 +936,19 @@ Lossy methods make an application-dependent decision about which distinctions ma
 [Lossy compression reduces bits by removing unnecessary or…](https://en.wikipedia.org/wiki/Data_compression#:~:text=Lossy%20compression%20reduces%20bits%20by%20removing%20unnecessary).
 
 
-## Streams need limits too
+## Why a small input need not produce a small result
 
-Streaming processes input in pieces, although the decoder may retain a history window of recently reconstructed bytes or a dictionary that associates codes with data fragments. A small input can expand into a very large result, so set output limits and account for decompression work. Compression does not replace checksums, encryption or archiving. Those mechanisms provide different properties and can be combined with it.
+Streaming processes data in successive portions so the whole file need not remain in memory. The decoder can still retain a history window, a recently reconstructed portion, or a dictionary, a table of known sequences. Later portions refer to this information.
 
-<a id="reading-connection-audio-formats"></a>
+If a short description repeats many times, the total output, the reconstructed result, can become large. Limit total output size and decompression time as well as each input portion. A checksum, a check value for detecting corruption, encryption, protection of content with a key, and an archive, a package of files, solve other tasks. They can accompany compression, with each property chosen separately.
 
-For sound, distinguish lossless compression from an [audio codec](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-content) that may deliberately discard information.
+<a id="reading-connection-archives"></a>
+
+An [archive](../read.html?doc=html/reading/archives.en.md&lang=en#reading-content), one file containing named entries, handles packaging; compression can then encode those contents more compactly.
+
+<a id="reading-connection-scientific-arrays"></a>
+
+A [scientific dataset](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-content), measurements together with their descriptions, can be stored in compressed portions; reading a region reconstructs the portions it touches.
 
 <a id="reading-figure-3"></a>
 
@@ -907,9 +956,11 @@ For sound, distinguish lossless compression from an [audio codec](../read.html?d
 
 A small compressed input can produce a large output. The vertical mark limits the total result, not just the next input chunk; blocks beyond it represent output that must not grow the buffer without a bound.
 
-## Dictionary and entropy coding solve different tasks
+## Two ways to shorten the description
 
-A dictionary coder replaces repeated fragments with references to known bytes. The LZ family, including LZSS, uses this idea; LZMA adds its modelling and entropy coding, shorter representations for more likely symbols. DEFLATE combines LZ77 and Huffman coding. LZ4 chooses a different speed/size balance, while Zstandard combines several techniques. Algorithm names explain mechanisms, but representative data determines a practical choice.
+Dictionary coding replaces repeated fragments with references to already known data. The LZ family uses this idea. Entropy coding does another job: it assigns shorter codes to more frequent values to reduce the whole representation. Huffman coding is one such method, and DEFLATE combines it with LZ77. See [DEFLATE’s structure](https://www.rfc-editor.org/rfc/rfc1951.html#section-3.2).
+
+LZSS, LZMA, LZ4 and Zstandard develop and combine compression techniques differently. A name suggests the method’s family, while speed and size are measured on the intended data. The LZ4 examples first calculate a bound, an upper limit on required output space, so the encoder has enough memory.
 
 <a id="reading-quote-3"></a>
 
@@ -922,13 +973,13 @@ A dictionary coder replaces repeated fragments with references to known bytes. T
 
 ### Find an output-buffer bound
 
-input_size is a valid source-block size, for example 64 bytes.
+`input_size` is a valid source LZ4 block size, for example 64 bytes. Before compressing, find out how much space to allocate for the result.
 
 ```lmx
 capacity :int archive.lz4\compressBound(input_size)
 ```
 
-The result is an upper bound on output size, not the expected compression ratio. Allocate the buffer using this bound before compression.
+`capacity` is an upper size bound, not a predicted compression ratio. Allocate the output buffer from it even if a much smaller result is expected.
 
 <a id="reading-figure-4"></a>
 
@@ -940,7 +991,7 @@ The proportions are illustrative: a bound reserves room for valid input rather t
 
 ### Compress a block into an allocated buffer
 
-source contains source_size bytes; compressed has the capacity from compressBound. The surrounding operation returns int, with 1 reporting failure.
+`source` points to `source_size` input bytes. `compressed` has space obtained from `compressBound`; the surrounding operation returns `1` on failure.
 
 ```lmx
 compressed_size :int archive.lz4\compress_default(source compressed source_size capacity)
@@ -948,7 +999,7 @@ if: compressed_size = 0
     return: 1
 ```
 
-After the check, compressed_size is the number of bytes actually written. Transmit that length and contents, rather than the entire capacity.
+After the check, `compressed_size` gives the actual length. Store that length and those bytes, not the unused tail of the buffer.
 
 <a id="reading-figure-5"></a>
 
@@ -956,15 +1007,29 @@ After the check, compressed_size is the number of bytes actually written. Transm
 
 Unused buffer tail space is not part of the compressed block.
 
-## Blocks, streams and containers carry different information
+## What the return journey needs
 
-A raw block is compressed data without the complete exchange wrapper. A container can add sizes, a checksum and information about multiple blocks; a stream defines sequential processing. The zlib format wraps DEFLATE with its own header and checksum, while an LZ4 frame adds metadata to LZ4 blocks. Choose memory bounds before processing. Successful compression does not justify unbounded memory allocation during later decoding. [LZ4 API](https://github.com/lz4/lz4/blob/dev/lib/lz4.h).
+A raw block is a compressed portion without a complete outer wrapper and need not contain everything the decoder needs. A container, a wrapper format, can add lengths, a checksum and descriptions of several blocks. For example, the zlib format surrounds DEFLATE with a header and checksum, while an LZ4 frame adds information to LZ4 blocks.
+
+A buffer, an allocated memory area, has both a capacity and an actual used length. The examples pass the actual compressed block length. Decoding separately supplies the destination buffer’s capacity and checks the call result. See [the LZ4 API contract](https://github.com/lz4/lz4/blob/dev/lib/lz4.h).
+
+<a id="reading-connection-binary-messages"></a>
+
+A [binary message format](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content), rules for representing fields as bytes, supplies lengths and the compressed block boundary to the decoder.
+
+<a id="reading-connection-memory"></a>
+
+The distinction between buffer capacity and used length connects directly to [memory management](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content).
+
+<a id="reading-connection-http"></a>
+
+In a [transfer over HTTP](../read.html?doc=html/reading/http.en.md&lang=en#reading-content), a request-and-response protocol, compressed data size and reconstructed document size can differ greatly.
 
 <a id="reading-example-compression-decompress"></a>
 
 ### Restore a block into a bounded buffer
 
-compressed_size is the exact stored block length; restored has a known capacity. The surrounding operation returns int, with 1 reporting failure.
+`compressed_size` is the exact stored block length. `restored` has a preselected `restored_capacity`; the surrounding operation returns `1` on failure.
 
 ```lmx
 restored_size :int archive.lz4\decompress_safe(compressed restored compressed_size restored_capacity)
@@ -972,7 +1037,7 @@ if: restored_size < 0
     return: 1
 ```
 
-After the check, restored_size is the decoded byte count; a negative result is never used as a length. A raw LZ4 block does not contain both sizes, so its container must store or derive them.
+A nonnegative result is the reconstructed byte count. A negative result means failure and is never used as a length. The container’s contract supplies sizes; a raw LZ4 block does not itself store both.
 
 <a id="reading-figure-6"></a>
 
@@ -982,7 +1047,46 @@ Do not confuse a successful decoded size with a negative error code.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Storage, packaging and search / Compression and integrity](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-packing) · [How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en#reading-connection-compression) · [How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-connection-compression) · [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-compression) · [How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-connection-compression)
+<details>
+<summary>Back to Reading for the Curious (9)</summary>
+
+**index.en.md**
+
+- [Storage, packaging and search / Compression and integrity](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-packing)
+
+**archives.en.md**
+
+- [How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en#reading-connection-compression)
+
+**audio-formats.en.md**
+
+- [How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-connection-compression)
+
+**pixels.en.md**
+
+- [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-compression)
+
+**video-frames.en.md**
+
+- [How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-connection-compression)
+
+**binary-messages.en.md**
+
+- [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-compression)
+
+**scientific-arrays.en.md**
+
+- [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-compression)
+
+**memory.en.md**
+
+- [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-compression)
+
+**http.en.md**
+
+- [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-compression)
+
+</details>
 
 <details>
 <summary>Back to the full reference (1664)</summary>

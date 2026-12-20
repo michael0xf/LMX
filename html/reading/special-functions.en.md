@@ -10,21 +10,19 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Numbers and numerical methods / Functions and numerical geometry](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-functions) · [How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-connection-special-functions)
+**Back to Reading for the Curious:** [Numbers and numerical methods / Functions and numerical geometry](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-functions) · [How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-connection-special-functions) · [How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en#reading-connection-special-functions) · [How numerical solvers follow a system from its rate of change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-connection-special-functions)
 
 <a id="reading-content"></a>
 
 # Why numerical work needs special functions and where they appear
 
-Special functions are named functions recurring in important problems. Their names let us discuss complicated relationships without deriving the entire mathematical construction every time.
+Special functions are named mathematical relationships that recur in related problems. Instead of starting a derivation afresh for every oscillation, distribution or transport process, we can recognize a familiar form and use its established properties.
 
-## A name captures a recurring problem
+## Naming a recurring relationship
 
-Bessel functions describe, for example, oscillations in problems with cylindrical symmetry. The gamma function extends factorials to noninteger arguments: for integer `n ≥ 0`, `Γ(n + 1) = n!`. The error function relates to accumulated area under a bell-shaped Gaussian curve and appears in probability and heat-diffusion problems. These are different mathematical objects, not one universal algorithm. Selection begins with the model, its parameters and its boundary conditions.
+Bessel functions describe, for example, oscillations that depend on distance from an axis or centre. The gamma function extends the factorial, the product of integers from one through n, to a wider set of inputs. The error function relates to area beneath a Gaussian curve, a bell-shaped distribution curve.
 
-<a id="reading-connection-elementary-functions"></a>
-
-[Elementary functions](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-content) provide a familiar starting point for more specialised function families.
+These names connect mathematical analysis, the study of functions and change, with physics and geometry. More abstract functional analysis treats functions themselves as elements of spaces. For an application, the useful question is which relationship describes the problem at hand.
 
 <a id="reading-figure-1"></a>
 
@@ -41,9 +39,19 @@ A recognized name collects a function that recurs across significant mathematica
 [established names and notations due to their importance…](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#mw-content-text).
 
 
-## One formula may not work well everywhere
+## One function, several evaluation methods
 
-A series may converge quickly near one point and slowly elsewhere. Recurrences connect neighbouring values, but evaluation direction affects stability. An asymptotic approximation describes a function’s leading behaviour towards a limit, such as very large arguments, without evaluating every detail of the original expression. A library may therefore select different numerical methods across the domain while exposing one consistent function interface.
+A differential equation relates an unknown function to its rate of change; an integral accumulates values over a region. Many special functions arise from these tasks. A formula alone does not establish the best numerical method.
+
+A recurrence relates function values at neighbouring inputs. An asymptotic approximation describes leading behaviour towards a limit, such as a large input. A library can select different methods across the domain, the allowed input region, while exposing one function name.
+
+<a id="reading-connection-elementary-functions"></a>
+
+[Elementary functions, powers, exponentials and trigonometric relationships](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-content), provide basic building blocks; special functions often arise when integrating them or solving equations.
+
+<a id="reading-connection-differential-equations"></a>
+
+An [ODE relates a state to its rate of change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-content) and sometimes has a solution expressed by a special function. Known values can then check a numerical trajectory.
 
 <a id="reading-figure-2"></a>
 
@@ -60,9 +68,18 @@ These functions often connect a differential equation with an integral represent
 [appear as solutions of differential equations or integrals…](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#Tables_of_special_functions).
 
 
-## Domain and result scale matter
+<a id="reading-quote-4"></a>
 
-Absolute error measures the difference from the correct value; relative error compares that difference with the size of the correct value. Near a zero, relative error can therefore be large even when absolute error is small. Near singularities, values may grow rapidly. Sometimes a logarithm or scaled form is more useful. A sound example states the argument range, required accuracy and treatment of exceptional values as well as the function’s name.
+> Γ(z+1) = zΓ(z).
+
+[Γ(z+1) = zΓ(z)…](https://dlmf.nist.gov/5.5.E1).
+
+
+## Accuracy depends on scale
+
+Absolute error is the difference from the correct result. Relative error compares that difference with the result’s magnitude; the ratio becomes awkward near zero. A tolerance sets an acceptable discrepancy for a particular check.
+
+Gamma has useful known values: Γ(6) = 5! = 120 and Γ(1/2) = √π. One connects to integers, while the other shows the extension between them. The next excerpt stores them as double floating-point values with finitely many significant digits.
 
 <a id="reading-figure-3"></a>
 
@@ -74,7 +91,7 @@ Both rows differ from the correct value by 0.01. That is 0.01% of 100 but 100% o
 
 ### Gamma between integers
 
-The gamma function’s arguments and results are double values.
+Check gamma at an integer and a fractional input; double can represent an approximation to √π.
 
 ```lmx
 double:
@@ -84,7 +101,7 @@ Standard\assert(orders = 120.0)
 Standard\assert(math.fabs(half - math.sqrt(3.14159265358979323846)) < 1e-12)
 ```
 
-Γ(6) = 120 and Γ(1/2) = √π show two parts of one function.
+Γ(6) is checked by exact comparison, while Γ(1/2) allows a small representation error.
 
 Full example: [cephes-gamma-factorial.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-gamma-factorial.lm3&lang=en#line-7).
 
@@ -94,22 +111,21 @@ Full example: [cephes-gamma-factorial.lm3](../read.html?doc=docs%2Fcore_catalog%
 
 Γ(6) = 120 and Γ(1/2) = √π show two parts of one function.
 
-## Gamma extends the factorial
+## From a probability to a threshold
 
-For positive integer n, Γ(n + 1) = n!, hence Γ(6) = 120. But Γ(1/2) = √π shows that gamma is more than an integer multiplication loop. It has a domain and singularities where ordinary finite values are absent. For large arguments, log-gamma works with the logarithm of a result that may itself exceed the floating-point range.
+A cumulative distribution function, or CDF, gives the probability of a value at or below a threshold. A quantile asks the reverse question: which threshold corresponds to the chosen probability? For a normal distribution, the bell-shaped distribution, the mean locates the centre and the standard deviation measures spread.
 
-<a id="reading-quote-3"></a>
+With mean 100 and standard deviation 15, the 95% threshold is about 124.673. This follows from the chosen model. Calling the CDF back checks numerical consistency; whether the model fits measurements is a separate question.
 
-> Natural logarithm of gamma function
+<a id="reading-connection-random-sampling"></a>
 
-[Natural logarithm of gamma function…](https://netlib.org/cephes/doubldoc.html#lgam).
-
+CDFs and quantiles connect thresholds with probabilities. In [sampling, generating a collection of outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en#reading-content), the same distribution properties explain which outcomes should occur more often.
 
 <a id="reading-example-special-functions-lmx-2"></a>
 
 ### Find a 95% threshold
 
-The model has mean 100 and standard deviation 15.
+First ndtri finds the quantile of the standard normal distribution, with mean zero and standard deviation one. The result is then converted to the scale 100 + 15z.
 
 ```lmx
 double:
@@ -119,7 +135,7 @@ Standard\assert(math.fabs(cutoff - 124.67280440427209) < 1e-10)
 Standard\assert(math.fabs(math.ndtr(z) - 0.95) < 1e-12)
 ```
 
-Threshold ≈ 124.673 is checked by calling the normal CDF back.
+ndtr returns the probability at the computed z. Both checks concern the selected normal model.
 
 Full example: [cephes-normal-quantile.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-quantile.lm3&lang=en#line-7).
 
@@ -129,15 +145,24 @@ Full example: [cephes-normal-quantile.lm3](../read.html?doc=docs%2Fcore_catalog%
 
 Threshold ≈ 124.673 is checked by calling the normal CDF back.
 
-## Probability and quantile reverse the question
+## Zeros and large values
 
-A normal cumulative distribution function, CDF, gives the probability of falling at or below a threshold. A quantile reverses the question and selects a threshold for a probability. With mean 100 and standard deviation 15, a measure of spread, the 95% quantile is approximately 124.673. This describes the chosen mathematical model, not arbitrary measurements. The example checks the inverse relation with a numerical tolerance.
+A function’s zero is an input where its value is zero. The first positive zero of the Bessel function J₀ is near 2.4048255577. In an oscillation model, such a node can represent a position that remains still. The example checks both proximity to zero and signs on either side.
+
+At the other end of a problem, values can grow rapidly. Log-gamma computes the natural logarithm of gamma, allowing calculations with its scale when the value itself exceeds the numerical format. The natural logarithm uses base e. Singularities, exceptional inputs lacking an ordinary finite value, still require separate attention.
+
+<a id="reading-quote-3"></a>
+
+> Natural logarithm of gamma function
+
+[Natural logarithm of gamma function…](https://netlib.org/cephes/doubldoc.html#lgam).
+
 
 <a id="reading-example-special-functions-lmx-3"></a>
 
 ### The first zero of a Bessel function
 
-J₀ describes a recurring radial dependence.
+J₀ describes radial dependence in several oscillation models; node stores a known approximation to its first positive zero.
 
 ```lmx
 node :double 2.4048255576957728
@@ -147,7 +172,7 @@ Standard\assert(math.j0(2.0) > 0.0)
 Standard\assert(math.j0(3.0) < 0.0)
 ```
 
-Near 2.4048255577 the value changes sign; tolerance checks the selected node.
+The value is nearly zero at node, positive at two and negative at three. This connects the numerical check to the curve’s behaviour.
 
 Full example: [cephes-bessel-radial-node.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-bessel-radial-node.lm3&lang=en#line-7).
 
@@ -159,7 +184,7 @@ Near 2.4048255577 the value changes sign; tolerance checks the selected node.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Numbers and numerical methods / Functions and numerical geometry](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-functions) · [How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-connection-special-functions)
+**Back to Reading for the Curious:** [Numbers and numerical methods / Functions and numerical geometry](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-functions) · [How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-connection-special-functions) · [How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en#reading-connection-special-functions) · [How numerical solvers follow a system from its rate of change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-connection-special-functions)
 
 <details>
 <summary>Back to the full reference (182)</summary>
@@ -370,6 +395,10 @@ Sources, translations and rights
 
 3. Cephes: lgam — [Natural logarithm of gamma function…](https://netlib.org/cephes/doubldoc.html#lgam).
 
+<a id="reading-source-4"></a>
+
+4. NIST DLMF: gamma recurrence — [Γ(z+1) = zΓ(z)…](https://dlmf.nist.gov/5.5.E1).
+
 <details>
 <summary>Related materials (4)</summary>
 
@@ -384,5 +413,7 @@ Sources, translations and rights
 Wikipedia contributors: [Special functions — contributors and revision history](https://en.wikipedia.org/wiki/Special_functions?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Stephen L. Moshier: [Cephes: lgam](https://netlib.org/cephes/doubldoc.html). [Source terms](https://netlib.org/cephes/doubldoc.html#lgam).
+
+NIST Digital Library of Mathematical Functions: [NIST DLMF: gamma recurrence](https://dlmf.nist.gov/5.5.E1).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

@@ -11,21 +11,58 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Numbers and numerical methods / Numerical algorithms](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-algorithms) · [How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en#reading-connection-differential-equations) · [How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-connection-differential-equations) · [How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en#reading-connection-differential-equations) · [How feedback guides a system towards a target](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-connection-differential-equations)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Numbers and numerical methods / Numerical algorithms](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-algorithms)
+
+**integration.en.md**
+
+- [How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en#reading-connection-differential-equations)
+
+**optimization.en.md**
+
+- [How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-connection-differential-equations)
+
+**astronomy.en.md**
+
+- [How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en#reading-connection-differential-equations)
+
+**feedback-control.en.md**
+
+- [How feedback guides a system towards a target](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-connection-differential-equations)
+
+**special-functions.en.md**
+
+- [Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en#reading-connection-differential-equations)
+
+**music-synthesis.en.md**
+
+- [How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en#reading-connection-differential-equations)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How numerical solvers follow a system from its rate of change
 
-An ordinary differential equation, or ODE, relates a state to its rate of change. Given an initial state, a numerical method builds the system’s trajectory step by step.
+An ordinary differential equation, or ODE, specifies how a state changes instead of giving its whole trajectory in advance. The state might contain position and velocity, temperature or concentration. An initial value selects a starting point, and a numerical solver advances it step by step using the rule.
 
-## A rate rule replaces a ready-made trajectory
+## A state has a rate of change
 
-A motion state may include position and velocity, while its rate rule supplies acceleration. At each step a solver obtains derivatives for a proposed state and time. Initial conditions select one trajectory among many. Units must agree: velocity in metres per second cannot silently be combined with millisecond time steps.
+A derivative describes an instantaneous rate of change. In y′ = f(t, y), time t and current state y determine that rate. A solver is a numerical procedure that requests f at selected intermediate states. A callback supplies the rule to the library as a callable function.
+
+Ordinary means dependence on one independent variable, here time. A partial differential equation, PDE, relates changes in several variables, such as time and space. A stochastic differential equation, SDE, additionally includes a random component. The example below needs only an ordinary ODE.
 
 <a id="reading-connection-astronomy"></a>
 
-[Astronomy](../read.html?doc=html/reading/astronomy.en.md&lang=en#reading-content) illustrates why equations need an epoch and compatible initial parameters.
+In [astrometry, computing celestial positions](../read.html?doc=html/reading/astronomy.en.md&lang=en#reading-content), initial data comes with an epoch, the time it refers to. Without that time reference a trajectory cannot be matched to an observation.
+
+<a id="reading-connection-special-functions"></a>
+
+Recurring equations lead to [special functions, named mathematical relationships](../read.html?doc=html/reading/special-functions.en.md&lang=en#reading-content). A known solution expression supplies an independent check on a solver.
 
 <a id="reading-figure-1"></a>
 
@@ -42,13 +79,25 @@ The unknown is a function linked to its derivatives; the type of equation states
 [involves the derivatives of those functions…](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#mw-content-text).
 
 
-## Step size affects the result
+<a id="reading-quote-3"></a>
 
-Large steps save evaluations but may miss rapid changes. Small steps require more work. An adaptive solver estimates local error and adjusts steps to requested tolerances, limits on the estimated error. This does not automatically make the model accurate: measurement error, approximate forces and wrong initial conditions remain even with careful numerical integration.
+> dy/dt = f(t,y)
 
-<a id="reading-connection-integration"></a>
+[dy/dt = f(t,y)…](https://github.com/sdwfrost/liblsoda#liblsoda).
 
-[Numerical integration](../read.html?doc=html/reading/integration.en.md&lang=en#reading-content) helps explain the step from instantaneous rate to change over an interval.
+
+<a id="reading-quote-4"></a>
+
+> Solve an initial value problem for a system of ODEs.
+
+[Solve…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html#scipy.integrate.solve_ivp).
+
+
+## Steps adapt to the change
+
+An adaptive solver estimates the error of a step and changes its length. A relative tolerance sets an acceptable discrepancy relative to the state’s magnitude; an absolute tolerance gives a useful threshold near zero. They concern estimated numerical error, not errors in the underlying physical model.
+
+Requested output times, the moments at which results are returned, need not coincide with internal steps. The solver can perform several evaluations between visible observations. Units must also agree: a rate per second requires time measured in seconds.
 
 <a id="reading-figure-2"></a>
 
@@ -65,17 +114,15 @@ Rates of change become a language for modelling systems that evolve.
 [describes dynamically changing phenomena, evolution, and variation…](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#Context).
 
 
-## Some systems need specialized treatment
+## When stability requires tiny steps
 
-Stiffness can force some methods to take much smaller steps for stability than the visible motion suggests. An implicit method defines the next step through an equation in which the new, still unknown state participates in calculating the rate of change. This can help stability, but each step requires solving an additional equation or system of equations. Events such as boundaries, mode changes or stopping conditions need attention. Check known invariants and compare solutions obtained with stricter tolerances.
+Stiffness occurs when some methods need very small steps for stability even along a seemingly smooth part of the solution. An implicit method includes the still-unknown new state in the step’s own equation. Solving that coupled equation costs work but may permit a larger stable step.
 
-<a id="reading-connection-optimization"></a>
+For a check, use decay governed by y′ = −y with y(0) = 1. Its exact solution exp(−t) is known. LSODA, a solver that automatically selects a mode for different problem behaviour, receives this rule and the specified tolerances.
 
-[Optimization](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-content) uses model solutions to find parameters consistent with observations.
+<a id="reading-connection-music-synthesis"></a>
 
-<a id="reading-connection-feedback-control"></a>
-
-[Feedback control](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-content) uses a dynamic model to choose actions on an observed process.
+String vibration or sound decay can also be described by a state and its change. In [sound synthesis, producing sound computationally](../read.html?doc=html/reading/music-synthesis.en.md&lang=en#reading-content), such a model becomes a sequence of audible values.
 
 <a id="reading-figure-3"></a>
 
@@ -87,7 +134,7 @@ In an implicit step, the unknown new state participates in the derivative, which
 
 ### Supply the rate and tolerances
 
-context and options are zeroed; rtol=[10⁻⁹], atol=[10⁻¹¹], state=[1], time=0.
+context and options are zeroed. Initial state=[1] is supplied at time=0; rtol=[10⁻⁹] and atol=[10⁻¹¹] set relative and absolute tolerances.
 
 ```lmx
 context\function := LsodaNative.decayDerivative()
@@ -99,7 +146,7 @@ options\atol := @atol[0]
 Standard\assert(math.ode\lsoda_prepare(@context @options))
 ```
 
-The callback supplies y′=−y; preparing the solver does not yet advance time.
+decayDerivative supplies y′=−y. Preparation connects the rule, state and settings; time has not advanced yet.
 
 Full example: [more\_science\_exponential\_decay.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exponential_decay.lm3&lang=en#line-16).
 
@@ -109,22 +156,25 @@ Full example: [more\_science\_exponential\_decay.lm3](../read.html?doc=docs%2Fco
 
 The callback supplies y′=−y; preparing the solver does not yet advance time.
 
-## Decay provides a checkable solver example
+## Comparing a trajectory with a known answer
 
-For y′ = −y with initial value y(0) = 1, the exact solution is exp(−t), approximately 0.135335 at t = 2. The LSODA example supplies a derivative callback, a function evaluating the right-hand side, and compares the numerical result with that value. The initial condition is essential: one derivative rule describes an entire family of trajectories.
+At t = 2, exp(−2) is approximately 0.135335. The initial condition matters: without it, y′ = −y describes many different curves. Changing the starting value changes the result even when the derivative callback stays the same.
 
-<a id="reading-quote-3"></a>
+Stricter tolerances can test the numerical answer’s sensitivity to settings. If the rule itself changes abruptly, that discontinuity is usually handled as an integration boundary, with an explicitly supplied state starting the next interval.
 
-> dy/dt = f(t,y)
+<a id="reading-connection-optimization"></a>
 
-[dy/dt = f(t,y)…](https://github.com/sdwfrost/liblsoda#liblsoda).
+If the rate rule has unknown parameters, [optimization fits them to a numerical objective](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-content) using observations. Model error and numerical solution error remain distinct.
 
+<a id="reading-connection-feedback-control"></a>
+
+In [feedback control, control based on observed results](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-content), the applied action changes the equation’s right-hand side. The next measurement shows the actual response.
 
 <a id="reading-example-differential-equations-lmx-2"></a>
 
 ### Advance to t = 2
 
-The solver is prepared with initial value y(0)=1.
+Advance the prepared problem from y(0)=1 to t=2.
 
 ```lmx
 Standard\assert(math.ode\lsoda(@context @state[0] @time 2) = 2)
@@ -133,7 +183,7 @@ Standard\assert(math.fabs(state[0] - math.exp(-2.0)) < 2e-9)
 math.ode\lsoda_free(@context)
 ```
 
-The numerical result is compared with exp(−2), then resources are released.
+The checks establish successful completion, the requested time and agreement with exp(−2). Solver storage is then released.
 
 Full example: [more\_science\_exponential\_decay.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exponential_decay.lm3&lang=en#line-23).
 
@@ -143,15 +193,21 @@ Full example: [more\_science\_exponential\_decay.lm3](../read.html?doc=docs%2Fco
 
 The numerical result is compared with exp(−2), then resources are released.
 
-## Tolerance controls error, not a fixed time step
+## A value at a time and an accumulated total
 
-Relative tolerance scales error against the state’s magnitude; absolute tolerance supplies a useful threshold near zero. A solver may take several internal steps between requested output times. Stiffness occurs when different time scales force a simple method to use tiny steps for stability, affecting algorithm choice. At a discontinuity, an abrupt rule change, integration is usually split and the new state supplied explicitly.
+For a decaying quantity we can ask not only for y(2), but also for the total beneath the whole curve. An integral accumulates small contributions over time; for exp(−t) from zero to +∞, it equals one. Infinite duration need not imply an infinite total.
+
+This is a quadrature task: numerical evaluation of an integral from function values. The same model connects two subjects: an ODE reconstructs a trajectory from a rate rule, and integration accumulates that trajectory’s contribution.
+
+<a id="reading-connection-integration"></a>
+
+Once the trajectory is available, [numerical integration accumulates its contributions](../read.html?doc=html/reading/integration.en.md&lang=en#reading-content). The value y(2) and the total area under y(t) answer different questions.
 
 <a id="reading-example-differential-equations-lmx-3"></a>
 
 ### Area under the same decay
 
-This asks a different question: the integral of exp(−t) on [0,+∞), not its value at t=2.
+The exponentialIntegrand callback evaluates the same exp(−t), but now all contributions from zero to +∞ are needed.
 
 ```lmx
 error :double
@@ -161,7 +217,7 @@ Standard\assert(status = 0 && evaluations > 0)
 Standard\assert(math.fabs(integral - 1) < 1e-9 && error < 1e-9)
 ```
 
-A finite total area of one coexists with decay over infinite time.
+The computed area is checked against one. This asks a different question of the same function rather than repeating the calculation of y(2).
 
 Full example: [more\_science\_infinite\_decay\_integral.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_infinite_decay_integral.lm3&lang=en#line-7).
 
@@ -173,7 +229,38 @@ A finite total area of one coexists with decay over infinite time.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Numbers and numerical methods / Numerical algorithms](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-algorithms) · [How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en#reading-connection-differential-equations) · [How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-connection-differential-equations) · [How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en#reading-connection-differential-equations) · [How feedback guides a system towards a target](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-connection-differential-equations)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Numbers and numerical methods / Numerical algorithms](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-algorithms)
+
+**integration.en.md**
+
+- [How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en#reading-connection-differential-equations)
+
+**optimization.en.md**
+
+- [How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-connection-differential-equations)
+
+**astronomy.en.md**
+
+- [How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en#reading-connection-differential-equations)
+
+**feedback-control.en.md**
+
+- [How feedback guides a system towards a target](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-connection-differential-equations)
+
+**special-functions.en.md**
+
+- [Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en#reading-connection-differential-equations)
+
+**music-synthesis.en.md**
+
+- [How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en#reading-connection-differential-equations)
+
+</details>
 
 <details>
 <summary>Back to the full reference (14)</summary>
@@ -216,6 +303,10 @@ Sources, translations and rights
 
 3. liblsoda: initial-value equation — [dy/dt = f(t,y)…](https://github.com/sdwfrost/liblsoda#liblsoda).
 
+<a id="reading-source-4"></a>
+
+4. SciPy: initial-value integration — [Solve…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html#scipy.integrate.solve_ivp).
+
 <details>
 <summary>Related materials (5)</summary>
 
@@ -231,5 +322,7 @@ Sources, translations and rights
 Wikipedia contributors: [Ordinary differential equation — contributors and revision history](https://en.wikipedia.org/wiki/Ordinary_differential_equation?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 liblsoda contributors; Linda Petzold and Alan Hindmarsh (LSODA): [liblsoda: initial-value equation](https://github.com/sdwfrost/liblsoda). [Source terms](https://github.com/sdwfrost/liblsoda#liblsoda).
+
+SciPy community: [SciPy: initial-value integration](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

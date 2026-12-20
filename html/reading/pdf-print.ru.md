@@ -426,21 +426,21 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Текст, документы и форматы / Документы для человека](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-publishing) · [Как Markdown помогает писать связные документы](../read.html?doc=html/reading/markdown.ru.md&lang=ru#reading-connection-pdf-print) · [Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-connection-pdf-print) · [Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-connection-pdf-print)
+**К разделам занимательного чтения:** [Текст, документы и форматы / Документы для человека](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-publishing) · [Как Markdown помогает писать связные документы](../read.html?doc=html/reading/markdown.ru.md&lang=ru#reading-connection-pdf-print) · [Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-connection-pdf-print) · [Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-connection-pdf-print) · [Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-connection-pdf-print) · [Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru#reading-connection-pdf-print)
 
 <a id="reading-content"></a>
 
 # Как PDF сохраняет layout, text и graphics страницы
 
-На другом компьютере плакат должен сохранить подписи, рисунки и номера страниц. PDF описывает layout — расположение содержимого на каждой странице. Это размещение можно воспроизвести отдельно от редактора.
+На другом компьютере плакат должен сохранить подписи, рисунки и номера страниц. PDF (Portable Document Format) описывает layout — расположение содержимого на странице. Благодаря этому размещение воспроизводится отдельно от редактора, в котором сделан документ.
 
-## Страница как сцена
+## Страница объединяет разные объекты
 
-PDF размещает текст, vector paths и raster images в координатах страницы. Vector line задаётся геометрией, а фотография — сеткой pixels. При увеличении эти объекты ведут себя по-разному. Fonts и другие ресурсы помогают воспроизвести вид документа без исходной программы, но их доступность и включение в файл нужно проверять.
+Vector path задаёт контур геометрией, например линиями и кривыми. Raster image хранит сетку pixels, цветовых элементов изображения. Font определяет glyphs, рисунки букв и знаков. PDF размещает все эти объекты в общей системе координат. Fixed layout означает закреплённое расположение: при увеличении страницы взаимные позиции сохраняются. Чтобы воспроизвести текст, нужны также ресурсы font; одной записи координат недостаточно. В цитате PostScript назван предшествующим языком описания страниц, а ISO 32000 — стандартом PDF.
 
 <a id="reading-connection-markdown"></a>
 
-[Markdown](../read.html?doc=html/reading/markdown.ru.md&lang=ru#reading-content) хранит структуру исходного текста; при выпуске PDF к ней добавляется конкретная разбивка на страницы.
+[Markdown](../read.html?doc=html/reading/markdown.ru.md&lang=ru#reading-content) хранит смысловую структуру текста простыми знаками. При выпуске PDF к ней добавляют конкретные размеры и разбивку на страницы.
 
 <a id="reading-connection-fonts"></a>
 
@@ -463,9 +463,13 @@ PDF размещает текст, vector paths и raster images в коорди
 перевод [Portable Document Format, или PDF, стандартизованный как ISO…](https://en.wikipedia.org/wiki/PDF#:~:text=Portable%20Document%20Format%20%28PDF%29%2C%20standardized%20as%20ISO%2032000).
 
 
-## Видимый порядок и смысловой порядок
+## Место на странице и порядок чтения
 
-То, что выглядит абзацем, внутри может состоять из множества отдельно расположенных фрагментов. Поэтому копирование текста не всегда восстанавливает естественный порядок чтения. Структурные метки, закладки и описания изображений помогают доступности и навигации. Красивая страница ещё не гарантирует документ, удобный для поиска, чтения вслух или последующей обработки.
+Reading order определяет, в какой последовательности читать фрагменты. Их геометрическое соседство не всегда даёт ответ: сначала может идти левая колонка целиком, затем правая. Tagged PDF добавляет structure tags, сведения о роли и связях частей документа. Это помогает text extraction, извлечению текста, и accessibility, доступу к содержимому разными способами. Например, screen reader — программа озвучивания — нуждается в логическом порядке и описаниях изображений. Внешне красивое размещение само по себе этих сведений не создаёт.
+
+<a id="reading-connection-xml"></a>
+
+Дерево ролей в Tagged PDF полезно сравнить с [XML structure](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-content): смысловое родительство не выводится из одного расстояния между кусочками текста.
 
 <a id="reading-figure-3"></a>
 
@@ -480,9 +484,13 @@ PDF размещает текст, vector paths и raster images в коорди
 перевод [Tagged PDF, описанный в clause 14.8 ISO 32000…](https://en.wikipedia.org/wiki/PDF#:~:text=A%20tagged%20PDF%20%28see%20clause%2014.8%20in%20ISO%2032000%29).
 
 
-## От файла к бумаге
+## Масштаб сохраняет геометрию, но меняет видимые детали
 
-Перед печатью важны размер страницы, поля, разрешение картинок и выбранное масштабирование. Один и тот же рисунок можно оставить vector или заранее превратить в pixels; второй вариант ограничивает увеличение. При создании документа полезно проверить не только наличие страниц, но и обрезание текста, читаемость мелких подписей и реальную последовательность чтения.
+Перед печатью выбирают размер бумаги, поля и масштаб. Vector graphics можно заново отрисовать с нужной детализацией, а у raster image остаётся исходное число pixels: сильное увеличение делает их заметнее. Resolution — количество элементов изображения на выбранную длину или размер — поэтому оценивается для конечной печати. Та же страница на телефоне будет уменьшена. Проверка должна учитывать и целое размещение, и мелкий текст: корректный файл может содержать нечитаемую подпись или обрезанную строку.
+
+<a id="reading-connection-barcodes"></a>
+
+Если на странице есть [barcode](../read.html?doc=html/reading/barcodes.ru.md&lang=ru#reading-content), машиночитаемый код, его масштаб и свободные поля участвуют в чтении сканером. Пригодная для глаза миниатюра может оказаться непригодной для декодирования.
 
 <a id="reading-figure-2"></a>
 
@@ -490,9 +498,9 @@ PDF размещает текст, vector paths и raster images в коорди
 
 Воспроизведение layout требует учитывать fonts, масштаб и конечное разрешение.
 
-## Page coordinates — договор о размещении
+## Point задаёт измерение страницы
 
-Point — единица страницы, равная 1/72 inch. Размер font, координаты baseline и толщина line относятся к этой системе, а не к pixels конкретного экрана. В PDFGen позиция текста задаётся относительно нижней части страницы. Поэтому одинаковый PDF может отображаться в разных масштабах, сохраняя взаимное положение элементов. Чтобы подпись и график совпали, им нужны одна система координат и один способ перевода измерений. [PDFGen](https://github.com/AndreRenaud/PDFGen#pdfgen).
+В показанных PDFGen pages point равен 1/72 inch, то есть примерно 0,353 mm. Размер font, координаты baseline — линии, относительно которой располагаются буквы, — и толщина штриха используют эти единицы. PDFGen отсчитывает вертикальные позиции от нижнего края страницы. Поэтому координаты (50,20) обозначают место, а размер 12 — масштаб текста; это разные величины. C string с надписью хранит символы до нулевого byte. Для текста и рисунка выбирают одну систему координат, чтобы они совпали при любом увеличении.
 
 <a id="reading-quote-3"></a>
 
@@ -542,9 +550,9 @@ document.pdf\pdfgen\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 PdfgenNative.
 
 150 − 50 = 100, а y не меняется: линия горизонтальна.
 
-## Сохранить scene и сделать её читаемой
+## Сохранить файл и проверить чтение
 
-PDF page хранит команды размещения текста и graphics. Если расположить слова по отдельности ради красивой картинки, порядок извлечения текста может стать неожиданным. Для поиска, копирования и assistive technology важны доступные текстовые данные и reading order. Font coverage, наличие нужных glyphs, проверяется на реальном наборе символов; отсутствие ошибки у функции добавления текста ещё не гарантирует, что все буквы отобразятся правильно.
+Font coverage — наличие нужных glyphs — проверяется на настоящем тексте, особенно при смешении письменностей. Затем проверяют reading order, переносы, края страницы и пробную печать. Возвращённый status сообщает результат операции записи, а не качество всего документа. Наконец, созданный document освобождают после завершения работы. Так у плаката есть две законченные истории: программа успешно создала файл, а человек действительно может прочитать то, что в нём размещено.
 
 <a id="reading-example-pdf-print-save"></a>
 
@@ -568,7 +576,7 @@ document.pdf\pdfgen\pdf_save(pdf @filename[0])
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Текст, документы и форматы / Документы для человека](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-publishing) · [Как Markdown помогает писать связные документы](../read.html?doc=html/reading/markdown.ru.md&lang=ru#reading-connection-pdf-print) · [Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-connection-pdf-print) · [Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-connection-pdf-print)
+**К разделам занимательного чтения:** [Текст, документы и форматы / Документы для человека](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-publishing) · [Как Markdown помогает писать связные документы](../read.html?doc=html/reading/markdown.ru.md&lang=ru#reading-connection-pdf-print) · [Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-connection-pdf-print) · [Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-connection-pdf-print) · [Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-connection-pdf-print) · [Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru#reading-connection-pdf-print)
 
 <details>
 <summary>К разделам полной справки (416)</summary>

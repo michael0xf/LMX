@@ -2188,21 +2188,58 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Images, interfaces and games / User interaction](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-interaction) · [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-gui) · [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-gui)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Images, interfaces and games / User interaction](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-interaction)
+
+**events-async.en.md**
+
+- [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-gui)
+
+**html-dom.en.md**
+
+- [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-gui)
+
+**configuration.en.md**
+
+- [How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en#reading-connection-gui)
+
+**unicode-text.en.md**
+
+- [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-gui)
+
+**fonts.en.md**
+
+- [How fonts turn characters into shapes and lines on the screen](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-connection-gui)
+
+**terminal.en.md**
+
+- [How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en#reading-connection-gui)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How windows, controls and input devices connect people to programs
 
-A graphical user interface (GUI) lets people operate a program through visible controls. A button looks simple until someone activates it with a mouse, a key or a finger. An interface must connect different events to one understandable action and show the result.
+Pressing a button should produce a clear action whether it was selected with a mouse, keyboard or finger. A GUI, or graphical user interface, is a visual way to interact with a program; it connects actions to controls such as buttons, fields and lists. A coherent interface keeps input, application state and the visible result in agreement.
 
 ## Events change state
 
-A window receives input events. The program identifies their target, changes state and redraws the relevant view. Pointer coordinates, key presses and text input are different data. Entering a letter may involve keyboard layout and composition, so handling physical keys alone does not produce a complete text field.
+An event is a message about something that happened. It reaches the window; the program identifies a recipient, changes state and updates the image. Coordinates of a pointer, an on-screen pointing position, a pressed key and entered text report different things. A key event reports a press or release, while text input reports resulting text after keyboard-layout and input-method rules. Entering “é” may take several actions, so one key is not one letter. Focus means that a particular control is selected to receive keyboard input.
+
+Visible marks also have different roles. An icon is a small image representing an action or object; an indicator shows state, such as loading progress. Secondary notation in the next quotation means additional visual cues, such as colour or placement. These help the reader understand the screen, while the application’s state still determines the action.
 
 <a id="reading-connection-events-async"></a>
 
-A click handler participates in the [event loop](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content); lengthy work there delays other events.
+An [event loop](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content) repeatedly receives and handles events. Long work inside a click handler also delays the user’s following actions.
+
+<a id="reading-connection-terminal"></a>
+
+A [terminal](../read.html?doc=html/reading/terminal.en.md&lang=en#reading-content), a stateful text screen, offers another interaction style. Both terminals and GUIs distinguish input events from the displayed result.
 
 <a id="reading-figure-1"></a>
 
@@ -2221,11 +2258,13 @@ A GUI makes actions available through visible controls and indicators rather tha
 
 ## Two ways to describe controls
 
-Controls are interaction elements such as buttons and text fields. In retained mode, the library keeps their tree and properties between updates. In immediate mode, the program regularly describes what should appear now. Both require consistent application state. A selected file, text selection or open panel should not disappear merely because the window is redrawn. The choice changes ownership and update patterns, not the need for state.
+The same screen can be described in different ways. In retained mode, the library keeps a control tree and properties between updates; the program reports changes. In immediate mode, the program describes the required controls again during each update. This distinguishes interface-description styles, not whether entered information may be forgotten.
+
+A selected file, field contents and an open panel must survive for as long as the task needs them. Only the route from state to screen changes. Direct manipulation, acting on visible elements as described in the next passage, is possible in both models: the user moves a slider, and the program reliably retains its value.
 
 <a id="reading-connection-html-dom"></a>
 
-In a web interface, the [DOM](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-content) holds the element structure updated from application state.
+A web page stores this structure in the [DOM](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-content), its document-element tree. Updating the tree and preserving user data are related but separate responsibilities.
 
 <a id="reading-figure-2"></a>
 
@@ -2244,7 +2283,9 @@ The interaction idea applies across many device sizes and purposes.
 
 ## Actions need feedback
 
-Focus identifies the destination of keyboard input. Disabled actions, errors and lengthy work need clear feedback. Clipboard operations and file dialogs connect an application to its environment. Review complete paths: select a control, act, observe the result and repeat with another input device. Appearance alone cannot demonstrate that the interaction works.
+A visible focus highlight shows where the next letter will go; mouse position alone does not decide it. Modifier keys, such as Shift and Ctrl, change command meanings, but their state is separate from text already composed.
+
+In the MicroUI example, a context—an object holding interface state—receives text and key states separately. The pieces “hel” and “lo” produce “hello”; Ctrl remains pressed while Shift is released. This small result shows the event-to-state relationship more clearly than a still image of an attractive window. Error feedback and disabled buttons likewise need to explain what changed and which action is available next.
 
 <a id="reading-figure-3"></a>
 
@@ -2256,7 +2297,7 @@ The lower field has focus, so completed text input goes there. A visible indicat
 
 ### Text and modifiers arrive separately
 
-A MicroUI context is created for the example events.
+A MicroUI context is first created to collect the example’s text and key states.
 
 ```lmx
 context :ui.microui\mu_Context
@@ -2278,9 +2319,19 @@ Full example: [more\_systems\_microui\_input.lm3](../read.html?doc=docs%2Fcore_c
 
 The text becomes hello; Ctrl remains held and Shift is released.
 
-## Text input is not a key press
+## From text input to editable text
 
-A key event reports a physical action; text input reports entered text. Producing “é” may involve several actions or an input method that composes characters. MicroUI accepts text separately from key state; Nuklear tracks UTF-8 bytes separately from code points. Deleting one character therefore need not mean deleting one byte. Focus, the selected input recipient, determines which control receives an event.
+The resulting text must still be stored and edited correctly. Unicode assigns code points, numerical positions in a shared character system. UTF-8 encodes one code point using one or more bytes. “AéB” therefore occupies four bytes but contains three code points; deleting a byte inside “é” would corrupt its encoding. The Nuklear example removes that complete code point and obtains “AB”.
+
+Even a code point is not always one sign as a reader perceives it: a letter and separate accent may use several. A grapheme cluster groups such a sequence into a unit for user-facing editing. Finally, a callback—a function invoked by a library when an event occurs—delivers text separately from physical keys; the GLFW documentation below states that purpose explicitly.
+
+<a id="reading-connection-unicode-text"></a>
+
+[Unicode](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) explains why code points, bytes and perceived signs have different boundaries, helping choose a text field’s deletion unit.
+
+<a id="reading-connection-fonts"></a>
+
+Text input is followed by [shaping](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-content), selecting and positioning glyphs for the entered text. Receiving correct code points and displaying them well are successive stages.
 
 <a id="reading-quote-3"></a>
 
@@ -2289,11 +2340,18 @@ A key event reports a physical action; text input reports entered text. Producin
 [A tiny immediate-mode UI library…](https://github.com/rxi/microui#readme).
 
 
+<a id="reading-quote-4"></a>
+
+> The character callback is intended for Unicode text input.
+
+[The character…](https://www.glfw.org/docs/latest/group__input.html#:~:text=The%20character%20callback%20is%20intended%20for%20Unicode%20text%20input).
+
+
 <a id="reading-example-gui-lmx-2"></a>
 
 ### Delete the entire é
 
-The Nuklear string uses a preallocated 32-byte buffer.
+The Nuklear string receives a buffer, a 32-byte memory region, with room for the text and the example’s operations.
 
 ```lmx
 memory :[32]char
@@ -2318,13 +2376,19 @@ AéB occupies four bytes and three code points; deleting é leaves AB.
 
 ## Mouse, touch and controllers express intent differently
 
-A pointer, a controlled position, suits a mouse or touch input; a controller often moves focus between controls. The clipboard transfers data through system exchange, while a file dialog returns a file selection, including cancellation. An immediate-mode GUI describes controls again during updates but still retains editing and focus state. Drawing again does not mean forgetting what the user typed.
+A mouse or touch supplies a pointer, a controlled position, while a controller often moves focus between controls. Both routes should reach the same actions. The clipboard is the system’s mechanism for exchanging data between programs; a file dialog is a selection window that returns a choice or cancellation. Cancellation is a meaningful result too, normally leaving the previous state available.
+
+The final example does not open a dialog. It temporarily changes a tinyfiledialogs setting and restores its previous value. This illustrates a general concern for state: one local action should not silently change later actions’ behaviour. Such predictability connects separate controls into an understandable interface.
+
+<a id="reading-connection-configuration"></a>
+
+An interface field often changes [configuration](../read.html?doc=html/reading/configuration.en.md&lang=en#reading-content). Range validation and consistent application are still needed when input comes from a mouse or keyboard.
 
 <a id="reading-example-gui-lmx-3"></a>
 
 ### Restore a dialog preference
 
-This changes a tinyfiledialogs setting; it does not open a dialog.
+This fragment temporarily changes a tinyfiledialogs setting. It opens no selection window; it checks saving and restoring the preference.
 
 ```lmx
 original :int ui.tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole")
@@ -2347,7 +2411,38 @@ The original setting is saved and restored after checking it.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Images, interfaces and games / User interaction](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-interaction) · [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-gui) · [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-gui)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Images, interfaces and games / User interaction](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-interaction)
+
+**events-async.en.md**
+
+- [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-gui)
+
+**html-dom.en.md**
+
+- [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-gui)
+
+**configuration.en.md**
+
+- [How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en#reading-connection-gui)
+
+**unicode-text.en.md**
+
+- [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-gui)
+
+**fonts.en.md**
+
+- [How fonts turn characters into shapes and lines on the screen](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-connection-gui)
+
+**terminal.en.md**
+
+- [How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en#reading-connection-gui)
+
+</details>
 
 <details>
 <summary>Back to the full reference (3524)</summary>
@@ -6005,6 +6100,10 @@ Sources, translations and rights
 
 3. MicroUI — [A tiny immediate-mode UI library…](https://github.com/rxi/microui#readme).
 
+<a id="reading-source-4"></a>
+
+4. GLFW — Character callback — [The character…](https://www.glfw.org/docs/latest/group__input.html#:~:text=The%20character%20callback%20is%20intended%20for%20Unicode%20text%20input).
+
 <details>
 <summary>Related materials (2182)</summary>
 
@@ -8197,5 +8296,7 @@ Sources, translations and rights
 Wikipedia contributors: [Graphical user interface — contributors and revision history](https://en.wikipedia.org/wiki/Graphical_user_interface?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 rxi: [MicroUI](https://github.com/rxi/microui). [Source terms](https://github.com/rxi/microui/blob/master/LICENSE).
+
+GLFW contributors: [GLFW — Character callback](https://www.glfw.org/docs/latest/group__input.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

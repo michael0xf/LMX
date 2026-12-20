@@ -58,17 +58,54 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Networks and secure communication / Cryptographic mechanisms](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-security) · [How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-connection-public-key) · [How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-connection-public-key) · [How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-connection-public-key)
+<details>
+<summary>Back to Reading for the Curious (8)</summary>
+
+**index.en.md**
+
+- [Networks and secure communication / Cryptographic mechanisms](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-security)
+
+**encryption.en.md**
+
+- [How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-connection-public-key)
+
+**hash-authentication.en.md**
+
+- [How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-connection-public-key)
+
+**big-integers.en.md**
+
+- [How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-connection-public-key)
+
+**names-addresses.en.md**
+
+- [How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en#reading-connection-public-key)
+
+**ssh-files.en.md**
+
+- [How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en#reading-connection-public-key)
+
+**unicode-text.en.md**
+
+- [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-public-key)
+
+**keys-randomness.en.md**
+
+- [Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-connection-public-key)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How public keys establish shared secrets and verify signatures
 
-A public key can be shared while its private counterpart stays with the owner. Different public-key constructions use this asymmetry for different tasks.
+A public key is the shareable part of a key pair; the private key, its secret counterpart, stays with the owner. The pair is used under different contracts for agreeing on a secret, verifying signatures or encryption. Begin with the operations’ purposes so their results remain distinct.
 
-## Key agreement establishes a shared secret
+## Obtaining a shared secret for later communication
 
-In Diffie–Hellman, participants exchange public values and compute a shared secret without sending it directly. A KDF (key derivation function) then transforms that shared secret into keys of the sizes and purposes required by the protocol. The exchange alone does not establish the peer’s identity. Without authentication, an intermediary can arrange two separate exchanges; mathematical agreement on a secret does not by itself prove contact with the intended person.
+Key agreement lets participants obtain a shared secret by exchanging public values. Diffie–Hellman is a family of such methods; established protocols include this operation within a fuller connection procedure.
+
+The resulting material then goes through a KDF, key derivation function, to produce keys of the required sizes and purposes. Authentication, verification of the intended peer, is performed separately. Agreeing on a secret and associating it with a particular participant are two requirements of a complete protocol.
 
 <a id="reading-connection-encryption"></a>
 
@@ -89,13 +126,15 @@ The exchange derives shared key material while the participants communicate thro
 [securely generating a symmetric cryptographic key over a…](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Diffie%E2%80%93Hellman%20%28DH%29%20key%20exchange%20is%20a%20mathematical%20method).
 
 
-## A signature answers a different question
+## What a signature is for
 
-A digital signature lets a known public key verify that a message corresponds to a private key. It does not encrypt the message; the content can remain entirely public. EdDSA, ECDSA and RSA signatures use different constructions. As with key agreement, trust in the public key remains: an external arrangement must connect it to the intended owner.
+A digital signature is created with a private key and checked with its corresponding public key. The message may remain public. A software recipient, for example, can verify that program bytes match a signature under a previously trusted publisher key.
+
+This differs from establishing a shared secret for later symmetric encryption, encryption with a shared key. EdDSA, ECDSA and RSA signatures name different signing schemes. The selected scheme defines key format, inputs and verification call; sharing a purpose does not make their bytes interchangeable.
 
 <a id="reading-connection-hash-authentication"></a>
 
-[Hashes and authentication tags](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-content) help distinguish message fingerprints, MACs and signatures, whose key and verification rules differ.
+With a [MAC](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-content), a shared-secret message check, creator and verifier know one key; signatures separate roles between private and public keys.
 
 <a id="reading-figure-2"></a>
 
@@ -112,13 +151,19 @@ Agreement supplies a key for later symmetric protection; authenticating the peer
 [This key can then be used to encrypt…](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Traditionally%2C%20secure%20encrypted%20communication%20between%20two%20parties).
 
 
-## Do not guess a key’s purpose
+## A key’s purpose and format belong together
 
-Equal byte lengths do not make keys interchangeable. Purpose, encoding, parameters and input checks are defined by the API. Private keys need protection throughout their lifecycle, while rotation needs a way to update trusted public keys. Draw agreement, signatures and encryption separately to avoid assigning one operation the properties of another.
+Encoding, the key’s representation as bytes, is part of the API contract. Two equal-length blocks can belong to different operations. Retain the scheme name and role alongside a key, such as key agreement or signing, creation of a signature.
+
+The libsodium examples use Ed25519, a particular signature scheme. A seed, the input bytes used to reproduce a pair, is secret material too: the same seed reproduces the same pair. The example uses `0..31` only for clarity; a working pair is generated through the documented method with appropriate random input.
 
 <a id="reading-connection-big-integers"></a>
 
-[Big integers](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-content) explain the arithmetic underlying many schemes; having those operations alone does not create a secure protocol.
+[Big integers](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-content), integers beyond an ordinary machine type’s range, distinguish value from representation; a key API additionally specifies the bytes’ purpose.
+
+<a id="reading-connection-keys-randomness"></a>
+
+[Secret-material generation](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-content), producing the initial secret data, distinguishes a reproducible teaching seed from input for an operational key pair.
 
 <a id="reading-figure-3"></a>
 
@@ -126,9 +171,23 @@ Equal byte lengths do not make keys interchangeable. Purpose, encoding, paramete
 
 Two equal-length blocks have different purposes and feed their corresponding operations. Equal byte counts do not make keys interchangeable: each API defines its encoding, parameters and validation.
 
-## A signature checks bytes; identity needs a trust agreement
+## What verify actually checks
 
-A detached signature is a separate proof bound to exact bytes. Changing a newline or encoding changes the input. The public key must come through an agreed trust mechanism, or verification may accept a mathematically correct signature from an unknown party. A certificate or previously established key binds verification to an identity; the verify function does not select that identity for the user. [libsodium signatures](https://doc.libsodium.org/public-key_cryptography/public-key_signatures).
+A detached signature is stored separately from its message. The recipient supplies its bytes, the exact message and the public key to verify. Changing text encoding or a newline representation changes the input. A defined byte sequence is signed and transmitted, not merely its visual appearance.
+
+Successful verification concerns the supplied key. A trusted source, an established saved key or a certificate, a signed statement of key ownership, connects it to an owner. Verify does not select the owner for the application or establish the truth of claims inside the message. See [libsodium signature rules](https://doc.libsodium.org/public-key_cryptography/public-key_signatures).
+
+<a id="reading-connection-names-addresses"></a>
+
+[DNS](../read.html?doc=html/reading/names-addresses.en.md&lang=en#reading-content), the system for finding networking information by name, does not replace a separate rule binding a key to a trusted owner.
+
+<a id="reading-connection-ssh-files"></a>
+
+An [SSH host key](../read.html?doc=html/reading/ssh-files.en.md&lang=en#reading-content), the server key in a protected-networking protocol, illustrates binding a public key to a remote server.
+
+<a id="reading-connection-unicode-text"></a>
+
+For [Unicode text](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content), text represented by numeric character identifiers, identical appearance need not mean identical bytes to which a signature applies.
 
 <a id="reading-quote-3"></a>
 
@@ -141,7 +200,7 @@ A detached signature is a separate proof bound to exact bytes. Changing a newlin
 
 ### Derive an Ed25519 keypair from a secret seed
 
-seed is filled with 0..31 so the example repeats. publicKey is 32 bytes and secretKey is 64.
+This is a reproducible teaching keypair, with seed filled by `0..31`. Output storage uses the Ed25519 API sizes: 32 bytes for publicKey and 64 for secretKey.
 
 ```lmx
 crypto.libsodium\init()
@@ -155,7 +214,7 @@ secretKey :[64]uchar
 crypto.libsodium\crypto_sign_seed_keypair(@publicKey[0] @secretKey[0] @seed[0])
 ```
 
-The same seed reproduces the same keypair. Keep the seed secret; this operation does not add unpredictability to a poor seed.
+After checking the call, the pair is ready for signatures. The same seed creates the same pair; retain it as a secret and do not use the teaching sequence for operational keys.
 
 <a id="reading-figure-4"></a>
 
@@ -167,7 +226,7 @@ These sizes describe libsodium’s Ed25519 API, not every public-key algorithm.
 
 ### Sign bytes without changing the message
 
-message is the four bytes Moon. signature holds 64 bytes. secretKey is the Ed25519 secret key.
+`message` contains the four bytes `Moon`; `signature` holds 64 bytes. `secretKey` must be a previously created Ed25519 secret key.
 
 ```lmx
 message :[]uchar [77 111 111 110]
@@ -176,7 +235,7 @@ signatureSize :ulonglong 0
 crypto.libsodium\crypto_sign_detached(@signature[0] @signatureSize @message[0] 4 @secretKey[0])
 ```
 
-A detached signature is stored separately. After checking status, transmit the original message and signature; the message has not become encrypted.
+After a successful call, the signature is transmitted separately from the message. The message remains public, and signatureSize reports the result length.
 
 <a id="reading-figure-5"></a>
 
@@ -184,15 +243,17 @@ A detached signature is stored separately. After checking status, transmit the o
 
 The message remains public; the signature adds a verifiable binding to a key.
 
-## Key agreement and signing use different contracts
+## Updating keys while preserving the agreement
 
-Diffie–Hellman agrees on a shared secret; X25519 applies that idea using Curve25519. EdDSA and ECDSA create signatures, while RSA supports distinct encryption and signing schemes. Similar key sizes do not make keys interchangeable. A shared secret normally passes through a KDF, a key-derivation function, with protocol context; a signature key follows its selected signing scheme’s rules.
+The key lifecycle, the rules for storage, use and replacement, continues after pair creation. The private key and seed are accessible only to operations that need them. The public key can be distributed, but recipients need to know which key is valid for their particular task.
+
+For rotation, replacement of a key, establish how the new public key is announced and how previously signed data is handled. Version, purpose and trust must remain clear. This connects the library operation with the application’s files, messages and users.
 
 <a id="reading-example-public-key-verify"></a>
 
 ### Verify with a trusted public key
 
-The fragment builds a keypair from seed 0..31, signs Moon, and checks that signature.
+The teaching fragment creates a pair from seed `0..31`, signs `Moon` and passes the signature, original bytes and publicKey to verify.
 
 ```lmx
 crypto.libsodium\init()
@@ -211,7 +272,7 @@ crypto.libsodium\crypto_sign_detached(@signature[0] @signatureSize @message[0] 4
 crypto.libsodium\crypto_sign_verify_detached(@signature[0] @message[0] 4 @publicKey[0])
 ```
 
-0 means the signature is valid for those bytes and that key. It does not establish that the message’s claims are true or that an unknown key is trustworthy.
+Result `0` means these bytes verify successfully with this key. The application separately establishes the key’s relationship to the intended owner.
 
 <a id="reading-figure-6"></a>
 
@@ -221,7 +282,42 @@ The public key, exact message bytes and signature independently enter Verify. Su
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Networks and secure communication / Cryptographic mechanisms](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-security) · [How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-connection-public-key) · [How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-connection-public-key) · [How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-connection-public-key)
+<details>
+<summary>Back to Reading for the Curious (8)</summary>
+
+**index.en.md**
+
+- [Networks and secure communication / Cryptographic mechanisms](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-security)
+
+**encryption.en.md**
+
+- [How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-connection-public-key)
+
+**hash-authentication.en.md**
+
+- [How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-connection-public-key)
+
+**big-integers.en.md**
+
+- [How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-connection-public-key)
+
+**names-addresses.en.md**
+
+- [How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en#reading-connection-public-key)
+
+**ssh-files.en.md**
+
+- [How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en#reading-connection-public-key)
+
+**unicode-text.en.md**
+
+- [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-public-key)
+
+**keys-randomness.en.md**
+
+- [Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-connection-public-key)
+
+</details>
 
 <details>
 <summary>Back to the full reference (344)</summary>

@@ -23,21 +23,90 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Хранение, упаковка и поиск / Базы данных](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-databases) · [Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-connection-scientific-arrays) · [Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-connection-scientific-arrays)
+<details>
+<summary>К разделам занимательного чтения (13)</summary>
+
+**index.ru.md**
+
+- [Хранение, упаковка и поиск / Базы данных](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-databases)
+
+**spreadsheets.ru.md**
+
+- [Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-connection-scientific-arrays)
+
+**geodata.ru.md**
+
+- [Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-connection-scientific-arrays)
+
+**compression.ru.md**
+
+- [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-scientific-arrays)
+
+**document-database.ru.md**
+
+- [Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-connection-scientific-arrays)
+
+**neural-networks.ru.md**
+
+- [Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru#reading-connection-scientific-arrays)
+
+**sensor-fusion.ru.md**
+
+- [Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-connection-scientific-arrays)
+
+**floating-point.ru.md**
+
+- [Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-connection-scientific-arrays)
+
+**fieldbus.ru.md**
+
+- [Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-connection-scientific-arrays)
+
+**integration.ru.md**
+
+- [Как numerical integration вычисляет накопленную величину по точкам](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-connection-scientific-arrays)
+
+**astronomy.ru.md**
+
+- [Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru#reading-connection-scientific-arrays)
+
+**pixels.ru.md**
+
+- [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-scientific-arrays)
+
+**fourier.ru.md**
+
+- [Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-connection-scientific-arrays)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как HDF5 и NetCDF хранят datasets вместе с metadata
 
-Миллион измерений температуры бесполезен без ответа на вопросы: где измеряли, когда и в каких единицах? Формат должен сохранить и числа, и их смысл.
+Миллион измерений температуры мало что объясняет без места, времени и единиц. Scientific dataset — набор научных данных вместе с описанием — должен сохранить и числа, и их смысл. Для этого важно договориться о координатах, пропусках и порядке чтения массива.
 
-## Dataset имеет измерения
+## Какая координата отвечает на какой вопрос
 
-Scientific dataset часто представляет многомерный array: время, высота, широта и долгота. Координаты связывают позицию элемента с реальным наблюдением. Metadata хранит units, происхождение и договорённости о missing values. HDF5 и NetCDF позволяют организовать такие данные, но само наличие файла ещё не гарантирует понятного описания его содержимого.
+Array — упорядоченный набор элементов — может иметь несколько dimensions, осей: время, высоту, широту и долготу. Координаты выбирают наблюдение по этим осям. Metadata — сведения о самих данных — описывают units, единицы величин, происхождение и missing values, отсутствующие измерения.
+
+HDF5 и netCDF — форматы и libraries для хранения подобных наборов. HDF5 объединяет datasets в groups, именованные группы, и позволяет прикреплять attributes, именованные описания. Формат хранит структуру, а автор набора всё равно должен сообщить, что означает каждая ось. [Описание HDF5 dataset](https://support.hdfgroup.org/documentation/hdf5/latest/_h5_d__u_g.html). Цитата ниже относится к семейству HDF в целом и упоминает `vgroups`, способ группировки в прежнем формате; для HDF5 здесь используется термин groups.
 
 <a id="reading-connection-spreadsheets"></a>
 
 [Spreadsheet](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-content) наглядно показывает таблицу значений, но scientific data дополнительно требует смысла осей и единиц.
+
+<a id="reading-connection-geodata"></a>
+
+В [geodata](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-content), данных о географических объектах, coordinates читаются вместе с системой отсчёта; числа без неё не определяют местоположение.
+
+<a id="reading-connection-fieldbus"></a>
+
+Показания из [fieldbus](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-content), сети датчиков и исполнительных устройств, требуют описания единиц и преобразования исходных чисел ещё до включения в array.
+
+<a id="reading-connection-fourier"></a>
+
+[Spectrum](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-content) — представление по частотам — показывает, зачем массиву нужны оси и единицы. Один и тот же ряд чисел при другой sample rate, числе измерений в секунду, означает другие частоты.
 
 <a id="reading-figure-1"></a>
 
@@ -52,13 +121,19 @@ Scientific dataset часто представляет многомерный ar
 перевод [HDF является self-describing: приложение может интерпретировать структуру и…](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=HDF%20is%20self-describing%2C%20allowing%20an%20application%20to%20interpret).
 
 
-## Читать нужный кусок
+## Зачем делить большой массив на chunks
 
-Загрузка целого массива может быть дороже вычисления над выбранным срезом. Chunking делит dataset на блоки, которые хранят и сжимают отдельно. Подходящий размер chunk зависит от привычного доступа: одна временная серия и один пространственный слой требуют разных раскладок. Удобство частичного чтения нужно согласовать со стоимостью записи и decompression.
+Chunking разбивает dataset на chunks, части, которые хранятся и могут сжиматься отдельно. Чтобы показать один пространственный слой, не обязательно читать весь эксперимент. Но ради маленького выбранного участка иногда приходится загрузить и восстановить из сжатого вида целый chunk.
 
-<a id="reading-connection-geodata"></a>
+Форма chunks зависит от обычного доступа. Для графика одного датчика за месяц удобна одна раскладка, для карты всех датчиков в один момент — другая. Поэтому размер и shape, размеры и порядок осей, выбирают вместе с будущими вопросами к данным. Быстрое частичное чтение требует подходящего размещения.
 
-У [geodata](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-content) координаты и система отсчёта — часть смысла измерения, а не просто подписи к array.
+<a id="reading-connection-compression"></a>
+
+Стоимость чтения chunk включает [decompression](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-content), восстановление сжатых данных, даже если программе нужна лишь часть chunk.
+
+<a id="reading-connection-pixels"></a>
+
+У [pixel buffer](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-content) — памяти изображения — строка может иметь собственный stride, шаг между началами строк. Он показывает, почему форма массива и расстояния между его элементами требуют отдельных сведений.
 
 <a id="reading-figure-2"></a>
 
@@ -73,9 +148,19 @@ Scientific dataset часто представляет многомерный ar
 перевод [В результате получается иерархический data format, похожий на…](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=This%20results%20in%20a%20truly%20hierarchical%2C%20filesystem-like%20data%20format.).
 
 
-## Файл должен пережить эксперимент
+## Отсутствие значения — тоже информация
 
-Описание осей, преобразований и версии обработки помогает повторить результат позже. Parallel I/O позволяет нескольким участникам работать с данными, но требует согласованных правил доступа. При переносе между программами проверяют типы, порядок измерений и трактовку отсутствующих значений. Хороший dataset объясняет себя следующему исследователю, а не только текущему скрипту.
+Число `−9999` может быть missing-value marker, специально выбранной отметкой отсутствующего измерения. Его нельзя включать в среднюю температуру или рисовать как сильное похолодание. На рисунке ему соответствует разрыв графика. Другая программа сможет сделать то же только при сохранённом описании этого маркера.
+
+Так же сохраняют единицы и применённые преобразования: например, было ли целое число умножено на scale, коэффициент пересчёта. Версия обработки и источник наблюдений помогают воспроизвести результат. Self-describing format хранит описание внутри файла, но качество самого описания остаётся работой автора.
+
+<a id="reading-connection-document-database"></a>
+
+Правило пропусков нужно сохранить и при [aggregation](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-content), последовательной обработке записей с вычислением сводных значений.
+
+<a id="reading-connection-sensor-fusion"></a>
+
+[Sensor fusion](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-content), объединение показаний нескольких датчиков, должна различать отсутствующее наблюдение и настоящее измерение нуля ещё до объединения данных.
 
 <a id="reading-figure-3"></a>
 
@@ -83,9 +168,19 @@ Scientific dataset часто представляет многомерный ar
 
 Метаданные объявляют −9999 маркером missing value. На графике ему соответствует пропуск, а не огромное падение температуры; другой программе нужна эта договорённость вместе с числами.
 
-## Shape — часть значения, а не только размер buffer
+## Как выбрать многомерный участок
 
-Shape — размеры и порядок dimensions. Шесть чисел могут образовывать array 2 × 3 или 3 × 2; арифметический объём одинаков, а смысл coordinates различен. Hyperslab, выбранный многомерный участок, задаётся start и count для каждой dimension. При обмене с MATLAB отдельно сверяют порядок осей и размещение элементов. Совпавшее число bytes не доказывает, что rows и columns интерпретируются одинаково. [netCDF variables](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html).
+Шесть чисел образуют и array `2 × 3`, и array `3 × 2`, но координаты в этих двух случаях различны. Hyperslab — выбранный прямоугольный участок многомерного array — задаётся началом start и размером count по каждой оси. В примере `[1,2,3]` выбирает один момент, две строки и три столбца.
+
+Variable в netCDF — именованный array, привязанный к dimensions. Получив его identifier, номер доступа в API, сначала сверяют тип и порядок осей. При обмене с MATLAB также сверяют расположение элементов в памяти. Одинаковое число bytes не доказывает одинаковый смысл координат. [Variables netCDF](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html).
+
+<a id="reading-connection-neural-networks"></a>
+
+В [neural network](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru#reading-content), модели из связанных вычислительных слоёв, порядок осей tensor, многомерного массива, тоже определяет смысл входных чисел.
+
+<a id="reading-connection-floating-point"></a>
+
+[Floating-point type](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-content), числовой тип с ограниченной точностью, задаёт представимые значения элементов array и правила их округления.
 
 <a id="reading-quote-3"></a>
 
@@ -98,7 +193,7 @@ Shape — размеры и порядок dimensions. Шесть чисел м�
 
 ### Найти variable по имени
 
-file_id — открытый netCDF dataset; name — C string temperature; variable_out указывает на writable int.
+Открывается `readings.nc` для чтения. По имени `temperature` ищется variable, а `variable_out` принимает её identifier.
 
 ```lmx
 file_id :int 0
@@ -108,7 +203,7 @@ document.netcdf\nc_open("readings.nc" NetcdfNative.NC_NOWRITE() @file_id)
 document.netcdf\nc_inq_varid(file_id @name[0] @variable_out)
 ```
 
-При успехе получаем variable_id. Identifier даёт доступ к variable, но не сообщает её units, порядок dimensions или missing-value convention.
+Проверяются результаты открытия и поиска. Identifier находит variable; units, dimensions и missing-value convention, правило обозначения пропусков, читаются отдельно.
 
 <a id="reading-figure-4"></a>
 
@@ -120,7 +215,7 @@ document.netcdf\nc_inq_varid(file_id @name[0] @variable_out)
 
 ### Прочитать один слой 2 × 3
 
-Variable имеет dimensions [time,row,column]. start содержит [2,0,0], count — [1,2,3]; output вмещает шесть double values.
+Договор файла задаёт dimensions `[time,row,column]`. `start = [2,0,0]`, `count = [1,2,3]`; `output` вмещает шесть значений double.
 
 ```lmx
 file_id :int
@@ -134,7 +229,7 @@ output :[6]double
 document.netcdf\netcdf\nc_get_vara_double(file_id variable_id @start[0] @count[0] @output[0])
 ```
 
-Читается только time index 2 и прямоугольник из двух rows, трёх columns. Shape selection не преобразует units и не определяет смысл fill values.
+После успешных вызовов получен слой с time index `2`: две строки и три столбца. Чтение участка не преобразует units и само не отбрасывает missing-value markers.
 
 <a id="reading-figure-5"></a>
 
@@ -142,15 +237,25 @@ document.netcdf\netcdf\nc_get_vara_double(file_id variable_id @start[0] @count[0
 
 Произведение count равно шести; time dimension выбирает один слой.
 
-## Metadata связывает числа с экспериментом
+## Как сохранить общий договор между программами
 
-Metadata описывает units, axes, время измерения, type и missing values. HDF5 организует datasets и groups; netCDF задаёт собственную модель variables, dimensions и attributes, а некоторые его форматы используют HDF5. MPI, Message Passing Interface, координирует несколько процессов и может участвовать в parallel I/O. Это не отменяет общего договора о dataset: каждый процесс должен понимать свою область и правила совместного завершения.
+В модели netCDF variables связаны с dimensions и attributes, описательными свойствами; некоторые форматы netCDF используют HDF5 для хранения. Эти понятия согласуют до передачи файла другой программе.
+
+Parallel I/O — совместное чтение или запись несколькими процессами — добавляет договор о том, кому принадлежит каждый участок. MPI, Message Passing Interface, предоставляет операции обмена между процессами и может участвовать в таком доступе. После общего завершения файл должен оставаться понятным и одной программе, читающей его позже.
+
+<a id="reading-connection-integration"></a>
+
+Для [integration — накопления вкладов по области](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-content) shape недостаточно. Нужны реальные расстояния между координатами и единицы, иначе одинаковая сумма чисел может означать разные величины.
+
+<a id="reading-connection-astronomy"></a>
+
+В [astrometry — измерении небесных положений](../read.html?doc=html/reading/astronomy.ru.md&lang=ru#reading-content) даже timestamp, записанная метка времени, требует указания time scale — правил отсчёта времени. Такие сведения входят в смысл оси времени, а не только в подпись файла.
 
 <a id="reading-example-scientific-arrays-close"></a>
 
 ### Закрыть dataset после чтения
 
-Все reads закончены; file_id больше не понадобится.
+Когда чтение закончено, открытый `file_id` закрывается. Этот фрагмент показывает начало и конец срока доступа к файлу.
 
 ```lmx
 file_id :int 0
@@ -158,7 +263,7 @@ document.netcdf\nc_open("readings.nc" NetcdfNative.NC_NOWRITE() @file_id)
 document.netcdf\nc_close(file_id)
 ```
 
-После успешного close identifier недействителен. Уже скопированные в caller-owned output числа могут жить дольше dataset; pointers во внутреннее состояние — нет.
+После успешного close identifier больше не используется. Числа, скопированные в buffer приложения, могут жить дальше; доступ к внутреннему состоянию закрытого dataset прекращается.
 
 <a id="reading-figure-6"></a>
 
@@ -168,7 +273,62 @@ document.netcdf\nc_close(file_id)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Хранение, упаковка и поиск / Базы данных](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-databases) · [Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-connection-scientific-arrays) · [Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-connection-scientific-arrays)
+<details>
+<summary>К разделам занимательного чтения (13)</summary>
+
+**index.ru.md**
+
+- [Хранение, упаковка и поиск / Базы данных](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-databases)
+
+**spreadsheets.ru.md**
+
+- [Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-connection-scientific-arrays)
+
+**geodata.ru.md**
+
+- [Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-connection-scientific-arrays)
+
+**compression.ru.md**
+
+- [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-scientific-arrays)
+
+**document-database.ru.md**
+
+- [Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-connection-scientific-arrays)
+
+**neural-networks.ru.md**
+
+- [Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru#reading-connection-scientific-arrays)
+
+**sensor-fusion.ru.md**
+
+- [Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-connection-scientific-arrays)
+
+**floating-point.ru.md**
+
+- [Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-connection-scientific-arrays)
+
+**fieldbus.ru.md**
+
+- [Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-connection-scientific-arrays)
+
+**integration.ru.md**
+
+- [Как numerical integration вычисляет накопленную величину по точкам](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-connection-scientific-arrays)
+
+**astronomy.ru.md**
+
+- [Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru#reading-connection-scientific-arrays)
+
+**pixels.ru.md**
+
+- [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-scientific-arrays)
+
+**fourier.ru.md**
+
+- [Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-connection-scientific-arrays)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (5092)</summary>

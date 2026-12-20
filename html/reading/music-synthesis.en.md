@@ -12,17 +12,19 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Sound, signals and transmission / Digital audio](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-audio) · [How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-connection-music-synthesis)
+**Back to Reading for the Curious:** [Sound, signals and transmission / Digital audio](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-audio) · [How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-connection-music-synthesis) · [How numerical solvers follow a system from its rate of change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-connection-music-synthesis) · [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-music-synthesis) · [How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en#reading-connection-music-synthesis)
 
 <a id="reading-content"></a>
 
 # How MIDI messages and sound banks turn into audible music
 
-MIDI specifies musical events. A key-press message resembles an instruction to a performer: which note to start, when and how strongly. Sound generation happens separately.
+A pressed key can trigger a piano, flute or imaginary instrument. MIDI, the Musical Instrument Digital Interface, communicates musical instructions: which note to start and when to release it. The sound wave is generated separately. One event sequence is therefore like a score that different instruments can perform.
 
 ## An event is not a waveform
 
-Note On and Note Off control note starts and ends. Other MIDI messages change instrument settings and expressive parameters. The same events can sound different on different instruments. Playback therefore needs both the event sequence and a device or program that turns it into audio samples. Simultaneously sounding parts use separate voices, independent sound generators whose outputs are then mixed.
+Note On announces a note’s start; Note Off announces its release. A key number selects the note, while velocity communicates the intensity of the key action; its effect on loudness and timbre depends on the instrument. Pitch is perceived note height, and timing is an event’s moment. A MIDI channel routes events to a part or recipient; it is not the left or right channel of a finished audio recording. Simultaneous sounds exist as voices: separate active parts later mixed into the combined sound.
+
+A protocol, an agreed set of message rules, lets devices interpret the instructions consistently. Digital interface and connectors in the following passage describe communication and physical connection. A message has binary form, a bit representation, but is not a recorded waveform. Producing audible output requires a performer to turn events into audio samples, numerical values of the sound signal.
 
 <a id="reading-figure-1"></a>
 
@@ -39,13 +41,30 @@ MIDI standardizes exchanges between musical devices rather than prescribing one 
 [for playing, editing, and recording music…](https://en.wikipedia.org/w/index.php?title=MIDI&oldid=1387916894#mw-content-text).
 
 
+<a id="reading-quote-4"></a>
+
+> MIDI is a music description language in digital (binary) form.
+
+[MIDI…](https://midi.org/about-midi-part-3midi-messages#:~:text=MIDI%20is%20a%20music%20description%20language%20in%20digital%20%28binary%29%20form).
+
+
 ## A timbre has several ingredients
 
-A synthesizer may calculate a waveform or play stored samples. SoundFont associates samples with note ranges and sound parameters. An envelope describes level over time, such as a sharp onset followed by decay. The resulting voices are mixed into a common audio buffer.
+A synthesizer generates sound by calculating a waveform or playing stored samples. A SoundFont is a bank of recorded sounds and rules linking them to note ranges and settings. A controller, a musical-control device, sends events; a sound module, a sound-generating device, chooses the resulting sound.
+
+Each voice keeps its own sound state. An envelope defines its level over time: onset, sustain and decay. Voices are mixed into a buffer, a memory region holding a shared portion of samples. The MIDI-event passage connects hand movements with this process: events express the performer’s intent, while the selected instrument determines the waveform.
 
 <a id="reading-connection-digital-audio"></a>
 
-After instruments and voices are chosen, synthesis produces [audio samples](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content) for playback.
+Once voices, individual sounds, are selected, synthesis produces [audio samples](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content). Storage and playback then follow the same rules as microphone-recorded audio.
+
+<a id="reading-connection-differential-equations"></a>
+
+One route to a timbre is an [ODE, an equation governing state change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-content), that models vibration. Time steps connect physical behaviour with generated sound.
+
+<a id="reading-connection-filters"></a>
+
+A [filter](../read.html?doc=html/reading/filters.en.md&lang=en#reading-content) can alter a generated sound’s frequency components, while an envelope controls its level over time. These distinct operations can jointly shape timbre.
 
 <a id="reading-figure-2"></a>
 
@@ -64,7 +83,13 @@ Performance gestures become events; a separate sound-producing device interprets
 
 ## Music needs accurate timing
 
-A scheduler places events at the correct instants within audio blocks. Deferring every event to the next block boundary can disturb timing. Stopping playback must handle active voices and sustained notes. Voice count and sample-bank size affect memory use and whether synthesis can keep up with real-time playback.
+An audio block, a portion of samples processed together, usually contains several time instants. A scheduler places events at their intended moments. Deferring everything to the next block boundary may start notes late. The generator therefore handles an event within the block or divides processing at its time.
+
+In the MIDI fixture, the prepared example file, key sixty receives Note On with velocity one hundred and Note Off five hundred milliseconds later. These events describe onset and release, not a completed sound lasting exactly half a second. The timing illustration shows the note-control interval; it simplifies away the release tail. That tail depends on the instrument’s envelope.
+
+<a id="reading-connection-events-async"></a>
+
+[Event loops](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content) and queues separate ready work from execution time. Timing is especially audible in MIDI: moving an event to a block boundary changes rhythm.
 
 <a id="reading-figure-3"></a>
 
@@ -76,7 +101,7 @@ Note On and Note Off fall between the boundaries of one audio block. The voice i
 
 ### Note-on and note-off have timestamps
 
-SystemsFixtures contains MIDI with one note.
+SystemsFixtures provides MIDI containing one note. Its onset and release events are read first.
 
 ```lmx
 first :@audio.TinySoundFont\tml_message audio.TinySoundFont\tml_load_memory(@(SystemsFixtures\midi[0]) length(SystemsFixtures\midi))
@@ -86,7 +111,7 @@ Standard\assert(first\next != 0 && first\next\type = TinySoundFontNative.TML_NOT
 Standard\assert(first\next\data\bytes\first\key = 60 && first\next\next = 0)
 ```
 
-Key 60 has events at zero and 500 ms; no waveform is stored here.
+Key sixty starts at zero and is released at 500 ms. No waveform is stored here; the selected instrument determines the release tail.
 
 Full example: [more\_systems\_midi\_note\_duration.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_midi_note_duration.lm3&lang=en#line-9).
 
@@ -98,7 +123,9 @@ Key 60 has events at zero and 500 ms; no waveform is stored here.
 
 ## The score is separate from the instrument
 
-The MIDI example turns key 60 on at velocity 100 and turns it off 500 ms later. These events specify what and when to play, not a recorded waveform. A SoundFont is a bank of sampled instruments and playback rules that supplies timbre. The same MIDI events can be played through different banks: event times remain the same while the waveform changes.
+The first example exposes events; the second counts sequence properties: one MIDI channel, one note and five hundred milliseconds between its boundaries. The score, the event-based performance description, remains compact. It contains no samples from the selected instrument. Changing SoundFont can therefore transform the timbre without changing the sequence.
+
+TinySoundFont in the next quotation performs the software-synthesizer role using SoundFont2 banks. A preset is a ready-made instrument setting within a bank, selecting sounds and parameters. Reading MIDI alone does not produce audio: choose a preset, route events to it and ask the synth to prepare samples.
 
 <a id="reading-quote-3"></a>
 
@@ -111,7 +138,7 @@ The MIDI example turns key 60 on at velocity 100 and turns it off 500 ms later. 
 
 ### Count events and duration
 
-first is a loaded MIDI list; counters and output times are declared.
+first points to a loaded MIDI list, an event sequence. Counters and time variables are already declared to inspect its properties.
 
 ```lmx
 Standard\assert(audio.TinySoundFont\tml_get_info(first @channels @programs @notes @start @duration) = 1)
@@ -131,13 +158,15 @@ One channel, one note and 500 ms describe the score, not audio samples.
 
 ## Note-off need not mean instant silence
 
-An envelope describes amplitude over time and may include a release stage after note-off. A synthesizer can therefore keep voices, individual sounding notes, active after receiving the release event. At 44,100 frames/s, half a second of mono output contains 22,050 frames. Rendering must follow event timing; a buffer’s size alone does not determine a note’s musical duration.
+Release, the envelope’s decay after Note Off, explains why releasing a key need not silence the sound immediately. A voice remains active for as long as the instrument needs its sound. Stopping playback must account for these voices and sustain, notes held by a pedal or corresponding event.
+
+The last fragment selects mono, one output channel, and a sample rate of 44,100 samples per second. An audio frame contains all channels’ samples for one instant; in mono that is one value. Half a second requires 22,050 frames. Rendering, computing those samples, must respect event times; buffer size alone does not specify note duration. The loaded bank and its lifetime, the period of valid use, remain the calling program’s responsibility.
 
 <a id="reading-example-music-synthesis-lmx-3"></a>
 
 ### A SoundFont turns a note into PCM
 
-font is a loaded tsf configured for mono 44,100 Hz output; preset zero exists.
+font is a loaded tsf with preset zero available. Mono output at 44,100 Hz has already been selected; the fragment generates sound in that configuration.
 
 ```lmx
 audio.tsf_note_on(font 0 60 1.0)
@@ -155,7 +184,7 @@ audio.tsf_render_short(font @samples[0] 22050 0)
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Sound, signals and transmission / Digital audio](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-audio) · [How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-connection-music-synthesis)
+**Back to Reading for the Curious:** [Sound, signals and transmission / Digital audio](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-audio) · [How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-connection-music-synthesis) · [How numerical solvers follow a system from its rate of change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-connection-music-synthesis) · [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-music-synthesis) · [How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en#reading-connection-music-synthesis)
 
 <details>
 <summary>Back to the full reference (56)</summary>
@@ -240,6 +269,10 @@ Sources, translations and rights
 
 3. TinySoundFont: overview — [TinySoundFont is a software synthesizer using SoundFont2 sound…](https://github.com/schellingb/TinySoundFont#overview).
 
+<a id="reading-source-4"></a>
+
+4. MIDI Association — MIDI Messages — [MIDI…](https://midi.org/about-midi-part-3midi-messages#:~:text=MIDI%20is%20a%20music%20description%20language%20in%20digital%20%28binary%29%20form).
+
 <details>
 <summary>Related materials (6)</summary>
 
@@ -256,5 +289,7 @@ Sources, translations and rights
 Wikipedia contributors: [MIDI — contributors and revision history](https://en.wikipedia.org/wiki/MIDI?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Bernhard Schelling: [TinySoundFont: overview](https://github.com/schellingb/TinySoundFont). [Source terms](https://github.com/schellingb/TinySoundFont/blob/main/LICENSE).
+
+The MIDI Association: [MIDI Association — MIDI Messages](https://midi.org/about-midi-part-3midi-messages).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

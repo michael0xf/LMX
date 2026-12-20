@@ -13,21 +13,68 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Текст, документы и форматы / Документы для человека](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-publishing) · [Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-connection-spreadsheets) · [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-spreadsheets)
+<details>
+<summary>К разделам занимательного чтения (9)</summary>
+
+**index.ru.md**
+
+- [Текст, документы и форматы / Документы для человека](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-publishing)
+
+**sql.ru.md**
+
+- [Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-connection-spreadsheets)
+
+**scientific-arrays.ru.md**
+
+- [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-spreadsheets)
+
+**arrays-lists.ru.md**
+
+- [Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-connection-spreadsheets)
+
+**xml.ru.md**
+
+- [Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-connection-spreadsheets)
+
+**floating-point.ru.md**
+
+- [Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-connection-spreadsheets)
+
+**maps-hashes.ru.md**
+
+- [Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-connection-spreadsheets)
+
+**archives.ru.md**
+
+- [Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-connection-spreadsheets)
+
+**big-integers.ru.md**
+
+- [Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-connection-spreadsheets)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как spreadsheet хранит cells, formulas и их dependencies
 
-В одной cell изменили цену, а итог заказа пересчитался. Spreadsheet объединяет сетку данных и сеть зависимостей между вычислениями. Документ называют workbook; в нём может быть несколько worksheets, каждый со своей сеткой.
+В одной cell, ячейке таблицы, изменили цену, а итог заказа пересчитался. Spreadsheet соединяет сетку данных с зависимостями между вычислениями. Документ называется workbook; его worksheets — отдельные листы со своими сетками.
 
-## Адрес не определяет смысл
+## Координата находит значение, но не объясняет его
 
-Cell находят по строке и столбцу, но её назначение задают заголовки и соглашения workbook. Число может изображаться датой, процентом или денежной суммой благодаря формату. Хранимое значение и внешний вид различаются. При импорте важно сохранить типы: строковый идентификатор с ведущими нулями не стоит случайно превращать в число.
+Row — строка, column — столбец; адрес C4 находит cell на их пересечении. Её смысл задают headings, подписи строк и столбцов, и правила workbook. Number format меняет отображение числа: одна запись может выглядеть датой, процентом или суммой денег. Само value, хранимое значение, от этого не становится другим. String — текстовая строка — нужна, например, для identifier, условного обозначения записи, 0012: превращение в integer, целое число, потеряет начальные нули. Graph или chart показывает данные рисунком, но тоже нуждается в понятных названиях и единицах.
 
 <a id="reading-connection-scientific-arrays"></a>
 
-Для измерений одних координат ячейки мало: [scientific array](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-content) связывает значения с осями и единицами.
+В [scientific array](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-content) значения измерений связаны с осями и единицами. Такой смысл нужен поверх одного адреса cell.
+
+<a id="reading-connection-floating-point"></a>
+
+Числовой формат может скрыть округление. [Floating-point](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-content), представление числа с ограниченным количеством значащих цифр, объясняет, почему два знака после точки на экране не делают внутреннее значение точной десятичной дробью.
+
+<a id="reading-connection-big-integers"></a>
+
+Когда важна каждая цифра большого целого, полезна модель [big integer — числа с расширяемой точной записью](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-content). Преобразование в обычную числовую ячейку требует отдельной проверки точности.
 
 <a id="reading-figure-1"></a>
 
@@ -42,9 +89,9 @@ Cell находят по строке и столбцу, но её назнач�
 перевод [Microsoft Excel обладает базовыми возможностями spreadsheets: использует grid…](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=Microsoft%20Excel%20has%20the%20basic%20features%20of%20all%20spreadsheets).
 
 
-## Formula образуют связи
+## Formula связывает исходные данные с результатом
 
-Formula использует другие cell, поэтому изменение одного источника может затронуть целую цепочку результатов. Relative references меняются при копировании, абсолютные закрепляют выбранные координаты. Цикл зависимостей требует особого режима или сообщения об ошибке. При записи workbook библиотекой нужно отдельно выяснить, вычисляет ли она formula или лишь сохраняет их для табличного приложения.
+Formula — выражение, вычисляющее значение по другим cells. Relative reference меняет адрес при копировании, а absolute reference закрепляет выбранную координату. Зависимости образуют цепочку; замкнутая цепочка требует особого режима вычисления или ошибки. Для обзора большого набора полезна PivotTable, сводная таблица: она группирует записи по выбранным fields, полям данных, и считает итоги. Scenario manager хранит наборы входных значений для сравнения вариантов. Эти инструменты опираются на смысл данных, а не только на их позиции.
 
 <a id="reading-figure-2"></a>
 
@@ -59,13 +106,21 @@ Formula использует другие cell, поэтому изменени�
 перевод [Excel позволяет разбивать данные на части, чтобы рассматривать…](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=It%20allows%20sectioning%20of%20data%20to%20view%20its%20dependencies).
 
 
-## Workbook больше одной сетки
+## Workbook хранит больше одной сетки
 
-Worksheets, стили, рисунки и связи между частями составляют единый документ. Формат XLSX упаковывает множество связанных файлов, а CSV передаёт гораздо более простую таблицу значений. При обмене выбирайте, что действительно требуется сохранить: данные, formula или оформление. Проверка открытием workbook обнаруживает проблемы, которые не видны по одному факту успешного сохранения.
+XLSX — формат spreadsheet в семействе Office Open XML — упаковывает связанные XML parts, отдельные файлы разметки, вместе со styles и другими ресурсами. XML обозначает структуру именованными элементами. CSV (comma-separated values) передаёт гораздо более простую таблицу текстовых полей с разделителями и обычно не сохраняет формулы, оформление и несколько worksheets как одну книгу. Перед обменом выбирают, что требуется: values, formulas, внешний вид или всё вместе. Открытие результата проверяет то, чего не видно по одному факту записи файла.
 
 <a id="reading-connection-sql"></a>
 
-Когда важны выборки и согласованные изменения многих строк, полезно сравнить worksheet с [SQL table](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-content).
+Когда нужны выборки и согласованные изменения многих строк, worksheet полезно сравнить с [SQL table](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-content), таблицей database с явными правилами запросов и обновления.
+
+<a id="reading-connection-xml"></a>
+
+Части workbook удобно понять через [XML](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-content): tags задают структуру, но связи между worksheets, formulas и сохранёнными values определяет уже формат книги.
+
+<a id="reading-connection-archives"></a>
+
+В XLSX отдельные части документа объединяет [archive](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-content), один файл с набором именованных записей.
 
 <a id="reading-figure-3"></a>
 
@@ -73,9 +128,17 @@ Worksheets, стили, рисунки и связи между частями �
 
 Большая рамка объединяет части workbook и связи между ними. CSV в правой рамке передаёт гораздо более простую таблицу значений; при обмене нужно заранее решить, какие формулы, оформление и связанные части следует сохранить.
 
-## Пустое место тоже сохраняет смысл column
+## Пустая cell всё ещё имеет координату
 
-Worksheet — один лист workbook, книги с несколькими листами и связанными данными. У row могут быть пустые cells между заполненными. Если parser пропускает их, нельзя просто считать третий полученный value колонкой C. Нужен явный договор об empty cells и координатах. Для импорта полезно сначала распознать headers, затем преобразовывать значения по column schema, включая допустимость пустоты.
+Reader, программа чтения, может пропускать пустые cells. Тогда третий полученный value не обязательно относится к column C. Нужен договор о сохранении координат и empty cells. Schema таблицы описывает ожидаемые columns, types и допустимость пустоты; по ней number 12 становится количеством предметов, а не частью даты. В примерах XLSXIO handle обозначает открытый worksheet, pointer — адрес места для результата. Сначала проверяют успешное чтение row или cell, затем используют value.
+
+<a id="reading-connection-arrays-lists"></a>
+
+Поток непустых значений и исходная сетка — разные [представления коллекции](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content). Номер очередного результата нельзя автоматически считать номером column.
+
+<a id="reading-connection-maps-hashes"></a>
+
+После распознавания headings columns можно находить через [map](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-content), связь имени с сохранённым значением. Тогда перестановка столбцов не требует угадывать их смысл по номеру.
 
 <a id="reading-quote-3"></a>
 
@@ -134,9 +197,9 @@ document.sheet\xlsxio\xlsxioread_sheet_next_cell_int(sheet @amount)
 
 Для этого примера schema задаёт количество предметов, а не месяц или identifier.
 
-## Чтение XLSX не равно пересчёту формул
+## Сохранённый результат может ждать пересчёта
 
-Office Open XML хранит workbook как package связанных XML parts. Cell может иметь formula, формулу вычисления, и сохранённый результат предыдущего пересчёта. Reader вроде XLSXIO извлекает данные, не становясь движком Microsoft Excel. Если источник изменил inputs без пересчёта, cached result может устареть. Поэтому при обмене таблицами отдельно договариваются, нужны ли formulas, вычисленные values или оба представления, и кто отвечает за пересчёт. [XLSXIO](https://brechtsanders.github.io/xlsxio/).
+Cached result — сохранённый итог предыдущего вычисления. XLSX может хранить рядом formula и такой value; изменение её inputs не делает старый результат новым. Reader вроде XLSXIO извлекает данные, но не становится полноценным движком пересчёта. Поэтому стороны согласуют, кто и когда пересчитывает workbook. После чтения строки учитывают ownership, ответственность за освобождение памяти: возвращённый текст используют до соответствующего free, а заимствованные addresses не сохраняют дольше строки. [Formula и cached value в Open XML](https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/working-with-formulas#formulas-in-spreadsheetml).
 
 <a id="reading-example-spreadsheets-text-cell"></a>
 
@@ -163,7 +226,46 @@ String освобождается после использования. Осв�
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Текст, документы и форматы / Документы для человека](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-publishing) · [Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-connection-spreadsheets) · [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-spreadsheets)
+<details>
+<summary>К разделам занимательного чтения (9)</summary>
+
+**index.ru.md**
+
+- [Текст, документы и форматы / Документы для человека](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-publishing)
+
+**sql.ru.md**
+
+- [Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-connection-spreadsheets)
+
+**scientific-arrays.ru.md**
+
+- [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-spreadsheets)
+
+**arrays-lists.ru.md**
+
+- [Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-connection-spreadsheets)
+
+**xml.ru.md**
+
+- [Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-connection-spreadsheets)
+
+**floating-point.ru.md**
+
+- [Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-connection-spreadsheets)
+
+**maps-hashes.ru.md**
+
+- [Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-connection-spreadsheets)
+
+**archives.ru.md**
+
+- [Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-connection-spreadsheets)
+
+**big-integers.ru.md**
+
+- [Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-connection-spreadsheets)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (134)</summary>

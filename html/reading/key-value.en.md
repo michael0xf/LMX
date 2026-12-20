@@ -249,21 +249,58 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Storage, packaging and search / Databases](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-databases) · [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-key-value) · [How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-connection-key-value)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Storage, packaging and search / Databases](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-databases)
+
+**sql.en.md**
+
+- [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-key-value)
+
+**maps-hashes.en.md**
+
+- [How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-connection-key-value)
+
+**names-addresses.en.md**
+
+- [How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en#reading-connection-key-value)
+
+**events-async.en.md**
+
+- [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-key-value)
+
+**document-database.en.md**
+
+- [How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-connection-key-value)
+
+**mqtt.en.md**
+
+- [How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-connection-key-value)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How a key-value store finds data by name
 
-Given a ticket number, retrieve its record. A key–value store makes this direct question its central storage operation.
+Given a ticket number, retrieve its record. A key–value store associates a key, the lookup identifier, with a value, the stored data, making this its central operation. We move from that direct access to updates, record groups and communication with the server.
 
-## The contract centres on the key
+## What lookup by key promises
 
-A key is associated with a value that can be retrieved or replaced. Sometimes only the application understands the value’s internal structure. Durable storage needs properties beyond an in-memory map: persistence—keeping data across restarts—along with read consistency and update rules. Similar commands in different systems do not imply identical guarantees after failure or during concurrent writes.
+In the simplest model, a key names a record and a value holds its contents. The store may not interpret internal fields; such a value is opaque at this layer. The application knows how to read its bytes. Some systems additionally offer their own data structures and operations on them.
+
+A map, also called a dictionary, similarly associates keys and values in memory. An external store also needs persistence, retention across restarts, and concurrent-access rules. Familiar names such as get and put do not reveal whether an acknowledged write survives a failure.
 
 <a id="reading-connection-sql"></a>
 
 [SQL](../read.html?doc=html/reading/sql.en.md&lang=en#reading-content) is a useful comparison when queries inspect several fields or join tables.
+
+<a id="reading-connection-maps-hashes"></a>
+
+A [hash table](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-content), a key-lookup structure, may participate in a store without defining persistence after failure.
 
 <a id="reading-figure-1"></a>
 
@@ -280,13 +317,19 @@ The key provides the main retrieval contract, independent of how much structure 
 [a key that uniquely identifies the record…](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=A%20key-value%20database%2C%20or%20key-value%20store).
 
 
-## Simple operations do not always compose
+## Why reading and then writing may be insufficient
 
-Reading a count and then writing a smaller count are two separate operations. Another participant may change the value between them. Use the system’s atomic updates, which appear to other participants as one indivisible action. For example, compare-and-swap replaces a value only if it still matches the expected value; otherwise it reports a conflict. Expiration, automatic removal after a time limit, is useful for caches and temporary records, but an expiring entry should not accidentally become the sole authoritative copy of important data.
+Suppose two participants both read stock `5` and both write `4`; one decrement is lost. An atomic update, a change others observe as one operation, expresses the intended action without that gap. For example, compare-and-swap replaces a value only if it still matches the expected value; otherwise it reports a conflict.
 
-<a id="reading-connection-maps-hashes"></a>
+Expiration, removal after a specified period, suits a cache, a copy kept for faster access, or a temporary ticket. The expiring entry needs a clear purpose: it must not accidentally become the only copy of important data.
 
-A key-value store may use a [hash table](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-content) internally, while durable storage requires additional mechanisms.
+<a id="reading-connection-names-addresses"></a>
+
+A [DNS cache](../read.html?doc=html/reading/names-addresses.en.md&lang=en#reading-content), temporary storage for networking information looked up by name, also retains how long an answer can be reused.
+
+<a id="reading-connection-mqtt"></a>
+
+An [MQTT retained message](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-content), the latest message stored by an intermediary for new subscribers, supplies a state that may still be stale.
 
 <a id="reading-figure-2"></a>
 
@@ -303,9 +346,11 @@ Treating values as opaque simplifies the contract but leaves internal-field inte
 [key-value systems treat the value as opaque to…](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=Key-value%20databases%20differ%20from%20the%20better%20known%20relational%20databases).
 
 
-## Key design determines lookup
+## How to find a group of records
 
-If later you need every ticket for a particular date, lookup by ticket number may be insufficient. An additional index must stay consistent with the primary record. A shared prefix, the beginning of several keys, can identify a group of records; batching submits several operations together. Alongside key ordering, these choices affect access to ranges. Redis, LMDB and LevelDB provide different operating models; choose according to required operations and guarantees, not merely the category name.
+A ticket number easily retrieves one ticket. “All tickets for this date” may need a secondary index, an additional lookup structure linking the date to primary record identifiers. Changing a date must keep that index consistent with the primary record.
+
+A prefix, a shared beginning of keys, can sometimes identify a group, while key ordering can support range reads. Redis, LMDB and LevelDB differ in their capabilities, so first describe the questions the application asks of its data. Then choose names and operations capable of answering them.
 
 <a id="reading-figure-3"></a>
 
@@ -313,22 +358,21 @@ If later you need every ticket for a particular date, lookup by ticket number ma
 
 One date in the secondary index points to tickets 42 and 81. The primary records retain their identifiers and date; changes to those values must keep the index consistent with them.
 
-## A key is part of the data schema
+## Which information belongs together
 
-A key namespace organizes names to reveal a value’s role and lifetime. For example, moon:io:name and moon:io:radius identify different properties of one object. That suits individual reads, but reading two keys alone does not provide a consistent snapshot. If properties must change together, express that requirement through an appropriate data structure or transaction protocol.
+A namespace, the organisation of key names, helps reveal the data model. For example, `moon:io:name` and `moon:io:radius` name two properties of one moon. The colons are an application convention, not an automatic relationship between records.
 
-<a id="reading-quote-3"></a>
+Reading two keys does not necessarily produce a snapshot, a consistent view of one moment. If the properties must change together, express that through an appropriate structure or transaction, a group of operations completed coherently. This also determines what can be read independently. The examples use hiredis, a C library for accessing Redis.
 
-> Pipelining is supported by most Redis clients.
+<a id="reading-connection-document-database"></a>
 
-[Pipelining is supported by most Redis clients…](https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining).
-
+[Embedding](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-content), including related fields in one document, helps decide which data should actually be read and changed together.
 
 <a id="reading-example-key-value-argv"></a>
 
 ### Pass a command as arguments
 
-The fragment connects to 127.0.0.1:6379 and passes GET and moon:name with lengths 3 and 9.
+`127.0.0.1` addresses this computer; `6379` is the port, Redis’s numbered access point. After checking the connection, pass `GET` and `moon:name` as separate arguments of `3` and `9` bytes.
 
 ```lmx
 connection := db.redis\hiredis\redisConnect("127.0.0.1" 6379)
@@ -339,7 +383,7 @@ lengths :[2]size_t [3 9]
 db.redis\hiredis\redisCommandArgv(connection 2 @argv[0] @lengths[0])
 ```
 
-Check the reply for null, then inspect its type. Separate lengths allow binary values containing NUL. Release a received reply after use.
+First check that a reply exists, then inspect its type. Explicit lengths permit binary data, including an internal NUL, a zero byte. Release the reply object after reading it.
 
 <a id="reading-figure-4"></a>
 
@@ -351,7 +395,7 @@ Length means byte count, not the argument-array length.
 
 ### Queue two commands in order
 
-The fragment queues GET moon:name and GET moon:radius without waiting after the first command.
+After a successful connection, queue `GET moon:name` and `GET moon:radius`. The program does not read a reply between them.
 
 ```lmx
 connection := db.redis\hiredis\redisConnect("127.0.0.1" 6379)
@@ -366,7 +410,7 @@ db.redis\hiredis\redisAppendCommandArgv(connection 2 @firstArgv[0] @firstLengths
 db.redis\hiredis\redisAppendCommandArgv(connection 2 @secondArgv[0] @secondLengths[0])
 ```
 
-After two successful appends, two replies are expected. This is a pipeline, multiple requests without a wait after each, not one atomic transaction.
+Two successful appends require two reply reads. The pipeline reduces waiting but does not promise a consistent snapshot of the two values.
 
 <a id="reading-figure-5"></a>
 
@@ -374,15 +418,28 @@ After two successful appends, two replies are expected. This is a pipeline, mult
 
 A pipeline reduces waits between sends while retaining reply correspondence.
 
-## A pipeline removes waits while keeping separate replies
+## How to wait less without losing replies
 
-A round trip carries a request to a server and its reply back. Pipelining queues several commands before reading replies, reducing these waits. Replies must still be obtained and checked in order, including each command’s errors. A pipeline does not replace a transaction or make multiple updates indivisible. Bound outstanding requests so the queue and replies do not consume all available memory. [Redis pipelining](https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining).
+A round trip carries a request to the server and its reply back. Pipelining sends several commands before reading replies, avoiding a wait after each. It speeds communication without turning the commands into one transaction. See [Redis pipelining](https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining).
+
+Every command still has its own result. Read them in order and check each: receiving the first does not remove the rest. Limit unfinished requests so request and reply queues do not occupy all memory. Waiting time and data consistency are different properties of the exchange.
+
+<a id="reading-connection-events-async"></a>
+
+A sent request and a ready reply also differ in [asynchronous I/O](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content), communication that lets a program continue other work before the result arrives.
+
+<a id="reading-quote-3"></a>
+
+> Pipelining is supported by most Redis clients.
+
+[Pipelining is supported by most Redis clients…](https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining).
+
 
 <a id="reading-example-key-value-reply"></a>
 
 ### Receive the next reply
 
-The fragment queues one GET and takes the first reply.
+This fragment queues one `GET`, and `redisGetReply` obtains its reply. The two-request version would need a call for each reply.
 
 ```lmx
 connection := db.redis\hiredis\redisConnect("127.0.0.1" 6379)
@@ -396,7 +453,7 @@ reply :@
 db.redis\hiredis\redisGetReply(connection @reply)
 ```
 
-On success this obtains the first command’s reply. Another get is needed for the second; release each received reply with freeReplyObject after use.
+Check both the call result and reply type. Release the used reply with `freeReplyObject`; read any remaining replies separately.
 
 <a id="reading-figure-6"></a>
 
@@ -406,7 +463,38 @@ Finishing the first reply does not remove the need to read the remaining reply.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Storage, packaging and search / Databases](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-databases) · [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-key-value) · [How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-connection-key-value)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Storage, packaging and search / Databases](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-databases)
+
+**sql.en.md**
+
+- [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-key-value)
+
+**maps-hashes.en.md**
+
+- [How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-connection-key-value)
+
+**names-addresses.en.md**
+
+- [How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en#reading-connection-key-value)
+
+**events-async.en.md**
+
+- [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-key-value)
+
+**document-database.en.md**
+
+- [How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-connection-key-value)
+
+**mqtt.en.md**
+
+- [How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-connection-key-value)
+
+</details>
 
 <details>
 <summary>Back to the full reference (594)</summary>

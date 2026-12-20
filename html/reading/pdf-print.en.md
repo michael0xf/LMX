@@ -426,21 +426,21 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Text, documents and formats / Documents for people](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-publishing) · [How lightweight markup helps write connected documents](../read.html?doc=html/reading/markdown.en.md&lang=en#reading-connection-pdf-print) · [How fonts turn characters into shapes and lines on the screen](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-connection-pdf-print) · [How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-connection-pdf-print)
+**Back to Reading for the Curious:** [Text, documents and formats / Documents for people](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-publishing) · [How lightweight markup helps write connected documents](../read.html?doc=html/reading/markdown.en.md&lang=en#reading-connection-pdf-print) · [How fonts turn characters into shapes and lines on the screen](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-connection-pdf-print) · [How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-connection-pdf-print) · [How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en#reading-connection-pdf-print) · [How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en#reading-connection-pdf-print)
 
 <a id="reading-content"></a>
 
 # How PDF preserves the arrangement of text and pictures on a page
 
-On another computer, a poster should keep its captions, drawings and page numbers. PDF describes a finished layout—the placement of content on pages—that can be reproduced independently of the editor.
+On another computer, a poster should retain its labels, drawings and page numbers. PDF (Portable Document Format) describes layout, the placement of page contents. That placement can be reproduced separately from the editor that created the document.
 
-## A page as a scene
+## A page combines different objects
 
-PDF places text, vector paths and raster images in page coordinates. A vector line is described geometrically; a photograph uses a pixel grid. They respond differently to enlargement. Fonts and other resources help reproduce the document without the original editor, but their availability and inclusion in the file must be checked.
+A vector path describes an outline geometrically, with lines and curves. A raster image stores a grid of pixels, the image’s color elements. A font defines glyphs, drawings of letters and signs. PDF places these objects in one coordinate system. Fixed layout means their placement is established: magnifying the page preserves relative positions. Reproducing text also needs font resources; coordinates alone are insufficient. The passage identifies PostScript as an earlier page-description language and ISO 32000 as the PDF standard.
 
 <a id="reading-connection-markdown"></a>
 
-[Markdown](../read.html?doc=html/reading/markdown.en.md&lang=en#reading-content) stores source structure; producing PDF adds a specific page layout.
+[Markdown](../read.html?doc=html/reading/markdown.en.md&lang=en#reading-content) stores semantic text structure with simple marks. Producing PDF adds specific measurements and page breaks.
 
 <a id="reading-connection-fonts"></a>
 
@@ -465,9 +465,13 @@ A PDF preserves a page description and its resources rather than relying on the 
 [a complete description of a fixed-layout document…](https://en.wikipedia.org/wiki/PDF#:~:text=Portable%20Document%20Format%20%28PDF%29%2C%20standardized%20as%20ISO%2032000).
 
 
-## Visual order and reading order
+## Page position and reading order
 
-What looks like a paragraph may internally consist of many separately positioned fragments. Copying text therefore does not always recover a natural reading order. Structural tags, bookmarks and image descriptions help accessibility and navigation. An attractive page does not by itself guarantee a document suitable for searching, reading aloud or further processing.
+Reading order specifies the sequence in which fragments should be read. Geometric proximity does not always answer that question: the complete left column may precede the right. Tagged PDF adds structure tags describing the roles and relationships of document parts. These help text extraction and accessibility, access to content through different means. A screen reader, software that speaks a document, needs logical order and image descriptions. Attractive visual placement does not create that information by itself.
+
+<a id="reading-connection-xml"></a>
+
+A Tagged PDF role tree can be compared with [XML structure](../read.html?doc=html/reading/xml.en.md&lang=en#reading-content): semantic parenthood cannot be inferred solely from distances between text fragments.
 
 <a id="reading-figure-3"></a>
 
@@ -484,9 +488,13 @@ Logical tagging adds reading structure that cannot always be recovered from page
 [enable reliable text extraction and accessibility…](https://en.wikipedia.org/wiki/PDF#:~:text=A%20tagged%20PDF%20%28see%20clause%2014.8%20in%20ISO%2032000%29).
 
 
-## From file to paper
+## Scale preserves geometry but changes visible detail
 
-Printing introduces page size, margins, image resolution and scaling choices. The same drawing can remain vector geometry or be rasterised in advance; the latter limits enlargement. When producing a document, check more than page presence: inspect clipped text, small caption readability and actual reading order. A valid file can still present an inconvenient page.
+Printing involves paper size, margins and scale. Vector graphics can be redrawn at the required detail, while a raster image retains its original pixel count; strong enlargement exposes those pixels. Resolution, the number of image elements across a chosen length or size, must therefore be assessed for the final print. The same page shrinks on a phone. Review both the complete layout and the small text: a valid file may still contain an unreadable label or a clipped line.
+
+<a id="reading-connection-barcodes"></a>
+
+If a page contains a [barcode](../read.html?doc=html/reading/barcodes.en.md&lang=en#reading-content), a machine-readable code, its scale and clear margins affect scanning. A visually acceptable thumbnail may still fail to decode.
 
 <a id="reading-figure-2"></a>
 
@@ -494,9 +502,9 @@ Printing introduces page size, margins, image resolution and scaling choices. Th
 
 Reproducing the layout requires attention to fonts, scale and final resolution.
 
-## Page coordinates are a placement agreement
+## A point provides a page measurement
 
-A point is a page unit equal to 1/72 inch. Font size, baseline coordinates and line thickness use that system rather than a particular display’s pixels. PDFGen text is positioned relative to the bottom of the page. The same PDF can therefore be displayed at different scales while preserving relative placement. A label and chart need one coordinate system and a consistent conversion of measurements. [PDFGen](https://github.com/AndreRenaud/PDFGen#pdfgen).
+In these PDFGen pages, a point is 1/72 inch, about 0.353 mm. Font size, baseline coordinates, the line relative to which letters sit, and stroke thickness use these units. PDFGen measures vertical positions from the page’s bottom edge. Coordinates (50,20) therefore specify a location, while size 12 sets the text scale; they are different quantities. A label’s C string stores characters up to a zero byte. Text and drawing use one coordinate system so they stay aligned at any magnification.
 
 <a id="reading-quote-3"></a>
 
@@ -546,9 +554,9 @@ This draws a horizontal line 100 points long and 2 points thick. Both endpoints 
 
 150 − 50 = 100 and y is unchanged, so the line is horizontal.
 
-## Saving a scene and making it readable
+## Save the file and check the reading experience
 
-A PDF page stores text and graphics placement operations. Placing individual words for a pleasing picture can produce an unexpected extraction order. Search, copying and assistive technology depend on usable text and reading order. Font coverage, availability of the required glyphs, needs checking against actual characters; a successful text-insertion call alone does not prove every letter will display correctly.
+Font coverage, the availability of required glyphs, is checked against the actual text, especially across writing systems. Reading order, wrapping, page edges and a sample print follow. A returned status reports the save operation’s outcome rather than the quality of the whole document. Finally, the created document is released after use. The poster thus has two completed stories: the program successfully created a file, and a person can actually read what was placed inside it.
 
 <a id="reading-example-pdf-print-save"></a>
 
@@ -572,7 +580,7 @@ pdf_save success concerns document output; the other checks concern its contents
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Text, documents and formats / Documents for people](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-publishing) · [How lightweight markup helps write connected documents](../read.html?doc=html/reading/markdown.en.md&lang=en#reading-connection-pdf-print) · [How fonts turn characters into shapes and lines on the screen](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-connection-pdf-print) · [How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-connection-pdf-print)
+**Back to Reading for the Curious:** [Text, documents and formats / Documents for people](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-publishing) · [How lightweight markup helps write connected documents](../read.html?doc=html/reading/markdown.en.md&lang=en#reading-connection-pdf-print) · [How fonts turn characters into shapes and lines on the screen](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-connection-pdf-print) · [How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-connection-pdf-print) · [How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en#reading-connection-pdf-print) · [How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en#reading-connection-pdf-print)
 
 <details>
 <summary>Back to the full reference (416)</summary>

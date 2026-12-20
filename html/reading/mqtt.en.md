@@ -224,21 +224,54 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Networks and secure communication / Application protocols](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-protocols) · [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-mqtt) · [How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-connection-mqtt)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Networks and secure communication / Application protocols](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-protocols)
+
+**events-async.en.md**
+
+- [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-mqtt)
+
+**fieldbus.en.md**
+
+- [How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-connection-mqtt)
+
+**key-value.en.md**
+
+- [How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-connection-mqtt)
+
+**json.en.md**
+
+- [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-mqtt)
+
+**threads-locks.en.md**
+
+- [How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en#reading-connection-mqtt)
+
+**sensor-fusion.en.md**
+
+- [How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-connection-mqtt)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How publish-subscribe messaging connects devices through topics
 
-A sensor reports temperature without listing every display interested in it. MQTT lets one participant publish to a topic while others subscribe independently.
+A sensor reports temperature without listing every display interested in it. MQTT is a messaging protocol using publish–subscribe: some participants publish data while others subscribe to topics of interest. Let us follow one measurement to its recipients and see what delay or disconnection changes.
 
-## A broker connects interests
+## How a message finds its subscribers
 
-A publisher is the sender of a message labelled with a topic. A broker is the intermediary server that routes it to subscribers, clients registered for matching topics. One client can play both roles: reporting measurements and receiving settings. A topic addresses the publication, while the payload remains an application contract. A meaningful topic hierarchy separates locations, devices and message kinds without coupling the sender to every recipient.
+A publisher, the sender of a publication, chooses a topic, a name such as `greenhouse/temperature`. The broker, an intermediary server, matches it against subscriptions, clients’ registered interests, and forwards the message to matching subscribers. One participant can publish measurements while also receiving commands.
 
-<a id="reading-connection-events-async"></a>
+The payload, the message’s content, is interpreted by the application: a number, text or a record with several fields. A topic hierarchy helps select messages from a location and device, but does not itself specify temperature units. Sender and receiver must share that agreement. See [the MQTT model](https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html).
 
-Received messages can enter [event processing](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content), with explicit queue and recipient-lifetime rules.
+<a id="reading-connection-json"></a>
+
+A payload can use [JSON](../read.html?doc=html/reading/json.en.md&lang=en#reading-content), a text structure of fields and values, while units remain a separate agreement.
 
 <a id="reading-figure-1"></a>
 
@@ -255,9 +288,15 @@ Its messaging model suits constrained participants without requiring each publis
 [devices with resource constraints or limited network bandwidth…](https://en.wikipedia.org/wiki/MQTT#:~:text=MQTT%20is%20a%20lightweight%2C%20publish%E2%80%93subscribe).
 
 
-## Delivery has levels
+## Delivery and the last known state
 
-QoS (quality of service) selects delivery guarantees and the associated acknowledgement and redelivery behaviour. Read its promises within MQTT connection boundaries rather than as a universal guarantee that a business action executes exactly once. A retained message is the latest message the publisher marked for the broker to store and deliver to future subscribers. This suits state, but differs from a complete event history and needs care when used for commands.
+QoS, quality of service, selects the delivery rules. QoS 0 adds no receipt acknowledgement; QoS 1 uses acknowledgements and permits redelivery; QoS 2 adds an exchange that eliminates such duplicate delivery within that protocol exchange. An acknowledgement confirms an MQTT message; the action performed by an application needs its own accounting.
+
+A retained message is the latest message for a topic that its publisher asked the broker to keep for future subscribers. A new display can immediately see the sensor’s last published state. This is not a complete measurement history: earlier retained values are replaced, and the saved reading may already be old.
+
+<a id="reading-connection-key-value"></a>
+
+Compare a retained message with a [stored value](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-content): the latest state differs from a complete event history.
 
 <a id="reading-figure-2"></a>
 
@@ -274,13 +313,11 @@ A participant can publish measurements and subscribe to commands, but each publi
 [Each client can both produce and receive data…](https://en.wikipedia.org/wiki/MQTT#:~:text=Each%20client%20can%20both%20produce%20and%20receive%20data).
 
 
-## Disconnection is an event too
+## What remains after disconnection
 
-A device can disappear while its pending message queue grows. Session settings determine what persists between connections, while expiration limits retention time. A last will is a message arranged in advance for the broker to publish when the client disconnects unexpectedly under the protocol’s rules. Client authentication and topic permissions control who may read and publish. Distinguish current state, a new command and a record of an event: they have different replay and retention requirements.
+A session is the saved state of a client’s exchange with the broker, including subscriptions and protocol-defined unfinished deliveries. Session settings determine what survives reconnection; expiration sets a retention period. Continuing an earlier subscription and receiving a retained message are therefore different operations.
 
-<a id="reading-connection-fieldbus"></a>
-
-A sensor can obtain values over a [fieldbus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-content) and publish them over MQTT; the two segments have different roles and constraints.
+A last will is a message arranged with the broker in advance for an unexpected disconnection meeting the protocol’s rules. The vanished sensor sends nothing at that point: the broker publishes the notification. Authentication confirms who connected; topic permissions determine what they may read and publish. These rules belong alongside queue limits for temporarily unavailable participants.
 
 <a id="reading-figure-3"></a>
 
@@ -288,9 +325,19 @@ A sensor can obtain values over a [fieldbus](../read.html?doc=html/reading/field
 
 The client arranges its last-will message with the broker in advance. After an unexpected disconnect that meets the protocol's rules, the broker publishes the stored message to subscribers; the vanished client does not send it at failure time.
 
-## Topics, retained values and sessions answer different questions
+## How to interpret a received measurement
 
-A topic names a publication stream. A retained message keeps the latest retained value for a future subscriber. A session preserves connection and subscription protocol state under agreed rules. Receiving the latest measurement after connecting and continuing an earlier subscription are therefore different requirements. If measurements expire, application data supplies a timestamp and validity period rather than inferring freshness from receipt time.
+Now return to the temperature. Alongside the number, retain its unit and a timestamp, the time the sensor took the measurement. Receipt can happen much later because queuing and reconnection add delay. The application defines how long the value remains useful and distinguishes an old measurement from a valid temperature of zero.
+
+In the coreMQTT examples, the context holds client state. The publication structure specifies topic, payload, their lengths and QoS settings. MQTT 5 properties are additional named protocol parameters passed separately. Fill these fields and prepare the connection before calling the library; declaring a structure alone does neither. See [coreMQTT](https://github.com/FreeRTOS/coreMQTT#readme).
+
+<a id="reading-connection-fieldbus"></a>
+
+A measurement can arrive over a [fieldbus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-content), a network of sensors and actuators, then enter MQTT together with units and time.
+
+<a id="reading-connection-sensor-fusion"></a>
+
+For [sensor fusion](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-content), combining readings from several sensors, a late measurement differs from a fresh one even when its value looks plausible.
 
 <a id="reading-quote-3"></a>
 
@@ -303,14 +350,14 @@ A topic names a publication stream. A retained message keeps the latest retained
 
 ### Obtain a packet identifier
 
-context is an MQTTContext_t. GetPacketId takes the next packet id for QoS 1.
+`context` denotes a previously configured MQTTContext_t. The fragment shows obtaining the next packet identifier for a QoS 1 exchange; the declaration alone does not configure a client.
 
 ```lmx
 context :net.mqtt\coremqtt\MQTTContext_t
 net.mqtt\coremqtt\MQTT_GetPacketId(@context)
 ```
 
-A nonzero packet_id identifies the protocol exchange. It is not an application message ID suitable for indefinitely deduplicating actions.
+The nonzero packet identifier belongs to the current protocol exchange. Long-lived tracking of completed commands needs a separate application event ID.
 
 <a id="reading-figure-4"></a>
 
@@ -322,7 +369,7 @@ A packet identifier is not a permanent name for an application action.
 
 ### Send a prepared publication
 
-The fragment takes a packet id and publishes info. The fourth argument is 0: no MQTT 5 properties.
+Before this call, configure `context` and `info`: connection, topic, payload, lengths and QoS. This sketch shows publishing itself; the final `0` means no additional MQTT 5 properties.
 
 ```lmx
 context :net.mqtt\coremqtt\MQTTContext_t
@@ -331,7 +378,7 @@ packetId :uint16_t net.mqtt\coremqtt\MQTT_GetPacketId(@context)
 net.mqtt\coremqtt\MQTT_Publish(@context @info packetId 0)
 ```
 
-Check the status. The fourth argument carries MQTT 5 properties; info contains explicit payload and topic lengths.
+First check the call status. Then keep processing the protocol to receive the acknowledgements required by the selected QoS.
 
 <a id="reading-figure-5"></a>
 
@@ -339,22 +386,32 @@ Check the status. The fourth argument carries MQTT 5 properties; info contains e
 
 The topic routes the publication; the application interprets its payload.
 
-## A protocol ID does not replace an event’s identity
+## How to distinguish redelivery from a new command
 
-QoS, Quality of Service, defines a protocol delivery agreement. Repeated delivery and repeated execution are different layers: “add one item” may need its own event ID and record of processed events. A packet identifier serves a bounded protocol exchange and is later reused. The MQTT client must also keep processing to receive acknowledgements and maintain coordinated connection state. [coreMQTT](https://github.com/FreeRTOS/coreMQTT#readme).
+A packet identifier is the number of a current acknowledgement exchange and is eventually reused. It is unsuitable as a permanent name for “add one item”. That action may need an event ID, an application event identifier, and a record that this ID has already been processed. A temperature reading, a command and an event record need different replay rules.
+
+After publishing, the client continues protocol processing, handling incoming messages and acknowledgements. A callback, a function registered to handle an event, receives the results. If several threads, execution flows, use one context, their actions must be coordinated so that unfinished exchanges retain consistent state.
+
+<a id="reading-connection-events-async"></a>
+
+Message handling needs an [event loop](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content), a loop regularly letting the library perform ready work.
+
+<a id="reading-connection-threads-locks"></a>
+
+A shared context needs [thread coordination](../read.html?doc=html/reading/threads-locks.en.md&lang=en#reading-content) when several execution flows read or modify it.
 
 <a id="reading-example-mqtt-process"></a>
 
 ### Continue protocol processing after publishing
 
-context is an MQTTContext_t whose callbacks receive incoming packets.
+`context` is already initialised and contains callbacks configured for incoming messages. `ProcessLoop` lets the client continue communication.
 
 ```lmx
 context :net.mqtt\coremqtt\MQTTContext_t
 net.mqtt\coremqtt\MQTT_ProcessLoop(@context)
 ```
 
-Processing services incoming packets. Publishing and later handling its acknowledgement are separate stages; several threads must not modify context without coordination.
+Sending a publication and processing its acknowledgement are different steps. One context must retain consistent state across calls and execution threads.
 
 <a id="reading-figure-6"></a>
 
@@ -364,7 +421,38 @@ This is the successful QoS 1 path; errors and disconnects require separate branc
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Networks and secure communication / Application protocols](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-protocols) · [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-mqtt) · [How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-connection-mqtt)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Networks and secure communication / Application protocols](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-protocols)
+
+**events-async.en.md**
+
+- [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-mqtt)
+
+**fieldbus.en.md**
+
+- [How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-connection-mqtt)
+
+**key-value.en.md**
+
+- [How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-connection-mqtt)
+
+**json.en.md**
+
+- [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-mqtt)
+
+**threads-locks.en.md**
+
+- [How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en#reading-connection-mqtt)
+
+**sensor-fusion.en.md**
+
+- [How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-connection-mqtt)
+
+</details>
 
 <details>
 <summary>Back to the full reference (216)</summary>

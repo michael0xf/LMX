@@ -12,17 +12,19 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Геометрия и игровые миры](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-worlds) · [Как tile map строит игровой мир из cells, layers и объектов](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru#reading-connection-sprites) · [Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-connection-sprites)
+**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Геометрия и игровые миры](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-worlds) · [Как tile map строит игровой мир из cells, layers и объектов](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru#reading-connection-sprites) · [Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-connection-sprites) · [Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-connection-sprites) · [Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-connection-sprites) · [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-sprites)
 
 <a id="reading-content"></a>
 
 # Как sprites образуют движущуюся сцену и рисуются через batching
 
-Sprite — небольшое изображение, включаемое в сцену как отдельный элемент. Игрового персонажа можно каждый кадр рисовать в новом месте; множество таких повторно используемых элементов образует движущийся мир.
+Чтобы персонаж прошёл по экрану, не нужно каждый раз рисовать его заново с нуля. Sprite — отдельная двумерная картинка, помещённая в общую сцену. Программа меняет её положение и вовремя выбирает очередной frame, кадр анимации. Из небольшого набора изображений получается много движений и множество одновременно видимых персонажей.
 
 ## Один набор рисунков — много движений
 
-Анимация переключает изображения по времени: шаг, следующий шаг, возвращение к началу цикла. Длительность кадров может различаться. Опорная точка задаёт, где изображение крепится к положению персонажа, поэтому смена картинки не должна случайно сдвигать ноги или голову. Прозрачные поля вокруг рисунка тоже влияют на размещение и размер используемой области. Несколько кадров часто хранят на одном большом изображении — texture atlas, где у каждого кадра свой прямоугольник.
+Frame может показывать один шаг, следующий — другой. Animation, последовательная смена frames по времени, повторяет цикл или переходит к новому движению. У каждого frame бывает собственная длительность. Опорная точка связывает картинку с положением персонажа: если она выбрана согласованно, смена изображения не заставит ноги внезапно подпрыгнуть. Несколько frames можно собрать в texture atlas, общий лист изображений. Texture здесь означает картинку, доступную системе рисования.
+
+Bitmap в следующей статье означает изображение из pixels, отдельных цветовых значений сетки. Старые устройства могли накладывать такие картинки специальной аппаратурой; современный смысл sprite шире. Но в обоих случаях полезно разделять сам рисунок и его появление в сцене. Размер прозрачных полей вокруг рисунка тоже относится к размещению, даже если эти pixels не видны.
 
 <a id="reading-figure-2"></a>
 
@@ -39,11 +41,9 @@ Sprite — небольшое изображение, включаемое в с
 
 ## Texture atlas собирает картинки вместе
 
-Sprite хранит ссылку на нужный прямоугольник texture atlas. Это облегчает совместное использование текстуры. Между областями часто оставляют поля: при фильтрации соседние цвета не должны случайно попадать на край персонажа. Схема texture atlas показывает хранение, а не расположение объектов в игровом мире.
+В общем texture atlas у каждой картинки есть своё место. Sprite выбирает в нём свой rectangle, прямоугольную область; координаты этой области относятся к хранению, а положение персонажа — к сцене. В документации Godot это разделение видно прямо в описании Sprite2D: отдельный node, элемент сцены, показывает выбранную texture.
 
-<a id="reading-connection-graphics-pipeline"></a>
-
-Выбор frame лишь подготавливает данные: положение и вид sprite ещё проходят через [rendering pipeline](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-content).
+При масштабировании filtering вычисляет цвет по соседним pixels. Поэтому между областями atlas оставляют padding, запас места, чтобы край персонажа не подхватил цвет соседней картинки. Возможности конкретного renderer, системы вывода, различаются; историческая выдержка ниже напоминает, что слово sprite само по себе не обещает определённого размера или числа цветов.
 
 <a id="reading-figure-1"></a>
 
@@ -58,13 +58,26 @@ Sprite хранит ссылку на нужный прямоугольник te
 перевод [Аппаратные системы различаются поддерживаемым числом sprites, размером и…](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text).
 
 
+<a id="reading-quote-4"></a>
+
+> Node, показывающий 2D texture.
+
+перевод [Node, показывающий…](https://docs.godotengine.org/en/stable/classes/class_sprite2d.html#:~:text=A%20node%20that%20displays%20a%202D%20texture).
+
+
 ## Партия не отменяет порядок
 
-Batching объединяет совместимые sprites в меньшее число команд. При этом важно сохранить смысл слоёв: фон, персонаж и передний план. Для полупрозрачных изображений перестановка часто меняет итоговый цвет. Поэтому ускорение нужно проверять вместе с правилами наложения, выбором материалов и обновлением кадров анимации, а не только числом вызовов рисования.
+Одну texture можно показать во многих местах. Instance — отдельное появление общего изображения со своим положением и другими параметрами. Три instances в spritebatch-примере используют один image_id, идентификатор картинки. Callback — функция, которую библиотека вызывает для порученной ей операции, — помогает примерам подсчитать загрузки и команды.
+
+Batching собирает совместимые команды рисования в группы, чтобы уменьшить число переключений. Но общий atlas не разрешает произвольно менять порядок: background, задний план, должен остаться за character, персонажем, а foreground — передний план — перед ним. Для полупрозрачных pixels порядок влияет и на смешанный цвет. Поэтому три отправленные картинки и одна созданная texture говорят о переиспользовании данных, а не о праве переставить все слои.
 
 <a id="reading-connection-tilemaps"></a>
 
-[Tile map](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru#reading-content) удобно хранит повторяющееся окружение, а sprites — отдельно движущиеся объекты поверх него.
+[Tile map](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru#reading-content) хранит окружение как сетку выбранных общих картинок. Sprites удобны для персонажей, которые движутся независимо от этой сетки.
+
+<a id="reading-connection-graphics-pipeline"></a>
+
+[Rendering pipeline](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-content) превращает подготовленные изображения и геометрию в итоговые pixels. Именно на этом пути batching должен сохранить порядок наложения sprites.
 
 <a id="reading-figure-3"></a>
 
@@ -76,7 +89,7 @@ Batching объединяет совместимые sprites в меньшее �
 
 ### Три instances, одна texture
 
-Batch и callbacks настроены; sprite имеет image_id 7 и размер 2 × 2.
+Batch, группа рисуемых элементов, и callbacks уже настроены. Sprite выбирает общую картинку image_id 7 и размер 2 × 2.
 
 ```lmx
 i :int 0
@@ -99,9 +112,15 @@ Counters подтверждают три submissions и одну созданн�
 
 Counters подтверждают три submissions и одну созданную texture.
 
-## Одна texture может появляться много раз
+## Как картинки помещаются в atlas
 
-В spritebatch-примере три sprites имеют один image_id. Библиотеке нужны три размещения, но изображение можно загрузить в texture один раз. Instance — отдельное появление общей картинки со своими параметрами. Такое разделение особенно заметно у дождя, звёзд или повторяющихся tiles: число объектов на экране и число хранимых изображений растут по-разному.
+Теперь можно вернуться к самому общему листу. Atlas packing размещает rectangles так, чтобы они помещались в заданные границы и не перекрывали друг друга. У конкретного packer, алгоритма упаковки, есть ограничения: например, stb_rect_pack не поворачивает входные rectangles. Цитата из его исходного файла уточняет это до примера.
+
+Два rectangles 4 × 4 и два 8 × 2 помещаются в atlas 8 × 8. Рисунок показывает один допустимый вариант, а не обещание, что библиотека выберет именно такие координаты. После упаковки каждый sprite должен получить фактическую область своего изображения. Его положение в мире от перестановки областей atlas не меняется.
+
+<a id="reading-connection-memory"></a>
+
+Общий atlas требует общего понимания [lifetime](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content), времени допустимого использования: пока sprites ссылаются на его изображения, texture должна оставаться доступной.
 
 <a id="reading-quote-3"></a>
 
@@ -114,7 +133,7 @@ Counters подтверждают три submissions и одну созданн�
 
 ### Четыре rectangles в atlas
 
-items содержат два rectangles 4 × 4 и два 8 × 2; nodes выделены.
+В items подготовлены два rectangles 4 × 4 и два 8 × 2. Память nodes для работы packer уже выделена.
 
 ```lmx
 image.stbrp_init_target(@context 8 8 @nodes[0] 8)
@@ -132,15 +151,25 @@ if: image.stbrp_pack_rects(@context @items[0] 4) != 1
 
 Рисунок показывает допустимую упаковку, а не обещанный порядок API.
 
-## Atlas экономит переключения, а не длительность кадров
+## Место на листе и время на экране
 
-Atlas packing размещает rectangles изображений внутри общей texture. Поворот, padding — промежуток между картинками — и допустимый размер относятся к упаковке. Время animation хранится отдельно: Aseprite-пример содержит один frame длительностью 100 ms. При нескольких frames animation должна читать их длительности, а не считать, что каждый вызов draw означает одинаковый шаг времени.
+Упаковка решает вопрос места, а animation — вопрос времени. Маленький Aseprite fixture, заранее подготовленный файл для примера, содержит один frame длительностью 100 ms. Его единственный pixel записан как RGBA: red, green, blue и alpha, значение непрозрачности. Четыре компонента равны (23, 67, 101, 255).
+
+При нескольких frames программа читает длительности из данных и выбирает изображение по прошедшему времени. Вызов draw, команды рисования, сам по себе не означает одинакового временного шага. Так разделяются три независимые вещи: pixels хранят внешний вид, atlas — место хранения, а время и положение instances создают движение.
+
+<a id="reading-connection-splines"></a>
+
+Положение sprite можно провести по [spline, кривой из участков](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-content). Easing, правило темпа движения, связывает путь со временем независимо от смены изображений.
+
+<a id="reading-connection-video-frames"></a>
+
+У [video frames](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-content) тоже есть время показа. Кадры sprite animation могут храниться иначе, но выбор картинки по времени так же нельзя подменить числом вызовов рисования.
 
 <a id="reading-example-sprites-lmx-3"></a>
 
 ### Frame хранит собственное время
 
-SystemsFixtures содержит маленький Aseprite fixture.
+SystemsFixtures предоставляет маленький Aseprite fixture с одним frame. Из него извлекаются длительность и значения pixel.
 
 ```lmx
 sprite :@image.sprite\cute_aseprite\ase_t image.sprite\cute_aseprite\cute_aseprite_load_from_memory(@(SystemsFixtures\aseprite[0]) length(SystemsFixtures\aseprite) 0)
@@ -164,7 +193,7 @@ image.sprite\cute_aseprite\cute_aseprite_free(sprite)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Геометрия и игровые миры](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-worlds) · [Как tile map строит игровой мир из cells, layers и объектов](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru#reading-connection-sprites) · [Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-connection-sprites)
+**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Геометрия и игровые миры](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-worlds) · [Как tile map строит игровой мир из cells, layers и объектов](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru#reading-connection-sprites) · [Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-connection-sprites) · [Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-connection-sprites) · [Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-connection-sprites) · [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-sprites)
 
 <details>
 <summary>К разделам полной справки (32)</summary>
@@ -228,6 +257,10 @@ image.sprite\cute_aseprite\cute_aseprite_free(sprite)
 
 3. stb\_rect\_pack — перевод [Подходит, например, для упаковки rectangular textures в atlas…](https://github.com/nothings/stb/blob/master/stb_rect_pack.h#L1-L13).
 
+<a id="reading-source-4"></a>
+
+4. Godot Engine — Sprite2D — перевод [Node, показывающий…](https://docs.godotengine.org/en/stable/classes/class_sprite2d.html#:~:text=A%20node%20that%20displays%20a%202D%20texture).
+
 <details>
 <summary>Связанные материалы (6)</summary>
 
@@ -244,5 +277,7 @@ image.sprite\cute_aseprite\cute_aseprite_free(sprite)
 Wikipedia contributors: [Sprite (computer graphics) — авторы и история изменений](https://en.wikipedia.org/wiki/Sprite_(computer_graphics)?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Sean Barrett: [stb\_rect\_pack](https://github.com/nothings/stb/blob/master/stb_rect_pack.h). [Public domain](https://github.com/nothings/stb/blob/master/LICENSE).
+
+Godot Engine contributors: [Godot Engine — Sprite2D](https://docs.godotengine.org/en/stable/classes/class_sprite2d.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

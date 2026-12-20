@@ -210,17 +210,48 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Программа, память и исполнение / Параллельное исполнение](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-execution) · [Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-connection-threads-locks) · [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-threads-locks)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Программа, память и исполнение / Параллельное исполнение](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-execution)
+
+**portable-c.ru.md**
+
+- [Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-connection-threads-locks)
+
+**events-async.ru.md**
+
+- [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-threads-locks)
+
+**sql.ru.md**
+
+- [Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-connection-threads-locks)
+
+**sockets.ru.md**
+
+- [Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-connection-threads-locks)
+
+**mqtt.ru.md**
+
+- [Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-connection-threads-locks)
+
+**graphics-pipeline.ru.md**
+
+- [Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-connection-threads-locks)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как threads согласуют доступ к shared memory
 
-Два работника одновременно увеличивают общий счётчик. Они оба трудились, но число выросло лишь на один: между чтением и записью вклинилась чужая работа.
+Два работника прибавляют по единице к общему счётчику со значением 5. Каждый прочитал 5, каждый прибавил один, каждый записал 6. Одна прибавка потерялась, хотя отдельные действия выглядят правильными. Чтобы понять причину, надо проследить их порядок.
 
-## Одновременно или по очереди
+## Несколько путей исполнения
 
-Thread — отдельная последовательность исполнения; несколько threads выполняют разные части общей работы. На одном ядре они могут чередоваться, на нескольких — действительно работать параллельно. Shared memory облегчает обмен, но делает порядок обращений важным. Операция, выглядящая одной строкой программы, может состоять из нескольких шагов, между которыми scheduler — механизм выбора следующего исполнителя — отдаёт выполнение другому thread.
+Thread — отдельная последовательность исполняемых команд. Process — работающая программа с её ресурсами; внутри неё может быть несколько threads с общей памятью, shared memory. Thread-local variables, напротив, хранят отдельное значение для каждого thread. Scheduler выбирает, какой thread получает процессорное время. Concurrency означает, что несколько работ продвигаются в перекрывающиеся периоды; parallelism — что они действительно исполняются одновременно. На одном ядре threads чередуются, на нескольких могут работать параллельно. Для потери прибавки достаточно чередования между чтением и записью.
 
 <a id="reading-figure-1"></a>
 
@@ -235,9 +266,21 @@ Thread — отдельная последовательность исполн�
 перевод [В computer science thread of execution — наименьшая…](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=In%20computer%20science%2C%20a%20thread%20of%20execution).
 
 
-## Lock охраняет правило
+## Защищать надо всё правило
 
-Mutex — lock, который пропускает в защищённый участок только один thread за раз. Так несколько связанных изменений могут сохранять общее условие. Например, изъятие товара и уменьшение остатка нужно видеть как согласованное изменение. Защита одной записи при незащищённом чтении не обеспечивает договор целиком. При нескольких locks заранее выбирают порядок захвата, иначе работники способны бесконечно ждать друг друга.
+Lock ограничивает доступ к общей работе. Mutex — lock, которым в один момент владеет только один thread. Critical section — участок кода, выполняемый под этой защитой: в примере он должен включать чтение, прибавление и запись вместе. Invariant — правило, которое обязано сохраняться после такого изменения, например соответствие остатка товара списку выдач. Все участники должны соблюдать один договор доступа. При нескольких mutexes нужен согласованный порядок захвата, иначе возможен deadlock: каждый ждёт ресурс, удерживаемый другим.
+
+<a id="reading-connection-sql"></a>
+
+[Database transaction](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-content) объединяет связанные изменения данных в одну согласованную работу. Mutex и transaction действуют в разных средах, но оба требуют назвать сохраняемое правило.
+
+<a id="reading-connection-mqtt"></a>
+
+У [MQTT client](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-content), участника обмена сообщениями через посредника, общее состояние связывает отправленные сообщения, ожидаемые подтверждения и обработчики событий.
+
+<a id="reading-connection-graphics-pipeline"></a>
+
+[Graphics pipeline](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-content) показывает наглядный случай перекрытия работы: приложение готовит следующую порцию данных, пока устройство обрабатывает предыдущую.
 
 <a id="reading-figure-2"></a>
 
@@ -252,17 +295,21 @@ Mutex — lock, который пропускает в защищённый уч
 перевод [Несколько threads одного process могут исполняться concurrently, используя…](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=The%20multiple%20threads%20of%20a%20given%20process).
 
 
-## Ожидание тоже часть протокола
+## Проснуться — ещё не значит получить данные
 
-Condition variable позволяет thread приостановить работу до уведомления, что нужное условие могло измениться. После пробуждения условие проверяют снова: уведомление не гарантирует, что оно всё ещё выполнено. Message queue может уменьшить число общих изменяемых объектов. Завершение, отмена и предел ожидания требуют такого же внимания, как запуск. Хорошая схема показывает не только кто работает, но и кто имеет право завершить чужое ожидание.
+Condition variable позволяет ждать изменения условия, например появления элемента в queue, очереди сообщений. Ожидающий thread освобождает mutex на время ожидания; возвращаясь, снова получает его и проверяет условие. Notification, уведомление, лишь даёт повод посмотреть: другой участник мог уже забрать элемент, а пробуждение бывает и без полезного изменения. Поэтому POSIX, стандарт системных интерфейсов, требует повторной проверки. В правила ожидания включают и остановку: иначе закрытая queue может оставить кого-то ждать навсегда.
 
 <a id="reading-connection-portable-c"></a>
 
-При переносе concurrent code проверяйте, какие гарантии обещает выбранная [standard library и platform API](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-content).
+При переносе совместной работы threads проверяют гарантии выбранного [platform API](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-content), набора системных операций и правил их вызова.
 
 <a id="reading-connection-events-async"></a>
 
-Часть ожиданий можно выразить через [event loop](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-content), но он не отменяет синхронизацию данных, разделяемых с другими threads.
+[Event loop](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-content) вызывает короткие обработчики готовых событий. Он позволяет организовать часть ожиданий без отдельного ожидающего thread на каждую операцию.
+
+<a id="reading-connection-sockets"></a>
+
+В [сетевом обмене](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-content) медленный читатель ограничивает отправителя; ожидание и завершение должны входить в общий договор.
 
 <a id="reading-figure-3"></a>
 
@@ -270,9 +317,16 @@ Condition variable позволяет thread приостановить рабо
 
 Notification пробуждает ожидающего участника, но не заменяет проверку условия. Если после пробуждения условие всё ещё ложно, участник снова ждёт; работа продолжается только по ветви, где условие выполнено.
 
-## Atomicity относится к выбранной операции
+<a id="reading-quote-4"></a>
 
-Atomicity означает, что операция наблюдается как неделимая. Прибавление к одному counter может быть atomic, но перевод элемента из одного списка в другой затрагивает уже два состояния. Mutex охраняет общий invariant — правило, которое должно оставаться истинным после изменения. Monitor объединяет защищённое состояние и правила доступа к нему; это полезная организация кода, а не обещание, что любой набор операций автоматически стал безопасным. [POSIX mutex](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#DESCRIPTION).
+> После такого возврата условие следует проверить снова.
+
+перевод [После такого…](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html#DESCRIPTION).
+
+
+## Atomic относится к определённому действию
+
+Atomicity означает неделимость выбранной операции для наблюдающих threads. Atomic increment безопасно объединяет прибавление к одному счётчику; оно не соединяет автоматически обновление другой переменной. Для согласованного изменения нескольких частей нужен общий договор. Monitor объединяет защищаемое состояние и операции доступа к нему; mutex может быть частью такой организации. В примере важно читать результат: atomic increment возвращает прежнее значение 7, хотя сам counter уже содержит 8.
 
 <a id="reading-quote-3"></a>
 
@@ -321,9 +375,9 @@ previous :int os.thread\cute_sync\cute_atomic_add(counter 1)
 
 Atomicity этой операции не распространяется на соседние переменные.
 
-## Semaphore считает разрешения
+## Разрешение и сами данные — разные вещи
 
-Semaphore хранит число доступных разрешений. Producer добавляет разрешение после подготовки элемента; consumer забирает его перед обработкой. Это отличается от mutex, у которого важны владение и исключение одновременного доступа. Даже правильный счётчик разрешений не задаёт, где лежат данные и кто удаляет их из queue. Эти части связываются одним protocol, включая остановку и завершение ожидающих threads.
+Semaphore считает доступные разрешения. Producer, создающий элементы, добавляет разрешение после подготовки; consumer, обрабатывающий элементы, забирает разрешение перед работой. В отличие от mutex, это способ учитывать количество доступных действий. Но semaphore сам не выбирает запись в queue и не управляет её памятью. Очередь, счётчик разрешений и завершение ожидающих threads должны описывать одну последовательность: подготовить, опубликовать, обработать, освободить.
 
 <a id="reading-example-threads-locks-permit"></a>
 
@@ -346,7 +400,38 @@ os.thread\cute_sync\cute_semaphore_post(@available)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Программа, память и исполнение / Параллельное исполнение](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-execution) · [Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-connection-threads-locks) · [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-threads-locks)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Программа, память и исполнение / Параллельное исполнение](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-execution)
+
+**portable-c.ru.md**
+
+- [Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-connection-threads-locks)
+
+**events-async.ru.md**
+
+- [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-threads-locks)
+
+**sql.ru.md**
+
+- [Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-connection-threads-locks)
+
+**sockets.ru.md**
+
+- [Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-connection-threads-locks)
+
+**mqtt.ru.md**
+
+- [Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-connection-threads-locks)
+
+**graphics-pipeline.ru.md**
+
+- [Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-connection-threads-locks)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (630)</summary>
@@ -1038,6 +1123,10 @@ os.thread\cute_sync\cute_semaphore_post(@available)
 
 3. POSIX — pthread\_mutex\_lock / unlock — перевод [pthread\_mutex\_unlock() освобождает mutex, на который указывает аргумент mutex…](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#DESCRIPTION).
 
+<a id="reading-source-4"></a>
+
+4. POSIX — pthread\_cond\_wait — перевод [После такого…](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html#DESCRIPTION).
+
 <details>
 <summary>Связанные материалы (204)</summary>
 
@@ -1252,5 +1341,7 @@ os.thread\cute_sync\cute_semaphore_post(@available)
 Wikipedia contributors: [Thread (computing) — авторы и история изменений](https://en.wikipedia.org/wiki/Thread_(computing)?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 The Open Group and IEEE; POSIX manual hosted by man7.org: [POSIX — pthread\_mutex\_lock / unlock](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html). [Условия источника](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#COPYRIGHT).
+
+IEEE and The Open Group: [POSIX — pthread\_cond\_wait](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html). [Условия источника](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html#COPYRIGHT).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

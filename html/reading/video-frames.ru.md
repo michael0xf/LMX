@@ -368,21 +368,62 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Пиксели и формы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-pictures) · [Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-connection-video-frames) · [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-video-frames) · [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-video-frames)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Изображения, интерфейсы и игры / Пиксели и формы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-pictures)
+
+**audio-formats.ru.md**
+
+- [Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-connection-video-frames)
+
+**pixels.ru.md**
+
+- [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-video-frames)
+
+**compression.ru.md**
+
+- [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-video-frames)
+
+**events-async.ru.md**
+
+- [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-video-frames)
+
+**sprites.ru.md**
+
+- [Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-connection-video-frames)
+
+**memory.ru.md**
+
+- [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-video-frames)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как frames, codec и timestamps создают движущееся изображение
 
-Маленькая планета прокатывается по экрану. Чтобы её движение получилось плавным, player должен восстановить картинки, сохранить их зависимости и показать каждую вовремя. Проследим этот путь от bytes в файле до pixels на экране.
+Маленькая планета прокатывается по экрану. Player, программа воспроизведения video, должен подготовить изображения и показать каждое в свой момент. Для этого он читает bytes файла, восстанавливает frames — отдельные картинки последовательности — и превращает их данные в pixels экрана. Порядок восстановления и порядок показа могут при этом различаться.
 
 ## Frame, frame rate и время
 
-Frame — одна картинка video, а frame rate — число таких картинок в секунду. При постоянных 25 fps соседние моменты показа разделены 40 ms. Decoder восстанавливает картинки из сжатых данных и может готовить их заранее: скорость его работы отличается от темпа показа. Presentation timestamp, или PTS, указывает, когда показать конкретный frame на общей шкале времени. При переменном frame rate промежутки могут различаться; формула 1 / fps этого не описывает. [WebCodecs: timestamp](https://www.w3.org/TR/webcodecs/#dom-videoframe-timestamp).
+Frame rate задаёт число frames в секунду; fps означает frames per second. При постоянных 25 fps соседние моменты показа разделены 40 ms. Decoder — программа восстановления изображения из сжатых данных — может готовить frames заранее. Время его работы не равно длительности, на которую картинка должна остаться на экране.
+
+Presentation timestamp, или PTS, указывает момент показа конкретного frame на общей шкале времени. При переменном frame rate интервалы различаются, и одной формулы 1 / fps уже недостаточно. Поэтому пример ниже вычисляет только период постоянного темпа. Сам PTS относится к расписанию показа, а не к скорости decoder. [WebCodecs: timestamp](https://www.w3.org/TR/webcodecs/#dom-videoframe-timestamp).
 
 <a id="reading-connection-audio-formats"></a>
 
-У video и [audio](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-content) разные единицы данных, но общий момент показа или воспроизведения задаётся временем.
+Для согласования с [audio](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-content) важны общие timestamps, отметки времени: число video frames и число звуковых samples различаются, но оба потока должны попадать в свои моменты.
+
+<a id="reading-connection-events-async"></a>
+
+[Event loop](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-content) обслуживает готовые события и время ожидания. У player подготовленный frame и наступивший момент показа также являются разными условиями.
+
+<a id="reading-connection-sprites"></a>
+
+У [sprite animation](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-content) — смены небольших картинок персонажа — похожее разделение: данные кадра описывают внешний вид, а длительность определяет его место во времени.
 
 <a id="reading-example-video-frame-period"></a>
 
@@ -406,11 +447,13 @@ if: fps > 0
 
 ## Reference frame: переиспользовать знакомое
 
-Codec задаёт способ кодировать и восстанавливать media. Соседние картинки часто похожи, поэтому video codec может предсказать участок новой картинки по reference frame — уже восстановленной опорной картинке. Motion vector указывает смещение нужного участка; residual хранит оставшуюся разницу. Если предсказано 24, а восстановленный residual равен +1, получится 25. Это схема одного значения, не весь алгоритм codec. [PL_MPEG: prediction](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L3286). Иногда reference расположен позже по времени показа: его восстанавливают заранее. В примере MPEG I-frame восстанавливается самостоятельно, P-frame использует прошлую опору, B-frame может использовать обе стороны. Тогда display order I0, B1, B2, P3 отличается от decode order I0, P3, B1, B2. Эти буквы и ограничения зависят от конкретного codec; принцип зависимости остаётся. [Matroska: coding order](https://www.matroska.org/technical/notes.html#cluster-blocks).
+Соседние картинки часто похожи. Codec — набор правил кодирования и восстановления media — может использовать это сходство: предсказывать участок новой картинки по reference frame, уже восстановленной опорной. Motion vector указывает смещение нужного участка, а residual хранит оставшуюся разницу. После восстановления residual его добавляют к prediction, предсказанию: 24 + 1 даёт 25. В полном codec работают также transforms, смена представления данных, и quantization, округление до выбранной сетки значений; рисунок показывает только финальное сложение. [PL_MPEG: prediction](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L3286).
+
+Опорная картинка иногда расположена позже по времени показа, поэтому её готовят заранее. В показанной последовательности MPEG I-frame восстанавливается самостоятельно, P-frame использует прошлую опору, B-frame — обе стороны. Display order I0, B1, B2, P3 становится decode order I0, P3, B1, B2. Названия и ограничения зависят от codec; цитата Matroska объясняет общее правило хранения с учётом зависимостей.
 
 <a id="reading-connection-compression"></a>
 
-[Compression](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-content) video использует сходство как внутри frame, так и между соседними frames.
+[Compression](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-content) использует сходство данных для более короткой записи. В video сходство между frames добавляет к экономии ещё и зависимости порядка восстановления.
 
 <a id="reading-figure-2"></a>
 
@@ -433,11 +476,13 @@ Residual — разница относительно предсказания. �
 
 ## YCbCr: подробности света и цвета
 
-YCbCr разделяет картинку на Y′, или luma, и два chroma-компонента, Cb и Cr. Luma описывает яркостную составляющую нелинейно представленного RGB, а chroma — цветовые различия. В схеме 4:2:0 на участок 2 × 2 приходится четыре luma samples и по одному Cb и Cr: всего шесть значений вместо двенадцати RGB-компонентов. Так уменьшается цветовая детализация. Для вывода нужны conversion и правила диапазона значений. В PL_MPEG Cb = Cr = 128 дают нейтральные цвета; Y = 16 и 235 превращаются в чёрный и почти белый. Stride — расстояние в bytes между началами соседних строк результата. [Microsoft: YUV sampling](https://learn.microsoft.com/en-us/windows/win32/medfound/recommended-8-bit-yuv-formats-for-video-rendering#yuv-sampling).
+Восстановленная картинка тоже может храниться иначе, чем ожидает экран. YCbCr разделяет её на Y′, или luma, и два chroma-компонента, Cb и Cr. Luma описывает яркостную составляющую нелинейно представленного RGB — red, green, blue, — а chroma передаёт цветовые различия. Sample здесь означает одно сохранённое значение компонента. В схеме 4:2:0 участок 2 × 2 содержит четыре luma samples и по одному Cb и Cr: шесть значений вместо двенадцати RGB-компонентов. Экономия достигается уменьшением цветовой детализации.
+
+Planes — отдельные области значений компонентов — нужно преобразовать в формат вывода с правильными диапазонами. В PL_MPEG Cb = Cr = 128 дают нейтральные цвета; Y = 16 и 235 превращаются в чёрный и почти белый. Stride — расстояние в bytes между началами соседних строк результата. У двух RGB pixels по три bytes оно равно шести. [Microsoft: YUV sampling](https://learn.microsoft.com/en-us/windows/win32/medfound/recommended-8-bit-yuv-formats-for-video-rendering#yuv-sampling).
 
 <a id="reading-connection-pixels"></a>
 
-После decoding очередной frame становится [изображением из pixels](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-content); порядок channels и stride по-прежнему имеют значение.
+Тема [pixels](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-content) продолжает этот путь в памяти: число компонентов и шаг между строками определяют, где лежат значения восстановленного frame.
 
 <a id="reading-example-video-ycbcr-rgb"></a>
 
@@ -462,7 +507,9 @@ video.pl_mpeg\plm_frame_to_rgb(@frame @rgb[0] stride)
 
 ## Container хранит вместе, codec восстанавливает
 
-Container — формат упаковки нескольких streams: например, video, audio и subtitles с их временем и служебными данными. Demuxer разделяет такую упаковку на потоки; decoder затем разбирает сжатые данные своего codec. Это разные этапы. Узнать WebM по заголовку ещё не значит проверить весь файл, найти все tracks или показать первый frame. EBML — структурированная запись элементов, на которой основан WebM; её DocType называет тип документа. Миниатюрный пример ниже проверяет именно этот признак. При выборе библиотеки смотрите дальше расширения файла: PL_MPEG работает с MPEG-1 video и MP2 audio в MPEG-PS; API H.264 относится к другому codec. [Matroska: container](https://www.matroska.org/what_is_matroska.html#what-is-a-container) · [PL_MPEG](https://github.com/phoboslab/pl_mpeg#pl_mpeg).
+Откуда decoder узнаёт, какие данные ему предназначены? Container — формат общей упаковки — хранит streams, последовательности media-данных, например video, audio и subtitles, вместе с временем и служебным описанием. Demuxer разделяет упаковку на эти потоки, после чего каждый decoder получает данные своего codec. Track обозначает выбранную дорожку внутри container. [Matroska: container](https://www.matroska.org/what_is_matroska.html#what-is-a-container).
+
+WebM основан на EBML, структурированной записи элементов с идентификаторами и размерами. Поле DocType называет тип документа. Миниатюрный header, заголовок, ниже содержит этот признак; payload поля означает его содержимое. Узнать `webm` ещё не значит проверить весь файл, найти все tracks или восстановить frame. Так же различаются возможности библиотек: PL_MPEG читает MPEG-1 video и MP2 audio в MPEG-PS, а H.264 — другой codec. [PL_MPEG](https://github.com/phoboslab/pl_mpeg#pl_mpeg).
 
 <a id="reading-example-video-webm-header"></a>
 
@@ -488,7 +535,13 @@ prefix :int video.nestegg\nestegg_sniff_webm(@header[0] 4)
 
 ## Seek: сначала восстановить путь к нужному frame
 
-Seek — переход к выбранному моменту. Если нужный frame зависит от предыдущих, начать прямо с него нельзя. Player находит подходящую точку входа, восстанавливает необходимые frames по пути и показывает целевой. Key frame не зависит от других frames при decoding; настройки codec всё равно должны быть известны. Частые точки входа обычно облегчают seek, но могут уменьшать выигрыш от временного сжатия. Buffer — временное хранилище: одни buffers держат входные bytes, другие reference frames или очередь показа. У каждого есть lifetime. В PL_MPEG результат plm_decode_video доступен до следующего такого вызова или уничтожения decoder. Чтобы сохранить картинку дольше, нужно отдельно сохранить её данные. [PL_MPEG: decoding and seeking](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L424).
+Теперь представим переход к середине записи. Seek означает выбор нового момента воспроизведения. Если целевой frame зависит от других, player ищет подходящую точку входа и восстанавливает необходимые frames по пути. Key frame можно восстановить без других frames, хотя настройки codec всё равно должны быть известны. Chunk в цитате WebCodecs — порция закодированных данных. Частые точки входа обычно упрощают seek, но могут уменьшать выигрыш от временного сжатия.
+
+Buffer — временное хранилище — нужен на нескольких этапах: для входных bytes, reference frames и очереди показа. У каждого есть lifetime, время допустимого использования. В PL_MPEG результат plm_decode_video доступен до следующего такого вызова или уничтожения decoder. Чтобы удержать картинку дольше, сохраняют её данные отдельно. Зависимости определяют, что подготовить, PTS — когда показать, а lifetime — как долго можно пользоваться подготовленным результатом. [PL_MPEG: decoding and seeking](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L424).
+
+<a id="reading-connection-memory"></a>
+
+Доступ к готовому frame связан с [memory lifetime](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content). Если decoder переиспользует свою память при следующем вызове, прежняя ссылка не сохраняет предыдущую картинку.
 
 <a id="reading-figure-6"></a>
 
@@ -505,7 +558,38 @@ Seek — переход к выбранному моменту. Если нуж�
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Пиксели и формы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-pictures) · [Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-connection-video-frames) · [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-video-frames) · [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-video-frames)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Изображения, интерфейсы и игры / Пиксели и формы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-pictures)
+
+**audio-formats.ru.md**
+
+- [Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-connection-video-frames)
+
+**pixels.ru.md**
+
+- [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-video-frames)
+
+**compression.ru.md**
+
+- [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-video-frames)
+
+**events-async.ru.md**
+
+- [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-video-frames)
+
+**sprites.ru.md**
+
+- [Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-connection-video-frames)
+
+**memory.ru.md**
+
+- [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-video-frames)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (502)</summary>

@@ -592,17 +592,72 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Текст, документы и форматы / Символы и языки](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-characters) · [Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-connection-unicode-text) · [Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-connection-unicode-text) · [Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru#reading-connection-unicode-text)
+<details>
+<summary>К разделам занимательного чтения (13)</summary>
+
+**index.ru.md**
+
+- [Текст, документы и форматы / Символы и языки](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-characters)
+
+**fonts.ru.md**
+
+- [Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-connection-unicode-text)
+
+**patterns-parsing.ru.md**
+
+- [Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-connection-unicode-text)
+
+**terminal.ru.md**
+
+- [Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru#reading-connection-unicode-text)
+
+**portable-c.ru.md**
+
+- [Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-connection-unicode-text)
+
+**arrays-lists.ru.md**
+
+- [Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-connection-unicode-text)
+
+**maps-hashes.ru.md**
+
+- [Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-connection-unicode-text)
+
+**json.ru.md**
+
+- [Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-connection-unicode-text)
+
+**markdown.ru.md**
+
+- [Как Markdown помогает писать связные документы](../read.html?doc=html/reading/markdown.ru.md&lang=ru#reading-connection-unicode-text)
+
+**files-paths.ru.md**
+
+- [Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-connection-unicode-text)
+
+**public-key.ru.md**
+
+- [Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-connection-unicode-text)
+
+**embeddings.ru.md**
+
+- [Как embeddings и vector search находят похожие слова и объекты](../read.html?doc=html/reading/embeddings.ru.md&lang=ru#reading-connection-unicode-text)
+
+**gui.ru.md**
+
+- [Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-connection-unicode-text)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Чем bytes, code points и graphemes отличаются в Unicode
 
-На экране одна буква, но строка хранит её как две code points — числовые обозначения символов. В файле они занимают несколько bytes. Все три подсчёта могут одновременно быть правильными.
+На экране видна одна буква é, а программа может насчитать один знак, два числовых кода или три bytes. Все результаты верны для одной записи, если e и ударение сохранены отдельно. Разберёмся, что именно считает каждый слой.
 
-## Три разных слоя
+## Символ, его номер и его рисунок
 
-Unicode назначает символам code points — числовые обозначения. Encoding, например UTF-8, превращает эти номера в bytes. Отображение собирает из символов видимые знаки, причём один воспринимаемый знак может включать несколько code points. Такое объединение называют grapheme cluster: например, буква и отдельный accent mark. Поэтому длина в bytes, число code points и число видимых элементов отвечают на разные вопросы. Font добавляет ещё один слой — форму рисунка.
+Unicode — стандарт кодирования символов разных письменностей. Code point — числовая позиция в его пространстве кодов; в тексте такие номера обозначают символы. Encoding задаёт их запись в памяти: UTF-8 использует последовательности bytes, UTF-16 — 16-bit code units, единицы хранения. Font задаёт рисунки знаков, но не меняет их коды. Grapheme cluster объединяет последовательность code points в единицу для пользовательской обработки, например e и combining acute accent, отдельно записанное ударение. В выдержке repertoire означает набор символов, а scripts — письменности.
 
 <a id="reading-figure-1"></a>
 
@@ -617,13 +672,21 @@ Encoding хранит текст, а font и правила отображени
 перевод [Unicode character repertoire синхронизирован с ISO/IEC 10646: их…](https://en.wikipedia.org/wiki/Unicode#:~:text=The%20Unicode%20character%20repertoire%20is%20synchronized).
 
 
-## Граница важнее позиции
+## Граница зависит от того, что мы делаем
 
-Обрезание строки на случайном byte способно разорвать multibyte запись. Даже правильная граница code point может отделить ударение от буквы. Для пользовательского курсора важны границы grapheme, для сетевого buffer — байтовый размер. Перенос строк тоже требует учитывать слова и правила письма, а не просто отсчитывать одинаковое количество символов.
+Encoding позволяет восстановить code points из bytes, только если последовательность корректна. Обрезание UTF-8 посреди многобайтовой записи нарушит это правило. Но даже граница code point может отделить ударение от буквы: для caret, текстового курсора, обычно нужна граница grapheme cluster. В UTF-16 некоторые code points занимают сразу два code units. А совместимость UTF-8 с ASCII означает сохранение кодов базовых латинских букв и знаков. Поэтому просьба «сдвинуться на один» всегда нуждается в единице счёта.
 
 <a id="reading-connection-patterns-parsing"></a>
 
-[Parser](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-content) должен знать, что именно считает единицей: byte, code point или более крупную текстовую структуру.
+[Parser](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-content), программа разбора, должен знать свою единицу позиции: byte, code point или более крупную часть текста.
+
+<a id="reading-connection-markdown"></a>
+
+Разметка вроде [Markdown](../read.html?doc=html/reading/markdown.ru.md&lang=ru#reading-content) добавляет структуру поверх текста. Она не отменяет правил encoding и границ составных знаков.
+
+<a id="reading-connection-gui"></a>
+
+В [GUI](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-content), графическом интерфейсе, это различие видно при редактировании: действие «удалить знак» должно учитывать текст, а не механически стирать один byte.
 
 <a id="reading-figure-2"></a>
 
@@ -638,17 +701,29 @@ Encoding хранит текст, а font и правила отображени
 перевод [Unicode text обрабатывается и хранится как binary data…](https://en.wikipedia.org/wiki/Unicode#:~:text=Unicode%20text%20is%20processed%20and%20stored%20as%20binary%20data).
 
 
-## Одинаково выглядит — по-разному записано
+## Равное написание можно привести к одной форме
 
-Некоторые сочетания допускают несколько эквивалентных записей. Normalization помогает привести их к выбранной форме перед сравнением. Но она не делает похожие буквы разных алфавитов одним символом. При поиске отдельно выбирают правила регистра и языка. Хорошая работа с текстом начинается с точного ответа: сравниваем bytes, символы или пользовательские слова?
+Normalization — приведение текста к выбранной стандартной форме. Например, canonical equivalence связывает é одним code point с e и отдельным ударением; форма NFC собирает этот конкретный пример в составленный символ. Normalization нужна, когда такие записи должны сравниваться одинаково. Внешнее сходство само по себе этого не требует: латинская a и похожая буква другой письменности не становятся одним символом. Правила сравнения регистра и языка выбирают отдельно. Следующая выдержка говорит о равенстве именно в рамках выбранной normalization form.
 
 <a id="reading-connection-fonts"></a>
 
-Между code points и видимой строкой стоит [text shaping](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-content): shaping engine выбирает и размещает glyphs по данным font.
+Между code points и видимой строкой стоит [text shaping](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-content): выбор glyphs, рисунков знаков, и их расположения по данным font.
 
 <a id="reading-connection-terminal"></a>
 
-Ширина текста в [terminal](../read.html?doc=html/reading/terminal.ru.md&lang=ru#reading-content) зависит не только от числа code points: combining marks и широкие glyphs меняют размещение.
+В [terminal](../read.html?doc=html/reading/terminal.ru.md&lang=ru#reading-content), текстовом интерфейсе с ячейками экрана, составные и широкие знаки занимают место не по одному лишь числу code points.
+
+<a id="reading-connection-json"></a>
+
+У [JSON object](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-content) имена полей могут выглядеть одинаково при разных последовательностях code points. Правило их сравнения выбирает приложение.
+
+<a id="reading-connection-files-paths"></a>
+
+У [file path](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-content), строки, указывающей путь к объекту filesystem, внешний вид ещё не доказывает совпадения названных объектов.
+
+<a id="reading-connection-public-key"></a>
+
+Перед [signature verification](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-content), проверкой цифровой подписи, сохраняют согласованную запись текста: визуальное сходство не заменяет те же входные bytes.
 
 <a id="reading-figure-3"></a>
 
@@ -656,9 +731,28 @@ Encoding хранит текст, а font и правила отображени
 
 Слева буква и accent занимают два code points, справа тот же пример записан одним. Normalization в показанную составленную форму приводит обе эквивалентные записи к U+00E9; одно только внешнее сходство других букв такого равенства не даёт.
 
-## Граница текста зависит от задачи
+<a id="reading-quote-4"></a>
 
-Segmentation — разбиение текста по границам graphemes, слов или предложений. Для выделения слова нужны одни границы, для переноса строки — другие: line wrapping учитывает допустимые места разрыва и доступную ширину. UTF-16 добавляет ещё один уровень счёта: некоторые code points занимают два 16-bit code units. Поэтому «передвинуться на один» должно уточнять единицу, а ширина текста не получается простым умножением byte count. [Unicode segmentation](https://www.unicode.org/reports/tr29/#Introduction).
+> Эквивалентные строки имеют единственное двоичное представление.
+
+перевод [Эквивалентные строки…](https://www.unicode.org/reports/tr15/#:~:text=equivalent%20strings%20have%20a%20unique%20binary%20representation).
+
+
+## Сначала проверить, затем разделить
+
+Segmentation определяет границы единиц текста: grapheme clusters, слов или предложений. Line wrapping выбирает допустимый разрыв строки с учётом ширины, поэтому один byte count не предсказывает, сколько места займёт надпись. В примере buffer, участок памяти с текстом, содержит UTF-8 bytes 65 CC 81 в hex, шестнадцатеричной записи, и NUL — нулевой byte конца C string. Проверка encoding отвечает, корректны ли bytes; подсчёт code points даёт 2. Pointer, адрес ошибочного места, появляется лишь при отказе проверки. Ни один из этих результатов не заменяет segmentation для курсора.
+
+<a id="reading-connection-portable-c"></a>
+
+Нулевой byte конца C string учитывается по-разному разными вызовами. Эти [договоры библиотечных строк](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-content) объясняют различие strlen и utf8size.
+
+<a id="reading-connection-arrays-lists"></a>
+
+[Suffix array](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content) хранит отсортированные позиции начал частей текста. Чтобы использовать найденный offset в интерфейсе, его единицы согласуют с encoding и границами graphemes.
+
+<a id="reading-connection-embeddings"></a>
+
+У [embeddings — числовых представлений текста](../read.html?doc=html/reading/embeddings.ru.md&lang=ru#reading-content) token может быть словом или частью слова. Его границы решают задачу модели и не заменяют границы graphemes для отображения.
 
 <a id="reading-quote-3"></a>
 
@@ -707,9 +801,13 @@ text.utf8\utf8len(accent)
 
 Изображённое é собрано из двух code points; число знаков нельзя брать из utf8len.
 
-## Общая строка не означает одинаковое написание
+## Одинаковые строки можно хранить вместе
 
-String interning хранит одну общую копию одинаковых строк и выдаёт ссылки на неё. Оно удобно для повторяющихся имён, но не устанавливает языковое равенство. Написания é одним code point и e с отдельным accent могут выглядеть одинаково, сохраняя разные bytes. Если им нужна общая identity, правило normalization — приведения к выбранной Unicode форме — задают до interning и применяют одинаково при добавлении и поиске.
+String interning хранит одну общую копию одинаковых строк и выдаёт обращения к ней. Это удобно для повторяющихся имён. Если две записи é должны стать одной записью в таком хранилище, normalization применяют одинаково перед добавлением и поиском. Теперь три числа из начала страницы получили свои задачи: один grapheme cluster для движения курсора, два code points для разбора текста, три bytes для хранения — либо четыре вместе с NUL, который считает utf8size.
+
+<a id="reading-connection-maps-hashes"></a>
+
+Общий текст может служить key, ключом поиска, в [map](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-content), связи ключа с сохранённым значением. Тогда normalization и правило equality, равенства, задают одно понимание совпадения для хранения и поиска.
 
 <a id="reading-example-unicode-text-bytes"></a>
 
@@ -733,7 +831,62 @@ text.utf8\utf8size(accent)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Текст, документы и форматы / Символы и языки](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-characters) · [Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-connection-unicode-text) · [Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-connection-unicode-text) · [Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru#reading-connection-unicode-text)
+<details>
+<summary>К разделам занимательного чтения (13)</summary>
+
+**index.ru.md**
+
+- [Текст, документы и форматы / Символы и языки](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-characters)
+
+**fonts.ru.md**
+
+- [Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-connection-unicode-text)
+
+**patterns-parsing.ru.md**
+
+- [Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-connection-unicode-text)
+
+**terminal.ru.md**
+
+- [Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru#reading-connection-unicode-text)
+
+**portable-c.ru.md**
+
+- [Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-connection-unicode-text)
+
+**arrays-lists.ru.md**
+
+- [Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-connection-unicode-text)
+
+**maps-hashes.ru.md**
+
+- [Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-connection-unicode-text)
+
+**json.ru.md**
+
+- [Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-connection-unicode-text)
+
+**markdown.ru.md**
+
+- [Как Markdown помогает писать связные документы](../read.html?doc=html/reading/markdown.ru.md&lang=ru#reading-connection-unicode-text)
+
+**files-paths.ru.md**
+
+- [Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-connection-unicode-text)
+
+**public-key.ru.md**
+
+- [Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-connection-unicode-text)
+
+**embeddings.ru.md**
+
+- [Как embeddings и vector search находят похожие слова и объекты](../read.html?doc=html/reading/embeddings.ru.md&lang=ru#reading-connection-unicode-text)
+
+**gui.ru.md**
+
+- [Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-connection-unicode-text)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (802)</summary>
@@ -1654,6 +1807,10 @@ text.utf8\utf8size(accent)
 
 3. Unicode Standard Annex #29 — Introduction — перевод [Определение границ также называется segmentation…](https://www.unicode.org/reports/tr29/#Introduction).
 
+<a id="reading-source-4"></a>
+
+4. Unicode Standard Annex #15 — Normalization Forms — перевод [Эквивалентные строки…](https://www.unicode.org/reports/tr15/#:~:text=equivalent%20strings%20have%20a%20unique%20binary%20representation).
+
 <details>
 <summary>Связанные материалы (586)</summary>
 
@@ -2250,5 +2407,7 @@ text.utf8\utf8size(accent)
 Wikipedia contributors: [Unicode — авторы и история изменений](https://en.wikipedia.org/wiki/Unicode?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Unicode Consortium: [Unicode Standard Annex #29 — Introduction](https://www.unicode.org/reports/tr29/). [Условия источника](https://www.unicode.org/license.txt).
+
+Unicode Consortium; Ken Whistler, editor: [Unicode Standard Annex #15 — Normalization Forms](https://www.unicode.org/reports/tr15/). [Условия источника](https://www.unicode.org/copyright.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

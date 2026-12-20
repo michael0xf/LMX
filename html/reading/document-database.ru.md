@@ -406,17 +406,50 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Хранение, упаковка и поиск / Базы данных](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-databases) · [Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-connection-document-database) · [Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-connection-document-database)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Хранение, упаковка и поиск / Базы данных](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-databases)
+
+**json.ru.md**
+
+- [Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-connection-document-database)
+
+**sql.ru.md**
+
+- [Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-connection-document-database)
+
+**key-value.ru.md**
+
+- [Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-connection-document-database)
+
+**memory.ru.md**
+
+- [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-document-database)
+
+**scientific-arrays.ru.md**
+
+- [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-document-database)
+
+**spatial-index.ru.md**
+
+- [Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-connection-document-database)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как document database хранит вложенные записи и выполняет query
 
-У одной книги есть переводчик, у другой — серия, у третьей — вложенный список изданий. Document database позволяет хранить такие записи целиком.
+У одной книги есть переводчик, у другой — серия, у третьей — список изданий. Document database хранит такие записи как documents — наборы именованных полей, которые могут содержать вложенные записи и arrays. Это удобно, когда связанные сведения хочется читать вместе.
 
-## Вложенность рядом с данными
+## Структура документа и правила её чтения
 
-Document объединяет именованные поля, массивы и вложенные записи. MongoDB хранит их в BSON, формате записи структуры документа в bytes с дополнительными типами по сравнению с обычным JSON. Гибкая структура удобна при различиях между записями, но не отменяет schema — правил о допустимых полях и значениях на уровне приложения. Неизвестный тип или разные значения одного поля всё равно требуют согласованного толкования.
+В MongoDB document записывается в BSON — binary format с типами данных, включая вложенные documents. JSON, его знакомый текстовый родственник, описывает поля и значения, но набор типов у BSON шире. Schema — правила допустимых полей, типов и связей — нужна и при гибкой структуре: поле `year` не должно незаметно менять смысл от книги к книге.
+
+Query — условие поиска — может обращаться к отдельному field, полю, или диапазону значений; regular expression задаёт шаблон поиска в тексте. Поэтому хранить запись целиком не значит всегда читать целиком все записи. [Структура MongoDB document](https://www.mongodb.com/docs/manual/core/document/).
 
 <a id="reading-connection-json"></a>
 
@@ -435,19 +468,48 @@ Document объединяет именованные поля, массивы и
 перевод [MongoDB реализует собственный query language под названием Mongo…](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20implements%20its%20own%20query%20language%20called%20Mongo%20Query%20Language).
 
 
-## Вложить или сослаться
+<a id="reading-quote-4"></a>
 
-Данные, которые обычно читают и меняют вместе, удобно вложить в одну запись. Общий большой объект иногда лучше хранить отдельно и связывать идентификатором. Вложение сокращает дополнительные чтения, но способно создавать копии одних сведений. Ссылка уменьшает дублирование, однако добавляет обращения и вопросы согласованности. Решение начинается с реальных сценариев чтения и обновления.
+> Document — основная единица данных в MongoDB.
+
+перевод [Document —…](https://www.mongodb.com/docs/manual/core/document/).
+
+
+## Вложить сведения или оставить ссылку
+
+Embedding помещает связанные данные внутрь document. Список изданий книги можно прочитать вместе с её названием. Reference хранит идентификатор отдельно размещённой записи: например, сведения об одном издательстве могут быть общими для многих книг.
+
+Вложение сокращает дополнительные чтения, но иногда создаёт несколько копий одних сведений. Ссылка уменьшает дублирование и добавляет обращения к другим записям. Выбор зависит от того, что обычно читают и меняют вместе. Если изменение должно быть видимо целиком, это требование atomicity нужно связать с гарантиями выбранной операции.
 
 <a id="reading-connection-sql"></a>
 
 [SQL](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-content) помогает увидеть альтернативу: общие сведения вынесены в таблицы и соединяются запросом.
+
+<a id="reading-connection-key-value"></a>
+
+В [key–value model](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-content), хранении значений по ключам, тот же вопрос возникает при выборе между одним составным value и несколькими keys.
 
 <a id="reading-figure-2"></a>
 
 ![Общие данные можно хранить отдельно](images/document-database-2.ru.svg)
 
 Ссылки уменьшают повторение общих сведений, добавляя обращения и правила согласованного обновления.
+
+## Копировать данные и распределять их — разные задачи
+
+Collection — набор documents. Replication поддерживает копии его данных на нескольких участниках; отдельная копия называется replica. Sharding распределяет разные части набора между shards, участниками хранения этих частей. В цитате ниже shard key — выбранные поля, по которым определяется размещение document.
+
+Рисунок сравнивает копии одного набора и разделение набора. Эти механизмы можно сочетать, но они не делают любой query дешёвым. Index, дополнительная структура поиска, и расположение данных влияют на то, сколько записей и участников нужно прочитать. Распределение выбирают вместе с типичными запросами.
+
+<a id="reading-connection-spatial-index"></a>
+
+[Spatial index](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-content), структура поиска по положению объектов, сначала сокращает набор геометрических кандидатов; окончательное условие проверяется отдельно.
+
+<a id="reading-figure-3"></a>
+
+![Копировать набор и разделить набор — разные задачи](images/document-database-3.ru.svg)
+
+В верхнем ряду каждый участник хранит записи 1, 2, 3. В нижнем эти записи распределены между участниками: replication создаёт копии, sharding делит набор; обе схемы могут сочетаться, но не являются одной и той же операцией.
 
 <a id="reading-quote-2"></a>
 
@@ -456,19 +518,15 @@ Document объединяет именованные поля, массивы и
 перевод [MongoDB выполняет horizontal scaling с помощью sharding. Пользователь…](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20scales%20horizontally%20using%20sharding.).
 
 
-## Query всё равно нуждается в плане
+## Как прочитать результаты постепенно
 
-Поиск по вложенному полю может использовать index, а может просматривать множество документов. Aggregation pipeline последовательно преобразует набор записей, например фильтрует и группирует их. Replication поддерживает копии данных на нескольких участниках, а sharding распределяет разные части набора между ними. Это разные задачи доступности и распределения. Они не делают любой запрос дешёвым и не обеспечивают автоматически atomicity — видимость связанного изменения целиком. Ограничения размера и проверка данных тоже остаются необходимыми.
+Cursor — объект последовательного обхода result set, набора результатов. Driver, library связи с database, может получать documents порциями, batches, по мере движения cursor. Поэтому не нужно заранее загружать весь набор. Но lifetime — срок действия текущего document — становится частью правил чтения.
 
-<a id="reading-figure-3"></a>
+В MongoDB C driver текущий документ borrowed: его память принадлежит driver, а приложение временно читает её. Следующий `next` может заменить внутренний buffer. Чтобы сохранить document дольше, нужна независимая копия. Для обычного non-tailable cursor, не ожидающего новые записи бесконечно, `false` требует различить конец результатов и ошибку. [Lifecycle cursor](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle).
 
-![Копировать набор и разделить набор — разные задачи](images/document-database-3.ru.svg)
+<a id="reading-connection-memory"></a>
 
-В верхнем ряду каждый участник хранит записи 1, 2, 3. В нижнем эти записи распределены между участниками: replication создаёт копии, sharding делит набор; обе схемы могут сочетаться, но не являются одной и той же операцией.
-
-## Cursor переносит результат постепенно
-
-Cursor не обязан хранить весь result set, набор результатов, сразу. Driver может получать batches, порции documents, по мере продвижения. Это уменьшает требования к памяти, но делает lifetime текущего document существенным: следующий шаг способен заменить внутренний buffer. Код обработки должен либо завершить чтение текущего document, либо создать независимую copy до следующего шага. [MongoDB cursor](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle).
+Срок borrowed document связан с [memory ownership](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content), ответственностью за сохранение и освобождение памяти: сохранённый pointer сам по себе не продлевает жизнь данных.
 
 <a id="reading-quote-3"></a>
 
@@ -481,7 +539,7 @@ Cursor не обязан хранить весь result set, набор резу
 
 ### Описать query и получить cursor
 
-Фрагмент открывает client, берёт collection moons и ищет с пустым filter. options и read_preferences здесь 0: дополнительных настроек нет.
+Client обращается к MongoDB на этом компьютере (`127.0.0.1`), выбирает collection `moons` в базе `sky` и передаёт пустой filter, без условий отбора. Последние `0` не добавляют настройки.
 
 ```lmx
 db.document\mongo_c_driver\mongoc_init()
@@ -493,7 +551,7 @@ filter := document.bson\mongo_c_driver\bson_new()
 db.document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter 0 0)
 ```
 
-Возвращается cursor, объект последовательного чтения результатов. Получение cursor ещё не означает, что все данные уже загружены или query завершён успешно.
+После проверок получается cursor. Его создание ещё не означает завершённый запрос: данные и возможная ошибка могут прийти при дальнейшем обходе.
 
 <a id="reading-figure-4"></a>
 
@@ -505,14 +563,14 @@ db.document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter 0 
 
 ### Получить следующий document
 
-documentOut принимает borrowed bson_t. cursor уже создан предыдущим find.
+`cursor` уже создан. `documentOut` получает borrowed pointer — временную ссылку на текущий document, памятью которого управляет driver.
 
 ```lmx
 documentOut :@document.bson\mongo_c_driver\bson_t
 db.document\mongo_c_driver\mongoc_cursor_next(cursor @documentOut)
 ```
 
-True даёт текущий document. Borrowed data действительны до следующего next или уничтожения cursor; для хранения дольше нужна независимая copy.
+`true` открывает текущий document для чтения. До следующего `next` его нужно обработать или скопировать; уничтожение cursor тоже прекращает срок этой ссылки.
 
 <a id="reading-figure-5"></a>
 
@@ -520,22 +578,28 @@ True даёт текущий document. Borrowed data действительны 
 
 Borrowed pointer не гарантирует сохранность A после следующего next.
 
-## Aggregation меняет данные по стадиям
+## От найденных записей к сводному результату
 
-Aggregation pipeline — последовательность стадий выбора, преобразования и группировки documents. Например, сначала выбирают measurements нужной станции, затем группируют их по дню и вычисляют среднее. Порядок стадий определяет смысл и объём промежуточных данных. Index, структура быстрого поиска, помогает некоторым операциям, но вложенные documents не отменяют требований к query plan. Важно проверить, какие documents поступают на каждую стадию и какой type имеет результат.
+Aggregation pipeline — последовательность преобразований документов. Сначала можно выбрать измерения одной станции, затем сгруппировать их по дням и вычислить среднее. Каждая stage, стадия, получает результат предыдущей; её порядок меняет и смысл, и объём промежуточных данных.
+
+Перед вычислением среднего важно знать, как представлены отсутствующие измерения и единицы величин. Быстрый query с неверным толкованием поля всё равно даёт неверный результат. Поэтому проверяются входные documents, план выполнения и тип итогового значения. Последний шаг связан с теми же правилами schema, с которых началось чтение.
+
+<a id="reading-connection-scientific-arrays"></a>
+
+При среднем по измерениям особенно важны [missing values](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-content), явно обозначенные отсутствующие наблюдения.
 
 <a id="reading-example-document-database-error"></a>
 
 ### Различить конец и ошибку
 
-error — записываемый bson_error_t. cursor уже вернул false из cursor_next.
+Обычный cursor вернул `false` из `cursor_next`. Теперь `error` принимает описание возможного отказа.
 
 ```lmx
 error :document.bson\mongo_c_driver\bson_error_t
 db.document\mongo_c_driver\mongoc_cursor_error(cursor @error)
 ```
 
-Отсутствие ошибки означает исчерпанный cursor. Наличие ошибки сообщает неполный результат; уже увиденные documents не доказывают, что query завершился полностью.
+Если ошибки нет, результаты закончились. Если она есть, запрос не завершился нормально: уже прочитанные documents не доказывают полноту набора.
 
 <a id="reading-figure-6"></a>
 
@@ -545,7 +609,38 @@ db.document\mongo_c_driver\mongoc_cursor_error(cursor @error)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Хранение, упаковка и поиск / Базы данных](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-databases) · [Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-connection-document-database) · [Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-connection-document-database)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Хранение, упаковка и поиск / Базы данных](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-databases)
+
+**json.ru.md**
+
+- [Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-connection-document-database)
+
+**sql.ru.md**
+
+- [Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-connection-document-database)
+
+**key-value.ru.md**
+
+- [Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-connection-document-database)
+
+**memory.ru.md**
+
+- [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-document-database)
+
+**scientific-arrays.ru.md**
+
+- [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-document-database)
+
+**spatial-index.ru.md**
+
+- [Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-connection-document-database)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (1770)</summary>
@@ -2365,6 +2460,10 @@ db.document\mongo_c_driver\mongoc_cursor_error(cursor @error)
 
 3. MongoDB C driver — mongoc\_cursor\_next — перевод [Полученные bson objects действительны лишь до следующего вызова…](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle).
 
+<a id="reading-source-4"></a>
+
+4. MongoDB — Documents — перевод [Document —…](https://www.mongodb.com/docs/manual/core/document/).
+
 <details>
 <summary>Связанные материалы (400)</summary>
 
@@ -2775,5 +2874,7 @@ db.document\mongo_c_driver\mongoc_cursor_error(cursor @error)
 Wikipedia contributors: [MongoDB — авторы и история изменений](https://en.wikipedia.org/wiki/MongoDB?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 MongoDB C Driver contributors: [MongoDB C driver — mongoc\_cursor\_next](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html). [Условия источника](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle).
+
+MongoDB documentation contributors: [MongoDB — Documents](https://www.mongodb.com/docs/manual/core/document/). [Условия источника](https://www.mongodb.com/legal/legal-notices).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

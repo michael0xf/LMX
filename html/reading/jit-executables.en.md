@@ -203,17 +203,17 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Programs, memory and execution / Program foundations](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-runtime) · [What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-connection-jit-executables)
+**Back to Reading for the Curious:** [Programs, memory and execution / Program foundations](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-runtime) · [What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-connection-jit-executables) · [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-jit-executables)
 
 <a id="reading-content"></a>
 
 # How source operations become executable machine code
 
-A calculator receives an expression that did not exist when the program was built. It can interpret each step or prepare machine instructions for that expression.
+A calculator receives an expression that did not exist when the program was built. An interpreter, a program that executes operations step by step, can handle it directly. Another route prepares machine instructions first and then runs the resulting code repeatedly.
 
 ## Translation during execution
 
-A JIT (just-in-time) compiler creates executable code while the program is running. Between the original expression and the processor there is often an intermediate representation, a form suited to analysis and transformation: a tree, instruction list or bytecode. Bytecode describes operations for a software machine rather than directly for the processor. This permits structural checks before target instructions are selected. Preparation takes time, so the benefit depends on how often the result is reused.
+Compilation translates a program into another executable form. JIT (just-in-time compilation) performs that translation while an application is running. Its input is often bytecode, instructions for a software machine, whereas machine code contains instructions for a real processor. An IR (intermediate representation), a form suited to analysis and transformation, may sit between the source expression and the result. These names answer different questions: when translation occurs and what form the code takes at each step.
 
 <a id="reading-figure-1"></a>
 
@@ -230,13 +230,9 @@ JIT changes when translation happens and often places bytecode between source an
 [compilation of computer code during execution of a…](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=Just-in-time%20%28JIT%29%20compilation%20%28also%20dynamic%20translation).
 
 
-## The call boundary contract
+## When preparation pays off
 
-Machine code needs to know where arguments arrive, where results go and which registers must survive a call. These rules form part of an ABI (application binary interface), the agreement that lets separately prepared machine-code components exchange data. Correct arithmetic instructions are insufficient when the caller and generated code disagree about data transfer. A function address becomes callable only together with that agreement.
-
-<a id="reading-connection-portable-c"></a>
-
-Calling conventions and available services are [platform contracts](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-content) that a portable JIT must respect.
+For one calculation, translation may cost more time than execution. If the expression runs thousands of times, one preparation cost is shared across all those calls. Some JIT systems therefore observe execution and select frequently used regions. The next quotation describes that approach; a small JIT generator may simply emit code on request without continuous analysis. The benefit depends on reuse, not on the JIT name alone. Executing the prepared code has a shared requirement. The ABI (application binary interface) is a machine-code agreement about arguments, results and preserved registers, the processor’s small working storage cells.
 
 <a id="reading-figure-2"></a>
 
@@ -253,9 +249,13 @@ Translation has a cost, so useful JIT work targets code where later execution ca
 [speedup gained from compilation or recompilation…](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=A%20system%20implementing%20a%20JIT%20compiler%20typically%20continuously%20analyses).
 
 
-## Code occupies memory too
+## Generated code must agree with its caller
 
-Generated instructions need storage, appropriate memory permissions and a lifetime that covers every call. External names and functions must also be resolved. An executable file packages code and metadata for a loader, the system component that places the program in memory and prepares it to run. A JIT performs related preparation inside a running process. Neither approach by itself establishes that the program is correct.
+Prepared instructions need storage, permission to execute and a lifetime, the period during which they may be called. ABI compliance lets the generated code be called under the agreed rules. A loader places a prepared program in memory and connects its references to available functions; a JIT performs related preparation inside an application that is already running. [How LLVM organizes JIT memory and linking](https://llvm.org/docs/tutorial/BuildingAJIT1.html#kaleidoscopejit).
+
+<a id="reading-connection-portable-c"></a>
+
+Calling conventions and available services belong to [platform contracts](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-content), the target environment’s agreements. Runtime-generated code needs them too.
 
 <a id="reading-figure-3"></a>
 
@@ -263,9 +263,9 @@ Generated instructions need storage, appropriate memory permissions and a lifeti
 
 The lifetime bar starts before execution and ends after the last illustrated call. Releasing the region earlier would remove storage still needed by executing code; memory permissions must also match the current stage.
 
-## Checking generation versus checking a program
+## What successful generation establishes
 
-Bytecode contains instructions for a virtual machine; machine code contains instructions for a real processor. A JIT translates between these levels while a program runs. Successful generation completes that stage without proving the computation’s meaning. The ABI, or Application Binary Interface, specifies arguments, return values and preserved registers. A broken ABI agreement can spoil an otherwise correctly translated addition. [SLJIT](https://github.com/zherczeg/sljit#purpose).
+SLJIT is a library that accepts low-level operations and emits machine code for a supported platform. Its compiler workspace stores temporary construction data; its code buffer stores completed instructions. The examples first inspect a compiler-creation error and then the generated-code size. These describe preparation. Algorithm correctness is checked separately: successfully emitted instructions may still compute the wrong result or violate the ABI. [SLJIT’s purpose](https://github.com/zherczeg/sljit#purpose).
 
 <a id="reading-quote-3"></a>
 
@@ -315,9 +315,13 @@ The result is generated-code size in bytes. It differs from input bytecode size 
 
 get_generated_code_size refers to the third row.
 
-## An executable file and a code buffer are different containers
+## Two resources have separate lifetimes
 
-An executable file packages code with information for a loader, the system component that places a program in memory. A JIT can produce a code buffer without such a file. Permissions, lifetime and call addresses still matter. The compiler workspace holds temporary construction state; completed code can have a separate life. Draw two resources and two completion points rather than one undifferentiated “compiler” box.
+An executable file packages code and loader information in a file. A JIT can instead use a code buffer without that file, but still has to manage its lifetime. The workspace may no longer be needed after construction, while the completed function remains callable. Releasing the compiler and releasing the code buffer are therefore separate actions. Following them separately reveals when preparation ends and when the result actually stops being needed.
+
+<a id="reading-connection-memory"></a>
+
+Separating the workspace and code buffer is a concrete case of [memory lifetime management](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content): each resource is released after its last user.
 
 <a id="reading-example-jit-executables-workspace"></a>
 
@@ -340,7 +344,7 @@ free_compiler ends the workspace lifetime; code is tracked separately.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Programs, memory and execution / Program foundations](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-runtime) · [What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-connection-jit-executables)
+**Back to Reading for the Curious:** [Programs, memory and execution / Program foundations](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-runtime) · [What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-connection-jit-executables) · [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-jit-executables)
 
 <details>
 <summary>Back to the full reference (192)</summary>

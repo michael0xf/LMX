@@ -124,21 +124,58 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Storage, packaging and search / Compression and integrity](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-packing) · [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-archives) · [How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-connection-archives) · [How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-connection-archives)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Storage, packaging and search / Compression and integrity](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-packing)
+
+**compression.en.md**
+
+- [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-archives)
+
+**files-paths.en.md**
+
+- [How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-connection-archives)
+
+**checksums.en.md**
+
+- [How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-connection-archives)
+
+**spreadsheets.en.md**
+
+- [How spreadsheet files store cells, sheets and their relationships](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-connection-archives)
+
+**ssh-files.en.md**
+
+- [How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en#reading-connection-archives)
+
+**sql.en.md**
+
+- [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-archives)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How archives package many files and recover them again
 
-A folder of pictures, sounds and a game description must travel as one file. An archive preserves the contents together with a list of its parts.
+A folder of pictures, sounds and a game description needs to travel as one file. An archive packages separate entries with their names and contents, keeping the collection together. We will follow how it is assembled and how the files return to the intended locations.
 
-## Packaging and compression solve different tasks
+## What an archive contains
 
-An archive combines entries with names and metadata. Compression reduces their representation. These operations can be combined but need not be: ZIP allows different storage methods for entries, while tar primarily describes a sequence of files and their metadata. A filename extension alone therefore does not tell you whether extracting one small item will be quick.
+Each entry, an individual archive record, has a name, contents and metadata, additional information such as modification time or permissions. Compression makes data smaller; archiving combines entries into one package. They can be combined, but neither requires the other.
+
+ZIP stores entries individually, each using its own compression method or none. The passage below explains a useful consequence: reading one file need not require decompressing its neighbours. The actual format and packaging method determine this behaviour more reliably than the filename extension alone.
 
 <a id="reading-connection-compression"></a>
 
-Packaging files and [compression](../read.html?doc=html/reading/compression.en.md&lang=en#reading-content) are distinct: an archive can exist without compression.
+Packaging files and [compression, encoding data more compactly](../read.html?doc=html/reading/compression.en.md&lang=en#reading-content), are distinct operations: an archive can exist without compression.
+
+<a id="reading-connection-spreadsheets"></a>
+
+An [XLSX workbook](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-content), a spreadsheet file, is a document whose internal parts are packaged in a ZIP archive.
 
 <a id="reading-figure-1"></a>
 
@@ -155,19 +192,47 @@ Independent entries let ZIP operate on selected files instead of necessarily pro
 [Each file is stored separately…](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=.ZIP%20files%20are%20archives%20that%20store%20multiple%20files.).
 
 
-## Names become paths
+## When an entry name becomes a path
 
-During extraction, an entry name becomes a filesystem path. Check it before creating a file: parent traversal or an absolute path must not unexpectedly escape the chosen destination. Symbolic links, which refer to another path rather than containing the target’s data, need separate handling, as do duplicate names and permissions. Preserving bytes and safely reconstructing a file tree are different stages of the operation.
+During extraction, an entry name becomes a path, a route through directories to the file being created. The program chooses a root directory, the extraction destination, beforehand. An absolute name or parent-directory step inside the archive must not silently change that destination.
+
+Symbolic links, entries referring to another path, need their own handling, as do duplicate names and permissions. Decide which operation is permitted before creating the file. This ordering restores the contents without unexpectedly writing outside the chosen directory.
 
 <a id="reading-connection-files-paths"></a>
 
-An extracted entry name becomes a [filesystem path](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-content), interpreted relative to the chosen destination.
+An extracted entry name becomes a [filesystem path](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-content), a path locating a filesystem object, interpreted relative to the chosen destination.
 
 <a id="reading-figure-2"></a>
 
 ![Validate a path before writing](images/archives-2.en.svg)
 
 Archive contents must not choose arbitrary write locations on the recipient’s machine.
+
+## How to check that the package is complete
+
+A listing, the inventory of entries, lets you compare an archive with the expected set before extraction. If a game needs a picture, a sound and a description but the listing contains only two parts, successful extraction cannot return the third. A checksum, a computed check value, helps detect corruption in stored bytes but does not establish the sender.
+
+For a backup, a reserved recovery copy, perform a trial restoration into a separate location. It checks not only that the archive file exists but also that entries can be read and contain the required data and metadata. The diagram shows these two steps: compare the inventory and try recovering the contents.
+
+<a id="reading-connection-checksums"></a>
+
+A [checksum](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-content), a check value over contents, can reveal entry corruption without establishing a trusted archive author.
+
+<a id="reading-connection-sql"></a>
+
+Copying a running database requires its [backup protocol](../read.html?doc=html/reading/sql.en.md&lang=en#reading-content), the documented procedure for obtaining consistent data.
+
+<a id="reading-figure-3"></a>
+
+![Compare archive contents with what must be restored](images/archives-3.en.svg)
+
+Three parts are required, but the archive listing contains only two. This comparison exposes an omission before extraction; a restoration trial then checks whether the stored parts can actually be recovered.
+
+## How entries are arranged inside the file
+
+Tar places each entry’s header, its name and size information, before its payload, the contents themselves. A traditional tar block is 512 bytes; padding extends a short entry to the block boundary. A five-byte file therefore occupies more than five bytes in the archive.
+
+ZIP places a central directory, a list of entries and their locations, near the end of the archive. A reader can find an entry there and then go to its data. The microtar examples below show the sequential route: describe `moon.txt`, write `hello`, finish the archive. See [using microtar](https://github.com/rxi/microtar#basic-usage).
 
 <a id="reading-quote-2"></a>
 
@@ -177,24 +242,6 @@ A stored directory separates discovering archive contents from reading every ent
 
 [A directory is placed at the end of…](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=A%20directory%20is%20placed%20at%20the%20end%20of%20a%20ZIP%20file.).
 
-
-## Checking the completed package
-
-An entry listing can expose omissions before extraction. Checksums detect certain corruption but do not establish a trustworthy sender. Large archives need limits on total size and file count, especially after decompression. For backups, test restoration: the mere existence of an archive does not establish that the required data can be recovered.
-
-<a id="reading-connection-checksums"></a>
-
-A [checksum](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-content) can reveal entry corruption without proving that an archive came from a trusted author.
-
-<a id="reading-figure-3"></a>
-
-![Compare archive contents with what must be restored](images/archives-3.en.svg)
-
-Three parts are required, but the archive listing contains only two. This comparison exposes an omission before extraction; a restoration trial then checks whether the stored parts can actually be recovered.
-
-## Tar is sequential; ZIP carries its own index
-
-Tar places file headers and contents sequentially, traditionally in 512-byte blocks. ZIP stores individual members and a central directory used to navigate the archive. Both can hold many files, while packaging and compression remain distinct operations. A tiny tar member can occupy far more than its payload because of its header, padding and end blocks. [microtar](https://github.com/rxi/microtar#basic-usage).
 
 <a id="reading-quote-3"></a>
 
@@ -207,7 +254,7 @@ Tar places file headers and contents sequentially, traditionally in 512-byte blo
 
 ### Declare a file inside tar
 
-tar is an open microtar write handle; name is the C string moon.txt. The payload will contain the five bytes hello.
+Create `notes.tar` for writing. The first entry is named `moon.txt`; the number `5` declares the five content bytes of `hello`.
 
 ```lmx
 tar :archive.microtar\mtar_t
@@ -216,7 +263,7 @@ archive.microtar\mtar_open(@tar "notes.tar" "w")
 archive.microtar\mtar_write_file_header(@tar @name[0] 5)
 ```
 
-The header records the name and payload length. The number 5 describes file contents, not the complete archive size.
+After checking opening and header writing, supply the payload. Its length excludes the header, padding and other archive parts.
 
 <a id="reading-figure-4"></a>
 
@@ -228,7 +275,7 @@ The content length excludes the archive header.
 
 ### Write the promised bytes
 
-The preceding header was written successfully; payload points to the five bytes hello.
+The fragment opens the archive, describes `moon.txt` and supplies the five bytes `hello`. Check each step before proceeding to the next.
 
 ```lmx
 tar :archive.microtar\mtar_t
@@ -238,7 +285,7 @@ archive.microtar\mtar_write_file_header(@tar "moon.txt" 5)
 archive.microtar\mtar_write_data(@tar @payload[0] 5)
 ```
 
-On success the declared contents have been written. Tar pads the entry to a block boundary; padding is not part of the extracted hello.
+Tar pads the entry to a block boundary. Extraction returns only the five declared bytes; padding does not add spaces or zeros to the file.
 
 <a id="reading-figure-5"></a>
 
@@ -246,15 +293,21 @@ On success the declared contents have been written. Tar pads the entry to a bloc
 
 Padding fills the block; extraction returns only the five payload bytes.
 
-## Extraction turns metadata into actions
+## Completion and extraction need their own checks
 
-A member name becomes a filesystem path during extraction. An extractor therefore defines a root directory, permitted names, link handling and total-output limits. A checksum concerns byte integrity rather than permission to write anywhere. Reading members individually without extraction can keep memory use bounded and make a particular entry’s failure easier to explain.
+Finalize writes the archive ending required by the format. Close releases the open handle, the object used to access the file. They are different steps, and their success does not undo an earlier write failure. A checked sequence produces a completed package.
+
+A reader can process entries individually without extracting everything to disk at once. Limit entry count and total output, the amount of restored data, including after decompression, expansion of a compressed representation. A large package then need not cause unrestricted growth of memory and disk use.
+
+<a id="reading-connection-ssh-files"></a>
+
+A completed archive can travel through [SFTP](../read.html?doc=html/reading/ssh-files.en.md&lang=en#reading-content), a file-transfer protocol over a protected connection; archive completion and remote-write completion are checked separately.
 
 <a id="reading-example-archives-finish"></a>
 
 ### Mark the end of the archive
 
-All tar members have been written successfully; no further files will be added.
+After writing the last entry, call `finalize`; no more files will be added to this archive.
 
 ```lmx
 tar :archive.microtar\mtar_t
@@ -265,7 +318,7 @@ archive.microtar\mtar_write_data(@tar @payload[0] 5)
 archive.microtar\mtar_finalize(@tar)
 ```
 
-Finalize appends end blocks. Check the result, then close the handle separately; marking the archive end and releasing the resource are different steps.
+Finalize appends the ending blocks. Check its result and close the handle separately; a completed archive structure and a released resource are distinct outcomes.
 
 <a id="reading-figure-6"></a>
 
@@ -275,7 +328,38 @@ Finalize and close do not replace checking preceding writes.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Storage, packaging and search / Compression and integrity](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-packing) · [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-archives) · [How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-connection-archives) · [How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-connection-archives)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Storage, packaging and search / Compression and integrity](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-packing)
+
+**compression.en.md**
+
+- [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-archives)
+
+**files-paths.en.md**
+
+- [How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-connection-archives)
+
+**checksums.en.md**
+
+- [How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-connection-archives)
+
+**spreadsheets.en.md**
+
+- [How spreadsheet files store cells, sheets and their relationships](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-connection-archives)
+
+**ssh-files.en.md**
+
+- [How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en#reading-connection-archives)
+
+**sql.en.md**
+
+- [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-archives)
+
+</details>
 
 <details>
 <summary>Back to the full reference (232)</summary>

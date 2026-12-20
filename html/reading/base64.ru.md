@@ -18,17 +18,19 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Сети и защищённая связь / Сетевой обмен](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-transport) · [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-base64) · [Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-connection-base64)
+**К разделам занимательного чтения:** [Сети и защищённая связь / Сетевой обмен](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-transport) · [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-base64) · [Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-connection-base64) · [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-base64) · [Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-connection-base64) · [Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-connection-base64)
 
 <a id="reading-content"></a>
 
 # Как Base64 переносит binary data через текстовый канал
 
-Текстовый канал должен перенести картинку. Base64 меняет способ записи bytes так, чтобы передача обходилась ограниченным набором печатных знаков.
+Текстовый канал должен перенести картинку или другой набор bytes. Base64 — encoding, обратимое изменение записи данных, — представляет их ограниченным набором печатных знаков. У получателя эти знаки снова превращаются в исходные bytes.
 
-## Три bytes становятся четырьмя знаками
+## От bytes к печатным знакам
 
-Base64 группирует 24 bits трёх исходных bytes в четыре группы по 6 bits. Каждая выбирает один знак из alphabet из 64 элементов. Если последняя группа входа неполна, применяются правила окончания и иногда padding — завершающие знаки `=`, отмечающие неполную группу. Восстановление обращает это преобразование и возвращает исходные bytes без потери.
+Byte содержит восемь bits, двоичных разрядов. Три bytes дают 24 bits; Base64 делит их на четыре группы по шесть. Каждая группа выбирает знак из alphabet, согласованного набора 64 знаков. Например, bytes текста `Man` становятся `TWFu`.
+
+Encoder выполняет эту запись, decoder восстанавливает исходные данные. Если последняя группа неполна, используются правила окончания, иногда с padding — завершающими знаками `=`. Это точное преобразование: после обратного пути возвращаются те же bytes, независимо от того, были ли они текстом или изображением.
 
 <a id="reading-figure-1"></a>
 
@@ -43,13 +45,19 @@ Base64 группирует 24 bits трёх исходных bytes в четы�
 перевод [Base64 — binary-to-text encoding, использующий 64 печатных characters…](https://en.wikipedia.org/wiki/Base64#:~:text=Base64%20is%20a%20binary-to-text%20encoding).
 
 
-## Удобство стоит дополнительного места
+## Почему результат длиннее исходника
 
-Четыре текстовых знака обычно занимают больше места, чем три исходных bytes. Поэтому encoding увеличивает объём примерно на треть для длинного входа, ещё до внешней обёртки. Это плата за совместимость с текстовым transport, а не compression. Base64 также не является encryption: любой знающий формат может восстановить содержимое без secret key.
+Четыре печатных знака обычно занимают четыре bytes вместо трёх исходных. Для длинного входа это даёт примерно треть дополнительного места до учёта внешней обёртки. У коротких входов доля padding заметнее, поэтому пример из одного или двух bytes не обязан давать ровно 33%.
+
+Это плата за совместимость с текстовым transport, способом передачи. Compression сокращает представление, encryption закрывает содержимое с помощью key, а Base64 меняет alphabet. Знания формата достаточно для обратного преобразования; секретного key для него нет.
 
 <a id="reading-connection-http"></a>
 
-[HTTP](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-content) показывает текстовые поля protocol, где может понадобиться согласованная запись двоичных значений.
+[HTTP](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-content), protocol запросов и ответов, содержит поля, которым может потребоваться согласованная текстовая запись двоичных значений.
+
+<a id="reading-connection-encryption"></a>
+
+[Encryption](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-content), шифрование с ключом, скрывает содержимое; Base64 позволяет переносить уже выбранные bytes текстом.
 
 <a id="reading-figure-2"></a>
 
@@ -64,13 +72,15 @@ Encoding обеспечивает переносимость представл�
 перевод [По сравнению с исходными данными Base64 encoding увеличивает…](https://en.wikipedia.org/wiki/Base64#:~:text=When%20comparing%20the%20original%20data%20to%20the%20resulting%20encoded%20data).
 
 
-## Варианты должны договориться
+## Как выбрать совместимый вариант
 
-Обычный и URL-safe alphabets используют разные знаки для двух значений. Требования к padding, пробелам и переводам строк тоже зависят от protocol. Decoder должен принимать именно согласованный вариант и сообщать о неверном входе. После decode по-прежнему нужны проверки внутреннего формата, размера и смысла данных: успешное преобразование не делает присланный файл достоверным.
+Standard Base64 использует `+` и `/` для двух последних значений alphabet. Base64url заменяет их на `-` и `_`, удобные в URL, адресах веб-ресурсов. На рисунке показана именно эта разница. Padding, разрешённые пробелы и line breaks, переводы строк, согласуются отдельно.
 
-<a id="reading-connection-encryption"></a>
+Поэтому encoder и decoder выбирают один и тот же variant, вариант формата. Decoder проверяет его правила, а не принимает любой похожий текст. [Standard Base64](https://www.rfc-editor.org/rfc/rfc4648.html#section-4) и [base64url](https://www.rfc-editor.org/rfc/rfc4648.html#section-5) описаны раздельно.
 
-Чтобы скрыть содержимое, требуется [encryption](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-content); Base64 только меняет способ записи исходных bytes.
+<a id="reading-connection-binary-messages"></a>
+
+После обратного преобразования [binary format](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content), правила записи полей в bytes, задаёт, как читать восстановленные данные как запись.
 
 <a id="reading-figure-3"></a>
 
@@ -78,9 +88,15 @@ Encoding обеспечивает переносимость представл�
 
 Для значений 62 и 63 standard Base64 использует + и /, а URL-safe вариант — - и _. Эти два соответствия должны совпадать у encoder и decoder; padding и переносы строк согласуются отдельно.
 
-## Length buffer и length representation различаются
+## Три длины у одной маленькой строки
 
-Base64 представляет каждые 3 bytes четырьмя characters. Завершающий NUL нужен некоторым C APIs для строки, но не является Base64 character и обычно не передаётся вместе с ней. Padding, символы = в конце, имеет другую роль: обозначает неполную последнюю группу. Поэтому три числа — input length, encoded text length и output capacity — записывают отдельно, даже если пример очень маленький. [libsodium helpers](https://doc.libsodium.org/helpers#base64-encodingdecoding).
+В примере `Man` занимает три input bytes. Base64 text `TWFu` занимает четыре. C API libsodium дополнительно записывает NUL, нулевой byte, обозначающий конец строки: output buffer, область памяти под результат, должен вмещать пять bytes. NUL не принадлежит alphabet Base64 и не равен padding `=`.
+
+Capacity — вместимость buffer — и фактическая text length передаются по разным правилам. Для другого размера входа нужное место вычисляет `base64_encoded_len`. Возвращённую вместимость используют для памяти, а не автоматически как длину передаваемого текста. [Размеры в libsodium](https://doc.libsodium.org/helpers#base64-encodingdecoding).
+
+<a id="reading-connection-portable-c"></a>
+
+[C string](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-content) обозначает конец текста нулевым byte; он относится к памяти строки, а не к содержимому Base64.
 
 <a id="reading-quote-3"></a>
 
@@ -93,14 +109,14 @@ Base64 представляет каждые 3 bytes четырьмя characters
 
 ### Вычислить размер output buffer
 
-3 — длина bytes Man. 1 — sodium_base64_VARIANT_ORIGINAL.
+`3` — длина bytes `Man`; `1` обозначает `sodium_base64_VARIANT_ORIGINAL`, standard Base64 в этом API.
 
 ```lmx
 input :[]uchar [77 97 110]
 crypto.libsodium\base64_encoded_len(3 1)
 ```
 
-Требуется 5 bytes: четыре Base64 characters и завершающий NUL. Этот размер предназначен для buffer, а не для длины передаваемой строки.
+Результат равен пяти: четыре characters и завершающий NUL. Это capacity output buffer; длина передаваемого текста равна четырём.
 
 <a id="reading-figure-4"></a>
 
@@ -112,7 +128,7 @@ crypto.libsodium\base64_encoded_len(3 1)
 
 ### Записать Man как TWFu
 
-input — bytes Man. output вмещает 5 bytes. 1 — sodium_base64_VARIANT_ORIGINAL.
+`input` содержит `Man`. Для `output` выделены пять bytes согласно предыдущему расчёту; variant снова равен `1`.
 
 ```lmx
 input :[]uchar [77 97 110]
@@ -120,7 +136,7 @@ output :[5]char
 crypto.libsodium\bin2base64(@output[0] 5 @input[0] 3 1)
 ```
 
-После успешного вызова text равен TWFu. Он обратим без secret key: encoding меняет представление, но не скрывает данные.
+Получается текст `TWFu` с завершающим NUL в памяти. Данные можно восстановить без key: изменилось представление, а не доступ к содержимому.
 
 <a id="reading-figure-5"></a>
 
@@ -128,15 +144,21 @@ crypto.libsodium\bin2base64(@output[0] 5 @input[0] 3 1)
 
 Это точное обратимое преобразование представления, не encryption.
 
-## Decoder принимает выбранный alphabet и выбранные границы
+## После decode остаётся проверить содержимое
 
-Base64url использует URL-friendly alphabet вместо обычных + и /; наличие padding тоже входит в agreement. Decoder должен знать variant и правило допустимых separators. Приём корректного prefix ещё не всегда означает, что потреблён весь input: useful API может вернуть место остановки. Для поля одного формата приложение проверяет и результат decode, и отсутствие неразрешённого остатка, а затем применяет ограничения к восстановленным bytes.
+При decode проверяют status, число восстановленных bytes и место остановки чтения. Корректный prefix, начальный фрагмент текста, не обязательно означает, что весь input допустим. Если поле должно содержать только Base64, неожиданный остаток нельзя молча отбросить.
+
+Затем начинается проверка внутреннего format: действительно ли это нужное изображение, запись или сообщение и подходит ли его размер. Base64 подтверждает только преобразование представления. В примере decoder возвращает `Man`; для реальной картинки после него нужен её parser, разборщик структуры формата.
+
+<a id="reading-connection-patterns-parsing"></a>
+
+[Whole-input validation](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-content), проверка всего input, не останавливается на допустимом начале: остаток тоже относится к проверяемому полю.
 
 <a id="reading-example-base64-decode"></a>
 
 ### Получить исходные bytes и их длину
 
-textBytes — TWFu. output вмещает 3 bytes. Пустая string — ignore. 1 — sodium_base64_VARIANT_ORIGINAL.
+`textBytes` содержит четыре знака `TWFu`; `output` вмещает три bytes. Пустой `ignore` не разрешает пропускать дополнительные characters.
 
 ```lmx
 textBytes :[]char "TWFu"
@@ -146,7 +168,7 @@ endOut :@char
 crypto.libsodium\base642bin(@output[0] 3 @textBytes[0] 4 "" @decoded @endOut 1)
 ```
 
-Проверяют status, decoded_size и конец потреблённого input. Для этого примера получаются три bytes Man; произвольный trailing text не принимают молча.
+Проверяются результат, `decoded` и `endOut`, место окончания чтения. Ожидаются три bytes `Man` и полностью потреблённый input.
 
 <a id="reading-figure-6"></a>
 
@@ -156,7 +178,7 @@ crypto.libsodium\base642bin(@output[0] 3 @textBytes[0] 4 "" @decoded @endOut 1)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Сети и защищённая связь / Сетевой обмен](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-transport) · [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-base64) · [Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-connection-base64)
+**К разделам занимательного чтения:** [Сети и защищённая связь / Сетевой обмен](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-transport) · [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-base64) · [Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-connection-base64) · [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-base64) · [Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-connection-base64) · [Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-connection-base64)
 
 <details>
 <summary>К разделам полной справки (38)</summary>

@@ -112,17 +112,27 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Numbers and numerical methods / Functions and numerical geometry](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-functions) · [Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en#reading-connection-elementary-functions) · [How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en#reading-connection-elementary-functions)
+**Back to Reading for the Curious:** [Numbers and numerical methods / Functions and numerical geometry](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-functions) · [Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en#reading-connection-elementary-functions) · [How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en#reading-connection-elementary-functions) · [How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-connection-elementary-functions) · [How feedback guides a system towards a target](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-connection-elementary-functions) · [How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-connection-elementary-functions)
 
 <a id="reading-content"></a>
 
 # How powers, roots and trigonometry connect numerical quantities
 
-Elementary functions include powers, exponentials and trigonometric functions. They connect growth, scale, angles and distances, turning geometric or physical relationships into calculations.
+Elementary functions connect familiar quantities: powers describe scale, exponentials describe growth, and sine and cosine locate points on a circle. We will first connect these relationships with their meaning, then see how to obtain the intended result from a library.
 
-## Growth and its inverse
+## Growth and the reverse question
 
-An exponential describes change whose rate is proportional to its current value. A logarithm answers the inverse question about scale or exponent. A root also reverses exponentiation, but possible answers depend on the domain. Squaring hides a number’s sign, so recovering the original value requires another condition.
+An exponential function changes at a rate proportional to its current value: a larger amount gains more over the same short time. A derivative describes the instantaneous rate of change. For exp(x), or eˣ, the derivative equals the function itself.
+
+A logarithm asks the reverse question: which power of the base produces the given value? The natural logarithm uses base e, approximately 2.71828, so log(exp(x)) returns x in the mathematical model.
+
+<a id="reading-connection-feedback-control"></a>
+
+Exponential decay appears in heating and cooling models. In [feedback control, control based on measured results](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-content), such a model connects a command with temperature change over time.
+
+<a id="reading-connection-fourier"></a>
+
+A [Fourier transform](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-content) describes a sequence through contributions from different frequencies, a practical use of familiar periodic functions.
 
 <a id="reading-figure-1"></a>
 
@@ -139,9 +149,11 @@ Exponential growth links a function’s present value directly to its instantane
 [has a derivative everywhere equal to its value…](https://en.wikipedia.org/w/index.php?title=Exponential_function&oldid=1389058116#mw-content-text).
 
 
-## An angle becomes coordinates
+## From an angle to two coordinates
 
-Sine and cosine connect an angle to a point on a circle, supporting rotations and periodic processes. Radians express angle through arc length divided by radius; degrees use another scale. Passing degrees to a function expecting radians produces a plausible number with the wrong meaning. Record units at interface boundaries.
+On a circle of radius one, cosine gives the horizontal coordinate and sine the vertical coordinate. A full turn returns both coordinates to their starting values, so the same functions describe repeating oscillations.
+
+A radian measures an angle as arc length divided by radius. A full turn is 2π radians, or 360 degrees. Most numerical functions expect radians; the number 90 alone does not yet specify a quarter turn.
 
 <a id="reading-figure-2"></a>
 
@@ -149,26 +161,11 @@ Sine and cosine connect an angle to a point on a circle, supporting rotations an
 
 Projections of a unit-circle radius connect the angle to cosine and sine.
 
-<a id="reading-quote-2"></a>
+## Keeping a small change
 
-The exponential idea extends beyond individual real numbers to structured mathematical objects.
+Floating-point retains a limited number of significant digits, so intermediate results are rounded. For very small x, forming 1 + x may lose part of the increment before log is called. Meanwhile exp(x) − 1 subtracts nearby values, leaving few reliable digits.
 
-> accept other types of arguments, such as matrices
-
-[accept other types of arguments, such as matrices…](https://en.wikipedia.org/w/index.php?title=Exponential_function&oldid=1389058116#mw-content-text).
-
-
-## Formulas and algorithms have limits
-
-Domains, overflow and rounding affect results. Equivalent formulas may differ in numerical stability: subtracting nearly equal quantities can lose significant digits. Specialized evaluations near zero help retain accuracy. Check known points, symmetries and inverse relationships while allowing for the chosen numeric representation’s error.
-
-<a id="reading-connection-special-functions"></a>
-
-[Special functions](../read.html?doc=html/reading/special-functions.en.md&lang=en#reading-content) extend the mathematical vocabulary for problems not conveniently expressed using elementary functions alone.
-
-<a id="reading-connection-splines"></a>
-
-When a function is known through points, a [spline](../read.html?doc=html/reading/splines.en.md&lang=en#reading-content) provides a smooth representation between them.
+The functions log1p(x) and expm1(x) evaluate log(1 + x) and exp(x) − 1 using methods suited to this region. Below, a small change is converted to a logarithm and then recovered by the inverse operation. A tolerance, or allowed discrepancy, accommodates the remaining rounding.
 
 <a id="reading-figure-3"></a>
 
@@ -176,11 +173,25 @@ When a function is known through points, a [spline](../read.html?doc=html/readin
 
 In this decimal teaching example, the inputs are first rounded to seven decimal places. The difference of 0.00000001 disappears before subtraction; specialized evaluations of small values help avoid losing needed digits in nearly equal quantities.
 
+<a id="reading-quote-2"></a>
+
+> log1p(x) = log(1+x)
+
+[log1p(x) = log(1+x)…](https://netlib.org/cephes/doubldoc.html#unity).
+
+
+<a id="reading-quote-3"></a>
+
+> Compute `exp(x) - 1`.
+
+[Compute \`exp(x) - 1\`…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.expm1.html#scipy.special.expm1).
+
+
 <a id="reading-example-elementary-functions-lmx-1"></a>
 
 ### Preserve a small change
 
-All three variables are doubles.
+relativeChange is 10⁻¹². All values use double, the usual 64-bit floating-point format.
 
 ```lmx
 double:
@@ -191,7 +202,7 @@ Standard\assert(logarithmicChange > 0.0)
 Standard\assert(math.fabs(recovered - relativeChange) < 1e-27)
 ```
 
-log1p and expm1 work with a change on the order of 10⁻¹².
+The inverse pair log1p/expm1 preserves the small change within the stated tolerance; the comparison checks the recovered increment itself.
 
 Full example: [cephes-small-relative-change.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-small-relative-change.lm3&lang=en#line-7).
 
@@ -201,22 +212,21 @@ Full example: [cephes-small-relative-change.lm3](../read.html?doc=docs%2Fcore_ca
 
 log1p and expm1 work with a change on the order of 10⁻¹².
 
-## Compute a small change directly
+## Turning a measurement into a useful value
 
-For x = 10⁻¹², log(1 + x) first rounds the sum, while exp(x) − 1 subtracts nearby values. The dedicated functions log1p and expm1 compute small changes without that particular intermediate loss of significant digits. Their names resemble the formulas, but their algorithms handle the difficult region near zero. The example checks that expm1(log1p(x)) recovers x within a small tolerance.
+Not every relationship requires a specialized function. A polynomial, a sum of powers of the input multiplied by numerical coefficients, often provides a small application model. A calibration polynomial, for example, converts an instrument reading according to a previously fitted relationship.
 
-<a id="reading-quote-3"></a>
+For 2x² − 3x + 5 the coefficients are 2, −3 and 5. Their array order is part of the library convention: here the highest-degree coefficient comes first.
 
-> log1p(x) = log(1+x)
+<a id="reading-connection-splines"></a>
 
-[log1p(x) = log(1+x)…](https://netlib.org/cephes/doubldoc.html#unity).
-
+When one formula is insufficient or points describe the shape, a [spline, a curve of coordinated pieces](../read.html?doc=html/reading/splines.en.md&lang=en#reading-content), permits local adjustments.
 
 <a id="reading-example-elementary-functions-lmx-2"></a>
 
 ### Evaluate a calibration polynomial
 
-Coefficients run from highest degree: 2x² − 3x + 5.
+The array [2, −3, 5] represents 2x² − 3x + 5 in descending degree order.
 
 ```lmx
 coefficients :[3]double [2.0, -3.0, 5.0]
@@ -224,7 +234,7 @@ measurement :double math.polevl(3.0 @coefficients[0] 2)
 Standard\assert(measurement = 14.0)
 ```
 
-At x = 3, the result is 18 − 9 + 5 = 14.
+At x = 3 the result is 18 − 9 + 5 = 14. This simple input also checks the coefficient order.
 
 Full example: [cephes-calibration-polynomial.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-calibration-polynomial.lm3&lang=en#line-7).
 
@@ -234,15 +244,25 @@ Full example: [cephes-calibration-polynomial.lm3](../read.html?doc=docs%2Fcore_c
 
 At x = 3, the result is 18 − 9 + 5 = 14.
 
-## A function has units and a domain
+## Checking meaning before calculation
 
-Trigonometric functions connect an angle to coordinates, so establish whether the angle is in radians or degrees. An inverse trigonometric function chooses a branch among possible answers. Roots and logarithms also require domain checks. Hyperbolic functions have related names but describe different relationships. Keep unit conversion, function evaluation and result validation as visible separate steps in application code.
+A domain, the set of allowed inputs, and measurement units are part of a function’s meaning. In real arithmetic, a logarithm requires a positive input and the square root returns a nonnegative value. An inverse function sometimes selects a branch: one of several possible families of answers.
+
+The rotation below uses the z axis and a direction along x. A quaternion, a four-component representation of a spatial rotation, receives an angle of π/2 radians. The geometric check is that the direction ends up along y.
+
+<a id="reading-connection-special-functions"></a>
+
+Some useful relationships do not reduce to a short combination of familiar functions. [Special functions, named families of recurring relationships](../read.html?doc=html/reading/special-functions.en.md&lang=en#reading-content), provide a shared language and established evaluations.
+
+<a id="reading-connection-vectors-transforms"></a>
+
+[Vectors and transformations, coordinates and their conversion rules](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content), connect an angle with a rotated direction. They show how a quaternion and a matrix describe the same spatial action.
 
 <a id="reading-example-elementary-functions-lmx-3"></a>
 
 ### Check angle units
 
-axis is (0,0,1), direction is (1,0,0), and turned is declared.
+axis = (0, 0, 1), direction = (1, 0, 0); turned is allocated to hold the rotated direction.
 
 ```lmx
 rotation :math.linear\linmath\quat [0.0, 0.0, 0.0, 1.0]
@@ -253,7 +273,7 @@ Standard\assert(math.fabs(turned[1] - 1.0) < 1e-6)
 Standard\assert(math.fabs(turned[2]) < 1e-6)
 ```
 
-1.570796… radians is a quarter turn, or 90°.
+The value 1.570796… specifies π/2 radians, or 90°. Together the three checks establish the expected direction (0, 1, 0).
 
 Full example: [linmath-quaternion-turn.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-quaternion-turn.lm3&lang=en#line-11).
 
@@ -265,7 +285,7 @@ Full example: [linmath-quaternion-turn.lm3](../read.html?doc=docs%2Fcore_catalog
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Numbers and numerical methods / Functions and numerical geometry](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-functions) · [Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en#reading-connection-elementary-functions) · [How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en#reading-connection-elementary-functions)
+**Back to Reading for the Curious:** [Numbers and numerical methods / Functions and numerical geometry](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-functions) · [Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en#reading-connection-elementary-functions) · [How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en#reading-connection-elementary-functions) · [How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-connection-elementary-functions) · [How feedback guides a system towards a target](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-connection-elementary-functions) · [How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-connection-elementary-functions)
 
 <details>
 <summary>Back to the full reference (266)</summary>
@@ -614,11 +634,11 @@ Sources, translations and rights
 
 <a id="reading-source-2"></a>
 
-2. Exponential function — [accept other types of arguments, such as matrices…](https://en.wikipedia.org/w/index.php?title=Exponential_function&oldid=1389058116#mw-content-text).
+2. Cephes: unity functions — [log1p(x) = log(1+x)…](https://netlib.org/cephes/doubldoc.html#unity).
 
 <a id="reading-source-3"></a>
 
-3. Cephes: unity functions — [log1p(x) = log(1+x)…](https://netlib.org/cephes/doubldoc.html#unity).
+3. SciPy: expm1 — [Compute \`exp(x) - 1\`…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.expm1.html#scipy.special.expm1).
 
 <details>
 <summary>Related materials (106)</summary>
@@ -736,5 +756,7 @@ Sources, translations and rights
 Wikipedia contributors: [Exponential function — contributors and revision history](https://en.wikipedia.org/wiki/Exponential_function?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Stephen L. Moshier: [Cephes: unity functions](https://netlib.org/cephes/doubldoc.html). [Source terms](https://netlib.org/cephes/doubldoc.html#unity).
+
+SciPy community: [SciPy: expm1](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.expm1.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

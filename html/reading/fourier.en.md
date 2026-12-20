@@ -1429,21 +1429,27 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Sound, signals and transmission / Signal processing](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-processing) · [How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-connection-fourier) · [How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en#reading-connection-fourier) · [How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en#reading-connection-fourier)
+**Back to Reading for the Curious:** [Sound, signals and transmission / Signal processing](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-processing) · [How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-connection-fourier) · [How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en#reading-connection-fourier) · [How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en#reading-connection-fourier) · [How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-connection-fourier) · [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-fourier)
 
 <a id="reading-content"></a>
 
 # How frequency and scale reveal the structure of a signal
 
-A spectrum describes a signal through its frequency components. It reveals the oscillations making up a complicated wave, rather like separating a chord into its notes.
+A sound graph shows one complicated wave, although the ear may distinguish several notes. A spectrum, a frequency-based signal representation, helps examine those components separately. It answers a different question from the time graph: not “what is the value now?” but “which oscillations contribute to this interval?”
 
 ## Two views of one signal
 
-A time plot shows samples changing; a spectrum shows contributions from different frequencies. The discrete Fourier transform, or DFT, computes this representation for a finite data block. FFT denotes fast methods for computing the DFT. It reduces computation without turning a short measurement into an infinitely long, error-free recording.
+A sample is one measured signal value; a sample sequence shows change over time. The discrete Fourier transform, or DFT, represents a finite set of values through oscillations at selected frequencies. Frequency domain in the quotation means this frequency-based description instead of the original time-domain description. The IDFT, the inverse transform, reconstructs the sequence under matching conventions.
+
+The FFT, or fast Fourier transform, is a family of fast ways to calculate a DFT. It reduces computation for the same transform rather than adding information absent from the recording. Algorithm speed and measurement content must therefore be distinguished: a short interval remains short even if its spectrum is calculated almost instantly.
 
 <a id="reading-connection-digital-audio"></a>
 
-Digital analysis starts from [samples](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content); recording duration and sample rate affect spectrum interpretation.
+In [digital audio](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content), sample rate—the samples per second—connects output frequency positions to real time. Numbers without that scale are insufficient.
+
+<a id="reading-connection-elementary-functions"></a>
+
+[Sine and cosine](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-content) describe simple periodic oscillations, providing building blocks for Fourier representations of more complicated sequences.
 
 <a id="reading-figure-1"></a>
 
@@ -1462,11 +1468,13 @@ FFT is a way to compute a change of representation, not a different physical sig
 
 ## The chosen block has edges
 
-Analysis uses a limited segment of a signal. A window function weights the samples, usually reducing contributions near the segment edges. This controls spectral leakage, where restricting a wave to a finite segment spreads its contribution into neighbouring frequencies, while affecting separation of nearby frequencies. A longer block provides finer frequency spacing but also spans more time, during which the signal itself may change.
+The chosen interval has edges. For a DFT it is useful to imagine the interval repeating; if its end joins its beginning poorly, the spectrum includes contributions from that artificial join. Spectral leakage spreads an oscillation’s contribution among neighbouring frequency positions as observation is limited. A window function multiplies samples by weights, often reducing edge contributions and changing the leakage pattern.
+
+This is not a cost-free improvement: spectral peak widths and measured amplitudes, the sizes of components, change too. A longer interval produces a denser frequency grid but spans more time during which the signal itself may change. The next passage describes decomposition by frequency; these observation conditions remain part of interpreting its result.
 
 <a id="reading-connection-filters"></a>
 
-A [filter](../read.html?doc=html/reading/filters.en.md&lang=en#reading-content) changes frequency contributions; a spectrum helps explain what it retained or attenuated.
+A [filter](../read.html?doc=html/reading/filters.en.md&lang=en#reading-content) changes selected signal properties; a spectrum shows which frequencies remain or weaken. The window’s effect on that picture must be considered separately.
 
 <a id="reading-figure-2"></a>
 
@@ -1485,11 +1493,13 @@ The decomposition reveals frequency components; fast algorithms make larger calc
 
 ## When the event time matters
 
-A brief click and a sustained tone call for different questions. Successive windows reveal spectral change over time. A wavelet transform compares the signal with short oscillating shapes called wavelets, shifted in time and stretched to different scales. This exposes both brief and extended features. No single plot reveals everything: decide whether the goal is frequency, event timing, energy or a changing waveform.
+A spectrum of the entire interval does not say which tone came first. A sequence of short windows preserves that order by giving each window its own spectrum. A wavelet transform uses another set of local shapes: wavelets, short oscillations shifted in time and stretched to different scales. The choice depends on the question—finding a steady tone or locating a brief change.
+
+The first example starts with eight samples [1, 0, −1, 0, 1, 0, −1, 0], two complete periods. A bin is a position in the frequency result. Its complex coefficient has real and imaginary parts and carries information about oscillation size and phase, its shift relative to the starting reference. A real FFT uses output symmetry for real-valued input and stores five bins here rather than the full eight.
 
 <a id="reading-connection-modems"></a>
 
-[Modems](../read.html?doc=html/reading/modems.en.md&lang=en#reading-content) use distinguishable waveforms to carry data, and spectra help describe their frequency placement.
+[Modems](../read.html?doc=html/reading/modems.en.md&lang=en#reading-content) carry data through changing oscillations and recover it on reception. A frequency representation helps examine those changes alongside channel noise.
 
 <a id="reading-figure-3"></a>
 
@@ -1501,7 +1511,7 @@ In this schematic time-frequency view, each column represents the next window. A
 
 ### Find a pure tone’s bin
 
-input contains [1,0,−1,0,1,0,−1,0]; spectrum has five complex bins.
+input contains [1,0,−1,0,1,0,−1,0]. The real FFT has a preallocated spectrum of five complex bins.
 
 ```lmx
 math.transform\kissfft\kiss_fftr_cfg:
@@ -1524,7 +1534,13 @@ For this real FFT, bin two has real coefficient four.
 
 ## Eight samples, two complete cycles
 
-The sequence [1, 0, −1, 0, 1, 0, −1, 0] contains two cycles in eight samples. The example’s real FFT places it in bin 2 with real coefficient 4. A bin indexes a frequency component at k × sample_rate / N. KissFFT’s floating-point forward and inverse transforms are unnormalized, so divide the inverse result by N to recover the input.
+For a sample rate—the samples per second—and N input values, bin k has frequency k × sample_rate / N. Bin two stands out in our sequence: its real coefficient is four. That is a coefficient under this FFT’s convention, not automatically an input-wave amplitude of four. The original wave reached only +1 and −1.
+
+Normalization specifies a transform’s scale factor. In its floating-point builds, versions using floating-point numbers, KissFFT normalizes neither the forward nor inverse direction, as stated below. After the round trip, forward followed by inverse, the values must therefore be divided by N = 8. The example’s FFT plan contains data prepared to execute the operation. Check the library’s scale convention before comparing different implementations. [FFTW: DFT conventions](https://www.fftw.org/fftw3_doc/What-FFTW-Really-Computes.html).
+
+<a id="reading-connection-scientific-arrays"></a>
+
+A [scientific dataset](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-content), measurements with their description, must retain sample rate and axis units. Without them, bin numbers do not specify physical frequencies.
 
 <a id="reading-quote-3"></a>
 
@@ -1537,7 +1553,7 @@ The sequence [1, 0, −1, 0, 1, 0, −1, 0] contains two cycles in eight samples
 
 ### Recover amplitudes after the inverse
 
-inverse is a prepared plan; spectrum came from eight samples.
+inverse is a prepared plan, and spectrum came from eight original samples. Reconstruction is now checked with the scale factor accounted for.
 
 ```lmx
 math.transform\kiss_fftri(inverse @spectrum[0] @restored[0])
@@ -1559,13 +1575,15 @@ Dividing by eight compensates for this KissFFT round-trip scaling.
 
 ## Windows and wavelets answer different questions
 
-A window function weights the chosen block, softening its artificial boundary while changing peak widths and amplitudes. A wavelet transform decomposes a signal into localized shapes at different scales, helping relate changes to their time positions. The Haar example demonstrates reconstruction. Neither a smoother spectrum nor a successful inverse proves that the chosen analysis is appropriate for a particular event.
+The last example shows another reversible change of representation: one level, or stage, of Haar wavelet decomposition. Haar compares neighbouring values through a shared part and a difference. The reverse operation reconstructs the original sequence; the illustration shows precisely those recovered sample positions on the original time grid.
+
+A successful inverse confirms that operations agree, but does not choose the analysis method for us. A window alters a selected interval before spectrum calculation; a wavelet transform examines local shapes at different scales. A smoother graph is not inherently a more accurate answer. A tone, a click and a changing sound may need different views of the same data.
 
 <a id="reading-example-fourier-lmx-3"></a>
 
 ### Preserve a signal through Haar
 
-input is [1,2,3,4,5,6,7,8]; output holds eight doubles.
+input contains [1,2,3,4,5,6,7,8]. Output has room for eight doubles, floating-point numbers of the selected precision.
 
 ```lmx
 wave :math.transform\wavelib\wave_object math.transform\wave_init("haar")
@@ -1588,7 +1606,7 @@ One level of Haar decomposition permits reconstruction.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Sound, signals and transmission / Signal processing](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-processing) · [How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-connection-fourier) · [How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en#reading-connection-fourier) · [How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en#reading-connection-fourier)
+**Back to Reading for the Curious:** [Sound, signals and transmission / Signal processing](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-processing) · [How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-connection-fourier) · [How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en#reading-connection-fourier) · [How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en#reading-connection-fourier) · [How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-connection-fourier) · [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-fourier)
 
 <details>
 <summary>Back to the full reference (3004)</summary>

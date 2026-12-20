@@ -181,25 +181,74 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Networks and secure communication / Application protocols](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-protocols) · [How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-connection-http) · [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-http) · [How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-connection-http) · [How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en#reading-connection-http)
+<details>
+<summary>Back to Reading for the Curious (9)</summary>
+
+**index.en.md**
+
+- [Networks and secure communication / Application protocols](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-protocols)
+
+**sockets.en.md**
+
+- [How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-connection-http)
+
+**html-dom.en.md**
+
+- [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-http)
+
+**encryption.en.md**
+
+- [How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-connection-http)
+
+**base64.en.md**
+
+- [How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en#reading-connection-http)
+
+**names-addresses.en.md**
+
+- [How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en#reading-connection-http)
+
+**json.en.md**
+
+- [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-http)
+
+**files-paths.en.md**
+
+- [How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-connection-http)
+
+**compression.en.md**
+
+- [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-http)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How clients and servers exchange HTTP requests and responses
 
-Following a link becomes a request for a resource. HTTP gives that request a form understood by different clients and servers.
+Following a link becomes a request for a resource. HTTP, the Hypertext Transfer Protocol, defines a common language for this exchange: a client, the program sending a request, contacts a server, the program that processes it and replies. These roles fit both a browser and a small weather-checking program.
 
-## Requests and responses have parts
+## How a request expresses what is wanted
 
-A request contains a method, a resource target, headers—named metadata such as content type—and sometimes a body, the data being transferred. A response supplies a status, its own headers and optional content. The method expresses intent; the status describes the outcome. Retrieving HTML, submitting a form and calling an API share this model but require different content and error rules.
+A resource is what the request addresses: a file, a catalogue record or a computed result. The request identifies that resource and includes a method, the name of the intended action; for example, `GET` asks for a representation of it. Headers are named protocol information and can describe the data format. The body is the transferred content, used, for example, when submitting a form.
+
+A response, the server’s reply, reports a status code, an outcome code such as `200` for successful processing or `404` for a resource not found. It can also contain headers and a body. A resource need not exist as a prepared file: the server may build the response when requested. See [HTTP resources and messages](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.1). Stateless means each request has an independently understood meaning; it does not prohibit the server from storing data.
 
 <a id="reading-connection-sockets"></a>
 
-[Sockets](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-content) explain the underlying exchange, where a message may arrive in several pieces.
+[Sockets](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-content), objects for sending and receiving data, provide communication operations; one read need not return a whole application message.
 
 <a id="reading-connection-html-dom"></a>
 
-A response body may contain [HTML](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-content), from which the browser builds a DOM.
+A body can contain [HTML](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-content), page markup from which the browser builds the DOM, the tree of page elements.
+
+<a id="reading-connection-base64"></a>
+
+When a protocol needs bytes in textual form, [Base64](../read.html?doc=html/reading/base64.en.md&lang=en#reading-content) provides that representation; the representation itself does not conceal data.
+
+<a id="reading-connection-names-addresses"></a>
+
+[URI parsing and DNS lookup](../read.html?doc=html/reading/names-addresses.en.md&lang=en#reading-content) separate two tasks: extracting parts of an address string and finding networking information by server name.
 
 <a id="reading-figure-1"></a>
 
@@ -216,13 +265,18 @@ The response reports an outcome and can carry a representation of the requested 
 [a request–response protocol in the client–server model…](https://en.wikipedia.org/wiki/HTTP#:~:text=HTTP%20is%20a%20request%E2%80%93response%20protocol%20in%20the%20client%E2%80%93server%20model.).
 
 
-## A cache may sit between participants
+<a id="reading-quote-4"></a>
 
-Headers control whether a response may be stored and reused. A conditional request can check whether a resource changed without transferring it again. A redirect points the client elsewhere and needs a policy of its own. The visible response may therefore come from an intermediary cache rather than the server that originally produced the content.
+> HTTP is a stateless request/response protocol for exchanging "messages" across a connection.
 
-<a id="reading-connection-base64"></a>
+[HTTP…](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.4).
 
-When a protocol needs bytes in textual form, [Base64](../read.html?doc=html/reading/base64.en.md&lang=en#reading-content) can represent them without concealing their contents.
+
+## When an earlier response can be reused
+
+A program acting for a user is called a user agent; a browser is the familiar example. It need not download the same content repeatedly. A cache is a store of saved responses; it allows reuse when HTTP headers permit it. A cache can be inside the browser or at an intermediary between browser and server.
+
+A conditional request adds a condition, such as “send the content only if it has changed”, allowing a client to check its copy without necessarily downloading it again. A redirect, a response pointing to another address, serves a different purpose. The program must decide which redirects are permitted before automatically following a new link.
 
 <a id="reading-figure-2"></a>
 
@@ -239,13 +293,11 @@ The same HTTP roles serve browsers, crawlers, mobile applications and other auto
 [A web browser is an example of a…](https://en.wikipedia.org/wiki/HTTP#:~:text=In%20a%20common%20scenario%2C%20a%20web%20browser%20acts%20as%20the%20client).
 
 
-## Retrying can change the meaning
+## What it means to retry a request
 
-After disconnection, a client may not know whether an action completed. Idempotency means that repeated identical requests have the same intended effect as one request, even if the responses differ. This helps determine acceptable retries, but the application must respect the promised method semantics. Bodies can arrive incrementally, requiring size and time limits. HTTPS adds protected transport and identity checking; it does not establish the correctness of server data or business rules.
+Suppose a connection fails after a command was sent. A timeout, the waiting limit, can expire after the server has already done the work. Idempotency means that repeated identical requests have the same intended effect as one request. Repeating “set the value to 3” preserves the result; repeating “add 1” changes it again, as the diagram shows.
 
-<a id="reading-connection-encryption"></a>
-
-HTTPS combines HTTP with protected transport; [encryption and authentication](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-content) are distinct from response status codes.
+Reading a page and creating a new purchase therefore need different retry rules. For actions that cannot safely be repeated, the application can retain its own request identifier and processing result. This connects a lost reply with work already performed. See [idempotent methods](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2).
 
 <a id="reading-figure-3"></a>
 
@@ -253,9 +305,15 @@ HTTPS combines HTTP with protected transport; [encryption and authentication](..
 
 Repeating the assignment to 3 leaves the same final state in the upper row. Repeating an increment changes the state again in the lower row. These illustrative actions show why a retry must respect an operation's promised idempotency.
 
-## Three levels of response success
+## Three questions about a received response
 
-Transport success means an exchange completed according to the library’s rules. HTTP status reports the request’s protocol-level outcome; the response body then needs application checks. A server can successfully transmit an HTTP error page, and a JSON endpoint can return valid JSON containing an unacceptable value. Keep “received” and “accepted” as separate states. [libcurl perform](https://curl.se/libcurl/c/curl_easy_perform.html#description).
+First check whether the transfer completed, then which HTTP status the server reported, and finally whether the content suits the task. A server can transmit a `404` page without a network failure. A `200` reply can contain JSON, a textual notation of fields and values, with the required number missing. Success at one layer does not replace the next layer’s check.
+
+In libcurl, an easy handle is an object holding one transfer’s settings and state. Before `perform`, it receives the URL and a callback, a function that accepts incoming data. The returned CURLcode describes the library operation’s outcome. The application checks HTTP status and content separately. See [what curl_easy_perform reports](https://curl.se/libcurl/c/curl_easy_perform.html#description).
+
+<a id="reading-connection-json"></a>
+
+Even a successful status needs [JSON validation](../read.html?doc=html/reading/json.en.md&lang=en#reading-content): valid syntax does not guarantee the required fields and values.
 
 <a id="reading-quote-3"></a>
 
@@ -268,14 +326,14 @@ Transport success means an exchange completed according to the library’s rules
 
 ### Create an easy handle
 
-The fragment calls curl_global_init(0) and creates one easy handle. 0 adds no extra global flags.
+The first step creates an easy handle after `curl_global_init(0)`. The argument supplies initialisation flags; this sketch uses `0`, without additional flags.
 
 ```lmx
 net.curl\curl_global_init(0)
 transfer := net.curl\curl_easy_init()
 ```
 
-A non-null handle receives its URL, callbacks and other options before perform. Initialization alone downloads nothing.
+Check initialisation success and a non-null handle. Then set the URL, callbacks and other options; creating the object downloads nothing.
 
 <a id="reading-figure-4"></a>
 
@@ -287,7 +345,7 @@ Creating a handle does not itself send a request.
 
 ### Run the configured transfer
 
-The fragment creates an easy handle and runs the blocking transfer. The URL and callback are set before perform.
+This short fragment shows where `perform` belongs in the call sequence. Configure the URL and callback between `init` and `perform` for the actual request.
 
 ```lmx
 net.curl\curl_global_init(0)
@@ -295,7 +353,7 @@ transfer := net.curl\curl_easy_init()
 net.curl\curl_easy_perform(transfer)
 ```
 
-This interface blocks the caller until it returns. CURLcode describes transfer status; inspect the HTTP status and expected response contents separately.
+The easy interface performs a blocking transfer: the calling program waits for the function to return. Afterwards, check CURLcode, HTTP status and response content separately.
 
 <a id="reading-figure-5"></a>
 
@@ -303,15 +361,29 @@ This interface blocks the caller until it returns. CURLcode describes transfer s
 
 The three checks can disagree about success.
 
-## A retry must account for work already performed
+## How to turn a transfer into a useful result
 
-A timeout limits waiting; it does not prove the server did nothing. Idempotency means repeating an operation produces no additional effect after the first application. Reading a resource and creating a purchase therefore need different retry rules. Stream handling also checks body completeness and redirect policy, rules for following another URL. These distinctions explain why a network error cannot trigger one unconditional retry strategy.
+The body can arrive in pieces. A write callback is the application function registered to receive these pieces; it stores them or processes them as they arrive. It needs a size limit and a completion rule: a partial document is not complete merely because its first pieces look valid. Ownership, responsibility for retaining and releasing data, can differ between the received text and the easy handle.
+
+HTTPS adds TLS, a protocol for protecting the channel and verifying the peer. It protects the exchange while the application still checks what the returned values mean. A successfully received response can then be parsed, used and saved; temporary objects are released when no longer needed. HTTP defines messages independently of a particular transport: for example, [HTTP/3 uses QUIC](https://www.rfc-editor.org/rfc/rfc9114.html#section-2).
+
+<a id="reading-connection-encryption"></a>
+
+[Encryption and authentication](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-content), concealing contents and verifying data, explain HTTPS protection separately from status and response meaning.
+
+<a id="reading-connection-files-paths"></a>
+
+When saving a download, a [temporary file](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-content), kept separate until writing finishes, helps prevent a partial response from replacing a complete document.
+
+<a id="reading-connection-compression"></a>
+
+A compressed body adds [decompression](../read.html?doc=html/reading/compression.en.md&lang=en#reading-content), reconstruction of the original contents, with its own limit on allowed result size.
 
 <a id="reading-example-http-cleanup"></a>
 
 ### Release the completed transfer
 
-The fragment finishes perform and then releases the handle.
+After a configured transfer, `cleanup` releases the easy handle. The fragment shows this ordering; configuration and error handling remain part of the actual request.
 
 ```lmx
 net.curl\curl_global_init(0)
@@ -320,7 +392,7 @@ net.curl\curl_easy_perform(transfer)
 net.curl\curl_easy_cleanup(transfer)
 ```
 
-Cleanup releases the handle. Received application data have their own ownership; keep or release them according to the write callback contract.
+Cleanup releases the libcurl object. Data the callback retained for the application continues to follow its own ownership rules.
 
 <a id="reading-figure-6"></a>
 
@@ -330,7 +402,46 @@ The write callback determines where data lives and who controls its lifetime.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Networks and secure communication / Application protocols](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-protocols) · [How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-connection-http) · [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-http) · [How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-connection-http) · [How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en#reading-connection-http)
+<details>
+<summary>Back to Reading for the Curious (9)</summary>
+
+**index.en.md**
+
+- [Networks and secure communication / Application protocols](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-protocols)
+
+**sockets.en.md**
+
+- [How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-connection-http)
+
+**html-dom.en.md**
+
+- [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-http)
+
+**encryption.en.md**
+
+- [How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-connection-http)
+
+**base64.en.md**
+
+- [How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en#reading-connection-http)
+
+**names-addresses.en.md**
+
+- [How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en#reading-connection-http)
+
+**json.en.md**
+
+- [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-http)
+
+**files-paths.en.md**
+
+- [How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-connection-http)
+
+**compression.en.md**
+
+- [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-http)
+
+</details>
 
 <details>
 <summary>Back to the full reference (600)</summary>
@@ -971,6 +1082,10 @@ Sources, translations and rights
 
 3. libcurl — curl\_easy\_perform — [This function returns a CURLcode indicating success or…](https://curl.se/libcurl/c/curl_easy_perform.html#description).
 
+<a id="reading-source-4"></a>
+
+4. RFC 9110 — Messages — [HTTP…](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.4).
+
 <details>
 <summary>Related materials (175)</summary>
 
@@ -1156,5 +1271,7 @@ Sources, translations and rights
 Wikipedia contributors: [HTTP — contributors and revision history](https://en.wikipedia.org/wiki/HTTP?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Daniel Stenberg and curl contributors: [libcurl — curl\_easy\_perform](https://curl.se/libcurl/c/curl_easy_perform.html). [Source terms](https://curl.se/docs/copyright.html).
+
+Roy Fielding, Mark Nottingham and Julian Reschke; IETF: [RFC 9110 — Messages](https://www.rfc-editor.org/rfc/rfc9110.html). [Source terms](https://trustee.ietf.org/license-info/).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

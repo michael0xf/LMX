@@ -54,21 +54,58 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Networks and secure communication / Cryptographic mechanisms](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-security) · [How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-connection-hash-authentication) · [How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-connection-hash-authentication)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Networks and secure communication / Cryptographic mechanisms](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-security)
+
+**checksums.en.md**
+
+- [How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-connection-hash-authentication)
+
+**public-key.en.md**
+
+- [How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-connection-hash-authentication)
+
+**encryption.en.md**
+
+- [How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-connection-hash-authentication)
+
+**files-paths.en.md**
+
+- [How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-connection-hash-authentication)
+
+**binary-messages.en.md**
+
+- [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-hash-authentication)
+
+**keys-randomness.en.md**
+
+- [Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-connection-hash-authentication)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How cryptographic hashes differ from message authentication codes
 
-Identical files should receive identical fingerprints. But distinguishing a friend’s message from a forgery requires more than a publicly computable hash.
+A file can have a fingerprint, a short value computed from its contents. Authenticating a message with a secret key requires a different contract. We separate hashing, MACs and result verification so each library call answers the intended question.
 
-## A hash summarises; it does not encrypt
+## A digest concerns particular bytes
 
-A cryptographic hash maps arbitrary-length input to a digest, a fixed-size result used as a fingerprint of the content. It is expected to resist specified ways of finding collisions and recovering inputs. This is not reversible encryption: there is no decryption key for the digest. Small input spaces can still be searched, so hashing a predictable secret does not automatically conceal it.
+A hash function computes a digest, a compact result, from an input byte sequence. An unkeyed operation uses no secret key: anyone reading the same bytes can perform the same call and obtain the same result. A cryptographic hash belongs to a family of functions with a contract for cryptographic applications.
 
-<a id="reading-connection-checksums"></a>
+This is not encryption followed by recovery of the file. The digest accompanies content as a fingerprint, while the original data is retained separately. Define the input before hashing: whether it includes headers, line endings and which encoding represents text as bytes. Changing text representation can change the checked data even when the display looks the same.
 
-A [checksum](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-content) is useful for accidental corruption; authentication addresses a different threat model.
+<a id="reading-connection-files-paths"></a>
+
+A fingerprint concerns [file](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-content) contents, not the filename, extension or storage location.
+
+<a id="reading-connection-binary-messages"></a>
+
+A [binary format](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content), rules for representing fields as bytes, makes the input explicit: order, lengths and protocol fields.
 
 <a id="reading-figure-1"></a>
 
@@ -85,13 +122,19 @@ A fixed-size digest summarises variable-size input under additional security req
 [a map of an arbitrary binary string to…](https://en.wikipedia.org/wiki/Cryptographic_hash_function#:~:text=A%20cryptographic%20hash%20function%20%28CHF%29%20is%20a%20hash%20algorithm).
 
 
-## A MAC adds a secret key
+## A MAC is verified with a key
 
-A message authentication code (MAC) ties a message to a shared key. Only participants holding that key should be able to produce valid tags. HMAC uses a hash with a defined keying construction; arbitrary concatenation of a key and message is not HMAC. Tag verification answers a different question from checking accidental file corruption.
+A MAC, message authentication code, produces a tag, a verification value, from a message and a shared secret key. The recipient calls the library’s designated verify function with the message, tag and the same key. Success permits accepting the data under that contract.
 
-<a id="reading-connection-public-key"></a>
+HMAC is a particular MAC construction based on a hash function. Select its API as a complete operation, not as a name for an arbitrary arrangement of bytes. The message may remain public: authentication and confidentiality, concealment of contents, are different properties.
 
-[Digital signatures](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-content) allow public-key verification; a MAC verifier holds the same secret as its creator.
+<a id="reading-connection-checksums"></a>
+
+A [checksum](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-content), a check value over contents, helps detect accidental corruption without a secret key; its result has a different purpose.
+
+<a id="reading-connection-encryption"></a>
+
+[Authenticated encryption](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-content) combines data verification with content confidentiality under a complete scheme’s contract.
 
 <a id="reading-figure-2"></a>
 
@@ -101,16 +144,16 @@ Creating and verifying the tag require a shared secret key; this differs from a 
 
 <a id="reading-quote-2"></a>
 
-Length extension shows why authentication needs a designed construction rather than a casually keyed hash.
+> This operation does not encrypt the message.
 
-> The HMAC construction works around these problems.
-
-[The HMAC construction works around these problems…](https://en.wikipedia.org/wiki/Cryptographic_hash_function#:~:text=A%20function%20meeting%20these%20criteria%20may%20still%20have%20undesirable%20properties.).
+[This operation does not encrypt the message…](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication#:~:text=This%20operation%20does%20not%20encrypt%20the%20message.).
 
 
-## Algorithm and construction both matter
+## Which API matches the task
 
-Digest length alone does not establish an algorithm’s security. The permitted application and protocol threat model matter. Password storage needs a dedicated KDF (key derivation function) that derives a result from the password while deliberately making each attempt costly, and an unkeyed hash does not authenticate a sender. Use the library’s intended authentication-tag comparison facilities so the check does not introduce a timing leak.
+A file fingerprint, message authentication and password storage use different APIs. A password uses a password KDF, key derivation function, with its own salt, an additional record input, and work and memory parameters. Retain these parameters to perform the documented check later. The diagram’s schematic blocks represent work performed by that operation.
+
+A MAC uses a dedicated verify API with an explicit status. Check that status before using the message. Keep each operation’s algorithm, parameters, result length and purpose; equal buffer sizes do not make operations equivalent.
 
 <a id="reading-figure-3"></a>
 
@@ -118,22 +161,17 @@ Digest length alone does not establish an algorithm’s security. The permitted 
 
 Each row performs its own password-KDF computation before the result can be checked. The small blocks illustrate work cost rather than the internal steps of a particular algorithm: the cost repeats for every attempt.
 
-## A hash fingerprint does not authenticate a sender
+## The function and parameters define the result
 
-SHA-1 and SHA-2 are different hash families; SHA-2 includes SHA-256 and SHA-512 with different output lengths. Anyone possessing a message can calculate an unkeyed hash. HMAC adds a secret key through a specified construction, while Poly1305 has a one-time-key requirement. “A 32-byte hash” is therefore insufficient: name the algorithm, construction, length and purpose of verification.
+SHA-1 and SHA-2 name different hash families; SHA-256 and SHA-512 are SHA-2 variants with specified output sizes. A keyed hash additionally accepts a key under its construction’s contract. The libsodium `crypto_generichash` example uses keyed BLAKE2b and requests a 32-byte result.
 
-<a id="reading-quote-3"></a>
-
-> This operation does not encrypt the message.
-
-[This operation does not encrypt the message…](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication#:~:text=This%20operation%20does%20not%20encrypt%20the%20message.).
-
+This call is not another spelling of HMAC. The selected protocol must specify which API, key and length it requires. Poly1305 is another MAC with its own key-use rules, defined by the documented operation. The teaching keys below contain simple numeric sequences for repeatability, not as a method of generating operational secrets.
 
 <a id="reading-example-hash-authentication-mac"></a>
 
 ### Add an authentication tag
 
-authKey is filled with 0..31. message is Moon, and tag holds 32 bytes. A MAC confirms the key and does not hide the message.
+The teaching `authKey` is filled with `0..31`; message contains the four bytes `Moon`, and tag holds 32 bytes. These sizes belong to this API.
 
 ```lmx
 crypto.libsodium\init()
@@ -147,7 +185,7 @@ tag :[32]uchar
 crypto.libsodium\crypto_auth(@tag[0] @message[0] 4 @authKey[0])
 ```
 
-Check status before transmitting the tag. The message remains public: a MAC, Message Authentication Code, authenticates possession of the secret key without hiding contents.
+Check status before sending the tag. The message stays public, and the recipient verifies it with the tag and agreed secret key.
 
 <a id="reading-figure-4"></a>
 
@@ -159,7 +197,7 @@ The key is secret; the message need not be.
 
 ### Verify a tag without a manual comparison
 
-The fragment computes a MAC for Moon and checks that same tag with the same authKey.
+The fragment computes a MAC for `Moon` using the teaching authKey, then passes the same inputs to the dedicated verification function. Initialise the library beforehand.
 
 ```lmx
 authKey :[32]uchar
@@ -173,7 +211,7 @@ crypto.libsodium\crypto_auth(@tag[0] @message[0] 4 @authKey[0])
 crypto.libsodium\crypto_auth_verify(@tag[0] @message[0] 4 @authKey[0])
 ```
 
-0 means success; another result means verification failed. Use the dedicated verify operation rather than replacing it with ordinary string comparison.
+`0` means successful verification; another result means failure. Subsequent message processing depends on that status.
 
 <a id="reading-figure-5"></a>
 
@@ -181,15 +219,25 @@ crypto.libsodium\crypto_auth_verify(@tag[0] @message[0] 4 @authKey[0])
 
 Verification concerns the exact message bytes and the chosen key.
 
-## A shared-secret MAC verifier can also create tags
+## Who shares responsibility for a shared key
 
-In symmetric authentication, sender and receiver share a secret key. It verifies message integrity without proving to an outside observer which participant created a tag. A public-key signature separates those roles: the public key verifies and the secret key signs. Use the library’s dedicated MAC-verification operation, and separate protocol purposes with distinct keys or a documented derivation method. [libsodium authentication](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication).
+In symmetric authentication, sender and receiver know the same secret key: both can create and verify tags. A MAC therefore does not separate those roles between them. A public-key signature does: the private key signs and the public key verifies. Choose according to who is permitted to create authenticated messages.
+
+The key lifecycle, rules for access, replacement and release, applies to this exchange too. Different purposes use the prescribed separation of keys; required copies remain alive until an operation finishes, then are cleared under library rules. See [the libsodium authentication API](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication).
+
+<a id="reading-connection-public-key"></a>
+
+[Digital signatures](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-content), message signatures created with a private key and checked with its public key, differ from a MAC, whose two sides use one secret key.
+
+<a id="reading-connection-keys-randomness"></a>
+
+[Key derivation](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-content), obtaining keys from input material, ties the result to a purpose and parameters agreed by the participants.
 
 <a id="reading-example-hash-authentication-keyed-hash"></a>
 
 ### Compute a hash for a separate purpose
 
-hashKey is a separate 32 bytes, not authKey. digest holds 32 bytes.
+A separate teaching `hashKey` contains values `32..63`. The digest has 32 bytes of storage, and the message length is four.
 
 ```lmx
 hashKey :[32]uchar
@@ -202,7 +250,7 @@ digest :[32]uchar
 crypto.libsodium\crypto_generichash(@digest[0] 32 @message[0] 4 @hashKey[0] 32)
 ```
 
-The generic-hash API uses keyed BLAKE2b here. Output length and key presence belong to the agreement; it is not interchangeable notation for any SHA or HMAC.
+This is keyed BLAKE2b through the generic-hash API. Key, algorithm and output size belong to this call’s contract and do not substitute for another MAC’s parameters.
 
 <a id="reading-figure-6"></a>
 
@@ -212,7 +260,38 @@ Output length alone does not identify the algorithm.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Networks and secure communication / Cryptographic mechanisms](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-security) · [How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-connection-hash-authentication) · [How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-connection-hash-authentication)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Networks and secure communication / Cryptographic mechanisms](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-security)
+
+**checksums.en.md**
+
+- [How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-connection-hash-authentication)
+
+**public-key.en.md**
+
+- [How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-connection-hash-authentication)
+
+**encryption.en.md**
+
+- [How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-connection-hash-authentication)
+
+**files-paths.en.md**
+
+- [How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-connection-hash-authentication)
+
+**binary-messages.en.md**
+
+- [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-hash-authentication)
+
+**keys-randomness.en.md**
+
+- [Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-connection-hash-authentication)
+
+</details>
 
 <details>
 <summary>Back to the full reference (620)</summary>
@@ -876,11 +955,7 @@ Sources, translations and rights
 
 <a id="reading-source-2"></a>
 
-2. Cryptographic hash function — [The HMAC construction works around these problems…](https://en.wikipedia.org/wiki/Cryptographic_hash_function#:~:text=A%20function%20meeting%20these%20criteria%20may%20still%20have%20undesirable%20properties.).
-
-<a id="reading-source-3"></a>
-
-3. libsodium — Secret-key authentication — [This operation does not encrypt the message…](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication#:~:text=This%20operation%20does%20not%20encrypt%20the%20message.).
+2. libsodium — Secret-key authentication — [This operation does not encrypt the message…](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication#:~:text=This%20operation%20does%20not%20encrypt%20the%20message.).
 
 <details>
 <summary>Related materials (48)</summary>

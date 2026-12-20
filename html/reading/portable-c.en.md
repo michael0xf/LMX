@@ -284,21 +284,48 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Programs, memory and execution / Program foundations](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-runtime) · [How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en#reading-connection-portable-c) · [How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en#reading-connection-portable-c) · [How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en#reading-connection-portable-c)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Programs, memory and execution / Program foundations](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-runtime)
+
+**jit-executables.en.md**
+
+- [How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en#reading-connection-portable-c)
+
+**threads-locks.en.md**
+
+- [How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en#reading-connection-portable-c)
+
+**terminal.en.md**
+
+- [How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en#reading-connection-portable-c)
+
+**unicode-text.en.md**
+
+- [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-portable-c)
+
+**binary-messages.en.md**
+
+- [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-portable-c)
+
+**base64.en.md**
+
+- [How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en#reading-connection-portable-c)
+
+</details>
 
 <a id="reading-content"></a>
 
 # What the standard library provides and how programs stay portable
 
-The same program runs on a laptop and a small board. Which familiar facilities belong to the language contract, and which come from the surrounding system?
+A small program measures a string on a laptop, then moves to another system. What preserves its meaning when the library has different code inside? Start with the promises a library makes to its caller.
 
-## A shared vocabulary
+## A shared vocabulary of operations
 
-The C standard library specifies common tasks involving numbers, strings, memory and input/output. It is a contract for operations, not a requirement to use identical machine instructions. Implementations can perform the same call differently. Portability comes from relying on promised properties rather than accidental features of one implementation. Alongside the language standard, POSIX is a family of standards for operating system interfaces, including files and processes.
-
-<a id="reading-connection-terminal"></a>
-
-A [terminal](../read.html?doc=html/reading/terminal.en.md&lang=en#reading-content) demonstrates standard streams connecting programs and people.
+The C standard library is the language’s agreed set of operations on numbers, strings, memory and input/output. In the quotation, strings are text sequences, input/output exchanges data with the surrounding environment, and memory management allocates and releases storage. A macro is a text-substitution rule applied before compilation; a type definition introduces a data-type name. This common vocabulary specifies operation behavior; each implementation chooses the machine instructions that provide it. POSIX in the diagram is a separate family of operating-system interface standards.
 
 <a id="reading-figure-1"></a>
 
@@ -315,13 +342,13 @@ The library offers a common vocabulary for everyday computation, storage and com
 [macros, type definitions and functions…](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20C%20standard%20library%20provides%20and%20includes).
 
 
-## Where the toolbox ends
+## Every capability has a source
 
-Files, execution threads and network sockets may feel like adjacent tools, yet their interfaces do not necessarily come from the same standard. POSIX and operating system libraries add their own facilities. An embedded target offers a different environment from a full operating system. For an external call, knowing its origin matters as much as knowing its name.
+An API (application programming interface) is the set of operations available to a program and the rules for calling them. In C, header files declare functions, types and macros for callers to include. Not everything callable from C belongs to its standard library: POSIX has its own interface set, while APR (Apache Portable Runtime) is a library that bridges system differences. For example, a process, a running program with its resources, and a socket, a network communication endpoint, require the relevant system API. A small embedded platform may not provide it.
 
-<a id="reading-connection-jit-executables"></a>
+<a id="reading-connection-terminal"></a>
 
-Calling generated bytes requires a [JIT](../read.html?doc=html/reading/jit-executables.en.md&lang=en#reading-content) to follow the target platform's calling conventions.
+A [terminal](../read.html?doc=html/reading/terminal.en.md&lang=en#reading-content) connects programs to textual input and output, illustrating the boundary between standard-library behavior and a specific system environment.
 
 <a id="reading-figure-3"></a>
 
@@ -338,13 +365,17 @@ Headers describe available interfaces; they are the declarations a caller uses w
 [Each header file contains one or more function…](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20application%20programming%20interface%20%28API%29%20of%20the%20C%20standard%20library).
 
 
-## Declaration and implementation
+## How a declaration meets its implementation
 
-A declaration describes a call to the compiler; an implementation performs it; linking connects the two. Porting requires checking library availability, data sizes and error handling. Even a familiar function may require an exact buffer size or a terminating zero byte. A wrapper can make that contract easier to use, but cannot erase its constraints.
+A header tells the compiler, which translates the program, what form a call takes. The implementation contains the executable work, and linking connects references to that code. Finding a header therefore does not establish that the library is available when building or running the program. A header-only library supplies implementation in headers, but still has inclusion rules. Once the parts are connected, each call retains its contract: acceptable data, sizes and the way errors are reported.
+
+<a id="reading-connection-jit-executables"></a>
+
+A [JIT](../read.html?doc=html/reading/jit-executables.en.md&lang=en#reading-content) produces machine code while the program runs. That code must still follow the call contract used by components prepared earlier.
 
 <a id="reading-connection-threads-locks"></a>
 
-A familiar operation name does not guarantee identical [thread and lock](../read.html?doc=html/reading/threads-locks.en.md&lang=en#reading-content) contracts across platforms.
+A shared operation can have separate [thread and lock](../read.html?doc=html/reading/threads-locks.en.md&lang=en#reading-content) rules describing how execution sequences coordinate data access.
 
 <a id="reading-figure-2"></a>
 
@@ -352,9 +383,21 @@ A familiar operation name does not guarantee identical [thread and lock](../read
 
 Knowing the call shape and having an executable implementation are checked at different stages.
 
-## Bytes and strings need different contracts
+## Why five letters occupy six bytes
 
-A C string ends with a NUL byte: it marks the end of the text but also occupies storage. A buffer, a memory region with a known capacity, may contain zero bytes within its data and therefore needs a separate length. Copying depends on size and overlap; comparison depends on its limit and result convention. Naming those conditions makes a small call understandable. [strlen](https://man7.org/linux/man-pages/man3/strlen.3.html#DESCRIPTION).
+A buffer is a memory region of known capacity; a pointer holds its starting address. A C string ends with NUL, a byte whose value is zero. In ASCII, an encoding of basic Latin letters and symbols, orbit occupies five bytes, or six including NUL. The strlen call counts bytes before that marker. A general buffer may contain zeros within its data, so its length is supplied separately. Copying also depends on region boundaries and overlap, where source and destination share storage; memmove permits that case. [The memmove contract](https://man7.org/linux/man-pages/man3/memmove.3.html#DESCRIPTION).
+
+<a id="reading-connection-unicode-text"></a>
+
+A C string’s byte length is only one count. The [Unicode](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) page shows why one visible letter can contain several code points, numeric character codes, and occupy several bytes.
+
+<a id="reading-connection-binary-messages"></a>
+
+Copying a buffer preserves bytes without making them a shared format. [Serialization](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content) defines how another program represents and recovers values.
+
+<a id="reading-connection-base64"></a>
+
+For [Base64, a textual representation of binary data](../read.html?doc=html/reading/base64.en.md&lang=en#reading-content), distinguish input length, text length and buffer capacity including the terminating zero byte.
 
 <a id="reading-quote-3"></a>
 
@@ -403,9 +446,9 @@ The five bytes become AABCD. memmove permits overlap; both regions must still st
 
 The original four bytes are copied; the result must not become AAAAA.
 
-## An interface travels with its conditions
+## What exactly the program compares
 
-C11 identifies a language and standard-library revision; APR, the Apache Portable Runtime, separately abstracts operating-system differences. Header-only means implementation is distributed in included headers, not that build rules disappear. None makes a pointer a self-checking array. LMX can call familiar C operations; lifetimes, valid lengths and the release function still come from each operation’s contract.
+The same conditions affect comparison. If a call compares only the first five bytes of orbit and orbital, their difference lies beyond the chosen boundary. Its result describes that prefix, the initial part of the string, rather than the whole text. Portability becomes a concrete habit: identify the API, understand its inputs and interpret the result within its promise. An LMX wrapper makes a call easier to use, but its pointer must still refer to live memory and its sizes must match the data.
 
 <a id="reading-example-portable-c-prefix"></a>
 
@@ -429,7 +472,38 @@ The comparison limit excludes the suffix that distinguishes the strings.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Programs, memory and execution / Program foundations](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-runtime) · [How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en#reading-connection-portable-c) · [How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en#reading-connection-portable-c) · [How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en#reading-connection-portable-c)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Programs, memory and execution / Program foundations](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-runtime)
+
+**jit-executables.en.md**
+
+- [How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en#reading-connection-portable-c)
+
+**threads-locks.en.md**
+
+- [How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en#reading-connection-portable-c)
+
+**terminal.en.md**
+
+- [How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en#reading-connection-portable-c)
+
+**unicode-text.en.md**
+
+- [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-portable-c)
+
+**binary-messages.en.md**
+
+- [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-portable-c)
+
+**base64.en.md**
+
+- [How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en#reading-connection-portable-c)
+
+</details>
 
 <details>
 <summary>Back to the full reference (1444)</summary>

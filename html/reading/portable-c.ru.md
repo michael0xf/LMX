@@ -284,21 +284,48 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Программа, память и исполнение / Основа программы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-runtime) · [Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru#reading-connection-portable-c) · [Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru#reading-connection-portable-c) · [Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru#reading-connection-portable-c)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Программа, память и исполнение / Основа программы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-runtime)
+
+**jit-executables.ru.md**
+
+- [Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru#reading-connection-portable-c)
+
+**threads-locks.ru.md**
+
+- [Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru#reading-connection-portable-c)
+
+**terminal.ru.md**
+
+- [Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru#reading-connection-portable-c)
+
+**unicode-text.ru.md**
+
+- [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-portable-c)
+
+**binary-messages.ru.md**
+
+- [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-portable-c)
+
+**base64.ru.md**
+
+- [Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru#reading-connection-portable-c)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Что даёт C standard library и как переносить программу между системами
 
-Одна программа запускается на ноутбуке и маленькой плате. Какие её привычные возможности обещает язык, а какие приносит окружающая система?
+Небольшая программа считает длину строки на ноутбуке, а затем переезжает на другую систему. Что позволяет сохранить её смысл, если внутри библиотеки уже другой код? Начнём с обещаний, которые библиотека даёт вызывающей программе.
 
 ## Общий словарь операций
 
-C standard library описывает распространённые задачи: числа, строки, память и ввод-вывод. Это договор о поведении операций, а не обязательный набор одинаковых машинных инструкций. Разные реализации могут выполнять один вызов по-разному. Переносимость появляется, когда программа использует обещанные свойства и не зависит от случайных особенностей одной реализации. Помимо стандарта языка есть POSIX — семейство стандартов интерфейсов операционной системы, например для работы с файлами и processes.
-
-<a id="reading-connection-terminal"></a>
-
-[Terminal](../read.html?doc=html/reading/terminal.ru.md&lang=ru#reading-content) показывает практическое использование standard streams для связи программ и человека.
+C standard library — стандартная библиотека языка C: согласованный набор операций над числами, строками, памятью и вводом-выводом. В цитате strings означают строки текста, input/output — обмен данными с окружающей средой, memory management — выделение и освобождение памяти. Macro — правило подстановки текста до компиляции, а type definition задаёт имя типа данных. Этот общий словарь описывает поведение операций; конкретная реализация выбирает машинные команды, которые его обеспечат. POSIX на рисунке — отдельное семейство стандартов интерфейсов операционной системы.
 
 <a id="reading-figure-1"></a>
 
@@ -308,18 +335,18 @@ C standard library описывает распространённые зада�
 
 <a id="reading-quote-1"></a>
 
-> C standard library предоставляет macros, определения типов и функции для таких задач, как обработка strings, математические вычисления, обработка input/output, memory management и input/output.
+> C standard library предоставляет macros, определения типов и функции для таких задач, как обработка strings, математические вычисления, обработка input/output, memory management.
 
 перевод [C standard library предоставляет macros, определения типов и…](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20C%20standard%20library%20provides%20and%20includes).
 
 
-## Границы набора инструментов
+## У возможности есть источник
 
-Файл, поток исполнения и network socket могут выглядеть соседними инструментами, но их интерфейсы не обязательно определяет один стандарт. POSIX и системные библиотеки добавляют собственные возможности. На встраиваемой платформе доступен иной набор средств, чем в полноценной операционной системе. Поэтому у внешнего вызова полезно знать не только имя, но и происхождение.
+API (application programming interface) — доступные программе операции и правила их вызова. В C они объявляются в header files, подключаемых файлах с описаниями функций, типов и macros. Не всё, что вызывается из C, входит в C standard library: у POSIX есть собственный набор интерфейсов, а APR (Apache Portable Runtime) — библиотека, сглаживающая различия систем. Например, process — запущенная программа с её ресурсами — и socket — точка сетевого обмена — требуют знать именно системный API. На небольшой встраиваемой платформе нужного интерфейса может не быть.
 
-<a id="reading-connection-jit-executables"></a>
+<a id="reading-connection-terminal"></a>
 
-Чтобы вызвать сгенерированный код, недостаточно собрать байты: [JIT](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru#reading-content) должен соблюдать соглашения целевой платформы.
+[Terminal](../read.html?doc=html/reading/terminal.ru.md&lang=ru#reading-content) связывает программы с текстовым вводом и выводом. Эта практическая задача показывает границу стандартной библиотеки и конкретной системной среды.
 
 <a id="reading-figure-3"></a>
 
@@ -334,13 +361,17 @@ C standard library описывает распространённые зада�
 перевод [Application programming interface, или API, библиотеки C standard…](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20application%20programming%20interface%20%28API%29%20of%20the%20C%20standard%20library).
 
 
-## Заголовок и реализация
+## Как объявление встречается с реализацией
 
-Объявление сообщает компилятору форму вызова; реализация выполняет работу; linking соединяет их. При переносе надо проверить наличие библиотеки, размеры данных и правила обработки ошибок. Даже знакомая функция может требовать точного размера buffer или завершающего нулевого byte. Обёртка делает такой договор удобнее, но не отменяет его ограничений.
+Header сообщает compiler, переводчику программы, какую форму имеет вызов. Реализация содержит исполняемую работу, а linking связывает обращения с нужным кодом. Поэтому найденный header ещё не означает, что библиотека доступна при сборке или запуске. У header-only library реализация поставляется в headers, но правила её включения всё равно надо соблюдать. После соединения частей остаётся договор конкретного вызова: допустимые данные, размеры и способ сообщить ошибку.
+
+<a id="reading-connection-jit-executables"></a>
+
+[JIT](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru#reading-content) создаёт machine code во время работы программы. Такой код тоже должен соблюдать договор вызова с теми частями, которые были подготовлены заранее.
 
 <a id="reading-connection-threads-locks"></a>
 
-Одинаковое имя операции ещё не гарантирует одинаковых правил для [threads и locks](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru#reading-content) на разных платформах.
+У общей операции могут быть отдельные правила [threads и locks](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru#reading-content): как несколько потоков исполнения согласуют доступ к данным.
 
 <a id="reading-figure-2"></a>
 
@@ -348,9 +379,21 @@ C standard library описывает распространённые зада�
 
 Знание формы вызова и наличие исполняемой реализации проверяются на разных этапах.
 
-## Bytes и строки требуют разных договоров
+## Почему пять букв занимают шесть bytes
 
-C string заканчивается NUL byte: он указывает конец текста, но тоже занимает место. Buffer, то есть участок памяти с известной вместимостью, может содержать нулевые bytes внутри данных и потому требует отдельной длины. Для копирования важны размер и перекрытие; для сравнения — выбранный предел и смысл результата. Простой вызов становится понятным, когда рядом названы эти условия. [strlen](https://man7.org/linux/man-pages/man3/strlen.3.html#DESCRIPTION).
+Buffer — участок памяти известной вместимости; pointer хранит адрес его начала. C string — строка, конец которой отмечен NUL, byte со значением ноль. В ASCII, кодировке базовых латинских букв и знаков, слово orbit занимает пять bytes, а вместе с NUL — шесть. Вызов strlen считает bytes до этого маркера. Обычный buffer может содержать нули внутри данных, поэтому его длину передают отдельно. При копировании важны ещё границы участков и overlap — их перекрытие; memmove допускает такой случай. [Условия memmove](https://man7.org/linux/man-pages/man3/memmove.3.html#DESCRIPTION).
+
+<a id="reading-connection-unicode-text"></a>
+
+Длина C string в bytes — лишь один из подсчётов. Страница о [Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content) показывает, почему одна видимая буква может состоять из нескольких code points, числовых кодов символов, и занимать несколько bytes.
+
+<a id="reading-connection-binary-messages"></a>
+
+Копирование buffer сохраняет bytes, но ещё не делает их общим форматом. [Serialization](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content) договаривается о представлении значений для другой программы.
+
+<a id="reading-connection-base64"></a>
+
+Для [Base64, текстовой записи двоичных данных](../read.html?doc=html/reading/base64.ru.md&lang=ru#reading-content), различают исходную длину, длину текста и вместимость buffer вместе с завершающим нулевым byte.
 
 <a id="reading-quote-3"></a>
 
@@ -399,9 +442,9 @@ os.memory\ea_libc\lmx_ea_memmove(dst src 4)
 
 Копируются исходные четыре bytes; результат не должен превращаться в AAAAA.
 
-## Переносится интерфейс, а не любое поведение
+## Что именно сравнивает программа
 
-C11 задаёт версию языка и standard library; APR — Apache Portable Runtime — отдельно сглаживает различия операционных систем. Header-only означает размещение реализации в подключаемых headers, а не отсутствие правил сборки. Ни один из этих вариантов не превращает pointer в самопроверяемый массив. В LMX можно вызвать знакомую C операцию; время жизни, допустимые размеры и release function всё равно берутся из её конкретного договора.
+Те же условия влияют на сравнение. Если попросить сравнить только первые пять bytes строк orbit и orbital, различие останется за выбранной границей. Результат относится к заданному префиксу, начальной части строки, а не ко всему тексту. Так переносимость становится проверяемой привычкой: назвать API, понять его входы и читать результат в пределах обещания. Обёртка LMX делает вызов удобнее, но pointer по-прежнему должен вести к живой памяти, а размеры — соответствовать данным.
 
 <a id="reading-example-portable-c-prefix"></a>
 
@@ -425,7 +468,38 @@ text.ea_libc\lmx_ea_strncmp(@first[0] @second[0] 5)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Программа, память и исполнение / Основа программы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-runtime) · [Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru#reading-connection-portable-c) · [Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru#reading-connection-portable-c) · [Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru#reading-connection-portable-c)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Программа, память и исполнение / Основа программы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-runtime)
+
+**jit-executables.ru.md**
+
+- [Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru#reading-connection-portable-c)
+
+**threads-locks.ru.md**
+
+- [Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru#reading-connection-portable-c)
+
+**terminal.ru.md**
+
+- [Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru#reading-connection-portable-c)
+
+**unicode-text.ru.md**
+
+- [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-portable-c)
+
+**binary-messages.ru.md**
+
+- [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-portable-c)
+
+**base64.ru.md**
+
+- [Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru#reading-connection-portable-c)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (1444)</summary>

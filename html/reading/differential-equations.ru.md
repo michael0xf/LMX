@@ -11,21 +11,58 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Числа и вычислительные методы / Численные алгоритмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-algorithms) · [Как numerical integration вычисляет накопленную величину по точкам](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-connection-differential-equations) · [Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-connection-differential-equations) · [Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru#reading-connection-differential-equations) · [Как feedback и PID controller приближают систему к цели](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-connection-differential-equations)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Числа и вычислительные методы / Численные алгоритмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-algorithms)
+
+**integration.ru.md**
+
+- [Как numerical integration вычисляет накопленную величину по точкам](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-connection-differential-equations)
+
+**optimization.ru.md**
+
+- [Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-connection-differential-equations)
+
+**astronomy.ru.md**
+
+- [Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru#reading-connection-differential-equations)
+
+**feedback-control.ru.md**
+
+- [Как feedback и PID controller приближают систему к цели](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-connection-differential-equations)
+
+**special-functions.ru.md**
+
+- [Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru#reading-connection-differential-equations)
+
+**music-synthesis.ru.md**
+
+- [Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru#reading-connection-differential-equations)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как ODE solver вычисляет изменение состояния системы
 
-Ordinary differential equation, или ODE, задаёт связь состояния с его скоростью изменения. Зная начальное состояние, численный метод шаг за шагом строит возможную траекторию системы.
+Ordinary differential equation, или ODE, описывает, как состояние меняется, вместо того чтобы сразу задавать всю траекторию. Состоянием могут быть положение и скорость, температура или концентрация. Начальное значение выбирает отправную точку, а numerical solver шаг за шагом продолжает движение по правилу.
 
-## Правило изменения заменяет готовую траекторию
+## У состояния есть скорость изменения
 
-Для движения состояние может включать положение и скорость, а правило — ускорение. На каждом шаге solver получает значения производных для предложенного состояния и времени. Начальные условия выбирают конкретную траекторию из множества возможных. Единицы измерения должны согласовываться: скорость в метрах за секунду нельзя молча смешивать с шагом времени в миллисекундах.
+Derivative — производная — показывает мгновенную скорость изменения. В записи y′ = f(t, y) время t и текущее состояние y определяют эту скорость. Solver — численный решатель — запрашивает f для выбранных промежуточных состояний. Callback передаёт правило библиотеке в виде вызываемой функции.
+
+Ordinary означает зависимость от одной независимой переменной, здесь времени. Partial differential equation, PDE, связывает изменения по нескольким переменным, например по времени и пространству. Stochastic differential equation, SDE, дополнительно включает случайную составляющую. Для следующего примера достаточно обычной ODE.
 
 <a id="reading-connection-astronomy"></a>
 
-[Astronomy](../read.html?doc=html/reading/astronomy.ru.md&lang=ru#reading-content) показывает, зачем вместе с уравнениями хранить epoch и согласованные начальные параметры.
+В [astrometry — вычислении небесных положений](../read.html?doc=html/reading/astronomy.ru.md&lang=ru#reading-content) начальные данные приходят с epoch, моментом их задания. Без этой временной привязки траекторию нельзя сопоставить наблюдению.
+
+<a id="reading-connection-special-functions"></a>
+
+Повторяющиеся уравнения приводят к [special functions, именованным математическим зависимостям](../read.html?doc=html/reading/special-functions.ru.md&lang=ru#reading-content). Известное выражение решения даёт независимую проверку работы solver.
 
 <a id="reading-figure-1"></a>
 
@@ -40,13 +77,25 @@ Ordinary differential equation, или ODE, задаёт связь состоя
 перевод [Как и у любого другого differential equation, неизвестными…](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#mw-content-text).
 
 
-## Длина шага влияет на результат
+<a id="reading-quote-3"></a>
 
-Крупный шаг экономит вычисления, но может пропустить быстрое изменение. Маленький шаг требует больше работы. Adaptive solver оценивает локальную ошибку и подбирает шаг под заданные tolerances — пределы оценённой погрешности. Это не делает исходную модель точной автоматически: ошибки измерений, приближённые силы и неверные начальные условия остаются даже при очень аккуратном численном решении.
+> dy/dt = f(t,y)
 
-<a id="reading-connection-integration"></a>
+перевод [dy/dt = f(t,y)…](https://github.com/sdwfrost/liblsoda#liblsoda).
 
-[Numerical integration](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-content) помогает понять переход от мгновенного изменения к результату за интервал.
+
+<a id="reading-quote-4"></a>
+
+> Решает задачу с начальным условием для системы ODE.
+
+перевод [Решает…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html#scipy.integrate.solve_ivp).
+
+
+## Шаг подстраивается под изменение
+
+Adaptive solver оценивает ошибку одного шага и меняет его длину. Relative tolerance задаёт приемлемую ошибку относительно размера состояния; absolute tolerance сохраняет осмысленный порог возле нуля. Они ограничивают оценённую numerical error, а не ошибки исходной физической модели.
+
+Запрошенные output times — моменты выдачи результата — не обязаны совпадать с внутренними шагами. Между двумя наблюдаемыми точками solver может выполнить несколько вычислений. Единицы тоже должны быть согласованы: скорость в секунду предполагает время в секундах.
 
 <a id="reading-figure-2"></a>
 
@@ -61,17 +110,15 @@ Ordinary differential equation, или ODE, задаёт связь состоя
 перевод [Ordinary differential equations возникают во многих областях математики…](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#Context).
 
 
-## Некоторые системы требуют особого подхода
+## Когда маленькие шаги нужны для устойчивости
 
-Stiffness возникает, когда устойчивость заставляет некоторые методы брать шаги намного меньше, чем хотелось бы по наблюдаемому изменению. Implicit method задаёт следующий шаг уравнением, в котором новое, ещё неизвестное состояние само участвует в вычислении скорости изменения. Это может помочь с устойчивостью, но на каждом шаге приходится дополнительно решать уравнение или систему уравнений. Отдельно обрабатывают события: контакт с границей, смену режима или остановку. Для проверки полезны сохранение известных величин и сравнение решений при более строгих tolerances.
+Stiffness возникает, когда некоторые методы вынуждены брать очень маленький шаг ради устойчивости даже на внешне плавном участке решения. Implicit method включает ещё неизвестное новое состояние в уравнение самого шага. Совместное решение такого уравнения требует работы, но может позволить больший устойчивый шаг.
 
-<a id="reading-connection-optimization"></a>
+Для проверки возьмём decay — затухание — по правилу y′ = −y при y(0) = 1. Его точный ответ exp(−t) известен. LSODA, solver с автоматическим выбором режима для разных задач, получает это правило и указанные tolerances.
 
-[Optimization](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-content) использует решения модели для поиска параметров, согласующихся с наблюдениями.
+<a id="reading-connection-music-synthesis"></a>
 
-<a id="reading-connection-feedback-control"></a>
-
-[Feedback control](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-content) использует динамическую модель для выбора воздействий на наблюдаемый процесс.
+Колебание струны или затухание звука тоже можно описывать состоянием и его изменением. В [sound synthesis — создании звука вычислением](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru#reading-content) такая модель превращается в последовательность слышимых значений.
 
 <a id="reading-figure-3"></a>
 
@@ -83,7 +130,7 @@ Stiffness возникает, когда устойчивость заставл
 
 ### Задать rate и tolerance
 
-context и options обнулены; rtol=[10⁻⁹], atol=[10⁻¹¹], state=[1], time=0.
+context и options обнулены. Начальное state=[1] задано при time=0; rtol=[10⁻⁹] и atol=[10⁻¹¹] задают относительный и абсолютный допуски.
 
 ```lmx
 context\function := LsodaNative.decayDerivative()
@@ -95,7 +142,7 @@ options\atol := @atol[0]
 Standard\assert(math.ode\lsoda_prepare(@context @options))
 ```
 
-Callback задаёт y′=−y; подготовка solver ещё не продвигает time.
+decayDerivative сообщает y′=−y. Подготовка связывает правило, состояние и настройки; время ещё не продвигается.
 
 Полный пример: [more\_science\_exponential\_decay.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exponential_decay.lm3&lang=ru#line-16).
 
@@ -105,22 +152,25 @@ Callback задаёт y′=−y; подготовка solver ещё не про�
 
 Callback задаёт y′=−y; подготовка solver ещё не продвигает time.
 
-## Decay даёт готовую проверку solver
+## Сравнить траекторию с известным ответом
 
-Для equation y′ = −y и initial value y(0) = 1 точное решение равно exp(−t). На t = 2 получается примерно 0.135335. LSODA-пример передаёт derivative callback — функцию вычисления правой части — и сравнивает numeric result с этим значением. Начальное условие обязательно: одна и та же derivative rule описывает целое семейство trajectories.
+В момент t = 2 решение exp(−2) примерно равно 0.135335. Начальное условие важно: без него y′ = −y описывает множество разных кривых. Изменив начальное значение, мы изменим и результат, даже если функция вычисления derivative останется прежней.
 
-<a id="reading-quote-3"></a>
+Более строгие tolerances позволяют проверить чувствительность численного ответа к настройкам. Если же само правило скачком меняется, такой discontinuity обычно отделяют границей вычисления и начинают следующий участок с явно заданного состояния.
 
-> dy/dt = f(t,y)
+<a id="reading-connection-optimization"></a>
 
-перевод [dy/dt = f(t,y)…](https://github.com/sdwfrost/liblsoda#liblsoda).
+Если параметры правила неизвестны, [optimization, подбор по численной оценке](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-content), может согласовать траекторию с наблюдениями. При этом различают ошибку модели и ошибку её численного решения.
 
+<a id="reading-connection-feedback-control"></a>
+
+В [feedback control, управлении по наблюдаемому результату](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-content), воздействие меняет правую часть уравнения. Следующее измерение показывает, как система действительно отреагировала.
 
 <a id="reading-example-differential-equations-lmx-2"></a>
 
 ### Продвинуться до t = 2
 
-Solver подготовлен для initial value y(0)=1.
+Продолжим подготовленную задачу от y(0)=1 до момента t=2.
 
 ```lmx
 Standard\assert(math.ode\lsoda(@context @state[0] @time 2) = 2)
@@ -129,7 +179,7 @@ Standard\assert(math.fabs(state[0] - math.exp(-2.0)) < 2e-9)
 math.ode\lsoda_free(@context)
 ```
 
-Numeric result сравнивается с exp(−2), затем resources освобождаются.
+Проверяются успешное завершение, достигнутое время и близость к exp(−2). Затем освобождается память solver.
 
 Полный пример: [more\_science\_exponential\_decay.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exponential_decay.lm3&lang=ru#line-23).
 
@@ -139,15 +189,21 @@ Numeric result сравнивается с exp(−2), затем resources ос�
 
 Numeric result сравнивается с exp(−2), затем resources освобождаются.
 
-## Tolerance относится к ошибке, а не к шагу времени
+## Значение в момент и накопленный итог
 
-Relative tolerance ограничивает ошибку относительно размера state, absolute tolerance задаёт полезный порог около нуля. Solver может делать несколько внутренних steps между двумя запрошенными output times. Stiffness — ситуация, когда разные скорости изменения заставляют простой method брать очень маленькие steps ради устойчивости, — меняет выбор algorithm. При discontinuity, скачке правила, интегрирование обычно разбивают на части и передают новое состояние явно.
+У затухания можно спросить не только y(2), но и сколько всего накопится под всей кривой. Integral — сумма малых вкладов по времени — для exp(−t) от 0 до +∞ равен 1. Бесконечная длительность не означает бесконечного итога.
+
+Это уже задача quadrature, численного вычисления integral по значениям функции. Одна и та же модель связывает две страницы: ODE восстанавливает траекторию из правила изменения, а integration складывает её вклад.
+
+<a id="reading-connection-integration"></a>
+
+После восстановления траектории можно перейти к [numerical integration, численному суммированию её вкладов](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-content). Значение y(2) и общая площадь под y(t) отвечают на разные вопросы.
 
 <a id="reading-example-differential-equations-lmx-3"></a>
 
 ### Площадь под тем же decay
 
-Это другой вопрос: integral exp(−t) на [0,+∞), а не value в t=2.
+Callback exponentialIntegrand вычисляет ту же exp(−t), но теперь нужны все её вклады от 0 до +∞.
 
 ```lmx
 error :double
@@ -157,7 +213,7 @@ Standard\assert(status = 0 && evaluations > 0)
 Standard\assert(math.fabs(integral - 1) < 1e-9 && error < 1e-9)
 ```
 
-Finite total area 1 сосуществует с бесконечным временем затухания.
+Полученная площадь сравнивается с 1. Это проверка другого вопроса к той же функции, а не повтор вычисления y(2).
 
 Полный пример: [more\_science\_infinite\_decay\_integral.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_infinite_decay_integral.lm3&lang=ru#line-7).
 
@@ -169,7 +225,38 @@ Finite total area 1 сосуществует с бесконечным врем�
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Числа и вычислительные методы / Численные алгоритмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-algorithms) · [Как numerical integration вычисляет накопленную величину по точкам](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-connection-differential-equations) · [Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-connection-differential-equations) · [Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru#reading-connection-differential-equations) · [Как feedback и PID controller приближают систему к цели](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-connection-differential-equations)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Числа и вычислительные методы / Численные алгоритмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-algorithms)
+
+**integration.ru.md**
+
+- [Как numerical integration вычисляет накопленную величину по точкам](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-connection-differential-equations)
+
+**optimization.ru.md**
+
+- [Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-connection-differential-equations)
+
+**astronomy.ru.md**
+
+- [Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru#reading-connection-differential-equations)
+
+**feedback-control.ru.md**
+
+- [Как feedback и PID controller приближают систему к цели](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-connection-differential-equations)
+
+**special-functions.ru.md**
+
+- [Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru#reading-connection-differential-equations)
+
+**music-synthesis.ru.md**
+
+- [Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru#reading-connection-differential-equations)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (14)</summary>
@@ -212,6 +299,10 @@ Finite total area 1 сосуществует с бесконечным врем�
 
 3. liblsoda: initial-value equation — перевод [dy/dt = f(t,y)…](https://github.com/sdwfrost/liblsoda#liblsoda).
 
+<a id="reading-source-4"></a>
+
+4. SciPy: initial-value integration — перевод [Решает…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html#scipy.integrate.solve_ivp).
+
 <details>
 <summary>Связанные материалы (5)</summary>
 
@@ -227,5 +318,7 @@ Finite total area 1 сосуществует с бесконечным врем�
 Wikipedia contributors: [Ordinary differential equation — авторы и история изменений](https://en.wikipedia.org/wiki/Ordinary_differential_equation?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 liblsoda contributors; Linda Petzold and Alan Hindmarsh (LSODA): [liblsoda: initial-value equation](https://github.com/sdwfrost/liblsoda). [Условия источника](https://github.com/sdwfrost/liblsoda#liblsoda).
+
+SciPy community: [SciPy: initial-value integration](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

@@ -161,21 +161,58 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Измерения, пространство и обучение / Карты и координаты](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-earth) · [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-geodata) · [Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-connection-geodata) · [Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-connection-geodata)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Измерения, пространство и обучение / Карты и координаты](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-earth)
+
+**scientific-arrays.ru.md**
+
+- [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-geodata)
+
+**geodesy.ru.md**
+
+- [Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-connection-geodata)
+
+**spatial-index.ru.md**
+
+- [Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-connection-geodata)
+
+**sql.ru.md**
+
+- [Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-connection-geodata)
+
+**files-paths.ru.md**
+
+- [Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-connection-geodata)
+
+**pixels.ru.md**
+
+- [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-geodata)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как GIS связывает geometry объектов с attributes
 
-GIS, geographic information system, связывает географическое положение с описанием объектов. Дорога на карте — одновременно линия, имя, категория и другие свойства, пригодные для поиска и анализа.
+GIS, geographic information system, соединяет положение объектов с их описанием. Дорога — не только линия на карте: у неё есть имя, тип и другие свойства. Когда форма и свойства связаны, можно перейти от разглядывания карты к вопросам о том, что находится в выбранном месте.
 
-## Geometry и attributes идут вместе
+## Один объект, две стороны описания
 
-Geometry хранит точки, линии или области, а attributes описывают их свойства. Идентификатор связывает фигуру с соответствующей записью. При редактировании или сортировке важно не потерять эту связь. Видимый цвет дороги часто определяется правилом отображения по attribute; это не обязательно самостоятельное свойство координат или исходной geometry.
+Geometry хранит пространственную форму: точку, линию или polygon, область с многоугольной границей. Attributes описывают свойства, например имя дороги и допустимую скорость. Feature — отдельный географический объект — связывает geometry с соответствующей записью attributes.
+
+Layer, слой, собирает такие объекты для совместного отображения или анализа. Их можно хранить в spatial database — базе с пространственными данными и операциями, — но GIS шире одного способа хранения. Цвет дороги часто выбирается по attribute и является правилом отображения.
 
 <a id="reading-connection-scientific-arrays"></a>
 
-[Scientific arrays](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-content) помогают хранить измерения на сетке вместе с координатами и единицами.
+Для измерений на регулярной сетке подходят [scientific arrays, многомерные наборы чисел](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-content). Подписи осей и единицы связывают значения с местами на карте.
+
+<a id="reading-connection-pixels"></a>
+
+Тема [pixels](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-content) помогает понять raster-слой как сетку значений. Географическая привязка добавляет смысл координатам этой сетки.
 
 <a id="reading-figure-1"></a>
 
@@ -190,13 +227,15 @@ Geometry хранит точки, линии или области, а attribute
 перевод [Geographic information system (GIS) состоит из объединённых computer…](https://en.wikipedia.org/w/index.php?title=Geographic_information_system&oldid=1389605085#mw-content-text).
 
 
-## Числа нуждаются в CRS
+## Понять, что означают координаты
 
-Coordinate reference system, или CRS, объясняет смысл координат: единицы и систему отсчёта, а для проецированных координат ещё и map projection — правило переноса искривлённой поверхности на плоскость. Два слоя могут содержать похожие числа и находиться в разных местах. Перед совмещением проверяют CRS и при необходимости выполняют преобразование. Расстояния и площади также требуют подходящей модели: рисование на плоской карте не делает все её измерения неискажёнными.
+Coordinate reference system, CRS, задаёт систему отсчёта и единицы координат. Map projection — правило переноса искривлённой поверхности Земли на плоскость — входит в описание проецированных координат. Два layers с похожими числами могут описывать совершенно разные места.
+
+Перед наложением слоёв согласуют их CRS. Для измерений выбирают подходящую модель: projection может хорошо сохранять одни свойства и искажать другие. Поэтому красивое совпадение на экране ещё не делает любое расстояние или площадь точными.
 
 <a id="reading-connection-geodesy"></a>
 
-[Geodesy](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-content) объясняет, почему выбор модели Земли и системы координат влияет на измеренные расстояния.
+[Geodesy изучает форму Земли и определение положения на ней](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-content). Она объясняет, почему выбранная поверхность и система отсчёта меняют смысл расстояний.
 
 <a id="reading-figure-2"></a>
 
@@ -204,20 +243,22 @@ Coordinate reference system, или CRS, объясняет смысл коор�
 
 Согласование CRS предшествует осмысленному наложению географических слоёв.
 
-<a id="reading-quote-2"></a>
+<a id="reading-quote-3"></a>
 
-> Geographic information systems используются во множестве technologies, processes, techniques и methods. Они связаны с различными операциями и многочисленными применениями в engineering, planning, management, transport/logistics, insurance, telecommunications и business, а также в естественных науках, например forestry, ecology и Earth science.
+> У каждой map projection есть достоинства и недостатки.
 
-перевод [Geographic information systems используются во множестве technologies, processes…](https://en.wikipedia.org/w/index.php?title=Geographic_information_system&oldid=1389605085#mw-content-text).
+перевод [У каждой…](https://docs.qgis.org/3.44/en/docs/gentle_gis_introduction/coordinate_reference_systems.html#map-projection-in-detail).
 
 
-## Формат может состоять из нескольких файлов
+## Передать весь набор данных
 
-Shapefile обычно представляет набор связанных файлов: geometry, index и таблицу attributes. При переносе важно сохранить необходимые части и описание координат. Также проверяют кодировку текста, пустые значения и корректность polygon boundaries. Успешное чтение bytes означает лишь, что формат разобран; пригодность геоданных зависит ещё от их содержания и согласованности.
+Dataset — согласованный набор данных. У Shapefile он состоит из связанных файлов: .shp хранит geometry, .shx — index для доступа к записям, .dbf — attribute table. Файл .prj обычно содержит описание CRS. Перенос одной части не сохраняет автоматически остальные.
 
-<a id="reading-connection-spatial-index"></a>
+DBF может существовать и как самостоятельная таблица. Field — её именованный столбец; width задаёт ширину записи, precision — число знаков дробной части в данном формате. Следующий пример сохраняет только attribute HEIGHT, чтобы отдельно увидеть работу с таблицей.
 
-Поиск объектов карты ускоряет [spatial index](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-content), если его координаты согласованы с координатами запроса.
+<a id="reading-connection-files-paths"></a>
+
+Комплект Shapefile показывает, почему [сохранение файла](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-content) и сохранение всего dataset — разные границы операции. После переноса должны остаться согласованными все его связанные части.
 
 <a id="reading-figure-3"></a>
 
@@ -225,11 +266,18 @@ Shapefile обычно представляет набор связанных ф
 
 Условный комплект объединяет geometry, index, attributes и сведения о CRS. Эти части описывают один dataset; перенос одной геометрии не сохраняет автоматически его свойства и координатный смысл.
 
+<a id="reading-quote-2"></a>
+
+> Dataset формата ESRI Shapefile состоит из нескольких файлов.
+
+перевод [Dataset формата ESRI Shapefile состоит из нескольких файлов…](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst#esri-shapefile-format).
+
+
 <a id="reading-example-geodata-lmx-1"></a>
 
 ### Сохранить attribute HEIGHT
 
-Пример создаёт свой временный attributes.dbf.
+Создаётся отдельный временный attributes.dbf. HEIGHT имеет width 10 и precision 2, что позволяет записать 31.25.
 
 ```lmx
 table :geo.shapelib\DBFHandle geo.DBFCreate("attributes.dbf")
@@ -239,7 +287,7 @@ Standard\assert(geo.DBFWriteDoubleAttribute(table 0 0 31.25))
 geo.DBFClose(table)
 ```
 
-Field width 10 и precision 2 позволяют сохранить 31.25.
+Значение записывается в первую строку первого field, после чего файл закрывается. Geometry в этом примере не создаётся.
 
 Полный пример: [more\_science\_attribute\_table\_roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_attribute_table_roundtrip.lm3&lang=ru#line-7).
 
@@ -249,22 +297,21 @@ Field width 10 и precision 2 позволяют сохранить 31.25.
 
 Field width 10 и precision 2 позволяют сохранить 31.25.
 
-## Attribute table — данные, а не подпись на карте
+## Не потерять связь формы и свойств
 
-В DBF-примере field HEIGHT получает значение 31.25 и снова читается после открытия файла. Field — именованный столбец attribute table — имеет тип, width и precision. Эти ограничения могут менять сохранённое значение. Geometry и attributes связываются записью feature, отдельного объекта; сортировать одну часть набора, забыв другую, значит разорвать эту связь.
+После сохранения полезно снова открыть данные и проверить и значение, и структуру таблицы. В примере ожидается одна запись с одним field и значением 31.25. Fixture — небольшой подготовленный набор для проверки — затем удаляется.
 
-<a id="reading-quote-3"></a>
+В настоящем наборе geometry и attributes должны оставаться согласованными. Если независимо переставить строки таблицы, свойства могут оказаться приписаны другой дороге. Поэтому одинаковое число объектов ещё не доказывает сохранность связи между ними.
 
-> Dataset формата ESRI Shapefile состоит из нескольких файлов.
+<a id="reading-connection-sql"></a>
 
-перевод [Dataset формата ESRI Shapefile состоит из нескольких файлов…](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst#esri-shapefile-format).
-
+Связь geometry и attributes напоминает [relation в SQL — таблицу записей с полями](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-content). Сохранённый идентификатор позволяет сопоставить форму со свойствами даже после отбора или сортировки.
 
 <a id="reading-example-geodata-lmx-2"></a>
 
 ### Открыть тот же attribute снова
 
-Файл создан и закрыт предыдущим фрагментом.
+Откроем созданный файл заново, чтобы проверка читала сохранённые данные.
 
 ```lmx
 table := geo.DBFOpen("attributes.dbf" "rb")
@@ -275,7 +322,7 @@ geo.DBFClose(table)
 Standard\assert(Standard\remove("attributes.dbf") = 0)
 ```
 
-Проверяются и dimensions table, и значение; затем fixture удаляется.
+Проверяются одна строка, один field и значение 31.25. После закрытия временный файл удаляется.
 
 Полный пример: [more\_science\_attribute\_table\_roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_attribute_table_roundtrip.lm3&lang=ru#line-12).
 
@@ -285,15 +332,21 @@ Standard\assert(Standard\remove("attributes.dbf") = 0)
 
 Проверяются и dimensions table, и значение; затем fixture удаляется.
 
-## CRS проверяют до измерений
+## Из координат получить расстояние
 
-CRS, coordinate reference system, сообщает, как понимать coordinates. Разность longitude в degrees не является distance в metres. Для сравнения layers выбирают согласованный CRS либо вычисляют geodesic distance на ellipsoid. У shapefile файлы .shp, .shx и .dbf выполняют разные роли; .prj может хранить описание CRS. Одинокий .dbf допустим как таблица, но сам по себе не содержит geometry.
+Latitude и longitude — широта и долгота — измеряют углы, а не metres. Ellipsoid, слегка сплюснутая модель поверхности Земли, позволяет вычислить geodesic distance: длину кратчайшего пути по выбранной поверхности.
+
+На экваторе изменение longitude от 0° до 1° в следующем примере даёт примерно 111 319.491 m. На другой latitude число будет другим. Так CRS и модель поверхности становятся частью самого ответа, а не примечанием к готовой карте.
+
+<a id="reading-connection-spatial-index"></a>
+
+Поиск ближайших объектов ускоряет [spatial index — отбор по областям](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-content). После отбора расстояние всё равно вычисляют в подходящей системе координат и на подходящей поверхности.
 
 <a id="reading-example-geodata-lmx-3"></a>
 
 ### Получить metres из coordinates
 
-Ellipsoid и output variables объявлены; input — degrees.
+earth и выходные переменные объявлены; первая строка задаёт параметры WGS84 ellipsoid, входные координаты указаны в degrees.
 
 ```lmx
 geo.geod_init(@earth 6378137.0 1.0 / 298.257223563)
@@ -302,7 +355,7 @@ Standard\assert(math.fabs(distance - 111319.49079327357) < 1e-6)
 Standard\assert(math.fabs(bearing - 90.0) < 1e-12)
 ```
 
-Geodesic calculation учитывает модель Земли, а не умножает degrees на одну константу повсюду.
+Расстояние вычисляется на поверхности. Bearing, направление от севера, здесь равно 90° — на восток.
 
 Полный пример: [geodesic-equator-roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=ru#line-15).
 
@@ -314,7 +367,38 @@ Geodesic calculation учитывает модель Земли, а не умн�
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Измерения, пространство и обучение / Карты и координаты](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-earth) · [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-geodata) · [Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-connection-geodata) · [Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-connection-geodata)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Измерения, пространство и обучение / Карты и координаты](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-earth)
+
+**scientific-arrays.ru.md**
+
+- [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-geodata)
+
+**geodesy.ru.md**
+
+- [Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-connection-geodata)
+
+**spatial-index.ru.md**
+
+- [Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-connection-geodata)
+
+**sql.ru.md**
+
+- [Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-connection-geodata)
+
+**files-paths.ru.md**
+
+- [Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-connection-geodata)
+
+**pixels.ru.md**
+
+- [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-geodata)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (152)</summary>
@@ -489,11 +573,11 @@ Geodesic calculation учитывает модель Земли, а не умн�
 
 <a id="reading-source-2"></a>
 
-2. Geographic information system — перевод [Geographic information systems используются во множестве technologies, processes…](https://en.wikipedia.org/w/index.php?title=Geographic_information_system&oldid=1389605085#mw-content-text).
+2. QGIS: ESRI Shapefile format — перевод [Dataset формата ESRI Shapefile состоит из нескольких файлов…](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst#esri-shapefile-format).
 
 <a id="reading-source-3"></a>
 
-3. QGIS: ESRI Shapefile format — перевод [Dataset формата ESRI Shapefile состоит из нескольких файлов…](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst#esri-shapefile-format).
+3. QGIS: coordinate reference systems — перевод [У каждой…](https://docs.qgis.org/3.44/en/docs/gentle_gis_introduction/coordinate_reference_systems.html#map-projection-in-detail).
 
 <details>
 <summary>Связанные материалы (155)</summary>
@@ -660,5 +744,7 @@ Geodesic calculation учитывает модель Земли, а не умн�
 Wikipedia contributors: [Geographic information system — авторы и история изменений](https://en.wikipedia.org/wiki/Geographic_information_system?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 QGIS contributors: [QGIS: ESRI Shapefile format](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst). [Условия источника](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst#esri-shapefile-format).
+
+QGIS Documentation contributors: [QGIS: coordinate reference systems](https://docs.qgis.org/3.44/en/docs/gentle_gis_introduction/coordinate_reference_systems.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

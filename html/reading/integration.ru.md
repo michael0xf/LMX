@@ -15,17 +15,23 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Числа и вычислительные методы / Численные алгоритмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-algorithms) · [Как ODE solver вычисляет изменение состояния системы](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-connection-integration) · [Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru#reading-connection-integration)
+**К разделам занимательного чтения:** [Числа и вычислительные методы / Численные алгоритмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-algorithms) · [Как ODE solver вычисляет изменение состояния системы](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-connection-integration) · [Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru#reading-connection-integration) · [Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-connection-integration) · [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-integration)
 
 <a id="reading-content"></a>
 
 # Как numerical integration вычисляет накопленную величину по точкам
 
-Numerical integration приближённо вычисляет накопленную величину по значениям функции. Площадь под кривой — наглядный пример, но тот же принцип работает с энергией, вероятностью и многомерными областями.
+Numerical integration приближённо складывает множество малых вкладов в одну величину. По скорости получают пройденный путь, по мощности — энергию, по плотности вероятности — вероятность. Площадь под кривой помогает увидеть, что именно накапливается.
 
-## Площадь складывается из небольших вкладов
+## Из значений функции получается сумма
 
-Простейшее правило заменяет кривую прямоугольниками или прямыми отрезками. Quadrature rule задаёт, в каких точках вычислить функцию и с какими весами сложить результаты. Более сложные правила точнее учитывают её форму. Увеличение числа вычислений часто улучшает ответ, но его польза зависит от гладкости. Узкий пик между выбранными точками можно пропустить даже при правдоподобном результате.
+Definite integral — накопленное значение между заданными границами. Quadrature rule заменяет его взвешенной суммой: nodes задают точки вычисления функции, weights — вклад каждой точки. Прямоугольники на рисунке дают самый простой образ этой идеи.
+
+Название quadrature пришло из геометрической задачи о равной площади. Сегодня в численных вычислениях им обычно называют правила такого суммирования; для нескольких переменных встречается и название cubature.
+
+<a id="reading-connection-differential-equations"></a>
+
+Родственная задача — восстановить состояние по его скорости изменения. Её задаёт [differential equation — уравнение между функцией и её производными](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-content); накопление малых изменений связывает её с integration.
 
 <a id="reading-figure-1"></a>
 
@@ -40,16 +46,6 @@ Numerical integration приближённо вычисляет накоплен
 перевод [В analysis numerical integration объединяет большое семейство algorithms…](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
 
 
-## Уточнять там, где трудно
-
-Adaptive quadrature сравнивает оценки и делит сложные участки на меньшие. Пользователь задаёт absolute tolerance — допустимое отклонение самого числа — и relative tolerance, допустимую долю от величины результата. Эти числа управляют работой метода, но не заменяют знания об особенностях функции. Известный разрыв или сингулярность полезно сообщить алгоритму через подходящее разбиение или выбор метода.
-
-<a id="reading-figure-2"></a>
-
-![Больше внимания сложному участку](images/integration-2.ru.svg)
-
-Adaptive refinement размещает дополнительные точки там, где текущая оценка требует уточнения.
-
 <a id="reading-quote-2"></a>
 
 > Numerical integration восходит к геометрической задаче поиска квадрата той же площади, что и заданная плоская фигура: quadrature, или squaring, например quadrature of the circle. Иногда этот термин также используется для обозначения numerical solution of differential equations.
@@ -57,17 +53,31 @@ Adaptive refinement размещает дополнительные точки �
 перевод [Numerical integration восходит к геометрической задаче поиска квадрата…](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
 
 
-## Дополнительные измерения меняют стоимость
+## Уточнять там, где меняется форма
 
-Полная сетка быстро растёт при добавлении переменных: число сочетаний точек перемножается. Sparse grid сокращает набор комбинаций, используя структуру задачи и правила построения. Для подходящих функций это выгодно, но универсального выигрыша нет. Результат стоит сопоставлять с независимой оценкой или задачей с известным ответом, особенно при новой области интегрирования.
+Adaptive quadrature сравнивает приближения и делит трудные участки. Absolute tolerance задаёт допустимое отклонение самого числа, relative tolerance — долю от величины результата. Эти настройки направляют работу, а полученная error estimate оценивает оставшуюся ошибку.
 
-<a id="reading-connection-differential-equations"></a>
+Узкий пик между nodes может остаться незамеченным. Поэтому известные discontinuities — скачки функции — и singularities, точки с особым поведением вроде неограниченного роста, сообщают методу через разбиение или выбор подходящего правила. Оценка по просмотренным точкам не заменяет знания о функции.
 
-Решение [differential equation](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-content) связывает скорость изменения с накопленным изменением состояния во времени.
+<a id="reading-figure-2"></a>
+
+![Больше внимания сложному участку](images/integration-2.ru.svg)
+
+Adaptive refinement размещает дополнительные точки там, где текущая оценка требует уточнения.
+
+## Что добавляет ещё одна координата
+
+Tensor grid — полный набор сочетаний nodes по всем осям. Три позиции на одной оси дают 3 точки, на двух — 9, на трёх — 27. Sparse grid оставляет специально выбранную часть сочетаний; выигрыш зависит от гладкости и структуры функции.
+
+Сначала проверим правило на одной оси. Gaussian quadrature выбирает nodes и weights так, чтобы точно интегрировать определённый класс polynomials — сумм степеней аргумента. Три nodes следующего примера достаточно для x⁴ на [0, 1]; вычисление в машине всё равно округляется.
 
 <a id="reading-connection-random-sampling"></a>
 
-В некоторых задачах [sampling](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru#reading-content) оценивает integral по выбранным точкам вместо регулярного разбиения области.
+Вместо полной сетки можно оценивать вклад функции по [sampling — выбранному набору точек](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru#reading-content). Случайная выборка и Sobol-покрытие используют разные свойства расположения этих точек.
+
+<a id="reading-connection-scientific-arrays"></a>
+
+Значения функции могут уже лежать в [scientific array, многомерном наборе измерений](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-content). Координаты и единицы осей тогда помогают выбрать weights и понять смысл полученного integral.
 
 <a id="reading-figure-3"></a>
 
@@ -75,11 +85,18 @@ Adaptive refinement размещает дополнительные точки �
 
 При трёх положениях вдоль каждой оси полный набор содержит 3, 3 × 3 и 3 × 3 × 3 точек. Справа третья координата выбирает один из трёх слоёв; рост числа комбинаций объясняет цену многомерной quadrature.
 
+<a id="reading-quote-4"></a>
+
+> Вычисляет definite integral методом Gaussian quadrature фиксированного порядка.
+
+перевод [Вычисляет definite…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.fixed_quad.html#scipy.integrate.fixed_quad).
+
+
 <a id="reading-example-integration-lmx-1"></a>
 
 ### Три nodes для x⁴
 
-x и w имеют длину 3; value и mass изначально равны 0.
+x содержит три nodes, w — соответствующие weights; накопители value и mass начинаются с нуля.
 
 ```lmx
 math.integrate\lmx_sparse_gqu(3 @x[0] @w[0])
@@ -92,7 +109,7 @@ Standard\assert(math.fabs(mass - 1.0) < 1e-14)
 Standard\assert(math.fabs(value - 0.2) < 1e-14)
 ```
 
-Весовая сумма даёт 1/5 на [0,1], а сумма weights — 1.
+value приближает integral x⁴, а mass отдельно проверяет длину области. Здесь ожидаются 1/5 и 1.
 
 Полный пример: [more\_science\_gaussian\_quadrature.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gaussian_quadrature.lm3&lang=ru#line-11).
 
@@ -102,22 +119,21 @@ Standard\assert(math.fabs(value - 0.2) < 1e-14)
 
 Весовая сумма даёт 1/5 на [0,1], а сумма weights — 1.
 
-## Weights можно проверить на простой функции
+## Проверить не только ответ, но и область
 
-Quadrature — приближение integral взвешенной суммой — сначала удобно проверить на constant function. Сумма weights должна дать длину interval или площадь области в принятой нормировке. В примере на [0, 1] она равна 1, а для x⁴ три nodes дают 1/5 с указанной tolerance. Nodes — места вычисления функции; weights определяют вклад каждого значения.
+Сумма weights показывает, что правило делает с постоянной функцией 1. На [0, 1] получается длина 1; на square [−1, 1]² — площадь 4. Такая проверка обнаруживает ошибку масштаба или границ ещё до сложного вычисления.
 
-<a id="reading-quote-3"></a>
+Во втором примере суммируется x² + y². Для выбранного квадрата известен ответ 8/3. Совместная проверка площади и integral полезнее одного совпавшего числа: она отдельно проверяет смысл области.
 
-> Вычисляет definite integral.
+<a id="reading-connection-splines"></a>
 
-перевод [Вычисляет definite integral…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html#:~:text=Compute%20a%20definite%20integral.).
-
+У [spline — кривой из согласованных участков](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-content) накопленная длина связывает parameter с пройденным путём. Это ещё один пример того, как integral превращается в полезную физическую величину.
 
 <a id="reading-example-integration-lmx-2"></a>
 
 ### Integral по square
 
-nodes и weights выделены для четырёх 2D points; integral и mass равны 0.
+nodes содержит координаты четырёх двумерных точек, weights — их веса. integral и mass изначально равны нулю.
 
 ```lmx
 Standard\assert(math.integrate\lmx_stroud_cn_leg_03_1_size(2) = 4)
@@ -134,7 +150,7 @@ Standard\assert(math.fabs(mass - 4) < 1e-12)
 Standard\assert(math.fabs(integral - 8.0 / 3.0) < 1e-12)
 ```
 
-Сумма весов даёт площадь 4, а взвешенная сумма x²+y² — интеграл 8/3; обе величины проверяются отдельно.
+Проверки получают площадь 4 и integral 8/3. Координаты и веса должны относиться к одному и тому же правилу.
 
 Полный пример: [more\_science\_square\_energy\_integral.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_energy_integral.lm3&lang=ru#line-12).
 
@@ -144,15 +160,24 @@ Standard\assert(math.fabs(integral - 8.0 / 3.0) < 1e-12)
 
 Область имеет площадь 4. Quadrature из примера интегрирует по ней x²+y² и сравнивает результат с 8/3; positions внутренних nodes здесь не изображены.
 
-## Область и трудные места важнее красивой сетки
+## Бесконечная область может дать конечную сумму
 
-На square [−1, 1]² integral x² + y² равен 8/3. Tensor grid, полная комбинация nodes по осям, быстро растёт с dimension; sparse grid сокращает набор комбинаций, но требует подходящей гладкости функции. Adaptive methods семейства QUADPACK уточняют трудные intervals. Они возвращают оценку error, а не математическое доказательство: узкий peak между проверенными точками всё ещё требует внимания к задаче.
+Функция exp(−x) убывает всё медленнее, но её остаточный вклад становится всё меньше: integral от 0 до +∞ равен 1. Для таких границ нужен метод, рассчитанный на бесконечный interval. QUADPACK — семейство numerical integration routines — включает такие методы.
+
+Callback — функция, которую библиотека вызывает для нужных ей аргументов, — сообщает значения exp(−x). В ответе проверяют status, причину завершения, количество вычислений и error estimate, а затем сравнивают число с известным результатом.
+
+<a id="reading-quote-3"></a>
+
+> Вычисляет definite integral.
+
+перевод [Вычисляет definite integral…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html#:~:text=Compute%20a%20definite%20integral.).
+
 
 <a id="reading-example-integration-lmx-3"></a>
 
 ### Бесконечный interval, конечный integral
 
-Callback exponentialIntegrand вычисляет exp(−x).
+Callback exponentialIntegrand возвращает exp(−x); границы задают область от 0 до +∞.
 
 ```lmx
 error :double
@@ -162,7 +187,7 @@ Standard\assert(status = 0 && evaluations > 0)
 Standard\assert(math.fabs(integral - 1) < 1e-9 && error < 1e-9)
 ```
 
-Integral на [0,+∞) равен 1; отдельно проверяются status и error estimate.
+Конечный ответ 1 согласуется с известной площадью под кривой; status и error estimate проверены отдельно.
 
 Полный пример: [more\_science\_infinite\_decay\_integral.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_infinite_decay_integral.lm3&lang=ru#line-7).
 
@@ -174,7 +199,7 @@ Integral на [0,+∞) равен 1; отдельно проверяются sta
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Числа и вычислительные методы / Численные алгоритмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-algorithms) · [Как ODE solver вычисляет изменение состояния системы](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-connection-integration) · [Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru#reading-connection-integration)
+**К разделам занимательного чтения:** [Числа и вычислительные методы / Численные алгоритмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-algorithms) · [Как ODE solver вычисляет изменение состояния системы](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-connection-integration) · [Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru#reading-connection-integration) · [Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-connection-integration) · [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-integration)
 
 <details>
 <summary>К разделам полной справки (734)</summary>
@@ -943,6 +968,10 @@ Integral на [0,+∞) равен 1; отдельно проверяются sta
 
 3. SciPy: quad / QUADPACK — перевод [Вычисляет definite integral…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html#:~:text=Compute%20a%20definite%20integral.).
 
+<a id="reading-source-4"></a>
+
+4. SciPy: fixed-order quadrature — перевод [Вычисляет definite…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.fixed_quad.html#scipy.integrate.fixed_quad).
+
 <details>
 <summary>Связанные материалы (9)</summary>
 
@@ -962,5 +991,7 @@ Integral на [0,+∞) равен 1; отдельно проверяются sta
 Wikipedia contributors: [Numerical integration — авторы и история изменений](https://en.wikipedia.org/wiki/Numerical_integration?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 SciPy developers: [SciPy: quad / QUADPACK](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html). [Условия источника](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html).
+
+SciPy community: [SciPy: fixed-order quadrature](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.fixed_quad.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

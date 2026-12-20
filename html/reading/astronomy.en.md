@@ -39,21 +39,27 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Measurements, space and learning / Observation and control](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-measurements) · [How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-connection-astronomy) · [How numerical solvers follow a system from its rate of change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-connection-astronomy)
+**Back to Reading for the Curious:** [Measurements, space and learning / Observation and control](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-measurements) · [How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-connection-astronomy) · [How numerical solvers follow a system from its rate of change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-connection-astronomy) · [How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-connection-astronomy) · [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-astronomy) · [How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-connection-astronomy)
 
 <a id="reading-content"></a>
 
 # How time, coordinates and models describe the sky and satellite motion
 
-Astrometry measures celestial positions. Computation needs more than a star or satellite name: it also needs time, the observer’s position and precise coordinate conventions.
+Astrometry, the measurement of celestial positions, connects observation with computation. Finding a star’s direction or a satellite’s position requires more than its name: we need a time, an observer location and the conventions behind the coordinates.
 
-## Direction depends on the observer
+## A direction belongs to an observer
 
-Celestial coordinates and directions above a local horizon describe position differently. Earth’s rotation changes the apparent sky during one night. Transformations use observing location and time, with additional physical effects for greater precision. A reference frame specifies an origin, axis directions and conventions for locating positions. Identical numerical angles cannot be reliably compared without identifying their reference frames.
+A reference frame specifies an origin, axis directions and positioning conventions. An angle above an observer’s local horizon and coordinates in a star catalogue belong to different frames. Earth’s rotation changes the observed direction during the night.
+
+Astrometry provides a geometric foundation for astronomy, the wider study of celestial objects and phenomena. These include individual bodies, nebulae, clouds of gas and dust, and galaxies, large stellar systems. Our computational thread is where an object is and when it is observed.
 
 <a id="reading-connection-geodesy"></a>
 
-[Geodesy](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-content) locates the observer on the surface, which determines the local horizon.
+[Geodesy describes Earth’s shape and positions on it](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-content), supplying the observing location. That location affects the local horizon and the direction towards an object.
+
+<a id="reading-connection-vectors-transforms"></a>
+
+Moving a direction between frames uses [coordinate transformations](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content). The same numbers without a frame identifier can describe different directions.
 
 <a id="reading-figure-1"></a>
 
@@ -70,9 +76,11 @@ The subject connects observed objects with mathematical and physical explanation
 [studies celestial objects and the phenomena…](https://en.wikipedia.org/w/index.php?title=Astronomy&oldid=1391000421#mw-content-text).
 
 
-## Time has several working scales
+## One instant has several time representations
 
-UTC connects calculations with civil time, but some astronomical computations use other time scales. A time scale defines how time’s progression is measured and which reference values are used to count it. They are not interchangeable merely because each is written as a date and time. SOFA and ERFA provide transformation routines; the calling code must still identify the scale represented by each input.
+A time scale defines a way of counting time. UTC, Coordinated Universal Time, connects computations to civil clocks. TAI, International Atomic Time, is a continuous atomic scale; TT, Terrestrial Time, is used in precise astronomical calculations. In the standard relation, TT is 32.184 seconds ahead of TAI.
+
+The same calendar notation on different scales does not automatically identify one instant. SOFA, Standards of Fundamental Astronomy, and its derivative ERFA, Essential Routines for Fundamental Astronomy, provide computational routines; the input scale must be known before they are called.
 
 <a id="reading-figure-3"></a>
 
@@ -82,20 +90,20 @@ The two schematic clocks refer to one instant but use different time scales. The
 
 <a id="reading-quote-2"></a>
 
-Different astronomical questions range from individual transient events to the entire universe.
+> TT = TAI + 32.184
 
-> studies the universe as a whole
-
-[studies the universe as a whole…](https://en.wikipedia.org/w/index.php?title=Astronomy&oldid=1391000421#mw-content-text).
+[TT = TAI + 32.184…](https://aa.usno.navy.mil/faq/TT#:~:text=TT%20%3D%20TAI%20%2B%2032.184).
 
 
-## An orbit model has a useful range
+## A date becomes a continuous number
 
-A satellite model uses initial parameters and an epoch: the time they refer to. SGP4 is a model for calculating a satellite’s position and velocity from initial orbital parameters and a requested time. It expects those parameters to have a specific meaning. Substituting parameters from another model can produce incorrect results. Forecast accuracy changes away from the epoch and with conditions, so retain data provenance and assess the useful prediction interval.
+A Julian date, JD, continuously counts days and fractions of a day without separate year and month fields. Its integer boundary falls at noon, so midnight on 2000-01-01 becomes 2451544.5 in the calendar conversion below. This is a representation, not a choice of physical time scale.
 
-<a id="reading-connection-differential-equations"></a>
+A two-part Julian date stores a large day count and a small addition separately. This helps floating-point, a representation with finite significant digits, preserve small fractions of a day. The resulting timestamp must still travel with its scale identifier.
 
-Motion prediction relies on a model, often expressed through [differential equations](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-content) and initial conditions.
+<a id="reading-connection-floating-point"></a>
+
+[Floating-point spacing increases with magnitude](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content), explaining the split. Storing a small addition separately helps keep it from disappearing beside a large day count.
 
 <a id="reading-figure-2"></a>
 
@@ -103,11 +111,18 @@ Motion prediction relies on a model, often expressed through [differential equat
 
 Prediction uses compatible model parameters and a specified time.
 
+<a id="reading-quote-3"></a>
+
+> Julian dates are widely used as time variables within astronomical software.
+
+[Julian…](https://aa.usno.navy.mil/data/JulianDate#:~:text=Julian%20dates%20are%20widely%20used).
+
+
 <a id="reading-example-astronomy-lmx-1"></a>
 
 ### A calendar becomes a Julian date
 
-This is calendar conversion without selecting a physical time scale.
+The calendar date 2000-01-01 is converted. No physical time scale is selected here.
 
 ```lmx
 double: base day fraction
@@ -116,7 +131,7 @@ Standard\assert(astro.eraCal2jd(2000 1 1 @base @day) = 0)
 Standard\assert(base + day = 2451544.5)
 ```
 
-Midnight on 2000-01-01 corresponds to a sum of 2451544.5.
+The two returned parts sum to 2451544.5, representing midnight on this date.
 
 Full example: [more\_science\_calendar\_julian\_day.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.lm3&lang=en#line-7).
 
@@ -126,29 +141,28 @@ Full example: [more\_science\_calendar\_julian\_day.lm3](../read.html?doc=docs%2
 
 Midnight on 2000-01-01 corresponds to a sum of 2451544.5.
 
-## A Julian date counts days continuously
+## Recovering the calendar without losing meaning
 
-The example converts calendar date 2000-01-01 to Julian date 2451544.5. The half day appears because Julian days change at noon, while this calendar date denotes midnight. A two-part Julian date separates the large day count from small fractions to retain precision. The number still needs a time scale, such as UTC, TAI or TT, to identify a precise instant.
+The inverse conversion restores year, month, day and fraction of a day. Checking both directions makes a half-day error or an incorrect two-part convention visible. It checks the date representation; converting UTC to TT is a separate operation.
 
-<a id="reading-quote-3"></a>
+Comparing astronomical results requires compatible reference frames and time scales. Many decimal places cannot repair the wrong choice of reference system.
 
-> TT = TAI + 32.184
+<a id="reading-connection-scientific-arrays"></a>
 
-[TT = TAI + 32.184…](https://aa.usno.navy.mil/faq/TT#:~:text=TT%20%3D%20TAI%20%2B%2032.184).
-
+In an observation series, time becomes an axis of a [scientific array, a multidimensional measurement dataset](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-content). Time scale and frame must accompany the numbers for reproducibility.
 
 <a id="reading-example-astronomy-lmx-2"></a>
 
 ### Recover the calendar date
 
-base and day hold the previous call’s two-part Julian date; outputs are declared.
+base and day contain the two parts of the preceding result; calendar output variables are declared.
 
 ```lmx
 Standard\assert(astro.eraJd2cal(base day @year @month @date @fraction) = 0)
 Standard\assert(year = 2000 && month = 1 && date = 1 && fraction = 0)
 ```
 
-The outputs are year 2000, month one, day one, fraction zero.
+The result is 2000-01-01 with zero fraction of a day, checking the calendar conversion’s reversibility.
 
 Full example: [more\_science\_calendar\_julian\_day.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.lm3&lang=en#line-11).
 
@@ -158,15 +172,21 @@ Full example: [more\_science\_calendar\_julian\_day.lm3](../read.html?doc=docs%2
 
 The outputs are year 2000, month one, day one, fraction zero.
 
-## An epoch anchors an orbit model
+## An orbit is anchored to an initial epoch
 
-An epoch is the instant to which orbital elements refer. In the SGP4 example, argument zero requests zero offset from the TLE’s epoch; TLE means two-line element set. The result contains position in kilometres and velocity in kilometres per second, not map latitude and longitude. Mapping requires frame transformation and time. An old TLE is a useful fixture, not a prediction of a satellite’s present position.
+An epoch is the instant to which model parameters refer. A TLE, two-line element set, stores such orbital elements in two text lines. SGP4 is a model designed for their specific meaning; it computes position and velocity at a given time from the epoch.
+
+Argument zero requests the epoch itself. The result in kilometres and kilometres per second is not yet map latitude and longitude: a time-dependent frame transformation is needed. An old TLE is a fixture, known data for checking, rather than a prediction of the satellite’s present position.
+
+<a id="reading-connection-differential-equations"></a>
+
+Many motion models use [differential equations, equations governing rates of change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-content). The initial state and its time together select the trajectory.
 
 <a id="reading-example-astronomy-lmx-3"></a>
 
 ### Orbit state at the fixture epoch
 
-line1 and line2 are the year-2000 TLE fixture; tle, position and velocity are allocated.
+line1 and line2 contain a year-2000 TLE; tle, position and velocity are allocated.
 
 ```lmx
 orbit.parseLines(@tle @line1[0] @line2[0])
@@ -174,7 +194,7 @@ orbit.getRV(@tle 0 @position[0] @velocity[0])
 Standard\assert(tle\sgp4Error = 0)
 ```
 
-Argument zero is time relative to the epoch, not the satellite’s current position.
+The model is evaluated at its initial epoch; sgp4Error checks completion of this particular calculation.
 
 Full example: [more\_science\_satellite\_epoch\_state.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_satellite_epoch_state.lm3&lang=en#line-18).
 
@@ -186,7 +206,7 @@ Argument zero is time relative to the epoch, not the satellite’s current posit
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Measurements, space and learning / Observation and control](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-measurements) · [How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-connection-astronomy) · [How numerical solvers follow a system from its rate of change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-connection-astronomy)
+**Back to Reading for the Curious:** [Measurements, space and learning / Observation and control](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-measurements) · [How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-connection-astronomy) · [How numerical solvers follow a system from its rate of change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-connection-astronomy) · [How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-connection-astronomy) · [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-astronomy) · [How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-connection-astronomy)
 
 <details>
 <summary>Back to the full reference (536)</summary>
@@ -751,11 +771,11 @@ Sources, translations and rights
 
 <a id="reading-source-2"></a>
 
-2. Astronomy — [studies the universe as a whole…](https://en.wikipedia.org/w/index.php?title=Astronomy&oldid=1391000421#mw-content-text).
+2. USNO: Terrestrial Time (seconds) — [TT = TAI + 32.184…](https://aa.usno.navy.mil/faq/TT#:~:text=TT%20%3D%20TAI%20%2B%2032.184).
 
 <a id="reading-source-3"></a>
 
-3. USNO: Terrestrial Time (seconds) — [TT = TAI + 32.184…](https://aa.usno.navy.mil/faq/TT#:~:text=TT%20%3D%20TAI%20%2B%2032.184).
+3. USNO: Julian date converter notes — [Julian…](https://aa.usno.navy.mil/data/JulianDate#:~:text=Julian%20dates%20are%20widely%20used).
 
 <details>
 <summary>Related materials (33)</summary>
@@ -800,5 +820,7 @@ Sources, translations and rights
 Wikipedia contributors: [Astronomy — contributors and revision history](https://en.wikipedia.org/wiki/Astronomy?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 United States Naval Observatory: [USNO: Terrestrial Time (seconds)](https://aa.usno.navy.mil/faq/TT). [Source terms](https://aa.usno.navy.mil/faq/TT).
+
+U.S. Naval Observatory: [USNO: Julian date converter notes](https://aa.usno.navy.mil/data/JulianDate).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

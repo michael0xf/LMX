@@ -567,29 +567,64 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Текст, документы и форматы / Структурированные документы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-structured) · [Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-connection-html-dom) · [Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-connection-html-dom) · [Как Markdown помогает писать связные документы](../read.html?doc=html/reading/markdown.ru.md&lang=ru#reading-connection-html-dom) · [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-html-dom)
+<details>
+<summary>К разделам занимательного чтения (8)</summary>
+
+**index.ru.md**
+
+- [Текст, документы и форматы / Структурированные документы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-structured)
+
+**xml.ru.md**
+
+- [Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-connection-html-dom)
+
+**gui.ru.md**
+
+- [Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-connection-html-dom)
+
+**markdown.ru.md**
+
+- [Как Markdown помогает писать связные документы](../read.html?doc=html/reading/markdown.ru.md&lang=ru#reading-connection-html-dom)
+
+**http.ru.md**
+
+- [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-html-dom)
+
+**events-async.ru.md**
+
+- [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-html-dom)
+
+**fonts.ru.md**
+
+- [Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-connection-html-dom)
+
+**raster-vector.ru.md**
+
+- [Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-connection-html-dom)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как HTML, DOM и CSS создают web page
 
-Один документ можно показать широким экраном, узкой колонкой или прочитать вслух. Для этого его смысловую структуру отделяют от внешнего вида.
+Одну статью можно показать на широком экране, уложить в узкую колонку телефона или прочитать вслух. HTML (Hypertext Markup Language) описывает роли её частей, чтобы эти способы чтения опирались на одну структуру.
 
-## Разметка обозначает роль
+## Разметка называет роль
 
-HTML обозначает заголовки, ссылки, списки, изображения и другие части страницы. Browser разбирает исходный текст и создаёт DOM — дерево объектов документа. Это дерево может отличаться от буквальной записи, поскольку parser исправляет некоторые пропуски и ошибки. Выбор правильного элемента помогает навигации, доступности и дальнейшей обработке.
+Element обозначает часть документа: heading — заголовок, link — ссылку, list — список. Tags, метки в угловых скобках, записывают эти элементы в исходном тексте. Browser разбирает текст и строит DOM (Document Object Model), дерево доступных программе объектов; node — отдельный узел этого дерева. CSS (Cascading Style Sheets) задаёт оформление, а scripts — исполняемые программы, например на JavaScript — добавляют поведение. Такой набор разделяет смысл части документа, её внешний вид и действия, которые с ней происходят.
 
 <a id="reading-connection-xml"></a>
 
-[XML](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-content) помогает отдельно рассмотреть дерево документа и проверки его структуры.
+[XML](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-content) тоже записывает именованные вложенные части. Сравнение помогает отделить общую идею дерева от правил конкретного документа.
 
 <a id="reading-connection-markdown"></a>
 
-[Markdown](../read.html?doc=html/reading/markdown.ru.md&lang=ru#reading-content) может служить исходной записью документа, из которой renderer строит HTML.
+[Markdown](../read.html?doc=html/reading/markdown.ru.md&lang=ru#reading-content) записывает headings, lists и links простыми текстовыми знаками. Его renderer, программа вывода, может построить из них HTML.
 
 <a id="reading-connection-http"></a>
 
-Доставка документа через [HTTP](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-content) и его превращение в DOM — разные этапы показа страницы.
+[HTTP](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-content) задаёт обмен запросами и ответами при доставке документа. Построение DOM начинается уже с содержимого полученного ответа.
 
 <a id="reading-figure-1"></a>
 
@@ -604,9 +639,17 @@ HTML обозначает заголовки, ссылки, списки, изо
 перевод [Hypertext Markup Language, или HTML, — стандартный markup…](https://en.wikipedia.org/wiki/HTML#:~:text=Hypertext%20Markup%20Language%20%28HTML%29%20is%20the%20standard%20markup%20language).
 
 
-## Стиль превращает структуру в расположение
+## Из структуры получается расположение
 
-CSS выбирает элементы и задаёт правила оформления. Browser вычисляет стили, затем выполняет layout — определяет размеры и расположение блоков — и рисует результат. Изменение текста или размера окна может потребовать повторного layout. Поэтому положение объекта на экране не является его постоянным свойством: оно зависит от соседей, fonts и доступного места.
+CSS selector выбирает элементы, к которым относится правило. Cascade определяет, какое из подходящих правил задаёт итоговое свойство; затем browser выполняет layout, расчёт размеров и расположения. Font задаёт рисунки и размеры букв, доступная ширина влияет на переносы. Поэтому координаты блока не являются постоянным свойством его текста. На телефоне тот же материал может занять больше строк, сохранив headings, links и порядок чтения. Default styles — оформление, которое browser применяет без дополнительных указаний автора.
+
+<a id="reading-connection-fonts"></a>
+
+Переносы зависят от [font metrics](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-content), чисел, описывающих размеры и промежутки букв. Даже неизменённый текст может получить другой layout при замене font.
+
+<a id="reading-connection-raster-vector"></a>
+
+При изменении ширины страницы [raster и vector images](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-content) сохраняют разные сведения: один рисунок масштабирует сетку pixels, другой заново выводит геометрию.
 
 <a id="reading-figure-2"></a>
 
@@ -621,13 +664,17 @@ CSS выбирает элементы и задаёт правила оформ�
 перевод [HTML — markup language, с помощью которого web…](https://en.wikipedia.org/wiki/HTML#:~:text=HTML%20is%20a%20markup%20language%20that%20web%20browsers%20use).
 
 
-## Действия идут по дереву
+## Действие имеет место в дереве
 
-Событие на кнопке связано с конкретным node, но может проходить через его предков. Handler, функция реакции на событие, меняет состояние, а затем дерево или стили отражают новое состояние. При добавлении внешнего текста важно различать текстовое содержимое и исполняемую разметку. Для удобного документа нужны также настоящие ссылки, понятные заголовки и осмысленные описания изображений.
+Event сообщает о действии, например нажатии кнопки. Handler — функция реакции, которую можно назначить самой кнопке или окружающему node. Parent означает родительский узел; событие может пройти через цепочку предков, как на рисунке. Изменённое состояние затем отражается в DOM или styles. При вставке внешнего текста важно пользоваться операцией для текста, если разметка не требуется: строка пользователя не должна неожиданно стать tags или script. Смысловые headings, настоящие links и описания изображений сохраняют возможность навигации и без мыши.
 
 <a id="reading-connection-gui"></a>
 
-Дерево документа связано с [GUI state](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-content): изменение состояния может потребовать обновить соответствующие узлы и layout.
+Состояние [GUI](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-content), графического интерфейса, может определять содержимое nodes и их layout: нажатие меняет данные, затем меняется отображение.
+
+<a id="reading-connection-events-async"></a>
+
+DOM задаёт путь события по элементам, а [event loop](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-content) объясняет, когда handler получает управление и почему долгая работа задерживает следующий отклик.
 
 <a id="reading-figure-3"></a>
 
@@ -635,9 +682,9 @@ CSS выбирает элементы и задаёт правила оформ�
 
 Вложенные рамки показывают Document, Panel и Button. Event начинается на Button и может пройти через предков; поэтому handler на окружающем узле может реагировать на действие внутри него.
 
-## Source text и DOM не совпадают построчно
+## Source text и дерево не совпадают построчно
 
-HTML parsing строит DOM, Document Object Model, по правилам tags, implied elements и восстановления структуры. Некоторые закрывающие tags можно опускать; браузер также может вставить недостающую оболочку. Поэтому поиск в исходном тексте и обход дерева отвечают на разные вопросы. Tree order — установленный порядок обхода nodes — позволяет последовательно читать структуру, даже когда исходная запись была компактной или неполной. [DOM Standard](https://dom.spec.whatwg.org/#trees).
+HTML parser строит дерево по правилам языка, включая допустимые пропуски tags и восстановление структуры. Implied element — элемент, который возникает из этих правил, хотя его tag не был явно написан. Siblings — nodes с одним parent. В примере два li становятся siblings внутри ul: начало второго li завершает первый. Tree order обходит parent перед его children, потомками, и проходит одну ветвь в глубину перед следующей. C string хранит вход до NUL, нулевого byte; enum — именованный числовой код, которым Gumbo обозначает распознанный tag.
 
 <a id="reading-quote-3"></a>
 
@@ -684,9 +731,9 @@ document.markup\gumbo\gumbo_tag_enum(@tagName[0])
 
 Распознавание имени не выбирает один конкретный node из дерева.
 
-## Что знает parser, а что добавляет browser
+## Дерево готово; изображение страницы ещё нет
 
-CSS cascade выбирает итоговые style rules из подходящих правил; layout превращает их вместе с содержимым в размеры и позиции. DOM events, сообщения о действиях, проходят по структуре элементов, а не по исходным строкам HTML. Library вроде Gumbo даёт дерево разбора; она не вычисляет весь внешний вид и не запускает scripts. Такая граница полезна для инструментов: можно извлекать headings и links, не изображая полноценный browser.
+Gumbo возвращает результат разбора HTML, а не полный browser. Из него можно извлечь headings, links и текст, не выполняя scripts и CSS layout. Script runtime, среда исполнения scripts, — отдельная часть полноценного browser. Так ясно видно границу каждого этапа: parser создаёт структуру, оформление рассчитывает её геометрию, drawing рисует результат. При освобождении Gumbo output заканчивается lifetime, срок пригодности nodes. Сохранённые pointers — адреса этих nodes — после этого нельзя использовать, даже если само исходное HTML ещё осталось в памяти.
 
 <a id="reading-example-html-dom-tree-lifetime"></a>
 
@@ -711,7 +758,42 @@ Gumbo output принадлежит первой строке.
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Текст, документы и форматы / Структурированные документы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-structured) · [Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-connection-html-dom) · [Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-connection-html-dom) · [Как Markdown помогает писать связные документы](../read.html?doc=html/reading/markdown.ru.md&lang=ru#reading-connection-html-dom) · [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-html-dom)
+<details>
+<summary>К разделам занимательного чтения (8)</summary>
+
+**index.ru.md**
+
+- [Текст, документы и форматы / Структурированные документы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-structured)
+
+**xml.ru.md**
+
+- [Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-connection-html-dom)
+
+**gui.ru.md**
+
+- [Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-connection-html-dom)
+
+**markdown.ru.md**
+
+- [Как Markdown помогает писать связные документы](../read.html?doc=html/reading/markdown.ru.md&lang=ru#reading-connection-html-dom)
+
+**http.ru.md**
+
+- [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-html-dom)
+
+**events-async.ru.md**
+
+- [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-html-dom)
+
+**fonts.ru.md**
+
+- [Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-connection-html-dom)
+
+**raster-vector.ru.md**
+
+- [Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-connection-html-dom)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (2074)</summary>

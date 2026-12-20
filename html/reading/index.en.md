@@ -6,7 +6,7 @@
 
 # Reading for the Curious
 
-Start with an interesting problem or a familiar concept. Each topic combines explanations, diagrams, short LMX examples and source passages. The full reference links to these very same pages, joining the broader account to specific functions.
+Start with a question that interests you: how a program stores data, communicates over a network or turns numbers into an image. Source passages, explanations, diagrams and short LMX examples lead from a familiar situation to the mechanism behind it. Related topics can be read in any order: a new concept is explained on the page where it becomes useful. Reciprocal links continue the idea in a neighboring field. The full reference reaches these same explanations from specific functions.
 
 <a id="reading-systems"></a>
 

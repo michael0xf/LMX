@@ -23,21 +23,90 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Storage, packaging and search / Databases](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-databases) · [How spreadsheet files store cells, sheets and their relationships](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-connection-scientific-arrays) · [How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-connection-scientific-arrays)
+<details>
+<summary>Back to Reading for the Curious (13)</summary>
+
+**index.en.md**
+
+- [Storage, packaging and search / Databases](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-databases)
+
+**spreadsheets.en.md**
+
+- [How spreadsheet files store cells, sheets and their relationships](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-connection-scientific-arrays)
+
+**geodata.en.md**
+
+- [How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-connection-scientific-arrays)
+
+**compression.en.md**
+
+- [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-scientific-arrays)
+
+**document-database.en.md**
+
+- [How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-connection-scientific-arrays)
+
+**neural-networks.en.md**
+
+- [How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en#reading-connection-scientific-arrays)
+
+**sensor-fusion.en.md**
+
+- [How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-connection-scientific-arrays)
+
+**floating-point.en.md**
+
+- [How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-connection-scientific-arrays)
+
+**fieldbus.en.md**
+
+- [How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-connection-scientific-arrays)
+
+**integration.en.md**
+
+- [How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en#reading-connection-scientific-arrays)
+
+**astronomy.en.md**
+
+- [How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en#reading-connection-scientific-arrays)
+
+**pixels.en.md**
+
+- [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-scientific-arrays)
+
+**fourier.en.md**
+
+- [How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-connection-scientific-arrays)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How scientific datasets keep large arrays together with their meaning
 
-A million temperature readings are unhelpful without knowing where, when and in which units they were measured. A format must preserve the numbers and their meaning.
+A million temperature readings reveal little without location, time and units. A scientific dataset is a body of scientific data together with its description; it must preserve both the numbers and their meaning. That requires agreement about coordinates, missing values and array-reading order.
 
-## A dataset has dimensions
+## Which coordinate answers which question
 
-A scientific dataset often forms a multidimensional array: time, altitude, latitude and longitude. Coordinates connect an element position to a real observation. Metadata carries units, provenance and missing-value conventions. HDF5 and NetCDF support organising such data, but having a file does not by itself guarantee an understandable description of its contents.
+An array is an ordered collection of elements and can have several dimensions, or axes: time, altitude, latitude and longitude. Coordinates select an observation along these axes. Metadata, information about the data, describes units, provenance and missing values, observations that are absent.
+
+HDF5 and netCDF are formats and libraries for storing such collections. HDF5 organises datasets into named groups and can attach attributes, named descriptions. The format preserves structure, while the dataset’s author must still explain what each axis means. See [the HDF5 dataset description](https://support.hdfgroup.org/documentation/hdf5/latest/_h5_d__u_g.html). The passage below concerns the broader HDF family and mentions `vgroups`, a grouping mechanism in an earlier format; HDF5 uses groups here.
 
 <a id="reading-connection-spreadsheets"></a>
 
 A [spreadsheet](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-content) makes tabular values visible, while scientific data additionally needs meaningful axes and units.
+
+<a id="reading-connection-geodata"></a>
+
+In [geodata](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-content), data about geographic objects, coordinates are interpreted with a reference system; numbers alone do not specify a location.
+
+<a id="reading-connection-fieldbus"></a>
+
+Readings from a [fieldbus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-content), a network of sensors and actuators, need units and raw-number conversion rules before entering an array.
+
+<a id="reading-connection-fourier"></a>
+
+A [spectrum](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-content), a frequency representation, shows why an array needs axes and units. The same numbers at another sample rate, the number of measurements per second, imply different frequencies.
 
 <a id="reading-figure-1"></a>
 
@@ -54,13 +123,19 @@ Self-description preserves structural information alongside data, rather than re
 [One HDF file can hold a mix of…](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=HDF%20is%20self-describing%2C%20allowing%20an%20application%20to%20interpret).
 
 
-## Read the piece you need
+## Why a large array is divided into chunks
 
-Loading an entire array can cost more than computing on the desired slice. Chunking divides a dataset into blocks stored and compressed separately. A useful chunk shape depends on access patterns: one time series and one spatial layer favour different layouts. Partial-read convenience must be balanced against writing and decompression costs.
+Chunking divides a dataset into chunks, portions that are stored and can be compressed independently. Displaying one spatial layer need not read the entire experiment. However, selecting a small region can still require loading and decompressing a whole chunk.
 
-<a id="reading-connection-geodata"></a>
+Chunk shape depends on usual access. A month-long graph of one sensor favours a different layout from a map of all sensors at one instant. Choose size and shape, the sizes and order of axes, together with future questions about the data. Efficient partial reads need suitable placement.
 
-For [geodata](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-content), coordinates and a reference system are part of the measurement's meaning, not decorative array labels.
+<a id="reading-connection-compression"></a>
+
+Reading a chunk includes [decompression](../read.html?doc=html/reading/compression.en.md&lang=en#reading-content), reconstruction of its compressed data, even when only part of the chunk is needed.
+
+<a id="reading-connection-pixels"></a>
+
+A [pixel buffer](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-content), image memory, may have its own row stride, the distance between row starts. It illustrates why array shape and distances between elements require separate information.
 
 <a id="reading-figure-2"></a>
 
@@ -77,9 +152,19 @@ Groups organise related datasets, while attached attributes carry descriptions n
 [Metadata is stored in the form of user-defined…](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=This%20results%20in%20a%20truly%20hierarchical%2C%20filesystem-like%20data%20format.).
 
 
-## The file should outlive the experiment
+## An absent value is information too
 
-Descriptions of axes, transformations and processing versions help reproduce results later. Parallel I/O lets several participants access data but requires coordinated access rules. Moving between programs calls for checking types, dimension order and missing-value interpretation. A good dataset explains itself to the next researcher rather than only to the script that produced it.
+The number `−9999` can be a missing-value marker, a chosen indication that an observation is absent. It must not enter a temperature average or appear as severe cooling. The diagram leaves a gap instead. Another program can do the same only if the marker’s meaning was preserved.
+
+Likewise, keep units and transformations, such as whether an integer was multiplied by a scale, a conversion factor. Processing version and observation source help reproduce the result. A self-describing format stores descriptions inside the file, but their quality remains the author’s responsibility.
+
+<a id="reading-connection-document-database"></a>
+
+Preserve missing-value rules during [aggregation](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-content), staged record processing that computes summary values.
+
+<a id="reading-connection-sensor-fusion"></a>
+
+[Sensor fusion](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-content), combining readings from several sensors, must distinguish an absent observation from an actual zero before combining the data.
 
 <a id="reading-figure-3"></a>
 
@@ -87,9 +172,19 @@ Descriptions of axes, transformations and processing versions help reproduce res
 
 Metadata declares −9999 to be a missing-value marker. The plot leaves a gap there instead of showing an enormous temperature drop; another program needs this convention alongside the numbers.
 
-## Shape is part of a value, not just buffer size
+## How to select a multidimensional region
 
-Shape specifies dimension sizes and order. Six numbers can form a 2 × 3 or 3 × 2 array: storage volume matches but coordinates mean different things. A hyperslab selects a multidimensional region using start and count along each dimension. When exchanging data with MATLAB, verify axis order and element layout separately. Matching byte counts do not prove matching row and column interpretation. [netCDF variables](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html).
+Six numbers fit both a `2 × 3` array and a `3 × 2` array, but the coordinates differ. A hyperslab is a selected rectangular region of a multidimensional array, described by start and count along each axis. In the example, `[1,2,3]` selects one time, two rows and three columns.
+
+A netCDF variable is a named array associated with dimensions. After obtaining its identifier, the API access number, verify type and axis order. When exchanging with MATLAB, also verify element layout in memory. Equal byte counts do not establish equal coordinate meaning. See [netCDF variables](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html).
+
+<a id="reading-connection-neural-networks"></a>
+
+In a [neural network](../read.html?doc=html/reading/neural-networks.en.md&lang=en#reading-content), a model of connected computational layers, the axis order of a tensor, a multidimensional array, likewise defines what input numbers mean.
+
+<a id="reading-connection-floating-point"></a>
+
+A [floating-point type](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content), a numeric type with limited precision, defines representable array values and their rounding rules.
 
 <a id="reading-quote-3"></a>
 
@@ -102,7 +197,7 @@ Shape specifies dimension sizes and order. Six numbers can form a 2 × 3 or 3 ×
 
 ### Find a variable by name
 
-file_id is an open netCDF dataset; name is the C string temperature; variable_out points to a writable int.
+Open `readings.nc` for reading. Look up variable `temperature` by name and receive its identifier in `variable_out`.
 
 ```lmx
 file_id :int 0
@@ -112,7 +207,7 @@ document.netcdf\nc_open("readings.nc" NetcdfNative.NC_NOWRITE() @file_id)
 document.netcdf\nc_inq_varid(file_id @name[0] @variable_out)
 ```
 
-Success supplies variable_id. The identifier locates a variable without explaining its units, dimension order or missing-value convention.
+Check both opening and lookup. The identifier locates the variable; units, dimensions and the missing-value convention are read separately.
 
 <a id="reading-figure-4"></a>
 
@@ -124,7 +219,7 @@ Finding the identifier begins a read; it does not fully describe the measurement
 
 ### Read one 2 × 3 slab
 
-The variable has dimensions [time,row,column]. start contains [2,0,0], count contains [1,2,3], and output holds six double values.
+The file contract defines dimensions `[time,row,column]`. `start = [2,0,0]`, `count = [1,2,3]`; `output` holds six double values.
 
 ```lmx
 file_id :int
@@ -138,7 +233,7 @@ output :[6]double
 document.netcdf\netcdf\nc_get_vara_double(file_id variable_id @start[0] @count[0] @output[0])
 ```
 
-This reads only time index 2 and a rectangle of two rows and three columns. Shape selection neither converts units nor interprets fill values.
+After successful calls, the result is the layer at time index `2`, with two rows and three columns. Selecting a region does not convert units or automatically remove missing-value markers.
 
 <a id="reading-figure-5"></a>
 
@@ -146,15 +241,25 @@ This reads only time index 2 and a rectangle of two rows and three columns. Shap
 
 The count product is six; the time dimension selects one slab.
 
-## Metadata connects numbers to an experiment
+## How programs preserve a shared agreement
 
-Metadata describes units, axes, measurement time, types and missing values. HDF5 organizes datasets and groups; netCDF defines variables, dimensions and attributes, with some formats using HDF5. MPI, the Message Passing Interface, coordinates multiple processes and can support parallel I/O. It does not remove the dataset agreement: each process must know its region and the rules for coordinated completion.
+In the netCDF model, variables are associated with dimensions and attributes, descriptive properties; some netCDF formats use HDF5 for storage. Agree on these concepts before passing the file to another program.
+
+Parallel I/O, coordinated reading or writing by several processes, adds an agreement about which region each process handles. MPI, the Message Passing Interface, supplies interprocess communication operations and can participate in such access. After coordinated completion, the file must still make sense to a single program reading it later.
+
+<a id="reading-connection-integration"></a>
+
+[Integration accumulates contributions over a region](../read.html?doc=html/reading/integration.en.md&lang=en#reading-content), requiring more than shape. Actual coordinate spacing and units are needed, or the same numerical sum can represent different quantities.
+
+<a id="reading-connection-astronomy"></a>
+
+In [astrometry, measuring celestial positions](../read.html?doc=html/reading/astronomy.en.md&lang=en#reading-content), even a timestamp, a recorded time value, needs a time scale, the rules used to measure time. That information defines the time axis rather than merely labelling a file.
 
 <a id="reading-example-scientific-arrays-close"></a>
 
 ### Close the dataset after reading
 
-All reads are finished and file_id is no longer needed.
+Once reading ends, close the open `file_id`. This fragment shows the beginning and end of the file-access lifetime.
 
 ```lmx
 file_id :int 0
@@ -162,7 +267,7 @@ document.netcdf\nc_open("readings.nc" NetcdfNative.NC_NOWRITE() @file_id)
 document.netcdf\nc_close(file_id)
 ```
 
-After successful close the identifier is invalid. Numbers already copied into caller-owned output can outlive the dataset; pointers into internal state cannot.
+After successful close, stop using the identifier. Numbers copied into the application’s buffer may remain alive; access to the closed dataset’s internal state ends.
 
 <a id="reading-figure-6"></a>
 
@@ -172,7 +277,62 @@ Retained values reside in a caller-owned buffer.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Storage, packaging and search / Databases](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-databases) · [How spreadsheet files store cells, sheets and their relationships](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-connection-scientific-arrays) · [How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-connection-scientific-arrays)
+<details>
+<summary>Back to Reading for the Curious (13)</summary>
+
+**index.en.md**
+
+- [Storage, packaging and search / Databases](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-databases)
+
+**spreadsheets.en.md**
+
+- [How spreadsheet files store cells, sheets and their relationships](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-connection-scientific-arrays)
+
+**geodata.en.md**
+
+- [How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-connection-scientific-arrays)
+
+**compression.en.md**
+
+- [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-scientific-arrays)
+
+**document-database.en.md**
+
+- [How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-connection-scientific-arrays)
+
+**neural-networks.en.md**
+
+- [How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en#reading-connection-scientific-arrays)
+
+**sensor-fusion.en.md**
+
+- [How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-connection-scientific-arrays)
+
+**floating-point.en.md**
+
+- [How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-connection-scientific-arrays)
+
+**fieldbus.en.md**
+
+- [How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-connection-scientific-arrays)
+
+**integration.en.md**
+
+- [How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en#reading-connection-scientific-arrays)
+
+**astronomy.en.md**
+
+- [How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en#reading-connection-scientific-arrays)
+
+**pixels.en.md**
+
+- [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-scientific-arrays)
+
+**fourier.en.md**
+
+- [How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-connection-scientific-arrays)
+
+</details>
 
 <details>
 <summary>Back to the full reference (5092)</summary>

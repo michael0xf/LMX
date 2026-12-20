@@ -522,17 +522,23 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Numbers and numerical methods / Numerical algorithms](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-algorithms) · [How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en#reading-connection-random-sampling) · [Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-connection-random-sampling)
+**Back to Reading for the Curious:** [Numbers and numerical methods / Numerical algorithms](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-algorithms) · [How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en#reading-connection-random-sampling) · [Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-connection-random-sampling) · [Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en#reading-connection-random-sampling) · [How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-connection-random-sampling)
 
 <a id="reading-content"></a>
 
 # How random and low-discrepancy sequences explore possible outcomes
 
-A pseudorandom generator, or PRNG, computes a sequence with selected random-like properties. Its seed, the input used to establish the initial state, permits reproducing an experiment and investigating an unexpected result.
+A pseudorandom number generator, or PRNG, computes a sequence with selected random-like properties. A seed is an input used to initialize its state and repeat an experiment. This is especially useful when a simulation needs random inputs but its result must remain reproducible and understandable.
 
-## State determines what follows
+## Where the next number comes from
 
-Each call updates internal state and emits a value. The same seed, algorithm and call order reproduce the sequence, which is useful for testing and simulation. Parallel work must consider relationships between streams. An ordinary fast PRNG must not automatically be assumed suitable for passwords or secret keys.
+Each call reads the generator’s internal state, emits a number and updates the state. The same algorithm, settings and call order produce the same sequence. The name deterministic random bit generator, DRBG, also emphasizes state-determined continuation; the name alone does not establish which tasks a particular generator supports.
+
+In a simulation, a computational model of an experiment, repeatability lets two program versions use the same inputs. A hardware generator obtains randomness from a physical process, whereas the continuation here is calculated by a rule.
+
+<a id="reading-connection-keys-randomness"></a>
+
+Reproducible simulation differs from [key generation, creating secret keys](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-content). Key creation uses a dedicated API from an established library or the operating system.
 
 <a id="reading-figure-1"></a>
 
@@ -549,13 +555,15 @@ Algorithmic state explains why pseudorandom output can be reproduced exactly.
 [completely determined by an initial value or state…](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
 
 
-## A distribution answers how often
+## Randomness does not mean equal counts
 
-A uniform distribution spreads probability evenly over its domain. A normal distribution produces values nearer its centre more often. Converting distributions requires care; a simple remainder operation can introduce bias. Check frequencies, dependencies and properties relevant to the experiment, not merely whether individual outputs look irregular.
+A distribution describes probabilities of outcomes. A uniform distribution gives equal chances to equal portions of a region; a normal distribution produces values near its mean, or average, more often. A short sample can still contain repetitions and clusters.
 
-<a id="reading-connection-integration"></a>
+A low-discrepancy sequence has a different goal: more even coverage, reducing the mismatch between the fraction of points and the fraction of area. The illustration compares it with a random sample. Even coverage suits some experiments; independent random outcomes suit others.
 
-[Integration](../read.html?doc=html/reading/integration.en.md&lang=en#reading-content) gives sampling a concrete goal: estimating a function's accumulated contribution over a region.
+<a id="reading-connection-special-functions"></a>
+
+For a normal distribution, [CDFs and quantiles connect probabilities to thresholds](../read.html?doc=html/reading/special-functions.en.md&lang=en#reading-content). They turn a distribution into a question about outcomes rather than merely a graph shape.
 
 <a id="reading-figure-3"></a>
 
@@ -572,13 +580,11 @@ Reproducibility is useful when repeating a simulation or investigating a failed 
 [their speed in number generation and their reproducibility…](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
 
 
-## Sometimes even coverage matters more
+## Six faces require the right range selection
 
-Low-discrepancy sequences such as Sobol deliberately cover a region more evenly than individual random samples often do. They suit some integration and parameter-exploration tasks. Perlin noise serves another goal: neighbouring points should vary smoothly. Independence, even coverage and smoothness are different requirements that one generator does not automatically satisfy.
+Bounded sampling selects a value within specified limits. Taking an arbitrary random integer modulo the desired range can introduce bias, unequal frequencies, if the original range does not divide evenly among the outcomes. The library is therefore given the bound itself.
 
-<a id="reading-connection-keys-randomness"></a>
-
-Simulation needs useful sampling properties; [cryptographic randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-content) additionally requires adversarial unpredictability.
+PCG, a family of PRNGs, supplies an integer from zero through five without that particular bias. Adding one converts it to a die face from one through six. The stream parameter selects a sequence; together with the seed it fixes this short experiment.
 
 <a id="reading-figure-2"></a>
 
@@ -586,11 +592,18 @@ Simulation needs useful sampling properties; [cryptographic randomness](../read.
 
 The comparison is illustrative: random samples may cluster, while low-discrepancy sequences aim at even coverage.
 
+<a id="reading-quote-3"></a>
+
+> Generates a uniformly distributed 32-bit unsigned integer less than bound
+
+[Generates a uniformly distributed 32-bit unsigned integer less…](https://www.pcg-random.org/using-pcg-c-basic.html#pcg32_boundedrand_r).
+
+
 <a id="reading-example-random-sampling-lmx-1"></a>
 
 ### Repeat six dice throws
 
-generator is declared; expected=[4,4,3,2,2,5].
+generator is prepared; the expected results [4, 4, 3, 2, 2, 5] belong to seed 42 and stream parameter 54.
 
 ```lmx
 random.pcg_setseq_64_srandom_r(@generator 42 54)
@@ -603,7 +616,7 @@ while: i < 6
     i := i + 1
 ```
 
-Bounded output zero through five is shifted to faces one through six.
+The checks cover each face’s allowed range and reproduction of the complete sequence.
 
 Full example: [pcg-six-sided-die.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-six-sided-die.lm3&lang=en#line-9).
 
@@ -613,22 +626,17 @@ Full example: [pcg-six-sided-die.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexa
 
 Bounded output zero through five is shifted to faces one through six.
 
-## A seed makes an experiment repeatable
+## Repeating a stream, not only its first value
 
-A seed initializes a pseudorandom number generator, or PRNG. With the same seed and stream, the PCG example reproduces dice throws [4, 4, 3, 2, 2, 5]. Bounded sampling selects from a range without an unwanted bias; taking a random integer’s remainder is not always sufficient. Repeatability helps separate algorithm changes from changes in random input.
+The selected stream continues from the saved state. Two state objects with matching settings produce the same continuation while they receive matching calls.
 
-<a id="reading-quote-3"></a>
-
-> Generates a uniformly distributed 32-bit unsigned integer less than bound
-
-[Generates a uniformly distributed 32-bit unsigned integer less…](https://www.pcg-random.org/using-pcg-c-basic.html#pcg32_boundedrand_r).
-
+If one program branch makes an extra call, its later values shift. Reproducibility therefore requires both settings and the order in which values are consumed. Parallel simulations need a deliberate method of assigning streams to tasks.
 
 <a id="reading-example-random-sampling-lmx-2"></a>
 
 ### Two identical streams
 
-first and second are separate state objects; sequence holds six integers.
+first and second are separate states with matching settings. sequence retains six results from the first.
 
 ```lmx
 random.pcg_setseq_64_srandom_r(@first 42 54)
@@ -640,7 +648,7 @@ while: i < 6
     i := i + 1
 ```
 
-Matching seeds and stream parameters produce matching sequences.
+Equality is checked at every step, demonstrating repeated continuation rather than a single matching initial value.
 
 Full example: [pcg-repeatable-sequence.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-repeatable-sequence.lm3&lang=en#line-9).
 
@@ -650,15 +658,32 @@ Full example: [pcg-repeatable-sequence.lm3](../read.html?doc=docs%2Fcore_catalog
 
 Matching seeds and stream parameters produce matching sequences.
 
-## Uniform samples, Sobol points and noise differ
+## Covering a region and making a smooth surface
 
-A uniform distribution spreads probability evenly; a normal distribution concentrates values near a mean. A Sobol sequence is a deterministic low-discrepancy sequence that aims to cover a region evenly with a finite set of points. Perlin noise creates smoothly related neighbouring values for procedural textures. Looking random is not enough: dice, numerical integration and continuous landscapes need different properties.
+A Sobol sequence is one way to construct low-discrepancy points. The term quasi-random describes its random-looking appearance alongside deliberately structured coverage. The standard rule relies on complete groups of 2ᵐ points; arbitrarily skipping points can spoil that balance.
+
+Perlin noise addresses a different task: neighbouring values are smoothly related. This is useful for a procedural texture, an image or landscape generated by computation. Smoothness, even coverage and a die-throw model express different requirements.
+
+<a id="reading-connection-integration"></a>
+
+In [integration, accumulating a function’s contribution over a region](../read.html?doc=html/reading/integration.en.md&lang=en#reading-content), point placement affects the estimate. Even Sobol coverage therefore serves a specific numerical purpose.
+
+<a id="reading-connection-graphics-pipeline"></a>
+
+In a [graphics pipeline, the sequence of image-building operations](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-content), sampling chooses where to evaluate a scene’s contribution to a pixel. Point placement affects boundaries and fine detail.
+
+<a id="reading-quote-4"></a>
+
+> Sobol’ sequences are low-discrepancy, quasi-random numbers.
+
+[Sobol’ sequences…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.Sobol.html#scipy.stats.qmc.Sobol).
+
 
 <a id="reading-example-random-sampling-lmx-3"></a>
 
 ### Four Sobol points
 
-seed is zero, point holds two floats, and expected stores checked coordinates.
+In this Sobol interface, seed starts at zero and acts as the current sequence position. point stores two coordinates; expected stores four expected pairs.
 
 ```lmx
 i :int 0
@@ -669,7 +694,7 @@ while: i < 4
 Standard\assert(seed = 4)
 ```
 
-The points are (0,0), (0.5,0.5), (0.75,0.25), (0.25,0.75).
+The points are (0, 0), (0.5, 0.5), (0.75, 0.25), (0.25, 0.75). After four steps the position is four.
 
 Full example: [more\_science\_sobol\_square\_samples.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_sobol_square_samples.lm3&lang=en#line-10).
 
@@ -681,7 +706,7 @@ The points are (0,0), (0.5,0.5), (0.75,0.25), (0.25,0.75).
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Numbers and numerical methods / Numerical algorithms](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-algorithms) · [How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en#reading-connection-random-sampling) · [Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-connection-random-sampling)
+**Back to Reading for the Curious:** [Numbers and numerical methods / Numerical algorithms](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-algorithms) · [How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en#reading-connection-random-sampling) · [Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-connection-random-sampling) · [Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en#reading-connection-random-sampling) · [How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-connection-random-sampling)
 
 <details>
 <summary>Back to the full reference (568)</summary>
@@ -1290,6 +1315,10 @@ Sources, translations and rights
 
 3. PCG: bounded random values — [Generates a uniformly distributed 32-bit unsigned integer less…](https://www.pcg-random.org/using-pcg-c-basic.html#pcg32_boundedrand_r).
 
+<a id="reading-source-4"></a>
+
+4. SciPy: Sobol sequences — [Sobol’ sequences…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.Sobol.html#scipy.stats.qmc.Sobol).
+
 <details>
 <summary>Related materials (516)</summary>
 
@@ -1816,5 +1845,7 @@ Sources, translations and rights
 Wikipedia contributors: [Pseudorandom number generator — contributors and revision history](https://en.wikipedia.org/wiki/Pseudorandom_number_generator?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 M. E. O’Neill: [PCG: bounded random values](https://www.pcg-random.org/using-pcg-c-basic.html). [Source terms](https://www.pcg-random.org/using-pcg-c-basic.html#pcg32_boundedrand_r).
+
+SciPy community: [SciPy: Sobol sequences](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.Sobol.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

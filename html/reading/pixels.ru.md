@@ -679,21 +679,62 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Пиксели и формы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-pictures) · [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-pixels) · [Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-connection-pixels) · [Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-connection-pixels) · [Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-connection-pixels)
+<details>
+<summary>К разделам занимательного чтения (9)</summary>
+
+**index.ru.md**
+
+- [Изображения, интерфейсы и игры / Пиксели и формы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-pictures)
+
+**compression.ru.md**
+
+- [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-pixels)
+
+**raster-vector.ru.md**
+
+- [Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-connection-pixels)
+
+**graphics-pipeline.ru.md**
+
+- [Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-connection-pixels)
+
+**video-frames.ru.md**
+
+- [Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-connection-pixels)
+
+**geodata.ru.md**
+
+- [Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-connection-pixels)
+
+**filters.ru.md**
+
+- [Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-connection-pixels)
+
+**scientific-arrays.ru.md**
+
+- [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-pixels)
+
+**barcodes.ru.md**
+
+- [Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru#reading-connection-pixels)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как pixels, цвет и image formats образуют цифровое изображение
 
-Pixel — отдельная клетка цифрового изображения. В raster image, растровой картинке, такие клетки образуют решётку значений. При увеличении фотографии становится видно, как из них складываются плавные на первый взгляд края.
+Если сильно увеличить фотографию, плавный край превращается в цветную лестницу. Её ступеньки — pixels, отдельные элементы цифрового изображения. Raster image хранит их как прямоугольную сетку значений. Чтобы понять такую картинку, нужно разобраться не только в числе клеток, но и в том, что именно означает каждое сохранённое число.
 
 ## Что лежит в клетке
 
-У pixel есть положение в сетке и значения каналов: например, красного, зелёного и синего. Дополнительный alpha channel описывает прозрачность. Размеры изображения говорят, сколько клеток нужно обработать. Цветовой профиль помогает понять смысл чисел: одинаковые значения каналов без одинаковых правил интерпретации ещё не гарантируют одинакового цвета на экране.
+Начнём с одного pixel. В RGB его цвет задают три channels — числовые составляющие red, green и blue. RGBA добавляет alpha channel, значение непрозрачности: оно определяет, насколько изображение закрывает фон. Colour profile, цветовой профиль, задаёт правила, по которым числа RGB следует понимать как цвета; без этих правил одинаковые числа не обязательно выглядят одинаково.
 
-<a id="reading-connection-video-frames"></a>
+Сетка при этом не обязана хранить фотографию. В приведённой ниже статье она описывает и виртуальный холст, и поверхность Земли. GIS, geographic information system, связывает такие данные с местами на карте. Image sensor — светочувствительная поверхность камеры — получает измерения, из которых строится фотография. Меняется происхождение данных, а устройство сетки остаётся знакомым.
 
-В [video](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-content) отдельные изображения ещё нужно расставить во времени: pixel buffer сам по себе не говорит, когда показывать frame.
+<a id="reading-connection-geodata"></a>
+
+Та же сетка в [GIS](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-content) связывает измерения с местами на Земле. Pixel может хранить высоту или номер категории, а не обязательно видимый цвет.
 
 <a id="reading-figure-1"></a>
 
@@ -710,15 +751,21 @@ Pixel — отдельная клетка цифрового изображен�
 
 ## Увеличение не возвращает подробности
 
-При увеличении нужно заполнить новые клетки. Nearest-neighbour копирует старые значения и сохраняет ступеньки; interpolation смешивает соседей и смягчает край. Оба способа строят новое изображение из имеющихся данных. Выбор зависит от задачи: у персонажа в стиле pixel art и у фотографии разные требования к резкости и характеру линий.
+Теперь увеличим картинку. Новые клетки нужно чем-то заполнить. Nearest-neighbour scaling выбирает значение ближайшего исходного pixel: у персонажа в стиле pixel art, где рисунок намеренно строят из заметных клеток, это сохраняет чёткие ступеньки. Interpolation вычисляет промежуточные значения по соседним samples — исходным отсчётам сетки. Край может стать мягче, но утраченные подробности фотографии от этого не возвращаются. Если исходник хранится в файле, перед этими действиями нужен decoder, программа восстановления изображения.
 
-<a id="reading-connection-compression"></a>
+Слова «значение pixel» тоже требуют соглашения. Pixel format определяет, какие компоненты хранятся и сколько места они занимают. В следующей выдержке одно значение клетки может означать цвет или, например, номер категории на карте. Для изображения с несколькими channels это значение имеет несколько составляющих.
 
-После [decompression](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-content) нужны места для восстановленных pixels; маленький файл может описывать большое изображение.
+<a id="reading-connection-raster-vector"></a>
 
-<a id="reading-connection-graphics-pipeline"></a>
+[Rasterization](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-content) вычисляет pixels по контурам и фигурам. Поэтому увеличить готовую сетку и заново нарисовать исходный контур в большем размере — разные операции.
 
-В [graphics pipeline](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-content) pixels появляются после преобразования геометрии и определения видимых фрагментов.
+<a id="reading-connection-filters"></a>
+
+При изменении размера изображения пригодится идея [resampling](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-content), перехода к новой сетке отсчётов. В звуке сетка идёт по времени, а здесь — по двум координатам.
+
+<a id="reading-connection-barcodes"></a>
+
+[Barcode](../read.html?doc=html/reading/barcodes.ru.md&lang=ru#reading-content) — графическая запись данных — показывает, почему сглаживание не всегда желательно. Его modules должны оставаться различимыми клетками для камеры.
 
 <a id="reading-figure-2"></a>
 
@@ -735,11 +782,21 @@ Pixel — отдельная клетка цифрового изображен�
 
 ## Картинка в памяти и картинка в файле
 
-Decoder превращает файл в pixels. Lossless compression позволяет восстановить исходные значения, а lossy compression допускает изменения ради меньшего объёма. Расширения PNG, JPEG, GIF, TIFF, WebP и QOI обозначают разные форматы с разными возможностями. Перед обработкой полезно выяснить число кадров, каналы и требуемую память.
+Чтобы работать с сеткой, decoder получает pixel buffer, область памяти с готовыми значениями. Lossless compression хранит данные так, чтобы эти значения можно было восстановить точно; lossy compression допускает их изменение ради меньшего файла. PNG, JPEG, GIF, TIFF, WebP и QOI задают разные правила упаковки, поэтому одинаковое расширение задачи «открыть картинку» ещё не означает одинаковый формат результата.
 
-<a id="reading-connection-raster-vector"></a>
+В первом примере QOI, простой lossless image format, получает три RGBA pixels. При восьми bits на channel каждый channel занимает один byte, а каждый pixel — четыре. Весь ряд занимает двенадцать bytes. Round trip — запись с последующим чтением — проверяет, что вернулись все двенадцать, включая RGB полностью прозрачного pixel. Размер сжатого файла и память для восстановленной сетки здесь считаются отдельно.
 
-[Rasterization](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-content) объясняет, как геометрическая граница превращается в значения отдельных pixels.
+<a id="reading-connection-compression"></a>
+
+После [decompression](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-content), восстановления сжатых данных, нужно место для всей сетки pixels. Размер файла не задаёт размер pixel buffer.
+
+<a id="reading-connection-graphics-pipeline"></a>
+
+[Graphics pipeline](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-content) — последовательность превращения сцены в изображение — показывает другой источник pixels: их можно вычислить по геометрии, а не восстановить из готового файла картинки.
+
+<a id="reading-connection-video-frames"></a>
+
+В [video](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-content) картинка становится frame, одним изображением последовательности. Pixel buffer описывает её значения, но не определяет момент показа.
 
 <a id="reading-figure-3"></a>
 
@@ -751,7 +808,7 @@ Decoder превращает файл в pixels. Lossless compression позво
 
 ### Все RGBA bytes возвращаются
 
-Переданы три pixels и QOI descriptor 3 × 1, четыре channels.
+Три RGBA pixels образуют ряд 3 × 1. QOI descriptor, запись параметров изображения, сообщает эти размеры и число channels: четыре.
 
 ```lmx
 encoded :@ image.qoi\qoi_encode(@pixels[0] @format @size)
@@ -761,7 +818,7 @@ Standard\assert(decoded != 0 && restored\width = 3 && restored\height = 1 && res
 Standard\assert(Standard\memcmp(decoded @pixels[0] 12) = 0)
 ```
 
-Сравниваются двенадцать bytes, включая RGB прозрачного pixel.
+Round trip сравнивает все двенадцать bytes, включая RGB полностью прозрачного pixel: отсутствие видимого вклада не удаляет сохранённые компоненты.
 
 Полный пример: [more\_systems\_qoi\_pixels.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_qoi_pixels.lm3&lang=ru#line-15).
 
@@ -773,7 +830,9 @@ Standard\assert(Standard\memcmp(decoded @pixels[0] 12) = 0)
 
 ## Три цвета и три разных alpha
 
-В примере QOI рядом стоят красный, зелёный и синий pixels с alpha 255, 128 и 0. При обычном 8-bit RGBA это непрозрачный, примерно наполовину прозрачный и полностью прозрачный pixel. Синий цвет продолжает храниться даже при нулевом alpha: прозрачность не равна стиранию RGB. Проверка lossless round trip сравнивает все двенадцать bytes, а не только видимые на экране цвета.
+Вернёмся к alpha из первого примера: значения 255, 128 и 0 обозначают непрозрачный, примерно наполовину непрозрачный и полностью прозрачный pixel в выбранном восьмибитном RGBA. Последнее значение не стирает RGB: сохранённый синий цвет просто не вносит вклад при обычном наложении. В PNG это правило сформулировано прямо в спецификации.
+
+Следующий пример начинает с grayscale — изображения, где один channel задаёт оттенок серого. Decoder выдаёт RGBA: повторяет gray в R, G и B и устанавливает alpha 255. Теперь получатель знает и число компонентов, и их смысл. Output pointers в примере — переменные, через которые библиотека возвращает адреса выделенных данных.
 
 <a id="reading-quote-3"></a>
 
@@ -786,7 +845,7 @@ Standard\assert(Standard\memcmp(decoded @pixels[0] 12) = 0)
 
 ### Из gray получается RGBA
 
-png и size содержат PNG для gray [0, 85, 170, 255]; output pointers объявлены.
+В png и size уже находятся данные PNG и их размер. Изображение содержит gray [0, 85, 170, 255]; переменные для возвращаемых адресов и размеров объявлены заранее.
 
 ```lmx
 error := image.lodepng_decode32(@rgba @width @height png size)
@@ -808,13 +867,19 @@ if: error != 0
 
 ## Почему строки имеют собственный шаг
 
-Stride — расстояние в памяти между началами соседних строк. У плотного RGBA buffer шириной 4 pixels оно равно 16 bytes, но библиотека может оставить промежуток для выравнивания. Поэтому «следующий pixel» и «следующая строка» требуют разных смещений. В olive пример задаёт stride в pixels, равным 4. Единицы stride нужно читать в контракте конкретного API; у другой библиотеки это могут быть bytes.
+Остаётся найти нужную клетку в памяти. Stride — расстояние между началами соседних строк. У плотно упакованного RGBA buffer шириной четыре pixels это 16 bytes, но после строки могут оставаться bytes выравнивания. Поэтому переход к соседнему pixel и переход к следующей строке используют разные смещения. В olive stride измеряется в pixels; у другого API, набора библиотечных операций, единицей могут быть bytes.
+
+Canvas — область изображения, в которой рисуем, — в последнем примере имеет размер 4 × 3. Rectangle, прямоугольник, начинается за левым краем. Clipping ограничивает рисование границами canvas: остаются две колонки по два pixels. Так правила сетки, адресации и границ соединяются в одну небольшую проверяемую картинку.
+
+<a id="reading-connection-scientific-arrays"></a>
+
+[Scientific arrays](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-content) хранят многомерные измерения вместе с описанием осей. У изображения ширина, высота и channels — тоже разные оси, которые нельзя заменить одним числом bytes.
 
 <a id="reading-example-pixels-lmx-3"></a>
 
 ### Ровно четыре окрашенных pixels
 
-Canvas хранит двенадцать 32-bit pixels; stride задан в pixels.
+Canvas уже располагает памятью для двенадцати 32-bit pixels. В этой библиотеке stride задаётся числом pixels между началами строк.
 
 ```lmx
 pixels :[12]uint
@@ -835,7 +900,46 @@ image.olive\olivec_rect(canvas, -1, 1, 3, 2, 0xff0000ff)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Пиксели и формы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-pictures) · [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-pixels) · [Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-connection-pixels) · [Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-connection-pixels) · [Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-connection-pixels)
+<details>
+<summary>К разделам занимательного чтения (9)</summary>
+
+**index.ru.md**
+
+- [Изображения, интерфейсы и игры / Пиксели и формы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-pictures)
+
+**compression.ru.md**
+
+- [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-pixels)
+
+**raster-vector.ru.md**
+
+- [Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-connection-pixels)
+
+**graphics-pipeline.ru.md**
+
+- [Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-connection-pixels)
+
+**video-frames.ru.md**
+
+- [Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-connection-pixels)
+
+**geodata.ru.md**
+
+- [Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-connection-pixels)
+
+**filters.ru.md**
+
+- [Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-connection-pixels)
+
+**scientific-arrays.ru.md**
+
+- [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-pixels)
+
+**barcodes.ru.md**
+
+- [Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru#reading-connection-pixels)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (1644)</summary>

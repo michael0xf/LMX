@@ -467,17 +467,17 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Программа, память и исполнение / Коллекции и поиск](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-collections) · [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-arrays-lists) · [Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-connection-arrays-lists) · [Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-connection-arrays-lists)
+**К разделам занимательного чтения:** [Программа, память и исполнение / Коллекции и поиск](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-collections) · [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-arrays-lists) · [Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-connection-arrays-lists) · [Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-connection-arrays-lists) · [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-arrays-lists) · [Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-connection-arrays-lists)
 
 <a id="reading-content"></a>
 
 # Как выбирать между array, linked list, queue и tree
 
-Queue пассажиров, полка пронумерованных коробок и tree папок хранят коллекции. Но в каждом случае удобно задавать разные вопросы.
+Очередь пассажиров, полка пронумерованных коробок и дерево папок — три способа организовать коллекцию. В одном случае нужен следующий пассажир, в другом — коробка с номером 17, в третьем — содержимое выбранной папки. Способ хранения становится понятнее, когда сначала назван нужный вопрос.
 
-## Адрес по номеру
+## Номер превращается в адрес
 
-Array размещает элементы так, что их положение можно вычислить по index. Это удобно для последовательного обхода и доступа к определённому номеру. Dynamic array хранит ещё и запас вместимости: добавление иногда требует нового участка и переноса элементов. Размер коллекции и выделенная вместимость поэтому не всегда совпадают.
+Array — последовательность элементов одинакового размера в памяти. Index задаёт положение элемента; по нему и размеру элемента вычисляют адрес. В цитате такое обозначение элемента также называется key — ключом выбора. Для таблицы нужны два числа — row и column, номер строки и столбца. Такой упорядоченный набор чисел называется tuple; в цитате index tuple обобщает один номер на несколько измерений. Dynamic array умеет расти: length обозначает число элементов, capacity — вместимость выделенного участка. Пока запас не исчерпан, новый элемент помещается без переноса всего набора.
 
 <a id="reading-figure-1"></a>
 
@@ -492,20 +492,6 @@ Array размещает элементы так, что их положение
 перевод [В computer science array — это data structure…](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=In%20computer%20science%2C%20an%20array%20is%20a%20data%20structure).
 
 
-## Связи вместо соседства
-
-Linked list хранит переходы к соседям, а tree — отношения родителя и потомков. Соседство в структуре не требует соседства в памяти. Зато для поиска нужного места иногда приходится пройти цепочку связей. Queue задаёт другой договор: важен порядок получения элементов, а её внутренним устройством может быть array или список.
-
-<a id="reading-connection-memory"></a>
-
-Выбор между непрерывным array и отдельными узлами меняет [allocation и lifetime](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content) хранимых объектов.
-
-<a id="reading-figure-2"></a>
-
-![У элемента есть связи](images/arrays-lists-2.ru.svg)
-
-Tree хранит отношения; путь к узлу определяется переходами, а не одним index.
-
 <a id="reading-quote-2"></a>
 
 > Array хранится так, что положение, то есть адрес в памяти, каждого элемента можно вычислить из его index tuple по математической формуле. Простейший вариант — linear array, также называемый one-dimensional array.
@@ -513,17 +499,35 @@ Tree хранит отношения; путь к узлу определяет�
 перевод [Array хранится так, что положение, то есть адрес…](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=An%20array%20is%20stored%20such%20that%20the%20position).
 
 
-## Выбор начинается с операции
+## Связи вместо соседства
 
-Спросите, что происходит чаще: чтение по номеру, вставка, поиск по значению или обход диапазона. Sorting меняет расположение элементов ради последующего поиска; index хранит дополнительную структуру для той же цели. Полезно считать не только шаги алгоритма, но и перемещения данных. Универсально лучшей коллекции для всех задач нет.
+Linked list хранит элементы вместе с переходами к соседям. Tree хранит отношения parent и child — родителя и потомка, как у папок. Близость в такой структуре не требует соседства в памяти: приходится следовать по links, связям между узлами. Queue описывает порядок работы: добавлять с одного конца, получать с другого. Внутри queue может быть linked list или ring buffer, array с циклическим переходом от конца к началу. Один и тот же порядок обслуживания допускает разные устройства памяти.
+
+<a id="reading-connection-memory"></a>
+
+Выбор между непрерывным array и отдельными nodes, узлами, меняет [allocation и lifetime](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content): где выделяется память и как долго можно обращаться к элементам.
+
+<a id="reading-figure-2"></a>
+
+![У элемента есть связи](images/arrays-lists-2.ru.svg)
+
+Tree хранит отношения; путь к узлу определяется переходами, а не одним index.
+
+## Упорядочить сейчас, чтобы найти потом
+
+Sorting — перестановка элементов в заданный порядок. После неё значения одного диапазона оказываются рядом, как на рисунке. Search tree поддерживает порядок при изменениях: key, сравниваемое значение записи, подсказывает направление следующего перехода. Здесь index уже может означать не номер элемента, а дополнительную структуру для поиска. Выбирая коллекцию, полезно спросить, что повторяется чаще: чтение по номеру, вставка, поиск или обход диапазона. Это и определяет, за какую предварительную работу стоит заплатить.
 
 <a id="reading-connection-maps-hashes"></a>
 
-Когда известен ключ, а не позиция, [hash table](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-content) предлагает другой путь поиска, чем последовательный просмотр array.
+Когда известен key, а не номер, [hash table](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-content) вычисляет по нему место поиска и сравнивает оставшихся кандидатов.
 
 <a id="reading-connection-spatial-index"></a>
 
-Для поиска ближайших объектов важны их координаты: [spatial index](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-content) организует поиск по областям, а не только по порядковому номеру.
+Для близких объектов важны координаты: [spatial index](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-content) организует поиск по областям пространства, а не только по порядковому номеру.
+
+<a id="reading-connection-spreadsheets"></a>
+
+Порядок полученных элементов иногда отличается от исходных координат: при [чтении spreadsheet](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-content), таблицы с вычислениями, пустые ячейки могут пропускаться, хотя их места в исходной сетке сохраняются.
 
 <a id="reading-figure-3"></a>
 
@@ -531,9 +535,9 @@ Tree хранит отношения; путь к узлу определяет�
 
 В верхнем array значения выбранного диапазона разбросаны; в отсортированном они стоят рядом. Такая перестановка требует работы сейчас, зато может упростить последующие поиски и обход диапазонов.
 
-## Одна последовательность, несколько представлений
+## Текст можно упорядочить, не копируя его
 
-Queue — последовательность с добавлением в один конец и извлечением из другого; её можно реализовать через ring buffer или linked list. Search tree поддерживает порядок keys и переходы по сравнению; sorting algorithm один раз упорядочивает весь набор. Generic container задаёт эти операции для разных типов элементов. Выбор начинается с работы: нужен ли доступ по номеру, диапазон keys, стабильный адрес или быстрое извлечение очередного элемента. [STC](https://github.com/stclib/STC#readme).
+Suffix — остаток строки, начинающийся в выбранной позиции. У banana это banana, anana, nana, ana, na и a. Suffix array хранит только их начальные позиции, упорядоченные по самим suffixes. Lexicographic order сравнивает строки по первому различающемуся символу; в этом примере получается a, ana, anana, banana, na, nana. Поэтому array равен 5, 3, 1, 0, 4, 2 при отсчёте с нуля. В примерах libdivsufsort строит этот index; saidx_t — тип целого числа для позиции, NUL — нулевой byte конца C string, который в длину banana не входит.
 
 <a id="reading-quote-3"></a>
 
@@ -544,7 +548,7 @@ Queue — последовательность с добавлением в од
 
 <a id="reading-example-arrays-lists-suffix-sort"></a>
 
-### Сортируем начала суффиксов
+### Сортируем начала suffixes
 
 text — шесть bytes banana; suffixes — writable array из шести saidx_t. Завершающий NUL не входит в n.
 
@@ -554,7 +558,7 @@ suffixes :[6]int32_t
 text.search\libdivsufsort\divsufsort((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]) @suffixes[0] 6)
 ```
 
-При успехе suffixes содержит 5, 3, 1, 0, 4, 2: позиции суффиксов в лексикографическом порядке. Сначала проверяется код возврата.
+При успехе suffixes содержит 5, 3, 1, 0, 4, 2: позиции suffixes в lexicographic order. Сначала проверяется код возврата.
 
 <a id="reading-figure-4"></a>
 
@@ -575,7 +579,7 @@ text.search\libdivsufsort\divsufsort((cast: (const: @(text.search\libdivsufsort\
 text.search\libdivsufsort\sufcheck((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]) @suffixes[0] 6 0)
 ```
 
-Проверяется соответствие index тексту и порядок суффиксов. После изменения text прежний index нельзя автоматически считать актуальным.
+Проверяется соответствие index тексту и порядок suffixes. После изменения text прежний index нельзя автоматически считать актуальным.
 
 <a id="reading-figure-5"></a>
 
@@ -583,9 +587,13 @@ text.search\libdivsufsort\sufcheck((cast: (const: @(text.search\libdivsufsort\sa
 
 Index имеет смысл только для той последовательности bytes, по которой он построен.
 
-## Suffix array хранит порядок, а не копии текста
+## Соседство превращается в результат поиска
 
-Suffix array — array начальных позиций всех суффиксов текста, отсортированных по самим суффиксам. У banana первым идёт a с позиции 5, затем ana с позиции 3. Копировать каждую оставшуюся часть строки не требуется. Все суффиксы с одинаковым началом оказываются рядом, поэтому поиск ana находит один интервал в index и уже из него получает два исходных адреса. [libdivsufsort](https://github.com/y-256/libdivsufsort#readme).
+Pattern — искомая последовательность, например ana. Все suffixes с таким началом идут рядом: ana и anana образуют один интервал в suffix array. Из него получают исходные позиции 3 и 1. Текст не размножался; изменился порядок ссылок на него. Buffer, участок памяти с исходными bytes, должен оставаться доступным, а pointer, адрес результата, — вести к месту, куда можно записать позицию. Если сам текст изменился, прежний index больше нельзя считать подходящим без проверки. [Устройство и API libdivsufsort](https://github.com/y-256/libdivsufsort#api).
+
+<a id="reading-connection-unicode-text"></a>
+
+В текстовом index надо выбрать единицу позиции. [Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content) объясняет, почему offset в bytes не обязательно совпадает с номером воспринимаемого символа.
 
 <a id="reading-example-arrays-lists-suffix-search"></a>
 
@@ -602,7 +610,7 @@ text.search\libdivsufsort\divsufsort((cast: (const: @(text.search\libdivsufsort\
 text.search\libdivsufsort\sa_search((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]) 6 (cast: (const: @(text.search\libdivsufsort\sauchar_t)) @pattern[0]) 3 @suffixes[0] 6 @left)
 ```
 
-Два подходящих суффикса стоят рядом в index: ana и anana. Их исходные позиции — 3 и 1; порядок index не равен порядку в тексте.
+Два подходящих suffixes стоят рядом в index: ana и anana. Их исходные позиции — 3 и 1; порядок index не равен порядку в тексте.
 
 <a id="reading-figure-6"></a>
 
@@ -612,7 +620,7 @@ text.search\libdivsufsort\sa_search((cast: (const: @(text.search\libdivsufsort\s
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Программа, память и исполнение / Коллекции и поиск](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-collections) · [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-arrays-lists) · [Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-connection-arrays-lists) · [Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-connection-arrays-lists)
+**К разделам занимательного чтения:** [Программа, память и исполнение / Коллекции и поиск](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-collections) · [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-arrays-lists) · [Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-connection-arrays-lists) · [Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-connection-arrays-lists) · [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-arrays-lists) · [Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-connection-arrays-lists)
 
 <details>
 <summary>К разделам полной справки (786)</summary>

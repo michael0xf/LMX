@@ -20,21 +20,62 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Сети и защищённая связь / Криптографические механизмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-security) · [Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-connection-keys-randomness) · [Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru#reading-connection-keys-randomness)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Сети и защищённая связь / Криптографические механизмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-security)
+
+**encryption.ru.md**
+
+- [Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-connection-keys-randomness)
+
+**random-sampling.ru.md**
+
+- [Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru#reading-connection-keys-randomness)
+
+**public-key.ru.md**
+
+- [Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-connection-keys-randomness)
+
+**hash-authentication.ru.md**
+
+- [Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-connection-keys-randomness)
+
+**memory.ru.md**
+
+- [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-keys-randomness)
+
+**configuration.ru.md**
+
+- [Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru#reading-connection-keys-randomness)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt
 
-Случайные точки на картинке и secret key предъявляют разные требования. Красивое распределение ещё не означает, что следующий результат нельзя предсказать.
+Случайные точки на рисунке и secret key, секретный ключ, служат разным задачам. Для рисунка важна видимая случайность, для key — источник, предназначенный для криптографического использования. Проследим, как получить нужные bytes, разделить их назначения и закончить работу с ними.
 
-## Непредсказуемость важнее внешнего вида
+## Выбрать источник по назначению
 
-PRNG (pseudorandom number generator) вычисляет последовательность похожих на случайные значений из внутреннего состояния. Это удобно для simulation и повторяемых экспериментов. CSPRNG (cryptographically secure PRNG) дополнительно рассчитан на то, чтобы наблюдатель по уже выданным значениям не мог предсказать будущие при соблюдении условий алгоритма и его инициализации. Начальному состоянию нужна достаточная entropy — неопределённость для такого наблюдателя. Для ключей используют подходящий системный источник randomness, а не время запуска или короткий вручную выбранный seed. Проверки распределения чисел не доказывают стойкость к наблюдателю, который пытается восстановить внутреннее состояние.
+PRNG, pseudorandom number generator, вычисляет последовательность из внутреннего состояния. В simulation, моделировании, это удобно: сохранённый seed, начальное значение, позволяет повторить эксперимент. CSPRNG, cryptographically secure PRNG, — источник с договором, подходящим для криптографических задач. Для secret keys используют именно предназначенный для них системный или библиотечный API.
+
+Entropy здесь означает неопределённость исходного материала. Её не заменяют временем запуска или короткой выбранной вручную последовательностью. В примере libsodium сама обращается к подходящему источнику платформы; приложению нужно выбрать правильный вызов и проверить инициализацию. [Generating random data](https://doc.libsodium.org/generating_random_data).
 
 <a id="reading-connection-encryption"></a>
 
-[Encryption](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-content) — пример, где предсказуемые keys или неверное использование nonce могут разрушить обещания схемы.
+[Encryption API](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-content), функции шифрования library, задаёт отдельно key и nonce, параметр конкретного шифрования, вместе с их длинами и сроками использования.
+
+<a id="reading-connection-random-sampling"></a>
+
+[Random sampling](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru#reading-content), случайный выбор наблюдений или значений, показывает, почему воспроизводимый simulation generator и источник secret keys решают разные задачи.
+
+<a id="reading-connection-public-key"></a>
+
+У [public-key pair](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-content), связанных открытого и секретного ключей, исходный seed может воспроизвести ту же пару и потому хранится как секрет.
 
 <a id="reading-figure-1"></a>
 
@@ -49,13 +90,19 @@ PRNG (pseudorandom number generator) вычисляет последовател
 перевод [Cryptographically secure pseudorandom number generator, CSPRNG, или cryptographic…](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=A%20cryptographically%20secure%20pseudorandom%20number%20generator%20%28CSPRNG%29).
 
 
-## KDF преобразует исходный материал
+## Получить отдельные keys для отдельных задач
 
-Key derivation function (KDF) получает ключи из исходного секрета с заданными параметрами и назначением. HKDF позволяет получать из одного исходного секрета разные ключи, помеченные контекстом использования, а password-based KDF увеличивает стоимость перебора пароля. Salt не обязан быть секретным: он помогает разделять одинаковые пароли между записями. Ни один KDF не превращает известный противнику вход в неизвестный секрет.
+KDF, key derivation function, получает keys из исходного материала по заданным правилам. Master key — исходный секрет — может служить основой для нескольких subkeys, производных ключей. Context, метка назначения, различает, например, отправку данных и хранение файла. Так назначение становится частью входа функции.
 
-<a id="reading-connection-random-sampling"></a>
+HKDF — один из стандартизованных способов derivation из ключевого материала. Password KDF работает с другим видом входа, password, паролем. Salt — отдельное, обычно открытое значение derivation — хранится рядом с параметрами записи. Эти понятия помогают читать цитату ниже: требование к значению определяется его ролью. [Назначения key derivation](https://doc.libsodium.org/key_derivation). Упомянутый в цитате one-time pad использует отдельный одноразовый ключевой материал на всё сообщение; это самостоятельная схема со своим договором.
 
-[Random sampling](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru#reading-content) показывает, почему воспроизводимый simulation generator и источник секретных keys решают разные задачи.
+<a id="reading-connection-hash-authentication"></a>
+
+Для [MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-content), проверки сообщения с общим секретом, назначение key и выбранную функцию проверки сохраняют вместе, чтобы стороны выполняли одну операцию.
+
+<a id="reading-connection-configuration"></a>
+
+Параметры derivation становятся частью [configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru#reading-content), проверяемых настроек с определённым назначением.
 
 <a id="reading-figure-2"></a>
 
@@ -70,9 +117,18 @@ Context separation в KDF не позволяет случайно считат�
 перевод [Требуемое «качество» randomness зависит от применения. Например, nonce…](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=The%20%22quality%22%20of%20the%20randomness%20required%20for%20these%20applications%20varies.).
 
 
-## У каждого параметра своё требование
+<a id="reading-quote-4"></a>
 
-Key, nonce, salt и identifier могут выглядеть как похожие блоки bytes, но требования различаются. Где-то нужна непредсказуемость, где-то уникальность, а где-то оба свойства. Эти условия проверяют по конкретному construction. Затем учитывают lifecycle: хранение, доступ, обновление и уничтожение ключей. Хороший источник randomness решает только начало этой истории.
+> Несколько secret subkeys можно получить из одного master key.
+
+перевод [Несколько…](https://doc.libsodium.org/key_derivation#deriving-keys-from-a-single-high-entropy-key).
+
+
+## Одинаковая длина не означает одинаковую роль
+
+Key хранит секрет для выбранной операции. Nonce — дополнительный параметр отдельного применения схемы; требования к его подготовке задаёт конкретный API. Salt разделяет записи при derivation, а identifier просто называет объект или событие. Эти блоки могут выглядеть одинаково, но у каждого собственный договор.
+
+Перед заполнением buffer, области памяти, приложение фиксирует роль, длину, правила повторного использования и необходимость секретности. Затем определяет lifecycle: кто читает данные, когда они заменяются и когда перестают быть нужны. Хорошая функция генерации — только один шаг этого порядка.
 
 <a id="reading-figure-3"></a>
 
@@ -80,9 +136,11 @@ Key, nonce, salt и identifier могут выглядеть как похожи
 
 Key требует подходящей непредсказуемости, требования к nonce определяет выбранная схема, а salt разделяет записи с одинаковыми passwords. Это карта разных назначений, а не разрешение применять одно правило генерации ко всем блокам bytes.
 
-## Uniform range не получается любым remainder
+## Выбрать один из шести вариантов
 
-Uniform distribution даёт одинаковую вероятность каждому допустимому результату. Если диапазон исходного random integer не делится на 6, операция remainder по 6 распределяет некоторые результаты чуть чаще. Library operation randombytes_uniform учитывает это условие. CSPRNG, Cryptographically Secure Pseudorandom Number Generator, нужен ещё для непредсказуемости: равномерная картинка результатов сама по себе не доказывает, что следующий value нельзя угадать. [libsodium randomness](https://doc.libsodium.org/generating_random_data).
+Uniform distribution означает одинаковую вероятность каждого допустимого результата. Для array из шести элементов нужны indices от `0` до `5`. Вызов `randombytes_uniform(6)` сразу выражает именно это требование, а прибавление единицы превращает index в число `1..6` для игрального кубика.
+
+Это удобнее самодельного преобразования большого random integer: API уже определяет границы и равномерный выбор. Upper bound, верхняя граница, в этом вызове исключена. Для заполнения secret key используется другой вызов, `randombytes_buf`, который получает buffer и его точную длину.
 
 <a id="reading-quote-3"></a>
 
@@ -95,7 +153,7 @@ Uniform distribution даёт одинаковую вероятность каж
 
 ### Получить secret material
 
-Фрагмент инициализирует libsodium и заполняет key тридцатью двумя bytes.
+После успешной инициализации libsodium выделяется `key` на 32 bytes. `randombytes_buf` получает его адрес и точную длину.
 
 ```lmx
 crypto.libsodium\init()
@@ -103,7 +161,7 @@ key :[32]uchar
 random.libsodium\randombytes_buf(@key[0] 32)
 ```
 
-Library заполняет buffer непредсказуемыми bytes. Вводить собственный seed из времени или номера процесса для этой операции не требуется.
+Library заполняет область данными из предусмотренного источника. Собственный seed из времени или номера процесса для этого вызова не нужен.
 
 <a id="reading-figure-4"></a>
 
@@ -115,14 +173,14 @@ Binary key хранится с явной длиной и может содер�
 
 ### Выбрать один из шести индексов
 
-Нужен равновероятный index для array из шести элементов.
+После инициализации library выбирается index для шести элементов. Верхняя граница `6` в `randombytes_uniform` не входит в результат.
 
 ```lmx
 index :uint32_t random.libsodium\randombytes_uniform(6)
 face :uint32_t (index + 1)
 ```
 
-index принимает 0, 1, 2, 3, 4 или 5; 6 исключено. Прибавление единицы даёт face от 1 до 6 для обычного игрального кубика.
+Возможны `0, 1, 2, 3, 4, 5`. Следующая строка прибавляет единицу и даёт обычные faces кубика от `1` до `6`.
 
 <a id="reading-figure-5"></a>
 
@@ -130,15 +188,21 @@ index принимает 0, 1, 2, 3, 4 или 5; 6 исключено. Приб�
 
 Все шесть indices равноправны; для faces 1–6 нужен отдельный сдвиг.
 
-## HKDF и password KDF начинают с разных inputs
+## Сохранить параметры и убрать ненужные copies
 
-HKDF получает keys из уже достаточно сильного key material; context labels позволяют разделить назначения, например sending и receiving. PBKDF2 работает с password и намеренно повторяет вычисления, повышая цену перебора. Salt — отдельное, обычно открытое значение для такого derivation; он не превращает слабый password в случайный secret key. Поэтому выбор KDF начинается с происхождения input, а не с нужной длины output.
+Для воспроизводимого derivation нужны согласованные параметры: схема KDF, salt, context и размер результата. Для password KDF дополнительно выбирают предусмотренные library параметры работы и памяти. PBKDF2 и HKDF начинают с разных условий и не заменяют друг друга по совпадению длины output.
+
+Когда конкретная copy key больше не нужна, её очищают предназначенной операцией library. Такой вызов знает только указанную область; временные copies и logs, записи журналов, живут отдельно. Поэтому секретный материал стараются не копировать без необходимости. Очищенный buffer уже не используют как прежний key.
+
+<a id="reading-connection-memory"></a>
+
+[Memory ownership](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content) определяет ответственность за сохранение и освобождение памяти: кто отвечает за каждую copy и когда она больше не нужна.
 
 <a id="reading-example-keys-randomness-erase"></a>
 
 ### Завершить lifetime secret buffer
 
-key — тот же writable buffer на 32 bytes; эта copy больше не нужна.
+Учебное заполнение отмечает конкретный writable buffer на 32 bytes. Затем `memzero` очищает именно эту область, когда её прежнее содержимое больше не нужно.
 
 ```lmx
 key :[32]uchar
@@ -149,7 +213,7 @@ while: i < 32
 crypto.libsodium\memzero(@key[0] 32)
 ```
 
-Очищается выбранная область. Временные copies и logs не исчезают от этого вызова; удобнее не создавать лишних copies secret material.
+Очистка не ищет другие copies. Их срок жизни определяют отдельно; после вызова этот buffer не представляет прежний key.
 
 <a id="reading-figure-6"></a>
 
@@ -159,7 +223,38 @@ crypto.libsodium\memzero(@key[0] 32)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Сети и защищённая связь / Криптографические механизмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-security) · [Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-connection-keys-randomness) · [Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru#reading-connection-keys-randomness)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Сети и защищённая связь / Криптографические механизмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-security)
+
+**encryption.ru.md**
+
+- [Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-connection-keys-randomness)
+
+**random-sampling.ru.md**
+
+- [Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru#reading-connection-keys-randomness)
+
+**public-key.ru.md**
+
+- [Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-connection-keys-randomness)
+
+**hash-authentication.ru.md**
+
+- [Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-connection-keys-randomness)
+
+**memory.ru.md**
+
+- [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-keys-randomness)
+
+**configuration.ru.md**
+
+- [Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru#reading-connection-keys-randomness)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (86)</summary>
@@ -289,6 +384,10 @@ crypto.libsodium\memzero(@key[0] 32)
 
 3. libsodium — Generating random data — перевод [randombytes\_uniform() возвращает непредсказуемое значение от 0 до upper\_bound…](https://doc.libsodium.org/generating_random_data#:~:text=The%20randombytes_uniform%28%29%20function%20returns%20an%20unpredictable%20value%20between%200%20and%20upper_bound%20%28excluded%29.).
 
+<a id="reading-source-4"></a>
+
+4. libsodium — Key derivation — перевод [Несколько…](https://doc.libsodium.org/key_derivation#deriving-keys-from-a-single-high-entropy-key).
+
 <details>
 <summary>Связанные материалы (14)</summary>
 
@@ -313,5 +412,7 @@ crypto.libsodium\memzero(@key[0] 32)
 Wikipedia contributors: [Cryptographically secure pseudorandom number generator — авторы и история изменений](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 libsodium contributors: [libsodium — Generating random data](https://doc.libsodium.org/generating_random_data). [Условия источника](https://doc.libsodium.org/generating_random_data).
+
+libsodium contributors: [libsodium — Key derivation](https://doc.libsodium.org/key_derivation). [Условия источника](https://doc.libsodium.org/key_derivation).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

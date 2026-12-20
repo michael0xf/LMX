@@ -573,21 +573,27 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Sound, signals and transmission / Digital audio](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-audio) · [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-audio-formats) · [How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-connection-audio-formats) · [How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-connection-audio-formats)
+**Back to Reading for the Curious:** [Sound, signals and transmission / Digital audio](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-audio) · [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-audio-formats) · [How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-connection-audio-formats) · [How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-connection-audio-formats) · [How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-connection-audio-formats)
 
 <a id="reading-content"></a>
 
 # How audio codecs and containers preserve and reconstruct sound
 
-An audio codec encodes and reconstructs sound. A container packages streams and their descriptions. Recovering audible sound requires both a decoding method and an output sample format: channels, sample rate and the representation of each value.
+An audio file must communicate not only numbers but how to read them. An audio codec specifies rules for encoding and reconstructing sound. A container stores streams, sequences of data, with descriptions of their structure. After decoding, the application receives samples, numerical sound-signal values, and must determine their times and channels, the recording’s separate signals.
 
 ## Content and packaging
 
-WAV can hold different audio representations, though PCM, pulse-code modulation, is common: each sample is stored as a numerical amplitude. FLAC uses lossless encoding; MP3 and Vorbis describe audio streams differently. A file extension alone does not specify the sample format. The decoder must establish channel count, sample rate, bit depth and data layout; the application must preserve their meaning when passing samples onwards.
+WAV is an audio-container format. It often holds PCM, pulse-code modulation, which records amplitude as successive numerical samples. Sample rate states the number of samples per channel each second; bit depth describes their numerical precision. LPCM in the quotation means linear PCM, where equal numerical steps represent equal amplitude changes.
+
+WAV can also hold other representations. A decoder—the reconstruction program—therefore reads the header, the file’s descriptive beginning, instead of guessing from the extension. The article’s audio bitstream is a sequence of bits carrying sound under a chosen format’s rules. Once those rules are known, samples can pass to the next stage with their meaning intact.
 
 <a id="reading-connection-digital-audio"></a>
 
-Decoding produces [digital audio samples](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content), whose rate and channels determine subsequent processing.
+[Digital audio](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content) explains how different channels’ samples form one audio frame, a set of values for a shared instant.
+
+<a id="reading-connection-files-paths"></a>
+
+A [file path](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-content) locates a file, but its extension does not replace reading the header. A name and the actual audio format are different information.
 
 <a id="reading-figure-1"></a>
 
@@ -606,11 +612,13 @@ WAV specifies a storage format; determining its actual audio encoding still requ
 
 ## What compression preserves
 
-Lossless compression reconstructs the original sample values; FLAC follows this approach. Lossy compression, such as MP3, permits changes to reduce size. Bitrate is the number of encoded bits per second; it does not replace source quality or codec settings. Repeated lossy encoding cannot recover details already lost. Comparing decoded PCM separates changes in sound from differences in metadata or packaging.
+Lossless compression can recover the original sample values exactly; FLAC follows this approach. Lossy compression permits changes to reduce the stream size; MP3 and Vorbis belong to this family. Bitrate, the number of encoded bits per second, describes data consumption rather than directly measuring quality. Repeated lossy encoding may add changes and does not recover earlier detail. A timestamp, a time marker, adds another dimension: it lets audio and video share a timeline.
+
+The next passage mentions ADPCM, adaptive differential pulse-code modulation, which represents sound using adaptively encoded differences and is one possible WAV payload. It reinforces the original point: container and codec must be identified separately. Metadata—titles, labels and other descriptive information—may also differ while decoding yields identical samples.
 
 <a id="reading-connection-compression"></a>
 
-[Compression](../read.html?doc=html/reading/compression.en.md&lang=en#reading-content) explains why encoded file size differs from the volume of reconstructed samples.
+[Compression](../read.html?doc=html/reading/compression.en.md&lang=en#reading-content), making a data representation smaller, explains why a small file can produce a large sample sequence. Lossless and lossy methods impose different requirements on that sequence.
 
 <a id="reading-figure-3"></a>
 
@@ -629,11 +637,13 @@ A familiar container name does not guarantee one particular codec.
 
 ## Playback needs a shared timeline
 
-Correct values also need timestamps identifying playback time. These synchronize speech and pictures, support seeking and expose gaps. Loading an entire file and streaming it place different demands on memory. A playback chain includes container parsing, decoding, queues and output devices; trouble anywhere along it may appear as a delay.
+Correct samples must also arrive at the correct time. The timestamp places a data portion on a shared playback timeline, for example to align lip movement with speech. Streaming prepares data in portions; a buffer holds each portion until output. Delay can arise from reading the container, decoder work or waiting in a queue.
+
+The first example removes the output device and checks the storage path itself: four mono samples, a single channel, are written to WAV and read back. PCM16 means sixteen bits per sample, so the payload occupies eight bytes. The round trip—writing followed by reading—compares those values without requiring every byte of the new file to match another WAV file.
 
 <a id="reading-connection-video-frames"></a>
 
-[Video frames](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-content) have presentation times of their own; decode order can differ from display order.
+[Video frames](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-content), individual sequence pictures, have presentation times that may differ from reconstruction order. Audio synchronization follows presentation time.
 
 <a id="reading-figure-2"></a>
 
@@ -645,7 +655,7 @@ Both streams must relate their data to a shared timeline.
 
 ### A WAV round trip in memory
 
-The prepared data is mono PCM16 [−1000,0,1000,2000] at 8 kHz.
+Four mono PCM16 samples [−1000,0,1000,2000] at 8 kHz are prepared as the starting point for writing and reading back.
 
 ```lmx
 Standard\assert(audio.dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
@@ -669,7 +679,9 @@ The writer and reader preserve all eight original PCM bytes.
 
 ## Compare decoded samples
 
-The WAV and FLAC fixtures contain the same four mono samples: [−1000, 0, 1000, 2000] at 8 kHz. Comparing decoded samples checks audio preservation independently of headers and packaging. A lossless codec, a reversible compression method, must recover those values. Two valid files can differ in metadata or encoding bytes yet produce identical decoded samples.
+Now the same four values, [−1000, 0, 1000, 2000], come from a FLAC fixture, a prepared example file. An 8 kHz sample rate means eight thousand samples per channel each second. Matching decoded PCM, the reconstructed numerical sequence, confirms preserved audio independently of packaging and metadata.
+
+An audio frame contains one sample per channel at one instant; in mono, a frame contains just one value. After four frames, the next read returns zero because the data has ended. This is EOF, end of file, the normal end of the available recording; decoding errors must be distinguished according to the particular API’s rules.
 
 <a id="reading-quote-3"></a>
 
@@ -682,7 +694,7 @@ The WAV and FLAC fixtures contain the same four mono samples: [−1000, 0, 1000,
 
 ### FLAC returns the same samples
 
-SystemsFixtures supplies the matching small FLAC file.
+SystemsFixtures provides a small FLAC with the same samples. Its decoded result can be compared with the preceding WAV round trip.
 
 ```lmx
 decoder :@audio.dr_flac\drflac audio.dr_flac\drflac_open_memory(@(SystemsFixtures\flac[0]) length(SystemsFixtures\flac) 0)
@@ -706,13 +718,22 @@ After four frames the next read returns zero: no frames remain.
 
 ## The output format is part of decoding
 
-Decoding MP3 or Vorbis does not require immediate conversion to signed 16-bit PCM. A decoder may output float samples; integer conversion then needs rounding and range handling. Read the decoded sample rate and channel count too. Correct samples can otherwise play at the wrong speed or with mixed-up stereo channels. End of file, the end of available frames, is distinct from a decoding error.
+A codec’s stored format can differ from a decoder’s output format. Float samples use floating-point numbers; signed integer PCM uses signed integers. A decoder may return float even when the underlying content is integer-valued. FLAC’s documentation separately states a limitation of the format itself: it does not store floating-point samples. That does not prevent an application from representing reconstructed values as float.
+
+The final example performs a separate conversion of numerical representation, float to PCM16. Rounding and range limiting are required; the positive limit of 32767 differs from the magnitude of the negative limit, −32768. Sample rate and channel count do not automatically change. Obtaining the intended numbers, representing them in memory and playing them at the correct time are three parts of one chain.
+
+<a id="reading-quote-4"></a>
+
+> FLAC does not support floating point samples.
+
+[FLAC does…](https://xiph.org/flac/faq.html#:~:text=FLAC%20does%20not%20support%20floating%20point%20samples).
+
 
 <a id="reading-example-audio-formats-lmx-3"></a>
 
 ### Decoder output has a format
 
-This is float-to-PCM16 conversion, not a complete MP3 decode.
+This fragment separately converts existing float samples to PCM16. It does not run a complete MP3 decoder.
 
 ```lmx
 samples :[]float [-1.0, -0.5, 0.0, 0.5, 1.0]
@@ -734,7 +755,7 @@ Changing sample representation is a separate operation after decoding.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Sound, signals and transmission / Digital audio](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-audio) · [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-audio-formats) · [How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-connection-audio-formats) · [How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-connection-audio-formats)
+**Back to Reading for the Curious:** [Sound, signals and transmission / Digital audio](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-audio) · [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-audio-formats) · [How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-connection-audio-formats) · [How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-connection-audio-formats) · [How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-connection-audio-formats)
 
 <details>
 <summary>Back to the full reference (200)</summary>
@@ -980,6 +1001,10 @@ Sources, translations and rights
 <a id="reading-source-3"></a>
 
 3. dr\_wav: writing — [dr\_wav can also be used to output WAV…](https://github.com/mackron/dr_libs/blob/master/dr_wav.h#L59-L60).
+
+<a id="reading-source-4"></a>
+
+4. FLAC FAQ — Supported sample types — [FLAC does…](https://xiph.org/flac/faq.html#:~:text=FLAC%20does%20not%20support%20floating%20point%20samples).
 
 <details>
 <summary>Related materials (567)</summary>
@@ -1558,5 +1583,7 @@ Sources, translations and rights
 Wikipedia contributors: [WAV — contributors and revision history](https://en.wikipedia.org/wiki/WAV?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 David Reid: [dr\_wav: writing](https://github.com/mackron/dr_libs/blob/master/dr_wav.h). [Public domain](https://github.com/mackron/dr_libs/blob/master/dr_wav.h#L1-L3).
+
+Xiph.Org Foundation: [FLAC FAQ — Supported sample types](https://xiph.org/flac/faq.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

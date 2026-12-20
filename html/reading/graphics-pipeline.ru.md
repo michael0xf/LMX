@@ -1744,21 +1744,23 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Геометрия и игровые миры](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-worlds) · [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-graphics-pipeline) · [Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-connection-graphics-pipeline) · [Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-connection-graphics-pipeline)
+**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Геометрия и игровые миры](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-worlds) · [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-graphics-pipeline) · [Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-connection-graphics-pipeline) · [Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-connection-graphics-pipeline) · [Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru#reading-connection-graphics-pipeline) · [Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru#reading-connection-graphics-pipeline)
 
 <a id="reading-content"></a>
 
 # Как graphics pipeline превращает geometry сцены в изображение
 
-Graphics pipeline — последовательность этапов получения изображения из сцены. В файле лежат координаты и материалы, а экран ждёт цвета pixels; преобразования и проверки видимости соединяют эти два представления.
+В файле сцены лежат координаты предметов, а экрану нужны цвета pixels — отдельных элементов изображения. Graphics pipeline — последовательность этапов, соединяющих эти представления. Проследим один предмет: поставим его перед камерой, найдём покрытые им места на экране и решим, какие из них останутся видимыми.
 
 ## От объекта к камере
 
-Vertices — точки, задающие геометрию модели, — сначала записаны в её собственной системе координат. Преобразования размещают объект в сцене и описывают взгляд камеры. Проекция переводит видимое пространство к изображению. Порядок преобразований имеет значение: повернуть предмет вокруг собственного центра и повернуть его уже после переноса — разные действия с разными результатами.
+Vertex, во множественном числе vertices, — точка, участвующая в описании поверхности модели. Сначала её координаты local: они измерены относительно самой модели. Transform, преобразование координат, размещает модель в world — общей системе сцены. View описывает взгляд камеры, а projection переводит видимое пространство к плоскости изображения. Позже rasterization сопоставит эту геометрию с экранной сеткой; на схеме она обозначает переход от форм к покрытым позициям.
+
+Порядок этих действий важен. Если сначала повернуть предмет вокруг начала координат, а затем перенести, он окажется в другом месте, чем после тех же действий в обратном порядке. В дальнейшем shader, небольшая программа отдельного этапа графики, может выполнять такие вычисления для каждой vertex. Так описание graphics pipeline из статьи получает конкретное начало: из локальных точек получается геометрия, видимая камере.
 
 <a id="reading-connection-vectors-transforms"></a>
 
-[Vectors и transformations](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content) объясняют, как одни и те же вершины описываются в разных системах координат.
+[Vectors и transformations](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content) подробнее показывают, как меняется описание точки при переносе или повороте и почему порядок этих действий важен.
 
 <a id="reading-figure-1"></a>
 
@@ -1775,11 +1777,17 @@ Vertices — точки, задающие геометрию модели, — �
 
 ## От треугольника к фрагментам
 
-Clipping убирает части за пределами видимой области. Rasterization определяет покрываемые позиции pixels и создаёт фрагменты, для которых вычисляются цвет и другие значения. Один pixel может получить несколько кандидатов. Depth test сравнивает глубину нового fragment с уже сохранённой и помогает выбрать видимую поверхность; blending задаёт, как новый цвет соединяется с уже накопленным.
+Clipping убирает части геометрии за допустимыми границами. Rasterization сопоставляет оставшиеся triangles, треугольники поверхности, с экранной сеткой и порождает fragments. Fragment — кандидат на вклад в изображение, с позицией, глубиной и другими данными; он ещё не равен окончательному pixel. Fragment shader вычисляет цвет и другие выходные значения для таких кандидатов.
+
+Depth test сравнивает новую глубину с сохранённой, а blending смешивает новый цвет с уже накопленным. Пока один участок проходит эти этапы, другой может находиться на более раннем. Именно это перекрытие работы объясняет слово pipeline в следующей цитате: логический порядок сохраняется, но устройство не обязано обрабатывать всю сцену строго по одному этапу за раз.
 
 <a id="reading-connection-sprites"></a>
 
-[Sprites](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-content) дают небольшой практический пример: выбрать изображение, задать geometry и получить pixels.
+[Sprites](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-content), отдельные картинки в сцене, дают небольшой пример того же пути: выбрать изображение, определить покрытие и совместить его с фоном.
+
+<a id="reading-connection-random-sampling"></a>
+
+[Sampling — выбор точек оценки](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru#reading-content) связывает непрерывную геометрию с конечным изображением. Случайные и специально распределённые точки могут давать разные рисунки ошибки.
 
 <a id="reading-figure-2"></a>
 
@@ -1796,11 +1804,17 @@ Clipping убирает части за пределами видимой обл
 
 ## Почему важна организация работы
 
-Приложение подготавливает данные и команды, а графическое устройство выполняет множество однотипных операций. Частые смены ресурсов или состояния могут мешать эффективной работе. OpenGL и Vulkan предлагают разные способы управления этим процессом, но чтение конкретного интерфейса начинается с общих вопросов: какие данные нужны этапу и когда они становятся доступны следующему.
+Приложение готовит данные и команды, а graphics hardware — устройство обработки графики — выполняет работу над ними. Texture хранит изображение или другую сетку значений, которую можно читать при рисовании. Mesh объединяет vertices и связи между ними. Данные mesh и texture можно переиспользовать, поэтому способ их организации влияет на число загрузок и переключений между командами.
+
+OpenGL и Vulkan — программные интерфейсы управления графикой — по-разному распределяют обязанности между приложением и устройством. Но перед вызовами полезно задать один вопрос: какие данные уже существуют? В примере OBJ, текстового формата геометрии, файл содержит три vertices и одну грань. Indices — номера выбранных vertices — связывают их в triangle. Чтение такой связи ещё не создаёт texture или shader и не рисует сцену.
 
 <a id="reading-connection-pixels"></a>
 
-Тема [pixels](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-content) объясняет, в каких величинах хранится конечный результат rendering.
+После получения картинки тема [pixels](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-content) помогает прочитать результат: что означают компоненты цвета и как строки размещены в памяти.
+
+<a id="reading-connection-threads-locks"></a>
+
+Подготовка и использование общих данных подчиняются тем же вопросам, что у [threads](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru#reading-content): когда запись закончена и когда память снова можно менять. Параллельная работа не отменяет этих зависимостей.
 
 <a id="reading-figure-3"></a>
 
@@ -1812,7 +1826,7 @@ Clipping убирает части за пределами видимой обл
 
 ### Indices собирают одну грань
 
-triangle.obj уже содержит vertices (0,0,0), (2,0,0), (0,3,0).
+Файл triangle.obj уже содержит vertices (0,0,0), (2,0,0), (0,3,0). Чтение связывает их в одну грань по сохранённым indices.
 
 ```lmx
 mesh :@image.scene\fast_obj\fastObjMesh image.scene\fast_obj_read("triangle.obj")
@@ -1832,9 +1846,11 @@ image.scene\fast_obj_destroy(mesh)
 
 Три indices выбирают существующие vertices; texture и shader не создаются.
 
-## Три vertices ещё не описывают готовую картинку
+## Как объект получает место в сцене
 
-Mesh — набор vertices и связей между ними. В маленьком OBJ есть три позиции и одна грань с indices 1, 2, 3. Index выбирает vertex; он не является экранной координатой. В glTF отдельный node задаёт transform объекта. Поэтому загрузка mesh, положение объекта и его изображение на экране — три разных результата: успешное чтение файла не подтверждает работу shader или вывода.
+Следующий шаг — разместить прочитанный объект. В glTF, формате передачи сцен и моделей, node — элемент дерева сцены — хранит transform и может ссылаться на mesh. Родительские transforms тоже влияют на положение. World matrix, таблица чисел для перехода в общие координаты, объединяет нужные преобразования.
+
+В примере node задаёт translation, перенос, на (2, 3, 4). Операция библиотеки получает итоговую matrix; расположение translation в элементах 12, 13 и 14 относится к соглашению этой библиотеки. Подпись «mathematical rows» на рисунке показывает математические строки, а не другой порядок хранения. Геометрия уже получила положение, но ещё должна пройти этапы получения изображения. Выдержка из Vulkan ниже связывает этот шаг с vertex shader.
 
 <a id="reading-quote-3"></a>
 
@@ -1847,7 +1863,7 @@ Mesh — набор vertices и связей между ними. В мален�
 
 ### Node добавляет translation
 
-JSON задаёт один node с translation [2, 3, 4]; options обнулены, matrix выделена.
+JSON, текстовое описание данных, задаёт один node с translation [2, 3, 4]. Options предварительно обнулены, память для итоговой matrix выделена.
 
 ```lmx
 Standard\assert(image.scene\cgltf_parse(@options, @json[0], Standard\strlen(@json[0]), @data) = CgltfNative.cgltf_result_success())
@@ -1870,13 +1886,22 @@ World matrix содержит translation в элементах 12, 13 и 14.
 
 ## Fragment может не стать видимым pixel
 
-Depth test — сравнение глубины нового fragment с уже сохранённой глубиной. Он помогает выбрать ближайшую поверхность, когда несколько triangles покрывают одну клетку. Но полупрозрачность требует ещё и правил blending, смешивания цветов. OpenGL и Vulkan организуют эти операции через состояния и команды; для чтения рисунка достаточно следить за тремя вопросами: что покрывает клетку, что проходит проверку и как соединяются цвета.
+Вернёмся к fragment: даже правильно преобразованный triangle может оказаться закрытым другим. Depth buffer хранит глубины, с которыми сравнивают новые кандидаты. При обычной настройке depth test сохраняет видимую ближайшую поверхность; фактическое правило сравнения задаёт приложение. С полупрозрачностью этого недостаточно: blending и порядок рисования определяют смешанный цвет. [OpenGL: depth test](https://wikis.khronos.org/opengl/Depth_Test).
+
+Последний пример проверяет самый ранний шаг этого пути отдельно от рисования. Homogeneous coordinates добавляют четвёртую компоненту: у обычной точки она равна 1, чтобы matrix могла выразить translation. Local point (1, 2, 3) после переноса (10, −2, 5) становится world point (11, 0, 8). Inverse — обратное преобразование — возвращает её назад. Проверив координаты на маленьком примере, легче понять, на каком последующем этапе изменился видимый результат.
+
+<a id="reading-quote-4"></a>
+
+> Если проверка не пройдена, fragment отбрасывается.
+
+перевод [Если проверка…](https://wikis.khronos.org/opengl/Depth_Test#:~:text=If%20the%20test%20fails%2C%20the%20fragment%20is%20discarded).
+
 
 <a id="reading-example-graphics-pipeline-lmx-3"></a>
 
 ### Точка проходит туда и обратно
 
-local = (1, 2, 3, 1); matrices и output vectors объявлены.
+Точка local записана homogeneous coordinates (1, 2, 3, 1). Matrices и output vectors, принимающие результаты, уже объявлены.
 
 ```lmx
 math.linear\mat4x4_translate(transform, 10.0, -2.0, 5.0)
@@ -1900,7 +1925,7 @@ Translation (10, −2, 5) даёт world (11, 0, 8); inverse восстанав�
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Геометрия и игровые миры](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-worlds) · [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-graphics-pipeline) · [Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-connection-graphics-pipeline) · [Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-connection-graphics-pipeline)
+**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Геометрия и игровые миры](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-worlds) · [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-graphics-pipeline) · [Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-connection-graphics-pipeline) · [Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-connection-graphics-pipeline) · [Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru#reading-connection-graphics-pipeline) · [Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru#reading-connection-graphics-pipeline)
 
 <details>
 <summary>К разделам полной справки (7552)</summary>
@@ -9550,6 +9575,10 @@ Translation (10, −2, 5) даёт world (11, 0, 8); inverse восстанав�
 
 3. Vulkan Specification: pipelines — перевод [На следующем этапе, Vertex Shader, vertices могут преобразовываться…](https://docs.vulkan.org/spec/latest/chapters/pipelines.html#:~:text=In%20the%20next%20stage%20%28Vertex%20Shader%29%20vertices%20can%20be%20transformed).
 
+<a id="reading-source-4"></a>
+
+4. OpenGL Wiki — Depth Test — перевод [Если проверка…](https://wikis.khronos.org/opengl/Depth_Test#:~:text=If%20the%20test%20fails%2C%20the%20fragment%20is%20discarded).
+
 <details>
 <summary>Связанные материалы (1738)</summary>
 
@@ -11298,5 +11327,7 @@ Translation (10, −2, 5) даёт world (11, 0, 8); inverse восстанав�
 Wikipedia contributors: [Graphics pipeline — авторы и история изменений](https://en.wikipedia.org/wiki/Graphics_pipeline?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Khronos Group: [Vulkan Specification: pipelines](https://docs.vulkan.org/spec/latest/chapters/pipelines.html). [Условия источника](https://docs.vulkan.org/spec/latest/chapters/pipelines.html).
+
+Khronos Group and OpenGL Wiki contributors: [OpenGL Wiki — Depth Test](https://wikis.khronos.org/opengl/Depth_Test).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

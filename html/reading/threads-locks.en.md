@@ -210,17 +210,48 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Programs, memory and execution / Concurrent execution](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-execution) · [What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-connection-threads-locks) · [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-threads-locks)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Programs, memory and execution / Concurrent execution](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-execution)
+
+**portable-c.en.md**
+
+- [What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-connection-threads-locks)
+
+**events-async.en.md**
+
+- [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-threads-locks)
+
+**sql.en.md**
+
+- [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-threads-locks)
+
+**sockets.en.md**
+
+- [How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-connection-threads-locks)
+
+**mqtt.en.md**
+
+- [How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-connection-threads-locks)
+
+**graphics-pipeline.en.md**
+
+- [How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-connection-threads-locks)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How threads share work and coordinate access to data
 
-Two workers increase a shared counter at the same time. Both did the work, yet the number rises only once: another operation slipped between reading and writing.
+Two workers each add one to a shared counter whose value is 5. Each reads 5, adds one and writes 6. One increment is lost even though the individual actions look correct. Understanding why requires following their order.
 
-## Parallel or interleaved
+## Several paths of execution
 
-Threads divide work into several execution sequences. On one core they can take turns; on several cores they may run in parallel. Shared memory makes communication convenient but makes access order important. An operation that looks like one source line can contain several steps, with another thread running between them.
+A thread is a separate sequence of executed instructions. A process is a running program with its resources; it may contain several threads using shared memory. Thread-local variables instead hold a separate value for each thread. The scheduler selects which thread receives processor time. Concurrency means that tasks make progress during overlapping periods; parallelism means that they actually execute at the same time. Threads alternate on one core and may run in parallel on several. Alternation between reading and writing already suffices to lose an increment.
 
 <a id="reading-figure-1"></a>
 
@@ -237,9 +268,21 @@ A thread identifies independently scheduled execution, which is distinct from th
 [the smallest sequence of programmed instructions…](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=In%20computer%20science%2C%20a%20thread%20of%20execution).
 
 
-## A lock protects a rule
+## Protect the whole rule
 
-A mutex is a lock that admits only one thread at a time to a protected region. It helps preserve a shared invariant: a rule that related data must continue to satisfy. Removing an item and decreasing its stock count, for example, should appear as one coordinated change. Protecting writes while leaving related reads unprotected does not preserve the whole contract. Multiple locks need a consistent acquisition order to avoid circular waiting.
+A lock restricts access to shared work. A mutex is a lock owned by at most one thread at a time. A critical section is code executed under that protection: our example must include the read, increment and write together. An invariant is a rule that must hold after an update, such as agreement between a stock count and the issue list. Every participant must follow the same access agreement. Multiple mutexes need a consistent acquisition order to avoid deadlock, where each participant waits for a resource another holds.
+
+<a id="reading-connection-sql"></a>
+
+A [database transaction](../read.html?doc=html/reading/sql.en.md&lang=en#reading-content) groups related data changes into coordinated work. Mutexes and transactions act in different settings, but both require the rule being preserved to be explicit.
+
+<a id="reading-connection-mqtt"></a>
+
+An [MQTT client](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-content), a participant exchanging messages through an intermediary, uses shared state to connect sent messages, pending acknowledgements and event handlers.
+
+<a id="reading-connection-graphics-pipeline"></a>
+
+A [graphics pipeline](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-content) provides a concrete overlap example: the application prepares the next data portion while hardware processes the previous one.
 
 <a id="reading-figure-2"></a>
 
@@ -256,17 +299,21 @@ Shared process state makes coordination necessary even when the individual execu
 [the threads of a process share its executable…](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=The%20multiple%20threads%20of%20a%20given%20process).
 
 
-## Waiting belongs to the protocol
+## Waking up does not mean data is ready
 
-A condition variable lets a thread wait for notification that a required condition may have changed. After waking, the thread checks the condition again: notification does not guarantee that it still holds. Message queues can reduce shared mutable state. Shutdown, cancellation and waiting limits deserve the same attention as startup. A useful diagram shows not only who works, but also who can bring another participant’s wait to an end.
+A condition variable lets a thread wait for a condition to change, such as an item appearing in a message queue. The waiting thread releases the mutex while waiting, then reacquires it before returning and checks the condition again. A notification, a signal to a waiter, is a reason to look: another participant may already have taken the item, and a wakeup may occur without a useful change. POSIX, a standard for system interfaces, therefore requires reevaluation. Waiting rules must include shutdown too, or a closed queue can leave someone waiting forever.
 
 <a id="reading-connection-portable-c"></a>
 
-When porting concurrent code, check the guarantees of the chosen [standard library and platform API](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-content).
+When porting work shared by threads, check the guarantees of the chosen [platform API](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-content), the available system operations and their calling rules.
 
 <a id="reading-connection-events-async"></a>
 
-Some waiting can be expressed through an [event loop](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content), but data shared with other threads still needs synchronisation.
+An [event loop](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content) invokes short handlers for ready events. It can organize some waits without a dedicated waiting thread for every operation.
+
+<a id="reading-connection-sockets"></a>
+
+In a [network exchange](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-content), a slow reader limits the sender; waiting and completion belong in their shared contract.
 
 <a id="reading-figure-3"></a>
 
@@ -274,9 +321,16 @@ Some waiting can be expressed through an [event loop](../read.html?doc=html/read
 
 A notification wakes the waiting participant but does not replace the condition check. If the condition is still false after waking, the participant waits again; work proceeds only along the true branch.
 
-## Atomicity belongs to the chosen operation
+<a id="reading-quote-4"></a>
 
-Atomicity means an operation is observed as indivisible. Incrementing one counter can be atomic, while moving an item between two lists affects two states. A mutex protects a shared invariant, a rule that must hold after an update. A monitor groups protected state with its access rules; it organizes code rather than automatically making arbitrary operations safe. [POSIX mutex](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#DESCRIPTION).
+> the predicate should be re-evaluated upon such return.
+
+[the predicate…](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html#DESCRIPTION).
+
+
+## Atomic describes a particular action
+
+Atomicity makes a selected operation indivisible to observing threads. An atomic increment combines the update of one counter; it does not automatically combine an update to another variable. Coordinated changes to several parts need a wider agreement. A monitor groups protected state with operations that access it; a mutex can be part of that organization. Read the example’s result carefully: atomic increment returns the old value 7 while the counter itself already holds 8.
 
 <a id="reading-quote-3"></a>
 
@@ -325,9 +379,9 @@ The call returns the old value 7 while counter becomes 8. This atomic operation 
 
 This operation’s atomicity does not extend to neighbouring variables.
 
-## A semaphore counts permits
+## A permit and its data are different things
 
-A semaphore stores the number of available permits. A producer adds a permit after preparing an item; a consumer takes one before processing it. This differs from a mutex, where ownership and mutually exclusive access matter. A correct permit count does not say where data resides or who removes it from the queue. One protocol connects those parts, including shutdown and waiting threads.
+A semaphore counts available permits. A producer creates items and adds a permit after preparation; a consumer processes items and acquires a permit before working. Unlike a mutex, this accounts for the number of available actions. The semaphore does not itself select a queue entry or manage its memory. The queue, permit count and shutdown of waiting threads must describe one sequence: prepare, publish, process and release.
 
 <a id="reading-example-threads-locks-permit"></a>
 
@@ -350,7 +404,38 @@ Permit accounting and the queue structure must stay coordinated.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Programs, memory and execution / Concurrent execution](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-execution) · [What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-connection-threads-locks) · [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-threads-locks)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Programs, memory and execution / Concurrent execution](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-execution)
+
+**portable-c.en.md**
+
+- [What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-connection-threads-locks)
+
+**events-async.en.md**
+
+- [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-threads-locks)
+
+**sql.en.md**
+
+- [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-threads-locks)
+
+**sockets.en.md**
+
+- [How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-connection-threads-locks)
+
+**mqtt.en.md**
+
+- [How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-connection-threads-locks)
+
+**graphics-pipeline.en.md**
+
+- [How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-connection-threads-locks)
+
+</details>
 
 <details>
 <summary>Back to the full reference (630)</summary>
@@ -1042,6 +1127,10 @@ Sources, translations and rights
 
 3. POSIX — pthread\_mutex\_lock / unlock — [The pthread\_mutex\_unlock() function shall release the mutex object…](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#DESCRIPTION).
 
+<a id="reading-source-4"></a>
+
+4. POSIX — pthread\_cond\_wait — [the predicate…](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html#DESCRIPTION).
+
 <details>
 <summary>Related materials (204)</summary>
 
@@ -1256,5 +1345,7 @@ Sources, translations and rights
 Wikipedia contributors: [Thread (computing) — contributors and revision history](https://en.wikipedia.org/wiki/Thread_(computing)?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 The Open Group and IEEE; POSIX manual hosted by man7.org: [POSIX — pthread\_mutex\_lock / unlock](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html). [Source terms](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#COPYRIGHT).
+
+IEEE and The Open Group: [POSIX — pthread\_cond\_wait](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html). [Source terms](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html#COPYRIGHT).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

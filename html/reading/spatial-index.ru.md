@@ -201,21 +201,54 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Измерения, пространство и обучение / Карты и координаты](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-earth) · [Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-connection-spatial-index) · [Как collision detection находит пересечения, а triangulation делит контуры](../read.html?doc=html/reading/collisions.ru.md&lang=ru#reading-connection-spatial-index) · [Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-connection-spatial-index)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Измерения, пространство и обучение / Карты и координаты](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-earth)
+
+**arrays-lists.ru.md**
+
+- [Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-connection-spatial-index)
+
+**collisions.ru.md**
+
+- [Как collision detection находит пересечения, а triangulation делит контуры](../read.html?doc=html/reading/collisions.ru.md&lang=ru#reading-connection-spatial-index)
+
+**geodata.ru.md**
+
+- [Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-connection-spatial-index)
+
+**document-database.ru.md**
+
+- [Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-connection-spatial-index)
+
+**geodesy.ru.md**
+
+- [Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-connection-spatial-index)
+
+**embeddings.ru.md**
+
+- [Как embeddings и vector search находят похожие слова и объекты](../read.html?doc=html/reading/embeddings.ru.md&lang=ru#reading-connection-spatial-index)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как spatial grids и R-trees находят близкие объекты
 
-Spatial index — структура, которая помогает быстро отбирать объекты по положению. Вместо просмотра всей карты программа сначала ищет подходящие области, а затем уточняет ответ внутри них.
+Spatial index организует объекты по положению, чтобы не просматривать всю карту при каждом запросе. Сначала находятся подходящие области, затем проверяются объекты внутри них. Такой поиск нужен и географической карте, и сцене игры, и набору измерений.
 
-## Grid присваивает области адрес
+## Дать области адрес
 
-Пространство делят на cells, и положение получает адрес соответствующей cell. Иерархическая grid предлагает несколько уровней детализации: крупная область помогает начать поиск, мелкая уточняет положение. Global grids приспосабливают разбиение к поверхности Земли. Форма и соседство cells зависят от выбранной системы, поэтому их нельзя всегда считать обычными квадратами на плоскости.
+Grid — разбиение пространства на cells, отдельные области с адресами. Hierarchy соединяет уровни: coarse level использует крупные cells, fine level — мелкие. Global grid покрывает всю Землю и учитывает её поверхность, поэтому cells не обязаны вести себя как квадраты на плоскости.
+
+Recursive partition означает повторять разбиение уже полученных областей. Так появляется последовательность всё более подробных уровней. Подробность такого уровня называют resolution.
 
 <a id="reading-connection-arrays-lists"></a>
 
-Spatial index строится из [collections и trees](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content), но отбирает их части по геометрическим границам.
+Адреса cells и ветви дерева хранятся в [collections — наборах элементов](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content). Их организация определяет, какие части данных поиск может пропустить целиком.
 
 <a id="reading-figure-1"></a>
 
@@ -230,20 +263,6 @@ Spatial index строится из [collections и trees](../read.html?doc=html
 перевод [Discrete global grid (DGG) — mosaic, покрывающая всю…](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
 
 
-## R-tree группирует оболочки
-
-R-tree хранит ограничивающие прямоугольники объектов и группирует их в более крупные прямоугольники. Запрос пропускает ветви, которые не пересекают интересующую область. Такой подход удобен для объектов разного размера. Перекрытие оболочек может заставить проверить несколько ветвей, поэтому структура данных и распределение объектов влияют на стоимость конкретного поиска.
-
-<a id="reading-connection-collisions"></a>
-
-[Collision detection](../read.html?doc=html/reading/collisions.ru.md&lang=ru#reading-content) использует поиск кандидатов как первый этап, но затем отдельно проверяет реальные shapes.
-
-<a id="reading-figure-2"></a>
-
-![Группы ограничивающих областей](images/spatial-index-2.ru.svg)
-
-Ветви представляют группы объектов, которые можно отбросить целиком при несовпадении с запросом.
-
 <a id="reading-quote-2"></a>
 
 > Когда каждая cell grid подвергается recursive partition, возникает последовательность discrete global grids со всё более высоким разрешением. Получившуюся иерархическую grid называют hierarchical DGG, иногда global hierarchical tessellation или DGG system.
@@ -251,13 +270,39 @@ R-tree хранит ограничивающие прямоугольники о
 перевод [Когда каждая cell grid подвергается recursive partition, возникает…](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
 
 
-## Кандидат ещё требует проверки
+## Собрать соседние объекты в группы
 
-Попадание в соседнюю cell или пересекающийся rectangle даёт кандидата. Точное расстояние, принадлежность polygon и фильтры по свойствам вычисляют отдельно. Пограничные объекты могут затрагивать несколько областей, а движущиеся требуют обновления index. Полезно проверять запросы около границ cells и сравнивать небольшие примеры с полным перебором, чтобы увидеть пропуски.
+R-tree строит hierarchy иначе: вокруг каждого объекта хранится bounding rectangle, ограничивающий прямоугольник, а вокруг группы — общий прямоугольник. Если query, область запроса, не пересекает границу группы, вся ветвь пропускается.
+
+Это удобно для объектов разного размера. Прямоугольники групп могут перекрываться, поэтому один query иногда проходит несколько ветвей. Index ускоряет отбор, но не меняет геометрию самих объектов.
+
+<a id="reading-connection-collisions"></a>
+
+Тот же отбор используется в [collision detection — проверке столкновений](../read.html?doc=html/reading/collisions.ru.md&lang=ru#reading-content). R-tree сокращает число пар, после чего проверяется геометрия каждой оставшейся пары.
+
+<a id="reading-figure-2"></a>
+
+![Группы ограничивающих областей](images/spatial-index-2.ru.svg)
+
+Ветви представляют группы объектов, которые можно отбросить целиком при несовпадении с запросом.
+
+## Отобрать кандидатов, затем уточнить ответ
+
+Пересечение bounds — ограничивающих областей — даёт кандидата. Точный radius, расстояние до точки, или принадлежность polygon, многоугольной области, проверяют отдельно. На рисунке cell пересекает круг, хотя одна из её точек лежит снаружи.
+
+Начнём с двух самих прямоугольников: A = [0, 1]² и B = [3, 4]². Query = [0.5, 1.5]² пересекает только A. Здесь простая форма позволяет сразу проверить найденный ID, идентификатор объекта.
 
 <a id="reading-connection-geodata"></a>
 
-[Geodata](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-content) связывает геометрические объекты с CRS и описательными атрибутами, которые возвращает запрос.
+У [geodata, географических данных](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-content), форма связана с описанием координат и attributes. Возвращая кандидата, запрос должен сохранить и эту связь, а не только его bounds.
+
+<a id="reading-connection-document-database"></a>
+
+В [database query](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-content), запросе на выбор данных, index тоже помогает найти кандидатов, сохраняя необходимость проверить полное условие запроса.
+
+<a id="reading-connection-embeddings"></a>
+
+В [embedding search, поиске по числовым представлениям](../read.html?doc=html/reading/embeddings.ru.md&lang=ru#reading-content), ближайший кандидат тоже не всегда окончательный ответ. Помимо расстояния могут действовать условия по свойствам исходного объекта.
 
 <a id="reading-figure-3"></a>
 
@@ -269,7 +314,7 @@ R-tree хранит ограничивающие прямоугольники о
 
 ### Найти rectangle A
 
-A=[0,1]², B=[3,4]², query=[0.5,1.5]²; tree и callback готовы.
+tree уже создан. Callback, вызываемая поиском функция, собирает ID совпавших объектов; result хранит число совпадений и найденные ID.
 
 ```lmx
 Standard\assert(geo.rtree_insert(tree @amin[0] @amax[0] @first))
@@ -280,7 +325,7 @@ Standard\assert(result[0] = 1 && result[1] = 7)
 geo.rtree_free(tree)
 ```
 
-Результат содержит один match с ID 7.
+Найден один match, совпадение с объектом A, чей ID равен 7. Затем дерево освобождается.
 
 Полный пример: [more\_science\_rectangle\_search.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_rectangle_search.lm3&lang=ru#line-20).
 
@@ -290,9 +335,11 @@ geo.rtree_free(tree)
 
 Результат содержит один match с ID 7.
 
-## Две rectangles достаточно для проверки поиска
+## Укрупнить географическую группу
 
-В R-tree примере rectangle A занимает [0, 1] × [0, 1], B — [3, 4] × [3, 4], а query — [0.5, 1.5]². Query пересекает только A. Bounding rectangle, прямоугольная граница, сокращает число кандидатов для сложных shapes. Если вместо прямоугольника хранится polygon, окончательную проверку выполняют уже по polygon: совпадение bounds не обещает совпадения точных shapes.
+H3 — global grid с преимущественно шестиугольными cells, hexagons, и иерархией уровней. Cell уровня resolution 9 получает parent, родительскую группу, на resolution 7. Это удобно для aggregation: например, сложить число посещений нескольких мелких cells.
+
+Логическая связь parent-child точна. Однако геометрические границы H3 разных уровней не образуют совершенно вложенные многоугольники. Поэтому перевод в parent не заменяет проверку точной границы местности. Документация H3 подчёркивает приблизительность именно геометрического вложения.
 
 <a id="reading-quote-3"></a>
 
@@ -301,11 +348,18 @@ geo.rtree_free(tree)
 перевод [Функции возвращают более крупные parent cells или более…](https://h3geo.org/docs/api/hierarchy/#celltoparent).
 
 
+<a id="reading-quote-4"></a>
+
+> Родительский hexagon приблизительно содержит семь дочерних cells
+
+перевод [Родительский hexagon…](https://h3geo.org/docs/highlights/indexing/#:~:text=A%20parent%20hexagon%20approximately%20contains%20seven%20children).
+
+
 <a id="reading-example-spatial-index-lmx-2"></a>
 
 ### Сменить уровень H3
 
-cell, parent и text buffer уже объявлены.
+cell и parent заранее объявлены; text — buffer для текстовой записи H3 index.
 
 ```lmx
 Standard\assert(geo.stringToH3("8928308280fffff" @cell) = H3Native.success())
@@ -316,7 +370,7 @@ Standard\assert(geo.h3ToString(parent @text[0] 17) = H3Native.success())
 Standard\assert(Standard\strcmp(@text[0] "872830828ffffff") = 0)
 ```
 
-Resolution 9 получает parent resolution 7; это связь hierarchy.
+Код проверяет уровни 9 и 7 и конкретный parent. Проверяется связь hierarchy, а не точное вложение географических границ.
 
 Полный пример: [more\_science\_cell\_parent\_aggregation.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_cell_parent_aggregation.lm3&lang=ru#line-9).
 
@@ -326,15 +380,21 @@ Resolution 9 получает parent resolution 7; это связь hierarchy.
 
 Resolution 9 получает parent resolution 7; это связь hierarchy.
 
-## H3 parent — логическая принадлежность
+## Из кандидата получить геометрический результат
 
-H3 resolution задаёт уровень детализации сетки. Cell из resolution 9 переводится в parent resolution 7 для агрегирования: например, чтобы сложить visits нескольких мелких cells. Parent-child relation задаёт однозначную логическую группу. Геометрические границы H3 разных resolutions совпадают лишь приблизительно, поэтому рисунок вложенных клеток нельзя читать как обещание точного polygon containment.
+После быстрого отбора нужен ответ исходной задачи. В последнем фрагменте ищется ближайшая точка отрезка к заданной точке и squared distance — квадрат расстояния. Для сравнения расстояний квадрат часто удобен: можно отложить вычисление root, квадратного корня.
+
+Index здесь уже не участвует; показана точная проверка, которую можно применить к его кандидатам. Если объекты движутся, их bounds в index нужно обновлять, иначе предварительный отбор может пропустить нужный объект.
+
+<a id="reading-connection-geodesy"></a>
+
+Для координат на Земле окончательное расстояние связано с [geodesy, описанием земной поверхности](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-content). Плоская геометрическая проверка и geodesic distance не всегда отвечают на один вопрос.
 
 <a id="reading-example-spatial-index-lmx-3"></a>
 
 ### Уточнить расстояние после отбора
 
-Points a, b, point и nearest уже объявлены.
+a и b задают отрезок от (0, 0, 0) до (4, 0, 0). point = (2, 3, 0), nearest выделен для ближайшей точки.
 
 ```lmx
 geo.collision\ccdVec3Set(@a 0 0 0)
@@ -346,7 +406,7 @@ Standard\assert(math.fabs(geo.collision\ccdVec3X(@nearest) - 2) < 1e-12)
 Standard\assert(geo.collision\ccdVec3Y(@nearest) = 0 && geo.collision\ccdVec3Z(@nearest) = 0)
 ```
 
-Такой geometry test может уточнять кандидатов после отбора по bounds; здесь вычисляется только distance.
+Ближайшая точка — (2, 0, 0), расстояние равно 3, а возвращаемый квадрат расстояния — 9.
 
 Полный пример: [more\_science\_point\_segment\_clearance.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_point_segment_clearance.lm3&lang=ru#line-9).
 
@@ -358,7 +418,38 @@ Standard\assert(geo.collision\ccdVec3Y(@nearest) = 0 && geo.collision\ccdVec3Z(@
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Измерения, пространство и обучение / Карты и координаты](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-earth) · [Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-connection-spatial-index) · [Как collision detection находит пересечения, а triangulation делит контуры](../read.html?doc=html/reading/collisions.ru.md&lang=ru#reading-connection-spatial-index) · [Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-connection-spatial-index)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Измерения, пространство и обучение / Карты и координаты](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-earth)
+
+**arrays-lists.ru.md**
+
+- [Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-connection-spatial-index)
+
+**collisions.ru.md**
+
+- [Как collision detection находит пересечения, а triangulation делит контуры](../read.html?doc=html/reading/collisions.ru.md&lang=ru#reading-connection-spatial-index)
+
+**geodata.ru.md**
+
+- [Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-connection-spatial-index)
+
+**document-database.ru.md**
+
+- [Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-connection-spatial-index)
+
+**geodesy.ru.md**
+
+- [Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-connection-spatial-index)
+
+**embeddings.ru.md**
+
+- [Как embeddings и vector search находят похожие слова и объекты](../read.html?doc=html/reading/embeddings.ru.md&lang=ru#reading-connection-spatial-index)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (188)</summary>
@@ -578,6 +669,10 @@ Standard\assert(geo.collision\ccdVec3Y(@nearest) = 0 && geo.collision\ccdVec3Z(@
 
 3. H3: hierarchical grid functions — перевод [Функции возвращают более крупные parent cells или более…](https://h3geo.org/docs/api/hierarchy/#celltoparent).
 
+<a id="reading-source-4"></a>
+
+4. H3: geometric and logical containment — перевод [Родительский hexagon…](https://h3geo.org/docs/highlights/indexing/#:~:text=A%20parent%20hexagon%20approximately%20contains%20seven%20children).
+
 <details>
 <summary>Связанные материалы (195)</summary>
 
@@ -783,5 +878,7 @@ Standard\assert(geo.collision\ccdVec3Y(@nearest) = 0 && geo.collision\ccdVec3Z(@
 Wikipedia contributors: [Discrete global grid — авторы и история изменений](https://en.wikipedia.org/wiki/Discrete_global_grid?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 H3 contributors: [H3: hierarchical grid functions](https://h3geo.org/docs/api/hierarchy/). [Условия источника](https://h3geo.org/docs/api/hierarchy/#celltoparent).
+
+Uber Technologies, Inc. and H3 contributors: [H3: geometric and logical containment](https://h3geo.org/docs/highlights/indexing/).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

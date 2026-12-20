@@ -201,21 +201,54 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Measurements, space and learning / Maps and coordinates](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-earth) · [How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-connection-spatial-index) · [How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en#reading-connection-spatial-index) · [How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-connection-spatial-index)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Measurements, space and learning / Maps and coordinates](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-earth)
+
+**arrays-lists.en.md**
+
+- [How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-connection-spatial-index)
+
+**collisions.en.md**
+
+- [How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en#reading-connection-spatial-index)
+
+**geodata.en.md**
+
+- [How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-connection-spatial-index)
+
+**document-database.en.md**
+
+- [How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-connection-spatial-index)
+
+**geodesy.en.md**
+
+- [How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-connection-spatial-index)
+
+**embeddings.en.md**
+
+- [How vector representations help find similar words and objects](../read.html?doc=html/reading/embeddings.en.md&lang=en#reading-connection-spatial-index)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How spatial grids and trees find nearby objects
 
-A spatial index helps select objects by position. Instead of scanning an entire map, a program first finds relevant regions and then checks the objects inside them.
+A spatial index organizes objects by position so each query need not scan the whole map. It first identifies relevant regions, then checks objects inside them. This is useful for a geographic map, a game scene or a collection of measurements.
 
-## A grid gives regions addresses
+## Giving a region an address
 
-A grid divides space into cells and assigns a position to a cell address. A hierarchical grid provides levels: coarse regions begin a search, finer ones narrow it. Global grids adapt this partitioning to Earth’s surface. Cell shapes and adjacency depend on the system and need not behave like planar squares.
+A grid partitions space into cells, addressed regions. A hierarchy connects levels: a coarse level has larger cells and a fine level smaller ones. A global grid covers Earth’s surface, so its cells need not behave like squares on a plane.
+
+Recursive partition means subdividing regions again after they have been created. This produces progressively finer levels. The detail of a level is called its resolution.
 
 <a id="reading-connection-arrays-lists"></a>
 
-A spatial index uses [collections and trees](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content), selecting their parts by geometric bounds.
+Cell addresses and tree branches are stored in [collections of elements](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content). Their organization determines which portions a search can skip altogether.
 
 <a id="reading-figure-1"></a>
 
@@ -232,20 +265,6 @@ A global grid assigns locations to discrete regions, giving spatial queries mana
 [a mosaic that covers the entire Earth's surface…](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
 
 
-## An R-tree groups bounds
-
-An R-tree stores object bounding rectangles and groups them into larger rectangles. A query skips branches outside the search region. This suits objects of different sizes. Overlapping bounds can require visiting multiple branches, so data organization and object distribution affect the cost of a particular query.
-
-<a id="reading-connection-collisions"></a>
-
-[Collision detection](../read.html?doc=html/reading/collisions.en.md&lang=en#reading-content) uses candidate lookup first and then separately tests the actual shapes.
-
-<a id="reading-figure-2"></a>
-
-![Groups of bounding regions](images/spatial-index-2.en.svg)
-
-Branches represent object groups that a query may reject together.
-
 <a id="reading-quote-2"></a>
 
 Recursive subdivision supplies related levels of spatial detail.
@@ -255,13 +274,39 @@ Recursive subdivision supplies related levels of spatial detail.
 [progressively finer resolution…](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
 
 
-## A candidate still needs checking
+## Grouping nearby objects
 
-A nearby cell or intersecting rectangle identifies candidates. Exact distance, polygon containment and attribute filters are separate checks. Boundary objects may touch multiple regions; moving objects require index updates. Test queries near cell boundaries and compare small cases with exhaustive scans to expose missing candidates.
+An R-tree builds a different hierarchy: each object has a bounding rectangle, and groups have enclosing rectangles. If a query region does not overlap a group’s bounds, that entire branch is skipped.
+
+This suits objects of different sizes. Group rectangles can overlap, so one query may visit several branches. The index speeds up selection without changing the objects’ actual geometry.
+
+<a id="reading-connection-collisions"></a>
+
+The same selection supports [collision detection, testing whether objects meet](../read.html?doc=html/reading/collisions.en.md&lang=en#reading-content). An R-tree reduces the pair count before each remaining pair’s geometry is checked.
+
+<a id="reading-figure-2"></a>
+
+![Groups of bounding regions](images/spatial-index-2.en.svg)
+
+Branches represent object groups that a query may reject together.
+
+## Selecting candidates before refining the answer
+
+Overlapping bounds identify a candidate. An exact radius test, distance-to-point test or containment within a polygon, a region bounded by line segments, is performed separately. In the figure, a cell intersects the circle even though one of its points lies outside.
+
+Start with two rectangles themselves: A = [0, 1]² and B = [3, 4]². Query = [0.5, 1.5]² overlaps only A. Their simple shapes make the returned object ID directly checkable.
 
 <a id="reading-connection-geodata"></a>
 
-[Geodata](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-content) associates geometric objects with a CRS and descriptive attributes returned by a query.
+In [geodata, geographic data](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-content), shape is linked to coordinate conventions and attributes. Returning a candidate must preserve that relationship, not only its bounds.
+
+<a id="reading-connection-document-database"></a>
+
+In a [database query](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-content), a request selecting data, an index likewise finds candidates without removing the need to check the complete condition.
+
+<a id="reading-connection-embeddings"></a>
+
+In [embedding search, retrieval by numerical representations](../read.html?doc=html/reading/embeddings.en.md&lang=en#reading-content), the closest candidate is not always the final answer either. Original-object properties can impose additional requirements.
 
 <a id="reading-figure-3"></a>
 
@@ -273,7 +318,7 @@ Highlighted cells intersect the query region. A point outside the circle still o
 
 ### Find rectangle A
 
-A=[0,1]², B=[3,4]², query=[0.5,1.5]²; tree and callback are prepared.
+tree is created. The callback, a function called by the search, collects matching object IDs; result stores the count and returned IDs.
 
 ```lmx
 Standard\assert(geo.rtree_insert(tree @amin[0] @amax[0] @first))
@@ -284,7 +329,7 @@ Standard\assert(result[0] = 1 && result[1] = 7)
 geo.rtree_free(tree)
 ```
 
-The result contains one match with ID seven.
+There is one match: object A, whose ID is seven. The tree is then released.
 
 Full example: [more\_science\_rectangle\_search.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_rectangle_search.lm3&lang=en#line-20).
 
@@ -294,9 +339,11 @@ Full example: [more\_science\_rectangle\_search.lm3](../read.html?doc=docs%2Fcor
 
 The result contains one match with ID seven.
 
-## Two rectangles make search visible
+## Moving to a coarser geographic group
 
-The R-tree example stores rectangle A at [0, 1] × [0, 1] and B at [3, 4] × [3, 4]. The query [0.5, 1.5]² overlaps only A. A bounding rectangle reduces candidate counts for complex shapes. If an item represents a polygon, test the polygon afterwards: overlapping bounds do not guarantee overlapping exact shapes.
+H3 is a global grid with mostly hexagonal cells, or hexagons, and hierarchical levels. A resolution-nine cell maps to a parent group at resolution seven. This supports aggregation, such as adding visit counts from smaller cells.
+
+The logical parent-child relation is exact. However, H3 boundaries at different levels do not form perfectly nested polygons. Moving to a parent therefore does not replace a precise geographic boundary test. The H3 documentation explicitly describes geometric containment as approximate.
 
 <a id="reading-quote-3"></a>
 
@@ -305,11 +352,18 @@ The R-tree example stores rectangle A at [0, 1] × [0, 1] and B at [3, 4] × [3,
 [The functions produce parent cells (coarser), or child…](https://h3geo.org/docs/api/hierarchy/#celltoparent).
 
 
+<a id="reading-quote-4"></a>
+
+> A parent hexagon approximately contains seven children
+
+[A parent…](https://h3geo.org/docs/highlights/indexing/#:~:text=A%20parent%20hexagon%20approximately%20contains%20seven%20children).
+
+
 <a id="reading-example-spatial-index-lmx-2"></a>
 
 ### Change H3 resolution
 
-cell, parent and the text buffer are declared.
+cell and parent are declared; text is a buffer for the H3 index’s text representation.
 
 ```lmx
 Standard\assert(geo.stringToH3("8928308280fffff" @cell) = H3Native.success())
@@ -320,7 +374,7 @@ Standard\assert(geo.h3ToString(parent @text[0] 17) = H3Native.success())
 Standard\assert(Standard\strcmp(@text[0] "872830828ffffff") = 0)
 ```
 
-Resolution nine maps to a resolution-seven parent, a hierarchy relationship.
+The code checks resolutions nine and seven and the specific parent. This checks a hierarchy relation rather than exact geographic containment.
 
 Full example: [more\_science\_cell\_parent\_aggregation.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_cell_parent_aggregation.lm3&lang=en#line-9).
 
@@ -330,15 +384,21 @@ Full example: [more\_science\_cell\_parent\_aggregation.lm3](../read.html?doc=do
 
 Resolution nine maps to a resolution-seven parent, a hierarchy relationship.
 
-## An H3 parent is a logical relationship
+## Turning a candidate into a geometric result
 
-H3 resolution sets grid detail. A resolution-nine cell can map to a resolution-seven parent for aggregation, such as adding visits from finer cells. The parent-child relation defines a unique logical group. H3 boundaries at different resolutions align only approximately, so a picture of nested cells must not imply exact polygon containment.
+After fast selection, the original geometric question still needs an answer. The final excerpt finds the nearest point on a segment and the squared distance to it. Squared distances are often convenient for comparison because taking a square root can be postponed.
+
+The index no longer participates here; this is an exact test that can be applied to its candidates. If objects move, their indexed bounds must be updated or candidate selection may miss a relevant object.
+
+<a id="reading-connection-geodesy"></a>
+
+For Earth coordinates, final distance depends on [geodesy, the description of Earth’s surface](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-content). A planar geometric test and geodesic distance need not answer the same question.
 
 <a id="reading-example-spatial-index-lmx-3"></a>
 
 ### Refine distance after candidate selection
 
-Points a, b, point and nearest are declared.
+a and b define a segment from (0, 0, 0) to (4, 0, 0). point = (2, 3, 0), and nearest is allocated for the closest point.
 
 ```lmx
 geo.collision\ccdVec3Set(@a 0 0 0)
@@ -350,7 +410,7 @@ Standard\assert(math.fabs(geo.collision\ccdVec3X(@nearest) - 2) < 1e-12)
 Standard\assert(geo.collision\ccdVec3Y(@nearest) = 0 && geo.collision\ccdVec3Z(@nearest) = 0)
 ```
 
-This geometry test can refine candidates selected by bounds; this excerpt only computes distance.
+The nearest point is (2, 0, 0), the distance is three and the returned squared distance is nine.
 
 Full example: [more\_science\_point\_segment\_clearance.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_point_segment_clearance.lm3&lang=en#line-9).
 
@@ -362,7 +422,38 @@ This geometry test can refine candidates selected by bounds; this excerpt only c
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Measurements, space and learning / Maps and coordinates](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-earth) · [How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-connection-spatial-index) · [How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en#reading-connection-spatial-index) · [How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-connection-spatial-index)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Measurements, space and learning / Maps and coordinates](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-earth)
+
+**arrays-lists.en.md**
+
+- [How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-connection-spatial-index)
+
+**collisions.en.md**
+
+- [How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en#reading-connection-spatial-index)
+
+**geodata.en.md**
+
+- [How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-connection-spatial-index)
+
+**document-database.en.md**
+
+- [How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-connection-spatial-index)
+
+**geodesy.en.md**
+
+- [How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-connection-spatial-index)
+
+**embeddings.en.md**
+
+- [How vector representations help find similar words and objects](../read.html?doc=html/reading/embeddings.en.md&lang=en#reading-connection-spatial-index)
+
+</details>
 
 <details>
 <summary>Back to the full reference (188)</summary>
@@ -582,6 +673,10 @@ Sources, translations and rights
 
 3. H3: hierarchical grid functions — [The functions produce parent cells (coarser), or child…](https://h3geo.org/docs/api/hierarchy/#celltoparent).
 
+<a id="reading-source-4"></a>
+
+4. H3: geometric and logical containment — [A parent…](https://h3geo.org/docs/highlights/indexing/#:~:text=A%20parent%20hexagon%20approximately%20contains%20seven%20children).
+
 <details>
 <summary>Related materials (195)</summary>
 
@@ -787,5 +882,7 @@ Sources, translations and rights
 Wikipedia contributors: [Discrete global grid — contributors and revision history](https://en.wikipedia.org/wiki/Discrete_global_grid?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 H3 contributors: [H3: hierarchical grid functions](https://h3geo.org/docs/api/hierarchy/). [Source terms](https://h3geo.org/docs/api/hierarchy/#celltoparent).
+
+Uber Technologies, Inc. and H3 contributors: [H3: geometric and logical containment](https://h3geo.org/docs/highlights/indexing/).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

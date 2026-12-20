@@ -173,21 +173,78 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Measurements, space and learning / Observation and control](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-measurements) · [How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en#reading-connection-sensor-fusion) · [How feedback guides a system towards a target](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-connection-sensor-fusion)
+<details>
+<summary>Back to Reading for the Curious (10)</summary>
+
+**index.en.md**
+
+- [Measurements, space and learning / Observation and control](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-measurements)
+
+**filters.en.md**
+
+- [How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en#reading-connection-sensor-fusion)
+
+**feedback-control.en.md**
+
+- [How feedback guides a system towards a target](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-connection-sensor-fusion)
+
+**scientific-arrays.en.md**
+
+- [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-sensor-fusion)
+
+**mqtt.en.md**
+
+- [How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-connection-sensor-fusion)
+
+**floating-point.en.md**
+
+- [How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-connection-sensor-fusion)
+
+**optimization.en.md**
+
+- [How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-connection-sensor-fusion)
+
+**geodesy.en.md**
+
+- [How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-connection-sensor-fusion)
+
+**vectors-transforms.en.md**
+
+- [How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-connection-sensor-fusion)
+
+**fieldbus.en.md**
+
+- [How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-connection-sensor-fusion)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How noisy measurements combine into a better state estimate
 
-Sensor fusion combines measurements into a state estimate. Different sensors observe different aspects of a process; together they can refine motion, position or orientation estimates.
+A sensor turns a physical observation into a signal. Sensor fusion combines such observations into an estimate of state: position, velocity or orientation. Different sources complement one another when we know what each measured and when.
 
-## Measurements include error
+## Understanding each measurement first
 
-A sensor produces values with noise, bias and delay. Calibration relates readings to physical quantities and reduces systematic errors. Two accurate sensors can disagree if they use different coordinates or timestamps. Before combining them, reconcile units, axis directions and the time represented by each observation.
+A reading contains noise, random fluctuations, as well as bias, a persistent offset, and delay. Calibration relates readings to physical units and helps correct systematic errors. The stimulus in the source below is the measured quantity or physical influence itself.
+
+Before combining observations, align their frames, or coordinate systems, and timestamps, or measurement times. Two functioning sensors can report different numbers simply because their axes differ or their observations were made at different moments.
 
 <a id="reading-connection-filters"></a>
 
-[Filtering](../read.html?doc=html/reading/filters.en.md&lang=en#reading-content) helps separate a process from noise, but a useful rapid change is not automatically interference.
+[Filtering processes a measurement sequence](../read.html?doc=html/reading/filters.en.md&lang=en#reading-content) to separate noise from useful change. Its smoothing and delay affect the data subsequently available to fusion.
+
+<a id="reading-connection-optimization"></a>
+
+Calibration parameters can be fitted through [optimization, parameter selection using model error](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-content). Residuals, differences between predictions and observations, show discrepancies left after fitting.
+
+<a id="reading-connection-geodesy"></a>
+
+For navigation observations, [geodesy defines the meaning of Earth coordinates](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-content). Positions cannot be combined merely because their numbers look similar; the datum, the coordinate reference tied to Earth, and units must agree.
+
+<a id="reading-connection-fieldbus"></a>
+
+A measurement may arrive over a [fieldbus, a device communication network](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-content), as an integer. Scale, units and timestamp are needed before calibration and fusion.
 
 <a id="reading-figure-1"></a>
 
@@ -204,9 +261,11 @@ A measurement begins by relating a physical stimulus to a usable signal.
 [receives and responds to a signal or stimulus…](https://en.wikipedia.org/w/index.php?title=Sensor&oldid=1391133066#mw-content-text).
 
 
-## Prediction meets observation
+## A model predicts and a measurement corrects
 
-A Kalman filter alternates model-based prediction with measurement updates. Uncertainty describes the possible spread of estimation error. It influences how strongly an observation changes the prediction. This combines information sources with different reliability. The method depends on assumptions about dynamics and errors; bad assumptions can produce a smooth-looking but systematically incorrect trajectory.
+A Kalman filter repeats two operations. Prediction advances the state under a model; an update incorporates a new observation. Uncertainty describes the possible spread of error. For a single quantity it is represented by variance, the mean squared deviation from the mean under the assumed probability model.
+
+The Kalman gain determines how much of the mismatch between prediction and measurement becomes a correction. It depends on the uncertainties of both sources. Model matrices, tables of numerical coefficients, must describe the actual process. FilterPy explicitly cautions about its default settings:
 
 <a id="reading-figure-2"></a>
 
@@ -214,22 +273,34 @@ A Kalman filter alternates model-based prediction with measurement updates. Unce
 
 Prediction advances the model in time; an update incorporates a new measurement.
 
-<a id="reading-quote-2"></a>
+<a id="reading-quote-3"></a>
 
-A sensor supplies observations to another system; interpreting them is a further step.
+> the defaults will not give you a functional filter.
 
-> detects events or changes in its environment
-
-[detects events or changes in its environment…](https://en.wikipedia.org/w/index.php?title=Sensor&oldid=1391133066#mw-content-text).
+[the defaults…](https://filterpy.readthedocs.io/en/latest/kalman/KalmanFilter.html#filterpy.kalman.KalmanFilter).
 
 
-## Failure needs an interpretation
+## Calculating one correction by hand
 
-Missing observations, outliers and changing arrival rates need explicit handling. An estimate may continue following the model while its uncertainty changes. Keep original measurements, results and timestamps for evaluation. This helps separate sensor faults, filter settings and model errors instead of judging quality solely from a smooth plot.
+In the scalar example, involving one quantity, the prediction is ten and the measurement fourteen. Both variances are four, the measurement directly observes the state, and the errors are assumed independent. The gain is then 1/2, the estimate becomes twelve, and posterior variance, uncertainty after the update, becomes two.
+
+Prediction can continue without an observation, but uncertainty changes. A smooth line alone does not establish accuracy. The LMX example uses Q16.16, a fixed-point representation with 16 fractional binary digits, useful on some microcontrollers, small control computers.
 
 <a id="reading-connection-feedback-control"></a>
 
-An estimated state can feed a [controller](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-content), making estimation error and delay relevant to the response.
+A state estimate can feed a [feedback controller, control based on observed results](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-content). Its delay and uncertainty then affect the next action as well as the plotted trajectory.
+
+<a id="reading-connection-scientific-arrays"></a>
+
+A stored [dataset](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-content), data together with their descriptions, must communicate measurement ages and missing-value conventions to the next program.
+
+<a id="reading-connection-mqtt"></a>
+
+[MQTT](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-content), a protocol delivering messages to subscribers, may send a saved reading after reconnection; its timestamp, measurement time, reveals the reading’s age.
+
+<a id="reading-connection-floating-point"></a>
+
+Q16.16 gives numbers constant spacing; [floating-point varies spacing with magnitude](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content). Neither representation itself reduces the uncertainty of a physical observation.
 
 <a id="reading-figure-3"></a>
 
@@ -237,11 +308,18 @@ An estimated state can feed a [controller](../read.html?doc=html/reading/feedbac
 
 After three measurements, the line continues under the model. Uncertainty widens without new observations in this illustrative example; a smooth prediction alone does not establish accuracy, and its spread depends on model and error assumptions.
 
+<a id="reading-quote-2"></a>
+
+> libfixkalman is a Kalman filter computation library for microcontrollers.
+
+[libfixkalman is a Kalman filter computation library for…](https://github.com/sunsided/libfixkalman#fixed-point-kalman-filter-library).
+
+
 <a id="reading-example-sensor-fusion-lmx-1"></a>
 
 ### Prediction ten meets measurement fourteen
 
-Filter and observation are initialized with x=10, P=4, z=14, H=1, R=4 in Q16.16.
+In Q16.16, x=10 and P=4 are the prediction and its variance; z=14 and R=4 are the measurement and its variance. H=1 maps the measurement directly to the same state quantity.
 
 ```lmx
 math.filter\kalman_correct(@filter @observation)
@@ -250,7 +328,7 @@ Standard\assert(math.fabs(number.fixed\fix16_to_dbl(filter\x\data[0][0]) - 12) <
 Standard\assert(math.fabs(number.fixed\fix16_to_dbl(filter\P\data[0][0]) - 2) < 0.001)
 ```
 
-Under these assumptions the estimate becomes twelve and variance two.
+Correction gives x=12 and P=2. The midpoint follows from the chosen model and equal variances, not a universal rule to average arbitrary sensors.
 
 Full example: [more\_science\_scalar\_measurement\_update.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_scalar_measurement_update.lm3&lang=en#line-17).
 
@@ -260,22 +338,21 @@ Full example: [more\_science\_scalar\_measurement\_update.lm3](../read.html?doc=
 
 Under these assumptions the estimate becomes twelve and variance two.
 
-## Equal uncertainties give a midpoint
+## Expressing orientation in a shared frame
 
-The scalar Kalman example predicts 10, measures 14 and assigns both variances 4. Variance measures spread in the error model. The Kalman gain, the correction weight, is 1/2, so the estimate becomes 12 and posterior variance becomes 2. The midpoint follows from these assumptions; it is not a universal rule for averaging arbitrary sensors.
+A quaternion stores a spatial rotation in four coordinated components. Euler angles describe orientation using a sequence of three angles: roll, pitch and yaw. Their meaning depends on axis and rotation-order conventions; in this example yaw describes rotation around z.
 
-<a id="reading-quote-3"></a>
+The quaternion q = (√0.5, 0, 0, √0.5), written in (w, x, y, z) order, represents a quarter turn. Conversion returns roll 0°, pitch 0° and yaw 90°. This aligns representations; it does not yet combine measurements.
 
-> libfixkalman is a Kalman filter computation library for microcontrollers.
+<a id="reading-connection-vectors-transforms"></a>
 
-[libfixkalman is a Kalman filter computation library for…](https://github.com/sunsided/libfixkalman#fixed-point-kalman-filter-library).
-
+[Transformations convert spatial descriptions](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content), explaining quaternion component and Euler-axis conventions. Those conventions must agree before orientation readings are compared.
 
 <a id="reading-example-sensor-fusion-lmx-2"></a>
 
 ### A quaternion reveals yaw
 
-q=(w,x,y,z)=(√0.5,0,0,√0.5).
+q holds quaternion (w, x, y, z) = (√0.5, 0, 0, √0.5). Check the same rotation represented as Euler angles.
 
 ```lmx
 angles :sensor.fusion\FusionEuler sensor.FusionQuaternionToEuler(q)
@@ -284,7 +361,7 @@ Standard\assert(math.fabsf(angles\angle\pitch) < 0.001)
 Standard\assert(math.fabsf(angles\angle\yaw - 90.0) < 0.001)
 ```
 
-Yaw is 90° with zero roll and pitch.
+Together the three checks confirm a 90° rotation around z under this library’s convention.
 
 Full example: [more\_science\_quaternion\_heading.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quaternion_heading.lm3&lang=en#line-13).
 
@@ -294,15 +371,17 @@ Full example: [more\_science\_quaternion\_heading.lm3](../read.html?doc=docs%2Fc
 
 Yaw is 90° with zero roll and pitch.
 
-## Orientation and measurement need a shared frame
+## Aligning scales before estimating state
 
-The example quaternion represents a quarter turn around z and converts to Euler angles: roll 0°, pitch 0°, yaw 90°. This changes representation; it does not yet fuse physical measurements. Sensor fusion needs compatible frames, units, timestamps and bias, a persistent sensor offset. Smoothing can hide inconsistency when readings refer to different times or axes.
+A linear transform forms new coordinates as weighted sums of the old ones. A matrix, a table of coefficients, records this action compactly. The final example uses the diagonal matrix diag(2, 3) to double the first coordinate and triple the second: (4, 5) becomes (8, 15).
+
+Such operations can be part of calibration and frame conversion. They do not replace a Kalman update, which also uses uncertainty assumptions. Keeping raw measurements, timestamps and estimates together helps reveal where a discrepancy arose.
 
 <a id="reading-example-sensor-fusion-lmx-3"></a>
 
 ### Scale two axes consistently
 
-The Q16.16 matrix a=diag(2,3), b=(4,5); output is zeroed.
+a = diag(2, 3) and b = (4, 5) are prepared in Q16.16; out is zeroed.
 
 ```lmx
 math.linear\mf16_mul(@out @a @b)
@@ -310,7 +389,7 @@ Standard\assert(out\rows = 2 && out\columns = 1 && out\errors = 0)
 Standard\assert(out\data[0][0] = 8 * LibFixMathNative.one() && out\data[1][0] = 15 * LibFixMathNative.one())
 ```
 
-Matrix multiplication gives (8,15); this applies a linear transform, not a Kalman measurement update.
+The checks cover the result’s dimensions, absence of errors and values (8, 15). This is a separate coordinate transformation.
 
 Full example: [more\_science\_fixed\_matrix\_scale.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fixed_matrix_scale.lm3&lang=en#line-20).
 
@@ -322,7 +401,50 @@ Matrix multiplication gives (8,15); this applies a linear transform, not a Kalma
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Measurements, space and learning / Observation and control](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-measurements) · [How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en#reading-connection-sensor-fusion) · [How feedback guides a system towards a target](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-connection-sensor-fusion)
+<details>
+<summary>Back to Reading for the Curious (10)</summary>
+
+**index.en.md**
+
+- [Measurements, space and learning / Observation and control](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-measurements)
+
+**filters.en.md**
+
+- [How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en#reading-connection-sensor-fusion)
+
+**feedback-control.en.md**
+
+- [How feedback guides a system towards a target](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-connection-sensor-fusion)
+
+**scientific-arrays.en.md**
+
+- [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-sensor-fusion)
+
+**mqtt.en.md**
+
+- [How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-connection-sensor-fusion)
+
+**floating-point.en.md**
+
+- [How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-connection-sensor-fusion)
+
+**optimization.en.md**
+
+- [How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-connection-sensor-fusion)
+
+**geodesy.en.md**
+
+- [How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-connection-sensor-fusion)
+
+**vectors-transforms.en.md**
+
+- [How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-connection-sensor-fusion)
+
+**fieldbus.en.md**
+
+- [How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-connection-sensor-fusion)
+
+</details>
 
 <details>
 <summary>Back to the full reference (174)</summary>
@@ -525,11 +647,11 @@ Sources, translations and rights
 
 <a id="reading-source-2"></a>
 
-2. Sensor — [detects events or changes in its environment…](https://en.wikipedia.org/w/index.php?title=Sensor&oldid=1391133066#mw-content-text).
+2. libfixkalman: overview — [libfixkalman is a Kalman filter computation library for…](https://github.com/sunsided/libfixkalman#fixed-point-kalman-filter-library).
 
 <a id="reading-source-3"></a>
 
-3. libfixkalman: overview — [libfixkalman is a Kalman filter computation library for…](https://github.com/sunsided/libfixkalman#fixed-point-kalman-filter-library).
+3. FilterPy: setting the Kalman model — [the defaults…](https://filterpy.readthedocs.io/en/latest/kalman/KalmanFilter.html#filterpy.kalman.KalmanFilter).
 
 <details>
 <summary>Related materials (167)</summary>
@@ -708,5 +830,7 @@ Sources, translations and rights
 Wikipedia contributors: [Sensor — contributors and revision history](https://en.wikipedia.org/wiki/Sensor?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 libfixkalman contributors: [libfixkalman: overview](https://github.com/sunsided/libfixkalman). [Source terms](https://github.com/sunsided/libfixkalman#fixed-point-kalman-filter-library).
+
+Roger R. Labbe Jr.: [FilterPy: setting the Kalman model](https://filterpy.readthedocs.io/en/latest/kalman/KalmanFilter.html). [Source terms](https://github.com/rlabbe/filterpy/blob/master/LICENSE).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

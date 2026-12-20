@@ -181,25 +181,74 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Сети и защищённая связь / Прикладные протоколы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-protocols) · [Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-connection-http) · [Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-connection-http) · [Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-connection-http) · [Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru#reading-connection-http)
+<details>
+<summary>К разделам занимательного чтения (9)</summary>
+
+**index.ru.md**
+
+- [Сети и защищённая связь / Прикладные протоколы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-protocols)
+
+**sockets.ru.md**
+
+- [Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-connection-http)
+
+**html-dom.ru.md**
+
+- [Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-connection-http)
+
+**encryption.ru.md**
+
+- [Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-connection-http)
+
+**base64.ru.md**
+
+- [Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru#reading-connection-http)
+
+**names-addresses.ru.md**
+
+- [Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru#reading-connection-http)
+
+**json.ru.md**
+
+- [Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-connection-http)
+
+**files-paths.ru.md**
+
+- [Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-connection-http)
+
+**compression.ru.md**
+
+- [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-http)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как HTTP clients и servers обмениваются requests и responses
 
-Нажатие ссылки превращается в просьбу получить ресурс. HTTP придаёт этой просьбе форму, которую понимают разные клиенты и серверы.
+Нажатие ссылки превращается в просьбу получить ресурс. HTTP, Hypertext Transfer Protocol, задаёт общий язык такого обмена: client — программа, отправляющая запрос, — обращается к server, программе, которая его обрабатывает и отвечает. Эти роли подходят и браузеру, и маленькой программе, проверяющей погоду.
 
-## Запрос и ответ имеют части
+## Как просьба становится request
 
-Request содержит method, адрес ресурса, headers — именованные служебные сведения, например тип содержимого, — и иногда body, сами передаваемые данные. Response сообщает status, собственные headers и возможное содержимое. Method выражает намерение действия, а status — результат обработки. Получение HTML-страницы, отправка формы и обращение к API используют общую модель, но требуют разных правил содержимого и ошибок.
+Resource — то, к чему обращается запрос: файл, запись каталога или результат вычисления. Request обозначает этот ресурс и содержит method, имя требуемого действия: например, `GET` просит получить его представление. Headers — именованные служебные сведения — могут указывать формат данных; body — передаваемое содержимое — нужен, например, при отправке формы.
+
+Response, ответ сервера, сообщает status code — код результата, например `200` для успешной обработки или `404`, если ресурс не найден. Вместе с ним могут прийти headers и body. Сам resource не обязан лежать готовым файлом: сервер может собрать ответ в момент запроса. [Ресурсы и сообщения HTTP](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.1). Stateless означает, что отдельный request имеет самостоятельный смысл; это не запрещает серверу хранить данные.
 
 <a id="reading-connection-sockets"></a>
 
-[Sockets](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-content) объясняют нижний уровень обмена, на котором сообщение может приходить несколькими порциями.
+[Sockets](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-content), объекты отправки и приёма данных, дают программе операции обмена; один вызов чтения не обязан вернуть всё прикладное сообщение.
 
 <a id="reading-connection-html-dom"></a>
 
-Полученное тело ответа может быть документом [HTML](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-content), из которого браузер строит DOM.
+Body может содержать [HTML](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-content), разметку страницы, из которой браузер строит DOM — дерево её элементов.
+
+<a id="reading-connection-base64"></a>
+
+Когда protocol требует текстовую запись bytes, применяется [Base64](../read.html?doc=html/reading/base64.ru.md&lang=ru#reading-content), способ такого представления; сама запись не скрывает данные.
+
+<a id="reading-connection-names-addresses"></a>
+
+[Разбор URI и DNS lookup](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru#reading-content) разделяют две задачи: выделить части адресной строки и найти сетевые сведения по имени сервера.
 
 <a id="reading-figure-1"></a>
 
@@ -214,13 +263,18 @@ Status описывает исход обработки, а body несёт со
 перевод [HTTP — request–response protocol в модели client–server. Transaction…](https://en.wikipedia.org/wiki/HTTP#:~:text=HTTP%20is%20a%20request%E2%80%93response%20protocol%20in%20the%20client%E2%80%93server%20model.).
 
 
-## Между участниками может быть cache
+<a id="reading-quote-4"></a>
 
-Headers управляют допустимым хранением и повторным использованием ответа. Conditional request позволяет узнать, изменился ли ресурс, не передавая его заново. Redirect переводит клиента к другому адресу и тоже требует политики. Поэтому видимый ответ может прийти из промежуточного cache, а не от сервера, который первоначально создал содержимое.
+> HTTP — stateless request/response protocol обмена messages через соединение.
 
-<a id="reading-connection-base64"></a>
+перевод [HTTP…](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.4).
 
-Когда protocol требует текстовую запись bytes, применяется [Base64](../read.html?doc=html/reading/base64.ru.md&lang=ru#reading-content); эта запись сама по себе не скрывает данные.
+
+## Когда можно воспользоваться прежним ответом
+
+Программу, действующую от имени пользователя, называют user agent; браузер — привычный пример. Ей не всегда нужно загружать одно и то же содержимое заново. Cache — хранилище сохранённых ответов — позволяет использовать ответ повторно, если это разрешают HTTP headers. Cache может находиться в браузере или у посредника между ним и сервером.
+
+Conditional request добавляет условие, например «пришли содержимое, только если оно изменилось»: так клиент проверяет свою копию без обязательной повторной загрузки. Redirect, ответ с переходом на другой адрес, решает другую задачу. Программа должна выбрать, какие переходы разрешены, прежде чем автоматически следовать новой ссылке.
 
 <a id="reading-figure-2"></a>
 
@@ -235,13 +289,11 @@ Headers управляют допустимым хранением и повто
 перевод [В обычном сценарии web browser выступает client, а…](https://en.wikipedia.org/wiki/HTTP#:~:text=In%20a%20common%20scenario%2C%20a%20web%20browser%20acts%20as%20the%20client).
 
 
-## Повтор запроса меняет смысл
+## Что означает повторить запрос
 
-После обрыва связи клиент не всегда знает, успел ли сервер выполнить действие. Idempotency означает, что несколько одинаковых запросов имеют тот же предусмотренный эффект, что и один, хотя ответы могут различаться. Это помогает определить допустимые повторы, но приложение должно соблюдать обещанный смысл method. Body может поступать частями, поэтому нужны пределы размера и времени. HTTPS добавляет защищённый transport и проверку identity; он не гарантирует корректность данных или бизнес-правил сервера.
+Представим, что связь оборвалась после отправки команды. Timeout — предел ожидания — может закончиться уже после того, как сервер выполнил работу. Idempotency означает, что несколько одинаковых запросов имеют тот же предусмотренный эффект, что и один. Повтор «установить значение 3» сохраняет итог, а повтор «прибавить 1» меняет его снова; это различие показано на рисунке.
 
-<a id="reading-connection-encryption"></a>
-
-HTTPS соединяет HTTP с защищённым транспортом; смысл [encryption и authentication](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-content) стоит рассматривать отдельно от статусов ответа.
+Поэтому чтение страницы и создание новой покупки требуют разных правил retry, повторной попытки. Для действий, которые нельзя безопасно повторить, приложение может хранить собственный идентификатор запроса и результат его обработки. Он связывает потерянный ответ с уже выполненной работой. [Idempotent methods](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2).
 
 <a id="reading-figure-3"></a>
 
@@ -249,9 +301,15 @@ HTTPS соединяет HTTP с защищённым транспортом; с
 
 В верхней строке повтор установки значения 3 оставляет тот же итог. В нижней повтор прибавления единицы даёт ещё одно изменение. Эти условные действия показывают, почему retry должен соответствовать обещанной idempotency операции.
 
-## Три уровня успеха response
+## Три вопроса к полученному ответу
 
-Transport success означает, что обмен завершился по правилам library. HTTP status сообщает результат request на уровне protocol; response body, содержимое ответа, затем проверяется по правилам приложения. Например, server может успешно передать HTTP error page, а JSON endpoint — вернуть syntactically valid JSON с неприемлемым значением. Поэтому «скачалось» и «данные приняты» полезно сохранять как разные состояния. [libcurl perform](https://curl.se/libcurl/c/curl_easy_perform.html#description).
+Сначала проверяем, завершилась ли передача; затем — какой HTTP status сообщил сервер; наконец — подходит ли содержимое задаче. Сервер может без сетевых ошибок передать страницу `404`. А ответ `200` может содержать JSON — текстовую запись данных с полями и значениями, — в которой нужное число отсутствует. Успех предыдущего уровня не заменяет проверку следующего.
+
+В libcurl easy handle — объект с настройками и состоянием одной передачи. Перед `perform` ему задают URL и callback, функцию приёма поступающих данных. Возвращаемый CURLcode описывает результат работы library. HTTP status и содержимое приложение проверяет отдельно. [Что сообщает curl_easy_perform](https://curl.se/libcurl/c/curl_easy_perform.html#description).
+
+<a id="reading-connection-json"></a>
+
+Даже ответ с успешным status требует [проверки JSON](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-content): допустимая запись ещё не гарантирует нужные поля и значения.
 
 <a id="reading-quote-3"></a>
 
@@ -264,14 +322,14 @@ Transport success означает, что обмен завершился по 
 
 ### Создать easy handle
 
-Фрагмент вызывает curl_global_init(0) и создаёт один easy handle. 0 — без дополнительных глобальных flags.
+Первый шаг создаёт easy handle после `curl_global_init(0)`. Последний аргумент — flags инициализации; здесь показан `0`, без дополнительных флагов.
 
 ```lmx
 net.curl\curl_global_init(0)
 transfer := net.curl\curl_easy_init()
 ```
 
-Ненулевой handle получает URL, callbacks и прочие options перед perform. Сам init ещё ничего не загружает.
+Проверяются успешная инициализация и ненулевой handle. Затем задаются URL, callbacks и другие настройки; само создание объекта ничего не загружает.
 
 <a id="reading-figure-4"></a>
 
@@ -283,7 +341,7 @@ transfer := net.curl\curl_easy_init()
 
 ### Выполнить настроенный transfer
 
-Фрагмент создаёт easy handle и выполняет blocking transfer. URL и callback задают до perform.
+Этот короткий фрагмент показывает место `perform` в последовательности вызовов. Настройку URL и callback между `init` и `perform` нужно добавить для конкретного запроса.
 
 ```lmx
 net.curl\curl_global_init(0)
@@ -291,7 +349,7 @@ transfer := net.curl\curl_easy_init()
 net.curl\curl_easy_perform(transfer)
 ```
 
-Этот interface блокирует caller до результата. CURLcode описывает transfer status; HTTP status и ожидаемое содержимое response проверяются отдельно.
+Easy interface выполняет blocking transfer: вызывающая программа ждёт возвращения функции. Затем отдельно проверяются CURLcode, HTTP status и содержимое ответа.
 
 <a id="reading-figure-5"></a>
 
@@ -299,15 +357,29 @@ net.curl\curl_easy_perform(transfer)
 
 Три проверки могут дать разные ответы на вопрос об успехе.
 
-## Повтор должен учитывать уже выполненную работу
+## Как довести загрузку до полезного результата
 
-Timeout означает предел ожидания, а не доказательство, что server ничего не сделал. Idempotency — свойство, при котором повтор той же операции не создаёт дополнительного эффекта после первого выполнения. Чтение resource и создание новой покупки имеют разные требования к retry. Для streams также проверяют полноту body и правила redirects, переходов на другой URL. Эти сведения объясняют, почему network error нельзя обрабатывать одним безусловным повтором.
+Body может приходить частями. Write callback — назначенная приложением функция приёма этих частей — сохраняет данные или обрабатывает их по мере поступления. Ей нужны предел размера и правило завершения: неполный документ нельзя принять за готовый только потому, что первые части выглядят правильно. Ownership, ответственность за хранение и освобождение данных, у полученного текста и у easy handle может быть разной.
+
+HTTPS добавляет TLS, протокол защиты канала и проверки собеседника. Он защищает обмен, а смысл полученных значений по-прежнему проверяет приложение. Успешно принятый ответ можно разобрать, использовать и сохранить; временные объекты освобождают после того, как они больше не нужны. HTTP описывает сообщения независимо от конкретного transport: в частности, [HTTP/3 использует QUIC](https://www.rfc-editor.org/rfc/rfc9114.html#section-2).
+
+<a id="reading-connection-encryption"></a>
+
+[Encryption и authentication](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-content), сокрытие содержимого и проверка данных, объясняют защиту HTTPS отдельно от status и смысла ответа.
+
+<a id="reading-connection-files-paths"></a>
+
+При сохранении загрузки [temporary file](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-content), временный файл до завершения записи, помогает не подменить готовый документ неполным ответом.
+
+<a id="reading-connection-compression"></a>
+
+Для сжатого body этап [decompression](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-content), восстановления исходного содержимого, имеет собственный предел допустимого размера результата.
 
 <a id="reading-example-http-cleanup"></a>
 
 ### Освободить завершённый transfer
 
-Фрагмент завершает perform и затем освобождает handle.
+После настроенной передачи easy handle освобождается через `cleanup`. Фрагмент показывает порядок этих шагов; настройки и обработка ошибок остаются частью конкретного запроса.
 
 ```lmx
 net.curl\curl_global_init(0)
@@ -316,7 +388,7 @@ net.curl\curl_easy_perform(transfer)
 net.curl\curl_easy_cleanup(transfer)
 ```
 
-Cleanup освобождает handle. Полученные application data имеют свой ownership: их сохраняют или освобождают согласно write callback contract.
+Cleanup освобождает объект libcurl. Данные, которые callback сохранил для приложения, продолжают жить по собственным правилам ownership.
 
 <a id="reading-figure-6"></a>
 
@@ -326,7 +398,46 @@ Write callback задаёт, где хранятся data и кто отвеча
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Сети и защищённая связь / Прикладные протоколы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-protocols) · [Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-connection-http) · [Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-connection-http) · [Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-connection-http) · [Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru#reading-connection-http)
+<details>
+<summary>К разделам занимательного чтения (9)</summary>
+
+**index.ru.md**
+
+- [Сети и защищённая связь / Прикладные протоколы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-protocols)
+
+**sockets.ru.md**
+
+- [Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-connection-http)
+
+**html-dom.ru.md**
+
+- [Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-connection-http)
+
+**encryption.ru.md**
+
+- [Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-connection-http)
+
+**base64.ru.md**
+
+- [Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru#reading-connection-http)
+
+**names-addresses.ru.md**
+
+- [Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru#reading-connection-http)
+
+**json.ru.md**
+
+- [Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-connection-http)
+
+**files-paths.ru.md**
+
+- [Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-connection-http)
+
+**compression.ru.md**
+
+- [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-http)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (600)</summary>
@@ -967,6 +1078,10 @@ Write callback задаёт, где хранятся data и кто отвеча
 
 3. libcurl — curl\_easy\_perform — перевод [Функция возвращает CURLcode, обозначающий успех или ошибку…](https://curl.se/libcurl/c/curl_easy_perform.html#description).
 
+<a id="reading-source-4"></a>
+
+4. RFC 9110 — Messages — перевод [HTTP…](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.4).
+
 <details>
 <summary>Связанные материалы (175)</summary>
 
@@ -1152,5 +1267,7 @@ Write callback задаёт, где хранятся data и кто отвеча
 Wikipedia contributors: [HTTP — авторы и история изменений](https://en.wikipedia.org/wiki/HTTP?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Daniel Stenberg and curl contributors: [libcurl — curl\_easy\_perform](https://curl.se/libcurl/c/curl_easy_perform.html). [Условия источника](https://curl.se/docs/copyright.html).
+
+Roy Fielding, Mark Nottingham and Julian Reschke; IETF: [RFC 9110 — Messages](https://www.rfc-editor.org/rfc/rfc9110.html). [Условия источника](https://trustee.ietf.org/license-info/).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

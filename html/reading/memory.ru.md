@@ -101,21 +101,88 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Программа, память и исполнение / Основа программы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-runtime) · [Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-connection-memory) · [Как tile map строит игровой мир из cells, layers и объектов](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru#reading-connection-memory) · [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-memory)
+<details>
+<summary>К разделам занимательного чтения (15)</summary>
+
+**index.ru.md**
+
+- [Программа, память и исполнение / Основа программы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-runtime)
+
+**arrays-lists.ru.md**
+
+- [Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-connection-memory)
+
+**tilemaps.ru.md**
+
+- [Как tile map строит игровой мир из cells, layers и объектов](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru#reading-connection-memory)
+
+**events-async.ru.md**
+
+- [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-memory)
+
+**jit-executables.ru.md**
+
+- [Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru#reading-connection-memory)
+
+**json.ru.md**
+
+- [Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-connection-memory)
+
+**xml.ru.md**
+
+- [Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-connection-memory)
+
+**compression.ru.md**
+
+- [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-memory)
+
+**document-database.ru.md**
+
+- [Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-connection-memory)
+
+**sockets.ru.md**
+
+- [Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-connection-memory)
+
+**ssh-files.ru.md**
+
+- [Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru#reading-connection-memory)
+
+**encryption.ru.md**
+
+- [Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-connection-memory)
+
+**keys-randomness.ru.md**
+
+- [Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru#reading-connection-memory)
+
+**sprites.ru.md**
+
+- [Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-connection-memory)
+
+**video-frames.ru.md**
+
+- [Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-connection-memory)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как allocation и lifetime определяют работу с памятью
 
-В игровом мире дерево исчезло с экрана. Когда можно вернуть память его модели, если звук удара и очередь отрисовки ещё ссылаются на неё?
+В игровом мире дерево исчезло с экрана, но звук удара и очередь отрисовки ещё обращаются к его модели. Память можно вернуть только после последнего такого обращения. Эта маленькая история связывает два вопроса: где лежит объект и до какого момента он нужен.
 
 ## Allocation и lifetime
 
-Allocation выдаёт программе участок bytes на некоторое время. Размер отвечает на вопрос «сколько», а lifetime — «до какого события». Pointer позволяет найти участок, но сам по себе не доказывает, что данные ещё существуют. Полезно явно представлять owner — того, кто отвечает за объект, — и все временные обращения к нему. Освобождение должно завершать именно это соглашение.
+Allocation — выделение участка памяти; lifetime — время, в течение которого объект существует и к нему разрешено обращаться. Объём участка измеряют в bytes. Pointer хранит адрес, по которому находят объект, но сохранённый адрес не продлевает его жизнь. Owner — часть программы, отвечающая за завершение этой жизни; ownership называют само распределение такой ответственности. В определении ниже memory management объединяет получение памяти и её последующее освобождение: обе половины относятся к одному объекту.
 
 <a id="reading-connection-events-async"></a>
 
-У [asynchronous operation](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-content) обращение к объекту может произойти позже запроса; lifetime должен охватывать и этот момент.
+У [asynchronous operation](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-content) результат появляется позже начала работы. Отложенное обращение к объекту тоже должно укладываться в его lifetime.
+
+<a id="reading-connection-sockets"></a>
+
+При [отправке сообщения](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-content) срок buffer зависит от договора library, а не только от возвращения send.
 
 <a id="reading-figure-1"></a>
 
@@ -130,13 +197,21 @@ Allocation выдаёт программе участок bytes на некот�
 перевод [Memory management, также называемый dynamic memory management, dynamic…](https://en.wikipedia.org/wiki/Memory_management#:~:text=Memory%20management%20%28also%20dynamic%20memory%20management).
 
 
-## Свободно — ещё не значит подходит
+## Почему свободного места может не хватить
 
-После удаления нескольких объектов свободное место может распасться на небольшие промежутки. Их общий объём велик, но цельному array нужен подходящий непрерывный участок. Arena упрощает другую задачу: множество объектов одной стадии складывают вместе и освобождают разом. Это удобно для кадра игры, если объекты, переживающие кадр, не ссылаются на освобождённую память arena.
+Allocator — механизм, который находит и выдаёт подходящий участок. В цитате его общий запас называется heap, а pool означает запас памяти для нескольких allocations. После удаления объектов в нём могут остаться отдельные щели: для array, последовательности одинаково размещённых элементов, нужен один достаточно большой непрерывный участок. Это fragmentation — дробление свободного пространства. Arena организует память иначе: объекты одной стадии собирают вместе и освобождают разом. Для кадра игры это удобно, если переживающие кадр объекты уже не обращаются в эту arena.
 
 <a id="reading-connection-tilemaps"></a>
 
-В [tile map](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru#reading-content) клетки могут хранить небольшие номера общих изображений: множество объектов использует один набор ресурсов.
+В [tile map](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru#reading-content), карте из повторяющихся небольших изображений, клетки могут хранить только номера общей графики. Тогда много объектов используют один набор ресурсов.
+
+<a id="reading-connection-sprites"></a>
+
+[Texture atlas](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-content) объединяет много картинок для sprites на одном листе. Один ресурс может обслуживать множество объектов, поэтому освобождение определяется их использованием, а не числом созданных картинок.
+
+<a id="reading-connection-video-frames"></a>
+
+[Video decoder](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-content) восстанавливает изображения и часто переиспользует рабочую память. Такой результат наглядно показывает, почему адрес и право хранить данные долго — разные вещи.
 
 <a id="reading-figure-2"></a>
 
@@ -151,13 +226,25 @@ Allocation выдаёт программе участок bytes на некот�
 перевод [Чтобы удовлетворить allocation request, нужно найти достаточно большой…](https://en.wikipedia.org/wiki/Memory_management#:~:text=The%20task%20of%20fulfilling%20an%20allocation%20request).
 
 
-## Копирование тоже имеет цену
+## Что меняется при росте
 
-Растущий array иногда переезжает в больший участок, копируя содержимое. Старые адреса тогда могут стать недействительными. При размещении важен и alignment: требование начинать данные с адреса, кратного определённому числу bytes. Поэтому при чтении справки о buffer ищите правила роста, alignment, ownership и ошибок выделения; ownership определяет, кто вправе освободить данные. Эти сведения объясняют больше, чем одно имя операции: они определяют, какие соседние действия остаются допустимыми после неё.
+Когда array вырастает из своего участка, allocator может выделить новый и перенести элементы. Capacity — число мест, для которых выделена память; length — число значимых элементов. Данные переехали, а ранее сохранённые pointers остались прежними. Поэтому рядом с операцией роста нужны правила обновления обращений. Есть и требование к началу участка: alignment задаёт, каким числам должен быть кратен адрес. Buffer — участок для временного хранения данных — приходится выбирать с учётом размера, alignment и lifetime одновременно. На рисунке важно проследить именно адрес, а не только перенесённые значения.
 
 <a id="reading-connection-arrays-lists"></a>
 
 Рост [array](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content) может потребовать переноса элементов; поэтому сохранённые адреса нужно сверять с правилами его хранения.
+
+<a id="reading-connection-document-database"></a>
+
+[Database cursor](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-content), объект последовательного чтения результатов, может заменить внутренний buffer на следующем шаге; длительное хранение требует независимой копии.
+
+<a id="reading-connection-encryption"></a>
+
+Каждая copy [secret key](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-content), секретных данных для криптографической операции, имеет собственный срок жизни и предусмотренный способ очистки.
+
+<a id="reading-connection-keys-randomness"></a>
+
+У [key buffers](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru#reading-content), областей памяти с ключами, завершение lifetime включает предусмотренную library очистку конкретных областей.
 
 <a id="reading-figure-3"></a>
 
@@ -165,9 +252,9 @@ Allocation выдаёт программе участок bytes на некот�
 
 При показанном переезде три значения копируются в более вместительный участок. Сохранённый pointer по-прежнему указывает на старый адрес: после освобождения старого участка использовать его нельзя.
 
-## У allocator тоже есть хозяин
+## Один запас памяти, несколько пользователей
 
-Pool — запас памяти для нескольких allocations. TLSF организует поиск подходящего блока внутри такого запаса; размер pool и размер живого объекта остаются разными величинами. Сам pool должен пережить все выданные из него pointers. Если к одному allocator обращаются несколько threads, то есть потоков исполнения, правила синхронизации надо определить отдельно: быстрый поиск блока сам по себе не делает общую структуру безопасной. [TLSF](https://github.com/mattconte/tlsf#caveats).
+TLSF (Two-Level Segregated Fit) — allocator, который группирует свободные блоки по размеру, чтобы искать подходящий в pool. Его backing buffer — участок, из которого берутся эти блоки, — должен существовать, пока жив хоть один выданный объект. Если allocator используют несколько threads, отдельных потоков исполнения, нужно согласовать их обращения. Именно об этом предупреждает автор TLSF в выдержке ниже: thread safety означает корректную совместную работу threads, а не просто быстрый поиск блока. [Условия использования TLSF](https://github.com/mattconte/tlsf#caveats).
 
 <a id="reading-quote-3"></a>
 
@@ -214,9 +301,36 @@ Allocator может округлять размер. Полученное чи�
 
 Условный array показывает различие, а не обещанный размер блока TLSF.
 
-## Не смешивать размер, заполнение и срок
+## Место получено; данные ещё надо создать
 
-Capacity — вместимость выделенного участка; length — число значимых элементов. Для array из восьми мест, содержащего три записи, это 8 и 3. Даже если allocator выдал дополнительное место из-за округления, приложение не должно считать его заполненным. Удобный порядок работы: проверить allocation, создать данные, закончить все обращения, затем освободить ровно один раз. Такая последовательность связывает числа в справке с жизнью настоящего объекта.
+У array из восьми мест с тремя записями capacity равна 8, а length — 3. Получение участка само по себе не заполняет его осмысленными данными: например, документация malloc отдельно оговаривает отсутствие initialization, то есть начального заполнения. Теперь история дерева замыкается: проверить allocation, создать модель, дождаться конца всех обращений и вернуть участок тому allocator, который его выдал. Освобождение завершает lifetime, но не стирает все копии адреса.
+
+<a id="reading-connection-jit-executables"></a>
+
+Та же граница lifetime есть у [сгенерированного кода](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru#reading-content): временные данные compiler можно освободить раньше, чем функцию, которую ещё вызывают.
+
+<a id="reading-connection-json"></a>
+
+В [JSON tree](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-content), дереве данных, найденное поле может пользоваться памятью всего дерева. Сохранить его адрес недостаточно, чтобы пережить удаление корня.
+
+<a id="reading-connection-xml"></a>
+
+Текст attribute, свойства в [XML](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-content), может оставаться частью документа: прежде чем сохранять его для будущей работы, проверьте, кто удерживает исходное дерево.
+
+<a id="reading-connection-compression"></a>
+
+При [compression, сжатии данных](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-content), запас buffer выбирают заранее, а фактическую длину результата узнают после вызова.
+
+<a id="reading-connection-ssh-files"></a>
+
+При [чтении файла через SFTP](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru#reading-content), protocol работы с удалёнными файлами, вызов может заполнить лишь часть buffer; остальное не становится данными файла.
+
+<a id="reading-quote-4"></a>
+
+> Память не инициализируется.
+
+перевод [Память не…](https://man7.org/linux/man-pages/man3/malloc.3.html#DESCRIPTION).
+
 
 <a id="reading-example-memory-release"></a>
 
@@ -241,7 +355,70 @@ os.memory\tlsf\tlsf_free(pool block)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Программа, память и исполнение / Основа программы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-runtime) · [Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-connection-memory) · [Как tile map строит игровой мир из cells, layers и объектов](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru#reading-connection-memory) · [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-memory)
+<details>
+<summary>К разделам занимательного чтения (15)</summary>
+
+**index.ru.md**
+
+- [Программа, память и исполнение / Основа программы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-runtime)
+
+**arrays-lists.ru.md**
+
+- [Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-connection-memory)
+
+**tilemaps.ru.md**
+
+- [Как tile map строит игровой мир из cells, layers и объектов](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru#reading-connection-memory)
+
+**events-async.ru.md**
+
+- [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-memory)
+
+**jit-executables.ru.md**
+
+- [Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru#reading-connection-memory)
+
+**json.ru.md**
+
+- [Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-connection-memory)
+
+**xml.ru.md**
+
+- [Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-connection-memory)
+
+**compression.ru.md**
+
+- [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-memory)
+
+**document-database.ru.md**
+
+- [Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-connection-memory)
+
+**sockets.ru.md**
+
+- [Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-connection-memory)
+
+**ssh-files.ru.md**
+
+- [Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru#reading-connection-memory)
+
+**encryption.ru.md**
+
+- [Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-connection-memory)
+
+**keys-randomness.ru.md**
+
+- [Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru#reading-connection-memory)
+
+**sprites.ru.md**
+
+- [Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-connection-memory)
+
+**video-frames.ru.md**
+
+- [Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-connection-memory)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (294)</summary>
@@ -597,6 +774,10 @@ os.memory\tlsf\tlsf_free(pool block)
 
 3. TLSF — Caveats — перевод [Thread safety не обеспечивается: её должен организовать пользователь…](https://github.com/mattconte/tlsf#caveats).
 
+<a id="reading-source-4"></a>
+
+4. Linux man-pages — malloc — перевод [Память не…](https://man7.org/linux/man-pages/man3/malloc.3.html#DESCRIPTION).
+
 <details>
 <summary>Связанные материалы (95)</summary>
 
@@ -702,5 +883,7 @@ os.memory\tlsf\tlsf_free(pool block)
 Wikipedia contributors: [Memory management — авторы и история изменений](https://en.wikipedia.org/wiki/Memory_management?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Matthew Conte and TLSF contributors: [TLSF — Caveats](https://github.com/mattconte/tlsf). [Условия источника](https://github.com/mattconte/tlsf/blob/master/README.md).
+
+Linux man-pages project: [Linux man-pages — malloc](https://man7.org/linux/man-pages/man3/malloc.3.html). [Условия источника](https://www.kernel.org/doc/man-pages/licenses.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

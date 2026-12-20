@@ -202,21 +202,58 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Диалог с пользователем](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-interaction) · [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-fonts) · [Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-connection-fonts)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Изображения, интерфейсы и игры / Диалог с пользователем](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-interaction)
+
+**unicode-text.ru.md**
+
+- [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-fonts)
+
+**pdf-print.ru.md**
+
+- [Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-connection-fonts)
+
+**html-dom.ru.md**
+
+- [Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-connection-fonts)
+
+**raster-vector.ru.md**
+
+- [Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-connection-fonts)
+
+**gui.ru.md**
+
+- [Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-connection-fonts)
+
+**maps-hashes.ru.md**
+
+- [Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-connection-fonts)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как fonts и glyphs превращают символы в строки на экране
 
-Font — набор форм и правил изображения текста. Glyph — конкретная нарисованная форма. Между символами в памяти и строкой на странице работают выбор font, shaping — формирование glyphs и вычисление их позиций.
+Строка в памяти ещё не является строкой на странице. Font хранит формы и правила изображения текста, а glyph — конкретную рисуемую форму. Shaping превращает последовательность символов в подходящие glyphs и определяет их взаимное положение. Затем их нужно разместить по строкам и превратить в pixels, элементы экранной сетки, при нужном размере.
 
 ## Символ и glyph решают разные задачи
 
-Символ задаёт содержание текста, glyph — конкретную нарисованную форму. Несколько символов могут образовать один glyph, а один символ потребовать сочетания форм. Направление письма и соседние буквы тоже влияют на результат. Поэтому простой поиск картинки по каждому байту строки не заменяет работу с кодировкой и правилами text shaping.
+Unicode даёт символам code points, числовые обозначения; кодировка хранит их в bytes. Font связывает содержание текста с видимыми формами, но соответствие не обязано быть один к одному. Несколько символов могут стать одним glyph, а форма буквы может зависеть от соседей и направления письма. Shaping engine — программа, выполняющая этот выбор и размещение, — учитывает текст, язык и правила font. К этому этапу относится HarfBuzz, описанный ниже.
+
+После выбора форм начинается typography — искусство и техника удобного расположения текста. Typeface обозначает общий рисунок букв, а point size — выбранный типографский размер. Цитата показывает, почему правильных glyphs недостаточно: длина строки, межстрочные расстояния и интервалы между буквами вместе определяют, насколько легко читать страницу.
 
 <a id="reading-connection-unicode-text"></a>
 
-[Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content) задаёт текстовые значения; glyphs и их положение определяются следующим этапом отображения.
+В теме [Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content) можно проследить предыдущий шаг: как bytes превращаются в code points и почему один воспринимаемый знак может состоять из нескольких таких значений.
+
+<a id="reading-connection-gui"></a>
+
+В [GUI](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-content) видимый glyph появляется после обработки ввода. Нажатая клавиша, введённый code point и выбранная форма буквы относятся к разным участкам пути.
 
 <a id="reading-figure-1"></a>
 
@@ -231,9 +268,18 @@ Font — набор форм и правил изображения текста
 перевод [Typography — искусство и техника расположения type, делающие…](https://en.wikipedia.org/w/index.php?title=Typography&oldid=1384007042#mw-content-text).
 
 
+<a id="reading-quote-4"></a>
+
+> HarfBuzz — система text shaping.
+
+перевод [HarfBuzz —…](https://harfbuzz.github.io/what-is-harfbuzz.html#:~:text=HarfBuzz%20is%20a%20text-shaping%20engine).
+
+
 ## У строки есть геометрия
 
-Baseline — воображаемая опорная линия для букв. Metrics задают их размеры; advance определяет, насколько следует продвинуться по строке перед следующим glyph. Видимая ширина рисунка не обязательно равна расстоянию до следующего glyph. Kerning уточняет интервалы отдельных пар. Перенос строки должен учитывать уже сформированный текст и доступную ширину, иначе правильные буквы окажутся в неудобочитаемом расположении.
+У строки есть своя геометрия. Baseline — воображаемая опорная линия — задаёт положение букв. Pen position обозначает текущую точку размещения; advance — расстояние, на которое эта точка сдвигается к следующему glyph. Metrics объединяют такие измерения. Видимый контур буквы может выходить за свой advance, а пробел — иметь advance без видимого рисунка.
+
+Kerning корректирует промежуток для отдельных пар, например когда наклонные края букв позволяют поставить их ближе. Поэтому ширину строки нельзя получить простым сложением ширин видимых картинок. Здесь и проявляется различие из следующей выдержки: type design создаёт сами формы, а typography располагает уже выбранные формы так, чтобы текст читался.
 
 <a id="reading-figure-2"></a>
 
@@ -250,11 +296,25 @@ Baseline и продвижение описывают размещение; он
 
 ## Контур становится экранным изображением
 
-Font может хранить очертания, которые растеризуются под нужный размер. Маленький кегль особенно чувствителен к сглаживанию и точности размещения. Cache glyphs помогает повторно использовать готовые изображения, но его ключ должен учитывать параметры рисования. Если нужной формы нет, подстановка другого font требует согласования размеров, метрик и общего вида строки.
+Font units — внутренние единицы координат font — ещё не равны pixels, отдельным элементам экранного изображения. Ascent измеряет высоту над baseline, descent — область под ней, а line gap добавляет промежуток между строками. Первое обращение к stb_truetype возвращает эти metrics для уже прочитанного font. Buffer, область памяти с его bytes, должен оставаться доступным, пока библиотека пользуется этими данными.
+
+Rasterization превращает outline, контур glyph, в pixels при выбранном размере. Cache хранит готовые результаты для повторного использования. Его ключ должен включать font, размер и остальные параметры рисования: изображение одной буквы высотой 16 pixels нельзя безоговорочно выдать вместо изображения высотой 32. При отсутствии нужного glyph fallback выбирает другой font, после чего размеры и расположение снова нужно согласовать.
 
 <a id="reading-connection-pdf-print"></a>
 
-[PDF](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-content) показывает, почему font metrics и доступность glyphs важны для воспроизводимой страницы.
+[PDF](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-content), формат сохранения готовой страницы, показывает, зачем нужны согласованные font metrics: при повторном открытии буквы должны занять предусмотренные места.
+
+<a id="reading-connection-html-dom"></a>
+
+Метрики становятся видимы в [HTML layout](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-content): ширина букв и строк определяет переносы и размеры блоков при изменении экрана.
+
+<a id="reading-connection-raster-vector"></a>
+
+[Rasterization](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-content) показывает общий путь от контура к сетке. Glyph — частный случай такой геометрии, со своими требованиями к читаемости мелких деталей.
+
+<a id="reading-connection-maps-hashes"></a>
+
+В [map](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-content) — таблице соответствия key и value — glyph cache может использовать составной key: font, размер и параметры рисования. Один номер glyph недостаточен для выбора правильного изображения.
 
 <a id="reading-figure-3"></a>
 
@@ -266,7 +326,7 @@ Font может хранить очертания, которые растери
 
 ### Метрики относительно baseline
 
-font — уже инициализированный text.font\stb\stbtt_fontinfo; font bytes остаются живы.
+font уже инициализирован как text.font\stb\stbtt_fontinfo. Bytes файла font остаются доступны, пока библиотека читает из них metrics.
 
 ```lmx
 int: ascent descent lineGap
@@ -281,9 +341,11 @@ text.font\stbtt_GetFontVMetrics(@font @ascent @descent @lineGap)
 
 Здесь возвращаются font units; для pixels понадобится scale.
 
-## Advance и видимая ширина расходятся
+## Как font units превращаются в pixels
 
-Advance — сдвиг pen position, позиции начала следующего glyph. У пробела может быть положительный advance без видимого контура. У наклонной буквы контур может выступать за её advance. Поэтому измерять строку по bounding boxes, прямоугольным границам изображений букв, недостаточно. Kerning корректирует расстояние конкретной пары; shaping выбирает glyphs и их размещение с учётом текста.
+Scale — коэффициент перехода между единицами — связывает metrics с размером изображения. В примере ascent − descent переводится в высоту 28 pixels. Если добавить line gap перед масштабированием, получится расстояние между baseline соседних строк. Именно этот шаг соединяет внутреннюю геометрию font с местом, отведённым тексту на экране.
+
+Цитата FreeType ниже привязывает pen position к baseline. Это полезно помнить и при рисовании, и при измерении: bounding box, прямоугольная граница видимого glyph, отвечает на вопрос «где есть рисунок», а advance — «откуда начинать следующий». Эти величины могут совпасть, но взаимозаменяемыми от этого не становятся.
 
 <a id="reading-quote-3"></a>
 
@@ -296,7 +358,7 @@ Advance — сдвиг pen position, позиции начала следующ�
 
 ### Выбрать высоту в pixels
 
-Используются тот же инициализированный font и ascent, descent, lineGap из предыдущего фрагмента.
+Здесь используются тот же font и возвращённые ранее ascent, descent и lineGap. Теперь внутренние единицы переводятся в выбранный экранный размер.
 
 ```lmx
 scale :float text.font\stbtt_ScaleForPixelHeight(@font 28.0)
@@ -311,15 +373,17 @@ scale переводит ascent − descent в запрошенные 28 pixels.
 
 Scale связывает ascent − descent с выбранными 28 pixels.
 
-## Одинаковая высота не означает одинаковую метрику
+## Что сообщает advance одной буквы
 
-Font units — собственные единицы шрифта — сначала переводят в pixels коэффициентом scale. Ascent и descent задают область над baseline и под ней; line gap добавляет расстояние между строками. TrueType хранит outlines и метрики, но конкретное raster image получается при выбранном размере. Ниже показаны операции stb_truetype для уже загруженного fontinfo; загрузка bytes шрифта остаётся обязанностью вызывающего кода.
+Последний пример берёт code point 65, латинскую A, и спрашивает её advance. Left side bearing — расстояние от pen position до левого края контура — сообщает другую часть геометрии. После умножения advance на scale получается advancePixels, сдвиг в экранных единицах. Форма glyph при этом может оставлять свободное место по краям или выступать за отведённый шаг.
+
+TrueType — один из форматов font — хранит outlines и metrics; конкретное изображение возникает позже при выбранном размере. Весь путь теперь различим: code points задают содержание, shaping выбирает формы, metrics размещают их, а rasterization делает видимыми. Изменение любого шага может поменять ширину строки даже при том же тексте.
 
 <a id="reading-example-fonts-lmx-3"></a>
 
 ### Advance для буквы A
 
-Code point 65 — A; font уже инициализирован, scale выбран выше.
+Code point 65 обозначает латинскую A. Font и scale уже подготовлены, поэтому можно сопоставить её advance в font units и pixels.
 
 ```lmx
 int: advance bearing
@@ -337,7 +401,38 @@ Advance и left side bearing — разные метрики glyph.
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Диалог с пользователем](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-interaction) · [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-fonts) · [Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-connection-fonts)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Изображения, интерфейсы и игры / Диалог с пользователем](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-interaction)
+
+**unicode-text.ru.md**
+
+- [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-fonts)
+
+**pdf-print.ru.md**
+
+- [Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-connection-fonts)
+
+**html-dom.ru.md**
+
+- [Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-connection-fonts)
+
+**raster-vector.ru.md**
+
+- [Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-connection-fonts)
+
+**gui.ru.md**
+
+- [Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-connection-fonts)
+
+**maps-hashes.ru.md**
+
+- [Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-connection-fonts)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (188)</summary>
@@ -563,6 +658,10 @@ Advance и left side bearing — разные метрики glyph.
 
 3. FreeType: glyph metrics — перевод [Pen position всегда располагается на baseline…](https://freetype.org/freetype2/docs/glyphs/glyphs-3.html#:~:text=The%20pen%20position%20is%20always%20placed%20on%20the%20baseline.).
 
+<a id="reading-source-4"></a>
+
+4. HarfBuzz — What is HarfBuzz? — перевод [HarfBuzz —…](https://harfbuzz.github.io/what-is-harfbuzz.html#:~:text=HarfBuzz%20is%20a%20text-shaping%20engine).
+
 <details>
 <summary>Связанные материалы (196)</summary>
 
@@ -769,5 +868,7 @@ Advance и left side bearing — разные метрики glyph.
 Wikipedia contributors: [Typography — авторы и история изменений](https://en.wikipedia.org/wiki/Typography?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 FreeType contributors: [FreeType: glyph metrics](https://freetype.org/freetype2/docs/glyphs/glyphs-3.html). [Условия источника](https://freetype.org/freetype2/docs/glyphs/glyphs-3.html).
+
+HarfBuzz contributors: [HarfBuzz — What is HarfBuzz?](https://harfbuzz.github.io/what-is-harfbuzz.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

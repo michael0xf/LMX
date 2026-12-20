@@ -249,21 +249,58 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Хранение, упаковка и поиск / Базы данных](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-databases) · [Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-connection-key-value) · [Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-connection-key-value)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Хранение, упаковка и поиск / Базы данных](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-databases)
+
+**sql.ru.md**
+
+- [Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-connection-key-value)
+
+**maps-hashes.ru.md**
+
+- [Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-connection-key-value)
+
+**names-addresses.ru.md**
+
+- [Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru#reading-connection-key-value)
+
+**events-async.ru.md**
+
+- [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-key-value)
+
+**document-database.ru.md**
+
+- [Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-connection-key-value)
+
+**mqtt.ru.md**
+
+- [Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-connection-key-value)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как key–value store находит и обновляет записи по key
 
-Есть номер билета — нужно получить его запись. Key–value store делает такой прямой вопрос центральной операцией хранения.
+Есть номер билета — нужно получить его запись. Key–value store — хранилище, где key, ключ поиска, связан с value, значением, — делает такой вопрос основной операцией. От этого простого доступа перейдём к обновлению, поиску групп записей и обмену с сервером.
 
-## Договор вокруг ключа
+## Что обещает поиск по key
 
-Key связывается с value, которое можно получить или заменить. Структуру содержимого иногда понимает только приложение. Для устойчивого хранения нужны дополнительные свойства по сравнению с обычным map в памяти: persistence — сохранение данных между запусками, — согласованность чтения и правила обновления. Похожие команды разных систем не означают одинаковых гарантий после сбоя или при одновременной записи.
+В простейшей модели key называет запись, а value хранит её содержимое. Хранилище может не разбирать внутренние поля: такую value называют opaque, непрозрачной для этого уровня. Приложение само знает, как прочитать bytes. Некоторые системы дополнительно поддерживают собственные структуры данных и операции над ними.
+
+Похожий map, или dictionary, связывает ключи и значения в памяти. У внешнего хранилища важна также persistence — сохранение между запусками — и правила одновременного доступа. Одинаковые названия get и put ещё не сообщают, переживёт ли подтверждённая запись сбой.
 
 <a id="reading-connection-sql"></a>
 
 [SQL](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-content) становится полезным сравнением, когда нужно выбирать записи по нескольким полям и связывать таблицы.
+
+<a id="reading-connection-maps-hashes"></a>
+
+[Hash table](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-content) — структура поиска по key — может участвовать в хранилище, но не определяет его сохранность после сбоя.
 
 <a id="reading-figure-1"></a>
 
@@ -278,13 +315,19 @@ Key связывается с value, которое можно получить 
 перевод [Key-value database, или key-value store, — data storage…](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=A%20key-value%20database%2C%20or%20key-value%20store).
 
 
-## Простые операции складываются не всегда
+## Почему прочитать и записать недостаточно
 
-Прочитать остаток и затем записать уменьшенный — две отдельные операции. Между ними другой участник может изменить значение. Для такого случая нужны предусмотренные системой atomic updates: изменения, которые другие участники видят как единое действие. Например, compare-and-swap заменяет value, только если оно всё ещё совпадает с ожидаемым; иначе сообщает о конфликте. Expiration, автоматическое удаление по истечении срока, удобен для cache и временных записей, но истечение срока не должно случайно удалить единственный источник важных данных.
+Представим остаток `5`: два участника читают его и оба записывают `4`. Одно уменьшение потерялось. Atomic update — изменение, видимое другим как единое действие, — позволяет выразить нужную операцию без такого промежутка. Например, compare-and-swap заменяет значение только при совпадении с ожидаемым; иначе сообщает о конфликте.
 
-<a id="reading-connection-maps-hashes"></a>
+Expiration — удаление после заданного срока — удобно для cache, копии данных ради быстрого доступа, или временного билета. Но у истекающей записи должно быть ясное назначение: она не должна случайно оказаться единственной копией важных данных.
 
-Внутри key-value store поиск может опираться на [hash table](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-content), но устойчивое хранение требует дополнительных механизмов.
+<a id="reading-connection-names-addresses"></a>
+
+[DNS cache](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru#reading-content), временное хранилище результатов поиска сетевых сведений по имени, сохраняет и срок повторного использования ответа.
+
+<a id="reading-connection-mqtt"></a>
+
+[MQTT retained message](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-content), последнее сообщение, сохранённое посредником для новых подписчиков, передаёт состояние, которое всё ещё может оказаться устаревшим.
 
 <a id="reading-figure-2"></a>
 
@@ -299,9 +342,11 @@ Key связывается с value, которое можно получить 
 перевод [Key-value databases отличаются от relational databases. Последние заранее…](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=Key-value%20databases%20differ%20from%20the%20better%20known%20relational%20databases).
 
 
-## Поиск определяется выбором ключей
+## Как найти сразу несколько записей
 
-Если позже понадобится найти все билеты на определённую дату, одного поиска по номеру может быть мало. Дополнительный index придётся поддерживать согласованно с основной записью. Общий prefix, начало нескольких keys, помогает выделить группу записей; batching объединяет несколько операций в одно обращение. Вместе с порядком keys это влияет на доступ к диапазонам. Redis, LMDB и LevelDB предлагают разные модели работы; выбирать следует по операциям и гарантиям, а не только по названию категории.
+По номеру билета легко получить один билет. Для вопроса «все билеты на эту дату» может понадобиться secondary index, дополнительная структура поиска. Она связывает дату с номерами основных записей. При изменении даты основная запись и index должны оставаться согласованными.
+
+Prefix — общее начало keys — иногда позволяет выделить группу, а порядок keys — читать диапазон. Возможности Redis, LMDB и LevelDB различаются, поэтому сначала описывают нужные вопросы к данным. Только затем выбирают структуру имён и операции, способные ответить на эти вопросы.
 
 <a id="reading-figure-3"></a>
 
@@ -309,22 +354,21 @@ Key связывается с value, которое можно получить 
 
 Одна дата в дополнительном индексе указывает на tickets 42 и 81. Основные записи сохраняют свои идентификаторы и дату; при изменении этих данных индекс должен оставаться согласованным с ними.
 
-## Key — часть схемы данных
+## Какие сведения стоит хранить вместе
 
-Key namespace, система имён keys, помогает понять срок жизни и назначение value. Например, moon:io:name и moon:io:radius описывают разные свойства одного объекта. Такой выбор удобен для точечных reads, но чтение двух keys само по себе не даёт согласованный snapshot, снимок состояния. Если свойства обязаны изменяться вместе, это требование связывают с подходящей data structure или transaction protocol.
+Namespace — система имён keys — помогает увидеть устройство данных. Например, `moon:io:name` и `moon:io:radius` называют два свойства одного спутника. Двоеточия здесь договор приложения, а не сами по себе связь между записями.
 
-<a id="reading-quote-3"></a>
+Чтение двух keys не обязательно даёт snapshot — согласованный снимок одного момента. Если свойства обязаны меняться вместе, их связывают подходящей структурой или transaction, группой согласованно завершаемых операций. Это же определяет, что можно прочитать отдельно. Примеры ниже используют hiredis, C library доступа к Redis.
 
-> Большинство Redis clients поддерживают pipelining.
+<a id="reading-connection-document-database"></a>
 
-перевод [Большинство Redis clients поддерживают pipelining…](https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining).
-
+[Embedding](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-content), включение связанных полей в один document, помогает решить, какие данные действительно нужно читать и менять вместе.
 
 <a id="reading-example-key-value-argv"></a>
 
 ### Передать command как arguments
 
-Фрагмент подключается к 127.0.0.1:6379 и передаёт GET и moon:name отдельными длинами 3 и 9.
+`127.0.0.1` — адрес этого компьютера, `6379` — port, номер точки доступа Redis. После проверки соединения `GET` и `moon:name` передаются отдельными аргументами длиной `3` и `9` bytes.
 
 ```lmx
 connection := db.redis\hiredis\redisConnect("127.0.0.1" 6379)
@@ -335,7 +379,7 @@ lengths :[2]size_t [3 9]
 db.redis\hiredis\redisCommandArgv(connection 2 @argv[0] @lengths[0])
 ```
 
-Сначала проверяют reply на null, затем его type. Длины отделены от данных, поэтому binary values не обрываются на внутреннем NUL. Полученный reply освобождают после использования.
+Сначала проверяется наличие reply, затем его type. Явные длины позволяют передавать binary data, в том числе внутренний NUL, нулевой byte. Полученный объект ответа освобождают после чтения.
 
 <a id="reading-figure-4"></a>
 
@@ -347,7 +391,7 @@ Length означает число bytes, а не длину массива argu
 
 ### Поставить два commands подряд
 
-Фрагмент ставит в очередь GET moon:name и GET moon:radius, не ожидая ответа после первой команды.
+После успешного соединения в очередь ставятся два запроса: `GET moon:name` и `GET moon:radius`. Между ними программа не читает ответы.
 
 ```lmx
 connection := db.redis\hiredis\redisConnect("127.0.0.1" 6379)
@@ -362,7 +406,7 @@ db.redis\hiredis\redisAppendCommandArgv(connection 2 @firstArgv[0] @firstLengths
 db.redis\hiredis\redisAppendCommandArgv(connection 2 @secondArgv[0] @secondLengths[0])
 ```
 
-После двух успешных appends ожидаются два replies. Это pipeline — несколько отправляемых запросов без ожидания после каждого, а не одна atomic transaction.
+После двух успешных appends нужны два чтения reply. Pipeline сокращает ожидание, но не обещает согласованный snapshot двух значений.
 
 <a id="reading-figure-5"></a>
 
@@ -370,15 +414,28 @@ db.redis\hiredis\redisAppendCommandArgv(connection 2 @secondArgv[0] @secondLengt
 
 Pipeline сокращает ожидание между отправками, сохраняя соответствие ответов.
 
-## Pipeline убирает ожидания, сохраняя отдельные ответы
+## Как ждать меньше, не потеряв ответы
 
-Round trip — путь запроса к server и ответа обратно. Pipelining позволяет поставить несколько commands до чтения replies и уменьшить цену таких ожиданий. Replies всё равно надо получить и проверить по порядку, включая ошибки каждого command. Pipeline не заменяет transaction и не делает несколько updates неделимыми. Число незавершённых requests ограничивают, чтобы очередь и её ответы не заняли всю память. [Redis pipelining](https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining).
+Round trip — путь запроса к серверу и ответа обратно. Pipelining позволяет отправить несколько commands до чтения replies, ответов, и не ждать после каждой. Это ускоряет обмен, но не превращает команды в одну transaction. [Redis pipelining](https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining).
+
+У каждого command остаётся свой результат. Их читают по порядку и проверяют отдельно: готовность первого ответа не отменяет остальные. Число незавершённых запросов ограничивают, чтобы очереди запросов и ответов не заняли всю память. Время ожидания и согласованность данных — разные свойства одного обмена.
+
+<a id="reading-connection-events-async"></a>
+
+Отправленный запрос и готовый ответ различаются и в [asynchronous I/O](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-content), обмене, при котором программа может продолжать другую работу до получения результата.
+
+<a id="reading-quote-3"></a>
+
+> Большинство Redis clients поддерживают pipelining.
+
+перевод [Большинство Redis clients поддерживают pipelining…](https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining).
+
 
 <a id="reading-example-key-value-reply"></a>
 
 ### Получить очередной reply
 
-Фрагмент ставит один GET и забирает первый reply.
+Здесь в очередь поставлен один `GET`, и `redisGetReply` получает его ответ. В варианте с двумя запросами такой вызов потребовался бы для каждого.
 
 ```lmx
 connection := db.redis\hiredis\redisConnect("127.0.0.1" 6379)
@@ -392,7 +449,7 @@ reply :@
 db.redis\hiredis\redisGetReply(connection @reply)
 ```
 
-При успехе приходит reply первого command. Для второго нужен следующий get; каждый полученный reply освобождают через freeReplyObject после использования.
+Проверяют результат вызова и type ответа. После использования reply освобождается через `freeReplyObject`; оставшиеся ответы, если они есть, читаются отдельно.
 
 <a id="reading-figure-6"></a>
 
@@ -402,7 +459,38 @@ db.redis\hiredis\redisGetReply(connection @reply)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Хранение, упаковка и поиск / Базы данных](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-databases) · [Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-connection-key-value) · [Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-connection-key-value)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Хранение, упаковка и поиск / Базы данных](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-databases)
+
+**sql.ru.md**
+
+- [Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-connection-key-value)
+
+**maps-hashes.ru.md**
+
+- [Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-connection-key-value)
+
+**names-addresses.ru.md**
+
+- [Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru#reading-connection-key-value)
+
+**events-async.ru.md**
+
+- [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-key-value)
+
+**document-database.ru.md**
+
+- [Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-connection-key-value)
+
+**mqtt.ru.md**
+
+- [Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-connection-key-value)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (594)</summary>

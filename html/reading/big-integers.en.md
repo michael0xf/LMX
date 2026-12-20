@@ -334,21 +334,23 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Numbers and numerical methods / Number representations](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-representation) · [How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-connection-big-integers) · [How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-connection-big-integers)
+**Back to Reading for the Curious:** [Numbers and numerical methods / Number representations](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-representation) · [How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-connection-big-integers) · [How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-connection-big-integers) · [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-big-integers) · [How spreadsheet files store cells, sheets and their relationships](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-connection-big-integers)
 
 <a id="reading-content"></a>
 
 # How large integers and modular arithmetic extend machine-word calculations
 
-A big integer is assembled from several machine words. When ordinary integer width is insufficient, arithmetic works across a sequence of parts, rather like long calculation on paper.
+A big integer is an integer for which a library stores as many digits as needed. An ordinary integer has a fixed width, such as 64 bits. A big integer extends its representation across several parts, rather as we extend a long number on paper.
 
-## Parts exchange carries
+## A long representation is still one number
 
-The parts are often called limbs. Addition propagates carries, while multiplication combines parts from both inputs. The representation grows as needed, consuming time and memory. Arbitrary precision means selectable size, not infinite resources or identical cost for operations on short and extremely long numbers.
+A machine word is a group of bits handled together as an integer; the parts of a long number are often called limbs. Addition carries connect adjacent limbs. Arbitrary precision means the representation can grow. It still consumes finite memory, and operations on longer numbers require more work.
+
+The following passage emphasizes the departure from a fixed width: a value need not fit into one machine word.
 
 <a id="reading-connection-floating-point"></a>
 
-[Floating-point](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content) serves another purpose: a wide magnitude range with limited precision.
+[Floating-point stores significant digits and a scale](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content), conveniently covering widely different magnitudes. A big integer instead aims to preserve every integer digit.
 
 <a id="reading-figure-1"></a>
 
@@ -365,9 +367,11 @@ Precision can grow with storage instead of being fixed by one hardware word.
 [limited only by the available memory of the…](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
 
 
-## Remainders form a repeating cycle
+## Remainders describe repeating counts
 
-Modular arithmetic retains the remainder for a chosen modulus. It resembles a clock: after the final mark, counting returns to the beginning. A multiplicative inverse is a number whose product with the original leaves remainder 1 under that modulus. It exists when the value and modulus are coprime: their only common positive divisor is 1. The greatest common divisor, or GCD, helps check this condition and reduce fractions.
+Modular arithmetic keeps the remainder after division by a chosen divisor, the modulus. On a modulo-five dial, zero follows four. This describes repeated positions or phases.
+
+The original value need not be small: a large exact calculation can be followed by a remainder calculation. Negative inputs require a convention for the remainder’s sign. Any division convention must keep the quotient, the integer part of the division result, consistent with the remainder.
 
 <a id="reading-figure-2"></a>
 
@@ -384,13 +388,19 @@ Variable-sized storage explains how larger numbers can be represented and manipu
 [these implementations typically use variable-length arrays of digits…](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
 
 
-## Exact arithmetic still needs conventions
+## A number and its encoding
 
-Exchanging a number requires agreed sign, byte order and textual format. Division of negative values needs a clear remainder convention. Primality tests answer a separate question with their own guarantees. When values are secret, mathematical correctness alone is insufficient: timing and memory-access behaviour also become part of the design.
+Exchanging data requires a sign convention and byte order: whether bytes run from the most significant part to the least significant part or the reverse. Unsigned means without a sign; hex denotes base-sixteen notation. The same bytes in another order can describe a different value.
 
-<a id="reading-connection-public-key"></a>
+Consider 2¹⁰⁰: it does not fit an unsigned 64-bit integer, yet its ordinary decimal representation contains 31 digits. The radix, or number base, selects that representation. The text buffer must hold all the digits and a terminating zero byte.
 
-[Public-key cryptography](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-content) uses exact large-integer arithmetic and additionally depends on algorithm-specific security properties.
+<a id="reading-connection-binary-messages"></a>
+
+Transmitting a big integer is a case of [serialization, turning a value into transferable bytes](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content). The receiver needs sign, byte order and record boundaries alongside the digits.
+
+<a id="reading-connection-spreadsheets"></a>
+
+A long decimal representation can enter a [spreadsheet](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-content) as text or as a number. Those choices differ: the cell’s numeric representation may not retain every digit.
 
 <a id="reading-figure-3"></a>
 
@@ -402,7 +412,7 @@ Unsigned integer 4660 is represented by hexadecimal bytes 12 and 34. Orders 12 3
 
 ### Construct 2¹⁰⁰
 
-This excerpt initializes mp_int and a text buffer.
+The excerpt initializes mp_int, a big-integer object, and allocates a buffer for its decimal representation.
 
 ```lmx
 value :number.bigint\libtommath\mp_int
@@ -413,7 +423,7 @@ Standard\assert(number.bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNati
 Standard\assert(Standard\strcmp(@text[0] "1267650600228229401496703205376") = 0)
 ```
 
-Its decimal representation needs 31 digits plus a terminating buffer byte.
+The result is 1267650600228229401496703205376: 31 digits followed by a separate zero byte terminating the string.
 
 Full example: [more\_science\_hundred\_bit\_integer.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_hundred_bit_integer.lm3&lang=en#line-7).
 
@@ -423,9 +433,11 @@ Full example: [more\_science\_hundred\_bit\_integer.lm3](../read.html?doc=docs%2
 
 Its decimal representation needs 31 digits plus a terminating buffer byte.
 
-## Writing 2¹⁰⁰ as decimal digits
+## Two integers preserve an exact fraction
 
-2¹⁰⁰ equals 1267650600228229401496703205376 and does not fit a 64-bit unsigned integer. A big integer stores the required number of parts; conversion to radix ten produces a readable decimal string. Bitwise operations act on bits, not decimal digits. The numeric value and its printed representation consequently require different buffer sizes.
+A rational number is a fraction represented by an integer numerator and a nonzero integer denominator. For example, 1/6 + 1/3 gives exactly 1/2, without first approximating each fraction by decimal digits.
+
+Reduction uses the GCD, greatest common divisor: the largest positive integer dividing both numerator and denominator. Normalization puts the representation into an agreed form. This makes fractions easier to compare without changing their value.
 
 <a id="reading-quote-3"></a>
 
@@ -438,7 +450,7 @@ Its decimal representation needs 31 digits plus a terminating buffer byte.
 
 ### Add fractions without rounding
 
-a, b and sum are allocated with mp_rat_alloc; text holds 32 bytes.
+a, b and sum are exact-fraction objects created with mp_rat_alloc. The text buffer has 32 bytes.
 
 ```lmx
 Standard\assert(number.bigint\mp_rat_set_value(a 1 6) = ImathNative.okay())
@@ -448,7 +460,7 @@ Standard\assert(number.bigint\mp_rat_to_string(sum 10 @text[0] 32) = ImathNative
 Standard\assert(Standard\strcmp(@text[0] "1/2") = 0)
 ```
 
-The result reduces to 1/2 rather than an approximate decimal.
+The sum is reduced to 1/2. Exactness comes from the integer pair rather than a chosen number of decimal places.
 
 Full example: [more\_science\_exact\_fraction\_sum.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exact_fraction_sum.lm3&lang=en#line-13).
 
@@ -458,15 +470,28 @@ Full example: [more\_science\_exact\_fraction\_sum.lm3](../read.html?doc=docs%2F
 
 The result reduces to 1/2 rather than an approximate decimal.
 
-## Divisibility connects several operations
+## Storage lives with the number
 
-The greatest common divisor, GCD, helps reduce fractions: 1/6 + 1/3 = 1/2. The least common multiple, LCM, aligns repeated periods. A modular inverse of a modulo m exists when GCD(a, m) = 1; for example, 3 × 5 ≡ 1 mod 7. A primality test asks whether nontrivial divisors exist. Exact integer storage does not make every primality test automatically conclusive.
+A library may allocate and expand storage for the limbs during calculation. Initialization prepares the object before its first operation; clear releases its internal parts when the number is no longer needed. The interval in between is the object’s lifetime.
+
+Formatting decimal digits creates separate text. Its size and lifetime do not automatically match those of the numeric object. The following excerpt obtains the text before finishing with the big integer.
+
+<a id="reading-connection-public-key"></a>
+
+Exact integer storage is also used inside [public-key APIs, operations with public and private keys](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-content). Such applications use an established cryptographic library; a big integer alone supplies arithmetic.
+
+<a id="reading-quote-4"></a>
+
+> Free the space occupied by x.
+
+[Free the space…](https://gmplib.org/gmp-man-6.2.0.pdf#page=36).
+
 
 <a id="reading-example-big-integers-lmx-3"></a>
 
 ### Format the number and release its parts
 
-value is initialized and text has 32 bytes.
+value is initialized; text holds 32 bytes and receives a separate textual representation.
 
 ```lmx
 Standard\assert(number.bigint\op_2expt(@value 100) = LibTomMathNative.okay())
@@ -475,7 +500,7 @@ Standard\assert(Standard\strcmp(@text[0] "1267650600228229401496703205376") = 0)
 number.bigint\clear(@value)
 ```
 
-to_radix selects base ten; clear ends the big integer’s lifetime.
+to_radix selects base ten. After clear releases value’s internal storage, further use requires a new, valid initialization lifecycle.
 
 Full example: [more\_science\_hundred\_bit\_integer.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_hundred_bit_integer.lm3&lang=en#line-10).
 
@@ -487,7 +512,7 @@ to_radix selects base ten; clear ends the big integer’s lifetime.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Numbers and numerical methods / Number representations](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-representation) · [How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-connection-big-integers) · [How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-connection-big-integers)
+**Back to Reading for the Curious:** [Numbers and numerical methods / Number representations](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-representation) · [How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-connection-big-integers) · [How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-connection-big-integers) · [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-big-integers) · [How spreadsheet files store cells, sheets and their relationships](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-connection-big-integers)
 
 <details>
 <summary>Back to the full reference (884)</summary>
@@ -1412,6 +1437,10 @@ Sources, translations and rights
 
 3. Go math/big: Int — [An Int represents a signed multi-precision integer…](https://pkg.go.dev/math/big#Int).
 
+<a id="reading-source-4"></a>
+
+4. GNU MP: integer initialization and clearing — [Free the space…](https://gmplib.org/gmp-man-6.2.0.pdf#page=36).
+
 <details>
 <summary>Related materials (328)</summary>
 
@@ -1750,5 +1779,7 @@ Sources, translations and rights
 Wikipedia contributors: [Arbitrary-precision arithmetic — contributors and revision history](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 The Go Authors: [Go math/big: Int](https://pkg.go.dev/math/big). [Source terms](https://go.dev/LICENSE).
+
+GNU MP project: [GNU MP: integer initialization and clearing](https://gmplib.org/gmp-man-6.2.0.pdf).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

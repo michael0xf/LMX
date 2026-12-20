@@ -10,21 +10,19 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Числа и вычислительные методы / Функции и геометрия чисел](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-functions) · [Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-connection-special-functions)
+**К разделам занимательного чтения:** [Числа и вычислительные методы / Функции и геометрия чисел](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-functions) · [Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-connection-special-functions) · [Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru#reading-connection-special-functions) · [Как ODE solver вычисляет изменение состояния системы](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-connection-special-functions)
 
 <a id="reading-content"></a>
 
 # Зачем нужны special functions и где они возникают
 
-Special functions — именованные функции, которые регулярно возникают в важных задачах. Их названия позволяют обсуждать сложные зависимости без повторного вывода всей математики каждый раз.
+Special functions — именованные математические зависимости, которые снова и снова возникают в похожих задачах. Вместо нового вывода для каждого колебания, распределения или процесса переноса можно узнать знакомую форму и воспользоваться её свойствами.
 
-## Имя собирает повторяющуюся задачу
+## Назвать повторяющуюся зависимость
 
-Bessel functions описывают, например, колебания в задачах с цилиндрической симметрией. Gamma function продолжает factorial на нецелые аргументы: для целого `n ≥ 0` выполняется `Γ(n + 1) = n!`. Error function связана с накопленной площадью под колоколообразной Gaussian curve и встречается в задачах о вероятностях и распространении тепла. Это не один общий алгоритм, а семейство разных объектов. Чтобы выбрать нужный, сначала определяют математическую модель, её параметры и условия на границе рассматриваемой области.
+Bessel functions описывают, например, колебания, зависящие от расстояния до оси или центра. Gamma function продолжает factorial — произведение целых от 1 до n — на более широкий набор аргументов. Error function связана с площадью под Gaussian curve, колоколообразной кривой распределения.
 
-<a id="reading-connection-elementary-functions"></a>
-
-[Elementary functions](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-content) служат знакомой отправной точкой для понимания более специализированных семейств.
+Названия объединяют результаты mathematical analysis — изучения функций и их изменения — с задачами физики и геометрии. Более отвлечённый functional analysis рассматривает сами функции как элементы пространств. Для прикладного вычисления важнее понять, какая зависимость описывает именно нашу задачу.
 
 <a id="reading-figure-1"></a>
 
@@ -39,9 +37,19 @@ Bessel functions описывают, например, колебания в з�
 перевод [Special functions — конкретные mathematical functions, имеющие более…](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#mw-content-text).
 
 
-## Одна формула не всегда удобна всюду
+## Одна функция, несколько способов вычисления
 
-Ряд может быстро сходиться около одной точки и медленно — далеко от неё. Recurrence связывает соседние значения, но направление вычисления влияет на устойчивость. Asymptotic approximation описывает главное поведение функции при приближении к пределу, например при очень больших аргументах, вместо вычисления всех деталей исходного выражения. Поэтому библиотека нередко выбирает разные методы для разных областей, сохраняя общий интерфейс для пользователя.
+Differential equation связывает искомую функцию со скоростью её изменения; integral накапливает её значения по области. Из таких задач и возникают многие special functions. Готовая формула ещё не подсказывает лучший способ вычисления.
+
+Recurrence связывает значения функции в соседних аргументах. Asymptotic approximation описывает главное поведение возле предела, например при большом аргументе. Библиотека выбирает подходящий метод для разных частей domain — области допустимых аргументов — сохраняя для пользователя одно имя функции.
+
+<a id="reading-connection-elementary-functions"></a>
+
+[Elementary functions — степени, exponential и trigonometric зависимости](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-content) служат исходными строительными блоками; special functions часто появляются при их интегрировании или решении уравнений.
+
+<a id="reading-connection-differential-equations"></a>
+
+У [ODE — уравнения состояния и скорости его изменения](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-content) иногда есть решение через special function. Тогда её известные значения позволяют проверить численную траекторию.
 
 <a id="reading-figure-2"></a>
 
@@ -56,9 +64,18 @@ Bessel functions описывают, например, колебания в з�
 перевод [Многие special functions возникают как решения differential equations…](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#Tables_of_special_functions).
 
 
-## Важны область и масштаб результата
+<a id="reading-quote-4"></a>
 
-Absolute error измеряет само отклонение результата; relative error сравнивает его с величиной правильного ответа. Поэтому возле нулей relative error может быть огромной даже при малой absolute error. Около особенностей результат способен быстро расти. Иногда удобнее вычислить логарифм функции или её масштабированный вариант. Хороший пример использования сообщает не только название функции, но также диапазон аргументов, требуемую точность и способ обработки особых значений.
+> Γ(z+1) = zΓ(z).
+
+перевод [Γ(z+1) = zΓ(z)…](https://dlmf.nist.gov/5.5.E1).
+
+
+## Точность зависит от масштаба
+
+Absolute error — величина отклонения от правильного ответа. Relative error сравнивает это отклонение с размером самого ответа; возле нуля такое отношение становится неудобным. Tolerance задаёт приемлемое отклонение для конкретной проверки.
+
+Для gamma известны удобные значения: Γ(6) = 5! = 120 и Γ(1/2) = √π. Первое связано с целыми, второе показывает продолжение между ними. В следующем фрагменте double хранит их как floating-point значения с ограниченным количеством значащих цифр.
 
 <a id="reading-figure-3"></a>
 
@@ -70,7 +87,7 @@ Absolute error измеряет само отклонение результат
 
 ### Gamma между integers
 
-Аргументы и результаты функции gamma — значения double.
+Проверим gamma на целом и дробном аргументах; тип double позволяет сохранить приближённое значение √π.
 
 ```lmx
 double:
@@ -80,7 +97,7 @@ Standard\assert(orders = 120.0)
 Standard\assert(math.fabs(half - math.sqrt(3.14159265358979323846)) < 1e-12)
 ```
 
-Γ(6) = 120 и Γ(1/2) = √π показывают две области одной функции.
+Γ(6) проверяется точным сравнением, а для Γ(1/2) допускается небольшая ошибка представления.
 
 Полный пример: [cephes-gamma-factorial.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-gamma-factorial.lm3&lang=ru#line-7).
 
@@ -90,22 +107,21 @@ Standard\assert(math.fabs(half - math.sqrt(3.14159265358979323846)) < 1e-12)
 
 Γ(6) = 120 и Γ(1/2) = √π показывают две области одной функции.
 
-## Gamma продолжает factorial
+## От вероятности к порогу
 
-Для положительного integer n выполняется Γ(n + 1) = n!, поэтому Γ(6) = 120. Но Γ(1/2) = √π показывает, что функция не сводится к циклу умножений integers. У неё есть domain и singularities — места, где обычное конечное значение отсутствует. При больших аргументах log-gamma позволяет работать с logarithm результата, который сам может уже не помещаться в floating point.
+CDF, cumulative distribution function, сообщает вероятность получить значение не выше заданного threshold — порога. Quantile задаёт обратный вопрос: какой порог соответствует выбранной вероятности? У normal distribution, колоколообразного распределения, mean задаёт среднее, а standard deviation — характерный разброс.
 
-<a id="reading-quote-3"></a>
+Для mean 100 и standard deviation 15 порог 95% равен примерно 124.673. Это вывод выбранной модели. Обратный вызов CDF проверяет согласованность вычисления, а соответствие модели измерениям проверяют отдельно.
 
-> Натуральный logarithm gamma function
+<a id="reading-connection-random-sampling"></a>
 
-перевод [Натуральный logarithm gamma function…](https://netlib.org/cephes/doubldoc.html#lgam).
-
+CDF и quantile связывают пороги с вероятностями. При [sampling — получении выборки](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru#reading-content) те же свойства distribution объясняют, какие исходы должны встречаться чаще.
 
 <a id="reading-example-special-functions-lmx-2"></a>
 
 ### Найти 95% threshold
 
-Model имеет mean 100 и standard deviation 15.
+Сначала ndtri находит quantile стандартного normal distribution с mean 0 и standard deviation 1. Затем результат переносится в шкалу 100 + 15z.
 
 ```lmx
 double:
@@ -115,7 +131,7 @@ Standard\assert(math.fabs(cutoff - 124.67280440427209) < 1e-10)
 Standard\assert(math.fabs(math.ndtr(z) - 0.95) < 1e-12)
 ```
 
-Threshold ≈ 124.673 проверяется обратным вызовом normal CDF.
+ndtr возвращает вероятность для найденного z. Обе проверки относятся к выбранной normal model.
 
 Полный пример: [cephes-normal-quantile.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-quantile.lm3&lang=ru#line-7).
 
@@ -125,15 +141,24 @@ Threshold ≈ 124.673 проверяется обратным вызовом nor
 
 Threshold ≈ 124.673 проверяется обратным вызовом normal CDF.
 
-## Probability и quantile идут навстречу друг другу
+## Нули функции и большие значения
 
-Normal CDF, cumulative distribution function, даёт вероятность оказаться не выше выбранного порога. Quantile выбирает порог для заданной вероятности. Для mean 100 и standard deviation 15, меры разброса, 95% quantile получается около 124.673. Это свойство выбранной mathematical model, а не гарантия для произвольных измерений. В примере обратная проверка CDF(quantile(0.95)) возвращает 0.95 с tolerance.
+Zero функции — аргумент, в котором её значение равно нулю. Для Bessel function J₀ первый положительный zero находится около 2.4048255577. В колебательной модели такой node может обозначать положение, остающееся неподвижным. Пример проверяет и близость к нулю, и знаки по обе стороны.
+
+На другом краю задачи значения могут быстро расти. Log-gamma вычисляет natural logarithm значения gamma, позволяя работать с его масштабом, когда сама величина уже не помещается в числовой формат. Natural logarithm использует основание e. Singularities — особые аргументы, где обычного конечного значения нет, — всё равно требуют отдельного внимания.
+
+<a id="reading-quote-3"></a>
+
+> Натуральный logarithm gamma function
+
+перевод [Натуральный logarithm gamma function…](https://netlib.org/cephes/doubldoc.html#lgam).
+
 
 <a id="reading-example-special-functions-lmx-3"></a>
 
 ### Первый ноль Bessel function
 
-J₀ описывает одну из часто встречающихся radial dependencies.
+J₀ описывает зависимость от радиального расстояния в ряде моделей колебаний; node хранит известное приближение к её первому положительному нулю.
 
 ```lmx
 node :double 2.4048255576957728
@@ -143,7 +168,7 @@ Standard\assert(math.j0(2.0) > 0.0)
 Standard\assert(math.j0(3.0) < 0.0)
 ```
 
-Около 2.4048255577 значение меняет знак; tolerance проверяет выбранный node.
+Значение около node почти нулевое, при 2 положительное, при 3 отрицательное. Это связывает численную проверку с поведением кривой.
 
 Полный пример: [cephes-bessel-radial-node.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-bessel-radial-node.lm3&lang=ru#line-7).
 
@@ -155,7 +180,7 @@ Standard\assert(math.j0(3.0) < 0.0)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Числа и вычислительные методы / Функции и геометрия чисел](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-functions) · [Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-connection-special-functions)
+**К разделам занимательного чтения:** [Числа и вычислительные методы / Функции и геометрия чисел](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-functions) · [Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-connection-special-functions) · [Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru#reading-connection-special-functions) · [Как ODE solver вычисляет изменение состояния системы](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-connection-special-functions)
 
 <details>
 <summary>К разделам полной справки (182)</summary>
@@ -366,6 +391,10 @@ Standard\assert(math.j0(3.0) < 0.0)
 
 3. Cephes: lgam — перевод [Натуральный logarithm gamma function…](https://netlib.org/cephes/doubldoc.html#lgam).
 
+<a id="reading-source-4"></a>
+
+4. NIST DLMF: gamma recurrence — перевод [Γ(z+1) = zΓ(z)…](https://dlmf.nist.gov/5.5.E1).
+
 <details>
 <summary>Связанные материалы (4)</summary>
 
@@ -380,5 +409,7 @@ Standard\assert(math.j0(3.0) < 0.0)
 Wikipedia contributors: [Special functions — авторы и история изменений](https://en.wikipedia.org/wiki/Special_functions?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Stephen L. Moshier: [Cephes: lgam](https://netlib.org/cephes/doubldoc.html). [Условия источника](https://netlib.org/cephes/doubldoc.html#lgam).
+
+NIST Digital Library of Mathematical Functions: [NIST DLMF: gamma recurrence](https://dlmf.nist.gov/5.5.E1).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

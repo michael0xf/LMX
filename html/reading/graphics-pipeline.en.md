@@ -1744,21 +1744,23 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Images, interfaces and games / Geometry and game worlds](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-worlds) · [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-graphics-pipeline) · [How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-connection-graphics-pipeline) · [How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-connection-graphics-pipeline)
+**Back to Reading for the Curious:** [Images, interfaces and games / Geometry and game worlds](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-worlds) · [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-graphics-pipeline) · [How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-connection-graphics-pipeline) · [How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-connection-graphics-pipeline) · [How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en#reading-connection-graphics-pipeline) · [How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en#reading-connection-graphics-pipeline)
 
 <a id="reading-content"></a>
 
 # How geometry moves through a graphics pipeline to the screen
 
-A scene file contains coordinates and materials, while a screen needs pixel colours. A graphics pipeline connects these worlds through transformations and visibility decisions.
+A scene file stores object coordinates, while a screen needs the colours of pixels, its individual image elements. A graphics pipeline is the sequence of stages connecting these representations. Follow one object: place it before a camera, find the screen positions it covers and decide which remain visible.
 
 ## From object to camera
 
-Vertices, the points defining a model’s geometry, begin in its local coordinates. Transformations place the object in the scene and express the camera view. Projection maps visible space towards the image. Order matters: rotating an object around its own centre and rotating it after translation are different operations with different outcomes.
+A vertex, plural vertices, is a point used to describe a model’s surface. Its initial coordinates are local, measured relative to the model itself. A transform changes coordinates to place the model in world space, the scene’s shared coordinate system. A view describes the camera’s viewpoint, and a projection maps visible space towards the image plane. Later, rasterization matches this geometry to the screen grid; in the diagram it marks the transition from shapes to covered positions.
+
+Their order matters. Rotating an object about the origin and then translating it places it differently from doing the same operations in reverse. Later, a shader—a small program for a graphics stage—may perform such calculations for each vertex. The article’s description of a graphics pipeline now has a concrete starting point: local points become geometry seen by a camera.
 
 <a id="reading-connection-vectors-transforms"></a>
 
-[Vectors and transformations](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content) explain how the same vertices are expressed in different coordinate systems.
+[Vectors and transformations](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content) show how translating or rotating changes a point’s description, and why operation order matters.
 
 <a id="reading-figure-1"></a>
 
@@ -1777,11 +1779,17 @@ A pipeline connects scene descriptions to the image that a display can present.
 
 ## From triangles to fragments
 
-Clipping removes parts outside the visible region. Rasterization produces fragments at covered pixel positions, where colour and other values are calculated. Several candidates can reach one pixel. A depth test compares a new fragment’s depth with the stored depth to help select visible surfaces; blending specifies how an incoming colour combines with the colour already accumulated.
+Clipping removes geometry outside the permitted boundaries. Rasterization matches the remaining triangles, the surface’s three-sided pieces, to the screen grid and produces fragments. A fragment is a candidate contribution to the image, with a position, depth and other data; it is not yet the final pixel. A fragment shader computes colour and other outputs for these candidates.
+
+A depth test compares new and stored depth, while blending combines a new colour with the accumulated one. As one piece passes through these stages, another may be at an earlier stage. This overlap explains “pipeline” in the next quotation: logical order remains, but hardware need not process the entire scene one stage at a time.
 
 <a id="reading-connection-sprites"></a>
 
-[Sprites](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content) provide a small practical example: select an image, specify geometry and produce pixels.
+[Sprites](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content), individual pictures in a scene, offer a small example of the same path: select an image, determine coverage and combine it with a background.
+
+<a id="reading-connection-random-sampling"></a>
+
+[Sampling selects evaluation points](../read.html?doc=html/reading/random-sampling.en.md&lang=en#reading-content) to connect continuous geometry with a finite image. Random and deliberately distributed points can produce different error patterns.
 
 <a id="reading-figure-2"></a>
 
@@ -1800,11 +1808,17 @@ Pipeline stages describe logical order without implying that all hardware work m
 
 ## Why scheduling matters
 
-The application prepares data and commands while graphics hardware performs many similar operations. Frequent resource or state changes can disrupt efficient execution. OpenGL and Vulkan offer different control models, but understanding either starts with two questions: what data does a stage need, and when is it available to the next stage?
+The application prepares data and commands, and graphics hardware performs operations on them. A texture stores an image or another grid of values that drawing can read. A mesh combines vertices with the connections between them. Mesh and texture data can be reused, so their organization affects uploads and changes between commands.
+
+OpenGL and Vulkan are programming interfaces for graphics control; they divide responsibilities between application and hardware differently. Before calling them, however, it helps to ask which data already exist. In the OBJ example—a textual geometry format—the file contains three vertices and one face. Indices are vertex numbers that connect them into a triangle. Reading that connection does not create a texture or shader or draw the scene.
 
 <a id="reading-connection-pixels"></a>
 
-[Pixels](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-content) explain the values used to store rendering's final result.
+Once the picture exists, [pixels](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-content) explains its stored result: the meaning of colour components and memory placement of rows.
+
+<a id="reading-connection-threads-locks"></a>
+
+Preparing and using shared data raises the same questions as [threads](../read.html?doc=html/reading/threads-locks.en.md&lang=en#reading-content): when writing is complete and when memory may change again. Parallel work does not remove these dependencies.
 
 <a id="reading-figure-3"></a>
 
@@ -1816,7 +1830,7 @@ The illustrative timelines overlap: the application prepares B while graphics ha
 
 ### Indices form one face
 
-triangle.obj already contains vertices (0,0,0), (2,0,0), (0,3,0).
+triangle.obj already contains vertices (0,0,0), (2,0,0), (0,3,0). Reading connects them into one face using stored indices.
 
 ```lmx
 mesh :@image.scene\fast_obj\fastObjMesh image.scene\fast_obj_read("triangle.obj")
@@ -1836,9 +1850,11 @@ Full example: [more\_data\_fast\_obj\_triangle.lm3](../read.html?doc=docs%2Fcore
 
 Three indices select stored vertices; this does not create a texture or shader.
 
-## Three vertices are not a finished image
+## How an object gets its place in the scene
 
-A mesh contains vertices and their connections. The small OBJ has three positions and one face with indices 1, 2 and 3. An index selects a vertex; it is not a screen coordinate. A separate glTF node supplies an object transform. Loading a mesh, positioning it and displaying it are distinct results: successfully parsing the file does not demonstrate a shader or presentation path.
+The next step places the loaded object. In glTF, a format for exchanging scenes and models, a node is an element of the scene tree that stores a transform and may reference a mesh. Parent transforms also affect placement. A world matrix, a table of numbers mapping into shared coordinates, combines the required transformations.
+
+The example node specifies a translation, a displacement, of (2, 3, 4). The library operation obtains the resulting matrix; storing translation in elements twelve, thirteen and fourteen is that library’s convention. “Mathematical rows” in the illustration shows mathematical rows, rather than a different storage order. Geometry now has a position but still needs the image-producing stages. The Vulkan excerpt below connects this step with the vertex shader.
 
 <a id="reading-quote-3"></a>
 
@@ -1851,7 +1867,7 @@ A mesh contains vertices and their connections. The small OBJ has three position
 
 ### A node adds translation
 
-JSON supplies one node translated by [2, 3, 4]; options are zeroed and matrix allocated.
+JSON, a textual data description, supplies one node with translation [2, 3, 4]. Options are zeroed beforehand and storage for the resulting matrix is allocated.
 
 ```lmx
 Standard\assert(image.scene\cgltf_parse(@options, @json[0], Standard\strlen(@json[0]), @data) = CgltfNative.cgltf_result_success())
@@ -1874,13 +1890,22 @@ The world matrix stores translation in elements 12, 13 and 14.
 
 ## A fragment may never become visible
 
-A depth test compares an incoming fragment’s depth with stored depth. It helps select the nearer surface when several triangles cover the same cell. Translucency also needs blending rules that combine colours. OpenGL and Vulkan expose these operations through state and commands. To understand the picture, follow three questions: what covers the cell, what passes the tests, and how are the colours combined?
+Return to the fragment: even a correctly transformed triangle may be hidden by another. A depth buffer stores the depths against which new candidates are tested. With a conventional depth-test setup, the nearest visible surface is retained; the application chooses the actual comparison rule. Translucency needs more: blending and drawing order determine the mixed colour. [OpenGL: depth test](https://wikis.khronos.org/opengl/Depth_Test).
+
+The final example checks the earliest step separately from drawing. Homogeneous coordinates add a fourth component; an ordinary point uses one so a matrix can express translation. Local point (1, 2, 3), translated by (10, −2, 5), becomes world point (11, 0, 8). The inverse, or reverse transformation, restores it. Checking coordinates in a small example makes it easier to locate a later stage that changed the visible result.
+
+<a id="reading-quote-4"></a>
+
+> If the test fails, the fragment is discarded.
+
+[If the…](https://wikis.khronos.org/opengl/Depth_Test#:~:text=If%20the%20test%20fails%2C%20the%20fragment%20is%20discarded).
+
 
 <a id="reading-example-graphics-pipeline-lmx-3"></a>
 
 ### A point travels out and back
 
-local is (1, 2, 3, 1); matrices and output vectors are declared.
+The local point uses homogeneous coordinates (1, 2, 3, 1). Matrices and output vectors receiving results are already declared.
 
 ```lmx
 math.linear\mat4x4_translate(transform, 10.0, -2.0, 5.0)
@@ -1904,7 +1929,7 @@ Translation (10, −2, 5) gives world (11, 0, 8); its inverse restores local.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Images, interfaces and games / Geometry and game worlds](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-worlds) · [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-graphics-pipeline) · [How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-connection-graphics-pipeline) · [How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-connection-graphics-pipeline)
+**Back to Reading for the Curious:** [Images, interfaces and games / Geometry and game worlds](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-worlds) · [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-graphics-pipeline) · [How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-connection-graphics-pipeline) · [How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-connection-graphics-pipeline) · [How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en#reading-connection-graphics-pipeline) · [How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en#reading-connection-graphics-pipeline)
 
 <details>
 <summary>Back to the full reference (7552)</summary>
@@ -9554,6 +9579,10 @@ Sources, translations and rights
 
 3. Vulkan Specification: pipelines — [In the next stage (Vertex Shader) vertices can…](https://docs.vulkan.org/spec/latest/chapters/pipelines.html#:~:text=In%20the%20next%20stage%20%28Vertex%20Shader%29%20vertices%20can%20be%20transformed).
 
+<a id="reading-source-4"></a>
+
+4. OpenGL Wiki — Depth Test — [If the…](https://wikis.khronos.org/opengl/Depth_Test#:~:text=If%20the%20test%20fails%2C%20the%20fragment%20is%20discarded).
+
 <details>
 <summary>Related materials (1738)</summary>
 
@@ -11302,5 +11331,7 @@ Sources, translations and rights
 Wikipedia contributors: [Graphics pipeline — contributors and revision history](https://en.wikipedia.org/wiki/Graphics_pipeline?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Khronos Group: [Vulkan Specification: pipelines](https://docs.vulkan.org/spec/latest/chapters/pipelines.html). [Source terms](https://docs.vulkan.org/spec/latest/chapters/pipelines.html).
+
+Khronos Group and OpenGL Wiki contributors: [OpenGL Wiki — Depth Test](https://wikis.khronos.org/opengl/Depth_Test).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

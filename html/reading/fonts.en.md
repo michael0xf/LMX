@@ -202,21 +202,58 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Images, interfaces and games / User interaction](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-interaction) · [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-fonts) · [How PDF preserves the arrangement of text and pictures on a page](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-connection-fonts)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Images, interfaces and games / User interaction](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-interaction)
+
+**unicode-text.en.md**
+
+- [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-fonts)
+
+**pdf-print.en.md**
+
+- [How PDF preserves the arrangement of text and pictures on a page](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-connection-fonts)
+
+**html-dom.en.md**
+
+- [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-fonts)
+
+**raster-vector.en.md**
+
+- [How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-connection-fonts)
+
+**gui.en.md**
+
+- [How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en#reading-connection-fonts)
+
+**maps-hashes.en.md**
+
+- [How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-connection-fonts)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How fonts turn characters into shapes and lines on the screen
 
-Text in memory is a sequence of characters; text on a page is a collection of positioned shapes. A font supplies the drawn forms and rules for using them. Shaping selects these forms, called glyphs, and calculates their positions from the character sequence; layout places the resulting text into lines and regions.
+A string in memory is not yet a line on a page. A font stores text shapes and rules; a glyph is one particular drawable form. Shaping turns a sequence of characters into suitable glyphs and determines their relative positions. They must then be arranged into lines and converted into pixels, the screen-grid elements, at the required size.
 
 ## Characters and glyphs serve different roles
 
-A character carries textual identity; a glyph is a particular drawn shape. Several characters can form one glyph, and one character may require multiple forms. Writing direction and neighbouring letters also influence the result. Looking up an image for every byte therefore cannot replace decoding and text shaping.
+Unicode gives characters numerical identifiers called code points; an encoding stores them as bytes. A font connects text content to visible forms, but the relationship need not be one to one. Several characters may become one glyph, and a letter’s form can depend on neighbours and writing direction. A shaping engine performs this selection and positioning using the text, language and font rules. HarfBuzz, described below, belongs to this stage.
+
+Once shapes are chosen, typography concerns their readable arrangement. A typeface is the overall design of the letters, and point size is a selected typographic size. The quotation shows why correct glyphs alone are insufficient: line length, line spacing and letter spacing jointly determine how easily a page can be read.
 
 <a id="reading-connection-unicode-text"></a>
 
-[Unicode](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) supplies textual values; glyph selection and placement belong to rendering.
+[Unicode](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) explains the preceding step: how bytes become code points and why one perceived sign may contain several of those values.
+
+<a id="reading-connection-gui"></a>
+
+In a [GUI](../read.html?doc=html/reading/gui.en.md&lang=en#reading-content), a visible glyph follows input processing. A pressed key, an entered code point and a selected letter shape belong to different stages.
 
 <a id="reading-figure-1"></a>
 
@@ -233,9 +270,18 @@ Readable text depends on coordinated choices of letter forms, size and spacing.
 [make written language legible and readable when displayed…](https://en.wikipedia.org/w/index.php?title=Typography&oldid=1384007042#mw-content-text).
 
 
+<a id="reading-quote-4"></a>
+
+> HarfBuzz is a text-shaping engine.
+
+[HarfBuzz is…](https://harfbuzz.github.io/what-is-harfbuzz.html#:~:text=HarfBuzz%20is%20a%20text-shaping%20engine).
+
+
 ## A line has geometry
 
-A baseline is the imaginary reference line on which letters sit. Metrics describe their dimensions; an advance specifies how far to move along the line before the next glyph. A glyph’s visible width need not equal the distance to the next glyph. Kerning adjusts the spacing of particular glyph pairs. Line breaking must consider shaped text and available width; individually correct letters can still form an awkward or unreadable arrangement.
+A line has its own geometry. The baseline is an imaginary guide for letter placement. The pen position is the current placement point; advance is the distance it moves towards the next glyph. Metrics collect these measurements. A letter’s visible outline can extend beyond its advance, while a space can have advance without a visible drawing.
+
+Kerning adjusts particular pairs, for example allowing sloping letter edges to sit closer. Line width therefore cannot be calculated merely by adding visible-image widths. This reveals the distinction in the next passage: type design creates the shapes, while typography arranges selected shapes for reading.
 
 <a id="reading-figure-2"></a>
 
@@ -254,11 +300,25 @@ Arranging existing letter forms and designing those forms are related but distin
 
 ## Outlines become screen images
 
-A font can store outlines rasterized at the required size. Small text is particularly sensitive to smoothing and positioning. A glyph cache reuses rendered images, but its keys must include relevant rendering parameters. Missing glyphs require fallback fonts whose scale, metrics and appearance fit the surrounding line.
+Font units are the font’s internal coordinate units, not yet pixels, the individual elements of a screen image. Ascent measures height above the baseline, descent the region below it, and line gap adds spacing between lines. The first stb_truetype operation returns these metrics for an already loaded font. The buffer, the memory holding its bytes, must remain available while the library uses those data.
+
+Rasterization converts a glyph outline into pixels at a chosen size. A cache stores completed results for reuse. Its key must include font, size and other drawing parameters: a sixteen-pixel rendering cannot unconditionally replace a thirty-two-pixel one. If a glyph is missing, fallback selects another font, and dimensions and placement must be reconciled again.
 
 <a id="reading-connection-pdf-print"></a>
 
-[PDF](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-content) illustrates why font metrics and glyph availability matter for reproducible pages.
+[PDF](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-content), a format preserving a finished page, shows why consistent font metrics matter: reopening should place letters where intended.
+
+<a id="reading-connection-html-dom"></a>
+
+Metrics become visible in [HTML layout](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-content): letter and line widths determine wrapping and block sizes as the screen changes.
+
+<a id="reading-connection-raster-vector"></a>
+
+[Rasterization](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-content) explains the general outline-to-grid path. A glyph is a particular geometry with demanding small-detail readability requirements.
+
+<a id="reading-connection-maps-hashes"></a>
+
+A [map](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-content), a key-to-value association, can index a glyph cache by a composite key: font, size and drawing parameters. A glyph number alone cannot select the correct image.
 
 <a id="reading-figure-3"></a>
 
@@ -270,7 +330,7 @@ One glyph is requested from one font at two sizes. Separate cache entries are ne
 
 ### Metrics relative to the baseline
 
-font is an initialized text.font\stb\stbtt_fontinfo; its font bytes remain alive.
+font is already initialized as text.font\stb\stbtt_fontinfo. The font-file bytes remain available while the library reads their metrics.
 
 ```lmx
 int: ascent descent lineGap
@@ -285,9 +345,11 @@ These are font units; pixels require a scale.
 
 These are font units; pixels require a scale.
 
-## Advance differs from visible width
+## How font units become pixels
 
-Advance moves the pen position, where the next glyph begins. A space can have positive advance without a visible outline; an italic glyph can extend beyond its advance. Bounding boxes, the rectangular bounds of glyph images, therefore do not suffice to measure a line. Kerning adjusts a particular pair’s spacing; shaping selects and positions glyphs according to the text.
+Scale is the conversion factor between units; it links metrics to image size. The example maps ascent minus descent to a height of twenty-eight pixels. Adding line gap before scaling gives the spacing between neighbouring baselines. This connects the font’s internal geometry to the area allocated for text on screen.
+
+The FreeType quotation below locates the pen position on the baseline. That matters for both drawing and measurement: a bounding box, the rectangle enclosing a visible glyph, answers “where is the drawing?”, while advance answers “where does the next one begin?”. The quantities may coincide, but are not interchangeable.
 
 <a id="reading-quote-3"></a>
 
@@ -300,7 +362,7 @@ Advance moves the pen position, where the next glyph begins. A space can have po
 
 ### Choose a pixel height
 
-This uses the same initialized font and ascent, descent and lineGap from the previous fragment.
+This uses the same font and the previously returned ascent, descent and lineGap. Internal units are now mapped to the chosen display size.
 
 ```lmx
 scale :float text.font\stbtt_ScaleForPixelHeight(@font 28.0)
@@ -315,15 +377,17 @@ scale maps ascent minus descent to the requested 28 pixels. Adding lineGap befor
 
 The scale maps ascent minus descent to the requested 28 pixels.
 
-## Equal pixel height does not mean equal metrics
+## What a letter’s advance tells us
 
-Font units are the font’s own coordinate units; a scale converts them to pixels. Ascent and descent describe the region above and below the baseline, while line gap adds space between lines. TrueType stores outlines and metrics; raster images depend on the requested size. The snippets use stb_truetype operations with an already initialized fontinfo; loading the font bytes belongs to the caller.
+The final example selects code point sixty-five, Latin A, and asks for its advance. Left side bearing—the distance from the pen position to the outline’s left edge—describes another part of the geometry. Multiplying advance by scale gives advancePixels, a displacement in screen units. The glyph may leave space at its edges or extend beyond the allotted advance.
+
+TrueType is one font format storing outlines and metrics; a particular image arises later at the chosen size. The whole route is now visible: code points carry content, shaping selects forms, metrics position them and rasterization makes them visible. Changing any stage can change line width even when the text stays the same.
 
 <a id="reading-example-fonts-lmx-3"></a>
 
 ### Advance for the letter A
 
-Code point 65 is A; font is initialized and scale was chosen above.
+Code point sixty-five denotes Latin A. The font and scale are ready, allowing its advance in font units and pixels to be compared.
 
 ```lmx
 int: advance bearing
@@ -341,7 +405,38 @@ Advance and left side bearing are different glyph metrics.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Images, interfaces and games / User interaction](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-interaction) · [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-fonts) · [How PDF preserves the arrangement of text and pictures on a page](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-connection-fonts)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Images, interfaces and games / User interaction](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-interaction)
+
+**unicode-text.en.md**
+
+- [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-fonts)
+
+**pdf-print.en.md**
+
+- [How PDF preserves the arrangement of text and pictures on a page](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-connection-fonts)
+
+**html-dom.en.md**
+
+- [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-fonts)
+
+**raster-vector.en.md**
+
+- [How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-connection-fonts)
+
+**gui.en.md**
+
+- [How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en#reading-connection-fonts)
+
+**maps-hashes.en.md**
+
+- [How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-connection-fonts)
+
+</details>
 
 <details>
 <summary>Back to the full reference (188)</summary>
@@ -567,6 +662,10 @@ Sources, translations and rights
 
 3. FreeType: glyph metrics — [The pen position is always placed on the…](https://freetype.org/freetype2/docs/glyphs/glyphs-3.html#:~:text=The%20pen%20position%20is%20always%20placed%20on%20the%20baseline.).
 
+<a id="reading-source-4"></a>
+
+4. HarfBuzz — What is HarfBuzz? — [HarfBuzz is…](https://harfbuzz.github.io/what-is-harfbuzz.html#:~:text=HarfBuzz%20is%20a%20text-shaping%20engine).
+
 <details>
 <summary>Related materials (196)</summary>
 
@@ -773,5 +872,7 @@ Sources, translations and rights
 Wikipedia contributors: [Typography — contributors and revision history](https://en.wikipedia.org/wiki/Typography?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 FreeType contributors: [FreeType: glyph metrics](https://freetype.org/freetype2/docs/glyphs/glyphs-3.html). [Source terms](https://freetype.org/freetype2/docs/glyphs/glyphs-3.html).
+
+HarfBuzz contributors: [HarfBuzz — What is HarfBuzz?](https://harfbuzz.github.io/what-is-harfbuzz.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

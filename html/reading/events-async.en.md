@@ -153,17 +153,72 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Programs, memory and execution / Concurrent execution](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-execution) · [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-events-async) · [How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en#reading-connection-events-async) · [How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en#reading-connection-events-async) · [How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-connection-events-async)
+<details>
+<summary>Back to Reading for the Curious (12)</summary>
+
+**index.en.md**
+
+- [Programs, memory and execution / Concurrent execution](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-execution)
+
+**memory.en.md**
+
+- [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-events-async)
+
+**threads-locks.en.md**
+
+- [How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en#reading-connection-events-async)
+
+**gui.en.md**
+
+- [How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en#reading-connection-events-async)
+
+**mqtt.en.md**
+
+- [How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-connection-events-async)
+
+**sockets.en.md**
+
+- [How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-connection-events-async)
+
+**html-dom.en.md**
+
+- [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-events-async)
+
+**video-frames.en.md**
+
+- [How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-connection-events-async)
+
+**key-value.en.md**
+
+- [How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-connection-events-async)
+
+**names-addresses.en.md**
+
+- [How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en#reading-connection-events-async)
+
+**fieldbus.en.md**
+
+- [How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-connection-events-async)
+
+**music-synthesis.en.md**
+
+- [How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en#reading-connection-events-async)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How event loops keep programs responsive while operations wait
 
-While an image downloads, the window should still respond to the mouse. Waiting for a result is separated from work that can continue now.
+While an image downloads, the window should still respond to the mouse. Waiting for a result can be separated from actions ready to run now. Downloading then becomes a sequence of short steps, with other events handled between them.
 
-## An event chooses the next action
+## An event selects the next step
 
-An event can be a click, a completed read or an expired timer. An event loop selects a ready message and invokes its handler, the function that reacts to that event. Long work inside a handler delays other events even when network input/output is asynchronous: starting the operation returns control, while its result arrives later. Heavy computation is therefore split into pieces or passed to another executor with a clear result path.
+An event reports something that happened, such as a click, a timer firing or data arriving. An event loop receives these reports and invokes a handler, a function that responds. A callback is a function supplied to a library for invocation on a suitable occasion; handlers often use this arrangement. An asynchronous operation lets the program continue without waiting for the result; completion is reported separately. In the quotation, UI (user interface) means the ways a person interacts with a program, while event-driven programming organizes work around these events.
+
+<a id="reading-connection-html-dom"></a>
+
+In the [HTML DOM](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-content), the document’s object tree, an event has a node, a position in that tree: one handler can react to actions inside an enclosing element.
 
 <a id="reading-figure-1"></a>
 
@@ -180,17 +235,33 @@ Events provide a common entry point for human input, devices and notifications f
 [the flow of the program is determined by…](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=In%20computer%20programming%2C%20event-driven%20programming%20is%20a%20programming%20paradigm).
 
 
-## Readiness and completion
+## Readiness differs from completion
 
-“Ready to read” does not necessarily mean “everything has arrived”. One interface reports device readiness; another reports completion of a particular operation. The program must remember how much has been processed and what remains outstanding. That state connects several short handlers into one longer action as experienced by the user.
+Readiness means another step is possible now, such as reading the currently available data. Completion reports that a particular operation has finished. Neither word alone promises that the entire image has arrived: that depends on the chosen operation’s boundaries. State, the saved download progress, records how many bytes have arrived and what remains to be awaited. Several short handlers continue one task using that state. A framework, a reusable application foundation, often supplies the event loop itself.
 
 <a id="reading-connection-threads-locks"></a>
 
-If a handler runs in another [thread](../read.html?doc=html/reading/threads-locks.en.md&lang=en#reading-content), access to shared state still needs explicit rules.
+If a handler runs in another [thread](../read.html?doc=html/reading/threads-locks.en.md&lang=en#reading-content), a separate instruction sequence, access to shared state needs coordinated rules.
 
 <a id="reading-connection-gui"></a>
 
-In a [GUI](../read.html?doc=html/reading/gui.en.md&lang=en#reading-content), short handlers keep input responsive while longer operations finish separately.
+In a [GUI](../read.html?doc=html/reading/gui.en.md&lang=en#reading-content), a graphical user interface, short handlers allow input to continue while a longer operation finishes separately.
+
+<a id="reading-connection-sockets"></a>
+
+With a [socket](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-content), a network communication endpoint, read readiness promises that another step can be attempted. The format and accumulated state determine whether the whole message is ready.
+
+<a id="reading-connection-key-value"></a>
+
+[Redis pipelining](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-content) sends a group of commands without waiting for each previous reply, while retaining a separate result for every command.
+
+<a id="reading-connection-fieldbus"></a>
+
+On a [fieldbus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-content), a network of sensors and actuators, a missing heartbeat, a regular presence signal, means a timeout rather than a zero reading.
+
+<a id="reading-connection-music-synthesis"></a>
+
+[MIDI synthesis](../read.html?doc=html/reading/music-synthesis.en.md&lang=en#reading-content) turns musical events into sound. It shows why correct event order is insufficient: the intervals between events matter too.
 
 <a id="reading-figure-3"></a>
 
@@ -207,9 +278,9 @@ A reusable loop handles dispatch, while application-specific handlers decide wha
 [the application developer only needs to write the…](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=Because%20the%20event%20loop%20that%20retrieves%20and%20dispatches%20events).
 
 
-## A result can arrive late
+## Who needs a late result?
 
-The user may close the window before the download finishes. A late result must then avoid the destroyed object. Cancellation needs a rule: does it stop the work itself or merely withdraw interest in its result? Queue limits also matter when arrivals outpace processing. Asynchrony changes scheduling; it does not remove the cost of the work.
+The user may close the window before the download finishes. Lifetime, the period an object exists, therefore becomes part of waiting: a late callback must not access a destroyed window. Cancellation means stopping something, but its contract needs precision: does the work stop, or only the use of its result? The queue of pending events needs a limit as well, or fast arrival with slow handling will gradually consume memory. These answers connect an operation’s start to its eventual end.
 
 <a id="reading-connection-memory"></a>
 
@@ -217,7 +288,15 @@ Cancelling a task alone does not establish when its [memory](../read.html?doc=ht
 
 <a id="reading-connection-mqtt"></a>
 
-[MQTT](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-content) adds an independent event source: a publication may arrive between the program's own steps.
+[MQTT](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-content) delivers published messages to subscribers. A publication can become a new event independently of the program’s current step.
+
+<a id="reading-connection-video-frames"></a>
+
+Queue limits become concrete in [video](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-content): when frames arrive faster than processing, the system must choose waiting, slowing down or discarding outdated work.
+
+<a id="reading-connection-names-addresses"></a>
+
+A [DNS lookup](../read.html?doc=html/reading/names-addresses.en.md&lang=en#reading-content), finding networking information by name, may finish within the call or later; prepare result state before starting it.
 
 <a id="reading-figure-2"></a>
 
@@ -225,9 +304,9 @@ Cancelling a task alone does not establish when its [memory](../read.html?doc=ht
 
 The window may change or close between request and response; the result needs a relevance check.
 
-## The loop needs time to run
+## The loop must regain control
 
-An event loop selects ready events and calls their handlers. It does not run all callbacks simultaneously. A long calculation or blocking read inside a handler can stall other streams. Separate readiness from heavy work: a callback records state and returns control, while the longer stage receives its own execution plan. [Dyad](https://github.com/rxi/dyad#dyadc).
+In Dyad, a stream is a network communication object; dyad_update advances its events. While one callback performs a lengthy calculation, the other callbacks on that loop wait. Asynchronous therefore does not mean parallel: simultaneous execution needs separate workers, such as threads, instruction sequences. Heavy computation is either split into short pieces or assigned to such a worker with a defined path for returning its result. A timeout limits the wait for a specified event; it does not make an arbitrary callback suddenly stop. libuv illustrates this order in the stages of one loop iteration. [libuv’s event-loop order](https://docs.libuv.org/en/v1.x/design.html#the-i-o-loop).
 
 <a id="reading-quote-3"></a>
 
@@ -240,7 +319,7 @@ An event loop selects ready events and calls their handlers. It does not run all
 
 ### Give events a turn
 
-Dyad is initialized, streams exist, and callbacks are registered. A callback is a function the library invokes when an event occurs.
+Dyad is initialized, streams exist, and callbacks are registered.
 
 ```lmx
 net.dyad\dyad_init()
@@ -276,9 +355,9 @@ This is a library rule for this stream, not a timer that interrupts arbitrary ap
 
 A configured timeout requires event processing to continue.
 
-## Closing has stages too
+## Closing completes the same story
 
-Graceful shutdown finishes work already accepted: stop adding data, drain the queue, then close the resource. An abort may discard the remainder. A timeout limits waiting for a selected event; cancellation specifies what happens to a late result. These rules belong together, or “finished” in the interface will disagree with the buffer’s actual lifetime.
+Graceful shutdown lets accepted work finish: stop adding data, drain the send queue and then close the resource. Abort stops immediately and may discard what remains. After requesting closure, the loop therefore continues until the defined completion. Only then can the buffer, the region holding still-needed data, and the operation state be released.
 
 <a id="reading-example-events-async-drain"></a>
 
@@ -302,7 +381,58 @@ This is a graceful end; it does not promise delivery to the receiving applicatio
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Programs, memory and execution / Concurrent execution](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-execution) · [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-events-async) · [How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en#reading-connection-events-async) · [How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en#reading-connection-events-async) · [How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-connection-events-async)
+<details>
+<summary>Back to Reading for the Curious (12)</summary>
+
+**index.en.md**
+
+- [Programs, memory and execution / Concurrent execution](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-execution)
+
+**memory.en.md**
+
+- [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-events-async)
+
+**threads-locks.en.md**
+
+- [How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en#reading-connection-events-async)
+
+**gui.en.md**
+
+- [How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en#reading-connection-events-async)
+
+**mqtt.en.md**
+
+- [How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-connection-events-async)
+
+**sockets.en.md**
+
+- [How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-connection-events-async)
+
+**html-dom.en.md**
+
+- [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-events-async)
+
+**video-frames.en.md**
+
+- [How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-connection-events-async)
+
+**key-value.en.md**
+
+- [How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-connection-events-async)
+
+**names-addresses.en.md**
+
+- [How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en#reading-connection-events-async)
+
+**fieldbus.en.md**
+
+- [How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-connection-events-async)
+
+**music-synthesis.en.md**
+
+- [How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en#reading-connection-events-async)
+
+</details>
 
 <details>
 <summary>Back to the full reference (724)</summary>

@@ -567,29 +567,64 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Text, documents and formats / Structured documents](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-structured) · [How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en#reading-connection-html-dom) · [How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en#reading-connection-html-dom) · [How lightweight markup helps write connected documents](../read.html?doc=html/reading/markdown.en.md&lang=en#reading-connection-html-dom) · [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-html-dom)
+<details>
+<summary>Back to Reading for the Curious (8)</summary>
+
+**index.en.md**
+
+- [Text, documents and formats / Structured documents](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-structured)
+
+**xml.en.md**
+
+- [How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en#reading-connection-html-dom)
+
+**gui.en.md**
+
+- [How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en#reading-connection-html-dom)
+
+**markdown.en.md**
+
+- [How lightweight markup helps write connected documents](../read.html?doc=html/reading/markdown.en.md&lang=en#reading-connection-html-dom)
+
+**http.en.md**
+
+- [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-html-dom)
+
+**events-async.en.md**
+
+- [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-html-dom)
+
+**fonts.en.md**
+
+- [How fonts turn characters into shapes and lines on the screen](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-connection-html-dom)
+
+**raster-vector.en.md**
+
+- [How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-connection-html-dom)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How markup, document trees and styles create a web page
 
-One document can fill a wide screen, fit a narrow column or be read aloud. Its meaningful structure is therefore separated from its visual presentation.
+One article can fill a wide screen, fit a narrow phone column or be read aloud. HTML (Hypertext Markup Language) describes the roles of its parts so that these ways of reading can share one structure.
 
-## Markup identifies a role
+## Markup names a role
 
-HTML identifies headings, links, lists, images and other page parts. A browser parses the source and creates the DOM, a tree of document objects. That tree can differ from the literal source because parsing repairs some omissions and errors. Choosing an appropriate element helps navigation, accessibility and subsequent processing.
+An element identifies a document part: a heading, link or list. Tags, angle-bracketed markers, write these elements in source text. A browser parses that text into a DOM (Document Object Model), a tree of program-accessible objects; a node is one item in the tree. CSS (Cascading Style Sheets) supplies presentation, while scripts, executable programs such as JavaScript, add behavior. Together these distinguish a part’s meaning, appearance and actions.
 
 <a id="reading-connection-xml"></a>
 
-[XML](../read.html?doc=html/reading/xml.en.md&lang=en#reading-content) offers a separate view of document trees and structural validation.
+[XML](../read.html?doc=html/reading/xml.en.md&lang=en#reading-content) also records named nested parts. The comparison separates the general tree idea from a particular document’s rules.
 
 <a id="reading-connection-markdown"></a>
 
-[Markdown](../read.html?doc=html/reading/markdown.en.md&lang=en#reading-content) can be the authored representation from which a renderer produces HTML.
+[Markdown](../read.html?doc=html/reading/markdown.en.md&lang=en#reading-content) writes headings, lists and links with simple text marks. Its renderer, an output-producing program, can turn them into HTML.
 
 <a id="reading-connection-http"></a>
 
-Delivering a document over [HTTP](../read.html?doc=html/reading/http.en.md&lang=en#reading-content) and turning it into a DOM are separate page-display stages.
+[HTTP](../read.html?doc=html/reading/http.en.md&lang=en#reading-content) defines request-and-response exchange when delivering a document. DOM construction uses the content of the received response.
 
 <a id="reading-figure-1"></a>
 
@@ -606,9 +641,17 @@ HTML identifies document content and structure; presentation and behaviour can b
 [It defines the content and structure of web…](https://en.wikipedia.org/wiki/HTML#:~:text=Hypertext%20Markup%20Language%20%28HTML%29%20is%20the%20standard%20markup%20language).
 
 
-## Style turns structure into layout
+## Structure becomes a layout
 
-CSS selects elements and supplies presentation rules. The browser computes styles, then performs layout: it determines the dimensions and positions of boxes before painting them. A text change or window resize can trigger another layout. An object’s screen position is therefore not an intrinsic constant: it depends on neighbours, fonts and available space.
+A CSS selector identifies the elements a rule applies to. The cascade determines which matching rule supplies a property; the browser then performs layout, calculating sizes and positions. A font supplies letter shapes and measurements, while available width affects line breaks. A block’s coordinates are therefore not permanent properties of its text. On a phone, the same material may occupy more lines while preserving headings, links and reading order. Default styles are the presentation a browser supplies without additional author instructions.
+
+<a id="reading-connection-fonts"></a>
+
+Line breaks depend on [font metrics](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-content), measurements describing letter sizes and spacing. The same text may acquire a different layout when its font changes.
+
+<a id="reading-connection-raster-vector"></a>
+
+When a page width changes, [raster and vector images](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-content) retain different information: one scales a pixel grid, while the other redraws geometry.
 
 <a id="reading-figure-2"></a>
 
@@ -625,13 +668,17 @@ Browser defaults supply a presentation, while CSS changes those choices without 
 [these characteristics can be altered or enhanced…](https://en.wikipedia.org/wiki/HTML#:~:text=HTML%20is%20a%20markup%20language%20that%20web%20browsers%20use).
 
 
-## Actions travel through the tree
+## An action has a place in the tree
 
-A button event targets a particular node but can travel through its ancestors. A handler, the function that reacts to the event, changes state, and the tree or styles then reflect that state. When inserting external text, distinguish textual content from executable markup. A usable document also needs real links, clear headings and meaningful image descriptions, not only a visually attractive arrangement.
+An event reports an action, such as a button click. A handler is a response function attached to the button or a surrounding node. A parent is a containing node; an event can travel through ancestors, as the diagram shows. The changed state is then reflected in the DOM or styles. External text should be inserted with a text operation when markup is not intended: a user’s string should not unexpectedly become tags or a script. Meaningful headings, real links and image descriptions preserve navigation without a mouse.
 
 <a id="reading-connection-gui"></a>
 
-The document tree relates to [GUI state](../read.html?doc=html/reading/gui.en.md&lang=en#reading-content): a state change may require updating nodes and layout.
+[GUI](../read.html?doc=html/reading/gui.en.md&lang=en#reading-content) state, the state of a graphical interface, can determine node contents and layout: an action changes data, then presentation follows.
+
+<a id="reading-connection-events-async"></a>
+
+The DOM determines an event’s path through elements; the [event loop](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content) explains when a handler runs and why lengthy work delays the next response.
 
 <a id="reading-figure-3"></a>
 
@@ -639,9 +686,9 @@ The document tree relates to [GUI state](../read.html?doc=html/reading/gui.en.md
 
 The nested frames show Document, Panel and Button. An event targets the button and can travel through its ancestors, allowing a handler on a containing node to react to an action inside it.
 
-## Source text and the DOM do not correspond line by line
+## Source text and the tree do not match line by line
 
-HTML parsing constructs the DOM, Document Object Model, using rules for tags, implied elements and structural recovery. Some closing tags may be omitted, and a browser can insert missing wrappers. Searching source text and walking the tree therefore answer different questions. Tree order provides a defined node traversal even when the original spelling was compact or incomplete. [DOM Standard](https://dom.spec.whatwg.org/#trees).
+An HTML parser builds the tree according to language rules, including permitted omitted tags and structural recovery. An implied element arises from those rules even when its tag was not written explicitly. Siblings are nodes with the same parent. In the example, two li elements become siblings inside ul: starting the second li ends the first. Tree order visits a parent before its children and follows one branch in depth before moving to the next. A C string stores input up to NUL, a zero byte; an enum is a named numeric code used by Gumbo for a recognized tag.
 
 <a id="reading-quote-3"></a>
 
@@ -688,9 +735,9 @@ The result is an enum, a named code for an HTML tag. It recognizes the name with
 
 Recognizing a name does not select a particular tree node.
 
-## What a parser knows and what a browser adds
+## The tree is ready; the rendered page is not
 
-The CSS cascade chooses final style rules from those that match; layout combines them with content to produce sizes and positions. DOM events, messages about actions, travel through element structure rather than HTML source lines. A library such as Gumbo provides a parse tree without computing the complete appearance or executing scripts. That boundary lets tools extract headings and links without pretending to be full browsers.
+Gumbo returns an HTML parse result rather than a complete browser. Headings, links and text can be extracted without running scripts or CSS layout. The script runtime, the environment that executes scripts, is a separate part of a full browser. Each stage has a clear boundary: parsing creates structure, styling calculates geometry and drawing paints the result. Releasing Gumbo output ends the lifetime, the usable period, of its nodes. Saved pointers, the nodes’ addresses, cannot be used afterwards even if the original HTML remains in memory.
 
 <a id="reading-example-html-dom-tree-lifetime"></a>
 
@@ -715,7 +762,42 @@ Gumbo output belongs to the first row.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Text, documents and formats / Structured documents](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-structured) · [How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en#reading-connection-html-dom) · [How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en#reading-connection-html-dom) · [How lightweight markup helps write connected documents](../read.html?doc=html/reading/markdown.en.md&lang=en#reading-connection-html-dom) · [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-html-dom)
+<details>
+<summary>Back to Reading for the Curious (8)</summary>
+
+**index.en.md**
+
+- [Text, documents and formats / Structured documents](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-structured)
+
+**xml.en.md**
+
+- [How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en#reading-connection-html-dom)
+
+**gui.en.md**
+
+- [How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en#reading-connection-html-dom)
+
+**markdown.en.md**
+
+- [How lightweight markup helps write connected documents](../read.html?doc=html/reading/markdown.en.md&lang=en#reading-connection-html-dom)
+
+**http.en.md**
+
+- [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-html-dom)
+
+**events-async.en.md**
+
+- [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-html-dom)
+
+**fonts.en.md**
+
+- [How fonts turn characters into shapes and lines on the screen](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-connection-html-dom)
+
+**raster-vector.en.md**
+
+- [How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-connection-html-dom)
+
+</details>
 
 <details>
 <summary>Back to the full reference (2074)</summary>

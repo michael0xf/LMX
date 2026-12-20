@@ -117,21 +117,50 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Сети и защищённая связь / Прикладные протоколы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-protocols) · [Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-connection-fieldbus) · [Как feedback и PID controller приближают систему к цели](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-connection-fieldbus)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Сети и защищённая связь / Прикладные протоколы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-protocols)
+
+**mqtt.ru.md**
+
+- [Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-connection-fieldbus)
+
+**feedback-control.ru.md**
+
+- [Как feedback и PID controller приближают систему к цели](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-connection-fieldbus)
+
+**binary-messages.ru.md**
+
+- [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-fieldbus)
+
+**scientific-arrays.ru.md**
+
+- [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-fieldbus)
+
+**events-async.ru.md**
+
+- [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-fieldbus)
+
+**sensor-fusion.ru.md**
+
+- [Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-connection-fieldbus)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как CAN, Cyphal и Modbus связывают controllers
 
-Несколько контроллеров делят один провод и должны вовремя сообщать о состоянии. Fieldbus задаёт правила общения там, где небольшой пакет важнее длинного документа.
+Датчики и контроллеры обмениваются короткими сообщениями: измерить температуру, включить привод, подтвердить работу. Fieldbus — сеть связи между такими устройствами. В ней важно не только получить число, но и знать, что оно означает и насколько оно свежее.
 
-## Общая линия требует очередности
+## Кто передаёт по общей линии
 
-CAN — protocol общей шины — передаёт frames, ограниченные по размеру сообщения с identifiers. Arbitration выбирает, кто продолжит передачу, если несколько участников начали одновременно. Более приоритетный identifier получает преимущество при одновременном начале передачи. Это свойство сообщения, а не оценка важности устройства человеком. Нагрузка и частота публикаций влияют на задержку; одна физическая линия не даёт бесконечной пропускной способности.
+CAN, Controller Area Network, — протокол, в котором несколько устройств используют общую bus, линию связи. Frame — ограниченная порция передаваемых данных — содержит identifier, числовую метку сообщения. Если участники начинают одновременно, arbitration, правило разрешения такого соперничества, позволяет продолжить сообщению с более высоким приоритетом identifier.
 
-<a id="reading-connection-mqtt"></a>
-
-[MQTT](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-content) может передавать собранные показания дальше, не заменяя правила доступа к локальной шине.
+Это приоритет сообщения, а не всего устройства навсегда. Одна общая линия имеет конечную пропускную способность: частота сообщений и их приоритеты влияют на ожидание остальных. Поэтому «каждый умеет передавать» ещё не означает, что все нужные данные будут приходить вовремя.
 
 <a id="reading-figure-1"></a>
 
@@ -146,9 +175,15 @@ CAN — protocol общей шины — передаёт frames, огранич
 перевод [Controller area network, или CAN bus, — vehicle…](https://en.wikipedia.org/wiki/CAN_bus#:~:text=A%20controller%20area%20network%20%28CAN%20bus%29%20is%20a%20vehicle%20bus%20standard).
 
 
-## Bytes должны получить смысл
+## Как bytes получают общий смысл
 
-Сам frame ещё не говорит, что два bytes означают температуру. Протокол более высокого уровня описывает тип, units, порядок bytes и роль сообщения. Cyphal добавляет соглашения обмена между участниками, а Modbus задаёт другую модель операций над данными устройств. Их нельзя подменять друг другом только потому, что все используются рядом с контроллерами.
+Полученный frame ещё не объясняет, что два bytes обозначают температуру. Нужен договор о типе значения, единицах, порядке bytes и назначении сообщения. Typed message — сообщение с описанной структурой полей — позволяет отправителю и получателю одинаково читать эти данные. Cyphal задаёт такие соглашения обмена поверх подходящего transport, способа передачи.
+
+Modbus предлагает другую модель: читать и изменять значения по адресам устройства. Оба подхода применяются рядом с контроллерами, но операции у них различаются. Выбор начинается с вопроса, что программа хочет выразить: событие с полями или доступ к определённым данным устройства.
+
+<a id="reading-connection-binary-messages"></a>
+
+[Binary schema](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content) задаёт типы и расположение полей, чтобы разные устройства одинаково читали сообщение.
 
 <a id="reading-figure-2"></a>
 
@@ -163,13 +198,19 @@ CAN — protocol общей шины — передаёт frames, огранич
 перевод [Данные каждого устройства в frame передаются последовательно, но…](https://en.wikipedia.org/wiki/CAN_bus#:~:text=For%20each%20device%2C%20the%20data%20in%20a%20frame%20is%20transmitted%20serially).
 
 
-## Время и отсутствие сообщения
+## Когда молчание становится существенным
 
-Управляющая программа должна заметить не только новое значение, но и слишком старое. Heartbeat — периодическое сообщение о том, что устройство работает. Вместе с timeout и правилами повторов оно помогает отличить спокойный датчик от пропавшего устройства. При перегрузке важны приоритеты и пределы очередей. Проверка лабораторного обмена нужна вместе с моделью отказов: кабель, питание и ошибочная конфигурация участвуют в поведении системы.
+Heartbeat — периодическое сообщение о работающем устройстве. Timeout — предел ожидания следующего сообщения — позволяет заметить, что привычный обмен прекратился. Однако свежий heartbeat не делает свежим старое измерение: его возраст считают отдельно.
+
+Программа различает хотя бы три ситуации: значение действительно равно нулю, нового измерения ещё нет, связь с устройством потеряна. Если свести их к одному числу, экран может показать уверенный, но неверный результат. При проектировании учитывают очередь ожидающих сообщений, приоритеты, отключение питания и ошибки конфигурации: они влияют и на данные, и на время их появления.
 
 <a id="reading-connection-feedback-control"></a>
 
-В [feedback control](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-content) задержка доставки измерения влияет на то, насколько своевременно controller реагирует на процесс.
+Для [feedback control](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-content), управления по измеренному результату, важны возраст данных и задержка их доставки.
+
+<a id="reading-connection-events-async"></a>
+
+Ожидание heartbeat удобно выразить как [events и timeout](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-content): уведомления о произошедшем и истечение заданного срока вызывают разные действия программы.
 
 <a id="reading-figure-3"></a>
 
@@ -177,9 +218,11 @@ CAN — protocol общей шины — передаёт frames, огранич
 
 После последнего Heartbeat отсчёт времени продолжается. Когда выбранный Timeout пройден, контроллер может отметить отсутствие ожидаемых подтверждений работы узла; свежесть самого измерения требует собственного timestamp.
 
-## Bus, message type и register map — разные уровни
+## Что лежит по адресу register
 
-CAN bus определяет общий доступ к среде и arbitration, выбор передающего участника при конкуренции. Cyphal добавляет договоры о typed messages, сообщениях с определённой структурой, поверх подходящего transport. Modbus предоставляет операции с coils и registers; register map, таблица значений адресов, описывается конкретным устройством. Поэтому одинаковые два bytes могут обозначать count, bit flags или часть большого числа: transport этого не решает. [nanoMODBUS](https://github.com/debevv/nanoMODBUS#readme).
+В Modbus coil хранит логическое значение, а register — 16-битное слово. Register map — таблица из документации устройства — сообщает, какие адреса доступны и что находится по каждому из них. Например, два соседних registers могут хранить count, число предметов, и capacity, допустимую вместимость. Это договор нашего примера, а не значение, встроенное в Modbus.
+
+В вызове задаётся protocol address, адрес по правилам API. Обозначения вида `4xxxx`, напечатанные в некоторых руководствах, нужно сопоставлять с ним по документации, а не подставлять как есть. После операции сначала проверяется результат, затем читаются полученные значения. [Операции nanoMODBUS](https://github.com/debevv/nanoMODBUS#readme).
 
 <a id="reading-quote-3"></a>
 
@@ -192,7 +235,7 @@ CAN bus определяет общий доступ к среде и arbitratio
 
 ### Прочитать два соседних registers
 
-registers вмещает два uint16_t. Читаются addresses 10 и 11.
+`device` предварительно настроен для связи с нужным устройством. `registers` вмещает два 16-битных значения; читаются соседние protocol addresses `10` и `11`.
 
 ```lmx
 device :net.modbus\nanomodbus\nmbs_t
@@ -200,7 +243,7 @@ registers :[2]uint16_t
 net.modbus\nanomodbus\nmbs_read_holding_registers(@device 10 2 @registers[0])
 ```
 
-Результат проверяют до чтения array. По договору нашего примера первый register хранит count, второй capacity; protocol сам не сообщает эти meanings.
+После успешного результата читается array. В учебном register map первый элемент — count, второй — capacity; реальное устройство требует собственной таблицы значений.
 
 <a id="reading-figure-4"></a>
 
@@ -212,14 +255,14 @@ Protocol addresses в вызове не заменяются печатными 
 
 ### Записать оговорённое значение
 
-Тот же учебный contract разрешает записывать count в register address 10; новое значение равно 8.
+По тому же учебному register map в address `10` разрешено записать count. `device` уже настроен, новое значение равно `8`.
 
 ```lmx
 device :net.modbus\nanomodbus\nmbs_t
 net.modbus\nanomodbus\nmbs_write_single_register(@device 10 8)
 ```
 
-Успех относится к Modbus operation. Связь числа 8 с физическим смыслом и допустимостью состояния задаётся документацией устройства.
+Успех сообщает о выполнении Modbus operation. Допустимость числа и его физический смысл определяются правилами конкретного устройства.
 
 <a id="reading-figure-5"></a>
 
@@ -227,22 +270,36 @@ net.modbus\nanomodbus\nmbs_write_single_register(@device 10 8)
 
 Meaning относится только к описанному учебному register map.
 
-## Raw value становится измерением по явному правилу
+## Как превратить число в измерение
 
-Для значения из нескольких registers требуется порядок words и bytes. Для measurement также нужны scale, единица и правило missing data. Например, raw integer 253 при scale 0.1 означает 25.3 выбранных units; это пример договора, а не универсальное свойство Modbus. Timestamp, время измерения, и communication status сохраняют рядом с value, иначе устаревшее число легко принять за свежий ответ.
+Raw value — число, прочитанное из устройства до преобразования, — получает физический смысл через scale, коэффициент пересчёта, и единицу измерения. Если договор задаёт scale `0.1`, число `253` может означать `25.3 °C`. Если значение занимает несколько registers, тот же договор определяет порядок words и bytes.
+
+Рядом с результатом сохраняют timestamp, время измерения, и status обмена, признак успеха или ошибки. Также задают правило missing data, отсутствующего измерения. Тогда программа может показать последнее известное значение с его возрастом, запросить новое или отказаться от действия. Одного факта «ответ пришёл» для этого недостаточно.
+
+<a id="reading-connection-mqtt"></a>
+
+[MQTT](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-content), protocol доставки сообщений подписчикам через посредника, передаёт собранные показания дальше, не заменяя правила доступа к локальной шине.
+
+<a id="reading-connection-scientific-arrays"></a>
+
+В [dataset](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-content), наборе измерений с их описанием, сохраняют также units, timestamp и правила отсутствующих значений.
+
+<a id="reading-connection-sensor-fusion"></a>
+
+[Sensor fusion объединяет несколько измерений](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-content). Значение регистра сначала переводят в физические единицы и связывают с моментом наблюдения; лишь затем его можно сопоставлять другим sensors.
 
 <a id="reading-example-fieldbus-timeout"></a>
 
 ### Настроить предел read wait
 
-device уже создан; read timeout задаётся в milliseconds.
+Для настроенного `device` задаём предел ожидания чтения: `1000` milliseconds, то есть одну секунду.
 
 ```lmx
 device :net.modbus\nanomodbus\nmbs_t
 net.modbus\nanomodbus\nmbs_set_read_timeout(@device 1000)
 ```
 
-1000 milliseconds — одна секунда. Предел ожидания не превращает отсутствующий ответ в нулевое измерение; application сохраняет отдельный status.
+Истечение этого срока сообщает об ожидании, которое не завершилось вовремя. Оно не превращает отсутствующее измерение в ноль; приложение сохраняет отдельный status.
 
 <a id="reading-figure-6"></a>
 
@@ -252,7 +309,38 @@ Status сохраняется отдельно от численного value.
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Сети и защищённая связь / Прикладные протоколы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-protocols) · [Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-connection-fieldbus) · [Как feedback и PID controller приближают систему к цели](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-connection-fieldbus)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Сети и защищённая связь / Прикладные протоколы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-protocols)
+
+**mqtt.ru.md**
+
+- [Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-connection-fieldbus)
+
+**feedback-control.ru.md**
+
+- [Как feedback и PID controller приближают систему к цели](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-connection-fieldbus)
+
+**binary-messages.ru.md**
+
+- [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-fieldbus)
+
+**scientific-arrays.ru.md**
+
+- [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-fieldbus)
+
+**events-async.ru.md**
+
+- [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-fieldbus)
+
+**sensor-fusion.ru.md**
+
+- [Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-connection-fieldbus)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (106)</summary>

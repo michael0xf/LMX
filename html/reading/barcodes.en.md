@@ -220,17 +220,19 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Images, interfaces and games / Pixels and shapes](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-pictures) · [How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-connection-barcodes)
+**Back to Reading for the Curious:** [Images, interfaces and games / Pixels and shapes](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-pictures) · [How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-connection-barcodes) · [How PDF preserves the arrangement of text and pictures on a page](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-connection-barcodes) · [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-barcodes) · [How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en#reading-connection-barcodes) · [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-barcodes)
 
 <a id="reading-content"></a>
 
 # How a square barcode stores a message in light and dark cells
 
-A square barcode turns a message into a pattern readable by a camera. Its cells carry both data and the structure needed to locate and recover that message.
+A camera sees a pattern, and an application obtains a message. A barcode is a graphical representation of data for machine reading that makes this transition possible. In a two-dimensional code, light and dark cells carry more than the payload: some of the pattern helps locate the symbol, interpret its structure and recover certain damaged data.
 
 ## First locate and align
 
-A photograph may be rotated, tilted or unevenly lit. Structural patterns help locate the code and recover its grid geometry. QR and Data Matrix organize these elements differently. A module is one light or dark cell in the grid. A clear margin helps separate the symbol from nearby artwork; a tight decorative border can defeat even a good camera.
+Before reading a message, the reader must locate it in the photograph. A module is one light or dark cell of the code. Finder patterns are recognizable structural patterns that help determine grid position and orientation. The fiducial markers in the next passage are such reference marks. A quiet zone is the empty margin separating the symbol from nearby artwork.
+
+QR, short for quick-response code, and Data Matrix are different two-dimensional barcode formats, with different structural patterns and data rules. Reed–Solomon error correction, mentioned in the article, adds checking information that can recover some errors. “0” and “1” in a visual description do not mean that each visible cell directly repeats a bit of the original text: format rules connect message and grid.
 
 <a id="reading-figure-1"></a>
 
@@ -249,11 +251,13 @@ The visible grid combines payload cells with landmarks and error-correction stru
 
 ## Cells must become a message
 
-After recovering the grid, the decoder reads light and dark modules, applies format rules and reconstructs the payload. It may contain text, an address or other data. A code does not inherently open the internet: the reading application chooses the action. Decoding a string and opening it are separate steps.
+After aligning the grid, a decoder—the code-reading program—identifies module values, applies the format’s rules and obtains the payload, the useful content. It may be plain text, a page address or an item identifier. In the quotation, a locator points to a place or resource, an identifier names an object, and web tracking records visits. These are possible uses, not mandatory properties of every QR code.
 
-<a id="reading-connection-checksums"></a>
+The symbol itself executes no command and need not lead to the internet. The string is read first; the application then decides whether to show text, find a product or offer to open an address. Separating those steps makes scanner behaviour clearer: successful decoding does not yet say which action the user chose.
 
-Verification resembles a [checksum](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-content): recognised elements must still satisfy the format's checks.
+<a id="reading-connection-binary-messages"></a>
+
+After reading cells, [serialization](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content) rules determine how message bytes represent values. The same bytes might be text or record fields; the payload format decides.
 
 <a id="reading-figure-2"></a>
 
@@ -272,7 +276,17 @@ A recovered payload has an application-level meaning beyond the light and dark p
 
 ## Redundancy helps with damage
 
-Error correction adds redundancy that can recover some damaged content. Recovery is limited and depends on damage structure. Tiny printing, motion blur or a hidden locator pattern may make a symbol unreadable. Test decorated codes at their actual size and under the conditions in which people will scan them.
+Damage to one cell need not destroy the message. Redundancy is extra information beyond the payload; it gives error correction a recovery margin. DENSO WAVE relates that margin’s level to the amount of added information. The margin is finite: a covered finder pattern, blurred image or overly small modules may prevent reading before data recovery begins.
+
+The illustration shows a teaching model only: a bit, a zero-or-one value, is repeated three times and a majority chosen. QR and Data Matrix use different rules. In the first example, the QR encoder—the code-creation program—produces version one, a 21 × 21 module grid, and the check inspects its size and parts of a finder pattern. This checks structure, not the readability of every printout.
+
+<a id="reading-connection-checksums"></a>
+
+A [checksum](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-content) is a calculated check value that helps detect corruption. Error correction goes further and reconstructs data under permitted damage; these capabilities differ.
+
+<a id="reading-connection-modems"></a>
+
+[Modems](../read.html?doc=html/reading/modems.en.md&lang=en#reading-content) face a similar task through sound or another signal: a receiver must distinguish distorted data. Error correction uses additional information in those channels too.
 
 <a id="reading-figure-3"></a>
 
@@ -280,11 +294,18 @@ Error correction adds redundancy that can recover some damaged content. Recovery
 
 This teaching example repeats a bit three times and takes the majority: 101 recovers 1, while 001 yields an incorrect 0. QR and Data Matrix use other error-correction rules, but their recovery capacity is finite too.
 
+<a id="reading-quote-4"></a>
+
+> QR Code has error correction capability…
+
+[QR Code…](https://www.qrcode.com/en/about/error_correction.html#:~:text=QR%20Code%20has%20error%20correction%20capability).
+
+
 <a id="reading-example-barcodes-lmx-1"></a>
 
 ### QR version one has 21 modules per side
 
-payload contains text; work and code use qrcodegen_BUFFER_LEN_MAX storage.
+payload contains text. Two buffers, the work and code memory regions, use qrcodegen_BUFFER_LEN_MAX capacity: one is working storage and the other holds the result.
 
 ```lmx
 if: image.code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative.qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative.qrcodegen_Mask_0() 0) = 0
@@ -306,9 +327,15 @@ Full example: [qr-text-grid.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples
 
 The checks inspect size and several finder-pattern modules.
 
-## A module is not a screen pixel
+## Modules and pixels set different sizes
 
-A module is one light or dark barcode cell. QR version 1 has 21 × 21 modules; at scale four each occupies 4 × 4 screen pixels. Modules need no individual gaps, but the symbol needs a quiet zone of clear background. Smoothing or fractional scaling can blur boundaries. Read modules from the encoder and render them as solid squares.
+A module belongs to the symbol; a pixel belongs to an image grid on screen or in a file. Drawing each version-one module as a 4 × 4 pixel square makes the data grid 84 × 84 pixels, with the quiet zone added around it. No separate gaps are required between modules. Integer scaling preserves crisp boundaries, whereas smoothing and fractional enlargement can make them ambiguous to a camera. In the Nayuki excerpt, “pixel” means a QR cell itself; displaying it may require many screen pixels.
+
+A larger message needs more room within the symbol. In the next example, the first forty bytes of a buffer—a memory region—contain the payload. Version one is too small at the selected correction level; the allowed version range lets the encoder choose a 29 × 29 grid. The module count changes, not the size of each drawn cell. A working or scratch buffer may change during encoding, so it is kept separate from the output.
+
+<a id="reading-connection-pixels"></a>
+
+[Pixels](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-content) explains how resizing changes an existing image grid. For a barcode, distinguishable complete modules matter more than an aesthetically smooth edge.
 
 <a id="reading-quote-3"></a>
 
@@ -321,7 +348,7 @@ A module is one light or dark barcode cell. QR version 1 has 21 × 21 modules; a
 
 ### A larger payload expands QR
 
-data and code are separate qrcodegen_BUFFER_LEN_MAX-capacity buffers; the first forty data bytes hold the payload.
+data and code are separate qrcodegen_BUFFER_LEN_MAX-capacity buffers. Only the first forty data bytes are the message; the remaining capacity is required by encoding.
 
 ```lmx
 if: image.code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative.qrcodegen_Ecc_MEDIUM() 1 4 QrcodeNative.qrcodegen_Mask_1() 0) = 0
@@ -340,15 +367,21 @@ Full example: [qr-binary-capacity.lm3](../read.html?doc=docs%2Fcore_catalog%2Fex
 
 The encoder selects 29 × 29 modules; data is writable scratch and changes during the call.
 
-## More data can require a larger symbol
+## Checking the recovered message
 
-The example’s forty bytes do not fit QR version 1 at the chosen error-correction level. Allowing versions one through four produces a 29 × 29-module symbol. This is an encoder’s capacity decision, not arbitrary image stretching. Data Matrix solves a related problem with a different arrangement of structural and data cells; it requires its own matching encoder and decoder.
+Data Matrix follows a similar path under its own rules: content becomes its grid, then a matching decoder reads it back. The final example uses `box-42`, six ASCII bytes, meaning these simple Latin characters each use one byte. A round trip—creation followed by reading—checks that the message returns.
+
+Once the data is checked, the image still needs testing: actual print size, background, camera distance and lighting. A barcode connects a digital structure to an optical measurement. A good encoder can produce a correct grid, but a usable image is what lets the camera see its cells again.
+
+<a id="reading-connection-pdf-print"></a>
+
+When a code is placed in [PDF](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-content), check its final size and print. Correct geometry must still preserve distinguishable elements after scaling.
 
 <a id="reading-example-barcodes-lmx-3"></a>
 
 ### A Data Matrix message
 
-input contains the six bytes box-42.
+input contains the six bytes of `box-42`. This payload is now encoded using Data Matrix rules.
 
 ```lmx
 encoder :@image.barcode\libdmtx\DmtxEncode image.barcode\dmtxEncodeCreate()
@@ -370,7 +403,7 @@ Data Matrix creates its own symbol; the full example decodes it back.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Images, interfaces and games / Pixels and shapes](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-pictures) · [How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-connection-barcodes)
+**Back to Reading for the Curious:** [Images, interfaces and games / Pixels and shapes](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-pictures) · [How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-connection-barcodes) · [How PDF preserves the arrangement of text and pictures on a page](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-connection-barcodes) · [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-barcodes) · [How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en#reading-connection-barcodes) · [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-barcodes)
 
 <details>
 <summary>Back to the full reference (210)</summary>
@@ -618,6 +651,10 @@ Sources, translations and rights
 
 3. QR Code generator: module — [A dark or light pixel in a QR…](https://www.nayuki.io/page/qr-code-generator-library#terminology).
 
+<a id="reading-source-4"></a>
+
+4. QRcode.com — Error Correction Feature — [QR Code…](https://www.qrcode.com/en/about/error_correction.html#:~:text=QR%20Code%20has%20error%20correction%20capability).
+
 <details>
 <summary>Related materials (214)</summary>
 
@@ -842,5 +879,7 @@ Sources, translations and rights
 Wikipedia contributors: [QR code — contributors and revision history](https://en.wikipedia.org/wiki/QR_code?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Project Nayuki: [QR Code generator: module](https://www.nayuki.io/page/qr-code-generator-library). [Source terms](https://www.nayuki.io/page/qr-code-generator-library#terminology).
+
+DENSO WAVE: [QRcode.com — Error Correction Feature](https://www.qrcode.com/en/about/error_correction.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

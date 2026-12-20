@@ -1282,17 +1282,84 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Текст, документы и форматы / Структурированные документы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-structured) · [Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-connection-binary-messages) · [Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-connection-binary-messages)
+<details>
+<summary>К разделам занимательного чтения (13)</summary>
+
+**index.ru.md**
+
+- [Текст, документы и форматы / Структурированные документы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-structured)
+
+**json.ru.md**
+
+- [Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-connection-binary-messages)
+
+**sockets.ru.md**
+
+- [Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-connection-binary-messages)
+
+**portable-c.ru.md**
+
+- [Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-connection-binary-messages)
+
+**fieldbus.ru.md**
+
+- [Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-connection-binary-messages)
+
+**xml.ru.md**
+
+- [Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-connection-binary-messages)
+
+**compression.ru.md**
+
+- [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-binary-messages)
+
+**checksums.ru.md**
+
+- [Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-connection-binary-messages)
+
+**encryption.ru.md**
+
+- [Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-connection-binary-messages)
+
+**hash-authentication.ru.md**
+
+- [Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-connection-binary-messages)
+
+**base64.ru.md**
+
+- [Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru#reading-connection-binary-messages)
+
+**big-integers.ru.md**
+
+- [Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-connection-binary-messages)
+
+**barcodes.ru.md**
+
+- [Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru#reading-connection-binary-messages)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как serialization упаковывает записи в binary messages
 
-Датчик отправляет тысячу одинаково устроенных записей. Повторять длинные имена полей необязательно: стороны могут заранее договориться о компактном представлении.
+Датчик отправляет тысячу одинаково устроенных записей. Повторять длинные имена полей необязательно, если отправитель и получатель заранее договорились о представлении. Но компактная запись всё равно должна сообщить, где кончается одно значение и начинается следующее.
 
-## Данные получают дорожную форму
+## Данные получают форму для передачи
 
-Serialization переводит значения и структуру в последовательность, которую можно сохранить или передать. Простое копирование памяти часто не подходит: адреса действуют только внутри процесса, а порядок bytes и промежутки между полями зависят от реализации. Формат сообщения явно задаёт, как получатель восстановит числа, строки, arrays и вложенные записи.
+Serialization переводит значения и связи между ними в последовательность bytes для хранения или передачи. Serializer выполняет этот перевод; deserialization восстанавливает данные на другой стороне. В рисунке эти две стороны названы encoder и decoder — кодирующая и восстанавливающая части. Простая копия памяти обычно не годится: pointer, адрес объекта, имеет смысл в своей программе, а другой процесс разместит объект иначе. Формат задаёт wire format — представление, которое действительно отправляется. В нём должны восстанавливаться числа, strings — строки текста, arrays — последовательности элементов — и вложенные записи.
+
+<a id="reading-connection-portable-c"></a>
+
+Перед отправкой полезно отделить [операции над buffer](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-content), участком памяти, от правил формата: копирование bytes не объясняет получателю типы и границы полей.
+
+<a id="reading-connection-big-integers"></a>
+
+У [big integer, целого с расширяемой записью](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-content), внутренние части могут зависеть от библиотеки. Переносимый формат должен отдельно задать знак и порядок bytes.
+
+<a id="reading-connection-barcodes"></a>
+
+[Barcode](../read.html?doc=html/reading/barcodes.ru.md&lang=ru#reading-content) переносит сообщение через изображение. Узор помогает доставить bytes, а внутренний формат определяет, какие значения получатель из них извлечёт.
 
 <a id="reading-figure-1"></a>
 
@@ -1307,17 +1374,17 @@ Serialization переводит значения и структуру в по�
 перевод [Процесс serialization объекта в некоторых случаях также называют…](https://en.wikipedia.org/wiki/Serialization#:~:text=This%20process%20of%20serializing%20an%20object%20is%20also%20called).
 
 
-## Schema или метки внутри
+## Где хранится знание о полях
 
-Одним форматам заранее нужна schema: описание полей, их типов и правил сочетания. Другие несут больше сведений о типах рядом со значениями. Protocol Buffers, MessagePack, CBOR и BSON предлагают разные компромиссы. Компактность нужно оценивать вместе с возможностью пропускать незнакомые поля и читать отдельные части. Короткий файл бесполезен, если следующая версия уже не понимает его смысл.
+Schema заранее описывает поля и их типы. Protocol Buffers связывает такое описание с номерами полей; MessagePack и CBOR (Concise Binary Object Representation) помещают type markers, метки типа, рядом со значениями. BSON (Binary JSON) сохраняет также имена полей документа. Выбранный формат задаёт и endianness — порядок bytes внутри многобайтового числа; обе стороны должны следовать этому правилу. Следующая выдержка объясняет, почему memory layout, размещение полей и промежутков в памяти конкретной машины, нельзя просто объявить общим форматом.
 
 <a id="reading-connection-json"></a>
 
-[JSON](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-content) помогает сравнить текстовую форму той же записи с двоичным представлением.
+[JSON](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-content) представляет вложенные записи читаемым текстом. Его удобно сравнить с двоичным форматом той же информации.
 
-<a id="reading-connection-sockets"></a>
+<a id="reading-connection-base64"></a>
 
-Поля message не обязаны совпадать с порциями чтения из [socket](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-content); границы восстанавливает protocol.
+[Base64](../read.html?doc=html/reading/base64.ru.md&lang=ru#reading-content), текстовая запись двоичных данных, переносит запись через текстовый канал, оставляя её внутреннее устройство отдельным вопросом.
 
 <a id="reading-figure-2"></a>
 
@@ -1332,9 +1399,21 @@ Serialization переводит значения и структуру в по�
 перевод [Для полезности некоторых из этих возможностей необходимо сохранять…](https://en.wikipedia.org/wiki/Serialization#:~:text=For%20some%20of%20these%20features%20to%20be%20useful).
 
 
-## Границы и развитие
+## Прежде чем читать, найти границу
 
-Получателю нужны границы сообщения и ограничения размеров ещё до выделения больших buffers. Изменяя запись, нельзя бездумно переиспользовать прежний идентификатор поля для другого смысла. Отдельно решают допустимую вложенность, обязательность полей и реакцию на усечённый вход. Эти правила превращают последовательность bytes в надёжный обмен между независимо обновляемыми программами.
+Header — служебная начальная часть записи; payload — её содержимое. Объявленная длина payload ещё не означает, что все bytes получены. Framing обозначает границы целых сообщений в stream, последовательности поступающих bytes. Получатель проверяет длины и допустимую вложенность до больших allocations, выделений памяти. Развитие формата требует той же аккуратности: если номер удалённого поля получает новый смысл, старая запись может быть прочитана неправильно. Поэтому авторы Protocol Buffers отдельно запрещают повторное использование tag number — номера поля.
+
+<a id="reading-connection-sockets"></a>
+
+Порции чтения из [socket](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-content), точки сетевого обмена, не обязаны совпадать с целым message. Framing восстанавливает границы по правилам формата.
+
+<a id="reading-connection-fieldbus"></a>
+
+В [fieldbus](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-content), обмене данными с устройствами, границы записи и её значения особенно тесно связаны: правильное число bytes ещё должно соответствовать нужным регистрам.
+
+<a id="reading-connection-xml"></a>
+
+Событийный [XML parser](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-content) также читает большую запись постепенно. В обоих случаях обработчик не должен принимать частично полученную структуру за завершённую.
 
 <a id="reading-figure-3"></a>
 
@@ -1342,9 +1421,16 @@ Serialization переводит значения и структуру в по�
 
 Заголовок обещает шесть bytes payload, но input закончился после четырёх. Две пустые позиции показывают усечение: запись нельзя считать полной только потому, что её длину уже удалось прочитать.
 
-## Schema и type markers помогают по-разному
+<a id="reading-quote-4"></a>
 
-MessagePack и CBOR помечают types внутри сообщения. Protocol Buffers опирается на schema с номерами полей; BSON также сохраняет имена и types в документе. Это разные способы договориться о представлении. Во всех случаях получатель ещё проверяет ожидаемую структуру и ограничения размеров. «Binary» означает форму записи bytes, а не отсутствие metadata или автоматическую совместимость любых двух implementations. [CMP](https://github.com/camgunz/cmp#readme).
+> Никогда не используйте номер поля повторно.
+
+перевод [Никогда не…](https://protobuf.dev/best-practices/dos-donts/#dont-re-use-a-tag-number).
+
+
+## Header обещает следующие значения
+
+CMP — библиотека C для MessagePack. В её примере writer хранит состояние записи, а write callback — переданная библиотеке функция — доставляет bytes в output buffer, участок памяти для результата. Header array обещает два элемента, но не записывает их за приложение. Только после успешной записи 42 и 7 получается законченный array [42,7]. Ошибка callback тоже важна: правильно выбранный формат не помогает, если часть bytes не дошла до места назначения. CMP хранит этот договор отдельно от самого транспорта.
 
 <a id="reading-quote-3"></a>
 
@@ -1397,9 +1483,25 @@ document.binary\cmp\cmp_write_u32(@writer 7)
 
 Оба значения записаны после одного array header.
 
-## Header обещает то, что должно последовать
+## Прочитанное значение имеет условия
 
-Container header сообщает длину или число элементов. Если записан array на два значения, а после ошибки отправлено только одно, сообщение не становится законченным. Framing — обозначение границ сообщений — решает соседний вопрос: где заканчивается весь документ в transport stream. Serializer превращает значения в bytes; write callback доставляет эти bytes в buffer или соединение. Ошибки обоих этапов должны сохраняться.
+Reader, механизм чтения, движется по той же записи: сначала header, затем нужное число значений. Успех чтения подтверждает, что значение удалось восстановить в ожидаемом type; он не подтверждает его допустимость для приложения. Например, 42 может быть корректным целым, но недопустимой температурой для выбранного устройства. Конец input, несовпадение type и нормальное число 0 остаются разными исходами. Поэтому сначала проверяют status, результат операции, и лишь затем используют value.
+
+<a id="reading-connection-compression"></a>
+
+Для сжатого содержимого header передаёт сведения [decoder](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-content), части программы, которая восстанавливает исходные bytes.
+
+<a id="reading-connection-checksums"></a>
+
+Для [checksum](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-content), контрольного значения по содержимому, нужно точно определить проверяемую часть записи, чтобы обе стороны использовали одну последовательность bytes.
+
+<a id="reading-connection-encryption"></a>
+
+[AEAD](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-content), encryption с проверкой сообщения и связанных открытых данных, позволяет проверить и header; обе стороны должны передать одинаковые bytes.
+
+<a id="reading-connection-hash-authentication"></a>
+
+Для [digest, отпечатка данных, или MAC, проверки с общим секретом](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-content), обе стороны выбирают одну последовательность bytes сообщения.
 
 <a id="reading-example-binary-messages-read"></a>
 
@@ -1425,7 +1527,62 @@ document.binary\cmp\cmp_read_u32(@reader @value)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Текст, документы и форматы / Структурированные документы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-structured) · [Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-connection-binary-messages) · [Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-connection-binary-messages)
+<details>
+<summary>К разделам занимательного чтения (13)</summary>
+
+**index.ru.md**
+
+- [Текст, документы и форматы / Структурированные документы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-structured)
+
+**json.ru.md**
+
+- [Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-connection-binary-messages)
+
+**sockets.ru.md**
+
+- [Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-connection-binary-messages)
+
+**portable-c.ru.md**
+
+- [Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-connection-binary-messages)
+
+**fieldbus.ru.md**
+
+- [Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-connection-binary-messages)
+
+**xml.ru.md**
+
+- [Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-connection-binary-messages)
+
+**compression.ru.md**
+
+- [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-binary-messages)
+
+**checksums.ru.md**
+
+- [Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-connection-binary-messages)
+
+**encryption.ru.md**
+
+- [Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-connection-binary-messages)
+
+**hash-authentication.ru.md**
+
+- [Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-connection-binary-messages)
+
+**base64.ru.md**
+
+- [Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru#reading-connection-binary-messages)
+
+**big-integers.ru.md**
+
+- [Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-connection-binary-messages)
+
+**barcodes.ru.md**
+
+- [Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru#reading-connection-binary-messages)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (1956)</summary>
@@ -3464,6 +3621,10 @@ document.binary\cmp\cmp_read_u32(@reader @value)
 
 3. CMP — MessagePack implementation — перевод [CMP реализует MessagePack serialization format на C…](https://github.com/camgunz/cmp#readme).
 
+<a id="reading-source-4"></a>
+
+4. Protocol Buffers — Don’t Re-use a Tag Number — перевод [Никогда не…](https://protobuf.dev/best-practices/dos-donts/#dont-re-use-a-tag-number).
+
 <details>
 <summary>Связанные материалы (1276)</summary>
 
@@ -4750,5 +4911,7 @@ document.binary\cmp\cmp_read_u32(@reader @value)
 Wikipedia contributors: [Serialization — авторы и история изменений](https://en.wikipedia.org/wiki/Serialization?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Charles Gunyon and CMP contributors: [CMP — MessagePack implementation](https://github.com/camgunz/cmp). [Условия источника](https://github.com/camgunz/cmp#readme).
+
+Protocol Buffers contributors: [Protocol Buffers — Don’t Re-use a Tag Number](https://protobuf.dev/best-practices/dos-donts/). [Условия источника](https://developers.google.com/terms/site-policies).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

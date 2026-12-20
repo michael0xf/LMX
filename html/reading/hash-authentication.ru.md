@@ -54,21 +54,58 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Сети и защищённая связь / Криптографические механизмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-security) · [Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-connection-hash-authentication) · [Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-connection-hash-authentication)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Сети и защищённая связь / Криптографические механизмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-security)
+
+**checksums.ru.md**
+
+- [Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-connection-hash-authentication)
+
+**public-key.ru.md**
+
+- [Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-connection-hash-authentication)
+
+**encryption.ru.md**
+
+- [Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-connection-hash-authentication)
+
+**files-paths.ru.md**
+
+- [Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-connection-hash-authentication)
+
+**binary-messages.ru.md**
+
+- [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-hash-authentication)
+
+**keys-randomness.ru.md**
+
+- [Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru#reading-connection-hash-authentication)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Чем cryptographic hash отличается от MAC
 
-Два одинаковых файла должны получить одинаковый fingerprint. Но чтобы отличить сообщение друга от подделки, одного публично вычисляемого hash недостаточно.
+Для файла удобно хранить fingerprint — короткое значение, рассчитанное по его содержимому. Для подтверждения сообщения участником с secret key нужен другой договор. Разделим hash, MAC и проверку результата, чтобы каждый вызов library отвечал на нужный вопрос.
 
-## Hash сокращает, но не шифрует
+## Digest описывает конкретные bytes
 
-Cryptographic hash переводит вход произвольной длины в digest — компактный результат фиксированного размера, используемый как fingerprint содержимого. От него ожидают устойчивости к определённым способам поиска совпадений и восстановления входа. Это не обратимое encryption: ключа для расшифровки digest нет. При этом маленькое пространство возможных входов позволяет перебрать варианты, поэтому hash предсказуемого секрета не скрывает его автоматически.
+Hash function вычисляет digest — компактный результат — из входной последовательности bytes. В unkeyed варианте secret key не участвует: каждый, кто читает те же bytes, может выполнить тот же вызов и получить тот же результат. Cryptographic hash — семейство функций с договором для криптографических применений.
 
-<a id="reading-connection-checksums"></a>
+Это не encryption с последующим восстановлением файла. Digest сопровождает содержимое как fingerprint, а исходные данные сохраняются отдельно. До вычисления важно определить вход: учитываются ли заголовки, окончания строк и encoding, способ записи текста в bytes. Изменив запись текста, можно изменить проверяемые данные, даже если экран выглядит прежним.
 
-[Checksum](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-content) удобен для обнаружения случайного повреждения; у authentication другая модель угроз.
+<a id="reading-connection-files-paths"></a>
+
+Fingerprint относится к содержимому [файла](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-content), а не к имени, расширению или месту его хранения.
+
+<a id="reading-connection-binary-messages"></a>
+
+[Binary format](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content), правила записи полей в bytes, помогает однозначно выбрать вход: порядок, длины и служебные поля сообщения.
 
 <a id="reading-figure-1"></a>
 
@@ -83,13 +120,19 @@ Hash не использует secret key и сам по себе не дока�
 перевод [Cryptographic hash function, или CHF, — hash algorithm…](https://en.wikipedia.org/wiki/Cryptographic_hash_function#:~:text=A%20cryptographic%20hash%20function%20%28CHF%29%20is%20a%20hash%20algorithm).
 
 
-## MAC добавляет secret key
+## MAC проверяется вместе с key
 
-Message authentication code (MAC) связывает сообщение с общим key. Только участники, имеющие key, должны уметь создавать допустимый tag. HMAC строится из hash с определённым protocol применения ключа; произвольное склеивание key и сообщения не равно HMAC. Проверка tag отвечает на иной вопрос, чем простая сверка checksum повреждённого файла.
+MAC, message authentication code, создаёт tag, проверочную запись, по сообщению и shared secret key — общему секрету участников. Получатель вызывает предусмотренную library функцию verify с сообщением, tag и тем же key. Успешный результат позволяет принять данные в рамках этого договора.
 
-<a id="reading-connection-public-key"></a>
+HMAC — конкретный способ построения MAC на основе hash function. Его API выбирают как законченную операцию, а не как название произвольного соединения bytes. Само message может оставаться открытым: authentication, подтверждение подлинности, и confidentiality, сокрытие содержимого, — разные свойства.
 
-[Digital signatures](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-content) допускают проверку открытым ключом; у MAC проверяющий располагает тем же секретом, что и создатель.
+<a id="reading-connection-checksums"></a>
+
+[Checksum](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-content), контрольное значение по содержимому, помогает обнаружить случайное повреждение без secret key; у результата другое назначение.
+
+<a id="reading-connection-encryption"></a>
+
+[Authenticated encryption](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-content) объединяет проверку данных с сокрытием содержимого по договору готовой схемы.
 
 <a id="reading-figure-2"></a>
 
@@ -99,14 +142,16 @@ Message authentication code (MAC) связывает сообщение с об�
 
 <a id="reading-quote-2"></a>
 
-> Функция, удовлетворяющая этим критериям, всё ещё может иметь нежелательные свойства. Распространённые cryptographic hash functions подвержены length-extension attacks: зная hash(m) и len(m), но не m, attacker может выбрать подходящее m′ и вычислить hash(m ∥ m′), где ∥ означает concatenation. Это свойство позволяет взломать наивные authentication schemes на основе hash functions. HMAC construction обходит такие проблемы.
+> Эта операция не шифрует message.
 
-перевод [Функция, удовлетворяющая этим критериям, всё ещё может иметь…](https://en.wikipedia.org/wiki/Cryptographic_hash_function#:~:text=A%20function%20meeting%20these%20criteria%20may%20still%20have%20undesirable%20properties.).
+перевод [Эта операция не шифрует message…](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication#:~:text=This%20operation%20does%20not%20encrypt%20the%20message.).
 
 
-## Алгоритм и способ применения
+## Какой API соответствует задаче
 
-Длина digest сама по себе не гарантирует безопасность алгоритма. Важно, для какой задачи он разрешён и какие атаки учитывает protocol. Password storage требует специального KDF (key derivation function), который получает результат из пароля и намеренно делает каждую попытку вычисления затратной, а unkeyed hash не подтверждает отправителя. При сравнении authentication tags используют предусмотренные библиотекой средства, чтобы не добавить утечку через время проверки.
+Fingerprint файла, проверка сообщения и хранение password, пароля, используют разные APIs. Для пароля предусмотрен password KDF, key derivation function: функция со своими salt, дополнительным входом записи, и параметрами работы и памяти. Эти параметры сохраняются, чтобы позже выполнить документированную проверку. На рисунке условные blocks обозначают объём работы такой операции.
+
+Для MAC используют отдельный verify API, возвращающий явный status. Его результат проверяют до использования сообщения. Для каждой операции сохраняют имя алгоритма, параметры, длину результата и назначение; одинаковый размер buffers, областей памяти, не делает операции одинаковыми.
 
 <a id="reading-figure-3"></a>
 
@@ -114,22 +159,17 @@ Message authentication code (MAC) связывает сообщение с об�
 
 Каждая строка проходит собственное вычисление password KDF прежде, чем можно сравнить результат. Малые блоки условно показывают затраты работы, а не внутренние шаги конкретного алгоритма: стоимость повторяется для каждой попытки.
 
-## Hash fingerprint не подтверждает отправителя
+## Имя функции и параметры определяют результат
 
-SHA-1 и SHA-2 — разные hash families; SHA-2 включает, например, SHA-256 и SHA-512 с разными output lengths. Unkeyed hash вычисляет любой, у кого есть message. HMAC добавляет secret key по определённой construction, а Poly1305 требует особого правила одноразового key. Поэтому строка «32 bytes hash» недостаточна: нужно назвать algorithm, construction, length и задачу, для которой проверяется результат.
+SHA-1 и SHA-2 — названия разных hash families; SHA-256 и SHA-512 — варианты SHA-2 с определёнными размерами результата. Keyed hash дополнительно принимает key по договору своей схемы. В примере `crypto_generichash` libsodium используется keyed BLAKE2b и запрашиваются 32 bytes результата.
 
-<a id="reading-quote-3"></a>
-
-> Эта операция не шифрует message.
-
-перевод [Эта операция не шифрует message…](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication#:~:text=This%20operation%20does%20not%20encrypt%20the%20message.).
-
+Этот вызов не является другим написанием HMAC. Выбранный protocol должен точно задавать, какой API, key и длина ему нужны. Poly1305 — ещё одно имя MAC с собственными правилами использования ключа; их задаёт документация готовой операции. Учебные keys ниже заполнены числами для повторяемости, а не как способ подготовки рабочих секретов.
 
 <a id="reading-example-hash-authentication-mac"></a>
 
 ### Добавить authentication tag
 
-authKey заполнен 0..31. message — Moon, tag вмещает 32 bytes. MAC подтверждает key и не скрывает message.
+Учебный `authKey` заполняется `0..31`; message содержит четыре bytes `Moon`, tag вмещает 32 bytes. Все размеры относятся к этому API.
 
 ```lmx
 crypto.libsodium\init()
@@ -143,7 +183,7 @@ tag :[32]uchar
 crypto.libsodium\crypto_auth(@tag[0] @message[0] 4 @authKey[0])
 ```
 
-Status проверяется перед отправкой tag. Message остаётся открытым: MAC, Message Authentication Code, подтверждает знание secret key, не скрывая содержимое.
+Перед передачей tag проверяется status. Message остаётся открытым, а получатель проверяет его с tag и согласованным secret key.
 
 <a id="reading-figure-4"></a>
 
@@ -155,7 +195,7 @@ Status проверяется перед отправкой tag. Message ост�
 
 ### Проверить tag без ручного сравнения
 
-Фрагмент считает MAC для Moon и сразу проверяет тот же tag тем же authKey.
+Фрагмент вычисляет MAC для `Moon` с учебным authKey, затем передаёт те же входы в специальную функцию проверки. Инициализация library выполняется заранее.
 
 ```lmx
 authKey :[32]uchar
@@ -169,7 +209,7 @@ crypto.libsodium\crypto_auth(@tag[0] @message[0] 4 @authKey[0])
 crypto.libsodium\crypto_auth_verify(@tag[0] @message[0] 4 @authKey[0])
 ```
 
-0 означает успех, иной result — отказ проверки. Используют специальную verify operation, не заменяя её обычным сравнением strings.
+`0` означает успешную проверку, другой результат — отказ. Дальнейшая обработка сообщения зависит от этого status.
 
 <a id="reading-figure-5"></a>
 
@@ -177,15 +217,25 @@ crypto.libsodium\crypto_auth_verify(@tag[0] @message[0] 4 @authKey[0])
 
 Проверка относится к точным message bytes и выбранному key.
 
-## Кто умеет проверять shared-secret MAC, тот умеет его создавать
+## Кто разделяет ответственность за shared key
 
-В symmetric authentication отправитель и получатель знают один secret key. Это позволяет проверять целостность message, но не доказывает внешнему наблюдателю, кто из этих участников создал tag. Public-key signature устроена иначе: public key проверяет, а secret key подписывает. Для MAC verification выбирают предназначенную library operation, а разные protocol purposes отделяют keys или документированным способом derivation. [libsodium authentication](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication).
+При symmetric authentication отправитель и получатель знают один secret key: оба могут создавать и проверять tags. Поэтому MAC не разделяет эти роли между ними. Public-key signature делает это иначе: private key подписывает, public key проверяет. Для выбора нужно знать, кому разрешено создавать подтверждаемые сообщения.
+
+Key lifecycle — правила доступа, смены и освобождения ключей — относится и к этому обмену. Разные назначения получают предусмотренное разделение keys; нужные copies сохраняются до окончания операции, затем очищаются по правилам library. [API authentication libsodium](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication).
+
+<a id="reading-connection-public-key"></a>
+
+[Digital signatures](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-content), цифровые подписи, создаются private key и проверяются public key; у MAC обе стороны используют один secret key.
+
+<a id="reading-connection-keys-randomness"></a>
+
+[Key derivation](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru#reading-content), получение ключей из исходного материала, связывает результат с назначением и параметрами, согласованными участниками.
 
 <a id="reading-example-hash-authentication-keyed-hash"></a>
 
 ### Получить hash для отдельной задачи
 
-hashKey — отдельные 32 bytes, не authKey. digest вмещает 32 bytes.
+Отдельный учебный `hashKey` заполняется значениями `32..63`. Для digest выделены 32 bytes; длина message равна четырём.
 
 ```lmx
 hashKey :[32]uchar
@@ -198,7 +248,7 @@ digest :[32]uchar
 crypto.libsodium\crypto_generichash(@digest[0] 32 @message[0] 4 @hashKey[0] 32)
 ```
 
-Вызов использует keyed BLAKE2b через generic-hash API. Output length и наличие key входят в договор: это не взаимозаменяемая запись любого SHA или HMAC.
+Это keyed BLAKE2b через generic-hash API. Key, алгоритм и размер результата относятся к конкретному договору вызова; они не подменяют параметры другого MAC.
 
 <a id="reading-figure-6"></a>
 
@@ -208,7 +258,38 @@ crypto.libsodium\crypto_generichash(@digest[0] 32 @message[0] 4 @hashKey[0] 32)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Сети и защищённая связь / Криптографические механизмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-security) · [Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-connection-hash-authentication) · [Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-connection-hash-authentication)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Сети и защищённая связь / Криптографические механизмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-security)
+
+**checksums.ru.md**
+
+- [Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-connection-hash-authentication)
+
+**public-key.ru.md**
+
+- [Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-connection-hash-authentication)
+
+**encryption.ru.md**
+
+- [Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-connection-hash-authentication)
+
+**files-paths.ru.md**
+
+- [Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-connection-hash-authentication)
+
+**binary-messages.ru.md**
+
+- [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-hash-authentication)
+
+**keys-randomness.ru.md**
+
+- [Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru#reading-connection-hash-authentication)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (620)</summary>
@@ -872,11 +953,7 @@ crypto.libsodium\crypto_generichash(@digest[0] 32 @message[0] 4 @hashKey[0] 32)
 
 <a id="reading-source-2"></a>
 
-2. Cryptographic hash function — перевод [Функция, удовлетворяющая этим критериям, всё ещё может иметь…](https://en.wikipedia.org/wiki/Cryptographic_hash_function#:~:text=A%20function%20meeting%20these%20criteria%20may%20still%20have%20undesirable%20properties.).
-
-<a id="reading-source-3"></a>
-
-3. libsodium — Secret-key authentication — перевод [Эта операция не шифрует message…](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication#:~:text=This%20operation%20does%20not%20encrypt%20the%20message.).
+2. libsodium — Secret-key authentication — перевод [Эта операция не шифрует message…](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication#:~:text=This%20operation%20does%20not%20encrypt%20the%20message.).
 
 <details>
 <summary>Связанные материалы (48)</summary>

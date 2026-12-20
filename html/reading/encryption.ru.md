@@ -55,21 +55,58 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Сети и защищённая связь / Криптографические механизмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-security) · [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-encryption) · [Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru#reading-connection-encryption) · [Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-connection-encryption) · [Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru#reading-connection-encryption)
+<details>
+<summary>К разделам занимательного чтения (8)</summary>
+
+**index.ru.md**
+
+- [Сети и защищённая связь / Криптографические механизмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-security)
+
+**http.ru.md**
+
+- [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-encryption)
+
+**keys-randomness.ru.md**
+
+- [Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru#reading-connection-encryption)
+
+**public-key.ru.md**
+
+- [Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-connection-encryption)
+
+**base64.ru.md**
+
+- [Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru#reading-connection-encryption)
+
+**binary-messages.ru.md**
+
+- [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-encryption)
+
+**memory.ru.md**
+
+- [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-encryption)
+
+**hash-authentication.ru.md**
+
+- [Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-connection-encryption)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как encryption и authentication защищают сообщение
 
-Сообщение проходит через чужую сеть. Encryption скрывает его содержание, но для безопасного обмена нужно также заметить подмену и правильно обращаться с ключами.
+Сообщение проходит через чужую сеть. Encryption — шифрование, преобразующее содержимое с помощью key, ключа, — помогает сохранить его закрытым. Для полного обмена нужно также проверить подлинность полученного сообщения и правильно провести его через выбранную library.
 
-## Key определяет преобразование
+## Что поступает на вход и что выходит
 
-Symmetric encryption преобразует plaintext (исходное сообщение) в ciphertext (зашифрованную запись) и обратно с помощью общего secret key. Алгоритм может быть публичным: секретом служит ключ. Длина зашифрованного сообщения и время обмена часто остаются видимыми. Поэтому confidentiality, сокрытие содержания от посторонних, не означает сокрытие всех сведений о разговоре или его участниках. На схеме также показаны nonce — дополнительное значение для отдельного шифрования — и authentication tag, короткая проверочная запись, с помощью которой получатель с key обнаруживает подмену.
+Symmetric encryption использует общий secret key, секретный ключ участников. Plaintext — исходные bytes сообщения, ciphertext — их зашифрованная запись. Базовый алгоритм такого преобразования называют cipher. Decryption восстанавливает исходное содержимое с тем же key. Confidentiality означает закрытость содержимого; длина сообщения и время передачи могут оставаться видимыми.
+
+Для authenticated encryption к этому добавляется authentication tag, короткая проверочная запись. Получатель с нужным key проверяет сообщение вместе с tag. На рисунке есть и nonce — отдельный параметр конкретного шифрования. Эти входы имеют разные назначения, хотя все представлены bytes.
 
 <a id="reading-connection-base64"></a>
 
-[Base64](../read.html?doc=html/reading/base64.ru.md&lang=ru#reading-content) полезно противопоставить encryption: обратимое текстовое encoding не требует секретного ключа.
+После encryption ciphertext можно записать в [Base64](../read.html?doc=html/reading/base64.ru.md&lang=ru#reading-content), текстовом представлении двоичных данных, для передачи через текстовый канал.
 
 <a id="reading-figure-1"></a>
 
@@ -84,13 +121,15 @@ Symmetric encryption преобразует plaintext (исходное сооб
 перевод [Исторически ciphers часто использовали непосредственно для encryption или…](https://en.wikipedia.org/wiki/Cryptography#:~:text=Historically%2C%20ciphers%20were%20often%20used%20directly%20for%20encryption%20or%20decryption).
 
 
-## Nonce нельзя использовать без правил
+## Какие данные можно оставить открытыми
 
-Многие схемы принимают nonce вместе с key. Он не обязательно секретный, но его повтор при том же key способен разрушить гарантии конкретной схемы. AES-GCM и ChaCha20-Poly1305 имеют точные требования к nonce и размерам входа. Эти параметры нельзя выбирать по сходству имён функций: нужно соблюдать contract выбранного construction.
+Associated data — данные, которые проверяются вместе с сообщением, но не шифруются. Например, header, служебная часть, может открыто сообщать version и message type, чтобы получатель выбрал обработчик. При проверке передаются те же bytes header, которые использовал отправитель.
 
-<a id="reading-connection-keys-randomness"></a>
+AEAD, Authenticated Encryption with Associated Data, — готовая схема, соединяющая закрытость содержимого и такую проверку. Поэтому открытый header не обязательно остаётся без проверки. В цитате ниже также упоминается asymmetric encryption: в ней используются разные public и private keys; это отдельное устройство ключей, а не свойство нашего symmetric примера.
 
-Надёжность схемы зависит и от [key generation](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru#reading-content): правильный алгоритм не исправит предсказуемый секрет.
+<a id="reading-connection-binary-messages"></a>
+
+[Header формата](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content), служебные поля перед содержимым, можно оставить видимым и передать как associated data, проверяемые вместе с сообщением.
 
 <a id="reading-figure-2"></a>
 
@@ -105,17 +144,23 @@ Associated data может быть открытым, но включённым 
 перевод [Есть два основных типа cryptosystems: symmetric и asymmetric…](https://en.wikipedia.org/wiki/Cryptography#:~:text=There%20are%20two%20main%20types%20of%20cryptosystems%3A%20symmetric%20and%20asymmetric.).
 
 
-## Проверить прежде использования
+## Когда разрешено читать результат
 
-Authenticated encryption объединяет confidentiality с проверкой целостности и происхождения в рамках общего key. Получатель должен обработать отказ проверки и не использовать неподтверждённый plaintext. Associated data — данные вроде открытого заголовка сообщения, которые проверяются вместе с ciphertext, но не шифруются. Выбор готового API и ясный lifecycle ключей важнее изобретения собственной комбинации encryption и checksum.
+Получатель передаёт ciphertext, tag, key, nonce и associated data в документированную функцию проверки и восстановления. Только успешный status, результат проверки, разрешает использовать plaintext как сообщение. Похожий на текст buffer ещё не заменяет такого результата.
+
+При отказе приложение завершает эту обработку, не выполняя команды из неподтверждённых данных. Успех тоже имеет границы: он относится к данным и выбранному key. Если протоколу нужно отличать новое сообщение от повторно полученного, он отдельно ведёт sequence number, порядковый номер, и правило принятия сообщений.
 
 <a id="reading-connection-http"></a>
 
-HTTP поверх TLS, то есть [HTTPS](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-content), даёт практический пример: канал передачи защищён, а структура прикладных requests и responses сохраняется.
+[HTTPS](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-content) соединяет HTTP, обмен запросами и ответами, с TLS, protocol защиты канала; смысл сообщений по-прежнему проверяет приложение.
 
 <a id="reading-connection-public-key"></a>
 
 [Public-key protocols](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-content) помогают договориться о секретах или проверить подписи, после чего данные часто защищаются симметричной схемой.
+
+<a id="reading-connection-hash-authentication"></a>
+
+[MAC verification](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-content), проверка сообщения с общим секретным ключом, тоже предшествует приёму данных, но сама не шифрует содержимое.
 
 <a id="reading-figure-3"></a>
 
@@ -123,9 +168,15 @@ HTTP поверх TLS, то есть [HTTPS](../read.html?doc=html/reading/http.
 
 Ciphertext, tag, key, nonce и associated data участвуют в проверке. Ветвь успеха разрешает использовать plaintext, а ветвь ошибки заканчивается отказом; associated data проверяется, хотя сама остаётся видимой.
 
-## Associated data связывает видимый header с message
+## Как подготовлены аргументы примера
 
-AEAD, Authenticated Encryption with Associated Data, объединяет confidentiality и проверку целостности, включая открытые данные вокруг ciphertext. Например, version и message type можно оставить видимыми, но включить в authentication. Получатель должен передать при проверке те же bytes header. Это не устраняет replay, повтор уже правильного message: sequence number и правило его принятия принадлежат application protocol. [Monocypher AEAD](https://monocypher.org/manual/aead#DESCRIPTION).
+Показанный Monocypher API использует XChaCha20-Poly1305, конкретную AEAD construction: `key` занимает 32 bytes, `nonce` — 24, `tag` — 16. Message `launch at dawn` занимает 14 bytes, поэтому для ciphertext и восстановленного plaintext достаточно по 14. Associated data в `header` занимает четыре bytes. [Аргументы Monocypher](https://monocypher.org/manual/aead#DESCRIPTION).
+
+Buffer — область памяти под данные — и его длина передаются отдельно. Значения key и nonce в коде заполнены по простому правилу для воспроизводимого учебного примера. В реальном обмене key получают из предназначенного для этого источника, а nonce подготавливают по правилу выбранной construction; для этого API каждый nonce с данным key используется один раз.
+
+<a id="reading-connection-keys-randomness"></a>
+
+[Key generation](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru#reading-content), получение секретных ключевых bytes из подходящего источника, сохраняет отдельные правила подготовки nonce.
 
 <a id="reading-quote-3"></a>
 
@@ -138,7 +189,7 @@ AEAD, Authenticated Encryption with Associated Data, объединяет confid
 
 ### Зашифровать message и связать header
 
-Сначала появляются сами buffers. key занимает 32 bytes, nonce — 24 bytes, и для этого key он новый. header — 4 открытых bytes, message — 14 bytes открытого текста. ciphertext и tag — места для результата, 14 и 16 bytes. В вызов идут адреса этих buffers, а 4 и 14 — их длины.
+Учебный пример явно готовит все buffers: key на 32 bytes, nonce на 24, открытый header на 4 и message на 14. Ciphertext и tag имеют 14 и 16 bytes. Простое заполнение key и nonce служит повторяемости примера.
 
 ```lmx
 key :[32]uint8_t
@@ -159,7 +210,7 @@ while: i < 24
 crypto.monocypher\crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
 ```
 
-Получаются ciphertext и authentication tag. Header не шифруется, но его изменение будет обнаружено при проверке вместе с message.
+Получаются ciphertext и tag. Header остаётся открытым, но включается в проверку вместе с сообщением; адреса buffers и длины должны описывать именно переданные данные.
 
 <a id="reading-figure-4"></a>
 
@@ -171,7 +222,7 @@ crypto.monocypher\crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @hea
 
 ### Принять plaintext только после проверки
 
-Проверка использует те же key, nonce и header, которыми сообщение запечатали, плюс полученные tag и ciphertext. plaintext — пустой buffer той же длины, что и message. status — результат int: 0 значит, что проверка прошла.
+В примере сначала создаются ciphertext и tag, затем проверяются с теми же key, nonce и header. `plaintext` — отдельное место для 14 восстановленных bytes.
 
 ```lmx
 key :[32]uint8_t
@@ -195,7 +246,7 @@ if: status != 0
     return: status
 ```
 
-Дальше операция идёт только при status = 0: проверка подлинности прошла. При любом другом результате она завершается, не используя plaintext как данные сообщения.
+`status = 0` разрешает дальнейшее использование plaintext. Любой другой результат завершает операцию до чтения этих bytes как сообщения.
 
 <a id="reading-figure-5"></a>
 
@@ -203,15 +254,21 @@ if: status != 0
 
 Читаемость предполагаемого текста не заменяет успешную authentication.
 
-## Выбирается законченная construction, а не только cipher
+## Как закончить работу с key
 
-AES и ChaCha20 обозначают разные encryption primitives; безопасное применение определяется ещё mode и authentication. ChaCha20-Poly1305 — законченная AEAD construction, а Monocypher здесь использует XChaCha20-Poly1305 с 24-byte nonce. NaCl и mbed TLS — libraries с собственными APIs и договорами. Нельзя переносить длины buffers по похожим именам. Для каждой construction отдельно фиксируют key, nonce, tag lengths и правило уникальности nonce.
+Lifecycle — время жизни секретного материала — включает получение key, хранение, доступ и освобождение ненужных copies. Wipe очищает указанную область памяти. Он знает её адрес и длину, но не ищет другие копии, которые программа могла сохранить ранее.
+
+Размеры и правила нельзя переносить на другой API по похожему имени. AES и ChaCha20 называют разные базовые преобразования; законченные схемы добавляют необходимые правила применения и authentication. NaCl, mbed TLS и Monocypher предоставляют свои интерфейсы. В каждом случае следуют договору конкретной операции и сохраняют лишь те copies key, которые нужны для работы.
+
+<a id="reading-connection-memory"></a>
+
+Правила [копирования памяти](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content) объясняют, почему очистка одной области не освобождает от учёта других copies key.
 
 <a id="reading-example-encryption-wipe"></a>
 
 ### Стереть больше не нужную secret copy
 
-Стирается конкретная copy. key — тот же массив из 32 bytes, который только что участвовал в вызове. 32 в wipe — длина этого массива, не «какой-нибудь ключ».
+Здесь показана очистка одного массива `key` длиной 32 bytes. Начальное учебное заполнение позволяет увидеть, какая конкретно область передаётся в wipe.
 
 ```lmx
 key :[32]uint8_t
@@ -222,7 +279,7 @@ while: i < 32
 crypto.monocypher\crypto_wipe(@key[0] 32)
 ```
 
-Wipe очищает указанный buffer. Другие copies key, если они существовали, требуют собственного lifetime management: очистка одной области не находит их автоматически.
+Очищается только указанный buffer. Если существуют другие copies key, каждая имеет собственный lifetime и требует предусмотренного обращения с ней.
 
 <a id="reading-figure-6"></a>
 
@@ -232,7 +289,42 @@ Wipe одного buffer не обещает уничтожить все copies,
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Сети и защищённая связь / Криптографические механизмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-security) · [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-encryption) · [Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru#reading-connection-encryption) · [Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-connection-encryption) · [Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru#reading-connection-encryption)
+<details>
+<summary>К разделам занимательного чтения (8)</summary>
+
+**index.ru.md**
+
+- [Сети и защищённая связь / Криптографические механизмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-security)
+
+**http.ru.md**
+
+- [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-encryption)
+
+**keys-randomness.ru.md**
+
+- [Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru#reading-connection-encryption)
+
+**public-key.ru.md**
+
+- [Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-connection-encryption)
+
+**base64.ru.md**
+
+- [Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru#reading-connection-encryption)
+
+**binary-messages.ru.md**
+
+- [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-encryption)
+
+**memory.ru.md**
+
+- [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-encryption)
+
+**hash-authentication.ru.md**
+
+- [Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-connection-encryption)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (1234)</summary>

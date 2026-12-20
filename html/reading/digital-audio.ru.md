@@ -244,17 +244,58 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Звук, сигналы и передача / Цифровой звук](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-audio) · [Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-connection-digital-audio) · [Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-connection-digital-audio) · [Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-connection-digital-audio) · [Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru#reading-connection-digital-audio)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Звук, сигналы и передача / Цифровой звук](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-audio)
+
+**audio-formats.ru.md**
+
+- [Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-connection-digital-audio)
+
+**fourier.ru.md**
+
+- [Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-connection-digital-audio)
+
+**filters.ru.md**
+
+- [Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-connection-digital-audio)
+
+**music-synthesis.ru.md**
+
+- [Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru#reading-connection-digital-audio)
+
+**floating-point.ru.md**
+
+- [Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-connection-digital-audio)
+
+**modems.ru.md**
+
+- [Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru#reading-connection-digital-audio)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как digital audio превращает звук в samples, channels и buffers
 
-Digital audio — представление звука числами. Микрофонный сигнал измеряют через равные промежутки времени; каждый такой отсчёт называется sample. Из последовательности samples устройство затем восстанавливает слышимый сигнал.
+Звуковая волна меняется непрерывно, а компьютер хранит конечный ряд чисел. Digital audio — представление звука такими числами — получает их, измеряя сигнал через равные промежутки времени. Одно измерение называется sample. Чтобы при воспроизведении снова получился нужный звук, вместе со значениями нужно сохранить их темп, точность и распределение по channels, отдельным сигналам записи.
 
 ## Две меры точности
 
-Sample rate задаёт число samples за секунду, а bit depth — разрядность их численного представления. Увеличение этих параметров решает разные задачи и требует больше данных. Перед оцифровкой ограничивают частоты входного сигнала: иначе слишком быстрые колебания могут выглядеть как более медленные. Это явление называется aliasing и не устраняется простым увеличением громкости.
+Sample rate — число samples одного channel за секунду — задаёт сетку времени. Bit depth задаёт разрядность представления значения: например, 16 bits позволяют выбрать один из 65 536 уровней. Это разные виды подробности: чаще измерять сигнал и точнее записывать каждое измерение не одно и то же. Channel — отдельный сигнал, например левый или правый в записи.
+
+ADC, analog-to-digital converter, превращает непрерывный электрический сигнал в числа. При PCM, pulse-code modulation, samples последовательно записываются числовыми значениями амплитуды. До измерения слишком высокие частоты ограничивают filter: иначе разные быстрые колебания могут давать неразличимые отсчёты. Это aliasing — ложное представление частоты из-за редкой сетки. Следующая статья описывает именно переход от волны к такой последовательности.
+
+<a id="reading-connection-fourier"></a>
+
+[Fourier analysis](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-content) рассматривает тот же ряд samples по частотам колебаний. Это помогает увидеть, какие составляющие не укладываются в выбранную сетку времени.
+
+<a id="reading-connection-filters"></a>
+
+[Digital filters](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-content) изменяют выбранные составляющие сигнала. Ограничение высоких частот перед более редкими измерениями помогает избежать aliasing.
 
 <a id="reading-figure-1"></a>
 
@@ -271,15 +312,17 @@ Sample rate задаёт число samples за секунду, а bit depth �
 
 ## Каналы описывают разные сигналы
 
-У stereo есть левый и правый channel. В памяти их samples могут чередоваться или храниться отдельными массивами. Один audio frame содержит samples всех channels для одного момента. Поэтому число frames отличается от общего числа отдельных значений. При передаче данных нужно согласовать порядок channels, тип чисел и диапазон допустимых значений.
+Mono содержит один channel, stereo — два, обычно левый и правый. Audio frame объединяет samples всех channels одного момента. Поэтому у stereo четыре frames — это восемь отдельных значений, а у mono — четыре. На рисунке interleaved layout чередует L₀, R₀, L₁, R₁; planar layout хранит channels отдельными рядами. Одинаковое число samples без знания layout ещё не описывает готовый звук.
+
+В следующей цитате ADC и PCM связывают измерение с возможностью редактировать и копировать запись. После преобразования в числа можно менять их программно, но смысл channels и sample rate должен пройти через эти операции вместе с данными. Иначе правильный ряд чисел будет звучать с неверной скоростью или попадёт не в тот динамик.
 
 <a id="reading-connection-audio-formats"></a>
 
-[Audio formats](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-content) определяют, как samples упакованы, сжаты и связаны со временем в сохранённом потоке.
+[Audio formats](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-content) описывают, как samples упакованы в файл и какие сведения нужны для их восстановления. Каналы и sample rate должны сохранить смысл после такого пути.
 
 <a id="reading-connection-music-synthesis"></a>
 
-[Music synthesis](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru#reading-content) создаёт samples из событий и параметров инструмента, а не только из записанного звука.
+[Music synthesis](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru#reading-content) создаёт samples по музыкальным событиям и настройкам инструмента. Числа могут быть вычислены, а не обязательно измерены микрофоном.
 
 <a id="reading-figure-2"></a>
 
@@ -296,15 +339,13 @@ Sample rate задаёт число samples за секунду, а bit depth �
 
 ## Buffer даёт время на работу
 
-Buffer — участок памяти с очередной порцией samples. Устройство потребляет их с постоянной скоростью, а программа должна успевать готовить следующую порцию. Больший buffer обычно увеличивает запас времени и задержку. При смешивании нескольких звуков сумма может выйти за допустимый диапазон: уровень нужно контролировать, чтобы избежать clipping: значения за пределами диапазона обрезаются до его границ, и форма волны искажается.
+Устройство вывода расходует frames с заданным темпом. Buffer — область памяти с очередной порцией — даёт программе время подготовить продолжение. Большая очередь обычно увеличивает запас против задержек вычисления, но добавляет latency, задержку до слышимого результата. Scheduling — распределение времени работы программы — должно успеть пополнить очередь до её опустошения. Порцию обрабатываемых вместе samples часто называют audio block.
 
-<a id="reading-connection-fourier"></a>
+При смешивании звуков amplitudes, значения уровня сигнала, складываются. Если сумма превышает диапазон формата, clipping обрезает её до границы и меняет форму волны. Первый пример пока обходит смешивание: writer, операция записи, помещает четыре mono samples в WAV, формат звукового файла. В PCM16 каждый sample занимает два bytes; восемь bytes звука считаются отдельно от header, заголовка с его описанием.
 
-[Fourier analysis](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-content) позволяет рассмотреть те же samples через частоты, которые составляют сигнал.
+<a id="reading-connection-modems"></a>
 
-<a id="reading-connection-filters"></a>
-
-Перед изменением sample rate нужен подходящий [filter](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-content), иначе нежелательные частоты могут превратиться в искажение.
+[Modem](../read.html?doc=html/reading/modems.ru.md&lang=ru#reading-content) может превратить сообщение в звуковую волну. Тогда тот же audio buffer хранит сигнал передачи данных, а не обязательно музыку или речь.
 
 <a id="reading-figure-3"></a>
 
@@ -316,7 +357,7 @@ Buffer — участок памяти с очередной порцией samp
 
 ### Четыре mono frames
 
-WAV writer настроен на PCM mono, 8000 Hz, 16-bit; samples = [−1000,0,1000,2000].
+WAV writer настроен на mono PCM16 и sample rate 8000 Hz. Четыре значения [−1000,0,1000,2000] уже подготовлены для записи.
 
 ```lmx
 Standard\assert(audio.dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
@@ -340,7 +381,9 @@ Standard\assert(Standard\memcmp(@samples[0] @restored[0] 8) = 0)
 
 ## Frame собирает channels одного момента
 
-Для stereo один frame содержит левый и правый samples одного момента. При sample rate 48 000 frames/s и двух 16-bit channels поток занимает 192 000 bytes/s: 48 000 × 2 × 2. Interleaved layout хранит L₀, R₀, L₁, R₁; planar layout хранит channels раздельно. Библиотечный параметр count нужно читать внимательно: samples, frames и bytes дают разные размеры одного и того же buffer.
+Теперь посчитаем длительную запись. При sample rate 48 000 frames/s, двух channels и 16 bits на sample несжатые данные занимают 48 000 × 2 × 2 = 192 000 bytes/s. Определение frame в документации miniaudio ниже помогает не перепутать эти множители. Параметр count у библиотечной операции может измерять samples, frames или bytes; это разные количества для одного buffer.
+
+В следующем примере buffer из четырёх mono frames разрешено повторять. Loop, циклическое воспроизведение, после четвёртого значения возвращается к первому. Запрос шести frames получает [10, 20, 30, 40, 10, 20]. Чтение продолжилось за конец хранилища логически, но ни одного обращения за его границы в памяти не понадобилось.
 
 <a id="reading-quote-3"></a>
 
@@ -353,7 +396,7 @@ Standard\assert(Standard\memcmp(@samples[0] @restored[0] 8) = 0)
 
 ### Повторить четыре samples
 
-Output имеет место для шести mono frames.
+Память output рассчитана на шесть mono frames. Источник содержит четыре значения и разрешает возвращаться к началу.
 
 ```lmx
 samples :[]short [10 20 30 40]
@@ -375,13 +418,19 @@ Loop даёт 10, 20, 30, 40, 10, 20.
 
 ## Loop и quantization можно услышать в числах
 
-Loop повторяет buffer: чтение шести frames из [10, 20, 30, 40] даёт [10, 20, 30, 40, 10, 20]. На стыке последнего и первого samples может появиться скачок — источник щелчка. Quantization, перевод амплитуды на конечную сетку значений, тоже меняет числа. В signed 16-bit PCM значения −1 и +1 из float-примера становятся −32768 и 32767: отрицательная и положительная границы несимметричны.
+У loop есть слышимый край: переход с последнего sample к первому. Если значения резко расходятся, возникает скачок, который может звучать как щелчок. Поэтому правильная последовательность чтения ещё не гарантирует плавного повторения волны.
+
+Quantization выбирает для амплитуды ближайшее допустимое значение конечной числовой сетки. В последнем примере float, число с плавающей точкой, переводится в signed PCM16, целочисленный формат со знаком. Его границы −32768 и 32767 несимметричны. Поэтому −1 и +1 из нормированного входного диапазона переходят в разные по модулю пределы. Это изменение представления samples, а не изменение sample rate: число моментов времени осталось прежним.
+
+<a id="reading-connection-floating-point"></a>
+
+[Floating-point](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-content) объясняет округление и конечную точность float. При переводе звука в PCM16 добавляется ещё и ограниченный целочисленный диапазон.
 
 <a id="reading-example-digital-audio-lmx-3"></a>
 
 ### Float становится PCM16
 
-Пять amplitudes покрывают диапазон от −1 до +1.
+Пять входных amplitudes лежат от −1 до +1. Пример показывает, как этот диапазон помещается в signed PCM16.
 
 ```lmx
 samples :[]float [-1.0, -0.5, 0.0, 0.5, 1.0]
@@ -403,7 +452,38 @@ Standard\assert(pcm[3] = 16384 && pcm[4] = 32767)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Звук, сигналы и передача / Цифровой звук](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-audio) · [Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-connection-digital-audio) · [Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-connection-digital-audio) · [Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-connection-digital-audio) · [Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru#reading-connection-digital-audio)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Звук, сигналы и передача / Цифровой звук](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-audio)
+
+**audio-formats.ru.md**
+
+- [Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-connection-digital-audio)
+
+**fourier.ru.md**
+
+- [Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-connection-digital-audio)
+
+**filters.ru.md**
+
+- [Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-connection-digital-audio)
+
+**music-synthesis.ru.md**
+
+- [Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru#reading-connection-digital-audio)
+
+**floating-point.ru.md**
+
+- [Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-connection-digital-audio)
+
+**modems.ru.md**
+
+- [Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru#reading-connection-digital-audio)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (1880)</summary>

@@ -727,25 +727,62 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Images, interfaces and games / Geometry and game worlds](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-worlds) · [How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-connection-vectors-transforms) · [How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en#reading-connection-vectors-transforms) · [How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en#reading-connection-vectors-transforms) · [How vector representations help find similar words and objects](../read.html?doc=html/reading/embeddings.en.md&lang=en#reading-connection-vectors-transforms)
+<details>
+<summary>Back to Reading for the Curious (9)</summary>
+
+**index.en.md**
+
+- [Images, interfaces and games / Geometry and game worlds](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-worlds)
+
+**graphics-pipeline.en.md**
+
+- [How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-connection-vectors-transforms)
+
+**collisions.en.md**
+
+- [How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en#reading-connection-vectors-transforms)
+
+**splines.en.md**
+
+- [How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en#reading-connection-vectors-transforms)
+
+**embeddings.en.md**
+
+- [How vector representations help find similar words and objects](../read.html?doc=html/reading/embeddings.en.md&lang=en#reading-connection-vectors-transforms)
+
+**elementary-functions.en.md**
+
+- [How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-connection-vectors-transforms)
+
+**astronomy.en.md**
+
+- [How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en#reading-connection-vectors-transforms)
+
+**sensor-fusion.en.md**
+
+- [How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-connection-vectors-transforms)
+
+**geodesy.en.md**
+
+- [How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-connection-vectors-transforms)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How vectors, matrices and scene files describe objects in space
 
-A vector is a set of numeric components that can describe a direction or displacement. Three numbers may also describe a point or a size. Their meaning comes from a coordinate system and transformation rules; the numbers alone do not carry those conventions.
+Imagine a character moving from one point to another. A vector describes the displacement by numerical components: how far to move along each axis. The same three numbers might describe a position or a size, so their meaning comes from the coordinate system and operation, rather than the component count alone.
 
 ## Points, directions and distance
 
-Subtracting two points gives a displacement vector. Its length measures distance in the chosen units; normalization retains direction with unit length. A dot product sums pairwise products of two vectors’ components to produce a number that helps compare their directions, while a three-dimensional cross product constructs a perpendicular. A zero vector has no direction, so normalization requires handling that case explicitly.
+Subtract the starting point from the destination to obtain a displacement vector. Its length is the distance. Normalization divides its components by that length, leaving a unit vector: a direction of length one. The zero vector has no defined direction, and division by zero is invalid. A dot product sums pairwise component products and helps compare directions. In three dimensions, a cross product gives a vector perpendicular to the two inputs.
 
-<a id="reading-connection-graphics-pipeline"></a>
-
-A [graphics pipeline](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-content) uses successive transformations to move from model coordinates to an image.
+Linear algebra studies the shared rules of these operations. A vector space is a set of objects that can be added and multiplied by numbers according to consistent rules. In the next passage these need not be geometric arrows: a tuple is an ordered collection, a sequence is an ordered succession, and a polynomial is an expression made from powers and coefficients. These extend the displacement idea while retaining its arithmetic structure.
 
 <a id="reading-connection-embeddings"></a>
 
-[Embeddings](../read.html?doc=html/reading/embeddings.en.md&lang=en#reading-content) use vectors to describe objects, separating mathematical coordinates from their domain meaning.
+[Embeddings](../read.html?doc=html/reading/embeddings.en.md&lang=en#reading-content) represent objects numerically for property comparisons. They show why mathematical coordinates and the meaning of distance must be considered separately.
 
 <a id="reading-figure-1"></a>
 
@@ -764,11 +801,17 @@ Linear algebra’s shared structure applies beyond geometric arrows.
 
 ## Matrices change the description
 
-Matrices combine rotations and scaling. Homogeneous coordinates add a component to ordinary coordinates so translation can use the same machinery. Multiplication order specifies the sequence. A quaternion has four numeric components; its normalized form can represent a spatial rotation. Component and composition conventions still matter. A useful check is to transform one known point and the three axes before processing an entire model.
+A matrix—a rectangular table of numbers—describes a coordinate transformation. It can rotate or stretch a shape. Translation, a displacement, can use the same multiplication when homogeneous coordinates add a component of one for a point and zero for a direction. Translation therefore moves a point without changing an arrow’s direction. Multiplication order specifies operation order; the illustration below shows how swapping rotation and translation changes the result.
+
+The quotation introduces a more general idea: a linear map preserves addition and multiplication by a number. If the map is reversible and every result has exactly one original, it is an isomorphism. The idea is that a description can change while the relationships under study remain. Ordinary point translation is not a linear map in the original coordinates; homogeneous representation is what includes it in matrix calculations.
+
+<a id="reading-connection-graphics-pipeline"></a>
+
+A [graphics pipeline](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-content) connects model and camera transformations with pixel generation. It is a practical continuation of matrix-order questions.
 
 <a id="reading-connection-collisions"></a>
 
-[Collision detection](../read.html?doc=html/reading/collisions.en.md&lang=en#reading-content) shows why object coordinates must be expressed in a compatible space.
+[Collision detection](../read.html?doc=html/reading/collisions.en.md&lang=en#reading-content) finds object intersections. Even an exact algorithm is misused if one shape is in local coordinates and the other in world coordinates.
 
 <a id="reading-figure-3"></a>
 
@@ -787,11 +830,21 @@ A reversible linear mapping preserves the structure that linear algebra studies,
 
 ## Scene files carry conventions
 
-OBJ and glTF convey geometry differently; a scene may contain nodes, materials and local transforms. Import must reconcile length units, axes, vertex order and attribute layout. Otherwise valid numbers can produce mirrored, inverted or oversized objects. A scene hierarchy reveals which transformations each part inherits.
+These conventions must survive saving to a file. OBJ stores model geometry; glTF can also carry a scene tree, where a node—one scene element—has a local transform relative to its parent. A part’s shared coordinates include the entire parent chain. Units of length and axis directions must agree on loading, or correct numbers may produce an inverted or unexpectedly large object.
+
+The first example needs only two points: start = (1, 2, 3) and target = (4, 6, 3). Their difference, (3, 4, 0), has length five. Normalization gives direction (0.6, 0.8, 0), and multiplying it by two gives step (1.2, 1.6, 0). Direction is now separate from the next step’s distance; the same check is useful after loading a model.
 
 <a id="reading-connection-splines"></a>
 
-[Splines](../read.html?doc=html/reading/splines.en.md&lang=en#reading-content) provide another geometric object described by control-point coordinates.
+[Splines](../read.html?doc=html/reading/splines.en.md&lang=en#reading-content) describe curves through control points that govern their shape. Such curves raise the same coordinate, unit and transformation questions as models.
+
+<a id="reading-connection-astronomy"></a>
+
+[Astrometry, measuring celestial positions](../read.html?doc=html/reading/astronomy.en.md&lang=en#reading-content), makes frame conventions especially visible: a direction relative to the stars and one above a local horizon use different systems.
+
+<a id="reading-connection-geodesy"></a>
+
+In [geodesy](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-content), measuring Earth’s shape and distances, coordinate conventions matter even more: latitude and longitude angles cannot unconditionally be treated as ordinary axis lengths.
 
 <a id="reading-figure-2"></a>
 
@@ -803,7 +856,7 @@ Nodes represent scene parts; links indicate where parent transforms must be cons
 
 ### Direction separated from length
 
-start is (1,2,3), target is (4,6,3); output vectors are declared.
+start = (1,2,3) and target = (4,6,3) are the displacement endpoints. Output vectors for the difference, direction and step are already declared.
 
 ```lmx
 math.linear\linmath\vec3_sub(difference target start)
@@ -813,7 +866,7 @@ math.linear\linmath\vec3_norm(direction difference)
 math.linear\linmath\vec3_scale(step direction 2.0)
 ```
 
-Distance is 5, unit direction (0.6,0.8,0), and step (1.2,1.6,0).
+The distance is five and the unit direction is (0.6,0.8,0). Multiplying that direction by step length two gives step (1.2,1.6,0).
 
 Full example: [linmath-unit-direction.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-unit-direction.lm3&lang=en#line-13).
 
@@ -823,9 +876,15 @@ Full example: [linmath-unit-direction.lm3](../read.html?doc=docs%2Fcore_catalog%
 
 Distance is 5, unit direction (0.6,0.8,0), and step (1.2,1.6,0).
 
-## Direction, area and rotation
+## Two sides determine area and normal
 
-Subtracting (1, 2, 3) from (4, 6, 3) gives (3, 4, 0), whose length is 5. The unit vector, a vector of length one, is (0.6, 0.8, 0): direction is separated from speed. A cross product produces a vector perpendicular to two inputs, useful for a surface normal and triangle area. A dot product sums paired coordinate products and measures directional agreement.
+Two directions can describe a surface. For a triangle, vectors from one vertex—a corner—to the other two define its sides. Their cross product is perpendicular to the plane; normalization turns it into a normal, a unit surface direction. Side order matters: swapping them reverses the normal.
+
+The example sides have lengths three and four and are perpendicular. The cross product’s length equals the area of their parallelogram, twelve; the triangle’s area is half that, six. When cglm documentation calls length the Euclidean norm or L2 norm, it means the same ordinary geometric length already used to construct a unit direction.
+
+<a id="reading-connection-elementary-functions"></a>
+
+Sine, cosine and their units are explained with [elementary functions, basic mathematical relationships](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-content). The angle must have the right meaning before a matrix or quaternion is chosen.
 
 <a id="reading-quote-3"></a>
 
@@ -838,7 +897,7 @@ Subtracting (1, 2, 3) from (4, 6, 3) gives (3, 4, 0), whose length is 5. The uni
 
 ### Area and normal of one triangle
 
-Vertices are a=(0,0,0), b=(3,0,0), c=(0,4,0); output vectors exist.
+Vertices a = (0,0,0), b = (3,0,0), c = (0,4,0) define a triangle. Output vectors are prepared to calculate its normal and area.
 
 ```lmx
 math.linear\linmath\vec3_sub(ab b a)
@@ -862,13 +921,19 @@ The cross product has length 12; half that length gives area 6.
 
 ## A quaternion stores orientation, not position
 
-A unit quaternion uses four constrained numbers to represent a 3D rotation. In the example a quarter turn about z maps (1, 0, 0) to (0, 1, 0), preserving length. Translation, a positional shift, is separate. When exchanging OBJ, glTF and an application’s scene data, check coordinate order, units and axis conventions: the same numbers can describe different orientations under different conventions.
+A separate representation is convenient for spatial rotation: a unit quaternion, four coordinated numbers whose length is one. It stores a rotation, but not translation. This is useful when rotations must be combined or changed smoothly; exchanging data still requires agreement on component order and direction conventions.
+
+The final example uses the z axis and an angle in radians for a quarter turn. A radian measures angle by arc length divided by radius: a full turn is 2π radians, and a quarter turn is π/2. Direction (1, 0, 0) becomes (0, 1, 0) without changing length. Checking transforms with one point and a few axes is easier than finding the same error in an entire scene.
+
+<a id="reading-connection-sensor-fusion"></a>
+
+In [sensor fusion, combining observations](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-content), a quaternion often carries device orientation. Component order matters before statistical processing begins.
 
 <a id="reading-example-vectors-transforms-lmx-3"></a>
 
 ### A quarter turn around z
 
-axis is (0,0,1), direction is (1,0,0), and turned is declared.
+axis = (0,0,1) selects the z axis, and direction = (1,0,0) is the initial direction. The declared turned vector receives the rotation result.
 
 ```lmx
 rotation :math.linear\linmath\quat [0.0, 0.0, 0.0, 1.0]
@@ -891,7 +956,46 @@ The angle is in radians; result (0,1,0) preserves direction length.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Images, interfaces and games / Geometry and game worlds](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-worlds) · [How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-connection-vectors-transforms) · [How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en#reading-connection-vectors-transforms) · [How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en#reading-connection-vectors-transforms) · [How vector representations help find similar words and objects](../read.html?doc=html/reading/embeddings.en.md&lang=en#reading-connection-vectors-transforms)
+<details>
+<summary>Back to Reading for the Curious (9)</summary>
+
+**index.en.md**
+
+- [Images, interfaces and games / Geometry and game worlds](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-worlds)
+
+**graphics-pipeline.en.md**
+
+- [How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-connection-vectors-transforms)
+
+**collisions.en.md**
+
+- [How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en#reading-connection-vectors-transforms)
+
+**splines.en.md**
+
+- [How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en#reading-connection-vectors-transforms)
+
+**embeddings.en.md**
+
+- [How vector representations help find similar words and objects](../read.html?doc=html/reading/embeddings.en.md&lang=en#reading-connection-vectors-transforms)
+
+**elementary-functions.en.md**
+
+- [How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-connection-vectors-transforms)
+
+**astronomy.en.md**
+
+- [How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en#reading-connection-vectors-transforms)
+
+**sensor-fusion.en.md**
+
+- [How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-connection-vectors-transforms)
+
+**geodesy.en.md**
+
+- [How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-connection-vectors-transforms)
+
+</details>
 
 <details>
 <summary>Back to the full reference (4968)</summary>

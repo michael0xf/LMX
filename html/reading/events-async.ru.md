@@ -153,17 +153,72 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Программа, память и исполнение / Параллельное исполнение](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-execution) · [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-events-async) · [Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru#reading-connection-events-async) · [Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-connection-events-async) · [Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-connection-events-async)
+<details>
+<summary>К разделам занимательного чтения (12)</summary>
+
+**index.ru.md**
+
+- [Программа, память и исполнение / Параллельное исполнение](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-execution)
+
+**memory.ru.md**
+
+- [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-events-async)
+
+**threads-locks.ru.md**
+
+- [Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru#reading-connection-events-async)
+
+**gui.ru.md**
+
+- [Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-connection-events-async)
+
+**mqtt.ru.md**
+
+- [Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-connection-events-async)
+
+**sockets.ru.md**
+
+- [Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-connection-events-async)
+
+**html-dom.ru.md**
+
+- [Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-connection-events-async)
+
+**video-frames.ru.md**
+
+- [Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-connection-events-async)
+
+**key-value.ru.md**
+
+- [Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-connection-events-async)
+
+**names-addresses.ru.md**
+
+- [Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru#reading-connection-events-async)
+
+**fieldbus.ru.md**
+
+- [Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-connection-events-async)
+
+**music-synthesis.ru.md**
+
+- [Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru#reading-connection-events-async)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как event loop и asynchronous I/O позволяют продолжать работу
 
-Пока изображение скачивается, окно должно отвечать на мышь. Для этого ожидание результата отделяют от работы, которую можно продолжить сейчас.
+Пока изображение скачивается, окно должно отвечать на мышь. Ожидание результата можно отделить от действий, готовых к исполнению сейчас. Тогда загрузка становится цепочкой коротких шагов, между которыми программа обслуживает другие события.
 
-## Событие выбирает следующее действие
+## Событие выбирает следующий шаг
 
-Event — событие вроде нажатия, завершённого чтения или срабатывания таймера. Event loop — цикл, который выбирает готовое сообщение и вызывает handler, функцию реакции на событие. Долгая работа внутри handler задерживает остальные события, даже если сетевой ввод-вывод asynchronous: начатая операция возвращает управление, а её результат поступает позже. Поэтому тяжёлый расчёт разбивают на части или передают другому исполнителю, сохраняя понятный путь возвращения результата.
+Event — сообщение о событии: нажатии, срабатывании таймера или поступлении данных. Event loop получает такие сообщения и вызывает handler, функцию реакции. Callback — функция, которую заранее передают библиотеке, чтобы та вызвала её при нужном событии; handler часто устроен именно так. Asynchronous operation позволяет продолжить работу, не ожидая результата; о завершении сообщается отдельно. В цитате UI (user interface) означает средства взаимодействия человека с программой, а event-driven programming — организацию работы вокруг этих событий.
+
+<a id="reading-connection-html-dom"></a>
+
+В [HTML DOM](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-content), дереве объектов документа, место события задаётся node, узлом дерева: один handler может реагировать на действия внутри окружающего элемента.
 
 <a id="reading-figure-1"></a>
 
@@ -178,17 +233,33 @@ Event — событие вроде нажатия, завершённого ч�
 перевод [В computer programming event-driven programming — это programming…](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=In%20computer%20programming%2C%20event-driven%20programming%20is%20a%20programming%20paradigm).
 
 
-## Готовность и завершение
+## Готовность отличается от завершения
 
-Сообщение «можно читать» не всегда означает «получено всё». Один интерфейс уведомляет о готовности устройства, другой — о завершении конкретной операции. Программа должна помнить, сколько уже обработано и чего она ещё ждёт. Это состояние связывает несколько коротких handlers в одно длительное действие пользователя.
+Readiness означает, что сейчас можно сделать очередной шаг, например прочитать доступную часть данных. Completion сообщает, что закончилась определённая операция. Ни одно из этих слов само по себе не обещает, что пришло всё изображение: это определяется границами выбранной операции. State — сохранённое состояние загрузки — помнит, сколько bytes уже получено и чего ещё ждать. Несколько коротких handlers продолжают одну работу, опираясь на это состояние. Framework, готовая основа приложения, часто предоставляет сам event loop.
 
 <a id="reading-connection-threads-locks"></a>
 
-Если обработчик работает в другом [thread](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru#reading-content), правила доступа к общему состоянию должны оставаться явными.
+Если handler исполняется в другом [thread](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru#reading-content), отдельной последовательности команд, доступ к общему состоянию требует согласованных правил.
 
 <a id="reading-connection-gui"></a>
 
-В [GUI](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-content) короткие обработчики позволяют продолжать принимать ввод, пока долгие операции завершаются отдельно.
+В [GUI](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-content), графическом интерфейсе, короткие handlers позволяют продолжать принимать ввод, пока долгая операция завершается отдельно.
+
+<a id="reading-connection-sockets"></a>
+
+При работе с [socket](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-content), точкой сетевого обмена, готовность к чтению обещает возможность следующего шага. Готовность всего сообщения определяет уже формат и накопленное состояние.
+
+<a id="reading-connection-key-value"></a>
+
+[Redis pipelining](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-content) отправляет группу команд без ожидания ответа на каждую предыдущую команду, сохраняя отдельный результат каждой.
+
+<a id="reading-connection-fieldbus"></a>
+
+В [fieldbus](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-content), сети датчиков и исполнительных устройств, отсутствие heartbeat, регулярного сигнала присутствия, означает истечение ожидания, а не нулевое показание.
+
+<a id="reading-connection-music-synthesis"></a>
+
+[MIDI synthesis](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru#reading-content) превращает музыкальные события в звук. Оно показывает, почему обработать события в правильном порядке ещё недостаточно: важно сохранить интервалы между ними.
 
 <a id="reading-figure-3"></a>
 
@@ -203,9 +274,9 @@ Event — событие вроде нажатия, завершённого ч�
 перевод [Поскольку event loop, получающий и распределяющий events, является…](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=Because%20the%20event%20loop%20that%20retrieves%20and%20dispatches%20events).
 
 
-## Результат может опоздать
+## Кому нужен опоздавший результат
 
-Пользователь способен закрыть окно раньше загрузки. Тогда запоздалый ответ уже не должен обращаться к уничтоженному объекту. Отмена требует правила: прекращается ли сама работа или только интерес к её результату? Нужны также пределы очередей, иначе поступающие быстрее обработки события постепенно займут всю память. Asynchrony меняет порядок работы, а не убирает её стоимость.
+Пользователь может закрыть окно до конца загрузки. Lifetime — срок существования объекта — поэтому становится частью ожидания: поздний callback не должен обращаться к уже уничтоженному окну. Cancellation означает отмену, но её договор нужно уточнить: прекращается сама работа или только использование результата? Queue, очередь ожидающих событий, тоже требует предела; иначе быстрая доставка при медленной обработке постепенно займёт память. Ответы на эти вопросы связывают начало операции с её завершением.
 
 <a id="reading-connection-memory"></a>
 
@@ -213,7 +284,15 @@ Event — событие вроде нажатия, завершённого ч�
 
 <a id="reading-connection-mqtt"></a>
 
-[MQTT](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-content) добавляет ещё один источник событий: публикация может прийти независимо от текущего шага программы.
+[MQTT](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-content) доставляет опубликованные сообщения подписчикам. Такая публикация может стать новым событием независимо от текущего шага программы.
+
+<a id="reading-connection-video-frames"></a>
+
+Ограничение queue особенно наглядно в [video](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-content): если кадры поступают быстрее обработки, нужно решить, ждать ли, снижать скорость или отбрасывать устаревшее.
+
+<a id="reading-connection-names-addresses"></a>
+
+[DNS lookup](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru#reading-content), поиск сетевых сведений по имени, может закончиться внутри вызова или позже; состояние результата готовят до запуска.
 
 <a id="reading-figure-2"></a>
 
@@ -221,9 +300,9 @@ Event — событие вроде нажатия, завершённого ч�
 
 Между запросом и ответом окно может измениться или закрыться; результат требует проверки актуальности.
 
-## Loop должен получать время
+## Loop должен снова получать управление
 
-Event loop выбирает готовые события и вызывает их handlers — обработчики. Он не исполняет все callbacks одновременно. Поэтому длинный расчёт или блокирующее чтение внутри handler способны остановить отклик остальных streams. Полезно отделять готовность к работе от самой тяжёлой работы: callback фиксирует состояние и возвращает управление; длительный этап получает отдельный план исполнения. [Dyad](https://github.com/rxi/dyad#dyadc).
+В Dyad stream — объект сетевого обмена; dyad_update продвигает обработку его событий. Пока один callback долго считает, остальные callbacks того же loop ждут. Поэтому asynchronous не означает parallel: параллельное исполнение требует отдельных исполнителей, например threads, потоков команд. Тяжёлый расчёт либо делят на короткие части, либо передают такому исполнителю, заранее определяя способ вернуть результат. Timeout ограничивает ожидание выбранного события; он не заставляет произвольный callback внезапно прерваться. У libuv этот порядок подробно показан в схеме одного оборота loop. [Порядок event loop в libuv](https://docs.libuv.org/en/v1.x/design.html#the-i-o-loop).
 
 <a id="reading-quote-3"></a>
 
@@ -236,7 +315,7 @@ Event loop выбирает готовые события и вызывает и
 
 ### Дать events один ход
 
-Dyad инициализирован, streams созданы, callbacks зарегистрированы. Callback — функция, которую library вызывает при событии.
+Dyad инициализирован, streams созданы, callbacks зарегистрированы.
 
 ```lmx
 net.dyad\dyad_init()
@@ -272,9 +351,9 @@ net.dyad\dyad_setTimeout(stream 5.0)
 
 Настроенный timeout требует продолжающегося обслуживания событий.
 
-## Закрытие тоже имеет стадии
+## Закрытие завершает ту же историю
 
-Graceful shutdown — завершение с отправкой уже принятой работы. Сначала перестают добавлять данные, затем дают очереди опустеть и только после этого закрывают ресурс. Abort, немедленная остановка, может отбросить остаток. Timeout определяет, сколько ждать выбранного события; cancellation, отмена, задаёт судьбу запоздалого результата. Эти условия нужны вместе, иначе «мы закончили» в интерфейсе не совпадает с жизнью buffer.
+Graceful shutdown даёт закончить уже принятую работу: перестать добавлять данные, опустошить очередь отправки, затем закрыть ресурс. Abort прекращает работу немедленно и может отбросить остаток. Поэтому после запроса закрытия loop продолжает работать до предусмотренного завершения. Только тогда освобождают buffer, участок с ещё нужными данными, и состояние операции.
 
 <a id="reading-example-events-async-drain"></a>
 
@@ -298,7 +377,58 @@ End планирует закрытие после отправки queued data.
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Программа, память и исполнение / Параллельное исполнение](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-execution) · [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-events-async) · [Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru#reading-connection-events-async) · [Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-connection-events-async) · [Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-connection-events-async)
+<details>
+<summary>К разделам занимательного чтения (12)</summary>
+
+**index.ru.md**
+
+- [Программа, память и исполнение / Параллельное исполнение](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-execution)
+
+**memory.ru.md**
+
+- [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-events-async)
+
+**threads-locks.ru.md**
+
+- [Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru#reading-connection-events-async)
+
+**gui.ru.md**
+
+- [Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-connection-events-async)
+
+**mqtt.ru.md**
+
+- [Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-connection-events-async)
+
+**sockets.ru.md**
+
+- [Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-connection-events-async)
+
+**html-dom.ru.md**
+
+- [Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-connection-events-async)
+
+**video-frames.ru.md**
+
+- [Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-connection-events-async)
+
+**key-value.ru.md**
+
+- [Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-connection-events-async)
+
+**names-addresses.ru.md**
+
+- [Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru#reading-connection-events-async)
+
+**fieldbus.ru.md**
+
+- [Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-connection-events-async)
+
+**music-synthesis.ru.md**
+
+- [Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru#reading-connection-events-async)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (724)</summary>

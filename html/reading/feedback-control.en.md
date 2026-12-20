@@ -12,21 +12,27 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Measurements, space and learning / Observation and control](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-measurements) · [How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-connection-feedback-control) · [How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-connection-feedback-control) · [How numerical solvers follow a system from its rate of change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-connection-feedback-control)
+**Back to Reading for the Curious:** [Measurements, space and learning / Observation and control](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-measurements) · [How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-connection-feedback-control) · [How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-connection-feedback-control) · [How numerical solvers follow a system from its rate of change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-connection-feedback-control) · [How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-connection-feedback-control) · [How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en#reading-connection-feedback-control)
 
 <a id="reading-content"></a>
 
 # How feedback guides a system towards a target
 
-Feedback measures the result of an action and compares it with a target. A PID controller combines present error, accumulated error and its rate of change to continually adjust the control effort.
+Feedback measures the result of an action and compares it with a target. A heater, for example, receives a new command after the temperature is measured. A PID controller forms that command from the current error, accumulated error and rate of change.
 
-## Target and measurement produce an error
+## The measurement closes the loop
 
-The setpoint defines the target; the measurement describes the current value. Their difference is the error. A controller turns it into an action, such as changing heater power. The process responds at its own rate, and a sensor reports the result. Delays in this loop can make overly aggressive reactions unstable.
+The setpoint is the desired value and the measurement the observed value. Their difference is the error. A controller computes a command for an actuator, the device that applies the action. A sensor measures the new result, completing the feedback loop.
+
+The process does not respond instantly. Delays separate a command from the next observation, so an overly strong correction may arrive after the state has already changed. Control therefore depends on the dynamics of the whole loop.
+
+<a id="reading-connection-fieldbus"></a>
+
+A [fieldbus, a device communication network](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-content), carries observations and commands. Its delays belong to the same feedback loop as the response time of a heater or motor.
 
 <a id="reading-connection-sensor-fusion"></a>
 
-[Sensor fusion](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-content) can provide a controller with a state estimate from several imperfect measurements.
+[Sensor fusion combines several observations](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-content) into a state estimate for a controller. Its timing and uncertainty matter if the command is to address the current process.
 
 <a id="reading-figure-1"></a>
 
@@ -43,13 +49,15 @@ PID places repeated measurement and adjustment within a feedback loop.
 [continuous control and automatic adjustment…](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
 
 
-## Three terms view error differently
+## Three views of the same error
 
-The proportional term responds to present error. The integral term accumulates past error and can remove persistent offsets. The derivative term considers change rate and can damp rapid motion. Gains depend on units and update timing. They must suit the actual process, not merely be copied from a similarly named device.
+PID stands for proportional–integral–derivative. The proportional term scales the current error. The integral term accumulates it over time and helps remove steady-state error, the residual discrepancy after the response settles. The derivative term responds to the rate of change; some implementations use the measurement so a setpoint jump does not produce a sharp kick.
 
-<a id="reading-connection-differential-equations"></a>
+The gains Kp, Ki and Kd set the strengths of these contributions. Overshoot means the controlled value passes beyond the target. Tuning seeks a useful balance of response speed, stability and acceptable overshoot for the actual process.
 
-A process model often uses [differential equations](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-content), connecting controller action to state change.
+<a id="reading-connection-filters"></a>
+
+Derivative action responds to fast noise as well. A [filter processes neighbouring values or signal history](../read.html?doc=html/reading/filters.en.md&lang=en#reading-content) to reduce noise, but its delay also enters the feedback loop.
 
 <a id="reading-figure-2"></a>
 
@@ -66,13 +74,11 @@ Integral and derivative actions use accumulated error and change rate to complem
 [the cumulative sum of past errors…](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
 
 
-## Real actuators have limits
+## A command cannot remove a power limit
 
-A heater cannot deliver negative power or exceed its maximum. At that limit, the integral may keep accumulating. Anti-windup limits or corrects the accumulated contribution so the controller does not keep demanding unavailable control effort. Derivative action is noise-sensitive and often needs filtering. Evaluate target changes, disturbances and actuator limits to observe overshoot, where the controlled value passes beyond its target, along with settling and recovery into the operating range.
+Saturation occurs when an actuator reaches its limit. A heater at maximum power cannot respond to an even larger command. If the integral continues growing, the controller may keep demanding unavailable action long after conditions change. This is windup.
 
-<a id="reading-connection-fieldbus"></a>
-
-A [fieldbus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-content) connects sensors and actuators, making communication timing part of the control loop.
+Anti-windup limits or corrects the accumulated contribution. One approach is conditional integration: accumulation is suspended under conditions where it would worsen recovery from saturation. Below, Ki and Kd are zero so proportional response and clipping, limiting the command to a range, can be observed separately.
 
 <a id="reading-figure-3"></a>
 
@@ -80,11 +86,18 @@ A [fieldbus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-conten
 
 The illustrative heater increases power up to 100%, then the curve stays flat while requested power rises. If the integral keeps accumulating there, the demanded action remains unavailable; anti-windup limits or corrects that contribution.
 
+<a id="reading-quote-4"></a>
+
+> Another common anti-windup strategy is based on conditional integration.
+
+[Another common…](https://www.mathworks.com/help/simulink/slref/anti-windup-control-using-a-pid-controller.html#:~:text=Another%20common%20anti-windup%20strategy).
+
+
 <a id="reading-example-feedback-control-lmx-1"></a>
 
 ### Set gains, period and limits
 
-pid is declared and zeroed, so Ki=Kd=0.
+pid is zeroed, so Ki=Kd=0. Set Kp=2, sampling period T=1 and output limits from zero to eight.
 
 ```lmx
 pid\Kp := 2
@@ -97,7 +110,7 @@ pid\limMaxInt := 0
 control.PIDController_Init(@pid)
 ```
 
-Kp is two, T is one, and output is limited to zero through eight.
+This prepares proportional control within a PID structure. The accumulated integral term does not participate here.
 
 Full example: [more\_science\_bounded\_heater\_control.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.lm3&lang=en#line-9).
 
@@ -107,28 +120,31 @@ Full example: [more\_science\_bounded\_heater\_control.lm3](../read.html?doc=doc
 
 Kp is two, T is one, and output is limited to zero through eight.
 
-## A power limit shows up in two numbers
+## Calculating the response to a large error
 
-In the heater example, setpoint 25 and measurement 20 give error 5. With Kp = 2, the proportional request is 10, but the actuator limit clips output to 8. When measurement reaches 24, the request falls to 2 and fits the allowed range. Ki and Kd are zero here, deliberately separating proportional response from the memory of the other PID terms.
+Setpoint 25 and measurement 20 give error five. With Kp = 2, the request is ten, but the allowed output is limited to eight. The returned eight is an applicable command, not a temperature the system has already reached.
 
-<a id="reading-quote-3"></a>
+In the complete process, time passes after the command, the object changes and the sensor supplies another measurement. Here two supplied readings let us check the computation without modelling the heating process.
 
-> A separate instance structure must be defined for each PID Controller.
+<a id="reading-connection-differential-equations"></a>
 
-[A separate instance structure must be defined for…](https://arm-software.github.io/CMSIS-DSP/main/group__PID.html#:~:text=A%20separate%20instance%20structure%20must%20be%20defined%20for%20each%20PID%20Controller.).
+To see how a command changes temperature, we need a process model. An [ODE, an equation for the state’s rate of change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-content), can connect power with the temperature trajectory.
 
+<a id="reading-connection-elementary-functions"></a>
+
+A simple thermal model can use an [exponential, change proportional to the current discrepancy](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-content). This connects the command to a later measurement through elapsed time.
 
 <a id="reading-example-feedback-control-lmx-2"></a>
 
 ### A large error reaches the limit
 
-The prepared PID receives setpoint 25 and measurement 20.
+The prepared controller receives target 25 and measurement 20.
 
 ```lmx
 Standard\assert(control.PIDController_Update(@pid 25 20) = 8)
 ```
 
-The request 2×5=10 is clipped to eight.
+The request 2 × (25 − 20) = 10 is clipped to eight. The check concerns the output command.
 
 Full example: [more\_science\_bounded\_heater\_control.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.lm3&lang=en#line-17).
 
@@ -138,21 +154,30 @@ Full example: [more\_science\_bounded\_heater\_control.lm3](../read.html?doc=doc
 
 The request 2×5=10 is clipped to eight.
 
-## Controller state needs a time scale
+## Controller memory is tied to time
 
-The sampling period, the interval between updates, enters the integral and derivative terms. If updates become half as frequent, the previous period cannot silently remain correct. Anti-windup limits integral accumulation while the actuator is saturated. Reset clears state and consequently changes later responses. Start with a known model and recorded signal so error, output and limits can be inspected over time.
+The sampling period, the interval between updates, participates in the integral and derivative terms. If calls become less frequent, the previous period no longer describes the experiment. Controller state holds accumulated and previous values; reset clears that memory and changes later responses. Different PID controllers need separate states.
+
+In the second observation, measurement is 24, error is one and command two fits within the range. This short example checks the reduction of action near the target; a complete PID response also depends on memory, noise and delays.
+
+<a id="reading-quote-3"></a>
+
+> A separate instance structure must be defined for each PID Controller.
+
+[A separate instance structure must be defined for…](https://arm-software.github.io/CMSIS-DSP/main/group__PID.html#:~:text=A%20separate%20instance%20structure%20must%20be%20defined%20for%20each%20PID%20Controller.).
+
 
 <a id="reading-example-feedback-control-lmx-3"></a>
 
 ### Output decreases near the target
 
-The same controller receives the new measurement 24.
+The target remains 25; the new measurement 24 is closer to it.
 
 ```lmx
 Standard\assert(control.PIDController_Update(@pid 25 24) = 2)
 ```
 
-Error one gives output two, without clipping.
+Command 2 × (25 − 24) = 2 is within the limit, so clipping leaves it unchanged.
 
 Full example: [more\_science\_bounded\_heater\_control.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.lm3&lang=en#line-18).
 
@@ -164,7 +189,7 @@ Error one gives output two, without clipping.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Measurements, space and learning / Observation and control](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-measurements) · [How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-connection-feedback-control) · [How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-connection-feedback-control) · [How numerical solvers follow a system from its rate of change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-connection-feedback-control)
+**Back to Reading for the Curious:** [Measurements, space and learning / Observation and control](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-measurements) · [How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-connection-feedback-control) · [How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-connection-feedback-control) · [How numerical solvers follow a system from its rate of change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-connection-feedback-control) · [How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-connection-feedback-control) · [How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en#reading-connection-feedback-control)
 
 **Back to the full reference:** [PIDController\_Init](../read.html?doc=docs/core_catalog/bindings/help/control_extra_pid.md&lang=en#method-capi_3b81ddd5a532c191) · [PIDController\_Update](../read.html?doc=docs/core_catalog/bindings/help/control_extra_pid.md&lang=en#method-capi_939f3e869425716a) · [PIDController\_Init](../read.html?doc=html/operators/control.en.md&lang=en#reading-method-capi_3b81ddd5a532c191) · [PIDController\_Update](../read.html?doc=html/operators/control.en.md&lang=en#reading-method-capi_939f3e869425716a)
 
@@ -184,6 +209,10 @@ Sources, translations and rights
 
 3. CMSIS-DSP: PID state — [A separate instance structure must be defined for…](https://arm-software.github.io/CMSIS-DSP/main/group__PID.html#:~:text=A%20separate%20instance%20structure%20must%20be%20defined%20for%20each%20PID%20Controller.).
 
+<a id="reading-source-4"></a>
+
+4. MathWorks: anti-windup control — [Another common…](https://www.mathworks.com/help/simulink/slref/anti-windup-control-using-a-pid-controller.html#:~:text=Another%20common%20anti-windup%20strategy).
+
 <details>
 <summary>Related materials (6)</summary>
 
@@ -200,5 +229,7 @@ Sources, translations and rights
 Wikipedia contributors: [PID controller — contributors and revision history](https://en.wikipedia.org/wiki/PID_controller?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Arm / CMSIS-DSP contributors: [CMSIS-DSP: PID state](https://arm-software.github.io/CMSIS-DSP/main/group__PID.html). [Source terms](https://arm-software.github.io/CMSIS-DSP/main/group__PID.html).
+
+The MathWorks, Inc.: [MathWorks: anti-windup control](https://www.mathworks.com/help/simulink/slref/anti-windup-control-using-a-pid-controller.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

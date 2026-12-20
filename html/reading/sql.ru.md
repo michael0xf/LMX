@@ -345,17 +345,62 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Хранение, упаковка и поиск / Базы данных](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-databases) · [Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-connection-sql) · [Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-connection-sql) · [Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-connection-sql)
+<details>
+<summary>К разделам занимательного чтения (10)</summary>
+
+**index.ru.md**
+
+- [Хранение, упаковка и поиск / Базы данных](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-databases)
+
+**spreadsheets.ru.md**
+
+- [Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-connection-sql)
+
+**key-value.ru.md**
+
+- [Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-connection-sql)
+
+**document-database.ru.md**
+
+- [Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-connection-sql)
+
+**threads-locks.ru.md**
+
+- [Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru#reading-connection-sql)
+
+**archives.ru.md**
+
+- [Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-connection-sql)
+
+**files-paths.ru.md**
+
+- [Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-connection-sql)
+
+**patterns-parsing.ru.md**
+
+- [Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-connection-sql)
+
+**geodata.ru.md**
+
+- [Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-connection-sql)
+
+**embeddings.ru.md**
+
+- [Как embeddings и vector search находят похожие слова и объекты](../read.html?doc=html/reading/embeddings.ru.md&lang=ru#reading-connection-sql)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как SQL queries, indexes и transactions организуют базу данных
 
-Заказ одновременно уменьшает остаток товара и увеличивает сумму покупки. Базе нужно сохранить не две отдельные записи, а согласованное изменение.
+Заказ одновременно уменьшает остаток товара и увеличивает сумму покупки. Database — система хранения и согласованного изменения данных — должна сохранить оба действия вместе. SQL, Structured Query Language, позволяет описать, какие данные нужны и как они должны измениться.
 
-## Запрос описывает нужные данные
+## Запрос описывает результат
 
-SQL работает с таблицами и отношениями между записями. Query задаёт, какие строки и столбцы нужны, а database engine выбирает способ получения. Index может ускорить поиск, но требует места и обновлений при записи. Один и тот же логический запрос поэтому может иметь очень разную стоимость на разных объёмах данных.
+Relational database организует данные в таблицы: row — одна строка записи, column — её именованное поле. Query, запрос, выбирает нужные строки и столбцы по условиям. Например, можно попросить имена всех спутников, чей радиус больше заданного числа.
+
+Database engine — часть системы, выполняющая запросы, — выбирает способ поиска. Index, вспомогательная поисковая структура, может сократить просмотр данных, но занимает место и обновляется при записи. Цитаты ниже описывают именно это разделение: программа называет нужный результат, а engine решает, как его получить.
 
 <a id="reading-connection-spreadsheets"></a>
 
@@ -368,6 +413,14 @@ SQL работает с таблицами и отношениями между 
 <a id="reading-connection-document-database"></a>
 
 [Document database](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-content) группирует вложенные данные иначе, поэтому границы записи и обновления стоит выбирать по задаче.
+
+<a id="reading-connection-geodata"></a>
+
+В [GIS, системе географических данных](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-content), запись может описывать дорогу и быть связана с её geometry. Query должен сохранить эту связь, если затем результат нужно показать на карте.
+
+<a id="reading-connection-embeddings"></a>
+
+[Vector search сравнивает числовые представления объектов](../read.html?doc=html/reading/embeddings.ru.md&lang=ru#reading-content). Условия SQL по дате, языку и другим полям дополняют эту близость и отсекают неподходящие документы.
 
 <a id="reading-figure-1"></a>
 
@@ -389,29 +442,21 @@ SQL работает с таблицами и отношениями между 
 перевод [Появившийся в 1970-х SQL предложил два основных преимущества…](https://en.wikipedia.org/wiki/SQL#:~:text=Introduced%20in%20the%201970s%2C%20SQL%20offered%20two%20main%20advantages).
 
 
-## Transaction связывает изменения
+## Несколько изменений как одна работа
 
-Transaction объединяет действия в единицу с правилами завершения и отмены: commit подтверждает изменения, а rollback отменяет незавершённую transaction. Isolation определяет, какие промежуточные изменения видят другие участники. Это не обещание одинакового поведения при всех настройках: уровни isolation различаются. Ограничения схемы помогают удерживать условия вроде уникальности имени, а обработка конфликтов остаётся частью поведения приложения.
+Transaction объединяет связанные действия: например, уменьшить остаток и записать заказ. Commit подтверждает изменения, rollback отменяет незавершённую transaction. Ограничения schema — правил устройства таблиц и допустимых значений — могут запрещать повтор одного идентификатора или отсутствие обязательного поля.
+
+Isolation определяет, какие изменения доступны другим участникам во время параллельной работы. Его конкретные гарантии зависят от системы и настроек. Поэтому приложение проверяет не только отдельный SQL statement, команду SQL, но и результат завершения transaction: конфликт или ошибка могут потребовать отмены всей работы.
+
+<a id="reading-connection-threads-locks"></a>
+
+[Atomic operation](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru#reading-content), действие, наблюдаемое другими участниками как единое целое, помогает рассмотреть согласованность изменений и вне database.
 
 <a id="reading-figure-2"></a>
 
 ![Два изменения завершаются вместе](images/sql-2.ru.svg)
 
 Transaction связывает несколько действий; точные правила наблюдения задаёт isolation.
-
-## Подготовка, журнал и восстановление
-
-Prepared statement отделяет структуру запроса от передаваемых значений. Это позволяет корректно передавать данные без склеивания текста запроса. WAL (write-ahead logging) записывает изменения в журнал до того, как обновлённые страницы попадут в основные файлы базы. Журнал помогает согласованно восстановить работу после сбоя; конкретные гарантии зависят от настроек. SQLite и PostgreSQL также по-разному встраиваются в программу. Выбор API нужно читать вместе с правилами соединения, transaction и backup.
-
-<a id="reading-figure-3"></a>
-
-![Query structure и значение приходят раздельно](images/sql-3.ru.svg)
-
-Слева задана структура условия с условным placeholder ?, справа — отдельное значение с апострофом. Prepared statement связывает их через параметры: знаки внутри значения остаются данными, а не способом достроить query text.
-
-## Prepared statement разделяет grammar и values
-
-Prepared statement — разобранный query с местами для параметров. Binding заполняет эти места typed values, типизированными значениями, сохраняя структуру SQL. Так же BLOB, Binary Large Object, передаёт bytes с явной длиной, а не текст, который надо вручную экранировать. Lifetime переданной памяти зависит от выбранного API. Проверка успеха prepare, bind и step относится к разным этапам одного query.
 
 <a id="reading-quote-3"></a>
 
@@ -420,11 +465,40 @@ Prepared statement — разобранный query с местами для п�
 перевод [Все reads и writes выполняются внутри transaction…](https://www.sqlite.org/lang_transaction.html#:~:text=No%20reads%20or%20writes%20occur%20except%20within%20a%20transaction.).
 
 
+## Сначала структура запроса, потом значения
+
+Prepared statement — заранее разобранный запрос с местами для параметров. В условии `radius > ?1` placeholder `?1` обозначает такое место. Binding передаёт туда значение отдельно от SQL text. Апостроф или другой знак внутри текста пользователя при этом остаётся данными, а не способом дописать команду.
+
+Так же передаётся BLOB, Binary Large Object: последовательность bytes с явной длиной. Для строки и BLOB API отдельно определяет lifetime, срок сохранности переданной памяти. Нужно знать, копирует ли library данные сейчас или будет обращаться к ним позже. [Параметры SQLite](https://www.sqlite.org/c3ref/bind_blob.html).
+
+<a id="reading-connection-patterns-parsing"></a>
+
+[Parsing](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-content) разбирает структуру команды; binding передаёт значения, не превращая их в новые части grammar, правил построения языка.
+
+<a id="reading-figure-3"></a>
+
+![Query structure и значение приходят раздельно](images/sql-3.ru.svg)
+
+Слева задана структура условия с условным placeholder ?, справа — отдельное значение с апострофом. Prepared statement связывает их через параметры: знаки внутри значения остаются данными, а не способом достроить query text.
+
+## Как запрос выдаёт строки
+
+После prepare, подготовки запроса, выполняется bind, передача параметров, затем step, шаг исполнения. В SQLite parameter index — номер параметра — начинается с `1`. При успехе step может вернуть `SQLITE_ROW`, доступную строку, или `SQLITE_DONE`, завершение. Ошибка — отдельный результат, который нельзя принять за пустой набор.
+
+Statement handle, объект доступа к подготовленному запросу, освобождают через finalize после окончания чтения. В показанной схеме таблица `moons` с полями `name` и `radius` должна уже существовать; создание таблицы и её заполнение в эти короткие фрагменты не включены. Каждое открытие `:memory:` открывает отдельную базу в памяти.
+
+<a id="reading-quote-4"></a>
+
+> Первый слева SQL parameter имеет index 1.
+
+перевод [Первый слева…](https://www.sqlite.org/c3ref/bind_blob.html).
+
+
 <a id="reading-example-sql-prepare"></a>
 
 ### Подготовить query с параметром
 
-db — открытый SQLite connection; sql — C string SELECT name FROM moons WHERE radius > ?1. stmt_out и tail_out указывают на writable output variables.
+Фрагмент показывает открытие базы и подготовку запроса с `?1`. Для успешного prepare между ними нужно создать и заполнить таблицу `moons`; здесь этот шаг опущен.
 
 ```lmx
 connection :@db.sql\sqlite3\sqlite3 0
@@ -435,7 +509,7 @@ db.sql\open(":memory:" @connection)
 db.sql\sqlite3\prepare_v2(connection @sql[0] -1 @stmt_out @tail_out)
 ```
 
-После успешной подготовки stmt_out содержит statement handle. Placeholder ?1 остаётся местом для value; SQL grammar уже разобрана.
+После успешного prepare `stmt_out` содержит statement handle, а `?1` остаётся местом для значения. Результат открытия и подготовки проверяется до следующего вызова.
 
 <a id="reading-figure-4"></a>
 
@@ -447,7 +521,7 @@ Grammar фиксируется при prepare, а значение приход�
 
 ### Передать число отдельно от SQL
 
-stmt — успешно подготовленный statement из предыдущего примера. Первый parameter имеет index 1.
+Предполагается успешно подготовленный запрос по существующей таблице `moons`. Параметр `?1` получает число `100`.
 
 ```lmx
 connection :@db.sql\sqlite3\sqlite3 0
@@ -459,7 +533,7 @@ db.sql\sqlite3\prepare_v2(connection @sql[0] -1 @stmt @tail_out)
 db.sql\sqlite3\bind_int(stmt 1 100)
 ```
 
-Число 100 становится значением условия radius > ?1. Binding передаёт value; он не превращает это число в новый fragment SQL text.
+Binding задаёт границу условия `radius > ?1`. Число передаётся как значение, отдельно от структуры SQL; проверяется также результат bind.
 
 <a id="reading-figure-5"></a>
 
@@ -467,15 +541,25 @@ db.sql\sqlite3\bind_int(stmt 1 100)
 
 Последняя строка поясняет смысл, а не изображает склеивание SQL string.
 
-## Transaction связывает логические изменения с восстановлением
+## Как данные переживают завершение программы
 
-Transaction объединяет изменения в одну принимаемую или отклоняемую работу. WAL, Write-Ahead Logging, сначала фиксирует сведения об изменениях в log, журнале для восстановления. SQLite работает внутри процесса приложения; PostgreSQL обычно обслуживает clients отдельным server. Но ни архитектура, ни наличие WAL не превращают произвольное копирование файлов в согласованный backup. Используют документированный backup protocol соответствующей database и проверяют восстановление копии. [SQLite transactions](https://www.sqlite.org/lang_transaction.html).
+WAL, write-ahead logging, записывает сведения об изменениях в log, журнал, до переноса обновлений в основные файлы базы. Это помогает восстановить согласованное состояние после сбоя. Точные гарантии хранения зависят от режима и настроек, а не только от наличия слова WAL.
+
+SQLite выполняется внутри процесса приложения; PostgreSQL обычно принимает запросы через отдельный server. Оба варианта требуют собственного порядка backup, создания резервной копии. Произвольное копирование открытых файлов не заменяет этот порядок. Для SQLite есть [Online Backup API](https://www.sqlite.org/backup.html); пригодность копии подтверждают пробным восстановлением.
+
+<a id="reading-connection-archives"></a>
+
+После согласованного backup файлы базы можно объединить в [archive](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-content), один файл с именованными записями; упаковка сама не обеспечивает согласованность.
+
+<a id="reading-connection-files-paths"></a>
+
+Хранение опирается на [filesystem](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-content), систему размещения файлов: завершённая логическая операция и bytes, пережившие сбой, — разные уровни.
 
 <a id="reading-example-sql-step"></a>
 
 ### Получать rows до завершения
 
-stmt подготовлен, binding успешен. Один вызов делает один шаг выполнения.
+После создания таблицы, успешного prepare и bind один `step` продвигает выполнение запроса. Предыдущие вызовы в схеме показывают порядок подготовки.
 
 ```lmx
 connection :@db.sql\sqlite3\sqlite3 0
@@ -488,7 +572,7 @@ db.sql\sqlite3\bind_int(stmt 1 100)
 db.sql\sqlite3\step(stmt)
 ```
 
-SQLITE_ROW означает доступную row; SQLITE_DONE — завершение; прочие результаты проверяют как status. После окончания statement освобождают через finalize.
+`SQLITE_ROW` позволяет прочитать текущую строку; дальнейшие строки требуют следующих step. `SQLITE_DONE` завершает обход. Ошибки проверяют отдельно, затем освобождают statement через finalize.
 
 <a id="reading-figure-6"></a>
 
@@ -498,7 +582,50 @@ SQLITE_ROW означает доступную row; SQLITE_DONE — заверш
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Хранение, упаковка и поиск / Базы данных](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-databases) · [Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-connection-sql) · [Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-connection-sql) · [Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-connection-sql)
+<details>
+<summary>К разделам занимательного чтения (10)</summary>
+
+**index.ru.md**
+
+- [Хранение, упаковка и поиск / Базы данных](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-databases)
+
+**spreadsheets.ru.md**
+
+- [Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-connection-sql)
+
+**key-value.ru.md**
+
+- [Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-connection-sql)
+
+**document-database.ru.md**
+
+- [Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-connection-sql)
+
+**threads-locks.ru.md**
+
+- [Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru#reading-connection-sql)
+
+**archives.ru.md**
+
+- [Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-connection-sql)
+
+**files-paths.ru.md**
+
+- [Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-connection-sql)
+
+**patterns-parsing.ru.md**
+
+- [Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-connection-sql)
+
+**geodata.ru.md**
+
+- [Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-connection-sql)
+
+**embeddings.ru.md**
+
+- [Как embeddings и vector search находят похожие слова и объекты](../read.html?doc=html/reading/embeddings.ru.md&lang=ru#reading-connection-sql)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (1210)</summary>
@@ -1770,6 +1897,10 @@ SQLITE_ROW означает доступную row; SQLITE_DONE — заверш
 
 3. SQLite — Transactions — перевод [Все reads и writes выполняются внутри transaction…](https://www.sqlite.org/lang_transaction.html#:~:text=No%20reads%20or%20writes%20occur%20except%20within%20a%20transaction.).
 
+<a id="reading-source-4"></a>
+
+4. SQLite — Binding Values To Prepared Statements — перевод [Первый слева…](https://www.sqlite.org/c3ref/bind_blob.html).
+
 <details>
 <summary>Связанные материалы (339)</summary>
 
@@ -2119,5 +2250,7 @@ SQLITE_ROW означает доступную row; SQLITE_DONE — заверш
 Wikipedia contributors: [SQL — авторы и история изменений](https://en.wikipedia.org/wiki/SQL?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 SQLite authors: [SQLite — Transactions](https://www.sqlite.org/lang_transaction.html). [Условия источника](https://www.sqlite.org/lang_transaction.html).
+
+SQLite authors: [SQLite — Binding Values To Prepared Statements](https://www.sqlite.org/c3ref/bind_blob.html). [Условия источника](https://www.sqlite.org/copyright.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

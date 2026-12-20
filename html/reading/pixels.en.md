@@ -679,21 +679,62 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Images, interfaces and games / Pixels and shapes](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-pictures) · [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-pixels) · [How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-connection-pixels) · [How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-connection-pixels) · [How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-connection-pixels)
+<details>
+<summary>Back to Reading for the Curious (9)</summary>
+
+**index.en.md**
+
+- [Images, interfaces and games / Pixels and shapes](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-pictures)
+
+**compression.en.md**
+
+- [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-pixels)
+
+**raster-vector.en.md**
+
+- [How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-connection-pixels)
+
+**graphics-pipeline.en.md**
+
+- [How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-connection-pixels)
+
+**video-frames.en.md**
+
+- [How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-connection-pixels)
+
+**geodata.en.md**
+
+- [How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-connection-pixels)
+
+**filters.en.md**
+
+- [How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en#reading-connection-pixels)
+
+**scientific-arrays.en.md**
+
+- [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-pixels)
+
+**barcodes.en.md**
+
+- [How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en#reading-connection-pixels)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How pixels, colour and file formats form a digital image
 
-Zoom into a photograph and smooth edges turn into coloured cells called pixels. A raster image stores such a grid of values; its file size also depends on how those values are packed.
+Enlarge a photograph far enough and a smooth edge becomes a coloured staircase. Its steps are pixels, the individual elements of a digital image. A raster image stores them as a rectangular grid of values. Understanding the picture means looking both at the number of cells and at what each stored number represents.
 
 ## What a cell contains
 
-A pixel has a position in the grid and channel values, such as red, green and blue. An additional alpha channel describes opacity. Image dimensions tell us how many cells need processing. A colour profile helps interpret the numbers: identical channel values do not guarantee identical displayed colours without compatible interpretation.
+Begin with one pixel. In RGB, three channels—numerical red, green and blue components—specify its colour. RGBA adds an alpha channel, an opacity value that determines how much the image covers its background. A colour profile supplies the rules for interpreting RGB numbers as colours; without compatible rules, equal numbers need not look alike.
 
-<a id="reading-connection-video-frames"></a>
+The grid need not hold a photograph. The passage below also uses it for a virtual canvas and the Earth’s surface. A GIS, or geographic information system, associates such data with places on a map. An image sensor is the camera’s light-sensitive surface; its measurements become a photograph. The origin of the data changes while the grid remains familiar.
 
-In [video](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-content), individual pictures must also be placed in time: a pixel buffer alone does not say when a frame should appear.
+<a id="reading-connection-geodata"></a>
+
+The same grid in a [GIS](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-content) ties measurements to places on Earth. A pixel can hold elevation or a category number rather than a visible colour.
 
 <a id="reading-figure-1"></a>
 
@@ -712,15 +753,21 @@ The same grid idea can represent a camera image, an artistic canvas or a geograp
 
 ## Enlargement cannot recover detail
 
-Enlargement creates new cells. Nearest-neighbour scaling copies existing values and preserves steps; interpolation blends neighbours and softens edges. Both construct an image from available data. Pixel-art characters and photographs therefore need different choices: a smooth boundary is not automatically a more faithful one.
+Now enlarge the image. The new cells need values. Nearest-neighbour scaling chooses the closest original pixel: this preserves crisp steps in pixel art, where visible cells are deliberately part of the drawing. Interpolation calculates intermediate values from neighbouring samples, the original grid measurements. The edge may become softer, but lost photographic detail does not return. If the original is stored in a file, these operations first need a decoder, a program that reconstructs the image.
 
-<a id="reading-connection-compression"></a>
+Even “a pixel value” needs an agreed meaning. A pixel format specifies the stored components and their sizes. In the following passage a cell’s value may represent a colour or, for example, a category number on a map. In a multichannel image that value has several components.
 
-[Decompression](../read.html?doc=html/reading/compression.en.md&lang=en#reading-content) needs storage for reconstructed pixels; a small file can describe a large image.
+<a id="reading-connection-raster-vector"></a>
 
-<a id="reading-connection-graphics-pipeline"></a>
+[Rasterization](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-content) computes pixels from outlines and shapes. Enlarging an existing grid and redrawing the original outline at a larger size are different operations.
 
-In a [graphics pipeline](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-content), pixels appear after geometry transformation and visible-fragment processing.
+<a id="reading-connection-filters"></a>
+
+Image resizing uses the idea of [resampling](../read.html?doc=html/reading/filters.en.md&lang=en#reading-content), moving to a new sample grid. Audio grids run through time; image grids span two coordinates.
+
+<a id="reading-connection-barcodes"></a>
+
+A [barcode](../read.html?doc=html/reading/barcodes.en.md&lang=en#reading-content), a graphical data representation, shows why smoothing is not always desirable. Its modules must remain distinguishable cells for a camera.
 
 <a id="reading-figure-2"></a>
 
@@ -739,11 +786,21 @@ A grid cell needs an interpretation as well as a value; colour is one possible m
 
 ## Pixels in memory and in a file
 
-A decoder turns a file into pixels. Lossless compression can reconstruct original values; lossy compression permits changes to reduce size. PNG, JPEG, GIF, TIFF, WebP and QOI have different capabilities. Before processing, check frame count, channels and required memory. A small compressed file may expand into a large pixel buffer.
+To work with the grid, a decoder produces a pixel buffer, a region of memory containing the values. Lossless compression allows those values to be recovered exactly; lossy compression permits changes to make the file smaller. PNG, JPEG, GIF, TIFF, WebP and QOI specify different packing rules, so the common task “open an image” does not imply one output format.
 
-<a id="reading-connection-raster-vector"></a>
+The first example gives QOI, a simple lossless image format, three RGBA pixels. With eight bits per channel, each channel takes one byte and each pixel takes four. The row therefore occupies twelve bytes. A round trip—writing and then reading—checks that all twelve return, including the RGB of a fully transparent pixel. Compressed file size and memory for the reconstructed grid are separate quantities.
 
-[Rasterization](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-content) explains how a geometric boundary becomes individual pixel values.
+<a id="reading-connection-compression"></a>
+
+After [decompression](../read.html?doc=html/reading/compression.en.md&lang=en#reading-content), reconstruction of compressed data, the full pixel grid needs storage. File size does not determine pixel-buffer size.
+
+<a id="reading-connection-graphics-pipeline"></a>
+
+A [graphics pipeline](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-content), the sequence turning a scene into an image, shows another origin of pixels: geometry can generate them instead of an image decoder reconstructing them.
+
+<a id="reading-connection-video-frames"></a>
+
+In [video](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-content), a picture becomes a frame, one image in a sequence. Its pixel buffer describes values without specifying presentation time.
 
 <a id="reading-figure-3"></a>
 
@@ -755,7 +812,7 @@ A 4 × 3 image contains twelve pixels. One R, G and B value per pixel makes 36 c
 
 ### Every RGBA byte returns
 
-Input: three pixels and a 3 × 1 QOI descriptor with four channels.
+Three RGBA pixels form a 3 × 1 row. The QOI descriptor, the image-parameter record, supplies those dimensions and the four-channel count.
 
 ```lmx
 encoded :@ image.qoi\qoi_encode(@pixels[0] @format @size)
@@ -765,7 +822,7 @@ Standard\assert(decoded != 0 && restored\width = 3 && restored\height = 1 && res
 Standard\assert(Standard\memcmp(decoded @pixels[0] 12) = 0)
 ```
 
-Twelve bytes are compared, including a transparent pixel’s RGB.
+The round trip compares all twelve bytes, including a fully transparent pixel’s RGB: contributing nothing visibly does not erase stored components.
 
 Full example: [more\_systems\_qoi\_pixels.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_qoi_pixels.lm3&lang=en#line-15).
 
@@ -777,7 +834,9 @@ Twelve bytes are compared, including a transparent pixel’s RGB.
 
 ## Three colours, three alpha values
 
-The QOI example stores red, green and blue pixels with alpha 255, 128 and 0. In ordinary 8-bit RGBA these are opaque, approximately half opaque and transparent. Blue is still stored when alpha is zero: transparency does not erase RGB. A lossless round trip compares all twelve bytes, including values that may be invisible in the displayed image.
+Return to alpha in the first example: 255, 128 and 0 mean opaque, approximately half opaque and fully transparent in the chosen eight-bit RGBA format. The last value does not erase RGB: the stored blue simply contributes nothing during ordinary compositing. The PNG specification states this rule directly.
+
+The next example starts with grayscale, an image whose single channel specifies a shade of grey. The decoder produces RGBA by copying gray to R, G and B and setting alpha to 255. The recipient now knows both the component count and their meaning. The output pointers in the example are variables through which the library returns addresses of allocated data.
 
 <a id="reading-quote-3"></a>
 
@@ -790,7 +849,7 @@ The QOI example stores red, green and blue pixels with alpha 255, 128 and 0. In 
 
 ### Gray becomes RGBA
 
-png and size hold PNG data for gray [0, 85, 170, 255]; output pointers exist.
+png and size already contain the PNG data and its size. The image holds gray values [0, 85, 170, 255]; variables for returned addresses and dimensions are declared beforehand.
 
 ```lmx
 error := image.lodepng_decode32(@rgba @width @height png size)
@@ -812,13 +871,19 @@ Successful decoding repeats gray across RGB and sets alpha to 255.
 
 ## Why rows have a stride
 
-Stride is the memory distance between the starts of neighbouring rows. A tightly packed four-pixel RGBA row occupies sixteen bytes, but a library may add padding. Moving to the next pixel and moving to the next row therefore use different offsets. The olive example specifies a stride of four pixels. Check each API’s stride unit: another library may count bytes instead.
+The remaining task is locating a cell in memory. Stride is the distance between the starts of neighbouring rows. A tightly packed RGBA buffer four pixels wide has a stride of sixteen bytes, but alignment bytes may follow each row. Moving to a neighbouring pixel and moving to the next row therefore use different offsets. Olive measures stride in pixels; another API, a set of library operations, may measure it in bytes.
+
+The canvas—the image region being drawn into—is 4 × 3 in the final example. A rectangle starts beyond its left edge. Clipping restricts drawing to the canvas boundaries, leaving two columns of two pixels each. Grid layout, addressing and boundaries now meet in one small, checkable picture.
+
+<a id="reading-connection-scientific-arrays"></a>
+
+[Scientific arrays](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-content) store multidimensional measurements with axis descriptions. Image width, height and channels are also distinct axes, not replaceable by one byte count.
 
 <a id="reading-example-pixels-lmx-3"></a>
 
 ### Exactly four coloured pixels
 
-The canvas stores twelve 32-bit pixels; its stride is measured in pixels.
+The canvas already has storage for twelve 32-bit pixels. This library specifies stride as the pixel count between row starts.
 
 ```lmx
 pixels :[12]uint
@@ -839,7 +904,46 @@ Clipping at the left edge leaves two coloured columns.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Images, interfaces and games / Pixels and shapes](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-pictures) · [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-pixels) · [How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-connection-pixels) · [How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-connection-pixels) · [How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-connection-pixels)
+<details>
+<summary>Back to Reading for the Curious (9)</summary>
+
+**index.en.md**
+
+- [Images, interfaces and games / Pixels and shapes](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-pictures)
+
+**compression.en.md**
+
+- [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-pixels)
+
+**raster-vector.en.md**
+
+- [How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-connection-pixels)
+
+**graphics-pipeline.en.md**
+
+- [How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-connection-pixels)
+
+**video-frames.en.md**
+
+- [How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-connection-pixels)
+
+**geodata.en.md**
+
+- [How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-connection-pixels)
+
+**filters.en.md**
+
+- [How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en#reading-connection-pixels)
+
+**scientific-arrays.en.md**
+
+- [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-pixels)
+
+**barcodes.en.md**
+
+- [How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en#reading-connection-pixels)
+
+</details>
 
 <details>
 <summary>Back to the full reference (1644)</summary>

@@ -184,21 +184,27 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Images, interfaces and games / User interaction](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-interaction) · [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-terminal) · [What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-connection-terminal)
+**Back to Reading for the Curious:** [Images, interfaces and games / User interaction](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-interaction) · [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-terminal) · [What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-connection-terminal) · [How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en#reading-connection-terminal) · [How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-connection-terminal)
 
 <a id="reading-content"></a>
 
 # How terminals converse with programs through text and commands
 
-A terminal displays characters, yet modern terminal interfaces also move the cursor, change colours and redraw screen regions. It helps to distinguish the data stream from its presentation.
+A text window can accept commands, display answers or show a continuously updated table. A terminal provides this interaction; a modern terminal emulator, a program reproducing that behaviour, stores a screen and a cursor, the next writing position. Transmitted bytes and visible letters therefore do not always correspond directly.
 
 ## A command starts work
 
-A shell parses an entered line and launches a program with arguments. Quoting, substitutions and redirection follow that shell’s rules. The program usually receives arguments after this processing. Saved commands make actions repeatable, but strings assembled from external data must account for characters the shell treats as control syntax.
+A CLI, or command-line interface, expresses a request as a command line. A shell is the program that parses those lines according to its rules: it identifies a program and arguments and handles quoting, expansion and redirection. The launched program usually receives prepared arguments, while the terminal displays input and output. These are related but distinct participants.
 
-<a id="reading-connection-portable-c"></a>
+The next passage describes the history of textual interaction. In practice, the role boundary matters: replacing the terminal emulator does not replace the shell language. When external data becomes part of a command, it is the shell’s rules that determine whether a filename character unexpectedly becomes an operator.
 
-Standard input and output are [library contracts](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-content), distinct from a particular terminal's capabilities.
+<a id="reading-connection-gui"></a>
+
+A [GUI](../read.html?doc=html/reading/gui.en.md&lang=en#reading-content) connects input with buttons and fields. A terminal uses another screen model but also stores state that affects the next action.
+
+<a id="reading-connection-files-paths"></a>
+
+A [file path](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-content) must first pass through shell parsing as data. Spaces and special filename characters should not accidentally change the command structure.
 
 <a id="reading-figure-2"></a>
 
@@ -217,7 +223,13 @@ A CLI expresses requests as textual commands; the visible terminal is part of a 
 
 ## Output may feed another program
 
-Standard input, output and error streams let programs connect. One emits data, another consumes it, while diagnostics can travel separately. Machine-readable output needs a stable format. Colours and cursor movement may suit an interactive screen but interfere with processing saved text or a pipeline’s output.
+Standard input is the usual input stream, standard output the usual output, and standard error a separate diagnostic stream. A shell can connect one program’s output to another’s input with a pipe, a channel carrying a sequence of data. The first program’s result is then read by another program rather than a person at the screen. A stable textual format helps the connection work.
+
+Scripting saves a command sequence in a file for repeated execution. The shell scripts and batch files in the quotation are such files for their respective command interpreters. Colour and cursor movement help interactive viewing, but their control bytes should not accidentally become part of machine-readable results: the same output may go into a pipe or an ordinary file. [GNU C Library: standard streams](https://sourceware.org/glibc/manual/latest/html_node/Standard-Streams.html).
+
+<a id="reading-connection-portable-c"></a>
+
+Standard input and output also follow [C library contracts](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-content), the rules of library operations. Those rules differ from a particular terminal emulator’s capabilities.
 
 <a id="reading-figure-1"></a>
 
@@ -236,11 +248,9 @@ The same command language can describe a saved sequence of actions as well as in
 
 ## The display keeps state
 
-A terminal emulator interprets escape sequences, control instructions embedded in the stream instead of ordinary visible text, and updates screen cells. Byte count, character count and display width can differ. Input editing adds history and cursor motion. Resizing the window requires recalculating layout rather than permanently relying on the width observed at startup. Correct terminal behaviour therefore involves both streams and state.
+A terminal emulator’s screen consists of cells, text-display positions, and stored state. An escape sequence is a control sequence that may change colour or cursor position instead of printing letters. New text therefore depends on what is already displayed and where the cursor sits. Resizing the window requires layout to be recalculated; the old line width no longer applies.
 
-<a id="reading-connection-unicode-text"></a>
-
-Correct terminal text handling needs [Unicode](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) conventions rather than byte counting alone.
+The first example creates two rows and eight columns. The sequence `abc\rX` contains carriage return, written `\r`, which moves the cursor to the start of the current line. It neither erases the line nor moves down. The next X replaces a, while b and c remain. Five input bytes thus produce the three visible letters `Xbc`.
 
 <a id="reading-figure-3"></a>
 
@@ -252,7 +262,7 @@ The cursor is already at the first cell of the line. Receiving Z makes the emula
 
 ### Five bytes change the screen
 
-The terminal has two rows and eight columns.
+A terminal with two rows and eight columns is created. Such a small screen makes both characters and cursor position easy to check.
 
 ```lmx
 terminal :@ui.terminal\libvterm\VTerm ui.terminal\libvterm\vterm_new(2 8)
@@ -272,9 +282,11 @@ Full example: [more\_systems\_terminal\_cursor.lm3](../read.html?doc=docs%2Fcore
 
 abc, carriage return and X leave Xbc on the first row.
 
-## Carriage return changes where text is written
+## Where output continues next
 
-In a 2 × 8 terminal, `abc\rX` leaves `Xbc`. Carriage return, the control character `\r`, returns the cursor to the start of the row; it neither clears that row nor moves down. A terminal emulator retains both cells and a cursor. Inspect the resulting screen state: the number of input bytes is not the number of visible characters.
+The second example examines the same screen from another angle: where is the cursor now? After X it is at row zero, column one—the first row and second column with zero-based numbering. That is the next writing position. Cell-content and cursor checks complement each other: identical pictures do not guarantee identical results from the next input.
+
+Libvterm implements terminal-emulator behaviour as a library. VT220, xterm and ECMA-48 in its description identify a terminal family and control-sequence conventions. The library allows state checks without a real window. Column count still does not locate text boundaries in memory, however; that is the final example’s question.
 
 <a id="reading-quote-3"></a>
 
@@ -287,7 +299,7 @@ In a 2 × 8 terminal, `abc\rX` leaves `Xbc`. Carriage return, the control charac
 
 ### The cursor stops after X
 
-The terminal state follows the previous abc\rX write.
+This uses the terminal state after the previous `abc\rX` write. It now checks where subsequent output will begin.
 
 ```lmx
 cursor :ui.terminal\libvterm\VTermPos
@@ -308,13 +320,19 @@ The cursor is at row zero, column one, where the next write begins.
 
 ## UTF-8 positions and screen columns differ
 
-In `Aé猫`, UTF-8 code points begin at byte offsets 0, 1 and 3, ending at 6. An offset is a byte displacement, useful for buffer access, but it does not determine screen width. Combining marks may attach to a preceding glyph, and some symbols occupy two columns. UTF-8 traversal, grapheme-cluster editing and terminal-width measurement are related but distinct operations.
+Unicode assigns code points, numerical character positions, while UTF-8 stores them in sequences of varying lengths. In `Aé猫`, the respective lengths are one, two and three bytes. An offset is a displacement from the start of a buffer, a memory region; the boundaries are therefore zero, one, three and six. These numbers help read complete code points but do not measure displayed line width.
+
+A glyph, a visible character form, may combine several code points. A combining mark adds a sign to a preceding letter, while a grapheme cluster groups such a sequence as one perceived sign. Some signs occupy two terminal columns. UTF-8 traversal, grapheme-cluster editing and screen-width calculation therefore need separate rules even when they operate on the same text.
+
+<a id="reading-connection-unicode-text"></a>
+
+[Unicode](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) separates bytes, code points and grapheme clusters in detail. Their boundaries help choose the correct unit for reading, deletion or cursor movement.
 
 <a id="reading-example-terminal-lmx-3"></a>
 
 ### Follow UTF-8 boundaries
 
-The string contains Latin A, é and 猫.
+The string contains A, é and 猫: three code points with different UTF-8 byte lengths.
 
 ```lmx
 text :[]char "Aé猫"
@@ -336,7 +354,7 @@ Offsets 0 → 1 → 3 → 6 account for different code-point byte lengths.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Images, interfaces and games / User interaction](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-interaction) · [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-terminal) · [What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-connection-terminal)
+**Back to Reading for the Curious:** [Images, interfaces and games / User interaction](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-interaction) · [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-terminal) · [What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-connection-terminal) · [How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en#reading-connection-terminal) · [How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-connection-terminal)
 
 <details>
 <summary>Back to the full reference (312)</summary>

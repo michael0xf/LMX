@@ -39,21 +39,27 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Измерения, пространство и обучение / Наблюдение и управление](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-measurements) · [Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-connection-astronomy) · [Как ODE solver вычисляет изменение состояния системы](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-connection-astronomy)
+**К разделам занимательного чтения:** [Измерения, пространство и обучение / Наблюдение и управление](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-measurements) · [Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-connection-astronomy) · [Как ODE solver вычисляет изменение состояния системы](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-connection-astronomy) · [Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-connection-astronomy) · [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-astronomy) · [Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-connection-astronomy)
 
 <a id="reading-content"></a>
 
 # Как time scales, coordinates и orbit models описывают небо
 
-Astrometry — измерение положений небесных объектов. Для вычислений недостаточно названия звезды или спутника: нужны время, положение наблюдателя и точные правила отсчёта координат.
+Astrometry — измерение положений небесных объектов — соединяет наблюдение с вычислением. Чтобы получить направление на звезду или положение спутника, недостаточно его имени: нужны момент времени, место наблюдателя и правила, по которым записаны координаты.
 
-## Направление зависит от наблюдателя
+## Направление относится к наблюдателю
 
-Звёздные координаты и направление над местным горизонтом описывают положение по-разному. Вращение Земли меняет видимый небосвод даже за одну ночь. Преобразование учитывает место и время наблюдения, а для более точных задач — дополнительные физические эффекты. Reference frame задаёт начало, направления осей и правила отсчёта положения. Поэтому одинаковые числовые углы без указания reference frame ещё нельзя надёжно сравнивать между собой.
+Reference frame задаёт начало координат, направления осей и правила отсчёта. Угол над местным horizon, горизонтом наблюдателя, и координаты в звёздном каталоге относятся к разным frames. Из-за вращения Земли видимое направление меняется в течение ночи.
+
+Astrometry даёт геометрическую основу более широкой astronomy — изучения небесных объектов и явлений. К ним относятся и отдельные тела, и nebulae, облака газа и пыли, и galaxies, большие звёздные системы. Здесь нас интересует общая вычислительная нить: где находится объект и когда он наблюдался.
 
 <a id="reading-connection-geodesy"></a>
 
-[Geodesy](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-content) задаёт положение наблюдателя на поверхности, от которого зависит локальный horizon.
+[Geodesy — описание формы Земли и положения на ней](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-content) задаёт точку наблюдения. От этой точки зависит, где окажется местный horizon и направление на объект.
+
+<a id="reading-connection-vectors-transforms"></a>
+
+Перевод направления из одного frame в другой использует [coordinate transformations, преобразования координат](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content). Одни и те же числа без указания frame могут описывать разные направления.
 
 <a id="reading-figure-1"></a>
 
@@ -68,9 +74,11 @@ Astrometry — измерение положений небесных объек
 перевод [Astronomy — естественная наука, изучающая небесные объекты и…](https://en.wikipedia.org/w/index.php?title=Astronomy&oldid=1391000421#mw-content-text).
 
 
-## У времени несколько рабочих шкал
+## У одного момента несколько записей времени
 
-UTC удобно связывает вычисление с гражданским временем, но некоторые астрономические расчёты используют другие time scales. Time scale задаёт, как измеряют ход времени и от каких опорных значений его отсчитывают. Нельзя заменять их друг другом только потому, что все они записаны датой и временем. Библиотеки семейства SOFA и ERFA предоставляют операции преобразования; вызывающий код всё равно должен знать, какую именно шкалу представляет входное значение.
+Time scale задаёт способ отсчёта времени. UTC, Coordinated Universal Time, связывает вычисления с гражданскими часами. TAI, International Atomic Time, ведёт непрерывный атомный отсчёт; TT, Terrestrial Time, применяется в точных астрономических расчётах. В стандартном соотношении TT опережает TAI на 32.184 seconds.
+
+Одинаковая календарная запись в разных scales не обозначает один момент автоматически. SOFA, Standards of Fundamental Astronomy, и основанная на ней ERFA, Essential Routines for Fundamental Astronomy, предоставляют вычислительные функции; смысл входной шкалы должен быть известен до их вызова.
 
 <a id="reading-figure-3"></a>
 
@@ -80,18 +88,20 @@ UTC удобно связывает вычисление с граждански
 
 <a id="reading-quote-2"></a>
 
-> К рассматриваемым явлениям относятся supernova explosions, gamma ray bursts, quasars, blazars, pulsars и cosmic microwave background radiation. В более общем смысле astronomy изучает всё, что возникает за пределами земной атмосферы. Cosmology — раздел astronomy, изучающий universe как целое.
+> TT = TAI + 32.184
 
-перевод [К рассматриваемым явлениям относятся supernova explosions, gamma ray…](https://en.wikipedia.org/w/index.php?title=Astronomy&oldid=1391000421#mw-content-text).
+перевод [TT = TAI + 32.184…](https://aa.usno.navy.mil/faq/TT#:~:text=TT%20%3D%20TAI%20%2B%2032.184).
 
 
-## Orbit model имеет область применения
+## Дата превращается в непрерывное число
 
-Модель движения спутника использует исходные параметры и epoch — момент, к которому они относятся. SGP4 — модель вычисления положения и скорости спутника по исходным параметрам орбиты и заданному времени. Она рассчитана на определённый смысл этих параметров. Произвольная подстановка параметров из другой модели может дать неверный результат. При удалении от epoch и изменении условий точность прогноза меняется, поэтому полезно хранить происхождение исходных данных и оценивать допустимый интервал применения.
+Julian date, JD, считает дни и доли суток непрерывно, без отдельных полей года и месяца. Её целая граница приходится на полдень, поэтому полночь 2000-01-01 в календарном преобразовании ниже даёт 2451544.5. Это система записи, а не выбор физической time scale.
 
-<a id="reading-connection-differential-equations"></a>
+Two-part Julian date хранит большое число суток и малую добавку отдельно. Так floating-point, запись с ограниченным числом значащих цифр, лучше сохраняет маленькие доли суток. Полученный timestamp, запись момента, всё равно передают вместе с обозначением его шкалы.
 
-Прогноз движения опирается на модель, часто выраженную через [differential equations](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-content) и начальные условия.
+<a id="reading-connection-floating-point"></a>
+
+Причину такого разделения показывает [floating-point: расстояние между числами растёт с масштабом](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-content). Хранение малой добавки отдельно помогает не потерять её рядом с большим номером дня.
 
 <a id="reading-figure-2"></a>
 
@@ -99,11 +109,18 @@ UTC удобно связывает вычисление с граждански
 
 Прогноз использует согласованные параметры модели и определённый момент времени.
 
+<a id="reading-quote-3"></a>
+
+> Julian dates широко используются как переменные времени астрономических программ.
+
+перевод [Julian…](https://aa.usno.navy.mil/data/JulianDate#:~:text=Julian%20dates%20are%20widely%20used).
+
+
 <a id="reading-example-astronomy-lmx-1"></a>
 
 ### Calendar становится Julian date
 
-Это calendar conversion без выбора физического time scale.
+Преобразуется календарная дата 2000-01-01. Здесь не выбирается физическая time scale.
 
 ```lmx
 double: base day fraction
@@ -112,7 +129,7 @@ Standard\assert(astro.eraCal2jd(2000 1 1 @base @day) = 0)
 Standard\assert(base + day = 2451544.5)
 ```
 
-Midnight 2000-01-01 соответствует сумме 2451544.5.
+Две возвращённые части в сумме дают 2451544.5, соответствующее полуночи этой даты.
 
 Полный пример: [more\_science\_calendar\_julian\_day.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.lm3&lang=ru#line-7).
 
@@ -122,29 +139,28 @@ Midnight 2000-01-01 соответствует сумме 2451544.5.
 
 Midnight 2000-01-01 соответствует сумме 2451544.5.
 
-## Julian date хранит непрерывный счёт дней
+## Вернуть календарь и сохранить смысл
 
-Для 2000-01-01 calendar conversion в примере даёт Julian date 2451544.5. Половина возникает потому, что граница Julian day приходится на полдень, а calendar date здесь означает полночь. Two-part Julian date хранит число двумя частями, помогая не терять малые доли суток рядом с большим номером дня. Но без time scale — UTC, TAI или TT — одного числа всё ещё недостаточно для точного момента.
+Обратное преобразование восстанавливает год, месяц, день и долю суток. Проверка в обе стороны полезна: ошибка в половине суток или в порядке двух частей сразу становится видимой. Она проверяет представление даты; преобразование UTC в TT — отдельная операция.
 
-<a id="reading-quote-3"></a>
+Для сравнения астрономических результатов нужны и согласованные frames, и согласованные time scales. Большое число знаков после точки не исправляет неверно выбранную систему отсчёта.
 
-> TT = TAI + 32.184
+<a id="reading-connection-scientific-arrays"></a>
 
-перевод [TT = TAI + 32.184…](https://aa.usno.navy.mil/faq/TT#:~:text=TT%20%3D%20TAI%20%2B%2032.184).
-
+В серии наблюдений время становится осью [scientific array, многомерного набора измерений](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-content). Обозначение time scale и frame должно храниться вместе с числами, чтобы расчёт можно было повторить.
 
 <a id="reading-example-astronomy-lmx-2"></a>
 
 ### Восстановить calendar date
 
-base и day содержат two-part Julian date предыдущего call; outputs объявлены.
+base и day содержат две части предыдущего результата; переменные для календарных полей объявлены.
 
 ```lmx
 Standard\assert(astro.eraJd2cal(base day @year @month @date @fraction) = 0)
 Standard\assert(year = 2000 && month = 1 && date = 1 && fraction = 0)
 ```
 
-Возвращаются year 2000, month 1, day 1, fraction 0.
+Возвращаются 2000-01-01 и нулевая доля суток. Это проверка обратимости календарного преобразования.
 
 Полный пример: [more\_science\_calendar\_julian\_day.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.lm3&lang=ru#line-11).
 
@@ -154,15 +170,21 @@ Standard\assert(year = 2000 && month = 1 && date = 1 && fraction = 0)
 
 Возвращаются year 2000, month 1, day 1, fraction 0.
 
-## Epoch — точка привязки orbit model
+## Орбита привязана к исходному моменту
 
-Epoch — момент, к которому относятся исходные orbital elements. В SGP4-примере argument 0 означает нулевое смещение от epoch TLE, two-line element set. Результат — position в km и velocity в km/s, а не latitude/longitude на карте. Для карты нужны frame transformation и время. Старый TLE остаётся полезным test fixture; его совпадение с эталоном не делает его прогнозом современного положения спутника.
+Epoch — момент, к которому относятся параметры модели. TLE, two-line element set, хранит такие orbital elements в двух текстовых строках. SGP4 — модель, рассчитанная на их определённый смысл, — вычисляет position и velocity, положение и скорость, через заданное время после epoch.
+
+В примере argument 0 означает сам epoch. Результат в km и km/s ещё не является latitude/longitude, широтой и долготой на карте: нужен переход между frames с учётом времени. Старый TLE служит fixture, известными данными для проверки; он не предсказывает сегодняшнее положение спутника.
+
+<a id="reading-connection-differential-equations"></a>
+
+Многие модели движения задаются через [differential equations — уравнения скорости изменения](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-content). Начальное состояние и время его задания вместе выбирают нужную траекторию.
 
 <a id="reading-example-astronomy-lmx-3"></a>
 
 ### Orbit state в epoch fixture
 
-line1 и line2 — TLE fixture 2000 года; tle, position и velocity выделены.
+line1 и line2 содержат TLE 2000 года; tle, position и velocity выделены заранее.
 
 ```lmx
 orbit.parseLines(@tle @line1[0] @line2[0])
@@ -170,7 +192,7 @@ orbit.getRV(@tle 0 @position[0] @velocity[0])
 Standard\assert(tle\sgp4Error = 0)
 ```
 
-Argument 0 — время относительно epoch; это не текущая позиция спутника.
+Модель вычисляется в исходный epoch; sgp4Error проверяет завершение именно этого расчёта.
 
 Полный пример: [more\_science\_satellite\_epoch\_state.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_satellite_epoch_state.lm3&lang=ru#line-18).
 
@@ -182,7 +204,7 @@ Argument 0 — время относительно epoch; это не текущ
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Измерения, пространство и обучение / Наблюдение и управление](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-measurements) · [Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-connection-astronomy) · [Как ODE solver вычисляет изменение состояния системы](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-connection-astronomy)
+**К разделам занимательного чтения:** [Измерения, пространство и обучение / Наблюдение и управление](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-measurements) · [Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-connection-astronomy) · [Как ODE solver вычисляет изменение состояния системы](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-connection-astronomy) · [Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-connection-astronomy) · [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-astronomy) · [Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-connection-astronomy)
 
 <details>
 <summary>К разделам полной справки (536)</summary>
@@ -747,11 +769,11 @@ Argument 0 — время относительно epoch; это не текущ
 
 <a id="reading-source-2"></a>
 
-2. Astronomy — перевод [К рассматриваемым явлениям относятся supernova explosions, gamma ray…](https://en.wikipedia.org/w/index.php?title=Astronomy&oldid=1391000421#mw-content-text).
+2. USNO: Terrestrial Time (seconds) — перевод [TT = TAI + 32.184…](https://aa.usno.navy.mil/faq/TT#:~:text=TT%20%3D%20TAI%20%2B%2032.184).
 
 <a id="reading-source-3"></a>
 
-3. USNO: Terrestrial Time (seconds) — перевод [TT = TAI + 32.184…](https://aa.usno.navy.mil/faq/TT#:~:text=TT%20%3D%20TAI%20%2B%2032.184).
+3. USNO: Julian date converter notes — перевод [Julian…](https://aa.usno.navy.mil/data/JulianDate#:~:text=Julian%20dates%20are%20widely%20used).
 
 <details>
 <summary>Связанные материалы (33)</summary>
@@ -796,5 +818,7 @@ Argument 0 — время относительно epoch; это не текущ
 Wikipedia contributors: [Astronomy — авторы и история изменений](https://en.wikipedia.org/wiki/Astronomy?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 United States Naval Observatory: [USNO: Terrestrial Time (seconds)](https://aa.usno.navy.mil/faq/TT). [Условия источника](https://aa.usno.navy.mil/faq/TT).
+
+U.S. Naval Observatory: [USNO: Julian date converter notes](https://aa.usno.navy.mil/data/JulianDate).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

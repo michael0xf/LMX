@@ -220,17 +220,19 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Пиксели и формы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-pictures) · [Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-connection-barcodes)
+**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Пиксели и формы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-pictures) · [Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-connection-barcodes) · [Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-connection-barcodes) · [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-barcodes) · [Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru#reading-connection-barcodes) · [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-barcodes)
 
 <a id="reading-content"></a>
 
 # Как QR code и Data Matrix записывают сообщение в клетках
 
-Barcode — графическая запись данных для машинного чтения. Квадратный код превращает сообщение в узор, который читает камера; клетки хранят данные вместе со структурой, необходимой для поиска и восстановления сообщения.
+Камера смотрит на узор, а приложение получает сообщение. Barcode — графическая запись данных для машинного чтения — делает этот переход возможным. В двумерном коде светлые и тёмные клетки хранят не только полезное содержимое: часть рисунка помогает найти знак, понять его устройство и восстановить некоторые повреждённые данные.
 
 ## Сначала найти и выровнять
 
-Снимок может быть повёрнут, снят под углом или освещён неравномерно. Служебные узоры помогают определить положение кода и геометрию сетки. QR и Data Matrix используют разные способы организации таких элементов. Одну светлую или тёмную клетку сетки называют module. Свободное поле вокруг символа помогает отделить его от соседнего рисунка; тесная декоративная рамка может помешать даже хорошей камере.
+Прежде чем читать сообщение, нужно найти его на снимке. Module — одна светлая или тёмная клетка кода. Finder patterns, узнаваемые служебные узоры, помогают определить положение и ориентацию сетки. Fiducial markers в следующей выдержке означают такие опорные метки. Quiet zone — свободное поле вокруг знака — отделяет его от соседнего рисунка.
+
+QR, quick-response code, и Data Matrix — разные форматы двумерных barcodes; у них различаются служебные узоры и правила данных. Reed–Solomon error correction, упомянутая в статье, добавляет проверочную информацию для восстановления части ошибок. Обозначения «0» и «1» в описании рисунка не означают, что каждая видимая клетка напрямую повторяет bit исходного текста: между сообщением и сеткой работают правила формата.
 
 <a id="reading-figure-1"></a>
 
@@ -247,11 +249,13 @@ Barcode — графическая запись данных для машинн
 
 ## Клетки нужно превратить в сообщение
 
-После определения сетки считывают светлые и тёмные modules, применяют правила формата и декодируют полезные данные. Это могут быть текст, адрес или другое содержимое. Код не обязательно ведёт в интернет: действие выбирает читающее приложение. Декодированная строка и команда открыть её — два разных шага, которые интерфейс должен различать.
+После выравнивания сетки decoder — программа чтения кода — определяет значения modules, применяет правила формата и получает payload, полезное содержимое. Это может быть обычный текст, адрес страницы или идентификатор предмета. Locator в цитате означает указание места или ресурса, identifier — обозначение объекта, а web tracking — учёт переходов. Это возможные применения данных, а не обязательные свойства каждого QR.
 
-<a id="reading-connection-checksums"></a>
+Сам знак не выполняет команду и не обязан вести в интернет. Строку сначала читают, а затем приложение решает, что с ней сделать: показать текст, найти товар или предложить открыть адрес. Разделение этих шагов делает поведение сканера понятнее: успешное decoding ещё не сообщает, какое действие пользователь выбрал.
 
-Проверка результата похожа на [checksum](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-content): распознанные элементы ещё нужно проверить по правилам формата.
+<a id="reading-connection-binary-messages"></a>
+
+После чтения клеток остаётся вопрос [serialization](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content), правил записи значений в сообщение. Одинаковые bytes могут означать текст или поля записи — это решает формат payload.
 
 <a id="reading-figure-2"></a>
 
@@ -268,7 +272,17 @@ Barcode — графическая запись данных для машинн
 
 ## Избыточность помогает при повреждении
 
-Коррекция ошибок добавляет данные, позволяющие восстановить часть испорченного содержимого. Возможности восстановления ограничены и зависят от структуры повреждения. Слишком мелкая печать, смазанная фотография или закрытый служебный узор могут сделать код нечитаемым. Поэтому красивую картинку с встроенным кодом проверяют в реальном размере и при тех условиях, в которых её будут сканировать.
+Повреждение одной клетки не обязательно уничтожает сообщение. Redundancy — дополнительные данные сверх payload — даёт error correction запас для восстановления. DENSO WAVE связывает уровень этого запаса с количеством добавленной информации. Запас ограничен: закрытый finder pattern, смазанный снимок или слишком мелкие modules могут помешать ещё до восстановления данных.
+
+На рисунке показан только учебный принцип: bit, значение 0 или 1, повторён трижды, и выбирается большинство. QR и Data Matrix применяют другие правила. В первом примере QR encoder — программа создания кода — формирует version 1, сетку 21 × 21 modules, а проверка смотрит на размер и части finder pattern. Это проверка структуры, а не доказательство читаемости любой распечатки.
+
+<a id="reading-connection-checksums"></a>
+
+[Checksum](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-content) — вычисленная контрольная величина — помогает обнаруживать повреждения. Error correction идёт дальше и при допустимом повреждении восстанавливает данные; эти возможности не следует смешивать.
+
+<a id="reading-connection-modems"></a>
+
+[Modems](../read.html?doc=html/reading/modems.ru.md&lang=ru#reading-content) решают похожую задачу через звук или другой сигнал: получатель должен различить данные после искажения. Error correction использует запас информации и в таком канале.
 
 <a id="reading-figure-3"></a>
 
@@ -276,11 +290,18 @@ Barcode — графическая запись данных для машинн
 
 Учебный пример повторяет bit трижды и выбирает большинство: из 101 восстанавливается 1, но из 001 получится неверный 0. QR и Data Matrix применяют другие правила error correction, однако запас восстановления там тоже ограничен.
 
+<a id="reading-quote-4"></a>
+
+> QR Code поддерживает error correction…
+
+перевод [QR Code…](https://www.qrcode.com/en/about/error_correction.html#:~:text=QR%20Code%20has%20error%20correction%20capability).
+
+
 <a id="reading-example-barcodes-lmx-1"></a>
 
 ### QR version 1 имеет 21 клетку по стороне
 
-payload содержит текст; work и code выделены по qrcodegen_BUFFER_LEN_MAX.
+payload содержит текст. Два buffers, области памяти work и code, выделены по qrcodegen_BUFFER_LEN_MAX: один нужен для работы, другой для результата.
 
 ```lmx
 if: image.code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative.qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative.qrcodegen_Mask_0() 0) = 0
@@ -302,9 +323,15 @@ if: image.code\qrcodegen_getModule(@code[0] 1 1) != 0 || image.code\qrcodegen_ge
 
 Проверяются размер и несколько modules finder pattern.
 
-## Module — клетка знака, а не pixel экрана
+## Module и pixel задают разные размеры
 
-Module — одна светлая или тёмная клетка barcode. QR version 1 имеет 21 × 21 modules; при масштабе 4 каждый module занимает 4 × 4 pixels. Между modules не нужны отдельные зазоры, а вокруг знака нужен quiet zone, свободный фон. Сглаживание или нецелое масштабирование может размыть границы. В коде удобнее получать modules из encoder, затем рисовать их цельными квадратами.
+Module относится к самому знаку, а pixel — к сетке изображения на экране или в файле. Если каждый module version 1 нарисовать квадратом 4 × 4 pixels, полезная сетка займёт 84 × 84 pixels; quiet zone добавляется вокруг неё. Между modules не нужны отдельные зазоры. Целый масштаб сохраняет ровные границы, тогда как сглаживание и дробное увеличение могут сделать их неоднозначными для камеры. В выдержке Nayuki слово pixel означает клетку самого QR; при выводе она может занимать много экранных pixels.
+
+Большее сообщение требует больше места внутри знака. В следующем примере первые 40 bytes buffer — области памяти — содержат payload. При выбранном уровне коррекции version 1 мала; разрешённый диапазон versions позволяет encoder выбрать сетку 29 × 29. Меняется число modules, а не размер каждой нарисованной клетки. Рабочий buffer, scratch, во время encoding может изменяться, поэтому его отделяют от результата.
+
+<a id="reading-connection-pixels"></a>
+
+[Pixels](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-content) объясняют, как меняется сетка готового изображения при увеличении. У barcode особенно важно сохранить различимость целых modules, а не только приятный вид края.
 
 <a id="reading-quote-3"></a>
 
@@ -317,7 +344,7 @@ Module — одна светлая или тёмная клетка barcode. QR 
 
 ### Больший payload расширяет QR
 
-data и code — разные buffers ёмкостью qrcodegen_BUFFER_LEN_MAX; первые 40 bytes data содержат payload.
+data и code — разные buffers ёмкостью qrcodegen_BUFFER_LEN_MAX. Только первые 40 bytes data являются сообщением; оставшаяся ёмкость нужна операции encoding.
 
 ```lmx
 if: image.code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative.qrcodegen_Ecc_MEDIUM() 1 4 QrcodeNative.qrcodegen_Mask_1() 0) = 0
@@ -336,15 +363,21 @@ Encoder выбирает 29 × 29 modules; data используется как 
 
 Encoder выбирает 29 × 29 modules; data используется как scratch и изменяется во время вызова.
 
-## Больше данных требует другого размера
+## Как проверить возвращённое сообщение
 
-В примере 40 bytes не помещаются в QR version 1 с выбранным error correction level. Разрешение versions от 1 до 4 даёт знак 29 × 29 modules. Это управляемый выбор encoder, а не случайное растягивание картинки. Data Matrix решает близкую задачу другим расположением служебных и data cells; его encoder и decoder должны пользоваться именно этим форматом.
+Data Matrix проходит похожий путь, но по своим правилам: содержимое превращается в его сетку, а затем соответствующий decoder читает её обратно. Последний пример использует `box-42`: шесть ASCII bytes, то есть запись этих простых латинских знаков по одному byte на знак. Round trip — создание с последующим чтением — проверяет возвращённое сообщение.
+
+После проверки данных остаётся проверить изображение: реальный размер печати, фон, расстояние до камеры и освещение. Barcode соединяет цифровую структуру с оптическим измерением. Хороший encoder может создать правильную сетку, но лишь удачное изображение позволяет камере снова увидеть её клетки.
+
+<a id="reading-connection-pdf-print"></a>
+
+При выводе кода в [PDF](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-content) проверяют окончательный размер и печать. Геометрически правильный рисунок ещё должен сохранить различимые элементы после масштабирования.
 
 <a id="reading-example-barcodes-lmx-3"></a>
 
 ### Та же идея в Data Matrix
 
-input содержит шесть bytes box-42.
+input содержит шесть bytes строки `box-42`. Этот payload теперь записывается по правилам Data Matrix.
 
 ```lmx
 encoder :@image.barcode\libdmtx\DmtxEncode image.barcode\dmtxEncodeCreate()
@@ -366,7 +399,7 @@ Data Matrix создаёт собственный symbol; полный прим�
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Пиксели и формы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-pictures) · [Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-connection-barcodes)
+**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Пиксели и формы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-pictures) · [Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-connection-barcodes) · [Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-connection-barcodes) · [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-barcodes) · [Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru#reading-connection-barcodes) · [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-barcodes)
 
 <details>
 <summary>К разделам полной справки (210)</summary>
@@ -614,6 +647,10 @@ Data Matrix создаёт собственный symbol; полный прим�
 
 3. QR Code generator: module — перевод [Тёмная или светлая клетка символа QR Code…](https://www.nayuki.io/page/qr-code-generator-library#terminology).
 
+<a id="reading-source-4"></a>
+
+4. QRcode.com — Error Correction Feature — перевод [QR Code…](https://www.qrcode.com/en/about/error_correction.html#:~:text=QR%20Code%20has%20error%20correction%20capability).
+
 <details>
 <summary>Связанные материалы (214)</summary>
 
@@ -838,5 +875,7 @@ Data Matrix создаёт собственный symbol; полный прим�
 Wikipedia contributors: [QR code — авторы и история изменений](https://en.wikipedia.org/wiki/QR_code?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Project Nayuki: [QR Code generator: module](https://www.nayuki.io/page/qr-code-generator-library). [Условия источника](https://www.nayuki.io/page/qr-code-generator-library#terminology).
+
+DENSO WAVE: [QRcode.com — Error Correction Feature](https://www.qrcode.com/en/about/error_correction.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

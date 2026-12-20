@@ -740,21 +740,68 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Programs, memory and execution / Collections and lookup](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-collections) · [How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-connection-maps-hashes) · [How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-connection-maps-hashes)
+<details>
+<summary>Back to Reading for the Curious (8)</summary>
+
+**index.en.md**
+
+- [Programs, memory and execution / Collections and lookup](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-collections)
+
+**arrays-lists.en.md**
+
+- [How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-connection-maps-hashes)
+
+**key-value.en.md**
+
+- [How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-connection-maps-hashes)
+
+**unicode-text.en.md**
+
+- [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-maps-hashes)
+
+**json.en.md**
+
+- [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-maps-hashes)
+
+**checksums.en.md**
+
+- [How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-connection-maps-hashes)
+
+**spreadsheets.en.md**
+
+- [How spreadsheet files store cells, sheets and their relationships](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-connection-maps-hashes)
+
+**fonts.en.md**
+
+- [How fonts turn characters into shapes and lines on the screen](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-connection-maps-hashes)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How keys, hash tables and hashes help find values
 
-A game scene contains thousands of objects. Finding “north gate” by name is more convenient than rereading the entire collection every time.
+A game scene contains thousands of objects. Finding the north gate is easier by name than by rereading the whole scene. That question needs an association between a name and its object record.
 
-## A key connects name and value
+## From a name to a value
 
-An associative array, also called a map, associates each key with a stored value: it answers “what is stored under this key?” A key can be a string, number or compound record. Its contract must define equality: identical spelling, identical bytes or a specific comparison rule. Mutating an inserted key can break lookup when the structure relies on the value it originally had. One implementation is a hash table: it computes a number from the key to select a bucket, a small group of candidates to compare.
+A map, or associative array, associates a key, the search identifier, with a value, the stored result. A key might be a gate’s name and its value a record containing coordinates. Lookup finds a value by key. One implementation is a hash table: a hash function derives a short number, the hash, that selects a bucket, a group of candidates for further comparison. The search first narrows, then checks an exact match. The quotation calls the association a mapping.
 
 <a id="reading-connection-arrays-lists"></a>
 
 Buckets still require storage; choosing an [array or linked structure](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content) affects memory use and table growth.
+
+<a id="reading-connection-json"></a>
+
+A [JSON object](../read.html?doc=html/reading/json.en.md&lang=en#reading-content) also associates names with values, but that is a format contract: it does not require a program to use a hash table internally.
+
+<a id="reading-connection-spreadsheets"></a>
+
+When [importing a spreadsheet](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-content), a table with calculations, a map can connect heading text to a column coordinate. Lookup by a meaningful name is then separate from data placement.
+
+<a id="reading-connection-fonts"></a>
+
+A [glyph cache](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-content) stores rendered letter images. It shows why a key may combine several properties: size changes the result even for the same font and glyph.
 
 <a id="reading-figure-1"></a>
 
@@ -771,13 +818,17 @@ A mapping is the association itself, separate from the concrete structure used t
 [the association between a key and a value…](https://en.wikipedia.org/wiki/Associative_array#:~:text=In%20an%20associative%20array%2C%20the%20association%20between).
 
 
-## A hash chooses where to look
+## What counts as one key
 
-The number is computed by a hash function and used to select a slot or bucket. Different keys can choose the same place: a collision is an expected possibility. The table resolves it through further comparison and placement. Equal hashes therefore do not establish equal keys, and distribution quality affects lookup work.
+Equality is the chosen rule for deciding whether keys are the same. If a key contains a string and a number, comparison and hashing must treat the relevant parts consistently. Different keys can have the same hash: this is a collision. The table retains both records and distinguishes them with full comparison. The map contract itself can also change: a multimap permits several values per key, while a bidirectional map supports reverse lookup. The next passage distinguishes these variants; collision handling belongs to their implementation.
 
 <a id="reading-connection-key-value"></a>
 
-[Key-value storage](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-content) adds persistence and coordinated updates to key lookup.
+[Key-value storage](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-content) retains key–value associations between accesses. It adds persistence and coordinated-update rules to lookup.
+
+<a id="reading-connection-unicode-text"></a>
+
+If text keys must treat equivalent spellings alike, [Unicode normalization](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content), bringing those representations to a common form, is applied before hashing and in the same way during insertion and lookup.
 
 <a id="reading-figure-2"></a>
 
@@ -794,9 +845,9 @@ Related collection contracts vary whether one key has several values and whether
 [A multimap generalizes an associative array…](https://en.wikipedia.org/wiki/Associative_array#:~:text=A%20multimap%20generalizes%20an%20associative%20array).
 
 
-## Order and update costs
+## Does order matter?
 
-A hash table usually does not promise a useful traversal order. Ordered trees can help when neighbouring keys and ranges matter. Table growth may redistribute many records at once. An iterator represents a current traversal position and lets the program advance to another element. Check whether element addresses and iterators remain valid after insertion or removal. These rules are part of collection behaviour, not merely implementation trivia.
+A hash table generally does not promise traversal in increasing key order. An ordered tree, a tree maintaining ordering relationships, is useful for neighboring values or ranges. An iterator records a traversal position and can advance from it. Growth may move elements or rebuild links, so the caller needs to know whether iterators and addresses survive a change. A stored key cannot be silently changed: its position may have been selected using the old value.
 
 <a id="reading-figure-3"></a>
 
@@ -804,9 +855,9 @@ A hash table usually does not promise a useful traversal order. Ordered trees ca
 
 In this ordered tree, left keys are smaller than their parent and right keys are larger. The selected range yields 20, 30, 40, 50: key neighbourhood has a meaning that an ordinary hash table need not promise.
 
-## A collision leaves work for equality
+## The calculation must be repeatable
 
-A collision occurs when different keys have the same hash. A hash table retains enough original information to compare candidates instead of treating a short number as identity. For a key containing text and a number, define equality first, then hash the same meaningful parts. Otherwise lookup, finding a value by its key, no longer follows the expected agreement. [xxHash](https://xxhash.com/#choosing-a-variant).
+The examples use xxHash, a family of fast non-cryptographic hashes for data distribution and routine comparison. XXH32 produces a 32-bit number; its seed is the calculation’s initial value. The author’s statement about stable variants means that a selected variant preserves its results, not that collisions are impossible. Matching results require the same variant, seed and input bytes. A map still checks equality after a hash match. State holds the intermediate calculation; reset starts it afresh, and update adds the next bytes. [xxHash variant stability](https://xxhash.com/#choosing-a-variant).
 
 <a id="reading-quote-3"></a>
 
@@ -838,7 +889,7 @@ Equality on the complete key makes the final decision.
 
 ### Start a streaming calculation
 
-The fragment allocates an XXH32 state with XXH32_createState and starts the hash at seed 0. `seed` is the hash's starting value.
+The fragment allocates an XXH32 state with XXH32_createState and starts the hash at seed 0.
 
 ```lmx
 state :@hash.xxhash_modern\XXH32_state_t hash.xxhash_modern\XXH32_createState()
@@ -853,9 +904,13 @@ Reset starts a new hash instead of appending bytes to the previous one. Check it
 
 Reset separates a new message from the previous one.
 
-## One message can arrive in chunks
+## One message, several chunks
 
-A streaming hash retains intermediate state between byte chunks. It suits file reading because the complete file need not stay in memory. The variant, seed and byte sequence must match the one-shot calculation. A fast non-cryptographic hash such as xxHash serves distribution and comparison tasks; it does not become an authentication tag proving who sent a message.
+A streaming hash retains state between incoming chunks; after the final update, the result can be obtained. Thus abc can arrive whole or as a followed by bc: with identical settings it matches a one-shot calculation made in one call. Chunk boundaries change, but the byte sequence does not. This is useful for a large file read in pieces; authentication, verifying a message’s authenticity, is a separate task requiring a mechanism designed for it.
+
+<a id="reading-connection-checksums"></a>
+
+Reading a file in pieces also helps calculate a [checksum](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-content), a check value for data. Both operations must preserve byte order across updates.
 
 <a id="reading-example-maps-hashes-stream"></a>
 
@@ -883,7 +938,42 @@ Equality requires the same byte sequence and the same seed.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Programs, memory and execution / Collections and lookup](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-collections) · [How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-connection-maps-hashes) · [How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-connection-maps-hashes)
+<details>
+<summary>Back to Reading for the Curious (8)</summary>
+
+**index.en.md**
+
+- [Programs, memory and execution / Collections and lookup](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-collections)
+
+**arrays-lists.en.md**
+
+- [How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-connection-maps-hashes)
+
+**key-value.en.md**
+
+- [How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-connection-maps-hashes)
+
+**unicode-text.en.md**
+
+- [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-maps-hashes)
+
+**json.en.md**
+
+- [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-maps-hashes)
+
+**checksums.en.md**
+
+- [How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-connection-maps-hashes)
+
+**spreadsheets.en.md**
+
+- [How spreadsheet files store cells, sheets and their relationships](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-connection-maps-hashes)
+
+**fonts.en.md**
+
+- [How fonts turn characters into shapes and lines on the screen](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-connection-maps-hashes)
+
+</details>
 
 <details>
 <summary>Back to the full reference (806)</summary>

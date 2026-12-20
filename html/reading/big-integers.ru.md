@@ -334,21 +334,23 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Числа и вычислительные методы / Представление чисел](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-representation) · [Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-connection-big-integers) · [Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-connection-big-integers)
+**К разделам занимательного чтения:** [Числа и вычислительные методы / Представление чисел](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-representation) · [Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-connection-big-integers) · [Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-connection-big-integers) · [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-big-integers) · [Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-connection-big-integers)
 
 <a id="reading-content"></a>
 
 # Как big integers и modular arithmetic расширяют возможности вычислений
 
-Big integer — целое число, собранное из нескольких машинных слов. Когда привычной разрядности мало, арифметика продолжает работу с последовательностью частей, похожей на длинную запись в столбик.
+Big integer — целое число, для которого библиотека хранит столько разрядов, сколько требуется. Обычный integer ограничен выбранной разрядностью, например 64 bits. Big integer продолжает запись несколькими частями, как мы продолжаем длинное число на бумаге.
 
-## Части числа передают перенос
+## Длинная запись остаётся одним числом
 
-Отдельные части часто называют limbs. Сложение проходит по ним с переносом, а умножение комбинирует несколько частей входных чисел. Представление растёт по мере необходимости, но это требует памяти и времени. Arbitrary precision означает возможность выбирать размер, а не бесконечные ресурсы или одинаковую стоимость операций над короткими и очень длинными числами.
+Машинное слово — порция bits, которую процессор обрабатывает как целое; части длинного числа часто называют limbs. При сложении перенос связывает соседние limbs. Arbitrary precision, произвольная точность, означает возможность наращивать запись. Она всё равно занимает конечную память, а действия с длинными числами требуют больше работы.
+
+Именно отличие от фиксированного размера подчёркивает следующая выдержка: число не обязано помещаться в одном машинном слове.
 
 <a id="reading-connection-floating-point"></a>
 
-[Floating-point](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-content) решает другую задачу: широкий диапазон величин с ограниченной точностью.
+[Floating-point хранит значащие цифры и масштаб](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-content), поэтому удобно охватывает очень разные величины. Big integer выбирает другую цель: сохранить каждую цифру целого результата.
 
 <a id="reading-figure-1"></a>
 
@@ -363,9 +365,11 @@ Big integer — целое число, собранное из нескольк�
 перевод [В computer science arbitrary-precision arithmetic, также называемая bignum…](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
 
 
-## Остатки создают замкнутый круг
+## Остаток задаёт повторяющийся счёт
 
-Modular arithmetic оставляет остаток от деления на выбранный modulus. Это похоже на часы: после последней отметки счёт возвращается к началу. Multiplicative inverse — число, которое при умножении на исходное даёт остаток 1 по этому modulus. Оно существует, когда исходное число и modulus являются coprime: их единственный общий положительный делитель — 1. GCD (greatest common divisor), наибольший общий делитель, помогает проверять это условие и сокращать дроби.
+Modular arithmetic сохраняет остаток от деления на modulus — выбранный делитель. На циферблате modulo 5 после 4 снова идёт 0. Так удобно описывать повторяющиеся позиции или фазы.
+
+Само число при этом не обязано быть маленьким: можно сначала вычислить большую точную величину, а затем узнать её остаток. Для отрицательных входов требуется соглашение о знаке остатка. Разные правила деления должны давать согласованные quotient, целую часть результата, и remainder, остаток.
 
 <a id="reading-figure-2"></a>
 
@@ -380,13 +384,19 @@ Modular arithmetic оставляет остаток от деления на в
 перевод [Некоторые современные programming languages имеют встроенную поддержку bignums…](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
 
 
-## Точная арифметика тоже требует правил
+## Число и способ его записи
 
-Для передачи числа нужно согласовать знак, порядок bytes и формат текста. Деление отрицательных величин требует ясного правила остатка. Primality test отвечает на отдельный вопрос о простоте числа и имеет собственные гарантии. Если расчёт используется с секретами, одной математической точности недостаточно: характеристики времени исполнения и доступа к памяти тоже становятся частью задачи.
+Для обмена данными согласуют знак и byte order — порядок bytes от старшей части числа к младшей или наоборот. Unsigned означает отсутствие знака; hex — запись в основании 16. Одинаковые bytes в другом порядке могут означать другое число.
 
-<a id="reading-connection-public-key"></a>
+Рассмотрим 2¹⁰⁰: оно не помещается в unsigned integer из 64 bits, но имеет обычную десятичную запись из 31 цифры. Radix — основание системы счисления — выбирает вид этой записи. Buffer, область хранения текста, должен вместить все цифры и завершающий нулевой byte.
 
-[Public-key cryptography](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-content) использует точную арифметику над большими целыми, но требует также свойств конкретного алгоритма.
+<a id="reading-connection-binary-messages"></a>
+
+Передача big integer — частный случай [serialization, превращения значения в переносимые bytes](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content). Получателю нужны знак, byte order и границы записи, а не только последовательность цифр.
+
+<a id="reading-connection-spreadsheets"></a>
+
+Длинную десятичную запись можно поместить в [spreadsheet, электронную таблицу](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-content), как текст или число. Эти варианты имеют разный смысл: числовой формат ячейки может не сохранить все цифры.
 
 <a id="reading-figure-3"></a>
 
@@ -398,7 +408,7 @@ Modular arithmetic оставляет остаток от деления на в
 
 ### Построить 2¹⁰⁰
 
-mp_int и text buffer инициализируются в этом фрагменте.
+Фрагмент инициализирует mp_int, объект большого целого, и выделяет buffer для его десятичной записи.
 
 ```lmx
 value :number.bigint\libtommath\mp_int
@@ -409,7 +419,7 @@ Standard\assert(number.bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNati
 Standard\assert(Standard\strcmp(@text[0] "1267650600228229401496703205376") = 0)
 ```
 
-Десятичная запись содержит 31 цифру и завершающий ноль buffer.
+Получается 1267650600228229401496703205376: 31 цифра и отдельный нулевой byte в конце строки.
 
 Полный пример: [more\_science\_hundred\_bit\_integer.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_hundred_bit_integer.lm3&lang=ru#line-7).
 
@@ -419,9 +429,11 @@ Standard\assert(Standard\strcmp(@text[0] "1267650600228229401496703205376") = 0)
 
 Десятичная запись содержит 31 цифру и завершающий ноль buffer.
 
-## Число 2¹⁰⁰ в обычных цифрах
+## Два целых сохраняют точную дробь
 
-Число 2¹⁰⁰ равно 1267650600228229401496703205376 и не помещается в 64-bit unsigned integer. Big integer хранит столько частей, сколько нужно; перевод в radix 10, десятичную систему, даёт читаемую строку. Bitwise operations работают с bits, а не с десятичными цифрами. Поэтому число и его печатное представление требуют разных buffer sizes.
+Rational number — дробь, представленная целыми numerator и denominator: числителем и ненулевым знаменателем. Например, 1/6 + 1/3 даёт ровно 1/2. Не нужно сначала приближать каждую дробь десятичными цифрами.
+
+Чтобы сократить результат, находят GCD, greatest common divisor, — наибольший общий положительный делитель числителя и знаменателя. Normalization приводит запись к согласованному виду. Это упрощает сравнение дробей и не меняет их значение.
 
 <a id="reading-quote-3"></a>
 
@@ -434,7 +446,7 @@ Standard\assert(Standard\strcmp(@text[0] "1267650600228229401496703205376") = 0)
 
 ### Сложить fractions без rounding
 
-a, b, sum выделены через mp_rat_alloc; text содержит 32 bytes.
+a, b и sum созданы через mp_rat_alloc как объекты точных дробей. Для текста отведены 32 bytes.
 
 ```lmx
 Standard\assert(number.bigint\mp_rat_set_value(a 1 6) = ImathNative.okay())
@@ -444,7 +456,7 @@ Standard\assert(number.bigint\mp_rat_to_string(sum 10 @text[0] 32) = ImathNative
 Standard\assert(Standard\strcmp(@text[0] "1/2") = 0)
 ```
 
-Результат нормализован до 1/2, а не приблизительного decimal.
+После сложения дробь сокращается до 1/2. Здесь точность обеспечивается парой целых, а не количеством десятичных знаков.
 
 Полный пример: [more\_science\_exact\_fraction\_sum.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exact_fraction_sum.lm3&lang=ru#line-13).
 
@@ -454,15 +466,28 @@ Standard\assert(Standard\strcmp(@text[0] "1/2") = 0)
 
 Результат нормализован до 1/2, а не приблизительного decimal.
 
-## Делимость связывает несколько операций
+## Память живёт вместе с числом
 
-GCD — greatest common divisor — помогает сократить fraction: 1/6 + 1/3 = 1/2. LCM, least common multiple, даёт общий кратный для согласования периодов. Modular inverse числа a по modulus m существует, когда GCD(a, m) = 1: например, 3 × 5 ≡ 1 mod 7. Primality test отвечает уже на другой вопрос — есть ли нетривиальные делители; exact storage не делает каждую такую проверку автоматически полной.
+Библиотека может выделять и расширять storage — память для limbs — по мере вычисления. Initialization подготавливает объект перед первым действием; clear освобождает его внутренние части, когда число больше не нужно. Этот промежуток называют lifetime объекта.
+
+Вывод десятичных цифр создаёт отдельный текст. Его размер и время жизни не совпадают автоматически с размером и временем жизни числового объекта. В следующем фрагменте сначала получают текст, а затем завершают работу с большим числом.
+
+<a id="reading-connection-public-key"></a>
+
+Точное хранение целого бывает нужно и внутри [public-key API, операций с публичными и закрытыми keys](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-content). Для такого применения используют готовую криптографическую библиотеку: big integer сам по себе предоставляет только арифметику.
+
+<a id="reading-quote-4"></a>
+
+> Освободить память, занятую x.
+
+перевод [Освободить память, занятую…](https://gmplib.org/gmp-man-6.2.0.pdf#page=36).
+
 
 <a id="reading-example-big-integers-lmx-3"></a>
 
 ### Вывести число и освободить части
 
-value уже инициализирован; text имеет 32 bytes.
+value уже инициализирован; text вмещает 32 bytes и получает отдельную текстовую запись.
 
 ```lmx
 Standard\assert(number.bigint\op_2expt(@value 100) = LibTomMathNative.okay())
@@ -471,7 +496,7 @@ Standard\assert(Standard\strcmp(@text[0] "1267650600228229401496703205376") = 0)
 number.bigint\clear(@value)
 ```
 
-to_radix выбирает систему счисления 10; clear завершает lifetime большого integer.
+to_radix выбирает основание 10. После clear внутреннее storage value освобождено, поэтому дальнейшие действия с этим объектом требуют нового корректного жизненного цикла.
 
 Полный пример: [more\_science\_hundred\_bit\_integer.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_hundred_bit_integer.lm3&lang=ru#line-10).
 
@@ -483,7 +508,7 @@ to_radix выбирает систему счисления 10; clear завер
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Числа и вычислительные методы / Представление чисел](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-representation) · [Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-connection-big-integers) · [Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-connection-big-integers)
+**К разделам занимательного чтения:** [Числа и вычислительные методы / Представление чисел](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-representation) · [Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-connection-big-integers) · [Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-connection-big-integers) · [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-big-integers) · [Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-connection-big-integers)
 
 <details>
 <summary>К разделам полной справки (884)</summary>
@@ -1408,6 +1433,10 @@ to_radix выбирает систему счисления 10; clear завер
 
 3. Go math/big: Int — перевод [Int представляет signed integer произвольной точности…](https://pkg.go.dev/math/big#Int).
 
+<a id="reading-source-4"></a>
+
+4. GNU MP: integer initialization and clearing — перевод [Освободить память, занятую…](https://gmplib.org/gmp-man-6.2.0.pdf#page=36).
+
 <details>
 <summary>Связанные материалы (328)</summary>
 
@@ -1746,5 +1775,7 @@ to_radix выбирает систему счисления 10; clear завер
 Wikipedia contributors: [Arbitrary-precision arithmetic — авторы и история изменений](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 The Go Authors: [Go math/big: Int](https://pkg.go.dev/math/big). [Условия источника](https://go.dev/LICENSE).
+
+GNU MP project: [GNU MP: integer initialization and clearing](https://gmplib.org/gmp-man-6.2.0.pdf).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

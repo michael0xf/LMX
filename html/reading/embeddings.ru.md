@@ -15,25 +15,27 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Измерения, пространство и обучение / Машинное обучение](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-learning) · [Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru#reading-connection-embeddings) · [Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-connection-embeddings)
+**К разделам занимательного чтения:** [Измерения, пространство и обучение / Машинное обучение](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-learning) · [Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru#reading-connection-embeddings) · [Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-connection-embeddings) · [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-embeddings) · [Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-connection-embeddings) · [Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-connection-embeddings)
 
 <a id="reading-content"></a>
 
 # Как embeddings и vector search находят похожие слова и объекты
 
-Embedding — числовой vector, представляющий объект для сравнения с другими. Слова, предложения или изображения получают координаты, в которых выбранная мера близости помогает искать похожее.
+Embedding представляет объект vector — упорядоченным набором чисел. Слова, предложения или изображения становятся точками в одном пространстве, где выбранная мера близости помогает искать похожее. Чтобы результат имел смысл, нужно знать, откуда взялись координаты и что именно измеряет расстояние.
 
-## Близость зависит от обучения
+## Близость появляется из выбранной задачи
 
-Модель учится отображать объекты в feature space — систему числовых координат, в которой сравниваются их представления. Какой смысл имеет близость, определяется данными и задачей обучения. Два текста могут оказаться рядом из-за темы, формулировки или других признаков. Координаты обычно нельзя читать по отдельности как готовые человеческие свойства. Двумерная картинка помогает объяснить идею, но сильно упрощает настоящее пространство.
+Feature space — пространство числовых признаков, в котором сравниваются представления. Модель может учиться сближать слова с похожим context, окружением в тексте, или объекты с общими свойствами. Language modelling предсказывает элементы текста; feature learning подбирает сами признаки по данным.
+
+Поэтому близость может отражать тему, формулировку или другую закономерность обучения. Отдельная координата обычно не имеет готового человеческого названия. Двумерный рисунок показывает идею соседства и не раскрывает все свойства настоящего пространства.
 
 <a id="reading-connection-neural-networks"></a>
 
-[Neural networks](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru#reading-content) могут обучать embedding так, чтобы близость отражала выбранную задачу.
+[Neural network — сеть вычислений с настраиваемыми параметрами](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru#reading-content) может обучать это отображение. В таком случае смысл соседства определяется её данными и loss, оценкой ошибки.
 
 <a id="reading-connection-vectors-transforms"></a>
 
-Координаты embedding образуют [vector](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content), но смысл расстояния зависит от обучения и выбранной metric.
+Геометрия [vectors — упорядоченных координат](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content) объясняет длину и направление embedding. А предметный смысл расстояния приходит из обучения, а не из одних чисел.
 
 <a id="reading-figure-1"></a>
 
@@ -48,9 +50,15 @@ Embedding — числовой vector, представляющий объект
 перевод [Обычно это real-valued vector, кодирующий значение слова так…](https://en.wikipedia.org/w/index.php?title=Word_embedding&oldid=1391467987#mw-content-text).
 
 
-## Поиск начинается с совместимого представления
+## Из текста получить набор координат
 
-Запрос и документы нужно представлять совместимыми embeddings. Затем расстояние или similarity ранжирует кандидатов. Normalization приводит vectors к выбранному масштабу, часто к единичной длине. Она и выбор metric, правила вычисления расстояния, влияют на порядок результатов; одинаковая размерность разных моделей не делает их пространства взаимозаменяемыми. Vector database хранит такие представления и помогает искать соседей, а метаданные связывают найденный vector с исходным документом.
+Token — единица текста, например слово или его часть; словарь сопоставляет ей ID, целый идентификатор. Embedding table хранит vector для каждого такого ID. Dense vector записывает все компоненты подряд; dimension — их количество — одинаково для строк одной таблицы.
+
+Encoder — способ получить представление целого объекта — может объединять несколько token vectors. Для поиска query и documents должны использовать согласованные encoders. Одинаковая dimension у двух независимо обученных моделей ещё не делает их координаты совместимыми.
+
+<a id="reading-connection-unicode-text"></a>
+
+Границы token выбирает encoder; они не обязаны совпадать с [Unicode graphemes, видимыми единицами текста](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content), или bytes. Поэтому ID token нельзя понимать как позицию символа в строке.
 
 <a id="reading-figure-2"></a>
 
@@ -58,16 +66,22 @@ Embedding — числовой vector, представляющий объект
 
 Результаты поиска возвращаются к исходным документам, которые можно прочитать и проверить.
 
-<a id="reading-quote-2"></a>
+<a id="reading-quote-3"></a>
 
-> Методы построения такого отображения включают neural networks, dimensionality reduction для word co-occurrence matrix, probabilistic models, explainable knowledge base method и явное представление через context, в котором встречаются слова.
+> Превращает неотрицательные целые индексы в dense vectors фиксированного размера.
 
-перевод [Методы построения такого отображения включают neural networks, dimensionality…](https://en.wikipedia.org/w/index.php?title=Word_embedding&oldid=1391467987#mw-content-text).
+перевод [Превращает…](https://keras.io/api/layers/core_layers/embedding/#embedding-class).
 
 
-## Похожий документ ещё нужно прочитать
+## Усреднить, но понять, что потерялось
 
-Nearest-neighbour search возвращает похожее по выбранной мере, а не автоматически достоверное или подходящее по всем условиям. Полезны фильтры по свойствам и дополнительная проверка найденного текста. При обновлении модели embeddings обычно пересчитывают согласованно. Для оценки поиска собирают реальные вопросы и ожидаемые полезные документы, а не судят только по красивым группам точек.
+Mean pooling усредняет vectors по каждой координате. Для (3, 0) и (0, 3) получается (1.5, 1.5). Normalization здесь приводит длину к 1, сохраняя направление: результат равен (1/√2, 1/√2). Для нулевого vector такая операция требует отдельного соглашения.
+
+Перестановка двух tokens не меняет их среднее. Это ограничение данного encoder. Равным образом nearest-neighbour search — поиск ближайших представлений — не проверяет фактическую достоверность текста. Metadata filters отбирают по обычным свойствам, например дате, как на рисунке.
+
+<a id="reading-connection-spatial-index"></a>
+
+У [spatial index — поиска по областям](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-content) есть похожее разделение работы: быстрый отбор кандидатов и последующая проверка. В поиске текста такая проверка включает чтение найденного документа.
 
 <a id="reading-figure-3"></a>
 
@@ -79,7 +93,7 @@ Nearest-neighbour search возвращает похожее по выбранн
 
 ### Усреднить и normalize два tokens
 
-table содержит vectors (3,0),(0,3); ids=[0,1], dimension=2.
+table содержит два vectors (3, 0) и (0, 3), ids=[0, 1] выбирает оба. Dimension равна 2, включено усреднение с normalization.
 
 ```lmx
 out :[2]float
@@ -89,7 +103,7 @@ Standard\assert(math.fabsf(out[1] - out[0]) < 1e-6)
 Standard\assert(math.fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)
 ```
 
-Output (1/√2,1/√2) имеет длину 1.
+Две координаты совпадают и близки к 1/√2; сумма их квадратов подтверждает единичную длину.
 
 Полный пример: [more\_science\_mean\_token\_vector.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_mean_token_vector.lm3&lang=ru#line-16).
 
@@ -99,11 +113,17 @@ Output (1/√2,1/√2) имеет длину 1.
 
 Output (1/√2,1/√2) имеет длину 1.
 
-## Mean pooling можно посчитать вручную
+## Выбрать, какую близость измерять
 
-В примере token vectors (3, 0) и (0, 3) дают mean (1.5, 1.5). Normalization — приведение длины к 1 — превращает его в (1/√2, 1/√2). Такое mean pooling, усреднение нескольких vectors, не сохраняет порядок tokens: перестановка не изменит результат. Это конкретное ограничение выбранного encoder, а не свойство всех embeddings.
+L2 distance — обычная геометрическая длина разности vectors. Между (1, 2) и (4, 6) получается √(3²+4²) = 5. Cosine similarity сравнивает направления через cosine угла; cosine distance часто определяется как 1 минус эта величина. Изменение длины ненулевого vector тогда не меняет его направление.
 
-<a id="reading-quote-3"></a>
+Vector database хранит представления и помогает искать соседей. SQLite с расширением sqlite-vec позволяет вычислить расстояние прямо в запросе. Выбранная мера и normalization входят в соглашение о поиске, а не подменяют смысл модели.
+
+<a id="reading-connection-sql"></a>
+
+В [SQL — языке запросов к таблицам](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-content) similarity можно сочетать с обычными условиями по дате или языку. Найденный vector остаётся связан с записью исходного документа.
+
+<a id="reading-quote-2"></a>
 
 > Вычисляет cosine distance между vectors a и b.
 
@@ -114,7 +134,7 @@ Output (1/√2,1/√2) имеет длину 1.
 
 ### Distance внутри SQLite
 
-database и query объявлены; sqlite-vec extension подключается к этой database.
+Создаётся SQLite database в памяти, к ней подключается sqlite-vec. Query запрашивает L2 distance для двух заданных vectors.
 
 ```lmx
 Standard\assert(db.sql\open(":memory:", @database) = SqliteNative.SQLITE_OK())
@@ -125,7 +145,7 @@ Standard\assert(db.sql\step(query) = SqliteNative.SQLITE_DONE())
 Standard\assert(db.sql\finalize(query) = SqliteNative.SQLITE_OK() && db.sql\close(database) = SqliteNative.SQLITE_OK())
 ```
 
-L2 distance между (1,2) и (4,6) равен 5.
+Результат равен 5. После чтения строки проверяется завершение запроса и закрывается database.
 
 Полный пример: [more\_data\_sqlite\_vec\_distance.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_sqlite_vec_distance.lm3&lang=ru#line-10).
 
@@ -135,15 +155,17 @@ L2 distance между (1,2) и (4,6) равен 5.
 
 L2 distance между (1,2) и (4,6) равен 5.
 
-## Distance и поиск требуют общей договорённости
+## Вернуться от чисел к найденному объекту
 
-L2 distance между (1, 2) и (4, 6) равен 5. Cosine distance сравнивает направления и иначе относится к длине vectors. В vector database, хранилище с поиском по vectors, query и documents должны использовать одну совместимую embedding model и dimension. Metadata filters, ограничения по обычным полям, дополняют близость: соседний по смыслу документ может иметь неподходящую дату, язык или источник.
+В последнем примере обычная геометрия отдельно показывает length и direction. Difference — разность координат — имеет длину 5; normalization делает её длину равной 1, а умножение на 2 задаёт шаг в том же направлении. Для этого не требуется языковая модель.
+
+В поиске следующий шаг другой: открыть исходный документ, связанный с найденным vector, и проверить его пригодность. При смене модели представления пересчитывают согласованно. Качество оценивают по реальным вопросам и полезным документам, а не только по привлекательным группам на рисунке.
 
 <a id="reading-example-embeddings-lmx-3"></a>
 
 ### Length и direction отдельно
 
-start=(1,2,3), target=(4,6,3); output vectors объявлены.
+start=(1, 2, 3), target=(4, 6, 3). difference, direction и step выделены для последовательных результатов.
 
 ```lmx
 math.linear\linmath\vec3_sub(difference target start)
@@ -153,7 +175,7 @@ math.linear\linmath\vec3_norm(direction difference)
 math.linear\linmath\vec3_scale(step direction 2.0)
 ```
 
-Это geometric illustration normalization, без языковой embedding model.
+Положительная длина разрешает normalization; step затем задаёт перемещение длиной 2 в найденном направлении.
 
 Полный пример: [linmath-unit-direction.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-unit-direction.lm3&lang=ru#line-13).
 
@@ -165,7 +187,7 @@ math.linear\linmath\vec3_scale(step direction 2.0)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Измерения, пространство и обучение / Машинное обучение](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-learning) · [Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru#reading-connection-embeddings) · [Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-connection-embeddings)
+**К разделам занимательного чтения:** [Измерения, пространство и обучение / Машинное обучение](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-learning) · [Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru#reading-connection-embeddings) · [Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-connection-embeddings) · [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-embeddings) · [Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-connection-embeddings) · [Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-connection-embeddings)
 
 <details>
 <summary>К разделам полной справки (8)</summary>
@@ -202,11 +224,11 @@ math.linear\linmath\vec3_scale(step direction 2.0)
 
 <a id="reading-source-2"></a>
 
-2. Word embedding — перевод [Методы построения такого отображения включают neural networks, dimensionality…](https://en.wikipedia.org/w/index.php?title=Word_embedding&oldid=1391467987#mw-content-text).
+2. sqlite-vec: cosine distance — перевод [Вычисляет cosine distance между vectors a и b…](https://alexgarcia.xyz/sqlite-vec/api-reference.html#vec-distance-cosine-a-b).
 
 <a id="reading-source-3"></a>
 
-3. sqlite-vec: cosine distance — перевод [Вычисляет cosine distance между vectors a и b…](https://alexgarcia.xyz/sqlite-vec/api-reference.html#vec-distance-cosine-a-b).
+3. Keras: Embedding layer — перевод [Превращает…](https://keras.io/api/layers/core_layers/embedding/#embedding-class).
 
 <details>
 <summary>Связанные материалы (9)</summary>
@@ -227,5 +249,7 @@ math.linear\linmath\vec3_scale(step direction 2.0)
 Wikipedia contributors: [Word embedding — авторы и история изменений](https://en.wikipedia.org/wiki/Word_embedding?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Alex Garcia: [sqlite-vec: cosine distance](https://alexgarcia.xyz/sqlite-vec/api-reference.html). [Условия источника](https://alexgarcia.xyz/sqlite-vec/api-reference.html#vec-distance-cosine-a-b).
+
+Keras contributors: [Keras: Embedding layer](https://keras.io/api/layers/core_layers/embedding/).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

@@ -101,21 +101,88 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Programs, memory and execution / Program foundations](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-runtime) · [How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-connection-memory) · [How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-connection-memory) · [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-memory)
+<details>
+<summary>Back to Reading for the Curious (15)</summary>
+
+**index.en.md**
+
+- [Programs, memory and execution / Program foundations](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-runtime)
+
+**arrays-lists.en.md**
+
+- [How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-connection-memory)
+
+**tilemaps.en.md**
+
+- [How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-connection-memory)
+
+**events-async.en.md**
+
+- [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-memory)
+
+**jit-executables.en.md**
+
+- [How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en#reading-connection-memory)
+
+**json.en.md**
+
+- [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-memory)
+
+**xml.en.md**
+
+- [How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en#reading-connection-memory)
+
+**compression.en.md**
+
+- [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-memory)
+
+**document-database.en.md**
+
+- [How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-connection-memory)
+
+**sockets.en.md**
+
+- [How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-connection-memory)
+
+**ssh-files.en.md**
+
+- [How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en#reading-connection-memory)
+
+**encryption.en.md**
+
+- [How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-connection-memory)
+
+**keys-randomness.en.md**
+
+- [Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-connection-memory)
+
+**sprites.en.md**
+
+- [How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-connection-memory)
+
+**video-frames.en.md**
+
+- [How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-connection-memory)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How a program allocates memory and releases it after use
 
-A tree has disappeared from the game world. When can its model memory be reused if the impact sound and rendering queue still refer to it?
+A tree has disappeared from the game world, but the impact sound and rendering queue still refer to its model. Its memory can be released only after the last such use. This small story joins two questions: where an object is stored and how long it is needed.
 
-## Space and time
+## Allocation and lifetime
 
-Allocation gives a program a region of bytes for a period of time. Size answers “how much”; lifetime answers “until which event”. A pointer locates a region but does not by itself prove that the object still exists. Picture the owner—the part of the program responsible for the object’s lifetime—and every temporary user. Releasing memory must respect that agreement.
+Allocation obtains a region of memory; lifetime is the period during which an object exists and may be used. The region is measured in bytes. A pointer holds an address used to locate the object, but keeping an address does not extend its life. The owner is the part of the program responsible for ending that life; ownership describes how this responsibility is assigned. In the definition below, memory management brings allocation and later release together: both concern the same object.
 
 <a id="reading-connection-events-async"></a>
 
-An [asynchronous operation](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content) may access an object after the request, and its lifetime must cover that later access.
+An [asynchronous operation](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content) produces its result after work begins. A deferred use of an object must still fall within its lifetime.
+
+<a id="reading-connection-sockets"></a>
+
+When [sending a message](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-content), buffer lifetime depends on the library contract, not merely on send returning.
 
 <a id="reading-figure-1"></a>
 
@@ -132,13 +199,21 @@ The source connects allocation with its equally important counterpart: returning
 [a form of resource management applied to computer…](https://en.wikipedia.org/wiki/Memory_management#:~:text=Memory%20management%20%28also%20dynamic%20memory%20management).
 
 
-## Free does not always mean usable
+## Why free space may still be insufficient
 
-Deleting several objects may leave many small gaps. Their total size can be large while no contiguous region fits a particular array. An arena addresses a different problem: objects belonging to one phase are allocated together and released together. That suits a game frame, provided nothing that survives the frame refers into the discarded arena.
+An allocator finds and supplies a suitable region. The quotation calls its shared reserve a heap; a pool is a reserve serving several allocations. Removing objects can leave separate gaps: an array, a sequence of uniformly laid-out elements, needs one sufficiently large contiguous region. This breaking up of free space is fragmentation. An arena organizes memory around another idea: objects belonging to one phase are collected and released together. This suits a game frame if surviving objects no longer refer into that arena.
 
 <a id="reading-connection-tilemaps"></a>
 
-A [tile map](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-content) can store small identifiers for shared images: many cells use one resource set.
+In a [tile map](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-content), a map built from repeated small images, cells can store only shared picture IDs. Many objects then use one resource collection.
+
+<a id="reading-connection-sprites"></a>
+
+A [texture atlas](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content) combines many sprite pictures on one sheet. One resource can serve many objects, so release depends on their use rather than the number of pictures created.
+
+<a id="reading-connection-video-frames"></a>
+
+A [video decoder](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-content) reconstructs pictures and often reuses working storage. Its output shows why an address and permission to retain data indefinitely are different things.
 
 <a id="reading-figure-2"></a>
 
@@ -155,13 +230,25 @@ Heap allocation chooses an available region from a pool whose occupied and free 
 [some parts of the heap are in use…](https://en.wikipedia.org/wiki/Memory_management#:~:text=The%20task%20of%20fulfilling%20an%20allocation%20request).
 
 
-## Copying has a cost too
+## What changes when storage grows
 
-A growing array may move into a larger region and copy its contents. Previously saved addresses can then become invalid. Placement also has an alignment requirement: data must begin at an address divisible by a specified number of bytes. When reading a buffer API, look for growth, alignment, ownership and allocation failure rules; ownership determines who is responsible for releasing the data. These explain more than an operation name: they tell you which surrounding actions remain valid after the operation.
+When an array outgrows its region, the allocator may obtain a new one and move the elements. Capacity is the number of slots for which storage has been allocated; length is the number of meaningful elements. The data has moved, while previously saved pointers still hold the old addresses. A growth operation therefore needs rules for updating references. The beginning of the region has a constraint too: alignment specifies which multiples are valid addresses. A buffer, a region used to hold data temporarily, must meet size, alignment and lifetime requirements together. In the diagram, follow the address as well as the values being moved.
 
 <a id="reading-connection-arrays-lists"></a>
 
 Growing an [array](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content) can move its elements, so saved addresses depend on its storage rules.
+
+<a id="reading-connection-document-database"></a>
+
+A [database cursor](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-content), an object for reading results in sequence, may replace its internal buffer on the next step; long-term retention needs an independent copy.
+
+<a id="reading-connection-encryption"></a>
+
+Each copy of a [secret key](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-content), secret data for a cryptographic operation, has its own lifetime and designated clearing operation.
+
+<a id="reading-connection-keys-randomness"></a>
+
+For [key buffers](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-content), memory regions holding keys, ending their lifetime includes the library’s designated clearing of those regions.
 
 <a id="reading-figure-3"></a>
 
@@ -169,9 +256,9 @@ Growing an [array](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#read
 
 In this relocation, three values are copied into a larger region. A saved pointer still contains the old address; once the old region is released, that pointer cannot be used.
 
-## An allocator has an owner too
+## One memory reserve, several users
 
-A pool is a reserve serving multiple allocations. TLSF organizes the search for a suitable block within it; the pool size and a live object’s size remain different quantities. The pool must outlive every pointer handed out from it. When several threads, or execution streams, share an allocator, synchronization needs its own agreement: a fast block search does not make shared state safe. [TLSF](https://github.com/mattconte/tlsf#caveats).
+TLSF (Two-Level Segregated Fit) is an allocator that groups free blocks by size to find a suitable one in a pool. Its backing buffer, the region supplying those blocks, must remain alive while any allocated object survives. If several threads, separate execution sequences, share the allocator, their accesses must be coordinated. This is the point of the TLSF author’s warning below: thread safety concerns correct joint use by threads, not merely fast block selection. [TLSF usage conditions](https://github.com/mattconte/tlsf#caveats).
 
 <a id="reading-quote-3"></a>
 
@@ -218,9 +305,36 @@ The allocator may round the size. This number describes the allocated block; it 
 
 This illustrative array distinguishes the concepts; it does not promise a particular TLSF block size.
 
-## Keep size, occupancy and lifetime separate
+## Storage obtained; data still needs to be created
 
-Capacity is allocated room; length is the number of meaningful elements. An eight-slot array containing three records has capacity 8 and length 3. Extra space from allocator rounding does not become initialized data. A useful order is to check allocation, construct the data, finish every use, then release once. This ties the API’s size values to the life of an actual object.
+An eight-slot array holding three records has capacity 8 and length 3. Obtaining storage does not by itself fill it with meaningful data: for example, the malloc documentation explicitly excludes initialization, the initial setting of contents. The tree’s story now comes full circle: check allocation, create the model, finish every use and return the region to the allocator that supplied it. Release ends the lifetime but does not erase every copy of the address.
+
+<a id="reading-connection-jit-executables"></a>
+
+The same lifetime boundary applies to [generated code](../read.html?doc=html/reading/jit-executables.en.md&lang=en#reading-content): temporary compiler data can be released before a function that remains callable.
+
+<a id="reading-connection-json"></a>
+
+In a [JSON tree](../read.html?doc=html/reading/json.en.md&lang=en#reading-content), a tree of data, a located field may use storage belonging to the whole tree. Saving its address is not enough to outlive removal of the root.
+
+<a id="reading-connection-xml"></a>
+
+An attribute, a property in [XML](../read.html?doc=html/reading/xml.en.md&lang=en#reading-content), may keep its text within the document: before saving it for later work, check who keeps the original tree alive.
+
+<a id="reading-connection-compression"></a>
+
+With [compression, encoding data more compactly](../read.html?doc=html/reading/compression.en.md&lang=en#reading-content), buffer capacity is reserved beforehand and the actual result length is obtained after the call.
+
+<a id="reading-connection-ssh-files"></a>
+
+When [reading a file through SFTP](../read.html?doc=html/reading/ssh-files.en.md&lang=en#reading-content), a remote-file protocol, a call may fill only part of a buffer; the remainder does not become file data.
+
+<a id="reading-quote-4"></a>
+
+> The memory is not initialized.
+
+[The memory…](https://man7.org/linux/man-pages/man3/malloc.3.html#DESCRIPTION).
+
 
 <a id="reading-example-memory-release"></a>
 
@@ -245,7 +359,70 @@ Release returns storage to the allocator. It does not extend the lifetime of sav
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Programs, memory and execution / Program foundations](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-runtime) · [How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-connection-memory) · [How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-connection-memory) · [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-memory)
+<details>
+<summary>Back to Reading for the Curious (15)</summary>
+
+**index.en.md**
+
+- [Programs, memory and execution / Program foundations](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-runtime)
+
+**arrays-lists.en.md**
+
+- [How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-connection-memory)
+
+**tilemaps.en.md**
+
+- [How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-connection-memory)
+
+**events-async.en.md**
+
+- [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-memory)
+
+**jit-executables.en.md**
+
+- [How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en#reading-connection-memory)
+
+**json.en.md**
+
+- [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-memory)
+
+**xml.en.md**
+
+- [How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en#reading-connection-memory)
+
+**compression.en.md**
+
+- [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-memory)
+
+**document-database.en.md**
+
+- [How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-connection-memory)
+
+**sockets.en.md**
+
+- [How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-connection-memory)
+
+**ssh-files.en.md**
+
+- [How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en#reading-connection-memory)
+
+**encryption.en.md**
+
+- [How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-connection-memory)
+
+**keys-randomness.en.md**
+
+- [Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-connection-memory)
+
+**sprites.en.md**
+
+- [How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-connection-memory)
+
+**video-frames.en.md**
+
+- [How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-connection-memory)
+
+</details>
 
 <details>
 <summary>Back to the full reference (294)</summary>
@@ -601,6 +778,10 @@ Sources, translations and rights
 
 3. TLSF — Caveats — [Not designed to be thread safe; the user…](https://github.com/mattconte/tlsf#caveats).
 
+<a id="reading-source-4"></a>
+
+4. Linux man-pages — malloc — [The memory…](https://man7.org/linux/man-pages/man3/malloc.3.html#DESCRIPTION).
+
 <details>
 <summary>Related materials (95)</summary>
 
@@ -706,5 +887,7 @@ Sources, translations and rights
 Wikipedia contributors: [Memory management — contributors and revision history](https://en.wikipedia.org/wiki/Memory_management?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Matthew Conte and TLSF contributors: [TLSF — Caveats](https://github.com/mattconte/tlsf). [Source terms](https://github.com/mattconte/tlsf/blob/master/README.md).
+
+Linux man-pages project: [Linux man-pages — malloc](https://man7.org/linux/man-pages/man3/malloc.3.html). [Source terms](https://www.kernel.org/doc/man-pages/licenses.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

@@ -349,17 +349,70 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Числа и вычислительные методы / Представление чисел](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-representation) · [Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-connection-floating-point) · [Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-connection-floating-point)
+<details>
+<summary>К разделам занимательного чтения (10)</summary>
+
+**index.ru.md**
+
+- [Числа и вычислительные методы / Представление чисел](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-representation)
+
+**big-integers.ru.md**
+
+- [Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-connection-floating-point)
+
+**optimization.ru.md**
+
+- [Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-connection-floating-point)
+
+**json.ru.md**
+
+- [Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-connection-floating-point)
+
+**spreadsheets.ru.md**
+
+- [Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-connection-floating-point)
+
+**scientific-arrays.ru.md**
+
+- [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-floating-point)
+
+**astronomy.ru.md**
+
+- [Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru#reading-connection-floating-point)
+
+**sensor-fusion.ru.md**
+
+- [Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-connection-floating-point)
+
+**neural-networks.ru.md**
+
+- [Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru#reading-connection-floating-point)
+
+**digital-audio.ru.md**
+
+- [Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-connection-floating-point)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как floating-point, decimal и fixed-point ограничивают точность
 
-Floating-point — запись числа со значащей частью и масштабом, похожая на научную запись. Она охватывает очень разные величины, но сохраняет ограниченное число значащих цифр.
+Floating-point хранит число как значащие цифры и масштаб, примерно как запись 1.25 × 10³. Так в небольшом объёме памяти помещаются очень разные величины. Цена этого удобства — промежутки между числами: сохранить можно далеко не каждое математическое значение.
 
-## Расстояние между числами меняется
+## Из чего складывается число
 
-Significand хранит значащие цифры, exponent задаёт степень основания. При больших величинах соседние представимые числа дальше друг от друга. Поэтому небольшая прибавка иногда не меняет сохранённое значение. IEEE 754 описывает форматы и правила арифметики, включая специальные значения. Разрядность влияет и на диапазон, и на точность, а не только на размер в памяти.
+Significand — значащая часть, например 1.25; exponent — показатель степени, задающий масштаб. В binary floating-point основание равно двум. Отдельно хранится знак. Стандарт IEEE 754 описывает распространённые форматы и правила действий над ними.
+
+При увеличении масштаба увеличивается и расстояние между соседними представимыми значениями. Поэтому одна и та же маленькая прибавка заметна рядом с единицей и может исчезнуть рядом с очень большим числом.
+
+<a id="reading-connection-json"></a>
+
+[JSON](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-content) может передать все цифры большого целого, а выбранный тип получателя — округлить его. Формат записи и точность вычислений проверяют отдельно.
+
+<a id="reading-connection-astronomy"></a>
+
+Большой номер дня и маленькая доля секунды встречаются вместе в [Julian date — непрерывном счёте суток](../read.html?doc=html/reading/astronomy.ru.md&lang=ru#reading-content). Астрономические библиотеки разделяют дату на две части, чтобы сохранить малые изменения.
 
 <a id="reading-figure-1"></a>
 
@@ -374,13 +427,19 @@ Significand хранит значащие цифры, exponent задаёт ст
 перевод [В вычислениях floating-point arithmetic — арифметика над подмножествами…](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
 
 
-## Округление участвует в вычислении
+## Как результат попадает между отметками
 
-Результат операции часто приходится округлять к представимому числу. Ошибка может накапливаться, особенно при вычитании близких величин. Перестановка операций тоже способна изменить ответ. При сравнении результатов полезно учитывать масштаб и смысл задачи: один фиксированный допуск не подходит одинаково для микроскопических расстояний и огромных сумм.
+Rounding — округление — выбирает представимое значение для результата, оказавшегося между отметками этой сетки. Её местный шаг называют ULP, unit in the last place. В binary64, 64-bit формате, следующий после 1 результат находится на расстоянии 2⁻⁵². Прибавка 2⁻⁵³ попадает ровно посередине.
+
+Правило round-to-nearest, ties-to-even выбирает ближайшую отметку, а при равенстве — значение с чётным последним двоичным разрядом. Поэтому в примере получится 1. Inexact flag — признак неточного представления — сообщает о состоявшемся округлении.
 
 <a id="reading-connection-optimization"></a>
 
-При [optimization](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-content) округление и масштаб параметров могут менять оценку того, стал ли следующий шаг лучше.
+При [optimization, подборе параметров по численной оценке](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-content), маленький шаг должен действительно менять сохранённое число. Иначе округление может скрыть предложенное улучшение.
+
+<a id="reading-connection-digital-audio"></a>
+
+В [digital audio](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-content) переход от float к целочисленным samples, звуковым отсчётам, делает округление слышимым. Числовое представление влияет на результат даже при неизменной сетке времени.
 
 <a id="reading-figure-2"></a>
 
@@ -395,13 +454,30 @@ Significand хранит значащие цифры, exponent задаёт ст
 перевод [Floating-point operations, например сложение и деление, приближают соответствующие…](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
 
 
-## Представление выбирают под задачу
+<a id="reading-quote-3"></a>
 
-Decimal arithmetic удобно отражает десятичные величины, но также имеет правила точности и округления. Fixed-point хранит целое число при заранее выбранном масштабе, делая шаг представления постоянным. Ни один вариант не отменяет ограничения диапазона. Перед выбором полезно выписать допустимые величины, нужный шаг и порядок преобразования между внутренним числом и отображаемым текстом.
+> Округление к ближайшему; при равенстве — к чётному
+
+перевод [Округление к ближайшему; при равенстве — к чётному…](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html#section_6_1).
+
+
+## Заранее выбрать нужный шаг
+
+Если важен постоянный шаг, подходит fixed-point: целое число хранит количество одинаковых долей. При scale 100 значение 1234 означает 12.34. В формате Q16.16 под дробную часть отведены 16 двоичных разрядов, поэтому шаг равен 2⁻¹⁶.
+
+Floating-point удобнее, когда величины меняются на много порядков. При сравнении вычислений задают tolerance — допустимое отклонение с учётом масштаба задачи. Округление участвует в каждом шаге, поэтому изменение порядка операций тоже способно изменить ответ.
 
 <a id="reading-connection-big-integers"></a>
 
-Когда нужна точность целого результата, [big integers](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-content) предлагают другую модель: число частей растёт вместо округления значащих цифр.
+Когда все цифры целого результата должны сохраниться, [big integer — целое с расширяемой записью](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-content) наращивает число частей вместо округления значащих цифр.
+
+<a id="reading-connection-scientific-arrays"></a>
+
+При передаче [scientific arrays](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-content), массивов измерений с описанием осей, проверяют тип элементов, единицы и порядок осей вместе с числом bytes.
+
+<a id="reading-connection-sensor-fusion"></a>
+
+Fixed-point встречается в [sensor fusion — объединении измерений в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-content). Там нужно различать округление чисел и uncertainty, неопределённость самого измерения.
 
 <a id="reading-figure-3"></a>
 
@@ -413,7 +489,7 @@ Decimal arithmetic удобно отражает десятичные велич
 
 ### Половина ULP теряется с флагом
 
-SoftFloat: mode и flags сохранены, flags очищены, выбран ties-to-even; a и b — binary64 values.
+SoftFloat выполняет floating-point операции программно. Пример сохраняет настройки округления, очищает признаки предыдущих операций и выбирает ties-to-even.
 
 ```lmx
 a\v := 0x3ff0000000000000
@@ -424,7 +500,7 @@ SoftFloatNative.setRoundingMode(old_mode)
 SoftFloatNative.setExceptionFlags(old_flags)
 ```
 
-ULP — шаг между соседними значениями; 1 + 2⁻⁵³ округляется к 1 с Inexact.
+Прибавка в половину ULP округляется к 1; Inexact позволяет отличить округлённый ответ от точно представимого.
 
 Полный пример: [more\_science\_ieee\_addition\_flags.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_ieee_addition_flags.lm3&lang=ru#line-17).
 
@@ -434,22 +510,25 @@ ULP — шаг между соседними значениями; 1 + 2⁻⁵³
 
 ULP — шаг между соседними значениями; 1 + 2⁻⁵³ округляется к 1 с Inexact.
 
-## Половина шага требует правила
+## Что меняется при уменьшении формата
 
-В binary64 рядом с 1 следующее representable value находится на расстоянии 2⁻⁵². Прибавление 2⁻⁵³ попадает ровно посередине. Round-to-nearest, ties-to-even выбирает ближайшее значение, а при равенстве — вариант с чётным последним bit. SoftFloat-пример получает 1 и устанавливает inexact flag: вычисление завершилось, но точный математический результат не представим.
+Binary16, или half precision, занимает 16 bits — двоичных разрядов. Binary32 занимает 32, binary64 — 64. Более короткий формат обычно экономит память за счёт диапазона и количества сохраняемых цифр.
 
-<a id="reading-quote-3"></a>
+Число 1.5 имеет конечную двоичную запись и точно проходит преобразование в binary16. Из этого не следует, что соседние десятичные значения сохранятся так же. В примере hex 0x3E00 — шестнадцатеричная запись разрядов результата, а не новое значение числа.
 
-> Округление к ближайшему; при равенстве — к чётному
+<a id="reading-connection-spreadsheets"></a>
 
-перевод [Округление к ближайшему; при равенстве — к чётному…](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html#section_6_1).
+В [spreadsheet](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-content) формат ячейки меняет отображение, а не точность исходного типа. Это полезно помнить при чтении сумм и результатов formulas.
 
+<a id="reading-connection-neural-networks"></a>
+
+Большие наборы значений встречаются в [neural networks, сетях настраиваемых вычислений](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru#reading-content). Поэтому выбор формата затрагивает и объём памяти, и точность промежуточных ответов.
 
 <a id="reading-example-floating-point-lmx-2"></a>
 
 ### 1.5 помещается в binary16 точно
 
-fp16 преобразует числовое значение между binary32 и binary16.
+Библиотека fp16 переводит значение из binary32 в binary16 и обратно.
 
 ```lmx
 stored :uint16_t number.float\fp16_ieee_from_fp32_value(1.5)
@@ -458,7 +537,7 @@ Standard\assert(stored = 0x3E00)
 Standard\assert(restored = 1.5)
 ```
 
-Hex 0x3E00 представляет 1.5; не все float values переживут conversion точно.
+Для 1.5 обе операции точны. Другие входные значения могут округлиться или выйти за диапазон binary16.
 
 Полный пример: [more\_science\_half\_precision\_storage.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_half_precision_storage.lm3&lang=ru#line-7).
 
@@ -468,15 +547,24 @@ Hex 0x3E00 представляет 1.5; не все float values пережив
 
 Hex 0x3E00 представляет 1.5; не все float values переживут conversion точно.
 
-## Binary, decimal и fixed-point выбирают разную сетку
+## Десятичные доли и границы диапазона
 
-Half precision, 16-bit floating point, уменьшает storage ценой диапазона и точности; 1.5 всё же представляется точно. Decimal arithmetic сохраняет десятичные доли вроде 0.10 + 0.20 = 0.30 при подходящем precision. Fixed-point использует постоянный масштаб integer, например Q16.16. Ни один вариант не отменяет ограничения диапазона: сначала выбирают нужную сетку значений, затем правила rounding и overflow.
+Decimal arithmetic использует десятичное основание. При достаточной точности она сохраняет 0.10, 0.20 и их сумму 0.30 точно. Context — набор настроек арифметики — определяет точность, округление и обработку особых результатов.
+
+У каждого конечного формата остаются границы диапазона. Overflow означает, что результат вышел за верхний предел представления. Поэтому выбирают и нужный шаг, и наибольшую ожидаемую величину. В документации NumPy верхняя граница описана так:
+
+<a id="reading-quote-4"></a>
+
+> Наибольшее представимое число.
+
+перевод [Наибольшее представимое число…](https://numpy.org/doc/stable/reference/generated/numpy.finfo.html#:~:text=The%20largest%20representable%20number.).
+
 
 <a id="reading-example-floating-point-lmx-3"></a>
 
 ### Сложить decimal fractions
 
-ctx и decDouble a, b, total объявлены; text имеет 25 bytes.
+Настройки ctx и значения decDouble a, b, total подготовлены; text — buffer, область для 25 bytes выходного текста.
 
 ```lmx
 number.decimal\decContextDefault(@ctx DecNumberNative.decimal64Context())
@@ -488,7 +576,7 @@ Standard\assert(Standard\strcmp(@text[0] "0.30") = 0)
 Standard\assert(ctx\status = 0)
 ```
 
-Decimal context сохраняет сумму 0.10 + 0.20 как 0.30.
+В выбранном decimal context сумма выводится как 0.30; текстовая запись и внутреннее число выполняют разные роли.
 
 Полный пример: [more\_science\_decimal\_invoice.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_decimal_invoice.lm3&lang=ru#line-10).
 
@@ -500,7 +588,50 @@ Decimal context сохраняет сумму 0.10 + 0.20 как 0.30.
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Числа и вычислительные методы / Представление чисел](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-representation) · [Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-connection-floating-point) · [Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-connection-floating-point)
+<details>
+<summary>К разделам занимательного чтения (10)</summary>
+
+**index.ru.md**
+
+- [Числа и вычислительные методы / Представление чисел](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-representation)
+
+**big-integers.ru.md**
+
+- [Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-connection-floating-point)
+
+**optimization.ru.md**
+
+- [Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-connection-floating-point)
+
+**json.ru.md**
+
+- [Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-connection-floating-point)
+
+**spreadsheets.ru.md**
+
+- [Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-connection-floating-point)
+
+**scientific-arrays.ru.md**
+
+- [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-floating-point)
+
+**astronomy.ru.md**
+
+- [Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru#reading-connection-floating-point)
+
+**sensor-fusion.ru.md**
+
+- [Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-connection-floating-point)
+
+**neural-networks.ru.md**
+
+- [Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru#reading-connection-floating-point)
+
+**digital-audio.ru.md**
+
+- [Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-connection-floating-point)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (1972)</summary>
@@ -2582,6 +2713,10 @@ Decimal context сохраняет сумму 0.10 + 0.20 как 0.30.
 
 3. SoftFloat: rounding modes — перевод [Округление к ближайшему; при равенстве — к чётному…](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html#section_6_1).
 
+<a id="reading-source-4"></a>
+
+4. NumPy: floating-point limits — перевод [Наибольшее представимое число…](https://numpy.org/doc/stable/reference/generated/numpy.finfo.html#:~:text=The%20largest%20representable%20number.).
+
 <details>
 <summary>Связанные материалы (343)</summary>
 
@@ -2935,5 +3070,7 @@ Decimal context сохраняет сумму 0.10 + 0.20 как 0.30.
 Wikipedia contributors: [Floating-point arithmetic — авторы и история изменений](https://en.wikipedia.org/wiki/Floating-point_arithmetic?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 John R. Hauser: [SoftFloat: rounding modes](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html). [Условия источника](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html#section_6_1).
+
+NumPy Developers: [NumPy: floating-point limits](https://numpy.org/doc/stable/reference/generated/numpy.finfo.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

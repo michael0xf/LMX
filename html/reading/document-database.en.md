@@ -406,17 +406,50 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Storage, packaging and search / Databases](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-databases) · [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-document-database) · [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-document-database)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Storage, packaging and search / Databases](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-databases)
+
+**json.en.md**
+
+- [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-document-database)
+
+**sql.en.md**
+
+- [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-document-database)
+
+**key-value.en.md**
+
+- [How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-connection-document-database)
+
+**memory.en.md**
+
+- [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-document-database)
+
+**scientific-arrays.en.md**
+
+- [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-document-database)
+
+**spatial-index.en.md**
+
+- [How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-connection-document-database)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How document databases store and query flexible records
 
-One book has a translator, another belongs to a series, and a third contains a nested edition list. A document database can store these records as documents.
+One book has a translator, another belongs to a series, and a third has a list of editions. A document database stores these records as documents, collections of named fields that can contain nested records and arrays. This is useful when related information is usually read together.
 
-## Nesting stays with the data
+## Document structure and how to read it
 
-A document combines named fields, arrays and nested records. MongoDB stores documents in BSON, a binary document format with additional types beyond ordinary JSON. Flexible structure accommodates differences between records, but does not remove the application’s schema: its rules for allowed fields and values. Unknown types or inconsistent uses of one field still require coherent interpretation.
+In MongoDB, a document is stored as BSON, a binary format with data types including nested documents. JSON, its familiar textual relative, represents fields and values, but BSON has more types. A schema, rules for permitted fields, types and relationships, remains necessary with flexible structure: `year` must not silently change meaning between books.
+
+A query, a search condition, can address an individual field or a value range; a regular expression specifies a text-search pattern. Storing each record as a whole does not mean always reading every field of every record. See [MongoDB document structure](https://www.mongodb.com/docs/manual/core/document/).
 
 <a id="reading-connection-json"></a>
 
@@ -437,19 +470,48 @@ Document structure can be queried selectively instead of always returning every 
 [MongoDB supports field, range query and regular-expression searches…](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20implements%20its%20own%20query%20language%20called%20Mongo%20Query%20Language).
 
 
-## Embed or reference
+<a id="reading-quote-4"></a>
 
-Data usually read and changed together can be embedded in one record. A shared large object may be better stored separately and referenced by identifier. Embedding reduces additional reads but can duplicate information. References reduce duplication while adding accesses and consistency questions. Start with actual reading and updating patterns rather than treating either arrangement as universally preferable.
+> A document is the basic unit of data in MongoDB.
+
+[A document…](https://www.mongodb.com/docs/manual/core/document/).
+
+
+## Embedding information or leaving a reference
+
+Embedding places related data inside the document. A book’s edition list can then be read together with its title. A reference stores the identifier of a separate record: many books, for example, can share one publisher record.
+
+Embedding reduces additional reads but can create several copies of the same information. References reduce duplication while adding accesses to other records. Choose according to what is usually read and updated together. If a change must be observed as a whole, tie that atomicity requirement to the selected operation’s guarantees.
 
 <a id="reading-connection-sql"></a>
 
 [SQL](../read.html?doc=html/reading/sql.en.md&lang=en#reading-content) illustrates an alternative: shared facts reside in tables and are combined by queries.
+
+<a id="reading-connection-key-value"></a>
+
+In a [key–value model](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-content), storing values under keys, the same question arises when choosing between one structured value and several keys.
 
 <a id="reading-figure-2"></a>
 
 ![Shared data can be stored separately](images/document-database-2.en.svg)
 
 References reduce repeated shared information while adding accesses and coordinated update rules.
+
+## Copying data and distributing it serve different purposes
+
+A collection is a set of documents. Replication keeps copies of its data on several participants; each copy is a replica. Sharding distributes different portions of the set across shards, the participants storing those portions. In the passage below, the shard key is the chosen field or fields determining document placement.
+
+The diagram compares copies of one set with partitioning that set. These mechanisms can be combined, but neither makes every query inexpensive. An index, an additional lookup structure, and data placement affect how many records and participants must be read. Choose distribution together with expected queries.
+
+<a id="reading-connection-spatial-index"></a>
+
+A [spatial index](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-content), a structure for finding objects by location, first narrows geometric candidates; the final condition is checked separately.
+
+<a id="reading-figure-3"></a>
+
+![Copying a dataset and splitting it are different jobs](images/document-database-3.en.svg)
+
+Every participant in the upper row holds records 1, 2, 3. The lower row distributes them between participants: replication creates copies while sharding splits the dataset. The two arrangements can be combined, but they are not the same operation.
 
 <a id="reading-quote-2"></a>
 
@@ -460,19 +522,15 @@ The chosen shard key influences distribution, so scaling is tied to data and que
 [MongoDB scales horizontally using sharding…](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20scales%20horizontally%20using%20sharding.).
 
 
-## Queries still need a plan
+## How to read results gradually
 
-A nested-field query may use an index or scan many documents. An aggregation pipeline transforms a record set through stages such as filtering and grouping. Replication maintains copies of data on several participants; sharding distributes different portions of the dataset among them. These address distinct availability and distribution concerns. Neither makes every query inexpensive or automatically supplies atomicity, where a related change is observed as a whole. Size limits and input validation still matter.
+A cursor is an object for sequentially traversing a result set. The driver, the library communicating with the database, can fetch documents in batches as the cursor advances, avoiding loading the entire set beforehand. The lifetime of the current document then becomes part of the reading contract.
 
-<a id="reading-figure-3"></a>
+In the MongoDB C driver, the document is borrowed: the driver owns its memory and the application temporarily reads it. The next `next` can replace the internal buffer. Retaining a document longer needs an independent copy. For an ordinary non-tailable cursor, which does not wait indefinitely for new records, `false` requires distinguishing exhaustion from failure. See [cursor lifecycle](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle).
 
-![Copying a dataset and splitting it are different jobs](images/document-database-3.en.svg)
+<a id="reading-connection-memory"></a>
 
-Every participant in the upper row holds records 1, 2, 3. The lower row distributes them between participants: replication creates copies while sharding splits the dataset. The two arrangements can be combined, but they are not the same operation.
-
-## A cursor brings results in stages
-
-A cursor need not hold the complete result set at once. A driver can fetch batches of documents as iteration advances. This reduces memory pressure but makes the current document’s lifetime important: advancing can replace an internal buffer. Processing must finish using the current document or create an independent copy before taking the next step. [MongoDB cursor](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle).
+A borrowed document’s lifetime follows [memory ownership](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content), responsibility for keeping and releasing memory; retaining a pointer does not itself prolong data lifetime.
 
 <a id="reading-quote-3"></a>
 
@@ -485,7 +543,7 @@ A cursor need not hold the complete result set at once. A driver can fetch batch
 
 ### Describe a query and obtain a cursor
 
-The fragment opens a client, takes the moons collection, and finds with an empty filter. options and read_preferences are 0: no extra settings.
+The client addresses MongoDB on this computer (`127.0.0.1`), selects collection `moons` in database `sky` and supplies an empty filter with no selection conditions. The final zeros add no settings.
 
 ```lmx
 db.document\mongo_c_driver\mongoc_init()
@@ -497,7 +555,7 @@ filter := document.bson\mongo_c_driver\bson_new()
 db.document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter 0 0)
 ```
 
-The result is a cursor, an object for reading results sequentially. Obtaining it does not mean every document is loaded or the query has completed successfully.
+After checking results, the program obtains a cursor. Creating it does not mean the query has finished; data and possible errors can arrive during iteration.
 
 <a id="reading-figure-4"></a>
 
@@ -509,14 +567,14 @@ An error may emerge while advancing the cursor rather than only at creation.
 
 ### Obtain the next document
 
-documentOut receives the borrowed bson_t. cursor was created by the preceding find.
+`cursor` already exists. `documentOut` receives a borrowed pointer, a temporary reference to the current document whose memory is managed by the driver.
 
 ```lmx
 documentOut :@document.bson\mongo_c_driver\bson_t
 db.document\mongo_c_driver\mongoc_cursor_next(cursor @documentOut)
 ```
 
-True supplies the current document. Borrowed data remain valid until the next next call or cursor destruction; longer retention requires an independent copy.
+`true` makes the current document available. Process or copy it before the next `next`; destroying the cursor also ends the reference’s lifetime.
 
 <a id="reading-figure-5"></a>
 
@@ -524,22 +582,28 @@ True supplies the current document. Borrowed data remain valid until the next ne
 
 A borrowed pointer does not preserve A beyond the next next call.
 
-## Aggregation changes data through stages
+## From matching records to a summary
 
-An aggregation pipeline selects, transforms and groups documents in stages. It might select one station’s measurements, group them by day, then calculate an average. Stage order determines meaning and intermediate-data volume. An index, a lookup structure, helps some operations; nested documents do not remove the need to consider the query plan. Check what enters each stage and the resulting data types.
+An aggregation pipeline is a sequence of document transformations. It might select one station’s measurements, group them by day and calculate an average. Each stage receives the previous stage’s output; ordering changes both meaning and intermediate-data volume.
+
+Before averaging, establish how missing measurements and units are represented. A fast query that misinterprets a field still produces the wrong result. Check input documents, the execution plan and the final value’s type. That last step depends on the same schema rules with which reading began.
+
+<a id="reading-connection-scientific-arrays"></a>
+
+Averaging measurements especially requires defined [missing values](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-content), explicit representations of absent observations.
 
 <a id="reading-example-document-database-error"></a>
 
 ### Distinguish completion from failure
 
-error is a writable bson_error_t. cursor has already returned false from cursor_next.
+An ordinary cursor returned `false` from `cursor_next`. Now `error` receives details of a possible failure.
 
 ```lmx
 error :document.bson\mongo_c_driver\bson_error_t
 db.document\mongo_c_driver\mongoc_cursor_error(cursor @error)
 ```
 
-No error means the cursor is exhausted. An error means the result is incomplete; previously seen documents do not prove the query completed.
+Without an error, results are exhausted. With an error, the query did not finish normally; previously read documents do not establish that the set is complete.
 
 <a id="reading-figure-6"></a>
 
@@ -549,7 +613,38 @@ This is an ordinary non-tailable cursor: exhaustion and query failure require di
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Storage, packaging and search / Databases](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-databases) · [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-document-database) · [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-document-database)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Storage, packaging and search / Databases](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-databases)
+
+**json.en.md**
+
+- [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-document-database)
+
+**sql.en.md**
+
+- [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-document-database)
+
+**key-value.en.md**
+
+- [How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-connection-document-database)
+
+**memory.en.md**
+
+- [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-document-database)
+
+**scientific-arrays.en.md**
+
+- [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-document-database)
+
+**spatial-index.en.md**
+
+- [How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-connection-document-database)
+
+</details>
 
 <details>
 <summary>Back to the full reference (1770)</summary>
@@ -2369,6 +2464,10 @@ Sources, translations and rights
 
 3. MongoDB C driver — mongoc\_cursor\_next — [The bson objects set in this function are…](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle).
 
+<a id="reading-source-4"></a>
+
+4. MongoDB — Documents — [A document…](https://www.mongodb.com/docs/manual/core/document/).
+
 <details>
 <summary>Related materials (400)</summary>
 
@@ -2779,5 +2878,7 @@ Sources, translations and rights
 Wikipedia contributors: [MongoDB — contributors and revision history](https://en.wikipedia.org/wiki/MongoDB?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 MongoDB C Driver contributors: [MongoDB C driver — mongoc\_cursor\_next](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html). [Source terms](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle).
+
+MongoDB documentation contributors: [MongoDB — Documents](https://www.mongodb.com/docs/manual/core/document/). [Source terms](https://www.mongodb.com/legal/legal-notices).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

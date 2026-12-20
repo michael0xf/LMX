@@ -26,21 +26,48 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Text, documents and formats / Structured documents](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-structured) · [How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-connection-xml) · [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-xml)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Text, documents and formats / Structured documents](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-structured)
+
+**patterns-parsing.en.md**
+
+- [How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-connection-xml)
+
+**html-dom.en.md**
+
+- [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-xml)
+
+**memory.en.md**
+
+- [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-xml)
+
+**binary-messages.en.md**
+
+- [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-xml)
+
+**pdf-print.en.md**
+
+- [How PDF preserves the arrangement of text and pictures on a page](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-connection-xml)
+
+**spreadsheets.en.md**
+
+- [How spreadsheet files store cells, sheets and their relationships](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-connection-xml)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How XML stores a document tree and lets you select its parts
 
-A book contains chapters, paragraphs and emphasised words inside sentences. XML can preserve that nesting together with names for its parts.
+A book has chapters, paragraphs and emphasized words inside sentences. XML (Extensible Markup Language) is a markup language that preserves this structure with named parts. One representation can serve both a person reading the book and a program locating its chapters.
 
-## Markup builds a tree
+## Names and nesting build a document
 
-An element is a named part of the document marked by tags such as `<chapter>` and `</chapter>`. Elements form a nested structure, attributes supply named properties in an opening tag, and text supplies content. Text and child elements can alternate within one paragraph: this is mixed content. Namespaces distinguish identically spelled names from different vocabularies. A sequence of tags alone does not define a subject domain; that comes from the document’s contract.
-
-<a id="reading-connection-html-dom"></a>
-
-A [DOM](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-content) also represents a document as a tree; node meaning and processing rules depend on the format and environment.
+An element is a named part delimited by tags such as `<chapter>` and `</chapter>`. An attribute gives a property in an opening tag, while the content may contain text and other elements. Alternating text and elements is mixed content. A node is one item in the resulting tree: an element, text or another structural part. A namespace distinguishes names from different vocabularies: the same local name can belong to different namespaces. Encoding specifies how characters become bytes, separately from nesting itself. [How XML namespaces qualify names](https://www.w3.org/TR/REC-xml-names/#dt-expname).
 
 <a id="reading-figure-1"></a>
 
@@ -57,13 +84,21 @@ XML provides a shared structural notation whose rules are specified independentl
 [for storing, transmitting, and reconstructing data…](https://en.wikipedia.org/wiki/XML#:~:text=Extensible%20Markup%20Language%20%28XML%29%20is%20a%20markup%20language).
 
 
-## A whole tree or a stream
+## Keep a tree or follow events
 
-A parser can build an in-memory tree that is convenient to navigate and modify. Another approach reports events as input is read, using less memory for a large document. The task determines the choice: editing an arbitrary chapter differs from counting records. XPath is a language for selecting nodes, the parts of this tree, by position and properties rather than by similar-looking text. A schema defines allowed elements, types and ordering: it supplies rules for checking the resulting structure.
+A parser reads the document’s structure. It may build a tree for repeated traversal or report events while reading: start element, text, end element. SAX (Simple API for XML) is an interface for event-based parsing; Expat uses this approach. The DOM (Document Object Model) represents a document as program-accessible tree nodes. The task guides the choice: chapters can be counted sequentially, while editing an arbitrary chapter is easier with a tree. A schema specifies permitted structure and values; XSD denotes the XML Schema language, and validation checks compliance with those rules. Metadata, information about data such as names and attributes, helps interpret the content but does not replace validation.
 
 <a id="reading-connection-patterns-parsing"></a>
 
 A [parser](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-content) recovers nesting; schema validation adds a different check.
+
+<a id="reading-connection-html-dom"></a>
+
+The [HTML DOM](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-content) also represents a document as a tree. Node construction depends on the format: HTML and XML handle their source notation differently.
+
+<a id="reading-connection-binary-messages"></a>
+
+Sequential XML reading and [binary messages](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content) share a state question: what has been recognized, which boundary is expected and when the record is complete.
 
 <a id="reading-figure-3"></a>
 
@@ -80,9 +115,9 @@ The document structure and a schema add distinct layers: labelled content and ru
 [XML labels, categorizes, and structurally organizes information…](https://en.wikipedia.org/wiki/XML#:~:text=As%20a%20markup%20language%2C%20XML%20labels).
 
 
-## Well-formed and valid are different checks
+## Well-formed syntax and a valid document
 
-Matching opening and closing tags establish structural well-formedness. Schema validation then checks whether that structure conforms to the chosen document format. External entities and references need an explicit loading policy: parsing a local file should not unexpectedly mean reading arbitrary resources. Size, nesting depth and content expansion also deserve limits appropriate to the application.
+Well-formed XML obeys syntax: tags are properly nested, names agree and character representations are permitted. Schema validation asks a narrower question, such as whether this element is allowed inside chapter. An external entity can refer to content outside the document; loading such resources, nesting depth and expanded text size therefore need explicit rules. [XML’s document-structure section](https://www.w3.org/TR/xml/#sec-well-formed).
 
 <a id="reading-figure-2"></a>
 
@@ -90,9 +125,13 @@ Matching opening and closing tags establish structural well-formedness. Schema v
 
 Successful parsing and conformance to a selected schema are separate checks.
 
-## A tree query differs from a reference to a location
+## From the root to the required place
 
-XPath selects nodes through structure and conditions; XPointer combines a reference to part of an XML resource with the resource’s address. A child lookup takes only one step. A DOM-like tree supports revisiting nodes; SAX, the Simple API for XML, emits reading events without requiring the whole tree in memory. Expat is associated with event parsing, while libxml2 offers several access styles. Choose according to whether earlier content must be revisited.
+The root is the tree’s top node, a parent is the containing node, and a child is its immediate descendant. XPath selects nodes using paths and conditions; XPointer addresses part of an XML resource, an accessible document. The example’s child lookup takes one step from sky to moon. A field-name C string ends with a zero byte; the found attribute provides a borrowed view, access to text owned by the tree. That result lives with the document. Saving its pointer, the data address, does not create an independent copy.
+
+<a id="reading-connection-memory"></a>
+
+A borrowed attribute follows [memory and ownership](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content) rules: destroying the tree ends access to its text even if its address was saved.
 
 <a id="reading-quote-3"></a>
 
@@ -145,9 +184,17 @@ The returned string contains Io. It is a borrowed view into the tree; do not ret
 
 The element name identifies a role; the attribute carries a value attached to that element.
 
-## Structure, rules and identical bytes
+## Each check answers its own question
 
-XML Schema and RELAX NG describe permitted document structure. Schematron adds assertions, such as requiring a period’s end to follow its start. Canonical XML specifies a consistent byte representation for comparing or signing XML represented in different ways. These are separate checks. Properly nested tags do not prove schema conformance, and matching visual text does not guarantee identical cryptographic-hash input. [XML specification](https://www.w3.org/TR/xml/#sec-well-formed).
+In the final example, a diagnostic is the parser’s error message; a handle identifies the document object used by the library. An empty message does not establish schema validity. XML Schema and RELAX NG describe permitted structure, while Schematron expresses additional assertions, such as an end date following a start date. Canonical XML defines a consistent byte representation for document comparison and processing. Four questions remain distinct: could the notation be read, is its structure allowed, do application conditions hold, and which exact bytes are used next?
+
+<a id="reading-connection-pdf-print"></a>
+
+In [Tagged PDF](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-content), a page format with structural tagging, chapter and paragraph order can likewise be retained separately from the coordinates used to draw them.
+
+<a id="reading-connection-spreadsheets"></a>
+
+An [XLSX workbook](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-content), a spreadsheet file, stores connected XML parts, components of the document. Parsing each file correctly is only the first step; relationships and the meaning of the whole workbook follow.
 
 <a id="reading-example-xml-parse-error"></a>
 
@@ -171,7 +218,38 @@ ezxml_error reports parsing diagnostics, not the last two checks.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Text, documents and formats / Structured documents](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-structured) · [How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-connection-xml) · [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-xml)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Text, documents and formats / Structured documents](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-structured)
+
+**patterns-parsing.en.md**
+
+- [How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-connection-xml)
+
+**html-dom.en.md**
+
+- [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-xml)
+
+**memory.en.md**
+
+- [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-xml)
+
+**binary-messages.en.md**
+
+- [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-xml)
+
+**pdf-print.en.md**
+
+- [How PDF preserves the arrangement of text and pictures on a page](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-connection-xml)
+
+**spreadsheets.en.md**
+
+- [How spreadsheet files store cells, sheets and their relationships](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-connection-xml)
+
+</details>
 
 <details>
 <summary>Back to the full reference (2800)</summary>

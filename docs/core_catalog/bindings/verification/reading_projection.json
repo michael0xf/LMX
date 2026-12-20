@@ -512,10 +512,10 @@
     "docs/core_catalog/reading/art/sources/splat-pack/splat34.png": "105b120b8c2fb052ce630a4dd55ae6894f75bbd6837e2197690d56b9b9ff9f1b",
     "docs/core_catalog/reading/art/sources/splat-pack/splat35.png": "aaa35292ee87c44d88fa5c0d9b247b558e723645bf2e1f6bf465872e4aeed3ef",
     "docs/core_catalog/reading/collection-bookmarks.json": "03b031dd361560e76e36b47b83622c3f552982e8401c37463bc4fa2018f0d0cc",
-    "docs/core_catalog/reading/connections.json": "d936ab3778876727e0fda407f328356c14d0679968c66a786f8b9009a1086869",
-    "docs/core_catalog/reading/content_a.json": "d79e90893a7f929a08cda340f61cba8912bc0f67fbcc33735bfe5948c9ed32cd",
-    "docs/core_catalog/reading/content_b.json": "2c7209cdf3f6ed54fe423e24017875c39e7308754f5289eef2a3cd85e4e092ac",
-    "docs/core_catalog/reading/content_c.json": "9241025dc3a3b4e06fdab949f246655f491cf08325550457311204dab263a57b",
+    "docs/core_catalog/reading/connections.json": "173aab4cebac996913a65a031156b4d2d3d7fefb557b4afb617f07f39eafb0fc",
+    "docs/core_catalog/reading/content_a.json": "d5f309887e8dead0596de740e7ce928ffbf66d73b46a0fc42f1b579f54ff9cbf",
+    "docs/core_catalog/reading/content_b.json": "f39ba63d3368cd532923d23b4de0ef4cf018a2f3c753e8f94b933c05ae6c26c5",
+    "docs/core_catalog/reading/content_c.json": "a1aed1d88b9437830e97384ddf94cee70462f5d0403d019f625b6575eab1261f",
     "docs/core_catalog/reading/index-prototypes/arrays-lists-1.en.svg": "254b3dfbb67cd60fbc277cf0b41c23fba39d2ccdedced4903917a50d1b8fa935",
     "docs/core_catalog/reading/index-prototypes/arrays-lists-1.ru.svg": "21b5651090f4fe01b20e3f9de73c81ef71cd3dd0cb14b02b63adbabddd806184",
     "docs/core_catalog/reading/index-prototypes/big-integers-1.en.svg": "bdb91b077dc8fa37acf4705f009711013fba62c0024d3ca137c07e4d73526d7b",
@@ -535,7 +535,7 @@
     "docs/core_catalog/reading/index-prototypes/scientific-arrays-2.ru.svg": "b7493a69988c44620518be1752123ecadde21c66b2154fea56a46961d76126b3",
     "docs/core_catalog/reading/topics.json": "ed5d92f50b6b1cecfa675c32a5fd07a41ada0046d1ef9c74059221c99dfddd37",
     "docs/core_catalog/tools/build_method_help.py": "6b89756515df867f1f3958dd32c33a1aec89402edbd04ce2a3f72172ef1bfc95",
-    "docs/core_catalog/tools/build_reading_pages.py": "139ca9b1d31755613494c9e82064aa9d4cbe1dec07cecdbcec86ac438f9a1123",
+    "docs/core_catalog/tools/build_reading_pages.py": "f6da1f5d90847eb68f5912e02451c13b1b81ad484a7c6a649e2668e810cd3d89",
     "docs/core_catalog/tools/method_help.py": "6a6961a837b2707564ae889ab4583d2a26af630b699757e4dc019e8adf1c479d",
     "docs/core_catalog/tools/package_notation.py": "0776a0a90f870232d5d0154b493aa5bf32d2b983a0492f8b61d63cc3b99fda05",
     "docs/core_catalog/tools/reading_art_assets.py": "2207624d82c61c81104e355f5eb93c9da4b8b0d6ba0be5753cbb6553af4add4d",
@@ -559,7 +559,7 @@
   },
   "metadata_outputs": {
     "docs/core_catalog/bindings/index.json.gz": "9937e44264a1374ca72fcce8a317f1d3ca7d6dd61f89deab4491c802aa82dfab",
-    "docs/core_catalog/bindings/verification/help_translations.json": "300d54c454e0d4e460cd1f8cdf0ddcb8031789c975b1f9ae8e5d1597f52fb2c1"
+    "docs/core_catalog/bindings/verification/help_translations.json": "731fd69cabd508d88c1f42ea3401dcc089bb0fcaae9ccadc73da6b7331e9d249"
   },
   "projected_files": {
     "docs/core_catalog/bindings/help/acoustic_jansson.md": "6fa7c893c74e8c67269218ed43ae2af00e70641540a4f5f699eea305ab5e6dcf",

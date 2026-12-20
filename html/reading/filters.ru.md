@@ -222,21 +222,54 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Звук, сигналы и передача / Обработка сигналов](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-processing) · [Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-connection-filters) · [Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-connection-filters) · [Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-connection-filters)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Звук, сигналы и передача / Обработка сигналов](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-processing)
+
+**digital-audio.ru.md**
+
+- [Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-connection-filters)
+
+**fourier.ru.md**
+
+- [Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-connection-filters)
+
+**sensor-fusion.ru.md**
+
+- [Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-connection-filters)
+
+**feedback-control.ru.md**
+
+- [Как feedback и PID controller приближают систему к цели](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-connection-filters)
+
+**pixels.ru.md**
+
+- [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-filters)
+
+**music-synthesis.ru.md**
+
+- [Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru#reading-connection-filters)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как digital filters и resampling изменяют сигнал
 
-Digital filter — правило преобразования последовательности samples. Оно может сгладить быстрые колебания, выделить нужную полосу или изменить сигнал перед переходом к другой sample rate.
+Если в измерении дрожит каждое соседнее значение, можно попробовать сгладить ряд. Digital filter — правило обработки последовательности samples, отдельных отсчётов сигнала, — меняет выбранные свойства этой последовательности. Одни filters ослабляют быстрые колебания, другие выделяют нужную полосу частот или подготавливают переход к новой sample rate, числу отсчётов за секунду.
 
 ## Соседние samples дают новый sample
 
-Простой пример — скользящее среднее: новое значение получается из нескольких соседних. FIR filter (finite impulse response) вычисляет выход из конечного набора входных samples. Весовые коэффициенты задают, какие изменения он пропускает и подавляет. Даже сглаживание имеет цену: острые переходы становятся мягче, а обработка может добавлять задержку. Выбор коэффициентов определяется frequency response — тем, как filter меняет амплитуду и фазу колебаний разных частот.
+Простейший пример — скользящее среднее: новое значение рассчитывается по нескольким соседним. FIR, finite impulse response, использует конечную последовательность входных значений и weights, весовых коэффициентов. Каждый tap — одно взвешенное значение с выбранным сдвигом. Dot product, сумма попарных произведений, даёт результат для одного положения окна.
 
-<a id="reading-connection-digital-audio"></a>
+Frequency response описывает, как filter меняет amplitude, величину колебания, и phase, его временное положение, для разных частот. Сглаживание может ослабить шум, но также смягчить полезный резкий переход и внести задержку. Статья ниже отличает такую числовую обработку sampled signal, сигнала в виде отсчётов, от analog filter, электрической схемы для непрерывного сигнала.
 
-[Digital audio](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-content) даёт понятный пример filtering: убрать лишние составляющие перед переходом к новой сетке samples.
+<a id="reading-connection-music-synthesis"></a>
+
+В [music synthesis](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru#reading-content) filters работают с созданной инструментом волной. Изменение её частотного состава может поменять тембр при той же ноте.
 
 <a id="reading-figure-1"></a>
 
@@ -253,11 +286,13 @@ Digital filter — правило преобразования последов�
 
 ## Обратная связь добавляет память
 
-IIR filter (infinite impulse response) использует и предыдущие выходные значения. Это позволяет получать длительный отклик при небольшом числе коэффициентов, но делает устойчивость особенно важной. Начальное состояние, округление и слишком сильное усиление могут повлиять на результат. Automatic gain control регулирует уровень по измеренному сигналу; слишком быстрая реакция способна заметно менять характер звучания.
+IIR, infinite impulse response, использует также прежние выходные значения. Feedback, обратная связь через сохранённое состояние, позволяет получить длительный отклик с небольшим числом коэффициентов. Состояние важно: слишком сильное усиление, округление или неверная инициализация могут изменить ожидаемую работу.
 
-<a id="reading-connection-fourier"></a>
+Для линейных filters с неизменными параметрами transfer function описывает связь входа и выхода в другом математическом представлении, а difference equation — правило расчёта следующего отсчёта из сохранённых значений. Именно эту пару описывает цитата. Low-pass filter ослабляет высокие частоты; cut-off frequency обозначает выбранную границу перехода. Order, порядок, связан с числом задержек в математическом описании. Сначала выбирают желаемое поведение, затем подходящие коэффициенты.
 
-[Fourier analysis](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-content) предлагает взгляд на filtering через частоты вместо последовательности значений во времени.
+<a id="reading-connection-feedback-control"></a>
+
+[Feedback control](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-content) использует обратную связь для управления процессом по его состоянию. У IIR похожая роль сохранённого результата, но здесь изменяется числовой сигнал внутри вычисления.
 
 <a id="reading-figure-3"></a>
 
@@ -274,11 +309,21 @@ IIR filter использует текущий input вместе с сохра�
 
 ## Сменить сетку времени аккуратно
 
-Resampling — переход к другой сетке временных отсчётов. При уменьшении sample rate нужно заранее удалить частоты, которые новая сетка не сможет представить. При увеличении нужно вычислить промежуточные значения. Одна только перестановка или выбрасывание samples не гарантирует сохранения формы. Проверять полезно и неподвижный тон, и короткий импульс, и границы блоков.
+Resampling переносит сигнал на другую временную сетку. При уменьшении sample rate сначала ограничивают частоты, которые новая сетка уже не различает. При увеличении вычисляют промежуточные значения. Поэтому просто выбрасывать или повторять samples недостаточно: нужно понять, как должна продолжаться волна между ними.
+
+Маленький FIR-пример показывает арифметику одного шага: [2, 4, 6] с weights [0.25, 0.5, 0.25] даёт 0.5 + 2 + 1.5 = 4. Сумма weights равна 1, поэтому постоянный сигнал сохраняет уровень. Это один dot product в sliding window, движущемся окне. Для обработки всего потока окно перемещается, а необходимые соседние значения сохраняются между порциями данных.
+
+<a id="reading-connection-digital-audio"></a>
+
+[Digital audio](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-content) показывает смысл новой сетки: sample rate определяет моменты измерения, а bit depth — точность записи каждого значения. Filter не делает эти параметры взаимозаменяемыми.
 
 <a id="reading-connection-sensor-fusion"></a>
 
-[Sensor fusion](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-content) объединяет filtering с моделью и несколькими источниками наблюдений.
+[Sensor fusion](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-content) объединяет несколько источников измерений с моделью наблюдаемого процесса. Filtering становится частью более общего вопроса: как оценить реальное состояние по несовершенным данным.
+
+<a id="reading-connection-pixels"></a>
+
+[Изображения из pixels](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-content) показывают тот же вопрос на плоскости: новые клетки требуют вычисленных значений, а уменьшение сетки может потерять мелкие детали.
 
 <a id="reading-figure-2"></a>
 
@@ -290,7 +335,7 @@ Resampling — переход к другой сетке временных от
 
 ### Три tap дают 4
 
-Это один dot product для одного положения sliding window.
+Ниже вычисляется один dot product для одного положения sliding window. Перемещение окна вдоль всего потока остаётся следующим шагом.
 
 ```lmx
 [3]float:
@@ -314,9 +359,15 @@ Weights [0.25,0.5,0.25] дают 0.5 + 2 + 1.5 = 4.
 
 Weights [0.25,0.5,0.25] дают 0.5 + 2 + 1.5 = 4.
 
-## Три веса дают проверяемое сглаживание
+## Convolution можно вычислять через частоты
 
-Для samples [2, 4, 6] и weights [0.25, 0.5, 0.25] результат равен 4. Сумма weights равна 1, поэтому постоянный сигнал этот filter сохраняет. FIR, finite impulse response, использует конечное окно входа; IIR, infinite impulse response, возвращает часть прежнего output в вычисление. Оба требуют договориться о состоянии на старте и на границах buffer.
+Convolution повторяет такое взвешенное суммирование вдоль последовательности. Её можно вычислять непосредственно или через frequency domain, представление по частотам: FFT, быстрый способ расчёта Fourier transform, переводит ряды к частотным коэффициентам; их произведение после inverse, обратного преобразования, даёт convolution при правильной подготовке данных.
+
+В примере [1, 2, 3] и [1, −1] дополнены нулями до длины 4, чтобы полный результат поместился без наложения конца на начало. Complex coefficients хранят real и imaginary части; у исходных рядов imaginary части нулевые. Plans — подготовленные описания операций FFT — используются для обоих рядов. После умножения и inverse результат делят на 4 по правилам KissFFT и получают [1, 1, 1, −3]. Это другой способ того же расчёта, не другой filter.
+
+<a id="reading-connection-fourier"></a>
+
+[Fourier analysis](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-content) объясняет bins, complex coefficients и normalization, использованные в convolution-примере. После смены представления исходный смысл операции должен сохраниться.
 
 <a id="reading-quote-3"></a>
 
@@ -329,7 +380,7 @@ Weights [0.25,0.5,0.25] дают 0.5 + 2 + 1.5 = 4.
 
 ### Convolution через frequency domain
 
-input содержит [1,2,3,0], filter — [1,−1,0,0]; мнимые части нулевые. forward и inverse — готовые FFT plans, а a, b, product и output — complex arrays по четыре элемента.
+input [1,2,3,0] и filter [1,−1,0,0] уже дополнены нулями; imaginary части равны нулю. forward и inverse — готовые FFT plans, а a, b, product и output вмещают по четыре complex значения.
 
 ```lmx
 expected :[4]float [1.0, 1.0, 1.0, -3.0]
@@ -358,15 +409,24 @@ while: i < 4
 
 После inverse и деления на 4 получается [1,1,1,−3].
 
-## Уровень и частота sampling меняются разными операциями
+## Новая сетка и границы данных
 
-AGC, automatic gain control, подстраивает усиление по измеренному уровню; его быстрые изменения могут менять характер звука. Sample-rate conversion переносит waveform на другую временную сетку. При уменьшении sample rate сначала ограничивают высокие частоты, которые новая сетка уже не различает, иначе возникает aliasing — ложная низкая частота. Простое удаление каждого второго sample не заменяет эту фильтрацию.
+AGC, automatic gain control, подстраивает усиление по измеренному уровню. Она отвечает на вопрос «насколько громко», а sample-rate conversion — «в какие моменты представлены значения». При уменьшении sample rate без нужного low-pass filter возникает aliasing: высокое колебание может выглядеть как ложное более низкое. Документация SciPy ниже поэтому ставит anti-aliasing filter перед downsampling, выбором более редкой сетки.
+
+Границы данных тоже требуют правила. Buffer — область памяти с порцией samples — может закончиться, хотя filter ещё помнит предыдущие значения. Последний пример читает четыре mono samples, один channel, без loop, повторения: с позиции 3 доступен только один frame, набор значений одного момента, хотя запрошено два. Полученное количество проверяют до обработки. Конец buffer не означает, что за ним автоматически есть нули или повторение начала.
+
+<a id="reading-quote-4"></a>
+
+> Выполнить downsampling сигнала после применения anti-aliasing filter.
+
+перевод [Выполнить downsampling…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.decimate.html#:~:text=Downsample%20the%20signal%20after%20applying%20an%20anti-aliasing%20filter).
+
 
 <a id="reading-example-filters-lmx-3"></a>
 
 ### Конец buffer не продолжает сигнал
 
-Buffer содержит четыре mono samples [10,20,30,40].
+Buffer содержит четыре mono samples [10,20,30,40]. Чтение начинается у конца, чтобы проверить фактически доступное количество.
 
 ```lmx
 Standard\assert(audio.miniaudio\ma_audio_buffer_ref_seek_to_pcm_frame(@buffer 3) = MiniaudioNative.MA_SUCCESS())
@@ -386,7 +446,38 @@ Read без loop после позиции 3 получает один frame, х
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Звук, сигналы и передача / Обработка сигналов](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-processing) · [Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-connection-filters) · [Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-connection-filters) · [Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-connection-filters)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Звук, сигналы и передача / Обработка сигналов](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-processing)
+
+**digital-audio.ru.md**
+
+- [Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-connection-filters)
+
+**fourier.ru.md**
+
+- [Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-connection-filters)
+
+**sensor-fusion.ru.md**
+
+- [Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-connection-filters)
+
+**feedback-control.ru.md**
+
+- [Как feedback и PID controller приближают систему к цели](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-connection-filters)
+
+**pixels.ru.md**
+
+- [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-filters)
+
+**music-synthesis.ru.md**
+
+- [Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru#reading-connection-filters)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (1812)</summary>
@@ -2248,6 +2339,10 @@ Read без loop после позиции 3 получает один frame, х
 
 3. liquid-dsp: FIR filters — перевод [FIR filters, также называемые non-recursive filters…](https://liquidsdr.org/doc/firfilt/#:~:text=FIR%20filters%20%28also%20known%20as%20non-recursive%20filters%29).
 
+<a id="reading-source-4"></a>
+
+4. SciPy — scipy.signal.decimate — перевод [Выполнить downsampling…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.decimate.html#:~:text=Downsample%20the%20signal%20after%20applying%20an%20anti-aliasing%20filter).
+
 <details>
 <summary>Связанные материалы (216)</summary>
 
@@ -2474,5 +2569,7 @@ Read без loop после позиции 3 получает один frame, х
 Wikipedia contributors: [Digital filter — авторы и история изменений](https://en.wikipedia.org/wiki/Digital_filter?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Joseph D. Gaeddert / liquid-dsp contributors: [liquid-dsp: FIR filters](https://liquidsdr.org/doc/firfilt/). [Условия источника](https://liquidsdr.org/doc/firfilt/).
+
+The SciPy community: [SciPy — scipy.signal.decimate](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.decimate.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

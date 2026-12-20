@@ -62,21 +62,23 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Пиксели и формы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-pictures) · [Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-connection-raster-vector) · [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-raster-vector)
+**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Пиксели и формы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-pictures) · [Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-connection-raster-vector) · [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-raster-vector) · [Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-connection-raster-vector) · [Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-connection-raster-vector) · [Как collision detection находит пересечения, а triangulation делит контуры](../read.html?doc=html/reading/collisions.ru.md&lang=ru#reading-connection-raster-vector)
 
 <a id="reading-content"></a>
 
 # Как rasterization превращает линии и фигуры в pixels
 
-Rasterization — превращение геометрических фигур в pixels. Круг можно описать центром и радиусом или сохранить как цветные клетки: первый способ задаёт форму, второй фиксирует её изображение на выбранной сетке.
+Круг можно сохранить двумя способами: описать центр и радиус или записать цвета клеток, на которых он нарисован. Vector representation хранит описание формы; raster image хранит сетку pixels, отдельных элементов изображения. Rasterization связывает эти способы: вычисляет, какие pixels занимает заданная форма при выбранном размере вывода.
 
 ## Фигура остаётся фигурой
 
-Vector representation хранит контуры, заливки и преобразования. Для нового размера экранной сетки их можно вычислить заново. Поэтому простая схема или значок хорошо масштабируются. Но фотография содержит множество нерегулярных деталей: представлять каждую из них отдельным контуром обычно неудобно. SVG может сочетать геометрические элементы и встроенные raster изображения.
+В описании формы остаются контур, заливка и transformations — правила переноса, поворота или изменения размера. При увеличении значка программа снова вычисляет его изображение по этому описанию. Фотография устроена иначе: каждую её мелкую нерегулярную деталь обычно удобнее хранить значениями сетки. SVG, Scalable Vector Graphics, — формат описания графики — позволяет сочетать оба подхода: геометрические элементы и встроенные raster images.
+
+Та же идея работает с поверхностями трёхмерной модели. Polygon — многоугольная грань — часто разбивается на triangles, треугольники. Каждый из них становится небольшой задачей rasterization. Статья ниже описывает именно этот переход от общей поверхности к простым частям.
 
 <a id="reading-connection-pixels"></a>
 
-[Pixels](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-content) — конечные элементы raster image; их channels хранят результат расчёта цвета и покрытия.
+Тема [pixels](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-content) раскрывает устройство самой сетки: channels, числовые составляющие цвета, и alpha, степень непрозрачности. Эти значения принимают результат рисования.
 
 <a id="reading-figure-1"></a>
 
@@ -93,7 +95,13 @@ Vector representation хранит контуры, заливки и преоб�
 
 ## Где край пересекает клетку
 
-Rasterizer определяет, какие pixels покрывает фигура. На наклонной границе одни клетки заполнены целиком, другие частично. Antialiasing учитывает это промежуточное покрытие, чтобы край выглядел ровнее. Оно не увеличивает геометрическую точность исходного контура: результат по-прежнему ограничен разрешением изображения и выбранным способом выборки.
+Rasterizer — часть системы, выполняющая rasterization, — сопоставляет фигуру с экранной сеткой. Вдоль наклонной границы одни клетки покрыты полностью, другие лишь частично. Antialiasing учитывает такие промежуточные ситуации, чтобы ступеньки на краю были менее заметны. Разные методы оценивают покрытие по-разному; ни один не превращает ограниченную сетку в бесконечно точную поверхность.
+
+После этого ещё предстоит решить, какого цвета будет результат. Rendering означает весь процесс получения изображения; rasterization выполняет в нём геометрическую работу. Ray tracing — другой способ построения изображения — прослеживает лучи и их встречи с поверхностями. Сравнение в следующей выдержке помогает отделить выбор покрытых позиций от расчёта света и цвета.
+
+<a id="reading-connection-fonts"></a>
+
+У [fonts](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-content) контур glyph, рисуемой формы буквы, тоже превращается в pixels. На маленьких буквах выбор размера и сглаживания особенно заметен.
 
 <a id="reading-figure-2"></a>
 
@@ -110,11 +118,17 @@ Rasterizer определяет, какие pixels покрывает фигур
 
 ## Рисование состоит из нескольких решений
 
-После определения покрытия остаётся выбрать цвет, прозрачность и порядок compositing — соединения новых цветов с уже нарисованными. Полупрозрачные фигуры могут дать разные результаты при перестановке. Для одинакового вывода важны система координат, правила заполнения контуров и обрезка за границами области. Rasterization соединяет геометрическое описание с конкретным экраном или файлом, на котором его покажут.
+Compositing соединяет новую фигуру с уже нарисованным фоном. При обычном рисовании поверх предыдущего непрозрачная фигура закрывает пересечение, а полупрозрачная смешивается с ним. Переставив фигуры, можно получить другой цвет в тех же pixels. Значит, недостаточно знать контуры: нужны ещё порядок рисования и правила смешивания. Спецификация SVG называет этот порядок painters model: уже нарисованное становится фоном для следующей операции.
+
+В SVG-примере parser — программа чтения структуры документа — извлекает прямоугольник с началом (1, 2), шириной 10 и высотой 20. Viewport — область вывода — равен 100 × 50, а user units — единицы координат внутри документа. Parser возвращает path, контур, и fill, его заливку. Это уже геометрия для последующего рисования, но ещё не готовые экранные pixels.
 
 <a id="reading-connection-pdf-print"></a>
 
-[PDF](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-content) — практический пример документа, в котором vector geometry соседствует с raster images.
+В [PDF](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-content), формате готовой страницы, контур текста или линии может соседствовать с фотографией. При выводе они сходятся к одной сетке pixels, сохраняя разные исходные представления.
+
+<a id="reading-connection-html-dom"></a>
+
+[HTML layout](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-content) определяет место изображения на экране, но не создаёт потерянные детали исходного raster. Размер показа и способ хранения — разные решения.
 
 <a id="reading-figure-3"></a>
 
@@ -122,11 +136,18 @@ Rasterizer определяет, какие pixels покрывает фигур
 
 Одинаковые фигуры занимают одинаковые места, но нарисованы в обратном порядке. Здесь непрозрачная последняя фигура закрывает пересечение; у полупрозрачных фигур порядок влияет на смешанный цвет этой области.
 
+<a id="reading-quote-4"></a>
+
+> SVG использует «painters model» при rendering.
+
+перевод [SVG использует…](https://www.w3.org/TR/SVG2/render.html#:~:text=SVG%20uses%20a%20%22painters%20model%22%20of%20rendering).
+
+
 <a id="reading-example-raster-vector-lmx-1"></a>
 
 ### SVG становится одним path
 
-svgSource содержит rectangle (1, 2), размер 10 × 20 внутри SVG 100 × 50.
+svgSource описывает rectangle с началом (1, 2), шириной 10 и высотой 20 внутри SVG 100 × 50. Сейчас извлекается описание формы для дальнейшего рисования.
 
 ```lmx
 diagram :@image.svg\libsvgtiny\struct_svgtiny_diagram image.svg\svgtiny_create()
@@ -149,7 +170,9 @@ Parser возвращает geometry и fill; screen pixels здесь ещё н
 
 ## Один прямоугольник, две системы измерения
 
-В SVG из примера прямоугольник начинается в (1, 2), имеет ширину 10 и высоту 20, а весь viewport — область вывода — равен 100 × 50. Эти числа описывают geometry. ViewBox, логическая область координат SVG, позволяет отобразить ту же geometry в другом размере. Ширина контура и округление координат до экранной сетки решаются позже; увеличение viewport само по себе не добавляет новых точек в описание прямоугольника.
+ViewBox задаёт логическую область координат SVG, которую нужно поместить во viewport. Поэтому одинаковые координаты могут выводиться в разных физических размерах. Прямоугольник остаётся прямоугольником 10 × 20 в своих единицах; число занятых экранных pixels определится при отображении. Спецификация SVG ниже фиксирует роль viewport.
+
+После выбора размера нужно ограничить место рисования. Clipping оставляет только ту часть фигуры, которая попадает в разрешённую область. Canvas — сетка, куда записываются цвета, — в примере olive равен 4 × 3. Прямоугольник (−1, 1), 3 × 2 выходит за левый край: clipping оставляет четыре pixels. Отрицательная координата допустима в описании формы, но не должна превращаться в запись перед началом памяти canvas.
 
 <a id="reading-quote-3"></a>
 
@@ -162,7 +185,7 @@ Parser возвращает geometry и fill; screen pixels здесь ещё н
 
 ### Geometry обрезается по canvas
 
-Перед рисованием canvas заполняется одним цветом.
+Перед вызовом canvas заполнен одним цветом, поэтому изменившиеся pixels легко отличить от фона.
 
 ```lmx
 pixels :[12]uint
@@ -181,15 +204,21 @@ image.olive\olivec_rect(canvas, -1, 1, 3, 2, 0xff0000ff)
 
 Из rectangle 3 × 2 на canvas остаются четыре pixels.
 
-## Clipping можно проверить по клеткам
+## От контура к простым частям
 
-Clipping — ограничение рисования разрешённой областью. Прямоугольник olive с началом (−1, 1) и размером 3 × 2 частично выходит за левый край canvas 4 × 3. На canvas остаются ровно четыре pixels: две колонки и две строки. Такой маленький пример удобнее большой картинки: он показывает, что отрицательная координата допустима как geometry, но не должна становиться обращением перед началом buffer.
+Контур сложной фигуры часто удобнее обрабатывать небольшими частями. Tessellation, разбиение поверхности на простые элементы, в последнем примере превращает квадрат 2 × 2 в два triangles. Они должны покрывать исходную область без лишних перекрытий: сумма площадей остаётся равной 4. Tessellator — операция, выполняющая такое разбиение, — возвращает геометрию для дальнейшей работы.
+
+Эти triangles затем можно рисовать или использовать в геометрических проверках. Но само разбиение не выбирает цвет и не показывает картинку. Теперь виден весь путь: описание формы, подготовка простых частей, clipping, rasterization и compositing. На каждом шаге появляется ровно та информация, которая нужна следующему.
+
+<a id="reading-connection-collisions"></a>
+
+Разбиение на triangles полезно и для [collision detection](../read.html?doc=html/reading/collisions.ru.md&lang=ru#reading-content), поиска пересечений. Но геометрия для проверки контакта и окончательный цвет картинки отвечают на разные вопросы.
 
 <a id="reading-example-raster-vector-lmx-3"></a>
 
 ### Square превращается в triangles
 
-Contour перечисляет четыре угла square 2 × 2.
+Contour, замкнутый контур, перечисляет четыре угла квадрата 2 × 2. Его нужно представить простыми triangles без изменения общей области.
 
 ```lmx
 contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]
@@ -213,7 +242,7 @@ Tessellator возвращает две triangles; полная программ
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Пиксели и формы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-pictures) · [Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-connection-raster-vector) · [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-raster-vector)
+**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Пиксели и формы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-pictures) · [Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-connection-raster-vector) · [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-raster-vector) · [Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-connection-raster-vector) · [Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-connection-raster-vector) · [Как collision detection находит пересечения, а triangulation делит контуры](../read.html?doc=html/reading/collisions.ru.md&lang=ru#reading-connection-raster-vector)
 
 <details>
 <summary>К разделам полной справки (52)</summary>
@@ -309,6 +338,10 @@ Tessellator возвращает две triangles; полная программ
 
 3. SVG 2: coordinate systems — перевод [Всё содержимое SVG рисуется внутри SVG viewports…](https://www.w3.org/TR/SVG2/coords.html#Introduction).
 
+<a id="reading-source-4"></a>
+
+4. SVG 2 — The painters model — перевод [SVG использует…](https://www.w3.org/TR/SVG2/render.html#:~:text=SVG%20uses%20a%20%22painters%20model%22%20of%20rendering).
+
 <details>
 <summary>Связанные материалы (56)</summary>
 
@@ -375,5 +408,7 @@ Tessellator возвращает две triangles; полная программ
 Wikipedia contributors: [Rasterisation — авторы и история изменений](https://en.wikipedia.org/wiki/Rasterisation?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 W3C: [SVG 2: coordinate systems](https://www.w3.org/TR/SVG2/coords.html). [Условия источника](https://www.w3.org/TR/SVG2/coords.html#Introduction).
+
+W3C: [SVG 2 — The painters model](https://www.w3.org/TR/SVG2/render.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

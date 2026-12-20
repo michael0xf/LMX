@@ -112,17 +112,27 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Числа и вычислительные методы / Функции и геометрия чисел](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-functions) · [Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru#reading-connection-elementary-functions) · [Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-connection-elementary-functions)
+**К разделам занимательного чтения:** [Числа и вычислительные методы / Функции и геометрия чисел](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-functions) · [Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru#reading-connection-elementary-functions) · [Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-connection-elementary-functions) · [Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-connection-elementary-functions) · [Как feedback и PID controller приближают систему к цели](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-connection-elementary-functions) · [Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-connection-elementary-functions)
 
 <a id="reading-content"></a>
 
 # Как elementary functions связывают рост, масштаб и углы
 
-Elementary functions — базовые зависимости вроде степеней, exponentials и trigonometric functions. Они связывают рост, масштаб, углы и расстояния, превращая геометрическую или физическую задачу в вычисление.
+Elementary functions связывают знакомые величины: степень описывает масштаб, exponential — рост, sine и cosine — положение на окружности. Сначала разберём смысл этих зависимостей, затем посмотрим, как получить от библиотеки именно тот результат, который нужен задаче.
 
-## Рост и обратное преобразование
+## Рост и обратный вопрос
 
-Exponential function описывает изменение, скорость которого пропорциональна текущему значению. Logarithm отвечает на обратный вопрос о масштабе или показателе. Root также обращает возведение в степень, но число возможных ответов зависит от области. Например, квадрат числа скрывает его знак; восстановление исходного значения требует дополнительного условия.
+У exponential function скорость изменения пропорциональна текущей величине: больше накопилось — больше прибавляется за то же время. Производная описывает мгновенную скорость изменения. Для exp(x), то есть eˣ, она равна самой функции.
+
+Logarithm отвечает на обратный вопрос: в какую степень нужно возвести основание, чтобы получить данное число? Natural logarithm использует основание e, примерно 2.71828, поэтому log(exp(x)) возвращает x в математической модели.
+
+<a id="reading-connection-feedback-control"></a>
+
+Exponential decay встречается в моделях нагрева и охлаждения. В [feedback control — управлении по измеренному результату](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-content) такая модель связывает команду с изменением температуры во времени.
+
+<a id="reading-connection-fourier"></a>
+
+[Fourier transform](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-content) рассматривает последовательность через вклад колебаний разных частот. Это практическое применение знакомых периодических functions.
 
 <a id="reading-figure-1"></a>
 
@@ -137,9 +147,11 @@ Exponential function описывает изменение, скорость к�
 перевод [В математике exponential function — единственная real function…](https://en.wikipedia.org/w/index.php?title=Exponential_function&oldid=1389058116#mw-content-text).
 
 
-## Угол становится координатами
+## От угла к двум координатам
 
-Sine и cosine связывают угол с положением на окружности. Они полезны для вращений и периодических процессов. Radians выражают угол через отношение длины дуги к радиусу; degrees используют другую шкалу. Передача degrees в функцию, ожидающую radians, даёт правдоподобное число с неправильным смыслом, поэтому единицы нужно фиксировать у границы интерфейса.
+На окружности радиуса 1 cosine даёт горизонтальную координату, sine — вертикальную. Полный оборот возвращает обе координаты к началу, поэтому те же функции описывают повторяющиеся колебания.
+
+Radian измеряет угол отношением длины дуги к радиусу. Полный оборот равен 2π radians или 360 degrees — градусам. Большинство вычислительных функций ожидает radians; число 90 без указания единиц ещё не означает четверть оборота.
 
 <a id="reading-figure-2"></a>
 
@@ -147,24 +159,11 @@ Sine и cosine связывают угол с положением на окру
 
 Проекции радиуса единичной окружности связывают угол с cosine и sine.
 
-<a id="reading-quote-2"></a>
+## Не потерять маленькое изменение
 
-> Exponential function можно обобщить ещё дальше, чтобы она принимала аргументы других типов, например matrices и элементы Lie algebras.
+Floating-point хранит ограниченное число значащих цифр, поэтому промежуточный результат округляется. При очень малом x сумма 1 + x может потерять часть прибавки ещё до вызова log. А exp(x) − 1 вычитает близкие значения, оставляя мало достоверных цифр.
 
-перевод [Exponential function можно обобщить ещё дальше, чтобы она…](https://en.wikipedia.org/w/index.php?title=Exponential_function&oldid=1389058116#mw-content-text).
-
-
-## Формула и алгоритм имеют пределы
-
-Область определения, переполнение и округление влияют на результат. Эквивалентные формулы могут различаться численной устойчивостью: вычитание почти равных величин иногда теряет значащие цифры. Специальные варианты вычисления около нуля помогают сохранить точность. Проверять удобно известные точки, симметрии и обратные преобразования, учитывая допустимую погрешность выбранного числового типа.
-
-<a id="reading-connection-special-functions"></a>
-
-[Special functions](../read.html?doc=html/reading/special-functions.ru.md&lang=ru#reading-content) расширяют набор готовых математических объектов для задач, где элементарной записи недостаточно.
-
-<a id="reading-connection-splines"></a>
-
-Если функция известна по точкам, [spline](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-content) позволяет строить плавное приближение между ними.
+Функции log1p(x) и expm1(x) вычисляют соответственно log(1 + x) и exp(x) − 1 специальным способом для этой области. Ниже сначала получают logarithm малого изменения, затем восстанавливают его обратным действием. Tolerance — допустимое отклонение — учитывает оставшееся округление.
 
 <a id="reading-figure-3"></a>
 
@@ -172,11 +171,25 @@ Sine и cosine связывают угол с положением на окру
 
 В учебном десятичном примере числа сначала округляются до семи знаков после точки. Различие 0.00000001 исчезает ещё до вычитания; специализированные вычисления малых значений помогают избегать потери нужных цифр в близких величинах.
 
+<a id="reading-quote-2"></a>
+
+> log1p(x) = log(1+x)
+
+перевод [log1p(x) = log(1+x)…](https://netlib.org/cephes/doubldoc.html#unity).
+
+
+<a id="reading-quote-3"></a>
+
+> Вычисляет `exp(x) − 1`.
+
+перевод [Вычисляет \`exp(x) − 1\`…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.expm1.html#scipy.special.expm1).
+
+
 <a id="reading-example-elementary-functions-lmx-1"></a>
 
 ### Сохранить малое изменение
 
-Все три переменные — double.
+relativeChange равен 10⁻¹². Все значения имеют тип double, обычный 64-bit floating-point формат.
 
 ```lmx
 double:
@@ -187,7 +200,7 @@ Standard\assert(logarithmicChange > 0.0)
 Standard\assert(math.fabs(recovered - relativeChange) < 1e-27)
 ```
 
-Функции log1p и expm1 работают с изменением порядка 10⁻¹².
+Обратная пара log1p/expm1 сохраняет малое изменение с указанной погрешностью; сравнение проверяет именно восстановленную прибавку.
 
 Полный пример: [cephes-small-relative-change.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-small-relative-change.lm3&lang=ru#line-7).
 
@@ -197,22 +210,21 @@ Standard\assert(math.fabs(recovered - relativeChange) < 1e-27)
 
 Функции log1p и expm1 работают с изменением порядка 10⁻¹².
 
-## Малое изменение лучше вычислять прямо
+## Из измерения получается полезная величина
 
-Для x = 10⁻¹² выражение log(1 + x) сначала округляет сумму, а exp(x) − 1 вычитает близкие числа. Специальные функции log1p и expm1 вычисляют эти малые изменения без такой промежуточной потери значимых цифр. Их названия напоминают математические выражения, но algorithms учитывают трудную область около нуля. В примере композиция expm1(log1p(x)) восстанавливает x с заданной малой погрешностью.
+Не всякую зависимость нужно искать в длинном списке функций. Polynomial — сумма степеней аргумента с числовыми коэффициентами — часто задаёт небольшую прикладную модель. Например, calibration polynomial переводит показание прибора в нужную величину по заранее подобранной зависимости.
 
-<a id="reading-quote-3"></a>
+У 2x² − 3x + 5 coefficients, коэффициенты, равны 2, −3 и 5. Их порядок в массиве является частью соглашения библиотеки: здесь сначала идёт коэффициент при старшей степени.
 
-> log1p(x) = log(1+x)
+<a id="reading-connection-splines"></a>
 
-перевод [log1p(x) = log(1+x)…](https://netlib.org/cephes/doubldoc.html#unity).
-
+Если одной формулы недостаточно или форма задана точками, [spline — кривая из согласованных участков](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-content) позволяет менять зависимость локально.
 
 <a id="reading-example-elementary-functions-lmx-2"></a>
 
 ### Вычислить calibration polynomial
 
-Coefficients перечислены от старшей степени: 2x² − 3x + 5.
+Массив [2, −3, 5] задаёт 2x² − 3x + 5 в порядке от старшей степени.
 
 ```lmx
 coefficients :[3]double [2.0, -3.0, 5.0]
@@ -220,7 +232,7 @@ measurement :double math.polevl(3.0 @coefficients[0] 2)
 Standard\assert(measurement = 14.0)
 ```
 
-При x = 3 результат 18 − 9 + 5 = 14.
+При x = 3 получаем 18 − 9 + 5 = 14. Простое значение позволяет проверить и порядок коэффициентов.
 
 Полный пример: [cephes-calibration-polynomial.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-calibration-polynomial.lm3&lang=ru#line-7).
 
@@ -230,15 +242,25 @@ Standard\assert(measurement = 14.0)
 
 При x = 3 результат 18 − 9 + 5 = 14.
 
-## У функции есть единицы и область определения
+## Проверять смысл до вычисления
 
-Trigonometric functions связывают angle с координатами; сначала нужно знать, измеряется angle в radians или degrees. Inverse trigonometric function выбирает одну branch — ветвь возможных ответов. Roots и logarithms также требуют проверить domain, допустимые аргументы. Hyperbolic functions похожи по именам, но описывают другие зависимости. В прикладном коде полезно отделять преобразование единиц от вызова функции и от проверки результата.
+Domain — область допустимых аргументов — и единицы измерения входят в смысл функции. В арифметике действительных чисел logarithm требует положительного аргумента, а квадратный root, корень, возвращает неотрицательное значение. Inverse function иногда выбирает branch — одну из нескольких возможных ветвей ответа.
+
+Для поворота ниже задана ось z и направление вдоль x. Quaternion — запись пространственного вращения четырьмя согласованными компонентами — получает угол π/2 radians. Проверяется геометрический результат: направление должно оказаться вдоль y.
+
+<a id="reading-connection-special-functions"></a>
+
+Некоторые полезные зависимости не сводятся к короткой цепочке знакомых функций. [Special functions, именованные семейства повторяющихся зависимостей](../read.html?doc=html/reading/special-functions.ru.md&lang=ru#reading-content), дают им общий язык и проверенные способы вычисления.
+
+<a id="reading-connection-vectors-transforms"></a>
+
+От угла до повёрнутого направления ведут [vectors и transformations — координаты и правила их преобразования](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content). Там видно, как quaternion и matrix описывают одно пространственное действие.
 
 <a id="reading-example-elementary-functions-lmx-3"></a>
 
 ### Проверить единицы angle
 
-axis = (0,0,1), direction = (1,0,0); turned объявлен.
+axis = (0, 0, 1), direction = (1, 0, 0); turned заранее выделен для результата поворота.
 
 ```lmx
 rotation :math.linear\linmath\quat [0.0, 0.0, 0.0, 1.0]
@@ -249,7 +271,7 @@ Standard\assert(math.fabs(turned[1] - 1.0) < 1e-6)
 Standard\assert(math.fabs(turned[2]) < 1e-6)
 ```
 
-1.570796… radians соответствует quarter turn, то есть 90°.
+Число 1.570796… задаёт π/2 radians, или 90°. Три проверки вместе подтверждают ожидаемое направление (0, 1, 0).
 
 Полный пример: [linmath-quaternion-turn.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-quaternion-turn.lm3&lang=ru#line-11).
 
@@ -261,7 +283,7 @@ Standard\assert(math.fabs(turned[2]) < 1e-6)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Числа и вычислительные методы / Функции и геометрия чисел](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-functions) · [Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru#reading-connection-elementary-functions) · [Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-connection-elementary-functions)
+**К разделам занимательного чтения:** [Числа и вычислительные методы / Функции и геометрия чисел](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-functions) · [Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru#reading-connection-elementary-functions) · [Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-connection-elementary-functions) · [Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-connection-elementary-functions) · [Как feedback и PID controller приближают систему к цели](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-connection-elementary-functions) · [Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-connection-elementary-functions)
 
 <details>
 <summary>К разделам полной справки (266)</summary>
@@ -610,11 +632,11 @@ Standard\assert(math.fabs(turned[2]) < 1e-6)
 
 <a id="reading-source-2"></a>
 
-2. Exponential function — перевод [Exponential function можно обобщить ещё дальше, чтобы она…](https://en.wikipedia.org/w/index.php?title=Exponential_function&oldid=1389058116#mw-content-text).
+2. Cephes: unity functions — перевод [log1p(x) = log(1+x)…](https://netlib.org/cephes/doubldoc.html#unity).
 
 <a id="reading-source-3"></a>
 
-3. Cephes: unity functions — перевод [log1p(x) = log(1+x)…](https://netlib.org/cephes/doubldoc.html#unity).
+3. SciPy: expm1 — перевод [Вычисляет \`exp(x) − 1\`…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.expm1.html#scipy.special.expm1).
 
 <details>
 <summary>Связанные материалы (106)</summary>
@@ -732,5 +754,7 @@ Standard\assert(math.fabs(turned[2]) < 1e-6)
 Wikipedia contributors: [Exponential function — авторы и история изменений](https://en.wikipedia.org/wiki/Exponential_function?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Stephen L. Moshier: [Cephes: unity functions](https://netlib.org/cephes/doubldoc.html). [Условия источника](https://netlib.org/cephes/doubldoc.html#unity).
+
+SciPy community: [SciPy: expm1](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.expm1.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

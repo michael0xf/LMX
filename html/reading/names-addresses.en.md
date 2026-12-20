@@ -110,21 +110,23 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Networks and secure communication / Network transport](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-transport) · [How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-connection-names-addresses)
+**Back to Reading for the Curious:** [Networks and secure communication / Network transport](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-transport) · [How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-connection-names-addresses) · [How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-connection-names-addresses) · [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-names-addresses) · [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-names-addresses) · [How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-connection-names-addresses)
 
 <a id="reading-content"></a>
 
 # How DNS turns names into addresses and discovers nearby devices
 
-A site name is easy to remember, but networks deliver data using addresses. DNS connects human-readable names with records that programs need.
+The name `example.org` is easy to copy and remember. DNS, the Domain Name System, is a distributed system of records that retrieves networking information by such a name. To understand the path to a site, separate the name, the returned address and the connection itself.
 
-## Answers are distributed through a hierarchy
+## Who knows the answer about a name
 
-A DNS name has components forming a hierarchy. A zone is a portion of that hierarchy under one administration. An authoritative server holds the official records for its zone; a resolver is the component that looks up a requested record, often using a cached answer. A record can contain an IP address, another name or service information. DNS is therefore neither one giant central table nor necessarily a one-name-to-one-address mapping.
+A domain name is a name in the DNS hierarchy, with components separated by dots. A zone is an area of that hierarchy under one administration. An authoritative server publishes records for its zone; a resolver is the component that looks up a record for a program. The query can ask for an IP address, the numeric address of a device’s network connection, or for another kind of information.
+
+A lookup may pass through several servers that delegate responsibility for parts of the name. DNS therefore needs no single table of every name in the world. One name can also have several address records: the program receives address candidates, not a promise of one permanent machine. See [DNS server and resolver roles](https://www.rfc-editor.org/rfc/rfc9499.html#section-6).
 
 <a id="reading-connection-sockets"></a>
 
-The resulting address feeds a [socket connection](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-content), whose outcome is independent of DNS lookup success.
+To communicate at an address, a program creates a [socket](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-content), an object for sending and receiving; lookup success does not promise connection success.
 
 <a id="reading-figure-1"></a>
 
@@ -141,9 +143,15 @@ DNS associates names with records of information, not solely one permanent addre
 [a hierarchical and distributed name service…](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20%28DNS%29%20is%20a%20hierarchical%20and%20distributed).
 
 
-## Caching saves requests
+## Why an answer need not always be looked up again
 
-A TTL (time to live) limits how long a cached answer can be used. Caching means most lookups need not repeat the full discovery chain. The tradeoff is that a record change is not visible everywhere at once. During diagnosis, distinguish authoritative data, a cached answer and failure to connect to an already resolved address: they are different failure locations.
+Found records can be kept in a cache, a store of results for reuse. TTL, time to live, specifies how long a record may be reused without consulting its source again. This shortens a later lookup, but an address change does not become visible to all clients simultaneously.
+
+Suppose a server has moved: its authoritative server already reports the new address while a resolver still holds a valid older answer. This differs both from a DNS error and from failure to connect to a returned address. When investigating a problem, ask in sequence which record was returned, where it came from and whether a connection to that address succeeded.
+
+<a id="reading-connection-key-value"></a>
+
+Compare caching with [key–value storage](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-content), values retrieved by key: a name locates an answer, while its lifetime governs reuse.
 
 <a id="reading-figure-2"></a>
 
@@ -160,9 +168,15 @@ Delegation distributes naming responsibility instead of putting every authoritat
 [designed to avoid a single large central database…](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20delegates%20the%20responsibility).
 
 
-## Neighbours and global names
+## How to find a nearby device
 
-mDNS (multicast DNS) discovers names on a local network by sending a question to a group of neighbouring devices instead of querying an ordinary DNS resolver. Service discovery adds “what is available here?” to “where is this host?” A resolved address does not establish the peer’s identity; secure communication needs additional checks. Naming, reachability and trust cannot be collapsed into one successful lookup.
+A printer or sensor on the same network can use mDNS, multicast DNS. Multicast means sending the question to a group of participants: the name is looked up on the local link, the part of the network where devices communicate directly. Service discovery means finding available services; it adds “which service is offered here?” to the address question. An application can then find a suitable printer without requiring its numeric address to be entered manually.
+
+Discovery tells the application where to connect, but does not establish identity, who the remote participant is. Peer verification happens when a protected connection is established. See [the purpose of mDNS](https://www.rfc-editor.org/rfc/rfc6762.html#section-1).
+
+<a id="reading-connection-public-key"></a>
+
+The address answers “where?”; a trusted [public key](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-content), a publicly shareable verification key, helps confirm a participant in the exchange.
 
 <a id="reading-figure-3"></a>
 
@@ -170,9 +184,15 @@ mDNS (multicast DNS) discovers names on a local network by sending a question to
 
 The question is addressed to a group of neighbouring devices on the local network. One relevant device replies in this example; this differs from asking an ordinary DNS resolver, and the reply alone does not establish the peer's identity.
 
-## Parse a URI before doing DNS lookup
+## Which part of a link goes to DNS
 
-A URI, Uniform Resource Identifier, separates scheme, authority, path, query and fragment. In https://moon.example/tiles?id=3#layer the host is moon.example; DNS does not receive the complete URI. A literal IP address can be parsed without a name lookup. This separation explains failures: invalid URI spelling, an unresolved name and connection failure belong to different stages.
+A URI, Uniform Resource Identifier, is a structured notation identifying a resource. In `https://moon.example/tiles?id=3#layer`, `https` is the scheme, the access method; `moon.example` is the host, the network participant’s name; `/tiles` is the path to the resource; `id=3` is the query, request parameters; and `layer` is the fragment, a location inside the result. DNS receives the host name, not the entire link. See [URI components](https://www.rfc-editor.org/rfc/rfc3986.html#section-3).
+
+Sometimes the text already contains a literal IP address, the numeric address itself written as text. Parsing it needs no DNS lookup. For example, `::1` is the IPv6 loopback address, used to contact the same computer. IPv6 is the IP version with 16-byte addresses; their textual spellings can have different lengths.
+
+<a id="reading-connection-http"></a>
+
+After extracting the host and finding its address, an [HTTP request](../read.html?doc=html/reading/http.en.md&lang=en#reading-content), a request for a network resource, supplies the server with a path and parameters.
 
 <a id="reading-quote-3"></a>
 
@@ -185,7 +205,7 @@ A URI, Uniform Resource Identifier, separates scheme, authority, path, query and
 
 ### Parse a literal IPv6 address
 
-literal is the C string ::1, and address holds 16 bytes. family is AF_INET6 of the selected platform.
+`literal` is `::1` terminated by a zero byte as required by the C API. `address` holds 16 bytes, and `family` contains the selected platform’s `AF_INET6` value.
 
 ```lmx
 literal :[]char "::1\0"
@@ -193,7 +213,7 @@ address :[16]uchar
 net.dns\cares\ares_inet_pton(family @literal[0] @address[0])
 ```
 
-This parses a literal address without a DNS request. Success gives the binary representation of the IPv6 loopback address.
+The call parses an address already present in the text and does not query DNS. On success the buffer contains the binary representation of the IPv6 loopback address.
 
 <a id="reading-figure-4"></a>
 
@@ -205,7 +225,7 @@ An IPv6 address has a fixed binary size even though textual length varies.
 
 ### Render an address as text
 
-address is the 16 bytes of ::1. written holds 64 bytes. family is AF_INET6.
+`address` contains the 16 bytes of `::1`; `written` provides 64 bytes for text. `family` again specifies `AF_INET6`.
 
 ```lmx
 address :[]uchar [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1]
@@ -213,7 +233,7 @@ written :[64]char
 net.dns\cares\ares_inet_ntop(family @address[0] @written[0] 64)
 ```
 
-Check the result before reading text. Equivalent IPv6 spellings can differ; formatting does not create a DNS name.
+Check the call result before reading the text. A formatter, a function that writes a value as text, may choose a shorter spelling of the same address; it creates no new domain name.
 
 <a id="reading-figure-5"></a>
 
@@ -221,15 +241,21 @@ Check the result before reading text. Equivalent IPv6 spellings can differ; form
 
 Both strings denote IPv6 loopback; the formatter chooses a spelling.
 
-## A name enables lookup rather than promising permanence
+## When the lookup will finish
 
-DNS distributes a hierarchical namespace and returns typed records with cache lifetimes. mDNS, multicast DNS, discovers names on a local link by querying neighbouring participants. It is not global DNS registration. Applications must allow multiple answers, failures and changes over time. A returned address helps establish a connection without replacing authentication of the remote participant. [DNS concepts](https://www.rfc-editor.org/rfc/rfc1034.html#section-3.1).
+A network lookup can take time. An asynchronous API can return control before the lookup finishes; its result is delivered to a callback, a function the program registered to handle the reply. An answer obtained from already available data may also arrive inside the initial call. The context, the request’s working state, must therefore be prepared before starting and retained for the required lifetime.
+
+The answer can contain several addresses or an error. The application decides how to try the addresses and how long to wait overall, then checks the connection and the peer separately. The sequence “name → information → connection” remains understandable even when a step fails. See [c-ares callback timing](https://c-ares.org/docs/ares_getaddrinfo.html#description).
+
+<a id="reading-connection-events-async"></a>
+
+For an [asynchronous operation](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content), one whose result may arrive later, context must remain available for both an immediate callback and a deferred one.
 
 <a id="reading-example-names-addresses-resolve"></a>
 
 ### Request addresses for a name
 
-The fragment initializes channel and passes node example.org and service 443. hints, callback, and context stay alive until the request completes.
+After initialising `channel`, the c-ares object managing queries, pass the name `example.org` and service `443`, the requested port number. `hints` supplies lookup preferences; prepare the callback and its context beforehand.
 
 ```lmx
 channel :@net.dns\cares\ares_channel_t
@@ -239,7 +265,7 @@ service :[]char "443\0"
 net.dns\cares\ares_getaddrinfo(channel @node[0] @service[0] hints callback context)
 ```
 
-The callback may run immediately inside the call or later as the channel is serviced. It receives addresses or an error; a name does not promise one permanent address.
+The callback may run immediately or during later channel servicing. It receives lookup results or an error; a successful list may contain several addresses.
 
 <a id="reading-figure-6"></a>
 
@@ -249,7 +275,7 @@ Prepare the context before the call: completion may happen immediately or later.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Networks and secure communication / Network transport](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-transport) · [How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-connection-names-addresses)
+**Back to Reading for the Curious:** [Networks and secure communication / Network transport](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-transport) · [How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-connection-names-addresses) · [How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-connection-names-addresses) · [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-names-addresses) · [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-names-addresses) · [How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-connection-names-addresses)
 
 <details>
 <summary>Back to the full reference (574)</summary>

@@ -345,17 +345,19 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Звук, сигналы и передача / Каналы связи](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-channels) · [Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-connection-modems)
+**К разделам занимательного чтения:** [Звук, сигналы и передача / Каналы связи](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-channels) · [Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-connection-modems) · [Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru#reading-connection-modems) · [Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-connection-modems) · [Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-connection-modems)
 
 <a id="reading-content"></a>
 
 # Как modem и error-correcting codes передают сообщение через шумный канал
 
-Modem выполняет modulation — превращает цифровое сообщение в сигнал, пригодный для передачи, — и demodulation, восстановление данных из принятого сигнала. Канал может переносить электрические колебания, свет или звук.
+Сообщение `LMX` хранится в памяти как bytes, но через воздух сами bytes не летят. Modem выполняет modulation — превращает данные в различимые изменения сигнала — и demodulation, восстановление данных по принятому сигналу. Channel, физический путь передачи, может переносить электрические колебания, свет или звук. Между отправкой и чтением этот сигнал успевает измениться.
 
 ## Bits становятся различимыми состояниями
 
-Modulation — выбор параметров передаваемого колебания по данным. Например, сообщения можно различать по частоте, амплитуде или фазе. Один symbol представляет выбранное состояние и может кодировать несколько bits. Чем больше близких состояний нужно различить, тем выше требования к качеству приёма. Скорость symbols и скорость полезных данных поэтому обозначают разные величины.
+Carrier — несущее колебание — переносит сообщение через изменения своих параметров. Frequency задаёт число колебаний за секунду, amplitude — их величину, phase — положение внутри цикла. Modulation выбирает состояния этих параметров в соответствии с данными. Symbol — одно выбранное состояние на интервале передачи — может обозначать один или несколько bits, двоичных значений.
+
+Чем больше состояний приходится различать в тех же условиях, тем легче спутать близкие при шуме. Поэтому symbol rate, число symbols за секунду, и скорость полезных данных не одно и то же. Статья ниже описывает общий мост от digital representation, цифровой записи, к analog medium, физической среде с непрерывно меняющимся сигналом.
 
 <a id="reading-figure-1"></a>
 
@@ -372,11 +374,13 @@ Modulation — выбор параметров передаваемого кол
 
 ## Приёмник сначала находит ритм
 
-Шум искажает канал, а часы устройств могут немного расходиться. Приёмник оценивает границы symbols, уровень и параметры carrier — колебания, которое переносит сообщение через изменения своих параметров. Затем он выбирает наиболее вероятные переданные состояния. Изображение волн помогает увидеть, что передача — физический процесс: корректная последовательность bits в памяти ещё не гарантирует, что другая сторона правильно различит сигнал.
+Приёмник не получает готовую таблицу symbols. Ему нужно найти ритм передачи, оценить уровень и согласовать частоту и фазу carrier. Шум добавляет посторонние колебания, а часы двух устройств могут немного расходиться. Только после такой синхронизации наблюдаемые значения можно уверенно сопоставлять с предполагаемыми состояниями.
+
+Следующая выдержка расширяет знакомый образ телефонного modem: LED, light-emitting diode, передаёт свет, а radio использует радиоволны. Общая задача та же — выбрать изменения, которые другая сторона сможет различить. Правильная последовательность bits у отправителя ещё не подтверждает, что физический путь доставил их без ошибки.
 
 <a id="reading-connection-fourier"></a>
 
-[Spectrum](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-content) помогает увидеть, какие частоты занимают модулированный сигнал и шум канала.
+[Spectrum](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-content) показывает сигнал по частотным составляющим. Так можно рассмотреть, где расположены колебания carrier и где добавился шум.
 
 <a id="reading-figure-2"></a>
 
@@ -391,9 +395,15 @@ Modulation — выбор параметров передаваемого кол
 перевод [Цель состоит в получении сигнала, который удобно передавать…](https://en.wikipedia.org/w/index.php?title=Modem&oldid=1378923663#mw-content-text).
 
 
-## Избыточность помогает обнаружить ошибку
+## Обнаружить ошибку или восстановить данные
 
-Error-correcting code добавляет проверочные данные, позволяющие восстановить некоторые повреждения. Его возможности конечны; сильное искажение может потребовать повторной передачи. Полезные данные, служебные поля и коррекция вместе занимают пропускную способность. Поэтому удачный протокол согласует скорость, задержку, допустимую ошибку и возможности канала, а не просто отправляет максимально плотный поток symbols.
+Проверка и исправление ошибок — разные возможности. CRC, cyclic redundancy check, добавляет вычисленную проверочную величину, помогающую обнаружить случайное повреждение. FEC, forward error correction, добавляет redundancy — избыточные данные — для восстановления некоторых ошибок у приёмника. Документация liquid-dsp ниже подчёркивает: CRC сама по себе не является таким исправляющим кодом. Payload, полезное сообщение, headers, служебные поля, и redundancy вместе расходуют канал.
+
+Quiet-пример сначала проверяет эту цепочку в памяти. Profile — согласованный набор настроек — задаёт правила encoder, программы создания сигнала, и decoder, программы его чтения. PCM представляет звук последовательностью samples, числовых отсчётов. Оба участника используют sample rate 44 100 Hz, то есть 44 100 отсчётов каждого сигнала за секунду. Здесь пока нет микрофона, помещения или реального шума.
+
+<a id="reading-connection-checksums"></a>
+
+[Checksums и CRC](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-content) подробно разбирают обнаружение повреждений. Решение запросить повтор или попытаться восстановить данные относится уже к следующему шагу приёма.
 
 <a id="reading-figure-3"></a>
 
@@ -401,11 +411,18 @@ Error-correcting code добавляет проверочные данные, п
 
 Обе строки содержат шесть одинаковых частей payload и две части headers. Нижний пример добавляет две части redundancy, поэтому полезная доля становится меньше: возможность исправления ошибок расходует канал вместе с данными.
 
+<a id="reading-quote-4"></a>
+
+> CRC не является кодом исправления ошибок.
+
+перевод [CRC не…](https://liquidsdr.org/doc/crc/#:~:text=a%20CRC%20is%20not%20an%20error-correction%20code).
+
+
 <a id="reading-example-modems-lmx-1"></a>
 
 ### Передать три bytes encoder
 
-eo и decoder_options получены из одного audible profile.
+eo и decoder_options получены из одного audible profile, согласованных настроек передачи через слышимый звук. Это связывает параметры encoder и decoder.
 
 ```lmx
 encoder :@audio.modem\quiet\quiet_encoder audio.modem\quiet_encoder_create(eo 44100)
@@ -428,7 +445,13 @@ Encoder и decoder согласованы по sample rate 44 100 Hz.
 
 ## Сообщение можно прогнать через PCM buffer
 
-Quiet-пример отправляет три bytes `LMX` в encoder и передаёт полученные PCM blocks decoder. Sound device здесь не нужен: это проверка согласованности передачи и приёма в памяти. Profile — набор согласованных настроек — задаёт modulation и другие параметры сигнала. В реальном помещении к этой проверке добавятся расстояние, отражения, шум и ограничения микрофона.
+Encoder принимает три bytes `LMX` и выдаёт PCM blocks, порции звуковых отсчётов. После передачи этих порций и завершающей тишины decoder возвращает сообщение. Второй фрагмент сравнивает полученные bytes с исходными. Buffer — область памяти для данных — здесь играет роль пути между сторонами, позволяя проверить их согласованность без звукового устройства.
+
+Описание Quiet ниже объясняет, почему эта библиотека пригодна для передачи через звук. Но успешный round trip, кодирование с обратным чтением, в памяти проверяет только выбранные условия. В помещении добавятся отражения, расстояние, посторонние звуки и ограничения устройств. Их влияние нужно проверять отдельно, сохраняя те же понятные границы между сигналом, symbols и сообщением.
+
+<a id="reading-connection-digital-audio"></a>
+
+В звуковом channel действуют обычные правила [digital audio](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-content): sample rate задаёт темп, а buffers удерживают порции сигнала. Payload bytes и PCM samples при этом измеряют разные данные.
 
 <a id="reading-quote-3"></a>
 
@@ -441,7 +464,7 @@ Quiet-пример отправляет три bytes `LMX` в encoder и пер�
 
 ### Получить сообщение после PCM
 
-PCM blocks и завершающая тишина уже переданы decoder.
+PCM blocks и завершающая тишина уже переданы decoder. Теперь можно проверить восстановленное сообщение независимо от устройства воспроизведения.
 
 ```lmx
 audio.modem\quiet_decoder_flush(decoder)
@@ -464,13 +487,19 @@ audio.modem\quiet_encoder_destroy(encoder)
 
 ## Исправление ошибок расходует запас
 
-Error-correcting code добавляет redundant symbols, дополнительные данные для восстановления повреждений. Reed–Solomon особенно наглядно показывает этот обмен: часть места занята проверочной информацией. Но decoder не обязан исправлять любое повреждение. В примере повреждают известное число bytes и сравнивают восстановленное сообщение с исходным. Это проверяемая задача, в отличие от обещания «данные проходят при любом шуме».
+Последний пример выделяет сам запас исправления. Reed–Solomon — семейство error-correcting codes — добавляет parity, проверочные symbols, к данным. В показанной конфигурации один такой symbol занимает byte: 247 data bytes и 8 parity bytes образуют codeword, целый закодированный блок из 255 bytes. Здесь слово symbol относится к единице кода; оно не обязано совпадать с symbol физической modulation.
+
+Пример меняет два bytes codeword, затем проверяет восстановление всех 247 исходных bytes. Он подтверждает этот конкретный случай. Дополнительная информация расходует место и время передачи, а её возможности конечны. Поэтому скорость полезных данных, допустимая задержка и устойчивость к выбранным повреждениям рассматриваются вместе.
+
+<a id="reading-connection-barcodes"></a>
+
+В [QR code](../read.html?doc=html/reading/barcodes.ru.md&lang=ru#reading-content) проверочная информация помогает восстановить данные после ошибок оптического чтения. Среда другая, но различие между payload и запасом исправления сохраняется.
 
 <a id="reading-example-modems-lmx-3"></a>
 
 ### Исправить два повреждения
 
-Codec настроен на 247 data bytes и 8 parity bytes; buffers выделены.
+Codec настроен на 247 data bytes и 8 parity bytes. Buffers уже выделены для исходного и закодированного блока.
 
 ```lmx
 Standard\assert(code.channel\libcorrect\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)
@@ -481,7 +510,7 @@ Standard\assert(Standard\memcmp(@message[0] @restored[0] 247) = 0)
 code.channel\libcorrect\correct_reed_solomon_destroy(codec)
 ```
 
-Изменены два bytes codeword; восстановленные 247 bytes должны совпасть.
+В закодированном блоке изменены два bytes. Сравнение требует точного возврата всех 247 data bytes в этом проверяемом случае.
 
 Полный пример: [more\_systems\_reed\_solomon\_repair.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_reed_solomon_repair.lm3&lang=ru#line-17).
 
@@ -493,7 +522,7 @@ code.channel\libcorrect\correct_reed_solomon_destroy(codec)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Звук, сигналы и передача / Каналы связи](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-channels) · [Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-connection-modems)
+**К разделам занимательного чтения:** [Звук, сигналы и передача / Каналы связи](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-channels) · [Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-connection-modems) · [Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru#reading-connection-modems) · [Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-connection-modems) · [Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-connection-modems)
 
 <details>
 <summary>К разделам полной справки (538)</summary>
@@ -1084,6 +1113,10 @@ code.channel\libcorrect\correct_reed_solomon_destroy(codec)
 
 3. Quiet: overview — перевод [Эта библиотека использует liquid SDR для передачи данных…](https://github.com/quiet/quiet#quiet).
 
+<a id="reading-source-4"></a>
+
+4. liquid-dsp — Cyclic Redundancy Check — перевод [CRC не…](https://liquidsdr.org/doc/crc/#:~:text=a%20CRC%20is%20not%20an%20error-correction%20code).
+
 <details>
 <summary>Связанные материалы (339)</summary>
 
@@ -1433,5 +1466,7 @@ code.channel\libcorrect\correct_reed_solomon_destroy(codec)
 Wikipedia contributors: [Modem — авторы и история изменений](https://en.wikipedia.org/wiki/Modem?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Quiet contributors: [Quiet: overview](https://github.com/quiet/quiet). [Условия источника](https://github.com/quiet/quiet#quiet).
+
+Joseph D. Gaeddert: [liquid-dsp — Cyclic Redundancy Check](https://liquidsdr.org/doc/crc/).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

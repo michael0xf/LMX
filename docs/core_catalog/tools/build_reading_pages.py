@@ -57,6 +57,7 @@ def validate_content(taxonomy, content, root=ROOT):
         raise ValueError('Content/topic mismatch: missing=' + str(sorted(expected-set(content)))
                          + ', extra=' + str(sorted(set(content)-expected)))
     exact_words = {}
+    opening_label_words = {}
     for ident, topic in content.items():
         # A literal CR in explanatory text makes Markdown look binary to Git
         # and silently splits the line in readers. Display control spellings
@@ -85,6 +86,9 @@ def validate_content(taxonomy, content, root=ROOT):
                 raise ValueError('Review the new quotation licence before rendering: '+ident)
             if not quote['source_url'].startswith('https://'):
                 raise ValueError('A quotation needs its checked source URL: '+ident)
+            label_words = quote.get('label_words', 8)
+            if type(label_words) is not int or not 1 <= label_words <= 8:
+                raise ValueError('A quotation label needs 1 to 8 opening words: '+ident)
             # Count distinct excerpts across topics. Preserve the previously
             # authored translation material; newly checked quotations declare
             # source_kind and count both language editions in the small-excerpt
@@ -93,6 +97,16 @@ def validate_content(taxonomy, content, root=ROOT):
             exact_words.setdefault(key, set()).add(quote['en'])
             if quote.get('source_kind'):
                 exact_words[key].add(quote['ru'])
+            # Newly edited short passages can request compact opening labels.
+            # These labels repeat source words immediately after the passage
+            # and in the footer, so include both appearances in their budget.
+            if 'label_words' in quote:
+                repeated = 0
+                for language in ('ru', 'en'):
+                    paragraphs = quote[language].strip().split('\n\n')
+                    repeated += sum(min(label_words, len(p.split())) for p in paragraphs)
+                    repeated += min(label_words, len(quote[language].split()))
+                opening_label_words[key] = opening_label_words.get(key, 0) + repeated
             if not 0 <= quote.get('after_section', min(len(quotes)-1,1)) < section_count:
                 raise ValueError('Invalid quotation position: '+ident)
         for section in topic['sections']:
@@ -106,6 +120,7 @@ def validate_content(taxonomy, content, root=ROOT):
                 ET.fromstring(render_figure(figure,lang))
     for source, excerpts in exact_words.items():
         count=sum(len(re.findall(r'\S+', text)) for text in excerpts)
+        count += opening_label_words.get(source, 0)
         if count > 25:
             raise ValueError(f'Source quotation budget ({count}>25): '+source)
 
@@ -119,9 +134,9 @@ def source_url(quote):
     return url
 
 
-def passage_label(text):
+def passage_label(text, words=8):
     """Identify a passage by its opening words, in the displayed language."""
-    return ' '.join(text.split()[:8]).rstrip('.,;:!?…') + '…'
+    return ' '.join(text.split()[:words]).rstrip('.,;:!?…') + '…'
 
 
 def quote_block(quote, number, language):
@@ -133,7 +148,7 @@ def quote_block(quote, number, language):
     for paragraph in quote[language].strip().split('\n\n'):
         lines += ['> '+line if line else '>' for line in paragraph.splitlines()]
         prefix='перевод ' if language=='ru' else ''
-        lines += ['', prefix+'['+md_text(passage_label(paragraph))+']('+source_url(quote)+').', '']
+        lines += ['', prefix+'['+md_text(passage_label(paragraph, quote.get('label_words', 8)))+']('+source_url(quote)+').', '']
     return '\n'.join(lines)
 
 
@@ -305,10 +320,10 @@ def source_footer(ident, topic, context, language, *, include_heading=True,
         lines += ['<a id="reading-source-'+str(number)+'"></a>', '']
         if ru:
             lines += [str(number)+'. '+md_text(quote['title'])+' — перевод '
-                      '['+md_text(passage_label(quote['ru']))+']('+source_url(quote)+').']
+                      '['+md_text(passage_label(quote['ru'], quote.get('label_words', 8)))+']('+source_url(quote)+').']
         else:
             lines += [str(number)+'. '+md_text(quote['title'])+' — '
-                      '['+md_text(passage_label(quote['en']))+']('+source_url(quote)+').']
+                      '['+md_text(passage_label(quote['en'], quote.get('label_words', 8)))+']('+source_url(quote)+').']
         lines.append('')
     lines += [related_materials(context,language),'']
     if include_attributions:
@@ -380,12 +395,17 @@ def render_index(taxonomy, language):
     nav=routes.render_parent_links(parents,docs,from_document=document,language=language)
     top_nav=routes.render_parent_links(parents,docs,from_document=document,language=language,
                                       include_documentation=False)
-    intro=('Начните с интересной задачи или выберите знакомое понятие. В каждой теме есть объяснения, '
-           'рисунки, короткие примеры LMX и выдержки из источников. Сюда же ведут ссылки из полной справки: это одни и те же '
-           'страницы, которые связывают общий рассказ с конкретными функциями.' if language=='ru' else
-           'Start with an interesting problem or a familiar concept. Each topic combines explanations, '
-           'diagrams, short LMX examples and source passages. The full reference links to these very same pages, joining '
-           'the broader account to specific functions.')
+    intro=('Начните с вопроса, который вам интересен: как программа хранит данные, разговаривает по сети '
+           'или превращает числа в изображение. Выдержки из источников, пояснения, рисунки и короткие '
+           'примеры LMX ведут от знакомой ситуации к её устройству. Связанные темы можно читать в любом порядке: '
+           'новое понятие раскрывается на той странице, где оно понадобилось. Взаимные ссылки помогают продолжить '
+           'мысль в соседней области. Сюда же ведёт полная справка — к тем же объяснениям из конкретных функций.'
+           if language=='ru' else
+           'Start with a question that interests you: how a program stores data, communicates over a network '
+           'or turns numbers into an image. Source passages, explanations, diagrams and short LMX examples '
+           'lead from a familiar situation to the mechanism behind it. Related topics can be read in any order: '
+           'a new concept is explained on the page where it becomes useful. Reciprocal links continue the idea '
+           'in a neighboring field. The full reference reaches these same explanations from specific functions.')
     lines=[routes.TOP_ANCHOR,'',top_nav,'',routes.CONTENT_ANCHOR,'','# '+title,'',intro,'']
     for category in taxonomy['categories']:
         lines += ['<a id="reading-'+category['id']+'"></a>','',

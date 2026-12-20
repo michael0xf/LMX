@@ -117,21 +117,50 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Networks and secure communication / Application protocols](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-protocols) · [How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-connection-fieldbus) · [How feedback guides a system towards a target](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-connection-fieldbus)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Networks and secure communication / Application protocols](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-protocols)
+
+**mqtt.en.md**
+
+- [How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-connection-fieldbus)
+
+**feedback-control.en.md**
+
+- [How feedback guides a system towards a target](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-connection-fieldbus)
+
+**binary-messages.en.md**
+
+- [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-fieldbus)
+
+**scientific-arrays.en.md**
+
+- [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-fieldbus)
+
+**events-async.en.md**
+
+- [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-fieldbus)
+
+**sensor-fusion.en.md**
+
+- [How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-connection-fieldbus)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How controllers exchange compact messages over a shared bus
 
-Several controllers share a connection and must report their state in time. A fieldbus defines communication where a small timely message matters more than a long document.
+Sensors and controllers exchange short messages: measure a temperature, activate a drive, report that a device is running. A fieldbus is a communication network between such devices. Receiving a number is only part of the task; its meaning and freshness matter too.
 
-## A shared medium needs ordering
+## Who transmits on a shared connection
 
-CAN is a shared-bus protocol that carries frames, bounded messages with identifiers. Arbitration determines which transmission continues when several participants begin at once. A higher-priority identifier wins when transmissions begin together. This is a message property, not a human judgement of a device’s importance. Load and publication frequency affect delay; sharing one physical medium does not provide unlimited capacity.
+CAN, Controller Area Network, is a protocol in which several devices share a bus, a communication connection. A frame is a bounded portion of transmitted data and contains an identifier, a numeric message label. If participants start together, arbitration, the rule for resolving that competition, allows the message with the higher-priority identifier to continue.
 
-<a id="reading-connection-mqtt"></a>
-
-[MQTT](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-content) can carry collected readings onward without replacing local bus-access rules.
+This is the message’s priority, not a permanent priority of the entire device. A shared connection has finite capacity: message rates and priorities affect how long others wait. Every device being able to transmit does not by itself ensure that all required data arrives on time.
 
 <a id="reading-figure-1"></a>
 
@@ -148,9 +177,15 @@ CAN shares communication infrastructure between devices through messages instead
 [allow microcontrollers and devices to communicate with each…](https://en.wikipedia.org/wiki/CAN_bus#:~:text=A%20controller%20area%20network%20%28CAN%20bus%29%20is%20a%20vehicle%20bus%20standard).
 
 
-## Bytes need a meaning
+## How bytes acquire shared meaning
 
-A frame alone does not explain that two bytes represent temperature. A higher-level protocol defines types, units, byte order and message roles. Cyphal adds communication conventions among participants, while Modbus provides a different model of device data operations. They are not interchangeable simply because all appear in controller applications.
+A received frame does not explain that two bytes represent a temperature. Sender and receiver need an agreement about value type, units, byte order and message purpose. A typed message has a defined field structure so both participants interpret the same data. Cyphal supplies such communication agreements above a suitable transport, the mechanism carrying the data.
+
+Modbus offers a different model: reading and changing values at device addresses. Both approaches are used with controllers, but their operations differ. Start by asking what the program wants to express: an event with fields or access to particular device data.
+
+<a id="reading-connection-binary-messages"></a>
+
+A [binary schema](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content) defines field types and placement so different devices interpret a message consistently.
 
 <a id="reading-figure-2"></a>
 
@@ -167,13 +202,19 @@ Arbitration coordinates simultaneous attempts, and receiving a frame is distinct
 [Frames are received by all devices, including by…](https://en.wikipedia.org/wiki/CAN_bus#:~:text=For%20each%20device%2C%20the%20data%20in%20a%20frame%20is%20transmitted%20serially).
 
 
-## Timing and missing messages
+## When silence becomes significant
 
-A controller should notice not only new values but values that have become too old. A heartbeat is a periodic message indicating that a device is still running. Together with timeouts and retry rules, it helps distinguish a quiet sensor from a missing device. Overload makes priorities and queue limits important. Laboratory communication checks need a failure model too: cabling, power and configuration all contribute to system behaviour.
+A heartbeat is a periodic message showing that a device is running. A timeout, the waiting limit for the next message, detects when the expected exchange stops. A fresh heartbeat does not make an old measurement fresh; its age is tracked separately.
+
+The program distinguishes at least three situations: the value really is zero, no new measurement is available yet, and communication with the device is lost. Collapsing them into one number can make a display show a confident but incorrect result. Queues, priorities, power loss and configuration errors affect both the data and when it appears.
 
 <a id="reading-connection-feedback-control"></a>
 
-In [feedback control](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-content), measurement delivery delay affects how promptly a controller reacts to the process.
+[Feedback control](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-content), control based on measured results, depends on data age and delivery delay.
+
+<a id="reading-connection-events-async"></a>
+
+Waiting for a heartbeat can use [events and timeouts](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content): notifications that something happened and expiry of a deadline trigger different program actions.
 
 <a id="reading-figure-3"></a>
 
@@ -181,9 +222,11 @@ In [feedback control](../read.html?doc=html/reading/feedback-control.en.md&lang=
 
 Time keeps passing after the last heartbeat. When the chosen timeout is crossed, the controller can flag missing expected signs of node activity; measurement freshness requires its own timestamp.
 
-## A bus, message type and register map are different layers
+## What a register address contains
 
-A CAN bus defines shared-medium access and arbitration, selecting a sender when participants compete. Cyphal adds typed-message agreements above a suitable transport. Modbus supplies coil and register operations, while each device defines its register map. The same two bytes may therefore mean a count, bit flags or part of a larger number; transport alone does not decide. [nanoMODBUS](https://github.com/debevv/nanoMODBUS#readme).
+In Modbus, a coil holds a Boolean value, while a register holds a 16-bit word. The register map, a table in the device documentation, states which addresses are available and what each means. Two adjacent registers might hold a count of items and a capacity, the permitted maximum. That is our example’s agreement, not a meaning built into Modbus.
+
+The call takes a protocol address under the API’s rules. Printed labels such as `4xxxx` in some manuals must be mapped to that address using the documentation rather than passed unchanged. Check the operation result before reading the returned values. See [nanoMODBUS operations](https://github.com/debevv/nanoMODBUS#readme).
 
 <a id="reading-quote-3"></a>
 
@@ -196,7 +239,7 @@ A CAN bus defines shared-medium access and arbitration, selecting a sender when 
 
 ### Read two adjacent registers
 
-registers holds two uint16_t values. Addresses 10 and 11 are read.
+`device` is configured beforehand to communicate with the intended device. `registers` holds two 16-bit values; the call reads adjacent protocol addresses `10` and `11`.
 
 ```lmx
 device :net.modbus\nanomodbus\nmbs_t
@@ -204,7 +247,7 @@ registers :[2]uint16_t
 net.modbus\nanomodbus\nmbs_read_holding_registers(@device 10 2 @registers[0])
 ```
 
-Check the result before reading the array. In this example’s contract, the first register stores count and the second capacity; the protocol does not supply these meanings.
+Read the array after a successful result. In this teaching register map, the first entry is count and the second capacity; a real device needs its own value map.
 
 <a id="reading-figure-4"></a>
 
@@ -216,14 +259,14 @@ The call uses protocol addresses, not printed 4xxxx labels from other manuals.
 
 ### Write an agreed value
 
-The same teaching contract permits writing count at register address 10; the new value is 8.
+Under the same teaching register map, address `10` permits writing count. `device` is already configured; the new value is `8`.
 
 ```lmx
 device :net.modbus\nanomodbus\nmbs_t
 net.modbus\nanomodbus\nmbs_write_single_register(@device 10 8)
 ```
 
-Success concerns the Modbus operation. The physical meaning of 8 and whether the state is permitted come from the device’s specification.
+Success reports completion of the Modbus operation. Whether the number is permitted and what it physically means come from the particular device’s rules.
 
 <a id="reading-figure-5"></a>
 
@@ -231,22 +274,36 @@ Success concerns the Modbus operation. The physical meaning of 8 and whether the
 
 The meaning applies only to the described teaching register map.
 
-## A raw value becomes a measurement by an explicit rule
+## How to turn a number into a measurement
 
-A value spanning registers needs an agreed word and byte order. A measurement additionally needs a scale, unit and missing-data convention. For example, raw integer 253 at scale 0.1 means 25.3 chosen units; that is an example agreement, not a universal Modbus rule. Keep the measurement timestamp and communication status alongside its value to avoid mistaking an old number for a fresh reply.
+A raw value, the number read from the device before conversion, gains physical meaning through a scale, a conversion factor, and a unit. If the agreement specifies scale `0.1`, the number `253` can mean `25.3 °C`. If a value spans several registers, the same agreement defines word and byte order.
+
+Keep a timestamp, the measurement time, and a communication status, the success or error indicator, with the result. Define how missing data is represented too. The program can then show the last known value with its age, request a new one or decline an action. Merely knowing that a reply arrived is insufficient.
+
+<a id="reading-connection-mqtt"></a>
+
+[MQTT](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-content), a protocol delivering messages to subscribers through an intermediary, carries collected readings onward without replacing local bus-access rules.
+
+<a id="reading-connection-scientific-arrays"></a>
+
+A [dataset](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-content), measurements together with their descriptions, also retains units, timestamps and missing-value rules.
+
+<a id="reading-connection-sensor-fusion"></a>
+
+[Sensor fusion combines measurements](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-content). A register value first needs physical units and an observation time before it can be compared with other sensors.
 
 <a id="reading-example-fieldbus-timeout"></a>
 
 ### Set the read-wait limit
 
-device is initialized; the read timeout uses milliseconds.
+For the configured `device`, set the read waiting limit to `1000` milliseconds, or one second.
 
 ```lmx
 device :net.modbus\nanomodbus\nmbs_t
 net.modbus\nanomodbus\nmbs_set_read_timeout(@device 1000)
 ```
 
-1000 milliseconds is one second. A waiting limit does not turn a missing response into a zero measurement; the application retains a separate status.
+Expiry reports that the wait did not complete in time. It does not turn a missing measurement into zero; the application retains a separate status.
 
 <a id="reading-figure-6"></a>
 
@@ -256,7 +313,38 @@ Status is retained separately from the numeric value.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Networks and secure communication / Application protocols](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-protocols) · [How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-connection-fieldbus) · [How feedback guides a system towards a target](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-connection-fieldbus)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Networks and secure communication / Application protocols](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-protocols)
+
+**mqtt.en.md**
+
+- [How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-connection-fieldbus)
+
+**feedback-control.en.md**
+
+- [How feedback guides a system towards a target](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-connection-fieldbus)
+
+**binary-messages.en.md**
+
+- [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-fieldbus)
+
+**scientific-arrays.en.md**
+
+- [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-fieldbus)
+
+**events-async.en.md**
+
+- [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-fieldbus)
+
+**sensor-fusion.en.md**
+
+- [How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-connection-fieldbus)
+
+</details>
 
 <details>
 <summary>Back to the full reference (106)</summary>

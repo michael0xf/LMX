@@ -173,21 +173,78 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Измерения, пространство и обучение / Наблюдение и управление](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-measurements) · [Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-connection-sensor-fusion) · [Как feedback и PID controller приближают систему к цели](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-connection-sensor-fusion)
+<details>
+<summary>К разделам занимательного чтения (10)</summary>
+
+**index.ru.md**
+
+- [Измерения, пространство и обучение / Наблюдение и управление](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-measurements)
+
+**filters.ru.md**
+
+- [Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-connection-sensor-fusion)
+
+**feedback-control.ru.md**
+
+- [Как feedback и PID controller приближают систему к цели](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-connection-sensor-fusion)
+
+**scientific-arrays.ru.md**
+
+- [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-sensor-fusion)
+
+**mqtt.ru.md**
+
+- [Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-connection-sensor-fusion)
+
+**floating-point.ru.md**
+
+- [Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-connection-sensor-fusion)
+
+**optimization.ru.md**
+
+- [Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-connection-sensor-fusion)
+
+**geodesy.ru.md**
+
+- [Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-connection-sensor-fusion)
+
+**vectors-transforms.ru.md**
+
+- [Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-connection-sensor-fusion)
+
+**fieldbus.ru.md**
+
+- [Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-connection-sensor-fusion)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как sensor fusion объединяет измерения в оценку состояния
 
-Sensor fusion объединяет несколько измерений в оценку состояния. Разные sensors наблюдают разные стороны процесса; их совместное использование помогает уточнять движение, положение или ориентацию.
+Sensor — устройство, превращающее физическое наблюдение в сигнал. Sensor fusion объединяет несколько таких наблюдений в оценку состояния: положения, скорости или ориентации. Разные источники дополняют друг друга, если известно, что и когда каждый из них измерял.
 
-## Измерение включает ошибку
+## Сначала понять каждое измерение
 
-Sensor — устройство измерения — выдаёт значение с шумом, смещением и задержкой. Calibration связывает показания с нужными физическими величинами и уменьшает систематические ошибки. Два точных датчика, использующих разные системы координат или timestamps, могут противоречить друг другу. Перед объединением нужно согласовать единицы, направление осей и момент, к которому относится каждое наблюдение.
+Показание содержит не только полезную величину, но и noise — случайные колебания, bias — устойчивое смещение, — и задержку. Calibration связывает показания с физическими единицами и помогает исправить систематические ошибки. Stimulus, о котором говорит источник ниже, — сама измеряемая величина или воздействие.
+
+До объединения согласуют frame, систему координат, и timestamp, момент измерения. Два исправных sensors могут показывать разные числа просто потому, что их оси повёрнуты или наблюдения сделаны в разное время.
 
 <a id="reading-connection-filters"></a>
 
-[Filtering](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-content) помогает отделить наблюдаемый процесс от шума, но полезное быстрое изменение нельзя автоматически считать помехой.
+[Filtering — обработка последовательности измерений](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-content) помогает отделять шум от полезного изменения. При этом сглаживание и задержка меняют то, какие данные затем получит fusion.
+
+<a id="reading-connection-optimization"></a>
+
+Параметры calibration можно найти через [optimization — подбор по ошибке модели](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-content). Residuals, разности предсказаний и наблюдений, показывают, какие отклонения остались после настройки.
+
+<a id="reading-connection-geodesy"></a>
+
+Для навигационных наблюдений [geodesy задаёт смысл координат на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-content). Два положения нельзя объединять только по сходству чисел, пока не согласованы datum — привязка координат к Земле — и единицы.
+
+<a id="reading-connection-fieldbus"></a>
+
+Измерение может прийти через [fieldbus, сеть обмена устройств](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-content), как целое число. Масштаб, единицы и timestamp нужны до calibration и объединения с другими наблюдениями.
 
 <a id="reading-figure-1"></a>
 
@@ -202,9 +259,11 @@ Sensor — устройство измерения — выдаёт значен
 перевод [Sensor часто определяют как устройство, которое получает signal…](https://en.wikipedia.org/w/index.php?title=Sensor&oldid=1391133066#mw-content-text).
 
 
-## Предсказание встречается с наблюдением
+## Модель предсказывает, измерение поправляет
 
-Kalman filter чередует prediction по модели и update по измерению. Uncertainty описывает возможный разброс ошибки оценки. Она влияет на то, насколько сильно новое наблюдение изменит прогноз. Это похоже на согласование двух источников информации с разной надёжностью. Метод опирается на предположения о модели и ошибках; неверные предположения могут сделать красивую плавную траекторию систематически неправильной.
+Kalman filter повторяет два действия. Prediction продвигает состояние по модели; update учитывает новое наблюдение. Uncertainty описывает возможный разброс ошибки. Для одной величины его задаёт variance — средний квадрат отклонения от среднего в принятой вероятностной модели.
+
+Kalman gain определяет, какую часть расхождения между прогнозом и измерением принять как поправку. Он зависит от неопределённости обоих источников. Model matrices — таблицы числовых коэффициентов модели — должны описывать реальный процесс. Документация FilterPy прямо предупреждает о своих настройках по умолчанию:
 
 <a id="reading-figure-2"></a>
 
@@ -212,20 +271,34 @@ Kalman filter чередует prediction по модели и update по из�
 
 Prediction продвигает модель во времени, а update учитывает новое измерение.
 
-<a id="reading-quote-2"></a>
+<a id="reading-quote-3"></a>
 
-> В самом широком определении sensor — устройство, module, machine или subsystem, которое обнаруживает события или изменения в своём окружении и передаёт сведения другим электронным устройствам, часто computer processor.
+> Настройки по умолчанию не дают работающего filter.
 
-перевод [В самом широком определении sensor — устройство, module…](https://en.wikipedia.org/w/index.php?title=Sensor&oldid=1391133066#mw-content-text).
+перевод [Настройки по…](https://filterpy.readthedocs.io/en/latest/kalman/KalmanFilter.html#filterpy.kalman.KalmanFilter).
 
 
-## Сбой тоже должен иметь смысл
+## Посчитать одну поправку вручную
 
-Пропавшее измерение, выброс или изменение частоты поступления данных требуют явной обработки. Оценка может продолжать двигаться по модели, но её uncertainty при этом обычно меняется. Для проверки сохраняют исходные measurements вместе с результатом и временем. Так можно отличить проблемы sensor, настройки filter и самой модели, не полагаясь только на вид графика.
+В scalar example, примере с одной величиной, prediction равен 10, measurement — 14. Обе variances равны 4, measurement напрямую наблюдает состояние, а ошибки считаются независимыми. Тогда gain равен 1/2, estimate становится 12, posterior variance — неопределённость после update — равна 2.
+
+При пропущенном наблюдении prediction может продолжаться, но неопределённость меняется. Плавная линия сама по себе не доказывает точности. В LMX-примере используется Q16.16: fixed-point запись с 16 дробными двоичными разрядами, удобная для некоторых microcontrollers, небольших управляющих компьютеров.
 
 <a id="reading-connection-feedback-control"></a>
 
-Оценённое состояние может стать входом [controller](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-content), поэтому задержка и ошибка оценки влияют на реакцию системы.
+Оценка состояния может попасть в [feedback controller — управление по измеренному результату](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-content). Тогда задержка и uncertainty влияют уже не только на график, но и на следующее действие.
+
+<a id="reading-connection-scientific-arrays"></a>
+
+Сохранённый [dataset](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-content), набор данных с их описанием, должен передать следующей программе возраст измерений и правило обозначения отсутствующих значений.
+
+<a id="reading-connection-mqtt"></a>
+
+[MQTT](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-content), protocol доставки сообщений подписчикам, может передать сохранённое измерение после переподключения; timestamp, время измерения, позволяет оценить его возраст.
+
+<a id="reading-connection-floating-point"></a>
+
+Q16.16 задаёт постоянный шаг чисел; [floating-point меняет шаг вместе с масштабом](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-content). Ни один способ хранения сам по себе не уменьшает uncertainty физического измерения.
 
 <a id="reading-figure-3"></a>
 
@@ -233,11 +306,18 @@ Prediction продвигает модель во времени, а update уч
 
 После трёх measurements линия продолжается по модели. В этом условном примере uncertainty расширяется без новых наблюдений; гладкость prediction сама по себе не показывает точность, а ширина зависит от предположений о модели и ошибках.
 
+<a id="reading-quote-2"></a>
+
+> libfixkalman — библиотека вычисления Kalman filter для microcontrollers.
+
+перевод [libfixkalman — библиотека вычисления Kalman filter для microcontrollers…](https://github.com/sunsided/libfixkalman#fixed-point-kalman-filter-library).
+
+
 <a id="reading-example-sensor-fusion-lmx-1"></a>
 
 ### Prediction 10 встречает measurement 14
 
-Filter и observation инициализированы: x=10, P=4, z=14, H=1, R=4 в Q16.16.
+В Q16.16 заданы x=10 и P=4 — прогноз и его variance; z=14 и R=4 — измерение и его variance. H=1 связывает измерение с той же величиной состояния.
 
 ```lmx
 math.filter\kalman_correct(@filter @observation)
@@ -246,7 +326,7 @@ Standard\assert(math.fabs(number.fixed\fix16_to_dbl(filter\x\data[0][0]) - 12) <
 Standard\assert(math.fabs(number.fixed\fix16_to_dbl(filter\P\data[0][0]) - 2) < 0.001)
 ```
 
-Estimate становится 12, variance — 2 при этих assumptions.
+После correction получаются x=12 и P=2. Середина следует из заданной модели и равных variances, а не из общего правила усреднять любые sensors.
 
 Полный пример: [more\_science\_scalar\_measurement\_update.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_scalar_measurement_update.lm3&lang=ru#line-17).
 
@@ -256,22 +336,21 @@ Estimate становится 12, variance — 2 при этих assumptions.
 
 Estimate становится 12, variance — 2 при этих assumptions.
 
-## Два равных доверия дают середину
+## Повернуть описание в общую систему
 
-В scalar Kalman-примере prediction равен 10, measurement — 14, а их variances одинаковы и равны 4. Variance измеряет разброс модели ошибки. Kalman gain — коэффициент поправки — равен 1/2, поэтому estimate становится 12, а posterior variance — 2. Такая середина получается из этих assumptions; она не является универсальным правилом усреднения любых двух sensors.
+Quaternion хранит пространственное вращение четырьмя согласованными компонентами. Euler angles описывают ориентацию последовательностью трёх углов: roll, pitch и yaw. Их смысл зависит от соглашения об осях и порядке вращений; в примере yaw соответствует повороту вокруг z.
 
-<a id="reading-quote-3"></a>
+Quaternion q = (√0.5, 0, 0, √0.5) записан в порядке (w, x, y, z) и задаёт четверть оборота. Преобразование возвращает roll 0°, pitch 0°, yaw 90°. Это согласование представлений; сами измерения здесь ещё не объединяются.
 
-> libfixkalman — библиотека вычисления Kalman filter для microcontrollers.
+<a id="reading-connection-vectors-transforms"></a>
 
-перевод [libfixkalman — библиотека вычисления Kalman filter для microcontrollers…](https://github.com/sunsided/libfixkalman#fixed-point-kalman-filter-library).
-
+Порядок компонентов quaternion и осей Euler angles разбирается через [transformations — преобразования пространственного описания](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content). Согласование этой записи предшествует сравнению измерений ориентации.
 
 <a id="reading-example-sensor-fusion-lmx-2"></a>
 
 ### Quaternion показывает yaw
 
-q=(w,x,y,z)=(√0.5,0,0,√0.5).
+q уже содержит quaternion (w, x, y, z) = (√0.5, 0, 0, √0.5). Проверим представление того же поворота в Euler angles.
 
 ```lmx
 angles :sensor.fusion\FusionEuler sensor.FusionQuaternionToEuler(q)
@@ -280,7 +359,7 @@ Standard\assert(math.fabsf(angles\angle\pitch) < 0.001)
 Standard\assert(math.fabsf(angles\angle\yaw - 90.0) < 0.001)
 ```
 
-Yaw равен 90° при нулевых roll и pitch.
+Три проверки вместе подтверждают поворот на 90° вокруг z в соглашении этой библиотеки.
 
 Полный пример: [more\_science\_quaternion\_heading.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quaternion_heading.lm3&lang=ru#line-13).
 
@@ -290,15 +369,17 @@ Yaw равен 90° при нулевых roll и pitch.
 
 Yaw равен 90° при нулевых roll и pitch.
 
-## Orientation и measurement должны иметь общую систему
+## Согласовать масштаб, затем оценивать состояние
 
-Quaternion в примере задаёт quarter turn вокруг z и переводится в Euler angles: roll 0°, pitch 0°, yaw 90°. Это conversion представления, ещё не объединение физических измерений. Перед sensor fusion согласуют frames, units, timestamps и bias — устойчивое смещение sensor. Если readings относятся к разным моментам или осям, красивое сглаживание может лишь скрыть несогласованность.
+Linear transform получает новые координаты как взвешенные суммы прежних. Matrix, таблица коэффициентов, позволяет записать это действие компактно. В последнем примере diagonal matrix diag(2, 3) отдельно удваивает первую координату и утраивает вторую: (4, 5) превращается в (8, 15).
+
+Такие операции могут входить в calibration и смену frame. Они не заменяют Kalman update, который дополнительно использует модель неопределённости. При проверке полезно сохранять исходные measurements, время и оценки вместе: так видно, где появилось расхождение.
 
 <a id="reading-example-sensor-fusion-lmx-3"></a>
 
 ### Согласовать масштабы двух axes
 
-Q16.16 matrix a=diag(2,3), b=(4,5); output обнулён.
+a = diag(2, 3) и b = (4, 5) подготовлены в Q16.16; out обнулён.
 
 ```lmx
 math.linear\mf16_mul(@out @a @b)
@@ -306,7 +387,7 @@ Standard\assert(out\rows = 2 && out\columns = 1 && out\errors = 0)
 Standard\assert(out\data[0][0] = 8 * LibFixMathNative.one() && out\data[1][0] = 15 * LibFixMathNative.one())
 ```
 
-Matrix multiplication даёт (8,15); это linear transform, а не Kalman measurement update.
+Проверяются размер результата, отсутствие ошибок и значения (8, 15). Это отдельное преобразование координат.
 
 Полный пример: [more\_science\_fixed\_matrix\_scale.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fixed_matrix_scale.lm3&lang=ru#line-20).
 
@@ -318,7 +399,50 @@ Matrix multiplication даёт (8,15); это linear transform, а не Kalman m
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Измерения, пространство и обучение / Наблюдение и управление](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-measurements) · [Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-connection-sensor-fusion) · [Как feedback и PID controller приближают систему к цели](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-connection-sensor-fusion)
+<details>
+<summary>К разделам занимательного чтения (10)</summary>
+
+**index.ru.md**
+
+- [Измерения, пространство и обучение / Наблюдение и управление](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-measurements)
+
+**filters.ru.md**
+
+- [Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-connection-sensor-fusion)
+
+**feedback-control.ru.md**
+
+- [Как feedback и PID controller приближают систему к цели](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-connection-sensor-fusion)
+
+**scientific-arrays.ru.md**
+
+- [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-sensor-fusion)
+
+**mqtt.ru.md**
+
+- [Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-connection-sensor-fusion)
+
+**floating-point.ru.md**
+
+- [Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-connection-sensor-fusion)
+
+**optimization.ru.md**
+
+- [Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-connection-sensor-fusion)
+
+**geodesy.ru.md**
+
+- [Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-connection-sensor-fusion)
+
+**vectors-transforms.ru.md**
+
+- [Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-connection-sensor-fusion)
+
+**fieldbus.ru.md**
+
+- [Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-connection-sensor-fusion)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (174)</summary>
@@ -521,11 +645,11 @@ Matrix multiplication даёт (8,15); это linear transform, а не Kalman m
 
 <a id="reading-source-2"></a>
 
-2. Sensor — перевод [В самом широком определении sensor — устройство, module…](https://en.wikipedia.org/w/index.php?title=Sensor&oldid=1391133066#mw-content-text).
+2. libfixkalman: overview — перевод [libfixkalman — библиотека вычисления Kalman filter для microcontrollers…](https://github.com/sunsided/libfixkalman#fixed-point-kalman-filter-library).
 
 <a id="reading-source-3"></a>
 
-3. libfixkalman: overview — перевод [libfixkalman — библиотека вычисления Kalman filter для microcontrollers…](https://github.com/sunsided/libfixkalman#fixed-point-kalman-filter-library).
+3. FilterPy: setting the Kalman model — перевод [Настройки по…](https://filterpy.readthedocs.io/en/latest/kalman/KalmanFilter.html#filterpy.kalman.KalmanFilter).
 
 <details>
 <summary>Связанные материалы (167)</summary>
@@ -704,5 +828,7 @@ Matrix multiplication даёт (8,15); это linear transform, а не Kalman m
 Wikipedia contributors: [Sensor — авторы и история изменений](https://en.wikipedia.org/wiki/Sensor?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 libfixkalman contributors: [libfixkalman: overview](https://github.com/sunsided/libfixkalman). [Условия источника](https://github.com/sunsided/libfixkalman#fixed-point-kalman-filter-library).
+
+Roger R. Labbe Jr.: [FilterPy: setting the Kalman model](https://filterpy.readthedocs.io/en/latest/kalman/KalmanFilter.html). [Условия источника](https://github.com/rlabbe/filterpy/blob/master/LICENSE).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

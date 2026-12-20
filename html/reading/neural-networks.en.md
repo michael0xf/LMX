@@ -1257,17 +1257,23 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Measurements, space and learning / Machine learning](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-learning) · [How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-connection-neural-networks) · [How vector representations help find similar words and objects](../read.html?doc=html/reading/embeddings.en.md&lang=en#reading-connection-neural-networks)
+**Back to Reading for the Curious:** [Measurements, space and learning / Machine learning](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-learning) · [How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-connection-neural-networks) · [How vector representations help find similar words and objects](../read.html?doc=html/reading/embeddings.en.md&lang=en#reading-connection-neural-networks) · [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-neural-networks) · [How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-connection-neural-networks)
 
 <a id="reading-content"></a>
 
 # How tensors, layers and learning turn examples into neural-network answers
 
-A neural network transforms input numbers through computational layers. Learning adjusts their parameters from examples to improve a chosen objective, such as prediction accuracy.
+A neural network is a network of numerical computations whose parameters can be fitted from examples. Inputs might represent images, measurements or text; outputs might be estimates, categories or other numerical descriptions. Understanding a network starts by separating answer computation from parameter updates.
 
-## A tensor gives data a shape
+## Small computations form layers
 
-A tensor is a multidimensional array that may represent an image, observations or intermediate results. A layer consumes one shape and produces another. An activation adds nonlinearity; composing linear transformations alone remains linear. Matching dimensions is necessary but insufficient: channel ordering and input normalization also carry meaning.
+An artificial neuron receives numbers through connections, multiplies them by weights, adjustable coefficients, and sums them. A bias adds a constant offset. An activation function transforms the sum; a nonlinear activation permits relationships more complex than a single linear formula.
+
+A layer groups such computations. A tensor is a multidimensional array storing layer inputs and outputs; its shape specifies axis sizes. The names neurons and connections come from an analogy with nerve cells and their synapses, but the operations here are numerical.
+
+<a id="reading-connection-scientific-arrays"></a>
+
+Shape conventions are clear in [scientific arrays, multidimensional measurement data](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-content). Rearranging axes can preserve element count while changing a network input’s meaning.
 
 <a id="reading-figure-1"></a>
 
@@ -1284,20 +1290,6 @@ Network structure specifies how local calculations exchange information.
 [connected units or nodes called artificial neurons…](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
 
 
-## Loss guides learning
-
-A forward pass computes an answer. A loss function compares it with a target, while backpropagation calculates derivatives of the loss with respect to parameters through the operation chain. Together these derivatives form the gradient: they show how small parameter changes affect the loss. An optimizer uses the gradient to update parameters. Repeating this over batches, groups of examples, changes the model within the limits of its data, architecture and objective.
-
-<a id="reading-connection-embeddings"></a>
-
-An [embedding](../read.html?doc=html/reading/embeddings.en.md&lang=en#reading-content) can be an intermediate neural-network representation useful for comparing objects.
-
-<a id="reading-figure-2"></a>
-
-![How parameters change](images/neural-networks-2.en.svg)
-
-Learning connects prediction error to a direction for changing parameters.
-
 <a id="reading-quote-2"></a>
 
 Weights and activation functions turn the connection structure into a trainable numerical computation.
@@ -1307,13 +1299,27 @@ Weights and activation functions turn the connection structure into a trainable 
 [called the activation function…](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
 
 
-## Structure reflects the task
+## Error guides what to change
 
-Convolution applies one set of weights to different local regions; pooling summarizes each region with a few values, such as its maximum. Recurrent layers pass state between steps of a sequence. Architecture should fit data and execution constraints. Evaluate examples excluded from training and examine typical failures. Softmax converts a set of numbers into positive proportions summing to 1. A large proportion does not by itself establish that a prediction is correct on unfamiliar input.
+A forward pass carries the input through the network to obtain an answer. A loss function measures discrepancy from the desired result. Backpropagation computes derivatives of the loss with respect to parameters by following dependencies backwards. The gradient, the collection of these derivatives, describes sensitivity to small weight and bias changes.
 
-<a id="reading-connection-optimization"></a>
+An optimizer uses the gradient to update parameters. Learning repeats this cycle over examples, often grouped into batches. This differs from a single forward pass with parameters assigned by hand.
 
-[Optimization](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-content) explains how gradients guide successive model-parameter updates.
+<a id="reading-connection-embeddings"></a>
+
+An intermediate tensor can become an [embedding, a numerical representation for comparing objects](../read.html?doc=html/reading/embeddings.en.md&lang=en#reading-content). Learning then selects coordinates whose proximity reflects the chosen task.
+
+<a id="reading-figure-2"></a>
+
+![How parameters change](images/neural-networks-2.en.svg)
+
+Learning connects prediction error to a direction for changing parameters.
+
+## Reusing the same connections
+
+Convolution applies the same weights to neighbouring local windows. A CNN, convolutional neural network, uses this structure for tasks such as image processing. Pooling summarizes a local window using a few values, often its maximum or average. A recurrent layer carries internal state between sequence steps; LSTM, long short-term memory, controls which parts of that state are retained or updated.
+
+First consider one linear neuron whose activation leaves the sum unchanged. Input three, weight two and bias one give seven. This checks arithmetic, not yet learning.
 
 <a id="reading-figure-3"></a>
 
@@ -1325,7 +1331,7 @@ The same weights 1, 2, 1 apply first to 2, 3, 5 and then to 3, 5, 4. The weighte
 
 ### One neuron: 2×3+1
 
-net was created with linear activation; input=[3].
+net uses linear activation and input=[3]. The weight and bias are assigned explicitly so every operation is visible.
 
 ```lmx
 net\layers[1]\neurons[0]\weights[0] := 2
@@ -1335,7 +1341,7 @@ Standard\assert(net\layers[1]\neurons[0]\output = 7)
 ml.free_network(net)
 ```
 
-The forward pass gives seven; the weights are assigned manually.
+The forward pass computes 2 × 3 + 1 = 7. The network’s storage is released after checking.
 
 Full example: [more\_science\_linear\_neuron.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_neuron.lm3&lang=en#line-11).
 
@@ -1345,9 +1351,15 @@ Full example: [more\_science\_linear\_neuron.lm3](../read.html?doc=docs%2Fcore_c
 
 The forward pass gives seven; the weights are assigned manually.
 
-## A tiny network exposes every step
+## One update and the quality of a model
 
-A linear neuron computes a weighted sum and a bias, a constant offset. Weight 2, input 3 and bias 1 produce 7. An activation function can then change the result: ReLU keeps positive values and replaces negative values with zero; sigmoid maps real inputs smoothly into (0, 1). These computations do not by themselves establish that a network has learned anything.
+The next network has no hidden layers, the intermediate layers between input and output. All weights begin at zero. Input two should produce four; one learning step changes the prediction from zero to two and reduces this example’s error.
+
+That is a local result. Model quality is assessed on new data excluded from fitting. Input meaning also matters: channels, separate components such as image colour channels, must follow the expected order. Normalization puts values on the agreed scale; matching the tensor shape alone is insufficient.
+
+<a id="reading-connection-optimization"></a>
+
+[Optimization explains parameter search under an objective](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-content). One error-reducing step does not yet establish model quality on other examples.
 
 <a id="reading-quote-3"></a>
 
@@ -1360,7 +1372,7 @@ A linear neuron computes a weighted sum and a bias, a constant offset. Weight 2,
 
 ### One learning step
 
-Network: one input, no hidden layers, one linear output, zero weights; input=[2], desired=[4].
+network has one input, one linear output and no hidden layers. Initial weights are zero; desired=[4] specifies the target for input=[2].
 
 ```lmx
 prediction :@double ml.genann_run(network @input[0])
@@ -1373,7 +1385,7 @@ Standard\assert(math.fabs(after - 2.0) < 1e-12)
 Standard\assert(math.fabs(desired[0] - after) < math.fabs(desired[0] - before))
 ```
 
-Prediction changes from zero to two, a local improvement on one example.
+genann_train performs one update. The new answer two is closer to four, but this single experiment does not assess generalization to other inputs.
 
 Full example: [genann-one-learning-step.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-one-learning-step.lm3&lang=en#line-17).
 
@@ -1383,15 +1395,28 @@ Full example: [genann-one-learning-step.lm3](../read.html?doc=docs%2Fcore_catalo
 
 Prediction changes from zero to two, a local improvement on one example.
 
-## Architecture chooses which connections repeat
+## An activation follows a specific rule
 
-A convolutional neural network, CNN, reuses small filters across space; pooling combines neighbouring responses. Long short-term memory, LSTM, uses controlled internal state for sequences. Softmax converts scores into positive shares summing to one, without guaranteeing calibrated probabilities. Backpropagation carries loss sensitivity back to weights. Inspect tensor shapes, forward computation, learning updates and performance on new data separately.
+ReLU, the rectified linear unit, returns max(0, x): positive values remain and negative values become zero. It acts element-wise, independently on every tensor element. The output shape is therefore unchanged, while [-2, 0, 3, -0.5] becomes [0, 0, 3, 0].
+
+Other activations serve other purposes. Sigmoid smoothly maps one number into (0, 1). Softmax converts several scores, numerical assessments, into positive shares summing to one. Treating those shares as reliable probabilities requires a separate empirical check.
+
+<a id="reading-connection-floating-point"></a>
+
+Tensor values have finite precision. [Floating-point formats](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content) explain what changes when each value occupies less memory even though its shape remains unchanged.
+
+<a id="reading-quote-4"></a>
+
+> Applies the rectified linear unit function element-wise.
+
+[Applies the…](https://docs.pytorch.org/docs/2.16/generated/torch.nn.ReLU.html#torch.nn.ReLU).
+
 
 <a id="reading-example-neural-networks-lmx-3"></a>
 
 ### ReLU operates on a tensor
 
-operation already connects float tensor [-2,0,3,-0.5] to output shape [4].
+operation connects input float tensor [-2, 0, 3, -0.5] to an output with shape [4], meaning four elements.
 
 ```lmx
 Standard\assert(ml.nnabla\allocate_relu_local_context(@operation) = NnablaNative.success())
@@ -1403,7 +1428,7 @@ while: i < 4
 Standard\assert(ml.nnabla\free_relu_local_context(@operation) = NnablaNative.success())
 ```
 
-Expected [0,0,3,0] is checked across all four elements.
+The check visits all four expected values [0, 0, 3, 0], then releases the ReLU working data.
 
 Full example: [more\_science\_relu\_tensor.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_relu_tensor.lm3&lang=en#line-36).
 
@@ -1415,7 +1440,7 @@ Expected [0,0,3,0] is checked across all four elements.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Measurements, space and learning / Machine learning](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-learning) · [How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-connection-neural-networks) · [How vector representations help find similar words and objects](../read.html?doc=html/reading/embeddings.en.md&lang=en#reading-connection-neural-networks)
+**Back to Reading for the Curious:** [Measurements, space and learning / Machine learning](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-learning) · [How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-connection-neural-networks) · [How vector representations help find similar words and objects](../read.html?doc=html/reading/embeddings.en.md&lang=en#reading-connection-neural-networks) · [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-neural-networks) · [How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-connection-neural-networks)
 
 <details>
 <summary>Back to the full reference (1530)</summary>
@@ -3001,6 +3026,10 @@ Sources, translations and rights
 
 3. Genann: training ANNs — [genann\_train() will perform one update using standard backpropagation…](https://github.com/codeplea/genann#training-anns).
 
+<a id="reading-source-4"></a>
+
+4. PyTorch: ReLU — [Applies the…](https://docs.pytorch.org/docs/2.16/generated/torch.nn.ReLU.html#torch.nn.ReLU).
+
 <details>
 <summary>Related materials (1251)</summary>
 
@@ -4262,5 +4291,7 @@ Sources, translations and rights
 Wikipedia contributors: [Neural network (machine learning) — contributors and revision history](https://en.wikipedia.org/wiki/Neural_network_(machine_learning)?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Lewis Van Winkle / Genann contributors: [Genann: training ANNs](https://github.com/codeplea/genann). [Source terms](https://github.com/codeplea/genann#training-anns).
+
+PyTorch contributors: [PyTorch: ReLU](https://docs.pytorch.org/docs/2.16/generated/torch.nn.ReLU.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

@@ -25,6 +25,23 @@ replace explanations with a list of English names. Keep definitions outside
 quoted source passages. An introduction poses a concrete problem. Five sections build
 the explanation, with diagrams and source passages placed where they help.
 
+Write the Russian explanation first, then carry the same meanings, examples and
+causal steps into English. An English-speaking reader still needs a new term
+explained; a familiar English spelling is not an explanation. Match the depth
+to the term's difficulty and role. A common term needs only enough context to
+continue, while a rare term may need a concrete situation before its name.
+Review the actual reading order, including connection notes, quoted passages,
+figure captions and example leads: definitions that appear after their first
+use do not help that first encounter.
+
+Build the account around relevant source passages, joined by short explanations
+and transitions. Preserve the distinction between a quotation, its translation
+and an original explanation. Add context when a source assumes knowledge the
+page has not established. Remove repeated introductions and unrelated catalogue
+passages instead of introducing a new chain of terms solely to explain a detour.
+Keep a passage's central condition when shortening it. Each new section should
+continue a question raised by the preceding one.
+
 Russian source passages translate complete selected paragraphs. The English
 edition distinguishes its newly written explanation from a short exact excerpt.
 Each passage has an immediate link to the checked source location, using either
@@ -66,6 +83,10 @@ rejects stale package spellings without rewriting these local paths.
 New source passages identify `source_kind`, the actual author and the source's
 own terms. Short exact excerpts accompany original explanatory paragraphs;
 the generator tracks the combined excerpt budget across new language editions.
+New short passages may set `label_words` from 1 to 8 to retain a useful opening
+without repeating the whole excerpt. Prefer two or more words when that remains
+within the source budget. Both immediate and footer labels count toward the
+budget for these passages. Existing supplied excerpts keep their default labels.
 Public-domain and CC0 material must have verified provenance. A manual must
 never be attributed to Wikipedia merely because older passages came from it.
 
@@ -148,6 +169,10 @@ directions, adds an explicit `reading-connection-…` anchor at each explanation
 and includes those peer pages in both reading-parent lists. Cross-category
 connections follow an actual dependency in the explanation, such as sampling
 in audio or allocation in a tile map.
+Explain the reason for the connection in both directions. A new linked term
+still needs enough local meaning for the reader to decide whether to follow it.
+When sections move or change their focus, review existing connection positions
+along with new links; a relevant peer page can still be introduced too early.
 
 ## Rebuild and verify
 

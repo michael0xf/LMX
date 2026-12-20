@@ -12,21 +12,27 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Измерения, пространство и обучение / Наблюдение и управление](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-measurements) · [Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-connection-feedback-control) · [Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-connection-feedback-control) · [Как ODE solver вычисляет изменение состояния системы](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-connection-feedback-control)
+**К разделам занимательного чтения:** [Измерения, пространство и обучение / Наблюдение и управление](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-measurements) · [Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-connection-feedback-control) · [Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-connection-feedback-control) · [Как ODE solver вычисляет изменение состояния системы](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-connection-feedback-control) · [Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-connection-feedback-control) · [Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-connection-feedback-control)
 
 <a id="reading-content"></a>
 
 # Как feedback и PID controller приближают систему к цели
 
-Feedback — обратная связь: система измеряет результат своего действия и сравнивает его с целью. PID controller использует текущую ошибку, её накопление и скорость изменения, чтобы непрерывно корректировать управляющее воздействие.
+Feedback — обратная связь: система измеряет результат своего действия и сравнивает его с целью. Например, нагреватель получает новую команду после измерения температуры. PID controller вырабатывает такую команду из текущей ошибки, её накопления и скорости изменения.
 
-## Цель и измерение образуют error
+## Измерение замыкает круг
 
-Setpoint задаёт желаемое значение, measurement показывает текущее. Их разность — error. Controller преобразует её в действие: например, изменение мощности нагревателя. Объект реагирует с собственной скоростью, а sensor сообщает новый результат. Задержка измерения или воздействия входит в этот круг и может сделать слишком энергичную реакцию неустойчивой.
+Setpoint — желаемое значение, measurement — измеренное. Их разность задаёт error. Controller, вычислитель управляющего действия, превращает её в команду actuator, исполнительному устройству. Sensor измеряет новый результат, и feedback loop, замкнутый круг обратной связи, повторяется.
+
+Процесс реагирует не мгновенно. Между командой и новым измерением есть задержки, поэтому слишком сильная поправка может прийти, когда состояние уже изменилось. Управление учитывает динамику всего круга.
+
+<a id="reading-connection-fieldbus"></a>
+
+[Fieldbus, сеть обмена устройств](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-content), переносит измерения и команды. Его задержки входят в тот же feedback loop, что и время реакции нагревателя или двигателя.
 
 <a id="reading-connection-sensor-fusion"></a>
 
-[Sensor fusion](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-content) может дать controller оценку состояния из нескольких несовершенных измерений.
+[Sensor fusion — объединение нескольких наблюдений](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-content) может дать controller оценку состояния. Важно знать её время и неопределённость, чтобы команда относилась к текущему процессу.
 
 <a id="reading-figure-1"></a>
 
@@ -41,13 +47,15 @@ Setpoint задаёт желаемое значение, measurement показ�
 перевод [Proportional–integral–derivative (PID) controller, или three-term controller, — механизм…](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
 
 
-## Три составляющие смотрят на ошибку по-разному
+## Три взгляда на одну ошибку
 
-Proportional term реагирует на текущую error. Integral term накапливает прошлую, помогая устранить устойчивое смещение. Derivative term учитывает скорость изменения и может сдерживать резкое движение. Коэффициенты связывают эти вклады с единицами и периодом обновления. Они требуют настройки под конкретный объект, а не копирования только по похожему названию устройства.
+PID означает proportional–integral–derivative. Proportional term усиливает текущую error. Integral term накапливает её за время и помогает убрать steady-state error — остаточное отклонение после установления режима. Derivative term реагирует на скорость изменения; в некоторых реализациях он берётся по measurement, чтобы скачок setpoint не давал резкого толчка.
 
-<a id="reading-connection-differential-equations"></a>
+Gains Kp, Ki и Kd задают силу этих вкладов. Overshoot означает переход регулируемой величины за цель. Настройка ищет полезное сочетание скорости реакции, устойчивости и допустимого overshoot для конкретного процесса.
 
-Модель процесса часто задаётся [differential equations](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-content); она помогает связать воздействие controller с изменением состояния.
+<a id="reading-connection-filters"></a>
+
+Derivative реагирует и на быстрый noise. [Filter, обработка сигнала с памятью или соседними значениями](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-content), может ослабить шум, но его задержка тоже входит в feedback loop.
 
 <a id="reading-figure-2"></a>
 
@@ -62,13 +70,11 @@ Proportional term реагирует на текущую error. Integral term н
 перевод [Integral component (I) учитывает накопленную сумму прошлых ошибок…](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
 
 
-## Реальный actuator имеет пределы
+## Запрос не отменяет предела мощности
 
-Нагреватель не выдаст отрицательную мощность и не превысит свой максимум. При достижении такого предела integral может продолжать накапливаться. Anti-windup ограничивает или корректирует этот накопленный вклад, чтобы controller не продолжал требовать недоступное воздействие. Derivative чувствителен к шуму и часто требует фильтрации. Испытания включают изменение цели, возмущение и достижение пределов, чтобы увидеть overshoot — переход регулируемой величины за целевой уровень, — время установления и поведение после возвращения в рабочий диапазон.
+Saturation наступает, когда actuator достиг предела. Нагреватель с максимальной мощностью не станет сильнее от ещё большего запроса. Если integral продолжает расти, после изменения условий controller может долго требовать недоступное действие. Это windup.
 
-<a id="reading-connection-fieldbus"></a>
-
-[Fieldbus](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-content) связывает датчики и исполнительные устройства; время обмена становится частью control loop.
+Anti-windup ограничивает или исправляет накопленный вклад. Один подход — conditional integration: накопление приостанавливается при условиях, когда оно ухудшает выход из saturation. В примере ниже Ki и Kd равны нулю; так можно отдельно увидеть proportional response и clipping, ограничение команды диапазоном.
 
 <a id="reading-figure-3"></a>
 
@@ -76,11 +82,18 @@ Proportional term реагирует на текущую error. Integral term н
 
 Условный heater увеличивает мощность до 100%, после чего кривая остаётся горизонтальной, хотя запрос растёт. Если integral продолжит накапливаться на этом участке, требуемое действие станет недоступным; anti-windup ограничивает или корректирует такой вклад.
 
+<a id="reading-quote-4"></a>
+
+> Другая распространённая anti-windup стратегия основана на условном интегрировании.
+
+перевод [Другая распространённая…](https://www.mathworks.com/help/simulink/slref/anti-windup-control-using-a-pid-controller.html#:~:text=Another%20common%20anti-windup%20strategy).
+
+
 <a id="reading-example-feedback-control-lmx-1"></a>
 
 ### Задать gains, период и limits
 
-pid объявлен и обнулён, поэтому Ki=Kd=0.
+pid обнулён, поэтому Ki=Kd=0. Зададим Kp=2, sampling period T=1 и предел output от 0 до 8.
 
 ```lmx
 pid\Kp := 2
@@ -93,7 +106,7 @@ pid\limMaxInt := 0
 control.PIDController_Init(@pid)
 ```
 
-Kp=2, период T=1, output ограничен диапазоном 0…8.
+Подготовлен proportional controller внутри PID-структуры. Накопленная integral часть здесь не участвует.
 
 Полный пример: [more\_science\_bounded\_heater\_control.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.lm3&lang=ru#line-9).
 
@@ -103,28 +116,31 @@ Kp=2, период T=1, output ограничен диапазоном 0…8.
 
 Kp=2, период T=1, output ограничен диапазоном 0…8.
 
-## Ограничение мощности видно в двух числах
+## Посчитать ответ на большом отклонении
 
-В heater-примере setpoint 25 и measurement 20 дают error 5. При Kp = 2 proportional request равен 10, но actuator limit обрезает output до 8. Когда measurement становится 24, request падает до 2 и помещается в допустимый диапазон. Здесь Ki и Kd равны нулю: пример намеренно отделяет proportional response от memory остальных частей PID.
+Для setpoint 25 и measurement 20 получаем error 5. При Kp = 2 запрос равен 10, но разрешённый output ограничен 8. Возвращённое число 8 означает применимую команду, а не температуру, которой прибор уже достиг.
 
-<a id="reading-quote-3"></a>
+В полном процессе после этой команды пройдёт время, объект изменится, а sensor даст новое измерение. Здесь два заданных измерения позволяют проверить вычислительную часть без модели нагрева.
 
-> Каждый PID controller должен иметь отдельную instance structure.
+<a id="reading-connection-differential-equations"></a>
 
-перевод [Каждый PID controller должен иметь отдельную instance structure…](https://arm-software.github.io/CMSIS-DSP/main/group__PID.html#:~:text=A%20separate%20instance%20structure%20must%20be%20defined%20for%20each%20PID%20Controller.).
+Чтобы увидеть, как команда меняет температуру, нужна модель процесса. [ODE — уравнение скорости изменения состояния](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-content) может связать мощность с дальнейшей траекторией температуры.
 
+<a id="reading-connection-elementary-functions"></a>
+
+Простая тепловая модель может использовать [exponential, изменение со скоростью, пропорциональной текущему отклонению](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-content). Так команда и последующее measurement связываются через время.
 
 <a id="reading-example-feedback-control-lmx-2"></a>
 
 ### Большая error достигает limit
 
-Используется подготовленный PID; setpoint=25, measurement=20.
+Подготовленный controller получает цель 25 и измерение 20.
 
 ```lmx
 Standard\assert(control.PIDController_Update(@pid 25 20) = 8)
 ```
 
-Request 2×5=10 ограничивается до 8.
+Запрос 2 × (25 − 20) = 10 ограничивается до 8. Проверяется именно команда на выходе.
 
 Полный пример: [more\_science\_bounded\_heater\_control.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.lm3&lang=ru#line-17).
 
@@ -134,21 +150,30 @@ Request 2×5=10 ограничивается до 8.
 
 Request 2×5=10 ограничивается до 8.
 
-## State controller нужно согласовать со временем
+## Память controller связана со временем
 
-Sampling period — интервал между updates — участвует в integral и derivative terms. Если update вызывается вдвое реже, нельзя молча считать прежний период правильным. Anti-windup ограничивает накопление integral при насыщении actuator. Reset очищает state и потому тоже меняет дальнейшую реакцию. Проверять controller удобно сначала на известной model и записанном signal, где видны error, output и ограничения во времени.
+Sampling period — промежуток между updates — участвует в integral и derivative. Если вызовы стали реже, прежнее значение периода уже не описывает опыт. State controller хранит накопление и предыдущие значения; reset очищает эту память и меняет последующую реакцию. Разным PID нужны отдельные состояния.
+
+Во втором наблюдении measurement уже равно 24, error равна 1, и команда 2 помещается в диапазон. Этот короткий пример проверяет уменьшение действия у цели; поведение полного PID дополнительно зависит от его памяти, шумов и задержек.
+
+<a id="reading-quote-3"></a>
+
+> Каждый PID controller должен иметь отдельную instance structure.
+
+перевод [Каждый PID controller должен иметь отдельную instance structure…](https://arm-software.github.io/CMSIS-DSP/main/group__PID.html#:~:text=A%20separate%20instance%20structure%20must%20be%20defined%20for%20each%20PID%20Controller.).
+
 
 <a id="reading-example-feedback-control-lmx-3"></a>
 
 ### У цели output уменьшается
 
-Тот же controller получает новое measurement 24.
+Цель остаётся 25; новое измерение 24 ближе к ней.
 
 ```lmx
 Standard\assert(control.PIDController_Update(@pid 25 24) = 2)
 ```
 
-Error 1 даёт output 2, уже без clipping.
+Команда 2 × (25 − 24) = 2 уже не достигает предела, поэтому clipping её не меняет.
 
 Полный пример: [more\_science\_bounded\_heater\_control.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.lm3&lang=ru#line-18).
 
@@ -160,7 +185,7 @@ Error 1 даёт output 2, уже без clipping.
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Измерения, пространство и обучение / Наблюдение и управление](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-measurements) · [Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-connection-feedback-control) · [Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-connection-feedback-control) · [Как ODE solver вычисляет изменение состояния системы](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-connection-feedback-control)
+**К разделам занимательного чтения:** [Измерения, пространство и обучение / Наблюдение и управление](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-measurements) · [Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-connection-feedback-control) · [Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-connection-feedback-control) · [Как ODE solver вычисляет изменение состояния системы](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-connection-feedback-control) · [Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-connection-feedback-control) · [Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-connection-feedback-control)
 
 **К разделам полной справки:** [PIDController\_Init](../read.html?doc=docs/core_catalog/bindings/help/control_extra_pid.ru.md&lang=ru#method-capi_3b81ddd5a532c191) · [PIDController\_Update](../read.html?doc=docs/core_catalog/bindings/help/control_extra_pid.ru.md&lang=ru#method-capi_939f3e869425716a) · [PIDController\_Init](../read.html?doc=html/operators/control.ru.md&lang=ru#reading-method-capi_3b81ddd5a532c191) · [PIDController\_Update](../read.html?doc=html/operators/control.ru.md&lang=ru#reading-method-capi_939f3e869425716a)
 
@@ -180,6 +205,10 @@ Error 1 даёт output 2, уже без clipping.
 
 3. CMSIS-DSP: PID state — перевод [Каждый PID controller должен иметь отдельную instance structure…](https://arm-software.github.io/CMSIS-DSP/main/group__PID.html#:~:text=A%20separate%20instance%20structure%20must%20be%20defined%20for%20each%20PID%20Controller.).
 
+<a id="reading-source-4"></a>
+
+4. MathWorks: anti-windup control — перевод [Другая распространённая…](https://www.mathworks.com/help/simulink/slref/anti-windup-control-using-a-pid-controller.html#:~:text=Another%20common%20anti-windup%20strategy).
+
 <details>
 <summary>Связанные материалы (6)</summary>
 
@@ -196,5 +225,7 @@ Error 1 даёт output 2, уже без clipping.
 Wikipedia contributors: [PID controller — авторы и история изменений](https://en.wikipedia.org/wiki/PID_controller?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Arm / CMSIS-DSP contributors: [CMSIS-DSP: PID state](https://arm-software.github.io/CMSIS-DSP/main/group__PID.html). [Условия источника](https://arm-software.github.io/CMSIS-DSP/main/group__PID.html).
+
+The MathWorks, Inc.: [MathWorks: anti-windup control](https://www.mathworks.com/help/simulink/slref/anti-windup-control-using-a-pid-controller.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

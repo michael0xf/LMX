@@ -12,17 +12,21 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Текст, документы и форматы / Документы для человека](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-publishing) · [Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-connection-markdown) · [Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-connection-markdown)
+**К разделам занимательного чтения:** [Текст, документы и форматы / Документы для человека](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-publishing) · [Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-connection-markdown) · [Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-connection-markdown) · [Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-connection-markdown) · [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-markdown) · [Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru#reading-connection-markdown)
 
 <a id="reading-content"></a>
 
 # Как Markdown помогает писать связные документы
 
-Черновик должен оставаться понятным и в редакторе, и на готовой странице. Markdown использует привычные знаки, чтобы сохранить оба способа чтения.
+Черновик должен оставаться понятным и в редакторе, и на готовой странице. Markdown — текстовая запись структуры документа с помощью привычных знаков — позволяет читать содержание ещё до публикации. Знаки помогают видеть ход мысли, а не только украшают результат.
 
-## Структура прежде украшения
+## Структура видна уже в исходнике
 
-Заголовки делят текст на смысловые части, списки собирают однородные пункты, ссылки связывают документы. Эти знаки преобразуются в представление, которое умеет показывать сайт. Хороший исходник позволяет увидеть ход мысли без предварительного rendering. Уровни заголовков должны отражать вложенность темы, а не только желаемый размер букв.
+Heading — заголовок раздела, list — список однородных пунктов, link — переход к другому месту. Markdown обозначает их без обилия tags, явных меток разметки вроде HTML. Rendering превращает исходную запись в отображаемое представление, но связный документ должен читаться и до этого шага. Уровни headings отражают вложенность темы. В цитате readability означает именно удобство чтения исходного текста; HTML и wikitext приведены как другие способы записать разметку.
+
+<a id="reading-connection-unicode-text"></a>
+
+Исходный Markdown остаётся [Unicode text](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content), текстом с числовыми кодами символов. Видимый знак, code point — такой числовой код — и позиция byte поэтому могут отличаться даже до разбора разметки.
 
 <a id="reading-figure-1"></a>
 
@@ -37,13 +41,17 @@
 перевод [Другой ключевой целью проектирования была readability: язык должен…](https://en.wikipedia.org/wiki/Markdown#:~:text=Another%20key%20design%20goal%20was%20readability).
 
 
-## Один текст, разные диалекты
+## Dialect определяет возможности
 
-Таблицы, примечания и специальные блоки поддерживаются неодинаково. Поэтому документ нужно проверять именно тем обработчиком, который используется для публикации. Фрагменты кода отделяют от обычного текста, чтобы служебные знаки не стали разметкой. Относительные ссылки удобны в репозитории, но их разрешение зависит от положения файла и правил сборки сайта.
+Dialect — конкретный вариант правил Markdown. CommonMark задаёт подробную спецификацию таких правил. Extension расширяет их, например добавляя tables, таблицы, или footnotes, сноски. Parser разбирает source, исходный текст, по выбранным правилам; renderer строит из результата HTML или другой формат. Processor на рисунке — инструмент такой обработки. Поэтому красивый preview, предварительный просмотр, в одном редакторе не обещает такой же страницы на сайте. Проверять нужно тем же parser и с теми же options, настройками, которые использует публикация. Особенно это заметно на lists, tables и встроенных HTML blocks.
 
 <a id="reading-connection-html-dom"></a>
 
-После преобразования Markdown браузер работает с [HTML и DOM](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-content), а не с исходными звёздочками и отступами.
+После преобразования browser работает с [HTML и DOM](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-content), разметкой страницы и её деревом объектов, а не с исходными звёздочками Markdown.
+
+<a id="reading-connection-configuration"></a>
+
+Выбор dialect похож на выбор [формата configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru#reading-content): одинаковые видимые знаки ещё не гарантируют одинаковых правил разбора и типов результата.
 
 <a id="reading-figure-3"></a>
 
@@ -58,13 +66,13 @@
 перевод [По мере быстрого роста популярности Markdown появилось множество…](https://en.wikipedia.org/wiki/Markdown#:~:text=As%20Markdown%27s%20popularity%20grew%20rapidly).
 
 
-## Навигация делает текст связным
+## Ссылки продолжают ход мысли
 
-Ссылка с описанием темы помогает выбрать следующий шаг лучше, чем «сюда». Иллюстрации требуют подписи и альтернативного описания. Если несколько разделов ведут к одной статье, стоит сохранить пути возвращения к каждому контексту. Тогда справочник превращается в сеть объяснений, а сам текст остаётся пригодным для чтения по порядку.
+Anchor — адрес конкретного места внутри документа, например heading. Relative link задаёт путь относительно текущего файла; при публикации правила путей могут измениться. Вместо «сюда» полезно назвать, какое объяснение ждёт читателя. Если к одной статье ведут разные темы, обратные ссылки сохраняют эти связи без копирования текста. У иллюстрации нужны пояснение и alt text — текстовая замена изображения для случаев, когда его нельзя увидеть. Тогда навигация помогает читать по порядку и выбирать ответвления.
 
 <a id="reading-connection-pdf-print"></a>
 
-Для печати важен следующий переход: [PDF](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-content) фиксирует размещение документа на страницах.
+Для печати [PDF](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-content) фиксирует layout, размещение документа на страницах. Переход от структуры Markdown к такому размещению требует отдельного шага.
 
 <a id="reading-figure-2"></a>
 
@@ -72,9 +80,13 @@
 
 Общая статья не требует копирования текста; явные обратные ссылки сохраняют контекст читателя.
 
-## Одинаковые знаки меняют роль по context
+## Контекст меняет роль знаков
 
-Inline parsing разбирает emphasis, links и code spans внутри текстового блока. Block parsing сначала определяет headings, lists, paragraphs и code blocks. Поэтому backticks способны сделать звёздочки буквальным содержимым. Эта последовательность полезнее набора трюков с заменой символов: сначала выясняется структура, затем смысл знаков внутри неё. При переносе между dialects стоит проверять несколько характерных фрагментов, особенно lists и embedded HTML. [CommonMark](https://spec.commonmark.org/0.31.2/#characters-and-lines).
+Block parsing сначала выделяет paragraphs и code blocks — абзацы и блоки кода, — а также headings и lists. Inline parsing разбирает внутри них emphasis, выделение текста, links и code spans, короткие фрагменты кода. Backticks, обратные кавычки, делают звёздочки буквальным содержимым code span. В примерах MD4C выдаёт результат через callback, переданную библиотеке функцию; output chunks — части результата, userdata — состояние приложения для callback. Их длины передаются явно: отдельный chunk не обязан быть строкой с NUL, завершающим нулевым byte.
+
+<a id="reading-connection-patterns-parsing"></a>
+
+Разделение blocks и inline parts — конкретный случай [parsing по grammar](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-content): контекст определяет, какое правило применяется к очередному знаку.
 
 <a id="reading-quote-3"></a>
 
@@ -123,9 +135,9 @@ document.markup\md4c\md_html(@source[0] 8 Md4cNative.outputCallback() @output 0 
 
 Code span меняет роль внутренних знаков.
 
-## Markdown source может кормить разные инструменты
+## Одно дерево может дать разные результаты
 
-Renderer превращает parsed structure в HTML или другой формат. Тот же parser может вместо этого собрать navigation tree, список headings и вложенных разделов, либо проверить links. Не обязательно сначала выпускать HTML, а потом снова разбирать его ради этой информации. Для воспроизводимого документа фиксируют dialect, parser options и правила генерации anchors, адресов конкретных headings: от них зависит, переживут ли внутренние ссылки следующую сборку.
+В CommonMark любая последовательность символов допускает разбор, но это не гарантирует намерение автора: неподдержанная table может остаться обычным абзацем. Полученную структуру можно использовать не только для rendering. Parser events, сообщения о найденных частях, позволяют собрать navigation tree — дерево headings и вложенных разделов — или проверить links до выпуска HTML. Для устойчивых ссылок фиксируют dialect, options и способ образования anchors. Один source тогда питает несколько согласованных инструментов.
 
 <a id="reading-example-markdown-events"></a>
 
@@ -149,7 +161,7 @@ Callbacks позволяют выбрать нужный результат бе
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Текст, документы и форматы / Документы для человека](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-publishing) · [Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-connection-markdown) · [Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-connection-markdown)
+**К разделам занимательного чтения:** [Текст, документы и форматы / Документы для человека](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-publishing) · [Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-connection-markdown) · [Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-connection-markdown) · [Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-connection-markdown) · [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-markdown) · [Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru#reading-connection-markdown)
 
 **К разделам полной справки:** [md\_html](../read.html?doc=docs/core_catalog/bindings/help/documents_md4c.ru.md&lang=ru#method-capi_cc00007eea7cd145) · [md\_parse](../read.html?doc=docs/core_catalog/bindings/help/documents_md4c.ru.md&lang=ru#method-capi_30bf1b1fd3228f1f) · [md\_parse](../read.html?doc=html/operators/document-markup.ru.md&lang=ru#reading-method-capi_30bf1b1fd3228f1f) · [md\_html](../read.html?doc=html/operators/document-markup.ru.md&lang=ru#reading-method-capi_cc00007eea7cd145)
 

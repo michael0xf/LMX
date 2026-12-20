@@ -65,17 +65,66 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Storage, packaging and search / Compression and integrity](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-packing) · [How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en#reading-connection-checksums) · [How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-connection-checksums) · [How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en#reading-connection-checksums)
+<details>
+<summary>Back to Reading for the Curious (8)</summary>
+
+**index.en.md**
+
+- [Storage, packaging and search / Compression and integrity](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-packing)
+
+**archives.en.md**
+
+- [How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en#reading-connection-checksums)
+
+**hash-authentication.en.md**
+
+- [How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-connection-checksums)
+
+**barcodes.en.md**
+
+- [How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en#reading-connection-checksums)
+
+**maps-hashes.en.md**
+
+- [How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-connection-checksums)
+
+**binary-messages.en.md**
+
+- [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-checksums)
+
+**files-paths.en.md**
+
+- [How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-connection-checksums)
+
+**modems.en.md**
+
+- [How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en#reading-connection-checksums)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How checksums help detect damaged data
 
-A transferred file has the right length, but one bit changed on the way. A checksum compares content more compactly than sending the entire file again.
+A file arrives with the correct length, but one bit, a binary digit, changed on the way. A checksum is a short check value computed from the data that helps detect such corruption. Its usefulness depends on an explicit agreement about which bytes are checked.
 
-## A short check of a long sequence
+## Both sides compute the same value
 
-A checksum computes a small value from a complete byte sequence. The sender includes it with the data; the receiver recalculates it. Different results mean the data or checksum changed. Matching results provide limited assurance: there are fewer short values than possible long messages, so different inputs must sometimes share a checksum.
+The sender computes a checksum and sends it with the data. The receiver applies the same algorithm to the received sequence and compares the results. A mismatch reports a problem in the data or in the check value itself.
+
+A match does not establish equality for every possible pair of messages: a short value cannot separately name every long sequence. Choose a check intended for the relevant kinds of accidental corruption. The passage below introduces Adler-32, one such algorithm, together with its practical tradeoffs.
+
+<a id="reading-connection-archives"></a>
+
+[Archives](../read.html?doc=html/reading/archives.en.md&lang=en#reading-content), files containing named entries, apply integrity checks to individual entries or the entire collection.
+
+<a id="reading-connection-files-paths"></a>
+
+Checking a stored [file](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-content) concerns its contents; matching names and lengths do not replace reading its bytes.
+
+<a id="reading-connection-modems"></a>
+
+[Modems](../read.html?doc=html/reading/modems.en.md&lang=en#reading-content) show a complete physical-channel path: a CRC helps detect corruption, while a separate error-correcting code may recover certain errors.
 
 <a id="reading-figure-1"></a>
 
@@ -92,13 +141,11 @@ Checksum choices involve error-detection characteristics as well as implementati
 [it trades reliability for speed…](https://en.wikipedia.org/wiki/Adler-32#:~:text=Adler-32%20is%20a%20checksum%20algorithm%20written%20by%20Mark%20Adler).
 
 
-## The algorithm determines sensitivity
+## What the selected algorithm takes into account
 
-A simple sum can miss reordered data. Adler-32 accumulates two related sums. A CRC (cyclic redundancy check) computes a remainder using binary division in which XOR replaces addition and subtraction. The chosen divisor determines which classes of corruption the code detects. Result length alone does not describe detection quality. Message length, error patterns and protocol requirements matter; an arbitrarily convenient algorithm may not suit a particular channel.
+A simple sum pays little attention to order: swapping two terms leaves the total unchanged. Adler-32 keeps two accumulated values; the second depends on successive states of the first, so byte order contributes to the check.
 
-<a id="reading-connection-archives"></a>
-
-[Archives](../read.html?doc=html/reading/archives.en.md&lang=en#reading-content) apply integrity checks to individual entries or an entire collection.
+CRC, cyclic redundancy check, is another family of codes for detecting corruption. It processes bits using XOR, the operation that is one when exactly one of two bits is one, and fixed parameters. Participants must use the same CRC variant, not merely outputs of equal width. The file format or protocol usually already specifies those parameters.
 
 <a id="reading-connection-barcodes"></a>
 
@@ -119,13 +166,15 @@ Two accumulated values capture more than a single plain sum of the bytes.
 [calculating two 16-bit checksums A and B…](https://en.wikipedia.org/wiki/Adler-32#:~:text=An%20Adler-32%20checksum%20is%20obtained%20by%20calculating%20two).
 
 
-## Corruption and tampering
+## Checking corruption and checking origin
 
-An ordinary checksum primarily addresses transmission or storage errors. Someone modifying a message can often recompute the checksum too. Establishing authenticity requires an authenticated mechanism: a MAC (message authentication code) creates a check value using a shared secret key, while a digital signature can be verified with a known public key. Keep these tasks distinct even when all three interfaces return a similar-looking short block of bytes.
+An ordinary checksum detects storage and transmission errors. A different question, “is this data authenticated by the intended participant?”, needs other mechanisms. A MAC, message authentication code, ties a check value to a message and a shared secret key, a secret known to the participants. A digital signature is verified with a trusted public key belonging to the signing party.
+
+These mechanisms provide authentication, assurance of authenticity. They are not chosen because they resemble a checksum: a small output alone does not say which property it confirms.
 
 <a id="reading-connection-hash-authentication"></a>
 
-Protection against deliberate substitution needs another contract: [authentication](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-content) connects verification to a secret or trusted key.
+A [MAC](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-content), a message check using a shared secret key, serves a separate purpose from detecting accidental corruption.
 
 <a id="reading-figure-3"></a>
 
@@ -133,29 +182,32 @@ Protection against deliberate substitution needs another contract: [authenticati
 
 A checksum needs no secret key and does not by itself establish the sender. A MAC is checked relative to a shared key: this is a different property even when both checks are represented by short byte blocks.
 
-## An incremental checksum continues the same stream
+## Checking a large file in small portions
 
-An incremental calculation retains the current checksum and adds bytes in their original order. It can check a large file through small buffers. Each algorithm requires its own initial value; the value suitable for CRC-32 need not suit Adler-32. Comparing results requires fixing the algorithm, its parameters and the exact byte sequence, including line endings and any headers. [zlib checksums](https://zlib.net/manual.html#Checksum).
+An incremental calculation retains intermediate state between chunks, successive portions of data. The next chunk continues the bytes already accounted for. The entire file therefore need not fit into one buffer, the memory area holding a portion.
 
-<a id="reading-quote-3"></a>
+The initial state depends on the algorithm: zlib starts Adler-32 with `1` and CRC-32 with `0`. Agree on the bytes themselves too: whether headers, the format’s protocol information, are included and how line endings are written. Text that looks identical but has different line endings represents a different byte sequence. See [zlib checksum functions](https://zlib.net/manual.html#Checksum).
 
-> Combine two CRC-32 check values into one.
+<a id="reading-connection-maps-hashes"></a>
 
-[Combine two CRC-32 check values into one…](https://zlib.net/manual.html#Checksum).
+Intermediate state also appears in a [streaming hash](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-content): chunk boundaries can change when the byte sequence and settings remain the same.
 
+<a id="reading-connection-binary-messages"></a>
+
+A [binary format](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content), rules for representing fields as bytes, defines whether headers, lengths and other protocol fields participate in the checksum.
 
 <a id="reading-example-checksums-adler"></a>
 
 ### Start Adler-32
 
-data contains the bytes MOON, with size = 4. A new Adler-32 uses initial value 1.
+`data` contains the four bytes `MOON`. The number `1` is zlib’s initial state for a new Adler-32 calculation.
 
 ```lmx
 data :[]uchar [77 79 79 78]
 archive.zlib\adler32(1 @data[0] 4)
 ```
 
-The result is the checksum of these four bytes. To continue, pass that result as the first argument and the next bytes as the second.
+For the next portion, pass the returned value as the first argument. The new bytes continue the same sequence rather than starting a separate check.
 
 <a id="reading-figure-4"></a>
 
@@ -167,14 +219,14 @@ A later chunk continues the resulting state.
 
 ### Start CRC-32
 
-data contains the same four bytes MOON. A new zlib CRC-32 uses initial value 0.
+Check the same `MOON` bytes with another algorithm. A new zlib CRC-32 starts with `0`.
 
 ```lmx
 data :[]uchar [77 79 79 78]
 archive.zlib\crc32(0 @data[0] 4)
 ```
 
-Its initial value differs from Adler-32. Algorithm and parameters belong to the checksum contract; equal result width does not make algorithms interchangeable.
+The different initial values belong to the library contract. Sender and receiver must agree on both the algorithm and its parameters.
 
 <a id="reading-figure-5"></a>
 
@@ -182,15 +234,24 @@ Its initial value differs from Adler-32. Algorithm and parameters belong to the 
 
 The initial values differ before the first input byte.
 
-## Combination uses a length rather than guessing one
+## How to combine separately checked portions
 
-A combine operation calculates the concatenated message’s checksum from part checksums and additional information. zlib CRC-32 needs the second part’s length to shift the first part’s contribution. This suits independently processed chunks. The checksum still detects accidental corruption. Authenticating a sender requires secret-key authentication, verification using a secret key; a short check value alone says nothing about the sender.
+Sometimes file portions are processed independently. A combine operation takes their completed checksums and computes the checksum of their sequential concatenation. zlib CRC-32 also requires the second portion’s length. In the example, `MO` and `ON` combine specifically into `MOON`; their order and length cannot be discarded.
+
+This is useful when the portions’ contents are no longer adjacent in memory. It continues the same byte-checking contract rather than creating new evidence of the file’s origin. Keeping the algorithm, parameters, order and lengths together makes the result reproducible.
+
+<a id="reading-quote-3"></a>
+
+> Combine two CRC-32 check values into one.
+
+[Combine two CRC-32 check values into one…](https://zlib.net/manual.html#Checksum).
+
 
 <a id="reading-example-checksums-combine"></a>
 
 ### Combine checksums of two parts
 
-first_crc is the CRC-32 of MO; second_crc is the CRC-32 of ON. The second part has length 2.
+The first two letters, `MO`, and the last two, `ON`, are checked separately. The third combine argument is `2`, the second portion’s length.
 
 ```lmx
 []uchar:
@@ -201,7 +262,7 @@ second_crc :archive.zlib\uLong archive.zlib\crc32(0 @second[0] 2)
 archive.zlib\crc32_combine(first_crc second_crc 2)
 ```
 
-The result equals CRC-32 of MOON. Part order and the second part’s length matter; simply XORing the two checksums does not perform this operation.
+The result matches checking `MOON` in one pass. Combine accounts for order and length; simply XORing the two values does not perform that operation.
 
 <a id="reading-figure-6"></a>
 
@@ -211,7 +272,42 @@ Combine receives the second part’s length alongside both checksums.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Storage, packaging and search / Compression and integrity](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-packing) · [How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en#reading-connection-checksums) · [How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-connection-checksums) · [How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en#reading-connection-checksums)
+<details>
+<summary>Back to Reading for the Curious (8)</summary>
+
+**index.en.md**
+
+- [Storage, packaging and search / Compression and integrity](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-packing)
+
+**archives.en.md**
+
+- [How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en#reading-connection-checksums)
+
+**hash-authentication.en.md**
+
+- [How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-connection-checksums)
+
+**barcodes.en.md**
+
+- [How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en#reading-connection-checksums)
+
+**maps-hashes.en.md**
+
+- [How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-connection-checksums)
+
+**binary-messages.en.md**
+
+- [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-checksums)
+
+**files-paths.en.md**
+
+- [How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-connection-checksums)
+
+**modems.en.md**
+
+- [How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en#reading-connection-checksums)
+
+</details>
 
 <details>
 <summary>Back to the full reference (308)</summary>

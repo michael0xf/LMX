@@ -11,27 +11,52 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Числа и вычислительные методы / Функции и геометрия чисел](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-functions) · [Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-connection-splines) · [Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-connection-splines)
+**К разделам занимательного чтения:** [Числа и вычислительные методы / Функции и геометрия чисел](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-functions) · [Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-connection-splines) · [Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-connection-splines) · [Как numerical integration вычисляет накопленную величину по точкам](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-connection-splines) · [Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-connection-splines) · [Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-connection-splines)
 
 <a id="reading-content"></a>
 
 # Как control points задают форму spline
 
-Spline — кривая, собранная из согласованных частей. Control points, управляющие точки, позволяют менять форму, не задавая вручную каждое положение вдоль всей линии.
+Spline — кривая из нескольких согласованных частей. Вместо сотен точек вдоль линии мы задаём небольшую управляющую конструкцию, а библиотека восстанавливает промежуточные положения. Так можно рисовать контур, подбирать кривую к измерениям или задавать путь движения.
 
-## Точки управляют, но не обязательно лежат на кривой
+## Точки направляют форму
 
-У B-spline положение получается как взвешенное сочетание control points. Вес меняется вдоль параметра. Поэтому управляющая ломаная помогает понять форму, но кривая обычно не проходит через каждую её вершину. Interpolation решает отдельную задачу: подобрать описание так, чтобы результат проходил через заданные точки измерений.
+Control points — управляющие точки — изменяют форму кривой. У B-spline, разновидности spline с локальными весами, положение получается как взвешенное сочетание этих точек. Parameter — число, которое выбирает место вдоль кривой, — меняет их вклад.
+
+Кривая обычно не проходит через каждую control point. Interpolation решает другой вопрос: построить кривую, которая проходит через заданные точки данных. Управляющие точки такой кривой могут находиться совсем в других местах.
 
 <a id="reading-connection-elementary-functions"></a>
 
-[Elementary functions](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-content) заданы формулой; spline удобен там, где форму нужно описать участками и control points.
+Каждый polynomial кусочек использует [elementary functions, базовые математические зависимости](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-content). Spline соединяет такие кусочки так, чтобы описывать более гибкую форму.
 
 <a id="reading-figure-1"></a>
 
 ![Ломаная и гладкая линия](images/splines-1.ru.svg)
 
 Управляющая ломаная показывает опоры формы; spline не обязан проходить через все control points.
+
+<a id="reading-quote-3"></a>
+
+> B-Splines любых degree и dimensionality
+
+перевод [B-Splines любых degree и dimensionality…](https://github.com/msteinbeck/tinyspline#features).
+
+
+## Как кусочки соединяются
+
+Каждый кусочек описывает polynomial — сумма степеней parameter с коэффициентами. Degree, наибольшая степень, влияет на доступную форму: degree 1 даёт прямые, degree 3 — cubic pieces. Knot vector — упорядоченный список значений parameter — задаёт границы участков. Multiplicity сообщает, сколько раз повторён knot; от неё зависит гладкость соединения.
+
+Basis functions задают веса control points. У B-spline каждая действует лишь на ограниченном участке, поэтому перемещение одной точки меняет местную форму. Derivative описывает скорость изменения кривой по parameter. Для C2 smooth совпадают сама кривая и две первые производные в стыках; именно такую гладкость указывает SciPy для cubic interpolation.
+
+<a id="reading-connection-vectors-transforms"></a>
+
+Control points заданы координатами, поэтому [transformation — преобразование координат](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content) может перемещать или поворачивать всю кривую вместе с её управляющей конструкцией.
+
+<a id="reading-figure-2"></a>
+
+![Локальные вклады](images/splines-2.ru.svg)
+
+Перекрывающиеся локальные веса показывают, какие control points участвуют в данном участке.
 
 <a id="reading-quote-1"></a>
 
@@ -40,19 +65,32 @@ Spline — кривая, собранная из согласованных ча
 перевод [Она строится из частей, соединяющихся в knots; непрерывность…](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
 
 
-## Локальное влияние упрощает редактирование
+<a id="reading-quote-4"></a>
 
-Basis functions определяют вклад точек на разных участках. У B-spline каждая basis function ненулевая только на ограниченном участке; поэтому изменение одной точки влияет лишь на связанные части кривой. Knot vector — упорядоченная последовательность значений параметра, разделяющая эти участки. Степень полиномов и число повторений каждого knot влияют на гладкость. Эти параметры описывают математическое устройство линии, а не просто количество видимых точек.
+> Кусочная cubic interpolation заданных значений с гладкостью C2.
 
-<a id="reading-connection-vectors-transforms"></a>
+перевод [Кусочная cubic…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicSpline.html#scipy.interpolate.CubicSpline).
 
-Control points имеют координаты, поэтому к построенной форме применимы [transformations](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content) того же пространства.
 
-<a id="reading-figure-2"></a>
+## Форма и скорость движения — разные выборы
 
-![Локальные вклады](images/splines-2.ru.svg)
+Одинаковые шаги parameter могут давать разные расстояния вдоль кривой. Arc length измеряет именно пройденный путь. Для постоянной скорости связывают parameter с накопленной arc length; для рисунка выбирают достаточно точек, чтобы изгибы выглядели плавно.
 
-Перекрывающиеся локальные веса показывают, какие control points участвуют в данном участке.
+Поэтому один spline полезен и в CAD, computer-aided design — проектировании форм на компьютере, — и при обработке данных. Curve fitting подбирает форму по измерениям, а numerical differentiation оценивает её скорость изменения. Начнём с простейшей формы, чтобы каждое число можно было проверить вручную.
+
+<a id="reading-connection-integration"></a>
+
+Arc length можно получить через [integration — накопление малых вкладов вдоль кривой](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-content). Поэтому равномерное движение требует не только вычислять точки spline, но и учитывать расстояния между ними.
+
+<a id="reading-connection-optimization"></a>
+
+При curve fitting полезна [optimization — подбор параметров по ошибке](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-content). Она может приблизить шумные измерения, тогда как interpolation специально требует пройти через заданные точки.
+
+<a id="reading-figure-3"></a>
+
+![Равные шаги параметра дают разный путь](images/splines-3.ru.svg)
+
+Обе строки показывают одну и ту же кривую. Верхние отметки получены одинаковыми шагами параметра и расположены неравномерно; нижние приблизительно делят arc length поровну, что нужно для постоянной скорости движения.
 
 <a id="reading-quote-2"></a>
 
@@ -61,21 +99,11 @@ Control points имеют координаты, поэтому к построе
 перевод [B-splines широко применяются в computer-aided design (CAD) и…](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
 
 
-## Равный параметр не означает равный путь
-
-При анимации равномерное изменение параметра может давать неравномерную скорость вдоль кривой. Если нужна постоянная скорость, учитывают длину дуги. Для рисования достаточно выбрать точки с нужной точностью; на крутых изгибах их обычно требуется больше. Отдельно проверяют концы, замыкание и непрерывность соединения нескольких участков.
-
-<a id="reading-figure-3"></a>
-
-![Равные шаги параметра дают разный путь](images/splines-3.ru.svg)
-
-Обе строки показывают одну и ту же кривую. Верхние отметки получены одинаковыми шагами параметра и расположены неравномерно; нижние приблизительно делят arc length поровну, что нужно для постоянной скорости движения.
-
 <a id="reading-example-splines-lmx-1"></a>
 
 ### Два control points
 
-Control array хранит две 2D points, не четыре 1D points.
+Control array хранит координаты двух двумерных точек подряд: x₀, y₀, x₁, y₁.
 
 ```lmx
 spline :math.spline\tinyspline\tsBSpline math.spline\ts_bspline_init()
@@ -85,7 +113,7 @@ Standard\assert(math.spline\ts_bspline_new(2 2 1 TinySplineNative.clampedSpline(
 Standard\assert(math.spline\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative.success())
 ```
 
-Degree 1 соединяет (0,0) с (4,8) прямым segment.
+Degree 1 и закреплённые концы дают отрезок от (0, 0) до (4, 8). Здесь подготовлена форма; точку на ней вычислит следующий фрагмент.
 
 Полный пример: [more\_science\_linear\_spline\_point.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_spline_point.lm3&lang=ru#line-7).
 
@@ -95,22 +123,17 @@ Degree 1 соединяет (0,0) с (4,8) прямым segment.
 
 Degree 1 соединяет (0,0) с (4,8) прямым segment.
 
-## Прямая — самый маленький spline
+## Прямая делает вычисление видимым
 
-Для control points (0, 0) и (4, 8), degree 1 и clamped knots, закрепляющих концы, parameter 0.25 даёт (1, 2). Этот пример удобен тем, что результат можно проверить без графического редактора. Degree — степень кусочков polynomial — определяет доступную форму вместе с knots и control points. Увеличение degree само по себе не гарантирует хорошей траектории.
+Две control points (0, 0) и (4, 8) при degree 1 задают прямой segment. В этом примере clamped knots — повторённые концевые knots — закрепляют концы кривой на крайних control points. Значение parameter 0.25 выбирает четверть отрезка: (1, 2).
 
-<a id="reading-quote-3"></a>
-
-> B-Splines любых degree и dimensionality
-
-перевод [B-Splines любых degree и dimensionality…](https://github.com/msteinbeck/tinyspline#features).
-
+Evaluation, вычисление точки, создаёт результат в объекте net. Pointer, адрес этого результата в памяти, остаётся пригодным только пока соответствующее storage существует. Поэтому значение читают до освобождения net.
 
 <a id="reading-example-splines-lmx-2"></a>
 
 ### Четверть parameter
 
-spline подготовлен предыдущим setup; net инициализирован.
+Используется spline из предыдущего фрагмента; net уже инициализирован для результата вычисления.
 
 ```lmx
 Standard\assert(math.spline\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative.success())
@@ -120,7 +143,7 @@ math.spline\ts_deboornet_free(@net)
 math.spline\ts_bspline_free(@spline)
 ```
 
-Parameter 0.25 даёт (1,2); result pointer используется до освобождения net.
+Получается (1, 2). После проверок освобождаются результат и сам spline.
 
 Полный пример: [more\_science\_linear\_spline\_point.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_spline_point.lm3&lang=ru#line-12).
 
@@ -130,15 +153,21 @@ Parameter 0.25 даёт (1,2); result pointer используется до ос
 
 Parameter 0.25 даёт (1,2); result pointer используется до освобождения net.
 
-## Чтобы ехать ровно, измеряют путь
+## Та же дорога может занять другое время
 
-Arc length — длина пути вдоль curve — связывает геометрическую траекторию со временем движения. Равные шаги parameter могут проходить разные расстояния. Практический способ — заранее измерить несколько участков и искать parameter по накопленной длине. Derivative, скорость изменения curve по parameter, помогает найти tangent, касательную. Она задаёт направление движения, но её длину нельзя безоговорочно считать скоростью во времени.
+Теперь сохраним путь, но изменим темп. Easing — правило, связывающее прошедшее время с продвижением, — позволяет мягко начать и закончить движение. Smoothstep использует плавную кривую от 0 до 1 с нулевым наклоном на концах.
+
+При четверти времени он даёт только 0.15625 пути. Lerp, linear interpolation, выбирает по этой доле положение между 10 и 30. Это отдельное управление временем; оно не меняет саму геометрию B-spline и не обещает постоянной скорости.
+
+<a id="reading-connection-sprites"></a>
+
+Для [sprite, отдельного изображения объекта в сцене](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-content), easing может менять положение, а длительности кадров — внешний вид. Две временные последовательности согласуют, сохраняя их разные роли.
 
 <a id="reading-example-splines-lmx-3"></a>
 
 ### Та же дорога, другое время
 
-Это smoothstep easing, смена закона движения, а не B-spline evaluator.
+elapsed = 1 и duration = 4 задают четверть времени; smoothstep превращает её в долю пути.
 
 ```lmx
 float:
@@ -150,7 +179,7 @@ Standard\assert(fraction = 0.15625)
 Standard\assert(position = 13.125)
 ```
 
-Четверть времени даёт 0.15625 пути и position 13.125 между 10 и 30.
+Lerp переносит долю 0.15625 на отрезок от 10 до 30 и получает 13.125.
 
 Полный пример: [cglm-smooth-motion.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.lm3&lang=ru#line-7).
 
@@ -162,7 +191,7 @@ Standard\assert(position = 13.125)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Числа и вычислительные методы / Функции и геометрия чисел](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-functions) · [Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-connection-splines) · [Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-connection-splines)
+**К разделам занимательного чтения:** [Числа и вычислительные методы / Функции и геометрия чисел](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-functions) · [Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-connection-splines) · [Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-connection-splines) · [Как numerical integration вычисляет накопленную величину по точкам](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-connection-splines) · [Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-connection-splines) · [Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-connection-splines)
 
 <details>
 <summary>К разделам полной справки (178)</summary>
@@ -369,6 +398,10 @@ Standard\assert(position = 13.125)
 
 3. TinySpline: features — перевод [B-Splines любых degree и dimensionality…](https://github.com/msteinbeck/tinyspline#features).
 
+<a id="reading-source-4"></a>
+
+4. SciPy: CubicSpline — перевод [Кусочная cubic…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicSpline.html#scipy.interpolate.CubicSpline).
+
 <details>
 <summary>Связанные материалы (5)</summary>
 
@@ -384,5 +417,7 @@ Standard\assert(position = 13.125)
 Wikipedia contributors: [B-spline — авторы и история изменений](https://en.wikipedia.org/wiki/B-spline?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Marcel Steinbeck / TinySpline contributors: [TinySpline: features](https://github.com/msteinbeck/tinyspline). [Условия источника](https://github.com/msteinbeck/tinyspline#features).
+
+SciPy community: [SciPy: CubicSpline](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicSpline.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

@@ -12,17 +12,19 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Images, interfaces and games / Geometry and game worlds](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-worlds) · [How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-connection-sprites) · [How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-connection-sprites)
+**Back to Reading for the Curious:** [Images, interfaces and games / Geometry and game worlds](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-worlds) · [How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-connection-sprites) · [How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-connection-sprites) · [How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en#reading-connection-sprites) · [How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-connection-sprites) · [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-sprites)
 
 <a id="reading-content"></a>
 
 # How sprites form animated scenes and are drawn in batches
 
-A sprite is a small image placed in a scene as an independent element. A game character can use a sprite drawn at a new position each frame; many such reusable pieces form an animated picture.
+A character can cross the screen without its artwork being drawn from scratch each time. A sprite is an individual two-dimensional picture placed in a larger scene. The program changes its position and selects the next animation frame at the right time. A small image collection can produce many movements and many simultaneously visible characters.
 
 ## A set of pictures becomes motion
 
-Animation changes images over time: one step, the next, then a return to the cycle start. Frames need not have equal durations. An anchor attaches the image to the character position, preventing accidental jumps when frames change. Transparent margins also affect placement and the size of the occupied image region. Several frames often share one large image, a texture atlas, with a separate rectangle for each frame.
+One frame may show a step and the next another. Animation changes frames over time, repeating a cycle or moving to another action. Each frame can have its own duration. An anchor connects the picture to the character’s position: consistent anchors prevent the feet from jumping merely because the image changes. Several frames can share a texture atlas, a sheet of images. A texture here means an image available to the drawing system.
+
+In the following article, a bitmap is a picture made of pixels, individual colour values in a grid. Older devices could combine such pictures with dedicated hardware; today sprite has a wider meaning. In either case, the artwork and its occurrence in the scene are usefully separate. Transparent margins also affect placement even though those pixels are invisible.
 
 <a id="reading-figure-2"></a>
 
@@ -41,11 +43,9 @@ A sprite is a reusable picture placed within a scene; the term has expanded beyo
 
 ## An atlas groups images
 
-Each sprite refers to a rectangle within the atlas, making texture sharing easier. Padding between regions helps prevent filtering from sampling neighbouring artwork. The atlas diagram describes storage, not the arrangement of objects in the game world.
+Each picture has its own place within the shared texture atlas. A sprite selects its rectangle, a rectangular region; those coordinates describe storage, while the character’s position belongs to the scene. Godot’s Sprite2D description makes the separation visible: an individual node, a scene element, displays a chosen texture.
 
-<a id="reading-connection-graphics-pipeline"></a>
-
-Frame selection prepares data; the sprite's position and appearance still pass through the [rendering pipeline](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-content).
+When scaling, filtering computes colours from nearby pixels. Padding, extra space between atlas regions, helps prevent a character’s edge from picking up its neighbour’s colour. A particular renderer, or drawing system, has its own capabilities; the historical passage below reminds us that “sprite” alone promises neither a fixed size nor a colour count.
 
 <a id="reading-figure-1"></a>
 
@@ -62,13 +62,26 @@ Sprite capabilities and limits depend on the rendering system rather than on the
 [Hardware varies in the number of sprites supported…](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text).
 
 
+<a id="reading-quote-4"></a>
+
+> A node that displays a 2D texture.
+
+[A node…](https://docs.godotengine.org/en/stable/classes/class_sprite2d.html#:~:text=A%20node%20that%20displays%20a%202D%20texture).
+
+
 ## Batching still respects order
 
-Batching groups compatible sprites into fewer draw commands. It must preserve layer meaning: background, character and foreground. Reordering translucent images often changes their combined colour. Evaluate batching together with compositing rules, material changes and animation updates, rather than judging it only by the number of draw calls.
+One texture can appear in many places. An instance is one occurrence of a shared picture with its own position and other parameters. The three instances in the spritebatch example share one image_id, an image identifier. A callback—a function the library invokes for an assigned operation—helps the examples count uploads and commands.
+
+Batching groups compatible drawing commands to reduce switching. A shared atlas does not permit arbitrary reordering: the background must remain behind the character, and the foreground in front. For translucent pixels, order also affects the mixed colour. Three submitted pictures and one created texture therefore demonstrate data reuse, not permission to rearrange every layer.
 
 <a id="reading-connection-tilemaps"></a>
 
-A [tile map](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-content) suits repeated scenery, while sprites represent separately moving objects above it.
+A [tile map](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-content) stores scenery as a grid selecting shared pictures. Sprites suit characters moving independently of that grid.
+
+<a id="reading-connection-graphics-pipeline"></a>
+
+A [rendering pipeline](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-content) turns prepared pictures and geometry into final pixels. Along that route, batching must preserve sprite compositing order.
 
 <a id="reading-figure-3"></a>
 
@@ -80,7 +93,7 @@ The left side gives three-layer order; the right shows the composite: the foregr
 
 ### Three instances, one texture
 
-The batch and callbacks are configured; sprite has image_id 7 and size 2 × 2.
+The batch, a group of drawing items, and callbacks are already configured. The sprite selects shared image_id seven and size 2 × 2.
 
 ```lmx
 i :int 0
@@ -103,9 +116,15 @@ Full example: [more\_systems\_spritebatch\_reuse.lm3](../read.html?doc=docs%2Fco
 
 The counters check three submissions and one created texture.
 
-## One texture can appear many times
+## How pictures fit into an atlas
 
-The spritebatch example submits three sprites with the same image_id. Three placements are needed, but their image can be loaded into a texture once. An instance is one appearance of a shared picture with its own parameters. Rain, stars and repeated tiles make the distinction visible: the number of visible objects and the number of stored images need not grow together.
+Return now to the shared sheet itself. Atlas packing places rectangles within given bounds without overlapping them. A particular packer, the packing algorithm, has constraints: stb_rect_pack, for example, does not rotate input rectangles. The quotation from its source file states that limitation before the example.
+
+Two 4 × 4 rectangles and two 8 × 2 rectangles fit in an 8 × 8 atlas. The illustration shows one valid arrangement, not a promise that the library will choose those coordinates. Each sprite must receive its image’s actual region after packing. Rearranging atlas regions does not change the sprite’s world position.
+
+<a id="reading-connection-memory"></a>
+
+A shared atlas needs a shared [lifetime](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content), the period of valid use: its texture must remain available while sprites reference its images.
 
 <a id="reading-quote-3"></a>
 
@@ -118,7 +137,7 @@ The spritebatch example submits three sprites with the same image_id. Three plac
 
 ### Four rectangles in an atlas
 
-items contains two 4 × 4 rectangles and two 8 × 2 rectangles; nodes are allocated.
+items contains two 4 × 4 rectangles and two 8 × 2 rectangles. The packer’s node storage is already allocated.
 
 ```lmx
 image.stbrp_init_target(@context 8 8 @nodes[0] 8)
@@ -136,15 +155,25 @@ Full example: [stb-pack-atlas.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexampl
 
 The drawing shows a valid packing, not a guaranteed API placement order.
 
-## An atlas does not set frame duration
+## Space on a sheet and time on screen
 
-Atlas packing places image rectangles inside a shared texture. Rotation, padding—the space between pictures—and size limits concern packing. Animation timing is separate: the Aseprite fixture contains a frame lasting 100 ms. For multiple frames, animation should use their durations rather than assume that every draw call represents the same amount of elapsed time.
+Packing answers where an image is stored; animation answers when it appears. A small Aseprite fixture—a prepared example file—contains one frame lasting 100 ms. Its single pixel uses RGBA: red, green, blue and alpha, the opacity value. The four components are (23, 67, 101, 255).
+
+With several frames, the program reads their durations and chooses an image according to elapsed time. A draw call, a drawing command, does not by itself represent a constant time step. Three independent concerns are now separate: pixels store appearance, the atlas supplies storage locations, and instance timing and placement create movement.
+
+<a id="reading-connection-splines"></a>
+
+A sprite can travel along a [spline, a piecewise curve](../read.html?doc=html/reading/splines.en.md&lang=en#reading-content). Easing, a rule for timing progress, relates the path to time independently of image changes.
+
+<a id="reading-connection-video-frames"></a>
+
+[Video frames](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-content) also have presentation times. Sprite-animation frames may be stored differently, but picture selection by time likewise cannot be replaced by draw-call counting.
 
 <a id="reading-example-sprites-lmx-3"></a>
 
 ### A frame stores its own timing
 
-SystemsFixtures supplies a small Aseprite fixture.
+SystemsFixtures provides a small Aseprite fixture containing one frame. The example extracts its duration and pixel values.
 
 ```lmx
 sprite :@image.sprite\cute_aseprite\ase_t image.sprite\cute_aseprite\cute_aseprite_load_from_memory(@(SystemsFixtures\aseprite[0]) length(SystemsFixtures\aseprite) 0)
@@ -168,7 +197,7 @@ One frame lasts 100 ms and contains RGBA pixel (23,67,101,255).
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Images, interfaces and games / Geometry and game worlds](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-worlds) · [How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-connection-sprites) · [How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-connection-sprites)
+**Back to Reading for the Curious:** [Images, interfaces and games / Geometry and game worlds](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-worlds) · [How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-connection-sprites) · [How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-connection-sprites) · [How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en#reading-connection-sprites) · [How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-connection-sprites) · [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-sprites)
 
 <details>
 <summary>Back to the full reference (32)</summary>
@@ -232,6 +261,10 @@ Sources, translations and rights
 
 3. stb\_rect\_pack — [Useful for e.g. packing rectangular textures into an…](https://github.com/nothings/stb/blob/master/stb_rect_pack.h#L1-L13).
 
+<a id="reading-source-4"></a>
+
+4. Godot Engine — Sprite2D — [A node…](https://docs.godotengine.org/en/stable/classes/class_sprite2d.html#:~:text=A%20node%20that%20displays%20a%202D%20texture).
+
 <details>
 <summary>Related materials (6)</summary>
 
@@ -248,5 +281,7 @@ Sources, translations and rights
 Wikipedia contributors: [Sprite (computer graphics) — contributors and revision history](https://en.wikipedia.org/wiki/Sprite_(computer_graphics)?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Sean Barrett: [stb\_rect\_pack](https://github.com/nothings/stb/blob/master/stb_rect_pack.h). [Public domain](https://github.com/nothings/stb/blob/master/LICENSE).
+
+Godot Engine contributors: [Godot Engine — Sprite2D](https://docs.godotengine.org/en/stable/classes/class_sprite2d.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

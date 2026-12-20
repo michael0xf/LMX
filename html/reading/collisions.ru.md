@@ -109,21 +109,27 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Геометрия и игровые миры](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-worlds) · [Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-connection-collisions) · [Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-connection-collisions)
+**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Геометрия и игровые миры](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-worlds) · [Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-connection-collisions) · [Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-connection-collisions) · [Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-connection-collisions) · [Как tile map строит игровой мир из cells, layers и объектов](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru#reading-connection-collisions)
 
 <a id="reading-content"></a>
 
 # Как collision detection находит пересечения, а triangulation делит контуры
 
-Collision detection — определение пересечений объектов. Чтобы мяч не проходил сквозь стену, программе нужно узнать, встречаются ли их формы. В большом мире сначала выгодно исключить заведомо далёкие пары.
+Мяч летит к стене. Прежде чем остановить его или рассчитать отскок, программе нужно узнать, встретились ли их формы. Это задача collision detection — обнаружения пересечений. В большой сцене путь к точному ответу начинается с простого наблюдения: далёкие друг от друга предметы можно сразу исключить из проверки.
 
 ## Broad phase: отсеять лишние пары
 
-Сложный объект можно окружить простым прямоугольником или другим ограничивающим объёмом. Если такие оболочки не пересекаются, точные формы тоже не пересекаются. Пересечение оболочек только оставляет пару кандидатами. Пространственная структура ускоряет поиск этих кандидатов, чтобы не сравнивать каждый предмет со всеми остальными при каждом обновлении сцены.
+Broad phase — предварительный отбор пар — окружает каждый объект простой bounding shape, ограничивающей оболочкой. Например, у плоской фигуры это прямоугольник, содержащий её целиком. Если оболочки не пересекаются, не пересекаются и заключённые в них формы. Если пересекаются, получена только пара кандидатов: пустые углы оболочки могут встретиться раньше самих фигур.
+
+Пространственная структура помогает быстро находить такие пары, вместо того чтобы каждый раз сравнивать всё со всем. Следующие выдержки ставят этот шаг в более широкую задачу computational geometry — вычислений над формами и их расположением. Кроме ответа «да или нет», collision detection может искать место и время встречи; physical simulation затем использует эти сведения для расчёта движения.
 
 <a id="reading-connection-spatial-index"></a>
 
-[Spatial index](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-content) помогает заранее исключить далёкие объекты и оставить меньше пар для точной проверки.
+[Spatial index](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-content) — структура для поиска по расположению — помогает broad phase исключать далёкие объекты и оставлять меньше пар для подробной проверки.
+
+<a id="reading-connection-tilemaps"></a>
+
+В [tile map](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru#reading-content), клеточной карте игрового мира, видимый рисунок и препятствие могут принадлежать разным слоям. Collision shape выбирается по правилам игры, а не по красоте контура.
 
 <a id="reading-figure-1"></a>
 
@@ -138,20 +144,6 @@ Collision detection — определение пересечений объек
 перевод [Collision detection — вычислительная задача обнаружения пересечения двух…](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#mw-content-text).
 
 
-## Narrow phase: проверить точную форму
-
-На следующем этапе проверяют геометрию выбранных пар. У convex shape отрезок между любыми двумя её точками целиком остаётся внутри фигуры. Это свойство упрощает проверки, поэтому сложные формы часто разбивают на convex части. Triangulation превращает контур в треугольники, сохраняя заданную область при корректной обработке отверстий. Полученные треугольники полезны и при рисовании, и в геометрических вычислениях, но сами по себе ещё не задают физику.
-
-<a id="reading-connection-vectors-transforms"></a>
-
-Перед сравнением shapes нужны совместимые координаты; это задача [transformations](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content).
-
-<a id="reading-figure-2"></a>
-
-![Два уровня проверки](images/collisions-2.ru.svg)
-
-Отбор пар, геометрическая проверка и физический ответ решают разные задачи.
-
 <a id="reading-quote-2"></a>
 
 > Этот этап стремится быстро найти объекты или части объектов, для которых можно сразу установить, что дополнительная collision test не нужна.
@@ -159,9 +151,38 @@ Collision detection — определение пересечений объек
 перевод [Этот этап стремится быстро найти объекты или части…](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#Broad_phase).
 
 
+## Narrow phase: проверить точную форму
+
+Narrow phase уточняет результат для отобранных пар: теперь проверяется нужная геометрия. Convex shape — выпуклая форма: отрезок между любыми двумя её точками остаётся внутри. Это свойство облегчает проверку. Сложный polygon, многоугольник, можно разделить на convex части; triangulation разбивает его область на triangles, треугольники, с сохранением границ и отверстий.
+
+Важно договориться, что считается телом. Замкнутый контур может описывать заполненный объект или только тонкую границу. Документация Box2D ниже прямо говорит, что её polygons заполнены. Эта договорённость относится к конкретному представлению: картинка контура сама по себе её не задаёт. Два одинаково нарисованных объекта могут поэтому иметь разные правила столкновения.
+
+<a id="reading-connection-vectors-transforms"></a>
+
+Перед сравнением объектов их координаты нужно согласовать. [Transformations](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content), правила перехода между системами координат, позволяют сравнивать формы в одном пространстве.
+
+<a id="reading-connection-raster-vector"></a>
+
+В [rasterization](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-content) те же простые части определяют покрытые pixels. Поэтому подготовленная геометрия может служить и проверкам, и рисованию, хотя дальнейшие операции различаются.
+
+<a id="reading-figure-2"></a>
+
+![Два уровня проверки](images/collisions-2.ru.svg)
+
+Отбор пар, геометрическая проверка и физический ответ решают разные задачи.
+
+<a id="reading-quote-4"></a>
+
+> Polygons заполнены, без внутренних пустот.
+
+перевод [Polygons заполнены…](https://box2d.org/documentation/md_collision.html#:~:text=Polygons%20are%20solid%20and%20never%20hollow).
+
+
 ## Столкновение имеет время и последствия
 
-Проверка только текущего кадра может пропустить быстрый предмет, успевший перелететь тонкую стену. Непрерывные методы рассматривают движение за интервал. После обнаружения контакта отдельная задача определяет ответ: остановку, скольжение или отскок. Согласованные единицы, допуски и правила обработки касаний помогают избежать дрожания и неоднозначных пограничных случаев.
+Даже точная проверка одного момента может пропустить встречу. Быстрый мяч в одном frame — состоянии сцены за шаг — находится перед тонкой стеной, а в следующем уже за ней. Continuous collision detection рассматривает движение за интервал и ищет возможный контакт между этими состояниями. Найденный контакт ещё не выбирает response, физическую реакцию: остановку, скольжение или отскок.
+
+Для простого примера возьмём circles, заполненные круги, радиуса 1 с центрами на расстоянии 1.5. Overlap, глубина взаимного проникновения вдоль линии центров, равен 2 − 1.5 = 0.5. Contact manifold — описание соприкосновения — может содержать точки контакта, глубину и normal, направление их разделения. Пример проверяет эти геометрические данные; скорости и массы понадобятся уже для движения после встречи.
 
 <a id="reading-figure-3"></a>
 
@@ -173,7 +194,7 @@ Collision detection — определение пересечений объек
 
 ### Overlap меняется после переноса
 
-Circles имеют radius 1 и centres (0,0), (1.5,0); contact объявлен.
+У circles radius = 1 и centres (0,0), (1.5,0). Contact уже объявлен и примет описание найденного соприкосновения.
 
 ```lmx
 Standard\assert(geo.collision\cute_c2\c2CircletoCircle(a b))
@@ -194,9 +215,11 @@ Standard\assert(geo.collision\cute_c2\c2CircletoCircle(a b) = 0)
 
 Сначала penetration равен 0.5; после x = 3 пересечения нет.
 
-## Есть пересечение — насколько глубокое?
+## От пересечения к расстоянию
 
-У двух circles радиуса 1 с расстоянием между центрами 1.5 overlap равен 0.5. Contact manifold — данные о соприкосновении — добавляет normal и глубину к простому ответу «да». Normal указывает направление исправления, но не задаёт скорость отскока. Для этого нужны ещё скорости, массы и material response. Поэтому проверка пересечения и simulation столкновения полезно рассматривать отдельно.
+После переноса второго circle к x = 3 расстояние центров превышает сумму радиусов: пересечения больше нет. Такой маленький пример помогает отделить саму проверку от симуляции. Аналогично операция SDL находит общую область двух rectangles, прямоугольников, но не решает, как движутся связанные с ними предметы.
+
+Можно спросить и о расстоянии, когда контакта ещё нет. В следующем фрагменте segment — отрезок — идёт от (0, 0) до (4, 0), а проверяемая точка находится в (2, 3). Ближайшая точка segment равна (2, 0). API возвращает squared distance, квадрат расстояния, то есть 9: это удобно для сравнений без вычисления квадратного корня. Само расстояние равно 3.
 
 <a id="reading-quote-3"></a>
 
@@ -209,7 +232,7 @@ Standard\assert(geo.collision\cute_c2\c2CircletoCircle(a b) = 0)
 
 ### Ближайшая точка под объектом
 
-a, b, point и nearest — объявленные ccd_vec3_t.
+a, b, point и nearest уже объявлены как ccd_vec3_t. Первые два задают segment, а nearest предназначен для найденной ближайшей точки.
 
 ```lmx
 geo.collision\ccdVec3Set(@a 0 0 0)
@@ -233,13 +256,15 @@ Nearest = (2,0,0); API возвращает squared distance 9.
 
 ## Расстояние и triangulation дают другие ответы
 
-Расстояние точки до segment может быть полезно ещё до контакта: например, для проверки clearance — свободного промежутка. Для точки (2, 3) над segment от (0, 0) до (4, 0) ближайшая точка равна (2, 0), а distance² — 9. Triangulation, разбиение polygon на triangles, готовит сложную границу для дальнейших вычислений. Само разбиение не является ни проверкой столкновения, ни расчётом движения.
+Расстояние позволяет проверять clearance — свободный промежуток для движения. Triangulation готовит сложную область к последующим проверкам: в последнем примере квадрат площадью 4 превращается в два triangles той же суммарной площади. Ни измерение промежутка, ни разбиение сами по себе не являются готовой физикой.
+
+Теперь цепочка замкнулась: broad phase оставляет возможные пары, narrow phase уточняет их геометрию, а расчёт во времени проверяет движение между состояниями. После этого simulation может использовать контакты. Согласованные единицы, небольшие численные допуски и ясное правило для касания границ нужны на каждом шаге, иначе программа будет спорить сама с собой о том, встретились ли предметы.
 
 <a id="reading-example-collisions-lmx-3"></a>
 
 ### Подготовить polygon к проверкам
 
-Четыре угла задают square площадью 4.
+Четыре угла описывают квадрат площадью 4. Здесь готовится его разбиение, не рассчитывается движение тела.
 
 ```lmx
 contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]
@@ -263,7 +288,7 @@ Standard\assert(count = 2)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Геометрия и игровые миры](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-worlds) · [Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-connection-collisions) · [Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-connection-collisions)
+**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Геометрия и игровые миры](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-worlds) · [Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-connection-collisions) · [Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-connection-collisions) · [Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-connection-collisions) · [Как tile map строит игровой мир из cells, layers и объектов](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru#reading-connection-collisions)
 
 <details>
 <summary>К разделам полной справки (260)</summary>
@@ -561,6 +586,10 @@ Standard\assert(count = 2)
 
 3. SDL\_GetRectIntersection — перевод [Вычислить пересечение двух rectangles…](https://wiki.libsdl.org/SDL3/SDL_GetRectIntersection#:~:text=Calculate%20the%20intersection%20of%20two%20rectangles.).
 
+<a id="reading-source-4"></a>
+
+4. Box2D — Collision / Polygons — перевод [Polygons заполнены…](https://box2d.org/documentation/md_collision.html#:~:text=Polygons%20are%20solid%20and%20never%20hollow).
+
 <details>
 <summary>Связанные материалы (103)</summary>
 
@@ -674,5 +703,7 @@ Standard\assert(count = 2)
 Wikipedia contributors: [Collision detection — авторы и история изменений](https://en.wikipedia.org/wiki/Collision_detection?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 SDL contributors: [SDL\_GetRectIntersection](https://wiki.libsdl.org/SDL3/SDL_GetRectIntersection). [Условия источника](https://creativecommons.org/licenses/by/4.0/).
+
+Box2D contributors: [Box2D — Collision / Polygons](https://box2d.org/documentation/md_collision.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

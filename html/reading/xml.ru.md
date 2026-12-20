@@ -26,21 +26,48 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Текст, документы и форматы / Структурированные документы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-structured) · [Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-connection-xml) · [Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-connection-xml)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Текст, документы и форматы / Структурированные документы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-structured)
+
+**patterns-parsing.ru.md**
+
+- [Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-connection-xml)
+
+**html-dom.ru.md**
+
+- [Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-connection-xml)
+
+**memory.ru.md**
+
+- [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-xml)
+
+**binary-messages.ru.md**
+
+- [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-xml)
+
+**pdf-print.ru.md**
+
+- [Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-connection-xml)
+
+**spreadsheets.ru.md**
+
+- [Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-connection-xml)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как XML хранит document tree и выбирает нужные nodes
 
-В книге есть главы, абзацы и выделенные слова внутри предложений. XML умеет сохранять такую вложенность вместе с именами её частей.
+В книге есть главы, абзацы и выделенные слова внутри предложений. XML (Extensible Markup Language) — язык разметки, который сохраняет такую структуру с именами частей. Одна запись может быть удобна и человеку, читающему книгу, и программе, ищущей все её главы.
 
-## Разметка строит дерево
+## Имена и вложенность строят документ
 
-Element — именованная часть документа, отмеченная tags, например `<chapter>` и `</chapter>`. Elements образуют вложенную структуру, attributes задают именованные свойства в открывающем tag, а текст остаётся содержимым. В одном абзаце текст и вложенные elements могут чередоваться: это mixed content. Namespaces позволяют различить одинаково написанные имена из разных словарей. Сама последовательность tags ещё не объясняет предметную область; её определяет договор документа.
-
-<a id="reading-connection-html-dom"></a>
-
-[DOM](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-content) также представляет документ деревом; назначение узлов и правила обработки зависят от формата и среды.
+Element — именованная часть, ограниченная tags, метками вроде `<chapter>` и `</chapter>`. Attribute задаёт свойство в открывающем tag, а содержимое может включать текст и другие elements. Их чередование называется mixed content. Node — отдельный узел полученного дерева: element, текст или другая часть структуры. Namespace различает имена из разных словарей: одинаковое локальное имя может относиться к разным namespaces. Encoding задаёт запись символов в bytes; она отделена от самой вложенности. [Как XML namespaces уточняют имена](https://www.w3.org/TR/REC-xml-names/#dt-expname).
 
 <a id="reading-figure-1"></a>
 
@@ -55,13 +82,21 @@ Node имеет место в дереве; его имя и attributes позв
 перевод [Extensible Markup Language, или XML, — markup language…](https://en.wikipedia.org/wiki/XML#:~:text=Extensible%20Markup%20Language%20%28XML%29%20is%20a%20markup%20language).
 
 
-## Целое дерево или поток
+## Сохранить дерево или следовать событиям
 
-Parser может построить дерево в памяти, удобное для обхода и изменения. Другой подход сообщает события по мере чтения, расходуя меньше памяти на большой документ. Выбор зависит от задачи: исправление произвольной главы и подсчёт записей требуют разных возможностей. XPath — язык выбора nodes, частей этого дерева, по их положению и свойствам, а не по внешнему сходству текста. Schema задаёт допустимые elements, типы и порядок: это набор правил для проверки полученной структуры.
+Parser разбирает документ. Он может построить дерево для повторного обхода или выдавать события по мере чтения: start element, текст, end element. SAX (Simple API for XML) — интерфейс такого событийного разбора; Expat использует этот подход. DOM (Document Object Model) представляет документ как доступные программе nodes дерева. Выбор зависит от задачи: посчитать главы можно последовательно, менять произвольную главу удобнее с деревом. Schema — правила допустимой структуры и значений; XSD обозначает язык XML Schema, а validation проверяет соответствие этим правилам. Metadata — сведения о данных, такие как имена и attributes, — помогают интерпретировать содержимое, но не заменяют validation.
 
 <a id="reading-connection-patterns-parsing"></a>
 
 Разбор вложенности выполняет [parser](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-content); проверка схемы дополняет его, а не заменяет.
+
+<a id="reading-connection-html-dom"></a>
+
+[HTML DOM](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-content) тоже представляет документ деревом. Правила построения nodes зависят от формата: HTML и XML по-разному обращаются с исходной записью.
+
+<a id="reading-connection-binary-messages"></a>
+
+Последовательное чтение XML и [binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content) объединяет вопрос о состоянии: что уже распознано, какая граница ожидается и когда запись можно считать законченной.
 
 <a id="reading-figure-3"></a>
 
@@ -76,9 +111,9 @@ Parser может построить дерево в памяти, удобно�
 перевод [Как markup language, XML обозначает, классифицирует и структурно…](https://en.wikipedia.org/wiki/XML#:~:text=As%20a%20markup%20language%2C%20XML%20labels).
 
 
-## Правильная запись и допустимый документ
+## Правильная запись и правильный документ
 
-Согласованные открывающие и закрывающие tags делают запись структурно корректной. Проверка schema уточняет, соответствует ли эта структура выбранному формату документа. Внешние сущности и ссылки требуют отдельной политики загрузки: разбор локального файла не должен неожиданно означать чтение произвольных ресурсов. Размер, глубину вложенности и развёртывание содержимого тоже полезно ограничивать.
+Well-formed XML соблюдает синтаксис: в частности, tags правильно вложены, имена согласованы и запись символов допустима. Validation по schema задаёт более узкий вопрос, например разрешён ли этот element внутри chapter. External entity может ссылаться на содержимое вне документа; поэтому загрузку таких ресурсов, глубину вложенности и объём развёрнутого текста задают отдельными правилами. [Раздел XML о структуре документа](https://www.w3.org/TR/xml/#sec-well-formed).
 
 <a id="reading-figure-2"></a>
 
@@ -86,9 +121,13 @@ Parser может построить дерево в памяти, удобно�
 
 Успешный разбор и соответствие выбранной schema — две разные проверки.
 
-## Вопрос к дереву и ссылка на его место
+## От корня к нужному месту
 
-XPath описывает выбор узлов по структуре и условиям; XPointer связывает указатель на часть XML resource с адресом самого resource. Простой child lookup делает только один шаг. DOM-like tree удобно обходить повторно, а SAX, Simple API for XML, выдаёт события чтения без обязательного хранения всего дерева. Expat известен таким событийным разбором; libxml2 предлагает несколько способов работы. Выбор зависит от того, потребуется ли возвращаться к уже прочитанному.
+Root — корень дерева, parent — родительский node, child — его непосредственный потомок. XPath описывает выбор nodes по пути и условиям; XPointer позволяет адресовать часть XML resource, доступного документа. В примере child lookup делает один шаг от sky к moon. C string с именем заканчивается нулевым byte; найденный attribute даёт borrowed view, заимствованный доступ к тексту дерева. Такой результат живёт вместе с документом. Сохранённый pointer, адрес его данных, не создаёт независимой копии.
+
+<a id="reading-connection-memory"></a>
+
+Заимствованный attribute связан с [памятью и ownership](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content): уничтожение дерева завершает доступ к его тексту, даже если адрес сохранён.
 
 <a id="reading-quote-3"></a>
 
@@ -141,9 +180,17 @@ document.markup\ezxml\ezxml_attr(moon @attribute_name[0])
 
 Имя element задаёт роль; attribute хранит значение, связанное с этим element.
 
-## Структура, правила и одинаковые bytes
+## Каждая проверка отвечает на свой вопрос
 
-XML Schema и RELAX NG описывают допустимую структуру документа. Schematron добавляет проверки утверждений: например, конец периода должен идти после начала. Canonical XML задаёт согласованное представление bytes, когда разные записи одного XML должны сравниваться или участвовать в signature. Это разные проверки. Корректно вложенные tags ещё не подтверждают schema, а одинаковый внешний вид текста не гарантирует одинаковый вход cryptographic hash. [XML specification](https://www.w3.org/TR/xml/#sec-well-formed).
+В последнем примере diagnostic — сообщение parser об ошибке; handle обозначает объект документа, с которым работает библиотека. Пустое сообщение ещё не подтверждает schema. XML Schema и RELAX NG описывают допустимую структуру, а Schematron выражает дополнительные утверждения, например «конец периода позже начала». Canonical XML задаёт согласованную запись bytes для сравнения и обработки документа. Так последовательно различаются четыре вопроса: удалось ли прочитать запись, подходит ли структура, выполнены ли предметные условия и какую точную последовательность bytes мы используем дальше.
+
+<a id="reading-connection-pdf-print"></a>
+
+В [Tagged PDF](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-content), формате страниц со структурной разметкой, порядок глав и абзацев тоже может сохраняться отдельно от координат, по которым они нарисованы.
+
+<a id="reading-connection-spreadsheets"></a>
+
+[XLSX workbook](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-content), файл электронной таблицы, хранит связанные XML parts, части документа. Разобрать каждый файл правильно — лишь первый шаг; затем восстанавливают связи и смысл всей книги.
 
 <a id="reading-example-xml-parse-error"></a>
 
@@ -167,7 +214,38 @@ ezxml_error относится к parser diagnostic, а не к последни
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Текст, документы и форматы / Структурированные документы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-structured) · [Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-connection-xml) · [Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-connection-xml)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Текст, документы и форматы / Структурированные документы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-structured)
+
+**patterns-parsing.ru.md**
+
+- [Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-connection-xml)
+
+**html-dom.ru.md**
+
+- [Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-connection-xml)
+
+**memory.ru.md**
+
+- [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-xml)
+
+**binary-messages.ru.md**
+
+- [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-xml)
+
+**pdf-print.ru.md**
+
+- [Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-connection-xml)
+
+**spreadsheets.ru.md**
+
+- [Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-connection-xml)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (2800)</summary>

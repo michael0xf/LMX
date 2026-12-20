@@ -18,17 +18,19 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Networks and secure communication / Network transport](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-transport) · [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-base64) · [How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-connection-base64)
+**Back to Reading for the Curious:** [Networks and secure communication / Network transport](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-transport) · [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-base64) · [How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-connection-base64) · [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-base64) · [What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-connection-base64) · [How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-connection-base64)
 
 <a id="reading-content"></a>
 
 # How binary data travels through a text-only channel
 
-A text channel must carry a picture. Base64 changes the representation of bytes so transmission can use a limited set of printable characters.
+A text channel needs to carry a picture or another byte sequence. Base64 is an encoding, a reversible change of representation, that expresses the bytes through a limited set of printable characters. The recipient converts those characters back into the original bytes.
 
-## Three bytes become four characters
+## From bytes to printable characters
 
-Base64 splits the 24 bits of three input bytes into four groups of 6 bits. Each group selects a character from a 64-symbol alphabet. An incomplete final input group follows ending rules, sometimes using padding: trailing `=` characters that mark the incomplete group. Decoding reverses the transformation and recovers the original bytes without loss.
+A byte contains eight bits, binary digits. Three bytes supply 24 bits; Base64 divides them into four groups of six. Each group selects a character from an alphabet, an agreed set of 64 characters. For example, the text bytes `Man` become `TWFu`.
+
+The encoder writes this representation; the decoder recovers the data. An incomplete final group uses the variant’s ending rules, sometimes including padding, trailing `=` characters. The transformation is exact: decoding returns the same bytes whether they originally represented text or an image.
 
 <a id="reading-figure-1"></a>
 
@@ -45,13 +47,19 @@ The representation changes to fit a text transport while preserving the original
 [a communication channel that only supports text…](https://en.wikipedia.org/wiki/Base64#:~:text=Base64%20is%20a%20binary-to-text%20encoding).
 
 
-## Convenience costs extra space
+## Why the result is longer
 
-Four text characters usually occupy more space than the three original bytes. Long inputs therefore grow by roughly one third before any surrounding container is counted. This is a compatibility cost for text transport, not compression. Base64 is also not encryption: anyone who knows the format can decode the content without a secret key.
+Four printable characters usually occupy four bytes instead of the original three. Long inputs therefore need roughly one-third extra space before counting any outer wrapper. Padding is more significant for short inputs, so a one- or two-byte example need not grow by exactly 33%.
+
+This is the price of compatibility with a text transport, a transmission mechanism. Compression shortens a representation, encryption protects content using a key, and Base64 changes its alphabet. Knowing the format suffices to reverse it; no secret key is involved.
 
 <a id="reading-connection-http"></a>
 
-[HTTP](../read.html?doc=html/reading/http.en.md&lang=en#reading-content) illustrates protocol fields that may need an agreed textual representation of binary values.
+[HTTP](../read.html?doc=html/reading/http.en.md&lang=en#reading-content), a request-and-response protocol, has fields that may need an agreed textual representation of binary values.
+
+<a id="reading-connection-encryption"></a>
+
+[Encryption](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-content), a keyed transformation concealing contents, keeps data private; Base64 carries the already selected bytes as text.
 
 <a id="reading-figure-2"></a>
 
@@ -68,13 +76,15 @@ Text compatibility adds storage overhead rather than compressing the payload or 
 [Base64 encoding increases the size by 33%…](https://en.wikipedia.org/wiki/Base64#:~:text=When%20comparing%20the%20original%20data%20to%20the%20resulting%20encoded%20data).
 
 
-## Variants must agree
+## Choosing a compatible variant
 
-Standard and URL-safe alphabets use different characters for two values. Padding, whitespace and line-break rules also depend on the protocol. A decoder should accept the agreed variant and report invalid input. Decoding still leaves the inner format, size and meaning to validate: successful conversion does not establish that a received file is trustworthy.
+Standard Base64 uses `+` and `/` for the alphabet’s last two values. Base64url replaces them with `-` and `_`, which are convenient in URLs, web-resource addresses. The diagram shows that difference. Padding, permitted spaces and line breaks are agreed separately.
 
-<a id="reading-connection-encryption"></a>
+Encoder and decoder therefore select the same variant. The decoder checks its rules rather than accepting any similar-looking text. [Standard Base64](https://www.rfc-editor.org/rfc/rfc4648.html#section-4) and [base64url](https://www.rfc-editor.org/rfc/rfc4648.html#section-5) are specified separately.
 
-Concealment requires [encryption](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-content); Base64 only changes how the original bytes are represented.
+<a id="reading-connection-binary-messages"></a>
+
+After decoding, the [binary format](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content), rules for representing fields as bytes, specifies how recovered data forms a record.
 
 <a id="reading-figure-3"></a>
 
@@ -82,9 +92,15 @@ Concealment requires [encryption](../read.html?doc=html/reading/encryption.en.md
 
 For values 62 and 63, standard Base64 uses + and /, while the URL-safe variant uses - and _. Encoder and decoder must agree on these mappings; padding and line-break rules are agreed separately.
 
-## Buffer length differs from representation length
+## Three lengths for one small string
 
-Base64 represents each three bytes with four characters. Some C APIs need a terminating NUL, but it is not a Base64 character and is normally not transmitted. Padding, trailing = characters, has another role: marking an incomplete final group. Keep input length, encoded-text length and output capacity separate even in a tiny example. [libsodium helpers](https://doc.libsodium.org/helpers#base64-encodingdecoding).
+In the example, `Man` occupies three input bytes. Its Base64 text, `TWFu`, occupies four. The libsodium C API additionally writes NUL, a zero byte marking the string’s end, so the output buffer needs five bytes. NUL is not a Base64 character and is different from padding `=`.
+
+Capacity, the buffer’s available space, and actual text length follow different rules. For another input size, `base64_encoded_len` calculates the required storage. Use its result to allocate memory, not automatically as the length of the transmitted text. See [libsodium sizes](https://doc.libsodium.org/helpers#base64-encodingdecoding).
+
+<a id="reading-connection-portable-c"></a>
+
+A [C string](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-content) marks text’s end with a zero byte; it belongs to string storage rather than Base64 contents.
 
 <a id="reading-quote-3"></a>
 
@@ -97,14 +113,14 @@ Base64 represents each three bytes with four characters. Some C APIs need a term
 
 ### Compute output-buffer size
 
-3 is the length of the bytes Man. 1 is sodium_base64_VARIANT_ORIGINAL.
+`3` is the byte length of `Man`; `1` selects `sodium_base64_VARIANT_ORIGINAL`, standard Base64 in this API.
 
 ```lmx
 input :[]uchar [77 97 110]
 crypto.libsodium\base64_encoded_len(3 1)
 ```
 
-The buffer needs 5 bytes: four Base64 characters and a terminating NUL. This is storage size, not the transmitted string length.
+The result is five: four characters and a terminating NUL. This is output-buffer capacity; the transmitted text length is four.
 
 <a id="reading-figure-4"></a>
 
@@ -116,7 +132,7 @@ The last slot stores NUL and is excluded from text length.
 
 ### Encode Man as TWFu
 
-input is the bytes Man. output holds 5 bytes. 1 is sodium_base64_VARIANT_ORIGINAL.
+`input` contains `Man`. `output` has five bytes from the previous calculation; the variant is again `1`.
 
 ```lmx
 input :[]uchar [77 97 110]
@@ -124,7 +140,7 @@ output :[5]char
 crypto.libsodium\bin2base64(@output[0] 5 @input[0] 3 1)
 ```
 
-After success, the text is TWFu. It is reversible without a secret key: encoding changes representation without concealing data.
+The result is `TWFu` with a terminating NUL in memory. The data can be recovered without a key: representation changed, not access to its contents.
 
 <a id="reading-figure-5"></a>
 
@@ -132,15 +148,21 @@ After success, the text is TWFu. It is reversible without a secret key: encoding
 
 This is an exact reversible representation change, not encryption.
 
-## A decoder accepts a chosen alphabet and boundary
+## After decoding, the content still needs checking
 
-Base64url uses a URL-friendly alphabet instead of the usual + and /; padding policy also belongs to the agreement. A decoder needs the variant and permitted-separator rule. Accepting a valid prefix does not always mean consuming the entire input: an API may report where it stopped. For a single-format field, check decoding and any disallowed remainder, then apply constraints to the restored bytes.
+On decoding, check status, the recovered byte count and where input consumption stopped. A valid prefix, an initial portion of text, does not necessarily mean the entire input is permitted. If a field must contain only Base64, an unexpected remainder must not be silently discarded.
+
+Then validate the inner format: whether it is the intended image, record or message and whether its size is acceptable. Base64 concerns only representation conversion. The example decodes to `Man`; a real image then needs its parser, the component that reads the image format’s structure.
+
+<a id="reading-connection-patterns-parsing"></a>
+
+[Whole-input validation](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-content), checking all input, does not stop at an allowed beginning: the remainder also belongs to the field being checked.
 
 <a id="reading-example-base64-decode"></a>
 
 ### Obtain original bytes and their length
 
-textBytes is TWFu. output holds 3 bytes. The empty string is ignore. 1 is sodium_base64_VARIANT_ORIGINAL.
+`textBytes` contains the four characters `TWFu`; `output` holds three bytes. Empty `ignore` permits no additional characters to be skipped.
 
 ```lmx
 textBytes :[]char "TWFu"
@@ -150,7 +172,7 @@ endOut :@char
 crypto.libsodium\base642bin(@output[0] 3 @textBytes[0] 4 "" @decoded @endOut 1)
 ```
 
-Check status, decoded_size and the consumed-input end. This example produces the three bytes Man; do not silently accept arbitrary trailing text.
+Check the result, `decoded` and `endOut`, the point where input reading stopped. Expect the three bytes `Man` and complete input consumption.
 
 <a id="reading-figure-6"></a>
 
@@ -160,7 +182,7 @@ These counts apply to TWFu; for other input obtain them from the API results.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Networks and secure communication / Network transport](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-transport) · [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-base64) · [How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-connection-base64)
+**Back to Reading for the Curious:** [Networks and secure communication / Network transport](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-transport) · [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-base64) · [How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-connection-base64) · [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-base64) · [What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-connection-base64) · [How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-connection-base64)
 
 <details>
 <summary>Back to the full reference (38)</summary>

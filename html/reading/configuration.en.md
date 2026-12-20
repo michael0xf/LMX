@@ -198,21 +198,21 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Text, documents and formats / Structured documents](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-structured) · [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-configuration)
+**Back to Reading for the Curious:** [Text, documents and formats / Structured documents](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-structured) · [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-configuration) · [How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-connection-configuration) · [How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en#reading-connection-configuration) · [How lightweight markup helps write connected documents](../read.html?doc=html/reading/markdown.en.md&lang=en#reading-connection-configuration) · [Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-connection-configuration)
 
 <a id="reading-content"></a>
 
 # How configuration files stay readable to people and programs
 
-A game can become quieter without rebuilding it. Configuration separates a choice from the program while retaining enough structure to catch mistakes early.
+A game can become quieter without rebuilding it: change a setting. Both the person and the program must understand its name and value in the same way. A good configuration file helps expose mistakes before they change game behavior.
 
-## A person writes a contract
+## Names organize choices
 
-A configuration file associates understandable names with selected values. INI groups pairs into sections, TOML defines a type system, and YAML supports nested structures. Brevity alone is not the goal; a person should be able to predict the meaning. Comments help when a setting name does not explain its units or effects.
+Configuration, or config, is a set of program settings. A key names a setting, its value selects an option, and a section groups related key–value pairs, such as audio settings. INI stores such sections as plain text. TOML (Tom’s Obvious, Minimal Language) also specifies value types, while YAML, a format with nested collections, can describe richer relationships. Before choosing a format, identify what a person should change and which units its values use.
 
 <a id="reading-connection-json"></a>
 
-[JSON](../read.html?doc=html/reading/json.en.md&lang=en#reading-content) is one configuration representation; it does not define defaults or override precedence.
+[JSON](../read.html?doc=html/reading/json.en.md&lang=en#reading-content) is another text format for structured data. The format itself does not choose fallback values or the order in which settings override one another.
 
 <a id="reading-figure-1"></a>
 
@@ -229,9 +229,17 @@ INI organises named settings into sections while remaining directly editable as 
 [syntax comprising key–value pairs organized in sections…](https://en.wikipedia.org/wiki/INI_file#:~:text=An%20INI%20file%20is%20a%20configuration%20file).
 
 
-## A setting passes through validation
+## Successful parsing is not acceptance
 
-After parsing, validate ranges, required fields and combinations of settings. “10” might mean seconds, attempts or megabytes. Handle unknown names explicitly, or a typo may silently leave a default in place. An error should identify the file, field and expected meaning, rather than merely announce that the format is invalid.
+A parser reads the file according to syntax rules; parsing is that reading process. The application then checks types, ranges and relationships between settings. An integer is a whole number and a string is text: 10 and "10" may need different treatment. Even integer 10 says nothing about seconds or retry counts without the application’s agreement. An error should name the field, position and expected condition. Platform-agnostic in the next passage means usable on different platforms; identical text still needs consistent interpretation rules.
+
+<a id="reading-connection-patterns-parsing"></a>
+
+A useful error message depends on [parser behavior](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-content): it connects a specific position to an expected construction instead of merely reporting an invalid file.
+
+<a id="reading-connection-keys-randomness"></a>
+
+For a [KDF](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-content), a function deriving keys from input material, retain parameters and context, a purpose label; output length alone does not describe the operation.
 
 <a id="reading-figure-3"></a>
 
@@ -248,9 +256,13 @@ The format trades structural ambition for straightforward reading and parsing of
 [INI is human-readable and simple to parse…](https://en.wikipedia.org/wiki/INI_file#:~:text=Besides%20Windows%20software%2C%20platform-agnostic%20software).
 
 
-## Several layers of choice
+## Several sources produce one value
 
-A common arrangement combines built-in defaults, a shared file, a user file and launch options. Make their precedence visible. Live reload replaces a running program’s settings without restarting it. Validate the complete new set before applying it coherently. Otherwise different parts of the program can use different generations of settings. Secret storage also needs its own decision, regardless of how convenient the format is.
+Config layers are settings from different sources: built-in values, a shared file, a user file and startup arguments. Precedence determines which layer wins when a key appears more than once. Make the order explicit and retain the source of the final value. Live reload updates a running program’s settings: parse and validate the complete new set before applying it consistently. This prevents one part of the program from using the new set while another still uses the old one.
+
+<a id="reading-connection-gui"></a>
+
+Changing a setting through a [GUI](../read.html?doc=html/reading/gui.en.md&lang=en#reading-content), a graphical user interface, must pass the same checks as reading a file. The displayed value and accepted program state then update consistently.
 
 <a id="reading-figure-2"></a>
 
@@ -258,9 +270,13 @@ A common arrangement combines built-in defaults, a shared file, a user file and 
 
 This is one possible precedence order; each program must document the order it actually uses.
 
-## Three formats set different expectations
+## A missing key and an unfinished entry
 
-INI commonly offers sections and textual key/value pairs; conversion depends on the parser and application. TOML explicitly defines types and tables, nested named collections. YAML allows richer structures, including aliases referring to previously named elements. For a small configuration, usefulness depends less on feature count than on the reader and program interpreting the same value alike. [TOML](https://toml.io/en/v1.0.0#keyvalue-pair).
+A default is a value selected for a defined case, usually a missing key. That differs from `retries =` with no value: TOML rejects this unfinished entry, which is what the excerpt says. The examples first check whether retries exists, then read an integer and check its range. A TOML table, a named group of settings, preserves the distinction between absence, the wrong type and a validated value. YAML aliases, references to earlier named elements, add their own rules; similar appearance does not make formats interchangeable.
+
+<a id="reading-connection-markdown"></a>
+
+Differences between formats also appear in [Markdown dialects](../read.html?doc=html/reading/markdown.en.md&lang=en#reading-content), variants of text-markup rules: moving a document requires knowing which rules its reader actually uses.
 
 <a id="reading-quote-3"></a>
 
@@ -313,9 +329,9 @@ The toml_datum_t result includes an ok flag and a value. After ok, the applicati
 
 Parsing, type and range are successive acceptance conditions.
 
-## A default applies to an agreed case
+## Quotation marks change the data
 
-A default is a chosen value for an absent setting. It should not silently hide a wrong type or an invalid range, turning a typo into surprising behaviour. Distinguish “missing key”, “present with wrong type” and “validated value”. After merging configuration layers, retain the final value’s origin so the application can explain why it selected that value.
+In `retries = "3"`, the value has type string. Reading it successfully does not produce an integer: if conversion is allowed, the application separately defines its rules and possible errors. A default should not hide this case or a misspelled name. Reading also involves ownership, responsibility for releasing returned data: the library may supply a separate string that the caller must free. The path from a file to a working setting therefore includes both its meaning and its representation’s lifetime.
 
 <a id="reading-example-configuration-string"></a>
 
@@ -341,7 +357,7 @@ Quotation marks change the type, not merely the appearance.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Text, documents and formats / Structured documents](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-structured) · [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-configuration)
+**Back to Reading for the Curious:** [Text, documents and formats / Structured documents](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-structured) · [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-configuration) · [How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-connection-configuration) · [How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en#reading-connection-configuration) · [How lightweight markup helps write connected documents](../read.html?doc=html/reading/markdown.en.md&lang=en#reading-connection-configuration) · [Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-connection-configuration)
 
 <details>
 <summary>Back to the full reference (186)</summary>

@@ -13,21 +13,68 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Text, documents and formats / Documents for people](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-publishing) · [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-spreadsheets) · [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-spreadsheets)
+<details>
+<summary>Back to Reading for the Curious (9)</summary>
+
+**index.en.md**
+
+- [Text, documents and formats / Documents for people](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-publishing)
+
+**sql.en.md**
+
+- [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-spreadsheets)
+
+**scientific-arrays.en.md**
+
+- [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-spreadsheets)
+
+**arrays-lists.en.md**
+
+- [How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-connection-spreadsheets)
+
+**xml.en.md**
+
+- [How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en#reading-connection-spreadsheets)
+
+**floating-point.en.md**
+
+- [How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-connection-spreadsheets)
+
+**maps-hashes.en.md**
+
+- [How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-connection-spreadsheets)
+
+**archives.en.md**
+
+- [How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en#reading-connection-spreadsheets)
+
+**big-integers.en.md**
+
+- [How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-connection-spreadsheets)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How spreadsheet files store cells, sheets and their relationships
 
-Changing a price in one cell recalculates an order total. A spreadsheet combines a grid of data with a network of computational dependencies. The document is a workbook and can contain several worksheets, each with its own grid.
+A price changes in one cell, a grid position, and the order total is recalculated. A spreadsheet joins a data grid to dependencies between calculations. The document is a workbook; its worksheets are separate sheets with their own grids.
 
-## An address does not determine meaning
+## A coordinate locates a value without explaining it
 
-A cell is located by row and column, but headers and workbook conventions define its meaning. Formatting can display a number as a date, percentage or currency amount. Stored value and appearance are different. Imports should preserve types: an identifier with leading zeroes should not accidentally become a number.
+A row is a horizontal sequence and a column a vertical one; C4 addresses the cell at their intersection. Its meaning comes from headings, the row and column labels, and workbook rules. A number format changes a number’s appearance: it may look like a date, percentage or monetary amount. The stored value does not thereby become a different value. A string, a text sequence, is suitable for an identifier, a label identifying a record, such as 0012: converting it to an integer would lose the leading zeros. A graph or chart presents data visually but still needs clear labels and units.
 
 <a id="reading-connection-scientific-arrays"></a>
 
-For measurements, cell coordinates alone are insufficient: a [scientific array](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-content) associates values with axes and units.
+A [scientific array](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-content) connects measurements to axes and units. That meaning goes beyond a cell’s address.
+
+<a id="reading-connection-floating-point"></a>
+
+Number formatting can hide rounding. [Floating-point](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content), a numeric representation with a limited number of significant digits, explains why two displayed decimal places do not make the stored value an exact decimal fraction.
+
+<a id="reading-connection-big-integers"></a>
+
+When every digit of a large integer matters, [big integers provide expandable exact storage](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-content). Converting to an ordinary numeric cell requires a separate precision check.
 
 <a id="reading-figure-1"></a>
 
@@ -44,9 +91,9 @@ The cell grid supports calculation and visual summaries; appearance is another l
 [a grid of cells arranged in numbered rows…](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=Microsoft%20Excel%20has%20the%20basic%20features%20of%20all%20spreadsheets).
 
 
-## Formulas create dependencies
+## A formula connects inputs to a result
 
-A formula uses other cells, so changing one source can affect a chain of results. Relative references shift when copied; absolute references preserve selected coordinates. Dependency cycles require special treatment or an error. When a library writes a workbook, determine whether it evaluates formulas or only stores them for a spreadsheet application to evaluate later.
+A formula is an expression that computes a value from other cells. A relative reference changes its address when copied, while an absolute reference fixes a selected coordinate. Dependencies form chains; a cycle needs a special calculation mode or an error. To review a large dataset, a PivotTable groups records by selected fields and calculates summaries. A scenario manager retains input sets for comparing alternatives. These tools rely on what the data means as well as where it is placed.
 
 <a id="reading-figure-2"></a>
 
@@ -63,13 +110,21 @@ A pivot table reorganises a dataset for comparison without making one fixed view
 [It allows sectioning of data to view its…](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=It%20allows%20sectioning%20of%20data%20to%20view%20its%20dependencies).
 
 
-## A workbook is more than one grid
+## A workbook holds more than one grid
 
-Worksheets, styles, drawings and relationships form one document. XLSX packages many related parts, while CSV conveys a much simpler table of values. Choose what an exchange must preserve: data, formulas or presentation. Opening the resulting workbook can reveal problems that successful file creation alone does not establish, including missing relationships and unexpected number formatting.
+XLSX, the spreadsheet format in Office Open XML, packages related XML parts, individual markup files, with styles and other resources. XML represents structure through named elements. CSV (comma-separated values) transfers a much simpler table of delimited text fields and generally does not retain formulas, formatting and several worksheets as one workbook. Before exchanging files, decide what is needed: values, formulas, appearance or all of them. Opening the result checks things that successful file writing alone cannot show.
 
 <a id="reading-connection-sql"></a>
 
-When queries and coordinated row changes matter, compare a worksheet with an [SQL table](../read.html?doc=html/reading/sql.en.md&lang=en#reading-content).
+For queries and coordinated updates across many rows, compare a worksheet with an [SQL table](../read.html?doc=html/reading/sql.en.md&lang=en#reading-content), a database table with explicit query and update rules.
+
+<a id="reading-connection-xml"></a>
+
+Workbook parts are easier to understand through [XML](../read.html?doc=html/reading/xml.en.md&lang=en#reading-content): tags supply structure, while the workbook format defines links between sheets, formulas and saved values.
+
+<a id="reading-connection-archives"></a>
+
+In XLSX, separate document parts are combined in an [archive](../read.html?doc=html/reading/archives.en.md&lang=en#reading-content), one file containing named entries.
 
 <a id="reading-figure-3"></a>
 
@@ -77,9 +132,17 @@ When queries and coordinated row changes matter, compare a worksheet with an [SQ
 
 The large frame contains workbook parts and their relationships. CSV on the right conveys a much simpler value table; an exchange must decide in advance which formulas, presentation and related parts need preserving.
 
-## An empty cell can preserve a column’s meaning
+## An empty cell still has a coordinate
 
-A worksheet is one sheet in a workbook, a collection of sheets and related data. A row can have empty cells between populated ones. If a parser skips them, the third returned value is not automatically column C. Empty-cell and coordinate handling need an explicit agreement. An importer can recognize headers first, then convert values using each column’s schema, including whether emptiness is permitted.
+A reader may skip empty cells, so its third returned value need not belong to column C. The caller needs an agreement about coordinates and empty cells. A table schema describes expected columns, types and whether emptiness is allowed; it makes number 12 a quantity rather than part of a date. In the XLSXIO examples, a handle identifies an open worksheet and a pointer addresses result storage. Check whether a row or cell was read successfully before using its value.
+
+<a id="reading-connection-arrays-lists"></a>
+
+A stream of nonempty values and the original grid are different [collection representations](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content). The next result’s position is not automatically its column number.
+
+<a id="reading-connection-maps-hashes"></a>
+
+After recognizing headings, columns can be located through a [map](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-content), an association from names to stored values. Reordering columns then need not force meanings to be guessed from positions.
 
 <a id="reading-quote-3"></a>
 
@@ -138,9 +201,9 @@ After checking success, amount holds 12. Whether it means a quantity, identifier
 
 In this example the schema means an item count rather than a month or identifier.
 
-## Reading XLSX is not formula recalculation
+## A saved result may await recalculation
 
-Office Open XML stores a workbook as a package of related XML parts. A cell may contain a formula and a result saved by an earlier recalculation. A reader such as XLSXIO extracts data without becoming Microsoft Excel’s calculation engine. If inputs changed without recalculation, a cached result can be stale. Agree whether an exchange requires formulas, computed values or both, and who performs recalculation. [XLSXIO](https://brechtsanders.github.io/xlsxio/).
+A cached result is the saved output of an earlier calculation. XLSX may store both a formula and that value; changing its inputs does not make the old result current. A reader such as XLSXIO extracts data without becoming a complete recalculation engine. The parties therefore agree who recalculates the workbook and when. Reading a string also involves ownership, responsibility for releasing storage: use returned text before its matching free and retain no borrowed addresses beyond that lifetime. [Formulas and cached values in Open XML](https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/working-with-formulas#formulas-in-spreadsheetml).
 
 <a id="reading-example-spreadsheets-text-cell"></a>
 
@@ -167,7 +230,46 @@ Use the string only after a successful read and before release.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Text, documents and formats / Documents for people](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-publishing) · [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-spreadsheets) · [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-spreadsheets)
+<details>
+<summary>Back to Reading for the Curious (9)</summary>
+
+**index.en.md**
+
+- [Text, documents and formats / Documents for people](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-publishing)
+
+**sql.en.md**
+
+- [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-spreadsheets)
+
+**scientific-arrays.en.md**
+
+- [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-spreadsheets)
+
+**arrays-lists.en.md**
+
+- [How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-connection-spreadsheets)
+
+**xml.en.md**
+
+- [How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en#reading-connection-spreadsheets)
+
+**floating-point.en.md**
+
+- [How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-connection-spreadsheets)
+
+**maps-hashes.en.md**
+
+- [How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-connection-spreadsheets)
+
+**archives.en.md**
+
+- [How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en#reading-connection-spreadsheets)
+
+**big-integers.en.md**
+
+- [How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-connection-spreadsheets)
+
+</details>
 
 <details>
 <summary>Back to the full reference (134)</summary>

@@ -522,17 +522,23 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Числа и вычислительные методы / Численные алгоритмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-algorithms) · [Как numerical integration вычисляет накопленную величину по точкам](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-connection-random-sampling) · [Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru#reading-connection-random-sampling)
+**К разделам занимательного чтения:** [Числа и вычислительные методы / Численные алгоритмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-algorithms) · [Как numerical integration вычисляет накопленную величину по точкам](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-connection-random-sampling) · [Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru#reading-connection-random-sampling) · [Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru#reading-connection-random-sampling) · [Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-connection-random-sampling)
 
 <a id="reading-content"></a>
 
 # Как PRNG и low-discrepancy sequences исследуют множество вариантов
 
-Pseudorandom generator, или PRNG, вычисляет последовательность, похожую по нужным свойствам на случайную. Начальное состояние — seed — позволяет воспроизвести эксперимент и разобраться в неожиданном результате.
+Pseudorandom number generator, или PRNG, вычисляет последовательность с нужными случайными свойствами. Seed — исходное значение для настройки его состояния — позволяет повторить опыт. Это особенно удобно, когда случайные данные нужны для моделирования, а результат хочется воспроизвести и понять.
 
-## Состояние определяет продолжение
+## Откуда берётся следующее число
 
-Каждый вызов изменяет внутреннее состояние и выдаёт очередное значение. Один seed при том же алгоритме и порядке вызовов даёт ту же последовательность. Это удобно для тестов и моделирования. При параллельной работе нужно продумать независимость потоков значений. Обычный быстрый PRNG нельзя автоматически считать пригодным для паролей и секретных ключей.
+Каждый вызов читает внутреннее state, состояние генератора, выдаёт число и обновляет state. При одинаковом алгоритме, настройках и порядке вызовов получится та же последовательность. Название deterministic random bit generator, DRBG, также подчёркивает, что продолжение задаётся состоянием; оно само по себе не сообщает, для какой задачи пригоден конкретный генератор.
+
+В simulation, вычислительной модели опыта, повторяемость помогает сравнить два варианта программы на одних входных данных. Hardware generator получает исходную случайность из физического процесса, тогда как здесь продолжение вычисляется по правилу.
+
+<a id="reading-connection-keys-randomness"></a>
+
+Повторяемость simulation отличается от задачи [key generation — создания секретных keys](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru#reading-content). Для keys берут предназначенный для этого API проверенной библиотеки или операционной системы.
 
 <a id="reading-figure-1"></a>
 
@@ -547,13 +553,15 @@ Pseudorandom generator, или PRNG, вычисляет последовател
 перевод [Pseudorandom number generator (PRNG), также называемый deterministic random…](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
 
 
-## Распределение отвечает на вопрос «как часто»
+## Случайность не означает одинаковые числа
 
-Uniform distribution задаёт равномерность на выбранной области. Normal distribution чаще даёт значения около центра. Переход от одного распределения к другому требует корректного преобразования; простое взятие остатка может внести смещение. Проверять нужно не только отдельные красивые числа, но и частоты, зависимости и свойства, важные для конкретного эксперимента.
+Distribution описывает вероятность разных исходов. Uniform distribution даёт одинаковый шанс равным частям области; normal distribution чаще даёт значения около mean, среднего значения. Отдельная короткая выборка всё равно может содержать повторы и скопления.
 
-<a id="reading-connection-integration"></a>
+Low-discrepancy sequence строится с другой целью: заполнить область равномернее, уменьшая расхождение между долей точек и долей площади. На рисунке она противопоставлена случайной выборке. Ровное покрытие полезно для одних опытов; независимые случайные исходы нужны для других.
 
-[Integration](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-content) даёт sampling конкретную цель: оценить суммарный вклад функции по области.
+<a id="reading-connection-special-functions"></a>
+
+Для normal distribution [CDF и quantile связывают вероятность с порогом](../read.html?doc=html/reading/special-functions.ru.md&lang=ru#reading-content). Они помогают читать распределение как содержательный вопрос об исходах, а не только как форму графика.
 
 <a id="reading-figure-3"></a>
 
@@ -568,13 +576,11 @@ Uniform distribution задаёт равномерность на выбранн
 перевод [Хотя hardware random number generators позволяют получать последовательности…](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
 
 
-## Иногда полезнее равномерное покрытие
+## Шесть граней требуют правильного выбора диапазона
 
-Low-discrepancy sequences, например Sobol, целенаправленно заполняют область без случайных скоплений, характерных для отдельных случайных выборок. Они полезны в подходящих задачах интегрирования и исследования параметров. Perlin noise решает другую задачу: соседние точки должны меняться плавно. Независимость, равномерное покрытие и гладкость — разные требования, и один генератор не удовлетворяет им автоматически.
+Bounded sampling выбирает значение внутри заданных границ. Простое деление произвольного random integer с остатком может дать bias — перекос частот, — если исходный диапазон не делится поровну между исходами. Поэтому библиотеке передают сам bound, верхнюю границу.
 
-<a id="reading-connection-keys-randomness"></a>
-
-Для simulation важны свойства выборки, а для [cryptographic randomness](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru#reading-content) дополнительно нужна непредсказуемость для противника.
+PCG — семейство PRNG — в примере выдаёт целое от 0 до 5 без такого перекоса. Прибавление единицы превращает его в номер грани от 1 до 6. Параметр stream выбирает поток значений; вместе с seed он фиксирует короткий опыт.
 
 <a id="reading-figure-2"></a>
 
@@ -582,11 +588,18 @@ Low-discrepancy sequences, например Sobol, целенаправленн�
 
 Сравнение условное: случайная выборка может иметь скопления, а low-discrepancy sequence строится ради равномерного покрытия.
 
+<a id="reading-quote-3"></a>
+
+> Генерирует равномерно распределённый 32-bit unsigned integer меньше bound
+
+перевод [Генерирует равномерно распределённый 32-bit unsigned integer меньше bound…](https://www.pcg-random.org/using-pcg-c-basic.html#pcg32_boundedrand_r).
+
+
 <a id="reading-example-random-sampling-lmx-1"></a>
 
 ### Повторить шесть throws
 
-generator объявлен; expected=[4,4,3,2,2,5].
+generator подготовлен; ожидаемые результаты [4, 4, 3, 2, 2, 5] относятся именно к seed 42 и параметру stream 54.
 
 ```lmx
 random.pcg_setseq_64_srandom_r(@generator 42 54)
@@ -599,7 +612,7 @@ while: i < 6
     i := i + 1
 ```
 
-Bounded output 0…5 смещается на 1 для faces 1…6.
+Проверяется допустимый диапазон каждой грани и воспроизведение всей последовательности.
 
 Полный пример: [pcg-six-sided-die.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-six-sided-die.lm3&lang=ru#line-9).
 
@@ -609,22 +622,17 @@ Bounded output 0…5 смещается на 1 для faces 1…6.
 
 Bounded output 0…5 смещается на 1 для faces 1…6.
 
-## Один seed даёт повторяемый опыт
+## Повторить поток, а не только первое число
 
-Seed задаёт начальное состояние PRNG, pseudorandom number generator. При одинаковых seed и stream PCG-пример воспроизводит throws [4, 4, 3, 2, 2, 5]. Bounded sampling выбирает число в нужном диапазоне без лишнего перекоса: остаток от деления произвольного random integer подходит не всегда. Повторяемость нужна, чтобы отличать изменение algorithm от нового случайного входа.
+Выбранный stream продолжается от сохранённого состояния. Два объекта состояния с одинаковыми настройками дают одинаковое продолжение, пока получают одинаковые вызовы.
 
-<a id="reading-quote-3"></a>
-
-> Генерирует равномерно распределённый 32-bit unsigned integer меньше bound
-
-перевод [Генерирует равномерно распределённый 32-bit unsigned integer меньше bound…](https://www.pcg-random.org/using-pcg-c-basic.html#pcg32_boundedrand_r).
-
+Если одна ветвь программы сделает дополнительный вызов, следующие числа в этой ветви сдвинутся. Поэтому для воспроизводимости сохраняют и настройки, и порядок потребления значений. При параллельном моделировании разные задачи требуют заранее выбранного способа разделить потоки.
 
 <a id="reading-example-random-sampling-lmx-2"></a>
 
 ### Два одинаковых stream
 
-first и second — разные state objects; sequence выделен для шести integers.
+first и second — отдельные состояния с одинаковыми настройками. sequence сохраняет шесть результатов первого.
 
 ```lmx
 random.pcg_setseq_64_srandom_r(@first 42 54)
@@ -636,7 +644,7 @@ while: i < 6
     i := i + 1
 ```
 
-Совпадающие seed и stream дают одинаковые последовательности.
+Совпадение проверяется на каждом шаге, поэтому видно, что повторяется продолжение, а не единственное начальное значение.
 
 Полный пример: [pcg-repeatable-sequence.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-repeatable-sequence.lm3&lang=ru#line-9).
 
@@ -646,15 +654,32 @@ while: i < 6
 
 Совпадающие seed и stream дают одинаковые последовательности.
 
-## Uniform, Sobol и noise не взаимозаменяемы
+## Покрытие области и плавная поверхность
 
-Uniform distribution равномерно распределяет вероятность; normal distribution концентрирует значения около mean. Sobol sequence — детерминированная low-discrepancy sequence — старается ровнее покрыть область конечным набором точек. Perlin noise создаёт плавно связанные соседние значения, полезные для procedural textures. Поэтому «выглядит случайно» недостаточно: для бросков, numerical integration и непрерывного landscape нужны разные свойства.
+Sobol sequence — один из способов построить low-discrepancy точки. Название quasi-random подчёркивает внешнее сходство со случайной выборкой при специально устроенном покрытии. Для стандартного правила важны целые группы из 2ᵐ точек: произвольный пропуск точек может испортить это свойство.
+
+Perlin noise решает другую задачу: соседние значения плавно связаны. Это удобно для procedural texture, изображения или рельефа, который создаётся вычислением. Плавность, равномерное покрытие и модель броска кубика описывают разные требования.
+
+<a id="reading-connection-integration"></a>
+
+У [integration, накопления вкладов функции по области](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-content), расположение точек влияет на качество оценки. Поэтому ровное Sobol-покрытие имеет конкретную вычислительную цель.
+
+<a id="reading-connection-graphics-pipeline"></a>
+
+В [graphics pipeline, последовательности построения изображения](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-content), sampling выбирает, где проверить вклад сцены в pixel. Свойства размещения точек влияют на оценку границ и мелких деталей.
+
+<a id="reading-quote-4"></a>
+
+> Последовательности Sobol — low-discrepancy, quasi-random числа.
+
+перевод [Последовательности Sobol…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.Sobol.html#scipy.stats.qmc.Sobol).
+
 
 <a id="reading-example-random-sampling-lmx-3"></a>
 
 ### Четыре Sobol points
 
-seed=0, point имеет два float; expected содержит проверяемые coordinates.
+У этого Sobol-интерфейса seed начинается с 0 и служит текущей позицией последовательности. point хранит две координаты; expected — четыре ожидаемые пары.
 
 ```lmx
 i :int 0
@@ -665,7 +690,7 @@ while: i < 4
 Standard\assert(seed = 4)
 ```
 
-Получаются (0,0), (0.5,0.5), (0.75,0.25), (0.25,0.75).
+Получаются (0, 0), (0.5, 0.5), (0.75, 0.25), (0.25, 0.75). После четырёх шагов позиция равна 4.
 
 Полный пример: [more\_science\_sobol\_square\_samples.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_sobol_square_samples.lm3&lang=ru#line-10).
 
@@ -677,7 +702,7 @@ Standard\assert(seed = 4)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Числа и вычислительные методы / Численные алгоритмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-algorithms) · [Как numerical integration вычисляет накопленную величину по точкам](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-connection-random-sampling) · [Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru#reading-connection-random-sampling)
+**К разделам занимательного чтения:** [Числа и вычислительные методы / Численные алгоритмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-algorithms) · [Как numerical integration вычисляет накопленную величину по точкам](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-connection-random-sampling) · [Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru#reading-connection-random-sampling) · [Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru#reading-connection-random-sampling) · [Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-connection-random-sampling)
 
 <details>
 <summary>К разделам полной справки (568)</summary>
@@ -1286,6 +1311,10 @@ Standard\assert(seed = 4)
 
 3. PCG: bounded random values — перевод [Генерирует равномерно распределённый 32-bit unsigned integer меньше bound…](https://www.pcg-random.org/using-pcg-c-basic.html#pcg32_boundedrand_r).
 
+<a id="reading-source-4"></a>
+
+4. SciPy: Sobol sequences — перевод [Последовательности Sobol…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.Sobol.html#scipy.stats.qmc.Sobol).
+
 <details>
 <summary>Связанные материалы (516)</summary>
 
@@ -1812,5 +1841,7 @@ Standard\assert(seed = 4)
 Wikipedia contributors: [Pseudorandom number generator — авторы и история изменений](https://en.wikipedia.org/wiki/Pseudorandom_number_generator?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 M. E. O’Neill: [PCG: bounded random values](https://www.pcg-random.org/using-pcg-c-basic.html). [Условия источника](https://www.pcg-random.org/using-pcg-c-basic.html#pcg32_boundedrand_r).
+
+SciPy community: [SciPy: Sobol sequences](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.Sobol.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

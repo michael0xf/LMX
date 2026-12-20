@@ -44,17 +44,52 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Текст, документы и форматы / Символы и языки](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-characters) · [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-patterns-parsing) · [Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-connection-patterns-parsing) · [Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-connection-patterns-parsing)
+<details>
+<summary>К разделам занимательного чтения (8)</summary>
+
+**index.ru.md**
+
+- [Текст, документы и форматы / Символы и языки](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-characters)
+
+**unicode-text.ru.md**
+
+- [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-patterns-parsing)
+
+**json.ru.md**
+
+- [Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-connection-patterns-parsing)
+
+**xml.ru.md**
+
+- [Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-connection-patterns-parsing)
+
+**configuration.ru.md**
+
+- [Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru#reading-connection-patterns-parsing)
+
+**markdown.ru.md**
+
+- [Как Markdown помогает писать связные документы](../read.html?doc=html/reading/markdown.ru.md&lang=ru#reading-connection-patterns-parsing)
+
+**sql.ru.md**
+
+- [Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-connection-patterns-parsing)
+
+**base64.ru.md**
+
+- [Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru#reading-connection-patterns-parsing)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как regular expressions и parser раскрывают структуру текста
 
-Найти в журнале номер заказа легко по образцу. Понять вложенный документ сложнее: здесь уже важны связи между найденными частями. Parser обычно сначала выделяет tokens — отдельные единицы вроде имени, числа или разделителя, — а затем восстанавливает отношения между ними.
+В журнале нужно найти номер заказа, а в выражении — понять, к чему относятся скобки. Первая задача ищет подходящий фрагмент текста, вторая восстанавливает связи между его частями. Они часто встречаются рядом, но требуют разных результатов.
 
-## Образец описывает совпадение
+## Pattern описывает совпадение
 
-Regular expression задаёт допустимые символы, повторения и альтернативы. Поиск сообщает, где такой образец встретился; группы позволяют извлечь его части. Важна область проверки: найти фрагмент внутри строки и подтвердить соответствие всей строки — разные задачи. Режимы регистра, перевода строк и Unicode меняют значение даже знакомого образца.
+Regular expression, или regex, — запись образца текста, pattern. Literal обозначает сам символ, а metacharacter задаёт действие вроде повторения или группировки. Character class выбирает один символ из набора: [0-9] — одну десятичную цифру, знак + после него — одно или больше повторений. Regex engine — программа, которая сопоставляет pattern с target string, проверяемой строкой. Lexer выделяет tokens, единицы вроде имени, числа и разделителя; regex может помогать в этой работе. Значение сокращений вроде \d уточняют по engine и её режимам. Grammar — правила допустимых конструкций — затем связывает tokens между собой.
 
 <a id="reading-connection-unicode-text"></a>
 
@@ -73,17 +108,25 @@ Regular expression задаёт допустимые символы, повто�
 перевод [Regex pattern сопоставляется с target string. Pattern состоит…](https://en.wikipedia.org/wiki/Regular_expression#:~:text=A%20regex%20pattern%20matches%20a%20target%20string.).
 
 
-## От tokens к дереву
+## Tokens получают отношения
 
-Grammar задаёт правила, по которым tokens образуют выражения и вложенные конструкции. Скобки меняют группировку, а приоритет операций — смысл одной последовательности tokens. Parse tree сохраняет эту структуру для дальнейшей проверки и вычисления. Простого перечня найденных слов для этого недостаточно.
+Parser, программа разбора, применяет grammar к последовательности tokens. В арифметике он учитывает скобки и precedence, приоритет операций: умножение связывает части выражения раньше сложения. Parse tree сохраняет эти отношения в дереве. Найти слова и числа недостаточно, чтобы получить такое дерево. Поэтому для вложенного документа выбирают parser его формата, а regex оставляют подходящую ему часть задачи. Следующая выдержка возвращает нас к небольшим строительным деталям самого pattern.
 
 <a id="reading-connection-json"></a>
 
-[JSON](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-content) хорошо показывает два этапа: parser восстанавливает структуру, затем программа проверяет её смысл.
+[JSON](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-content), текстовый формат вложенных данных, хорошо показывает два этапа: parser восстанавливает структуру, затем приложение проверяет её смысл.
 
 <a id="reading-connection-xml"></a>
 
-У [XML](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-content) вложенная структура особенно наглядно показывает разницу между списком tokens и деревом документа.
+В [XML](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-content), формате с именованными вложенными elements, особенно наглядна разница между списком tokens и деревом документа.
+
+<a id="reading-connection-markdown"></a>
+
+[Markdown](../read.html?doc=html/reading/markdown.ru.md&lang=ru#reading-content) показывает два уровня структуры: сначала blocks, целые блоки текста, затем inline parts, части внутри них. Звёздочка внутри code span, короткого фрагмента кода, поэтому получает иной смысл, чем в обычном абзаце.
+
+<a id="reading-connection-sql"></a>
+
+[Prepared statements](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-content), заранее разобранные команды с параметрами, показывают границу между структурой языка и подставляемыми значениями.
 
 <a id="reading-figure-2"></a>
 
@@ -93,14 +136,18 @@ Grammar задаёт правила, по которым tokens образуют
 
 <a id="reading-quote-2"></a>
 
-> Character class — самое базовое понятие regex после literal match. Оно позволяет небольшой последовательности символов обозначать более широкий набор. Например, `[A-Z]` может представлять любую заглавную букву английского алфавита, а `\d` — любую цифру. Character classes применяются на обоих уровнях POSIX.
+> Character class — самое базовое понятие regex после literal match. Оно позволяет небольшой последовательности символов обозначать более широкий набор. Например, `[A-Z]` может представлять любую заглавную букву английского алфавита, а `\d` — любую цифру.
 
 перевод [Character class — самое базовое понятие regex после…](https://en.wikipedia.org/wiki/Regular_expression#:~:text=The%20character%20class%20is%20the%20most%20basic%20regex%20concept).
 
 
-## Неудачный поиск тоже работа
+## Ошибка должна показать следующий ожидаемый шаг
 
-Некоторые движки перебирают варианты совпадения с возвратами. Неудачный образец на длинном входе способен потребовать неожиданно много шагов. Полезно ограничивать вход, выбирать подходящий движок и проверять отрицательные примеры. Для сообщения об ошибке сохраняйте позицию и ожидаемую конструкцию: читателю важнее увидеть место сбоя, чем услышать общее «не распознано».
+После tokens 2 и + parser ждёт значение. Если вместо него пришла закрывающая скобка, полезная ошибка указывает именно это место и ожидаемую конструкцию. В regex есть другая цена неудачи: backtracking возвращается к прежнему выбору и пробует альтернативу. На некоторых patterns неудачный поиск требует много такой работы. Поэтому проверяют и неподходящие входы, а ограничения по длине и времени выбирают вместе с engine. [Как PCRE2 перебирает варианты](https://www.pcre.org/current/doc/html/pcre2matching.html#SEC3).
+
+<a id="reading-connection-configuration"></a>
+
+Для [файла настроек](../read.html?doc=html/reading/configuration.ru.md&lang=ru#reading-content) место ошибки — только начало объяснения: после parsing проверяют допустимый type, диапазон и связь с другими параметрами.
 
 <a id="reading-figure-3"></a>
 
@@ -108,9 +155,13 @@ Grammar задаёт правила, по которым tokens образуют
 
 В условном арифметическом выражении после + требуется значение, а встречается закрывающая скобка. Отметка у конкретного token вместе с ожидаемой конструкцией помогает исправить ввод лучше, чем общее сообщение о неудаче.
 
-## Search и проверка целого имеют разные цели
+## Search находит часть строки
 
-Search ищет подходящий участок; validation принимает или отвергает весь вход. Pattern [0-9]+ найдёт 42 внутри moon42, хотя строка не является записью целого числа. Anchors обозначают границы, которые нужно проверить. После совпадения ещё остаётся смысл: диапазон числа, допустимая единица измерения или связь с другими полями. Regex отвечает на вопрос о форме текста, а не заменяет эти правила.
+Search ищет совпадающий участок: [0-9]+ находит 42 внутри moon42. Capture group сохраняет найденную часть для последующего использования. Atomic group решает другую задачу: запрещает возврат внутрь уже законченной группы при backtracking. Эти возможности есть не у каждой engine; PCRE2 и tiny-regex-c поддерживают разные наборы. В примерах выбран tiny-regex-c: compiled pattern — подготовленное представление образца, offset — позиция совпадения от начала, length — его длина. В этих ASCII strings, строках из базовой латиницы, оба числа измеряются в bytes. C string заканчивается NUL, нулевым byte; pointer передаёт адрес места для результата.
+
+<a id="reading-connection-base64"></a>
+
+При [Base64 decode](../read.html?doc=html/reading/base64.ru.md&lang=ru#reading-content), восстановлении bytes из текстовой записи, проверяют результат, конец прочитанного input и недопустимый остаток.
 
 <a id="reading-quote-3"></a>
 
@@ -130,7 +181,7 @@ digits :[]char "[0-9]+\0"
 text.tiny_regex_c\re_compile(@digits[0])
 ```
 
-Результат использует static storage library: его не освобождают. Следующий re_compile или re_match перезаписывает этот compiled pattern; re_matchp должен использовать его раньше.
+Результат хранится во внутренней памяти library, static storage: его не освобождают. Следующий re_compile или re_match перезаписывает этот compiled pattern; re_matchp должен использовать его раньше.
 
 <a id="reading-figure-4"></a>
 
@@ -160,9 +211,9 @@ text.tiny_regex_c\re_matchp(compiled @sourceText[0] @length)
 
 Offset отсчитывается с нуля; длина найденного участка равна двум bytes ASCII.
 
-## Возможности engine не переносятся по имени regex
+## Проверка целого задаёт другой вопрос
 
-Regex engine — реализация сопоставления patterns. PCRE2 поддерживает больше конструкций, чем tiny-regex-c, включая atomic groups: участки, в которые engine не возвращается для перебора альтернатив после выхода. Parsing, разбор языка, добавляет структуру вложенных выражений и дальнейшее толкование. Если документ вложенный, полезно выбрать parser его формата; перенос сложного pattern в маленькую engine не превращает её в такой parser. [PCRE2](https://www.pcre.org/current/doc/html/pcre2pattern.html).
+Anchors закрепляют положение совпадения: в показанном простом pattern ^ и $ требуют начала и конца строки. Поэтому ^[0-9]+$ не принимает moon42. Это validation формы всего ввода. После неё остаётся смысл: помещается ли число в допустимый диапазон и подходит ли оно остальным полям? Отдельно учитывается lifetime — срок пригодности подготовленного pattern: tiny-regex-c хранит его во внутренней памяти и перезаписывает следующим compile или match. Успешное распознавание не продлевает жизнь этой памяти.
 
 <a id="reading-example-patterns-parsing-whole"></a>
 
@@ -187,7 +238,42 @@ text.tiny_regex_c\re_match(@whole[0] @sourceText[0] @length)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Текст, документы и форматы / Символы и языки](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-characters) · [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-patterns-parsing) · [Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-connection-patterns-parsing) · [Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-connection-patterns-parsing)
+<details>
+<summary>К разделам занимательного чтения (8)</summary>
+
+**index.ru.md**
+
+- [Текст, документы и форматы / Символы и языки](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-characters)
+
+**unicode-text.ru.md**
+
+- [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-patterns-parsing)
+
+**json.ru.md**
+
+- [Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-connection-patterns-parsing)
+
+**xml.ru.md**
+
+- [Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-connection-patterns-parsing)
+
+**configuration.ru.md**
+
+- [Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru#reading-connection-patterns-parsing)
+
+**markdown.ru.md**
+
+- [Как Markdown помогает писать связные документы](../read.html?doc=html/reading/markdown.ru.md&lang=ru#reading-connection-patterns-parsing)
+
+**sql.ru.md**
+
+- [Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-connection-patterns-parsing)
+
+**base64.ru.md**
+
+- [Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru#reading-connection-patterns-parsing)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (528)</summary>

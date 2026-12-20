@@ -15,17 +15,23 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Numbers and numerical methods / Numerical algorithms](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-algorithms) · [How numerical solvers follow a system from its rate of change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-connection-integration) · [How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en#reading-connection-integration)
+**Back to Reading for the Curious:** [Numbers and numerical methods / Numerical algorithms](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-algorithms) · [How numerical solvers follow a system from its rate of change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-connection-integration) · [How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en#reading-connection-integration) · [How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en#reading-connection-integration) · [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-integration)
 
 <a id="reading-content"></a>
 
 # How sampling points approximate areas and multidimensional integrals
 
-Numerical integration approximates an accumulated quantity from function values. Area under a curve is the visual example; the same principle applies to energy, probability and multidimensional regions.
+Numerical integration approximately combines many small contributions into one quantity. Speed accumulates into distance, power into energy, and probability density into probability. The area under a curve makes that accumulation visible.
 
-## Small contributions add up
+## Function values become a sum
 
-A simple rule replaces the curve with rectangles or straight segments. A quadrature rule specifies where to evaluate the function and how to weight and add the results. More elaborate rules capture its shape better. Additional evaluations often improve the answer, but smoothness matters. A narrow peak between sampled points can be missed even when the result looks plausible.
+A definite integral is the accumulated value between specified bounds. A quadrature rule approximates it by a weighted sum: nodes select where to evaluate the function, and weights determine each value’s contribution. The rectangles in the drawing are the simplest picture of this idea.
+
+The name quadrature came from a geometric equal-area problem. In numerical computation it usually denotes such summation rules; cubature is also used for problems with several variables.
+
+<a id="reading-connection-differential-equations"></a>
+
+A related task reconstructs a state from its rate of change. A [differential equation relates a function to its derivatives](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-content); accumulating small changes connects it with integration.
 
 <a id="reading-figure-1"></a>
 
@@ -42,16 +48,6 @@ The terminology varies, but the common task is estimating a definite accumulated
 [calculating the numerical value of a definite integral…](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
 
 
-## Refine where the problem is difficult
-
-Adaptive quadrature compares estimates and subdivides difficult regions. An absolute tolerance sets an allowed numerical difference; a relative tolerance sets an allowed fraction of the result’s magnitude. These control the method but cannot replace knowledge of the integrand. Known discontinuities or singularities should inform interval splitting or method selection, rather than being left for sampling to discover accidentally.
-
-<a id="reading-figure-2"></a>
-
-![More attention to a difficult region](images/integration-2.en.svg)
-
-Adaptive refinement places extra points where the current estimate needs improvement.
-
 <a id="reading-quote-2"></a>
 
 The geometric area problem explains the historical word quadrature and its broader numerical use.
@@ -61,17 +57,31 @@ The geometric area problem explains the historical word quadrature and its broad
 [finding a square with the same area as…](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
 
 
-## More dimensions change the cost
+## Refining where the shape changes
 
-A full grid grows rapidly as variables are added because point combinations multiply. Sparse grids reduce combinations using structured construction rules. They help suitable functions but do not guarantee a universal advantage. Compare results with an independent estimate or a known-answer problem, particularly for a new integration region.
+Adaptive quadrature compares approximations and subdivides difficult intervals. An absolute tolerance specifies an allowed numerical difference; a relative tolerance specifies a fraction of the result’s magnitude. These settings guide the work, and an error estimate assesses the remaining discrepancy.
 
-<a id="reading-connection-differential-equations"></a>
+A narrow peak between nodes can go unnoticed. Known discontinuities, jumps in the function, and singularities, points with exceptional behaviour such as unbounded growth, should therefore inform interval splitting or rule selection. An estimate based on sampled positions cannot replace knowledge of the function.
 
-Solving a [differential equation](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-content) connects a rate rule with accumulated state change over time.
+<a id="reading-figure-2"></a>
+
+![More attention to a difficult region](images/integration-2.en.svg)
+
+Adaptive refinement places extra points where the current estimate needs improvement.
+
+## What another coordinate adds
+
+A tensor grid includes every combination of nodes across the axes. Three positions give three points in one dimension, nine in two and twenty-seven in three. A sparse grid retains a deliberately chosen subset; the benefit depends on the function’s smoothness and structure.
+
+First check a rule along one axis. Gaussian quadrature chooses nodes and weights to integrate a certain class of polynomials, sums of powers of the input, exactly. Three nodes suffice for x⁴ on [0, 1] in the next example, although machine arithmetic still introduces rounding.
 
 <a id="reading-connection-random-sampling"></a>
 
-For some problems, [sampling](../read.html?doc=html/reading/random-sampling.en.md&lang=en#reading-content) estimates an integral from chosen points instead of a regular partition.
+Instead of a full grid, [sampling selects points](../read.html?doc=html/reading/random-sampling.en.md&lang=en#reading-content) at which to estimate the function’s contribution. Random samples and Sobol coverage use different point-placement properties.
+
+<a id="reading-connection-scientific-arrays"></a>
+
+Function values may already be stored in a [scientific array, a multidimensional set of measurements](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-content). Axis coordinates and units then help determine weights and interpret the integral.
 
 <a id="reading-figure-3"></a>
 
@@ -79,11 +89,18 @@ For some problems, [sampling](../read.html?doc=html/reading/random-sampling.en.m
 
 With three positions on each axis, a full grid contains 3, 3 × 3 and 3 × 3 × 3 points. On the right, the third coordinate selects one of three layers; multiplying combinations explains the cost of multidimensional quadrature.
 
+<a id="reading-quote-4"></a>
+
+> Compute a definite integral using fixed-order Gaussian quadrature.
+
+[Compute a…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.fixed_quad.html#scipy.integrate.fixed_quad).
+
+
 <a id="reading-example-integration-lmx-1"></a>
 
 ### Three nodes for x⁴
 
-x and w each hold three values; value and mass start at zero.
+x stores three nodes and w their weights; the accumulators value and mass start at zero.
 
 ```lmx
 math.integrate\lmx_sparse_gqu(3 @x[0] @w[0])
@@ -96,7 +113,7 @@ Standard\assert(math.fabs(mass - 1.0) < 1e-14)
 Standard\assert(math.fabs(value - 0.2) < 1e-14)
 ```
 
-The weighted sum gives 1/5 on [0,1]; the weights sum to one.
+value approximates the integral of x⁴, while mass independently checks the region’s length. The expected values are 1/5 and one.
 
 Full example: [more\_science\_gaussian\_quadrature.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gaussian_quadrature.lm3&lang=en#line-11).
 
@@ -106,22 +123,21 @@ Full example: [more\_science\_gaussian\_quadrature.lm3](../read.html?doc=docs%2F
 
 The weighted sum gives 1/5 on [0,1]; the weights sum to one.
 
-## Check weights with a simple function
+## Checking the region as well as the result
 
-Quadrature approximates an integral by a weighted sum. A constant function is a useful first check: the weights should sum to the interval length or region area under the chosen normalization. On [0, 1], the example’s weights sum to one; three nodes integrate x⁴ to 1/5 within tolerance. Nodes select evaluation positions; weights determine their contributions.
+The sum of the weights shows what the rule does with the constant function one. On [0, 1] it gives length one; on the square [−1, 1]² it gives area four. This check exposes a scaling or boundary error before a complicated calculation begins.
 
-<a id="reading-quote-3"></a>
+The second example sums x² + y², whose integral over this square is known to be 8/3. Checking both area and integral is more informative than one matching number: it checks the meaning of the region separately.
 
-> Compute a definite integral.
+<a id="reading-connection-splines"></a>
 
-[Compute a definite integral…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html#:~:text=Compute%20a%20definite%20integral.).
-
+For a [spline, a curve of coordinated pieces](../read.html?doc=html/reading/splines.en.md&lang=en#reading-content), accumulated length connects the parameter to travelled distance. This is another integral with a practical physical meaning.
 
 <a id="reading-example-integration-lmx-2"></a>
 
 ### An integral over a square
 
-nodes and weights hold four 2D points; integral and mass start at zero.
+nodes holds the coordinates of four two-dimensional points, and weights holds their weights. integral and mass start at zero.
 
 ```lmx
 Standard\assert(math.integrate\lmx_stroud_cn_leg_03_1_size(2) = 4)
@@ -138,7 +154,7 @@ Standard\assert(math.fabs(mass - 4) < 1e-12)
 Standard\assert(math.fabs(integral - 8.0 / 3.0) < 1e-12)
 ```
 
-The weights sum to area 4, while the weighted sum of x²+y² gives integral 8/3; both quantities are checked separately.
+The checks obtain area four and integral 8/3. Coordinates and weights must belong to the same quadrature rule.
 
 Full example: [more\_science\_square\_energy\_integral.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_energy_integral.lm3&lang=en#line-12).
 
@@ -148,15 +164,24 @@ Full example: [more\_science\_square\_energy\_integral.lm3](../read.html?doc=doc
 
 The region has area four. The example’s quadrature integrates x²+y² over it and checks 8/3; internal node positions are not drawn here.
 
-## The region and difficult features matter
+## An infinite region can have a finite total
 
-Over the square [−1, 1]², the integral of x² + y² is 8/3. A tensor grid combines nodes across every axis and grows rapidly with dimension; a sparse grid reduces combinations under suitable smoothness assumptions. Adaptive QUADPACK methods refine difficult intervals. Their error estimates are not proofs: a narrow peak between sampled positions still demands knowledge of the problem.
+The function exp(−x) keeps decaying, and its remaining contribution becomes smaller: its integral from zero to +∞ is one. Such bounds require a method intended for an infinite interval. QUADPACK is a family of numerical integration routines that includes such methods.
+
+A callback is a function the library calls at the inputs it needs; here it supplies exp(−x). The result includes a status describing termination, an evaluation count and an error estimate. These are checked before comparing the value with the known result.
+
+<a id="reading-quote-3"></a>
+
+> Compute a definite integral.
+
+[Compute a definite integral…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html#:~:text=Compute%20a%20definite%20integral.).
+
 
 <a id="reading-example-integration-lmx-3"></a>
 
 ### An infinite interval, a finite integral
 
-The exponentialIntegrand callback computes exp(−x).
+The exponentialIntegrand callback returns exp(−x); the bounds specify zero through +∞.
 
 ```lmx
 error :double
@@ -166,7 +191,7 @@ Standard\assert(status = 0 && evaluations > 0)
 Standard\assert(math.fabs(integral - 1) < 1e-9 && error < 1e-9)
 ```
 
-The integral on [0,+∞) is one; status and error estimate are checked separately.
+The finite answer one agrees with the known area under the curve; status and error estimate are checked separately.
 
 Full example: [more\_science\_infinite\_decay\_integral.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_infinite_decay_integral.lm3&lang=en#line-7).
 
@@ -178,7 +203,7 @@ The integral on [0,+∞) is one; status and error estimate are checked separatel
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Numbers and numerical methods / Numerical algorithms](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-algorithms) · [How numerical solvers follow a system from its rate of change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-connection-integration) · [How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en#reading-connection-integration)
+**Back to Reading for the Curious:** [Numbers and numerical methods / Numerical algorithms](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-algorithms) · [How numerical solvers follow a system from its rate of change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-connection-integration) · [How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en#reading-connection-integration) · [How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en#reading-connection-integration) · [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-integration)
 
 <details>
 <summary>Back to the full reference (734)</summary>
@@ -947,6 +972,10 @@ Sources, translations and rights
 
 3. SciPy: quad / QUADPACK — [Compute a definite integral…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html#:~:text=Compute%20a%20definite%20integral.).
 
+<a id="reading-source-4"></a>
+
+4. SciPy: fixed-order quadrature — [Compute a…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.fixed_quad.html#scipy.integrate.fixed_quad).
+
 <details>
 <summary>Related materials (9)</summary>
 
@@ -966,5 +995,7 @@ Sources, translations and rights
 Wikipedia contributors: [Numerical integration — contributors and revision history](https://en.wikipedia.org/wiki/Numerical_integration?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 SciPy developers: [SciPy: quad / QUADPACK](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html). [Source terms](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html).
+
+SciPy community: [SciPy: fixed-order quadrature](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.fixed_quad.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

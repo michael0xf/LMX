@@ -348,17 +348,70 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Хранение, упаковка и поиск / Файлы и носители](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-filesystem) · [Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-connection-files-paths)
+<details>
+<summary>К разделам занимательного чтения (11)</summary>
+
+**index.ru.md**
+
+- [Хранение, упаковка и поиск / Файлы и носители](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-filesystem)
+
+**archives.ru.md**
+
+- [Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-connection-files-paths)
+
+**checksums.ru.md**
+
+- [Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-connection-files-paths)
+
+**ssh-files.ru.md**
+
+- [Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru#reading-connection-files-paths)
+
+**unicode-text.ru.md**
+
+- [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-files-paths)
+
+**sql.ru.md**
+
+- [Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-connection-files-paths)
+
+**http.ru.md**
+
+- [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-files-paths)
+
+**hash-authentication.ru.md**
+
+- [Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-connection-files-paths)
+
+**geodata.ru.md**
+
+- [Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-connection-files-paths)
+
+**terminal.ru.md**
+
+- [Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru#reading-connection-files-paths)
+
+**audio-formats.ru.md**
+
+- [Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-connection-files-paths)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как path, file handle и filesystem связывают имя с хранилищем
 
-Имя «сохранение» кажется простым, пока не появляется другая папка, второй процесс и отключение питания во время записи.
+Имя «сохранение» кажется простым, пока не появляются другая папка, второй процесс и выключение питания посреди записи. Filesystem — система, управляющая файлами и каталогами, — связывает имена с хранимыми данными. Разберём, что означает найти файл, открыть его и действительно закончить сохранение.
 
-## Имя, объект и открытое обращение
+## Имя файла и доступ к нему
 
-Path указывает, как найти объект через каталоги. File handle представляет уже открытое обращение к нему. Имя может измениться, пока handle продолжает существовать, а одинаково написанный относительный path зависит от исходной папки. Symbolic link — запись, указывающая на другой path, — добавляет ещё один переход. Поэтому путь и сам открытый файл нельзя считать полностью взаимозаменяемыми.
+Path — путь через каталоги к объекту. Absolute path начинается от корня выбранной системы имён; relative path отсчитывается от исходной directory, папки. Поэтому одинаковое относительное имя может обозначать разные файлы в разных местах.
+
+File handle представляет уже открытый доступ к файлу: последующие чтения и записи обращаются через него. Symbolic link — запись со ссылкой на другой path — добавляет шаг при поиске. Путь может измениться, пока открытое обращение продолжает жить по правилам системы. Имена и открытые объекты решают разные задачи.
+
+<a id="reading-connection-archives"></a>
+
+[Archive extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-content), восстановление файлов из упакованного набора, показывает, почему относительное имя и исходный каталог рассматриваются вместе.
 
 <a id="reading-figure-1"></a>
 
@@ -373,13 +426,27 @@ Path указывает, как найти объект через катало�
 перевод [Computer file — именованная коллекция данных, которую управляющая…](https://en.wikipedia.org/wiki/Computer_file#:~:text=A%20computer%20file%20is%20a%20named%20collection%20of%20data).
 
 
-## Bytes проходят несколько слоёв
+## Где находятся bytes после write
 
-Запись может сначала попасть в buffer программы, затем в cache системы и только позже на носитель. Успешный вызов не всегда означает устойчивость к немедленной потере питания. Требуемые гарантии зависят от API и filesystem. На flash-памяти дополнительно важны ограничения записи, стирания и износа: обычная модель произвольного перезаписывания скрывает эту стоимость.
+Данные могут сначала попасть в buffer программы, область временного хранения, затем в cache операционной системы, промежуточное хранилище, и позже на носитель. Поэтому успешный write не всегда означает, что результат уже переживёт потерю питания. API — набор операций системы — отдельно описывает, как дождаться нужного сохранения. [Пример: fsync в Linux](https://man7.org/linux/man-pages/man2/fsync.2.html#DESCRIPTION).
 
-<a id="reading-connection-archives"></a>
+Имя файла тоже ничего не записывает само. Extension, расширение вроде `.txt`, лишь подсказывает format — правила интерпретации bytes. Например, UTF-8 определяет запись текста, а графический формат — запись изображения. Filesystem хранит metadata, описательные сведения о файле, например имя и время изменения. Формат может отдельно включать metadata в bytes самого файла, например размеры изображения; следующая цитата говорит об этом втором уровне.
 
-[Archive extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-content) показывает, почему относительное имя и исходный каталог должны рассматриваться вместе.
+<a id="reading-connection-checksums"></a>
+
+После чтения сохранённые bytes можно сверить через [checksum](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-content), контрольное значение, рассчитанное по оговорённому содержимому.
+
+<a id="reading-connection-hash-authentication"></a>
+
+[Hash digest](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-content), вычисленный отпечаток содержимого, относится к согласованным bytes; имя и расширение входят в него только по отдельному правилу.
+
+<a id="reading-connection-terminal"></a>
+
+В [terminal](../read.html?doc=html/reading/terminal.ru.md&lang=ru#reading-content) путь часто передаётся через shell, программу разбора команд. Правила кавычек shell относятся к передаче аргумента, а правила filesystem — к поиску файла.
+
+<a id="reading-connection-audio-formats"></a>
+
+[Audio formats](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-content) дают знакомый пример: расширение WAV указывает на упаковку, но для способа decoding всё равно нужно прочитать содержимое файла.
 
 <a id="reading-figure-2"></a>
 
@@ -394,9 +461,27 @@ Path указывает, как найти объект через катало�
 перевод [На некоторых платформах format обозначается filename extension, задающим…](https://en.wikipedia.org/wiki/Computer_file#:~:text=On%20some%20platforms%20the%20format%20is%20indicated%20by%20its%20filename%20extension).
 
 
-## Сохранение как законченная операция
+## Когда новое сохранение заменяет старое
 
-Частичный результат не должен незаметно заменить хороший предыдущий файл. Часто используют временный файл и последующую замену имени, но atomicity и durability такого приёма требуют проверки на выбранной платформе. Atomicity означает, что другие участники видят замену целиком, а не частично; durability — что подтверждённый результат переживает предусмотренные виды сбоя. Полезно также учитывать короткое чтение, полный носитель и отказ доступа. Надёжное сохранение описывает поведение при сбое, а не только успешную запись.
+Пока новый файл записан не целиком, предыдущая хорошая версия ещё нужна. Частый приём — создать temporary file, временный файл, закончить его запись и затем заменить имя. Atomicity означает, что другие участники видят замену целиком: имя указывает либо на старый, либо на новый результат. Durability — сохранность подтверждённого результата после предусмотренного сбоя — проверяется отдельно.
+
+Условия зависят от платформы и filesystem. Например, [Linux rename](https://man7.org/linux/man-pages/man2/rename.2.html#DESCRIPTION) описывает замену имени, а требования сохранения после сбоя относятся также к файлу и каталогу. Ошибка записи, заполненный носитель или отказ close не должны незаметно превратить частичный результат в новое сохранение.
+
+<a id="reading-connection-ssh-files"></a>
+
+При передаче по [SFTP](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru#reading-content), protocol работы с файлами через защищённое соединение, временное имя тоже отделяет незаконченный файл от опубликованного результата.
+
+<a id="reading-connection-sql"></a>
+
+В [database](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-content), организованном хранилище связанных данных, правила завершения записи относятся также к журналу и согласованности изменений.
+
+<a id="reading-connection-http"></a>
+
+При [загрузке по HTTP](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-content), protocol запросов и ответов, получение первых частей ещё не разрешает публиковать файл как полностью готовый.
+
+<a id="reading-connection-geodata"></a>
+
+[Geodata — географические данные](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-content) иногда хранят один dataset в нескольких файлах. Сохранность одного файла ещё не подтверждает, что весь согласованный комплект перенесён.
 
 <a id="reading-figure-3"></a>
 
@@ -404,9 +489,15 @@ Path указывает, как найти объект через катало�
 
 Пример показывает atomic name replacement, если целевая система её гарантирует: имя указывает сначала на целые старые данные, затем на целые новые. Подготовка temporary file происходит до переключения; durability после сбоя проверяется отдельно.
 
-## Path описывает маршрут, но не подтверждает объект
+## Что можно узнать из одной строки path
 
-Lexical path operation работает с characters: соединяет segments, выделяет имя или убирает лишний separator. Filesystem operation обращается к хранилищу и проверяет реальные objects. Между этими уровнями находятся symbolic links, ссылки на другой path, и изменения directory во времени. Поэтому normalized path удобен для отображения, но не является доказательством identity файла, его существования или права доступа. [cwalk](https://github.com/likle/cwalk#libcwalk---path-library-for-cc).
+Lexical operation обрабатывает запись пути как текст: соединяет segments, части между разделителями, выделяет имя или убирает лишний separator. Normalization приводит такую запись к выбранной форме. Например, `/sky/./moon.txt` можно записать как `/sky/moon.txt`.
+
+Эта операция не открывает файл и не проверяет, существует ли он. Symbolic links и изменения каталогов требуют обращения к filesystem. Поэтому cwalk удобно использовать для подготовки пути, а разрешение доступа и работу с реальным объектом выполняет отдельный вызов. [Что делает cwalk](https://github.com/likle/cwalk#libcwalk---path-library-for-cc).
+
+<a id="reading-connection-unicode-text"></a>
+
+Одинаково выглядящие имена могут иметь разную [Unicode representation](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content), последовательность числовых обозначений символов; нормализация текста и поиск файла следуют разным правилам.
 
 <a id="reading-quote-3"></a>
 
@@ -419,14 +510,14 @@ Lexical path operation работает с characters: соединяет segmen
 
 ### Распознать absolute path
 
-Для cwalk выбран UNIX path style; path — C string /sky/moon.txt.
+Для cwalk выбран UNIX path style, правила записи путей UNIX. `path` содержит `/sky/moon.txt` с завершающим нулевым байтом.
 
 ```lmx
 path :[]char "/sky/moon.txt\0"
 os.path\cwalk\cwk_path_is_absolute(@path[0])
 ```
 
-Результат истинен по форме path. Операция не утверждает, что файл существует или доступен для чтения.
+По форме это absolute path. Вызов анализирует текст; он не утверждает, что файл существует или доступен для чтения.
 
 <a id="reading-figure-4"></a>
 
@@ -438,7 +529,7 @@ is_absolute не открывает файл.
 
 ### Соединить directory и имя
 
-base — /sky, leaf — moon.txt, output вмещает 64 bytes.
+К основе `/sky` присоединяется имя `moon.txt`. `output` — buffer с capacity 64 bytes; строки для C API должны иметь требуемое завершение нулём.
 
 ```lmx
 base :[]char "/sky"
@@ -447,7 +538,7 @@ output :[64]char
 os.path\cwalk\cwk_path_join(@base[0] @leaf[0] @output[0] 64)
 ```
 
-При достаточной вместимости output содержит /sky/moon.txt. Возвращённую требуемую длину используют для проверки возможного усечения.
+Возвращённую требуемую длину проверяют на возможное усечение. Если места достаточно, в output записано `/sky/moon.txt`; сам файл не создаётся.
 
 <a id="reading-figure-5"></a>
 
@@ -455,15 +546,17 @@ os.path\cwalk\cwk_path_join(@base[0] @leaf[0] @output[0] 64)
 
 Результат помещается в caller-owned buffer, которым владеет вызывающая сторона.
 
-## Filesystem выбирает способ хранить те же bytes
+## Почему устройство хранения меняет правила
 
-FAT, File Allocation Table, связывает clusters файла через таблицу размещения. Flash filesystem учитывает особенности flash memory: стирание крупными blocks и ограниченное число циклов записи. Эти детали не видны в строке path, но влияют на стоимость writes и восстановление после сбоя. Поэтому переносимый save protocol описывает не только имя: важны завершение записи, ошибки close и гарантии выбранной системы хранения.
+За одинаковым path могут стоять разные способы размещения данных. FAT, File Allocation Table, использует таблицу для связывания clusters, выделяемых частей пространства файла. Flash filesystem учитывает flash memory: память, которая стирается крупными blocks и имеет ограниченный ресурс перезаписи.
+
+Эти детали влияют на стоимость записи и восстановление после отключения, хотя не видны в имени. Поэтому законченный save protocol, порядок сохранения, описывает также короткие записи, ошибки закрытия и необходимые подтверждения сохранности. Приложение выбирает нужные гарантии, затем проверяет их у используемой системы.
 
 <a id="reading-example-files-paths-normalize"></a>
 
 ### Упростить запись path
 
-path содержит /sky/./moon.txt; output — writable buffer на 64 bytes; style — UNIX.
+Исходная запись — `/sky/./moon.txt`. После успешного выделения 64 bytes устанавливается UNIX style и выполняется normalization.
 
 ```lmx
 path :[]char "/sky/./moon.txt\0"
@@ -472,7 +565,7 @@ os.path\cwk_path_set_style(CwalkNative.CWK_STYLE_UNIX())
 os.path\cwk_path_normalize(@path[0] output 64)
 ```
 
-Получается /sky/moon.txt. Это lexical normalization: преобразование записи. Разрешение symbolic links и проверка доступа требуют обращения к filesystem.
+Результат `/sky/moon.txt` — другая запись пути. Разрешение symbolic links и проверка доступа остаются работой filesystem. Выделенный buffer освобождает вызывающая программа.
 
 <a id="reading-figure-6"></a>
 
@@ -482,7 +575,54 @@ os.path\cwk_path_normalize(@path[0] output 64)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Хранение, упаковка и поиск / Файлы и носители](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-filesystem) · [Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-connection-files-paths)
+<details>
+<summary>К разделам занимательного чтения (11)</summary>
+
+**index.ru.md**
+
+- [Хранение, упаковка и поиск / Файлы и носители](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-filesystem)
+
+**archives.ru.md**
+
+- [Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-connection-files-paths)
+
+**checksums.ru.md**
+
+- [Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-connection-files-paths)
+
+**ssh-files.ru.md**
+
+- [Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru#reading-connection-files-paths)
+
+**unicode-text.ru.md**
+
+- [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-files-paths)
+
+**sql.ru.md**
+
+- [Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-connection-files-paths)
+
+**http.ru.md**
+
+- [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-files-paths)
+
+**hash-authentication.ru.md**
+
+- [Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-connection-files-paths)
+
+**geodata.ru.md**
+
+- [Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-connection-files-paths)
+
+**terminal.ru.md**
+
+- [Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru#reading-connection-files-paths)
+
+**audio-formats.ru.md**
+
+- [Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-connection-files-paths)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (602)</summary>

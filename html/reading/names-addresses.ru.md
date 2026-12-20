@@ -110,21 +110,23 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Сети и защищённая связь / Сетевой обмен](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-transport) · [Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-connection-names-addresses)
+**К разделам занимательного чтения:** [Сети и защищённая связь / Сетевой обмен](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-transport) · [Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-connection-names-addresses) · [Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-connection-names-addresses) · [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-names-addresses) · [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-names-addresses) · [Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-connection-names-addresses)
 
 <a id="reading-content"></a>
 
 # Как DNS и mDNS связывают имена, addresses и services
 
-Имя сайта легко запомнить, но сеть доставляет данные по адресам. DNS связывает человеческие имена с записями, которые нужны программам.
+Имя `example.org` легко переписать и запомнить. DNS, Domain Name System, — распределённая система записей, которая позволяет получить сетевые сведения по такому имени. Чтобы понять путь к сайту, отделим имя, найденный адрес и само соединение.
 
-## Ответ распределён по иерархии
+## Кто знает ответ на вопрос об имени
 
-DNS name состоит из частей, образующих иерархию. Часть этой иерархии под отдельным управлением называют zone. Authoritative server хранит официальные записи своей zone, а resolver — компонент, выполняющий поиск, — обращается за нужной записью или использует сохранённый ответ. Запись может содержать IP address, имя другого узла или сведения о сервисе. Поэтому DNS — не единственная гигантская таблица соответствий имён одному адресу.
+Domain name — имя в иерархии DNS: его части разделены точками. Zone — область этой иерархии под отдельным управлением. Authoritative server публикует записи своей zone, а resolver — компонент, который ищет нужную запись для программы. Ему можно задать вопрос об IP address, числовом адресе сетевого подключения, или о другом виде сведений.
+
+Поиск может пройти через несколько серверов, передающих ответственность за части имени. Поэтому DNS не требует единственной таблицы всех имён мира. Одно имя также может иметь несколько address records: программа получает варианты адреса, а не обещание одной постоянной машины. [Роли DNS servers и resolvers](https://www.rfc-editor.org/rfc/rfc9499.html#section-6).
 
 <a id="reading-connection-sockets"></a>
 
-Полученный адрес служит входом для [socket connection](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-content), которая может завершиться независимо от DNS lookup.
+Для обмена по адресу программа создаёт [socket](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-content), объект отправки и приёма данных; успех поиска не обещает успеха соединения.
 
 <a id="reading-figure-1"></a>
 
@@ -139,9 +141,15 @@ DNS name состоит из частей, образующих иерархию
 перевод [Domain Name System, или DNS, — иерархическая распределённая…](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20%28DNS%29%20is%20a%20hierarchical%20and%20distributed).
 
 
-## Cache экономит обращения
+## Почему ответ не всегда приходится искать заново
 
-TTL (time to live) задаёт срок использования сохранённого ответа. Благодаря cache большинство обращений не требует проходить всю цепочку поиска заново. Обратная сторона — изменение записи становится видно не всем одновременно. При диагностике полезно различать authoritative data, cached answer и ошибку соединения с уже найденным адресом: это разные места возможного сбоя.
+Найденные записи можно сохранить в cache — хранилище результатов для повторного использования. TTL, time to live, задаёт, как долго запись разрешено использовать без нового обращения к источнику. Это сокращает ожидание следующего поиска, но изменение адреса становится видно разным клиентам не одновременно.
+
+Представим, что сервер переехал: authoritative server уже сообщает новый адрес, а resolver ещё хранит действующий старый ответ. Это отличается и от ошибки DNS, и от отказа соединения с найденным адресом. При разборе проблемы полезно спросить по очереди: какая запись получена, откуда она взята и удалось ли связаться по этому адресу.
+
+<a id="reading-connection-key-value"></a>
+
+Cache удобно сравнить с [key–value storage](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-content), хранилищем значений по ключу: имя помогает найти ответ, а срок определяет возможность повторного использования.
 
 <a id="reading-figure-2"></a>
 
@@ -156,9 +164,15 @@ TTL ограничивает повторное использование от�
 перевод [DNS делегирует назначение domain names и их связывание…](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20delegates%20the%20responsibility).
 
 
-## Соседи и глобальные имена
+## Как найти соседнее устройство
 
-mDNS (multicast DNS) ищет имена в локальной сети, отправляя вопрос группе соседних устройств, вместо обычного обращения к DNS resolver. Service discovery добавляет вопрос «что здесь доступно?» к вопросу «где этот узел?». Найденный адрес ещё не подтверждает identity собеседника: для защищённого соединения нужны отдельные проверки. Имя, доступность и доверие нельзя объединять в один успешный lookup.
+Для принтера или датчика в той же сети есть mDNS, multicast DNS. Multicast означает отправку вопроса группе участников: имя ищут на local link, участке сети, где устройства общаются непосредственно. Service discovery — обнаружение доступных служб — добавляет к вопросу об адресе вопрос «какой сервис здесь предлагается?». Так приложение может найти подходящий принтер, не требуя вписать его числовой адрес вручную.
+
+Обнаружение говорит, куда обратиться, но не подтверждает identity — личность удалённого участника. Проверка собеседника выполняется при установлении защищённого соединения. [Назначение mDNS](https://www.rfc-editor.org/rfc/rfc6762.html#section-1).
+
+<a id="reading-connection-public-key"></a>
+
+Найденный адрес отвечает «куда?», а доверенный [public key](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-content), открытый ключ проверки, помогает подтвердить участника обмена.
 
 <a id="reading-figure-3"></a>
 
@@ -166,9 +180,15 @@ mDNS (multicast DNS) ищет имена в локальной сети, отп�
 
 Вопрос адресован группе соседних устройств внутри локальной сети. Показан один ответ подходящего устройства; это иной маршрут, чем запрос обычному DNS resolver, и сам ответ ещё не доказывает личность участника.
 
-## URI разбирается до DNS lookup
+## Какая часть ссылки отправляется в DNS
 
-URI, Uniform Resource Identifier, отделяет scheme, authority, path, query и fragment. В https://moon.example/tiles?id=3#layer имя host — moon.example; DNS не получает весь URI. Literal IP address вообще можно разобрать без name lookup. Такое разделение помогает понять ошибки: неверная запись URI, неразрешённое имя и отказ соединения происходят на разных этапах.
+URI, Uniform Resource Identifier, — структурированная запись, обозначающая ресурс. В `https://moon.example/tiles?id=3#layer` часть `https` — scheme, способ обращения; `moon.example` — host, имя сетевого участника; `/tiles` — path, путь ресурса; `id=3` — query, параметры запроса; `layer` — fragment, указание места внутри результата. DNS получает имя host, а не всю ссылку. [Части URI](https://www.rfc-editor.org/rfc/rfc3986.html#section-3).
+
+Иногда вместо имени уже записан literal IP address — сам числовой адрес в текстовом виде. Его разбирают без DNS. Например, `::1` — IPv6 loopback address: адрес обращения к своему компьютеру. IPv6 — версия IP с 16-байтовыми адресами; длина их текстовой записи может различаться.
+
+<a id="reading-connection-http"></a>
+
+После выделения host и поиска адреса [HTTP request](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-content), запрос к сетевому ресурсу, передаёт серверу путь и параметры.
 
 <a id="reading-quote-3"></a>
 
@@ -181,7 +201,7 @@ URI, Uniform Resource Identifier, отделяет scheme, authority, path, quer
 
 ### Прочитать literal IPv6 address
 
-literal — C string ::1, address вмещает 16 bytes. family — AF_INET6 выбранной platform.
+`literal` — строка `::1`, завершённая нулевым байтом, как требует C API. `address` вмещает 16 bytes, а `family` содержит значение `AF_INET6` для выбранной платформы.
 
 ```lmx
 literal :[]char "::1\0"
@@ -189,7 +209,7 @@ address :[16]uchar
 net.dns\cares\ares_inet_pton(family @literal[0] @address[0])
 ```
 
-Это parsing literal address, без DNS request. Успех даёт binary representation IPv6 loopback address.
+Вызов читает уже написанный адрес и не обращается к DNS. При успехе buffer содержит binary representation, двоичную запись IPv6 loopback address.
 
 <a id="reading-figure-4"></a>
 
@@ -201,7 +221,7 @@ IPv6 address имеет фиксированный binary size, хотя дли�
 
 ### Вернуть address в текстовую форму
 
-address — 16 bytes адреса ::1. written вмещает 64 bytes. family — AF_INET6.
+`address` содержит 16 bytes адреса `::1`; `written` предоставляет 64 bytes для текста. `family` снова указывает `AF_INET6`.
 
 ```lmx
 address :[]uchar [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1]
@@ -209,7 +229,7 @@ written :[64]char
 net.dns\cares\ares_inet_ntop(family @address[0] @written[0] 64)
 ```
 
-Результат проверяют перед чтением text. Эквивалентные IPv6 spellings могут выглядеть по-разному; текстовая форма не является новым DNS name.
+Сначала проверяется результат вызова, затем читается текст. Formatter — функция записи значения в текст — может выбрать короткое написание того же адреса; нового domain name при этом не появляется.
 
 <a id="reading-figure-5"></a>
 
@@ -217,15 +237,21 @@ net.dns\cares\ares_inet_ntop(family @address[0] @written[0] 64)
 
 Обе строки обозначают IPv6 loopback; formatter выбирает текстовую запись.
 
-## Name обозначает возможность найти, а не вечный адрес
+## Когда поиск завершится
 
-DNS распределяет name space по hierarchy и возвращает records с type и сроком caching. mDNS, multicast DNS, решает задачу обнаружения имён на local link, отправляя запрос группе соседей. Он не равен глобальной DNS registration. Для обоих вариантов application должен учитывать несколько answers, ошибки и изменения со временем. Полученный address помогает установить connection, но не заменяет authentication удалённого участника. [DNS concepts](https://www.rfc-editor.org/rfc/rfc1034.html#section-3.1).
+Сетевой поиск может занять время. Asynchronous API может вернуть управление до завершения поиска; результат передаётся в callback — функцию, которую программа заранее назначила для обработки ответа. При этом ответ из уже имеющихся данных иногда появляется прямо внутри первоначального вызова. Поэтому context, состояние запроса, готовят до запуска поиска и сохраняют на весь нужный срок.
+
+Ответ может содержать несколько адресов или ошибку. Приложение выбирает, как попробовать адреса и сколько ждать всего, а затем отдельно проверяет соединение и собеседника. Так цепочка «имя → сведения → соединение» остаётся понятной даже при неудаче. [Порядок вызова callback в c-ares](https://c-ares.org/docs/ares_getaddrinfo.html#description).
+
+<a id="reading-connection-events-async"></a>
+
+У [asynchronous operation](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-content), операции, допускающей получение результата позже, context должен оставаться доступен и для немедленного callback, и для отложенного.
 
 <a id="reading-example-names-addresses-resolve"></a>
 
 ### Запросить addresses для name
 
-Фрагмент инициализирует channel и передаёт node example.org и service 443. hints, callback и context живут до завершения запроса.
+После инициализации `channel`, объекта c-ares для запросов, передаются имя `example.org` и service `443`, номер нужного port. `hints` задаёт условия поиска; callback и его context готовят заранее.
 
 ```lmx
 channel :@net.dns\cares\ares_channel_t
@@ -235,7 +261,7 @@ service :[]char "443\0"
 net.dns\cares\ares_getaddrinfo(channel @node[0] @service[0] hints callback context)
 ```
 
-Callback может выполниться сразу внутри вызова или позже при обслуживании channel. Он получает несколько addresses либо ошибку; имя не обещает один постоянный address.
+Callback может сработать сразу или при последующем обслуживании channel. Он получает результат поиска либо ошибку; при успехе список может содержать несколько адресов.
 
 <a id="reading-figure-6"></a>
 
@@ -245,7 +271,7 @@ Context готов до вызова: completion может произойти �
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Сети и защищённая связь / Сетевой обмен](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-transport) · [Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-connection-names-addresses)
+**К разделам занимательного чтения:** [Сети и защищённая связь / Сетевой обмен](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-transport) · [Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-connection-names-addresses) · [Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-connection-names-addresses) · [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-names-addresses) · [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-names-addresses) · [Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-connection-names-addresses)
 
 <details>
 <summary>К разделам полной справки (574)</summary>

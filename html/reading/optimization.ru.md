@@ -73,17 +73,19 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Числа и вычислительные методы / Численные алгоритмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-algorithms) · [Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-connection-optimization) · [Как ODE solver вычисляет изменение состояния системы](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-connection-optimization) · [Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru#reading-connection-optimization)
+**К разделам занимательного чтения:** [Числа и вычислительные методы / Численные алгоритмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-algorithms) · [Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-connection-optimization) · [Как ODE solver вычисляет изменение состояния системы](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-connection-optimization) · [Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru#reading-connection-optimization) · [Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-connection-optimization) · [Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-connection-optimization)
 
 <a id="reading-content"></a>
 
 # Как optimization подбирает параметры и уменьшает ошибку
 
-Optimization — поиск допустимых параметров, которые делают выбранный критерий лучше. Подогнать кривую к измерениям означает сначала определить, какую именно ошибку считать небольшой.
+Optimization ищет параметры, при которых выбранная оценка становится лучше. Например, прибор выдаёт показания, а мы хотим подобрать зависимость, переводящую их в измеряемую величину. Поиск начинается с двух вопросов: что разрешено менять и какую ошибку считать маленькой?
 
-## Цель нужно записать явно
+## Записать, что значит «лучше»
 
-Objective function сопоставляет набору параметров численную оценку. В least squares складывают квадраты residuals — отклонений модели от наблюдений. Вес измерения может учитывать его точность. Если параметры используют разные единицы или масштабы, неподготовленная задача может быть неудобна для алгоритма, даже когда математическая формула выглядит короткой.
+Objective function присваивает набору параметров численную оценку. Residual — разность предсказания модели и наблюдения. Least squares складывает квадраты residuals, превращая несколько отклонений в одну цель. Вес измерения позволяет учитывать различную точность наблюдений.
+
+Допустимые варианты тоже входят в постановку. В discrete optimization выбирают среди отдельных вариантов; в continuous optimization параметры могут плавно меняться в заданной области. Minimum означает наименьшую оценку, maximum — наибольшую.
 
 <a id="reading-figure-1"></a>
 
@@ -98,13 +100,11 @@ Objective function сопоставляет набору параметров ч
 перевод [Mathematical optimization, или mathematical programming, — выбор наилучшего…](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
 
 
-## Каждый шаг задаёт новое предположение
+## Выбрать направление следующего шага
 
-Алгоритм оценивает направление улучшения и выбирает величину шага. Gradient собирает производные по параметрам: он показывает, как меняется objective function при малом изменении каждого из них. L-BFGS оценивает изменение gradient по ограниченной истории предыдущих шагов, чтобы выбирать следующее направление. Levenberg–Marquardt предназначен для нелинейных least-squares задач. Конкретный метод должен соответствовать доступным производным, ограничениям, размеру задачи и стоимости одного вычисления модели.
+Gradient собирает производные objective по параметрам: он показывает, как малое изменение каждого параметра меняет оценку. Производная здесь — чувствительность результата к небольшому изменению входа. Solver, программа численного решения, использует эту информацию для выбора направления и длины шага.
 
-<a id="reading-connection-differential-equations"></a>
-
-При подборе параметров динамической модели каждый шаг может требовать решения [differential equations](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-content).
+L-BFGS хранит ограниченную историю изменений gradient и по ней уточняет направление. Levenberg–Marquardt использует устройство least-squares задачи. Ни один выбор метода не отменяет смысла исходных единиц: параметры с несопоставимыми масштабами могут затруднить поиск.
 
 <a id="reading-figure-2"></a>
 
@@ -119,17 +119,15 @@ Objective function сопоставляет набору параметров ч
 перевод [В более общем подходе optimization problem состоит в…](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
 
 
-## Остановка не доказывает идеальный ответ
+## Понять, почему поиск остановился
 
-Локальный minimum может отличаться от лучшего решения во всей области. Маленький шаг иногда означает трудности метода, а не удачную модель. После расчёта проверяют residuals, соблюдение ограничений и чувствительность к начальному предположению. Полезно также испытать модель на данных, которые не участвовали в подборе: хорошее совпадение с обучающими точками ещё не гарантирует полезного прогноза.
+Local minimum лучше соседних вариантов; global minimum лучше всех допустимых. На сложной поверхности разные начальные предположения могут вести в разные впадины. Малый шаг бывает признаком приближения к решению, но бывает и признаком трудностей метода.
+
+Поэтому после завершения смотрят на objective, residuals и ограничения, а не только на status. В документации SciPy поле status описано как причина остановки. Следующий пример специально использует простую bowl — поверхность в форме чаши, — чтобы её minimum был известен заранее.
 
 <a id="reading-connection-floating-point"></a>
 
-В численной реализации важно учитывать [floating-point](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-content): очень маленькое изменение параметра может не изменить сохранённое число.
-
-<a id="reading-connection-neural-networks"></a>
-
-Обучение [neural network](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru#reading-content) — пример подбора параметров по loss, причём вычисление gradients связывает ошибку с weights.
+[Floating-point использует конечную сетку чисел](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-content). Если шаг оказался меньше местного расстояния между её отметками, параметр может остаться прежним даже после вычисления обновления.
 
 <a id="reading-figure-3"></a>
 
@@ -137,11 +135,18 @@ Objective function сопоставляет набору параметров ч
 
 Два условных пути спуска заканчиваются в разных впадинах. Правая точка имеет меньший objective на показанном участке, поэтому остановка в левой не доказывает лучший результат во всей области; полезно проверять зависимость от initialization.
 
+<a id="reading-quote-4"></a>
+
+> Причина завершения алгоритма:
+
+перевод [Причина завершения алгоритма…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html#:~:text=The%20reason%20for%20algorithm%20termination).
+
+
 <a id="reading-example-optimization-lmx-1"></a>
 
 ### Найти minimum bowl
 
-x выделен через lbfgs_malloc(2) и начинается с (0,0); callback задаёт (x₀−3)²+(x₁+2)² и gradient.
+x создан через lbfgs_malloc(2) и начинается с (0, 0). Callback — вызываемая solver функция — сообщает objective (x₀−3)²+(x₁+2)² и его gradient.
 
 ```lmx
 parameters :math.optimize\liblbfgs\lbfgs_parameter_t
@@ -153,7 +158,7 @@ Standard\assert(value < 1e-12)
 math.optimize\lbfgs_free(x)
 ```
 
-Получается (3,−2); маленький objective проверяется отдельно от success status.
+Проверки получают (3, −2), где оба квадрата обращаются в ноль. Малый objective подтверждается отдельно от status.
 
 Полный пример: [more\_science\_quadratic\_minimum.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quadratic_minimum.lm3&lang=ru#line-12).
 
@@ -163,9 +168,27 @@ math.optimize\lbfgs_free(x)
 
 Получается (3,−2); маленький objective проверяется отдельно от success status.
 
-## Параметры и residuals имеют разный смысл
+## Подбор прямой возвращает параметры
 
-В calibration line y = a + bx optimizer меняет a и b, а residuals — разности предсказаний и измерений — показывают ошибку на каждом наблюдении. Least squares, сумма квадратов residuals, превращает набор ошибок в objective. Для точек y = 1 + 2x пример получает a = 1, b = 2. Подобранные параметры нужно проверять в исходных единицах, а не только по status solver.
+В calibration line y = a + bx число a — intercept, значение при x = 0; b — slope, изменение y при увеличении x на единицу. Solver меняет a и b, а отдельный residual оценивает каждое наблюдение.
+
+Для точек на y = 1 + 2x ожидается a = 1 и b = 2. На реальных данных полезно посмотреть, как residuals распределены вдоль x, и проверить модель на новых наблюдениях. Маленькая общая ошибка может скрывать повторяющееся отклонение в части диапазона.
+
+<a id="reading-connection-differential-equations"></a>
+
+При подборе динамической модели каждое предсказание может потребовать решения [ODE — уравнения изменения состояния](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-content). Тогда точность этого расчёта участвует в оценке residuals.
+
+<a id="reading-connection-neural-networks"></a>
+
+[Neural network — сеть настраиваемых числовых вычислений](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru#reading-content) тоже подбирает параметры по ошибке. Проверка на новых данных нужна и небольшой calibration model, и большой сети.
+
+<a id="reading-connection-sensor-fusion"></a>
+
+Calibration может предшествовать [sensor fusion — объединению наблюдений](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-content). Подбор scale и bias уменьшает систематические расхождения до того, как filter начнёт оценивать состояние.
+
+<a id="reading-connection-splines"></a>
+
+Если прямая слишком проста, [spline — кривая из согласованных частей](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-content) даёт более гибкую модель. Тогда подбирают её control points, оценивая те же residuals по наблюдениям.
 
 <a id="reading-quote-3"></a>
 
@@ -178,7 +201,7 @@ math.optimize\lbfgs_free(x)
 
 ### Подобрать slope и intercept
 
-calibrationResidual содержит четыре точки из полной программы.
+calibrationResidual вычисляет четыре отклонения для наблюдений из полной программы; параметры начинаются с [0, 0].
 
 ```lmx
 parameters :[2]double [0, 0]
@@ -190,7 +213,7 @@ Standard\assert(math.fabs(parameters[0] - 1) < 1e-9 && math.fabs(parameters[1] -
 Standard\assert(result\bestnorm < 1e-18)
 ```
 
-Parameters становятся [1,2], то есть y = 1 + 2x.
+Результат [1, 2] означает y = 1 + 2x. bestnorm дополнительно проверяет оставшуюся сумму квадратов.
 
 Полный пример: [more\_science\_fit\_calibration\_line.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fit_calibration_line.lm3&lang=ru#line-7).
 
@@ -200,15 +223,17 @@ Parameters становятся [1,2], то есть y = 1 + 2x.
 
 Parameters становятся [1,2], то есть y = 1 + 2x.
 
-## Gradient задаёт направление местного улучшения
+## Найти ноль — другой способ поставить вопрос
 
-Gradient — набор производных objective по параметрам — показывает, как небольшое изменение влияет на результат. L-BFGS использует историю таких изменений, не сохраняя полную curvature matrix. Levenberg–Marquardt использует структуру least-squares задачи и меняет осторожность шага. Обоим мешает плохой scale: если один параметр измеряется тысячами, а другой миллионными долями, полезно выбрать сопоставимые working units.
+Root, или zero, функции — аргумент, при котором она равна нулю. Для residual x² − 2 это ±√2. Здесь требуется решить уравнение; минимизация произвольной objective не обязана давать нулевое значение.
+
+Начальное предположение 1 направляет пример к положительному root. Проверяются и найденный x, и residual. Так численная процедура возвращается к исходному вопросу: действительно ли вычисленное число удовлетворяет уравнению?
 
 <a id="reading-example-optimization-lmx-3"></a>
 
 ### Решить residual = 0
 
-Callback squareRootResidual вычисляет x² − 2.
+Callback squareRootResidual задаёт x² − 2; начальное предположение x = 1 выбирает положительную сторону.
 
 ```lmx
 [1]double:
@@ -221,7 +246,7 @@ Standard\assert(math.fabs(x[0] - math.sqrt(2.0)) < 1e-10)
 Standard\assert(math.fabs(residual[0]) < 1e-12)
 ```
 
-Starting point 1 приводит к положительному root √2; это другая задача, чем общий minimum.
+Ответ сравнивается с √2, а почти нулевой residual подтверждает выполнение исходного уравнения.
 
 Полный пример: [more\_science\_nonlinear\_square\_root.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_nonlinear_square_root.lm3&lang=ru#line-7).
 
@@ -233,7 +258,7 @@ Starting point 1 приводит к положительному root √2; э�
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Числа и вычислительные методы / Численные алгоритмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-algorithms) · [Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-connection-optimization) · [Как ODE solver вычисляет изменение состояния системы](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-connection-optimization) · [Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru#reading-connection-optimization)
+**К разделам занимательного чтения:** [Числа и вычислительные методы / Численные алгоритмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-algorithms) · [Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-connection-optimization) · [Как ODE solver вычисляет изменение состояния системы](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-connection-optimization) · [Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru#reading-connection-optimization) · [Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-connection-optimization) · [Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-connection-optimization)
 
 <details>
 <summary>К разделам полной справки (62)</summary>
@@ -333,6 +358,10 @@ Starting point 1 приводит к положительному root √2; э�
 
 3. libLBFGS: introduction — перевод [L-BFGS решает задачу minimization без ограничений…](https://www.chokkan.org/software/liblbfgs/#:~:text=The%20L-BFGS%20method%20solves%20the%20unconstrainted%20minimization%20problem).
 
+<a id="reading-source-4"></a>
+
+4. SciPy: least\_squares result status — перевод [Причина завершения алгоритма…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html#:~:text=The%20reason%20for%20algorithm%20termination).
+
 <details>
 <summary>Связанные материалы (67)</summary>
 
@@ -410,5 +439,7 @@ Starting point 1 приводит к положительному root √2; э�
 Wikipedia contributors: [Mathematical optimization — авторы и история изменений](https://en.wikipedia.org/wiki/Mathematical_optimization?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Naoaki Okazaki: [libLBFGS: introduction](https://www.chokkan.org/software/liblbfgs/). [Условия источника](https://www.chokkan.org/software/liblbfgs/).
+
+SciPy community: [SciPy: least\_squares result status](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

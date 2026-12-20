@@ -62,21 +62,23 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Images, interfaces and games / Pixels and shapes](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-pictures) · [How PDF preserves the arrangement of text and pictures on a page](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-connection-raster-vector) · [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-raster-vector)
+**Back to Reading for the Curious:** [Images, interfaces and games / Pixels and shapes](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-pictures) · [How PDF preserves the arrangement of text and pictures on a page](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-connection-raster-vector) · [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-raster-vector) · [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-raster-vector) · [How fonts turn characters into shapes and lines on the screen](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-connection-raster-vector) · [How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en#reading-connection-raster-vector)
 
 <a id="reading-content"></a>
 
 # How vector shapes turn into pixels on a screen
 
-A circle can be described by its centre and radius or saved as coloured cells. One representation defines geometry; the other records an image on a chosen grid. Rasterization is the conversion from those geometric shapes into pixels.
+A circle can be stored in two ways: describe its centre and radius, or record the colours of the cells on which it is drawn. A vector representation stores the shape description; a raster image stores a grid of pixels, the individual image elements. Rasterization connects the two by determining which pixels a shape occupies at the chosen output size.
 
 ## A shape remains a shape
 
-A vector description stores paths, fills and transformations. These can be evaluated again for a different screen grid, making simple diagrams and icons easy to resize. A photograph contains many irregular details that are awkward to represent as separate paths. SVG can combine geometric elements with embedded raster images.
+The shape description retains an outline, a fill and transformations: rules for moving, rotating or resizing it. When an icon grows, the program computes its image again from that description. A photograph is different: its many small irregular details are usually easier to store as grid values. SVG, Scalable Vector Graphics, is a graphics-description format that can combine geometric elements with embedded raster images.
+
+The same idea applies to a three-dimensional model’s surfaces. A polygon is a many-sided face; it is often divided into triangles. Each triangle becomes a small rasterization task. The passage below describes this transition from a complete surface to simple parts.
 
 <a id="reading-connection-pixels"></a>
 
-[Pixels](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-content) are the final raster-image elements whose channels store colour and coverage results.
+[Pixels](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-content) explains the grid itself: channels, numerical colour components, and alpha, opacity. Those values receive the drawing result.
 
 <a id="reading-figure-1"></a>
 
@@ -95,7 +97,13 @@ Triangles provide a common unit for converting model surfaces into covered scree
 
 ## Where an edge crosses a cell
 
-A rasterizer determines which pixels a shape covers. Along a diagonal edge some cells are fully covered and others only partly. Antialiasing represents intermediate coverage to soften the boundary. It does not improve the underlying path: the displayed result still depends on image resolution and the sampling method.
+A rasterizer—the part of the system that performs rasterization—matches the shape to the screen grid. Along a sloping boundary, some cells are fully covered and others only partly. Antialiasing accounts for intermediate situations so that edge steps are less conspicuous. Methods estimate coverage differently; none turns a finite grid into an infinitely precise surface.
+
+The resulting colour still has to be chosen. Rendering is the complete process of producing an image; rasterization performs its geometric work. Ray tracing is another image-making method, following rays and their encounters with surfaces. The comparison in the next passage separates covered positions from the calculation of light and colour.
+
+<a id="reading-connection-fonts"></a>
+
+With [fonts](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-content), a glyph outline—the drawable letter form—also becomes pixels. Size and antialiasing choices are especially visible in small letters.
 
 <a id="reading-figure-2"></a>
 
@@ -114,11 +122,17 @@ Coverage and colour calculation are distinct concerns, even when they belong to 
 
 ## Rendering involves several decisions
 
-Coverage still leaves colour, opacity and compositing order to decide. Compositing combines incoming colours with those already drawn. Swapping translucent shapes may change the result. Consistent rendering also requires coordinate conventions, path fill rules and clipping to the output area. Rasterization connects a geometric description with the particular screen or image file that will display it.
+Compositing combines a new shape with the background already drawn. In ordinary painting over earlier content, an opaque shape covers the overlap while a translucent shape mixes with it. Reordering the shapes can change the colour of the same pixels. Outlines alone are therefore insufficient: drawing order and mixing rules also matter. The SVG specification calls this ordering the painters model: what has already been painted becomes the next operation’s background.
+
+In the SVG example, a parser—the program that reads the document structure—extracts a rectangle starting at (1, 2), ten units wide and twenty high. The viewport, or output region, measures 100 × 50; user units are coordinates within the document. The parser returns a path, an outline, and its fill. This is geometry ready for later drawing, rather than finished screen pixels.
 
 <a id="reading-connection-pdf-print"></a>
 
-[PDF](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-content) is a practical document format combining vector geometry and raster images.
+In [PDF](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-content), a finished-page format, text or line outlines can sit beside a photograph. Output maps them to one pixel grid despite their different original representations.
+
+<a id="reading-connection-html-dom"></a>
+
+[HTML layout](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-content) determines an image’s display space without creating details missing from a source raster. Display size and representation are separate choices.
 
 <a id="reading-figure-3"></a>
 
@@ -126,11 +140,18 @@ Coverage still leaves colour, opacity and compositing order to decide. Compositi
 
 The same shapes occupy the same positions but are painted in the reverse order. Here the final opaque shape covers the overlap; with translucent shapes, order affects the mixed colour in that region.
 
+<a id="reading-quote-4"></a>
+
+> SVG uses a "painters model" of rendering.
+
+[SVG uses…](https://www.w3.org/TR/SVG2/render.html#:~:text=SVG%20uses%20a%20%22painters%20model%22%20of%20rendering).
+
+
 <a id="reading-example-raster-vector-lmx-1"></a>
 
 ### SVG becomes one path
 
-svgSource contains a 10 × 20 rectangle at (1, 2) in a 100 × 50 SVG.
+svgSource describes a rectangle at (1, 2), ten units wide and twenty high, inside a 100 × 50 SVG. This step extracts the shape description for later drawing.
 
 ```lmx
 diagram :@image.svg\libsvgtiny\struct_svgtiny_diagram image.svg\svgtiny_create()
@@ -153,7 +174,9 @@ The parser returns geometry and fill; no screen pixels are drawn yet.
 
 ## One rectangle, two scales
 
-The example SVG places a rectangle at (1, 2), with width 10 and height 20, inside a 100 × 50 viewport, the output region. These numbers describe geometry. A viewBox, the SVG’s logical coordinate region, can map that geometry to another output size. Stroke width and rounding onto the screen grid are later decisions; a larger viewport does not add points to the rectangle description.
+The viewBox defines the logical SVG coordinate region that must fit into the viewport. The same coordinates can therefore appear at different physical sizes. The rectangle remains 10 × 20 in its own units; mapping determines how many screen pixels it occupies. The SVG specification below states the viewport’s role.
+
+Once the size is chosen, drawing still needs a boundary. Clipping keeps only the part of a shape inside the permitted region. The canvas—the grid receiving colours—is 4 × 3 in the olive example. A rectangle at (−1, 1), sized 3 × 2, crosses its left edge; clipping leaves four pixels. A negative coordinate is valid geometry, but must not become a write before the canvas memory begins.
 
 <a id="reading-quote-3"></a>
 
@@ -166,7 +189,7 @@ The example SVG places a rectangle at (1, 2), with width 10 and height 20, insid
 
 ### Geometry clips to the canvas
 
-The canvas is filled with one colour before drawing.
+The canvas is filled with one colour before the call, making changed pixels easy to distinguish from the background.
 
 ```lmx
 pixels :[12]uint
@@ -185,15 +208,21 @@ Full example: [more\_systems\_olive\_clipped\_rect.lm3](../read.html?doc=docs%2F
 
 Four pixels of the 3 × 2 rectangle remain on the canvas.
 
-## Checking clipping cell by cell
+## From an outline to simple pieces
 
-Clipping restricts drawing to an allowed region. The olive rectangle starts at (−1, 1) and measures 3 × 2, partly beyond the left edge of a 4 × 3 canvas. Exactly four pixels remain: two columns and two rows. This small scene makes the contract visible. A negative geometric coordinate can be meaningful without becoming an access before the pixel buffer.
+A complicated outline is often easier to process in small pieces. Tessellation, dividing a surface into simple elements, turns a 2 × 2 square into two triangles in the final example. They must cover the original region without unwanted overlap: their areas still sum to four. The tessellator, the operation performing this division, returns geometry for later use.
+
+Those triangles can then be drawn or used in geometric tests. Division itself neither chooses a colour nor displays an image. The complete path is now visible: describing the shape, preparing simple pieces, clipping, rasterization and compositing. Each step supplies information needed by the next.
+
+<a id="reading-connection-collisions"></a>
+
+Triangle subdivision also helps [collision detection](../read.html?doc=html/reading/collisions.en.md&lang=en#reading-content), finding intersections. Contact geometry and the picture’s final colours answer different questions.
 
 <a id="reading-example-raster-vector-lmx-3"></a>
 
 ### A square becomes triangles
 
-The contour lists four corners of a 2 × 2 square.
+The contour, a closed outline, lists the four corners of a 2 × 2 square. It is to be represented by simple triangles without changing the covered region.
 
 ```lmx
 contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]
@@ -217,7 +246,7 @@ The tessellator returns two triangles; the full example also checks total area 4
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Images, interfaces and games / Pixels and shapes](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-pictures) · [How PDF preserves the arrangement of text and pictures on a page](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-connection-raster-vector) · [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-raster-vector)
+**Back to Reading for the Curious:** [Images, interfaces and games / Pixels and shapes](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-pictures) · [How PDF preserves the arrangement of text and pictures on a page](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-connection-raster-vector) · [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-raster-vector) · [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-raster-vector) · [How fonts turn characters into shapes and lines on the screen](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-connection-raster-vector) · [How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en#reading-connection-raster-vector)
 
 <details>
 <summary>Back to the full reference (52)</summary>
@@ -313,6 +342,10 @@ Sources, translations and rights
 
 3. SVG 2: coordinate systems — [All SVG content is drawn inside SVG viewports…](https://www.w3.org/TR/SVG2/coords.html#Introduction).
 
+<a id="reading-source-4"></a>
+
+4. SVG 2 — The painters model — [SVG uses…](https://www.w3.org/TR/SVG2/render.html#:~:text=SVG%20uses%20a%20%22painters%20model%22%20of%20rendering).
+
 <details>
 <summary>Related materials (56)</summary>
 
@@ -379,5 +412,7 @@ Sources, translations and rights
 Wikipedia contributors: [Rasterisation — contributors and revision history](https://en.wikipedia.org/wiki/Rasterisation?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 W3C: [SVG 2: coordinate systems](https://www.w3.org/TR/SVG2/coords.html). [Source terms](https://www.w3.org/TR/SVG2/coords.html#Introduction).
+
+W3C: [SVG 2 — The painters model](https://www.w3.org/TR/SVG2/render.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

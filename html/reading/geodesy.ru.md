@@ -94,17 +94,19 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Измерения, пространство и обучение / Карты и координаты](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-earth) · [Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-connection-geodesy) · [Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru#reading-connection-geodesy)
+**К разделам занимательного чтения:** [Измерения, пространство и обучение / Карты и координаты](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-earth) · [Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-connection-geodesy) · [Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru#reading-connection-geodesy) · [Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-connection-geodesy) · [Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-connection-geodesy) · [Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-connection-geodesy)
 
 <a id="reading-content"></a>
 
 # Как geodesics определяют расстояния и направления на Земле
 
-Geodesic — кратчайший путь по поверхности в рассматриваемой области. Для Земли задача сложнее прямой линии на бумаге: поверхность искривлена, а карта добавляет собственные искажения.
+Geodesy изучает форму Земли и способы определять положение на ней. Geodesic — линия на поверхности, у которой достаточно малые участки являются кратчайшими путями между своими концами. Чтобы проложить дальний маршрут, недостаточно нарисовать прямую на карте: сначала выбирают поверхность, по которой измеряется путь.
 
-## Какая Земля участвует в вычислении
+## Модель Земли задаёт геометрию
 
-Sphere приближённо описывает форму Земли; ellipsoid учитывает её сплюснутость. Latitude и longitude — угловые координаты, а не обычные расстояния по плоской сетке. Разность одного градуса longitude означает разные расстояния на разных широтах. Поэтому вычислять большой маршрут обычной формулой расстояния между двумя парами градусов нельзя без оценки полученной ошибки.
+Sphere — поверхность шара — даёт простое приближение. Oblate ellipsoid — сплюснутая у полюсов поверхность вращения эллипса — лучше учитывает форму Земли. Latitude, широта, задаёт угловое положение к северу или югу от equator, экватора; longitude, долгота, — к востоку или западу от начального meridian, линии через полюса.
+
+Одинаковая разность longitude соответствует разным расстояниям на разных широтах. Исторически такие расстояния связывали через triangulation networks: сети треугольников с измеренными углами и опорными сторонами. Вычисление по двум парам градусов тоже нуждается в модели поверхности.
 
 <a id="reading-figure-1"></a>
 
@@ -119,13 +121,26 @@ Sphere приближённо описывает форму Земли; ellipsoi
 перевод [Изучение geodesics на ellipsoid возникло в связи с…](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text).
 
 
-## Два вопроса к маршруту
+<a id="reading-quote-4"></a>
 
-Inverse geodesic problem получает две точки и определяет расстояние с направлениями. Direct geodesic problem получает начальную точку, направление и длину пути, а возвращает конечную точку. У границы смены даты longitude меняет знак, хотя маршрут может быть коротким. Корректный алгоритм должен учитывать геометрию, а не только видимую разность чисел.
+> Geodesics также являются наиболее прямыми кривыми на поверхности.
+
+перевод [Geodesics также…](https://proj.org/en/stable/geodesic.html#introduction).
+
+
+## Два взаимных вопроса о пути
+
+Inverse geodesic problem получает две точки и находит расстояние и направления. Direct geodesic problem получает начало, направление и расстояние, а находит конец пути. Azimuth, или bearing, — угол направления от севера; 90° указывает на восток.
+
+На sphere geodesics идут по great circles — окружностям, плоскость которых проходит через центр шара. На ellipsoid геометрия сложнее. Даже смена знака longitude около линии смены даты не говорит о длине пути: соседние точки могут иметь числа около +180° и −180°.
 
 <a id="reading-connection-astronomy"></a>
 
-Для [astronomy](../read.html?doc=html/reading/astronomy.ru.md&lang=ru#reading-content) положение наблюдателя на Земле связывает глобальную систему координат с локальным небом.
+Для [astrometry — измерения небесных положений](../read.html?doc=html/reading/astronomy.ru.md&lang=ru#reading-content) место наблюдателя задаёт местный горизонт. Путь по Земле и направление на небо используют согласованные координаты.
+
+<a id="reading-connection-vectors-transforms"></a>
+
+[Vectors и transformations](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content) помогают различить сам объект и набор чисел, которым он описан. Перед сравнением координат нужно согласовать их систему и единицы.
 
 <a id="reading-figure-2"></a>
 
@@ -140,13 +155,26 @@ Inverse geodesic problem получает две точки и определя�
 перевод [Если считать Землю sphere, её geodesics являются great…](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text).
 
 
-## Координаты приходят с условиями
+<a id="reading-quote-3"></a>
 
-Datum задаёт привязку системы координат к Земле: опорную модель её формы и правила отсчёта положения. Высота при этом может измеряться относительно разных поверхностей. Сообщения NMEA передают значения вместе с признаками качества и другими полями. Прежде чем рисовать точку, нужно разобрать формат, единицы и состояние измерения. Количество десятичных знаков показывает формат записи; само по себе оно не доказывает точности приёмника.
+> Решить inverse geodesic problem.
+
+перевод [Решить inverse geodesic problem…](https://geographiclib.sourceforge.io/html/C/geodesic_8h.html#:~:text=Solve%20the%20inverse%20geodesic%20problem.).
+
+
+## Координаты требуют привязки
+
+Datum связывает систему координат с Землёй: задаёт опорную поверхность и правила отсчёта положения. WGS84 — широко используемая система такой привязки; ниже взяты параметры её ellipsoid. Высота может отсчитываться от другой поверхности и требует собственного пояснения.
+
+Много digits — десятичных знаков в записи — ещё не означает точное измерение. Quality indicators сообщают о состоянии решения приёмника. Отдельно от измерительной точности можно проверить геометрическое вычисление на простом маршруте вдоль equator, экватора.
 
 <a id="reading-connection-geodata"></a>
 
-[Geodata](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-content) переносит координаты вместе с описанием CRS, без которого слои карты могут не совместиться.
+[GIS — система географических данных](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-content) переносит координаты вместе с CRS, coordinate reference system, описанием их единиц и привязки. Без него два слоя карты нельзя осмысленно совместить.
+
+<a id="reading-connection-sensor-fusion"></a>
+
+Quality indicators можно использовать при [sensor fusion — совместной оценке по наблюдениям](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-content). При этом сначала согласуют координатную привязку, единицы и время каждого положения.
 
 <a id="reading-figure-3"></a>
 
@@ -158,7 +186,7 @@ Datum задаёт привязку системы координат к Зем�
 
 ### Один degree longitude
 
-earth и output doubles объявлены; coordinates задаются в degrees.
+earth получает радиус экватора и flattening, меру сплюснутости WGS84 ellipsoid. Выходные double переменные заранее объявлены; координаты заданы в degrees.
 
 ```lmx
 geo.geod_init(@earth 6378137.0 1.0 / 298.257223563)
@@ -167,7 +195,7 @@ Standard\assert(math.fabs(distance - 111319.49079327357) < 1e-6)
 Standard\assert(math.fabs(bearing - 90.0) < 1e-12)
 ```
 
-На экваторе получается около 111 319.491 m и azimuth 90°.
+Изменение longitude на 1° вдоль экватора даёт около 111 319.491 m. Направление 90° соответствует востоку.
 
 Полный пример: [geodesic-equator-roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=ru#line-15).
 
@@ -177,22 +205,21 @@ Standard\assert(math.fabs(bearing - 90.0) < 1e-12)
 
 На экваторе получается около 111 319.491 m и azimuth 90°.
 
-## Один degree на экваторе можно проверить обратно
+## Проверить маршрут в обе стороны
 
-На выбранном WGS84 ellipsoid маршрут от (0°, 0°) к (0°, 1°) имеет length около 111 319.491 m и начальный azimuth 90°. Azimuth — направление, отсчитанное от севера. Inverse problem получает length и направления из двух точек; direct problem восстанавливает конечную точку по началу, направлению и length. Это полезная взаимная проверка, но та же длина одного degree longitude не сохраняется на другой latitude.
+На выбранном ellipsoid путь от (0°, 0°) к (0°, 1°) имеет длину около 111 319.491 m и начальный azimuth 90°. Inverse calculation получает их из двух точек. Direct calculation затем возвращает конечную точку из начала и этих двух результатов.
 
-<a id="reading-quote-3"></a>
+Такой круговой тест связывает числа с задачей. Он не делает длину одного degree longitude универсальной константой: при другой latitude геометрия изменится. Важно также, что здесь интерфейс ожидает degrees, а не radians — углы в единицах отношения длины дуги к радиусу.
 
-> Решить inverse geodesic problem.
+<a id="reading-connection-spatial-index"></a>
 
-перевод [Решить inverse geodesic problem…](https://geographiclib.sourceforge.io/html/C/geodesic_8h.html#:~:text=Solve%20the%20inverse%20geodesic%20problem.).
-
+Для поиска ближайших мест [spatial index — отбор по областям](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-content) сначала сокращает список. Затем расстояния до кандидатов можно вычислить на том же ellipsoid, что и исходные координаты.
 
 <a id="reading-example-geodesy-lmx-2"></a>
 
 ### Вернуться к конечной точке
 
-Используются distance и bearing предыдущего inverse call.
+Берём distance и bearing, найденные предыдущим inverse calculation, и ту же модель earth.
 
 ```lmx
 geo.geod_direct(@earth 0.0 0.0 bearing distance @latitude @longitude @endBearing)
@@ -200,7 +227,7 @@ Standard\assert(math.fabs(latitude) < 1e-12)
 Standard\assert(math.fabs(longitude - 1.0) < 1e-12)
 ```
 
-Direct calculation восстанавливает latitude 0°, longitude 1°.
+Возвращаются latitude 0° и longitude 1°. Это проверяет согласованность двух взаимных постановок.
 
 Полный пример: [geodesic-equator-roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=ru#line-19).
 
@@ -210,15 +237,17 @@ Direct calculation восстанавливает latitude 0°, longitude 1°.
 
 Direct calculation восстанавливает latitude 0°, longitude 1°.
 
-## NMEA coordinates требуют преобразования
+## Как из сообщения получить положение
 
-NMEA sentence — строка обмена навигационными данными — содержит не только latitude и longitude, но и признак valid fix, времени и checksum. В RMC-примере 4807.038 означает 48 degrees и 7.038 minutes, то есть 48.1173°, а не 4807.038°. Hemisphere задаёт знак. Сначала проверяют sentence и статус fix, затем переводят coordinates; успешный parsing ещё не доказывает точность самого измерения.
+NMEA sentence — текстовое сообщение навигационного прибора. RMC обозначает один из типов таких сообщений. В нём есть время, положение, valid fix — признак действительного решения — и checksum, число для обнаружения повреждения сообщения.
+
+Запись 4807.038 означает 48 degrees и 7.038 minutes; minute здесь равна 1/60 degree. Получается 48.1173°. Hemisphere, обозначение полушария, задаёт знак. Сначала проверяют сообщение и valid fix, затем переводят координаты; успешное чтение формата не доказывает точности прибора.
 
 <a id="reading-example-geodesy-lmx-3"></a>
 
 ### Прочитать NMEA coordinates
 
-sentence — RMC fixture со временем 12:35:19 и valid fix.
+sentence содержит подготовленное RMC-сообщение со временем 12:35:19 и признаком valid fix.
 
 ```lmx
 fix :geo.minmea\struct_minmea_sentence_rmc
@@ -229,7 +258,7 @@ Standard\assert(math.fabs(geo.minmea_tocoord(@(fix\longitude)) - 11.5166666667) 
 Standard\assert(fix\time\hours = 12 && fix\time\minutes = 35 && fix\time\seconds = 19)
 ```
 
-tocoord переводит degrees/minutes в decimal degrees.
+tocoord переводит degrees/minutes в decimal degrees; время и обе координаты проверяются отдельно.
 
 Полный пример: [more\_science\_gps\_position.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gps_position.lm3&lang=ru#line-9).
 
@@ -241,7 +270,7 @@ tocoord переводит degrees/minutes в decimal degrees.
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Измерения, пространство и обучение / Карты и координаты](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-earth) · [Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-connection-geodesy) · [Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru#reading-connection-geodesy)
+**К разделам занимательного чтения:** [Измерения, пространство и обучение / Карты и координаты](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-earth) · [Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-connection-geodesy) · [Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru#reading-connection-geodesy) · [Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-connection-geodesy) · [Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-connection-geodesy) · [Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-connection-geodesy)
 
 <details>
 <summary>К разделам полной справки (84)</summary>
@@ -357,6 +386,10 @@ tocoord переводит degrees/minutes в decimal degrees.
 
 3. GeographicLib C: geod\_inverse — перевод [Решить inverse geodesic problem…](https://geographiclib.sourceforge.io/html/C/geodesic_8h.html#:~:text=Solve%20the%20inverse%20geodesic%20problem.).
 
+<a id="reading-source-4"></a>
+
+4. PROJ: geodesic calculations — перевод [Geodesics также…](https://proj.org/en/stable/geodesic.html#introduction).
+
 <details>
 <summary>Связанные материалы (88)</summary>
 
@@ -455,5 +488,7 @@ tocoord переводит degrees/minutes в decimal degrees.
 Wikipedia contributors: [Geodesics on an ellipsoid — авторы и история изменений](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Charles F. F. Karney: [GeographicLib C: geod\_inverse](https://geographiclib.sourceforge.io/html/C/geodesic_8h.html). [Условия источника](https://geographiclib.sourceforge.io/html/C/geodesic_8h.html).
+
+PROJ contributors: [PROJ: geodesic calculations](https://proj.org/en/stable/geodesic.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

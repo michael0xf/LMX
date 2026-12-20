@@ -573,21 +573,27 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Звук, сигналы и передача / Цифровой звук](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-audio) · [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-audio-formats) · [Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-connection-audio-formats) · [Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-connection-audio-formats)
+**К разделам занимательного чтения:** [Звук, сигналы и передача / Цифровой звук](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-audio) · [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-audio-formats) · [Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-connection-audio-formats) · [Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-connection-audio-formats) · [Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-connection-audio-formats)
 
 <a id="reading-content"></a>
 
 # Как audio codecs и containers сохраняют и восстанавливают звук
 
-Audio codec — способ кодирования и восстановления звука. Container — оболочка, которая хранит потоки и их описание. Чтобы снова получить слышимый звук, нужно знать и способ decoding, и формат полученных samples: channels, sample rate и representation каждого значения.
+Звуковой файл должен сообщить не только числа, но и способ их чтения. Audio codec задаёт правила кодирования и восстановления звука. Container хранит streams, последовательности данных, и описание их устройства. После decoding — восстановления данных — приложение получает samples, значения звукового сигнала, и должно узнать, каким моментам и channels, отдельным сигналам записи, они принадлежат.
 
 ## Содержимое и упаковка
 
-WAV может содержать разные audio representations, хотя часто встречается с PCM, pulse-code modulation: каждый sample записан числом, представляющим амплитуду. FLAC использует lossless encoding, а MP3 и Vorbis — другие способы описать audio stream. Расширение файла ещё не задаёт sample format. Decoder должен узнать число channels, sample rate, bit depth и расположение data; приложение должно сохранить смысл этих параметров при передаче samples дальше.
+WAV — формат звукового container. Часто внутри него PCM, pulse-code modulation: последовательная запись амплитуды числовыми samples. Sample rate сообщает число samples каждого channel за секунду, bit depth — точность их численного представления. LPCM в цитате означает linear PCM, где соседние числовые уровни соответствуют равным изменениям амплитуды.
+
+Но WAV может хранить и другую запись. Поэтому decoder, программа восстановления, читает содержимое header, заголовка, а не угадывает способ decoding по расширению. Audio bitstream в статье — поток bits, содержащий звук по правилам выбранного формата. Узнав эти правила, можно получить samples и передать их следующему звену без изменения смысла.
 
 <a id="reading-connection-digital-audio"></a>
 
-После decoding остаются [digital audio samples](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-content); их частота и channels определяют дальнейшую обработку.
+[Digital audio](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-content) подробнее разбирает, как samples разных channels образуют один audio frame, набор значений общего момента.
+
+<a id="reading-connection-files-paths"></a>
+
+[File path](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-content) помогает найти файл, но его расширение не заменяет чтение header. Имя и действительный формат звука — разные сведения.
 
 <a id="reading-figure-1"></a>
 
@@ -604,11 +610,13 @@ Container и codec сообщают, как получить PCM samples и пр
 
 ## Что сохраняется при сжатии
 
-Lossless compression восстанавливает исходные sample values; FLAC относится к этому подходу. Lossy compression, например MP3, допускает изменения, сокращая объём. Bitrate — число encoded bits на секунду — описывает расход данных, но не заменяет качество исходной записи и настройки codec. Повторное lossy encoding не возвращает уже потерянные детали. Сравнение decoded PCM позволяет отделить изменение звука от различий metadata или упаковки.
+Lossless compression позволяет точно восстановить исходные значения samples; так работает FLAC. Lossy compression допускает их изменение ради меньшего потока; к этому семейству относятся MP3 и Vorbis. Bitrate — число закодированных bits за секунду — описывает расход данных, но сам по себе не измеряет качество. Повторное lossy encoding может добавить новые изменения и не возвращает прежние подробности. Timestamp, отметка времени, добавляет ещё одно измерение: она позволяет соотнести звук с video на общей шкале.
+
+Следующая выдержка называет ADPCM, adaptive differential pulse-code modulation: способ сохранять звук через адаптивно кодируемые различия, один из вариантов содержимого WAV. Она уточняет исходную мысль: container и codec нужно узнавать отдельно. Metadata — названия, метки и другие описательные данные — тоже могут различаться, даже если после decoding получаются одинаковые samples.
 
 <a id="reading-connection-compression"></a>
 
-[Compression](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-content) объясняет, почему размер файла не совпадает с объёмом восстановленных samples.
+[Compression](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-content), сокращение представления данных, объясняет разницу между небольшим файлом и большим рядом восстановленных samples. Lossless и lossy выбирают разные требования к этому ряду.
 
 <a id="reading-figure-3"></a>
 
@@ -625,11 +633,13 @@ Lossless compression восстанавливает исходные sample valu
 
 ## Воспроизведение требует общего времени
 
-Кроме правильных чисел нужны timestamps — отметки времени воспроизведения. Они помогают синхронизировать речь и изображение, перематывать запись и обрабатывать пропуски. Загрузка всего файла и потоковое чтение предъявляют разные требования к памяти. Практическая цепочка включает разбор container, decoder, очереди готовых данных и устройство вывода; сбой любого звена может проявиться как задержка.
+Правильные samples нужны ещё и в правильное время. Timestamp соотносит порцию данных с общей шкалой воспроизведения, например чтобы движение губ совпало с речью. Потоковое чтение готовит данные частями; buffer, область памяти для очередной порции, удерживает их до вывода. Задержка может появиться при чтении container, работе decoder или ожидании в очереди.
+
+Первый пример временно убирает устройство вывода и проверяет сам путь записи: четыре mono samples, то есть один channel, записываются в WAV и читаются обратно. PCM16 означает 16 bits на sample, поэтому полезные данные занимают восемь bytes. Round trip — запись с обратным чтением — сравнивает именно эти значения, не требуя, чтобы все bytes нового файла совпали с каким-либо другим WAV.
 
 <a id="reading-connection-video-frames"></a>
 
-У [video frames](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-content) есть своё время показа; decoder может восстанавливать их в другом порядке.
+[Video frames](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-content), отдельные картинки последовательности, имеют время показа, которое может отличаться от порядка их восстановления. Синхронизация со звуком следует времени показа.
 
 <a id="reading-figure-2"></a>
 
@@ -641,7 +651,7 @@ Lossless compression восстанавливает исходные sample valu
 
 ### WAV round trip в памяти
 
-Подготовлены PCM16 mono samples [−1000,0,1000,2000], 8 kHz.
+Подготовлены четыре mono PCM16 samples [−1000,0,1000,2000] при sample rate 8 kHz. Они служат исходной точкой для записи и обратного чтения.
 
 ```lmx
 Standard\assert(audio.dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
@@ -665,7 +675,9 @@ Writer и reader сохраняют все восемь bytes исходного
 
 ## Сравнивать нужно decoded samples
 
-WAV и FLAC fixtures содержат четыре одинаковых mono samples: [−1000, 0, 1000, 2000] при 8 kHz. Сравнение decoded samples проверяет сохранение звука независимо от заголовков и упаковки. Lossless codec, обратимый способ сжатия, должен восстановить эти значения. Два корректных файла могут иметь разные bytes из-за metadata или другого encoding, оставаясь одинаковыми после decoding.
+Теперь те же четыре значения [−1000, 0, 1000, 2000] приходят из FLAC fixture — заранее подготовленного файла примера. Sample rate 8 kHz означает 8 000 samples каждого channel за секунду. Совпавший decoded PCM, восстановленная последовательность значений, подтверждает сохранение звука независимо от упаковки и metadata.
+
+Audio frame содержит по одному sample каждого channel за один момент; у mono frame и отдельный sample совпадают по числу значений. После четырёх frames следующий вызов чтения возвращает ноль, потому что данные закончились. Это EOF, end of file, нормальный конец доступной записи; ошибку decoding нужно различать с ним по правилам конкретного API.
 
 <a id="reading-quote-3"></a>
 
@@ -678,7 +690,7 @@ WAV и FLAC fixtures содержат четыре одинаковых mono sam
 
 ### FLAC возвращает те же samples
 
-SystemsFixtures содержит согласованный маленький FLAC файл.
+SystemsFixtures предоставляет маленький FLAC с теми же samples. Результат его чтения можно сравнить с предыдущим WAV round trip.
 
 ```lmx
 decoder :@audio.dr_flac\drflac audio.dr_flac\drflac_open_memory(@(SystemsFixtures\flac[0]) length(SystemsFixtures\flac) 0)
@@ -702,13 +714,22 @@ audio.dr_flac\drflac_close(decoder)
 
 ## Формат результата тоже часть decoding
 
-MP3 или Vorbis decoding не означает, что приложение обязано сразу получить signed 16-bit PCM. Decoder может выдавать float samples; дальнейший перевод в integer требует rounding и ограничения диапазона. Sample rate и число channels также надо брать из результата. Иначе правильные samples можно воспроизвести с неправильной скоростью или перепутать stereo channels. EOF — конец доступных frames — проверяют отдельно от ошибки decoding.
+Формат внутри codec и формат результата decoder тоже могут различаться. Float samples используют числа с плавающей точкой; signed integer PCM — целые со знаком. Decoder может выдать float даже тогда, когда исходное содержание описывается целочисленными значениями. Для FLAC документация отдельно уточняет ограничение самого формата: floating-point samples он не хранит. Это не запрещает приложению представить восстановленные числа как float.
+
+Последний пример выполняет отдельную conversion, смену численного представления: float → PCM16. Нужно округление и ограничение допустимым диапазоном; положительный предел 32767 отличается от модуля отрицательного −32768. Sample rate и число channels при этом не меняются автоматически. Получение нужных чисел, их представление в памяти и воспроизведение вовремя — три части одной цепочки.
+
+<a id="reading-quote-4"></a>
+
+> FLAC не поддерживает floating point samples.
+
+перевод [FLAC не…](https://xiph.org/flac/faq.html#:~:text=FLAC%20does%20not%20support%20floating%20point%20samples).
+
 
 <a id="reading-example-audio-formats-lmx-3"></a>
 
 ### Output decoder имеет формат
 
-Это conversion float → PCM16, не запуск полного MP3 decoder.
+Фрагмент отдельно переводит уже имеющиеся float samples в PCM16. Полный MP3 decoder здесь не запускается.
 
 ```lmx
 samples :[]float [-1.0, -0.5, 0.0, 0.5, 1.0]
@@ -730,7 +751,7 @@ Standard\assert(pcm[3] = 16384 && pcm[4] = 32767)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Звук, сигналы и передача / Цифровой звук](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-audio) · [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-audio-formats) · [Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-connection-audio-formats) · [Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-connection-audio-formats)
+**К разделам занимательного чтения:** [Звук, сигналы и передача / Цифровой звук](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-audio) · [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-audio-formats) · [Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-connection-audio-formats) · [Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-connection-audio-formats) · [Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-connection-audio-formats)
 
 <details>
 <summary>К разделам полной справки (200)</summary>
@@ -976,6 +997,10 @@ Standard\assert(pcm[3] = 16384 && pcm[4] = 32767)
 <a id="reading-source-3"></a>
 
 3. dr\_wav: writing — перевод [dr\_wav может также записывать WAV files…](https://github.com/mackron/dr_libs/blob/master/dr_wav.h#L59-L60).
+
+<a id="reading-source-4"></a>
+
+4. FLAC FAQ — Supported sample types — перевод [FLAC не…](https://xiph.org/flac/faq.html#:~:text=FLAC%20does%20not%20support%20floating%20point%20samples).
 
 <details>
 <summary>Связанные материалы (567)</summary>
@@ -1554,5 +1579,7 @@ Standard\assert(pcm[3] = 16384 && pcm[4] = 32767)
 Wikipedia contributors: [WAV — авторы и история изменений](https://en.wikipedia.org/wiki/WAV?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 David Reid: [dr\_wav: writing](https://github.com/mackron/dr_libs/blob/master/dr_wav.h). [Public domain](https://github.com/mackron/dr_libs/blob/master/dr_wav.h#L1-L3).
+
+Xiph.Org Foundation: [FLAC FAQ — Supported sample types](https://xiph.org/flac/faq.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

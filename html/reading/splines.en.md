@@ -11,27 +11,52 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Numbers and numerical methods / Functions and numerical geometry](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-functions) · [How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-connection-splines) · [How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-connection-splines)
+**Back to Reading for the Curious:** [Numbers and numerical methods / Functions and numerical geometry](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-functions) · [How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-connection-splines) · [How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-connection-splines) · [How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en#reading-connection-splines) · [How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-connection-splines) · [How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-connection-splines)
 
 <a id="reading-content"></a>
 
 # How control points shape a smooth spline curve
 
-A spline joins coordinated curve pieces. Control points let us adjust its shape without manually specifying every position along the line.
+A spline is a curve assembled from joined pieces. Instead of specifying hundreds of positions along a line, we provide a smaller controlling structure and let a library compute intermediate positions. This can describe a drawn outline, a curve fitted to measurements or a path of motion.
 
-## Control points need not lie on the curve
+## Points guide the shape
 
-A B-spline position is a weighted combination of control points, with weights changing along a parameter. The control polygon helps explain the shape, but the curve generally does not pass through every control point. Interpolation is a separate problem: constructing a representation that passes through specified data points.
+Control points guide the curve’s shape. In a B-spline, a type of spline with local weights, each position is a weighted combination of those points. A parameter, a number selecting a position along the curve, changes their contributions.
+
+The curve generally does not pass through every control point. Interpolation addresses a different question: constructing a curve that passes through given data points. That curve’s control points may lie elsewhere.
 
 <a id="reading-connection-elementary-functions"></a>
 
-[Elementary functions](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-content) have a direct formula; splines suit shapes described by pieces and control points.
+Each polynomial piece uses [elementary functions, basic mathematical relationships](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-content). A spline joins those pieces into a more flexible shape.
 
 <a id="reading-figure-1"></a>
 
 ![A control polygon and a smooth curve](images/splines-1.en.svg)
 
 The control polygon guides the shape; the spline need not pass through every control point.
+
+<a id="reading-quote-3"></a>
+
+> B-Splines of any degree and dimensionality
+
+[B-Splines of any degree and dimensionality…](https://github.com/msteinbeck/tinyspline#features).
+
+
+## How the pieces join
+
+Each piece is a polynomial, a sum of powers of the parameter with coefficients. Its degree, the largest power, affects the possible shape: degree one gives straight pieces and degree three gives cubic pieces. A knot vector is an ordered list of parameter values marking intervals. Multiplicity counts repetitions of a knot and affects how smoothly pieces join.
+
+Basis functions supply the control-point weights. Each B-spline basis function acts over a limited interval, so moving a point changes a local part of the shape. A derivative describes change along the parameter. C2 smoothness means that the curve and its first two derivatives join continuously; this is the smoothness SciPy specifies for cubic interpolation.
+
+<a id="reading-connection-vectors-transforms"></a>
+
+Control points have coordinates, so a [transformation, a coordinate conversion](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content), can move or rotate the curve together with its controlling structure.
+
+<a id="reading-figure-2"></a>
+
+![Local contributions](images/splines-2.en.svg)
+
+Overlapping local weights show which control points contribute to a portion of the curve.
 
 <a id="reading-quote-1"></a>
 
@@ -42,19 +67,32 @@ Knots and their multiplicities control how curve pieces join, while basis functi
 [the continuity of the function and its derivatives…](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
 
 
-## Local influence simplifies editing
+<a id="reading-quote-4"></a>
 
-Basis functions determine each point’s contribution along the curve. Each B-spline basis function is nonzero over only a limited interval, so moving one control point affects only associated portions. A knot vector is an ordered sequence of parameter values dividing these intervals. Polynomial degree and knot multiplicity, the number of times a knot repeats, affect smoothness. These describe mathematical structure, not merely the number of visible points.
+> Piecewise cubic interpolator to fit values (C2 smooth).
 
-<a id="reading-connection-vectors-transforms"></a>
+[Piecewise cubic…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicSpline.html#scipy.interpolate.CubicSpline).
 
-Control points have coordinates, so the resulting shape can use the space's [transformations](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content).
 
-<a id="reading-figure-2"></a>
+## Shape and travel speed are separate choices
 
-![Local contributions](images/splines-2.en.svg)
+Equal parameter steps can cover different distances along a curve. Arc length measures the distance travelled. Constant-speed movement relates the parameter to accumulated arc length; drawing instead samples enough positions to show the bends smoothly.
 
-Overlapping local weights show which control points contribute to a portion of the curve.
+The same spline is therefore useful in CAD, computer-aided design of shapes, and in data processing. Curve fitting selects a shape from measurements, while numerical differentiation estimates its rate of change. We will begin with the simplest shape so every value can be checked by hand.
+
+<a id="reading-connection-integration"></a>
+
+Arc length can be obtained through [integration, accumulating small contributions along a curve](../read.html?doc=html/reading/integration.en.md&lang=en#reading-content). Constant-speed travel therefore needs distances as well as evaluated spline points.
+
+<a id="reading-connection-optimization"></a>
+
+Curve fitting can use [optimization, parameter selection based on error](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-content). It can approximate noisy observations, whereas interpolation specifically requires passing through the given points.
+
+<a id="reading-figure-3"></a>
+
+![Equal parameter steps can travel different distances](images/splines-3.en.svg)
+
+Both rows show the same curve. Upper markers use equal parameter steps and have uneven spacing; lower markers approximately divide arc length equally, as required for constant travel speed.
 
 <a id="reading-quote-2"></a>
 
@@ -65,21 +103,11 @@ The same control-point machinery supports both shape design and analysis of meas
 [curves and surfaces through a set of control…](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
 
 
-## Equal parameter steps need not mean equal travel
-
-Uniform parameter changes may produce uneven travel speed along the curve. Constant-speed motion requires considering arc length. Drawing samples the curve to a chosen accuracy, often using more points around tight bends. Endpoints, closure and continuity between pieces deserve separate checks.
-
-<a id="reading-figure-3"></a>
-
-![Equal parameter steps can travel different distances](images/splines-3.en.svg)
-
-Both rows show the same curve. Upper markers use equal parameter steps and have uneven spacing; lower markers approximately divide arc length equally, as required for constant travel speed.
-
 <a id="reading-example-splines-lmx-1"></a>
 
 ### Two control points
 
-The control array stores two 2D points, not four 1D points.
+The control array stores two two-dimensional points consecutively: x₀, y₀, x₁, y₁.
 
 ```lmx
 spline :math.spline\tinyspline\tsBSpline math.spline\ts_bspline_init()
@@ -89,7 +117,7 @@ Standard\assert(math.spline\ts_bspline_new(2 2 1 TinySplineNative.clampedSpline(
 Standard\assert(math.spline\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative.success())
 ```
 
-Degree one connects (0,0) and (4,8) with a straight segment.
+Degree one and clamped endpoints produce the segment from (0, 0) to (4, 8). This prepares the shape; the next excerpt evaluates a point on it.
 
 Full example: [more\_science\_linear\_spline\_point.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_spline_point.lm3&lang=en#line-7).
 
@@ -99,22 +127,17 @@ Full example: [more\_science\_linear\_spline\_point.lm3](../read.html?doc=docs%2
 
 Degree one connects (0,0) and (4,8) with a straight segment.
 
-## A straight line is a tiny spline
+## A straight line makes evaluation visible
 
-With control points (0, 0) and (4, 8), degree one and clamped knots that fix the endpoints, parameter 0.25 gives (1, 2). The result can be checked without a graphics editor. Degree describes the polynomial pieces; knots and control points also determine the curve. Raising the degree alone does not guarantee a good trajectory.
+Two control points, (0, 0) and (4, 8), with degree one define a straight segment. Here clamped knots, repeated endpoint knots, make the curve end at the outer control points. Parameter 0.25 selects one quarter of the segment: (1, 2).
 
-<a id="reading-quote-3"></a>
-
-> B-Splines of any degree and dimensionality
-
-[B-Splines of any degree and dimensionality…](https://github.com/msteinbeck/tinyspline#features).
-
+Evaluation computes the point into the net object. A pointer is an address of that result in memory and remains usable only while the corresponding storage exists. Read the value before freeing net.
 
 <a id="reading-example-splines-lmx-2"></a>
 
 ### A quarter of the parameter
 
-The spline has the preceding setup and net is initialized.
+This uses the spline from the preceding excerpt; net is initialized to receive the evaluation result.
 
 ```lmx
 Standard\assert(math.spline\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative.success())
@@ -124,7 +147,7 @@ math.spline\ts_deboornet_free(@net)
 math.spline\ts_bspline_free(@spline)
 ```
 
-Parameter 0.25 gives (1,2); the result pointer is used before freeing net.
+The result is (1, 2). After checking it, the result object and the spline are released.
 
 Full example: [more\_science\_linear\_spline\_point.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_spline_point.lm3&lang=en#line-12).
 
@@ -134,15 +157,21 @@ Full example: [more\_science\_linear\_spline\_point.lm3](../read.html?doc=docs%2
 
 Parameter 0.25 gives (1,2); the result pointer is used before freeing net.
 
-## Constant-speed travel measures distance
+## The same path can have different timing
 
-Arc length measures distance along a curve and connects geometric motion to elapsed time. Equal parameter steps may cover unequal distances. A practical method measures curve segments and looks up a parameter by accumulated length. The derivative gives change per parameter and helps find a tangent, the local direction. Its magnitude is not automatically a speed per unit of time.
+Now keep the path but change its timing. Easing is a rule connecting elapsed time with progress; it can make motion begin and end gently. Smoothstep uses a smooth curve from zero to one with zero slope at both ends.
+
+After one quarter of the time it produces only 0.15625 of the path. Lerp, linear interpolation, uses this fraction to select a position between ten and thirty. This separate timing choice does not alter the B-spline’s geometry or promise constant speed.
+
+<a id="reading-connection-sprites"></a>
+
+For a [sprite, a separate object image in a scene](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content), easing can control position while frame durations control appearance. The two timelines are coordinated but serve different roles.
 
 <a id="reading-example-splines-lmx-3"></a>
 
 ### The same path, different timing
 
-This is smoothstep easing, a timing rule, not a B-spline evaluator.
+elapsed = 1 and duration = 4 specify a quarter of the time; smoothstep converts it into a fraction of the path.
 
 ```lmx
 float:
@@ -154,7 +183,7 @@ Standard\assert(fraction = 0.15625)
 Standard\assert(position = 13.125)
 ```
 
-A quarter of the time gives 0.15625 of the path, position 13.125 from 10 to 30.
+Lerp maps the fraction 0.15625 onto the segment from ten to thirty, giving 13.125.
 
 Full example: [cglm-smooth-motion.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.lm3&lang=en#line-7).
 
@@ -166,7 +195,7 @@ A quarter of the time gives 0.15625 of the path, position 13.125 from 10 to 30.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Numbers and numerical methods / Functions and numerical geometry](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-functions) · [How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-connection-splines) · [How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-connection-splines)
+**Back to Reading for the Curious:** [Numbers and numerical methods / Functions and numerical geometry](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-functions) · [How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-connection-splines) · [How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-connection-splines) · [How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en#reading-connection-splines) · [How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-connection-splines) · [How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-connection-splines)
 
 <details>
 <summary>Back to the full reference (178)</summary>
@@ -373,6 +402,10 @@ Sources, translations and rights
 
 3. TinySpline: features — [B-Splines of any degree and dimensionality…](https://github.com/msteinbeck/tinyspline#features).
 
+<a id="reading-source-4"></a>
+
+4. SciPy: CubicSpline — [Piecewise cubic…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicSpline.html#scipy.interpolate.CubicSpline).
+
 <details>
 <summary>Related materials (5)</summary>
 
@@ -388,5 +421,7 @@ Sources, translations and rights
 Wikipedia contributors: [B-spline — contributors and revision history](https://en.wikipedia.org/wiki/B-spline?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Marcel Steinbeck / TinySpline contributors: [TinySpline: features](https://github.com/msteinbeck/tinyspline). [Source terms](https://github.com/msteinbeck/tinyspline#features).
+
+SciPy community: [SciPy: CubicSpline](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicSpline.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

@@ -727,25 +727,62 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Геометрия и игровые миры](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-worlds) · [Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-connection-vectors-transforms) · [Как collision detection находит пересечения, а triangulation делит контуры](../read.html?doc=html/reading/collisions.ru.md&lang=ru#reading-connection-vectors-transforms) · [Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-connection-vectors-transforms) · [Как embeddings и vector search находят похожие слова и объекты](../read.html?doc=html/reading/embeddings.ru.md&lang=ru#reading-connection-vectors-transforms)
+<details>
+<summary>К разделам занимательного чтения (9)</summary>
+
+**index.ru.md**
+
+- [Изображения, интерфейсы и игры / Геометрия и игровые миры](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-worlds)
+
+**graphics-pipeline.ru.md**
+
+- [Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-connection-vectors-transforms)
+
+**collisions.ru.md**
+
+- [Как collision detection находит пересечения, а triangulation делит контуры](../read.html?doc=html/reading/collisions.ru.md&lang=ru#reading-connection-vectors-transforms)
+
+**splines.ru.md**
+
+- [Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-connection-vectors-transforms)
+
+**embeddings.ru.md**
+
+- [Как embeddings и vector search находят похожие слова и объекты](../read.html?doc=html/reading/embeddings.ru.md&lang=ru#reading-connection-vectors-transforms)
+
+**elementary-functions.ru.md**
+
+- [Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-connection-vectors-transforms)
+
+**astronomy.ru.md**
+
+- [Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru#reading-connection-vectors-transforms)
+
+**sensor-fusion.ru.md**
+
+- [Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-connection-vectors-transforms)
+
+**geodesy.ru.md**
+
+- [Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-connection-vectors-transforms)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как vectors, matrices и scene files описывают объекты в пространстве
 
-Vector — набор числовых компонентов, который может описывать направление или перемещение. Три числа также могут задавать точку или размер; их смысл зависит от системы координат и правил преобразования.
+Представим, что персонажу нужно пройти от одной точки до другой. Vector описывает нужное перемещение числовыми компонентами: сколько пройти вдоль каждой оси. Те же три числа могут обозначать положение или размер, поэтому их смысл задаётся не числом компонентов, а выбранной системой координат и операцией над ними.
 
 ## Точка, направление и расстояние
 
-Разность двух точек даёт vector перемещения. Его длина выражает расстояние в выбранных единицах, а normalization оставляет направление с единичной длиной. Dot product складывает попарные произведения компонентов двух vectors и даёт одно число, помогающее сравнивать их направления; в трёх измерениях cross product строит перпендикуляр. Для нулевого vector направление не определено, поэтому normalization требует отдельной обработки этого случая.
+Из конечной точки вычитают начальную и получают vector перемещения. Его длина — расстояние, а normalization делит компоненты на эту длину и оставляет unit vector: направление длиной 1. Для нулевого vector направление не определено, и делить на ноль нельзя. Dot product складывает попарные произведения компонентов; по его значению можно судить о взаимном направлении. Cross product в трёх измерениях даёт vector, перпендикулярный двум исходным.
 
-<a id="reading-connection-graphics-pipeline"></a>
-
-[Graphics pipeline](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-content) последовательно использует transformations, чтобы перейти от координат модели к изображению.
+Linear algebra изучает общие правила таких операций. Vector space — множество объектов, которые можно складывать и умножать на числа по согласованным правилам. В следующей выдержке этими объектами служат не только геометрические стрелки: tuple означает упорядоченный набор значений, sequence — последовательность, polynomial — многочлен. Это расширяет знакомую идею перемещения, не меняя её арифметическую основу.
 
 <a id="reading-connection-embeddings"></a>
 
-[Embeddings](../read.html?doc=html/reading/embeddings.ru.md&lang=ru#reading-content) используют vectors для описания объектов; это помогает отличить математические координаты от предметного смысла.
+[Embeddings](../read.html?doc=html/reading/embeddings.ru.md&lang=ru#reading-content) описывают объекты наборами чисел для сравнения их свойств. Они напоминают, почему математические координаты и смысл расстояния нужно рассматривать отдельно.
 
 <a id="reading-figure-1"></a>
 
@@ -762,11 +799,17 @@ Vector — набор числовых компонентов, который м
 
 ## Matrix меняет систему описания
 
-Matrices удобно объединяют повороты и масштабирование. Homogeneous coordinates добавляют к обычным координатам ещё одну компоненту, чтобы выразить переносы тем же способом. Последовательность умножений задаёт порядок действий. Quaternion — объект с четырьмя числовыми компонентами; его нормированную форму используют для пространственных поворотов. Здесь тоже нужны соглашения о компонентах и порядке композиции. Полезная проверка — преобразовать одну известную точку и три оси, прежде чем обрабатывать всю модель.
+Matrix — прямоугольная таблица чисел — задаёт преобразование координат. Она может повернуть или растянуть фигуру. Translation, перенос, выражается тем же умножением, если использовать homogeneous coordinates: добавить компоненту 1 у точки и 0 у направления. Поэтому перенос меняет положение точки, но не направление стрелки. Порядок умножений задаёт порядок действий; рисунок ниже показывает, как перестановка поворота и переноса меняет результат.
+
+В цитате появляется более общее понятие linear map: отображение, сохраняющее сложение и умножение на число. Если оно обратимо и каждому результату соответствует ровно один исходный объект, это isomorphism. Смысл прост: можно сменить описание, сохранив изучаемые связи. Обычный перенос точек не является linear map в исходных координатах; homogeneous representation и позволяет включить его в матричный расчёт.
+
+<a id="reading-connection-graphics-pipeline"></a>
+
+[Graphics pipeline](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-content) соединяет преобразования модели и камеры с получением pixels. Это практическое продолжение вопроса о порядке matrices.
 
 <a id="reading-connection-collisions"></a>
 
-[Collision detection](../read.html?doc=html/reading/collisions.ru.md&lang=ru#reading-content) показывает, зачем координаты объектов нужно привести к согласованному пространству.
+[Collision detection](../read.html?doc=html/reading/collisions.ru.md&lang=ru#reading-content) ищет пересечения объектов. Даже точный алгоритм даст неверный смысл, если одна форма задана в local coordinates, а другая — в world.
 
 <a id="reading-figure-3"></a>
 
@@ -783,11 +826,21 @@ Matrices удобно объединяют повороты и масштаби�
 
 ## Файл сцены переносит договорённости
 
-Форматы OBJ и glTF передают геометрию по-разному; у сцены могут быть узлы, материалы и локальные преобразования. При загрузке важно согласовать единицы длины, направление осей, порядок вершин и устройство атрибутов. Иначе корректные числа дадут зеркальный, перевёрнутый или неожиданно большой объект. Дерево сцены помогает проследить, какие преобразования наследует каждая деталь.
+Эти договорённости должны пережить запись в файл. OBJ хранит геометрию модели; glTF может также передавать дерево сцены, где node — её отдельный элемент — имеет local transform относительно родителя. Общие координаты детали получаются с учётом всей цепочки родителей. Перед загрузкой согласуют единицы длины и направления осей: иначе правильные числа дадут перевёрнутый или неожиданно большой предмет.
+
+В первом примере достаточно двух точек: start = (1, 2, 3) и target = (4, 6, 3). Разность (3, 4, 0) имеет длину 5. После normalization получаем направление (0.6, 0.8, 0), а умножение на 2 даёт step (1.2, 1.6, 0). Так направление отделяется от длины очередного шага; эта же проверка пригодится после чтения модели.
 
 <a id="reading-connection-splines"></a>
 
-[Splines](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-content) показывают ещё один геометрический объект, заданный координатами control points.
+[Splines](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-content) задают кривые через control points, точки управления их формой. У такой кривой те же вопросы о координатах, единицах и преобразованиях, что у модели.
+
+<a id="reading-connection-astronomy"></a>
+
+[Astrometry — измерение небесных положений](../read.html?doc=html/reading/astronomy.ru.md&lang=ru#reading-content) делает роль frame особенно заметной: направление относительно звёзд и направление над горизонтом относятся к разным системам.
+
+<a id="reading-connection-geodesy"></a>
+
+В [geodesy](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-content), измерении формы и расстояний на Земле, договорённость о координатах ещё важнее: углы широты и долготы нельзя без оговорок считать обычными длинами по осям.
 
 <a id="reading-figure-2"></a>
 
@@ -799,7 +852,7 @@ Matrices удобно объединяют повороты и масштаби�
 
 ### Направление отдельно от длины
 
-start = (1,2,3), target = (4,6,3); output vectors объявлены.
+start = (1,2,3) и target = (4,6,3) задают концы перемещения. Для разности, направления и шага уже объявлены output vectors.
 
 ```lmx
 math.linear\linmath\vec3_sub(difference target start)
@@ -809,7 +862,7 @@ math.linear\linmath\vec3_norm(direction difference)
 math.linear\linmath\vec3_scale(step direction 2.0)
 ```
 
-Distance = 5, unit direction = (0.6,0.8,0), step = (1.2,1.6,0).
+Расстояние равно 5, unit direction — (0.6,0.8,0). Умножение направления на длину шага 2 даёт step (1.2,1.6,0).
 
 Полный пример: [linmath-unit-direction.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-unit-direction.lm3&lang=ru#line-13).
 
@@ -819,9 +872,15 @@ Distance = 5, unit direction = (0.6,0.8,0), step = (1.2,1.6,0).
 
 Distance = 5, unit direction = (0.6,0.8,0), step = (1.2,1.6,0).
 
-## Направление, площадь и поворот
+## Две стороны задают площадь и normal
 
-Разность точек (4, 6, 3) и (1, 2, 3) равна (3, 4, 0), а её длина — 5. Unit vector, vector длиной 1, равен (0.6, 0.8, 0): он хранит направление отдельно от скорости. Cross product, vector перпендикулярно двум исходным, помогает найти normal поверхности и площадь triangle. Dot product, сумма попарных произведений координат, показывает, насколько направления согласованы.
+Два направления могут описывать целую поверхность. У triangle, треугольника, vectors от одной vertex — вершины — к двум другим задают его стороны. Их cross product перпендикулярен плоскости: после normalization он становится normal, единичным направлением поверхности. Порядок сторон важен: перестановка меняет знак normal.
+
+В примере стороны имеют длины 3 и 4 и перпендикулярны. Длина cross product равна площади построенного на них параллелограмма, 12; площадь triangle вдвое меньше, 6. Когда документация cglm называет длину Euclidean norm или L2 norm, она имеет в виду ту же обычную геометрическую длину, по которой мы уже строили unit direction.
+
+<a id="reading-connection-elementary-functions"></a>
+
+Sine, cosine и их единицы подробно раскрыты среди [elementary functions — базовых математических зависимостей](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-content). Правильный угол нужен ещё до выбора matrix или quaternion.
 
 <a id="reading-quote-3"></a>
 
@@ -834,7 +893,7 @@ Distance = 5, unit direction = (0.6,0.8,0), step = (1.2,1.6,0).
 
 ### Площадь и normal одного triangle
 
-Vertices a = (0,0,0), b = (3,0,0), c = (0,4,0); output vectors объявлены.
+Vertices a = (0,0,0), b = (3,0,0), c = (0,4,0) задают triangle. Выходные vectors подготовлены для вычисления его normal и площади.
 
 ```lmx
 math.linear\linmath\vec3_sub(ab b a)
@@ -858,13 +917,19 @@ Cross product имеет длину 12; половина этой длины д�
 
 ## Quaternion хранит поворот, а не положение
 
-Unit quaternion — четыре согласованных числа, представляющие 3D rotation. В примере quarter turn вокруг оси z переводит направление (1, 0, 0) в (0, 1, 0); его длина остаётся прежней. Translation, перенос, задаётся отдельно. При переносе между OBJ, glTF и собственной scene проверяют порядок координат, единицы и направление осей: одинаковые числа в разных соглашениях могут повернуть объект совсем по-разному.
+Для пространственного поворота удобно отдельное представление: unit quaternion, четыре согласованных числа с единичной длиной. Он хранит rotation, поворот, но не translation. Это особенно полезно, когда повороты нужно сочетать или плавно менять; при обмене данными всё равно требуется знать порядок компонентов и соглашение о направлениях.
+
+В последнем примере ось z и угол в radians задают quarter turn, четверть оборота. Radian измеряет угол через отношение длины дуги к радиусу; полному обороту соответствуют 2π radians, четверти — π/2. Направление (1, 0, 0) становится (0, 1, 0), сохраняя длину. Начать проверку transforms с одной точки и нескольких осей проще, чем искать ошибку в целой сцене.
+
+<a id="reading-connection-sensor-fusion"></a>
+
+В [sensor fusion — объединении наблюдений](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-content) quaternion часто переносит ориентацию устройства. Правильный порядок компонентов важен ещё до статистической обработки измерений.
 
 <a id="reading-example-vectors-transforms-lmx-3"></a>
 
 ### Quarter turn вокруг z
 
-axis = (0,0,1), direction = (1,0,0), turned объявлен.
+axis = (0,0,1) выбирает ось z, direction = (1,0,0) — исходное направление. Объявленный turned примет результат поворота.
 
 ```lmx
 rotation :math.linear\linmath\quat [0.0, 0.0, 0.0, 1.0]
@@ -887,7 +952,46 @@ Angle задан в radians; результат (0,1,0) сохраняет дл�
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Геометрия и игровые миры](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-worlds) · [Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-connection-vectors-transforms) · [Как collision detection находит пересечения, а triangulation делит контуры](../read.html?doc=html/reading/collisions.ru.md&lang=ru#reading-connection-vectors-transforms) · [Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-connection-vectors-transforms) · [Как embeddings и vector search находят похожие слова и объекты](../read.html?doc=html/reading/embeddings.ru.md&lang=ru#reading-connection-vectors-transforms)
+<details>
+<summary>К разделам занимательного чтения (9)</summary>
+
+**index.ru.md**
+
+- [Изображения, интерфейсы и игры / Геометрия и игровые миры](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-worlds)
+
+**graphics-pipeline.ru.md**
+
+- [Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-connection-vectors-transforms)
+
+**collisions.ru.md**
+
+- [Как collision detection находит пересечения, а triangulation делит контуры](../read.html?doc=html/reading/collisions.ru.md&lang=ru#reading-connection-vectors-transforms)
+
+**splines.ru.md**
+
+- [Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-connection-vectors-transforms)
+
+**embeddings.ru.md**
+
+- [Как embeddings и vector search находят похожие слова и объекты](../read.html?doc=html/reading/embeddings.ru.md&lang=ru#reading-connection-vectors-transforms)
+
+**elementary-functions.ru.md**
+
+- [Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-connection-vectors-transforms)
+
+**astronomy.ru.md**
+
+- [Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru#reading-connection-vectors-transforms)
+
+**sensor-fusion.ru.md**
+
+- [Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-connection-vectors-transforms)
+
+**geodesy.ru.md**
+
+- [Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-connection-vectors-transforms)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (4968)</summary>

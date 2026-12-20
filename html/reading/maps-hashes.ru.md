@@ -740,21 +740,68 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Программа, память и исполнение / Коллекции и поиск](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-collections) · [Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-connection-maps-hashes) · [Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-connection-maps-hashes)
+<details>
+<summary>К разделам занимательного чтения (8)</summary>
+
+**index.ru.md**
+
+- [Программа, память и исполнение / Коллекции и поиск](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-collections)
+
+**arrays-lists.ru.md**
+
+- [Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-connection-maps-hashes)
+
+**key-value.ru.md**
+
+- [Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-connection-maps-hashes)
+
+**unicode-text.ru.md**
+
+- [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-maps-hashes)
+
+**json.ru.md**
+
+- [Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-connection-maps-hashes)
+
+**checksums.ru.md**
+
+- [Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-connection-maps-hashes)
+
+**spreadsheets.ru.md**
+
+- [Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-connection-maps-hashes)
+
+**fonts.ru.md**
+
+- [Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-connection-maps-hashes)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как map и hash table находят value по key
 
-У игровой сцены тысячи объектов. Чтобы найти «северные ворота», удобнее спросить по имени, чем каждый раз перечитывать всю коллекцию.
+У игровой сцены тысячи объектов. Чтобы найти северные ворота, удобнее спросить по имени, чем каждый раз перечитывать всё содержимое сцены. Для такого вопроса нужна связь между именем и записью об объекте.
 
-## Key связывает имя и value
+## От имени к значению
 
-Associative array, также называемый map, связывает key с value: по ключу-имени он находит сохранённое значение. Key может быть string, числом или составной записью. Договор должен определять равенство keys: одинаковое написание, одинаковые bytes или особое сравнение. Изменение уже вставленного key может нарушить поиск, если структура опирается на его прежнее value. Одна реализация — hash table: она вычисляет из key число и выбирает bucket, небольшую группу кандидатов для сравнения.
+Map, или associative array, связывает key — ключ поиска — с value, сохранённым значением. Например, key может быть именем ворот, а value — записью с их координатами. Lookup находит value по key. Один способ устроить map — hash table: hash function вычисляет из key короткое число, hash, которое выбирает bucket, группу кандидатов для дальнейшего сравнения. Сначала поиск сужается, затем проверяется точное совпадение. Цитата называет саму связь mapping.
 
 <a id="reading-connection-arrays-lists"></a>
 
 Bucket всё равно нужно где-то хранить; выбор [array или linked structure](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content) влияет на память и рост таблицы.
+
+<a id="reading-connection-json"></a>
+
+[JSON object](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-content) тоже связывает имена со значениями, но это договор формата: он не требует, чтобы программа хранила object именно в hash table.
+
+<a id="reading-connection-spreadsheets"></a>
+
+При [импорте spreadsheet](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-content), таблицы с вычислениями, map может связать текст заголовка с координатой столбца. Так поиск по смысловому имени отделяется от расположения данных.
+
+<a id="reading-connection-fonts"></a>
+
+[Glyph cache](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-content) хранит готовые изображения букв. Он показывает, зачем key иногда состоит из нескольких свойств: размер меняет результат даже у того же font и glyph.
 
 <a id="reading-figure-1"></a>
 
@@ -769,13 +816,17 @@ Hash сужает поиск, но окончательное совпадени
 перевод [В associative array связь между key и value…](https://en.wikipedia.org/wiki/Associative_array#:~:text=In%20an%20associative%20array%2C%20the%20association%20between).
 
 
-## Hash выбирает место поиска
+## Что считается одним key
 
-Это число вычисляет hash function. По нему таблица выбирает ячейку или bucket. Разные keys могут попасть в одно место: это collision, а не чрезвычайное событие. Таблица разрешает её дополнительным сравнением и размещением. Поэтому совпадение hash не доказывает равенство keys, а качество распределения влияет на длину поиска.
+Equality — выбранное правило равенства keys. Если key состоит из строки и номера, правило должно учитывать нужные части одинаково при сравнении и вычислении hash. Разные keys могут получить одинаковый hash: это collision. Таблица сохраняет обе записи и различает их полным сравнением. При этом сам договор map можно расширить: multimap допускает несколько values у одного key, а bidirectional map позволяет искать и в обратную сторону. Следующая выдержка различает эти варианты; способ разрешения collision — уже вопрос их реализации.
 
 <a id="reading-connection-key-value"></a>
 
-[Key-value storage](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-content) добавляет к поиску по ключу вопросы сохранения данных и согласованных обновлений.
+[Key-value storage](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-content) сохраняет связи keys и values между обращениями. К поиску добавляются правила устойчивого хранения и согласованных обновлений.
+
+<a id="reading-connection-unicode-text"></a>
+
+Если текстовые keys должны учитывать эквивалентные написания, [Unicode normalization](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content), приведение таких записей к общей форме, выполняется до вычисления hash и одинаково применяется при добавлении и lookup.
 
 <a id="reading-figure-2"></a>
 
@@ -790,9 +841,9 @@ Collision требует различить записи внутри выбра
 перевод [Multimap обобщает associative array, позволяя связывать с одним…](https://en.wikipedia.org/wiki/Associative_array#:~:text=A%20multimap%20generalizes%20an%20associative%20array).
 
 
-## Порядок и цена обновления
+## Нужен ли порядок
 
-Hash table обычно не обещает удобный порядок обхода. Если нужны соседние keys и диапазоны, полезно рассмотреть ordered tree. Рост таблицы может перераспределить много записей сразу. Iterator хранит текущее место обхода и позволяет перейти к следующему элементу. При чтении интерфейса проверьте, сохраняются ли адреса элементов и действительность iterators после вставки или удаления. Это часть поведения коллекции, а не второстепенная деталь.
+Hash table обычно не обещает обход по возрастанию keys. Ordered tree — дерево, которое хранит отношения порядка, — удобно, когда нужны соседние значения или диапазон. Iterator отмечает текущее место обхода и умеет переходить дальше. Рост коллекции может переместить элементы или перестроить связи, поэтому надо знать, сохраняются ли iterators и адреса после изменения. Нельзя незаметно поменять key уже размещённой записи: её место могло быть выбрано по прежнему значению.
 
 <a id="reading-figure-3"></a>
 
@@ -800,9 +851,9 @@ Hash table обычно не обещает удобный порядок обх
 
 В этом ordered tree ключи слева меньше родительского, а справа больше. Выбранный диапазон даёт последовательность 20, 30, 40, 50: соседство по ключу имеет смысл, которого обычный hash table не обязан обещать.
 
-## Collision оставляет работу для equality
+## Вычисление должно быть воспроизводимым
 
-Collision — случай, когда разные keys получили один hash. Hash table хранит достаточно исходной информации, чтобы сравнить кандидатов, а не объявляет их одинаковыми по короткому числу. Для key со строкой и числом надо заранее определить equality — правило равенства — и считать hash из тех же значимых частей. Иначе lookup, поиск значения по key, перестаёт следовать ожидаемому договору. [xxHash](https://xxhash.com/#choosing-a-variant).
+В примерах используется xxHash — семейство быстрых non-cryptographic hashes для распределения данных и технической сверки. Здесь XXH32 выдаёт 32-bit число; seed — начальное значение вычисления. Фраза автора о stable variants означает, что выбранный variant сохраняет свои результаты, а не что collision невозможна. Для одинакового результата должны совпасть variant, seed и входные bytes. Даже после совпадения hash map продолжает проверку equality. State хранит промежуточное состояние расчёта; reset начинает его заново, а update добавляет очередные bytes. [Стабильность variants xxHash](https://xxhash.com/#choosing-a-variant).
 
 <a id="reading-quote-3"></a>
 
@@ -834,7 +885,7 @@ XXH32 выдаёт 32-bit hash. Совпавший hash помогает най�
 
 ### Начинаем последовательный подсчёт
 
-Фрагмент выделяет XXH32 state через XXH32_createState и начинает hash с seed 0. `seed` — начальное значение hash.
+Фрагмент выделяет XXH32 state через XXH32_createState и начинает hash с seed 0.
 
 ```lmx
 state :@hash.xxhash_modern\XXH32_state_t hash.xxhash_modern\XXH32_createState()
@@ -849,9 +900,13 @@ Reset начинает новый hash, а не добавляет bytes к пр
 
 Reset отделяет новое сообщение от предыдущего.
 
-## Одно сообщение может приходить по частям
+## Одно сообщение, несколько кусков
 
-Streaming hash сохраняет промежуточное состояние между кусками bytes. Это удобно при чтении файла: результат не требует держать весь файл в памяти. Однако выбранные variant, seed и последовательность bytes должны совпадать с one-shot вычислением. Быстрый non-cryptographic hash, например xxHash, предназначен для таких задач распределения и сверки; из него не получается authentication tag, подтверждающий отправителя.
+Streaming hash сохраняет state между поступающими кусками данных; после последнего update можно получить итог. Поэтому abc можно передать целиком или как a и bc: при тех же настройках результат совпадёт с one-shot, вычислением за один вызов. Меняются границы подачи, но не последовательность bytes. Это полезно для большого файла, который читают частями; отдельная задача authentication, проверки подлинности сообщения, требует предназначенного для неё механизма.
+
+<a id="reading-connection-checksums"></a>
+
+Чтение файла частями полезно и для [checksum](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-content), контрольного значения данных. В обоих случаях важно сохранить порядок bytes между отдельными updates.
 
 <a id="reading-example-maps-hashes-stream"></a>
 
@@ -879,7 +934,42 @@ hash.xxhash_modern\XXH32_digest(state)
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Программа, память и исполнение / Коллекции и поиск](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-collections) · [Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-connection-maps-hashes) · [Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-connection-maps-hashes)
+<details>
+<summary>К разделам занимательного чтения (8)</summary>
+
+**index.ru.md**
+
+- [Программа, память и исполнение / Коллекции и поиск](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-collections)
+
+**arrays-lists.ru.md**
+
+- [Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-connection-maps-hashes)
+
+**key-value.ru.md**
+
+- [Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-connection-maps-hashes)
+
+**unicode-text.ru.md**
+
+- [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-maps-hashes)
+
+**json.ru.md**
+
+- [Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-connection-maps-hashes)
+
+**checksums.ru.md**
+
+- [Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-connection-maps-hashes)
+
+**spreadsheets.ru.md**
+
+- [Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-connection-maps-hashes)
+
+**fonts.ru.md**
+
+- [Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-connection-maps-hashes)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (806)</summary>

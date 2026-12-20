@@ -55,21 +55,58 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Networks and secure communication / Cryptographic mechanisms](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-security) · [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-encryption) · [Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-connection-encryption) · [How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-connection-encryption) · [How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en#reading-connection-encryption)
+<details>
+<summary>Back to Reading for the Curious (8)</summary>
+
+**index.en.md**
+
+- [Networks and secure communication / Cryptographic mechanisms](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-security)
+
+**http.en.md**
+
+- [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-encryption)
+
+**keys-randomness.en.md**
+
+- [Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-connection-encryption)
+
+**public-key.en.md**
+
+- [How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-connection-encryption)
+
+**base64.en.md**
+
+- [How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en#reading-connection-encryption)
+
+**binary-messages.en.md**
+
+- [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-encryption)
+
+**memory.en.md**
+
+- [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-encryption)
+
+**hash-authentication.en.md**
+
+- [How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-connection-encryption)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How encryption protects messages and why nonces matter
 
-A message crosses someone else’s network. Encryption hides its content, but a secure exchange must also detect tampering and handle keys correctly.
+A message crosses a network operated by others. Encryption transforms its contents using a key to keep them confidential. A complete exchange must also verify the received message’s authenticity and pass it correctly through the chosen library.
 
-## A key controls the transformation
+## What goes in and what comes out
 
-Symmetric encryption uses a shared secret key to transform plaintext, the original message, into ciphertext, its encrypted representation, and recover it. The algorithm can be public; the key supplies the secret. Encrypted message lengths and communication timing often remain visible. Confidentiality, keeping content hidden from outsiders, therefore does not hide every fact about the conversation or its participants. The diagram also shows a nonce, an additional value for an individual encryption, and an authentication tag, a short check value that lets a receiver with the key detect tampering.
+Symmetric encryption uses a shared secret key held by the participants. Plaintext is the message’s original bytes; ciphertext is their encrypted representation. The underlying transformation algorithm is called a cipher. Decryption recovers the contents with the same key. Confidentiality means keeping contents private; message length and transmission time can remain visible.
+
+Authenticated encryption also produces an authentication tag, a short verification value. A recipient with the intended key verifies the message together with its tag. The diagram includes a nonce, a separate parameter for that encryption operation. These inputs have different roles even though all are represented as bytes.
 
 <a id="reading-connection-base64"></a>
 
-[Base64](../read.html?doc=html/reading/base64.en.md&lang=en#reading-content) provides a useful contrast: reversible textual encoding needs no secret key.
+After encryption, ciphertext can use [Base64](../read.html?doc=html/reading/base64.en.md&lang=en#reading-content), a textual representation of binary data, for transfer through a text channel.
 
 <a id="reading-figure-1"></a>
 
@@ -86,13 +123,15 @@ Confidentiality and tamper detection are separate requirements; applying a ciphe
 [without additional procedures such as authentication or integrity…](https://en.wikipedia.org/wiki/Cryptography#:~:text=Historically%2C%20ciphers%20were%20often%20used%20directly%20for%20encryption%20or%20decryption).
 
 
-## A nonce has usage rules
+## Which data can remain public
 
-Many schemes take a nonce together with the key. It need not be secret, but reuse under the same key can destroy a scheme’s guarantees. AES-GCM and ChaCha20-Poly1305 have specific nonce and input-size requirements. These parameters cannot be chosen by analogy between function names; follow the selected construction’s contract.
+Associated data is information verified together with the message without being encrypted. A header, the message’s protocol information, can openly carry a version and message type so the recipient selects a handler. Verification receives the same header bytes the sender used.
 
-<a id="reading-connection-keys-randomness"></a>
+AEAD, Authenticated Encryption with Associated Data, is a complete construction combining content confidentiality with this verification. A public header therefore need not be unchecked. The passage below also mentions asymmetric encryption, which uses distinct public and private keys; that is a different key arrangement from this symmetric example.
 
-Security also depends on [key generation](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-content): a correct algorithm cannot repair a predictable secret.
+<a id="reading-connection-binary-messages"></a>
+
+A [format header](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content), protocol fields before the contents, can remain visible and serve as associated data verified with the message.
 
 <a id="reading-figure-2"></a>
 
@@ -109,17 +148,23 @@ The key relationship distinguishes symmetric and asymmetric encryption; it shoul
 [the same secret key encrypts and decrypts a…](https://en.wikipedia.org/wiki/Cryptography#:~:text=There%20are%20two%20main%20types%20of%20cryptosystems%3A%20symmetric%20and%20asymmetric.).
 
 
-## Verify before using the plaintext
+## When the result may be used
 
-Authenticated encryption combines confidentiality with integrity and origin checking relative to the shared key. The receiver must handle verification failure and avoid using unverified plaintext. Associated data, such as a visible message header, is verified together with the ciphertext but is not encrypted. A well-defined API and clear key lifecycle matter more than inventing a private combination of encryption and checksums.
+The recipient supplies ciphertext, tag, key, nonce and associated data to the documented verification-and-decryption function. Only a successful status permits using the plaintext as a message. A buffer that looks like text does not replace that result.
+
+On failure, the application ends this processing without executing commands from unverified data. Success has a defined scope too: it concerns these data and the chosen key. If the protocol needs to distinguish a new message from one received again, it separately maintains a sequence number and message-acceptance rules.
 
 <a id="reading-connection-http"></a>
 
-HTTP over TLS, or [HTTPS](../read.html?doc=html/reading/http.en.md&lang=en#reading-content), provides a practical example: the transport is protected while application requests and responses retain their structure.
+[HTTPS](../read.html?doc=html/reading/http.en.md&lang=en#reading-content) combines HTTP, request-and-response exchange, with TLS, a channel-protection protocol; the application still checks message meaning.
 
 <a id="reading-connection-public-key"></a>
 
 [Public-key protocols](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-content) can establish secrets or verify signatures before bulk data is protected symmetrically.
+
+<a id="reading-connection-hash-authentication"></a>
+
+[MAC verification](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-content), checking a message with a shared secret key, likewise precedes accepting data but does not itself encrypt the contents.
 
 <a id="reading-figure-3"></a>
 
@@ -127,9 +172,15 @@ HTTP over TLS, or [HTTPS](../read.html?doc=html/reading/http.en.md&lang=en#readi
 
 Ciphertext, tag, key, nonce and associated data participate in verification. The successful branch permits use of plaintext, while the failure branch ends in rejection; associated data is verified even though it remains visible.
 
-## Associated data binds a visible header to a message
+## How the example’s arguments are prepared
 
-AEAD, Authenticated Encryption with Associated Data, combines confidentiality with integrity checking, including public data surrounding ciphertext. A version and message type can remain visible while being authenticated. Verification must receive the identical header bytes. This does not prevent replay, resending an already valid message; sequence numbers and acceptance rules belong to the application protocol. [Monocypher AEAD](https://monocypher.org/manual/aead#DESCRIPTION).
+The illustrated Monocypher API uses XChaCha20-Poly1305, a particular AEAD construction: `key` occupies 32 bytes, `nonce` 24 and `tag` 16. The message `launch at dawn` occupies 14 bytes, so ciphertext and recovered plaintext each need 14 bytes. Associated data in `header` occupies four bytes. See [Monocypher arguments](https://monocypher.org/manual/aead#DESCRIPTION).
+
+A buffer, the memory area holding data, is passed separately from its length. The code fills key and nonce by simple rules to make this teaching example reproducible. A real exchange obtains its key from a suitable source and prepares the nonce under the construction’s contract; this API uses each nonce once with a given key.
+
+<a id="reading-connection-keys-randomness"></a>
+
+[Key generation](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-content), obtaining secret key bytes from a suitable source, preserves separate nonce-preparation rules.
 
 <a id="reading-quote-3"></a>
 
@@ -142,7 +193,7 @@ AEAD, Authenticated Encryption with Associated Data, combines confidentiality wi
 
 ### Encrypt a message and bind its header
 
-The buffers come first. key holds 32 bytes and nonce holds 24 bytes, fresh for this key. header is 4 public bytes and message is 14 bytes of plaintext. ciphertext and tag are the result storage, 14 and 16 bytes. The call receives their addresses; 4 and 14 are their lengths.
+The teaching example explicitly prepares every buffer: a 32-byte key, 24-byte nonce, four-byte public header and 14-byte message. Ciphertext and tag occupy 14 and 16 bytes. The simple key and nonce values make the example repeatable.
 
 ```lmx
 key :[32]uint8_t
@@ -163,7 +214,7 @@ while: i < 24
 crypto.monocypher\crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
 ```
 
-The call produces ciphertext and an authentication tag. The header is not encrypted, but altering it is detected when verifying the message.
+The call produces ciphertext and a tag. The header stays public but participates in verification together with the message; buffer addresses and lengths must describe the actual supplied data.
 
 <a id="reading-figure-4"></a>
 
@@ -175,7 +226,7 @@ These sizes apply specifically to the illustrated Monocypher AEAD API.
 
 ### Accept plaintext only after verification
 
-Verification uses the same key, nonce and header that sealed the message, plus the tag and ciphertext just produced. plaintext is an empty buffer of the message length. status is the int result: 0 means the check passed.
+The example first produces ciphertext and a tag, then verifies them with the same key, nonce and header. `plaintext` provides separate storage for the 14 recovered bytes.
 
 ```lmx
 key :[32]uint8_t
@@ -199,7 +250,7 @@ if: status != 0
     return: status
 ```
 
-The operation continues only when status = 0, after successful authentication. Any other result ends the operation before plaintext is used as message data.
+`status = 0` permits further use of the plaintext. Any other result ends the operation before those bytes are used as a message.
 
 <a id="reading-figure-5"></a>
 
@@ -207,15 +258,21 @@ The operation continues only when status = 0, after successful authentication. A
 
 Plausible-looking text does not replace successful authentication.
 
-## Choose a complete construction, not just a cipher
+## How to finish using a key
 
-AES and ChaCha20 name different encryption primitives; their safe use also depends on mode and authentication. ChaCha20-Poly1305 is an AEAD construction, while this Monocypher interface uses XChaCha20-Poly1305 with a 24-byte nonce. NaCl and mbed TLS are libraries with their own APIs and contracts. Similar names do not justify copying buffer sizes: record each construction’s key, nonce and tag lengths and nonce-uniqueness rule.
+The lifecycle of secret material includes obtaining the key, storing it, controlling access and releasing unneeded copies. Wipe clears the specified memory region. It knows that region’s address and length but does not search for other copies the program may have retained.
+
+Do not transfer sizes and rules to another API merely because its name looks similar. AES and ChaCha20 name different basic transformations; complete schemes add their required usage and authentication rules. NaCl, mbed TLS and Monocypher provide distinct interfaces. Follow the chosen operation’s contract and retain only the key copies needed for the work.
+
+<a id="reading-connection-memory"></a>
+
+[Memory-copying rules](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content) explain why clearing one region does not remove the need to track other key copies.
 
 <a id="reading-example-encryption-wipe"></a>
 
 ### Wipe an unneeded secret copy
 
-One concrete copy is cleared. key is the same 32-byte array that the call just used. The 32 passed to wipe is that array's length, not an unspecified key.
+This shows clearing one 32-byte `key` array. Its initial teaching values make clear which particular memory region is passed to wipe.
 
 ```lmx
 key :[32]uint8_t
@@ -226,7 +283,7 @@ while: i < 32
 crypto.monocypher\crypto_wipe(@key[0] 32)
 ```
 
-Wipe clears the specified buffer. Other key copies, if any, need their own lifetime management; clearing one region does not find them automatically.
+Only the specified buffer is cleared. Any other key copies have their own lifetimes and need their own prescribed handling.
 
 <a id="reading-figure-6"></a>
 
@@ -236,7 +293,42 @@ Wiping one buffer does not promise to destroy every earlier copy.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Networks and secure communication / Cryptographic mechanisms](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-security) · [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-encryption) · [Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-connection-encryption) · [How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-connection-encryption) · [How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en#reading-connection-encryption)
+<details>
+<summary>Back to Reading for the Curious (8)</summary>
+
+**index.en.md**
+
+- [Networks and secure communication / Cryptographic mechanisms](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-security)
+
+**http.en.md**
+
+- [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-encryption)
+
+**keys-randomness.en.md**
+
+- [Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-connection-encryption)
+
+**public-key.en.md**
+
+- [How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-connection-encryption)
+
+**base64.en.md**
+
+- [How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en#reading-connection-encryption)
+
+**binary-messages.en.md**
+
+- [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-encryption)
+
+**memory.en.md**
+
+- [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-encryption)
+
+**hash-authentication.en.md**
+
+- [How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-connection-encryption)
+
+</details>
 
 <details>
 <summary>Back to the full reference (1234)</summary>

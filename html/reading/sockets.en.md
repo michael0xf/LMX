@@ -374,21 +374,58 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Networks and secure communication / Network transport](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-transport) · [How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en#reading-connection-sockets) · [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-sockets) · [How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en#reading-connection-sockets) · [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-sockets)
+<details>
+<summary>Back to Reading for the Curious (8)</summary>
+
+**index.en.md**
+
+- [Networks and secure communication / Network transport](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-transport)
+
+**names-addresses.en.md**
+
+- [How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en#reading-connection-sockets)
+
+**http.en.md**
+
+- [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-sockets)
+
+**ssh-files.en.md**
+
+- [How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en#reading-connection-sockets)
+
+**binary-messages.en.md**
+
+- [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-sockets)
+
+**events-async.en.md**
+
+- [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-sockets)
+
+**memory.en.md**
+
+- [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-sockets)
+
+**threads-locks.en.md**
+
+- [How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en#reading-connection-sockets)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How sockets and packets carry bytes between programs
 
-Two programs want to communicate across cables, Wi-Fi and routers. A socket gives a program an endpoint for that exchange.
+Two programs want to exchange messages across a network. A socket is a communication endpoint created by the operating system: a program uses it to send data or read what has arrived. Let us follow a short message from choosing its recipient to receiving a reply.
 
-## Addressing the right participant
+## Where to send the message
 
-An IP address helps locate a network host, a port identifies a service endpoint, and the transport protocol defines delivery rules. A socket is created and used through an operating system API. Connection establishment can take time, and a read may return only part of the expected data. Communication state must therefore outlive an individual call.
+An IP address is a numeric network address. It is assigned to a network interface, the point where a device joins a network, for example through Wi-Fi. A port is a number that helps the transport protocol direct data to a service on that device. A transport protocol defines delivery rules; together, these three values address a network exchange. Data travels in packets, portions carrying protocol information; a router forwards them between networks.
+
+The program uses its socket through an API, the operating system’s set of calls. A socket can be created before an address is chosen: it is a communication object, not merely an address-and-port record. See the [addressing model](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.1) and [socket creation](https://man7.org/linux/man-pages/man2/socket.2.html#DESCRIPTION).
 
 <a id="reading-connection-names-addresses"></a>
 
-A name often needs resolution to a [network address](../read.html?doc=html/reading/names-addresses.en.md&lang=en#reading-content) before connecting; successful lookup does not prove service availability.
+A [DNS lookup](../read.html?doc=html/reading/names-addresses.en.md&lang=en#reading-content) finds networking information by name; the returned address then feeds a separate connection attempt.
 
 <a id="reading-figure-1"></a>
 
@@ -405,9 +442,22 @@ A socket is a program-visible endpoint with a lifetime and rules defined by a ne
 [an endpoint for sending and receiving data across…](https://en.wikipedia.org/wiki/Network_socket#:~:text=A%20network%20socket%20is%20a%20software%20structure).
 
 
-## Streams and datagrams
+<a id="reading-quote-4"></a>
 
-TCP presents an ordered byte stream: the sender’s write boundaries need not match the receiver’s reads. The application needs framing, a rule for finding message boundaries, such as a length stored before each message. UDP carries datagrams, separate messages whose boundaries are preserved, but does not promise delivery or order. These models serve different tasks; application reliability depends on the selected protocol, not on the similarity of send and receive function names.
+> IPv6 addresses of all types are assigned to interfaces, not nodes.
+
+[IPv6…](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.1).
+
+
+## How the receiver finds message boundaries
+
+After choosing an address, choose a communication model. TCP, the Transmission Control Protocol, supplies a byte stream: a sequence of bytes kept in order. If the sender writes three bytes and then five, the receiver need not read the same two portions. Framing is the rule that separates messages within a stream; one option is to put a length before each message.
+
+UDP, the User Datagram Protocol, carries separate datagrams, messages with preserved boundaries, but does not itself promise delivery, order or freedom from duplicates. The application decides what a missing message means: retry the request, wait for a fresher value or report an error. These differences are described by [TCP](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2) and [UDP](https://www.rfc-editor.org/rfc/rfc768.html).
+
+<a id="reading-connection-http"></a>
+
+[HTTP](../read.html?doc=html/reading/http.en.md&lang=en#reading-content), a request-and-response protocol, structures the exchange; the selected transport carries the messages’ bytes.
 
 <a id="reading-connection-binary-messages"></a>
 
@@ -428,28 +478,6 @@ Protocol, host address and port work together to identify the transport endpoint
 [transport protocol, IP address, and port number…](https://en.wikipedia.org/wiki/Network_socket#:~:text=Because%20of%20the%20standardization%20of%20the%20TCP%2FIP%20protocols).
 
 
-## A slow reader affects the sender
-
-Buffers are finite. When the receiver falls behind, sending may slow down or require waiting for readiness. Timeouts, disconnection and retries need explicit meanings. Retrying matters especially for operations with side effects: no response does not prove that the server did no work. The application protocol must distinguish a new request from a repeated one.
-
-<a id="reading-connection-http"></a>
-
-[HTTP](../read.html?doc=html/reading/http.en.md&lang=en#reading-content) defines requests and responses above data transport; a socket does not supply that meaning by itself.
-
-<a id="reading-connection-ssh-files"></a>
-
-Protected exchange adds [SSH](../read.html?doc=html/reading/ssh-files.en.md&lang=en#reading-content) checks to byte transport: channel encryption and peer identity verification.
-
-<a id="reading-figure-3"></a>
-
-![A full buffer can make the sender wait](images/sockets-3.en.svg)
-
-The upper buffer is almost full; the lower one has no free slots. When the selected API reports that readiness must be awaited, the sender retains the remaining data and resumes later: slow reading limits write progress.
-
-## The chosen layer defines message boundaries
-
-TCP supplies an ordered byte stream: one write need not correspond to one read. UDP preserves datagram boundaries without promising delivery or order. Reliable UDP libraries such as ENet add selected guarantees above UDP. lwIP is a network stack for constrained systems, an implementation of networking protocols; it does not turn TCP bytes into application messages. Those still need application framing. [TCP specification](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2).
-
 <a id="reading-quote-3"></a>
 
 > TCP provides a reliable, in-order, byte-stream service to applications.
@@ -457,11 +485,44 @@ TCP supplies an ordered byte stream: one write need not correspond to one read. 
 [TCP provides a reliable, in-order, byte-stream service to…](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2).
 
 
+<a id="reading-quote-5"></a>
+
+> TCP does not preserve record boundaries.
+
+[TCP does…](https://man7.org/linux/man-pages/man7/tcp.7.html#DESCRIPTION).
+
+
+## Why the sender sometimes has to wait
+
+Between a send call and a read at the other end, data temporarily occupies buffers, memory areas for pending data. Their capacity is finite. If the reader falls behind, a buffer fills and the sender has to slow down; this feedback is called backpressure. A call may accept only part of the data or ask the program to wait for readiness, the ability to continue the exchange.
+
+The program therefore keeps the accepted length and remaining message between calls. A timeout, an established waiting limit, ends the wait without explaining what happened to the request: the server may have processed it before the connection failed. Retries need a rule by which the receiver recognises an already processed request.
+
+<a id="reading-connection-threads-locks"></a>
+
+Waiting for queue space connects to [coordination](../read.html?doc=html/reading/threads-locks.en.md&lang=en#reading-content), agreement between reader and writer actions.
+
+<a id="reading-figure-3"></a>
+
+![A full buffer can make the sender wait](images/sockets-3.en.svg)
+
+The upper buffer is almost full; the lower one has no free slots. When the selected API reports that readiness must be awaited, the sender retains the remaining data and resumes later: slow reading limits write progress.
+
+## How a library advances communication between calls
+
+A library can take over part of this work. ENet organises messages above UDP and lets the application select reliable delivery for particular packets. In its API, a peer is a remote connection participant, and a channel is a separate logical message sequence. Below, `PING` is a short application message; flags `0` do not request reliable delivery with ENet’s acknowledgements and retries.
+
+An event loop is a loop that services events, regularly letting the library receive data, send pending packets and report completion or failure. `enet_host_service` performs this work. lwIP occupies another layer: it is a network stack, an implementation of networking protocols for constrained systems. TCP’s general rules remain the same regardless of implementation. See [ENet communication and events](https://github.com/lsalzman/enet/blob/master/docs/tutorial.dox).
+
+<a id="reading-connection-events-async"></a>
+
+An [event loop](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content), a loop processing ready work, regularly services communication between individual application actions.
+
 <a id="reading-example-sockets-service"></a>
 
 ### Service transport without waiting
 
-The fragment prepares an ENetEvent. host is a created ENetHost; timeout 0 does not wait for a new event.
+`host` is an ENetHost object created beforehand to manage connections. `event` receives an event description; timeout `0` asks to return without waiting for a new event.
 
 ```lmx
 net.enet\enet_initialize()
@@ -469,7 +530,7 @@ event :net.enet\ENetEvent
 net.enet\enet_host_service(host @event 0)
 ```
 
-A positive result reports an event, zero means none is ready, and a negative result means failure. Service also advances transport work.
+A positive result means an event is ready, zero means none is ready, and a negative result means failure. Even without a new event, this call services ongoing communication.
 
 <a id="reading-figure-4"></a>
 
@@ -481,14 +542,14 @@ Check a negative result separately as an error; a zero timeout does not stop the
 
 ### Build one application message
 
-payload contains the four bytes PING. Flags 0 select an ordinary packet without the reliable flag.
+`payload` contains the codes of the four letters `PING`. The library creates a packet from these data; the final argument `0` does not request reliable delivery.
 
 ```lmx
 payload :[]uchar [80 73 78 71]
 net.enet\enet_packet_create(@payload[0] 4 0)
 ```
 
-A checked non-null result is a packet. The library defines this message boundary; an arbitrary TCP stream does not inherit it.
+After checking for a non-null result, the packet can be handed to ENet. This library defines the message boundary; an ordinary TCP stream would need application framing.
 
 <a id="reading-figure-5"></a>
 
@@ -496,15 +557,25 @@ A checked non-null result is a packet. The library defines this message boundary
 
 This example does not request reliable delivery.
 
-## Queuing does not mean delivery
+## When the work can be considered complete
 
-A send operation may merely accept bytes into a local queue. Remote delivery and application acknowledgement, confirmation of processing, occur later and at different layers. An event-based library must continue servicing transport after sending. Define when a buffer is transferred to the library, when it can be reused and what failure means; these rules connect ownership to actual message progress.
+A successful send may mean only acceptance into a local queue of data awaiting transmission. The message must then reach the other side, and the receiving application must process it. An application acknowledgement is a separate reply confirming that last step. For a command that changes a record, it means more than successfully placing bytes in a queue.
+
+This connects to ownership, the responsibility to retain an object and eventually release it. After a successful `enet_peer_send`, ENet owns the packet; on failure the calling program remains responsible. Data still needed by the library must stay alive while communication continues. Completing a message, releasing its memory and closing the connection are three different events.
+
+<a id="reading-connection-ssh-files"></a>
+
+[SSH](../read.html?doc=html/reading/ssh-files.en.md&lang=en#reading-content), a protected-networking protocol, adds server verification and connection protection; application-operation completion remains a separate check.
+
+<a id="reading-connection-memory"></a>
+
+The [ownership](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content) rule, responsibility for retaining and releasing an object, determines who controls a packet after it is passed to a library.
 
 <a id="reading-example-sockets-send"></a>
 
 ### Queue a packet on a channel
 
-payload is the four bytes PING. The packet is created with flags 0. peer is a connected ENet peer.
+Build the same `PING` message and queue it on channel `0`. `peer` must identify an already connected participant, and packet creation must be checked before sending.
 
 ```lmx
 payload :[]uchar [80 73 78 71]
@@ -512,7 +583,7 @@ packet :@net.enet\ENetPacket net.enet\enet_packet_create(@payload[0] 4 0)
 net.enet\enet_peer_send(peer 0 packet)
 ```
 
-On success ENet takes packet ownership. On failure the caller remains responsible. Subsequent service calls advance the queue.
+On success ENet takes ownership of the packet. On failure it remains the caller’s responsibility. Subsequent service calls advance the queue; an application reply is still a separate step.
 
 <a id="reading-figure-6"></a>
 
@@ -522,7 +593,42 @@ Successful queuing does not confirm processing by the receiver.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Networks and secure communication / Network transport](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-transport) · [How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en#reading-connection-sockets) · [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-sockets) · [How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en#reading-connection-sockets) · [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-sockets)
+<details>
+<summary>Back to Reading for the Curious (8)</summary>
+
+**index.en.md**
+
+- [Networks and secure communication / Network transport](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-transport)
+
+**names-addresses.en.md**
+
+- [How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en#reading-connection-sockets)
+
+**http.en.md**
+
+- [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-sockets)
+
+**ssh-files.en.md**
+
+- [How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en#reading-connection-sockets)
+
+**binary-messages.en.md**
+
+- [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-sockets)
+
+**events-async.en.md**
+
+- [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-sockets)
+
+**memory.en.md**
+
+- [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-sockets)
+
+**threads-locks.en.md**
+
+- [How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en#reading-connection-sockets)
+
+</details>
 
 <details>
 <summary>Back to the full reference (1294)</summary>
@@ -1902,6 +2008,14 @@ Sources, translations and rights
 
 3. RFC 9293 — Key TCP Concepts — [TCP provides a reliable, in-order, byte-stream service to…](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2).
 
+<a id="reading-source-4"></a>
+
+4. RFC 4291 — Addressing Model — [IPv6…](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.1).
+
+<a id="reading-source-5"></a>
+
+5. Linux man-pages — tcp(7) — [TCP does…](https://man7.org/linux/man-pages/man7/tcp.7.html#DESCRIPTION).
+
 <details>
 <summary>Related materials (368)</summary>
 
@@ -2280,5 +2394,9 @@ Sources, translations and rights
 Wikipedia contributors: [Network socket — contributors and revision history](https://en.wikipedia.org/wiki/Network_socket?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Wesley Eddy, editor; IETF: [RFC 9293 — Key TCP Concepts](https://www.rfc-editor.org/rfc/rfc9293.html). [Source terms](https://trustee.ietf.org/license-info/).
+
+Robert Hinden and Stephen Deering; IETF: [RFC 4291 — Addressing Model](https://www.rfc-editor.org/rfc/rfc4291.html). [Source terms](https://www.rfc-editor.org/copyright/).
+
+Linux man-pages project: [Linux man-pages — tcp(7)](https://man7.org/linux/man-pages/man7/tcp.7.html). [Source terms](https://man7.org/linux/man-pages/man7/tcp.7.html#COLOPHON).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

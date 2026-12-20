@@ -12,17 +12,19 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Images, interfaces and games / Geometry and game worlds](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-worlds) · [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-tilemaps) · [How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-connection-tilemaps)
+**Back to Reading for the Curious:** [Images, interfaces and games / Geometry and game worlds](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-worlds) · [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-tilemaps) · [How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-connection-tilemaps) · [How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en#reading-connection-tilemaps)
 
 <a id="reading-content"></a>
 
 # How a tile map builds a game world from cells, layers and objects
 
-A tile map assembles a world from reusable graphic cells called tiles. A small palette of tiles can form a large mosaic; their arrangement is stored separately from their pictures.
+A meadow on a game screen may contain hundreds of cells but only a few grass pictures. A tile map stores their arrangement as a map of reusable tiles, small graphical elements. A separate tileset contains their images. The map chooses which element belongs in each place, so a large world needs no separate image copy for every cell.
 
 ## A cell records a choice
 
-A number in a cell selects an image from a tile set, the shared collection of available tile pictures. One grass tile can appear hundreds of times without separate pixel copies. Cell coordinates map to display positions according to the grid convention. Isometric and hexagonal maps also exist, so placement rules cannot silently be assumed identical for every file.
+A cell stores a choice, rather than a ready-made screen fragment. Its number selects a tile from the shared set. Pixels—the individual colour elements of an image—can be reused in many places while remaining one picture. The map’s grid specifies cell arrangement; a cell’s coordinates are then mapped to a screen position.
+
+Moving to a neighbour is simple on a square grid, but isometric and hexagonal maps also exist. Placement rules therefore belong with the data. The passage below shows that the tile-map principle does not depend on visible cell boundaries: varied artwork can largely hide the repetition.
 
 <a id="reading-figure-1"></a>
 
@@ -41,11 +43,17 @@ The map is assembled from repeated graphical units, though a player need not not
 
 ## Layers separate roles
 
-Ground, walls and decoration can occupy separate layers. An object layer might hold a player spawn point or a transition region. Appearance and traversability are connected by game rules: a decorative bush need not block movement. Separating these roles lets artwork change while gameplay properties and object positions remain stable.
+A layer groups map elements with a shared role: ground, walls or decoration. An object layer stores positioned objects and properties, such as a spawn point, the place where a character appears. A collision layer describes movement obstacles. A visible bush need not block movement, while an invisible boundary may do so.
+
+This separation allows the level’s artwork to change while preserving its rules. The historical examples in the next quotation show another independence: tiles can be drawn by software or dedicated hardware. Reusing components remains the same technique even when the drawing mechanism changes.
 
 <a id="reading-connection-sprites"></a>
 
-[Sprites](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content) separate moving characters and effects from the level's regular cells.
+A [sprite](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content) is an individual picture with its own position, allowing a character to move while ordinary map cells stay in place.
+
+<a id="reading-connection-collisions"></a>
+
+[Collision detection](../read.html?doc=html/reading/collisions.en.md&lang=en#reading-content) tests obstacle shapes. A separate collision layer lets wall artwork change while preserving its role in character movement.
 
 <a id="reading-figure-2"></a>
 
@@ -64,11 +72,13 @@ Tile reuse is a construction technique that separates a palette of components fr
 
 ## Load a world in pieces
 
-A large map can be split into chunks, drawing only its visible region. Tile sets and decoded images still consume memory independently of the visible cell count. Loading checks set references, dimensions and layer properties. An editor creates the map; a reader turns its saved description into usable game data.
+A large world is easier to process in pieces. A chunk is a map region containing a group of cells that can be loaded or updated separately. The viewport, the visible region, determines which pieces are currently needed for display. Shared tilesets and decoded images, reconstructed from files, also use memory; the visible cell count does not describe the entire cost. [Tiled: maps without preset bounds](https://docs.mapeditor.org/en/stable/manual/using-infinite-maps/). In Tiled’s manual, an infinite canvas is an editing surface without preset bounds; it does not promise infinite memory.
+
+In the small JSON example—a textual data description—the map is 2 × 1, its layer contains [1, 2], and tiles measure 16 × 16 pixels. Those numbers are GIDs, global tile IDs identifying tiles within this map. An empty tilesets list means the example checks structure reading without yet supplying the pictures.
 
 <a id="reading-connection-memory"></a>
 
-Loading a world in pieces needs a [memory lifetime](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content) policy: an image cannot be released while a visible region still uses it.
+A shared image has a [lifetime](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content), the period during which it remains valid. Its memory cannot be released while a map region still displays it.
 
 <a id="reading-figure-3"></a>
 
@@ -76,11 +86,18 @@ Loading a world in pieces needs a [memory lifetime](../read.html?doc=html/readin
 
 Thin lines mark cells, thick boundaries mark chunks, and the inner frame marks the visible region. A large world can process the relevant chunks while accounting separately for shared tile-set and decoded-image memory.
 
+<a id="reading-quote-4"></a>
+
+> The map you create will have an infinite canvas.
+
+[The map…](https://docs.mapeditor.org/en/stable/manual/using-infinite-maps/#:~:text=The%20map%20you%20create%20will%20have%20an%20infinite%20canvas).
+
+
 <a id="reading-example-tilemaps-lmx-1"></a>
 
 ### Read two cells
 
-json defines a 2 × 1 map with layer [1,2], 16 × 16 tiles and no tilesets.
+The JSON defines a 2 × 1 map with layer [1,2] and 16 × 16 pixel cells. Tilesets is empty, exposing structure independently of image loading.
 
 ```lmx
 map :@document.map\cute_tiled\cute_tiled_map_t document.map\cute_tiled\cute_tiled_load_map_from_memory(@json[0] Standard\strlen(@json[0]) 0)
@@ -103,7 +120,9 @@ This checks map structure; without a tileset, IDs do not yet provide images.
 
 ## A layer number chooses a tile
 
-The 2 × 1 map stores [1, 2] in its layer, with each cell measuring 16 × 16 pixels. The map is therefore 32 pixels wide; the value 2 is not a position. A global tile ID, or GID, selects a tile among this map’s tilesets. Zero denotes an empty cell. High GID bits can encode flips, so separate those flags before locating the image.
+The values [1, 2] can now be read correctly: they are two tile choices, not coordinates. The map’s width is 2 × 16 = 32 pixels. GID zero denotes an empty cell, as Tiled’s documentation below states. High bits can contain flip flags, marking reflections or other format-defined transformations; they are separated before looking up the tile number.
+
+The selected tile images can themselves be packed into a texture atlas, a shared image sheet. Packing places small rectangles inside a larger one, saving space and image switching. A tile’s position on that sheet and its place on the map answer different questions; the packing example illustrates only the former.
 
 <a id="reading-quote-3"></a>
 
@@ -116,7 +135,7 @@ The 2 × 1 map stores [1, 2] in its layer, with each cell measuring 16 × 16 pix
 
 ### Tiles can share an atlas
 
-The illustrative rectangles measure 4 × 4, 4 × 4, 8 × 2 and 8 × 2.
+The rectangles to pack are 4 × 4, 4 × 4, 8 × 2 and 8 × 2. These are image-region sizes, not map-cell coordinates.
 
 ```lmx
 image.stbrp_init_target(@context 8 8 @nodes[0] 8)
@@ -136,13 +155,15 @@ Packing places images; a GID selects a tile. These are different decisions.
 
 ## A map says where to look for the image
 
-Each tileset has a firstgid, the first GID assigned to that set. With firstgid 65, GID 72 selects local ID 7. Local IDs count within a tileset, not from the start of the map. A game also needs collision layers, spawn points and movement rules. The fixture without tilesets checks map structure; it does not yet describe a fully renderable scene.
+Each tileset supplies firstgid, its first assigned GID, to help locate the image. If the relevant set begins at 65, GID 72 selects local ID seven, an index within that set. First identify the appropriate tileset, then subtract its firstgid. The map now connects to a particular image.
+
+The remaining task is choosing the visible portion. Clipping restricts drawing to the viewport. In the last example, rectangles (0, 0, 10, 8) and (6, 3, 10, 10) intersect at (6, 3) with size 4 × 5. That is useful viewing-window geometry; traversability, spawn points and character movement still come from separate map properties.
 
 <a id="reading-example-tilemaps-lmx-3"></a>
 
 ### Check the visible region
 
-first is (0,0,10,8), second is (6,3,10,10), and overlap is declared.
+first = (0,0,10,8) and second = (6,3,10,10) define two rectangles. The declared overlap receives their shared region.
 
 ```lmx
 Standard\assert(image.sdl\GetRectIntersection(@first @second @overlap))
@@ -164,7 +185,7 @@ Rectangle intersection helps clip a map to its viewport.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Images, interfaces and games / Geometry and game worlds](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-worlds) · [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-tilemaps) · [How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-connection-tilemaps)
+**Back to Reading for the Curious:** [Images, interfaces and games / Geometry and game worlds](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-worlds) · [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-tilemaps) · [How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-connection-tilemaps) · [How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en#reading-connection-tilemaps)
 
 <details>
 <summary>Back to the full reference (18)</summary>
@@ -211,6 +232,10 @@ Sources, translations and rights
 
 3. Tiled: global tile IDs — [A GID of 0 in a layer means…](https://doc.mapeditor.org/en/stable/reference/global-tile-ids/#mapping-a-gid-to-a-local-tile-id).
 
+<a id="reading-source-4"></a>
+
+4. Tiled — Using Infinite Maps — [The map…](https://docs.mapeditor.org/en/stable/manual/using-infinite-maps/#:~:text=The%20map%20you%20create%20will%20have%20an%20infinite%20canvas).
+
 <details>
 <summary>Related materials (6)</summary>
 
@@ -227,5 +252,7 @@ Sources, translations and rights
 Wikipedia contributors: [Tile-based video game — contributors and revision history](https://en.wikipedia.org/wiki/Tile-based_video_game?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Tiled contributors: [Tiled: global tile IDs](https://doc.mapeditor.org/en/stable/reference/global-tile-ids/). [Source terms](https://doc.mapeditor.org/en/stable/reference/global-tile-ids/#mapping-a-gid-to-a-local-tile-id).
+
+Tiled contributors: [Tiled — Using Infinite Maps](https://docs.mapeditor.org/en/stable/manual/using-infinite-maps/).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

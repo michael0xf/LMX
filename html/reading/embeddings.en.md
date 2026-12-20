@@ -15,25 +15,27 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Measurements, space and learning / Machine learning](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-learning) · [How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en#reading-connection-embeddings) · [How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-connection-embeddings)
+**Back to Reading for the Curious:** [Measurements, space and learning / Machine learning](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-learning) · [How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en#reading-connection-embeddings) · [How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-connection-embeddings) · [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-embeddings) · [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-embeddings) · [How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-connection-embeddings)
 
 <a id="reading-content"></a>
 
 # How vector representations help find similar words and objects
 
-An embedding represents an object as a numerical vector. Words, sentences or images receive coordinates in which a chosen similarity measure can help retrieve related objects.
+An embedding represents an object as a vector, an ordered collection of numbers. Words, sentences or images become points in a shared space where a chosen proximity measure helps find related objects. Interpreting the result requires knowing where the coordinates came from and what the distance measures.
 
-## Neighbourhoods depend on training
+## Proximity comes from a chosen task
 
-A model learns to map objects into a feature space, the numerical coordinate system in which their representations are compared. Training data and objectives determine what proximity means. Texts may be close because of topic, wording or other features. Individual coordinates generally are not ready-made human concepts. A two-dimensional diagram explains the idea but greatly simplifies the actual space.
+A feature space is the numerical coordinate space in which representations are compared. A model may learn to bring words with similar contexts, their surrounding text, or objects with shared properties closer together. Language modelling predicts text elements; feature learning learns the representations themselves from data.
+
+Proximity can therefore reflect topic, wording or another training pattern. An individual coordinate usually has no ready-made human label. The two-dimensional drawing illustrates neighbourhoods without capturing every property of the actual space.
 
 <a id="reading-connection-neural-networks"></a>
 
-[Neural networks](../read.html?doc=html/reading/neural-networks.en.md&lang=en#reading-content) can learn an embedding whose proximity reflects a chosen task.
+A [neural network is a computation network with adjustable parameters](../read.html?doc=html/reading/neural-networks.en.md&lang=en#reading-content) that can learn this mapping. Its data and loss, the error objective, determine what neighbourhoods mean.
 
 <a id="reading-connection-vectors-transforms"></a>
 
-Embedding coordinates form a [vector](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content), but distance meaning depends on training and the chosen metric.
+The geometry of [vectors, ordered coordinates](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content), explains an embedding’s length and direction. The subject-specific meaning of distance comes from learning, not the numbers alone.
 
 <a id="reading-figure-1"></a>
 
@@ -50,9 +52,15 @@ Neighbourhoods are learned representations of linguistic relationships rather th
 [words that are closer in the vector space…](https://en.wikipedia.org/w/index.php?title=Word_embedding&oldid=1391467987#mw-content-text).
 
 
-## Search requires compatible representations
+## Turning text into coordinates
 
-Queries and documents need compatible embeddings. A distance or similarity measure then ranks candidates. Normalization puts vectors on a chosen scale, often unit length. This and the metric, the rule for measuring distance, affect ordering; equal dimensionality does not make different models interchangeable. A vector database stores representations and supports neighbour search, while metadata connects each result to its original document.
+A token is a unit of text, such as a word or word piece; a vocabulary assigns it an integer ID. An embedding table stores a vector for each ID. A dense vector explicitly stores every component; its dimension is the component count, shared by all rows of a table.
+
+An encoder is a method for obtaining a representation of a whole object and may combine multiple token vectors. Search queries and documents require compatible encoders. Two independently trained models having equal dimensions does not make their coordinates compatible.
+
+<a id="reading-connection-unicode-text"></a>
+
+An encoder chooses token boundaries, which need not coincide with [Unicode graphemes, visible text units](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content), or bytes. A token ID is therefore not a character position in a string.
 
 <a id="reading-figure-2"></a>
 
@@ -60,18 +68,22 @@ Queries and documents need compatible embeddings. A distance or similarity measu
 
 Search results lead back to original documents that can be read and checked.
 
-<a id="reading-quote-2"></a>
+<a id="reading-quote-3"></a>
 
-Different modelling approaches can produce embeddings, so their coordinates depend on how they were constructed.
+> Turns nonnegative integers (indexes) into dense vectors of fixed size.
 
-> explicit representation in terms of the context in which words appear
-
-[explicit representation in terms of the context in…](https://en.wikipedia.org/w/index.php?title=Word_embedding&oldid=1391467987#mw-content-text).
+[Turns…](https://keras.io/api/layers/core_layers/embedding/#embedding-class).
 
 
-## A similar document still needs reading
+## Averaging while noticing what is lost
 
-Nearest-neighbour search returns similarity under a metric, not automatic truth or satisfaction of every requirement. Attribute filters and further inspection of retrieved text are useful. Model changes usually require consistent re-embedding. Evaluate real queries and useful expected documents instead of judging quality from attractive clusters in a plot.
+Mean pooling averages vectors coordinate by coordinate. For (3, 0) and (0, 3), the mean is (1.5, 1.5). Normalization here changes its length to one while preserving direction, giving (1/√2, 1/√2). A zero vector needs a separate convention for this operation.
+
+Swapping the two tokens leaves their average unchanged. That is a limitation of this encoder. Similarly, nearest-neighbour search finds nearby representations without checking textual truth. Metadata filters select ordinary properties such as dates, as the illustration shows.
+
+<a id="reading-connection-spatial-index"></a>
+
+A [spatial index selects candidates by region](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-content) with a similar division of work: fast selection followed by checking. In text retrieval, that checking includes reading the source document.
 
 <a id="reading-figure-3"></a>
 
@@ -83,7 +95,7 @@ Illustrative candidate A has a higher similarity score but belongs to 2020 and f
 
 ### Average and normalize two tokens
 
-table contains vectors (3,0),(0,3); ids=[0,1], dimension=2.
+table contains vectors (3, 0) and (0, 3); ids=[0, 1] selects both. Dimension is two, with averaging and normalization enabled.
 
 ```lmx
 out :[2]float
@@ -93,7 +105,7 @@ Standard\assert(math.fabsf(out[1] - out[0]) < 1e-6)
 Standard\assert(math.fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)
 ```
 
-The output (1/√2,1/√2) has length one.
+The two coordinates match and are close to 1/√2; the sum of their squares checks unit length.
 
 Full example: [more\_science\_mean\_token\_vector.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_mean_token_vector.lm3&lang=en#line-16).
 
@@ -103,11 +115,17 @@ Full example: [more\_science\_mean\_token\_vector.lm3](../read.html?doc=docs%2Fc
 
 The output (1/√2,1/√2) has length one.
 
-## Mean pooling can be checked by hand
+## Choosing which proximity to measure
 
-Token vectors (3, 0) and (0, 3) have mean (1.5, 1.5). Normalization, scaling to length one, produces (1/√2, 1/√2). This mean pooling averages several vectors and discards token order: reordering them leaves the result unchanged. That is a limitation of this encoder, not a property of every embedding method.
+L2 distance is the ordinary geometric length of the difference between vectors. Between (1, 2) and (4, 6), it is √(3²+4²) = 5. Cosine similarity compares directions through the cosine of their angle; cosine distance is commonly one minus that value. Changing a nonzero vector’s length then leaves its direction unchanged.
 
-<a id="reading-quote-3"></a>
+A vector database stores representations and supports neighbour searches. SQLite with the sqlite-vec extension can calculate a distance within a query. The measure and normalization form part of the search convention rather than replacing the model’s meaning.
+
+<a id="reading-connection-sql"></a>
+
+In [SQL, a language for querying tables](../read.html?doc=html/reading/sql.en.md&lang=en#reading-content), similarity can be combined with ordinary date or language conditions. The retrieved vector stays connected to its source-document record.
+
+<a id="reading-quote-2"></a>
 
 > Calculates the cosine distance between vectors a and b.
 
@@ -118,7 +136,7 @@ Token vectors (3, 0) and (0, 3) have mean (1.5, 1.5). Normalization, scaling to 
 
 ### Distance inside SQLite
 
-database and query are declared; sqlite-vec is initialized for this database.
+An in-memory SQLite database is created and sqlite-vec is loaded into it. The query requests L2 distance for two specified vectors.
 
 ```lmx
 Standard\assert(db.sql\open(":memory:", @database) = SqliteNative.SQLITE_OK())
@@ -129,7 +147,7 @@ Standard\assert(db.sql\step(query) = SqliteNative.SQLITE_DONE())
 Standard\assert(db.sql\finalize(query) = SqliteNative.SQLITE_OK() && db.sql\close(database) = SqliteNative.SQLITE_OK())
 ```
 
-The L2 distance between (1,2) and (4,6) is five.
+The result is five. After reading the row, the query’s completion is checked and the database is closed.
 
 Full example: [more\_data\_sqlite\_vec\_distance.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_sqlite_vec_distance.lm3&lang=en#line-10).
 
@@ -139,15 +157,17 @@ Full example: [more\_data\_sqlite\_vec\_distance.lm3](../read.html?doc=docs%2Fco
 
 The L2 distance between (1,2) and (4,6) is five.
 
-## Distance and search need compatible conventions
+## Returning from numbers to the retrieved object
 
-The L2 distance between (1, 2) and (4, 6) is 5. Cosine distance compares directions and treats vector magnitude differently. In a vector database, a store supporting vector search, query and document vectors need a compatible model and dimension. Metadata filters constrain ordinary fields alongside similarity: a semantically nearby document may have the wrong date, language or source.
+The final example uses ordinary geometry to separate length and direction. The coordinate difference has length five; normalization changes its length to one, and multiplying by two gives a step in the same direction. No language model is needed for this illustration.
+
+Search has a different next step: open the source document associated with a retrieved vector and check its relevance. When the model changes, representations must be recomputed consistently. Evaluate real questions and useful documents rather than attractive clusters in a picture.
 
 <a id="reading-example-embeddings-lmx-3"></a>
 
 ### Length and direction separately
 
-start=(1,2,3), target=(4,6,3); output vectors are declared.
+start=(1, 2, 3), target=(4, 6, 3). difference, direction and step are allocated for successive results.
 
 ```lmx
 math.linear\linmath\vec3_sub(difference target start)
@@ -157,7 +177,7 @@ math.linear\linmath\vec3_norm(direction difference)
 math.linear\linmath\vec3_scale(step direction 2.0)
 ```
 
-This geometrically illustrates normalization without a language-embedding model.
+The positive length permits normalization; step then represents a movement of length two in the resulting direction.
 
 Full example: [linmath-unit-direction.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-unit-direction.lm3&lang=en#line-13).
 
@@ -169,7 +189,7 @@ This geometrically illustrates normalization without a language-embedding model.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Measurements, space and learning / Machine learning](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-learning) · [How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en#reading-connection-embeddings) · [How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-connection-embeddings)
+**Back to Reading for the Curious:** [Measurements, space and learning / Machine learning](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-learning) · [How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en#reading-connection-embeddings) · [How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-connection-embeddings) · [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-embeddings) · [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-embeddings) · [How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-connection-embeddings)
 
 <details>
 <summary>Back to the full reference (8)</summary>
@@ -206,11 +226,11 @@ Sources, translations and rights
 
 <a id="reading-source-2"></a>
 
-2. Word embedding — [explicit representation in terms of the context in…](https://en.wikipedia.org/w/index.php?title=Word_embedding&oldid=1391467987#mw-content-text).
+2. sqlite-vec: cosine distance — [Calculates the cosine distance between vectors a and…](https://alexgarcia.xyz/sqlite-vec/api-reference.html#vec-distance-cosine-a-b).
 
 <a id="reading-source-3"></a>
 
-3. sqlite-vec: cosine distance — [Calculates the cosine distance between vectors a and…](https://alexgarcia.xyz/sqlite-vec/api-reference.html#vec-distance-cosine-a-b).
+3. Keras: Embedding layer — [Turns…](https://keras.io/api/layers/core_layers/embedding/#embedding-class).
 
 <details>
 <summary>Related materials (9)</summary>
@@ -231,5 +251,7 @@ Sources, translations and rights
 Wikipedia contributors: [Word embedding — contributors and revision history](https://en.wikipedia.org/wiki/Word_embedding?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Alex Garcia: [sqlite-vec: cosine distance](https://alexgarcia.xyz/sqlite-vec/api-reference.html). [Source terms](https://alexgarcia.xyz/sqlite-vec/api-reference.html#vec-distance-cosine-a-b).
+
+Keras contributors: [Keras: Embedding layer](https://keras.io/api/layers/core_layers/embedding/).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

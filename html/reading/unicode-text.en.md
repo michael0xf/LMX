@@ -592,17 +592,72 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Text, documents and formats / Characters and languages](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-characters) · [How fonts turn characters into shapes and lines on the screen](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-connection-unicode-text) · [How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-connection-unicode-text) · [How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en#reading-connection-unicode-text)
+<details>
+<summary>Back to Reading for the Curious (13)</summary>
+
+**index.en.md**
+
+- [Text, documents and formats / Characters and languages](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-characters)
+
+**fonts.en.md**
+
+- [How fonts turn characters into shapes and lines on the screen](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-connection-unicode-text)
+
+**patterns-parsing.en.md**
+
+- [How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-connection-unicode-text)
+
+**terminal.en.md**
+
+- [How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en#reading-connection-unicode-text)
+
+**portable-c.en.md**
+
+- [What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-connection-unicode-text)
+
+**arrays-lists.en.md**
+
+- [How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-connection-unicode-text)
+
+**maps-hashes.en.md**
+
+- [How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-connection-unicode-text)
+
+**json.en.md**
+
+- [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-unicode-text)
+
+**markdown.en.md**
+
+- [How lightweight markup helps write connected documents](../read.html?doc=html/reading/markdown.en.md&lang=en#reading-connection-unicode-text)
+
+**files-paths.en.md**
+
+- [How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-connection-unicode-text)
+
+**public-key.en.md**
+
+- [How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-connection-unicode-text)
+
+**embeddings.en.md**
+
+- [How vector representations help find similar words and objects](../read.html?doc=html/reading/embeddings.en.md&lang=en#reading-connection-unicode-text)
+
+**gui.en.md**
+
+- [How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en#reading-connection-unicode-text)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Why a character, a byte and a visible letter have different lengths
 
-The screen shows one letter, but the string stores it using two code points: numeric identifiers for characters. In the file, they occupy several bytes. All three counts can be correct at once.
+The screen shows one letter é, while a program may count one text unit, two numeric codes or three bytes. All can describe the same spelling when e and its accent are stored separately. Each layer is counting something different.
 
-## Three different layers
+## A character, its number and its drawing
 
-Unicode assigns code points to characters. An encoding such as UTF-8 turns those numbers into bytes. Rendering assembles visible marks, and one perceived character may involve several code points. A grapheme cluster groups such code points for text handling—for example, a letter together with a separate accent mark. Byte length, code point count and perceived character count therefore answer different questions. A font adds another layer: the shapes used to draw the text.
+Unicode is a standard for encoding characters from different writing systems. A code point is a numeric position in its code space; text uses these numbers to identify characters. An encoding specifies their storage: UTF-8 uses byte sequences, while UTF-16 uses 16-bit code units, its storage units. A font supplies character drawings without changing the codes. A grapheme cluster groups code points into a unit for user-facing processing, such as e followed by a combining acute accent stored separately. In the passage, repertoire means a character collection and scripts means writing systems.
 
 <a id="reading-figure-1"></a>
 
@@ -619,13 +674,21 @@ Unicode includes behavioural guidance and reference properties as well as assign
 [The Unicode Standard is more than just a…](https://en.wikipedia.org/wiki/Unicode#:~:text=The%20Unicode%20character%20repertoire%20is%20synchronized).
 
 
-## Boundaries matter more than offsets
+## The relevant boundary depends on the task
 
-Cutting at an arbitrary byte can break a multibyte encoding. Even a valid code point boundary may separate an accent from its letter. A user-facing cursor needs grapheme boundaries, while a network buffer needs a byte count. Line wrapping also considers words and writing conventions rather than merely counting equal numbers of characters.
+An encoding can recover code points from bytes only when the sequence is well formed. Cutting UTF-8 inside a multibyte sequence breaks that rule. Yet even a code-point boundary may separate an accent from its letter: a caret, the text cursor, usually needs grapheme-cluster boundaries. In UTF-16 some code points occupy two code units. UTF-8’s compatibility with ASCII preserves the codes of basic Latin letters and symbols. Thus “advance by one” always needs a counting unit.
 
 <a id="reading-connection-patterns-parsing"></a>
 
-A [parser](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-content) must know whether its units are bytes, code points or larger text structures.
+A [parser](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-content), a program that recognizes structure, needs a position unit: byte, code point or a larger text element.
+
+<a id="reading-connection-markdown"></a>
+
+Markup such as [Markdown](../read.html?doc=html/reading/markdown.en.md&lang=en#reading-content) adds structure on top of text without replacing encoding rules or the boundaries of composite characters.
+
+<a id="reading-connection-gui"></a>
+
+In a [GUI](../read.html?doc=html/reading/gui.en.md&lang=en#reading-content), a graphical interface, editing makes this distinction visible: “delete a character” must respect text boundaries rather than blindly remove one byte.
 
 <a id="reading-figure-2"></a>
 
@@ -642,17 +705,29 @@ An encoding supplies the byte representation; the abstract character identity is
 [Unicode text is processed and stored as binary…](https://en.wikipedia.org/wiki/Unicode#:~:text=Unicode%20text%20is%20processed%20and%20stored%20as%20binary%20data).
 
 
-## Same appearance, different representation
+## Equivalent spellings can share a form
 
-Some combinations have several equivalent representations. Normalization helps convert them to a chosen form before comparison. It does not turn visually similar letters from different alphabets into the same character. Searching also requires case and language rules. Reliable text handling starts by deciding whether the task concerns bytes, characters or words as readers understand them.
+Normalization puts text into a selected standard form. For example, canonical equivalence relates é as one code point to e followed by a separate accent; NFC combines this particular example into the precomposed character. Normalization is useful when those spellings should compare equally. Visual resemblance alone does not imply equivalence: Latin a and a similar letter from another script do not become one character. Case and language-sensitive comparison rules are chosen separately. The next excerpt concerns equivalence under the selected normalization form.
 
 <a id="reading-connection-fonts"></a>
 
-Between code points and visible text, [text shaping](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-content) selects and positions glyphs from a font.
+Between code points and the visible line lies [text shaping](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-content): selecting glyphs, character drawings, and positioning them using font data.
 
 <a id="reading-connection-terminal"></a>
 
-[Terminal](../read.html?doc=html/reading/terminal.en.md&lang=en#reading-content) width is not simply the code-point count: combining marks and wide glyphs change placement.
+In a [terminal](../read.html?doc=html/reading/terminal.en.md&lang=en#reading-content), a text interface built from screen cells, combining and wide characters occupy space that code-point count alone cannot predict.
+
+<a id="reading-connection-json"></a>
+
+[JSON object](../read.html?doc=html/reading/json.en.md&lang=en#reading-content) names can look alike while containing different code-point sequences. The application chooses their comparison rule.
+
+<a id="reading-connection-files-paths"></a>
+
+For a [file path](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-content), a string locating a filesystem object, visual appearance alone does not prove that two strings name the same object.
+
+<a id="reading-connection-public-key"></a>
+
+Before [signature verification](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-content), checking a digital signature, preserve the agreed text representation: visual similarity does not replace identical input bytes.
 
 <a id="reading-figure-3"></a>
 
@@ -660,9 +735,28 @@ Between code points and visible text, [text shaping](../read.html?doc=html/readi
 
 The left spelling uses a letter and accent as two code points; the right uses one. Normalization to the illustrated composed form maps these equivalent representations to U+00E9; visual similarity alone does not make other letters equivalent.
 
-## The relevant boundary depends on the task
+<a id="reading-quote-4"></a>
 
-Segmentation divides text at grapheme, word or sentence boundaries. Word selection and line wrapping need different boundaries; wrapping also depends on available width. UTF-16 adds another counting layer because some code points occupy two 16-bit code units. “Move by one” must therefore name its unit, and multiplying a byte count cannot determine text width. [Unicode segmentation](https://www.unicode.org/reports/tr29/#Introduction).
+> equivalent strings have a unique binary representation.
+
+[equivalent strings…](https://www.unicode.org/reports/tr15/#:~:text=equivalent%20strings%20have%20a%20unique%20binary%20representation).
+
+
+## Validate first, then find boundaries
+
+Segmentation finds boundaries of text units: grapheme clusters, words or sentences. Line wrapping chooses an allowed line break within the available width, so a byte count cannot predict a label’s displayed size. The example’s buffer, the memory region holding text, contains UTF-8 bytes 65 CC 81 in hex, hexadecimal notation, followed by NUL, the zero byte ending a C string. Encoding validation checks whether the bytes are well formed; counting code points gives 2. A pointer, the address of an erroneous position, is returned only if validation fails. Neither result replaces segmentation for cursor movement.
+
+<a id="reading-connection-portable-c"></a>
+
+Different C-string calls treat the terminating zero byte differently. These [library string contracts](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-content) explain the difference between strlen and utf8size.
+
+<a id="reading-connection-arrays-lists"></a>
+
+A [suffix array](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content) stores ordered starting positions of text suffixes. Using a found offset in an interface requires agreement with the encoding and grapheme boundaries.
+
+<a id="reading-connection-embeddings"></a>
+
+For [embeddings, numerical text representations](../read.html?doc=html/reading/embeddings.en.md&lang=en#reading-content), a token can be a word or word piece. Its model-specific boundary does not replace grapheme boundaries used for display.
 
 <a id="reading-quote-3"></a>
 
@@ -711,9 +805,13 @@ The result is 2 code points. Caret movement, movement of the text cursor, usuall
 
 The displayed é is assembled from two code points; utf8len is not a grapheme count.
 
-## Sharing a string does not normalize its spelling
+## Identical strings can share storage
 
-String interning stores one shared copy of equal strings and returns references to it. It suits repeated names but does not define linguistic equality. An é written as one code point and an e followed by a separate accent can look identical while having different bytes. If they need one identity, define normalization, conversion to a chosen Unicode form, before interning and apply it consistently on insertion and lookup.
+String interning stores one shared copy of identical strings and provides references to it. This is useful for repeated names. If both spellings of é should become one stored entry, the same normalization must precede insertion and lookup. The three counts from the opening now have their jobs: one grapheme cluster for cursor movement, two code points for text processing, and three bytes for storage, or four including the NUL counted by utf8size.
+
+<a id="reading-connection-maps-hashes"></a>
+
+Shared text can serve as a key, a lookup identifier, in a [map](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-content), a link from a key to a stored value. Normalization and equality, the rule for considering values equal, then define the same match for storage and lookup.
 
 <a id="reading-example-unicode-text-bytes"></a>
 
@@ -737,7 +835,62 @@ All three counts describe the same string and answer different questions.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Text, documents and formats / Characters and languages](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-characters) · [How fonts turn characters into shapes and lines on the screen](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-connection-unicode-text) · [How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-connection-unicode-text) · [How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en#reading-connection-unicode-text)
+<details>
+<summary>Back to Reading for the Curious (13)</summary>
+
+**index.en.md**
+
+- [Text, documents and formats / Characters and languages](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-characters)
+
+**fonts.en.md**
+
+- [How fonts turn characters into shapes and lines on the screen](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-connection-unicode-text)
+
+**patterns-parsing.en.md**
+
+- [How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-connection-unicode-text)
+
+**terminal.en.md**
+
+- [How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en#reading-connection-unicode-text)
+
+**portable-c.en.md**
+
+- [What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-connection-unicode-text)
+
+**arrays-lists.en.md**
+
+- [How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-connection-unicode-text)
+
+**maps-hashes.en.md**
+
+- [How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-connection-unicode-text)
+
+**json.en.md**
+
+- [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-unicode-text)
+
+**markdown.en.md**
+
+- [How lightweight markup helps write connected documents](../read.html?doc=html/reading/markdown.en.md&lang=en#reading-connection-unicode-text)
+
+**files-paths.en.md**
+
+- [How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-connection-unicode-text)
+
+**public-key.en.md**
+
+- [How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-connection-unicode-text)
+
+**embeddings.en.md**
+
+- [How vector representations help find similar words and objects](../read.html?doc=html/reading/embeddings.en.md&lang=en#reading-connection-unicode-text)
+
+**gui.en.md**
+
+- [How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en#reading-connection-unicode-text)
+
+</details>
 
 <details>
 <summary>Back to the full reference (802)</summary>
@@ -1658,6 +1811,10 @@ Sources, translations and rights
 
 3. Unicode Standard Annex #29 — Introduction — [The process of boundary determination is also called…](https://www.unicode.org/reports/tr29/#Introduction).
 
+<a id="reading-source-4"></a>
+
+4. Unicode Standard Annex #15 — Normalization Forms — [equivalent strings…](https://www.unicode.org/reports/tr15/#:~:text=equivalent%20strings%20have%20a%20unique%20binary%20representation).
+
 <details>
 <summary>Related materials (586)</summary>
 
@@ -2254,5 +2411,7 @@ Sources, translations and rights
 Wikipedia contributors: [Unicode — contributors and revision history](https://en.wikipedia.org/wiki/Unicode?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Unicode Consortium: [Unicode Standard Annex #29 — Introduction](https://www.unicode.org/reports/tr29/). [Source terms](https://www.unicode.org/license.txt).
+
+Unicode Consortium; Ken Whistler, editor: [Unicode Standard Annex #15 — Normalization Forms](https://www.unicode.org/reports/tr15/). [Source terms](https://www.unicode.org/copyright.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

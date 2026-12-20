@@ -222,21 +222,54 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Sound, signals and transmission / Signal processing](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-processing) · [How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-connection-filters) · [How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-connection-filters) · [How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-connection-filters)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Sound, signals and transmission / Signal processing](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-processing)
+
+**digital-audio.en.md**
+
+- [How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-connection-filters)
+
+**fourier.en.md**
+
+- [How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-connection-filters)
+
+**sensor-fusion.en.md**
+
+- [How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-connection-filters)
+
+**feedback-control.en.md**
+
+- [How feedback guides a system towards a target](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-connection-filters)
+
+**pixels.en.md**
+
+- [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-filters)
+
+**music-synthesis.en.md**
+
+- [How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en#reading-connection-filters)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How filtering and resampling reshape signals and control unwanted components
 
-A digital filter transforms a sequence of samples. It may smooth rapid changes, isolate a band or prepare a signal for conversion to another sample rate.
+When neighbouring measurements fluctuate rapidly, smoothing may help. A digital filter is a rule for processing a sequence of samples, individual signal measurements, to change selected properties. Some filters weaken rapid fluctuations, others select a frequency band or prepare a new sample rate, the number of measurements per second.
 
 ## Neighbours produce a new sample
 
-A moving average is a simple example: several neighbouring samples produce a new value. An FIR (finite impulse response) filter computes its output from a finite set of input samples. Its weights determine which changes pass or are suppressed. Smoothing has costs: sharp transitions soften, and processing may introduce delay. Weights are chosen for the required frequency response: how the filter changes the amplitude and phase of oscillations at different frequencies.
+A moving average is a simple example: a new value is calculated from neighbouring ones. FIR, finite impulse response, uses a finite sequence of input values and weights. Each tap is one weighted value at a selected offset. A dot product, the sum of pairwise products, gives the output for one window position.
 
-<a id="reading-connection-digital-audio"></a>
+Frequency response describes how a filter changes amplitude, oscillation size, and phase, its temporal position, at different frequencies. Smoothing can weaken noise while also softening a useful sharp transition and adding delay. The passage below distinguishes numerical processing of a sampled signal, represented by measurements, from an analog filter, an electrical circuit acting on a continuous signal.
 
-[Digital audio](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content) offers a concrete filtering example: remove unwanted components before moving to a new sample grid.
+<a id="reading-connection-music-synthesis"></a>
+
+In [music synthesis](../read.html?doc=html/reading/music-synthesis.en.md&lang=en#reading-content), filters process an instrument’s generated waveform. Changing its frequency content can alter timbre while retaining the note.
 
 <a id="reading-figure-1"></a>
 
@@ -255,11 +288,13 @@ A digital filter alters selected signal properties through operations on sampled
 
 ## Feedback adds memory
 
-An IIR (infinite impulse response) filter also uses previous outputs. This produces long responses with relatively few coefficients but makes stability especially important. Initial state, rounding and excessive gain can affect the result. Automatic gain control adjusts level from measured signal properties; overly fast reactions can audibly change the sound’s character.
+IIR, infinite impulse response, also uses previous output values. Feedback through saved state can produce a long response with relatively few coefficients. State matters: excessive gain, rounding or incorrect initialization can change the expected behaviour.
 
-<a id="reading-connection-fourier"></a>
+For linear filters with unchanging parameters, a transfer function expresses the input-output relationship in another mathematical representation; a difference equation gives the next-sample rule from stored values. The quotation describes this pair. A low-pass filter weakens high frequencies; cut-off frequency marks a chosen transition boundary. Order relates to the number of delays in the mathematical description. Desired behaviour comes first, then suitable coefficients.
 
-[Fourier analysis](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-content) offers a frequency-based view of filtering alongside time-domain samples.
+<a id="reading-connection-feedback-control"></a>
+
+[Feedback control](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-content) uses feedback to control a process from its state. An IIR has a related use of saved output, while changing a numerical signal within a computation.
 
 <a id="reading-figure-3"></a>
 
@@ -278,11 +313,21 @@ Design starts with a desired response and seeks coefficients or equations that p
 
 ## Change the time grid carefully
 
-Resampling changes the time grid. Before reducing sample rate, remove frequencies the new grid cannot represent. Increasing it requires estimating intermediate values. Merely rearranging or discarding samples does not guarantee preserved shape. Useful checks include a steady tone, a short impulse and continuity across processing-block boundaries.
+Resampling moves a signal to another time grid. Reducing sample rate first requires limiting frequencies the new grid cannot distinguish. Increasing it requires computing intermediate values. Simply dropping or repeating samples is therefore insufficient; the waveform’s intended behaviour between them matters.
+
+The small FIR example shows one step’s arithmetic: [2, 4, 6] with weights [0.25, 0.5, 0.25] gives 0.5 + 2 + 1.5 = 4. The weights sum to one, preserving the level of a constant signal. This is one dot product in a sliding window. Processing a whole stream moves that window and retains required neighbouring values between data portions.
+
+<a id="reading-connection-digital-audio"></a>
+
+[Digital audio](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content) gives the new grid meaning: sample rate controls measurement times, while bit depth controls each value’s precision. Filtering does not make them interchangeable.
 
 <a id="reading-connection-sensor-fusion"></a>
 
-[Sensor fusion](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-content) combines filtering with a model and multiple observation sources.
+[Sensor fusion](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-content) combines several measurement sources with a model of the observed process. Filtering becomes part of estimating the actual state from imperfect data.
+
+<a id="reading-connection-pixels"></a>
+
+[Pixel images](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-content) show the same issue in a plane: new cells need calculated values, and a smaller grid may lose fine detail.
 
 <a id="reading-figure-2"></a>
 
@@ -294,7 +339,7 @@ Changing the time grid includes filtering and calculation of output values.
 
 ### Three taps give four
 
-This is one dot product at one sliding-window position.
+The fragment computes one dot product at one sliding-window position. Moving the window along the stream is a subsequent step.
 
 ```lmx
 [3]float:
@@ -318,9 +363,15 @@ Full example: [more\_science\_three\_tap\_smoothing.lm3](../read.html?doc=docs%2
 
 Weights [0.25,0.5,0.25] give 0.5 + 2 + 1.5 = 4.
 
-## Three weights make a checkable smoother
+## Convolution can be calculated through frequencies
 
-With samples [2, 4, 6] and weights [0.25, 0.5, 0.25], the result is 4. The weights sum to one, so this filter preserves a constant signal. A finite impulse response filter, or FIR, uses a finite input window; an infinite impulse response filter, or IIR, feeds previous output into the calculation. Both need an initial state and rules across buffer boundaries.
+Convolution repeats this weighted summation along a sequence. It can be calculated directly or through the frequency domain, a frequency-based representation: the FFT, a fast method for computing a Fourier transform, converts sequences to frequency coefficients; their product yields convolution after an inverse transform when data is prepared correctly.
+
+The example pads [1, 2, 3] and [1, −1] with zeros to length four so the complete result fits without its end wrapping onto its beginning. Complex coefficients have real and imaginary parts; the input sequences have zero imaginary parts. Plans, prepared FFT-operation descriptions, are used for both sequences. After multiplication and inverse, dividing by four under KissFFT’s convention gives [1, 1, 1, −3]. It is another way to calculate the same filter.
+
+<a id="reading-connection-fourier"></a>
+
+[Fourier analysis](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-content) explains bins, complex coefficients and normalization used in the convolution example. Changing representation must preserve the operation’s original meaning.
 
 <a id="reading-quote-3"></a>
 
@@ -333,7 +384,7 @@ With samples [2, 4, 6] and weights [0.25, 0.5, 0.25], the result is 4. The weigh
 
 ### Convolution in the frequency domain
 
-input contains [1,2,3,0] and filter contains [1,−1,0,0], with zero imaginary parts. forward and inverse are prepared FFT plans; a, b, product and output are four-element complex arrays.
+input [1,2,3,0] and filter [1,−1,0,0] are already zero-padded, with zero imaginary parts. forward and inverse are prepared FFT plans; a, b, product and output each hold four complex values.
 
 ```lmx
 expected :[4]float [1.0, 1.0, 1.0, -3.0]
@@ -362,15 +413,24 @@ Full example: [kissfft-linear-convolution.lm3](../read.html?doc=docs%2Fcore_cata
 
 After the inverse and division by four, the result is [1,1,1,−3].
 
-## Level control and resampling are different operations
+## A new grid and data boundaries
 
-Automatic gain control, or AGC, adapts gain to a measured level; rapid gain changes can alter the sound. Sample-rate conversion moves a waveform to another time grid. Before reducing the sample rate, suppress frequencies that the new grid cannot distinguish, or aliasing creates false lower frequencies. Simply discarding every second sample does not replace that filtering.
+AGC, automatic gain control, adjusts gain according to measured level. It answers “how loud?”, whereas sample-rate conversion answers “at which times are values represented?”. Reducing sample rate without the required low-pass filter causes aliasing: a high-frequency oscillation can appear falsely lower. The SciPy documentation below therefore places an anti-aliasing filter before downsampling, selecting a sparser grid.
+
+Data boundaries also need a rule. A buffer is memory containing a portion of samples; it may end while the filter still remembers previous values. The final example reads four mono samples, one channel, without looping: from position three, only one frame—the values for one instant—is available even though two were requested. Check the returned count before processing. A buffer’s end does not imply automatic zeros or repetition of its beginning.
+
+<a id="reading-quote-4"></a>
+
+> Downsample the signal after applying an anti-aliasing filter.
+
+[Downsample the…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.decimate.html#:~:text=Downsample%20the%20signal%20after%20applying%20an%20anti-aliasing%20filter).
+
 
 <a id="reading-example-filters-lmx-3"></a>
 
 ### A buffer ending does not continue the signal
 
-The buffer contains four mono samples [10,20,30,40].
+The buffer contains four mono samples [10,20,30,40]. Reading begins near the end to check the number actually available.
 
 ```lmx
 Standard\assert(audio.miniaudio\ma_audio_buffer_ref_seek_to_pcm_frame(@buffer 3) = MiniaudioNative.MA_SUCCESS())
@@ -390,7 +450,38 @@ A nonlooping read at position three gets one frame, although two were requested.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Sound, signals and transmission / Signal processing](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-processing) · [How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-connection-filters) · [How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-connection-filters) · [How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-connection-filters)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Sound, signals and transmission / Signal processing](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-processing)
+
+**digital-audio.en.md**
+
+- [How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-connection-filters)
+
+**fourier.en.md**
+
+- [How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-connection-filters)
+
+**sensor-fusion.en.md**
+
+- [How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-connection-filters)
+
+**feedback-control.en.md**
+
+- [How feedback guides a system towards a target](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-connection-filters)
+
+**pixels.en.md**
+
+- [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-filters)
+
+**music-synthesis.en.md**
+
+- [How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en#reading-connection-filters)
+
+</details>
 
 <details>
 <summary>Back to the full reference (1812)</summary>
@@ -2252,6 +2343,10 @@ Sources, translations and rights
 
 3. liquid-dsp: FIR filters — [FIR filters (also known as non-recursive filters)…](https://liquidsdr.org/doc/firfilt/#:~:text=FIR%20filters%20%28also%20known%20as%20non-recursive%20filters%29).
 
+<a id="reading-source-4"></a>
+
+4. SciPy — scipy.signal.decimate — [Downsample the…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.decimate.html#:~:text=Downsample%20the%20signal%20after%20applying%20an%20anti-aliasing%20filter).
+
 <details>
 <summary>Related materials (216)</summary>
 
@@ -2478,5 +2573,7 @@ Sources, translations and rights
 Wikipedia contributors: [Digital filter — contributors and revision history](https://en.wikipedia.org/wiki/Digital_filter?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Joseph D. Gaeddert / liquid-dsp contributors: [liquid-dsp: FIR filters](https://liquidsdr.org/doc/firfilt/). [Source terms](https://liquidsdr.org/doc/firfilt/).
+
+The SciPy community: [SciPy — scipy.signal.decimate](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.decimate.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

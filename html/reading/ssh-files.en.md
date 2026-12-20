@@ -219,21 +219,27 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Networks and secure communication / Application protocols](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-protocols) · [How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-connection-ssh-files)
+**Back to Reading for the Curious:** [Networks and secure communication / Application protocols](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-protocols) · [How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-connection-ssh-files) · [How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en#reading-connection-ssh-files) · [How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-connection-ssh-files) · [How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-connection-ssh-files) · [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-ssh-files)
 
 <a id="reading-content"></a>
 
 # How secure connections authenticate peers and carry data
 
-Establishing an encrypted channel is insufficient: the other end must be the intended machine. SSH and TLS combine identity checks with protected communication. SFTP adds remote file operations over SSH: reading, writing and directory access.
+We want to read a file on a remote machine and establish that we are talking to the intended machine. SSH, Secure Shell, protects the connection; SFTP, the SSH File Transfer Protocol, defines file and directory operations within it. We begin with recognising the server, then follow a file read through to completion.
 
-## Establish the peer’s identity
+## How the client recognises the server
 
-SSH associates a server with a host key, the key by which a client recognises that server. TLS commonly uses a certificate: a signed record binding the server name to its public key. Checking the name and certificate depends on a trust model, the rules for which identity claims and issuers the client trusts. The mechanisms differ, but the question is shared: why does this key belong to the intended peer? Automatically accepting every unknown key abandons an essential part of that check.
+A host key is the SSH server’s key by which a client recognises it. The public key, the public part of the key pair, is available to the client for verification; the private key stays with the server. The first contact needs a trusted way to confirm the public key, and subsequent connections can compare it with the saved key.
+
+Web connections often use TLS, Transport Layer Security. In the usual TLS arrangement, the server presents a certificate, a signed record binding its name to a public key. The trust model is the set of rules governing which confirmations the client accepts. SSH and TLS have different formats, but both require an answer to “why is this the intended server?” before secret data is sent.
 
 <a id="reading-connection-sockets"></a>
 
-Protected exchange still requires transport, whose behaviour is explained under [sockets](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-content).
+Protected exchange needs transport; a program accesses it through a [socket](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-content), an object for sending and receiving data.
+
+<a id="reading-connection-public-key"></a>
+
+[Public-key verification](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-content), verification using a public key, confirms the intended server only when paired with a rule for trusting that key.
 
 <a id="reading-figure-1"></a>
 
@@ -250,9 +256,11 @@ SSH provides a protected channel for remote services, including interactive acce
 [operating network services securely over an unsecured network…](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=The%20Secure%20Shell%20%28SSH%29%20protocol%20is%20a%20cryptographic%20network%20protocol).
 
 
-## Channel protection and user permissions
+## Who connected and what they may do
 
-After establishing a protected connection, authentication verifies the user’s identity and authorisation checks permission for particular actions. Permission to connect does not necessarily grant access to every file or command. SSH can carry several channels, separate logical communication streams, over one connection. Cancelling one action and closing the entire transport therefore need not be the same operation.
+After the client verifies the server, the server must also recognise the user. Authentication confirms identity and answers “who is this?” Authorisation checks permissions and determines whether that user may read a particular file or execute a command. Access to a connection does not itself open every file.
+
+One SSH connection can carry several channels, independent logical communication streams, such as a command line and a file transfer. Finishing one channel need not close the others. Permissions and lifetimes can therefore follow a particular operation instead of treating all activity as one connection.
 
 <a id="reading-figure-3"></a>
 
@@ -269,9 +277,11 @@ Replacing plaintext authentication motivates protected transport, while identity
 [which all use insecure, plaintext methods of authentication…](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=SSH%20was%20designed%20for%20Unix-like%20operating%20systems).
 
 
-## File transfer has its own contract
+## What transferring a complete file means
 
-SFTP defines remote file operations over SSH. It is a distinct protocol, not merely FTP inside encryption. Transfers still involve partial writes, permissions, temporary files and completion rules. A protected channel provides confidentiality and integrity within its protocol, but does not turn a truncated file into a complete one or resolve competing writers automatically.
+SFTP provides separate operations: open a remote file, read or write portions, then close it. A handle is the library object through which later calls address that same open file. A successful read may return fewer bytes than requested; this is a partial read, not automatically an error. Writes follow a similar rule.
+
+The transfer therefore retains its current position and the actual number of bytes processed. Channel protection provides confidentiality and integrity under SSH’s rules, while completeness of the resulting file depends on this operation sequence. SFTP has its own protocol and should not be confused with FTP, a different file-transfer protocol.
 
 <a id="reading-figure-2"></a>
 
@@ -279,9 +289,15 @@ SFTP defines remote file operations over SSH. It is a distinct protocol, not mer
 
 The final file’s correctness requires transfer and completion rules above the protected transport.
 
-## SSH identity and TLS certificates are different agreements
+## Reading continues from where it stopped
 
-SSH commonly verifies a server through its host key and an agreed trust rule. TLS often uses X.509 certificates, documents binding a public key to an identity through a trust chain. Both protocols can protect a channel, but their formats, checks and APIs are not interchangeable. User permission for a file remains separate; a protected channel does not grant it automatically.
+A buffer, the memory area receiving bytes, has a capacity. If that capacity is 1024 and read returns 300, only the first 300 bytes were received. The remaining memory does not become part of the file. The returned count determines what may be processed.
+
+A nonblocking operation does not hold the program waiting: if progress is not yet possible, it returns control. In libssh2, `LIBSSH2_ERROR_EAGAIN` asks the application to wait for readiness, the ability of network communication to proceed, then continue according to the API. Other errors are handled separately. The operation’s state and required buffers remain alive between attempts. See [libssh2 read rules](https://libssh2.org/libssh2_sftp_read.html).
+
+<a id="reading-connection-memory"></a>
+
+After a partial read, [buffer capacity](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content), the allocated memory region’s size, remains a limit; the call result supplies the actual length.
 
 <a id="reading-quote-3"></a>
 
@@ -294,14 +310,14 @@ SSH commonly verifies a server through its host key and an agreed trust rule. TL
 
 ### Read up to 1024 bytes
 
-buffer holds 1024 bytes. handle is an open SFTP file.
+`handle` identifies an already open SFTP file. `buffer` provides 1024 bytes: the upper limit of one read, not a promised result size.
 
 ```lmx
 buffer :[1024]char
 net.ssh\libssh2\sftp_read(handle @buffer[0] 1024)
 ```
 
-A positive result is the actual byte count; zero means end of file. LIBSSH2_ERROR_EAGAIN means waiting for readiness and retrying according to the API.
+A positive result is the number of bytes actually received; zero means end of file. `EAGAIN` requires continuation when communication is ready; other negative results mean errors.
 
 <a id="reading-figure-4"></a>
 
@@ -313,14 +329,14 @@ A positive result is the actual byte count; zero means end of file. LIBSSH2_ERRO
 
 ### Write the next file chunk
 
-payload is the five bytes hello. handle is open for writing.
+`payload` contains the five bytes of `hello`. `handle` is open for writing, and the caller tracks the portion of the file already accepted.
 
 ```lmx
 payload :[]char "hello"
 net.ssh\libssh2\sftp_write(handle @payload[0] 5)
 ```
 
-A positive result may be smaller than size. Continue after the accepted prefix, retaining the buffer for the lifetime required by the API during an unfinished write.
+A positive result can be less than five. The next step accounts for the accepted portion; retain the buffer for the lifetime libssh2 requires during an unfinished write. See [write ahead](https://libssh2.org/libssh2_sftp_write.html).
 
 <a id="reading-figure-5"></a>
 
@@ -328,21 +344,31 @@ A positive result may be smaller than size. Continue after the accepted prefix, 
 
 These numbers are illustrative; the application uses the actual return value.
 
-## SFTP is a sequence of operations, not one send
+## Closing completes a distinct remote operation
 
-SFTP, the SSH File Transfer Protocol, provides file operations inside an SSH channel; SCP is a different file-copy mechanism over SSH. SFTP reads and writes may finish only part of the requested bytes. A nonblocking operation returns control when it cannot progress and resumes when ready. Close failures matter too: closure completes a remote operation rather than merely releasing a local variable. [libssh2 SFTP read](https://libssh2.org/libssh2_sftp_read.html).
+After all portions have been written, the close result still needs checking. In nonblocking mode, closing can also require waiting and continuation because the remote server must process the request. Releasing a local variable does not replace that step. See [the SFTP close result](https://libssh2.org/libssh2_sftp_close_handle.html).
+
+If other readers should see the file only when complete, an application can first write under a temporary name, then rename the completed file under the remote system’s rules. This is a result-publication policy above SFTP. Access permissions, competing writers and required storage durability are separate from connection protection.
+
+<a id="reading-connection-archives"></a>
+
+A collection can be packed into an [archive](../read.html?doc=html/reading/archives.en.md&lang=en#reading-content), one file containing named entries, and then transferred with a separate completion check.
+
+<a id="reading-connection-files-paths"></a>
+
+Renaming a completed file connects to [atomic replacement](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-content), changing a name as one operation under filesystem rules.
 
 <a id="reading-example-ssh-files-close"></a>
 
 ### Complete closure of the remote handle
 
-All transfers are finished and handle must accept no new work.
+All reads or writes have finished. Now close `handle` and stop using it for new operations.
 
 ```lmx
 net.ssh\libssh2\sftp_close_handle(handle)
 ```
 
-Check the result: a nonblocking close may also need continuation after EAGAIN. Only a completed close finishes this protocol stage.
+Check the close result. After `EAGAIN`, closing has not finished and must continue according to the API. A completed close finishes work on this open file.
 
 <a id="reading-figure-6"></a>
 
@@ -352,7 +378,7 @@ Other errors are handled separately; EAGAIN is not success.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Networks and secure communication / Application protocols](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-protocols) · [How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-connection-ssh-files)
+**Back to Reading for the Curious:** [Networks and secure communication / Application protocols](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-protocols) · [How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-connection-ssh-files) · [How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en#reading-connection-ssh-files) · [How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-connection-ssh-files) · [How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-connection-ssh-files) · [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-ssh-files)
 
 <details>
 <summary>Back to the full reference (1700)</summary>

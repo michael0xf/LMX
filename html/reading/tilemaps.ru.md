@@ -12,17 +12,19 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Геометрия и игровые миры](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-worlds) · [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-tilemaps) · [Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-connection-tilemaps)
+**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Геометрия и игровые миры](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-worlds) · [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-tilemaps) · [Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-connection-tilemaps) · [Как collision detection находит пересечения, а triangulation делит контуры](../read.html?doc=html/reading/collisions.ru.md&lang=ru#reading-connection-tilemaps)
 
 <a id="reading-content"></a>
 
 # Как tile map строит игровой мир из cells, layers и объектов
 
-Tile map — карта из повторяющихся графических клеток, называемых tiles. Большой мир собирается как мозаика: немного видов клеток, много повторений. Расположение элементов хранится отдельно от их изображений.
+Луг на игровом экране может состоять из сотен клеток и всего нескольких рисунков травы. Tile map хранит это расположение как карту повторяемых tiles — небольших графических элементов. Отдельный tileset содержит их изображения. Карта выбирает, какой элемент поставить в каждое место, поэтому большой мир не требует отдельной копии картинки для каждой клетки.
 
 ## Клетка хранит выбор
 
-Число в клетке указывает на изображение в tileset — общем наборе картинок для этих клеток. Один рисунок травы можно использовать в сотнях мест без отдельных копий pixels. Координаты клетки переводятся в экранное положение по правилам сетки. Кроме привычных квадратов встречаются изометрические и шестиугольные карты, поэтому формулу расположения нельзя молча считать одинаковой для всех файлов.
+В клетке хранится выбор, а не готовый фрагмент экрана. Его номер указывает на tile из общего набора. Pixels — отдельные цветовые элементы изображения — могут использоваться во многих местах, оставаясь одной картинкой. Grid, сетка карты, задаёт расположение клеток; координаты клетки затем переводятся в положение на экране.
+
+У квадратной сетки переход к соседу прост, но встречаются также изометрические и шестиугольные карты. Поэтому правила расположения читают вместе с данными. Статья ниже показывает, что принцип tile map не зависит от того, видит ли игрок границы клеток: разнообразное оформление может почти полностью скрыть повторение.
 
 <a id="reading-figure-1"></a>
 
@@ -39,11 +41,17 @@ Tile map — карта из повторяющихся графических �
 
 ## Слои разделяют роли
 
-Земля, стены и украшения могут лежать в разных слоях. Объектный слой хранит, например, точку появления персонажа или область перехода. Видимая картинка и проходимость связаны правилами игры: красивый куст не обязан быть препятствием. Такое разделение позволяет менять оформление уровня, сохраняя его игровые свойства и положение служебных объектов.
+Layer — отдельный слой карты — объединяет элементы с общей ролью: землю, стены или украшения. Object layer хранит объекты с координатами и свойствами, например spawn point, место появления персонажа. Collision layer описывает препятствия для движения. Видимый куст не обязан быть препятствием, а невидимая граница может им быть.
+
+Разделение позволяет менять рисунок уровня, сохраняя игровые правила. Исторические примеры в следующей цитате иллюстрируют другую независимость: tiles могли рисоваться программой или специальной аппаратурой. Повторное использование компонентов остаётся тем же, хотя способ вывода меняется.
 
 <a id="reading-connection-sprites"></a>
 
-[Sprites](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-content) помогают отделить движущихся персонажей и эффекты от регулярных клеток уровня.
+[Sprite](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-content) — отдельное изображение с собственным положением — позволяет двигать персонажа, сохраняя обычные клетки карты на месте.
+
+<a id="reading-connection-collisions"></a>
+
+[Collision detection](../read.html?doc=html/reading/collisions.ru.md&lang=ru#reading-content) проверяет формы препятствий. Отдельный collision layer позволяет менять картинку стены, сохраняя её роль в движении персонажа.
 
 <a id="reading-figure-2"></a>
 
@@ -60,11 +68,13 @@ Tile map — карта из повторяющихся графических �
 
 ## Загружать мир частями
 
-Большую карту удобно делить на участки и рисовать лишь видимую часть. Наборы tiles и декодированные изображения требуют памяти независимо от числа видимых клеток. При загрузке проверяют ссылки на наборы, размеры и свойства слоёв. Редактор помогает строить карту, а библиотека чтения превращает сохранённое описание в данные, пригодные для игры.
+Большой мир удобнее обрабатывать частями. Chunk — участок карты из группы клеток — можно загрузить или обновить отдельно. Viewport, видимая область, определяет, какие участки сейчас нужны для показа. При этом общие tilesets и decoded images, уже восстановленные из файлов изображения, тоже занимают память: число видимых клеток не описывает весь расход. [Tiled: карты без заранее заданных границ](https://docs.mapeditor.org/en/stable/manual/using-infinite-maps/). В руководстве Tiled infinite canvas означает отсутствие заранее заданных границ поля редактирования; это не обещание бесконечной памяти.
+
+В небольшом JSON-примере — текстовом описании данных — карта имеет размер 2 × 1, её layer содержит [1, 2], а tiles имеют размеры 16 × 16 pixels. Эти числа называются GID, global tile ID: идентификаторы tiles в пределах данной карты. Пустой tilesets означает, что пример проверяет чтение структуры, но ещё не сообщает, откуда взять картинки.
 
 <a id="reading-connection-memory"></a>
 
-Загрузка частей мира требует отдельного решения о [memory lifetime](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content): изображение нельзя освободить, пока его использует видимая часть карты.
+У общего изображения есть [lifetime](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content), время допустимого использования. Пока его показывает хотя бы один участок карты, освобождать его память рано.
 
 <a id="reading-figure-3"></a>
 
@@ -72,11 +82,18 @@ Tile map — карта из повторяющихся графических �
 
 Тонкая сетка показывает клетки, толстые границы — chunks, а внутренняя рамка — видимую область. Для большого мира можно обрабатывать нужные chunks, сохраняя отдельный учёт памяти общих tile sets и decoded images.
 
+<a id="reading-quote-4"></a>
+
+> Созданная карта будет иметь неограниченный canvas.
+
+перевод [Созданная карта…](https://docs.mapeditor.org/en/stable/manual/using-infinite-maps/#:~:text=The%20map%20you%20create%20will%20have%20an%20infinite%20canvas).
+
+
 <a id="reading-example-tilemaps-lmx-1"></a>
 
 ### Прочитать две клетки
 
-json задаёт map 2 × 1 с layer [1,2], tiles 16 × 16 и пустым tilesets.
+JSON задаёт карту 2 × 1 с layer [1,2] и клетками 16 × 16 pixels. Tilesets здесь пуст: пример позволяет увидеть структуру независимо от загрузки изображений.
 
 ```lmx
 map :@document.map\cute_tiled\cute_tiled_map_t document.map\cute_tiled\cute_tiled_load_map_from_memory(@json[0] Standard\strlen(@json[0]) 0)
@@ -99,7 +116,9 @@ document.map\cute_tiled\cute_tiled_free_map(map)
 
 ## Число в layer выбирает tile
 
-В карте 2 × 1 из примера layer хранит [1, 2], а размер каждой клетки равен 16 × 16 pixels. Значит, геометрическая ширина карты — 32 pixels; число 2 в данных не является координатой. GID, global tile ID, выбирает tile среди tilesets данной карты. Значение 0 обозначает пустую клетку. Высшие bits GID могут хранить flips — отражения, поэтому перед поиском изображения их отделяют от номера.
+Теперь значения [1, 2] можно прочитать правильно: это два выбора tile, а не две координаты. Ширина такой карты равна 2 × 16 = 32 pixels. GID 0 обозначает пустую клетку, как прямо сказано в документации Tiled ниже. Высшие bits числа могут хранить flip flags — признаки отражения или другого предусмотренного форматом преобразования; перед поиском номера tile их отделяют.
+
+Изображения выбранных tiles, в свою очередь, можно упаковать в texture atlas — общий графический лист. Packing, размещение маленьких rectangles внутри большого, экономит место и переключения изображений. Позиция tile на этом листе и его место на карте решают разные задачи; пример упаковки показывает только первую из них.
 
 <a id="reading-quote-3"></a>
 
@@ -112,7 +131,7 @@ document.map\cute_tiled\cute_tiled_free_map(map)
 
 ### Tiles можно собрать в atlas
 
-Для наглядности взяты rectangles 4 × 4, 4 × 4, 8 × 2, 8 × 2.
+Для упаковки подготовлены rectangles 4 × 4, 4 × 4, 8 × 2 и 8 × 2. Это размеры областей картинок, а не координаты клеток карты.
 
 ```lmx
 image.stbrp_init_target(@context 8 8 @nodes[0] 8)
@@ -132,13 +151,15 @@ Packing относится к размещению изображений, а GI
 
 ## Карта сообщает, где искать изображение
 
-Каждый tileset имеет firstgid — первый GID, выделенный этому набору. Если firstgid равен 65, GID 72 выбирает local ID 7. Local ID отсчитывается внутри tileset, а не от начала всей карты. Для игры этой картинки недостаточно: collision layer, spawn points и правила движения имеют собственный смысл. Пример без tilesets проверяет чтение структуры; он ещё не является готовой видимой scene.
+Для поиска картинки каждый tileset сообщает firstgid, первый выделенный ему GID. Если у нужного набора firstgid равен 65, то GID 72 выбирает local ID 7 — номер внутри этого набора. Сначала определяют подходящий tileset, затем вычитают его firstgid. Так карта соединяется с конкретным изображением.
+
+Остаётся выбрать видимую часть. Clipping ограничивает рисование viewport. В последнем примере пересечение rectangles (0, 0, 10, 8) и (6, 3, 10, 10) начинается в (6, 3) и имеет размер 4 × 5. Это полезная геометрия окна просмотра; проходимость, spawn points и движение персонажа по-прежнему задаются отдельными свойствами карты.
 
 <a id="reading-example-tilemaps-lmx-3"></a>
 
 ### Проверить видимую область
 
-first = (0,0,10,8), second = (6,3,10,10), overlap объявлен.
+first = (0,0,10,8) и second = (6,3,10,10) задают два rectangles. Объявленный overlap примет их общую область.
 
 ```lmx
 Standard\assert(image.sdl\GetRectIntersection(@first @second @overlap))
@@ -160,7 +181,7 @@ Rectangle intersection полезен для viewport clipping карты.
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Геометрия и игровые миры](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-worlds) · [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-tilemaps) · [Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-connection-tilemaps)
+**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Геометрия и игровые миры](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-worlds) · [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-tilemaps) · [Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-connection-tilemaps) · [Как collision detection находит пересечения, а triangulation делит контуры](../read.html?doc=html/reading/collisions.ru.md&lang=ru#reading-connection-tilemaps)
 
 <details>
 <summary>К разделам полной справки (18)</summary>
@@ -207,6 +228,10 @@ Rectangle intersection полезен для viewport clipping карты.
 
 3. Tiled: global tile IDs — перевод [GID 0 в layer обозначает пустую клетку…](https://doc.mapeditor.org/en/stable/reference/global-tile-ids/#mapping-a-gid-to-a-local-tile-id).
 
+<a id="reading-source-4"></a>
+
+4. Tiled — Using Infinite Maps — перевод [Созданная карта…](https://docs.mapeditor.org/en/stable/manual/using-infinite-maps/#:~:text=The%20map%20you%20create%20will%20have%20an%20infinite%20canvas).
+
 <details>
 <summary>Связанные материалы (6)</summary>
 
@@ -223,5 +248,7 @@ Rectangle intersection полезен для viewport clipping карты.
 Wikipedia contributors: [Tile-based video game — авторы и история изменений](https://en.wikipedia.org/wiki/Tile-based_video_game?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Tiled contributors: [Tiled: global tile IDs](https://doc.mapeditor.org/en/stable/reference/global-tile-ids/). [Условия источника](https://doc.mapeditor.org/en/stable/reference/global-tile-ids/#mapping-a-gid-to-a-local-tile-id).
+
+Tiled contributors: [Tiled — Using Infinite Maps](https://docs.mapeditor.org/en/stable/manual/using-infinite-maps/).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

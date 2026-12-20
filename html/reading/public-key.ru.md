@@ -58,17 +58,54 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Сети и защищённая связь / Криптографические механизмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-security) · [Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-connection-public-key) · [Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-connection-public-key) · [Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-connection-public-key)
+<details>
+<summary>К разделам занимательного чтения (8)</summary>
+
+**index.ru.md**
+
+- [Сети и защищённая связь / Криптографические механизмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-security)
+
+**encryption.ru.md**
+
+- [Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-connection-public-key)
+
+**hash-authentication.ru.md**
+
+- [Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-connection-public-key)
+
+**big-integers.ru.md**
+
+- [Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-connection-public-key)
+
+**names-addresses.ru.md**
+
+- [Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru#reading-connection-public-key)
+
+**ssh-files.ru.md**
+
+- [Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru#reading-connection-public-key)
+
+**unicode-text.ru.md**
+
+- [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-public-key)
+
+**keys-randomness.ru.md**
+
+- [Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru#reading-connection-public-key)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как public-key cryptography получает shared secret и проверяет signature
 
-Открытую часть ключа можно раздать всем, оставив private key у владельца. Разные public-key constructions используют эту асимметрию для разных задач.
+Public key — открытая часть ключевой пары — можно передать другим участникам, сохранив private key, секретную часть, у владельца. Эта пара используется по разным договорам: для согласования общего секрета, проверки подписи или шифрования. Начнём с назначения операций, чтобы не смешивать их результаты.
 
-## Key agreement получает общий секрет
+## Получить общий секрет для дальнейшего обмена
 
-В Diffie–Hellman стороны обмениваются public values и вычисляют общий secret, не передавая его напрямую. Затем KDF (key derivation function) преобразует полученный secret в ключи нужного размера и назначения для конкретного protocol. Сам exchange не подтверждает identity собеседника. Без authentication посредник способен устроить два отдельных обмена, поэтому математическое совпадение secret ещё не доказывает связь с нужным человеком.
+Key agreement — согласование ключевого материала — позволяет участникам получить shared secret, общий секрет, обмениваясь открытыми значениями. Diffie–Hellman — семейство таких методов; готовые protocols включают эту операцию в более полный порядок соединения.
+
+Полученный материал затем передают KDF, key derivation function, функции получения ключей нужного размера и назначения. Отдельно выполняется authentication, проверка нужного собеседника. Согласовать секрет и связать его с конкретным участником — два требования к законченному протоколу.
 
 <a id="reading-connection-encryption"></a>
 
@@ -87,13 +124,15 @@
 перевод [Diffie–Hellman key exchange, или DH, — математический способ…](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Diffie%E2%80%93Hellman%20%28DH%29%20key%20exchange%20is%20a%20mathematical%20method).
 
 
-## Signature решает другой вопрос
+## Какая задача у signature
 
-Digital signature позволяет проверить соответствие сообщения private key через известный public key. Это не encryption сообщения: содержание может остаться полностью открытым. EdDSA, ECDSA и RSA signatures используют разные constructions. Как и при key agreement, остаётся вопрос доверия к public key: его нужно связать с нужным владельцем внешним договором.
+Digital signature — подпись данных — создаётся с private key и проверяется соответствующим public key. Сообщение при этом может оставаться открытым. Например, получатель программы может проверить, что её bytes соответствуют подписи с заранее доверенным ключом издателя.
+
+Это другой путь, чем создание общего секрета для дальнейшего symmetric encryption, шифрования с общим key. Названия EdDSA, ECDSA и RSA signatures относятся к разным схемам подписания. Выбор схемы задаёт формат ключей, входы и вызов проверки; одинаковое назначение не делает их bytes взаимозаменяемыми.
 
 <a id="reading-connection-hash-authentication"></a>
 
-[Hash и authentication tag](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-content) помогают различить отпечаток сообщения, MAC и подпись: у них разные ключи и проверки.
+У [MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-content), проверки сообщения с общим секретом, создатель и проверяющий знают один key; signature разделяет роли между private и public keys.
 
 <a id="reading-figure-2"></a>
 
@@ -108,13 +147,19 @@ Digital signature позволяет проверить соответствие
 перевод [Традиционно защищённый encrypted exchange требовал предварительно обменяться keys…](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Traditionally%2C%20secure%20encrypted%20communication%20between%20two%20parties).
 
 
-## Назначение ключа нельзя угадывать
+## Назначение и формат хранятся вместе с key
 
-Одинаковая длина bytes не делает ключи взаимозаменяемыми. Назначение, encoding, параметры и проверки входа определяет API. Private key требует защиты в течение всего lifecycle, а смена ключа — понятного способа обновить доверенные public keys. Полезно рисовать отдельно exchange, signature и encryption, чтобы не приписывать одной операции свойства другой.
+Encoding — способ записи ключа в bytes — входит в договор API. Два блока одной длины могут предназначаться для разных операций. Поэтому рядом с ключом сохраняют имя схемы и роль: например, key agreement или signing, создание signature.
+
+В libsodium ниже используется Ed25519, конкретная схема signatures. Seed — исходные bytes для воспроизводимого создания пары — тоже секретный материал: одинаковый seed воспроизводит ту же пару. В примере он равен последовательности `0..31` только ради наглядности; рабочую пару создают документированным способом с подходящим случайным входом.
 
 <a id="reading-connection-big-integers"></a>
 
-[Big integers](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-content) объясняют вычислительную основу многих схем; наличие этих операций само по себе не создаёт защищённый protocol.
+[Big integers](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-content), целые числа за пределами обычного машинного типа, помогают различать значение и запись; key API дополнительно задаёт назначение bytes.
+
+<a id="reading-connection-keys-randomness"></a>
+
+[Генерация secret material](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru#reading-content), исходных секретных данных, отличает воспроизводимый учебный seed от входа для рабочей ключевой пары.
 
 <a id="reading-figure-3"></a>
 
@@ -122,9 +167,23 @@ Digital signature позволяет проверить соответствие
 
 Два блока одинаковой длины снабжены разными назначениями и передаются соответствующим операциям. Совпадение числа bytes не делает ключи взаимозаменяемыми: encoding, параметры и проверки задаются каждым API.
 
-## Signature проверяет bytes, identity проверяет договор доверия
+## Что именно проверяет verify
 
-Detached signature — отдельное свидетельство, связанное с точной последовательностью bytes. Если изменить newline или encoding, подпись относится уже к другому входу. Public key должен быть получен по доверенному правилу: иначе можно проверить математически правильную signature неизвестного участника. Certificate, подтверждающий документ, или сохранённый key связывает проверку с нужной identity; сама функция verify не выбирает эту identity за пользователя. [libsodium signatures](https://doc.libsodium.org/public-key_cryptography/public-key_signatures).
+Detached signature хранится отдельно от message. Получатель передаёт в verify её bytes, точное сообщение и public key. Если изменить encoding текста или newline, запись окончания строки, вход уже будет другим. Поэтому подписывается и передаётся определённая последовательность bytes, а не только её внешний вид.
+
+Успех проверки относится к указанному key. Его связь с владельцем задаёт доверенный источник, заранее сохранённый key или certificate, подписанный документ о принадлежности ключа. Verify не выбирает владельца за приложение и не проверяет правдивость утверждений внутри сообщения. [Правила libsodium signatures](https://doc.libsodium.org/public-key_cryptography/public-key_signatures).
+
+<a id="reading-connection-names-addresses"></a>
+
+[DNS](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru#reading-content), система поиска сетевых сведений по имени, не заменяет отдельного правила, связывающего ключ с доверенным владельцем.
+
+<a id="reading-connection-ssh-files"></a>
+
+[SSH host key](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru#reading-content), ключ сервера в protocol защищённого сетевого обмена, показывает практическую привязку public key к удалённому серверу.
+
+<a id="reading-connection-unicode-text"></a>
+
+У [Unicode text](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content), текста с числовыми обозначениями символов, одинаковый внешний вид не всегда означает одинаковые bytes, к которым относится signature.
 
 <a id="reading-quote-3"></a>
 
@@ -137,7 +196,7 @@ Detached signature — отдельное свидетельство, связа
 
 ### Получить Ed25519 keypair из secret seed
 
-seed заполнен 0..31, чтобы пример повторялся. publicKey — 32 bytes, secretKey — 64.
+Это воспроизводимый учебный keypair: seed заполняется `0..31`. Места для результата имеют размеры Ed25519 API: publicKey — 32 bytes, secretKey — 64.
 
 ```lmx
 crypto.libsodium\init()
@@ -151,7 +210,7 @@ secretKey :[64]uchar
 crypto.libsodium\crypto_sign_seed_keypair(@publicKey[0] @secretKey[0] @seed[0])
 ```
 
-Одинаковый seed воспроизводит тот же keypair. Поэтому seed остаётся secret; эта операция не добавляет непредсказуемость плохому исходному seed.
+После проверки вызова получена пара для signatures. Одинаковый seed создаёт ту же пару; seed сохраняют как секрет и не используют учебную последовательность для рабочих ключей.
 
 <a id="reading-figure-4"></a>
 
@@ -163,7 +222,7 @@ crypto.libsodium\crypto_sign_seed_keypair(@publicKey[0] @secretKey[0] @seed[0])
 
 ### Подписать bytes без изменения message
 
-message — четыре bytes Moon. signature вмещает 64 bytes. secretKey — Ed25519 secret key.
+`message` — четыре bytes `Moon`; `signature` вмещает 64 bytes. `secretKey` должен быть ранее созданным Ed25519 secret key.
 
 ```lmx
 message :[]uchar [77 111 111 110]
@@ -172,7 +231,7 @@ signatureSize :ulonglong 0
 crypto.libsodium\crypto_sign_detached(@signature[0] @signatureSize @message[0] 4 @secretKey[0])
 ```
 
-Detached signature хранится отдельно. После проверки status передают исходное message и signature; сам message не стал зашифрованным.
+После успешного вызова signature передаётся отдельно от message. Само сообщение остаётся открытым, а signatureSize сообщает длину результата.
 
 <a id="reading-figure-5"></a>
 
@@ -180,15 +239,17 @@ Detached signature хранится отдельно. После проверк�
 
 Message остаётся открытым; signature добавляет проверяемую связь с key.
 
-## Key agreement и signing используют разные contracts
+## Как обновлять ключи без потери договора
 
-Diffie–Hellman согласует shared secret; X25519 применяет эту идею к Curve25519. EdDSA и ECDSA создают signatures, а RSA используется в разных отдельных schemes для encryption и signing. Похожие размеры keys не делают их взаимозаменяемыми. Shared secret обычно передают KDF, функции получения нужных keys, с context protocol; signature key используют только по правилам выбранной signing scheme.
+Key lifecycle — порядок хранения, использования и замены — продолжается после создания пары. Private key и seed доступны только тем операциям, которым они нужны. Public key можно распространять, но получателю важно знать, какой ключ действителен для выбранной задачи.
+
+При rotation, смене key, заранее определяют, как сообщить новый public key и как обращаться с ранее подписанными данными. Соглашение о версии, назначении и доверии должно оставаться понятным. Это связывает математическую операцию library с жизнью файлов, сообщений и пользователей приложения.
 
 <a id="reading-example-public-key-verify"></a>
 
 ### Проверить signature доверенным public key
 
-Фрагмент строит keypair из seed 0..31, подписывает Moon и проверяет эту signature.
+Учебный фрагмент создаёт пару из seed `0..31`, подписывает `Moon` и передаёт signature, исходные bytes и publicKey в verify.
 
 ```lmx
 crypto.libsodium\init()
@@ -207,7 +268,7 @@ crypto.libsodium\crypto_sign_detached(@signature[0] @signatureSize @message[0] 4
 crypto.libsodium\crypto_sign_verify_detached(@signature[0] @message[0] 4 @publicKey[0])
 ```
 
-0 означает корректную signature этих bytes для данного key. Это не доказывает истинность утверждений внутри message или благонадёжность неизвестного key.
+Результат `0` означает успешную проверку этих bytes с данным key. Связь key с нужным владельцем приложение устанавливает отдельно.
 
 <a id="reading-figure-6"></a>
 
@@ -217,7 +278,42 @@ Public key, точные message bytes и signature независимо пос�
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Сети и защищённая связь / Криптографические механизмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-security) · [Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-connection-public-key) · [Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-connection-public-key) · [Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-connection-public-key)
+<details>
+<summary>К разделам занимательного чтения (8)</summary>
+
+**index.ru.md**
+
+- [Сети и защищённая связь / Криптографические механизмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-security)
+
+**encryption.ru.md**
+
+- [Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-connection-public-key)
+
+**hash-authentication.ru.md**
+
+- [Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-connection-public-key)
+
+**big-integers.ru.md**
+
+- [Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-connection-public-key)
+
+**names-addresses.ru.md**
+
+- [Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru#reading-connection-public-key)
+
+**ssh-files.ru.md**
+
+- [Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru#reading-connection-public-key)
+
+**unicode-text.ru.md**
+
+- [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-public-key)
+
+**keys-randomness.ru.md**
+
+- [Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru#reading-connection-public-key)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (344)</summary>

@@ -467,17 +467,17 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Programs, memory and execution / Collections and lookup](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-collections) · [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-arrays-lists) · [How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-connection-arrays-lists) · [How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-connection-arrays-lists)
+**Back to Reading for the Curious:** [Programs, memory and execution / Collections and lookup](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-collections) · [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-arrays-lists) · [How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-connection-arrays-lists) · [How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-connection-arrays-lists) · [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-arrays-lists) · [How spreadsheet files store cells, sheets and their relationships](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-connection-arrays-lists)
 
 <a id="reading-content"></a>
 
 # How sequences, trees and searches organise a collection
 
-A passenger queue, a shelf of numbered boxes and a folder tree all hold collections. Each arrangement makes different questions easy to answer.
+A passenger queue, a shelf of numbered boxes and a folder tree organize collections in three ways. One needs the next passenger, another box number 17, and the third the contents of a chosen folder. A storage structure becomes easier to understand once the question it must answer is clear.
 
-## Finding an address by position
+## An index becomes an address
 
-An array arranges elements so their locations can be calculated from an index. This suits sequential traversal and access to a particular position. A dynamic array also keeps spare capacity: an addition occasionally requires a new region and moving existing elements. The collection size and allocated capacity therefore need not match.
+An array is a sequence of equally sized elements in memory. An index specifies an element’s position; its address is calculated from that index and the element size. The quotation also calls this identifier a key, the value used to select an element. A table needs two numbers, a row and a column. An ordered group of numbers is a tuple; the quotation uses index tuple to generalize one position number to several dimensions. A dynamic array can grow: length counts elements, while capacity measures allocated room. Until that room is exhausted, another element fits without moving the whole collection.
 
 <a id="reading-figure-1"></a>
 
@@ -494,20 +494,6 @@ Array elements follow a regular representation, making positions meaningful inde
 [a data structure consisting of a collection of…](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=In%20computer%20science%2C%20an%20array%20is%20a%20data%20structure).
 
 
-## Links instead of adjacency
-
-A linked list stores links to neighbours; a tree stores parent and child relationships. Structural neighbours need not be adjacent in memory. Finding a position may require following several links. A queue specifies a different contract: removal order matters, while its implementation might use either an array or a list.
-
-<a id="reading-connection-memory"></a>
-
-Contiguous arrays and separately allocated nodes impose different [allocation and lifetime](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content) rules.
-
-<a id="reading-figure-2"></a>
-
-![Each element has relationships](images/arrays-lists-2.en.svg)
-
-A tree stores relationships; reaching a node follows links rather than a single array index.
-
 <a id="reading-quote-2"></a>
 
 Regular layout turns an index into a location instead of requiring a walk through links.
@@ -517,17 +503,35 @@ Regular layout turns an index into a location instead of requiring a walk throug
 [can be computed from its index tuple by…](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=An%20array%20is%20stored%20such%20that%20the%20position).
 
 
-## Start with the operation
+## Links instead of adjacency
 
-Ask what happens most often: indexed reads, insertions, value searches or range traversal. Sorting rearranges elements to help later searches; an index keeps extra structure for a similar purpose. Consider data movement as well as algorithmic steps. A representation that wins for one workload can be inconvenient for another; no collection is best for every task.
+A linked list stores elements together with links to their neighbors. A tree stores parent and child relationships, as folders do. Nearby positions in these structures need not be adjacent in memory: access follows links between nodes. A queue specifies an order of work, adding at one end and taking from the other. Its implementation might use a linked list or a ring buffer, an array that wraps from its end to its beginning. The same service order can therefore have different memory layouts.
+
+<a id="reading-connection-memory"></a>
+
+Choosing between a contiguous array and separate nodes changes [allocation and lifetime](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content): where storage comes from and how long elements may be used.
+
+<a id="reading-figure-2"></a>
+
+![Each element has relationships](images/arrays-lists-2.en.svg)
+
+A tree stores relationships; reaching a node follows links rather than a single array index.
+
+## Arrange now to find later
+
+Sorting rearranges elements into a chosen order. Values within one range then become neighbors, as the diagram shows. A search tree maintains order while the collection changes: a key, the value used to compare records, selects the next direction. Here index may mean an auxiliary search structure rather than one element’s position. When choosing a collection, ask which operation repeats most often: indexed access, insertion, search or range traversal. That determines which preparation work is worth paying for.
 
 <a id="reading-connection-maps-hashes"></a>
 
-When a key is known instead of a position, a [hash table](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-content) offers a different lookup path from scanning an array.
+When a key rather than a position is known, a [hash table](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-content) calculates a search location and compares the remaining candidates.
 
 <a id="reading-connection-spatial-index"></a>
 
-Nearest-object queries depend on coordinates: a [spatial index](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-content) organises space rather than merely item positions.
+Nearby objects are located by coordinates: a [spatial index](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-content) organizes search by regions of space rather than sequence positions.
+
+<a id="reading-connection-spreadsheets"></a>
+
+Returned-element order may differ from source coordinates: when [reading a spreadsheet](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-content), a table with calculations, empty cells may be skipped even though their positions in the original grid remain.
 
 <a id="reading-figure-3"></a>
 
@@ -535,9 +539,9 @@ Nearest-object queries depend on coordinates: a [spatial index](../read.html?doc
 
 The selected range is scattered in the upper array and contiguous in the sorted one. Rearranging values costs work now but can simplify later searches and range traversal.
 
-## One sequence, several representations
+## Text can be ordered without copying it
 
-A queue adds at one end and removes at the other; a ring buffer or linked list can implement it. A search tree maintains key order and navigates comparisons; a sorting algorithm orders an entire collection. A generic container supplies such operations for different element types. Start with the workload: positional access, key ranges, stable addresses or taking the next queued item. [STC](https://github.com/stclib/STC#readme).
+A suffix is the remainder of a string starting at a chosen position. For banana the suffixes are banana, anana, nana, ana, na and a. A suffix array stores only their starting positions, ordered by the suffixes themselves. Lexicographic order compares strings at their first differing character; here it gives a, ana, anana, banana, na, nana. The array is therefore 5, 3, 1, 0, 4, 2 with positions counted from zero. The libdivsufsort examples build this index; saidx_t is an integer type for positions, and NUL is the zero byte ending a C string, excluded from banana’s length.
 
 <a id="reading-quote-3"></a>
 
@@ -587,9 +591,13 @@ This checks the index against the text and its suffix ordering. Editing text doe
 
 An index is meaningful for the exact byte sequence used to construct it.
 
-## A suffix array stores order, not copies
+## Adjacency becomes a search result
 
-A suffix array stores every suffix’s starting position, sorted by the suffixes themselves. In banana, a at position 5 comes first, followed by ana at position 3. No copy of every remaining tail is required. Suffixes sharing a prefix become neighbours, so searching for ana finds one interval in the index and obtains two original positions from it. [libdivsufsort](https://github.com/y-256/libdivsufsort#readme).
+A pattern is the sequence being sought, such as ana. All suffixes with that beginning are adjacent: ana and anana form one interval in the suffix array. That interval gives the original positions 3 and 1. The text was not duplicated; references to it were reordered. The buffer, the memory region containing the original bytes, must remain available, and the result pointer, an address, must lead to writable position storage. If the text changes, the old index cannot be assumed suitable without checking it. [libdivsufsort’s representation and API](https://github.com/y-256/libdivsufsort#api).
+
+<a id="reading-connection-unicode-text"></a>
+
+A text index needs a position unit. [Unicode](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) explains why a byte offset need not equal the position of a perceived character.
 
 <a id="reading-example-arrays-lists-suffix-search"></a>
 
@@ -616,7 +624,7 @@ Adjacency in the suffix array turns multiple occurrences into a range.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Programs, memory and execution / Collections and lookup](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-collections) · [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-arrays-lists) · [How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-connection-arrays-lists) · [How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-connection-arrays-lists)
+**Back to Reading for the Curious:** [Programs, memory and execution / Collections and lookup](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-collections) · [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-arrays-lists) · [How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-connection-arrays-lists) · [How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-connection-arrays-lists) · [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-arrays-lists) · [How spreadsheet files store cells, sheets and their relationships](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-connection-arrays-lists)
 
 <details>
 <summary>Back to the full reference (786)</summary>

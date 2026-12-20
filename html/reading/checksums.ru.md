@@ -65,17 +65,66 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Хранение, упаковка и поиск / Сжатие и целостность](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-packing) · [Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-connection-checksums) · [Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-connection-checksums) · [Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru#reading-connection-checksums)
+<details>
+<summary>К разделам занимательного чтения (8)</summary>
+
+**index.ru.md**
+
+- [Хранение, упаковка и поиск / Сжатие и целостность](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-packing)
+
+**archives.ru.md**
+
+- [Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-connection-checksums)
+
+**hash-authentication.ru.md**
+
+- [Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-connection-checksums)
+
+**barcodes.ru.md**
+
+- [Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru#reading-connection-checksums)
+
+**maps-hashes.ru.md**
+
+- [Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-connection-checksums)
+
+**binary-messages.ru.md**
+
+- [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-checksums)
+
+**files-paths.ru.md**
+
+- [Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-connection-checksums)
+
+**modems.ru.md**
+
+- [Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru#reading-connection-checksums)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как checksum и CRC замечают повреждения данных
 
-Переданный файл имеет правильную длину, но один bit изменился в дороге. Checksum позволяет сравнить содержимое компактнее, чем пересылать его ещё раз.
+Файл пришёл с правильной длиной, но один bit — двоичный разряд — изменился в дороге. Checksum — короткое контрольное значение, вычисленное по данным, — помогает заметить такое повреждение. Она полезна именно вместе с ясным договором о том, какие bytes проверяются.
 
-## Короткая проверка длинной последовательности
+## Две стороны вычисляют одно значение
 
-Checksum вычисляет небольшое значение из всей последовательности bytes. Отправитель передаёт его вместе с данными, получатель рассчитывает заново. Разные результаты означают, что данные или сама checksum изменились. Одинаковые результаты дают ограниченную уверенность: коротких значений меньше, чем возможных длинных сообщений, поэтому совпадения разных входов неизбежны.
+Отправитель рассчитывает checksum и передаёт её с данными. Получатель применяет тот же алгоритм к принятой последовательности и сравнивает результаты. Несовпадение сообщает о проблеме в данных или в самом контрольном значении.
+
+Совпадение не доказывает тождество любых возможных сообщений: короткое значение не может отдельно назвать каждую длинную последовательность. Поэтому выбирают проверку, предназначенную для нужного вида случайных повреждений. Цитата ниже рассматривает Adler-32 — один из алгоритмов таких проверок — вместе с его практическими компромиссами.
+
+<a id="reading-connection-archives"></a>
+
+[Archives](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-content), файлы с набором именованных записей, используют проверки целостности для отдельных записей или всего набора.
+
+<a id="reading-connection-files-paths"></a>
+
+При проверке сохранённого [файла](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-content) сравнивают его содержимое; совпавшие имя и длина не заменяют чтение bytes.
+
+<a id="reading-connection-modems"></a>
+
+[Modems](../read.html?doc=html/reading/modems.ru.md&lang=ru#reading-content) показывают полный путь через физический канал: CRC помогает обнаружить повреждение, а отдельный error-correcting code может восстановить некоторые ошибки.
 
 <a id="reading-figure-1"></a>
 
@@ -90,13 +139,11 @@ Checksum вычисляет небольшое значение из всей п
 перевод [Adler-32 — checksum algorithm, написанный Mark Adler в…](https://en.wikipedia.org/wiki/Adler-32#:~:text=Adler-32%20is%20a%20checksum%20algorithm%20written%20by%20Mark%20Adler).
 
 
-## Алгоритм выбирает чувствительность
+## Что учитывает выбранный алгоритм
 
-Простая сумма плохо замечает перестановки. Adler-32 накапливает две связанные суммы. CRC (cyclic redundancy check) вычисляет остаток специального деления над bits, в котором сложение и вычитание заменяет XOR. Выбор делителя определяет, какие классы повреждений такой код обнаруживает. Размер результата не рассказывает всё о качестве проверки. Важны длина сообщений, характер повреждений и требования протокола; случайный удобный алгоритм не всегда подходит для конкретного канала.
+Простая сумма почти не учитывает порядок: перестановка двух слагаемых сохраняет результат. Adler-32 ведёт два накопленных значения; второе зависит от последовательных состояний первого. Так порядок bytes участвует в проверке.
 
-<a id="reading-connection-archives"></a>
-
-[Archives](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-content) используют проверки целостности для отдельных записей или целого набора данных.
+CRC, cyclic redundancy check, — другое семейство контрольных кодов для обнаружения повреждений. Оно обрабатывает bits с помощью XOR, операции «один из двух bits равен единице», и фиксированных параметров. Участники обмена должны использовать один вариант CRC, а не просто результат одинаковой длины. Формат файла или протокол обычно уже задаёт эти параметры.
 
 <a id="reading-connection-barcodes"></a>
 
@@ -115,13 +162,15 @@ Checksum вычисляет небольшое значение из всей п
 перевод [Adler-32 checksum получают вычислением двух 16-bit checksums A…](https://en.wikipedia.org/wiki/Adler-32#:~:text=An%20Adler-32%20checksum%20is%20obtained%20by%20calculating%20two).
 
 
-## Повреждение и подмена
+## Проверка повреждения и проверка происхождения
 
-Обычная checksum предназначена прежде всего для ошибок передачи или хранения. Человек, который меняет сообщение, часто может пересчитать и её. Для проверки происхождения нужны authenticated mechanisms: MAC (message authentication code) вычисляет проверочную запись с общим secret key, а digital signature позволяет проверять подпись через известный public key. Эти задачи стоит различать даже тогда, когда интерфейсы всех трёх механизмов возвращают похожий небольшой блок bytes.
+Обычная checksum служит обнаружению ошибок хранения и передачи. Для другого вопроса — «эти данные подтверждены нужным участником?» — применяются другие механизмы. MAC, message authentication code, связывает проверочную запись с сообщением и shared secret key, секретом, известным участникам. Digital signature, цифровая подпись, проверяется с помощью доверенного public key, открытого ключа подписавшей стороны.
+
+Эти механизмы решают задачи authentication, подтверждения подлинности. Их не выбирают по внешнему сходству с checksum: небольшой результат сам по себе не сообщает, какое именно свойство он подтверждает.
 
 <a id="reading-connection-hash-authentication"></a>
 
-Для защиты от намеренной подмены нужен другой договор: [authentication](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-content) связывает проверку с секретом или доверенным ключом.
+[MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-content), проверка сообщения с общим секретным ключом, решает отдельную задачу от обнаружения случайных повреждений.
 
 <a id="reading-figure-3"></a>
 
@@ -129,29 +178,32 @@ Checksum вычисляет небольшое значение из всей п
 
 Checksum не требует secret key и сам по себе не устанавливает отправителя. MAC проверяется относительно shared key: это другое требование, даже если обе проверки представлены короткими блоками bytes.
 
-## Incremental checksum продолжает тот же поток
+## Проверка большого файла небольшими частями
 
-Incremental calculation сохраняет промежуточный checksum и добавляет новые bytes в исходном порядке. Так можно проверять большой файл небольшими buffers. Алгоритм требует своего initial value; число, подходящее CRC-32, не обязано подходить Adler-32. При сравнении результатов фиксируют algorithm, его parameters и точную последовательность bytes, включая line endings и наличие headers. [zlib checksums](https://zlib.net/manual.html#Checksum).
+Incremental calculation — вычисление с продолжением — сохраняет промежуточное состояние между chunks, последовательными порциями данных. Следующий chunk добавляется к уже учтённым bytes. Поэтому весь файл не нужно держать в одном buffer, области памяти для очередной порции.
 
-<a id="reading-quote-3"></a>
+Начальное состояние зависит от алгоритма: zlib начинает Adler-32 со значения `1`, CRC-32 — с `0`. Важно также договориться о самих bytes: входят ли headers, служебные части, и как записаны окончания строк. Одинаково выглядящий текст с разными line endings даст другую проверяемую последовательность. [Checksum functions zlib](https://zlib.net/manual.html#Checksum).
 
-> Объединить два значения CRC-32 в одно.
+<a id="reading-connection-maps-hashes"></a>
 
-перевод [Объединить два значения CRC-32 в одно…](https://zlib.net/manual.html#Checksum).
+Промежуточное состояние встречается и у [streaming hash](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-content): границы кусков могут меняться, если последовательность bytes и настройки остаются прежними.
 
+<a id="reading-connection-binary-messages"></a>
+
+[Binary format](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content), правила записи полей в bytes, определяет проверяемое содержимое: входят ли header, длина и другие служебные поля в checksum.
 
 <a id="reading-example-checksums-adler"></a>
 
 ### Начать Adler-32
 
-data содержит bytes MOON, size = 4. Для нового Adler-32 берётся initial value 1.
+`data` содержит четыре bytes `MOON`. Число `1` — начальное состояние нового Adler-32 в zlib.
 
 ```lmx
 data :[]uchar [77 79 79 78]
 archive.zlib\adler32(1 @data[0] 4)
 ```
 
-Результат — checksum этих четырёх bytes. Продолжение получает этот результат как первый аргумент и следующие bytes как второй.
+Для следующей порции первым аргументом станет полученный результат. Новые bytes продолжают ту же последовательность, а не начинают отдельную проверку.
 
 <a id="reading-figure-4"></a>
 
@@ -163,14 +215,14 @@ archive.zlib\adler32(1 @data[0] 4)
 
 ### Начать CRC-32
 
-data содержит те же четыре bytes MOON. Для нового zlib CRC-32 initial value равен 0.
+Проверим те же bytes `MOON` другим алгоритмом. Новый zlib CRC-32 начинается со значения `0`.
 
 ```lmx
 data :[]uchar [77 79 79 78]
 archive.zlib\crc32(0 @data[0] 4)
 ```
 
-Здесь initial value отличается от Adler-32. Algorithm и параметры — часть checksum contract; одинаковая длина результата не делает algorithms взаимозаменяемыми.
+Разные начальные значения — часть договора library. Отправитель и получатель должны одинаково выбирать и алгоритм, и его параметры.
 
 <a id="reading-figure-5"></a>
 
@@ -178,15 +230,24 @@ archive.zlib\crc32(0 @data[0] 4)
 
 Различие initial values видно даже до первого byte input.
 
-## Объединение использует длину, а не угадывает её
+## Как соединить отдельно проверенные части
 
-Combine operation вычисляет checksum объединённого сообщения по checksums частей и дополнительной информации. Для zlib CRC-32 требуется длина второй части: она определяет сдвиг вклада первой. Это удобно при обработке независимых chunks. Но checksum по-прежнему служит обнаружению случайных повреждений. Подтверждение отправителя требует secret-key authentication, проверки с секретным key, о которой короткое контрольное число ничего не говорит.
+Иногда части файла обрабатываются независимо. Combine operation получает их готовые checksums и вычисляет checksum последовательного объединения. Для zlib CRC-32 требуется также длина второй части. В примере `MO` и `ON` соединяются именно в `MOON`; переставить части или забыть длину нельзя.
+
+Такой вызов удобен, когда содержимое частей уже не находится рядом в памяти. Он продолжает тот же договор проверки bytes, а не создаёт новое доказательство происхождения файла. Сохранённые вместе algorithm, параметры, порядок и длины делают результат воспроизводимым.
+
+<a id="reading-quote-3"></a>
+
+> Объединить два значения CRC-32 в одно.
+
+перевод [Объединить два значения CRC-32 в одно…](https://zlib.net/manual.html#Checksum).
+
 
 <a id="reading-example-checksums-combine"></a>
 
 ### Собрать checksum из двух частей
 
-first_crc — CRC-32 bytes MO; second_crc — CRC-32 bytes ON. Вторая часть имеет длину 2.
+Первые две буквы `MO` и последние `ON` проверяются отдельно. Третий аргумент combine равен `2`, длине второй части.
 
 ```lmx
 []uchar:
@@ -197,7 +258,7 @@ second_crc :archive.zlib\uLong archive.zlib\crc32(0 @second[0] 2)
 archive.zlib\crc32_combine(first_crc second_crc 2)
 ```
 
-Итог равен CRC-32 последовательности MOON. Нужны порядок частей и длина второй: простое XOR двух checksums не выполняет эту задачу.
+Результат соответствует проверке `MOON` одним проходом. Combine учитывает порядок и длину; простое XOR двух значений не выполняет эту операцию.
 
 <a id="reading-figure-6"></a>
 
@@ -207,7 +268,42 @@ Combine получает длину второй части вместе с дв
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Хранение, упаковка и поиск / Сжатие и целостность](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-packing) · [Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-connection-checksums) · [Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-connection-checksums) · [Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru#reading-connection-checksums)
+<details>
+<summary>К разделам занимательного чтения (8)</summary>
+
+**index.ru.md**
+
+- [Хранение, упаковка и поиск / Сжатие и целостность](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-packing)
+
+**archives.ru.md**
+
+- [Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-connection-checksums)
+
+**hash-authentication.ru.md**
+
+- [Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-connection-checksums)
+
+**barcodes.ru.md**
+
+- [Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru#reading-connection-checksums)
+
+**maps-hashes.ru.md**
+
+- [Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-connection-checksums)
+
+**binary-messages.ru.md**
+
+- [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-checksums)
+
+**files-paths.ru.md**
+
+- [Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-connection-checksums)
+
+**modems.ru.md**
+
+- [Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru#reading-connection-checksums)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (308)</summary>

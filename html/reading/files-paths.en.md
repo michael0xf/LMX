@@ -348,17 +348,70 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Storage, packaging and search / Files and storage media](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-filesystem) · [How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en#reading-connection-files-paths)
+<details>
+<summary>Back to Reading for the Curious (11)</summary>
+
+**index.en.md**
+
+- [Storage, packaging and search / Files and storage media](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-filesystem)
+
+**archives.en.md**
+
+- [How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en#reading-connection-files-paths)
+
+**checksums.en.md**
+
+- [How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-connection-files-paths)
+
+**ssh-files.en.md**
+
+- [How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en#reading-connection-files-paths)
+
+**unicode-text.en.md**
+
+- [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-files-paths)
+
+**sql.en.md**
+
+- [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-files-paths)
+
+**http.en.md**
+
+- [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-files-paths)
+
+**hash-authentication.en.md**
+
+- [How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-connection-files-paths)
+
+**geodata.en.md**
+
+- [How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-connection-files-paths)
+
+**terminal.en.md**
+
+- [How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en#reading-connection-files-paths)
+
+**audio-formats.en.md**
+
+- [How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-connection-files-paths)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How files, directories and storage media preserve program data
 
-The name “savegame” seems simple until another folder, a second process and a power loss during writing enter the picture.
+The name “savegame” seems simple until another folder, a second process and power loss during writing enter the picture. A filesystem manages files and directories, connecting their names to stored data. Let us separate finding a file, opening it and actually completing a save.
 
-## Name, object and open access
+## A file’s name and access to it
 
-A path describes how to find an object through directories. A file handle represents an already opened access to it. A name can change while a handle continues to exist, and the same relative path depends on the starting directory. A symbolic link stores a reference to another path, adding another step in resolving the name. A path and an open file are therefore not interchangeable.
+A path is a route through directories to an object. An absolute path starts at the root of the selected naming system; a relative path starts from a directory, a folder. The same relative name can therefore refer to different files in different locations.
+
+A file handle represents already opened access to a file; subsequent reads and writes use it. A symbolic link, an entry referring to another path, adds a step during lookup. A path can change while open access continues under the system’s rules. Names and open objects serve different purposes.
+
+<a id="reading-connection-archives"></a>
+
+[Archive extraction](../read.html?doc=html/reading/archives.en.md&lang=en#reading-content), restoring files from a packaged collection, shows why a relative name and its starting directory belong together.
 
 <a id="reading-figure-1"></a>
 
@@ -375,13 +428,27 @@ A file is a managed named unit, while the particular storage mechanism is a sepa
 [a named collection of data treated as a…](https://en.wikipedia.org/wiki/Computer_file#:~:text=A%20computer%20file%20is%20a%20named%20collection%20of%20data).
 
 
-## Bytes pass through several layers
+## Where bytes are after a write
 
-A write may first reach an application buffer, then a system cache and only later the storage device. A successful call does not always imply survival of immediate power loss. The required guarantees depend on the API and filesystem. Flash storage adds write, erase and wear constraints that a simple arbitrary-overwrite model hides.
+Data may first enter the application’s buffer, a temporary memory area, then the operating system’s cache, an intermediate store, and only later the device. A successful write therefore need not mean the result will already survive power loss. The API, the system’s set of operations, separately specifies how to wait for the required persistence. See [Linux fsync](https://man7.org/linux/man-pages/man2/fsync.2.html#DESCRIPTION) for an example.
 
-<a id="reading-connection-archives"></a>
+A filename stores nothing by itself. An extension such as `.txt` merely suggests a format, the rules for interpreting bytes. UTF-8, for example, defines a text encoding, while an image format defines an image representation. The filesystem stores metadata, descriptive information about a file such as its name and modification time. A file format can separately include metadata within the file bytes, such as image dimensions; the following quotation describes this second level.
 
-[Archive extraction](../read.html?doc=html/reading/archives.en.md&lang=en#reading-content) shows why a relative name and its starting directory belong together.
+<a id="reading-connection-checksums"></a>
+
+After reading, stored bytes can be compared using a [checksum](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-content), a check value over the agreed contents.
+
+<a id="reading-connection-hash-authentication"></a>
+
+A [hash digest](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-content), a computed content fingerprint, covers agreed bytes; names and extensions participate only if explicitly specified.
+
+<a id="reading-connection-terminal"></a>
+
+A [terminal](../read.html?doc=html/reading/terminal.en.md&lang=en#reading-content) often passes paths through a shell, a command parser. Shell quoting governs argument transmission; filesystem rules govern file lookup.
+
+<a id="reading-connection-audio-formats"></a>
+
+[Audio formats](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-content) provides a familiar example: the WAV extension suggests packaging, but choosing decoding still requires reading the file contents.
 
 <a id="reading-figure-2"></a>
 
@@ -398,9 +465,27 @@ A filename can suggest interpretation, but the bytes and format rules still dete
 [On some platforms the format is indicated by…](https://en.wikipedia.org/wiki/Computer_file#:~:text=On%20some%20platforms%20the%20format%20is%20indicated%20by%20its%20filename%20extension).
 
 
-## Saving as a completed operation
+## When a new save replaces the old one
 
-A partial result should not silently replace a good previous file. A temporary file followed by name replacement is a common approach, but its atomicity and durability must be checked on the target platform. Atomicity means others observe the replacement as a whole rather than partly; durability means the confirmed result survives the specified kinds of failure. Account for short reads, full storage and access failures. Reliable saving specifies failure behaviour as well as the successful write path.
+While the new file is incomplete, the previous good version is still needed. A common approach creates a temporary file, finishes writing it, then replaces the name. Atomicity means other participants observe the replacement as a whole: the name refers either to the old result or to the new one. Durability, survival of a confirmed result after the specified failure, is checked separately.
+
+The conditions depend on the platform and filesystem. For example, [Linux rename](https://man7.org/linux/man-pages/man2/rename.2.html#DESCRIPTION) describes name replacement, while persistence after failure also involves the file and directory. A write error, full device or close failure must not silently turn a partial result into the new save.
+
+<a id="reading-connection-ssh-files"></a>
+
+With [SFTP](../read.html?doc=html/reading/ssh-files.en.md&lang=en#reading-content), a protocol for file operations over a protected connection, a temporary name likewise separates an unfinished file from the published result.
+
+<a id="reading-connection-sql"></a>
+
+A [database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-content), an organised store of related data, extends write-completion rules to its log and consistency across changes.
+
+<a id="reading-connection-http"></a>
+
+During a [download over HTTP](../read.html?doc=html/reading/http.en.md&lang=en#reading-content), a request-and-response protocol, receiving the first portions does not justify publishing the file as complete.
+
+<a id="reading-connection-geodata"></a>
+
+[Geodata, geographic data](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-content), may store one dataset across several files. Preserving a single file does not establish that the entire coordinated collection was transferred.
 
 <a id="reading-figure-3"></a>
 
@@ -408,9 +493,15 @@ A partial result should not silently replace a good previous file. A temporary f
 
 This illustrates atomic name replacement when the target system guarantees it: the name refers first to complete old contents, then to complete new contents. The temporary file is prepared before the switch; durability after a failure is a separate guarantee.
 
-## A path describes a route without proving an object
+## What a path string alone can tell you
 
-A lexical path operation works on characters: joining segments, extracting a name or removing a redundant separator. A filesystem operation consults storage and actual objects. Symbolic links, references to another path, and directory changes over time separate these layers. A normalized path is useful for display without proving file identity, existence or permission. [cwalk](https://github.com/likle/cwalk#libcwalk---path-library-for-cc).
+A lexical operation treats the path notation as text: it joins segments, the parts between separators, extracts a name or removes an unnecessary separator. Normalization brings this notation to a selected form. For example, `/sky/./moon.txt` can be written as `/sky/moon.txt`.
+
+This does not open the file or check that it exists. Symbolic links and directory changes require consulting the filesystem. cwalk is therefore useful for preparing a path, while permission checks and access to the actual object belong to a separate call. See [what cwalk does](https://github.com/likle/cwalk#libcwalk---path-library-for-cc).
+
+<a id="reading-connection-unicode-text"></a>
+
+Names that look alike can have different [Unicode representations](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content), sequences of character identifiers; text normalization and filesystem lookup follow different rules.
 
 <a id="reading-quote-3"></a>
 
@@ -423,14 +514,14 @@ A lexical path operation works on characters: joining segments, extracting a nam
 
 ### Recognize an absolute path
 
-cwalk uses UNIX path style here; path is the C string /sky/moon.txt.
+cwalk uses UNIX path style, the UNIX path-notation rules. `path` contains `/sky/moon.txt` terminated by a zero byte.
 
 ```lmx
 path :[]char "/sky/moon.txt\0"
 os.path\cwalk\cwk_path_is_absolute(@path[0])
 ```
 
-The path is absolute by its spelling. The operation does not establish that the file exists or can be read.
+Its spelling is an absolute path. The call analyses text; it does not establish that the file exists or permits reading.
 
 <a id="reading-figure-4"></a>
 
@@ -442,7 +533,7 @@ is_absolute does not open the file.
 
 ### Join a directory and a name
 
-base is /sky, leaf is moon.txt, and output holds 64 bytes.
+Join the name `moon.txt` to the base `/sky`. `output` is a buffer with a 64-byte capacity; strings supplied to the C API must have the required zero terminator.
 
 ```lmx
 base :[]char "/sky"
@@ -451,7 +542,7 @@ output :[64]char
 os.path\cwalk\cwk_path_join(@base[0] @leaf[0] @output[0] 64)
 ```
 
-With sufficient capacity, output contains /sky/moon.txt. Use the returned required length to detect possible truncation.
+Check the returned required length for possible truncation. With enough space, output contains `/sky/moon.txt`; no file is created.
 
 <a id="reading-figure-5"></a>
 
@@ -459,15 +550,17 @@ With sufficient capacity, output contains /sky/moon.txt. Use the returned requir
 
 The result is written into a buffer owned by the caller.
 
-## A filesystem chooses how the same bytes are stored
+## Why the storage device affects the rules
 
-FAT, the File Allocation Table, links a file’s clusters through an allocation table. A flash filesystem accounts for flash memory’s erase blocks and limited write endurance. These details are invisible in a path string but affect write cost and recovery after interruption. A portable save protocol therefore covers more than naming: write completion, close failures and the chosen storage system’s guarantees all matter.
+The same path can sit above different data-placement mechanisms. FAT, the File Allocation Table, uses a table to link clusters, allocated portions of a file’s storage. A flash filesystem accounts for flash memory, which is erased in large blocks and has limited rewriting endurance.
+
+These details affect write cost and recovery after interruption even though the name does not reveal them. A complete save protocol, the sequence used to save, therefore also covers short writes, close failures and required persistence confirmations. The application chooses the guarantees it needs, then checks that the selected system provides them.
 
 <a id="reading-example-files-paths-normalize"></a>
 
 ### Normalize path spelling
 
-path contains /sky/./moon.txt; output is a writable 64-byte buffer; the style is UNIX.
+The source notation is `/sky/./moon.txt`. After successfully allocating 64 bytes, select UNIX style and perform normalization.
 
 ```lmx
 path :[]char "/sky/./moon.txt\0"
@@ -476,7 +569,7 @@ os.path\cwk_path_set_style(CwalkNative.CWK_STYLE_UNIX())
 os.path\cwk_path_normalize(@path[0] output 64)
 ```
 
-The result is /sky/moon.txt. This is lexical normalization, a spelling transformation. Resolving symbolic links and checking access require filesystem operations.
+The result `/sky/moon.txt` is another spelling of the path. Resolving symbolic links and checking permissions remain filesystem work. The caller releases the allocated buffer.
 
 <a id="reading-figure-6"></a>
 
@@ -486,7 +579,54 @@ Removing a . segment checks neither the target nor access rights.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Storage, packaging and search / Files and storage media](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-filesystem) · [How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en#reading-connection-files-paths)
+<details>
+<summary>Back to Reading for the Curious (11)</summary>
+
+**index.en.md**
+
+- [Storage, packaging and search / Files and storage media](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-filesystem)
+
+**archives.en.md**
+
+- [How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en#reading-connection-files-paths)
+
+**checksums.en.md**
+
+- [How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-connection-files-paths)
+
+**ssh-files.en.md**
+
+- [How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en#reading-connection-files-paths)
+
+**unicode-text.en.md**
+
+- [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-files-paths)
+
+**sql.en.md**
+
+- [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-files-paths)
+
+**http.en.md**
+
+- [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-files-paths)
+
+**hash-authentication.en.md**
+
+- [How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-connection-files-paths)
+
+**geodata.en.md**
+
+- [How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-connection-files-paths)
+
+**terminal.en.md**
+
+- [How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en#reading-connection-files-paths)
+
+**audio-formats.en.md**
+
+- [How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-connection-files-paths)
+
+</details>
 
 <details>
 <summary>Back to the full reference (602)</summary>

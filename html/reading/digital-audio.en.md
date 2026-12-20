@@ -244,17 +244,58 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Sound, signals and transmission / Digital audio](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-audio) · [How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-connection-digital-audio) · [How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-connection-digital-audio) · [How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en#reading-connection-digital-audio) · [How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en#reading-connection-digital-audio)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Sound, signals and transmission / Digital audio](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-audio)
+
+**audio-formats.en.md**
+
+- [How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-connection-digital-audio)
+
+**fourier.en.md**
+
+- [How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-connection-digital-audio)
+
+**filters.en.md**
+
+- [How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en#reading-connection-digital-audio)
+
+**music-synthesis.en.md**
+
+- [How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en#reading-connection-digital-audio)
+
+**floating-point.en.md**
+
+- [How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-connection-digital-audio)
+
+**modems.en.md**
+
+- [How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en#reading-connection-digital-audio)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How sound becomes samples, channels and buffers
 
-Digital audio represents sound with numbers. A microphone signal is measured at regular intervals; each measurement is a sample. Playback reconstructs an audible signal from that sequence.
+A sound wave changes continuously, while a computer stores a finite series of numbers. Digital audio represents sound with such numbers, measuring a signal at equal time intervals. One measurement is a sample. Reproducing the intended sound requires preserving the values together with their rate, precision and arrangement into channels, the recording’s separate signals.
 
 ## Two measures of precision
 
-Sample rate specifies measurements per second; bit depth describes their numerical resolution. Raising these parameters addresses different limits and increases data volume. Frequencies must be limited before sampling: otherwise rapid oscillations can appear as slower ones. This is aliasing, and turning up the volume cannot remove it.
+Sample rate, the number of samples per channel each second, defines the time grid. Bit depth specifies a value’s numerical precision: sixteen bits, for example, select among 65,536 levels. These are different kinds of detail; measuring more often is not the same as recording each measurement more precisely. A channel is a separate signal, such as a recording’s left or right side.
+
+An ADC, an analog-to-digital converter, turns a continuous electrical signal into numbers. PCM, pulse-code modulation, records successive samples as numerical amplitude values. Before measurement, a filter limits excessively high frequencies; otherwise different rapid oscillations may produce indistinguishable samples. This is aliasing, a misleading representation of frequency caused by too sparse a grid. The next article describes the transition from a wave to this numerical sequence.
+
+<a id="reading-connection-fourier"></a>
+
+[Fourier analysis](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-content) examines the same samples by oscillation frequency. It helps reveal components that do not fit the chosen time grid.
+
+<a id="reading-connection-filters"></a>
+
+[Digital filters](../read.html?doc=html/reading/filters.en.md&lang=en#reading-content) alter selected signal components. Limiting high frequencies before sparser sampling helps avoid aliasing.
 
 <a id="reading-figure-1"></a>
 
@@ -273,15 +314,17 @@ Digital audio combines a sequence of measurements with conventions for rate and 
 
 ## Channels represent separate signals
 
-Stereo has left and right channels. Their samples may be interleaved or stored in separate arrays. One audio frame contains all channels’ samples for one instant, so frame count differs from the total number of values. Data transfer must agree on channel order, numeric type and valid range.
+Mono has one channel; stereo has two, normally left and right. An audio frame groups the samples for every channel at one instant. Four stereo frames therefore contain eight values, whereas four mono frames contain four. The illustrated interleaved layout stores L₀, R₀, L₁, R₁; a planar layout stores channels separately. A sample count without layout does not fully describe the sound.
+
+The next quotation connects ADC and PCM with editing and copying a recording. Once measurements are numbers they can be manipulated by software, but channel meaning and sample rate must accompany the data through those operations. Otherwise a correct numerical sequence may play at the wrong speed or through the wrong loudspeaker.
 
 <a id="reading-connection-audio-formats"></a>
 
-[Audio formats](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-content) define how samples are packaged, compressed and related to time in a stored stream.
+[Audio formats](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-content) describe how samples are packaged and what reconstruction needs. Channels and sample rate must retain their meaning through that path.
 
 <a id="reading-connection-music-synthesis"></a>
 
-[Music synthesis](../read.html?doc=html/reading/music-synthesis.en.md&lang=en#reading-content) creates samples from events and instrument parameters rather than only recorded sound.
+[Music synthesis](../read.html?doc=html/reading/music-synthesis.en.md&lang=en#reading-content) creates samples from musical events and instrument settings. Values can be calculated rather than necessarily measured with a microphone.
 
 <a id="reading-figure-2"></a>
 
@@ -300,15 +343,13 @@ Conversion into numbers lets the same audio data move through recording, editing
 
 ## Buffers provide working time
 
-A buffer holds the next block of samples. Hardware consumes them at a steady rate while the program prepares another block. Larger buffers generally provide more scheduling margin and more latency, the delay before prepared sound is heard. Mixing sounds can push the sum outside the valid range, so levels must be managed to avoid clipping: forcing out-of-range values to the limits changes the waveform.
+The output device consumes frames at a specified rate. A buffer, a memory region holding the next portion, gives the program time to prepare more. A larger queue usually increases tolerance for computation delays but adds latency, the wait before the result is heard. Scheduling, allocation of execution time, must refill the queue before it empties. A portion of samples processed together is often called an audio block.
 
-<a id="reading-connection-fourier"></a>
+Mixing sounds adds their amplitudes, their signal-level values. If the sum exceeds the format’s range, clipping limits it to the boundary and changes the waveform. The first example avoids mixing: a writer stores four mono samples in WAV, an audio-file format. In PCM16 each sample takes two bytes; the eight audio bytes are separate from the header describing them.
 
-[Fourier analysis](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-content) examines the same samples through the frequencies making up the signal.
+<a id="reading-connection-modems"></a>
 
-<a id="reading-connection-filters"></a>
-
-Changing sample rate requires an appropriate [filter](../read.html?doc=html/reading/filters.en.md&lang=en#reading-content) to avoid unwanted frequencies turning into distortion.
+A [modem](../read.html?doc=html/reading/modems.en.md&lang=en#reading-content) can turn a message into a sound wave. The same audio buffer can therefore hold a data-transmission signal rather than music or speech.
 
 <a id="reading-figure-3"></a>
 
@@ -320,7 +361,7 @@ All illustrated blocks have equal duration, and the new sound is at the queue's 
 
 ### Four mono frames
 
-The WAV writer uses mono 8 kHz 16-bit PCM; samples are [−1000,0,1000,2000].
+The WAV writer is configured for mono PCM16 at an 8000 Hz sample rate. Four values [−1000,0,1000,2000] are ready to write.
 
 ```lmx
 Standard\assert(audio.dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
@@ -344,7 +385,9 @@ Four frames occupy eight PCM bytes, excluding the WAV header.
 
 ## A frame groups channels at one instant
 
-One stereo frame contains a left and a right sample from the same instant. At 48,000 frames/s with two 16-bit channels, the stream occupies 192,000 bytes/s: 48,000 × 2 × 2. An interleaved layout stores L₀, R₀, L₁, R₁; a planar layout separates channels. Check whether an API’s count means samples, frames or bytes: these describe different sizes for the same buffer.
+Now calculate a longer recording’s size. At 48,000 frames per second, two channels and sixteen bits per sample, uncompressed data takes 48,000 × 2 × 2 = 192,000 bytes per second. Miniaudio’s frame definition below keeps these factors distinct. A library’s count parameter may measure samples, frames or bytes—different quantities for the same buffer.
+
+The next example allows a four-frame mono buffer to repeat. A loop, cyclic playback, returns to the first value after the fourth. Requesting six frames produces [10, 20, 30, 40, 10, 20]. Reading continued beyond the stored sequence logically without requiring any access beyond its memory boundaries.
 
 <a id="reading-quote-3"></a>
 
@@ -357,7 +400,7 @@ One stereo frame contains a left and a right sample from the same instant. At 48
 
 ### Loop four samples
 
-The output has room for six mono frames.
+Output storage holds six mono frames. The source contains four values and allows reading to return to the beginning.
 
 ```lmx
 samples :[]short [10 20 30 40]
@@ -379,13 +422,19 @@ Looping produces 10, 20, 30, 40, 10, 20.
 
 ## Loops and quantization can be read as numbers
 
-Looping repeats a buffer: reading six frames from [10, 20, 30, 40] gives [10, 20, 30, 40, 10, 20]. A jump between the last and first sample may produce a click. Quantization maps amplitudes onto a finite set of values. In the signed 16-bit PCM example, float values −1 and +1 become −32768 and 32767: the negative and positive endpoints are asymmetric.
+A loop has an audible boundary: the transition from its last sample to its first. A large value difference makes a jump that may sound like a click. Correct reading order therefore does not guarantee smooth waveform repetition.
+
+Quantization chooses an amplitude’s nearest permitted value on a finite numerical grid. The final example converts float, a floating-point number, to signed PCM16, a signed integer format. Its limits, −32768 and 32767, are asymmetric. Consequently, −1 and +1 in the normalized input range map to limits of unequal magnitude. This changes sample representation, not sample rate: the number of time instants stays the same.
+
+<a id="reading-connection-floating-point"></a>
+
+[Floating-point](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content) explains rounding and finite float precision. Converting audio to PCM16 also introduces a bounded integer range.
 
 <a id="reading-example-digital-audio-lmx-3"></a>
 
 ### Float becomes PCM16
 
-Five amplitudes span −1 through +1.
+Five input amplitudes lie between −1 and +1. The example shows how this range maps into signed PCM16.
 
 ```lmx
 samples :[]float [-1.0, -0.5, 0.0, 0.5, 1.0]
@@ -407,7 +456,38 @@ The endpoints are −32768 and 32767, not symmetric integers.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Sound, signals and transmission / Digital audio](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-audio) · [How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-connection-digital-audio) · [How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-connection-digital-audio) · [How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en#reading-connection-digital-audio) · [How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en#reading-connection-digital-audio)
+<details>
+<summary>Back to Reading for the Curious (7)</summary>
+
+**index.en.md**
+
+- [Sound, signals and transmission / Digital audio](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-audio)
+
+**audio-formats.en.md**
+
+- [How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-connection-digital-audio)
+
+**fourier.en.md**
+
+- [How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-connection-digital-audio)
+
+**filters.en.md**
+
+- [How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en#reading-connection-digital-audio)
+
+**music-synthesis.en.md**
+
+- [How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en#reading-connection-digital-audio)
+
+**floating-point.en.md**
+
+- [How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-connection-digital-audio)
+
+**modems.en.md**
+
+- [How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en#reading-connection-digital-audio)
+
+</details>
 
 <details>
 <summary>Back to the full reference (1880)</summary>

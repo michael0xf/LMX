@@ -345,17 +345,19 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Sound, signals and transmission / Communication channels](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-channels) · [How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-connection-modems)
+**Back to Reading for the Curious:** [Sound, signals and transmission / Communication channels](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-channels) · [How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-connection-modems) · [How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en#reading-connection-modems) · [How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-connection-modems) · [How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-connection-modems)
 
 <a id="reading-content"></a>
 
 # How messages travel through noisy channels and are recovered
 
-A modem performs modulation, turning a digital message into a signal suitable for transmission, and demodulation, recovering data from the received signal. The channel may carry electrical variations, light or sound.
+The message `LMX` is stored as bytes, but bytes themselves do not fly through the air. A modem performs modulation, turning data into distinguishable signal changes, and demodulation, recovering data from the received signal. The channel, the physical transmission path, can carry electrical oscillations, light or sound. The signal can change between sending and reading.
 
 ## Bits become distinguishable states
 
-Modulation chooses waveform parameters from the data, such as frequency, amplitude or phase. A symbol denotes one selected state and may encode several bits. More closely spaced states demand better reception. Symbol rate and useful data rate therefore measure different things and should not be treated as interchangeable.
+A carrier is an oscillation that carries a message through changes in its parameters. Frequency is the number of cycles per second, amplitude their size, and phase the position within a cycle. Modulation selects parameter states according to the data. A symbol is one selected state during a transmission interval; it may represent one or several bits, binary values.
+
+The more states a receiver must distinguish under the same conditions, the easier it is to confuse neighbouring ones in noise. Symbol rate, symbols per second, is therefore not the useful data rate. The following article describes the bridge from a digital representation to an analog medium, a physical path carrying a continuously varying signal.
 
 <a id="reading-figure-1"></a>
 
@@ -374,11 +376,13 @@ Modulation and demodulation connect digital data with a physical transmission ch
 
 ## The receiver first finds timing
 
-Noise alters the channel, and device clocks may differ slightly. A receiver estimates symbol boundaries, level and the parameters of the carrier, the wave whose changing properties convey the message, before deciding which states were probably transmitted. Waveform diagrams emphasize that transmission is physical: a correct in-memory bit sequence does not guarantee that another device can distinguish the resulting signal.
+The receiver is not handed a completed symbol table. It must find the transmission rhythm, estimate level and align carrier frequency and phase. Noise adds unwanted oscillations, and the two devices’ clocks may differ slightly. Synchronization makes observed values meaningfully comparable with possible transmitted states.
+
+The next passage expands the familiar telephone-modem picture: an LED, a light-emitting diode, carries light, while radio uses radio waves. The shared task is choosing changes the other side can distinguish. A correct bit sequence at the sender does not prove that the physical path delivered it without error.
 
 <a id="reading-connection-fourier"></a>
 
-A [spectrum](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-content) helps reveal the frequencies occupied by a modulated signal and channel noise.
+A [spectrum](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-content) shows frequency components, letting us examine carrier oscillations and added noise.
 
 <a id="reading-figure-2"></a>
 
@@ -395,9 +399,15 @@ The channel need not be a telephone line; the central requirement is distinguish
 [can be transmitted easily and decoded reliably…](https://en.wikipedia.org/w/index.php?title=Modem&oldid=1378923663#mw-content-text).
 
 
-## Redundancy helps expose errors
+## Detect an error or recover data
 
-An error-correcting code adds redundancy that can repair some damage. Its power is finite; severe corruption may require retransmission. Payload, headers and redundancy all consume channel capacity. A workable protocol balances rate, latency, acceptable errors and channel conditions, instead of simply transmitting the densest possible symbol stream.
+Detecting and correcting errors are different capabilities. A CRC, cyclic redundancy check, adds a calculated check value that helps detect accidental corruption. FEC, forward error correction, adds redundancy, extra information for recovering some errors at the receiver. The liquid-dsp documentation below emphasizes that a CRC is not itself an error-correcting code. Payload, the useful message, headers, descriptive fields, and redundancy all consume channel capacity.
+
+The Quiet example first checks this chain in memory. A profile is a shared configuration for the encoder, which creates the signal, and the decoder, which reads it. PCM represents sound as successive numerical samples. Both ends use a sample rate of 44,100 Hz: 44,100 samples of each signal per second. No microphone, room or real noise participates yet.
+
+<a id="reading-connection-checksums"></a>
+
+[Checksums and CRC](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-content) examine corruption detection. Requesting a retry or attempting recovery belongs to a subsequent reception step.
 
 <a id="reading-figure-3"></a>
 
@@ -405,11 +415,18 @@ An error-correcting code adds redundancy that can repair some damage. Its power 
 
 Both rows carry six identical payload units and two header units. The lower example adds two redundancy units, reducing the payload fraction: error-recovery information consumes channel capacity alongside the data.
 
+<a id="reading-quote-4"></a>
+
+> a CRC is not an error-correction code.
+
+[a CRC…](https://liquidsdr.org/doc/crc/#:~:text=a%20CRC%20is%20not%20an%20error-correction%20code).
+
+
 <a id="reading-example-modems-lmx-1"></a>
 
 ### Send three bytes to the encoder
 
-eo and decoder_options come from the same audible profile.
+eo and decoder_options come from the same audible profile, shared settings for transmission through audible sound. This aligns encoder and decoder parameters.
 
 ```lmx
 encoder :@audio.modem\quiet\quiet_encoder audio.modem\quiet_encoder_create(eo 44100)
@@ -432,7 +449,13 @@ Encoder and decoder agree on a 44,100 Hz sample rate.
 
 ## A message can travel through a PCM buffer
 
-The Quiet example sends three bytes, `LMX`, through an encoder and feeds the resulting PCM blocks into a decoder. No sound device is needed: the example checks a transmitter and receiver in memory. A profile bundles compatible modulation and signal settings. A real room additionally introduces distance, reflections, noise and microphone limitations.
+The encoder accepts the three bytes `LMX` and produces PCM blocks, portions of audio samples. After those blocks and trailing silence reach the decoder, it returns a message. The second fragment compares received bytes with the originals. A buffer, memory holding data, acts as the connection between the two sides, allowing compatibility checks without an audio device.
+
+Quiet’s description below explains its role in transmitting through sound. But a successful in-memory round trip, encoding followed by reading, verifies only the selected conditions. A room adds reflections, distance, other sounds and device limitations. Their effects need separate checks, retaining the same clear boundaries between signal, symbols and message.
+
+<a id="reading-connection-digital-audio"></a>
+
+A sound channel follows ordinary [digital audio](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content) rules: sample rate controls timing and buffers hold signal portions. Payload bytes and PCM samples measure different data.
 
 <a id="reading-quote-3"></a>
 
@@ -445,7 +468,7 @@ The Quiet example sends three bytes, `LMX`, through an encoder and feeds the res
 
 ### Receive the message after PCM
 
-PCM blocks and trailing silence have already reached the decoder.
+PCM blocks and trailing silence have already reached the decoder. The recovered message can now be checked independently of playback hardware.
 
 ```lmx
 audio.modem\quiet_decoder_flush(decoder)
@@ -468,13 +491,19 @@ The three received bytes are compared with LMX; no audio devices are used.
 
 ## Error correction spends a finite margin
 
-An error-correcting code adds redundant symbols that help reconstruct damage. Reed–Solomon makes this trade-off visible: some capacity is spent on repair information. A decoder is not expected to correct arbitrary damage. The example alters a known number of bytes and compares the restored message with the original, giving a precise test instead of promising communication under any amount of noise.
+The final example isolates the recovery margin. Reed–Solomon is a family of error-correcting codes that adds parity, checking symbols, to data. In this configuration a code symbol occupies one byte: 247 data bytes and eight parity bytes form a codeword, a complete encoded block of 255 bytes. Here symbol means a coding unit; it need not coincide with a physical-modulation symbol.
+
+The example changes two codeword bytes and checks that all 247 original bytes return. It confirms that particular case. Extra information costs storage and transmission time, and its recovery ability is finite. Useful data rate, acceptable delay and resilience to the selected damage must therefore be considered together.
+
+<a id="reading-connection-barcodes"></a>
+
+In a [QR code](../read.html?doc=html/reading/barcodes.en.md&lang=en#reading-content), extra information helps recover data after optical-reading errors. The medium differs, but payload and correction margin remain distinct.
 
 <a id="reading-example-modems-lmx-3"></a>
 
 ### Repair two corruptions
 
-The codec uses 247 data bytes and eight parity bytes; buffers are allocated.
+The codec is configured for 247 data bytes and eight parity bytes. Buffers for the original and encoded blocks are already allocated.
 
 ```lmx
 Standard\assert(code.channel\libcorrect\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)
@@ -485,7 +514,7 @@ Standard\assert(Standard\memcmp(@message[0] @restored[0] 247) = 0)
 code.channel\libcorrect\correct_reed_solomon_destroy(codec)
 ```
 
-Two codeword bytes are altered; all 247 recovered bytes must match.
+Two encoded-block bytes are changed. Comparison requires exact recovery of all 247 data bytes in this checked case.
 
 Full example: [more\_systems\_reed\_solomon\_repair.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_reed_solomon_repair.lm3&lang=en#line-17).
 
@@ -497,7 +526,7 @@ Two codeword bytes are altered; all 247 recovered bytes must match.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Sound, signals and transmission / Communication channels](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-channels) · [How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-connection-modems)
+**Back to Reading for the Curious:** [Sound, signals and transmission / Communication channels](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-channels) · [How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-connection-modems) · [How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en#reading-connection-modems) · [How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-connection-modems) · [How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-connection-modems)
 
 <details>
 <summary>Back to the full reference (538)</summary>
@@ -1088,6 +1117,10 @@ Sources, translations and rights
 
 3. Quiet: overview — [This library uses liquid SDR to transmit data…](https://github.com/quiet/quiet#quiet).
 
+<a id="reading-source-4"></a>
+
+4. liquid-dsp — Cyclic Redundancy Check — [a CRC…](https://liquidsdr.org/doc/crc/#:~:text=a%20CRC%20is%20not%20an%20error-correction%20code).
+
 <details>
 <summary>Related materials (339)</summary>
 
@@ -1437,5 +1470,7 @@ Sources, translations and rights
 Wikipedia contributors: [Modem — contributors and revision history](https://en.wikipedia.org/wiki/Modem?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Quiet contributors: [Quiet: overview](https://github.com/quiet/quiet). [Source terms](https://github.com/quiet/quiet#quiet).
+
+Joseph D. Gaeddert: [liquid-dsp — Cyclic Redundancy Check](https://liquidsdr.org/doc/crc/).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

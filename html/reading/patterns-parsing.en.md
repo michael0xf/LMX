@@ -44,17 +44,52 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Text, documents and formats / Characters and languages](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-characters) · [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-patterns-parsing) · [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-patterns-parsing) · [How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en#reading-connection-patterns-parsing)
+<details>
+<summary>Back to Reading for the Curious (8)</summary>
+
+**index.en.md**
+
+- [Text, documents and formats / Characters and languages](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-characters)
+
+**unicode-text.en.md**
+
+- [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-patterns-parsing)
+
+**json.en.md**
+
+- [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-patterns-parsing)
+
+**xml.en.md**
+
+- [How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en#reading-connection-patterns-parsing)
+
+**configuration.en.md**
+
+- [How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en#reading-connection-patterns-parsing)
+
+**markdown.en.md**
+
+- [How lightweight markup helps write connected documents](../read.html?doc=html/reading/markdown.en.md&lang=en#reading-connection-patterns-parsing)
+
+**sql.en.md**
+
+- [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-patterns-parsing)
+
+**base64.en.md**
+
+- [How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en#reading-connection-patterns-parsing)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How text patterns and parsers recognise structure
 
-A pattern can find an order number in a log. Understanding a nested document requires more: the relationships between the pieces also matter. A parser often first identifies tokens—units such as names, numbers or separators—then recovers the relationships between them.
+A log needs an order number located, while an expression needs its parentheses understood. The first task finds a matching text fragment; the second reconstructs relationships between its parts. They often appear together but require different results.
 
 ## A pattern describes a match
 
-A regular expression describes allowed characters, repetitions and alternatives. Searching reports where the pattern occurs; groups extract parts of the match. Scope matters: finding a fragment inside a string differs from validating the entire string. Case rules, line handling and Unicode modes can change the meaning of an otherwise familiar pattern.
+A regular expression, or regex, describes a text pattern. A literal stands for a character itself, while a metacharacter controls repetition or grouping. A character class selects one character from a set: [0-9] means one decimal digit, and the following + means one or more repetitions. A regex engine matches the pattern against a target string, the text being examined. A lexer identifies tokens, units such as names, numbers and separators; regex can help with that work. Shortcuts such as \d depend on the engine and its modes. A grammar, the rules for permitted constructions, then connects tokens to each other.
 
 <a id="reading-connection-unicode-text"></a>
 
@@ -75,17 +110,25 @@ Literals and grouping let a pattern be assembled from smaller matching units.
 [A regex pattern matches a target string…](https://en.wikipedia.org/wiki/Regular_expression#:~:text=A%20regex%20pattern%20matches%20a%20target%20string.).
 
 
-## From tokens to a tree
+## Tokens acquire relationships
 
-A grammar supplies the rules by which tokens form expressions and nested constructs. Parentheses alter grouping; operator precedence changes the meaning of a token sequence. A parse tree preserves that structure for checking and evaluation. A list of recognised words alone cannot do this.
+A parser applies the grammar to a sequence of tokens. In arithmetic it respects parentheses and precedence, the priority of operations: multiplication groups its operands before addition. A parse tree records those relationships. Finding words and numbers alone does not produce that tree. A nested document therefore calls for its format’s parser, with regex handling a suitable part of the work. The next passage returns to the smaller building blocks of a pattern itself.
 
 <a id="reading-connection-json"></a>
 
-[JSON](../read.html?doc=html/reading/json.en.md&lang=en#reading-content) demonstrates two stages: a parser recovers structure, then the application validates meaning.
+[JSON](../read.html?doc=html/reading/json.en.md&lang=en#reading-content), a text format for nested data, illustrates two stages: the parser reconstructs structure and the application checks its meaning.
 
 <a id="reading-connection-xml"></a>
 
-[XML](../read.html?doc=html/reading/xml.en.md&lang=en#reading-content) makes the distinction between a token sequence and a document tree especially visible.
+[XML](../read.html?doc=html/reading/xml.en.md&lang=en#reading-content), a format of named nested elements, makes the difference between a token list and a document tree especially clear.
+
+<a id="reading-connection-markdown"></a>
+
+[Markdown](../read.html?doc=html/reading/markdown.en.md&lang=en#reading-content) shows two structural levels: blocks, whole sections of text, followed by inline parts inside them. An asterisk inside a code span, a short fragment of code, therefore has a different role from one in ordinary prose.
+
+<a id="reading-connection-sql"></a>
+
+[Prepared statements](../read.html?doc=html/reading/sql.en.md&lang=en#reading-content), commands parsed in advance with parameters, illustrate the boundary between language structure and supplied values.
 
 <a id="reading-figure-2"></a>
 
@@ -102,9 +145,13 @@ A class describes a set of possible characters rather than one fixed spelling.
 [The character class is the most basic regex…](https://en.wikipedia.org/wiki/Regular_expression#:~:text=The%20character%20class%20is%20the%20most%20basic%20regex%20concept).
 
 
-## Failed searches still consume work
+## An error should show the next expected step
 
-Some engines use backtracking: when a match fails, they return to an earlier choice and try another alternative. An unsuccessful pattern on a long input can require unexpectedly many steps. Limit input where appropriate, choose an engine suited to the task, and examine negative examples. For parse errors, preserve the location and expected construct: a useful failure position tells the reader more than a generic “not recognised”.
+After tokens 2 and +, the parser expects a value. If it sees a closing parenthesis instead, a useful error identifies that position and the expected construct. Regex can have another cost of failure: backtracking returns to an earlier choice and tries an alternative. Failed searches for some patterns require considerable work. Unsuitable inputs therefore need checking too, with input-length and time limits chosen alongside the engine. [How PCRE2 explores alternatives](https://www.pcre.org/current/doc/html/pcre2matching.html#SEC3).
+
+<a id="reading-connection-configuration"></a>
+
+For a [configuration file](../read.html?doc=html/reading/configuration.en.md&lang=en#reading-content), an error position only begins the explanation: parsing is followed by type, range and cross-setting checks.
 
 <a id="reading-figure-3"></a>
 
@@ -112,9 +159,13 @@ Some engines use backtracking: when a match fails, they return to an earlier cho
 
 In this illustrative arithmetic expression, a value is required after + but a closing parenthesis appears. Marking the particular token and naming the expected construct makes the input easier to fix than a generic failure message.
 
-## Searching and whole-input validation differ
+## Search finds part of a string
 
-A search finds a matching region; validation accepts or rejects the whole input. The pattern [0-9]+ finds 42 inside moon42, although the string is not an integer representation. Anchors identify boundaries to require. Meaning still needs checking afterwards: a numeric range, a permitted unit or a relationship to another field. A regex answers a form question rather than replacing those rules.
+Search finds a matching region: [0-9]+ locates 42 inside moon42. A capture group records a matched part for later use. An atomic group serves a different purpose: it prevents backtracking into a group that has already completed. Not every engine supports these features; PCRE2 and tiny-regex-c offer different sets. The examples use tiny-regex-c: a compiled pattern is its prepared representation, offset is the match’s position from the start, and length is its size. In these ASCII strings, text using basic Latin characters, both numbers are measured in bytes. A C string ends with NUL, a zero byte; a pointer supplies the address of result storage.
+
+<a id="reading-connection-base64"></a>
+
+[Base64 decoding](../read.html?doc=html/reading/base64.en.md&lang=en#reading-content), recovering bytes from their textual representation, checks the result, the consumed-input endpoint and any disallowed remainder.
 
 <a id="reading-quote-3"></a>
 
@@ -134,7 +185,7 @@ digits :[]char "[0-9]+\0"
 text.tiny_regex_c\re_compile(@digits[0])
 ```
 
-The result uses the library’s static storage and must not be freed. The next re_compile or re_match overwrites this compiled pattern; use it with re_matchp beforehand.
+The result remains in the library’s own internal memory, its static storage, and must not be freed. The next re_compile or re_match overwrites this compiled pattern; use it with re_matchp beforehand.
 
 <a id="reading-figure-4"></a>
 
@@ -164,9 +215,9 @@ The match starts at offset 4 and has length 2. A successful search does not say 
 
 The offset is zero-based; the matching region is two ASCII bytes long.
 
-## Regex engines do not share every feature
+## Whole-input checking asks another question
 
-A regex engine implements pattern matching. PCRE2 supports more constructs than tiny-regex-c, including atomic groups, regions the engine does not re-enter to reconsider alternatives after leaving. Parsing a language adds nested expression structure and later interpretation. For a nested document, select its format parser; moving a complex pattern into a small engine does not make that engine such a parser. [PCRE2](https://www.pcre.org/current/doc/html/pcre2pattern.html).
+Anchors constrain match position: in this simple pattern, ^ and $ require the start and end of the string. Thus ^[0-9]+$ rejects moon42. This validates the shape of the whole input. Meaning still remains: does the number fit the allowed range and agree with other fields? The prepared pattern also has a lifetime, the period it remains usable: tiny-regex-c stores it internally and overwrites it on the next compile or match. Successful recognition does not extend that storage’s life.
 
 <a id="reading-example-patterns-parsing-whole"></a>
 
@@ -191,7 +242,42 @@ Digits inside the input do not satisfy a whole-input check.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Text, documents and formats / Characters and languages](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-characters) · [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-patterns-parsing) · [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-patterns-parsing) · [How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en#reading-connection-patterns-parsing)
+<details>
+<summary>Back to Reading for the Curious (8)</summary>
+
+**index.en.md**
+
+- [Text, documents and formats / Characters and languages](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-characters)
+
+**unicode-text.en.md**
+
+- [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-patterns-parsing)
+
+**json.en.md**
+
+- [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-patterns-parsing)
+
+**xml.en.md**
+
+- [How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en#reading-connection-patterns-parsing)
+
+**configuration.en.md**
+
+- [How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en#reading-connection-patterns-parsing)
+
+**markdown.en.md**
+
+- [How lightweight markup helps write connected documents](../read.html?doc=html/reading/markdown.en.md&lang=en#reading-connection-patterns-parsing)
+
+**sql.en.md**
+
+- [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-patterns-parsing)
+
+**base64.en.md**
+
+- [How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en#reading-connection-patterns-parsing)
+
+</details>
 
 <details>
 <summary>Back to the full reference (528)</summary>

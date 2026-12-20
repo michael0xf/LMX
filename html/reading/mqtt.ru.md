@@ -224,21 +224,54 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Сети и защищённая связь / Прикладные протоколы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-protocols) · [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-mqtt) · [Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-connection-mqtt)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Сети и защищённая связь / Прикладные протоколы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-protocols)
+
+**events-async.ru.md**
+
+- [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-mqtt)
+
+**fieldbus.ru.md**
+
+- [Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-connection-mqtt)
+
+**key-value.ru.md**
+
+- [Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-connection-mqtt)
+
+**json.ru.md**
+
+- [Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-connection-mqtt)
+
+**threads-locks.ru.md**
+
+- [Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru#reading-connection-mqtt)
+
+**sensor-fusion.ru.md**
+
+- [Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-connection-mqtt)
+
+</details>
 
 <a id="reading-content"></a>
 
 # Как MQTT связывает publishers и subscribers через topics
 
-Датчик сообщает температуру, не перечисляя все экраны, которым она интересна. MQTT позволяет публиковать в тему и отдельно подписываться на неё.
+Датчик сообщает температуру, не перечисляя все экраны, которым она интересна. MQTT — протокол обмена сообщениями по модели publish–subscribe: одни участники публикуют данные, другие подписываются на нужные темы. Проследим, как одно измерение находит своих получателей и что происходит при задержке или разрыве связи.
 
-## Broker соединяет интересы
+## Как сообщение находит подписчиков
 
-Publisher, отправитель публикации, снабжает сообщение topic. Broker — сервер-посредник — направляет его subscribers, клиентам, подписанным на подходящие topics. Один клиент может играть обе роли: передавать измерения и получать настройки. Topic задаёт адресацию публикации, а payload остаётся договором приложения. Осмысленная иерархия topics помогает отделить помещение, устройство и вид сообщения, не связывая отправителя со всеми получателями.
+Publisher — отправитель публикации — задаёт topic, имя темы, например `greenhouse/temperature`. Broker, сервер-посредник, сравнивает его с subscriptions — зарегистрированными интересами клиентов — и направляет сообщение подходящим subscribers, подписчикам. Один участник может публиковать измерения и одновременно получать команды.
 
-<a id="reading-connection-events-async"></a>
+Payload — содержимое сообщения — интерпретирует приложение: число, текст или запись с несколькими полями. Иерархия topic помогает выбрать сообщения нужного помещения и устройства, но сама не определяет единицы температуры. Эту договорённость отправитель и получатель должны разделять. [Модель MQTT](https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html).
 
-Полученные сообщения удобно включать в [event processing](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-content), сохраняя правила очереди и lifetime получателей.
+<a id="reading-connection-json"></a>
+
+Для payload можно выбрать [JSON](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-content), текстовую структуру полей и значений, сохранив отдельный договор о единицах.
 
 <a id="reading-figure-1"></a>
 
@@ -253,9 +286,15 @@ Broker сопоставляет topic публикации с subscriptions за
 перевод [MQTT — лёгкий publish–subscribe machine-to-machine network protocol для…](https://en.wikipedia.org/wiki/MQTT#:~:text=MQTT%20is%20a%20lightweight%2C%20publish%E2%80%93subscribe).
 
 
-## Доставка имеет уровни
+## Доставка и последнее известное состояние
 
-QoS (quality of service) задаёт уровень гарантий доставки и protocol обмена подтверждениями и повторами. Его обещания нужно читать в границах MQTT-соединений, а не как универсальное доказательство выполнения бизнес-действия один раз. Retained message — последнее сообщение, которое publisher пометил для сохранения у broker и выдачи будущим подписчикам. Это удобно для состояния, но отличается от полного журнала событий и требует осторожности для команд.
+QoS, quality of service, — выбранные правила доставки. QoS 0 не добавляет подтверждения получения; QoS 1 предусматривает подтверждения и допускает повторную доставку; QoS 2 добавляет обмен, устраняющий такую повторную доставку в пределах соответствующего protocol exchange. Подтверждение, acknowledgement, относится к сообщению MQTT; выполненное приложением действие требует собственного учёта.
+
+Retained message — последнее сообщение темы, которое publisher попросил broker сохранить для будущих подписчиков. Новый экран может сразу увидеть последнее опубликованное состояние датчика. Но это не весь журнал измерений: прежние retained значения заменяются, а сохранённое измерение может уже устареть.
+
+<a id="reading-connection-key-value"></a>
+
+Retained message удобно сравнить с [хранимым value](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-content): последнее состояние отличается от полного журнала событий.
 
 <a id="reading-figure-2"></a>
 
@@ -270,13 +309,11 @@ QoS (quality of service) задаёт уровень гарантий доста
 перевод [Каждый client может производить и получать данные, одновременно…](https://en.wikipedia.org/wiki/MQTT#:~:text=Each%20client%20can%20both%20produce%20and%20receive%20data).
 
 
-## Разрыв связи тоже событие
+## Что остаётся после отключения
 
-Устройство может исчезнуть из сети, а очередь для него — вырасти. Session settings определяют, что сохраняется между подключениями, а expiration ограничивает срок хранения. Last will — заранее заданное сообщение, которое broker публикует при предусмотренном protocol неожиданном отключении клиента. Authentication клиента и разрешения на topics ограничивают, кто может читать и публиковать. При проектировании полезно отдельно назвать текущее состояние, новую команду и факт произошедшего события: у них разные требования к повтору.
+Session — сохранённое состояние обмена клиента с broker, включая subscriptions и предусмотренные протоколом незавершённые доставки. Настройки session определяют, что переживает переподключение; expiration задаёт срок хранения. Поэтому продолжить прежнюю подписку и получить retained message — разные действия.
 
-<a id="reading-connection-fieldbus"></a>
-
-Датчик может получать значения через [fieldbus](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-content), а затем публиковать их через MQTT; у этих участков разные задачи и ограничения.
+Last will — сообщение, заранее переданное broker на случай предусмотренного правилами неожиданного отключения. Исчезнувший датчик уже ничего не отправляет: уведомление публикует broker. Authentication подтверждает, кто подключился, а разрешения на topics определяют, что ему можно читать и публиковать. Эти правила полезно продумать вместе с пределами очередей для временно недоступных участников.
 
 <a id="reading-figure-3"></a>
 
@@ -284,9 +321,19 @@ QoS (quality of service) задаёт уровень гарантий доста
 
 Client заранее передаёт Broker сообщение Last will. После неожиданного разрыва, удовлетворяющего правилам протокола, Broker публикует сохранённое сообщение подписчикам; исчезнувший client не отправляет его в момент отказа.
 
-## Topic, retained value и session отвечают на разные вопросы
+## Как понять полученное измерение
 
-Topic — имя потока publications. Retained message сохраняет последнее retained value для будущего subscriber, нового получателя topic. Session хранит protocol state соединения и subscriptions по согласованным правилам. Поэтому «получить последнее измерение после подключения» и «продолжить прежнюю subscription» — не одно требование. Если measurement устаревает, timestamp и срок пригодности задают в application data, а не угадывают по времени получения.
+Теперь вернёмся к температуре. Помимо числа полезны единица измерения и timestamp — время, когда датчик сделал измерение. Время получения сообщения может быть намного позже: очередь и переподключение добавляют задержку. Приложение определяет срок пригодности значения и отличает «давно не измеряли» от допустимой температуры ноль.
+
+В примерах coreMQTT context хранит состояние клиента. Структура публикации задаёт topic, payload, их длины и параметры QoS. MQTT 5 properties — дополнительные именованные параметры протокола — передаются отдельно. До вызова library все эти поля заполняются, а соединение подготавливается; одно объявление структуры этого не делает. [coreMQTT](https://github.com/FreeRTOS/coreMQTT#readme).
+
+<a id="reading-connection-fieldbus"></a>
+
+Измерение может прийти через [fieldbus](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-content), сеть датчиков и исполнительных устройств, а затем попасть в MQTT вместе с единицами и временем.
+
+<a id="reading-connection-sensor-fusion"></a>
+
+Для [sensor fusion](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-content), объединения показаний нескольких датчиков, поздно доставленное измерение отличается от нового, даже если число выглядит правдоподобно.
 
 <a id="reading-quote-3"></a>
 
@@ -299,14 +346,14 @@ Topic — имя потока publications. Retained message сохраняет 
 
 ### Получить packet identifier
 
-context — MQTTContext_t. GetPacketId берёт следующий packet id для QoS 1.
+`context` обозначает заранее настроенный MQTTContext_t. Фрагмент показывает получение следующего packet identifier для обмена QoS 1; объявление само по себе не настраивает клиента.
 
 ```lmx
 context :net.mqtt\coremqtt\MQTTContext_t
 net.mqtt\coremqtt\MQTT_GetPacketId(@context)
 ```
 
-Ненулевой packet_id нужен protocol exchange. Это не application message ID, который можно использовать для бессрочной дедупликации действий.
+Ненулевой packet identifier принадлежит текущему обмену протокола. Для длительного учёта уже выполненных команд приложение выбирает отдельный event ID.
 
 <a id="reading-figure-4"></a>
 
@@ -318,7 +365,7 @@ Packet identifier не является вечным именем действи
 
 ### Отправить подготовленную publication
 
-Фрагмент берёт packet id и публикует info. Четвёртый аргумент 0: без MQTT 5 properties.
+Перед этим вызовом настраиваются `context` и `info`: соединение, topic, payload, длины и QoS. Здесь показан сам publish; последний `0` означает отсутствие дополнительных MQTT 5 properties.
 
 ```lmx
 context :net.mqtt\coremqtt\MQTTContext_t
@@ -327,7 +374,7 @@ packetId :uint16_t net.mqtt\coremqtt\MQTT_GetPacketId(@context)
 net.mqtt\coremqtt\MQTT_Publish(@context @info packetId 0)
 ```
 
-Проверяется status. Четвёртый аргумент передаёт MQTT 5 properties; payload и topic имеют явные длины внутри info.
+Сначала проверяется status вызова. Затем клиент продолжает обработку протокола, чтобы получить предусмотренные выбранным QoS подтверждения.
 
 <a id="reading-figure-5"></a>
 
@@ -335,22 +382,32 @@ net.mqtt\coremqtt\MQTT_Publish(@context @info packetId 0)
 
 Topic маршрутизирует publication; payload интерпретирует application.
 
-## Protocol ID не заменяет identity события
+## Как отличить повтор доставки от новой команды
 
-QoS, Quality of Service, задаёт protocol delivery agreement. Повторная delivery и повторное выполнение действия — разные уровни: команда «добавить один предмет» может потребовать собственного event ID и проверки уже обработанных событий. Packet identifier обслуживает ограниченный protocol exchange и затем переиспользуется. MQTT client также должен продолжать processing, чтобы получать acknowledgements и поддерживать согласованное состояние connection. [coreMQTT](https://github.com/FreeRTOS/coreMQTT#readme).
+Packet identifier — номер текущего обмена подтверждениями — со временем используется заново. Он не подходит для постоянного имени команды «добавить один предмет». Такому действию может понадобиться event ID, идентификатор события приложения, и запись о том, что этот ID уже обработан. Температура, команда и запись события требуют разных правил повтора.
+
+После publish клиент продолжает protocol processing — обработку входящих сообщений и подтверждений. Callback, заранее назначенная функция обработки события, получает результаты этой работы. Если несколько threads, потоков исполнения, обращаются к одному context, их действия нужно согласовать: состояние незавершённых обменов должно оставаться единым.
+
+<a id="reading-connection-events-async"></a>
+
+Для обработки сообщений нужен [event loop](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-content), цикл, который регулярно даёт library выполнить готовую работу.
+
+<a id="reading-connection-threads-locks"></a>
+
+Общий context требует [согласования threads](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru#reading-content), если его читают и меняют несколько потоков исполнения.
 
 <a id="reading-example-mqtt-process"></a>
 
 ### Продолжать protocol после publish
 
-context — MQTTContext_t, чьи callbacks принимают входящие packets.
+`context` уже инициализирован и хранит настроенные callbacks для входящих сообщений. `ProcessLoop` даёт клиенту возможность продолжить обмен.
 
 ```lmx
 context :net.mqtt\coremqtt\MQTTContext_t
 net.mqtt\coremqtt\MQTT_ProcessLoop(@context)
 ```
 
-Processing обслуживает поступающие packets. Publish call и последующая обработка подтверждения — разные stages; состояние context нельзя менять несогласованно из нескольких threads.
+Отправить публикацию и обработать её подтверждение — разные шаги. Один context должен сохранять согласованное состояние между вызовами и потоками исполнения.
 
 <a id="reading-figure-6"></a>
 
@@ -360,7 +417,38 @@ Processing обслуживает поступающие packets. Publish call �
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Сети и защищённая связь / Прикладные протоколы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-protocols) · [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-mqtt) · [Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-connection-mqtt)
+<details>
+<summary>К разделам занимательного чтения (7)</summary>
+
+**index.ru.md**
+
+- [Сети и защищённая связь / Прикладные протоколы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-protocols)
+
+**events-async.ru.md**
+
+- [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-mqtt)
+
+**fieldbus.ru.md**
+
+- [Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-connection-mqtt)
+
+**key-value.ru.md**
+
+- [Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-connection-mqtt)
+
+**json.ru.md**
+
+- [Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-connection-mqtt)
+
+**threads-locks.ru.md**
+
+- [Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru#reading-connection-mqtt)
+
+**sensor-fusion.ru.md**
+
+- [Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-connection-mqtt)
+
+</details>
 
 <details>
 <summary>К разделам полной справки (216)</summary>

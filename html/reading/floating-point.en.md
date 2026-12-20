@@ -349,17 +349,70 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Numbers and numerical methods / Number representations](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-representation) · [How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-connection-floating-point) · [How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-connection-floating-point)
+<details>
+<summary>Back to Reading for the Curious (10)</summary>
+
+**index.en.md**
+
+- [Numbers and numerical methods / Number representations](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-representation)
+
+**big-integers.en.md**
+
+- [How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-connection-floating-point)
+
+**optimization.en.md**
+
+- [How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-connection-floating-point)
+
+**json.en.md**
+
+- [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-floating-point)
+
+**spreadsheets.en.md**
+
+- [How spreadsheet files store cells, sheets and their relationships](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-connection-floating-point)
+
+**scientific-arrays.en.md**
+
+- [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-floating-point)
+
+**astronomy.en.md**
+
+- [How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en#reading-connection-floating-point)
+
+**sensor-fusion.en.md**
+
+- [How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-connection-floating-point)
+
+**neural-networks.en.md**
+
+- [How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en#reading-connection-floating-point)
+
+**digital-audio.en.md**
+
+- [How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-connection-floating-point)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How binary, decimal and fixed-point numbers limit precision
 
-Floating-point represents a number using significant digits and a scale, much like scientific notation. It covers widely different magnitudes while retaining only a limited number of significant digits.
+Floating-point stores a number as significant digits and a scale, much like 1.25 × 10³. This accommodates widely different magnitudes in little memory. The convenience comes with gaps between numbers: many mathematical values have no exact representation.
 
-## Representable numbers are unevenly spaced
+## What makes up a number
 
-The significand holds significant digits; the exponent sets a power of the base. At larger magnitudes, adjacent representable numbers are farther apart. A small addition may therefore leave a stored value unchanged. IEEE 754 defines formats and arithmetic behaviour, including special values. Bit width affects range and precision, as well as memory use.
+The significand holds the significant digits, such as 1.25; the exponent sets the scale. Binary floating-point uses base two. The sign is stored separately. IEEE 754 specifies widely used formats and their arithmetic rules.
+
+As the scale grows, the spacing between representable values grows too. The same small addition can therefore be visible near one and disappear next to a very large number.
+
+<a id="reading-connection-json"></a>
+
+[JSON](../read.html?doc=html/reading/json.en.md&lang=en#reading-content) can transmit every digit of a large integer while the receiver’s chosen type rounds it. Notation and numeric precision need separate checks.
+
+<a id="reading-connection-astronomy"></a>
+
+A large day count and a tiny fraction of a second meet in a [Julian date, a continuous day count](../read.html?doc=html/reading/astronomy.en.md&lang=en#reading-content). Astronomical libraries split it into two parts to preserve small changes.
 
 <a id="reading-figure-1"></a>
 
@@ -376,13 +429,19 @@ The representation separates significant digits from the scale applied to them.
 [multiplied by an integer power of that base…](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
 
 
-## Rounding participates in the calculation
+## When a result falls between marks
 
-An operation’s result often must be rounded to a representable number. Errors can accumulate, particularly when subtracting nearby quantities. Reordering operations can change the answer. Comparisons should account for scale and purpose: one fixed tolerance does not suit both microscopic distances and enormous totals.
+Rounding selects a representable value when a result falls between marks on this grid. The local spacing is called an ULP, a unit in the last place. In binary64, a 64-bit format, the next value above one is 2⁻⁵² away. Adding 2⁻⁵³ lands exactly halfway.
+
+Round-to-nearest, ties-to-even selects the closest mark and, for a tie, the value with an even final binary digit. The example consequently obtains one. The inexact flag records that the exact result required rounding.
 
 <a id="reading-connection-optimization"></a>
 
-In [optimization](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-content), rounding and parameter scale can affect whether the next step appears better.
+In [optimization, fitting parameters to improve a numerical score](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-content), a small step must actually change the stored number. Otherwise rounding can hide the proposed improvement.
+
+<a id="reading-connection-digital-audio"></a>
+
+In [digital audio](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content), converting float to integer samples, sound measurements, makes rounding audible. Representation affects the result even when the time grid is unchanged.
 
 <a id="reading-figure-2"></a>
 
@@ -399,13 +458,30 @@ Finite representation introduces rounding into ordinary arithmetic operations.
 [rounding any result that is not a floating-point…](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
 
 
-## Choose a representation for the task
+<a id="reading-quote-3"></a>
 
-Decimal arithmetic suits decimal quantities but still has precision and rounding rules. Fixed-point stores an integer with a predetermined scale, producing a constant representation step. Neither removes range limits. Before choosing, specify expected magnitudes, required resolution and conversions between internal numbers and displayed text.
+> round to nearest, with ties to even
+
+[round to nearest, with ties to even…](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html#section_6_1).
+
+
+## Choosing a useful step
+
+When a constant step matters, fixed-point stores an integer count of equal-sized units. With scale 100, the stored value 1234 means 12.34. Q16.16 reserves 16 binary digits for the fractional part, giving a step of 2⁻¹⁶.
+
+Floating-point is useful when magnitudes span many orders. Comparing calculations requires a tolerance: an allowed discrepancy chosen for the problem’s scale. Rounding participates in each step, so changing the order of operations can also change the result.
 
 <a id="reading-connection-big-integers"></a>
 
-When an integer result must be exact, [big integers](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-content) grow their representation instead of rounding significant digits.
+When every integer digit must survive, a [big integer, an expandable integer representation](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-content), adds parts instead of rounding significant digits.
+
+<a id="reading-connection-scientific-arrays"></a>
+
+Exchanging [scientific arrays](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-content), measurement arrays with axis descriptions, requires checking element type, units and axis order along with byte count.
+
+<a id="reading-connection-sensor-fusion"></a>
+
+Fixed-point appears in [sensor fusion, combining observations into a state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-content). Numerical rounding must be distinguished from uncertainty in the measurement itself.
 
 <a id="reading-figure-3"></a>
 
@@ -417,7 +493,7 @@ With fixed point at scale 100, stored integer 1234 represents 12.34. Increasing 
 
 ### Half an ULP rounds with a flag
 
-SoftFloat: the mode and flags are saved, flags cleared, and ties-to-even selected; a and b are binary64 values.
+SoftFloat implements floating-point operations in software. The example saves the rounding settings, clears earlier status flags and selects ties-to-even.
 
 ```lmx
 a\v := 0x3ff0000000000000
@@ -428,7 +504,7 @@ SoftFloatNative.setRoundingMode(old_mode)
 SoftFloatNative.setExceptionFlags(old_flags)
 ```
 
-An ULP is the gap between adjacent values; 1 + 2⁻⁵³ rounds to 1 with Inexact.
+The half-ULP addition rounds to one; Inexact distinguishes a rounded result from an exactly represented result.
 
 Full example: [more\_science\_ieee\_addition\_flags.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_ieee_addition_flags.lm3&lang=en#line-17).
 
@@ -438,22 +514,25 @@ Full example: [more\_science\_ieee\_addition\_flags.lm3](../read.html?doc=docs%2
 
 An ULP is the gap between adjacent values; 1 + 2⁻⁵³ rounds to 1 with Inexact.
 
-## Halfway between values needs a rule
+## What a smaller format changes
 
-In binary64, the next representable value above 1 is 2⁻⁵² away. Adding 2⁻⁵³ lands exactly halfway. Round-to-nearest, ties-to-even selects the nearest value, choosing an even last bit for a tie. The SoftFloat example returns 1 and sets the inexact flag: the operation completed, but its exact mathematical result cannot be represented.
+Binary16, also called half precision, occupies 16 bits, or binary digits. Binary32 occupies 32 and binary64 occupies 64. A shorter format usually saves memory at the expense of range and significant digits.
 
-<a id="reading-quote-3"></a>
+The value 1.5 has a finite binary representation and survives conversion to binary16 exactly. Nearby decimal values need not do so. In the example, hex 0x3E00 is the hexadecimal notation for the result’s bits, not a different numerical value.
 
-> round to nearest, with ties to even
+<a id="reading-connection-spreadsheets"></a>
 
-[round to nearest, with ties to even…](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html#section_6_1).
+A [spreadsheet](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-content) cell format changes display rather than the underlying type’s precision. This matters when reading totals and formula results.
 
+<a id="reading-connection-neural-networks"></a>
+
+[Neural networks, networks of adjustable computations](../read.html?doc=html/reading/neural-networks.en.md&lang=en#reading-content), contain large collections of values. Format choices therefore affect both storage size and intermediate numerical accuracy.
 
 <a id="reading-example-floating-point-lmx-2"></a>
 
 ### 1.5 fits binary16 exactly
 
-fp16 converts a numeric value between binary32 and binary16.
+The fp16 library converts a value from binary32 to binary16 and back.
 
 ```lmx
 stored :uint16_t number.float\fp16_ieee_from_fp32_value(1.5)
@@ -462,7 +541,7 @@ Standard\assert(stored = 0x3E00)
 Standard\assert(restored = 1.5)
 ```
 
-Hex 0x3E00 represents 1.5; not every float value survives conversion exactly.
+Both conversions are exact for 1.5. Other inputs may round or exceed the binary16 range.
 
 Full example: [more\_science\_half\_precision\_storage.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_half_precision_storage.lm3&lang=en#line-7).
 
@@ -472,15 +551,24 @@ Full example: [more\_science\_half\_precision\_storage.lm3](../read.html?doc=doc
 
 Hex 0x3E00 represents 1.5; not every float value survives conversion exactly.
 
-## Binary, decimal and fixed-point choose different grids
+## Decimal fractions and range limits
 
-Half precision uses 16-bit floating point to save storage at the cost of range and precision, though 1.5 remains exact. Decimal arithmetic preserves decimal fractions such as 0.10 + 0.20 = 0.30 at sufficient precision. Fixed-point uses a constant integer scale, such as Q16.16. None eliminates range limits: choose the value grid, then the rounding and overflow rules.
+Decimal arithmetic uses base ten. With sufficient precision, it represents 0.10, 0.20 and their sum 0.30 exactly. A context is the collection of settings governing precision, rounding and exceptional results.
+
+Every finite format still has range limits. Overflow means a result has exceeded the available upper range. Choose both the necessary spacing and the largest expected magnitude. NumPy describes that upper limit as follows:
+
+<a id="reading-quote-4"></a>
+
+> The largest representable number.
+
+[The largest representable number…](https://numpy.org/doc/stable/reference/generated/numpy.finfo.html#:~:text=The%20largest%20representable%20number.).
+
 
 <a id="reading-example-floating-point-lmx-3"></a>
 
 ### Add decimal fractions
 
-ctx and decDouble a, b, total are declared; text has 25 bytes.
+The ctx settings and decDouble values a, b and total are prepared; text is a buffer with room for 25 bytes of output text.
 
 ```lmx
 number.decimal\decContextDefault(@ctx DecNumberNative.decimal64Context())
@@ -492,7 +580,7 @@ Standard\assert(Standard\strcmp(@text[0] "0.30") = 0)
 Standard\assert(ctx\status = 0)
 ```
 
-The decimal context preserves 0.10 + 0.20 as 0.30.
+Under the chosen decimal context the sum is printed as 0.30; the text and the internal number serve different purposes.
 
 Full example: [more\_science\_decimal\_invoice.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_decimal_invoice.lm3&lang=en#line-10).
 
@@ -504,7 +592,50 @@ The decimal context preserves 0.10 + 0.20 as 0.30.
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Numbers and numerical methods / Number representations](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-representation) · [How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-connection-floating-point) · [How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-connection-floating-point)
+<details>
+<summary>Back to Reading for the Curious (10)</summary>
+
+**index.en.md**
+
+- [Numbers and numerical methods / Number representations](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-representation)
+
+**big-integers.en.md**
+
+- [How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-connection-floating-point)
+
+**optimization.en.md**
+
+- [How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-connection-floating-point)
+
+**json.en.md**
+
+- [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-floating-point)
+
+**spreadsheets.en.md**
+
+- [How spreadsheet files store cells, sheets and their relationships](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-connection-floating-point)
+
+**scientific-arrays.en.md**
+
+- [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-floating-point)
+
+**astronomy.en.md**
+
+- [How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en#reading-connection-floating-point)
+
+**sensor-fusion.en.md**
+
+- [How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-connection-floating-point)
+
+**neural-networks.en.md**
+
+- [How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en#reading-connection-floating-point)
+
+**digital-audio.en.md**
+
+- [How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-connection-floating-point)
+
+</details>
 
 <details>
 <summary>Back to the full reference (1972)</summary>
@@ -2586,6 +2717,10 @@ Sources, translations and rights
 
 3. SoftFloat: rounding modes — [round to nearest, with ties to even…](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html#section_6_1).
 
+<a id="reading-source-4"></a>
+
+4. NumPy: floating-point limits — [The largest representable number…](https://numpy.org/doc/stable/reference/generated/numpy.finfo.html#:~:text=The%20largest%20representable%20number.).
+
 <details>
 <summary>Related materials (343)</summary>
 
@@ -2939,5 +3074,7 @@ Sources, translations and rights
 Wikipedia contributors: [Floating-point arithmetic — contributors and revision history](https://en.wikipedia.org/wiki/Floating-point_arithmetic?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 John R. Hauser: [SoftFloat: rounding modes](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html). [Source terms](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html#section_6_1).
+
+NumPy Developers: [NumPy: floating-point limits](https://numpy.org/doc/stable/reference/generated/numpy.finfo.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

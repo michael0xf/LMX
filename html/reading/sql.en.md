@@ -345,17 +345,62 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Storage, packaging and search / Databases](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-databases) · [How spreadsheet files store cells, sheets and their relationships](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-connection-sql) · [How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-connection-sql) · [How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-connection-sql)
+<details>
+<summary>Back to Reading for the Curious (10)</summary>
+
+**index.en.md**
+
+- [Storage, packaging and search / Databases](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-databases)
+
+**spreadsheets.en.md**
+
+- [How spreadsheet files store cells, sheets and their relationships](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-connection-sql)
+
+**key-value.en.md**
+
+- [How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-connection-sql)
+
+**document-database.en.md**
+
+- [How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-connection-sql)
+
+**threads-locks.en.md**
+
+- [How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en#reading-connection-sql)
+
+**archives.en.md**
+
+- [How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en#reading-connection-sql)
+
+**files-paths.en.md**
+
+- [How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-connection-sql)
+
+**patterns-parsing.en.md**
+
+- [How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-connection-sql)
+
+**geodata.en.md**
+
+- [How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-connection-sql)
+
+**embeddings.en.md**
+
+- [How vector representations help find similar words and objects](../read.html?doc=html/reading/embeddings.en.md&lang=en#reading-connection-sql)
+
+</details>
 
 <a id="reading-content"></a>
 
 # How tables, queries and transactions organise a reliable database
 
-An order both reduces stock and increases the purchase total. The database must preserve a coherent change, not merely two unrelated writes.
+An order both reduces stock and increases the purchase total. A database, a system for storing and coordinating changes to data, needs to preserve both actions together. SQL, Structured Query Language, describes which data is needed and how it should change.
 
-## A query describes the required data
+## A query describes a result
 
-SQL works with tables and relationships among records. A query describes the rows and columns required, while the database engine chooses how to retrieve them. An index can accelerate lookup but consumes space and must be maintained during writes. The same logical query can therefore have very different costs at different data volumes.
+A relational database organises data in tables: a row is one record, and a column is a named field. A query selects the required rows and columns under conditions. For example, it can ask for the names of every moon whose radius exceeds a chosen number.
+
+The database engine, the component executing queries, chooses a lookup strategy. An index, an auxiliary search structure, can reduce scanning but occupies space and needs updating on writes. The passages below describe this separation: the program specifies its desired result, and the engine decides how to obtain it.
 
 <a id="reading-connection-spreadsheets"></a>
 
@@ -368,6 +413,14 @@ If access always starts from a known key, a [key-value store](../read.html?doc=h
 <a id="reading-connection-document-database"></a>
 
 A [document database](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-content) groups nested data differently, so record and update boundaries should follow the task.
+
+<a id="reading-connection-geodata"></a>
+
+In a [GIS, a geographic information system](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-content), a record can describe a road and link to its geometry. A query must preserve that association if its result will be mapped.
+
+<a id="reading-connection-embeddings"></a>
+
+[Vector search compares numerical object representations](../read.html?doc=html/reading/embeddings.en.md&lang=en#reading-content). SQL conditions on dates, languages and other fields complement proximity and remove unsuitable documents.
 
 <a id="reading-figure-1"></a>
 
@@ -393,29 +446,21 @@ Set-oriented commands separate the requested result from the engine’s access s
 [accessing many records with one single command…](https://en.wikipedia.org/wiki/SQL#:~:text=Introduced%20in%20the%201970s%2C%20SQL%20offered%20two%20main%20advantages).
 
 
-## A transaction ties changes together
+## Several changes as one operation
 
-A transaction groups operations under rules for completion and reversal: commit confirms the changes, while rollback abandons the unfinished transaction. Isolation determines which intermediate changes other participants can observe. This does not promise identical behaviour under every setting: isolation levels differ. Schema constraints help enforce conditions such as unique names, while handling conflicts remains part of application behaviour.
+A transaction groups related actions, such as reducing stock and recording an order. Commit confirms the changes; rollback abandons the unfinished transaction. Constraints in the schema, the rules for table structure and permitted values, can prohibit a duplicate identifier or a missing required field.
+
+Isolation determines which changes other participants can observe during concurrent work. Its exact guarantees depend on the system and settings. An application therefore checks not only each SQL statement, an SQL command, but also transaction completion: a conflict or error may require abandoning the whole operation.
+
+<a id="reading-connection-threads-locks"></a>
+
+An [atomic operation](../read.html?doc=html/reading/threads-locks.en.md&lang=en#reading-content), an action observed by other participants as one indivisible step, helps explain coordinated changes outside a database too.
 
 <a id="reading-figure-2"></a>
 
 ![Two changes complete together](images/sql-2.en.svg)
 
 A transaction connects several actions; isolation determines what other participants can observe.
-
-## Preparation, logging and recovery
-
-A prepared statement separates query structure from supplied values, avoiding the need to construct query text by concatenation. Write-ahead logging (WAL) records changes in a log before updated pages reach the main database files. The log supports coherent recovery after a failure, with exact guarantees depending on configuration. SQLite and PostgreSQL also integrate differently with applications. Read their APIs together with connection, transaction and backup rules rather than treating SQL syntax as the whole system.
-
-<a id="reading-figure-3"></a>
-
-![Query structure and value arrive separately](images/sql-3.en.svg)
-
-The left input fixes a condition with an illustrative ? placeholder; the right supplies a separate value containing an apostrophe. A prepared statement binds them through parameters, so punctuation inside the value remains data rather than extending query text.
-
-## A prepared statement separates grammar from values
-
-A prepared statement is a parsed query with parameter slots. Binding fills those slots with typed values while keeping SQL structure separate. Similarly, a BLOB, Binary Large Object, carries bytes with an explicit length rather than manually escaped text. Supplied storage follows the chosen API’s lifetime rules. Prepare, bind and step report success at different stages of one query.
 
 <a id="reading-quote-3"></a>
 
@@ -424,11 +469,40 @@ A prepared statement is a parsed query with parameter slots. Binding fills those
 [No reads or writes occur except within a…](https://www.sqlite.org/lang_transaction.html#:~:text=No%20reads%20or%20writes%20occur%20except%20within%20a%20transaction.).
 
 
+## Query structure first, values afterwards
+
+A prepared statement is a parsed query with parameter slots. In `radius > ?1`, the placeholder `?1` denotes such a slot. Binding supplies its value separately from the SQL text. An apostrophe or other character inside user text then remains data rather than extending the command.
+
+A BLOB, Binary Large Object, similarly supplies a byte sequence with an explicit length. For text and BLOBs, the API separately defines lifetime, how long the supplied memory must remain valid. Know whether the library copies the data now or accesses it later. See [SQLite parameters](https://www.sqlite.org/c3ref/bind_blob.html).
+
+<a id="reading-connection-patterns-parsing"></a>
+
+[Parsing](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-content) reads a command’s structure; binding supplies values without making them new parts of the grammar, the language’s construction rules.
+
+<a id="reading-figure-3"></a>
+
+![Query structure and value arrive separately](images/sql-3.en.svg)
+
+The left input fixes a condition with an illustrative ? placeholder; the right supplies a separate value containing an apostrophe. A prepared statement binds them through parameters, so punctuation inside the value remains data rather than extending query text.
+
+## How a query produces rows
+
+After prepare, which prepares the query, come bind, supplying parameters, and step, advancing execution. In SQLite, the parameter index, its slot number, starts at `1`. A successful step can return `SQLITE_ROW`, an available row, or `SQLITE_DONE`, completion. An error is a separate result and must not be treated as an empty set.
+
+The statement handle, the object used to access the prepared query, is finalised when reading ends. This sketch requires an existing `moons` table with `name` and `radius` columns; table creation and population are omitted from the short fragments. Each `:memory:` opening creates a separate in-memory database.
+
+<a id="reading-quote-4"></a>
+
+> The leftmost SQL parameter has an index of 1.
+
+[The leftmost…](https://www.sqlite.org/c3ref/bind_blob.html).
+
+
 <a id="reading-example-sql-prepare"></a>
 
 ### Prepare a parameterized query
 
-db is an open SQLite connection; sql is the C string SELECT name FROM moons WHERE radius > ?1. stmt_out and tail_out point to writable output variables.
+The fragment shows opening a database and preparing a query with `?1`. Successful prepare requires creating and populating `moons` between those steps; that step is omitted here.
 
 ```lmx
 connection :@db.sql\sqlite3\sqlite3 0
@@ -439,7 +513,7 @@ db.sql\open(":memory:" @connection)
 db.sql\sqlite3\prepare_v2(connection @sql[0] -1 @stmt_out @tail_out)
 ```
 
-After successful preparation, stmt_out holds the statement handle. The ?1 placeholder remains a slot for a value; the SQL grammar has already been parsed.
+After successful prepare, `stmt_out` holds a statement handle while `?1` remains a value slot. Check opening and preparation before proceeding.
 
 <a id="reading-figure-4"></a>
 
@@ -451,7 +525,7 @@ Prepare fixes the grammar; the value arrives later.
 
 ### Pass a number separately from SQL
 
-stmt is the successfully prepared statement from the previous example. The first parameter has index 1.
+Assume the query was successfully prepared against an existing `moons` table. Parameter `?1` receives the number `100`.
 
 ```lmx
 connection :@db.sql\sqlite3\sqlite3 0
@@ -463,7 +537,7 @@ db.sql\sqlite3\prepare_v2(connection @sql[0] -1 @stmt @tail_out)
 db.sql\sqlite3\bind_int(stmt 1 100)
 ```
 
-The number 100 becomes the value in radius > ?1. Binding passes a value rather than turning the number into a new SQL-text fragment.
+Binding sets the threshold in `radius > ?1`. The number is passed as a value, separately from SQL structure; also check the bind result.
 
 <a id="reading-figure-5"></a>
 
@@ -471,15 +545,25 @@ The number 100 becomes the value in radius > ?1. Binding passes a value rather t
 
 The last row explains meaning rather than constructing an SQL string.
 
-## A transaction connects logical changes with recovery
+## How data survives program termination
 
-A transaction groups changes into work that is committed or rolled back together. WAL, Write-Ahead Logging, records changes in a recovery log first. SQLite runs inside the application process; PostgreSQL normally serves clients from a separate server. Neither architecture nor WAL turns arbitrary file copying into a consistent backup. Use the database’s documented backup protocol and check that the copy can be restored. [SQLite transactions](https://www.sqlite.org/lang_transaction.html).
+WAL, write-ahead logging, records changes in a log before updates reach the main database files. This supports recovery of consistent state after a failure. Exact persistence guarantees depend on mode and settings, not merely on the presence of WAL.
+
+SQLite executes inside the application process; PostgreSQL normally receives queries through a separate server. Both need their own backup procedure. Arbitrarily copying open files does not replace it. SQLite provides an [Online Backup API](https://www.sqlite.org/backup.html); test restoration to check that the copy is useful.
+
+<a id="reading-connection-archives"></a>
+
+After a consistent backup, database files can be packed into an [archive](../read.html?doc=html/reading/archives.en.md&lang=en#reading-content), one file of named entries; packaging itself does not establish consistency.
+
+<a id="reading-connection-files-paths"></a>
+
+Persistence relies on the [filesystem](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-content), the system organising files: a completed logical operation and bytes surviving a failure are different layers.
 
 <a id="reading-example-sql-step"></a>
 
 ### Obtain rows until completion
 
-stmt is prepared and binding succeeded. One call takes one execution step.
+After table creation and successful prepare and bind, one `step` advances query execution. The preceding calls in the sketch show preparation order.
 
 ```lmx
 connection :@db.sql\sqlite3\sqlite3 0
@@ -492,7 +576,7 @@ db.sql\sqlite3\bind_int(stmt 1 100)
 db.sql\sqlite3\step(stmt)
 ```
 
-SQLITE_ROW means a row is available; SQLITE_DONE means completion; inspect other results as status values. Finalize the statement after finishing.
+`SQLITE_ROW` permits reading the current row; later rows need further steps. `SQLITE_DONE` ends iteration. Check errors separately, then release the statement with finalize.
 
 <a id="reading-figure-6"></a>
 
@@ -502,7 +586,50 @@ Errors are possible in addition to these two normal outcomes and must also be ch
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Storage, packaging and search / Databases](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-databases) · [How spreadsheet files store cells, sheets and their relationships](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-connection-sql) · [How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-connection-sql) · [How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-connection-sql)
+<details>
+<summary>Back to Reading for the Curious (10)</summary>
+
+**index.en.md**
+
+- [Storage, packaging and search / Databases](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-databases)
+
+**spreadsheets.en.md**
+
+- [How spreadsheet files store cells, sheets and their relationships](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-connection-sql)
+
+**key-value.en.md**
+
+- [How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-connection-sql)
+
+**document-database.en.md**
+
+- [How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-connection-sql)
+
+**threads-locks.en.md**
+
+- [How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en#reading-connection-sql)
+
+**archives.en.md**
+
+- [How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en#reading-connection-sql)
+
+**files-paths.en.md**
+
+- [How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-connection-sql)
+
+**patterns-parsing.en.md**
+
+- [How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-connection-sql)
+
+**geodata.en.md**
+
+- [How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-connection-sql)
+
+**embeddings.en.md**
+
+- [How vector representations help find similar words and objects](../read.html?doc=html/reading/embeddings.en.md&lang=en#reading-connection-sql)
+
+</details>
 
 <details>
 <summary>Back to the full reference (1210)</summary>
@@ -1774,6 +1901,10 @@ Sources, translations and rights
 
 3. SQLite — Transactions — [No reads or writes occur except within a…](https://www.sqlite.org/lang_transaction.html#:~:text=No%20reads%20or%20writes%20occur%20except%20within%20a%20transaction.).
 
+<a id="reading-source-4"></a>
+
+4. SQLite — Binding Values To Prepared Statements — [The leftmost…](https://www.sqlite.org/c3ref/bind_blob.html).
+
 <details>
 <summary>Related materials (339)</summary>
 
@@ -2123,5 +2254,7 @@ Sources, translations and rights
 Wikipedia contributors: [SQL — contributors and revision history](https://en.wikipedia.org/wiki/SQL?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 SQLite authors: [SQLite — Transactions](https://www.sqlite.org/lang_transaction.html). [Source terms](https://www.sqlite.org/lang_transaction.html).
+
+SQLite authors: [SQLite — Binding Values To Prepared Statements](https://www.sqlite.org/c3ref/bind_blob.html). [Source terms](https://www.sqlite.org/copyright.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

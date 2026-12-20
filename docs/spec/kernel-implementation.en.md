@@ -1167,7 +1167,7 @@ reverse-dependency scanner for graph edits. ABI-compatible ready binaries can bi
 graph without retranslating it.
 
 The machine C door keeps its existing explicit contract: foreign functions/macros receive L2
-arguments evaluated once in written order, not substituted source expressions. A macro expanding
+arguments evaluated once, not substituted source expressions. A macro expanding
 to sizeof does not suppress an argument effect already required by the foreign-call contract.
 Target `os` selection occurs before semantic processing of unselected
 branches; those branches contribute no name resolution, dependencies, checks, or generated code.

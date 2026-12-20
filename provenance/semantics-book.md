@@ -3100,7 +3100,7 @@ priority_fn :@PrioritySignature @(Priorities\lookup)
 <a id="fn-public-labels"></a>
 #### Публичные метки и собственный контракт кандидата
 
-При вызове через ссылку, ограниченную сигнатурой, формальные имена сигнатуры являются публичными метками явных фактических аргументов. Обычное позиционное и именованное отображение сначала определяет позицию сигнатуры; эта позиция отображается на вход кандидата с тем же индексом. Собственные имена кандидата используются прямыми вызовами и не являются запасными псевдонимами публичного интерфейса. Фактические выражения по-прежнему вычисляются один раз в порядке записи, а не в порядке позиций. Фактические аргументы в форме объявления используют то же внешнее отображение, не меняя внутреннего имени сохранённой формы ([аргументы в форме объявления](#declaration-arguments)).
+При вызове через ссылку, ограниченную сигнатурой, формальные имена сигнатуры являются публичными метками явных фактических аргументов. Обычное позиционное и именованное отображение сначала определяет позицию сигнатуры; эта позиция отображается на вход кандидата с тем же индексом. Собственные имена кандидата используются прямыми вызовами и не являются запасными псевдонимами публичного интерфейса. Фактические выражения вычисляются один раз. Фактические аргументы в форме объявления используют то же внешнее отображение, не меняя внутреннего имени сохранённой формы ([аргументы в форме объявления](#declaration-arguments)).
 
 ```lmx
 SelectSignature :: (count :int; text :[]char; return: int)
@@ -3244,7 +3244,7 @@ numbers:
 
 #### Вычисление, приём и значения по умолчанию
 
-Проверки формы вызова, доступные до выполнения эффектов, идут первыми: неизвестное явное имя формального параметра в `f(x := touch())` не запускает `touch()`. Сопоставление кандидатов не должно выполнять аргумент отдельно для каждого возможного объявления. Необходимые места приёма существуют раньше выражений, которые их используют. Вычисленные фактические аргументы выполняются один раз в записанном порядке, и каждый принимается раньше следующего; ошибка останавливает последующие фактические аргументы и предотвращает вход в тело. Фактические объявления DATA сохраняют свою форму вместо немедленного выполнения их правой части. Выбранные отображения сохраняются на протяжении всего выполнения.
+Проверки формы вызова, доступные до выполнения эффектов, идут первыми: неизвестное явное имя формального параметра в `f(x := touch())` не запускает `touch()`. Сопоставление кандидатов не должно выполнять аргумент отдельно для каждого возможного объявления. Необходимые места приёма существуют раньше выражений, которые их используют. Нужные выражения аргументов выполняются по одному разу. Порядок вычисления аргументов одного вызова не определён, как в C. Отказ аргумента останавливает вызов и не допускает входа в тело. Фактические объявления DATA сохраняют свою форму вместо немедленного выполнения их правой части. Выбранные отображения сохраняются на протяжении всего выполнения.
 
 Выбранная принимающая переменная получает допущенный фактический аргумент в namespace вызова, подавляя собственный исходный инициализатор. Фактический аргумент-объявление остаётся поданной Structure; его внутреннее имя не перенаправляет это присваивание. Ноль — переданное значение; явный `nil` и опущение различаются. Несовместимое значение не заменяется значением по умолчанию. Без фактического аргумента остаётся собственное готовое значение выбранного кандидата или вычисляемое значение по умолчанию; локалы вызывающего не могут его заменить. Вычисляемые значения по умолчанию не выполняются ни при построении графа, ни в общем проходе по всей точке входа: неиспользуемое не выполняется.
 
@@ -3291,7 +3291,7 @@ numbers:
 | I09 | `import: @Library` из примера импорта модели, именованной сигнатуры и реализации | Импортируются PrioritiesTemplate, PrioritySignature и Priorities; selected и вложенные поля не импортируются; parent lookup остаётся Priorities |
 | F01 | Требование сигнатуры и кандидат имеют те же типы параметров в том же порядке, но разные имена | Соответствие сигнатуре допускается при совместимом результате; дерево тела не сравнивается |
 | F02 | Разные типы параметров кандидата переставлены, хотя имена совпадают с сигнатурой | Соответствие сигнатуре отклоняется: имена не переставляют параметры кандидата |
-| F03 | Именованные actuals переданы через ссылку с требованием сигнатуры | Имена интерфейса сигнатуры переводятся в позиции кандидата; прежний счётчик действует; вычисляемые actuals исполняются в порядке записи |
+| F03 | Именованные actuals переданы через ссылку с требованием сигнатуры | Имена интерфейса сигнатуры переводятся в позиции кандидата; прежний счётчик действует; вычисляемые actuals исполняются по одному разу |
 | F04 | Обычная модель явно содержит lookup, а кандидат его не содержит | Обычное структурное требование не выполнено; правило сравнения сигнатур не отбрасывает ветви структурной модели |
 | G01 | После подстановок, исполнений и import проверен исходный граф без явных пользовательских записей | Объявление и parent сохранены; рабочие значения не записаны в исходный code |
 
@@ -3689,7 +3689,7 @@ A composition can consume `@PrioritiesTemplate` and an explicitly written method
 <a id="fn-public-labels"></a>
 #### Public labels and the candidate's own contract
 
-On a call through a reference constrained by a signature, the signature's formal names are the public labels of explicit actuals. Normal positional/named mapping first identifies a signature position; that position maps to the candidate input at the same index. The candidate's own names are used by direct calls and are not fallback aliases of the public interface. Actual expressions still evaluate once in written order, not in position order. Declaration-form actuals use that same external map without changing the preserved form's internal name ([declaration arguments](#declaration-arguments)).
+On a call through a reference constrained by a signature, the signature's formal names are the public labels of explicit actuals. Normal positional/named mapping first identifies a signature position; that position maps to the candidate input at the same index. The candidate's own names are used by direct calls and are not fallback aliases of the public interface. Actual expressions evaluate once. Declaration-form actuals use that same external map without changing the preserved form's internal name ([declaration arguments](#declaration-arguments)).
 
 ```lmx
 SelectSignature :: (count :int; text :[]char; return: int)
@@ -3833,7 +3833,7 @@ This rule does not execute every supplied Structure or publish all its fields as
 
 #### Evaluation, reception and defaults
 
-Call-shape checks available before effects run first: an unknown explicit formal name in `f(x := touch())` does not run `touch()`. Candidate matching must not execute the argument separately for each possible declaration. Necessary receiving places exist before expressions that use them. Evaluated actuals run once in written order and each is received before the next; a failure stops later actuals and prevents body entry. DATA declaration actuals preserve their form instead of eagerly running their RHS. Selected mappings are retained through execution.
+Call-shape checks available before effects run first: an unknown explicit formal name in `f(x := touch())` does not run `touch()`. Candidate matching must not execute the argument separately for each possible declaration. Necessary receiving places exist before expressions that use them. Demanded actual expressions run once. The order in which the arguments of one call are evaluated is not defined, as in C. A failed argument stops the call and prevents body entry. DATA declaration actuals preserve their form instead of eagerly running their RHS. Selected mappings are retained through execution.
 
 The selected receiving variable receives the admitted actual in the call namespace, suppressing its own original initializer. A declaration actual remains the supplied Structure; its internal name does not redirect this assignment. Zero is a supplied value; explicit `nil` and omission differ. An incompatible value is not replaced by a default. Without an actual, the chosen candidate's own ready value or computed default remains; caller locals cannot replace it. Computed defaults execute neither at graph construction nor in an entry-wide pass: an unused one does not run.
 
@@ -3880,7 +3880,7 @@ These are the criteria of agreement of the normative text and of the future chec
 | I09 | `import: @Library` from the example of the model, the named signature and the implementation | `PrioritiesTemplate`, `PrioritySignature` and `Priorities` are imported; `selected` and the nested fields are not imported; the parent of `lookup` stays `Priorities` |
 | F01 | A signature requirement and a candidate have the same parameter types in the same order but different names | The signature match is admitted with a compatible result; the body tree is not compared |
 | F02 | The different parameter types of the candidate are permuted although the names coincide with the signature | The signature match is rejected: names do not permute the parameters of the candidate |
-| F03 | Named actuals are passed through a reference with a signature requirement | The names of the signature interface are translated into the positions of the candidate; the former counter acts; computed actuals are executed in the written order |
+| F03 | Named actuals are passed through a reference with a signature requirement | The names of the signature interface are translated into the positions of the candidate; the former counter acts; computed actuals are executed once |
 | F04 | An ordinary model explicitly contains `lookup`, the candidate does not | The ordinary structural requirement is not met; the signature comparison rule does not discard the branches of a structural model |
 | G01 | After the substitutions, executions and `import` the source graph is checked without explicit user writes | The declaration and the parent are kept; working values are not written into the source code |
 
@@ -3981,7 +3981,7 @@ A returned reference preserves its exact target identity. Constructing a result,
 | C27 | `chosen(text := "x", count := 3)` from the section on public labels | The supply through the external labels of the signature; candidate `n = 3`, `s = "x"`; the result 3 |
 | C28 | A named actual uses only the inner name `n`, which is not in the signature interface of `chosen` | Refusal by the unknown external name; the direct call `First\select` with `n` is allowed |
 | C29 | A signature `[int a, int b]`, a candidate `[int b, int a]`; `p(a := 1, b := 2)` | The signature match is positive; the candidate gets `b = 1`, `a = 2`, without a permutation by names |
-| C30 | The named actuals are written in the reverse order and have observable effects | The assignment map changes, but the effects happen once in the written order |
+| C30 | The named actuals are written in the reverse order and have observable effects | The assignment map changes, but the effects happen once |
 | C31 | The signature template `x :int 1`, the candidate `y :int 2`, the other types coincide | The signature match is positive; an admissible `p()` uses the default 2 of the candidate, `p(x := 3)` passes 3 into `y` |
 | C32 | A signature describes int; the selected implementation requires an explicit int actual; it is omitted | Signature types match, but the selected call is rejected by requiredness; no alternative target or hidden value rescues it |
 | C33 | The signature label `x`, the real name of the candidate `y`; the caller has only `x` | The signature label by itself creates no autofill for `y` |

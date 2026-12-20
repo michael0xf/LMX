@@ -52,8 +52,8 @@ restores the graph") and `C:94-96`, `C:147` still describe a loader that the tra
    So the text beside the binary is LMX text that `sys.fromLmx` reads: the program's source, or what `sys.toLmx`
    saved of its Thread, which is the same grammar. The start is `sys.fromLmx`, by the common parser and builder; the
    compiled methods are bound to their Structures by the saved descriptors, by module and entry name, never by an
-   address. Neither operator stands in `lmx-dev/kernel-3/kernel` today (I searched the names); the Reader and the
-   Builder are the «common parser/builder» they are made of.
+   address. Both operators stand in `kernel/sys.lm2:16-25` (I first wrote that they do not; my search had cut its
+   own output, and the lead corrected me); the Reader and the Builder are the «common parser/builder» under them.
 2. *That it is the text that was translated.* The length and hash that I put into `main` are **withdrawn**: no
    document has them, and they were my addition. What the documents give is the rule of the binding: "Native entries
    bind only to a matching TypeRef-width/alignment ABI" (`KI:1199`).
@@ -106,3 +106,29 @@ restores the graph") and `C:94-96`, `C:147` still describe a loader that the tra
   number follows from the two sentences of 15 December. And one refusal: the `.lmx` file changed by one byte, the
   program does not start.
 - The generations: the `.lmx` files of generations 2 and 3 are compared byte for byte, as the C texts are.
+
+## 4. What the start's own code reads (asked by the lead, 20 December)
+
+The Reader, the Builder and the start are compiled methods, and they run before the program's graph exists. What
+do their calls read, if an omitted input reads its place of the graph?
+
+- Not a graph that stands before the first reading: the C99 snapshot «самостоятельно разворачивает остальное
+  окружение» (`html/introduction.ru.md`), and the graph is built from its source with no static mirror (`C:810-812`).
+- Code with no graph is described: "An eligible machine L2 function may expose its direct C-compatible entry with
+  explicit arguments, without an Lmx root, Message, prepared graph" (`KI:1176-1177`). And a value that needs no read:
+  "For `const: a :int 5` it can use `5` directly … No graph read is needed" (`H:1448`).
+
+So on the road from the start to the built graph every value is an actual the call supplies, a local, a value of an
+active frame of the same declaration, or a `const`. **D**, what it asks:
+
+1. The kernel's groups of numbers that are read by path (`Post\status\ok`, `Printer\field\frame`) are declared
+   `const:` in the sources. Today the walk gives their numbers by an inference, «a group that holds places of
+   literal values only» (`kernel/lower.lm2:105-124`, asked at `walk.lm2:3301`); that inference goes. One line is
+   left: a `const` is its number, any other place of the graph is read.
+2. A method that the start reaches before `sys.fromLmx` has returned and that would read a place of the graph is
+   refused by the walk with a note. The same compiled method serves before and after, so it lives by that rule
+   always.
+3. After `sys.fromLmx` returns, the program's methods read the graph, and so does every kernel method the start
+   does not reach.
+
+Sonnet counts the reads on the start road; the count says how much of point 2 is work.

@@ -564,7 +564,7 @@ An operation obtains the values its contract actually needs. A needed value can 
 
 Each reached operation occurrence runs once during one dynamic evaluation. Its consumer receives the retained result, not a later reread of a place that may have changed. A new invocation, iteration, condition check or explicit `sys.eval` is a new evaluation. No evaluation cache is written into the source graph. Plain reads do not search for later assignments: `v := v + 1` reads the prior v on the right, and `10 * 2 + 3` remains 23.
 
-Logical operations retain short-circuiting: an unneeded branch is not evaluated. Neither `0 && (x := 1)` nor `1 || (x := 1)` writes x. A skipped call or user operation does not run later simply because traversal reaches its source record. Argument evaluation uses LMX's reached order, independently of C's unspecified operand-order cases.
+Logical operations retain short-circuiting: an unneeded branch is not evaluated. Neither `0 && (x := 1)` nor `1 || (x := 1)` writes x. A skipped call or user operation does not run later simply because traversal reaches its source record.
 
 #### 6.1.3. Assignment within an actual expression
 
@@ -1070,7 +1070,7 @@ First:
 chosen :@SelectSignature @(First\select)
 ```
 
-`chosen(text := "x", count := 3)` maps text to First's second input s and count to its first input n, yielding 3. The actual expressions still run in written order. Direct `First\select(s := "x", n := 3)` uses the implementation labels. The public call cannot use n unless that label is also declared by its signature.
+`chosen(text := "x", count := 3)` maps text to First's second input s and count to its first input n, yielding 3. The actual expressions run once. Direct `First\select(s := "x", n := 3)` uses the implementation labels. The public call cannot use n unless that label is also declared by its signature.
 
 A candidate whose first input is `[]char` and second is `int` cannot satisfy the signature above: it requires `int` first, then `[]char`. The labels text and count do not change that order. When both types are int, different or swapped labels do not prevent a match and do not rearrange supply: public positions 1 and 2 still reach candidate positions 1 and 2.
 
@@ -1158,7 +1158,7 @@ All operations use this common argument sequence; the selected operation's contr
 
 Checks that need no argument evaluation run first. For example, an unknown name x in `f(x := touch())` is diagnosed without calling touch. If argument information depends on a computed lmx, checking continues after obtaining that value; completed effects are not repeated.
 
-Demanded actual expressions run once in written order. Each value is received before the next; failure stops later actuals and prevents body entry. Necessary receiving places exist before expressions that use them. The selected mapping is retained throughout execution.
+Demanded actual expressions run once. The order in which the arguments of one call are evaluated is not defined, as in C. A failed argument stops the call and prevents body entry. Necessary receiving places exist before expressions that use them. The selected mapping is retained throughout execution.
 
 An admitted explicit argument sets the input value; its original initializer is skipped. Zero and explicit nil count as supplied values. An incompatible argument fails.
 
@@ -3365,7 +3365,7 @@ The interpreter executes the constructed LMX graph, not source text or L1. Calls
 
 #### 16.1.1. L2 values and C expressions
 
-Function and macro calls through `c.name` receive already evaluated L2 values. Arguments are evaluated once in ordinary LMX order, even when a C macro uses a parameter several times or does not read it at all. LMX source-expression text is not substituted into the macro body.
+Function and macro calls through `c.name` receive already evaluated L2 values. Arguments are evaluated once, even when a C macro uses a parameter several times or does not read it at all. LMX source-expression text is not substituted into the macro body.
 
 The general `c.name` rule applies to `c.sizeof`.
 
@@ -3751,7 +3751,7 @@ The call combinations native to native, interpreted to native and interpreted to
 
 At any depth, declared inputs and locals belong to their call. A lexically bound free name accesses the outer owner’s actual place directly, without a temporary copy or write-back.
 
-The mapping of argument names to positions preserves evaluation order. Choosing the mode at `endturn` does not change the caller’s context, the selected places or the meaning of `x`, `x := value` and `@x`.
+Choosing the mode at `endturn` does not change the caller’s context, the selected places or the meaning of `x`, `x := value` and `@x`.
 
 Types and access restrictions belong to the selected places and elements. Choosing the mode at `endturn` does not extend their lifetimes. A suspended producer retains its bindings; a later caller of `next` does not replace them.
 

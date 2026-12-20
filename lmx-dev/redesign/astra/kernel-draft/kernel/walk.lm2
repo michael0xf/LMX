@@ -2884,6 +2884,23 @@ Walk:
                     if: LowerOut\text_word_to_int\add(text "thread") != 0
                         return: 2
                     return: 0
+            # a step after the result of a call: the unit's functions answer a pointer as `void *`, so the result is given back its own TYPE, the head of the `return:` of the group of the callee, before the step
+            # (`((cast: (@KernelLmx) f(x)))\storage`), which the TYPE walk of the path has taken for the result
+            result_head :@KernelLmx 0
+            if: after != 0U
+                result_group :@KernelLmx state\callee\parent
+                result_cells :@@ (cast: (@@) result_group\storage)
+                result_find :size_t 0U
+                while: result_group != 0 && result_find < length(result_group) && result_head = 0
+                    if: Printer\arena_place\field(arena result_cells + result_find) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena result_cells + result_find) "return") != 0
+                        result_frame :@KernelLmx (cast: (@KernelLmx) (result_cells + result_find)@)
+                        if: length(result_frame) = 1U && Printer\arena_place\field(arena (cast: (@@) result_frame\storage)) = Printer\field\atom
+                            result_head := Names\arena_slot\lookup(arena (cast: (@@) result_frame\storage))
+                    result_find := result_find + 1U
+                if: result_head != 0 && LowerOut\text_word_to_int\add(text "((cast: (") != 0
+                    return: 2
+                if: result_head != 0 && (LowerOut\text_lmx_to_int\add(text result_head) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0)
+                    return: 2
             pathed :int named_path()
             if: pathed != 0
                 return: pathed
@@ -2892,6 +2909,8 @@ Walk:
             called_text :int Walk\state_slot_text_to_int\emit(state frame text)
             if: called_text != 0
                 return: called_text
+            if: result_head != 0 && LowerOut\text_word_to_int\add(text "))") != 0
+                return: 2
             result_steps :@@ (cast: (@@) holder\storage)
             result_at :size_t after + 1U
             while: result_at < length(holder)

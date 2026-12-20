@@ -3017,8 +3017,13 @@ Walk:
                 while: walker != 0 && walker != above
                     walker := walker\parent
                     hops := hops + 1U
+                # a caller that stands outside the module has no active frame of it: the module's places are the callee's own, at their initial state, which the caller has no place to give (no pointer): a null pointer
+                # stands for them, and a method that writes through one needs the frame of its module (a caller of the module's own); for a group that is no module it is a form not written yet
+                foreign :int 0
                 if: walker = 0
-                    return: Walk\state_form_to_int\note(state "flat_owner")
+                    if: above\parent\parent != 0
+                        return: Walk\state_form_to_int\note(state "flat_owner")
+                    foreign := 1
                 index :size_t 0U
                 while: index < 64U
                     state\want_name := 0
@@ -3031,6 +3036,12 @@ Walk:
                         break
                     if: passed != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
                         return: 2
+                    if: foreign != 0
+                        if: LowerOut\text_char_to_int\put(text '0') != 0
+                            return: 2
+                        passed := passed + 1U
+                        index := index + 1U
+                        continue
                     if: hops = 0U && LowerOut\text_char_to_int\put(text '@') != 0
                         return: 2
                     if: LowerOut\text_lmx_to_int\add(text state\want_name) != 0

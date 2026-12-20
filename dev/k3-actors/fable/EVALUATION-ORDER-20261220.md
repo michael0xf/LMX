@@ -1,5 +1,11 @@
 # The order of evaluation in the C we write (fable_pc, 20 December 2026)
 
+**WITHDRAWN on 20 December 2026 by the author's word.** The author did not order the requirement this page stands
+on: «я не знаю кто это придумал, я ничего такого не требовал. Если Си такого порядка не знает то требовать зачем-то
+такой порядок -- жестокая архитектурная ошибка». So LMX requires no order of evaluation that C does not define. No
+sequence operator enters L1, no temporaries are written, and the sentences of the documents that state such an order
+are corrected. The page below is kept only as the record of what was withdrawn; nothing in it is to be built.
+
 Asked by Opus. Paper only. **D** marks a derivation of mine. `H` is `html/LMX_semantics.en.md`.
 
 ## 1. What the documents order

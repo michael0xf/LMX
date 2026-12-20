@@ -50,12 +50,18 @@ restores the graph") and `C:94-96`, `C:147` still describe a loader that the tra
    ([CURRENT-THREAD](CURRENT-THREAD-20261220.md)). No global root (`S:131`). A graph place is written as the root and
    one load of `storage[k]` per step of the path; `k` is known at translation. A read loads the record's value by its
    TYPE, `@(path)` is the address of the record, a write stores.
-4. *A program that names no graph place.* It does not read its text: "Observable behavior controls optimization"
-   (`KI:128`). The walk knows whether it wrote a graph place, and `main` holds the reading call only then. The tool
-   writes the `.lmx` file always, since the program is two parts. So the tool's own C does not change.
-5. *The cost.* A unit that names a graph place carries the Reader, the Builder and the fold. Its start reads its whole
-   source once; with the kernel as its source that is seconds today (the measure of the L1 reading, 19–20 December: one Reader, 5.9 s for a text of 1.24 MB). That is the
-   Reader's speed, to be repaired there (`C:813-815`), not designed around.
+4. *Every program.* **Corrected by the author on 20 December.** I had written that a program which names no graph
+   place does not read its text, and I had proposed to him to leave the whole matter to the interpreter. His words:
+   «манипуляции с графом это основа языка и они не должны завиисеть от наличия интерпретатора (причем здесь
+   интерпретатор?). По архитектуре все эти откомпилированные методы это просто проекция исполняемых частей графа»
+   and «Парсер должен один раз строить чистый граф перед запуском нативного кода». So there is one rule and no
+   condition: the parser builds the clean graph once, before the native code starts, in every program, the tool
+   included. The walk does not decide whether `main` reads the text. The tool's own C changes by that start, and the
+   generations are compared again.
+5. *The cost.* The start of a program reads its whole source once; with the kernel as its source that is seconds
+   today (the measure of the L1 reading, 19–20 December: one Reader, 5.9 s for a text of 1.24 MB). That is the
+   Reader's speed, to be repaired there (`C:813-815`), not designed around. The seed of the kernel is then two files
+   for a target, the C and the text of the graph ([BOOTSTRAP-LEAVES](BOOTSTRAP-LEAVES-20261220.md), section 1).
 
 **Two consequences that the test will meet (D, for the lead).**
 

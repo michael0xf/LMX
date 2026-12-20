@@ -1712,6 +1712,12 @@ Walk:
             operands :@@ (cast: (@@) holder\storage)
             if: state\top + 1U > state\room
                 return: Walk\state_form_to_int\note(state "depth")
+            # the operator `sys.c\zero(c.T)`: a value of the TYPE of C that the call names, which the walk does not hold (L2 section 21)
+            if: length(holder) = 2U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands) "sys.c") != 0 && Printer\arena_place\field(arena operands + 1U) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands + 1U) "zero") != 0
+                out\sort := Expression\sorts\value
+                out\type := 0
+                state\rule := "sys.c\\zero(c.T) is a zeroed object of the TYPE of C that it names (L2 specification, section 21)"
+                return: 0
             base :@WalkType Walk\state_to_ref_type\cell(state)
             outcome :int Walk\state_slot_out_to_int\start(state operands base)
             at :size_t 1U
@@ -3013,6 +3019,23 @@ Walk:
             folded :int constant()
             if: folded != 0
                 return: (cast: (int) (folded = 2))
+            # the operator of the language `sys.c\zero(c.T)` (a zeroed object of C): the cell sys.c, a step, the call zero; L1 spells it `sys\c\zero(c.T)` (L1 section 17, the table of the operators of the machine)
+            if: length(holder) = 2U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands) "sys.c") != 0 && Printer\arena_place\field(arena operands + 1U) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands + 1U) "zero") != 0
+                zero_holder :@KernelLmx (cast: (@KernelLmx) (operands + 1U)@)
+                zero_actuals :@@ (cast: (@@) zero_holder\storage)
+                if: LowerOut\text_word_to_int\add(text "sys\\c\\zero(") != 0
+                    return: 2
+                zero_at :size_t 0U
+                while: zero_at < length(zero_holder)
+                    if: zero_at != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
+                        return: 2
+                    zero_part :int Walk\state_slot_text_to_int\node(state zero_actuals + zero_at text)
+                    if: zero_part != 0
+                        return: zero_part
+                    zero_at := zero_at + 1U
+                if: LowerOut\text_char_to_int\put(text ')') != 0
+                    return: 2
+                return: 0
             if: state\flat != 0 && Printer\arena_place\field(arena operands + (length(holder) - 1U)) = Printer\field\frame
                 return: Walk\state_slot_text_to_int\called(state slot text)
             # a path that names a place of a group, `PlacesCheck\x\x`, is the place the graph stores, which no C parameter of any call is: the flat route has no object for it yet, so it is a form not written

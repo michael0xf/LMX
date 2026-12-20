@@ -1322,6 +1322,164 @@ Walk:
                     return: Names\arena_slot\lookup(arena (cast: (@@) operation\storage))
             return: 0
     ---
+    state_text_to_int:
+        state :@WalkState
+        text :@LowerText
+        return: int
+        # the TYPE of the input that state want_* describes, as its declaration writes it, appended to text: a record or a declaration holds it in its own text (between the colon and the value), a member of a
+        # typed block in the head of the block with the @ over it (`@KernelLmx: unit holder` is `@KernelLmx`); a head that is no plain word (an Array block) is no TYPE written here. 0 written; 1 where
+        # memory is short; 2 where there is no TYPE text
+        wanted_type:
+            arena :@KernelArena state\arena
+            if: state\want_head != 0
+                head_chars :@char (cast: (@char) state\want_head\storage)
+                head_at :size_t 0U
+                while: head_at < length(state\want_head)
+                    head_char :char head_chars[head_at]
+                    if: !((head_char >= 'a' && head_char <= 'z') || (head_char >= 'A' && head_char <= 'Z') || (head_char >= '0' && head_char <= '9') || head_char = '_' || head_char = '.' || head_char = '@')
+                        return: 2
+                    head_at := head_at + 1U
+                if: length(state\want_head) = 0U
+                    return: 2
+                pointer_at :size_t 0U
+                while: pointer_at < state\want_levels
+                    if: LowerOut\text_char_to_int\put(text '@') != 0
+                        return: 1
+                    pointer_at := pointer_at + 1U
+                if: LowerOut\text_bytes_count_to_int\add(text head_chars length(state\want_head)) != 0
+                    return: 1
+                return: 0
+            held_item :@KernelLmx Lower\arena_slot_to_lmx\item(arena state\want_cell)
+            if: held_item = 0
+                return: 2
+            held_chars :@char (cast: (@char) held_item\storage)
+            held_from :size_t Lower\arena_text_to_size_t\type_start(held_item)
+            held_to :size_t Lower\arena_text_to_size_t\value_start(held_item)
+            if: held_to > length(held_item)
+                held_to := length(held_item)
+            while: held_to > held_from && held_chars[held_to - 1U] = ' '
+                held_to := held_to - 1U
+            if: held_from >= held_to
+                return: 2
+            if: LowerOut\text_bytes_count_to_int\add(text held_chars + held_from held_to - held_from) != 0
+                return: 1
+            return: 0
+    ---
+    state_holder_text_to_int:
+        state :@WalkState
+        holder :@KernelLmx
+        text :@LowerText
+        indent :size_t
+        return: int
+        # the inputs of a group as the header of its functions writes them, one line `name :TYPE` for each in the order of their declaration, from the graph (the same list that the calls take, `before`), and the
+        # `return:` of the group as `return: TYPE`; the name of a hidden place is written `lm_name :@TYPE`. A TYPE that has no text here is the refusal `header_type`. 0 written; 1 where a refusal was made;
+        # 2 where memory is short
+        own:
+            arena :@KernelArena state\arena
+            index :size_t 0U
+            while: index < (cast: (size_t) -1)
+                state\want_name := 0
+                state\want_on := 1
+                state\want_at := index
+                total :size_t 0U
+                Walk\state_container_cell_size_to_int\before(state holder 0 @total)
+                state\want_on := 0
+                if: state\want_name = 0
+                    break
+                LowerOut\text_count_to_int\spaces(text indent)
+                if: state\want_head = 0
+                    line_item :@KernelLmx Lower\arena_slot_to_lmx\item(arena state\want_cell)
+                    if: line_item = 0
+                        state\wanted := state\want_name
+                        Walk\state_form_to_int\note(state "header_type")
+                        return: 1
+                    line_end :size_t length(line_item)
+                    line_chars :@char (cast: (@char) line_item\storage)
+                    while: line_end > 0U && line_chars[line_end - 1U] = ' '
+                        line_end := line_end - 1U
+                    if: LowerOut\text_bytes_count_to_int\add(text line_chars line_end) != 0
+                        return: 2
+                else:
+                    if: LowerOut\text_lmx_to_int\add(text state\want_name) != 0 || LowerOut\text_word_to_int\add(text " :") != 0
+                        return: 2
+                    typed_answer :int Walk\state_text_to_int\wanted_type(state text)
+                    if: typed_answer = 1
+                        return: 2
+                    if: typed_answer != 0
+                        state\wanted := state\want_name
+                        Walk\state_form_to_int\note(state "header_type")
+                        return: 1
+                if: LowerOut\text_char_to_int\put(text '\n') != 0
+                    return: 2
+                index := index + 1U
+            # the result of the group: `return:` with a TYPE that is a word under any number of @
+            cells :@@ (cast: (@@) holder\storage)
+            at :size_t 0U
+            while: at < length(holder)
+                if: Printer\arena_place\field(arena cells + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "return") != 0
+                    result_holder :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+                    if: length(result_holder) = 1U
+                        result_cell :@@ (cast: (@@) result_holder\storage)
+                        pointers :size_t 0U
+                        while: Printer\arena_place\field(arena result_cell) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena result_cell) "@") != 0
+                            step_holder :@KernelLmx (cast: (@KernelLmx) result_cell@)
+                            if: length(step_holder) != 1U
+                                break
+                            pointers := pointers + 1U
+                            result_cell := (cast: (@@) step_holder\storage)
+                        result_name :@KernelLmx Names\arena_slot\lookup(arena result_cell)
+                        if: result_name = 0 || length(result_name) = 0U
+                            state\wanted := Names\arena_slot\lookup(arena cells + at)
+                            Walk\state_form_to_int\note(state "header_type")
+                            return: 1
+                        LowerOut\text_count_to_int\spaces(text indent)
+                        if: LowerOut\text_word_to_int\add(text "return: ") != 0
+                            return: 2
+                        while: pointers > 0U
+                            if: LowerOut\text_char_to_int\put(text '@') != 0
+                                return: 2
+                            pointers := pointers - 1U
+                        if: LowerOut\text_lmx_to_int\add(text result_name) != 0 || LowerOut\text_char_to_int\put(text '\n') != 0
+                            return: 2
+                at := at + 1U
+            return: 0
+    ---
+    state_holder_up_text_to_int:
+        state :@WalkState
+        holder :@KernelLmx
+        up :@KernelLmx
+        text :@LowerText
+        indent :size_t
+        return: int
+        # the hidden formals that the owner up gives to the group holder: `lm_name :@TYPE` for each place of the owner that no nearer declaration shadows (the question the calls ask), from the graph;
+        # 0 written; 1 where a refusal was made; 2 where memory is short
+        hidden:
+            index :size_t 0U
+            while: index < (cast: (size_t) -1)
+                state\want_name := 0
+                state\want_on := 1
+                state\want_at := index
+                total :size_t 0U
+                Walk\state_container_cell_size_to_int\before(state up 0 @total)
+                state\want_on := 0
+                if: state\want_name = 0
+                    break
+                if: Walk\state_shadow_to_int\between(state holder up state\want_name) = 0
+                    LowerOut\text_count_to_int\spaces(text indent)
+                    if: LowerOut\text_word_to_int\add(text "lm_") != 0 || LowerOut\text_lmx_to_int\add(text state\want_name) != 0 || LowerOut\text_word_to_int\add(text " :@") != 0
+                        return: 2
+                    typed_answer :int Walk\state_text_to_int\wanted_type(state text)
+                    if: typed_answer = 1
+                        return: 2
+                    if: typed_answer != 0
+                        state\wanted := state\want_name
+                        Walk\state_form_to_int\note(state "header_type")
+                        return: 1
+                    if: LowerOut\text_char_to_int\put(text '\n') != 0
+                        return: 2
+                index := index + 1U
+            return: 0
+    ---
     state_slot_to_int:
         state :@WalkState
         slot :@@
@@ -3728,49 +3886,14 @@ Walk:
                         # a method of another module has no frame of this module to give: the place is held by a local at the head of this method, at its declared source, and its address is given (the old text gave a
                         # null pointer, which stops the product where the callee uses the place)
                         state\wanted := state\want_name
-                        # the TYPE of the place as its declaration writes it: a record or a declaration holds it in its own text (between the colon and the value), a member of a typed block in the head of the
-                        # block with the @ over it; a head that is no plain word (an Array block) is no TYPE written here
                         held_text :@LowerText LowerOut\to_ref_text\new()
                         if: held_text = 0
                             return: 2
-                        held_ok :int 0
-                        if: state\want_head != 0
-                            head_chars :@char (cast: (@char) state\want_head\storage)
-                            head_at :size_t 0U
-                            held_ok := 1
-                            while: head_at < length(state\want_head)
-                                head_char :char head_chars[head_at]
-                                if: !((head_char >= 'a' && head_char <= 'z') || (head_char >= 'A' && head_char <= 'Z') || (head_char >= '0' && head_char <= '9') || head_char = '_')
-                                    held_ok := 0
-                                head_at := head_at + 1U
-                            if: length(state\want_head) = 0U
-                                held_ok := 0
-                            pointer_at :size_t 0U
-                            while: held_ok != 0 && pointer_at < state\want_levels
-                                if: LowerOut\text_char_to_int\put(held_text '@') != 0
-                                    LowerOut\text_to_int\release(held_text)
-                                    return: 2
-                                pointer_at := pointer_at + 1U
-                            if: held_ok != 0 && LowerOut\text_bytes_count_to_int\add(held_text head_chars length(state\want_head)) != 0
-                                LowerOut\text_to_int\release(held_text)
-                                return: 2
-                        else:
-                            held_item :@KernelLmx Lower\arena_slot_to_lmx\item(arena state\want_cell)
-                            if: held_item != 0
-                                held_chars :@char (cast: (@char) held_item\storage)
-                                held_from :size_t Lower\arena_text_to_size_t\type_start(held_item)
-                                held_to :size_t Lower\arena_text_to_size_t\value_start(held_item)
-                                if: held_to > length(held_item)
-                                    held_to := length(held_item)
-                                while: held_to > held_from && held_chars[held_to - 1U] = ' '
-                                    held_to := held_to - 1U
-                                if: held_from < held_to && LowerOut\text_bytes_count_to_int\add(held_text held_chars + held_from held_to - held_from) != 0
-                                    LowerOut\text_to_int\release(held_text)
-                                    return: 2
-                                if: held_from < held_to
-                                    held_ok := 1
-                        if: held_ok = 0
+                        held_answer :int Walk\state_text_to_int\wanted_type(state held_text)
+                        if: held_answer != 0
                             LowerOut\text_to_int\release(held_text)
+                            if: held_answer = 1
+                                return: 2
                             return: Walk\state_form_to_int\note(state "hidden_foreign_type")
                         if: state\heads = 0
                             state\heads := LowerOut\to_ref_text\new()

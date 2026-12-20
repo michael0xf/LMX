@@ -222,6 +222,8 @@ L1EmitExpr:
                 word\add(")")
             if: kind = 2
                 word\add("]")
+            if: kind = 6 && job\mode = 7
+                word\add("]")
             if: kind = 6 && job\closer != 0
                 word\add(")")
             last_kind := 0
@@ -847,6 +849,14 @@ L1EmitExpr:
             int: was_deref := deref_state, was_sys := sys_name
             deref_state := 0
             sys_name := 0
+            # the steps of a path are parted by ->, the pointer step of C (the Reader's Frame named \ holds the first operand and each step as its cells)
+            if: kind = 6 && job\mode = 5 && job\operands >= 1U
+                word\add("->")
+                last_kind := 1
+            # the index of a complete item, `var[](item, index)`, is item[index]: the bracket opens before its second operand and closes with the job
+            if: kind = 6 && job\mode = 7 && job\operands >= 1U
+                word\add("[")
+                last_kind := 1
             # the children of a call are its actuals: a comma goes between two actuals, so before a group that follows an operand
             if: kind = 3
                 if: name = 0 && value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)
@@ -861,6 +871,11 @@ L1EmitExpr:
             op_kind :int L1Graph\operation_use\use(arena operations cell)
             if: op_kind != 0
                 return: operation_write\write(cell L1Graph\operation_sign\name(arena cell) op_kind)
+            # a path, a Frame named \ of the first operand and the steps after it (the Reader's kind 5 of the table)
+            if: name != 0 && length(name) = 5U && L1Text\words\equals\text((cast: (@char) name\storage) 5U "var[]") != 0 && value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena) && L1Graph\slots\count(value) = 2U
+                return: operation_write\write(cell name 7)
+            if: name != 0 && length(name) = 1U && (cast: (@char) name\storage)[0] = '\\' && value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena) && L1Graph\slots\count(value) >= 2U
+                return: operation_write\write(cell name 5)
             # a group, opened by (; a dereference before it applies to the whole group
             if: name = 0
                 if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)

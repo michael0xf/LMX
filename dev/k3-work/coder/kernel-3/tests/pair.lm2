@@ -51,6 +51,14 @@ Pair:
         number :int 0
         size :size_t 0U
         end :size_t 0U
+        rule :size_t 0U
+        while: rule < 128U
+            census[rule] := 0
+            rule := rule + 1U
+        rule := 0U
+        while: rule < 4U
+            rules[rule] := 0
+            rule := rule + 1U
         while: at < count
             if: Pair\reference_count_at_mark\marked(sources count at "== ")
                 number := number + 1
@@ -223,6 +231,29 @@ Pair:
                 Parser\document\close(first)
                 c.fflush(c.NULL)
                 return: 0
+            if: Builder\arena_root\graph(arena second\root) != 0
+                Platform\text\line("--- the written text is refused by the Builder")
+                Pair\arena_root_failing\shown(arena second\root 0)
+                Parser\document\close(second)
+                Parser\document\close(first)
+                c.fflush(c.NULL)
+                return: 1
+            if: Pair\arena_left_right_rules\equal(arena first\root second\root rules) = 0
+                Platform\text\line("--- the graphs differ; the graph read again")
+                Pair\arena_root_failing\shown(arena second\root 0)
+                Parser\document\close(second)
+                Parser\document\close(first)
+                c.fflush(c.NULL)
+                return: 1
+            rule :size_t 0U
+            while: rule < 4U
+                census[19U + rule] := census[19U + rule] + rules[rule]
+                rule := rule + 1U
+            Pair\census_count\counted(rules)
+            Parser\document\close(second)
+            Parser\document\close(first)
+            c.fflush(c.NULL)
+            return: 0
     ---
     arena_census:
         arena :@KernelArena
@@ -287,8 +318,10 @@ Pair:
                 return: "groups"
             if: number = Printer\field\square
                 return: "squares"
-            if: number = Printer\field\mark || number = Printer\field\string_mark
+            if: number = Printer\field\mark
                 return: "marks"
+            if: number = Printer\field\string_mark
+                return: "string_marks"
             if: number = Printer\field\disabled_group || number = Printer\field\disabled_square || number = Printer\field\disabled_mark
                 return: "disabled"
             if: number = Printer\field\depth

@@ -1,0 +1,206 @@
+Settle:
+    import: @layout
+    status:
+        ok :int 0
+        invalid :int 1
+        deferred :int 2
+        # a child whose OS thread has not run its packet after its own limit: a timeout, distinct from a structural error
+        overdue :int 3
+    item:
+        item :@KernelLmx
+        return: int
+        ready:
+            fields :@MessageFields Message\item_to_ref_MessageFields\fields(item)
+            if: fields = 0
+                return: 0
+            return: Memory\flag\load(fields\running) = 0 && Memory\flag\acquire(fields\handoff_ready) != 0
+        ---
+    item_arena_deadline:
+        item :@KernelLmx
+        arena :@KernelArena
+        deadline :size_t
+        return: int
+        one_level:
+            subject :@KernelLmx item
+            owner_arena :@KernelArena arena
+            inherited :size_t deadline
+            if: subject = 0 || owner_arena = 0
+                return: status\invalid
+            checked :size_t 0U
+            while: checked < Thread\item_to_size_t\count(subject)
+                first :@KernelLmx Thread\item_index\at(subject checked)
+                first_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(first)
+                first_arena :@KernelArena Thread\item_to_ref_KernelArena\arena(first)
+                if: first_fields = 0 || first_arena = 0
+                    return: status\invalid
+                checked += 1U
+            # a closing Thread ends the orphan policy of its children: they settle by this close
+            if: Orphan\owner\release(subject) != 0
+                return: status\invalid
+            live :int 1
+            while: live != 0
+                live := 0
+                index :size_t 0U
+                while: index < Thread\item_to_size_t\count(subject)
+                    child :@KernelLmx Thread\item_index\at(subject index)
+                    child_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(child)
+                    child_arena :@KernelArena Thread\item_to_ref_KernelArena\arena(child)
+                    if: Thread\item_now_deadline\request(child Clock\ulong\now() inherited) != 0
+                        return: status\invalid
+                    if: Thread\item_to_int\lane_ended(child) != 0
+                        child_outcome :int item_arena_deadline\one_level(child child_arena inherited)
+                        if: child_outcome != 0
+                            return: child_outcome
+                        # the parent writes no control cell of a child: the lane end of the child does (CORE §7, child-end-control-cells)
+                    else:
+                        # the child's own limit bounds this wait, read on every pass of the loop: a lane that has not ended once its limit has
+                        # passed since its stop refuses the level stage with overdue; the close's absolute deadline is not part of this test
+                        child_schedule :@KernelLmx (cast: (@KernelLmx) (child_fields\slot)@)
+                        child_slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(child_schedule)
+                        if: child_slot != 0 && (child_fields\stopped)@ != 0U && (child_slot\limit)@ != 0U && Clock\stamp_now\read((child_fields\stopped)@ Clock\ulong\now()) >= (child_slot\limit)@
+                            return: status\overdue
+                        live := 1
+                    if: Thread\item_to_int\give_back(child) != Thread\status\ok
+                        return: status\invalid
+                    index += 1U
+                manager :@KernelLmx Thread\item_to_ref_lmx\manager(subject)
+                if: manager != 0
+                    if: Manager\item_ticks_now\run(manager 1U Clock\ulong\now()) != 0
+                        return: status\invalid
+                    ---
+                children_outcome :int item_arena_now\children(subject owner_arena Clock\ulong\now())
+                if: children_outcome != 0
+                    return: children_outcome
+                if: Thread\item_to_size_t\count(subject) != 0U
+                    live := 1
+                if: live != 0
+                    Platform\ms\milliseconds(1U)
+                ---
+            return: status\ok
+        ---
+    parent_parent_arena_child_now:
+        parent :@KernelLmx
+        parent_arena :@KernelArena
+        child :@KernelLmx
+        now :ulong
+        return: int
+        one:
+            owner :@KernelLmx parent
+            into :@KernelArena parent_arena
+            target :@KernelLmx child
+            reading :ulong now
+            fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(target)
+            child_arena :@KernelArena Thread\item_to_ref_KernelArena\arena(target)
+            if: owner = 0 || into = 0 || fields = 0 || child_arena = 0 || Thread\item_to_ref_lmx\parent(target) != owner
+                return: status\invalid
+            if: (fields\mail)@ = 0
+                return: status\invalid
+            result :@@ (cast: (@@) (fields\result)@)
+            if: result != 0 && Arena\arena_address_count\owns(into, (cast: (@byte) result), sizeof(@)) = 0
+                return: status\invalid
+            if: Thread\item_to_int\lane_ended(target) = 0
+                return: status\deferred
+            schedule :@KernelLmx (cast: (@KernelLmx) (fields\slot)@)
+            lane_slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
+            if: lane_slot != 0 && (lane_slot\lane)@ != 0 && RunningWork\item\thread_done((cast: (@KernelLmx) (lane_slot\lane)@)) = 0
+                if: (fields\stopped)@ != 0U && (lane_slot\limit)@ != 0U && Clock\stamp_now\read((fields\stopped)@ reading) >= (lane_slot\limit)@
+                    return: status\overdue
+                return: status\deferred
+            lane_join :int RunningLane\schedule\join(schedule)
+            if: lane_join = Manager\status\deferred
+                return: status\deferred
+            if: lane_join != 0
+                return: status\invalid
+            if: Thread\item_to_size_t\count(target) != 0U
+                # the children of the target settle by its closing pass: a closing Thread ends the orphan policy of its children
+                closed :int item_arena_now\closing_children(target child_arena reading)
+                if: closed != status\ok
+                    return: closed
+                ---
+            success :int Memory\flag\load(fields\success)
+            # checks of every step after the mail close, nothing changes: the membership and registration to remove, then the release
+            # of the arena or its handoff into the parent
+            if: Thread\parent_child\removable(owner target) = 0
+                return: status\invalid
+            if: success != 0
+                if: Ownership\arena\releasable(child_arena) != 0
+                    return: status\invalid
+                ---
+            else:
+                if: Child\parent_arena_child_arena_message\attachable(into child_arena target) != 0
+                    return: status\invalid
+            # changes: the mail closes first (it refuses before it changes anything), the rest have no checks and no rollback
+                ---
+            # the child's activation context is its Thread's: closed before the first change of the block (the packet
+            # has run by the join above, so the close cannot refuse)
+            if: Thread\arena_item\close_context(child_arena) != 0
+                return: status\invalid
+            # the first change is the capacity row of the owner's Array, made before the mail closes; it changes no membership
+            if: Thread\parent_child\keep(owner target) != Thread\status\ok
+                return: status\invalid
+            if: ThreadMail\arena_item\close(child_arena target) != 0
+                return: status\invalid
+            Thread\parent_child\remove(owner target)
+            if: success != 0
+                Arena\arena\release(child_arena)
+                if: result != 0
+                    result@ := 0
+                ---
+            else:
+                Child\parent_arena_child_arena_message\hand(into child_arena target)
+            return: status\ok
+        ---
+    item_arena_now:
+        item :@KernelLmx
+        arena :@KernelArena
+        now :ulong
+        return: int
+        children:
+            owner :@KernelLmx item
+            owner_arena :@KernelArena arena
+            reading :ulong now
+            if: owner = 0
+                return: status\invalid
+            Thread\item_now\poll_children(owner reading)
+            index :size_t 0U
+            while: index < Thread\item_to_size_t\count(owner)
+                child :@KernelLmx Thread\item_index\at(owner index)
+                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(child)
+                if: fields = 0
+                    return: status\invalid
+                if: (fields\stopped)@ != 0U && Thread\item_now\close(child reading) != 0
+                    return: status\invalid
+                if: (fields\orphaned)@ != 0 || Settle\item\ready(child) = 0
+                    index += 1U
+                else:
+                    outcome :int parent_parent_arena_child_now\one(owner owner_arena child reading)
+                    if: outcome = status\deferred
+                        index += 1U
+                    else:
+                        if: outcome != status\ok
+                            return: outcome
+                        ---
+                    ---
+                ---
+            return: status\ok
+        closing_children:
+            owner :@KernelLmx item
+            owner_arena :@KernelArena arena
+            reading :ulong now
+            if: owner = 0 || owner_arena = 0
+                return: status\invalid
+            # a closing Thread ends the orphan policy of its children (as one_level does): they settle by this pass, so that no later step
+            # of an owner that no longer runs is needed for them
+            if: Orphan\owner\release(owner) != 0
+                return: status\invalid
+            children_outcome :int item_arena_now\children(owner owner_arena reading)
+            if: children_outcome != 0
+                return: children_outcome
+            if: Thread\item_to_size_t\count(owner) != 0U
+                deadline :size_t Thread\item_to_size_t\read(owner)
+                Thread\item_now_deadline\children(owner reading deadline)
+                if: Thread\item_to_int\give_back_stopped(owner) != Thread\status\ok
+                    return: status\invalid
+                return: status\deferred
+            ---
+            return: status\ok

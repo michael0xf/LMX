@@ -293,7 +293,12 @@ def main() -> int:
             out.append("| --- | --- |")
             for method in held:
                 who = sorted(set(calls.get(module + method, [])))
-                out.append("| `%s` | %s |" % (method, "; ".join("%s:%d (%s)" % (f, n, c) for f, n, c in who[:8]) or "no line of the kernel calls it by its path"))
+                by_file: dict[str, list[int]] = defaultdict(list)
+                for called_in, number, caller in who:
+                    by_file["%s (%s)" % (called_in, caller)].append(number)
+                places = "; ".join("%s: %s" % (place, ", ".join(str(number) for number in sorted(numbers)[:12]) + (" …" if len(numbers) > 12 else ""))
+                                   for place, numbers in sorted(by_file.items(), key=lambda item: (item[0].startswith(file.name + " "), -len(item[1]))))
+                out.append("| `%s` | %s |" % (method, places or "no line of the kernel calls it by its path"))
             out.append("")
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")

@@ -579,7 +579,7 @@ Unit:
                     UnitText\unit_text_to_int\data(state\unit (cast: (@char) printed\storage) length(printed) 8U 0)
                 # the places of the owners above the group are its hidden formals: `x :@int` for the `x :int 3` of the group x, which the method of a nested group writes through (the walk passes them, hidden)
                 up :@KernelLmx holder\parent
-                while: up != 0 && up\parent != 0 && up\parent\parent != 0
+                while: up != 0 && up\parent != 0
                     above :@KernelLmx 0
                     if: Walk\state_node_to_int\os_level(state up) = 0
                         above := Unit\state_holder_to_ref_lmx\printed(state up)

@@ -3000,7 +3000,8 @@ Walk:
             passed :size_t state\want_at
             caller :@KernelLmx state\group
             above :@KernelLmx state\callee\parent\parent
-            while: above != 0 && above\parent != 0 && above\parent\parent != 0
+            # the module is an owner too: its places are the formals of its methods, and a method of a group inside the module writes through them (`refusal\refuse` writes the refused_rule of L1Path); only the root of the tree is none
+            while: above != 0 && above\parent != 0
                 # an owner that holds no place of its own (a group of groups, `Thread\count`) hands nothing down: it is passed over, and a caller that stands outside it is no refusal
                 state\want_name := 0
                 state\want_on := 1

@@ -685,7 +685,7 @@ Walk:
                 return: 0
             # the head of a Frame that is none of the words that make it hold declarations (a modifier, a TYPE of the system, a run of @ over a word, a head of parts) holds none: told by the word, with no
             # classification of it and no reading of the body (the closed set of the system TYPEs is the 33 spellings of Types system; the modifiers those of Binding arena_name_to_int modifier)
-            if: levels = 0U && Builder\word\ats(head) = 0U && Walk\lmx_text_to_int\among(head "const context required immutable independent uninit") = 0 && Walk\lmx_text_to_int\among(head "void bool char schar uchar short ushort int uint long ulong longlong ulonglong float double ldouble size_t ptrdiff_t intptr_t uintptr_t wchar_t int8_t uint8_t int16_t uint16_t int32_t uint32_t int64_t uint64_t byte sbyte ssize_t lmx") = 0 && Printer\arena_name\composite(arena head) = 0
+            if: levels = 0U && Builder\word\ats(head) = 0U && Walk\lmx_text_to_int\among(head "const context required immutable independent uninit") = 0 && Walk\lmx_text_to_int\among(head "void bool char schar uchar short ushort int uint long ulong longlong ulonglong float double ldouble size_t ptrdiff_t intptr_t uintptr_t wchar_t int8_t uint8_t int16_t uint16_t int32_t uint32_t int64_t uint64_t byte sbyte ssize_t lmx") = 0 && Printer\arena_name\composite(arena head) = 0 && Binding\arena_name_to_int\door(arena head) = 0
                 return: 0
             if: Printer\arena_place\field(arena above) != Printer\field\frame
                 return: 0

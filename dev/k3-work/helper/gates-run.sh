@@ -32,6 +32,10 @@ rm -rf "$ROOT"
 mkdir -p "$ROOT/lmx-dev/kernel-3"
 cp -r dev/k3-work/helper/kernel-3/kernel "$ROOT/lmx-dev/kernel-3/kernel"
 cp -r dev/k3-work/helper/kernel-3/tests "$ROOT/lmx-dev/kernel-3/tests"
+# the parser-set cases read sources under tests/ at the root: the corpus at the top and the parser/ tree
+mkdir -p "$ROOT/tests"
+cp tests/*.lmx "$ROOT/tests/" 2>/dev/null
+cp -r tests/parser "$ROOT/tests/"
 # the kernel's own sources, for the census of KernelLinesCheck: the modules of kernel/ and tests/
 MODULES=$(ls "$ROOT"/lmx-dev/kernel-3/kernel/*.lm2 "$ROOT"/lmx-dev/kernel-3/tests/*.lm2 2>/dev/null \
   | sed 's|^'"$ROOT"'/||' | paste -sd ';' -)

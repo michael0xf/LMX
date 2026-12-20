@@ -80,6 +80,17 @@ Unit:
                 state\from_cell := state\r0_first
                 r0outcome :int Walk\state_slot_indent_text_to_int\cells(state held 4U r0made)
                 if: r0outcome != 0
+                    # where a form of the root code waits, the shadow says which (the name it wanted too)
+                    if: state\lines != 0
+                        r0line :@LowerText LowerOut\to_ref_text\new()
+                        if: r0line != 0
+                            LowerOut\text_word_to_int\add(r0line "R0|")
+                            LowerOut\text_word_to_int\add(r0line state\form)
+                            if: state\form_name != 0
+                                LowerOut\text_char_to_int\put(r0line '|')
+                                LowerOut\text_lmx_to_int\add(r0line state\form_name)
+                            Platform\text\line(r0line\bytes)
+                            LowerOut\text_to_int\release(r0line)
                     return: 1
                 LowerOut\text_word_to_int\add(r0sink "R0:\n    R0:\n        return: int\n")
                 UnitText\unit_text_to_int\lines(r0sink r0made\bytes r0made\used 8U)

@@ -565,6 +565,26 @@ L1EmitExpr:
     ---
     # the digits of a number of the decimal family and the suffix of its C TYPE, written at the end of the text (section 7n); a
     # typed local's literal is written so with no operand before it. 1 when the form is refused or the memory is out
+    # the suffix of the integer TYPE that the C spelling names, `U` for unsigned int, `UL` for unsigned long: 0 where the spelling is none of the six
+    integer_suffix:
+        spelled :@char
+        count :size_t
+        return: @char
+        of:
+            if: L1Text\words\equals\text(spelled count "int") != 0
+                return: ""
+            if: L1Text\words\equals\text(spelled count "unsigned int") != 0
+                return: "U"
+            if: L1Text\words\equals\text(spelled count "long") != 0
+                return: "L"
+            if: L1Text\words\equals\text(spelled count "unsigned long") != 0
+                return: "UL"
+            if: L1Text\words\equals\text(spelled count "long long") != 0
+                return: "LL"
+            if: L1Text\words\equals\text(spelled count "unsigned long long") != 0
+                return: "ULL"
+            return: 0
+    ---
     digits:
         value :@KernelLmx
         return: int
@@ -615,10 +635,8 @@ L1EmitExpr:
                 return: floating_number\write(value)
             if: Types\item\bytes(target) < sizeof(int)
                 plain := 1
-            []@char:
-                c_names := ["int" "unsigned int" "long" "unsigned long" "long long" "unsigned long long"]
-                suffixes := ["" "U" "L" "UL" "LL" "ULL"]
-            k :size_t 0U
+            # the suffix of the C TYPE of a number: none for int, the letters for the others (a plain number of a type below int has none too)
+            suffix_text :@char integer_suffix\of("int" 3U)
             if: sized = 0 && plain = 0
                 target_name :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena target)
                 if: target_name = 0
@@ -627,13 +645,8 @@ L1EmitExpr:
                 if: spelled = 0
                     return: refusal\refuse(rule\literal_type(), 0)
                 spelled_n :size_t Memory\text\measure(spelled)
-                found :int 0
-                while: found = 0 && k < length(c_names)
-                    if: L1Text\words\equals\text(spelled spelled_n c_names[k]) != 0
-                        found := 1
-                    else:
-                        k := k + 1U
-                if: found = 0
+                suffix_text := integer_suffix\of(spelled spelled_n)
+                if: suffix_text = 0
                     return: refusal\refuse(rule\literal_type(), 0)
             # the bytes of the record, least significant first
             ulonglong: number := 0ULL, place := 1ULL
@@ -681,7 +694,7 @@ L1EmitExpr:
                 word\add("U")
             else:
                 if: plain = 0
-                    word\add(suffixes[k])
+                    word\add(suffix_text)
             return: 0
     ---
     # the literal of a typed record's number, as a new text (section 7n): literal_value is the record, given by the caller

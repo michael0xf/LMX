@@ -1,18 +1,5 @@
 Manager:
     import: @layout
-    Init :: @(Manager\item_to_int)
-    Pair :: @(Manager\item_schedule)
-    Take :: @(Manager\item_to_ref_lmx)
-    Count :: @(Manager\item_to_size_t)
-    Step :: @(Manager\item_now)
-    Round :: @(Manager\item_ticks_now)
-    API:
-        init :@Init @(Manager\item_to_int\init)
-        add :@Pair @(Manager\item_schedule\add), remove :@Pair @(Manager\item_schedule\remove)
-        take :@Take @(Manager\item_to_ref_lmx\take)
-        count :@Count @(Manager\item_to_size_t\count)
-        step :@Step @(Manager\item_now\step)
-        round :@Round @(Manager\item_ticks_now\run)
     status:
         ok :int 0
         invalid :int 1
@@ -39,7 +26,6 @@ Manager:
             fields :@ManagerFields (cast: (@ManagerFields) item\storage)
             fields\owner := RuntimeRecords\arena_value_to_ref_ref\make(arena owner)
             fields\cursor := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
-            fields\api := RuntimeRecords\arena_value_to_ref_ref\make(arena @API)
             if: RuntimeRecords\item\complete(item) = 0
                 return: 0
             return: item
@@ -191,9 +177,3 @@ Manager:
                     return: outcome
                 index += 1U
             return: status\ok
-        round:
-            fields :@ManagerFields item_to_ref_ManagerFields\fields(item)
-            if: fields = 0
-                return: status\invalid
-            api :@API (cast: (@API) (fields\api)@)
-            return: api\round(item ticks now)

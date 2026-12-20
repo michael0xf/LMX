@@ -3,7 +3,7 @@ include: "<stddef.h>"
 # The stub of the first build (dev/k3-actors/fable/BUILD-TOOL-20261218.md, section (f) as the lead decided on 20 December): the work of
 # the `main` of the product in two ordinary methods of the kernel, which the walk writes like every method and names as it names the
 # others. start makes the Thread the program runs on: one Message with its arena, one empty root Structure, the bare Thread on it (a
-# Thread record and nothing of the mail, the schedule, the manager or the API tables), and the launch record {mainArgs, environment} —
+# Thread record and nothing of the mail, the schedule or the manager), and the launch record {mainArgs, environment} —
 # the arguments of the program and its environment — written into the slot `launch` of the Thread. Where it cannot begin, it releases
 # what it took and answers 0, and `main` answers 70. finish releases what start took and answers the exit value of the program. Between
 # the two, `main` calls the function of R0 with the Thread as its one runtime parameter (nothing is made current).

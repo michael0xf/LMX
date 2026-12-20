@@ -123,8 +123,6 @@ Message:
                 thread\orphan_limit := RuntimeRecords\arena_value_to_ref_ulong\make(arena 0U)
                 thread\result := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
                 thread\manager := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
-                thread\api := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
-                thread\mail_api := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
                 thread\requests := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
                 # the Thread that was current when this one was entered, given back by leave: a slot like the others, made here
                 thread\entered_from := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)

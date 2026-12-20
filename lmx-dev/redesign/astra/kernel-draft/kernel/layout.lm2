@@ -386,7 +386,7 @@ layout:
         close_deadline :@size_t
         orphaned :@int
         orphan_started :@ulong, orphan_limit :@ulong
-        result :@@, manager :@@, api :@@, mail_api :@@
+        result :@@, manager :@@
         # the requests this Thread has sent to the parser service, which number their replies
         requests :@size_t
         # the Thread that was current when this Thread was entered: leave gives it back, so no arena is released under a current Thread
@@ -407,14 +407,12 @@ layout:
     ManagerFields:
         owner :@@
         cursor :@size_t
-        api :@@
     PostFields:
         inbox :@@, inbox_arena :@@
         inbox_head :@size_t, inbox_tail :@size_t, monitor_owner :@size_t, monitor_depth :@size_t
         monitor_held :@int
         outbox :@@, outbox_tail :@@, staged :@@, staged_tail :@@, free_nodes :@@
         inbox_count :@size_t, outbox_count :@size_t, staged_count :@size_t
-        api :@@
     PostInboxSlotFields:
         target :@@, source_arena :@@
     PostLinkFields:
@@ -429,7 +427,7 @@ layout:
     ServiceEntryFields:
         address :@@, target :@@, arena :@@, service :@@, state :@int, ended :@int, body :@int, success :@int, overdue :@int
     DeliverServiceFields:
-        postman :@@, registry :@@, api :@@
+        postman :@@, registry :@@
     CheckpointFields:
         arena :@@, last :@@
         used :@size_t, owned :@size_t

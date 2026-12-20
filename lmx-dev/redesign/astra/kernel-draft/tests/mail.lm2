@@ -13,7 +13,7 @@ MailCheck:
             return: 2
         thread_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
         box :@KernelLmx (cast: (@KernelLmx) (thread_fields\mail)@)
-        if: box = 0 || (thread_fields\api)@ = 0 || (thread_fields\mail_api)@ = 0 || (thread_fields\api)@ = (thread_fields\mail_api)@
+        if: box = 0
             return: 3
         result :int canonical_arena_thread_box\all(canonical arena thread box)
         if: result != 0
@@ -396,7 +396,7 @@ MailCheck:
             bound :@DeliverServiceFields Deliver\service_to_ref_DeliverServiceFields\fields(binding)
             middle_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(middle)
             middle_box :@KernelLmx (cast: (@KernelLmx) (middle_fields\mail)@)
-            if: bound = 0 || (bound\postman)@ != middle || (bound\registry)@ != registry || (bound\api)@ != @(Deliver\API) || Service\service_address_to_ref_lmx\find(registry middle) != middle
+            if: bound = 0 || (bound\postman)@ != middle || (bound\registry)@ != registry || Service\service_address_to_ref_lmx\find(registry middle) != middle
                 return: 84
             if: parent(middle_graph) != 0 || length(middle_graph) != 0U || parent(binding) != arena\root || Arena\arena_address\owns_value(arena, (cast: (@byte) binding)) = 0 || Arena\arena_address\owns_value(middle_arena, (cast: (@byte) binding)) != 0
                 return: 84

@@ -65,7 +65,7 @@ Settle:
                     index += 1U
                 manager :@KernelLmx Thread\item_to_ref_lmx\manager(subject)
                 if: manager != 0
-                    if: Manager\item_ticks_now\round(manager 1U Clock\ulong\now()) != 0
+                    if: Manager\item_ticks_now\run(manager 1U Clock\ulong\now()) != 0
                         return: status\invalid
                     ---
                 children_outcome :int item_arena_now\children(subject owner_arena Clock\ulong\now())

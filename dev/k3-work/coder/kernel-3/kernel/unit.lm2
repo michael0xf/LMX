@@ -22,12 +22,13 @@ Unit:
     # each written by the rule of CODE (html/LMX_semantics.en.md §17.1; the lead, 19 December).
     # 0 the two texts are written; 1 the unit is refused and `errors` holds its diagnostics, each the rule refused and the node
     # it refuses (a method whose form is not written, an entry that stands in no tree of the arena, a field of a registry
-    # without a spelling, a stub that is not in the tree, a unit that names a graph place and was given no text of the program):
-    # the two texts are not to be read; 2 the walk could not work for want of memory. Where the root is among the entries, the
-    # unit has the entry of the program too (`main` of `external:`), written by Unit\arena_state_root_to_out\entry after the first
-    # pass of the work list — the walk knows then whether the unit names a graph place — and standing at the end of the methods.
+    # without a spelling, a stub that is not in the tree): the two texts are not to be read; 2 the walk could not work for
+    # want of memory. Where the root is among the entries, the unit has the entry of the program too (`main` of `external:`),
+    # written by Unit\arena_state_root_to_out\entry before the walk starts and standing at the end of the methods.
     # The text of the program (dev/k3-actors/fable/PROGRAM-GRAPH-20261220.md, section 2) is the fifth argument: the bytes the tool
-    # read, or 0 where the caller gave none
+    # read. Every program builds its graph at its start from that text (the author, 20 December: «Парсер должен один раз строить
+    # чистый граф перед запуском нативного кода»): the entry makes `main` pass its number of bytes and its hash to the start of
+    # the stub, and a unit that was given no text is refused, for its C could not start
     arena_entries_declarations_methods_errors_to_int:
         arena :@KernelArena
         entries :@KernelLmx
@@ -77,11 +78,22 @@ Unit:
                             outcome := 2
                 at := at + 1U
             state\callee := 0
-            # THE ENTRY of the program (`main`) is written by the reach, after its first pass: the walk knows then whether the unit names a
-            # graph place, and the entry calls the start the program needs; what the entry reaches is written by a second pass
+            main_text :@LowerText 0
+            if: outcome = 0 && state\r0 != 0
+                # THE ENTRY of the program is written BEFORE the walk writes the unit: its three calls reach the two methods of the stub (kernel/stub.lm2),
+                # which the walk then writes like every method; the text itself stands at the end of the unit
+                main_text := LowerOut\to_ref_text\new()
+                if: main_text = 0
+                    outcome := 2
+                if: outcome = 0
+                    outcome := Unit\arena_state_root_to_out\entry(arena state root main_text text)
+                    if: outcome != 0 && length(state\refused) = 0U
+                        outcome := 2
+                    if: outcome != 0 && length(state\refused) != 0U
+                        outcome := 1
             if: outcome = 0
-                outcome := Unit\state_root_key_text_start_to_int\from(state root key text 0)
-                # the reach answers 1 where memory was short, and goes on after a refusal to collect the others: the Array of the refusals tells them apart
+                outcome := Unit\state_root_key_to_int\from(state root key 0)
+                # the loop answers 1 where memory was short, and goes on after a refusal to collect the others: the Array of the refusals tells them apart
                 if: outcome != 0 && length(state\refused) = 0U
                     outcome := 2
                 # a method the walk refused is one diagnostic of `errors`, whoever asks for the unit by the operator: the loop answers 0 after it
@@ -90,6 +102,11 @@ Unit:
                 # an exit that is not 0 (the lead). The stub of a test is the one exception: it stands in the unit for the method, and the texts are wanted
                 if: state\stub = 0 && length(state\refused) != 0U
                     outcome := 1
+            if: outcome = 0 && main_text != 0
+                if: LowerOut\text_bytes_count_to_int\add(methods main_text\bytes main_text\used) != 0
+                    outcome := 2
+            if: main_text != 0
+                LowerOut\text_to_int\release(main_text)
             if: outcome = 0 && declarations != 0 && root != 0
                 # the declarations of the unit for the target the kernel was built for (the group Target, kernel/target.lm2), as the shadow's driver and LowerPlan
                 # write them: both writers take as their holder the root that holds the include lines and the registries, here the root of the one text. The include
@@ -128,15 +145,16 @@ Unit:
     # method of `external:`, with three calls by the C names the walk gives (kernel/l1_cname.lm2: one method has one name wherever it is
     # named). The work of the stub is two ordinary methods of the kernel (kernel/stub.lm2), written by the walk like every method: start makes
     # the Thread the program runs on, with its launch record, and answers 0 where it cannot begin; finish releases what start took and answers
-    # the exit value of the program; between them the function of R0 is called with the Thread. The methods are reached HERE, as a call
-    # reaches its callee: Walk\state_slot_text_to_int\named_path writes the name of the method that state\callee holds and puts the method
-    # on the work list. The name of R0 is made from its path alone, for no Structure of the tree holds it; where the root has no last
-    # expression the exit value is 0, as the writer of R0 answers.
-    # THE GRAPH OF THE PROGRAM (dev/k3-actors/fable/PROGRAM-GRAPH-20261220.md, section 2): where the unit names a graph place
-    # (state\graph_places, counted by the walk), the first call is the start_graph of the stub, and it carries the number of bytes and the
-    # hash of the TEXT of the program as the translation read it: the stub finds that text beside the program, compares, and builds the graph
-    # of the Thread from it. A unit that names a graph place and was given no text (the operator sys.compile) is refused: its C could not
-    # start (the lead, 20 December). 0 written; 1 refused, one diagnostic; 2 where memory is short
+    # the exit value of the program; between them the function of R0 is called with the Thread. The two methods are reached HERE, before the
+    # walk writes the unit, as a call reaches its callee: Walk\state_slot_text_to_int\named_path writes the name of the method that state\callee
+    # holds and puts the method on the work list. The name of R0 is made from its path alone, for no Structure of the tree holds it; where
+    # the root has no last expression the exit value is 0, as the writer of R0 answers.
+    # THE GRAPH OF THE PROGRAM (dev/k3-actors/fable/PROGRAM-GRAPH-20261220.md; the author, 20 December: «Парсер должен один раз строить
+    # чистый граф перед запуском нативного кода»): EVERY program builds its graph at its start from the text beside it, and nothing
+    # depends on whether the unit names a graph place. The first call carries the number of bytes and the hash of the text as the
+    # translation read them (the FNV-1a of kernel/l1_cname.lm2; a uint64_t is written as its two halves): the stub compares the text
+    # beside the program with them before it reads it. A unit that was given no text is refused: its C could not start (the lead).
+    # 0 written; 1 refused, one diagnostic; 2 where memory is short
     arena_state_root_to_out:
         arena :@KernelArena
         state :@WalkState
@@ -145,12 +163,11 @@ Unit:
         text :@LowerText
         return: int
         entry:
-            # the methods of the stub under the root: the module named `Stub`; in it the groups named `start`, `start_graph` and `finish`
-            # (the formals of a method are the DATA of its group, and they differ: so each is a group of one method, kernel/stub.lm2); in
+            # the two methods of the stub under the root: the module named `Stub`; in it the groups named `start` and `finish` (the formals of
+            # a method are the DATA of its group, and the two have different formals: so each is a group of one method, kernel/stub.lm2); in
             # each group its method (arena_state_slot_to_ref_lmx\method_of). A group itself is no entry for the walk: given for one, it writes
             # the header of its module and reaches what the method calls, and the method is not written (the thirteenth run, 20 December)
             start :@KernelLmx 0
-            graph_start :@KernelLmx 0
             finish :@KernelLmx 0
             cells :@@ (cast: (@@) root\storage)
             at :size_t 0U
@@ -165,8 +182,6 @@ Unit:
                         if: Printer\arena_place\field(arena one) = Printer\field\frame
                             if: start = 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena one) "start") != 0
                                 start := Unit\arena_state_slot_to_ref_lmx\method_of(arena state one)
-                            if: graph_start = 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena one) "start_graph") != 0
-                                graph_start := Unit\arena_state_slot_to_ref_lmx\method_of(arena state one)
                             if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena one) "finish") != 0
                                 finish := Unit\arena_state_slot_to_ref_lmx\method_of(arena state one)
                         inside := inside + 1U
@@ -175,36 +190,25 @@ Unit:
                 if: Unit\arena_refused_word_node_to_int\note(arena @(state\refused) "the stub of the program is not in the tree: the module Stub has no group start or no group finish with a method (kernel/stub.lm2)" root) = 0
                     return: 2
                 return: 1
-            if: state\graph_places != 0U && text = 0
-                if: Unit\arena_refused_word_node_to_int\note(arena @(state\refused) "the unit names a graph place and no text of the program was given: its C could not start" root) = 0
-                    return: 2
-                return: 1
-            if: state\graph_places != 0U && graph_start = 0
-                if: Unit\arena_refused_word_node_to_int\note(arena @(state\refused) "the stub of the program is not in the tree: the module Stub has no group start_graph with a method (kernel/stub.lm2)" root) = 0
+            if: text = 0
+                if: Unit\arena_refused_word_node_to_int\note(arena @(state\refused) "the unit was given no text of the program: its C could not start" root) = 0
                     return: 2
                 return: 1
             # the formals of `main` are the DATA of its group, as the formals of every method are
             LowerOut\text_word_to_int\add(out "external:\n    argc :int\n    argv :@@char\n    return: int\n    main:\n        thread :@KernelLmx ")
-            if: state\graph_places = 0U
-                state\callee := start
-                if: Walk\state_slot_text_to_int\named_path(state 0 out) != 0
-                    return: 2
-                LowerOut\text_word_to_int\add(out "(argc, argv)\n        if: thread = 0\n            return: 70\n        result :int ")
-            else:
-                state\callee := graph_start
-                if: Walk\state_slot_text_to_int\named_path(state 0 out) != 0
-                    return: 2
-                # the two numbers of the text as the formal of the stub takes them: its bytes as size_t; its hash (the FNV-1a of kernel/l1_cname.lm2,
-                # the same the stub computes) as a uint64_t made of its two halves
-                text_hash :uint64_t L1CName\fnv\hash(text\bytes text\used)
-                if: LowerOut\text_word_to_int\add(out "(argc, argv, ") != 0 || LowerOut\text_number_to_int\write(out text\used) != 0
-                    return: 2
-                if: LowerOut\text_word_to_int\add(out "U, ((cast: (uint64_t) ") != 0 || LowerOut\text_number_to_int\write(out (cast: (size_t) (text_hash >> (cast: (uint64_t) 32U)))) != 0
-                    return: 2
-                if: LowerOut\text_word_to_int\add(out "U) << 32U) | ((cast: (uint64_t) ") != 0 || LowerOut\text_number_to_int\write(out (cast: (size_t) (text_hash & (cast: (uint64_t) 4294967295U)))) != 0
-                    return: 2
-                if: LowerOut\text_word_to_int\add(out "U)))\n        if: thread = 0\n            return: 70\n        result :int ") != 0
-                    return: 2
+            state\callee := start
+            if: Walk\state_slot_text_to_int\named_path(state 0 out) != 0
+                return: 2
+            # the two numbers of the text as the start takes them: its bytes as size_t; its hash as a uint64_t made of its two halves
+            text_hash :uint64_t L1CName\fnv\hash(text\bytes text\used)
+            if: LowerOut\text_word_to_int\add(out "(argc, argv, ") != 0 || LowerOut\text_number_to_int\write(out text\used) != 0
+                return: 2
+            if: LowerOut\text_word_to_int\add(out "U, ((cast: (uint64_t) ") != 0 || LowerOut\text_number_to_int\write(out (cast: (size_t) (text_hash >> (cast: (uint64_t) 32U)))) != 0
+                return: 2
+            if: LowerOut\text_word_to_int\add(out "U) << 32U) | ((cast: (uint64_t) ") != 0 || LowerOut\text_number_to_int\write(out (cast: (size_t) (text_hash & (cast: (uint64_t) 4294967295U)))) != 0
+                return: 2
+            if: LowerOut\text_word_to_int\add(out "U)))\n        if: thread = 0\n            return: 70\n        result :int ") != 0
+                return: 2
             # the path and its length are the DATA of the group L1CName, given as named actuals (as its every caller gives them)
             r0 :@char L1CName\name(path := "R0\\R0\\R0", path_count := 8U)
             if: r0 = 0
@@ -289,27 +293,23 @@ Unit:
         root :@KernelLmx
         key :@LowerText
         return: int
-        # the unit by reach for the SHADOW'S TEST alone (tests/walk_shadow.lm2): the methods it starts from are named by the environment
-        # (LMX_FLAT_START). The operator's route reads no environment — the product depends on its arguments alone (U4,
-        # dev/k3-actors/fable/SILENT-LOSSES-20261220.md): the seam calls the method below with no start
+        # the unit by reach (opus, 19 December: the executor of sys\compile starts at S and writes what the calls reach, each method once): the methods named by LMX_FLAT_START go on the work list of the
+        # state, each method that is written puts the callees of its calls on it (Walk reached), and the loop ends where the list is written. Each group has a sink of its own, with its header and DATA, and the
+        # sinks are put together by module at the end, the modules and the groups in the order they were first reached. 0, or 1 where
+    # memory is short or a start names no method. The operator's route reads no start out of the environment (U4,
+    # dev/k3-actors/fable/SILENT-LOSSES-20261220.md: the product depends on its arguments alone): the seam calls the method below
+    # with no start; `reach` is the shadow's test's (tests/walk_shadow.lm2), which names its starts by LMX_FLAT_START
         reach:
-            return: Unit\state_root_key_text_start_to_int\from(state root key 0 Platform\name\environment("LMX_FLAT_START"))
+            return: Unit\state_root_key_to_int\from(state root key Platform\name\environment("LMX_FLAT_START"))
     ---
-    state_root_key_text_start_to_int:
+    state_root_key_to_int:
         state :@WalkState
         root :@KernelLmx
         key :@LowerText
-        text :@LowerText
         start :@char
         return: int
-        # the unit by reach (opus, 19 December: the executor of sys\compile starts at S and writes what the calls reach, each method once): the methods named by `start` (`Module\group\method`, several joined by `;`; 0 for none) go on the work list of the
-        # state, each method that is written puts the callees of its calls on it (Walk reached), and the loop ends where the list is written. Each group has a sink of its own, with its header and DATA, and the
-        # sinks are put together by module at the end, the modules and the groups in the order they were first reached. The text of the program
-        # goes to the entry of the program alone (`main`: its two numbers where the unit names a graph place). 0, or 1 where memory is short or a
-        # start names no method
         from:
             arena :@KernelArena state\arena
-            start :@char Platform\name\environment("LMX_FLAT_START")
             final :@LowerText state\unit
             if: (start = 0 && state\r0 = 0) || final = 0
                 return: 1
@@ -364,6 +364,8 @@ Unit:
                 state\top := 0U
                 r0outcome :int Walk\state_slot_indent_text_to_int\cells(state held 4U r0made)
                 if: r0outcome != 0 && state\refused != 0
+                    # the diagnostic goes into the Array of the refusals; where it cannot be made, the walk could not work (U2: its
+                    # answer was not read, and a method then stood in no unit and in no diagnostic)
                     if: Unit\state_to_int\refuse(state) != 0
                         LowerOut\text_to_int\release(r0sink)
                         LowerOut\text_to_int\release(r0made)
@@ -405,29 +407,61 @@ Unit:
             gsinks :@@ (cast: (@@) Memory\count_size\allocate(4096U sizeof(size_t)))
             if: gnodes = 0 || gsinks = 0
                 return: 1
-            # THE TWO PASSES of the work list. The first writes every method reached so far; then, where the root is among the entries, THE ENTRY
-            # of the program is written (`main`, Unit\arena_state_root_to_out\entry): the walk knows now whether the unit names a graph place,
-            # and the entry calls the start the program needs; the second pass writes the methods that call reaches (kernel/stub.lm2). A method
-            # that is written puts the callees of its calls on the list, so a pass ends where the list is written
             groups :size_t 0U
             done :size_t 0U
-            entered :int 0
-            outcome :int 0
-            main_text :@LowerText 0
-            while: (done < state\reach_count || entered = 0) && outcome = 0
-                if: done < state\reach_count
-                    outcome := Unit\state_node_to_int\write(state (cast: (@KernelLmx) state\reach[done]) gnodes gsinks @groups)
-                    done := done + 1U
-                else:
-                    entered := 1
-                    if: state\r0 != 0
-                        main_text := LowerOut\to_ref_text\new()
-                        if: main_text = 0
-                            outcome := 2
-                        if: outcome = 0
-                            outcome := Unit\arena_state_root_to_out\entry(arena state root main_text text)
-                            if: outcome != 0 && length(state\refused) = 0U
-                                outcome := 2
+            while: done < state\reach_count
+                node :@KernelLmx (cast: (@KernelLmx) state\reach[done])
+                done := done + 1U
+                group :@KernelLmx node\parent
+                g :size_t 0U
+                while: g < groups && (cast: (@byte) gnodes[g]) != (cast: (@byte) group)
+                    g := g + 1U
+                # the key of the group: its module, its own name and a bar, as the walk of the whole tree keys it
+                # the module of the group (a group that is the module itself, where its methods stand in the module, is its own module)
+                top :@KernelLmx group
+                while: top != 0 && top\parent != 0 && top\parent\parent != 0
+                    top := top\parent
+                if: top = 0 || groups >= 4096U
+                    return: 1
+                groupkey :@LowerText LowerOut\to_ref_text\new()
+                if: groupkey = 0
+                    return: 1
+                LowerOut\text_lmx_to_int\add(groupkey Names\arena_address\lookup(arena (cast: (@) top)))
+                LowerOut\text_char_to_int\put(groupkey '|')
+                LowerOut\text_lmx_to_int\add(groupkey Names\arena_address\lookup(arena (cast: (@) group)))
+                LowerOut\text_char_to_int\put(groupkey '|')
+                if: g = groups
+                    sink :@LowerText LowerOut\to_ref_text\new()
+                    if: sink = 0
+                        return: 1
+                    gnodes[groups] := (cast: (@) group)
+                    gsinks[groups] := (cast: (@) sink)
+                    groups := groups + 1U
+                    state\unit := sink
+                    if: Unit\state_holder_key_to_int\data(state group groupkey) != 0
+                        return: 1
+                state\unit := (cast: (@LowerText) gsinks[g])
+                # the cell of the method in its group and the key of the method
+                members :@@ (cast: (@@) group\storage)
+                member :size_t 0U
+                while: member < length(group) && (cast: (@byte) members[member]) != (cast: (@byte) node)
+                    member := member + 1U
+                if: member = length(group)
+                    return: 1
+                made :@LowerText LowerOut\to_ref_text\new()
+                if: made = 0
+                    return: 1
+                LowerOut\text_word_to_int\add(made groupkey\bytes)
+                LowerOut\text_lmx_to_int\add(made Names\arena_address\lookup(arena (cast: (@) node)))
+                state\method := node
+                state\group := group
+                outcome :int Unit\state_list_key_to_int\visit(state node made\bytes 0U)
+                if: outcome = 0
+                    outcome := Unit\state_slot_key_to_int\block(state members + member made\bytes)
+                LowerOut\text_to_int\release(made)
+                LowerOut\text_to_int\release(groupkey)
+                if: outcome != 0
+                    return: outcome
             # the groups put together by module
             state\unit := final
             first :size_t 0U
@@ -457,80 +491,11 @@ Unit:
                         other := other + 1U
                 first := first + 1U
             Memory\address\free(gnodes)
-            if: outcome = 0 && r0sink != 0
-                outcome := LowerOut\text_bytes_count_to_int\add(final r0sink\bytes r0sink\used)
             if: r0sink != 0
+                LowerOut\text_bytes_count_to_int\add(final r0sink\bytes r0sink\used)
                 LowerOut\text_to_int\release(r0sink)
-            # the entry of the program stands at the end of the unit, after the code of the root
-            if: outcome = 0 && main_text != 0
-                outcome := LowerOut\text_bytes_count_to_int\add(final main_text\bytes main_text\used)
-            if: main_text != 0
-                LowerOut\text_to_int\release(main_text)
             Memory\address\free(gsinks)
-            return: outcome
-    ---
-    state_node_to_int:
-        state :@WalkState
-        node :@KernelLmx
-        gnodes :@@
-        gsinks :@@
-        groups :@size_t
-        return: int
-        # one method of the work list, written into the sink of its group (made at the first method of the group) by the two writers of a
-        # method in the flat unit. The two arrays hold the group and the sink of each group written; `groups` is the address of their number
-        # (a formal `@@` is a pointer to pointers: an address of a size_t is not one, the bootstrap said). 0 written; 1 where
-        # memory is short; or what the writers answer where a form waits
-        write:
-            arena :@KernelArena state\arena
-            group :@KernelLmx node\parent
-            g :size_t 0U
-            while: g < groups@ && (cast: (@byte) gnodes[g]) != (cast: (@byte) group)
-                g := g + 1U
-            # the key of the group: its module, its own name and a bar, as the walk of the whole tree keys it
-            # the module of the group (a group that is the module itself, where its methods stand in the module, is its own module)
-            top :@KernelLmx group
-            while: top != 0 && top\parent != 0 && top\parent\parent != 0
-                top := top\parent
-            if: top = 0 || groups@ >= 4096U
-                return: 1
-            groupkey :@LowerText LowerOut\to_ref_text\new()
-            if: groupkey = 0
-                return: 1
-            LowerOut\text_lmx_to_int\add(groupkey Names\arena_address\lookup(arena (cast: (@) top)))
-            LowerOut\text_char_to_int\put(groupkey '|')
-            LowerOut\text_lmx_to_int\add(groupkey Names\arena_address\lookup(arena (cast: (@) group)))
-            LowerOut\text_char_to_int\put(groupkey '|')
-            if: g = groups@
-                sink :@LowerText LowerOut\to_ref_text\new()
-                if: sink = 0
-                    return: 1
-                gnodes[groups@] := (cast: (@) group)
-                gsinks[groups@] := (cast: (@) sink)
-                groups@ := groups@ + 1U
-                state\unit := sink
-                if: Unit\state_holder_key_to_int\data(state group groupkey) != 0
-                    return: 1
-            state\unit := (cast: (@LowerText) gsinks[g])
-            # the cell of the method in its group and the key of the method
-            members :@@ (cast: (@@) group\storage)
-            member :size_t 0U
-            while: member < length(group) && (cast: (@byte) members[member]) != (cast: (@byte) node)
-                member := member + 1U
-            if: member = length(group)
-                return: 1
-            made :@LowerText LowerOut\to_ref_text\new()
-            if: made = 0
-                return: 1
-            LowerOut\text_word_to_int\add(made groupkey\bytes)
-            LowerOut\text_lmx_to_int\add(made Names\arena_address\lookup(arena (cast: (@) node)))
-            state\method := node
-            state\group := group
-            outcome :int Unit\state_list_key_to_int\visit(state node made\bytes 0U)
-            if: outcome = 0
-                outcome := Unit\state_slot_key_to_int\block(state members + member made\bytes)
-            LowerOut\text_to_int\release(made)
-            LowerOut\text_to_int\release(groupkey)
-            return: outcome
+            return: 0
     ---
     state_name_to_int:
         state :@WalkState
@@ -580,7 +545,7 @@ Unit:
                         if: op = 3U
                             sink := sink + (cast: (size_t) Records\value\type_of((cast: (@byte) cell@)))
                         if: op = 4U
-                            sink := sink + (cast: (size_t) Modifiers\arena_name_to_int\modifier(arena Names\arena_slot\lookup(arena cell)))
+                            sink := sink + (cast: (size_t) Binding\arena_name_to_int\modifier(arena Names\arena_slot\lookup(arena cell)))
                         if: op = 5U
                             sink := sink + (cast: (size_t) Builder\arena_head_status_to_ref_lmx\classify(arena Names\arena_slot\lookup(arena cell) @benchstatus 0 0))
                         if: op = 6U
@@ -944,7 +909,7 @@ Unit:
             if: Printer\arena_place\field(arena slot) != Printer\field\frame
                 return: 0
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
-            if: name = 0 || (Unit\state_name_to_int\declares(state name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0) || Walk\lmx_text_to_int\among(name "if else while until break continue os default") != 0 || CDoor\arena_name_to_int\door(arena name) != 0
+            if: name = 0 || (Unit\state_name_to_int\declares(state name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0) || Walk\lmx_text_to_int\among(name "if else while until break continue os default") != 0 || Binding\arena_name_to_int\door(arena name) != 0
                 return: 0
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
             cells :@@ (cast: (@@) holder\storage)
@@ -961,7 +926,7 @@ Unit:
             if: Printer\arena_place\field(arena slot) != Printer\field\frame
                 return: 0
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
-            if: name = 0 || (Unit\state_name_to_int\declares(state name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0) || Walk\lmx_text_to_int\among(name "if else while until break continue os default") != 0 || CDoor\arena_name_to_int\door(arena name) != 0
+            if: name = 0 || (Unit\state_name_to_int\declares(state name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0) || Walk\lmx_text_to_int\among(name "if else while until break continue os default") != 0 || Binding\arena_name_to_int\door(arena name) != 0
                 return: 0
             inner :@KernelLmx (cast: (@KernelLmx) slot@)
             members :@@ (cast: (@@) inner\storage)
@@ -1036,7 +1001,7 @@ Unit:
             if: field = Printer\field\frame
                 if: Unit\state_slot_key_to_int\declaring(state slot key) != 0
                     return: Unit\state_slot_key_to_int\declared(state slot key)
-                if: name != 0 && (CDoor\arena_name_to_int\door(arena name) != 0 || Walk\lmx_text_to_int\among(name "cast sizeof") != 0)
+                if: name != 0 && (Binding\arena_name_to_int\door(arena name) != 0 || Walk\lmx_text_to_int\among(name "cast sizeof") != 0)
                     return: 0
                 if: name != 0 && Operations\list_name_to_ref_sign\row(state\ops name) != 0
                     statement :@KernelLmx (cast: (@KernelLmx) slot@)
@@ -1262,8 +1227,6 @@ Unit:
                                 else:
                                     LowerOut\text_char_to_int\put(line shown_chars[shown_at])
                                 shown_at := shown_at + 1U
-            # the diagnostic of the refusal goes into the Array of the refusals; where it cannot be made, the walk could not work (U2:
-            # its answer was not read, and a method then stood in no unit and in no diagnostic)
             if: outcome != 0 && outcome != 2 && state\refused != 0
                 if: Unit\state_to_int\refuse(state) != 0
                     LowerOut\text_to_int\release(made)

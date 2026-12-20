@@ -373,8 +373,8 @@ Tool:
         return: @KernelLmx
         # the name of the TEXT of the program (dev/k3-actors/fable/PROGRAM-GRAPH-20261220.md, section 2): the name of the product with the ending
         # of its last part changed to `.lmx` (`lmx.c` gives `lmx.lmx`); a name without an ending gets `.lmx`. A program is its graph and its binary
-        # (docs/spec/LMX_semantics.en.md:120): the tool writes beside the C the bytes it read, in the order it read them, and where the program
-        # names a graph place its stub builds the graph from that text at the start
+        # (docs/spec/LMX_semantics.en.md:120): the tool writes beside the C the bytes it read, in the order it read them, and EVERY program
+        # builds its graph from that text at its start (the author, 20 December)
         text_name:
             if: arena = 0 || product = 0
                 return: 0
@@ -1106,9 +1106,9 @@ Tool:
                 result := 9
             # 3. THE PROGRAM COMPILED: one call, with the address of the root of the one graph in an Array of one (its code is R0) and
             #    with the TEXT the tool read. It is the translator's compile, the one the operator sys.compile calls with no text
-            #    (kernel/translator.lm2): where the unit names a graph place, the seam writes the number of the text's bytes and its hash
-            #    into the call of `main` (dev/k3-actors/fable/PROGRAM-GRAPH-20261220.md), and a unit that names one and got no text is
-            #    refused. The call answers an ordinary Structure and prints nothing: a refused source is told by its `errors`, which are
+            #    (kernel/translator.lm2): the seam makes `main` pass the number of the text's bytes and its hash to the start of the
+            #    stub (dev/k3-actors/fable/PROGRAM-GRAPH-20261220.md), and a unit that got no text is refused, for its C could not
+            #    start. The call answers an ordinary Structure and prints nothing: a refused source is told by its `errors`, which are
             #    reported here with their place, and no C is made
             # THE HASH OF THE ROOT the tool read, before the translation and after it (a means of diagnosis: LMX_TOOL_CHECK_TEXT). The
             # walk and the writers read that graph and write nothing into it (docs/spec/CORE.md:58); the two numbers say whether it is so
@@ -1143,8 +1143,8 @@ Tool:
                             Tool\arena_text_to_int\kept(arena answer\l1)
                         Tool\arena_errors\report(arena answer\errors)
             # 4. THE PRODUCT: the C, and beside it the TEXT OF THE PROGRAM, the bytes the tool read in the order it read them
-            #    (dev/k3-actors/fable/PROGRAM-GRAPH-20261220.md, section 2): the program is its graph and its binary, and where the program
-            #    names a graph place its stub builds the graph from this text at the start. Written always; a refusal writes neither
+            #    (dev/k3-actors/fable/PROGRAM-GRAPH-20261220.md, section 2): the program is its graph and its binary, and every program
+            #    builds its graph from this text at its start. A product is always two files; a refusal writes neither
             if: result = 0
                 c :@KernelLmx answer\c
                 if: c = 0 || Platform\folder_name_bytes_count\write(product_folder product (cast: (@char) c\storage) length(c)) != 0

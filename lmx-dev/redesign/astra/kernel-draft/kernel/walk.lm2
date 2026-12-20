@@ -876,6 +876,9 @@ Walk:
             if: state\r0 != 0 && state\list = state\method && state\method\parent = 0 && name != 0 && Walk\lmx_text_to_int\among(name "return") = 0
                 if: Walk\lmx_text_to_int\among(name "include end") != 0
                     return: 0
+                # a registry of the C interface, `sys.c\layout:` and `sys.c\tls:`: the records of the unit's declarations (UnitDeclarations prints them), no code
+                if: length(body) > 0U && length(name) = 1U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena inner) "sys.c") != 0
+                    return: 0
                 declared_cell :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(state state\method name)
                 if: state\named = 1 && declared_cell = body
                     return: 0

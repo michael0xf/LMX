@@ -2661,6 +2661,14 @@ Walk:
             state\top := state\top - 1U
             if: outcome != 0 || state\callee = 0
                 return: Walk\state_form_to_int\note(state "call_target")
+            # in the code of the root only, `Thread\ref_lmx\current()` is the one runtime parameter of R0, the Thread that the stub hands it (item 6a: nothing is made current): written as its formal `thread`
+            if: state\r0 != 0 && state\method\parent = 0
+                current_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) state\callee))
+                current_group :@KernelLmx Names\arena_address\lookup(arena (cast: (@) state\callee\parent))
+                if: current_name != 0 && current_group != 0 && Printer\arena_name_word\equals(arena current_name "current") != 0 && Printer\arena_name_word\equals(arena current_group "ref_lmx") != 0
+                    if: LowerOut\text_word_to_int\add(text "thread") != 0
+                        return: 2
+                    return: 0
             pathed :int named_path()
             if: pathed != 0
                 return: pathed

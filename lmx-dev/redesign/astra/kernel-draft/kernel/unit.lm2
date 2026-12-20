@@ -110,7 +110,7 @@ Unit:
                             Platform\text\line(r0line\bytes)
                             LowerOut\text_to_int\release(r0line)
                     return: 1
-                LowerOut\text_word_to_int\add(r0sink "R0:\n    R0:\n        return: int\n")
+                LowerOut\text_word_to_int\add(r0sink "R0:\n    R0:\n        thread :@KernelLmx\n        return: int\n")
                 UnitText\unit_text_to_int\lines(r0sink r0made\bytes r0made\used 8U)
                 LowerOut\text_to_int\release(r0made)
             # the groups reached, each with its sink

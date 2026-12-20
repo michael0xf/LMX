@@ -236,7 +236,8 @@ Unit:
                 LowerOut\text_number_to_int\write(line count)
                 LowerOut\text_char_to_int\put(line '|')
                 LowerOut\text_number_to_int\write(line sink)
-                Platform\text\line(line\bytes)
+                if: state\lines != 0
+                    Platform\text\line(line\bytes)
                 LowerOut\text_to_int\release(line)
                 op := op + 1U
             return: 0
@@ -300,7 +301,8 @@ Unit:
                         LowerOut\text_number_to_int\write(timing state\cells_module - cells_module_before)
                         LowerOut\text_char_to_int\put(timing '|')
                         LowerOut\text_number_to_int\write(timing state\cells_root - cells_root_before)
-                        Platform\text\line(timing\bytes)
+                        if: state\lines != 0
+                            Platform\text\line(timing\bytes)
                         LowerOut\text_to_int\release(timing)
                     LowerOut\text_to_int\release(made)
                     if: outcome != 0
@@ -334,7 +336,7 @@ Unit:
             if: printed = 0 && state\unit = 0
                 return: 0
             if: state\unit != 0
-                if: Unit\key_to_int\selected(key\bytes) = 0 || Unit\state_holder_to_int\has_method(state holder) = 0
+                if: Unit\key_to_int\selected(state key\bytes) = 0 || Unit\state_holder_to_int\has_method(state holder) = 0
                     return: 0
                 Unit\unit_key_to_int\header(state\unit key\bytes 0U)
                 # every group stands at one level in the unit's text, under the names of its owners joined by `_` (Walk chain): the C name of a method is a function of that path
@@ -365,7 +367,8 @@ Unit:
                 else:
                     LowerOut\text_char_to_int\put(line characters[at])
                 at := at + 1U
-            Platform\text\line(line\bytes)
+            if: state\lines != 0
+                Platform\text\line(line\bytes)
             LowerOut\text_to_int\release(line)
             return: 0
         # the Structures of a group that are no block that declares are its methods: each one is the CODE of a method, whose lists are visited with the key of the group and its own name
@@ -694,7 +697,7 @@ Unit:
                 else:
                     LowerOut\text_word_to_int\add(line state\form)
                     # an expression that has no TYPE is told by its source, as the Printer prints it, the breaks written ~ (the first 400 bytes)
-                    if: cell\type = 0 && Platform\name\environment("LMX_WALK_SOURCE") != 0
+                    if: cell\type = 0 && state\source != 0
                         one :@KernelLmx Graph\arena_parent_count\create(state\arena 0 1U)
                         if: one != 0
                             held :@@ (cast: (@@) one\storage)
@@ -711,7 +714,8 @@ Unit:
                                         LowerOut\text_char_to_int\put(line shown_chars[shown_at])
                                     shown_at := shown_at + 1U
                 LowerOut\text_to_int\release(text)
-            Platform\text\line(line\bytes)
+            if: state\lines != 0
+                Platform\text\line(line\bytes)
             LowerOut\text_to_int\release(line)
             # the rows of the names that the walk resolved in this root: B|module|group|method|name|kind|place; ... (kind 1 a variable; place 1 input, 2 group, 3 module, 4 local)
             if: state\rows != 0 && state\rows\used != 0U
@@ -722,7 +726,8 @@ Unit:
                 LowerOut\text_word_to_int\add(rowline key)
                 LowerOut\text_char_to_int\put(rowline '|')
                 LowerOut\text_word_to_int\add(rowline state\rows\bytes)
-                Platform\text\line(rowline\bytes)
+                if: state\lines != 0
+                    Platform\text\line(rowline\bytes)
                 LowerOut\text_to_int\release(rowline)
                 state\rows\used := 0U
                 state\rows\bytes[0] := 0
@@ -765,7 +770,7 @@ Unit:
                     LowerOut\text_char_to_int\put(line '|')
                     LowerOut\text_lmx_to_int\add(line state\form_name)
                 # the statement that was being written when the first form not written was met, as the Printer prints it (LMX_WALK_SOURCE; the first 300 bytes, the breaks written ~)
-                if: state\form_statement != 0 && Platform\name\environment("LMX_WALK_SOURCE") != 0
+                if: state\form_statement != 0 && state\source != 0
                     one :@KernelLmx Graph\arena_parent_count\create(state\arena 0 1U)
                     if: one != 0
                         held :@@ (cast: (@@) one\storage)
@@ -782,7 +787,7 @@ Unit:
                                     LowerOut\text_char_to_int\put(line shown_chars[shown_at])
                                 shown_at := shown_at + 1U
             # a method whose form is not written yet stands in the unit as a stub that says its name on the error output and stops (LMX_FLAT_STUB; the closure attempt, test driver only, never in kernel/)
-            if: outcome != 0 && outcome != 2 && state\unit != 0 && Platform\name\environment("LMX_FLAT_STUB") != 0 && Unit\key_to_int\selected(key) != 0
+            if: outcome != 0 && outcome != 2 && state\unit != 0 && state\stub != 0 && Unit\key_to_int\selected(state key) != 0
                 stub_indent :size_t 8U
                 LowerOut\text_count_to_int\spaces(state\unit stub_indent)
                 LowerOut\text_lmx_to_int\add(state\unit Names\arena_slot\lookup(arena slot))
@@ -793,14 +798,16 @@ Unit:
                 LowerOut\text_word_to_int\add(state\unit "\\n\" c.stderr)\n")
                 LowerOut\text_count_to_int\spaces(state\unit stub_indent + 4U)
                 LowerOut\text_word_to_int\add(state\unit "c.abort()\n")
-            if: outcome = 0 && state\unit != 0 && Unit\key_to_int\selected(key) != 0
+            if: outcome = 0 && state\unit != 0 && Unit\key_to_int\selected(state key) != 0
                 UnitText\unit_text_to_int\lines(state\unit made\bytes made\used 8U)
-            Platform\text\line(line\bytes)
+            if: state\lines != 0
+                Platform\text\line(line\bytes)
             LowerOut\text_to_int\release(line)
             LowerOut\text_to_int\release(made)
             return: 0
     ---
     key_to_int:
+        state :@WalkState
         key :@char
         return: int
         # how many words the key has after its module and before the end: the count of its bars `module|group|` is 2, `module|group|method` is 2, `module|group|nested|method` is 3
@@ -814,7 +821,7 @@ Unit:
             return: (cast: (int) count)
         # whether the group of a key `module|group|…` is one of the words of LMX_FLAT_GROUPS (words parted by spaces or ;): the groups whose methods the unit holds; 0 where none is named
         selected:
-            groups :@char Platform\name\environment("LMX_FLAT_GROUPS")
+            groups :@char state\groups
             if: groups = 0
                 return: 0
             at :size_t 0U

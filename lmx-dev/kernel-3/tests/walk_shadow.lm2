@@ -119,6 +119,11 @@ WalkShadow:
                 state :@WalkState Walk\arena_to_ref_state\open(own)
                 if: state = 0
                     return: 1
+                # what only this driver sets: the lines are printed, the source of a statement with no TYPE too where LMX_WALK_SOURCE names it, the stubs by LMX_FLAT_STUB and the groups by LMX_FLAT_GROUPS
+                state\lines := 1
+                state\source := (cast: (int) (Platform\name\environment("LMX_WALK_SOURCE") != 0))
+                state\stub := (cast: (int) (Platform\name\environment("LMX_FLAT_STUB") != 0))
+                state\groups := Platform\name\environment("LMX_FLAT_GROUPS")
                 if: Platform\name\environment("LMX_WALK_FLAT") != 0 || unit != 0
                     state\flat := 1
                 state\unit := unit

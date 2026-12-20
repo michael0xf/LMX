@@ -1,4 +1,5 @@
 include: "<stddef.h>"
+import: @layout
 
 # The fields of a recipe (the input file of the build tool: lmx-dev/kernel-3/recipe.lm2). The file is read by
 # Reader\arena_source_count\read; `root` of the document it answers is the graph of the file.

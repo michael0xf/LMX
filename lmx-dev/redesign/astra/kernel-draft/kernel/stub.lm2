@@ -36,6 +36,17 @@ Stub:
                 Ownership\arena\release(arena)
                 Ownership\arena\release(canonical)
                 return: 0
+            fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+            # THE ARENA OF THE THREAD: the kernel reads it from the schedule slot of the Thread (Thread\item_to_ref_KernelArena\arena),
+            # and the root code asks the Thread for it (tool-program.lm2). The bare Thread has an empty slot, and so answered no arena:
+            # the Thread of the first build gets one record of a schedule that holds the arena, and nothing more of the schedule (no
+            # mailbox, no manager, no clock); the limit stands for the one nobody reads (generation 2, 20 December)
+            slot :@KernelLmx Schedule\arena_owner_limit\create(arena thread 3600000U)
+            if: fields = 0 || slot = 0
+                Ownership\arena\release(arena)
+                Ownership\arena\release(canonical)
+                return: 0
+            fields\slot[0] := slot
             # one entry of the record for each argument of the program
             slots :@@ (cast: (@@) arguments\storage)
             index :int 0
@@ -51,10 +62,11 @@ Stub:
             settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) record\storage)
             settings\mainArgs := arguments
             settings\environment := environment
-            # the write goes through the pointer field by its index: the dereference of the language as the writers of the flat unit
-            # take the target of an assignment
-            fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
-            fields\launch[0] := RuntimeRecords\arena_value_to_ref_ref\make(arena record)
+            # the write goes through the pointer field by its index: the dereference of the language as the writers of the flat unit take
+            # the target of an assignment. The cell of the bare Thread is made already and empty: the ADDRESS of the record goes into it —
+            # not what RuntimeRecords\arena_value_to_ref_ref\make answers, which is the address of another cell that holds the record
+            # (generation 2 read the record's fields at that cell: a fault at once; 20 December)
+            fields\launch[0] := record
             return: thread
         ---
     finish:

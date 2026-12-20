@@ -401,23 +401,33 @@ L1EmitExpr:
         character :int
         return: int
         write:
+            # the bytes of a text are its Array's; a character constant keeps its one byte in its record, where digits reads too
+            data :@byte (cast: (@byte) value\storage)
+            total :size_t 1U
+            if: character != 0
+                data := (cast: (@byte) value)
+            else:
+                total := length(value)
+            return: quoted_bytes\write(data total character)
+    ---
+    # the delimiter, the spelling of each byte, the delimiter: a text, or a character constant with ' as its delimiter; 1 where the
+    # memory is out or the output is refused
+    quoted_bytes:
+        data :@byte
+        total :size_t
+        character :int
+        return: int
+        write:
             piece :@char (cast: (@char) Memory\count_size\allocate(4U 1U))
             if: piece = 0
                 return: 1
             delimiter :char 34
             if: character != 0
                 delimiter := 39
-            total :size_t 1U
-            if: character = 0
-                total := length(value)
             piece[0] := delimiter
             if: bytes\add(piece 1U) != 0
                 Memory\address\free(piece)
                 return: 1
-            # the bytes of a text are its Array's; a character constant keeps its one byte in its record, where digits reads too
-            data :@byte (cast: (@byte) value\storage)
-            if: character != 0
-                data := (cast: (@byte) value)
             i :size_t 0U
             while: i < total
                 code :int (cast: (int) data[i])
@@ -704,7 +714,24 @@ L1EmitExpr:
     ---
     # the literal of a typed record's number, as a new text (section 7n): literal_value is the record, given by the caller
     literal_text:
-        if: buffer_start\begin() = 0 || digits\write(literal_value) != 0
+        if: buffer_start\begin() = 0
+            return: 0
+        # a string of a pointer TYPE (`signs :@char "=:"`): the record holds the address of a NUL-terminated copy of the decoded
+        # characters (Admission\arena_type_literal_negate\pointer_string); that copy is written as a C string literal
+        value_type :@KernelLmx Records\value\type_of((cast: (@byte) literal_value))
+        if: value_type != 0
+            value_fields :@KernelTypeFields (cast: (@KernelTypeFields) value_type\storage)
+            if: value_fields\family = Types\arena_to_ref_lmx\pointer(arena)
+                held :@@ (cast: (@@) literal_value)
+                first :@char (cast: (@char) held@)
+                if: first != 0
+                    count :size_t 0U
+                    while: first[count] != 0
+                        count := count + 1U
+                    if: quoted_bytes\write((cast: (@byte) first) count 0) != 0
+                        return: 0
+                    return: out
+        if: digits\write(literal_value) != 0
             return: 0
         return: out
     ---

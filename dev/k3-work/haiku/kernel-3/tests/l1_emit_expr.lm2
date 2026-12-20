@@ -243,4 +243,8 @@ L1EmitExprCheck:
                 return: 72
             if: refused\expect("x: sys\\bindNatives(arena)" L1EmitExpr\rule\sys_path()) != 0
                 return: 73
+            if: written\expect("x: sizeof(@byte)" "sizeof(unsigned char *)") != 0
+                return: 74
+            if: written\expect("x: sizeof(int)" "sizeof(int)") != 0
+                return: 75
             return: 0

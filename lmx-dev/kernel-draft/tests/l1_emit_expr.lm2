@@ -180,6 +180,8 @@ L1EmitExprCheck:
             # sys\c\callback needs the callback runtime, which has no LMX description: refused with its rule (section 7r)
             if: refused\expect("x: sys\\c\\callback(m a)" L1EmitExpr\rule\native_callback()) != 0
                 return: 56
+            if: refused\expect("x: sys\\bindNatives(arena)" L1EmitExpr\rule\sys_path()) != 0
+                return: 72
             if: refused\expect("x: sys\\c\\zero(int)" L1EmitExpr\rule\zero_type()) != 0
                 return: 57
             # a pointer TYPE needs no binding log: sizeof of a bare @ is the size of a pointer, written as the C type void *

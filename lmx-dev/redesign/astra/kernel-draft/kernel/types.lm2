@@ -299,7 +299,6 @@ Types:
                 return: 1
             if: system() != 0
                 return: 1
-            sys.bindNatives(arena)
             # this arena is complete here, and the arenas that are derived from it read it (the descriptors and their names) and never write it (CORE 7 #post-between-threads: «An `independent: immutable`
             # operator cannot change its graph, and every L3 Thread may use it at the same time»): its two indexes are made now, so that no read of it makes one
             if: Names\arena_to_ref_name_index\addresses(arena) = 0 || Names\arena_to_ref_name_index\spellings(arena) = 0
@@ -1267,7 +1266,6 @@ Types:
                 return: 1
             arena\root := root
             arena\ready := 1
-            sys.bindNatives(arena)
             return: 0
         ---
     arena_to_ref_KernelArena:

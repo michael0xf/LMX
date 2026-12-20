@@ -1905,7 +1905,7 @@
       "target": "lmx-dev/kernel-3/kernel/l1_emit_expr.lm2",
       "sourceSha256": "3cabef02bfa06f062f6ab012a4d707229e4d85b05e521e91e0253a8d8172d4d3",
       "action": "copied_for_migration",
-      "activeSha256": "26123534f660050691eb1d07268bc7f83e73675b6aed9f934ef147f1de778322",
+      "activeSha256": "402756dedf8856d9aefffdde03191a12c8d6c5345fc93444eb3657fba14b53ff",
       "activeDiffersFromArchive": true
     },
     {
@@ -2393,7 +2393,7 @@
       "target": "lmx-dev/kernel-3/kernel/types.lm2",
       "sourceSha256": "aa6347625dd9bce18a59f7a5b7ed3ec78372662a801314cb6f7cca84c118106c",
       "action": "copied_for_migration",
-      "activeSha256": "0e1baf0318db40027067e0d06c269e20f567dbf5c939fd815ab84035f6903953",
+      "activeSha256": "33bbd89912d9011aaf1e4f0fc7f06fdcc71033492d2584ab5a0914a9dcb5220b",
       "activeDiffersFromArchive": true
     },
     {
@@ -2689,7 +2689,7 @@
       "target": "lmx-dev/kernel-3/tests/l1_emit_expr.lm2",
       "sourceSha256": "89dab84bd1ab50ff04168efe23ea4216686f4fa604fe0c2036def1f8a6b440f2",
       "action": "copied_for_migration",
-      "activeSha256": "7c2bee34a054a9b8fc5129698ac950988fce2fb37c1e652b1439ff8199d07ca4",
+      "activeSha256": "37e31bca41ad636ad948e93445bbbfab93bc20082a9625ba86e2bf7a7d236f01",
       "activeDiffersFromArchive": true
     },
     {
@@ -3561,7 +3561,7 @@
       "target": "lmx-dev/kernel-draft/kernel/l1_emit_expr.lm2",
       "sourceSha256": "67bf46c1437710598a888ceafae0a7d0d0326662bb192c98f48f94a07d5b2dbb",
       "action": "copied_for_migration",
-      "activeSha256": "26123534f660050691eb1d07268bc7f83e73675b6aed9f934ef147f1de778322",
+      "activeSha256": "402756dedf8856d9aefffdde03191a12c8d6c5345fc93444eb3657fba14b53ff",
       "activeDiffersFromArchive": true
     },
     {
@@ -4049,7 +4049,7 @@
       "target": "lmx-dev/kernel-draft/kernel/types.lm2",
       "sourceSha256": "181ead46ab87bc5ad983335de24a6eed62c04e1e7871535a5a83113c172f8daa",
       "action": "copied_for_migration",
-      "activeSha256": "0e1baf0318db40027067e0d06c269e20f567dbf5c939fd815ab84035f6903953",
+      "activeSha256": "33bbd89912d9011aaf1e4f0fc7f06fdcc71033492d2584ab5a0914a9dcb5220b",
       "activeDiffersFromArchive": true
     },
     {
@@ -4345,7 +4345,7 @@
       "target": "lmx-dev/kernel-draft/tests/l1_emit_expr.lm2",
       "sourceSha256": "32e55bf4329c8d5f18d30c3b508bed8770a3de27b795de98a606c3e792abcd6e",
       "action": "copied_for_migration",
-      "activeSha256": "7c2bee34a054a9b8fc5129698ac950988fce2fb37c1e652b1439ff8199d07ca4",
+      "activeSha256": "37e31bca41ad636ad948e93445bbbfab93bc20082a9625ba86e2bf7a7d236f01",
       "activeDiffersFromArchive": true
     },
     {
@@ -5321,7 +5321,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/l1_emit_expr.lm2",
       "sourceSha256": "ae1f1d61328d8ca530b07afe70f7a374e66fb21fccf43841e630acd70604bb86",
       "action": "copied_for_migration",
-      "activeSha256": "26123534f660050691eb1d07268bc7f83e73675b6aed9f934ef147f1de778322",
+      "activeSha256": "402756dedf8856d9aefffdde03191a12c8d6c5345fc93444eb3657fba14b53ff",
       "activeDiffersFromArchive": true
     },
     {
@@ -5809,7 +5809,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/types.lm2",
       "sourceSha256": "325dd50f56b54cb2f5d07980c53781a27837dc2e0bd581a04e9fcb0ed093c5b8",
       "action": "copied_for_migration",
-      "activeSha256": "0e1baf0318db40027067e0d06c269e20f567dbf5c939fd815ab84035f6903953",
+      "activeSha256": "33bbd89912d9011aaf1e4f0fc7f06fdcc71033492d2584ab5a0914a9dcb5220b",
       "activeDiffersFromArchive": true
     },
     {
@@ -6105,7 +6105,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/l1_emit_expr.lm2",
       "sourceSha256": "89dab84bd1ab50ff04168efe23ea4216686f4fa604fe0c2036def1f8a6b440f2",
       "action": "copied_for_migration",
-      "activeSha256": "7c2bee34a054a9b8fc5129698ac950988fce2fb37c1e652b1439ff8199d07ca4",
+      "activeSha256": "37e31bca41ad636ad948e93445bbbfab93bc20082a9625ba86e2bf7a7d236f01",
       "activeDiffersFromArchive": true
     },
     {

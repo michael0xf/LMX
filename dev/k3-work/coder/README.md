@@ -8,7 +8,8 @@ folder into `lmx-dev/kernel-3` by hand, three-way from `BASE`. A run never uses 
 `BASE` = 373c0153adde650bf9966eb3382fd452c52fb996. GENERATIONS EQUAL on the tree of main there (the C of generations 2 and 3 sha256
 d186bf38a…, the binaries 36e9bb5b…). The tool of that kernel for the fast loop: `/tmp/k3-coder-tools/lmx-gen2-main373c` in the VM.
 
-State at this share: **WIP**. `sys.toLmx` writes the base grammar with the walk apart from the writer; the pair
+State: **WIP** (the folder went to main at b166ad77b, whose message is the one of my share of 14:30 by my mistake; the README says the
+state). `sys.toLmx` writes the base grammar with the walk apart from the writer; the pair
 `fromLmx(toLmx(root)) = root` holds on 251 samples of three batches and on 78 of 90 of the fourth (one refusal of the writer, eleven texts
 the Reader itself refuses); the kernel's own graph is not run yet; the gates are not run.
 

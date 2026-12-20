@@ -323,12 +323,74 @@ RunningCheck:
         if: Ownership\arena\release(child_arena) != 0 || Ownership\arena\release(parent_arena) != 0 || Ownership\arena\release(canonical) != 0
             return: 38
         return: 0
+    # the state of an arena in numbers, for the no-memory checks: for the arena and for its scratch, the chunks
+    # and the totals of capacity, used and owned of both chains; sixteen size_t values per arena
+    arena_state:
+        arena :@KernelArena
+        out :@size_t
+        return: int
+        capture:
+            if: arena_state_chain\write(arena out) != 0 || arena_state_chain\write(arena\scratch out + 8U) != 0
+                return: 1
+            return: 0
+        ---
+    arena_state_chain:
+        arena :@KernelArena
+        out :@size_t
+        return: int
+        write:
+            chunk :@KernelChunk 0
+            size_t: chunks := 0U
+            size_t: capacity := 0U
+            size_t: used := 0U
+            size_t: owned := 0U
+            if: arena != 0
+                chunk := arena\first
+                while: chunk != 0
+                    chunks := chunks + 1U
+                    capacity := capacity + chunk\capacity
+                    used := used + chunk\used
+                    owned := owned + chunk\owned
+                    chunk := chunk\next
+            out[0] := chunks
+            out[1] := capacity
+            out[2] := used
+            out[3] := owned
+            chunks := 0U
+            capacity := 0U
+            used := 0U
+            owned := 0U
+            if: arena != 0
+                chunk := arena\eternal_first
+                while: chunk != 0
+                    chunks := chunks + 1U
+                    capacity := capacity + chunk\capacity
+                    used := used + chunk\used
+                    owned := owned + chunk\owned
+                    chunk := chunk\next
+            out[4] := chunks
+            out[5] := capacity
+            out[6] := used
+            out[7] := owned
+            return: 0
+        ---
+    # whether two captured states of the same five arenas are the same number for number
+    arena_state_same:
+        a :@size_t
+        b :@size_t
+        return: int
+        test:
+            i :size_t 0U
+            while: i < 80U
+                if: a[i] != b[i]
+                    return: 1
+                i := i + 1U
+            return: 0
+        ---
     counted_check:
         # A parent with two children (one with a body, one without) and a grandchild whose host supplies its turns, none
         # with its own lane. Its first step makes their contexts and scratches and finds their bodies; the later turns,
         # collections included, take nothing from the heap and search nothing.
-        # run made its R0 current before calling this check: this check's resets go back to that R0, not to no Thread
-        root :@KernelLmx Thread\ref_lmx\current()
         @KernelArena:
             canonical := Message\chunk_size\open(4096U)
             parent_arena := Message\canonical_chunk_size\open(canonical 4096U)
@@ -356,22 +418,42 @@ RunningCheck:
             return: 53
         if: Calls\arena_graph_body\put(parent_arena parent_graph @(arena_lexical_result\count)) != 0 || Calls\arena_graph_body\put(child_arena child_graph @(arena_lexical_result\count)) != 0 || Thread\item_entry\bind(grandchild lexical\keep) != 0
             return: 54
-        # the statistics are the current Thread's: the parent is made current for the measured steps, and reset after them
-        Thread\item\make_current(parent)
+        # property 3 reads the supervision lists and the inbox BEFORE the work and compares AFTER it: a piece of
+        # work moves no row of the parent's children and of the child's list, and no letter of the parent's inbox
+        children_before :size_t Thread\item_to_size_t\count(parent)
+        child_rows_before :size_t Thread\item_to_size_t\count(child)
+        parent_row0 :@KernelLmx Thread\item_index\at(parent 0U)
+        parent_row1 :@KernelLmx Thread\item_index\at(parent 1U)
+        child_row0 :@KernelLmx Thread\item_index\at(child 0U)
+        letters_before :size_t ThreadMail\item_queue_to_size_t\count(parent Post\lane\inbox)
+        # property 1: a steady step takes no memory - the state of the five arenas the turns touch is captured
+        # after the first step and again after eight further steps, and every number must be as it was. What no
+        # test shows any more: that a steady step also searches nothing (a search leaves no state)
         if: Thread\item_ticks_now\step(parent 2U 100U) != 0
-            Thread\item\make_current(root)
             return: 55
+        state_a :@size_t (cast: (@size_t) Memory\count_size\allocate(80U sizeof(size_t)))
+        state_b :@size_t (cast: (@size_t) Memory\count_size\allocate(80U sizeof(size_t)))
+        if: state_a = 0 || state_b = 0
+            return: 56
+        if: arena_state\capture(parent_arena state_a) != 0 || arena_state\capture(child_arena state_a + 16U) != 0 || arena_state\capture(bare_arena state_a + 32U) != 0 || arena_state\capture(grand_arena state_a + 48U) != 0 || arena_state\capture(canonical state_a + 64U) != 0
+            return: 56
         index :uint 0U
         while: index < 8U
             if: Thread\item_ticks_now\step(parent 2U 101U + index) != 0
-                Thread\item\make_current(root)
                 return: 57
             index += 1U
-        Thread\item\make_current(root)
+        if: arena_state\capture(parent_arena state_b) != 0 || arena_state\capture(child_arena state_b + 16U) != 0 || arena_state\capture(bare_arena state_b + 32U) != 0 || arena_state\capture(grand_arena state_b + 48U) != 0 || arena_state\capture(canonical state_b + 64U) != 0
+            return: 58
+        if: arena_state_same\test(state_a state_b) != 0
+            return: 58
         grand_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(grandchild)
         if: parent_value@ != 9 || child_value@ != 9 || (grand_fields\turn)@ != 9U
             return: 59
-        # the child's data outgrows what its scratch held: that collection takes only the growth, the next one nothing
+        # the child's data outgrows what its scratch held: the collection of the child's scratch takes only the
+        # growth - three rules over all eighty numbers: outside the child's sixteen every number is equal, in the
+        # child's own arena no number is greater, in the child's scratch the capacity of its first chain (the slot
+        # 16 + 8 + 1) is greater - and the next collection step leaves every number as it was. What no test shows
+        # any more: that the collection searches nothing
         crowd :@KernelLmx Graph\arena_parent_count\create(child_arena child_graph 4096U)
         at :size_t 0U
         while: crowd != 0 && at < 4096U
@@ -381,19 +463,46 @@ RunningCheck:
             at += 1U
         if: crowd = 0 || Graph\arena_owner_index_value\put(child_arena, child_graph, 1U, (cast: (@byte) crowd)) != 0
             return: 63
-        # the collection of the child's scratch is counted on the child, the Thread that runs it: the counters are read with the child current
-        Thread\item\make_current(child)
-        if: Thread\item_ticks_now\step(parent 2U 110U) != 0
-            Thread\item\make_current(root)
+        if: arena_state\capture(parent_arena state_a) != 0 || arena_state\capture(child_arena state_a + 16U) != 0 || arena_state\capture(bare_arena state_a + 32U) != 0 || arena_state\capture(grand_arena state_a + 48U) != 0 || arena_state\capture(canonical state_a + 64U) != 0
             return: 64
-        Thread\item\make_current(child)
+        if: Thread\item_ticks_now\step(parent 2U 110U) != 0
+            return: 64
+        if: arena_state\capture(parent_arena state_b) != 0 || arena_state\capture(child_arena state_b + 16U) != 0 || arena_state\capture(bare_arena state_b + 32U) != 0 || arena_state\capture(grand_arena state_b + 48U) != 0 || arena_state\capture(canonical state_b + 64U) != 0
+            return: 64
+        grew :int 0
+        k :size_t 0U
+        while: k < 80U
+            if: k < 16U || k >= 32U
+                if: state_b[k] != state_a[k]
+                    return: 65
+            if: k >= 16U && k < 24U && state_b[k] > state_a[k]
+                return: 65
+            if: k = 25U && state_b[k] > state_a[k]
+                grew := 1
+            k := k + 1U
+        if: grew = 0
+            return: 65
         if: Thread\item_ticks_now\step(parent 2U 111U) != 0
-            Thread\item\make_current(root)
             return: 66
-        Thread\item\make_current(child)
-        Thread\item\make_current(root)
+        if: arena_state\capture(parent_arena state_a) != 0 || arena_state\capture(child_arena state_a + 16U) != 0 || arena_state\capture(bare_arena state_a + 32U) != 0 || arena_state\capture(grand_arena state_a + 48U) != 0 || arena_state\capture(canonical state_a + 64U) != 0
+            return: 66
+        if: arena_state_same\test(state_a state_b) != 0
+            return: 67
+        Memory\address\free(state_a)
+        Memory\address\free(state_b)
+        # property 3, after the work: the same lists hold the same rows and the same letters
+        if: Thread\item_to_size_t\count(parent) != children_before || Thread\item_to_size_t\count(child) != child_rows_before || ThreadMail\item_queue_to_size_t\count(parent Post\lane\inbox) != letters_before
+            return: 68
+        if: Thread\item_index\at(parent 0U) != parent_row0
+            return: 68
+        if: children_before > 1U && Thread\item_index\at(parent 1U) != parent_row1
+            return: 68
+        if: child_rows_before > 0U && Thread\item_index\at(child 0U) != child_row0
+            return: 68
         if: Thread\parent_child\remove(child grandchild) != 0 || Thread\parent_child\remove(parent child) != 0 || Thread\parent_child\remove(parent bare) != 0
             return: 60
+        if: Thread\item_to_size_t\count(parent) != 0U || Thread\item_to_size_t\count(child) != 0U || ThreadMail\item_queue_to_size_t\count(parent Post\lane\inbox) != 0U
+            return: 69
         if: ThreadMail\arena_item\close(grand_arena grandchild) != 0 || ThreadMail\arena_item\close(bare_arena bare) != 0 || ThreadMail\arena_item\close(child_arena child) != 0 || ThreadMail\arena_item\close(parent_arena parent) != 0
             return: 61
         if: Ownership\arena\release(grand_arena) != 0 || Ownership\arena\release(bare_arena) != 0 || Ownership\arena\release(child_arena) != 0 || Ownership\arena\release(parent_arena) != 0 || Ownership\arena\release(canonical) != 0

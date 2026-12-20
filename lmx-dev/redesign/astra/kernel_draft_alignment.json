@@ -1259,7 +1259,7 @@
       "target": "lmx-dev/kernel-draft/tests/running.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/running.lm2",
       "previousActiveSha256": "4619f5e850f0aa1879e64196515d074c12cbf9de4da21110a19c8a3854e8ad26",
-      "sha256": "c50cb05073da16428d21abb85a38aa83309eec84025b1d1d69bcd22327549dde"
+      "sha256": "e7d787ae1c9d6dd20b29de6cc0bc357b0e70061855d1a918ed098ae57e72a0dc"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/running_message.lm2",
@@ -2674,7 +2674,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/running.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/running.lm2",
       "previousActiveSha256": "4619f5e850f0aa1879e64196515d074c12cbf9de4da21110a19c8a3854e8ad26",
-      "sha256": "c50cb05073da16428d21abb85a38aa83309eec84025b1d1d69bcd22327549dde"
+      "sha256": "e7d787ae1c9d6dd20b29de6cc0bc357b0e70061855d1a918ed098ae57e72a0dc"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/running_message.lm2",

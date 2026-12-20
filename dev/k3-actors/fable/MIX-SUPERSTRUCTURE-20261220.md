@@ -32,21 +32,42 @@ names for the walk, whose working copy moves):
 When the superstructure exists, the Reader makes no such cell, and these tests go. A search of `kernel/` for
 `string_mark` must then find nothing.
 
-## 2. What the base does with a mark it meets, and that is right
+## 2. What the base does with a mark it meets
 
-- A mark that stands as a statement or as an operand is refused with a note: `statement_mark`, `operand_mark`,
-  `operand_string_mark` in the walk. The base reads the kind of the cell and stops.
-- The Reader refuses eleven forms of Mix as «form not written yet» (Haiku's list,
-  [P0-FALLBACK-FORMS](../../k3-work/haiku/P0-FALLBACK-FORMS.md), part 2), and two forms of the base only where a mark
-  stands inside them. Nobody adds a form of Mix to the Reader (the lead).
-- `sys.toLmx` and `sys.fromLmx` keep no formatting by default; their proof compares cells, names, values and
-  comments (the lead).
+**Corrected on 20 December by the author's question.** I had written here that the Reader's refusal of the forms
+of Mix «is right», and the lead had ordered that nobody add a form of Mix to the Reader. The author: «"новый парсер
+отвергает формы Mix;" -- что в этом правильного?». Nothing is. A text with marks is valid LMX by the grammar
+(`html/LMX_grammar.en.md`, sections 19 and 20, and 2.8.3), and a parser that refuses a valid text does not read the
+language. «Superstructure» says where the meaning of a mark lives, not that the base may refuse to read it. The
+author ruled on one of these forms already on 10 December: a mark inside a word is cut out, `fo{# c}r` is the atom
+`for`; the Reader refuses even that («a Mix mark inside a word …», `kernel/reader.lm2`).
+
+So the line between base and superstructure, as I now read it (**D**, to be confirmed by the author before it is
+built):
+
+- **Base, the provision.** The Reader reads every form of the grammar, marks included: it finds where a mark begins
+  and ends, takes it out of the atom or the line it stands in, and keeps what the hook needs, the node and the
+  position inside the atom. The atom, the list and the graph are then as if the mark were not written.
+- **Superstructure.** What a mark means, how its ranges overlap, how it is shown, how `sys.toLmx` writes it back.
+
+**The author's decision, the same evening:** «Там довольно сложная грамматика вокруг MIX --во всех старых парсерах
+она работала, надо ее переносить». So the reading of Mix is carried over into the Reader from the old parsers, where
+it worked: a port, not a new design. Its sources are the old parser of the kernel (`kernel/parser.lm2`,
+`kernel/fields.lm2`, the marks of `kernel/scan.lm2`) and its reference outputs in `tests/`; the old parser does not
+leave until the Reader gives the same result for these forms.
+
+The eleven refusals of Haiku's list ([P0-FALLBACK-FORMS](../../k3-work/haiku/P0-FALLBACK-FORMS.md), part 2) and the
+two base forms refused only where a mark stands inside them are therefore unfinished reading, not a correct answer.
+
+What stays right: a mark that stands where the base needs a statement or an operand is no statement and no operand
+(`statement_mark`, `operand_mark` in the walk); and `sys.toLmx` and `sys.fromLmx` keep no formatting by default.
 
 ## 3. Who checks a page that holds Mix meanwhile
 
-**Decided by the lead.** The old parser leaves `kernel/` as planned. The syntax checker keeps its built binary, as it
-is pinned now, for the pages that hold Mix; its sources stay in the history of git by the commit in the pin. No base
-file stays for it. If Mix is wanted from the new line sooner, that is the first user of the superstructure.
+The lead decided that the old parser leaves `kernel/` as planned and that the syntax checker keeps its pinned
+binary for the pages that hold Mix. By section 2 that decision is open again: with the old parser gone and the
+Reader refusing marks, the new line cannot read a valid text of the language. **For the lead and the author:** the
+Reader reads the forms of Mix before the old parser leaves.
 
 ## 4. Open, for the day it is built
 

@@ -1,0 +1,18 @@
+A3:
+    arena_graph_row_result:
+        arena :int
+        @int: graph row
+        result :int
+        return: int
+        call:
+            if: arena = 0
+                return: 1
+            return: 0
+    ---
+    arena_graph_result:
+        arena :int
+        graph :int
+        result :int
+        return: int
+        invoke:
+            return: arena_graph_row_result\call(arena graph 0 result)

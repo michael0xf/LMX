@@ -1,0 +1,7 @@
+Prog:
+    return: int
+    run:
+        ar :@KernelArena Arena\chunk_size\create(4096U)
+        Platform\text_code\line("out" (cast: (int) ar))
+        r :int Shadow\inner(ar 0 0)
+        return: r

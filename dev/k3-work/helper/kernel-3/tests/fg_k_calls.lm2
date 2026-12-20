@@ -1,0 +1,10 @@
+C2:
+    entry_lexical:
+        entry :int
+        lexical :int
+        return: int
+        invoke:
+            if: entry = 0
+                return: 1
+            entry(lexical)
+            return: 0

@@ -70,14 +70,17 @@ TreeDump:
                     kind :int Printer\arena_place\field(arena slot)
                     name :@KernelLmx Names\arena_slot\lookup(arena slot)
                     value :@byte (cast: (@byte) slot@)
+                    held_value :@KernelLmx (cast: (@KernelLmx) slot@)
                     vcode :int TreeDump\arena_value_to_int\kind(arena value)
-                    Platform\text_code\line("s" (cast: (int) (depth * 10000U + (cast: (size_t) kind) * 100U + (cast: (size_t) vcode))))
+                    Platform\text_code\line("s" (cast: (int) (depth * 1000U + (cast: (size_t) (kind + 2)) * 10U + (cast: (size_t) vcode))))
+                    c.fflush(c.stdout)
                     if: name != 0
                         Platform\text_count\line((cast: (@char) name\storage) length(name))
-                    if: vcode = 2 || vcode = 3
-                        Platform\text_count\line((cast: (@char) value\storage) length(value))
+                    if: vcode = 3
+                        Platform\text_count\line((cast: (@char) held_value\storage) length(held_value))
+                    c.fflush(c.stdout)
                     if: vcode = 1
-                        pushed :@KernelLmx (cast: (@KernelLmx) value)
+                        pushed :@KernelLmx held_value
                         if: held + 1U > capacity
                             grown :@@ (cast: (@@) Memory\count_size\allocate(2U * capacity sizeof(@@)))
                             grownl :@@ (cast: (@@) Memory\count_size\allocate(2U * capacity sizeof(@@)))

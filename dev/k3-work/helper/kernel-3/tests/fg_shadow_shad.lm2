@@ -1,0 +1,10 @@
+Shadow:
+    arena :@KernelArena
+    root :@KernelLmx
+    table :@byte
+    return: int
+    inner:
+        arena :@KernelArena
+        root :@KernelLmx
+        Platform\text_code\line("in" (cast: (int) arena))
+        return: 0

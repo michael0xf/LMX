@@ -10,8 +10,10 @@ include: "<stddef.h>"
 # text that the Reader refuses back is the Reader's too, counted apart by the code.
 # No text of sys\toLmx is expected here (the author's decision of 20 December: toLmx writes the base grammar, by the writer of
 # kernel/writer.lm2): the sources whose text was expected are the cases of tests/pair.lm2 (tests/pair-sources.txt).
-# Every part runs, whatever the ones before said: one run tells all that is red. The exit is the first that is not 0: 1 no root;
-# 2–3 the arena or the census; 5–8 the parser set; 9–11 the stream; 12–14 the square sources; 16–49 the forms and their trips.
+# Every part runs, whatever the ones before said: one run tells all that is red. The exit: 1 no root, or a source failed; 2 the
+# arena or its TYPEs; 3 the census.
+# The groups arena_text, arena_left_right and arena_type_left_right at the end of the file are main's, unchanged: 22 other tests make
+# their texts by PrinterCheck\arena_text\made, and tests/p0_right_tail.lm2 compares by PrinterCheck\arena_left_right\equal.
 PrinterCheck:
     import: @layout
     return: int
@@ -497,3 +499,138 @@ PrinterCheck:
             if: number = 6
                 return: "marked_as_refused_by_the_former_parser"
             return: "alike"
+    arena_text:
+        arena :@KernelArena
+        text :@char
+        return: @KernelLmx
+        made:
+            return: (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena text Memory\text\measure(text)))
+    ---
+    arena_left_right:
+        arena :@KernelArena
+        @KernelLmx: left right
+        return: int
+        # whether two graphs are equal, their pairs of Structures still to compare on a stack
+        equal:
+            room :size_t 16U
+            @@KernelLmx:
+                lefts := (cast: (@@KernelLmx) Memory\count_size\allocate(room sizeof(@)))
+                rights := (cast: (@@KernelLmx) Memory\count_size\allocate(room sizeof(@)))
+            if: lefts = 0 || rights = 0
+                return: 0
+            lefts[0] := left
+            rights[0] := right
+            open :size_t 1U
+            same :int 1
+            while: open != 0U && same != 0
+                open := open - 1U
+                @KernelLmx: x := lefts[open], y := rights[open]
+                if: length(x) != length(y)
+                    same := 0
+                    continue
+                @@: xs := (cast: (@@) x\storage), ys := (cast: (@@) y\storage)
+                i :size_t 0U
+                while: i < length(x) && same != 0
+                    @KernelLmx:
+                        x_name := Names\arena_slot\lookup(arena xs + i)
+                        y_name := Names\arena_slot\lookup(arena ys + i)
+                    @byte: x_value := (cast: (@byte) xs[i]), y_value := (cast: (@byte) ys[i])
+                    i := i + 1U
+                    type :@KernelLmx Records\value\type_of(x_value)
+                    if: Records\value\type_of(y_value) != type || (x_name = 0 && y_name != 0) || (x_name != 0 && y_name = 0)
+                        same := 0
+                        continue
+                    if: open + 2U > room
+                        @@KernelLmx:
+                            wider_lefts := (cast: (@@KernelLmx) Memory\count_size\allocate(2U * room, sizeof(@)))
+                            wider_rights := (cast: (@@KernelLmx) Memory\count_size\allocate(2U * room, sizeof(@)))
+                        if: wider_lefts = 0 || wider_rights = 0
+                            same := 0
+                            continue
+                        Memory\destination_source_count\copy(wider_lefts lefts open * sizeof(@))
+                        Memory\destination_source_count\copy(wider_rights rights open * sizeof(@))
+                        Memory\address\free(lefts)
+                        Memory\address\free(rights)
+                        lefts := wider_lefts
+                        rights := wider_rights
+                        room := 2U * room
+                    ---
+                    if: x_name != y_name && PrinterCheck\arena_left_right\anchors(arena x_name y_name) = 0
+                        if: PrinterCheck\arena_left_right\composite(arena x_name y_name) = 0
+                            same := 0
+                            continue
+                        lefts[open] := x_name
+                        rights[open] := y_name
+                        open := open + 1U
+                    ---
+                    fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                    if: fields\family = Types\arena_to_ref_lmx\structure(arena)
+                        lefts[open] := (cast: (@KernelLmx) x_value)
+                        rights[open] := (cast: (@KernelLmx) y_value)
+                        open := open + 1U
+                        continue
+                    same := PrinterCheck\arena_type_left_right\records(arena type x_value y_value)
+                ---
+            Memory\address\free(lefts)
+            Memory\address\free(rights)
+            return: same
+        # the names of two marks of strings, whose anchors count characters of a spelling the text does not keep (PORT,
+        # step 5, 4: the anchors are not strict)
+        anchors:
+            if: Records\value\type_of((cast: (@byte) left)) != Types\arena_to_ref_lmx\characters(arena) || Records\value\type_of((cast: (@byte) right)) != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            return: length(left) > 1U && length(right) > 1U && ((cast: (@char) left\storage))@ = '{' && ((cast: (@char) right\storage))@ = '{'
+        # two names that differ, which are equal only as two composite names, compared part by part
+        composite:
+            return: Records\value\type_of((cast: (@byte) left)) = Types\arena_to_ref_lmx\structure(arena) && Records\value\type_of((cast: (@byte) right)) = Types\arena_to_ref_lmx\structure(arena)
+    ---
+    arena_type_left_right:
+        arena :@KernelArena
+        type :@KernelLmx
+        @byte: left right
+        return: int
+        # whether two records of one TYPE that is no Structure hold the same value
+        records:
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            family :@KernelLmx fields\family
+            if: type = Types\arena_to_ref_lmx\name(arena) || family = Types\arena_to_ref_lmx\absent_size(arena)
+                return: 1
+            if: type = Types\arena_to_ref_lmx\literal_spelling(arena)
+                @@: x_held := (cast: (@@) left), y_held := (cast: (@@) right)
+                @KernelLmx: x_spelled := (cast: (@KernelLmx) x_held@), y_spelled := (cast: (@KernelLmx) y_held@)
+                return: length(x_spelled) = length(y_spelled) && Memory\left_right_count\compare(x_spelled\storage, y_spelled\storage, length(x_spelled)) = 0
+            if: family = Types\arena_to_ref_lmx\characters(arena)
+                @KernelLmx:
+                    x := (cast: (@KernelLmx) left)
+                    y := (cast: (@KernelLmx) right)
+                    element := Arrays\arena_description\dense(arena type)
+                width :size_t Types\item\bytes(element)
+                if: length(x) != length(y)
+                    return: 0
+                element_fields :@KernelTypeFields (cast: (@KernelTypeFields) element\storage)
+                if: element_fields\family != Types\arena_to_ref_lmx\pointer(arena)
+                    # an empty string has no storage to compare
+                    return: length(x) = 0U || Memory\left_right_count\compare(x\storage, y\storage, length(x) * width) = 0
+                i :size_t 0U
+                while: i < length(x)
+                    if: PrinterCheck\arena_type_left_right\pointers(arena, element, (cast: (@byte) x\storage) + i * width, (cast: (@byte) y\storage) + i * width) = 0
+                        return: 0
+                    i := i + 1U
+                return: 1
+            if: family = Types\arena_to_ref_lmx\pointer(arena)
+                return: pointers()
+            sized :@KernelLmx type
+            if: family = Types\arena_to_ref_lmx\quoted(arena) || family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena)
+                sized := (cast: (@KernelLmx) (fields\target)@)
+            return: Memory\left_right_count\compare(left right Types\item\bytes(sized)) = 0
+        # two pointers: the same string where one points at the first character of an Array, else the same address
+        pointers:
+            @@: x_pointed := (cast: (@@) left), y_pointed := (cast: (@@) right)
+            @KernelLmx:
+                x_string := Printer\arena_type_address\string(arena type (cast: (@byte) x_pointed@))
+                y_string := Printer\arena_type_address\string(arena type (cast: (@byte) y_pointed@))
+            if: x_string = 0 || y_string = 0
+                return: x_string = y_string && x_pointed@ = y_pointed@
+            type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            width :size_t Types\item\bytes((cast: (@KernelLmx) (type_fields\target)@))
+            return: length(x_string) = length(y_string) && (length(x_string) = 0U || Memory\left_right_count\compare(x_string\storage, y_string\storage, length(x_string) * width) = 0)

@@ -1061,6 +1061,8 @@ layout:
         # 1 while the operand of an operation or the item of an index is written: a call there answers its own TYPE (a pointer is stepped by the size of what it points to, which `void *` does not know)
         cast_call :int
         graph_type :@KernelLmx
+        # the TYPE of the place that graph_place reads, as text, where the place is an input that a call leaves out (graph_input): 0 where graph_type holds it
+        graph_text :@LowerText
         # the method that a path names and does not call (`@(PlacesCheck\pair\sum)`): its address is the address of its C function; 0 where the path names none
         method_ref :@KernelLmx
         # the TYPE of the Array that a declaration cell heads (a declaration the Builder did not admit as a record), given to array_local: 0 where the cell is a record that holds its own TYPE

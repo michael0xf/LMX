@@ -971,13 +971,6 @@ L1EmitExpr:
                         parent_value :@KernelLmx parent_cell@
                         if: parent_value != 0 && Records\value\type_of((cast: (@byte) parent_value)) = Types\arena_to_ref_lmx\structure(arena) && L1Graph\slots\count(parent_value) = 2U
                             return: operation_write\write(parent_cell L1Graph\cell_name\lookup(arena parent_cell) 8)
-                    # sys\bindNatives(arena) is the loader of the references of a lowered program and a no-op where no graph of references is lowered (the bootstrap's words): the route has none, so it writes nothing
-                    if: named_cell\is(value sys_last "bindNatives") != 0
-                        if: operand_begin\check(0) != 0
-                            return: 1
-                        if: word\add("((void)0)") != 0
-                            return: 1
-                        return: operand_done\mark(0)
                     if: named_cell\is(value sys_last "alignof") = 0 && named_cell\is(value sys_last "zero") = 0 && named_cell\is(value sys_last "callback") = 0
                         return: refusal\refuse(rule\sys_path(), name)
                     return: sys_write\write(list := value, start := 0U, call := sys_last)

@@ -743,3 +743,81 @@ lines of the C by the function each stands in.
 Sonnet has 1, 2, 3 and the 166 warnings; Haiku the method `prototype` and the strings. «As soon as their commits are there, the round
 again without asking, then the link, then generation 2 on its own sources.»
 
+### The first product of the tool; generation 2 starts and finds two faults of the stub (06:45–07:36)
+
+**The rounds on the C by TinyCC** (`product_rounds.sh`: the compiler stops at its first error; one line taken out of a copy a
+round). On the eighteenth unit (the Reader's route, by the probe rebuilt on that tree) one cause was left, the nine lines of a
+member step whose base is a local (`steps[0]\structure := root` with `steps :@BuilderStep`) and NO warning; with the nine lines
+out of a copy the unit compiled and linked: 702,392 bytes. Sonnet's 8401f31dd closed them (the head of the path is an indexed
+word whatever field kind the reader gives it); it is inside main d5ed4912e.
+
+**The nineteenth run (07:24–07:29)**, tree 6c4c8c9fc = main 67655fcc4 + Sonnet's four newer + my stub + Haiku's b879339c5 (the
+strings of a pointer TYPE) + helper a0e881122: run exit 0, 322 s, 185 MiB, NOTHING said. THE TOOL WROTE ITS PRODUCT:
+`build/first-native/product/lmx.c`, 1,835,183 bytes, 32,185 lines (a copy kept in my scratch folder of the session). TinyCC on it as
+written: the nine `steps` lines; beside them one line that compiled and was wrong in silence, `…(chunk) - entries` on `void *`
+(kernel/arena.lm2, the chunk take): found by the guarded heap (`guard_heap.py`, `guard_run.sh`, `guard_read.py`: a copy of the C
+with its own malloc/calloc/realloc/free, every block at a page end before a page that cannot be read; «malloc(): corrupted top
+size» at `(entry->start) = …`). Sonnet's cd5d900f6 is that line (the result of a call that answers a pointer takes its TYPE as an
+operand of an operation).
+
+**Generation 2, built from that product with three corrections by hand in the C** (`patch_product.py --code-only`; the third was
+the stub's launch cell), on the tree's own sources (`generations_wsl.sh`):
+- first start: exit 2 at once. `Tool\arena_launch\run` takes the arena of the Thread from its SCHEDULE slot, and the bare
+  Thread has an empty slot. The stub makes one schedule record and puts its address into `fields\slot[0]`.
+- second start: a fault at once in the same method. I had put the address of ANOTHER cell into the launch cell (the answer of
+  `RuntimeRecords\arena_value_to_ref_ref\make`, which answers `@@`); what goes there is the address of the launch record
+  itself: `fields\launch[0] := record`.
+- third start: exit 0, 34.9 s, 115 MiB, nothing said; generation 3 written: 1,835,115 bytes, 32,185 lines.
+- the verdict of that experiment: DIFFER, 44 lines of 32,185 — ten of my hand patches and thirty-four of two functions of
+  `Types` that stood a few lines apart, because generation 1's product came from the old stub and I had corrected the stub before
+  generation 2 read the sources. No difference of the translator was in it; it was not the verdict either.
+Both corrections are in kernel/stub.lm2, one commit: c1afd346e (in the publication tree).
+
+### GENERATIONS EQUAL (07:37–07:53): the twentieth run, on one tree, with no hand in anything
+
+**The tree:** coder-tool-pub at 6d613db24 = main d5ed4912e + Sonnet's cd5d900f6 (as is) + Haiku's strings (3531a3b7b, my
+cherry-pick of b879339c5; the file is the same bytes as in a66e296e3) + my stub (6d613db24).
+
+| step | exit | seconds | the greatest resident set | what |
+| --- | --- | --- | --- | --- |
+| generation 1, the twentieth run of the tool (07:40–07:45) | 0 | 297.04 | 190,960 KiB | NOTHING said; `product/lmx.c`: 32,205 lines, 1,850,239 bytes |
+| TinyCC on the product AS WRITTEN | 0 | 1.5 | 39 MiB | 0 warnings; `product/lmx`: 704,584 bytes |
+| generation 1 AGAIN, the same binary on the same sources (07:46–07:51) | 0 | 290.88 | 190,940 KiB | GENERATION 1 REPEATS ITS PRODUCT: the same hash |
+| generation 2, four arguments (07:51) | 0 | 26.75 | 118,092 KiB | NOTHING said; `gen3/3/lmx.c`: 32,205 lines, 1,850,239 bytes |
+| TinyCC on generation 3 | 0 | — | — | 0 warnings |
+
+**The verdict:** `cmp` equal; lines that differ: 0.
+
+| | sha256 |
+| --- | --- |
+| the C of generation 2 (`build/first-native/product/lmx.c`) | fb27cf7baa15e4f44a4f242f8548f61ab9a2f893e131b0ff73ba06a3682b0eb0 |
+| the C of generation 3 (`build/first-native/gen3/3/lmx.c`) | fb27cf7baa15e4f44a4f242f8548f61ab9a2f893e131b0ff73ba06a3682b0eb0 |
+| the binary of generation 2 | fd86237963251f312c6af58a982f259724783245703e937d0510d8c90cc47e4a |
+| the binary of generation 3 | fd86237963251f312c6af58a982f259724783245703e937d0510d8c90cc47e4a |
+
+**The second build directory (07:52; `second_directory_wsl.sh`):** `/tmp/k3-coder-second` in the VM, against
+`/mnt/c/…/coder-tool-pub/build/first-native`. Into it: the C of generation 2 of the first folder, copied byte for byte, and a
+COPY of the sources (recipe.lm2, tool-program.lm2, kernel/ of 113 files; `diff -r`: the same). Generation 2 built there: exit 0,
+0 warnings, fd862379… again. Started from `/tmp/k3-coder-second/gen3` with three of its four arguments under `/tmp`: exit 0,
+28.17 s, 118,256 KiB, nothing said. Generation 3: fb27cf7b… — EQUAL IN TWO BUILD DIRECTORIES. No line of that C names a folder
+(`grep -c "/tmp\|/mnt\|k3-coder\|Nyasha"`: 0); the first line is `/* generated by l1trans from R0 */`.
+
+**The AFTER of the lead's seventeen on 6d613db24 (07:53–08:01):** 17 of 17, 503 s, 735 MiB, slot 3; the folder
+`coder-tool-pub\build\lmx_dev\runs\20261220-075324-11c7c70b1f82`; the BEFORE: his `20261220-070623-03fdde5f2675`.
+
+**Generation 2 on the cases E4–E6 (Sonnet, with `product/lmx` fd862379…):** names_index PASS, conversion exit 0; places and
+physical REFUSED (his d4c6c3faf); arrays — ONE ROW OF MINE: the C is written with exit 0 and NO message, and
+`ArrayCheck\run` is missing from it: the walk refused the method with the note `array_local` and the tool printed nothing. A
+method the walk refuses must be on the output of the tool, as the refusals of the unit's text are.
+
+**What the unit reaches in the kernel** (`unit_reach.py`, asked by fable_pc for BOOTSTRAP-LEAVES; the table:
+[REACH-20261220.md](first-native/REACH-20261220.md)): of 113 files 68 are reached and 45 are not; the C names 1228 functions,
+1225 of them methods of the kernel files, the others the root R0, the operator `sys.compile` and one method of L1Unit. Of the old
+road the unit holds: Binding 80 of 179, Expression 45 of 81, Static 38 of 40, Typing 21 of 60, Lower 13 of 51, Parser 8 of 100,
+L1Callee 6 of 7, LowerOut 10 of 11, BindingControl 2 of 2, LowerSynth 1 of 5; translation*.lm2 are not reached.
+
+**The lead's orders of 07:54–07:57:** the second directory is accepted as the second half of proof 1; the script of the
+generations goes into the repository as a tool for everybody (one command, two directories, the verdict and the hashes); then
+proof 5 — every native that stays translated by generation 2 with the exit it has from the bootstrap: a program file of one root
+line for each, the acceptance driver with the tool as the producer, outside lmx-dev/bootstrap.
+

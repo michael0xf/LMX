@@ -39,7 +39,15 @@ then
     echo "run exit $?, $(cat "$OUT/gen1/run.time" 2>/dev/null); $(wc -l < "$OUT/gen1/run.out") lines on the output"
     head -30 "$OUT/gen1/run.out" | cut -c1-300
     head -5 "$OUT/gen1/run.err" | cut -c1-300
+    # the same binary of generation 1 a second time on the same sources: a difference from run to run is apart from a difference of the generations
+    if [ -f "$OUT/gen1/product/lmx.c" ]
+    then
+        echo "--- GENERATION 1 AGAINST ITSELF: its product of this run against the product of its first run"
+        if cmp -s "$OUT/product/lmx.c" "$OUT/gen1/product/lmx.c"; then echo "GENERATION 1 REPEATS ITS PRODUCT"; else echo "GENERATION 1 DIFFERS FROM RUN TO RUN"; cmp "$OUT/product/lmx.c" "$OUT/gen1/product/lmx.c" | head -2; fi
+        sha256sum "$OUT/gen1/product/lmx.c"
+    fi
 fi
+mkdir -p "$OUT/gen3/3"
 echo "--- generation 2 started on the same sources with four arguments (bound $BOUND seconds, address space at most $((LIMIT_KIB / 1024)) MiB):"
 ( cd "$OUT/gen3" && ulimit -v "$LIMIT_KIB" && exec /usr/bin/time -f "greatest resident set of the run %M KiB, %e seconds" -o "$OUT/gen3/run.time" \
     timeout "$BOUND" "$OUT/gen2/lmx" "$TREE/recipe.lm2" "$TREE" "$TREE/tool-program.lm2" "3" > "$OUT/gen3/run.out" 2> "$OUT/gen3/run.err" )

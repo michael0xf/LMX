@@ -336,7 +336,7 @@ Reader:
             below\mark := 1
             return: 0
     ---
-    state_list_to_int:
+    state_list_part_to_int:
         state :@ReadState
         list :@ReadList
         return: int
@@ -458,7 +458,7 @@ Reader:
                 Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
                 return: 0
             if: list\mark_count != 0U
-                if: Reader\state_list_to_int\part(state list) != 0
+                if: Reader\state_list_part_to_int\part(state list) != 0
                     return: 0
             made :@KernelLmx Graph\arena_parent_count\create(arena 0 ops\root_count)
             if: made = 0

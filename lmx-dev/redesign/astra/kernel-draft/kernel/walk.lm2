@@ -817,6 +817,12 @@ Walk:
         #
         # one expression, written after what the line holds: its TYPE is walked first, so that the writer can ask it
         expression:
+            # the last expression of the code of the root is its value: `return: ` stands before it
+            if: state\ret_word != 0
+                state\ret_word := 0
+                state\ret_done := 1
+                if: LowerOut\text_word_to_int\add(text "return: ") != 0
+                    return: 2
             state\form := 0
             state\top := 0U
             cell :@WalkType Walk\state_to_ref_type\cell(state)
@@ -835,13 +841,28 @@ Walk:
             body :@KernelLmx (cast: (@KernelLmx) slot@)
             inner :@@ (cast: (@@) body\storage)
             at :size_t 0U
+            # the code of the root answers a value: its last expression, or 0 where it ends with none
+            root_code :int (cast: (int) (state\r0 != 0 && body = state\method && state\method\parent = 0))
+            if: root_code != 0
+                state\ret_done := 0
             while: at < length(body)
                 state\list := body
                 state\index := at
+                if: root_code != 0 && at + 1U = length(body) && Printer\arena_place\field(arena inner + at) = Printer\field\frame
+                    last_name :@KernelLmx Names\arena_slot\lookup(arena inner + at)
+                    if: last_name != 0 && Walk\lmx_text_to_int\among(last_name "return if while else break continue until include end import os") = 0 && Binding\arena_name_to_int\door(arena last_name) = 0 && length(last_name) != 0U
+                        first_byte :char ((cast: (@char) last_name\storage))[0]
+                        if: first_byte = '\\' || (first_byte >= 'a' && first_byte <= 'z') || (first_byte >= 'A' && first_byte <= 'Z') || first_byte = '_'
+                            state\ret_word := 1
                 outcome :int Walk\state_slot_indent_text_to_int\statement(state inner + at indent text)
+                state\ret_word := 0
                 if: outcome != 0
                     return: outcome
                 at := at + 1U
+            if: root_code != 0 && state\ret_done = 0
+                LowerOut\text_count_to_int\spaces(text indent)
+                if: LowerOut\text_word_to_int\add(text "return: 0\n") != 0
+                    return: 2
             return: 0
         # a statement at `indent`
         statement:
@@ -911,6 +932,7 @@ Walk:
             if: Walk\lmx_text_to_int\among(name "return") != 0
                 if: length(body) > 1U
                     return: Walk\state_form_to_int\note(state "return_values")
+                state\ret_done := 1
                 LowerOut\text_count_to_int\spaces(text indent)
                 LowerOut\text_word_to_int\add(text "return")
                 if: length(body) = 1U
@@ -1517,7 +1539,10 @@ Walk:
                 return: sized()
             if: label != 0 && Walk\lmx_text_to_int\among(label "parent") != 0
                 return: queried()
-            if: label != 0 && (Binding\arena_name_to_int\door(arena label) != 0 || Walk\lmx_system_to_int\is(label) != 0)
+            sys_method :@KernelLmx 0
+            if: label != 0 && Walk\lmx_system_to_int\is(label) != 0
+                sys_method := Walk\state_sys_to_ref_lmx\method(state label)
+            if: sys_method = 0 && label != 0 && (Binding\arena_name_to_int\door(arena label) != 0 || Walk\lmx_system_to_int\is(label) != 0)
                 return: foreign()
             if: label != 0 && Walk\lmx_text_to_int\among(label "cast") != 0
                 return: converted()
@@ -1525,6 +1550,8 @@ Walk:
                 state\wanted := label
                 return: Walk\state_form_to_int\note(state "frame_nogroup")
             state\container := state\group
+            if: sys_method != 0
+                state\container := sys_method\parent
             state\pathtype := 0
             outcome :int Walk\state_step_to_int\advance(state slot)
             if: outcome = 0
@@ -2109,6 +2136,38 @@ Walk:
                 return: 0
             return: (cast: (int) (Binding\arena_name_to_int\door(arena head) != 0))
     ---
+    state_sys_to_ref_lmx:
+        state :@WalkState
+        label :@KernelLmx
+        return: @KernelLmx
+        # the method of the module sys that the word `sys.name` names («in kernel code the operator is the kernel's own method of the group sys, spelled with the dot»): the Structure `name` that the module `sys`
+        # at the root of the tree holds, its name kept in state sys_name for the step; 0 where the module holds none (sys.alignof, sys.c and the operators the writer lowers)
+        method:
+            arena :@KernelArena state\arena
+            if: label = 0 || length(label) <= 4U
+                return: 0
+            tail :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) label\storage) + 4U length(label) - 4U)
+            module_name :@KernelLmx Names\arena_bytes_count\intern(arena "sys" 3U)
+            top :@KernelLmx state\method
+            if: tail = 0 || module_name = 0 || top = 0
+                return: 0
+            while: top\parent != 0
+                top := top\parent
+            roots :@@ (cast: (@@) top\storage)
+            at :size_t 0U
+            while: at < length(top)
+                if: Names\arena_slot\lookup(arena roots + at) = module_name && Printer\arena_place\field(arena roots + at) = Printer\field\frame
+                    module :@KernelLmx (cast: (@KernelLmx) (roots + at)@)
+                    members :@@ (cast: (@@) module\storage)
+                    member :size_t 0U
+                    while: member < length(module)
+                        if: Names\arena_slot\lookup(arena members + member) = tail && Printer\arena_place\field(arena members + member) = Printer\field\frame
+                            state\sys_name := tail
+                            return: (cast: (@KernelLmx) (members + member)@)
+                        member := member + 1U
+                at := at + 1U
+            return: 0
+    ---
     state_shadow_to_int:
         state :@WalkState
         group :@KernelLmx
@@ -2278,6 +2337,9 @@ Walk:
             state\path_owner := 0
             state\callee := 0
             name :@KernelLmx Names\arena_slot\lookup(arena step)
+            if: state\sys_name != 0
+                name := state\sys_name
+                state\sys_name := 0
             if: name = 0
                 return: Walk\state_form_to_int\note(state "path_noname")
             field :int Printer\arena_place\field(arena step)
@@ -2832,6 +2894,10 @@ Walk:
                 return: indexed_text()
             if: name != 0 && Operations\list_name_to_ref_sign\row(state\ops name) = 0
                 # a Frame that is no call of a method: a cast, sizeof, the length or the parent of a Structure, a door of C; any other head is a call of a method, which is not written yet
+                if: state\flat != 0 && Walk\lmx_system_to_int\is(name) != 0 && Walk\state_sys_to_ref_lmx\method(state name) != 0
+                    state\sys_name := 0
+                    state\wanted := name
+                    return: called()
                 if: Walk\lmx_text_to_int\among(name "cast sizeof length parent sys.alignof") != 0 || Walk\lmx_system_to_int\is(name) != 0 || Binding\arena_name_to_int\door(arena name) != 0
                     return: plain()
                 state\wanted := name

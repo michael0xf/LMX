@@ -1027,6 +1027,11 @@ layout:
         target :@KernelLmx
         # 1 while the first operand of a path (a word) is being written: a variable that is a C aggregate by value is written with its address, `(@x)\field` (L1 section 19: «by-value C aggregate access needs an explicit C form»)
         path_head :int
+        # the name that the next step of a call has where the word written is `sys.name` and the module sys holds the method `name` (the operator is the kernel's own method of the group sys, spelled with the dot): 0 otherwise
+        sys_name :@KernelLmx
+        # the value of the root (R0): 1 while the last cell of the root is waiting to be written as `return: <expression>` (the root's last evaluated expression is the exit value, html 17.1), and 1 in ret_done once a
+        # return of the root has been written
+        ret_word :int, ret_done :int
         # the position, in the steps of a path, of the call that is not its last step (`characters(arena)\storage`): 0 where the call is the last one; read and reset by Walk called
         call_at :size_t
         # the name that was wanted when the first form not written was met (state form): the shadow tells it, state wanted is later overwritten

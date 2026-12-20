@@ -73,8 +73,9 @@ Unit:
                 held :@@ (cast: (@@) one\storage)
                 held[0] := (cast: (@) root)
                 LowerOut\text_word_to_int\add(r0made "R0:\n")
+                # the root is the method and no group: its own level is the cells of the root, once (a group as well would hold them a second time, and a name would be ambiguous, B5)
                 state\method := root
-                state\group := root
+                state\group := 0
                 state\form := 0
                 state\top := 0U
                 state\from_cell := state\r0_first

@@ -1,0 +1,2 @@
+r :int FlatCalls\caller\go()
+return: r

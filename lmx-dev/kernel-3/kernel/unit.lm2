@@ -584,7 +584,7 @@ Unit:
                     if: Walk\state_node_to_int\os_level(state up) = 0
                         above := Unit\state_holder_to_ref_lmx\printed(state up)
                     if: above != 0
-                        UnitText\unit_text_to_int\data(state\unit (cast: (@char) above\storage) length(above) 8U 1)
+                        Unit\state_holder_up_to_int\lines(state holder up above)
                     up := up\parent
             characters :@char 0
             if: printed != 0
@@ -647,6 +647,46 @@ Unit:
                         if: outcome != 0
                             return: outcome
                 at := at + 1U
+            return: 0
+    ---
+    state_holder_up_to_int:
+        state :@WalkState
+        holder :@KernelLmx
+        up :@KernelLmx
+        above :@KernelLmx
+        return: int
+        # the hidden formals of the group holder that the owner up gives (above is its printed DATA): the lines of the DATA as the unit writes them, `x :@T`, each one left out where a nearer declaration of the
+        # same name shadows it (Walk state_shadow_to_int, the same question the calls ask); 1 where memory is short
+        lines:
+            made :@LowerText LowerOut\to_ref_text\new()
+            if: made = 0
+                return: 1
+            UnitText\unit_text_to_int\data(made (cast: (@char) above\storage) length(above) 8U 1)
+            bytes :@char made\bytes
+            at :size_t 0U
+            while: at < made\used
+                stop :size_t at
+                while: stop < made\used && bytes[stop] != '\n'
+                    stop := stop + 1U
+                lead :size_t at
+                while: lead < stop && bytes[lead] = ' '
+                    lead := lead + 1U
+                word_end :size_t lead
+                while: word_end < stop && bytes[word_end] != ' '
+                    word_end := word_end + 1U
+                keep :int 1
+                if: word_end > lead && bytes[word_end - 1U] != ':' && word_end + 1U < stop && bytes[word_end + 1U] = ':'
+                    named :@KernelLmx Names\arena_bytes_count\intern(state\arena bytes + lead word_end - lead)
+                    if: named = 0
+                        LowerOut\text_to_int\release(made)
+                        return: 1
+                    if: Walk\state_shadow_to_int\between(state holder up named) != 0
+                        keep := 0
+                if: keep != 0 && stop > at
+                    LowerOut\text_bytes_count_to_int\add(state\unit bytes + at stop - at)
+                    LowerOut\text_char_to_int\put(state\unit '\n')
+                at := stop + 1U
+            LowerOut\text_to_int\release(made)
             return: 0
     ---
     state_holder_to_int:

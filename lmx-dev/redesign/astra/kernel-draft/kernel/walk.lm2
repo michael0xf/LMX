@@ -2082,6 +2082,34 @@ Walk:
                 holder := holder\parent
             return: 0
     ---
+    state_shadow_to_int:
+        state :@WalkState
+        group :@KernelLmx
+        above :@KernelLmx
+        name :@KernelLmx
+        return: int
+        # whether the name is declared as a place by the group or by an owner between it and the owner above: a nearer declaration of the name shadows the place of `above`, so the method never reads it and the
+        # unit gives it no hidden formal (the same name twice is no formal of C); 1 where shadowed
+        between:
+            holder :@KernelLmx group
+            saved :@KernelLmx state\wanted
+            while: holder != 0 && holder != above
+                state\wanted := name
+                state\hits := 0
+                state\unknown := 0
+                state\level := 2
+                state\block := 0
+                state\found := 0
+                state\first := 0
+                Walk\state_container_limit_to_int\scan(state holder (cast: (size_t) -1))
+                if: state\hits != 0
+                    state\hits := 0
+                    state\wanted := saved
+                    return: 1
+                holder := holder\parent
+            state\wanted := saved
+            return: 0
+    ---
     state_door_to_ref_lmx:
         state :@WalkState
         head :@KernelLmx
@@ -3042,6 +3070,10 @@ Walk:
                     state\want_on := 0
                     if: state\want_name = 0
                         break
+                    # a place that a nearer declaration of the same name shadows is no hidden formal (Unit hidden_lines leaves it out of the header the same way)
+                    if: Walk\state_shadow_to_int\between(state state\callee\parent above state\want_name) != 0
+                        index := index + 1U
+                        continue
                     if: passed != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
                         return: 2
                     if: foreign != 0

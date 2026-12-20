@@ -139,8 +139,10 @@ Unit:
             LowerOut\text_word_to_int\add(out "            bytes :@char argv[index]\n            argument :@KernelLmx ExecutorMail\\arena_parent_bytes_count\\create(arena arguments bytes Memory\\text\\measure(bytes))\n")
             LowerOut\text_word_to_int\add(out "            if: argument = 0\n                Arena\\arena\\release(arena)\n                return: 70\n            slots[index] := argument\n            index += 1\n")
             LowerOut\text_word_to_int\add(out "        settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) record\\storage)\n        settings\\mainArgs := arguments\n        settings\\environment := environment\n")
-            # the record is the launch of the Thread, and the function of R0 is called with the Thread
-            LowerOut\text_word_to_int\add(out "        fields :@ThreadFields Thread\\item_to_ref_ThreadFields\\fields(thread)\n        (fields\\launch)@ := RuntimeRecords\\arena_value_to_ref_ref\\make(arena record)\n")
+            # the record is the launch of the Thread, and the function of R0 is called with the Thread; the write goes through the pointer
+            # field by its index (the dereference of the language as the writers of the flat unit take a target: a dereference mark behind
+            # a path in brackets, `(fields\launch)@ := v`, is refused by them as a call of a dereferenced callee)
+            LowerOut\text_word_to_int\add(out "        fields :@ThreadFields Thread\\item_to_ref_ThreadFields\\fields(thread)\n        fields\\launch[0] := RuntimeRecords\\arena_value_to_ref_ref\\make(arena record)\n")
             LowerOut\text_word_to_int\add(out "        result :int R0\\R0\\R0(thread)\n        Arena\\arena\\release(arena)\n        return: result\n")
             return: out\failed
     ---

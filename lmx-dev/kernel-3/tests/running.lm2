@@ -73,7 +73,7 @@ RunningCheck:
             mine :@KernelArena arena
             answer :@int result
             isolation := 41
-            if: Manager\item_ticks_now\round(Thread\item_to_ref_lmx\manager(current) 1U 110U) != Manager\status\ok
+            if: Manager\item_ticks_now\run(Thread\item_to_ref_lmx\manager(current) 1U 110U) != Manager\status\ok
                 return: 3
             if: Thread\ref_lmx\current() != current || arena != mine || result != answer || isolation != 41
                 return: 4
@@ -164,7 +164,7 @@ RunningCheck:
         if: thread = 0
             return: 7
         created :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
-        if: created = 0 || (created\mail_api)@ = 0
+        if: created = 0
             return: 19
         entry :@Calls\Body @(arena_graph_result\finish)
         if: Calls\arena_graph_body\put(arena graph entry) != 0

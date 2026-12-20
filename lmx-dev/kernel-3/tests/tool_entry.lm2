@@ -23,8 +23,8 @@ ToolEntry:
         arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
         if: arena = 0
             return: 3
-        # the bare Thread of the first build: a Thread record in the arena and nothing of the mail, the schedule, the manager
-        # or the API tables. The walk reads the graph in no Thread, and the Reader reads an L1 text in the current one
+        # the bare Thread of the first build: a Thread record in the arena and nothing of the mail, the schedule
+        # or the manager. The walk reads the graph in no Thread, and the Reader reads an L1 text in the current one
         thread :@KernelLmx Message\arena_graph\thread(arena Graph\arena_parent_count\create(arena 0 0U))
         if: thread = 0
             return: 4

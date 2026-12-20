@@ -11,13 +11,6 @@ Deliver:
         address :size_t 0U
         payload :size_t 1U
         count :size_t 2U
-    Send :: @(Deliver\service_letter_donor)
-    Find :: @(Deliver\service_address)
-    Turn :: @(Deliver\service_to_int)
-    API:
-        send :@Send @(Deliver\service_letter_donor\post)
-        find :@Find @(Deliver\service_address\find)
-        turn :@Turn @(Deliver\service_to_int\turn)
     postman_destination_to_ref_lmx:
         @KernelLmx: postman destination
         return: @KernelLmx
@@ -146,7 +139,6 @@ Deliver:
             fields :@DeliverServiceFields (cast: (@DeliverServiceFields) item\storage)
             fields\postman := RuntimeRecords\arena_value_to_ref_ref\make(arena postman)
             fields\registry := RuntimeRecords\arena_value_to_ref_ref\make(arena registry)
-            fields\api := RuntimeRecords\arena_value_to_ref_ref\make(arena @API)
             if: RuntimeRecords\item\complete(item) = 0
                 return: 0
             return: item

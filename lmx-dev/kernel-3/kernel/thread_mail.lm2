@@ -1,15 +1,6 @@
 ThreadMail:
     import: @layout
-    Accept :: @(ThreadMail\arena_item_target_donor_queue)
-    Take :: @(ThreadMail\item_queue_to_ref_lmx)
-    Count :: @(ThreadMail\item_queue_to_size_t)
-    Close :: @(ThreadMail\arena_item)
     ReceiveAdmit :: @(ThreadMail\admission)
-    API:
-        accept :@Accept @(ThreadMail\arena_item_target_donor_queue\accept)
-        take :@Take @(ThreadMail\item_queue_to_ref_lmx\take)
-        count :@Count @(ThreadMail\item_queue_to_size_t\count)
-        close :@Close @(ThreadMail\arena_item\close)
     arena_item_target_donor_queue:
         arena :@KernelArena
         @KernelLmx: item target

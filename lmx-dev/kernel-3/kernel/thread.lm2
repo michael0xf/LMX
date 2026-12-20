@@ -1,13 +1,6 @@
 Thread:
     import: @layout
-    Call :: @(Thread\item_to_int)
-    Current :: @(Thread\ref_lmx)
     Enter :: @(Thread\payload)
-    API:
-        enter :@Call @(Thread\item_to_int\enter)
-        leave :@Call @(Thread\item_to_int\leave)
-        running :@Call @(Thread\item_to_int\running)
-        current :@Current @(Thread\ref_lmx\current)
     status:
         ok :int 0
         invalid :int 1
@@ -149,7 +142,6 @@ Thread:
             fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: 0
-            (fields\mail_api)@ := @(ThreadMail\API)
             @KernelLmx:
                 mail := Post\arena\create(arena)
                 slot := Schedule\arena_owner_limit\create(arena item limit)
@@ -203,8 +195,7 @@ Thread:
                     return: status\invalid
                 ---
             (fields\mail)@ := mail,
-            (fields\slot)@ := schedule,
-            (fields\api)@ := @API
+            (fields\slot)@ := schedule
             return: status\ok
         ---
     item_to_size_t:
@@ -783,7 +774,7 @@ Thread:
             # end relinquishes it) is reclaimed by the owner at a later step, as a child that becomes ready is settled at a later step (CORE §7)
             if: Orphan\owner_now\maintain(owner reading) != Orphan\status\ok
                 return: status\invalid
-            if: Manager\item_ticks_now\round(item_to_ref_lmx\manager(owner) ticks reading) != Manager\status\ok
+            if: Manager\item_ticks_now\run(item_to_ref_lmx\manager(owner) ticks reading) != Manager\status\ok
                 return: status\invalid
             # the top of the supervision tree has no supervising parent and does not settle in its step: its exit settles them
             if: item_to_ref_lmx\parent(owner) = 0

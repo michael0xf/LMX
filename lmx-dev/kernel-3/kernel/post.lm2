@@ -14,10 +14,6 @@ Post:
         inbox :int 0
         outbox :int 1
         staged :int 2
-    Accept :: @(Post\arena_box_target_queue)
-    Take :: @(Post\box_queue_to_ref_lmx)
-    Count :: @(Post\box_queue_to_size_t)
-    Close :: @(Post\arena_box_to_int)
     # Internal mailbox predicate. It may only inspect the mailbox-owned letter under the box guard; it must not retain
     # pointers, call user CODE, re-enter the box, or block. This is not the public receive admission.
     OwnedMatch :: @(Post\owned_match)
@@ -27,11 +23,6 @@ Post:
         receiver :@KernelArena
         model :@KernelLmx
         return: int
-    API:
-        accept :@Accept @(Post\arena_box_target_queue\call)
-        take :@Take @(Post\box_queue_to_ref_lmx\call)
-        count :@Count @(Post\box_queue_to_size_t\call)
-        close :@Close @(Post\arena_box_to_int\close)
     box_to_ref_PostFields:
         box :@KernelLmx
         return: @PostFields
@@ -63,7 +54,6 @@ Post:
             fields\inbox_count := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
             fields\outbox_count := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
             fields\staged_count := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
-            fields\api := RuntimeRecords\arena_value_to_ref_ref\make(arena, (cast: (@) @API))
             if: RuntimeRecords\item\complete(box) = 0 || arena_box_to_int\open(arena box) != status\ok
                 return: 0
             return: box
@@ -480,11 +470,6 @@ Post:
             (link\next)@ := (fields\free_nodes)@,
             (fields\free_nodes)@ := row
             return: target
-        api:
-            fields :@PostFields box_to_ref_PostFields\fields(box)
-            if: fields = 0
-                return: 0
-            return: (cast: (@KernelLmx) (fields\api)@)
         ---
     box_to_size_t:
         box :@KernelLmx
@@ -790,29 +775,6 @@ Post:
             if: result = status\ok
                 (current\has_current)@ := 0
             return: result
-        ---
-    arena_box_target_queue:
-        arena :@KernelArena
-        @KernelLmx: box target
-        queue :int
-        return: int
-        call:
-            if: queue = lane\inbox
-                return: arena_box_target_donor\accept(arena box target 0)
-            if: queue = lane\outbox
-                return: arena_box_target\stage(arena box target)
-            return: status\invalid
-        ---
-    box_queue_to_ref_lmx:
-        box :@KernelLmx
-        queue :int
-        return: @KernelLmx
-        call:
-            if: queue = lane\inbox
-                return: box_to_ref_lmx\inbox(box)
-            if: queue = lane\outbox
-                return: box_to_ref_lmx\outbox(box)
-            return: 0
         ---
     box_queue_to_size_t:
         box :@KernelLmx

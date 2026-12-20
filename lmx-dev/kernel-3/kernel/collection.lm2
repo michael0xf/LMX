@@ -63,7 +63,7 @@ Collection:
                     if: arena_set_value\add(scratch, (cast: (@KernelSet) (context\visited)@), box) != 0
                         return: 1
                     fields :@PostFields (cast: (@PostFields) box\storage)
-                    if: state_value_ref_to_int\push(state parent(box)) != 0 || state_value_ref_to_int\push(state, (fields\outbox)@) != 0 || state_value_ref_to_int\push(state, (fields\outbox_tail)@) != 0 || state_value_ref_to_int\push(state, (fields\staged)@) != 0 || state_value_ref_to_int\push(state, (fields\staged_tail)@) != 0 || state_value_ref_to_int\push(state, (fields\free_nodes)@) != 0 || state_value_ref_to_int\push(state, (fields\api)@) != 0
+                    if: state_value_ref_to_int\push(state parent(box)) != 0 || state_value_ref_to_int\push(state, (fields\outbox)@) != 0 || state_value_ref_to_int\push(state, (fields\outbox_tail)@) != 0 || state_value_ref_to_int\push(state, (fields\staged)@) != 0 || state_value_ref_to_int\push(state, (fields\staged_tail)@) != 0 || state_value_ref_to_int\push(state, (fields\free_nodes)@) != 0
                         return: 1
                     return: 0
                 ---

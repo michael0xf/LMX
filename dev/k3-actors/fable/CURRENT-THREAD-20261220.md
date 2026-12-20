@@ -22,6 +22,12 @@ running_loop 4, running_reply 10; 0 before). Case 2 is withdrawn.
 2. Which of the eight sites of helper's commit (a) ask "who acts" and which ask "whose arena is this". I read the
    diff, not each caller.
 3. Which tests rest on the seven refusals of section 4. Helper keeps the list of which test went red at which line.
+4. **The selective receive of the mail.** `ThreadMail\arena_item_model_admit_result\select`
+   (`kernel/thread_mail.lm2:101`) loses its only caller in `kernel/` when the start of a work with a child leaves
+   `RunningWork` (the lead's decision of 20 December); only `tests/mail.lm2:243-255` calls it then. The lead keeps
+   it for now: it belongs to the mail and keeps no state beside `children`. Whether the language's `receive` needs
+   it in this form is judged with the split into Threads and the interpreter, with the documents on messages in
+   hand. I did not open those documents for it.
 
 ## 1. What the code says
 

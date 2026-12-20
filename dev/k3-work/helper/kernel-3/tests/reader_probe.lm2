@@ -16,10 +16,16 @@ ReaderProbe:
         Platform\text\line("reader probe: entered")
         phase :@char Platform\name\environment("LMX_PROBE_PHASE")
         builder :int 0
+        linear :int 0
         if: phase != 0 && Memory\left_right_count\compare(phase "builder" 7U) = 0
             builder := 1
+        if: phase != 0 && Memory\left_right_count\compare(phase "linear" 6U) = 0
+            linear := 1
         if: builder != 0
             told :int ReaderProbe\root_to_int\builder(file)
+            return: told
+        if: linear != 0
+            told :int ReaderProbe\root_to_int\linear(file)
             return: told
         told :int ReaderProbe\root_to_int\reader(file)
         return: told
@@ -118,6 +124,66 @@ ReaderProbe:
                 round += 1U
             Memory\address\free(text)
             Platform\text\line("reader probe: the builder phase is done")
+            return: 0
+        linear:
+            # the first third, two thirds and the whole, three readings each: the time and the cells of each
+            a :@char Platform\name\environment("LMX_PROBE_A")
+            b :@char Platform\name\environment("LMX_PROBE_B")
+            Platform\text\line("the first third:")
+            t1 :int ReaderProbe\name_to_int\thrice(a)
+            if: t1 != 0
+                return: t1
+            Platform\text\line("two thirds:")
+            t2 :int ReaderProbe\name_to_int\thrice(b)
+            if: t2 != 0
+                return: t2
+            Platform\text\line("the whole:")
+            t3 :int ReaderProbe\name_to_int\thrice(file)
+            if: t3 != 0
+                return: t3
+            return: 0
+    ---
+    name_to_int:
+        name :@char
+        return: int
+        once:
+            # one reading: the milliseconds of the Reader alone, then the cells of the root
+            count :size_t 0U
+            text :@char Platform\path_out_count\read(name @(count))
+            if: text = 0 || count = 0U
+                Platform\text\line("reader probe: a text did not read")
+                return: 1
+            began :size_t Clock\size_t\now()
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                Memory\address\free(text)
+                return: 2
+            document :@P0Document Reader\arena_source_count\read(arena text count)
+            till :size_t Clock\size_t\now()
+            if: document = 0 || document\code != 0
+                told :int ReaderProbe\document_to_int\said(document 3)
+                if: document != 0
+                    Parser\document\close(document)
+                Arena\arena\release(arena)
+                Memory\address\free(text)
+                return: told
+            Platform\text_code\line("reading, milliseconds" (cast: (int) (till - began)))
+            cells :size_t ReaderProbe\arena_root_to_size_t\cells(arena document\root)
+            Platform\text_code\line("cells" (cast: (int) cells))
+            Parser\document\close(document)
+            Arena\arena\release(arena)
+            Memory\address\free(text)
+            return: 0
+        thrice:
+            r1 :int ReaderProbe\name_to_int\once(name)
+            if: r1 != 0
+                return: r1
+            r2 :int ReaderProbe\name_to_int\once(name)
+            if: r2 != 0
+                return: r2
+            r3 :int ReaderProbe\name_to_int\once(name)
+            if: r3 != 0
+                return: r3
             return: 0
     ---
     name:

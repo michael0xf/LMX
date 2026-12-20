@@ -103,3 +103,47 @@ and W7 are repaired as one ordered pass over the actuals.
   knows no literal that the Printer writes over several lines), D1, D2.
 - The order Sonnet follows by the lead: the refusals of W4, W5, W7; the order in which actuals are evaluated; the
   inputs of a method by one method (T2, W8, U3); the small rows; each with a case in `tests/losses.lm2`.
+
+## The second reading (20 December, evening)
+
+The walk is Sonnet's working copy, `dev/k3-work/sonnet/kernel-3/kernel/walk.lm2` (4081 lines, BASE f7a2a6595); the
+writers are those of main. The copy changes while Sonnet works (its lines moved by a dozen during my reading), so
+the walk is cited by the names of its methods, not by lines.
+
+**Read whole:** the TYPE rules of the walk (`type` to `conditional`), `typed` and the text of operations (`infix`,
+`prefix`, `suffix`), the new pass over the actuals with the fill of an omitted input (`emit`, `bind_write`,
+`initial`), the hidden actuals (`hidden`), the graph place and the text of a path (`graph_place`, `path`); in `l1_emit_stmt.lm2` the dispatch of a statement, the assignment, the call and the
+block (346-392, 514-575, 705-800, 906-991). **By pattern only** (every plain `return: 0`, `continue` and `break`
+with its two lines before): the rest of the walk (the statements and `array_local`, the lookups from `step` to
+`advance`, the text from `word` to `called`) and `l1_emit_expr.lm2`.
+**Not read:** `l1_emit_decl.lm2`, `l1_emit_header.lm2`. So the writers of expressions and declarations are still
+open, and I say so rather than call them clean.
+
+| # | File:line | What is lost | When | Right or defect |
+| --- | --- | --- | --- | --- |
+| S1 | walk, `word` (the branch `seen = 2`), `typed`, `door_inside` | «no TYPE» has two causes that the walk cannot tell apart: the TYPE is the adapter's (a word of C), or the walk could not tell the TYPE of a declaration (`find` answers 2 for both). `typed` refuses an expression with no TYPE unless a door, or such a variable, stands anywhere inside it; then it is written as it stands, whatever rule another part of it breaks | `x@ := c.f()` where the left side is no place; an index that is no integer beside a door; a variable declared with a TYPE word the Builder does not know | defect: the two causes need two answers. The C compiler catches most, not all |
+| S2 | walk, `initial` | the declared value of an omitted input is written by `node` in the state of the CALLER: a name in it is looked up from the call, not from the declaration | a group with `a :int 1` and `b :int a + 1`, called from another group with `b` omitted | to confirm: "the expressions are evaluated once in their original context" (`html/LMX_semantics.en.md:1944`). With the fill read from the graph (the author, 20 December) this goes away for a ready value; it stays for a value that is a computation |
+| S3 | walk, `initial` (three `put(text '0')`) | an input that declares no value is written `0` in three places | any omitted input with no declared value | the same row as W4: by the lead's rule a default is a refusal; by the author's word of today the fill reads the place of the graph, and what an empty place gives is the rule of `uninit`, not `0` |
+| S4 | walk, `constant`; `kernel/lower.lm2:105-124` | the number of a group of literal places is written by inference, with no `const` in the source | every `Module\group\name` of the kernel | covered by my answer to the lead (PROGRAM-GRAPH, section 4): the groups get `const:`, the inference goes |
+
+Rows of the first reading that the working copy has repaired, as I read it: W1 to W3, W16, W17 (`bind_write`, with
+the notes `actual_label_unknown`, `actual_after_label`, `actual_extra`, `actual_twice`), W5 (`required_input`), W6
+(memory answers 2), W4 for a declaration cell, W7 (a caller outside the module passes the address of a local that
+holds the declared value), W8 (no bound of 64).
+
+**The statement writer is clean by what I read.** Every refusal of `l1_emit_stmt.lm2` goes through
+`refusal\refuse`, which sets `failed` (`:92-103`), and every text function that answers 0 sets `failed` at its
+caller; a statement that matches no form is refused (`not_a_statement`, `:794-795`).
+
+## Mix in the base code (the author's rule of 20 December)
+
+The author: «Mix будет надстройкой которая цепляется к узлам и к позиции внутри атома … надо четко отличать базовую
+функциональность от надстроек». For each place: does the base read a cell and leave it alone, or does it carry the
+logic of Mix?
+
+| # | Where | What the base does | Verdict |
+| --- | --- | --- | --- |
+| M1 | walk: `advance`, the loop of `bind_write`, `declaration` and `initial` (each tests `Printer\field\string_mark`) | a mark inside a string stands as a cell of its OWN after the literal, in the same list as the actuals or the cells of a declaration; every base consumer of that list has to pass it over, in four places today | the superstructure leaks into the base: a consumer that forgets the skip counts a mark as an actual. By the author's sentence the mark belongs on the atom (a position inside it), not beside it in the list. For the lead: this is the Reader's choice of where a mark is kept, and it is the one place where Mix shapes base code |
+| M2 | walk `statement` and `type` (`statement_mark`, `operand_mark`, `operand_string_mark`) | a mark that stands as a statement or as an operand is refused with a note | right: the base reads the kind of the cell and stops |
+| M3 | `l1_emit_expr.lm2:1345` | a disabled Structure writes nothing | right; it is the `#` of the grammar, not Mix |
+| M4 | the Reader: eleven refusals «form not written yet» that are Mix (Haiku's list, `dev/k3-work/haiku/P0-FALLBACK-FORMS.md`) | the base refuses them and the syntax checker gives them to P0 | right for the base. But it holds P0: by section 2 of BOOTSTRAP-LEAVES the old parser leaves before the accepted build, and a page with Mix then has no checker until the superstructure exists. For the lead to weigh |

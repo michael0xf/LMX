@@ -874,7 +874,7 @@ Walk:
             # the code of the root (R0): a Frame of a word that the root itself declares (a module, an `include`) writes nothing: a bare name whose declaration at this level is this cell is the declaration, a path
             # head is a call
             if: state\r0 != 0 && state\list = state\method && state\method\parent = 0 && name != 0 && Walk\lmx_text_to_int\among(name "return") = 0
-                if: Walk\lmx_text_to_int\among(name "include") != 0
+                if: Walk\lmx_text_to_int\among(name "include end") != 0
                     return: 0
                 declared_cell :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(state state\method name)
                 if: state\named = 1 && declared_cell = body

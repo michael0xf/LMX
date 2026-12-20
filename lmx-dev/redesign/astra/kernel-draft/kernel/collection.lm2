@@ -318,7 +318,6 @@ Collection:
             result :int state_thread\mark(state thread)
             if: result = 0
                 result := Collection\arena_thread\state\finish(state)
-            scratch\warm := 1
             return: result
         ---
     # the collection's scratch of an arena: one for the arena's life, rewound for each collection

@@ -1,0 +1,28 @@
+include: "<stdio.h>"
+
+# The Reader's own profile probe (the author's order: the graph is built once at start): read the big
+# source and build its graph, nothing else; the time goes to the Reader, the Parser and the Builder alone.
+ReaderProbe:
+    import: @layout
+    return: int
+    run:
+        Platform\text\line("reader probe: entered")
+        canonical :@KernelArena Message\chunk_size\open(8192U)
+        root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        if: canonical = 0
+            Platform\text\line("reader probe: no canonical")
+            return: 1
+        count :size_t 0U
+        raw :@char TestFile\root_path_out_count\read(root "big/l2_frontend_lower.lm2" @(count))
+        if: raw = 0 || count = 0U
+            Platform\text\line("reader probe: the source did not read")
+            return: 2
+        rounds :uint 0U
+        while: rounds < 1000U
+            document :@P0Document Reader\arena_source_count\read(canonical raw count)
+            if: document = 0
+                Platform\text\line("reader probe: no document")
+                return: 3
+            rounds += 1U
+        Platform\text\line("reader probe: 1000 documents built")
+        return: 0

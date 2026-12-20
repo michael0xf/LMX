@@ -1,0 +1,33 @@
+include: "<stdio.h>"
+
+# The graph of a program and the frames of its calls (CORE.md 0.7, the call semantics; PROGRAM-GRAPH-20261220): a place that the program names by an explicit path is the place of the graph,
+# written by `Module\group\place := v`; a call that leaves the input out takes the value of the graph, and what the call writes to its own input stays in its own frame.
+PlacesGraphCheck:
+    x:
+        x :int 3
+        return: int
+        read:
+            return: x
+        write:
+            x := 9
+            return: x
+    ---
+    return: int
+    run:
+        # the path reads the value the graph was built with
+        if: PlacesGraphCheck\x\x != 3
+            return: 1
+        # an explicit write changes the graph
+        PlacesGraphCheck\x\x := 5
+        if: PlacesGraphCheck\x\x != 5
+            return: 2
+        # the omitted input takes the value of the graph: 5
+        if: x\read() != 5
+            return: 3
+        # the call writes its own input, not the graph
+        if: x\write() != 9
+            return: 4
+        if: PlacesGraphCheck\x\x != 5
+            return: 5
+        Platform\text\line("graph places: PASS")
+        return: 0

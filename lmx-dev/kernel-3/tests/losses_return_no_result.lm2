@@ -1,0 +1,16 @@
+include: "<stdio.h>"
+
+# `return: x` in a method whose group declares no result. «`return: int` in DATA describes the requirement for an int result. Each activation obtains its own result when `return: value`
+# executes in CODE» (html LMX_semantics 1265) and a group with no result description gives none («No result can be obtained», :949). The method was emitted as a void function and the value was
+# dropped, the tool saying nothing. EXPECTED: the tool refuses this file, «a form is not written yet: return_no_result …  in LossesReturnNoResult\silent\give», exit 11; a program that runs
+# cannot hold the case, so the run is the refusal itself. Add `return: int` to the DATA of `silent` and it translates and prints «return result: PASS».
+LossesReturnNoResult:
+    silent:
+        give:
+            return: 5
+    ---
+    return: int
+    run:
+        silent\give()
+        Platform\text\line("return result: PASS")
+        return: 0

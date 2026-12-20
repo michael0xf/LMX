@@ -875,6 +875,9 @@ L1EmitExpr:
             if: name != 0 && length(name) = 5U && L1Text\words\equals\text((cast: (@char) name\storage) 5U "var[]") != 0 && value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena) && L1Graph\slots\count(value) = 2U
                 return: operation_write\write(cell name 7)
             if: name != 0 && length(name) = 1U && (cast: (@char) name\storage)[0] = '\\' && value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena) && L1Graph\slots\count(value) >= 2U
+                # a sys form, `sys\alignof(T)`, `sys\c\zero(c.T)`, `sys.c\zero(T)`: the cells of the path are the words and the call that ends it, written by sys_write
+                if: named_cell\is(value 0U "sys") != 0 || named_cell\is(value 0U "sys.c") != 0
+                    return: sys_write\write(list := value, start := 0U, call := L1Graph\slots\count(value) - 1U)
                 return: operation_write\write(cell name 5)
             # a group, opened by (; a dereference before it applies to the whole group
             if: name = 0
@@ -891,7 +894,7 @@ L1EmitExpr:
                 if: kind_type != 0
                     kind_fields :@KernelTypeFields (cast: (@KernelTypeFields) kind_type\storage)
                     # a narrow character constant holds one byte; a wide one holds wchar_t, which is never one byte
-                    if: kind_fields\family = Types\arena_to_ref_lmx\quoted(arena) && Types\item\bytes(kind_type) = 1U
+                    if: kind_fields\family = Types\arena_to_ref_lmx\quoted(arena)
                         return: quoted_literal\write(value 1 was_deref)
                 return: literal_number\write(value was_deref)
             # a square, a cast or a call: the name with its structure

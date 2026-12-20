@@ -10,8 +10,8 @@ d186bf38a…, the binaries 36e9bb5b…). The tool of that kernel for the fast lo
 
 State: **WIP** (the folder went to main at b166ad77b, whose message is the one of my share of 14:30 by my mistake; the README says the
 state). `sys.toLmx` writes the base grammar with the walk apart from the writer; the pair
-`fromLmx(toLmx(root)) = root` holds on 251 samples of three batches and on 78 of 90 of the fourth (one refusal of the writer, eleven texts
-the Reader itself refuses); the kernel's own graph is not run yet; the gates are not run.
+`fromLmx(toLmx(root)) = root` holds on 293 texts of four batches: 254 alike, none differs, none is refused by the writer, 39 are refused by
+the Reader itself; the kernel's own graph is not run yet; the gates are not run.
 
 ## THE ORDER AND THE DECISIONS OF THE AUTHOR (20 December, by the lead)
 
@@ -68,15 +68,16 @@ Not in this folder any more: `stub.lm2` with the pieces of the Thread (main's no
 | --- | --- | --- | --- | --- | --- |
 | `probe/samples.lm2` (i) | 73 | 73 | 0 | 0 | 0 |
 | `probe/samples_h.lm2` (h) | 48 | 30 | 0 | 0 | 18 |
-| `probe/samples_i.lm2` (i2) | 73 | 73 | 0 | 0 | 0 |
-| `probe/samples_t.lm2` (t: typed forms, dot paths, composites, squares, returns, methods) | 90 | 78 | 0 | 1 | 11 |
-| `probe/samples_k.lm2` (k: the forms of a call and of a head, skips, names with dots and in backticks, TYPE heads with squares) | 70 | 58 | 0 | 1 | 10 |
+| `probe/samples_t.lm2` (t: typed forms, dot paths, composites, squares, returns, methods) | 90 | 79 | 0 | 0 | 11 |
+| `probe/samples_k.lm2` (k: the forms of a call and of a head, skips, names with dots and in backticks, TYPE heads with squares, an index glued to an item) | 82 | 72 | 0 | 0 | 10 |
 
 The samples are in the VM's reach at `C:\Users\mtkra\AppData\Local\Temp\lmx_coder_assemble\probe\` (scratch, not of the repository) until they
-go into the corpus of the test. The one refusal of the writer: `a(1)[2]`, which the Reader makes a frame named `var[]` (the grammar names
-`var@` only); it goes to the lead. The texts the Reader refuses are its own «form not written yet»: a TYPE that is not a plain word
-(`f :int(a int) 1`, `x :int[3] 0`), a TYPE that does not begin with a word, a quoted text glued to what follows, a bracket glued to what is
-no word.
+go into the corpus of the test. The texts the Reader refuses are its own, and they go to Haiku by the lead's word: batch h holds eighteen
+meant negatives (a sign glued on the left only: `x *y`), the rest are «form not written yet»: a TYPE that is not a plain word (`f :int(a int)
+1`, `x :int[3] 0`, `x :@[2]int 0`, `y :type(sample) 0`), a TYPE that goes on after its squares in another form (`q :[](3)int 0`, `m :[2 3]int
+0`), a TYPE that does not begin with a word (`s :"text" 0`), a quoted text glued to what follows (`` `a b`\c ``, `` `a``b` ``), a bracket
+glued to what is no word (`a[1](2)`, `(a + b)(1)`), a dot that no word holds (`a(1).b`), a word glued after a closing bracket
+(`Point :: [2]int`).
 
 **What the Reader does, by the pair test (the writer follows it):**
 
@@ -91,6 +92,11 @@ no word.
   cell is the head of its TYPE with the colon); `p :[2]Point`, `z :[]@int` are declarations whose head of the TYPE is an atom named by a
   Structure of parts (`:`, then squares whose closer holds the word).
 - `x[0]@` and `a[1]@` are the frame `var@` over the square; `x++` the frame `var++`.
+- An index glued to an item that is no word, `a(1)[2]`, `(m)[i]`, `m[i][j]`, `f(a)[i]`, `(cast: (@char) x\storage)[0]`, is the frame
+  `var[]`: its first cell the item, the rest the contents of the bracket (reader.lm2:225–249). The lead (16:05): «`var[]` is no strange
+  spelling … a suffix operation as `var@` is. Write it, no refusal. … the Reader makes it outside of the table, and the writer may know
+  this one head by name». So the writer knows the head by name: the use is the suffix one, `[` opens before the second cell, the cells of
+  the index wait in the bracket, and no row of the table is asked of it.
 
 ## LESSONS ON THE WALK OF THE TOOL (by experiment; the tool of generation 2 walks only the methods reachable from the entry)
 
@@ -109,10 +115,14 @@ no word.
 8. A loop over the walk continues on `end` too: `while: step != GraphWalk\step\over && step != GraphWalk\step\short`.
 9. An `if:` whose body is only another `if:` is refused by the emitter of statements («a block needs its condition cells and a vertical
    body / at the name if»), and the message names no method.
+10. A head that stands outside the table of the signs (`var[]`) has no row: every use of a row asks first whether there is one. A suffix
+    sign reads `row\priority` before it looks at anything else, and a null row took the native down with a segmentation fault.
+11. A list of the tool is silent when it is empty: a run over no case says PASS. Count the cases (`=== case`) before the verdict is read.
+12. A sample file is cut by lines that hold only `===`: a block appended to it begins and ends with that line, or two samples melt into one.
 
 ## The runs
 
-- 20 December, 13:30–16:40: the pair test by the tool `lmx-gen2-main373c` on the five batches above, in `/tmp/k3-coder-text` (deleted when
-  read). Each run: the tool silent, TinyCC 0, the native 0.04 s, 2 MiB.
+- 20 December, 13:30–16:30: the pair test by the tool `lmx-gen2-main373c` on the four batches above, in `/tmp/k3-coder-text` (deleted when
+  read). Each run: the tool silent, TinyCC 0, the native under 0.05 s, 2 MiB.
 - Not run yet with this folder: the kernel's own files as cases, the corpus of reader_check, the gates (printer, lower_draft, the
   generations from `/tmp/k3-coder-tools/lmx-gen1-main373c` by `LMX_GENERATIONS_FROM_BINARY`).

@@ -41,6 +41,8 @@ Writer:
         opened :int 8
         # the last cell of a head is the block of its body
         block :int 16
+        # an operation headed var[]: an item that is no word with its index glued after it, a(1)[2]; [ opens before the second cell
+        index :int 32
     # why a cell has no text: the writer fails with the number, and with the kind of the cell added where the kind has no form
     failure:
         memory :int 1
@@ -184,6 +186,14 @@ Writer:
                     Printer\state\space(state\page)
                 return
             if: role = Writer\role\operation
+                if: (form\flags & Writer\flag\index) != 0
+                    # the index of an item: its bracket opens before the second cell, a comma ends the cell of a longer index
+                    if: at = 1U
+                        Printer\state_word\write(state\page "[")
+                    if: at > 1U
+                        Printer\state_word\write(state\page ",")
+                        Printer\state\space(state\page)
+                    return
                 if: form\use = Writer\use\path
                     if: at != 0U
                         if: Writer\state_to_int\dotted(state) != 0
@@ -246,7 +256,9 @@ Writer:
                 end :size_t 0U
                 if: SquareParts\arena_square_end_to_int\view(state\page\arena form\node @end) != SquareParts\status\present
                     Printer\state_word\write(state\page "]")
-            if: form\role = Writer\role\operation && form\use = Writer\use\suffix
+            if: (form\flags & Writer\flag\index) != 0
+                Printer\state_word\write(state\page "]")
+            if: form\role = Writer\role\operation && form\use = Writer\use\suffix && (form\flags & Writer\flag\index) = 0
                 if: Writer\state_to_int\dotted(state) != 0
                     state\page\failed := Writer\failure\name
                 else:
@@ -318,6 +330,7 @@ Writer:
             arena :@KernelArena state\page\arena
             slot :@@ state\walk\slot
             kind :int state\walk\kind
+            name :@KernelLmx state\walk\name
             Writer\state_form\room(state)
             if: state\page\failed != 0
                 return
@@ -354,6 +367,8 @@ Writer:
                 form\use := Writer\arena_slot_list_to_int\operation(arena slot state\signs)
                 if: form\use != 0
                     form\role := Writer\role\operation
+                    if: Writer\arena_name_to_int\index(arena name) != 0
+                        form\flags := form\flags | Writer\flag\index
                 else:
                     if: Printer\arena_wrapper\assigned(arena slot) != 0
                         form\role := Writer\role\assigned
@@ -506,6 +521,11 @@ Writer:
                 if: own = 0 && Printer\arena_wrapper\assigned(arena state\walk\slot) != 0
                     state\page\failed := Writer\failure\shape
                     return
+            # the index of an item that is no word stands in its bracket: no sign climbs out of it
+            if: (parent\flags & Writer\flag\index) != 0 && at != 0U
+                form\outer := parent\node
+                form\stopped := 1
+                return
             if: use = Writer\use\prefix || (use = Writer\use\two && at = 1U) || (use = Writer\use\conditional && at != 0U)
                 # an operand that waits
                 form\outer := parent\node
@@ -524,6 +544,8 @@ Writer:
             if: own = 0
                 return
             above :@ExpressionSign Writer\arena_node_list_to_ref_sign\row(arena state\signs parent\node)
+            if: above = 0
+                return
             gives :int 1
             if: use != Writer\use\path || length(parent\node) <= 2U
                 gives := Writer\arena_node_use_row_to_int\gives(arena state\signs state\walk\place use above)
@@ -637,6 +659,9 @@ Writer:
                     return: 0
                 i := i + 1U
             return: 1
+        # whether a name is the head var[]: the index of an item that is no word, which the Reader makes outside the table of the signs
+        index:
+            return: Printer\arena_name_word\equals(arena name "var[]") != 0
     ---
     state_to_int:
         state :@WriterState
@@ -724,6 +749,9 @@ Writer:
             name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) node))
             if: name = 0 || Printer\arena_name\composite(arena name) != 0
                 return: 0
+            # the index of an item that is no word is a suffix operation, as var@ is: its first cell the item, the rest the contents of its bracket
+            if: length(node) >= 2U && Writer\arena_name_to_int\index(arena name) != 0
+                return: Writer\use\suffix
             row :@ExpressionSign Operations\list_name_to_ref_sign\row(list name)
             if: row = 0
                 return: 0
@@ -783,9 +811,10 @@ Writer:
         stopped :int
         return: int
         # whether the operation node gives up the operand that a sign of this use and row climbs from, as the rules of Operations ascend say: where it does, the sign
-        # takes node, and the tree above changes; 0 where node is none or no sign climbs through it (the first branch of a conditional)
+        # takes node, and the tree above changes; 0 where node is none, where row is none (the head var[] stands outside the table of the signs: its item is complete
+        # and nothing climbs through it) or no sign climbs through it (the first branch of a conditional)
         takes:
-            if: node = 0 || stopped != 0
+            if: node = 0 || stopped != 0 || row = 0
                 return: 0
             held :int Operations\list_node_to_int\strength(list node)
             if: use = Writer\use\suffix

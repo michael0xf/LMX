@@ -2,8 +2,9 @@ include: "<stddef.h>"
 
 # coder: the proof of the pair sys\toLmx / sys\fromLmx. Every text build/probe/cases/list.txt names by a line is read as sys\fromLmx reads it (the Reader, then
 # the Builder, in place), written by the writer of sys\toLmx, and read again; the two graphs are compared cell by cell: the TYPE of every cell, its name and its
-# value, a Structure under a Structure. A text the Reader refuses is passed over with its message. For every text the written text is printed; where the graphs differ,
-# the first difference with the cells about it in both; at the end the census of the cells of the graphs read first, by their kind.
+# value, a Structure under a Structure. A text the Reader refuses is passed over with its message. For every text the graph read first is printed on one line (every
+# cell by its kind in <> and its name, a Structure name{cells}, a group (cells), a square name[cells]) and then the text written; where the pair fails, the two graphs
+# are printed the same way and the cell it failed on is in brackets; at the end the census of the cells of the graphs read first, by their kind.
 # Exit: 0 where every text that reads is written and read back into an equal graph; 1 where one is not written, is not read back or differs; 2 where there is no
 # list or no arena; 3 where memory is short.
 Pair:

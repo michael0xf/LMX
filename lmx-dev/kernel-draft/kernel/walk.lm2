@@ -685,7 +685,7 @@ Walk:
                 return: 0
             # the head of a Frame that is none of the words that make it hold declarations (a modifier, a TYPE of the system, a run of @ over a word, a head of parts) holds none: told by the word, with no
             # classification of it and no reading of the body (the closed set of the system TYPEs is the 33 spellings of Types system; the modifiers those of Binding arena_name_to_int modifier)
-            if: levels = 0U && Builder\word\ats(head) = 0U && Walk\lmx_text_to_int\among(head "const context required immutable independent uninit") = 0 && Walk\lmx_text_to_int\among(head "void bool char schar uchar short ushort int uint long ulong longlong ulonglong float double ldouble size_t ptrdiff_t intptr_t uintptr_t wchar_t int8_t uint8_t int16_t uint16_t int32_t uint32_t int64_t uint64_t byte sbyte ssize_t lmx") = 0 && Printer\arena_name\composite(arena head) = 0 && Binding\arena_name_to_int\door(arena head) = 0
+            if: levels = 0U && Builder\word\ats(head) = 0U && Walk\lmx_text_to_int\among(head "const context required immutable independent uninit") = 0 && Walk\lmx_text_to_int\among(head "void bool char schar uchar short ushort int uint long ulong longlong ulonglong float double ldouble size_t ptrdiff_t intptr_t uintptr_t wchar_t int8_t uint8_t int16_t uint16_t int32_t uint32_t int64_t uint64_t byte sbyte ssize_t lmx") = 0 && Printer\arena_name\composite(arena head) = 0 && Walk\state_door_to_ref_lmx\layout(state head) = 0
                 return: 0
             if: Printer\arena_place\field(arena above) != Printer\field\frame
                 return: 0
@@ -718,18 +718,10 @@ Walk:
                     type := Walk\state_head_to_ref_lmx\structure(state head)
                 else:
                     type := Walk\state_head_to_ref_lmx\pointed(state head)
-                    # a head that is a TYPE of C, `c.timespec:`, names the record of a layout by its tail (Binding door: «a door names a TYPE where its tail is a record of a layout»): the Structure of the root that has that name (layout.lm2) is the TYPE
-                    door_at :size_t (cast: (size_t) Binding\arena_name_to_int\door(arena head))
-                    if: type = 0 && door_at != 0U && door_at < length(head)
-                        door_tail :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) head\storage) + door_at length(head) - door_at)
-                        if: door_tail != 0
-                            door_found :@KernelLmx Walk\state_name_to_ref_lmx\structure(state door_tail)
-                            if: door_found != 0
-                                type := Walk\state_owner_to_ref_lmx\described(state door_found)
             known :int 1
             if: type = 0 || status != 0
                 # a head that is a TYPE of C (a door path `c.timespec:`) declares its names though the walk knows no TYPE for it: the names are found, the TYPE is not told
-                if: levels = 0U && Binding\arena_name_to_int\door(arena head) = 0
+                if: levels = 0U && Walk\state_door_to_ref_lmx\layout(state head) = 0
                     return: 0
                 known := 2
             else:
@@ -967,7 +959,7 @@ Walk:
                 if: LowerOut\text_word_to_int\add(text ",\n") != 0
                     return: 2
                 return: 0
-            if: Binding\arena_name_to_int\door(arena name) != 0
+            if: Binding\arena_name_to_int\door(arena name) != 0 && Walk\state_door_to_ref_lmx\layout(state name) = 0
                 LowerOut\text_count_to_int\spaces(text indent)
                 called :int Walk\state_slot_indent_text_to_int\expression(state slot indent text)
                 if: called != 0
@@ -1009,7 +1001,7 @@ Walk:
                 return: 3
             status :int 0
             type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0)
-            if: levels = 0U && (type = 0 || status != 0)
+            if: levels = 0U && (type = 0 || status != 0) && Walk\state_door_to_ref_lmx\layout(state head) = 0
                 return: 3
             members :@@ (cast: (@@) block\storage)
             at :size_t 0U
@@ -2062,6 +2054,38 @@ Walk:
                     state\rule := "a name that two Structures of one level hold is ambiguous without an occurrence (B5)"
                     return: 0
                 holder := holder\parent
+            return: 0
+    ---
+    state_door_to_ref_lmx:
+        state :@WalkState
+        head :@KernelLmx
+        return: @KernelLmx
+        # the record of a layout that a door head names by its tail (`c.timespec:` names `timespec`, a Structure of the module `layout` at the root: Binding door, «a door names a TYPE where its tail is a record of
+        # a layout»); 0 where the head is no door or its tail names none: a block headed by such a word declares, any other door is a function of C that the block calls
+        layout:
+            arena :@KernelArena state\arena
+            from :size_t (cast: (size_t) Binding\arena_name_to_int\door(arena head))
+            if: from = 0U || from >= length(head)
+                return: 0
+            tail :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) head\storage) + from length(head) - from)
+            registry :@KernelLmx Names\arena_bytes_count\intern(arena "layout" 6U)
+            root :@KernelLmx state\method
+            if: tail = 0 || registry = 0 || root = 0
+                return: 0
+            while: root\parent != 0
+                root := root\parent
+            modules :@@ (cast: (@@) root\storage)
+            at :size_t 0U
+            while: at < length(root)
+                if: Names\arena_slot\lookup(arena modules + at) = registry && Printer\arena_place\field(arena modules + at) = Printer\field\frame
+                    holder :@KernelLmx (cast: (@KernelLmx) (modules + at)@)
+                    records :@@ (cast: (@@) holder\storage)
+                    member :size_t 0U
+                    while: member < length(holder)
+                        if: Names\arena_slot\lookup(arena records + member) = tail && Printer\arena_place\field(arena records + member) = Printer\field\frame
+                            return: (cast: (@KernelLmx) (records + member)@)
+                        member := member + 1U
+                at := at + 1U
             return: 0
     ---
     state_head_to_ref_lmx:

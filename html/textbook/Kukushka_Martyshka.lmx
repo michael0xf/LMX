@@ -1,11 +1,116 @@
-# Кукушка учит Мартышку программировать — учебная мастерская (полный DATA-модуль).
-# Не самостоятельная точка входа: Application\Launch\start(environment) вызывает профиль окружения.
-# Договор сцены, сообщений и профиля — Kukushka_Martyshka.md#workshop.
-# Синий и Рыжий — два Painter; Кукушка и Мартышка смотрят на экран.
-# Синтаксис сверяется службой lmx-dev (JS frontend); компиляция и запуск не проверялись.
-
+# Кукушка учит Мартышку программировать
+# Для первых опытов мастерская даёт нам перо и команду walk.
 Application:
-    # --- Общие библиотечные отказы ---
+    Lesson:
+        walk :@
+        one:
+            walk(4.0 90)
+        square:
+            walk(4.0 90)
+            walk(4.0 90)
+            walk(4.0 90)
+            walk(4.0 90)
+        larger:
+            distance :double 4.0
+            distance := 8.0
+            walk(distance 90)
+            walk(distance 90)
+            walk(distance 90)
+            walk(distance 90)
+        twice:
+            distance :double 4.0
+            for: (i :int 0) (i < 8) (i := i + 1)
+                walk(distance 90)
+    # Здесь у нас пока только два маршрута.
+    Polygon:
+        walk :@
+        corners :int
+        draw:
+            if: corners != 3 && corners != 4
+                return
+            turn :int 90
+            if: corners = 3
+                turn := 120
+            for: (i :int 0) (i < corners) (i := i + 1)
+                walk(4.0 turn)
+    Square:
+        corners :int 4
+        turn :int 90
+        distance :double 4.0
+    Triangle:
+        distance :double 4.0
+        corners :int 3
+        turn :int 120
+        note :[]char "три стороны"
+    Shape:
+        corners :int
+        turn :int
+        distance :double
+    Drawer:
+        walk :@
+        shape :@Shape
+        draw:
+            for: (i :int 0) (i < shape\corners) (i := i + 1)
+                walk(shape\distance shape\turn)
+    ShapeCheck:
+        candidate :@Shape
+        return: int
+        check:
+            if: candidate = 0
+                return: 0
+            if: candidate\distance <= 0.0
+                return: 0
+            if: candidate\corners < 3 || candidate\corners > 360
+                return: 0
+            if: candidate\turn < 1 || candidate\turn > 120
+                return: 0
+            return: candidate\corners * candidate\turn = 360
+    Checked:
+        figure :@Shape
+        return: @Shape
+        select:
+            chosen :@Shape
+            test: chosen @(ShapeCheck\check)
+            chosen := figure
+            return: chosen
+    # У каждого маршрута свой журнал прибытий.
+    Flight:
+        away :int 0
+        arrivals :size_t 0
+    Observation:
+        flight :@Flight
+        departure :int
+        atHome :int
+        record:
+            if: departure
+                flight\away := 1
+                return
+            if: atHome && flight\away
+                flight\arrivals += 1
+                flight\away := 0
+    FlightTest:
+        return: int
+        run:
+            flight :@Flight (merge(@Flight, ()))
+            for: (i :int 0) (i < 9) (i := i + 1)
+                Observation\record(flight 0 1)
+            if: flight\arrivals != 0
+                return: 0
+            Observation\record(flight 1 0)
+            for: (i :int 0) (i < 9) (i := i + 1)
+                Observation\record(flight 0 1)
+                Observation\record(flight 0 0)
+            if: flight\arrivals != 1
+                return: 0
+            Observation\record(flight 1 0)
+            Observation\record(flight 0 1)
+            return: flight\arrivals = 2
+    ScaledAngle:
+        base :int
+        k :int
+        return: int
+        compute:
+            return: base * k
     LibraryFailures:
         FxArity
         FxIndex
@@ -15,67 +120,225 @@ Application:
         ReceiverIndex
         SequenceElement
         SequenceSize
-    # --- Подписи, которые книга подставляет через partial ---
     AngleInput:
-        int: k
+        k :int
         return: int
         throws: copy(@LibraryFailures)
-    KeyInput:
-        int: key
+    Angles:
         return: int
-        throws: copy(@LibraryFailures)
-    RadiansToDouble:
-        double: radians
-        return: double
-    # --- Геометрия сцены (принадлежит экрану) ---
+        compare:
+            throws: copy(@LibraryFailures)
+            angle90 :@AngleInput partial(@(ScaledAngle\compute), prefix := (90))
+            angle120 :@AngleInput partial(@(ScaledAngle\compute), prefix := (120))
+            first :int angle90(1)
+            third :int angle90(3)
+            full :int angle120(3)
+            return: full - third = first
+    # Отрезок помнит оба конца. Перо помнит, откуда вести следующий.
     Segment:
-        double: x1 0.0
-        double: y1 0.0
-        double: x2 0.0
-        double: y2 0.0
+        x1 :double 0.0
+        y1 :double 0.0
+        x2 :double 0.0
+        y2 :double 0.0
     Pen:
-        double: x 0.0
-        double: y 0.0
-        int: heading 0
-        uint: color 0U
-        @: owner 0
-        int: active 1
-        int: awaitingPaint 0
-        []@: segments []
-    StepInput:
-        @Pen: pen
-        throws: copy(@LibraryFailures)
-    ScaledAngle:
-        int: base
-        int: k
-        return: int
-        compute:
-            return: base * k
-    # Corner: один шаг пера — как walk в уроках.
+        x :double 0.0
+        y :double 0.0
+        heading :int 0
+        segments :[]@Segment []
+    Trig:
+        radians :double
+        return: double
+    # Направление отсчитывается от оси X. Ось Y идёт вниз.
     Corner:
-        @RadiansToDouble: sine
-        @RadiansToDouble: cosine
-        double: distance
-        int: turn
-        @Pen: pen
+        sine :@Trig
+        cosine :@Trig
+        distance :double
+        turn :int
+        pen :@Pen
         walk:
             throws: copy(@LibraryFailures)
-            double: radians pen\heading * 3.141592653589793 / 180.0
-            double: x2 pen\x + distance * cosine(radians)
-            double: y2 pen\y + distance * sine(radians)
-            @Segment: segment (merge(@Segment, ()))
-            segment\x1 := pen\x
-            segment\y1 := pen\y
-            segment\x2 := x2
-            segment\y2 := y2
-            append(@pen\segments [segment])
-            pen\x := x2
-            pen\y := y2
+            degrees :double pen\heading
+            radians :double degrees * 3.141592653589793 / 180.0
+            line :@Segment (merge(@Segment, ()))
+            line\x1 := pen\x
+            line\y1 := pen\y
+            line\x2 := pen\x + distance * cosine(radians)
+            line\y2 := pen\y + distance * sine(radians)
+            append(@(pen\segments) [line])
+            pen\x := line\x2
+            pen\y := line\y2
             pen\heading := (pen\heading + turn) % 360
-    # --- Клавиатура: Escape как код 27 ---
+    # Сначала оставляем свободными три входа, затем одно перо.
+    StrokeInput:
+        distance :double
+        turn :int
+        pen :@Pen
+        throws: copy(@LibraryFailures)
+    StepInput:
+        pen :@Pen
+        throws: copy(@LibraryFailures)
+    Route:
+        corners :int 0
+        distance :double 0.0
+        angleOf :@AngleInput 0
+        stroke :@StrokeInput 0
+        side :int 1
+        previousAngle :int 0
+        moves :[]@StepInput []
+    Preparation:
+        shape :@Shape
+        sine :@Trig
+        cosine :@Trig
+        return: @Route
+        make:
+            throws: copy(@LibraryFailures)
+            figure :@Shape Checked\select(shape)
+            route :@Route (merge(@Route, ()))
+            route\corners := figure\corners
+            route\distance := figure\distance
+            route\angleOf := partial(@(ScaledAngle\compute), prefix := (figure\turn))
+            route\stroke := partial(@(Corner\walk), prefix := (sine cosine))
+            return: route
+    NextMove:
+        route :@Route
+        return: @StepInput
+        prepare:
+            throws: copy(@LibraryFailures)
+            target :int route\angleOf(route\side)
+            turn :int target - route\previousAngle
+            action :@StepInput partial(route\stroke, prefix := (route\distance turn))
+            append(@(route\moves) [action])
+            route\previousAngle := target
+            route\side += 1
+            if: route\side > route\corners
+                route\side := 1
+                route\previousAngle := 0
+            return: action
+    Rehearsal:
+        route :@Route
+        pen :@Pen
+        draw:
+            throws: copy(@LibraryFailures)
+            for: (i :int 0) (i < route\corners) (i := i + 1)
+                action :@StepInput NextMove\prepare(route)
+                action(pen)
+        replay:
+            throws: copy(@LibraryFailures)
+            for: (i :size_t 0) (i < length(route\moves)) (i := i + 1)
+                action :@StepInput route\moves[i]
+                action(pen)
+    # У каждого рисовальщика на экране своя стоянка.
+    Track:
+        owner :@ 0
+        pen :@Pen 0
+        flight :@Flight 0
+        color :uint 0U
+        homeX :double 0.0
+        homeY :double 0.0
+        awaitingPaint :int 0
+    Reading:
+        track :@Track
+        departure :int
+        take:
+            dx :double track\pen\x - track\homeX
+            dy :double track\pen\y - track\homeY
+            atHome :int dx * dx + dy * dy <= 0.0625
+            Observation\record(track\flight departure atHome)
+    Totals:
+        segments :size_t 0
+        arrivals :size_t 0
+    TrackLookup:
+        screen :@
+        owner :@
+        return: @Track
+        find:
+            for: (i :size_t 0) (i < length(screen\tracks)) (i := i + 1)
+                track :@Track screen\tracks[i]
+                if: track\owner = owner
+                    return: track
+            return: 0
+    Screen:
+        tracks :[]@Track []
+        window :@ 0
+        Registration:
+            owner :@
+            window :@
+            x :double
+            y :double
+            color :uint
+            add:
+                throws: copy(@LibraryFailures)
+                screen :@ parent(\)
+                track :@Track (merge(@Track, ()))
+                track\owner := owner
+                track\color := color
+                track\homeX := x
+                track\homeY := y
+                track\pen := merge(@Pen, ())
+                track\pen\x := x
+                track\pen\y := y
+                track\flight := merge(@Flight, ())
+                append(@(screen\tracks) [track])
+                screen\window := window
+                window\requestPaint()
+                post:
+                    ask:
+                        owner\Next\step()
+        Walk:
+            owner :@
+            action :@StepInput
+            departure :int
+            apply:
+                throws: copy(@LibraryFailures)
+                screen :@ parent(\)
+                track :@Track TrackLookup\find(screen owner)
+                if: track = 0
+                    return
+                action(track\pen)
+                Reading\take(track departure)
+                track\awaitingPaint := 1
+                screen\window\requestPaint()
+        Frame:
+            canvas :@
+            paint:
+                screen :@ parent(\)
+                canvas\clear()
+                for: (i :size_t 0) (i < length(screen\tracks)) (i := i + 1)
+                    track :@Track screen\tracks[i]
+                    pen :@Pen track\pen
+                    for: (j :size_t 0) (j < length(pen\segments)) (j := j + 1)
+                        line :@Segment pen\segments[j]
+                        canvas\line(line\x1 line\y1 line\x2 line\y2 track\color)
+                    canvas\marker(pen\x pen\y pen\heading track\color)
+                # Повторная перерисовка не даёт второго разрешения.
+                for: (i :size_t 0) (i < length(screen\tracks)) (i := i + 1)
+                    track :@Track screen\tracks[i]
+                    if: track\awaitingPaint
+                        track\awaitingPaint := 0
+                        post:
+                            ask:
+                                track\owner\Next\step()
+        Retirement:
+            owner :@
+            return: @Totals
+            finish:
+                screen :@ parent(\)
+                track :@Track TrackLookup\find(screen owner)
+                totals :@Totals (merge(@Totals, ()))
+                if: track = 0
+                    return: totals
+                totals\segments := length(track\pen\segments)
+                totals\arrivals := track\flight\arrivals
+                track\awaitingPaint := 0
+                track\owner := 0
+                return: totals
+    KeyInput:
+        key :int
+        return: int
+        throws: copy(@LibraryFailures)
     EscapeRule:
-        @: target
-        int: key
+        target :@
+        key :int
         return: int
         handle:
             if: key != 27
@@ -85,254 +348,168 @@ Application:
                     target\Stop\finish()
             return: 1
     Keyboard:
-        []@KeyInput: handlers []
-        int: escapeSeen 0
+        handlers :[]@KeyInput []
+        escapeSeen :int 0
         Registration:
-            @KeyInput: rule
+            rule :@KeyInput
             add:
                 throws: copy(@LibraryFailures)
-                @: keyboard parent(node)
-                if: keyboard\escapeSeen && rule(27)
-                    return
-                append(@keyboard\handlers [rule])
+                keyboard :@ parent(\)
+                if: keyboard\escapeSeen
+                    if: rule(27)
+                        return
+                append(@(keyboard\handlers) [rule])
         Event:
-            int: key
+            key :int
             accept:
                 throws: copy(@LibraryFailures)
-                @: keyboard parent(node)
+                keyboard :@ parent(\)
                 if: key = 27
                     keyboard\escapeSeen := 1
-                size_t: i 0
+                i :size_t 0
                 while: i < length(keyboard\handlers)
-                    @KeyInput: rule keyboard\handlers[i]
+                    rule :@KeyInput keyboard\handlers[i]
                     if: rule(key)
-                        deleteAt(@keyboard\handlers i, i + 1)
+                        deleteAt(@(keyboard\handlers) i, i + 1)
                     else:
-                        i := i + 1
-    PenLookup:
-        @: screen
-        @: owner
-        return: @Pen
-        find:
-            for: (size_t: i 0) (i < length(screen\pens)) (i := i + 1)
-                @Pen: pen screen\pens[i]
-                if: pen\owner = owner
-                    return: pen
-            return: 0
-    # --- Экран: перья, кадр, завершение ---
-    Screen:
-        []@: pens []
-        @: window 0
-        Registration:
-            @: owner
-            @: window
-            double: x
-            double: y
-            uint: color
-            add:
-                throws: copy(@LibraryFailures)
-                @: screen parent(node)
-                @Pen: pen (merge(@Pen, ()))
-                pen\owner := owner
-                pen\x := x
-                pen\y := y
-                pen\color := color
-                append(@screen\pens [pen])
-                screen\window := window
-                window\requestPaint()
-                post:
-                    ask:
-                        owner\Next\step()
-        Walk:
-            @: owner
-            @StepInput: action
-            apply:
-                throws: copy(@LibraryFailures)
-                @: screen parent(node)
-                @Pen: pen PenLookup\find(screen owner)
-                if: pen = 0
-                    return
-                if: pen\active = 0
-                    return
-                action(pen)
-                pen\awaitingPaint := 1
-                screen\window\requestPaint()
-        Frame:
-            @: canvas
-            paint:
-                throws: copy(@LibraryFailures)
-                @: screen parent(node)
-                canvas\clear()
-                for: (size_t: i 0) (i < length(screen\pens)) (i := i + 1)
-                    @Pen: pen screen\pens[i]
-                    for: (size_t: j 0) (j < length(pen\segments)) (j := j + 1)
-                        @Segment: segment pen\segments[j]
-                        canvas\line(segment\x1 segment\y1 segment\x2 segment\y2 pen\color)
-                    canvas\marker(pen\x pen\y pen\heading pen\color)
-                for: (size_t: i 0) (i < length(screen\pens)) (i := i + 1)
-                    @Pen: pen screen\pens[i]
-                    if: pen\active && pen\awaitingPaint
-                        pen\awaitingPaint := 0
-                        post:
-                            ask:
-                                pen\owner\Next\step()
-        Retirement:
-            @: owner
-            return: size_t
-            finish:
-                @: screen parent(node)
-                @Pen: pen PenLookup\find(screen owner)
-                if: pen = 0
-                    return: 0
-                pen\active := 0
-                pen\awaitingPaint := 0
-                pen\owner := 0
-                return: length(pen\segments)
-    # --- Рисовальщик: история шагов и почтовый цикл ---
+                        i += 1
+    # Собственные данные одного исполнителя.
     Painter:
-        @: selfAddress 0
-        @: screen 0
-        @: journal 0
-        @: output 0
-        @[]char: label 0
-        @AngleInput: angleOf 0
-        double: distance 4.0
-        int: k 1
-        int: previousAngle 0
-        int: started 0
-        int: stopping 0
-        size_t: drawn 0
-        []@: moves []
+        selfAddress :@ 0
+        screen :@ 0
+        journal :@ 0
+        output :@ 0
+        label :@[]char 0
+        route :@Route 0
+        started :int 0
+        stopping :int 0
         Start:
-            @: selfAddress
-            @: keyboard
-            @: screen
-            @: journal
-            @: window
-            @: output
-            @[]char: label
-            uint: color
-            double: x
-            double: y
-            @AngleInput: angleOf
-            @RadiansToDouble: sine
-            @RadiansToDouble: cosine
+            selfAddress :@
+            screen :@
+            keyboard :@
+            journal :@
+            window :@
+            output :@
+            label :@[]char
+            route :@Route
+            x :double
+            y :double
+            color :uint
             begin:
                 throws: copy(@LibraryFailures)
-                @: q parent(node)
-                if: q\started
+                painter :@ parent(\)
+                if: painter\started
                     return
-                q\started := 1
-                q\selfAddress := selfAddress
-                q\screen := screen
-                q\journal := journal
-                q\output := output
-                q\label := label
-                q\angleOf := angleOf
-                @: prototype partial(@Corner\walk, prefix := (sine cosine))
-                append(@q\moves [prototype])
-                @KeyInput: rule partial(@EscapeRule\handle, prefix := (selfAddress))
+                painter\started := 1
+                painter\selfAddress := selfAddress
+                painter\screen := screen
+                painter\journal := journal
+                painter\output := output
+                painter\label := label
+                painter\route := route
+                rule :@KeyInput partial(@(EscapeRule\handle), prefix := (selfAddress))
+                # И при ранней остановке экран получит заявку на перо первой.
                 post:
                     ask:
-                        keyboard\Registration\add(rule)
                         screen\Registration\add(selfAddress window x y color)
+                        keyboard\Registration\add(rule)
         Next:
             step:
                 throws: copy(@LibraryFailures)
-                @: q parent(node)
-                if: q\stopping
+                painter :@ parent(\)
+                if: painter\stopping
                     return
-                int: target q\angleOf(q\k)
-                int: turn target - q\previousAngle
-                @StepInput: action partial(q\moves[0], prefix := (q\distance turn))
-                append(@q\moves [action])
+                # prepare передвинет счётчик, поэтому смотрим на него заранее.
+                departure :int painter\route\side = 1
+                action :@StepInput NextMove\prepare(painter\route)
                 post:
                     ask:
-                        q\screen\Walk\apply(q\selfAddress action)
-                q\previousAngle := target
-                q\k := q\k + 1
+                        painter\screen\Walk\apply(painter\selfAddress action departure)
         Stop:
             finish:
-                @: q parent(node)
-                if: q\stopping
+                painter :@ parent(\)
+                if: painter\stopping
                     return
-                q\stopping := 1
+                painter\stopping := 1
                 post:
                     ask:
-                        q\screen\Retirement\finish(q\selfAddress)
+                        painter\screen\Retirement\finish(painter\selfAddress)
                     answer:
-                        q\selfAddress\Retired\report
+                        painter\selfAddress\Retired\report
         Retired:
-            size_t: segmentCount
+            totals :@Totals
             report:
-                @: q parent(node)
-                q\drawn := segmentCount
+                painter :@ parent(\)
                 post:
                     ask:
-                        q\journal\Report\accept(q\label q\output q\drawn)
+                        painter\journal\Report\accept(painter\label painter\output totals)
                 success := 1
     Journal:
-        size_t: received 0
-        size_t: totalSegments 0
+        received :int 0
+        segments :size_t 0
+        arrivals :size_t 0
         Report:
-            @[]char: label
-            @: output
-            size_t: segmentCount
+            label :@[]char
+            output :@
+            totals :@Totals
             accept:
-                @: journal parent(node)
-                output\line(label "рисунок сохранён")
-                journal\totalSegments := journal\totalSegments + segmentCount
-                journal\received := journal\received + 1
+                journal :@ parent(\)
+                output\line(label "рисунок сохранён" totals\segments totals\arrivals)
+                journal\segments += totals\segments
+                journal\arrivals += totals\arrivals
+                journal\received += 1
                 if: journal\received = 2
                     success := 1
+    # Мастерская вызывает Application\Launch\start(environment).
     Launch:
-        @: environment
-        int: started 0
+        environment :@
+        started :int 0
         start:
             throws: copy(@LibraryFailures)
-            if: node\started
+            if: \started
                 return
-            node\started := 1
-            @: journal environment\lifecycle\startChild(@Journal, lane := environment\lanes\worker)
-            @: screen environment\lifecycle\startChild(@Screen, lane := environment\lanes\ui)
-            @: keyboard environment\lifecycle\startChild(@Keyboard, lane := environment\lanes\ui)
-            @: blue environment\lifecycle\startChild(@Painter, lane := environment\lanes\worker)
-            @: orange environment\lifecycle\startChild(@Painter, lane := environment\lanes\worker)
-            @: window environment\graphics\open("Кукушка учит Мартышку программировать")
+            \started := 1
+            sine :@Trig environment\sine
+            cosine :@Trig environment\cosine
+            square :@Route Preparation\make(@Square sine cosine)
+            triangle :@Route Preparation\make(@Triangle sine cosine)
+            worker :@ environment\lanes\worker
+            ui :@ environment\lanes\ui
+            life :@ environment\lifecycle
+            journal :@ life\startChild(@Journal, lane := worker)
+            screen :@ life\startChild(@Screen, lane := ui)
+            keyboard :@ life\startChild(@Keyboard, lane := ui)
+            blue :@ life\startChild(@Painter, lane := worker)
+            orange :@ life\startChild(@Painter, lane := worker)
+            window :@ environment\graphics\open("Кукушка учит Мартышку программировать")
             window\attach(screen keyboard)
-            []char: blueName "Синий"
-            []char: orangeName "Рыжий"
-            @AngleInput: angle90 partial(@ScaledAngle\compute, prefix := (90))
-            @AngleInput: angle120 partial(@ScaledAngle\compute, prefix := (120))
+            blueName :[]char "Синий"
+            orangeName :[]char "Рыжий"
             post:
                 ask:
                     blue\Start\begin(
                         selfAddress := blue
-                        keyboard := keyboard
                         screen := screen
+                        keyboard := keyboard
                         journal := journal
                         window := window
                         output := environment\output
                         label := @blueName
-                        color := 0x3388FFU
+                        route := square
                         x := -6.0
                         y := 0.0
-                        angleOf := angle90
-                        sine := environment\sine
-                        cosine := environment\cosine
+                        color := 0x3388FFU
                     )
                     orange\Start\begin(
                         selfAddress := orange
-                        keyboard := keyboard
                         screen := screen
+                        keyboard := keyboard
                         journal := journal
                         window := window
                         output := environment\output
                         label := @orangeName
-                        color := 0xFF8800U
+                        route := triangle
                         x := 2.0
                         y := 0.0
-                        angleOf := angle120
-                        sine := environment\sine
-                        cosine := environment\cosine
+                        color := 0xFF8800U
                     )

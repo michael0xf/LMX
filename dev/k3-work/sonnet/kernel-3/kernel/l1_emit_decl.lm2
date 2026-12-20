@@ -592,7 +592,8 @@ L1EmitDecl:
             if: spelled != 0
                 return: code_child\holds(arena cell)
             return: 1
-        # whether a child of the Structure at cell is a method (a Structure named by a word other than `return`), or holds a statement of its own (a declaration, or a Frame of the words if else while until return break continue os): the Structure then holds a method
+        # whether a child of the Structure at cell is a method: a child Structure named by a word other than `return`. The language's own split: the cells of a typed block are names, declarations and
+        # `:=` pairs (`int: last := 0, total := 0`), none a Structure named by a word, and a group holds methods, each a Structure named by a word (`case:`, `set:`); the body of a method is not asked
         holds:
             group_value :@KernelLmx cell@
             child_count :size_t L1Graph\slots\count(group_value)
@@ -602,21 +603,9 @@ L1EmitDecl:
                 child_value :@KernelLmx child@
                 child_name :@KernelLmx L1Graph\cell_name\lookup(arena child)
                 if: child_value != 0 && child_name != 0 && Records\value\type_of((cast: (@byte) child_value)) = Types\arena_to_ref_lmx\structure(arena) && L1Graph\head_equals\same(arena child_name "return") = 0
-                    # a child Structure named by a word, other than `return`, is a METHOD: the cells of a typed block are names, declarations and `:=` pairs (the language's own split: `int: last := 0, total := 0` is a
-                    # block, `case:` with a body is a group), so a method that holds assignments and calls alone (`set:` with `x := 1U` and `f()`) is a method as well as one that holds a declaration or a branch
                     first_letter :char ((cast: (@char) child_name\storage))[0]
                     if: length(child_name) != 0U && ((first_letter >= 'a' && first_letter <= 'z') || (first_letter >= 'A' && first_letter <= 'Z') || first_letter = '_')
                         return: 1
-                    inner_count :size_t L1Graph\slots\count(child_value)
-                    inner_at :size_t 0U
-                    while: inner_at < inner_count
-                        inner :@@ L1Graph\slot_at\address(child_value inner_at)
-                        inner_name :@KernelLmx L1Graph\cell_name\lookup(arena inner)
-                        if: L1Graph\declaration_cell\is(arena inner) != 0
-                            return: 1
-                        if: inner_name != 0 && (L1Graph\head_equals\same(arena inner_name "if") != 0 || L1Graph\head_equals\same(arena inner_name "else") != 0 || L1Graph\head_equals\same(arena inner_name "while") != 0 || L1Graph\head_equals\same(arena inner_name "until") != 0 || L1Graph\head_equals\same(arena inner_name "return") != 0 || L1Graph\head_equals\same(arena inner_name "break") != 0 || L1Graph\head_equals\same(arena inner_name "continue") != 0 || L1Graph\head_equals\same(arena inner_name "os") != 0)
-                            return: 1
-                        inner_at := inner_at + 1U
                 child_at := child_at + 1U
             return: 0
     ---

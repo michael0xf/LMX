@@ -56,6 +56,17 @@ Builder, and the refusal to say why). To move the operator itself is the switch 
 
 ## The runs so far
 
+- **12:17, the start by toLmx and fromLmx (BASE 23be43bbb + this folder; /tmp/k3-work-coder-3): THE PAIR DOES NOT HOLD.** The tool
+  wrote `lmx.c` (1,890,668 bytes) and `lmx.lmx` (4,031,760 bytes, 90,743 lines); its check read the file back (the same bytes) and
+  the Reader refused it: `lmx.lmx:19:5: an expression that the rules of the operations refuse` — the first TYPE alias of module
+  DATA (`Produce :: @(ActualAttempt\context_output)`, kernel/actual_attempt.lm2:19) written as a block `:::` / `Produce` / `@:` /
+  `\: ActualAttempt context_output`. With the eleven aliases spelled as the source: `34:17` — a condition of `if:` that is an
+  operation tree (`if: arena = 0 || arena\root = 0 || arena\ready = 0`, actual_attempt.lm2:35) written as frames `||:` / `=:` /
+  `\: arena root`. In the whole text: `:::` 11, `||:` 2,072, `&&:` 1,341, `=:` 2,199, `\:` 4,528, `@:` 380, `import:` 100.
+  `sys.toLmx` on main is `Printer\arena_structure\text`: it prints the tree of the graph as frames; html 15.3.3 asks the language.
+  Generation 2 built (0 warnings) and did not start (exit 70, 0.02 s): no generation 3. The first differences went to the lead at
+  12:31; the text is kept in the VM at /tmp/k3-coder-tolmx/.
+
 - Generations EQUAL with the one method and the check, on a tree with Sonnet's 93df5f008 (the C eac81b92…1127; the tool: THE
   SAME, cell for cell, 311,596 cells).
 - With his 38957df1d no verdict: the bound of 900 s took the tool's run on a loaded VM.

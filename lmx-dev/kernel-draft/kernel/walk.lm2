@@ -3129,6 +3129,11 @@ Walk:
                 return: 0
             if: Lower\arena_group_to_int\constants(arena state\path_owner) = 0
                 return: 0
+            # a place of a pointer is a variable even where its value is the literal 0 (`buffer :@char 0`): it is written, so its path is no constant of the program
+            constant_name :@KernelLmx 0
+            constant_head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena state\path_cell @constant_name)
+            if: constant_head != 0 && Builder\word\ats(constant_head) != 0U
+                return: 0
             if: Lower\arena_slot_to_int\value_text(arena state\path_cell text) != 0
                 return: 2
             return: 1

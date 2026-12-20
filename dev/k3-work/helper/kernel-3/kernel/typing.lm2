@@ -1113,8 +1113,7 @@ Typing:
                     found\rule := 0
                     if: SquareParts\arena_square_to_size_t\index_count(arena square) = 1U
                         only :@byte (cast: (@byte) (cast: (@@) square\storage)[0])
-                        only_class :@KernelLmx Types\item_to_ref_lmx\numeric(Types\arena_record_to_ref_lmx\numeric(arena only))
-                        if: Admission\arena_value\number(arena only) != 0 && (only_class = Types\arena_to_ref_lmx\floating_class(arena) || only_class = Types\arena_to_ref_lmx\decimal(arena))
+                        if: Admission\arena_value\number(arena only) != 0 && (Types\item_to_ref_lmx\numeric(Types\arena_record_to_ref_lmx\numeric(arena only)) = Types\arena_to_ref_lmx\floating_class(arena) || Types\item_to_ref_lmx\numeric(Types\arena_record_to_ref_lmx\numeric(arena only)) = Types\arena_to_ref_lmx\decimal(arena))
                             found\rule := "E20"
                             return: 1
                     state :int Extent\arena_square_first_result_to_int\evaluate(arena square 0U found)

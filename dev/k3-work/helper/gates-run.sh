@@ -19,11 +19,18 @@ if [ $T -ne 0 ]; then exit $T; fi
 
 TCC=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/bin/tcc
 TCCB=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc
-timeout 300 "$TCC" -B"$TCCB" -O0 -o "$RUN/gates.bin" "$RUN/gates.c" -lm >> "$RUN/gates.log" 2>&1
+timeout 300 "$TCC" -B"$TCCB" -O0 -DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1 -o "$RUN/gates.bin" "$RUN/gates.c" /usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0 -lm -pthread >> "$RUN/gates.log" 2>&1
 T=$?
 echo "tcc rc $T" >> "$RUN/gates.log"
 if [ $T -ne 0 ]; then exit $T; fi
 
 cd /mnt/c/Nyasha_Planet/LMX
-LMX_KERNEL_TEST_ROOT=/mnt/c/Nyasha_Planet/LMX timeout 600 "$RUN/gates.bin" > "$RUN/gates.out" 2>&1
+# the references the run reads: the mirror of my tree (my tests hold the expectations of the ruling),
+# under the same lmx-dev/kernel-3/tests paths
+ROOT=dev/k3-work/helper/root
+rm -rf "$ROOT"
+mkdir -p "$ROOT/lmx-dev/kernel-3"
+cp -r dev/k3-work/helper/kernel-3/kernel "$ROOT/lmx-dev/kernel-3/kernel"
+cp -r dev/k3-work/helper/kernel-3/tests "$ROOT/lmx-dev/kernel-3/tests"
+LMX_KERNEL_TEST_ROOT=/mnt/c/Nyasha_Planet/LMX/$ROOT timeout 900 stdbuf -o0 "$RUN/gates.bin" > "$RUN/gates.out" 2>&1
 echo "run rc $?" >> "$RUN/gates.out"

@@ -185,7 +185,7 @@ FoldCheck:
         return: size_t
         # a word written at used, its length returned past it
         add:
-            count :size_t Text\value\length(text)
+            count :size_t Memory\text\measure(text)
             Memory\destination_source_count\copy(written + used text count)
             return: used + count
     ---

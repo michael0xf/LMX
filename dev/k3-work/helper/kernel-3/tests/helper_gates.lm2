@@ -25,6 +25,10 @@ HelperGates:
         Platform\text_code\line("static" code)
         if: code != 0
             failed := 1
+        code := TypingCheck\run()
+        Platform\text_code\line("typing" code)
+        if: code != 0
+            failed := 1
         code := PrinterCheck\run()
         Platform\text_code\line("printer" code)
         if: code != 0

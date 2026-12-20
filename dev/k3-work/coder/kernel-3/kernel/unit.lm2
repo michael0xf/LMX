@@ -24,17 +24,12 @@ Unit:
     # it refuses (a method whose form is not written, an entry that stands in no tree of the arena, a field of a registry
     # without a spelling, a stub that is not in the tree): the two texts are not to be read; 2 the walk could not work for
     # want of memory. Where the root is among the entries, the unit has the entry of the program too (`main` of `external:`),
-    # written by Unit\arena_state_root_to_out\entry before the walk starts and standing at the end of the methods.
-    # The text of the program (dev/k3-actors/fable/PROGRAM-GRAPH-20261220.md, section 2) is the fifth argument: the bytes the tool
-    # read. Every program builds its graph at its start from that text (the author, 20 December: «Парсер должен один раз строить
-    # чистый граф перед запуском нативного кода»): the entry makes `main` pass its number of bytes and its hash to the start of
-    # the stub, and a unit that was given no text is refused, for its C could not start
+    # written by Unit\arena_state_root_to_out\entry before the walk starts and standing at the end of the methods
     arena_entries_declarations_methods_errors_to_int:
         arena :@KernelArena
         entries :@KernelLmx
         declarations :@LowerText
         methods :@LowerText
-        text :@LowerText
         errors :@@KernelLmx
         return: int
         write:
@@ -86,7 +81,7 @@ Unit:
                 if: main_text = 0
                     outcome := 2
                 if: outcome = 0
-                    outcome := Unit\arena_state_root_to_out\entry(arena state root main_text text)
+                    outcome := Unit\arena_state_root_to_out\entry(arena state root main_text)
                     if: outcome != 0 && length(state\refused) = 0U
                         outcome := 2
                     if: outcome != 0 && length(state\refused) != 0U
@@ -148,19 +143,13 @@ Unit:
     # the exit value of the program; between them the function of R0 is called with the Thread. The two methods are reached HERE, before the
     # walk writes the unit, as a call reaches its callee: Walk\state_slot_text_to_int\named_path writes the name of the method that state\callee
     # holds and puts the method on the work list. The name of R0 is made from its path alone, for no Structure of the tree holds it; where
-    # the root has no last expression the exit value is 0, as the writer of R0 answers.
-    # THE GRAPH OF THE PROGRAM (dev/k3-actors/fable/PROGRAM-GRAPH-20261220.md; the author, 20 December: «Парсер должен один раз строить
-    # чистый граф перед запуском нативного кода»): EVERY program builds its graph at its start from the text beside it, and nothing
-    # depends on whether the unit names a graph place. The first call carries the number of bytes and the hash of the text as the
-    # translation read them (the FNV-1a of kernel/l1_cname.lm2; a uint64_t is written as its two halves): the stub compares the text
-    # beside the program with them before it reads it. A unit that was given no text is refused: its C could not start (the lead).
-    # 0 written; 1 refused, one diagnostic; 2 where memory is short
+    # the root has no last expression the exit value is 0, as the writer of R0 answers. 0 written; 1 the stub is not in the tree, one
+    # diagnostic; 2 where memory is short
     arena_state_root_to_out:
         arena :@KernelArena
         state :@WalkState
         root :@KernelLmx
         out :@LowerText
-        text :@LowerText
         return: int
         entry:
             # the two methods of the stub under the root: the module named `Stub`; in it the groups named `start` and `finish` (the formals of
@@ -190,25 +179,12 @@ Unit:
                 if: Unit\arena_refused_word_node_to_int\note(arena @(state\refused) "the stub of the program is not in the tree: the module Stub has no group start or no group finish with a method (kernel/stub.lm2)" root) = 0
                     return: 2
                 return: 1
-            if: text = 0
-                if: Unit\arena_refused_word_node_to_int\note(arena @(state\refused) "the unit was given no text of the program: its C could not start" root) = 0
-                    return: 2
-                return: 1
             # the formals of `main` are the DATA of its group, as the formals of every method are
             LowerOut\text_word_to_int\add(out "external:\n    argc :int\n    argv :@@char\n    return: int\n    main:\n        thread :@KernelLmx ")
             state\callee := start
             if: Walk\state_slot_text_to_int\named_path(state 0 out) != 0
                 return: 2
-            # the two numbers of the text as the start takes them: its bytes as size_t; its hash as a uint64_t made of its two halves
-            text_hash :uint64_t L1CName\fnv\hash(text\bytes text\used)
-            if: LowerOut\text_word_to_int\add(out "(argc, argv, ") != 0 || LowerOut\text_number_to_int\write(out text\used) != 0
-                return: 2
-            if: LowerOut\text_word_to_int\add(out "U, ((cast: (uint64_t) ") != 0 || LowerOut\text_number_to_int\write(out (cast: (size_t) (text_hash >> (cast: (uint64_t) 32U)))) != 0
-                return: 2
-            if: LowerOut\text_word_to_int\add(out "U) << 32U) | ((cast: (uint64_t) ") != 0 || LowerOut\text_number_to_int\write(out (cast: (size_t) (text_hash & (cast: (uint64_t) 4294967295U)))) != 0
-                return: 2
-            if: LowerOut\text_word_to_int\add(out "U)))\n        if: thread = 0\n            return: 70\n        result :int ") != 0
-                return: 2
+            LowerOut\text_word_to_int\add(out "(argc, argv)\n        if: thread = 0\n            return: 70\n        result :int ")
             # the path and its length are the DATA of the group L1CName, given as named actuals (as its every caller gives them)
             r0 :@char L1CName\name(path := "R0\\R0\\R0", path_count := 8U)
             if: r0 = 0
@@ -296,9 +272,9 @@ Unit:
         # the unit by reach (opus, 19 December: the executor of sys\compile starts at S and writes what the calls reach, each method once): the methods named by LMX_FLAT_START go on the work list of the
         # state, each method that is written puts the callees of its calls on it (Walk reached), and the loop ends where the list is written. Each group has a sink of its own, with its header and DATA, and the
         # sinks are put together by module at the end, the modules and the groups in the order they were first reached. 0, or 1 where
-    # memory is short or a start names no method. The operator's route reads no start out of the environment (U4,
-    # dev/k3-actors/fable/SILENT-LOSSES-20261220.md: the product depends on its arguments alone): the seam calls the method below
-    # with no start; `reach` is the shadow's test's (tests/walk_shadow.lm2), which names its starts by LMX_FLAT_START
+    # memory is short or a start names no method. The operator's route reads no environment (U4,
+    # dev/k3-actors/fable/SILENT-LOSSES-20261220.md: the product depends on its arguments alone): the seam calls the method below with
+    # no start; `reach` is the shadow's test's (tests/walk_shadow.lm2), which names its starts by LMX_FLAT_START
         reach:
             return: Unit\state_root_key_to_int\from(state root key Platform\name\environment("LMX_FLAT_START"))
     ---

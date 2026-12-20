@@ -27,10 +27,11 @@ include: "<stddef.h>"
 #   optional: the tool then reads the text of the program back from its file and reads it again as one text, and says whether the root
 #   it gives is the root the tool read, cell for cell.
 #
-# THE PRODUCT IS TWO FILES: the C, and beside it the TEXT OF THE PROGRAM with the ending `.lmx` (`lmx.c` and `lmx.lmx`): the bytes
-# the tool read, in the order it read them, with no path in them (dev/k3-actors/fable/PROGRAM-GRAPH-20261220.md). A program is its
-# graph and its binary (docs/spec/LMX_semantics.en.md:120); the graph is built from this text at the start, where the program names a
-# graph place. The two texts of generations 2 and 3 are compared like the two C texts.
+# THE PRODUCT IS TWO FILES: the C, and beside it the TEXT OF THE PROGRAM with the ending `.lmx` (`lmx.c` and `lmx.lmx`): what
+# sys.toLmx writes of the graph that was translated (html/LMX_semantics.en.md, 15.3.3; the author, 20 December: «Live Graph
+# сохраняется toLmx и из него же восстанавливается … мы его реализуем в точности как написано»). A program is its graph and its
+# binary (docs/spec/LMX_semantics.en.md:120); every program builds its graph at its start from this text by sys.fromLmx (15.3.4).
+# The two texts of generations 2 and 3 are compared like the two C texts.
 #
 # WHAT IT RETURNS: 0 the product is written. 2 fewer than five launch values. 3 no memory. 4 the recipe is unreadable. 5 the
 # recipe is refused by the parser. 6 a field of the recipe is absent. 7 the recipe names an executed check: «The first
@@ -963,14 +964,15 @@ Tool:
         arena :@KernelArena
         folder :@char
         name :@KernelLmx
-        text :@LowerText
+        text :@KernelLmx
         root :@KernelLmx
         before :uint64_t
         after :uint64_t
         return: int
         # the TEXT OF THE PROGRAM read back (a means of diagnosis, asked for by the one who runs the tool: LMX_TOOL_CHECK_TEXT): the file
-        # folder/name beside the C is read again; its bytes are compared with the bytes the tool read; and read as ONE text by the reader and the
-        # Builder it must give the root the tool read, cell for cell (the first showing the lead asked for with the program graph, 20 December).
+        # folder/name beside the C is read again; its bytes are compared with what sys.toLmx wrote; and read as ONE text by the one method
+        # (the Reader, then the Builder: what sys.fromLmx is) it must give the root the tool read, cell for cell — the proof of the pair
+        # fromLmx(toLmx(root)) = root (html/LMX_semantics.en.md, 15.3.3–15.3.4).
         # 0 the same bytes and the same root, said; 1 a difference, said; 2 the file is not read back, no memory, or the reader refuses it
         checked:
             separator :int Platform\separator_byte\read()
@@ -994,11 +996,11 @@ Tool:
                 Platform\text\line("the text of the program is not read back from beside the C")
             else:
                 outcome := 0
-                if: count != text\used || Memory\left_right_count\compare(bytes text\bytes count) != 0
+                if: count != length(text) || Memory\left_right_count\compare(bytes (cast: (@char) text\storage) count) != 0
                     outcome := 1
                 Tool\arena_size_t_to_out\counted("the text of the program read back from the file, its bytes: " count)
                 if: outcome = 0
-                    Platform\text\line("the bytes the tool read, in the order it read them")
+                    Platform\text\line("the bytes sys.toLmx wrote of the graph")
                 else:
                     Platform\text\line("DIFFERENT from the bytes the tool read")
                 # read by the one method, as the tool read it the first time: a refused text leaves its document to the tool
@@ -1104,12 +1106,9 @@ Tool:
                     Platform\path_line_text_detail\report(sources_folder refusal\line refusal\message "")
                 Parser\document\close(refusal)
                 result := 9
-            # 3. THE PROGRAM COMPILED: one call, with the address of the root of the one graph in an Array of one (its code is R0) and
-            #    with the TEXT the tool read. It is the translator's compile, the one the operator sys.compile calls with no text
-            #    (kernel/translator.lm2): the seam makes `main` pass the number of the text's bytes and its hash to the start of the
-            #    stub (dev/k3-actors/fable/PROGRAM-GRAPH-20261220.md), and a unit that got no text is refused, for its C could not
-            #    start. The call answers an ordinary Structure and prints nothing: a refused source is told by its `errors`, which are
-            #    reported here with their place, and no C is made
+            # 3. THE PROGRAM COMPILED BY THE OPERATOR: one call, with the address of the root of the one graph in an Array of one
+            #    (its code is R0). The operator answers an ordinary Structure and prints nothing: a refused source is told by
+            #    its `errors`, which are reported here with their place, and no C is made
             # THE HASH OF THE ROOT the tool read, before the translation and after it (a means of diagnosis: LMX_TOOL_CHECK_TEXT). The
             # walk and the writers read that graph and write nothing into it (docs/spec/CORE.md:58); the two numbers say whether it is so
             checking :int 0
@@ -1128,7 +1127,7 @@ Tool:
                     slots[0] := root
                     if: checking != 0
                         before := Tool\arena_lmx_to_uint64_t\digest(arena root)
-                    made := Translator\arena_entries_text_to_ref_lmx\compile(arena entries whole)
+                    made := sys.compile(arena entries)
                     if: checking != 0
                         after := Tool\arena_lmx_to_uint64_t\digest(arena root)
                     if: made = 0
@@ -1142,21 +1141,26 @@ Tool:
                         if: answer\l1 != 0
                             Tool\arena_text_to_int\kept(arena answer\l1)
                         Tool\arena_errors\report(arena answer\errors)
-            # 4. THE PRODUCT: the C, and beside it the TEXT OF THE PROGRAM, the bytes the tool read in the order it read them
-            #    (dev/k3-actors/fable/PROGRAM-GRAPH-20261220.md, section 2): the program is its graph and its binary, and every program
-            #    builds its graph from this text at its start. A product is always two files; a refusal writes neither
+            # 4. THE PRODUCT: the C, and beside it the TEXT OF THE PROGRAM: what sys.toLmx writes of the graph that was translated
+            #    (html/LMX_semantics.en.md, 15.3.3). The program is its graph and its binary: every program builds its graph from
+            #    this text at its start. A product is always two files; a refusal writes neither
             if: result = 0
                 c :@KernelLmx answer\c
                 if: c = 0 || Platform\folder_name_bytes_count\write(product_folder product (cast: (@char) c\storage) length(c)) != 0
                     result := 12
             text_name :@KernelLmx 0
+            graph_text :@KernelLmx 0
             if: result = 0
+                graph_text := sys.toLmx(arena root)
                 text_name := Tool\arena_lmx_to_ref_lmx\text_name(arena product)
-                if: text_name = 0 || Platform\folder_name_bytes_count\write(product_folder text_name whole\bytes whole\used) != 0
+                if: graph_text = 0 || text_name = 0
                     result := 13
-            # the text read back and read again as one text: a means of diagnosis (LMX_TOOL_CHECK_TEXT), said and not an exit of the tool
+                if: result = 0 && Platform\folder_name_bytes_count\write(product_folder text_name (cast: (@char) graph_text\storage) length(graph_text)) != 0
+                    result := 13
+            # the text read back and read again by the one method: THE PROOF OF THE PAIR, fromLmx(toLmx(root)) = root, cell for cell
+            # (a means of diagnosis: LMX_TOOL_CHECK_TEXT; what differs is a defect of toLmx — the lead, 20 December)
             if: result = 0 && checking != 0
-                Tool\folder_name_text_root_to_int\checked(arena product_folder text_name whole root before after)
+                Tool\folder_name_text_root_to_int\checked(arena product_folder text_name graph_text root before after)
             # the tool says its exit code itself once: the place of a refused text was printed above, by the step that found it
             if: result != 0
                 Platform\text_code\line("tool: exit", result)

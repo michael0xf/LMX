@@ -8,15 +8,14 @@ include: "<stddef.h>"
 # `main` answers 70. finish releases what start took and answers the exit value of the program. Between the two, `main` calls the
 # function of R0 with the Thread as its one runtime parameter (nothing is made current).
 #
-# THE GRAPH OF THE PROGRAM (dev/k3-actors/fable/PROGRAM-GRAPH-20261220.md): a program is its graph and its binary
-# (docs/spec/LMX_semantics.en.md:120), and the graph is a TEXT BESIDE THE BINARY, built at the start by the Reader and the Builder.
-# The tool writes it beside the C: the bytes it read, in the order it read them, under the name of the program with the ending `.lmx`.
-# EVERY program reads it at its start, the tool among them (the author, 20 December: «манипуляции с графом это основа языка и они не
-# должны завиисеть от наличия интерпретатора … Парсер должен один раз строить чистый граф перед запуском нативного кода»): nothing
-# depends on whether the unit names a graph place. `main` (the seam of the unit, kernel/unit.lm2) passes the number of bytes and the
-# hash of the text as the translation knew them; the stub finds the text beside the program (the program's own name with the ending
-# `.lmx`), compares, reads it by the one method, and the root it gives is the graph of the Thread. On a difference, or where the
-# reader refuses the text, the program does not start: the stub says why, answers 0, and `main` answers 70.
+# THE GRAPH OF THE PROGRAM (dev/k3-actors/fable/PROGRAM-GRAPH-20261220.md; html/LMX_semantics.en.md, 15.3.3 and 15.3.4): a program is
+# its graph and its binary (docs/spec/LMX_semantics.en.md:120). The graph is saved by `sys.toLmx` — the tool writes what it answers
+# of the graph it translated beside the C, under the name of the program with the ending `.lmx` — and restored by `sys.fromLmx`: the
+# Reader, then the Builder (the author, 20 December: «Не надо никакие настройки нигде хранить -- Live Graph сохраняется toLmx и из
+# него же восстанавливается … мы его реализуем в точности как написано»). EVERY program reads it at its start, the tool among them
+# («Парсер должен один раз строить чистый граф перед запуском нативного кода»), and the root it gives is the graph of the Thread.
+# No number is passed and nothing is compared: `main` gives start argc and argv only. Where the text cannot be read, the program
+# does not start: the stub says why and answers 0.
 #
 # The `main` of C itself is not here: the seam of the unit writes it (kernel/unit.lm2, Unit\arena_state_root_to_out\entry) with the
 # three calls, and reaches these methods as a call reaches its callee. The entry of generation 1 stands apart, in the test file
@@ -26,8 +25,6 @@ Stub:
     start:
         argc :int
         argv :@@char
-        text_bytes :size_t
-        text_hash :uint64_t
         return: @KernelLmx
         run:
             canonical :@KernelArena Message\chunk_size\open(4096U)
@@ -37,8 +34,8 @@ Stub:
             if: arena = 0
                 Ownership\arena\release(canonical)
                 return: 0
-            # THE GRAPH OF THE PROGRAM: read from the text beside the program, under the name the program was started by. 0 where that
-            # text is not the one that was translated or cannot be read: said by the method that read it
+            # THE GRAPH OF THE PROGRAM: read from the text beside the program, under the name the program was started by. 0 where it is
+            # not read or the reader refuses it: said by the method that read it
             program :@char 0
             if: argc > 0
                 program := argv[0]
@@ -46,7 +43,7 @@ Stub:
             if: program = 0
                 Platform\text\line("the program does not start: it was started under no name, and its text stands beside the program under that name")
             else:
-                root := Stub\arena_program_bytes_hash_to_ref_lmx\read(arena program text_bytes text_hash)
+                root := Stub\program_to_ref_lmx\read(arena program)
             thread :@KernelLmx Message\arena_graph\thread(arena root)
             # the launch record: the arguments of the program and its environment
             record :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena 0 sizeof(ExecutorSettingsFields) / sizeof(@))
@@ -135,17 +132,14 @@ Stub:
             Memory\destination_source_count\copy(made + head ".lmx" 4U)
             return: made
         ---
-    arena_program_bytes_hash_to_ref_lmx:
+    program_to_ref_lmx:
         arena :@KernelArena
         program :@char
-        bytes :size_t
-        hash :uint64_t
         return: @KernelLmx
-        # the graph of the program from the text beside it, the program started under the name `program`: that text must have `bytes`
-        # bytes and the FNV-1a hash `hash` (kernel/l1_cname.lm2) — the two numbers `main` carries from the translation, so that the graph
-        # built is the graph of the text that was translated. Then the one method reads it into the arena (the Reader, then the Builder).
-        # The root of the graph; 0 where it is not that text, where it cannot be read or the reader refuses it: said on the output, and
-        # the program does not start
+        # the graph of the program from the text beside it, the program started under the name `program`: that text is what sys.toLmx
+        # wrote of the graph that was translated, and it is read as sys.fromLmx reads — the Reader, then the Builder (the one method,
+        # kernel/l1_graph.lm2: the start says why where the reader refuses, which the operator does not). The root of the graph; 0 where
+        # the text is not read or the reader refuses it: said on the output, and the program does not start
         read:
             name :@char Stub\program_bytes_count\name(program Memory\text\measure(program))
             if: name = 0
@@ -156,12 +150,6 @@ Stub:
                 Platform\text\line("the program does not start: the text of the program is not read beside the program, under the program's name with the ending .lmx")
                 Memory\address\free(name)
                 return: 0
-            if: count != bytes || L1CName\fnv\hash(text count) != hash
-                Platform\text\line("the program does not start: the text of the program beside the program is not the text that was translated")
-                Memory\address\free(text)
-                Memory\address\free(name)
-                return: 0
-            # read by the one method, as the tool read it the first time; a refused text leaves its document to the stub
             root :@KernelLmx 0
             refusal :@P0Document 0
             root := L1Graph\arena_bytes_count_refusal\read(arena text count @refusal)

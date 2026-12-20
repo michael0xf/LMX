@@ -1041,7 +1041,14 @@ Walk:
             arena :@KernelArena state\arena
             body :@KernelLmx (cast: (@KernelLmx) slot@)
             inner :@@ (cast: (@@) body\storage)
-            if: length(body) < 1U || length(body) > 2U
+            # the marks of a string stand after its literal as cells of their own and belong to the string (grammar 2.8.3): they are no cell of the declaration
+            body_cells :size_t 0U
+            body_at :size_t 0U
+            while: body_at < length(body)
+                if: Printer\arena_place\field(arena inner + body_at) != Printer\field\string_mark
+                    body_cells := body_cells + 1U
+                body_at := body_at + 1U
+            if: body_cells < 1U || body_cells > 2U
                 return: Walk\state_form_to_int\note(state "declaration_form")
             declared_name :@KernelLmx 0
             head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena slot @declared_name)
@@ -1056,7 +1063,7 @@ Walk:
             LowerOut\text_lmx_to_int\add(text declared_name)
             LowerOut\text_word_to_int\add(text " :")
             LowerOut\text_lmx_to_int\add(text word)
-            if: length(body) = 2U
+            if: body_cells = 2U
                 LowerOut\text_char_to_int\put(text ' ')
                 value :int Walk\state_slot_indent_text_to_int\expression(state inner + 1U indent text)
                 if: value != 0
@@ -2842,14 +2849,21 @@ Walk:
                 return: 2
             # the actuals that carry no label are the first inputs of the method, in the order given
             at :size_t 0U
+            supplied :size_t 0U
             while: at < length(holder) && Walk\state_slot_group_to_int\labelled(state actuals + at group) = 0
-                if: at != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
+                # a Mix mark inside a string stands after the literal as a cell of its own and belongs to that string, which holds it in its text (grammar 2.8.3, «Mix marks inside strings»): it is no actual
+                if: Printer\arena_place\field(arena actuals + at) = Printer\field\string_mark
+                    at := at + 1U
+                    continue
+                if: supplied != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
                     return: 2
                 part :int Walk\state_slot_text_to_int\node(state actuals + at text)
                 if: part != 0
                     return: part
+                supplied := supplied + 1U
                 at := at + 1U
             given :size_t at
+            at := supplied
             # an input that no unlabelled actual supplies is given by the actual that names it (`n := 1`), or else takes the active value: the place of the same name that the caller has, or zero where it has
             # none (CORE 0.5: "Methods share a DATA declaration, and calls own separate formal places", the case omitted_input_takes_the_active_value); the inputs are counted in the order of their declaration
             counted :size_t 0U

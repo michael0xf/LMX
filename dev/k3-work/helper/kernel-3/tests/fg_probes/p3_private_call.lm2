@@ -1,0 +1,4 @@
+p3_private_call.lm2
+Sample:
+    run:
+        private(y)

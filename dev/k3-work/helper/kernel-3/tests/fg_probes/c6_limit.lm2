@@ -1,0 +1,4 @@
+c6_limit.lm2
+Sample:
+    run:
+        buffer :[limit]char

@@ -1,0 +1,4 @@
+p4_predef_call.lm2
+Sample:
+    run:
+        predef("graph.h.lm1")

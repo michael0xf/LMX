@@ -1,0 +1,4 @@
+p6_names8.lm2
+Sample:
+    run:
+        names :[8]@char

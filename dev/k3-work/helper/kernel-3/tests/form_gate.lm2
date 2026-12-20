@@ -8,21 +8,29 @@ include: "<stddef.h>"
 # The ban list (LMX_GATE_BANNED, BANNED.txt) is read at run time into one packed table:
 # [count:size_t] then per entry [length:size_t][prefix:size_t][letters up to 64]; a trailing * is a prefix.
 # The tree holds no line numbers, so a finding is placed by its path of names (the dumps of 21 December).
-# The rows, as the tree shows them:
+# The rows, as the tree shows them (the ruling of 21 December, lead's answers on the five findings):
 #   1  a frame named fn or sub (a definition head, not callable, not inside a path); any slot named fncall;
-#      a bare callable frame named call with three or more arguments (each ;-group is one slot of its value);
+#      a bare callable frame named call with three or more arguments where no cell of the frame is a
+#      declaration, an assignment, or a control frame (if, else, while, until, return, break, continue) —
+#      a launch holds actuals, a method named call holds statements, so that body test parts them;
 #      a path frame \ whose first step is data with no data declared anywhere in the file
-#   2  a declaration whose type atom is exactly :@ with a group as the value (a separate type word between
-#      the name and the value); a frame named var@ in the cast's TYPE group, its first slot (the constructor
-#      after its base: char@: and int[]: and size_t[3]: are refused by the reader itself; a dereference in
-#      the cast's value is an expression, not a type)
+#   2  a declaration whose type atom is exactly :@ with a group as the value where the group holds two
+#      cells or more AND the first cell is a word of the system types, with or without @ (a separate type
+#      word between the name and the value). One-cell groups are expressions: (bytes + 1) is one + frame,
+#      (cast: (@) slot) is one cast frame, and they pass. A cast to a type written after its base: the
+#      cast's TYPE group (the first slot) holds the prefix forms as plain atoms (@, @@, @char, size_t)
+#      or the frame named @ around the base; the refused forms mark themselves as the frame named var@
+#      around the base (char@) or a cell whose letters carry a bracket (int[). char@: and int[]: and
+#      size_t[3]: are refused by the reader itself
 #   3  any frame named private
 #   4  any frame named predef; a file named .lm1, .c or .h (by its name, before reading)
 #   5  an identifier of the ban list: every [A-Za-z0-9_]+ run of every slot name (comments are skipped by kind;
 #      the words of a text record hold out of the tree's reach, the record is opaque)
-#   6  a record whose type has a fixed extent: a characters or pointer_array type with an axis of the size
-#      family (an axis of the absent_size family passes); a declaration's type atom whose letters hold
-#      [ followed by a digit. A named extent cannot reach the gate: the reader refuses :[limit] itself.
+#   6  a limit written as a NUMBER: a record whose type has a fixed extent (a characters or pointer_array
+#      type with an axis of the size family; an axis of the absent_size family passes), or a declaration's
+#      type atom whose letters hold [ followed by a digit. No # fixed: escape. A named extent is obtained
+#      at run and passes — and the spelling :[limit] is refused by the reader as not written yet, so no
+#      named extent reaches the tree today
 FormGate:
     import: @layout
     return: int
@@ -317,7 +325,12 @@ FormGate:
                 if: FormGate\words_count_to_int\matches(name "call" 4U) != 0
                     callable :int Printer\arena_place\callable(arena slot)
                     if: callable != 0 && args >= 3U
-                        return: 1
+                        # a launch holds actuals; a method named call holds statements. Where a cell
+                        # of the frame is a declaration, an assignment, or a frame of if, while,
+                        # return and the like, it is a body and no launch
+                        is_body :int FormGate\arena_lmx_to_int\body_cell(arena held_value)
+                        if: is_body = 0
+                            return: 1
                 if: FormGate\words_count_to_int\matches(name "private" 7U) != 0
                     return: 3
                 if: FormGate\words_count_to_int\matches(name "predef" 6U) != 0
@@ -333,10 +346,27 @@ FormGate:
                 if: inner_total != 0U
                     type_word :@KernelLmx Names\arena_slot\lookup(arena inner)
                     if: type_word != 0
+                        # row 2: the value group holds two cells or more AND the first cell is a
+                        # word of the system types, with or without @ (a separate type word between
+                        # the name and the value). One-cell groups are expressions: (bytes + 1),
+                        # (cast: (@) slot) and the like pass
                         if: FormGate\words_count_to_int\matches(type_word ":@" 2U) != 0 && inner_total > 1U
                             second_kind :int Printer\arena_place\field(arena (inner + 1U))
                             if: second_kind = 5
-                                return: 2
+                                group :@KernelLmx (cast: (@KernelLmx) (inner + 1U)@)
+                                if: length(group) >= 2U
+                                    group_slots :@@ (cast: (@@) group\storage)
+                                    first_name :@KernelLmx Names\arena_slot\lookup(arena group_slots)
+                                    first_kind :int Printer\arena_place\field(arena group_slots)
+                                    if: FormGate\type_word_to_int\type_is(first_name) != 0
+                                        return: 2
+                                    if: first_kind = 13 && first_name != 0 && FormGate\words_count_to_int\matches(first_name "@" 1U) != 0
+                                        first_frame :@KernelLmx (cast: (@KernelLmx) (group_slots)@)
+                                        if: length(first_frame) != 0U
+                                            frame_slots :@@ (cast: (@@) first_frame\storage)
+                                            inner_word :@KernelLmx Names\arena_slot\lookup(arena frame_slots)
+                                            if: FormGate\type_word_to_int\type_is(inner_word) != 0
+                                                return: 2
                         if: FormGate\words_to_int\extent_in_word(type_word) != 0
                             return: 6
             # row 6 in a record: the record's value is opaque, its head is the type record
@@ -345,27 +375,39 @@ FormGate:
                 if: the_type != 0
                     if: FormGate\byte_to_int\axes_fixed(arena (cast: (@byte) the_type)) != 0
                         return: 6
-            # row 2, a cast to a type written after its base: the constructor stands in the cast's
-            # TYPE group (the first slot), never in the value expression after it, so only the
-            # first slot is searched; a dereference there is an expression, not a type
+            # row 2, a cast to a type written after its base: the cast's TYPE group (the first
+            # slot) holds the prefix form in the accepted spellings — a plain atom (@, @char,
+            # size_t) or the frame named @ around the base word. The refused forms mark themselves:
+            # the frame named var@ around the base (char@), or a cell whose letters carry the
+            # decoration after the base (int[, size_t[3) in whatever kind the reader kept it
             if: name != 0 && kind = 13 && FormGate\words_count_to_int\matches(name "cast" 4U) != 0 && vcode = 1
                 cast_total :size_t length(held_value)
                 if: cast_total != 0U
                     cast_slots :@@ (cast: (@@) held_value\storage)
-                    type_slot :@KernelLmx (cast: (@KernelLmx) (cast_slots + 0U)@)
-                    if: FormGate\arena_structure_to_int\cast_inner(arena type_slot) != 0
-                        return: 2
+                    type_kind :int Printer\arena_place\field(arena cast_slots)
+                    if: type_kind = 5
+                        type_group :@KernelLmx (cast: (@KernelLmx) (cast_slots + 0U)@)
+                        if: length(type_group) != 0U
+                            type_cells :@@ (cast: (@@) type_group\storage)
+                            type_name :@KernelLmx Names\arena_slot\lookup(arena type_cells)
+                            type_cell_kind :int Printer\arena_place\field(arena type_cells)
+                            if: type_cell_kind = 13 && type_name != 0 && FormGate\words_count_to_int\matches(type_name "var@" 4U) != 0
+                                return: 2
+                            if: type_cell_kind != 13 && type_name != 0
+                                if: FormGate\type_word_to_int\decorated(type_name) != 0
+                                    return: 2
             if: table != 0 && name != 0
                 if: FormGate\table_name_to_int\banned_hit(table name) != 0
                     return: 5
             return: 0
     ---
-    arena_structure_to_int:
+    arena_lmx_to_int:
         arena :@KernelArena
         body :@KernelLmx
         return: int
-        cast_inner:
-            # a frame named var@ anywhere in the cast's arguments: the type constructor written after its base
+        # 1 where a cell of the frame is a declaration (kind 14), an assignment (:=), or a control
+        # frame (if, else, while, until, return, break, continue) — a body, not a launch
+        body_cell:
             if: arena = 0 || body = 0
                 return: 0
             slots :@@ (cast: (@@) body\storage)
@@ -373,15 +415,28 @@ FormGate:
             k :size_t 0U
             while: k < total
                 slot :@@ (slots + k)
-                name :@KernelLmx Names\arena_slot\lookup(arena slot)
-                value :@byte (cast: (@byte) slot@)
-                held_value :@KernelLmx (cast: (@KernelLmx) slot@)
-                vcode :int FormGate\byte_to_int\value_kind(arena value)
-                if: name != 0 && FormGate\words_count_to_int\matches(name "var@" 4U) != 0
+                kind :int Printer\arena_place\field(arena slot)
+                if: kind = 14
                     return: 1
-                if: vcode = 1
-                    if: FormGate\arena_structure_to_int\cast_inner(arena held_value) != 0
-                        return: 1
+                if: kind = 13
+                    cname :@KernelLmx Names\arena_slot\lookup(arena slot)
+                    if: cname != 0
+                        if: FormGate\words_count_to_int\matches(cname ":=" 2U) != 0
+                            return: 1
+                        if: FormGate\words_count_to_int\matches(cname "if" 2U) != 0
+                            return: 1
+                        if: FormGate\words_count_to_int\matches(cname "else" 4U) != 0
+                            return: 1
+                        if: FormGate\words_count_to_int\matches(cname "while" 5U) != 0
+                            return: 1
+                        if: FormGate\words_count_to_int\matches(cname "until" 5U) != 0
+                            return: 1
+                        if: FormGate\words_count_to_int\matches(cname "return" 6U) != 0
+                            return: 1
+                        if: FormGate\words_count_to_int\matches(cname "break" 5U) != 0
+                            return: 1
+                        if: FormGate\words_count_to_int\matches(cname "continue" 8U) != 0
+                            return: 1
                 k := k + 1U
             return: 0
     ---
@@ -535,6 +590,58 @@ FormGate:
                 if: letters[i] = '['
                     if: letters[i + 1U] >= '0' && letters[i + 1U] <= '9'
                         return: 1
+                i := i + 1U
+            return: 0
+    ---
+    type_word_to_int:
+        name :@KernelLmx
+        return: int
+        # the word of the system types, the closed scalar set: the base word alone decides
+        type_is:
+            if: name = 0
+                return: 0
+            if: FormGate\words_count_to_int\matches(name "int" 3U) != 0
+                return: 1
+            if: FormGate\words_count_to_int\matches(name "char" 4U) != 0
+                return: 1
+            if: FormGate\words_count_to_int\matches(name "byte" 4U) != 0
+                return: 1
+            if: FormGate\words_count_to_int\matches(name "size_t" 6U) != 0
+                return: 1
+            if: FormGate\words_count_to_int\matches(name "ulong" 5U) != 0
+                return: 1
+            if: FormGate\words_count_to_int\matches(name "uint" 4U) != 0
+                return: 1
+            if: FormGate\words_count_to_int\matches(name "ulonglong" 9U) != 0
+                return: 1
+            if: FormGate\words_count_to_int\matches(name "longlong" 8U) != 0
+                return: 1
+            if: FormGate\words_count_to_int\matches(name "long" 4U) != 0
+                return: 1
+            if: FormGate\words_count_to_int\matches(name "short" 5U) != 0
+                return: 1
+            if: FormGate\words_count_to_int\matches(name "float" 5U) != 0
+                return: 1
+            if: FormGate\words_count_to_int\matches(name "double" 6U) != 0
+                return: 1
+            if: FormGate\words_count_to_int\matches(name "ldouble" 7U) != 0
+                return: 1
+            if: FormGate\words_count_to_int\matches(name "void" 4U) != 0
+                return: 1
+            return: 0
+        # 1 where the word letters carry a bracket (int[, size_t[3): in the cast's type group a
+        # base-then-@ word never parses to an atom — it becomes the frame named var@, which the
+        # caller catches; the atoms that remain are the valid prefix and bare pointer forms (@,
+        # @@, @char, size_t) and the bracketed junk the reader kept
+        decorated:
+            if: name = 0
+                return: 0
+            letters :@char (cast: (@char) name\storage)
+            n :size_t length(name)
+            i :size_t 0U
+            while: i < n
+                if: letters[i] = '['
+                    return: 1
                 i := i + 1U
             return: 0
     ---

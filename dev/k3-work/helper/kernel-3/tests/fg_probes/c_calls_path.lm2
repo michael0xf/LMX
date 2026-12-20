@@ -1,0 +1,4 @@
+c_calls_path.lm2
+Sample:
+    run:
+        Calls\call(a b c d)

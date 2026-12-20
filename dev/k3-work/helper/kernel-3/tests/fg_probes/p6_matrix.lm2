@@ -1,0 +1,4 @@
+p6_matrix.lm2
+Sample:
+    run:
+        matrix :[2][3]double

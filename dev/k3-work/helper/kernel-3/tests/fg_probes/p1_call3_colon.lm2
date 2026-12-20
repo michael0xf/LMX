@@ -1,0 +1,4 @@
+p1_call3_colon.lm2
+Sample:
+    run:
+        call: @add @x @x

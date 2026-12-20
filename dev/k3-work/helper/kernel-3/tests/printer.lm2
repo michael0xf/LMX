@@ -74,9 +74,9 @@ PrinterCheck:
             if: sys.fromLmx(arena PrinterCheck\arena_text\made(arena "r: (flag ? values[2:6]")) != 0
                 return: 21
             # a literal no TYPE holds stays its spelling, named for numbers only: past ulonglong and past a
-            # char. A number whose exact form the one table holds is typed even where no machine carrier
-            # holds it (the ruling of 20 December: the record's TYPE says how the number is written), and
-            # it is named too, as the reader names every number it settles
+            # char. A number whose exact form the one table holds is typed by the pass of Builder even
+            # where no machine carrier holds it (the ruling of 20 December: the record's TYPE says how the
+            # number is written), and its name stays bound over the swap
             unheld :@KernelLmx sys.fromLmx(arena PrinterCheck\arena_text\made(arena "99999999999999999999 1e999 '\\x100' '\\u0436'\n"))
             if: unheld = 0 || length(unheld) != 4U
                 return: 26

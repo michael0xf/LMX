@@ -299,7 +299,6 @@ layout:
         bytes :size_t
         owner :@KernelLmx
     KernelArena:
-        creator :@KernelLmx
         first :@KernelChunk, last :@KernelChunk, eternal_first :@KernelChunk, eternal_last :@KernelChunk
         run :int
         chunk_size :size_t
@@ -381,7 +380,7 @@ layout:
         graph :@@, mail :@@, slot :@@
         turn :@uint
         state :@int, body_status :@int
-        prepared :@@, parent :@@, service :@@, children :@@, counts :@@
+        prepared :@@, parent :@@, service :@@, children :@@
         alive :@size_t
         stopped :@ulong
         close_deadline :@size_t

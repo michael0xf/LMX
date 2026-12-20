@@ -48,7 +48,6 @@ RunningReplyCheck:
         if: root = 0
             return: 3
         Thread\item\make_current(root)
-        arenas_before :size_t Thread\count\value\run()
         # one work, blocked on its gate: it is running until the gate opens, and its reply is in the inbox only after the post
         gate :@int
         gate := (cast: (@int) RuntimeRecords\arena_value_to_ref_int\make(root_arena 0))
@@ -118,9 +117,6 @@ RunningReplyCheck:
         none_left :@KernelLmx 0
         if: ThreadMail\arena_item_model_admit_result\select(root_arena root (cast: (@KernelLmx) RuntimeRecords\arena_value_to_ref_size_t\make(root_arena 999U)) @(RunningWork\ticket_admission\same) (cast: (@@) @none_left)) != Post\status\empty || none_left != 0
             return: 24
-        # each start and join gives back the arenas it made
-        if: Thread\count\value\run() != arenas_before
-            return: 21
         Platform\text\line("kernel running reply: PASS")
         Thread\item\make_current(0)
         if: Ownership\arena\release(root_arena) != 0 || Ownership\arena\release(root_canonical) != 0

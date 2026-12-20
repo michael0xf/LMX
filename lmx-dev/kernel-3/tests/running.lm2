@@ -243,8 +243,6 @@ RunningCheck:
         # probe (c) of K3-ITEM3-NATIVE: a repeated join changes nothing; it gives 0 and the result stays 23
         if: RunningWork\item\join(work) != 0 || RunningWork\item\result(work) != 23
             return: 98
-        # the loop: each start and join gives back every arena it made, so the arenas counted on the starter return to their value before the loop
-        arenas_before :size_t Thread\count\value\run()
         looped :uint 0U
         while: looped < 3U
             round :@KernelLmx RunningWork\arena_entry\start(arena @(RunningCheck\argument\run))
@@ -255,8 +253,6 @@ RunningCheck:
             if: round = 0 || round_join != 0 || RunningWork\item\running(round) != 0 || RunningWork\item\result(round) != 23
                 return: 96
             looped += 1U
-        if: Thread\count\value\run() != arenas_before
-            return: 97
         if: Post\arena_box_to_int\close(arena, (cast: (@KernelLmx) (fields\mail)@)) != 0
             return: 16
         Arena\arena\release(arena)

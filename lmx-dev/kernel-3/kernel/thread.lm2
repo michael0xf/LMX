@@ -25,45 +25,6 @@ Thread:
                 return: 0
             return: (cast: (@ThreadFields) item\storage)
         ---
-    # the counters of the current Thread: a Thread owns its counters, so there are no globals; with no current Thread
-    # (a pure C carrier) an increment is skipped and a read is 0
-    count:
-        adjust:
-            thread :@KernelLmx
-            delta :int
-            return: int
-            run:
-                # an arena counts on the Thread that created it, so the count is adjusted on that Thread, whoever is current
-                owner :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
-                if: owner = 0
-                    return: 0
-                record :@KernelLmx (cast: (@KernelLmx) (owner\counts)@)
-                if: record = 0
-                    return: 0
-                # the live arenas are the one value of the record (see message, where the record is made)
-                counts :@size_t (cast: (@size_t) record\storage)
-                if: delta > 0
-                    counts[0] := counts[0] + 1U
-                if: delta < 0
-                    counts[0] := counts[0] - 1U
-                return: 1
-        value:
-            return: size_t
-            run:
-                # the live arenas of the current Thread read from its own record (see count\adjust and message,
-                # where the record is made); in the second half this takes the Thread as its formal
-                thread :@KernelLmx (cast: (@KernelLmx) c.lmx_thread_current)
-                if: thread = 0
-                    return: 0U
-                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
-                if: fields = 0
-                    return: 0U
-                record :@KernelLmx (cast: (@KernelLmx) (fields\counts)@)
-                if: record = 0
-                    return: 0U
-                counts :@size_t (cast: (@size_t) record\storage)
-                return: counts[0]
-        ---
     ref_lmx:
         return: @KernelLmx
         current:

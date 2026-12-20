@@ -2915,6 +2915,17 @@ Walk:
             if: door_name != 0 && length(door_name) != 0U && Binding\arena_name_to_int\door(arena door_name) != 0
                 return: 1
             door_field :int Printer\arena_place\field(arena slot)
+            # a variable declared by a TYPE of C (`c_uses :c.L1CUses`, `c.timespec: reading`) has the TYPE of the adapter, which the walk does not hold: it is a part of the C that the expression names
+            if: door_field = Printer\field\atom && door_name != 0 && length(door_name) != 0U
+                saved_wanted :@KernelLmx state\wanted
+                saved_found :@KernelLmx state\found
+                state\wanted := door_name
+                state\found := 0
+                door_seen :int Walk\state_to_int\find(state)
+                state\wanted := saved_wanted
+                state\found := saved_found
+                if: door_seen = 2
+                    return: 1
             if: door_field = Printer\field\frame || door_field = Printer\field\group
                 door_holder :@KernelLmx (cast: (@KernelLmx) slot@)
                 door_cells :@@ (cast: (@@) door_holder\storage)

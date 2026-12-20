@@ -697,7 +697,7 @@ Printer:
                 if: exact_place = 0
                     state\failed := 1
                     return
-                exact_made :int Numbers\buffer_count_to_int\exact(exact_place 96U exact_negative exact_coefficient exact_exponent)
+                exact_made :int Numbers\arena_record_buffer_count_to_int\name(arena value exact_place 96U)
                 if: exact_made = 0
                     Memory\address\free(exact_place)
                     state\failed := 1

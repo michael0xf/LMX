@@ -32,5 +32,10 @@ rm -rf "$ROOT"
 mkdir -p "$ROOT/lmx-dev/kernel-3"
 cp -r dev/k3-work/helper/kernel-3/kernel "$ROOT/lmx-dev/kernel-3/kernel"
 cp -r dev/k3-work/helper/kernel-3/tests "$ROOT/lmx-dev/kernel-3/tests"
-LMX_KERNEL_TEST_ROOT=/mnt/c/Nyasha_Planet/LMX/$ROOT timeout 900 stdbuf -o0 "$RUN/gates.bin" > "$RUN/gates.out" 2>&1
+# the kernel's own sources, for the census of KernelLinesCheck: the modules of kernel/ and tests/
+MODULES=$(ls "$ROOT"/lmx-dev/kernel-3/kernel/*.lm2 "$ROOT"/lmx-dev/kernel-3/tests/*.lm2 2>/dev/null \
+  | sed 's|^'"$ROOT"'/||' | paste -sd ';' -)
+LMX_KERNEL_TEST_ROOT=/mnt/c/Nyasha_Planet/LMX/$ROOT \
+LMX_KERNEL_TEST_MODULES="$MODULES" \
+timeout 900 stdbuf -o0 "$RUN/gates.bin" > "$RUN/gates.out" 2>&1
 echo "run rc $?" >> "$RUN/gates.out"

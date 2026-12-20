@@ -27,6 +27,7 @@ include: "<stddef.h>"
 # the shape the reader and the builder make today (the quoted family over the character TYPE, a wide one
 # over wchar_t); its int carrier of the table is another slice's work, with its own proof.
 Numbers:
+    import: @layout
     text_count_to_int:
         const: text :@char
         count :size_t
@@ -187,6 +188,28 @@ Numbers:
             tail :@ulonglong (cast: (@ulonglong) (record + 2U * sizeof(int)))
             coefficient@ := tail@
             return: 1
+    ---
+    arena_record_buffer_count_to_int:
+        arena :@KernelArena
+        record :@byte
+        buffer :@char
+        count :size_t
+        return: int
+        # the canonical spelling of a record of an exact number: the digits of its value form; a record of
+        # the hex family spells its value as a hexadecimal floating number, so that what is printed reads
+        # back to a record of the same family. 1 with the length written, 0 where the record is none or the
+        # buffer does not hold the digits
+        name:
+            exact_negative :int 0
+            exact_coefficient :ulonglong 0ULL
+            exact_exponent :int 0
+            if: Numbers\arena_record_to_int\exact(arena record @exact_negative @exact_coefficient @exact_exponent) != 1
+                return: 0
+            type :@KernelLmx Records\value\type_of(record)
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            if: fields\family = Types\arena_to_ref_lmx\hex(arena)
+                return: Numbers\buffer_count_to_int\hexadecimal(buffer count exact_negative exact_coefficient exact_exponent)
+            return: Numbers\buffer_count_to_int\exact(buffer count exact_negative exact_coefficient exact_exponent)
     ---
     text_count_exact_to_int:
         const: text :@char
@@ -472,6 +495,74 @@ Numbers:
                                 buffer[at] := digits[tail]
                                 at := at + 1U
             Memory\address\free(digits)
+            if: at > count
+                return: 0
+            return: (cast: (int) at)
+        # the canonical hexadecimal floating spelling of a dyadic value in the form: `0x`, the mantissa in
+        # hex and `p` with its power of two, so that what is printed reads back to a record of the same
+        # family. 0 where the value is no dyadic number of a 64-bit mantissa — the decimal digits spell it
+        # then, and the family changes on the read back
+        hexadecimal:
+            mantissa :ulonglong coefficient
+            power :int exponent
+            if: coefficient != 0ULL
+                if: exponent >= 0
+                    steps :int exponent
+                    scale :ulonglong 1ULL
+                    while: steps > 0 && scale <= ((cast: (ulonglong) -1) / 5ULL)
+                        scale := scale * 5ULL
+                        steps := steps - 1
+                    if: steps != 0 || coefficient > ((cast: (ulonglong) -1) / scale)
+                        return: 0
+                    mantissa := coefficient * scale
+                else:
+                    steps := 0 - exponent
+                    while: steps > 0
+                        if: mantissa % 5ULL != 0ULL
+                            return: 0
+                        mantissa := mantissa / 5ULL
+                        steps := steps - 1
+                # the least mantissa: the factors of two join the power
+                while: mantissa % 2ULL = 0ULL && mantissa != 0ULL
+                    mantissa := mantissa / 2ULL
+                    power := power + 1
+            at :size_t 0U
+            if: negative != 0 && coefficient != 0ULL
+                buffer[at] := '-'
+                at := at + 1U
+            buffer[at] := '0'
+            buffer[at + 1U] := 'x'
+            at := at + 2U
+            if: mantissa = 0ULL
+                buffer[at] := '0'
+                at := at + 1U
+            else:
+                place :size_t 16U
+                while: mantissa != 0ULL
+                    place := place - 1U
+                    glyph :size_t (cast: (size_t) (mantissa % 16ULL))
+                    if: glyph < 10U
+                        glyph := glyph + (cast: (size_t) '0')
+                    else:
+                        glyph := glyph + ((cast: (size_t) 'a') - 10U)
+                    buffer[at + place] := (cast: (char) glyph)
+                    mantissa := mantissa / 16ULL
+                Memory\destination_source_count\copy(buffer + at buffer + at + place 16U - place)
+                at := at + 16U - place
+            buffer[at] := 'p'
+            at := at + 1U
+            shown :int power
+            if: shown < 0
+                buffer[at] := '-'
+                at := at + 1U
+                shown := 0 - shown
+            tens :size_t 1U
+            while: (cast: (ulonglong) shown) / (tens * 10ULL) != 0ULL
+                tens := tens * 10ULL
+            while: tens != 0ULL
+                buffer[at] := (cast: (char) ('0' + (cast: (int) (((cast: (ulonglong) shown) / tens) % 10ULL))))
+                at := at + 1U
+                tens := tens / 10ULL
             if: at > count
                 return: 0
             return: (cast: (int) at)

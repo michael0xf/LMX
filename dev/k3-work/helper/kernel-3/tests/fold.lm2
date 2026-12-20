@@ -110,7 +110,7 @@ FoldCheck:
             if: kind = Types\arena_to_ref_lmx\literal_spelling(arena)
                 used := FoldCheck\written_used_text\add(written used "spelling>")
                 return: used
-            if: kind = 0 || Types\item_to_ref_lmx\numeric(kind) = 0
+            if: kind = 0
                 used := FoldCheck\written_used_text\add(written used "none>")
                 return: used
             shown :@KernelLmx kind
@@ -122,6 +122,10 @@ FoldCheck:
                 written[used] := ' '
                 used := used + 1U
                 shown := (cast: (@KernelLmx) (fields\target)@)
+            else:
+                if: Types\item_to_ref_lmx\numeric(kind) = 0
+                    used := FoldCheck\written_used_text\add(written used "none>")
+                    return: used
             used := FoldCheck\arena_type_written_used\word(arena shown written used)
             written[used] := '>'
             return: used + 1U

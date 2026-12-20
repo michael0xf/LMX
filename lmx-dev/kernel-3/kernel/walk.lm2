@@ -2489,7 +2489,8 @@ Walk:
                 if: LowerOut\text_lmx_to_int\add(text state\wanted) != 0
                     return: 2
                 return: 0
-            if: seen != 1
+            # a variable of a TYPE of C that the walk does not hold (`c.timespec: reading`) is written as it stands: the TYPE of its steps is L1's, which reads the declaration
+            if: seen != 1 && seen != 2
                 return: Walk\state_form_to_int\note(state "name")
             if: state\place != 1
                 return: spot()

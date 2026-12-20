@@ -59,19 +59,25 @@ PrinterCheck:
         from_lmx:
             read :@KernelLmx sys.fromLmx(arena PrinterCheck\arena_text\made(arena "A [*] B\nx :int 5\ny :int (x + 1)\nёж$ :int 3\n"))
             if: read = 0 || length(read) != 6U
+                Platform\text_code\line("from_lmx check" 17)
                 return: 17
             printed :@char GraphDump\arena_structure\print(arena read)
             if: printed = 0 || Memory\left_right\compare(printed "structure fields=6\n  atom \"A\"\n  Square structure fields=1\n    atom \"*\"\n  atom \"B\"\n  frame head=\"int\" body=structure fields=2\n    atom \"x\"\n    atom \"5\"\n  frame head=\"y\" body=structure fields=2\n    atom \":int\"\n    structure fields=3\n      atom \"x\"\n      atom \"+\"\n      atom \"1\"\n  frame head=\"int\" body=structure fields=2\n    atom \"ёж$\"\n    atom \"3\"\n") != 0
+                Platform\text_code\line("from_lmx check" 18)
                 return: 18
             Memory\address\free(printed)
             slots :@@ (cast: (@@) read\storage)
             if: Names\arena_slot\lookup(arena @slots[3]) != Names\arena_bytes_count\intern(arena "x" 1U) || PrinterCheck\arena_slot\holds_structure(arena @slots[3]) != 0
+                Platform\text_code\line("from_lmx check" 19)
                 return: 19
             if: Names\arena_slot\lookup(arena @slots[4]) != Names\arena_bytes_count\intern(arena "y" 1U) || PrinterCheck\arena_slot\holds_structure(arena @slots[4]) = 0
+                Platform\text_code\line("from_lmx check" 20)
                 return: 20
             if: Names\arena_slot\lookup(arena @slots[5]) != Names\arena_bytes_count\intern(arena, "ёж$", Memory\text\measure("ёж$")) || PrinterCheck\arena_slot\holds_structure(arena @slots[5]) != 0
+                Platform\text_code\line("from_lmx check" 22)
                 return: 22
             if: sys.fromLmx(arena PrinterCheck\arena_text\made(arena "r: (flag ? values[2:6]")) != 0
+                Platform\text_code\line("from_lmx check" 21)
                 return: 21
             # a literal no TYPE holds stays its spelling, named for numbers only: past ulonglong and past a
             # char. A number whose exact form the one table holds is typed by the pass of Builder even
@@ -79,6 +85,7 @@ PrinterCheck:
             # number is written), and its name stays bound over the swap
             unheld :@KernelLmx sys.fromLmx(arena PrinterCheck\arena_text\made(arena "99999999999999999999 1e999 '\\x100' '\\u0436'\n"))
             if: unheld = 0 || length(unheld) != 4U
+                Platform\text_code\line("from_lmx check" 26)
                 return: 26
             places :@@ (cast: (@@) unheld\storage)
             i :size_t 0U
@@ -87,6 +94,7 @@ PrinterCheck:
                 spelled :int (Records\value\type_of(held) = Types\arena_to_ref_lmx\literal_spelling(arena))
                 if: i = 0
                     if: spelled = 0 || Names\arena_slot\lookup(arena @places[i]) = 0
+                        Platform\text_code\line("from_lmx check" 27)
                         return: 27
                 else:
                     if: i = 1
@@ -94,15 +102,18 @@ PrinterCheck:
                         exact_coefficient :ulonglong 0ULL
                         exact_exponent :int 0
                         if: spelled != 0 || Numbers\arena_record_to_int\exact(arena held @exact_negative @exact_coefficient @exact_exponent) != 1 || exact_coefficient != 1ULL || exact_exponent != 999
+                            Platform\text_code\line("from_lmx check" 27)
                             return: 27
                     else:
                         if: spelled = 0 || Names\arena_slot\lookup(arena @places[i]) != 0
+                            Platform\text_code\line("from_lmx check" 27)
                             return: 27
                 i := i + 1U
             # a series of @ takes a square no base follows, as a word does: @[1] is the Structure @[
             at_squares :@KernelLmx sys.fromLmx(arena PrinterCheck\arena_text\made(arena "@[1] @@[b]\n"))
             at_shown :@char GraphDump\arena_structure\print(arena at_squares)
             if: at_shown = 0 || Memory\left_right\compare(at_shown "structure fields=2\n  frame head=\"@[\" body=structure fields=1\n    atom \"1\"\n  frame head=\"@@[\" body=structure fields=1\n    atom \"b\"\n") != 0
+                Platform\text_code\line("from_lmx check" 31)
                 return: 31
             Memory\address\free(at_shown)
             # different written zeros retain their spellings even when they have the same magnitude (the
@@ -110,81 +121,99 @@ PrinterCheck:
             # spelling where the spelling names the same number: the ruling of 20 December keeps this text)
             zeros :@KernelLmx sys.toLmx(arena sys.fromLmx(arena PrinterCheck\arena_text\made(arena "f(0 00 010 0u 0x0)\n")))
             if: zeros = 0 || length(zeros) != 18U || Memory\left_right_count\compare(zeros\storage "f: 0 00 010 0u 0x0" 18U) != 0
+                Platform\text_code\line("from_lmx check" 30)
                 return: 30
             # A named operand is not an identifier. A changed number must
             # not print an obsolete name as its current value.
             changed :@KernelLmx sys.fromLmx(arena PrinterCheck\arena_text\made(arena "007 010\n"))
             if: changed = 0 || length(changed) != 2U
+                Platform\text_code\line("from_lmx check" 34)
                 return: 34
             changed_slots :@@ (cast: (@@) changed\storage)
             changed_slots[0] := changed_slots[1]
             changed_text :@KernelLmx sys.toLmx(arena changed)
             if: changed_text = 0 || length(changed_text) != 7U || Memory\left_right_count\compare(changed_text\storage "010\n010" 7U) != 0
+                Platform\text_code\line("from_lmx check" 35)
                 return: 35
             # The same magnitude can acquire another target TYPE. A stale
             # unsigned suffix would change that TYPE on the next reading.
             retyped :@KernelLmx sys.fromLmx(arena PrinterCheck\arena_text\made(arena "0u 0\n"))
             if: retyped = 0 || length(retyped) != 2U
+                Platform\text_code\line("from_lmx check" 41)
                 return: 41
             retyped_slots :@@ (cast: (@@) retyped\storage)
             retyped_slots[0] := retyped_slots[1]
             retyped_text :@KernelLmx sys.toLmx(arena retyped)
-            if: retyped_text = 0 || length(retyped_text) != 4U || Memory\left_right_count\compare(retyped_text\storage "0u\n0" 4U) != 0
+            if: retyped_text = 0 || length(retyped_text) != 3U || Memory\left_right_count\compare(retyped_text\storage "0\n0" 3U) != 0
+                Platform\text_code\line("from_lmx check" 42)
                 return: 42
             explicit :@KernelLmx sys.fromLmx(arena PrinterCheck\arena_text\made(arena "x :int 5\n"))
             if: explicit = 0 || length(explicit) != 1U
+                Platform\text_code\line("from_lmx check" 36)
                 return: 36
             # a declaration the translator admits is the record itself, under its name: no Frame headed by the TYPE holds it
             x :@@ (cast: (@@) explicit\storage)
             if: Names\arena_slot\lookup(arena x) != Names\arena_bytes_count\intern(arena "x" 1U) || PrinterCheck\arena_slot\holds_structure(arena x) != 0
+                Platform\text_code\line("from_lmx check" 37)
                 return: 37
             if: Records\value\type_of((cast: (@byte) x@)) != Types\arena_to_ref_lmx\integer(arena) || ((cast: (@int) x@))@ != 5
+                Platform\text_code\line("from_lmx check" 38)
                 return: 38
             printed_assignment :@KernelLmx sys.toLmx(arena explicit)
             # the single form, as 01 (the one-name declaration) writes it: the name, :TYPE, the value
             if: printed_assignment = 0 || length(printed_assignment) != 8U || Memory\left_right_count\compare(printed_assignment\storage "x :int 5" 8U) != 0
+                Platform\text_code\line("from_lmx check" 39)
                 return: 39
             # a single declaration the Builder keeps as one cell is written as it was read; a group of the old form stays the group
             tree_text :@KernelLmx sys.toLmx(arena sys.fromLmx(arena PrinterCheck\arena_text\made(arena "y :int (x + 1)\nb :@Point 0\np :@Point\nq :[2]Point\nw :ulong (total_count + 1U)\nf :int g(a b)\n")))
             if: tree_text = 0 || length(tree_text) != 90U || Memory\left_right_count\compare(tree_text\storage "y :int (x + 1)\nb :@Point 0\np :@Point\nq :[2]Point\nw :ulong (total_count + 1U)\nf :int g(a b)" 90U) != 0
+                Platform\text_code\line("from_lmx check" 43)
                 return: 43
             single :@char "x :int 5\ny :int (x + 1)\nb :@Point 0\np :@Point\nq :[2]Point\nw :ulong (total_count + 1U)\na :[2][2]int [1 2; 3 -4]\nt :[]char \"abc\"\nz :double -1.5\nf :int g(a b)\nh :int a + b\n"
             if: PrinterCheck\arena_source_count_label\trip(arena single Memory\text\measure(single) "single declarations") != 0
+                Platform\text_code\line("from_lmx check" 44)
                 return: 44
             # inside a group, a Frame or a call: the ; that ends a declaration where a field follows, none where it is last
             inside :@char "g(x :int 5; y :int (a + 1); z :@Point; 3)\nh:\n    u :int 7\n    v :int (u + 1)\n    w :@Point 0\n"
             if: PrinterCheck\arena_source_count_label\trip(arena inside Memory\text\measure(inside) "declarations inside") != 0
+                Platform\text_code\line("from_lmx check" 45)
                 return: 45
             assigned :@char "double: a := -1.5\n[]int: values := [1 2 3]\n@char: text := \"abc\"\n"
             if: PrinterCheck\arena_source_count_label\trip(arena assigned Memory\text\measure(assigned) "typed assignments") != 0
+                Platform\text_code\line("from_lmx check" 40)
                 return: 40
             # a comment ends its line (grammar 1.5 and 2.6.1.11): the field after it starts a line of its own at its level. The
             # group opened by the comment # c holds y, so y stands one level deeper than its opener, 8 spaces in, and both
             # closers follow y (the printed text of the source: a dotted fence with a comment, a second comment and a field)
             nested_text :@KernelLmx sys.toLmx(arena sys.fromLmx(arena PrinterCheck\arena_text\made(arena "--- # a\n. --- # b\n. . # c\n. . y\n")))
             if: nested_text = 0 || length(nested_text) != 29U || Memory\left_right_count\compare(nested_text\storage "# a\n(# b\n    (# c\n        y))" 29U) != 0
+                Platform\text_code\line("from_lmx check" 41)
                 return: 41
             # rows, [...] or groups as those a ; parts, agree with the axes as the translator requires: the first five are
             # records, the last four are trees (rows of unequal length, rows among elements, rows against an extent, and
             # a count no extent divides)
             rows :@KernelLmx sys.fromLmx(arena PrinterCheck\arena_text\made(arena "a :[2][2]int [1 2; 3 -4]\nb :[][2]int [(5 6) [7 8]]\nc :[]int [1 2; 3 4]\nd :[][]int [[1 2] [3 4]]\ne :[][0]int [[] []]\nf :[][]int [[1 2] [3]]\ng :[2][2]int [[1 2] 3 4]\nh :[2][3]int [[1 2] [3 4] [5 6]]\ni :[][3]int [1 2 3 4]\n"))
             if: rows = 0 || length(rows) != 9U
+                Platform\text_code\line("from_lmx check" 28)
                 return: 28
             row_places :@@ (cast: (@@) rows\storage)
             row :size_t 0U
             while: row < length(rows)
                 if: PrinterCheck\arena_slot\holds_structure(arena @row_places[row]) != (cast: (int) (row >= 5U))
+                    Platform\text_code\line("from_lmx check" 29)
                     return: 29
                 row := row + 1U
             # a group is an Array's initializer as [...] is: the first three are records, the last two trees (a ready
             # Array in a group is no stream, and its rows differ in length)
             grouped :@KernelLmx sys.fromLmx(arena PrinterCheck\arena_text\made(arena "j :[]int (1 2)\nk :[][]int ((1 2) (3 -4))\nl :[]int (5)\nm :[]char (\"ab\")\nn :[][2]int ((1 2) (3))\n"))
             if: grouped = 0 || length(grouped) != 5U
+                Platform\text_code\line("from_lmx check" 32)
                 return: 32
             row_places := (cast: (@@) grouped\storage)
             row := 0U
             while: row < length(grouped)
                 if: PrinterCheck\arena_slot\holds_structure(arena @row_places[row]) != (cast: (int) (row >= 3U))
+                    Platform\text_code\line("from_lmx check" 33)
                     return: 33
                 row := row + 1U
             return: from_lmx_resolves_no_name()
@@ -198,18 +227,22 @@ PrinterCheck:
                 alone := sys.fromLmx(arena PrinterCheck\arena_text\made(arena lines))
                 after := sys.fromLmx(arena PrinterCheck\arena_text\made(arena declared))
             if: alone = 0 || length(alone) != 1U || after = 0 || length(after) != 5U
+                Platform\text_code\line("from_lmx check" 23)
                 return: 23
             one :@char GraphDump\arena_structure\print(arena alone)
             if: one = 0 || Memory\left_right\compare(one "structure fields=1\n  frame head=\"Holder\" body=structure fields=7\n    frame head=\"Model\" body=structure fields=1\n      atom \"x\"\n    atom \"y\"\n    atom \":=\"\n    atom \"z\"\n    atom \"+\"\n    frame head=\"w\" body=structure fields=1\n      atom \"v\"\n    frame head=\"@Missing\" body=structure fields=1\n      atom \"p\"\n") != 0
+                Platform\text_code\line("from_lmx check" 24)
                 return: 24
             @char:
                 other := GraphDump\arena_structure\print(arena, (cast: (@KernelLmx) (cast: (@@) after\storage)[4]))
                 held := GraphDump\arena_structure\print(arena, (cast: (@KernelLmx) (cast: (@@) alone\storage)[0]))
             if: other = 0 || held = 0 || Memory\left_right\compare(other held) != 0
+                Platform\text_code\line("from_lmx check" 25)
                 return: 25
             Memory\address\free(one)
             Memory\address\free(other)
             Memory\address\free(held)
+            Platform\text_code\line("from_lmx check" 0)
             return: 0
         # forms the sets do not hold: literals with suffixes, floats, hexadecimal and octal, escapes and declarations
         literals:

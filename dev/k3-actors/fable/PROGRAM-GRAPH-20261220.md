@@ -1,0 +1,82 @@
+# How a compiled program of the first build holds its graph (fable_pc, 20 December 2026)
+
+Asked by Opus. Paper only; I ran nothing. **D** marks a derivation of mine, **for the lead** a point to decide.
+Sentences are from files I opened. `S` is `docs/spec/LMX_semantics.en.md`, `H` is `html/LMX_semantics.en.md`, `KI` is
+`docs/spec/kernel-implementation.en.md`, `C` is `docs/spec/CORE.md`.
+
+## 1. It is a condition of the first build
+
+I tried four sentences that could let it wait. None does.
+
+| Sentence | Why it does not carry |
+| --- | --- |
+| "The first build has the first four in their smallest form: one Thread, one Message, the roots its own run needs." (`C`, 0.4, row `thread`) | It frees the tool, whose methods name no graph place. The tests of gate 6 are programs of the first build too, and `tests/places.lm2:25, :29, :148` name one. |
+| "An eligible machine L2 function may expose its direct C-compatible entry with explicit arguments, without an Lmx root, Message, prepared graph" (`KI:1176-1177`) | A function with explicit arguments, not a program with R0. Gate 3 names R0 (`C:252-254`). |
+| "For `const: a :int 5` it can use `5` directly … No graph read is needed" (`H:1448`) | Only a `const`. The next paragraph: "An explicit graph read or write in the program becomes the corresponding memory operation." (`H:1450`; the same at `KI:149`). So the read is a form of compiled L2, not of the interpreter. |
+| "machine compilation and registration join the operator together with the path that loads its result" (`C:279-280`) | What waits there is the install of new code into the running tool, not the graph of the product. |
+
+So: gate 6 asks "frame versus graph" in generations 1 and 2 (`C:261-266`), and generation 2 cannot show it without a
+graph. Gate 3 asks it "by facts"; an empty root is no fact of "the complete LMX graph" (`S:120`).
+
+## 2. The smallest honest way
+
+**What the documents fix.**
+
+- The program is two parts: "A program consists of the complete LMX graph and a binary image of compiled methods." (`S:120`)
+- The graph is not in the C: "Generated C contains methods and `include` directives; it has no static mirror of LMX
+  data, global R0 pointer or artificial DATA=CODE structure." (`S:131`)
+- "The program graph is built once from its source and then only walked. … It never contains code that creates,
+  checks and links graph nodes one by one" (`C:810-812`, the author's words of 16 December).
+
+So your way is the documents' way: the graph is a text beside the binary, built at start by the one Reader and
+Builder. One thing must be corrected in the documents: `KI:141` ("Generated loader | Allocate records and restore the
+same links/names through common constructors"), `KI:151-152` ("A generated initialization method constructs or
+restores the graph") and `C:94-96`, `C:147` still describe a loader that the translator generates. The words of
+16 December are later and exclude it. No question to the author: the later rule decides; the four lines are edited.
+
+**The open points.**
+
+1. *Where the text lies.* One file beside the product, written by the tool in the same run: the bytes of the sources
+   it read, joined in the order it read them. Name: the product's, with `.lmx` (`lmx.c` → `lmx.lmx`). Not printed by
+   the Printer, so no round trip has to be trusted. The stub finds it from the path the program was started by, which
+   `main` has; a supervising parent may name it in the launch record later. **To show by the executor:** the joined
+   text read as one gives the root the walk walked.
+2. *That it is the text that was translated.* By construction, the tool wrote it. And the start call in `main`
+   carries its length and a 64-bit hash (the FNV-1a of `kernel/l1_cname.lm2`); the stub compares after reading and
+   does not start on a difference. One check, in the stub; a method still checks nothing.
+3. *How a method reaches the root.* R0 receives the Thread, and the root is the Thread's graph: today the empty
+   Structure of `kernel/stub.lm2:28-29`, then the built one. Another method reaches it through the Thread, by the one
+   spelling `Thread\ref_lmx\current()`, which later becomes the hidden context parameter
+   ([CURRENT-THREAD](CURRENT-THREAD-20261220.md)). No global root (`S:131`). A graph place is written as the root and
+   one load of `storage[k]` per step of the path; `k` is known at translation. A read loads the record's value by its
+   TYPE, `@(path)` is the address of the record, a write stores.
+4. *A program that names no graph place.* It does not read its text: "Observable behavior controls optimization"
+   (`KI:128`). The walk knows whether it wrote a graph place, and `main` holds the reading call only then. The tool
+   writes the `.lmx` file always, since the program is two parts. So the tool's own C does not change.
+5. *The cost.* A unit that names a graph place carries the Reader, the Builder and the fold. Its start reads its whole
+   source once; with the kernel as its source that is seconds today (the measure of the L1 reading, 19–20 December: one Reader, 5.9 s for a text of 1.24 MB). That is the
+   Reader's speed, to be repaired there (`C:813-815`), not designed around.
+
+**Two consequences that the test will meet (D, for the lead).**
+
+- *The fill of an omitted input.* `H:1448` lets the translator take the number only for a `const`. The author,
+  15 December: «Конечные примитивы кладутся один раз при построении графа и при вызовах заполняется только кадр»,
+  «граф меняется только явно в коде». So after `PlacesCheck\x\x := 5` the call `x\read()` returns 5. The walk
+  may keep the number where the unit neither writes the place by a path nor takes its address (`KI:128`); for the
+  other places the fill loads the graph. `places.lm2:25` takes `@(PlacesCheck\x\x)`.
+- *A call through the address of a method.* `places.lm2:161-162`: `chosen :@S @(PlacesCheck\pair\sum)`, then
+  `chosen(1, …)`. With a graph that address is a graph address, and the call finds its function by the table
+  "`{Structure address → native implementation descriptor}`" (`KI:1142-1144`), which is the other half of condition 4
+  of the final check. The smallest form: the stub enters one row for each method whose address the unit takes. The
+  list grows with those methods, not with the graph. I did not read what the walk writes for `:161` today.
+
+## 3. Who, and the test
+
+- Sonnet: the graph place in the walk (`kernel/walk.lm2:3357-3369`, the note `flat_graph_place`), the fill of an
+  omitted input, the call through an address.
+- Coder: the tool writes the `.lmx` file; the stub reads, compares and gives the root to the Thread; `main`.
+- The test: `tests/places.lm2` as it stands, by generations 1 and 2, and one new group with a write: the path reads 3;
+  `PlacesCheck\x\x := 5`; the path reads 5; `x\read()` returns 5; after `x\write(9)` the path still reads 5. Every
+  number follows from the two sentences of 15 December. And one refusal: the `.lmx` file changed by one byte, the
+  program does not start.
+- The generations: the `.lmx` files of generations 2 and 3 are compared byte for byte, as the C texts are.

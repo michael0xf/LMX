@@ -92,16 +92,14 @@ L1Graph:
     read:
         text :@KernelLmx
         return: @KernelLmx
-        # THE READING OF AN L1 TEXT: the clean graph of its one Reader document, as the Builder makes it, with nothing rewritten. A single declaration is in it as the
+        # THE READING OF AN L1 TEXT: the clean graph that sys.fromLmx builds, as the Builder made it, with nothing rewritten. A single declaration is in it as the
         # one reading of the language gives it: a typed record where its TYPE is a system TYPE and its value a literal (`k :int 5`), and otherwise ONE cell, the
         # Structure named by the variable (the table, by its address) whose first cell is the head of the TYPE, `:T`, and then what it is given (`b :@Point 0` is
         # `b{ :@Point 0 }`). A bare `TYPE: name` is a Frame headed by its TYPE. The writers below read all three through declaration_cell, declaration_head,
         # declaration_name and declaration_type, never by the shape of one of them.
         source:
-            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
-            if: arena = 0 || text = 0
-                return: 0
-            return: L1Graph\arena_bytes_count\read(arena (cast: (@char) text\storage) length(text))
+            graph :@KernelLmx sys.fromLmx(text)
+            return: graph
     ---
     cell_name:
         arena :@KernelArena

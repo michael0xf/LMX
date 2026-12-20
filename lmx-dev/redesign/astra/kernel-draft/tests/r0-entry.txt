@@ -1,4 +1,4 @@
 external:
     return: int
     main:
-        return: {{R0\R0\R0}}()
+        return: {{R0\R0\R0}}(0)

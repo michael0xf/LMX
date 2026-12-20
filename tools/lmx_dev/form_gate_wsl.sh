@@ -1,0 +1,115 @@
+#!/bin/sh
+# The form gate of instruction 0.8 in ONE command, beside generations_wsl.sh: the kernel's own parser
+# reads one file and looks for the refused forms in the TREE; this script builds the gate program once
+# and runs it over every source of lmx-dev/kernel-3 (the kernel, the tool's program and the recipe),
+# then over the battery of the samples and the probes, and prints ONE table: per file its exit and the
+# first finding (row and path) or the reader's refusal. It runs before every commit into src/ and
+# beside the generations; the old gate of lmx-dev/gate leaves with the bootstrap.
+#   wsl.exe -d Ubuntu --exec sh /mnt/c/<checkout>/tools/lmx_dev/form_gate_wsl.sh /mnt/c/<checkout> [<out folder>]
+# Usage (in the VM): sh tools/lmx_dev/form_gate_wsl.sh <the checkout> [<out folder: build/form_gate>]
+# Exit: 0 CLEAN (no finding anywhere); 1 FINDINGS (the table names them); 2 a step did not end as it
+# should (a translation or a build failed, or a run crashed). The reader's own refusals are reported
+# apart (rc=2 rows in the table): the reader of the day refuses forms that are not written yet, that is
+# not a row of 0.8. The gate source is lmx-dev/kernel-3/tests/form_gate.lm2; while the lead has not
+# promoted it there, the script takes it from dev/k3-work/helper/kernel-3/tests/form_gate.lm2.
+# Every step is bounded in time and in address space and is measured, as in generations_wsl.sh; the
+# command refuses to start with less than 2500 MiB available.
+set -u
+CHECKOUT="${1:-}"
+[ -d "$CHECKOUT/lmx-dev/kernel-3/kernel" ] || { echo "usage: sh tools/lmx_dev/form_gate_wsl.sh <the checkout> [<out folder>]" >&2; exit 2; }
+case "$CHECKOUT" in /*) ;; *) CHECKOUT="$(pwd)/$CHECKOUT" ;; esac
+SOURCES="$CHECKOUT/lmx-dev/kernel-3"
+OUT="${2:-$CHECKOUT/build/form_gate}"
+case "$OUT" in /*) ;; *) OUT="$(pwd)/$OUT" ;; esac
+mkdir -p "$OUT"
+
+# the gate source: the canonical place, then the helper's dev folder until the promotion
+GATE="$SOURCES/tests/form_gate.lm2"
+[ -f "$GATE" ] || GATE="$CHECKOUT/dev/k3-work/helper/kernel-3/tests/form_gate.lm2"
+[ -f "$GATE" ] || { echo "form gate: no gate source at $SOURCES/tests/form_gate.lm2 or in the helper's dev folder" >&2; exit 2; }
+
+# the WSL side: the pinned TinyCC 0.9.27 (Ubuntu 22.04, LP64) and the flags of the kernel natives,
+# as generations_wsl.sh has them
+TCC=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/bin/tcc
+TCC_LIBDIR=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc
+ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
+CFLAGS="-DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1"
+LDFLAGS="-pthread"
+PYTHON="${LMX_GENERATIONS_PYTHON:-python3}"
+
+free_mib=$(awk '/MemAvailable/{printf "%d", $2/1024}' /proc/meminfo)
+echo "=== the form gate of $CHECKOUT, $free_mib MiB available"
+[ "$free_mib" -lt 2500 ] && { echo "form gate: less than 2500 MiB available, refusing to start" >&2; exit 2; }
+GATE_C="$OUT/form_gate.c"
+GATE_BIN="$OUT/form_gate"
+: > "$OUT/verdict.txt"
+echo "gate source: $GATE" >> "$OUT/verdict.txt"
+
+( cd "$CHECKOUT" && ulimit -v $((1212 * 1024)) && exec /usr/bin/time -f "%M %e" -o "$OUT/translate.time" timeout 900 \
+    $PYTHON -B lmx-dev/bootstrap/bootstrap.py lmx-dev/kernel-3/kernel "$GATE" \
+    --entry 'FormGate\run' --data-model lp64 --target-os linux -o "$GATE_C" > "$OUT/translate.out" 2>&1 )
+tr=$?
+last=$(tail -n 1 "$OUT/translate.time" 2> /dev/null)
+if [ "$tr" != 0 ]; then
+    echo "--- translate: exit $tr; the last words:"; tail -3 "$OUT/translate.out"; exit 2
+fi
+echo "--- translate: exit 0, the greatest resident set $(printf '%s\n' "$last" | cut -d' ' -f1) KiB, $(printf '%s\n' "$last" | cut -d' ' -f2) s"
+
+( ulimit -v $((1212 * 1024)) && exec /usr/bin/time -f "%M %e" -o "$OUT/compile.time" timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS \
+    -o "$GATE_BIN" "$GATE_C" "$ATOMIC" $LDFLAGS > "$OUT/compile.out" 2>&1 )
+cr=$?
+if [ "$cr" != 0 ]; then
+    echo "--- compile: exit $cr; the first words:"; head -5 "$OUT/compile.out"; exit 2
+fi
+last=$(tail -n 1 "$OUT/compile.time" 2> /dev/null)
+echo "--- compile: exit 0, the greatest resident set $(printf '%s\n' "$last" | cut -d' ' -f1) KiB, $(printf '%s\n' "$last" | cut -d' ' -f2) s"
+
+BANNED="$CHECKOUT/lmx-dev/gate/BANNED.txt"
+[ -f "$BANNED" ] || BANNED=""
+TABLE="$OUT/table.txt"
+FINDINGS="$OUT/findings.txt"
+: > "$TABLE"
+: > "$FINDINGS"
+clean=0; refused=0; findings=0; crashed=0
+run_one() {
+    f="$1"; tag="$2"
+    LMX_GATE_FILE="$f" LMX_GATE_BANNED="$BANNED" timeout 60 "$GATE_BIN" > "$OUT/last.out" 2> "$OUT/last.err"
+    rc=$?
+    first=$(grep -v '^$' "$OUT/last.out" | head -2 | tr '\n' ' ')
+    if [ "$rc" = 0 ]; then
+        clean=$((clean + 1)); printf '%s rc=0\n' "$tag" >> "$TABLE"
+    elif [ "$rc" = 2 ]; then
+        refused=$((refused + 1)); printf '%s rc=2 %s\n' "$tag" "$first" >> "$TABLE"
+        printf 'REFUSED %s %s\n' "$tag" "$first" >> "$FINDINGS"
+    elif [ "$rc" = 1 ]; then
+        findings=$((findings + 1)); printf '%s rc=1 %s\n' "$tag" "$first" >> "$TABLE"
+        printf 'FINDING %s %s\n' "$tag" "$first" >> "$FINDINGS"
+    else
+        crashed=$((crashed + 1)); printf '%s rc=%s CRASH\n' "$tag" "$rc" >> "$TABLE"
+        printf 'CRASH %s rc=%s\n' "$tag" "$rc" >> "$FINDINGS"
+    fi
+}
+
+# the whole tree of the kernel: the kernel's own sources, the tool's program and the recipe
+for f in "$SOURCES"/kernel/*.lm2 "$SOURCES"/tool-program.lm2 "$SOURCES"/recipe.lm2; do
+    [ -f "$f" ] || continue
+    run_one "$f" "$(basename "$f")"
+done
+# the battery: the samples of the rows, the accepted near forms, the per-line probes where they stand
+for f in "$CHECKOUT"/lmx-dev/gate/samples/refused/*.lm2 "$CHECKOUT"/lmx-dev/gate/samples/accepted/*.lm2 \
+         "$CHECKOUT"/dev/k3-work/helper/kernel-3/tests/fg_probes/*.lm2; do
+    [ -f "$f" ] || continue
+    case "$f" in
+        *refused/*) tag="refused/$(basename "$f" .lm2)";;
+        *accepted/*) tag="accepted/$(basename "$f" .lm2)";;
+        *) tag="probes/$(basename "$f" .lm2)";;
+    esac
+    run_one "$f" "$tag"
+done
+
+cat "$TABLE"
+echo "--- clean $clean, refused $refused, findings $findings, crashed $crashed"
+echo "clean=$clean refused=$refused findings=$findings crashed=$crashed" >> "$OUT/verdict.txt"
+if [ "$crashed" != 0 ]; then exit 2; fi
+if [ "$findings" != 0 ]; then exit 1; fi
+exit 0

@@ -26,6 +26,29 @@ UnitText:
                     at := at + 1U
             return: 0
     ---
+    unit_start_to_int:
+        unit :@LowerText
+        start :size_t
+        return: int
+        # how many names the text written from start declares at the level of the DATA of a group (eight spaces): one line `name :TYPE …` for each. The calls count the inputs of a group from the graph,
+        # the header writes them from a text: the two numbers are the same one (a group where they differ is refused, with its name)
+        formals:
+            bytes :@char unit\bytes
+            at :size_t start
+            found :int 0
+            while: at < unit\used
+                stop :size_t at
+                while: stop < unit\used && bytes[stop] != '\n'
+                    stop := stop + 1U
+                if: stop - at > 8U && Memory\left_right_count\compare(bytes + at "        " 8U) = 0 && bytes[at + 8U] != ' '
+                    word :size_t at + 8U
+                    while: word < stop && bytes[word] != ' '
+                        word := word + 1U
+                    if: word + 1U < stop && bytes[word + 1U] = ':' && bytes[word - 1U] != ':'
+                        found := found + 1
+                at := stop + 1U
+            return: found
+    ---
     unit_text_to_int:
         unit :@LowerText
         chars :@char
@@ -252,7 +275,8 @@ UnitText:
                         at := stop + 1U
                         continue
                 tail :size_t lead
-                while: tail < stop && ((chars[tail] >= 'a' && chars[tail] <= 'z') || (chars[tail] >= 'A' && chars[tail] <= 'Z') || chars[tail] = '_')
+                # a name may hold digits after its first letter (`uint64_t: value`, `sha256 :int`)
+                while: tail < stop && ((chars[tail] >= 'a' && chars[tail] <= 'z') || (chars[tail] >= 'A' && chars[tail] <= 'Z') || chars[tail] = '_' || (tail > lead && chars[tail] >= '0' && chars[tail] <= '9'))
                     tail := tail + 1U
                 block :int 0
                 if: stop > lead && tail > lead && tail + 2U < stop && chars[tail] = ':' && chars[tail + 1U] = ' ' && chars[tail + 2U] != ' '

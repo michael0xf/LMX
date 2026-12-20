@@ -6,7 +6,8 @@ include: "<stddef.h>"
 # Thread record and nothing of the mail, the schedule or the manager), and the launch record {mainArgs, environment} —
 # the arguments of the program and its environment — written into the slot `launch` of the Thread. Where it cannot begin, it releases
 # what it took and answers 0, and `main` answers 70. finish releases what start took and answers the exit value of the program. Between
-# the two, `main` calls the function of R0 with the Thread as its one runtime parameter (nothing is made current).
+# the two, `main` calls the function of R0 with the Thread as its one runtime parameter; start enters the Thread, so that it is the
+# current one while R0 runs, and finish leaves it before the arena is released.
 #
 # The `main` of C itself is not here: the seam of the unit writes it (kernel/unit.lm2, Unit\arena_state_root_to_out\entry) with the
 # three calls, and reaches these two methods as a call reaches its callee. The entry of generation 1 stands apart, in the test file
@@ -67,6 +68,12 @@ Stub:
             # not what RuntimeRecords\arena_value_to_ref_ref\make answers, which is the address of another cell that holds the record
             # (generation 2 read the record's fields at that cell: a fault at once; 20 December)
             fields\launch[0] := record
+            # the Thread is the current one from here to finish: what R0 reads through the current Thread (the arena of the program,
+            # a local Array of the language) asks for it, and a Thread that was never entered answers nothing
+            if: Thread\item_to_int\enter(thread) != Thread\status\ok
+                Ownership\arena\release(arena)
+                Ownership\arena\release(canonical)
+                return: 0
             return: thread
         ---
     finish:
@@ -76,6 +83,9 @@ Stub:
         run:
             # the arena of the Thread and the canonical arena start opened; the Thread stands in the first, so both are released
             # here and nowhere before
+            # the Thread is not the current one from here: its arena is released below, and no current Thread may be read whose
+            # arena is gone
+            Thread\item_to_int\leave(thread)
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
             if: arena = 0
                 return: result

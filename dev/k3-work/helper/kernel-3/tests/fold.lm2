@@ -78,6 +78,9 @@ FoldCheck:
                         used := used + 1U
                     used := FoldCheck\arena_cell_written_used\one(own (cast: (@byte) cells[at]) written used)
                     at := at + 1U
+                # the expected holds its own line's end, as the references write them
+                written[used] := '\n'
+                used := used + 1U
                 written[used] := 0
                 same := (cast: (int) (used = bytes && Memory\left_right_count\compare(written expected bytes) = 0))
                 if: same = 0

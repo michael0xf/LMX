@@ -6,22 +6,20 @@
 #   generation 2  generation 1 translates the kernel's own sources into C: build directory A;
 #   generation 3  generation 2 translates them again, started in build directory B, whose absolute path is another one;
 #   the verdict   the C of generation 2 and the C of generation 3 compared byte for byte; the hashes of the two C texts and the two
-#                 binaries; the texts of the program (lmx.lmx beside each C: the bytes the tool read) compared the same way; then
+#                 binaries; the texts of the program (lmx.lmx beside each C, where the tool writes it) compared the same way; then
 #                 generation 1 is started once more and its two products compared: a difference from run to run stands apart from a
 #                 difference of the generations.
-# It runs INSIDE WSL Ubuntu, on a checkout with nothing uncommitted under lmx-dev/kernel-3 and lmx-dev/bootstrap:
+# It runs INSIDE WSL Ubuntu, on a checkout with nothing uncommitted under lmx-dev/kernel-3 and lmx-dev/bootstrap, or on a small
+# checkout without git (tools/k3_work.sh: the commit is read from its file .k3-work):
 #   wsl.exe -d Ubuntu --exec sh /mnt/c/<checkout>/tools/lmx_dev/generations_wsl.sh /mnt/c/<checkout>
 # Usage (in the VM): sh tools/lmx_dev/generations_wsl.sh <the checkout> [<out folder: build/generations of the checkout>]
 # Exit: 0 GENERATIONS EQUAL; 1 GENERATIONS DIFFER; 2 a step did not end as it should (what it said is printed, and kept in the out folder).
 # The out folder holds a/1 (the C, the binary and the timings of generation 1), a/2 (generation 2), b/3 (generation 3), again/ (the
 # second product of generation 1) and verdict.txt (the commit, the hashes, the exit, the peak and the seconds of every step).
-# Four switches by the environment:
+# Three switches by the environment:
 #   LMX_GENERATIONS_FROM_BINARY=<a binary of generation 1 that stands already>   the bootstrap is not run; the chain starts there
 #   LMX_GENERATIONS_NO_AGAIN=1                                                   generation 1 is not started a second time
-#   LMX_GENERATIONS_CHECK_TEXT=1                                                 every run of the tool reads the text of the program back from its file,
-#                                                                                 reads it again as one text and says whether the root it gives is the root
-#                                                                                 the tool read, cell for cell
-#   LMX_GENERATIONS_BOUND=<seconds>                                             the bound of one run of the tool (1800): on 20 December a run took
+#   LMX_GENERATIONS_BOUND=<seconds>                                              the bound of one run of the tool (1800): on 20 December a run took
 #                                                                                 392 s on the Reader's tree and 651 s on the Builder's, and 900 took it on a loaded VM
 # Every step is bounded in time and in address space and is measured; the free memory is printed first and the command refuses to
 # start with less than 2500 MiB available (the bootstrap takes about 600 MiB).
@@ -99,11 +97,6 @@ free -m | sed -n '1,3p'
 available=$(free -m | awk '/^Mem:/ {print $7}')
 [ "$available" -ge 2500 ] || { echo "less than 2500 MiB available ($available): start the generations when memory is free" >&2; exit 2; }
 FROM="${LMX_GENERATIONS_FROM_BINARY:-}"
-# with LMX_GENERATIONS_CHECK_TEXT=1 every run of the tool reads the text of the program back from its file and reads it again as one
-# text, and says whether the root it gives is the root the tool read, cell for cell (a means of diagnosis of the tool: LMX_TOOL_CHECK_TEXT)
-if [ "${LMX_GENERATIONS_CHECK_TEXT:-0}" = 1 ]; then
-    export LMX_TOOL_CHECK_TEXT=1
-fi
 rm -rf "$OUT"
 mkdir -p "$A/1" "$A/2" "$B/3" || exit 2
 {
@@ -177,7 +170,7 @@ else
     echo "    lines that differ: $(diff "$A/2/lmx.c" "$B/3/lmx.c" | grep -c '^[<>]')"; diff "$A/2/lmx.c" "$B/3/lmx.c" | head -12 | cut -c1-240
     echo "verdict=GENERATIONS DIFFER" >> "$OUT/verdict.txt"; code=1
 fi
-# THE TEXTS OF THE PROGRAM: beside each C the tool writes lmx.lmx, the bytes it read (the program is its graph and its binary;
+# THE TEXTS OF THE PROGRAM: where the tool writes lmx.lmx beside the C (the graph of the program; the program is its graph and its binary;
 # dev/k3-actors/fable/PROGRAM-GRAPH-20261220.md). Compared like the C texts (the lead, 20 December). A tool that writes none is a tool
 # from before the program graph: said, and left out of the verdict
 if [ -f "$A/2/lmx.lmx" ] || [ -f "$B/3/lmx.lmx" ]; then

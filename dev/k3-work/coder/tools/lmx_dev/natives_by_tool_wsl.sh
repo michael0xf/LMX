@@ -96,29 +96,23 @@ for case in "$@"; do
     said=$(cat "$folder/tool.out" "$folder/tool.err" 2> /dev/null | wc -l)
     if [ -f "$folder/product/lmx.c" ]; then
         lines=$(wc -l < "$folder/product/lmx.c")
-        # the native is built BESIDE the C, under the name of the product: the program that names a graph place finds the text of the
-        # program there, `<its own name>.lmx` (kernel/stub.lm2; dev/k3-actors/fable/PROGRAM-GRAPH-20261220.md)
+        # the native is built BESIDE the C, under the name of the product, as a program of the build will stand: the text of the program
+        # beside it, `<its own name>.lmx`, is what every program reads at its start (kernel/stub.lm2; dev/k3-actors/fable/
+        # PROGRAM-GRAPH-20261220.md) — the piece after the Printer; a tool that writes no text is a tool from before it
         ( ulimit -v $((1212 * 1024)) && exec timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$folder/product/lmx" "$folder/product/lmx.c" "$ATOMIC" -pthread \
             > "$folder/compile.out" 2>&1 )
         compiled=$?
         if [ "$compiled" = 0 ]; then
-            ( cd "$CHECKOUT" && ulimit -v $((1212 * 1024)) && exec timeout 120 "$folder/product/lmx" > "$folder/run.out" 2> "$folder/run.err" )
+            # the run is measured — its time with the start in it, and its memory (the lead, 20 December: the time of a start is to be
+            # known, of the tool and of a small native). The start reads no hash and refuses no changed byte: it is sys.fromLmx of the
+            # text beside the program and no check (the author, 20 December)
+            ( cd "$CHECKOUT" && ulimit -v $((1212 * 1024)) && exec /usr/bin/time -f "%M %e" -o "$folder/run.time" timeout 120 \
+                "$folder/product/lmx" > "$folder/run.out" 2> "$folder/run.err" )
             ran=$?
             [ "$ran" = 0 ] && [ "$code" = 0 ] && whole=$((whole + 1))
-            run_text="exit $ran; $(wc -l < "$folder/run.out") lines of output, $(wc -l < "$folder/run.err") of error output"
-            # THE REFUSAL OF A CHANGED TEXT (PROGRAM-GRAPH-20261220.md, section 3): a copy of the program and of its text with ONE byte
-            # changed must not start — a program that names no graph place reads no text and starts as before
-            if [ -f "$folder/product/lmx.lmx" ]; then
-                mkdir -p "$folder/changed"
-                cp "$folder/product/lmx" "$folder/product/lmx.lmx" "$folder/changed/" || exit 2
-                printf 'X' | dd of="$folder/changed/lmx.lmx" bs=1 seek=0 conv=notrunc status=none 2> /dev/null
-                ( cd "$CHECKOUT" && ulimit -v $((1212 * 1024)) && exec timeout 120 "$folder/changed/lmx" > "$folder/changed/run.out" 2> "$folder/changed/run.err" )
-                changed=$?
-                run_text="$run_text; its text with one byte changed: exit $changed"
-                if [ "$changed" != 0 ] && [ -s "$folder/changed/run.err" ]
-                    then run_text="$run_text ($(head -1 "$folder/changed/run.err" | cut -c1-110))"
-                fi
-            fi
+            measured=$(tail -n 1 "$folder/run.time" 2> /dev/null | awk 'NF >= 2 {print $2 " s, " int($1 / 1024) " MiB"}')
+            [ -n "$measured" ] || measured="not measured"
+            run_text="exit $ran; $measured; $(wc -l < "$folder/run.out") lines of output, $(wc -l < "$folder/run.err") of error output"
         else
             run_text="not run: the compile said $(head -1 "$folder/compile.out" | cut -c1-160)"
         fi

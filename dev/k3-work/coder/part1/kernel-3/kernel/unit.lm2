@@ -1,0 +1,1316 @@
+include: "<stddef.h>"
+
+# The unit of a translation made by the walk of the kernel: the methods that the calls reach from the entries of the unit,
+# each once, written as L1 text into the methods of the unit, with the declarations of the unit beside them. The loop is
+# Sonnet's (stage 2 of dev/k3-frames/sonnet/ONE-PASS-DESIGN-1216.md, section 11.3); it stood in tests/walk_shadow.lm2 as
+# test code until 19 December 2026 and moved here unchanged, when the build tool of the first build (kernel/tool.lm2 behind
+# sys.compile, kernel/translator.lm2) needed it in the kernel. The shadow keeps the driver and the comparison with the old
+# Lowerer, and calls this group. The data writer of a unit's DATA is the group UnitText (kernel/unit_text.lm2).
+#
+# THE SUB-GROUPS, as they were named in the shadow: state_root_to_int (the loop by reach, `reach`), state_name_to_int,
+# state_holder_key_to_int (the modules, their groups, the DATA and the methods; `bench`), state_holder_to_int,
+# state_holder_to_ref_lmx, state_slot_to_int, state_list_key_to_int, state_list_key_at_to_int, state_slot_key_to_int,
+# key_to_int, unit_key_to_int. What they print (the M/W/P/X/B/D/N/S lines) and the four environment values they still
+# read (LMX_WALK_SOURCE, LMX_FLAT_STUB, LMX_FLAT_GROUPS) are the measures of the shadow: they stay as they were in this
+# move and become flags of the walk's state that the test sets, apart.
+Unit:
+    import: @layout
+    # THE SEAM with the operator sys.compile (kernel/translator.lm2; docs/spec/CORE.md §0.7 item 7; CORE.md:844: one Array of
+    # entrypoint addresses). The state of the walk is opened in the arena and released here: the walk prints nothing (its lines
+    # are a test's) and reads no environment (the test sets its fields). An entry is a method of the tree (its Structure) or
+    # the root of the tree itself: the code of the root, R0, whose statements are all the cells of the root in their order,
+    # each written by the rule of CODE (html/LMX_semantics.en.md §17.1; the lead, 19 December).
+    # 0 the two texts are written; 1 the unit is refused and `errors` holds its diagnostics, each the rule refused and the node
+    # it refuses (a method whose form is not written, an entry that stands in no tree of the arena, a field of a registry
+    # without a spelling, a stub that is not in the tree): the two texts are not to be read; 2 the walk could not work for
+    # want of memory. Where the root is among the entries, the unit has the entry of the program too (`main` of `external:`),
+    # written by Unit\arena_state_root_to_out\entry before the walk starts and standing at the end of the methods
+    arena_entries_declarations_methods_errors_to_int:
+        arena :@KernelArena
+        entries :@KernelLmx
+        declarations :@LowerText
+        methods :@LowerText
+        errors :@@KernelLmx
+        return: int
+        write:
+            errors@ := 0
+            state :@WalkState Walk\arena_to_ref_state\open(arena)
+            if: state = 0
+                return: 2
+            state\flat := 1
+            state\unit := methods
+            # every group of the tree but the registries, which the declarations print (as the shadow is given LMX_FLAT_GROUPS=*)
+            state\groups := "*"
+            # the walk collects its refusals (the lead, 19 December: a method whose form is not written is one diagnostic, and the walk goes on to collect the others)
+            state\refused := RuntimeRecords\arena_parent_count\create_array(arena 0 0U)
+            key :@LowerText LowerOut\to_ref_text\new()
+            if: key = 0 || state\refused = 0
+                LowerOut\text_to_int\release(key)
+                Walk\state_to_int\release(state)
+                return: 2
+            outcome :int 0
+            cells :@@ (cast: (@@) entries\storage)
+            at :size_t 0U
+            root :@KernelLmx 0
+            while: at < length(entries) && outcome = 0
+                entry :@KernelLmx (cast: (@KernelLmx) cells[at])
+                top :@KernelLmx entry
+                while: top != 0 && top\parent != 0
+                    top := top\parent
+                if: top = 0
+                    # an entry that stands in no tree of the arena is a refusal that names the entry
+                    outcome := 2
+                    if: Unit\arena_refused_word_node_to_int\note(arena @(state\refused) "an entry stands in no tree of the arena" entry) = 0
+                        outcome := 1
+                if: outcome = 0
+                    root := top
+                    if: top = entry
+                        # the root itself: the code of the root, R0
+                        state\r0 := 1
+                    else:
+                        state\callee := entry
+                        if: Walk\state_to_int\reached(state) != 0
+                            outcome := 2
+                at := at + 1U
+            state\callee := 0
+            main_text :@LowerText 0
+            if: outcome = 0 && state\r0 != 0
+                # THE ENTRY of the program is written BEFORE the walk writes the unit: its three calls reach the two methods of the stub (kernel/stub.lm2),
+                # which the walk then writes like every method; the text itself stands at the end of the unit
+                main_text := LowerOut\to_ref_text\new()
+                if: main_text = 0
+                    outcome := 2
+                if: outcome = 0
+                    outcome := Unit\arena_state_root_to_out\entry(arena state root main_text)
+                    if: outcome != 0 && length(state\refused) = 0U
+                        outcome := 2
+                    if: outcome != 0 && length(state\refused) != 0U
+                        outcome := 1
+            if: outcome = 0
+                outcome := Unit\state_root_key_to_int\from(state root key 0)
+                # the loop answers 1 where memory was short, and goes on after a refusal to collect the others: the Array of the refusals tells them apart
+                if: outcome != 0 && length(state\refused) = 0U
+                    outcome := 2
+                # a method the walk refused is one diagnostic of `errors`, whoever asks for the unit by the operator: the loop answers 0 after it
+                # collected one (it wrote no line of the method), and the tool then wrote a product with a hole in it and said nothing (arrays.lm2
+                # by generation 2, 20 December 08:05: a call of a function that is not in the unit). The answer is 1 and the diagnostics: no product,
+                # an exit that is not 0 (the lead). The stub of a test is the one exception: it stands in the unit for the method, and the texts are wanted
+                if: state\stub = 0 && length(state\refused) != 0U
+                    outcome := 1
+            if: outcome = 0 && main_text != 0
+                if: LowerOut\text_bytes_count_to_int\add(methods main_text\bytes main_text\used) != 0
+                    outcome := 2
+            if: main_text != 0
+                LowerOut\text_to_int\release(main_text)
+            if: outcome = 0 && declarations != 0 && root != 0
+                # the declarations of the unit for the target the kernel was built for (the group Target, kernel/target.lm2), as the shadow's driver and LowerPlan
+                # write them: both writers take as their holder the root that holds the include lines and the registries, here the root of the one text. The include
+                # items of the files first, with those of the branch of an `os:` block that the target names; then the registries among the Structures of the root,
+                # `layout`, `tls` and `prototype` by name (the modules layout.lm2, thread_tls.lm2 and atomic_doors.lm2)
+                word :@char Target\target\name()
+                target :@KernelLmx Names\arena_bytes_count\intern(arena word Memory\text\measure(word))
+                if: target = 0 || LowerOut\text_word_word_to_int\once(declarations "include: " "\"<stddef.h>\"") != 0
+                    outcome := 2
+                if: outcome = 0 && UnitDeclarations\arena_module_target_out_to_int\includes(arena root target declarations) != 0
+                    outcome := 2
+                if: outcome = 0
+                    registered :int UnitDeclarations\arena_module_target_out_to_int\registries(arena root target declarations)
+                    if: registered = 1
+                        outcome := 2
+                    if: registered = 2
+                        # a record of the layout has a field with no spelling (that answer is the layout's alone): the refusal names the layout registry
+                        outcome := 2
+                        registry :@KernelLmx 0
+                        looked :size_t 0U
+                        rootcells :@@ (cast: (@@) root\storage)
+                        while: looked < length(root) && registry = 0
+                            one :@@ rootcells + looked
+                            if: Printer\arena_place\field(arena one) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena one) "layout") != 0
+                                registry := (cast: (@KernelLmx) rootcells[looked])
+                            looked := looked + 1U
+                        if: Unit\arena_refused_word_node_to_int\note(arena @(state\refused) "a record of the layout has a field with no spelling" registry) = 0
+                            outcome := 1
+            if: outcome = 1
+                errors@ := state\refused
+            LowerOut\text_to_int\release(key)
+            Walk\state_to_int\release(state)
+            return: outcome
+    ---
+    # THE ENTRY of the program (dev/k3-actors/fable/BUILD-TOOL-20261218.md, section (f) as the lead decided on 20 December): `main`, the one
+    # method of `external:`, with three calls by the C names the walk gives (kernel/l1_cname.lm2: one method has one name wherever it is
+    # named). The work of the stub is two ordinary methods of the kernel (kernel/stub.lm2), written by the walk like every method: start makes
+    # the Thread the program runs on, with its launch record, and answers 0 where it cannot begin; finish releases what start took and answers
+    # the exit value of the program; between them the function of R0 is called with the Thread. The two methods are reached HERE, before the
+    # walk writes the unit, as a call reaches its callee: Walk\state_slot_text_to_int\named_path writes the name of the method that state\callee
+    # holds and puts the method on the work list. The name of R0 is made from its path alone, for no Structure of the tree holds it; where
+    # the root has no last expression the exit value is 0, as the writer of R0 answers. 0 written; 1 the stub is not in the tree, one
+    # diagnostic; 2 where memory is short
+    arena_state_root_to_out:
+        arena :@KernelArena
+        state :@WalkState
+        root :@KernelLmx
+        out :@LowerText
+        return: int
+        entry:
+            # the two methods of the stub under the root: the module named `Stub`; in it the groups named `start` and `finish` (the formals of
+            # a method are the DATA of its group, and the two have different formals: so each is a group of one method, kernel/stub.lm2); in
+            # each group its method (arena_state_slot_to_ref_lmx\method_of). A group itself is no entry for the walk: given for one, it writes
+            # the header of its module and reaches what the method calls, and the method is not written (the thirteenth run, 20 December)
+            start :@KernelLmx 0
+            finish :@KernelLmx 0
+            cells :@@ (cast: (@@) root\storage)
+            at :size_t 0U
+            while: at < length(root) && finish = 0
+                module :@@ cells + at
+                if: Printer\arena_place\field(arena module) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena module) "Stub") != 0
+                    held :@KernelLmx (cast: (@KernelLmx) module@)
+                    inner :@@ (cast: (@@) held\storage)
+                    inside :size_t 0U
+                    while: inside < length(held)
+                        one :@@ inner + inside
+                        if: Printer\arena_place\field(arena one) = Printer\field\frame
+                            if: start = 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena one) "start") != 0
+                                start := Unit\arena_state_slot_to_ref_lmx\method_of(arena state one)
+                            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena one) "finish") != 0
+                                finish := Unit\arena_state_slot_to_ref_lmx\method_of(arena state one)
+                        inside := inside + 1U
+                at := at + 1U
+            if: start = 0 || finish = 0
+                if: Unit\arena_refused_word_node_to_int\note(arena @(state\refused) "the stub of the program is not in the tree: the module Stub has no group start or no group finish with a method (kernel/stub.lm2)" root) = 0
+                    return: 2
+                return: 1
+            # the formals of `main` are the DATA of its group, as the formals of every method are
+            LowerOut\text_word_to_int\add(out "external:\n    argc :int\n    argv :@@char\n    return: int\n    main:\n        thread :@KernelLmx ")
+            state\callee := start
+            if: Walk\state_slot_text_to_int\named_path(state 0 out) != 0
+                return: 2
+            LowerOut\text_word_to_int\add(out "(argc, argv)\n        if: thread = 0\n            return: 70\n        result :int ")
+            # the path and its length are the DATA of the group L1CName, given as named actuals (as its every caller gives them)
+            r0 :@char L1CName\name(path := "R0\\R0\\R0", path_count := 8U)
+            if: r0 = 0
+                return: 2
+            LowerOut\text_word_to_int\add(out r0)
+            Memory\address\free(r0)
+            LowerOut\text_word_to_int\add(out "(thread)\n        return: ")
+            state\callee := finish
+            if: Walk\state_slot_text_to_int\named_path(state 0 out) != 0
+                return: 2
+            state\callee := 0
+            LowerOut\text_word_to_int\add(out "(thread, result)\n")
+            return: 0
+        ---
+    # the first method of the group at slot: a method is a Frame with CODE (state_slot_to_int is_method, the rule the walk reads a group by);
+    # 0 where the group holds none
+    arena_state_slot_to_ref_lmx:
+        arena :@KernelArena
+        state :@WalkState
+        group :@@
+        return: @KernelLmx
+        method_of:
+            held :@KernelLmx (cast: (@KernelLmx) group@)
+            inner :@@ (cast: (@@) held\storage)
+            inside :size_t 0U
+            while: inside < length(held)
+                if: Unit\state_slot_to_int\method(state inner + inside) != 0
+                    return: (cast: (@KernelLmx) inner[inside])
+                inside := inside + 1U
+            return: 0
+    ---
+    # one diagnostic whose rule is a word, put into the Array of the refusals of the walk; 0, or 1 where memory is short
+    arena_refused_word_node_to_int:
+        arena :@KernelArena
+        refused :@@KernelLmx
+        word :@char
+        node :@KernelLmx
+        return: int
+        note:
+            rule :@LowerText LowerOut\to_ref_text\new()
+            if: rule = 0
+                return: 1
+            LowerOut\text_word_to_int\add(rule word)
+            noted :int Unit\arena_refused_text_node_to_int\note(arena refused rule node)
+            LowerOut\text_to_int\release(rule)
+            return: noted
+    ---
+    # one diagnostic put into the Array of the refusals of the walk, which becomes one longer: its rule from the text given, its node the Structure
+    # the rule refuses; the diagnostic holds its own Array of char, the text is not kept. 0, or 1 where memory is short
+    arena_refused_text_node_to_int:
+        arena :@KernelArena
+        refused :@@KernelLmx
+        text :@LowerText
+        node :@KernelLmx
+        return: int
+        note:
+            held :@KernelLmx refused@
+            longer :@KernelLmx RuntimeRecords\arena_parent_count\create_array(arena 0 length(held) + 1U)
+            if: longer = 0
+                return: 1
+            kept :@@ (cast: (@@) held\storage)
+            slots :@@ (cast: (@@) longer\storage)
+            at :size_t 0U
+            while: at < length(held)
+                slots[at] := kept[at]
+                at := at + 1U
+            made :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena longer sizeof(SysDiagnosticFields) / sizeof(@))
+            if: made = 0
+                return: 1
+            slots[at] := (cast: (@) made)
+            fields :@SysDiagnosticFields (cast: (@SysDiagnosticFields) made\storage)
+            fields\node := node
+            fields\rule := Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\characters(arena) made text\used)
+            if: fields\rule = 0
+                return: 1
+            Memory\destination_source_count\copy(fields\rule\storage text\bytes text\used)
+            refused@ := longer
+            return: 0
+    ---
+    state_root_to_int:
+        state :@WalkState
+        root :@KernelLmx
+        key :@LowerText
+        return: int
+        # the unit by reach (opus, 19 December: the executor of sys\compile starts at S and writes what the calls reach, each method once): the methods named by LMX_FLAT_START go on the work list of the
+        # state, each method that is written puts the callees of its calls on it (Walk reached), and the loop ends where the list is written. Each group has a sink of its own, with its header and DATA, and the
+        # sinks are put together by module at the end, the modules and the groups in the order they were first reached. 0, or 1 where
+    # memory is short or a start names no method. The operator's route reads no environment (U4,
+    # dev/k3-actors/fable/SILENT-LOSSES-20261220.md: the product depends on its arguments alone): the seam calls the method below with
+    # no start; `reach` is the shadow's test's (tests/walk_shadow.lm2), which names its starts by LMX_FLAT_START
+        reach:
+            return: Unit\state_root_key_to_int\from(state root key Platform\name\environment("LMX_FLAT_START"))
+    ---
+    state_root_key_to_int:
+        state :@WalkState
+        root :@KernelLmx
+        key :@LowerText
+        start :@char
+        return: int
+        from:
+            arena :@KernelArena state\arena
+            final :@LowerText state\unit
+            if: (start = 0 && state\r0 = 0) || final = 0
+                return: 1
+            # the start methods
+            at :size_t 0U
+            while: start != 0 && start[at] != 0
+                segments :@KernelLmx root
+                step :int 0
+                while: step < 3 && segments != 0
+                    piece :@LowerText LowerOut\to_ref_text\new()
+                    if: piece = 0
+                        return: 1
+                    while: start[at] != 0 && start[at] != '\\' && start[at] != ';'
+                        LowerOut\text_char_to_int\put(piece start[at])
+                        at := at + 1U
+                    found :@KernelLmx 0
+                    cells :@@ (cast: (@@) segments\storage)
+                    cell :size_t 0U
+                    while: cell < length(segments) && found = 0
+                        if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + cell) piece\bytes) != 0 && Printer\arena_place\field(arena cells + cell) = Printer\field\frame
+                            found := (cast: (@KernelLmx) cells[cell])
+                        cell := cell + 1U
+                    LowerOut\text_to_int\release(piece)
+                    segments := found
+                    step := step + 1
+                    if: start[at] = '\\'
+                        at := at + 1U
+                if: segments = 0
+                    return: 1
+                state\callee := segments
+                if: Walk\state_to_int\reached(state) != 0
+                    return: 1
+                if: start[at] = ';'
+                    at := at + 1U
+            state\callee := 0
+            # the code of the root of the program, R0 (the lines of the program file, the last text of the one graph): the pseudo-method `R0\R0\R0` whose statements are all the cells of the root, in order, by the rule of CODE (a module, an include and a comment write nothing);
+            # its text is written first, so that the calls it makes are on the work list, and stands at the end of the unit
+            r0sink :@LowerText 0
+            if: state\r0 != 0
+                r0sink := LowerOut\to_ref_text\new()
+                r0made :@LowerText LowerOut\to_ref_text\new()
+                one :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+                if: r0sink = 0 || r0made = 0 || one = 0
+                    return: 1
+                held :@@ (cast: (@@) one\storage)
+                held[0] := (cast: (@) root)
+                LowerOut\text_word_to_int\add(r0made "R0:\n")
+                # the root is the method and no group: its own level is the cells of the root, once (a group as well would hold them a second time, and a name would be ambiguous, B5)
+                state\method := root
+                state\group := 0
+                state\form := 0
+                state\top := 0U
+                r0outcome :int Walk\state_slot_indent_text_to_int\cells(state held 4U r0made)
+                if: r0outcome != 0 && state\refused != 0
+                    # the diagnostic goes into the Array of the refusals; where it cannot be made, the walk could not work (U2: its
+                    # answer was not read, and a method then stood in no unit and in no diagnostic)
+                    if: Unit\state_to_int\refuse(state) != 0
+                        LowerOut\text_to_int\release(r0sink)
+                        LowerOut\text_to_int\release(r0made)
+                        return: 1
+                if: r0outcome != 0
+                    # where a form of the root code waits, the shadow says which (the name it wanted too)
+                    if: state\lines != 0
+                        r0line :@LowerText LowerOut\to_ref_text\new()
+                        if: r0line != 0
+                            LowerOut\text_word_to_int\add(r0line "R0|")
+                            LowerOut\text_word_to_int\add(r0line state\form)
+                            if: state\form_name != 0
+                                LowerOut\text_char_to_int\put(r0line '|')
+                                LowerOut\text_lmx_to_int\add(r0line state\form_name)
+                            if: state\form_statement != 0
+                                r0one :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+                                if: r0one != 0
+                                    r0held :@@ (cast: (@@) r0one\storage)
+                                    r0held[0] := state\form_statement[0]
+                                    r0shown :@KernelLmx Printer\arena_structure\text(arena r0one)
+                                    if: r0shown != 0
+                                        r0chars :@char (cast: (@char) r0shown\storage)
+                                        LowerOut\text_word_to_int\add(r0line "|S|")
+                                        r0at :size_t 0U
+                                        while: r0at < length(r0shown) && r0at < 200U
+                                            if: r0chars[r0at] = '\n'
+                                                LowerOut\text_char_to_int\put(r0line '~')
+                                            else:
+                                                LowerOut\text_char_to_int\put(r0line r0chars[r0at])
+                                            r0at := r0at + 1U
+                            Platform\text\line(r0line\bytes)
+                            LowerOut\text_to_int\release(r0line)
+                    return: 1
+                LowerOut\text_word_to_int\add(r0sink "R0:\n    R0:\n        thread :@KernelLmx\n        return: int\n")
+                UnitText\unit_text_to_int\lines(r0sink r0made\bytes r0made\used 8U)
+                LowerOut\text_to_int\release(r0made)
+            # the groups reached, each with its sink
+            gnodes :@@ (cast: (@@) Memory\count_size\allocate(4096U sizeof(size_t)))
+            gsinks :@@ (cast: (@@) Memory\count_size\allocate(4096U sizeof(size_t)))
+            if: gnodes = 0 || gsinks = 0
+                return: 1
+            groups :size_t 0U
+            done :size_t 0U
+            while: done < state\reach_count
+                node :@KernelLmx (cast: (@KernelLmx) state\reach[done])
+                done := done + 1U
+                group :@KernelLmx node\parent
+                g :size_t 0U
+                while: g < groups && (cast: (@byte) gnodes[g]) != (cast: (@byte) group)
+                    g := g + 1U
+                # the key of the group: its module, its own name and a bar, as the walk of the whole tree keys it
+                # the module of the group (a group that is the module itself, where its methods stand in the module, is its own module)
+                top :@KernelLmx group
+                while: top != 0 && top\parent != 0 && top\parent\parent != 0
+                    top := top\parent
+                if: top = 0 || groups >= 4096U
+                    return: 1
+                groupkey :@LowerText LowerOut\to_ref_text\new()
+                if: groupkey = 0
+                    return: 1
+                LowerOut\text_lmx_to_int\add(groupkey Names\arena_address\lookup(arena (cast: (@) top)))
+                LowerOut\text_char_to_int\put(groupkey '|')
+                LowerOut\text_lmx_to_int\add(groupkey Names\arena_address\lookup(arena (cast: (@) group)))
+                LowerOut\text_char_to_int\put(groupkey '|')
+                if: g = groups
+                    sink :@LowerText LowerOut\to_ref_text\new()
+                    if: sink = 0
+                        return: 1
+                    gnodes[groups] := (cast: (@) group)
+                    gsinks[groups] := (cast: (@) sink)
+                    groups := groups + 1U
+                    state\unit := sink
+                    if: Unit\state_holder_key_to_int\data(state group groupkey) != 0
+                        return: 1
+                state\unit := (cast: (@LowerText) gsinks[g])
+                # the cell of the method in its group and the key of the method
+                members :@@ (cast: (@@) group\storage)
+                member :size_t 0U
+                while: member < length(group) && (cast: (@byte) members[member]) != (cast: (@byte) node)
+                    member := member + 1U
+                if: member = length(group)
+                    return: 1
+                made :@LowerText LowerOut\to_ref_text\new()
+                if: made = 0
+                    return: 1
+                LowerOut\text_word_to_int\add(made groupkey\bytes)
+                LowerOut\text_lmx_to_int\add(made Names\arena_address\lookup(arena (cast: (@) node)))
+                state\method := node
+                state\group := group
+                outcome :int Unit\state_list_key_to_int\visit(state node made\bytes 0U)
+                if: outcome = 0
+                    outcome := Unit\state_slot_key_to_int\block(state members + member made\bytes)
+                LowerOut\text_to_int\release(made)
+                LowerOut\text_to_int\release(groupkey)
+                if: outcome != 0
+                    return: outcome
+            # the groups put together by module
+            state\unit := final
+            first :size_t 0U
+            while: first < groups
+                if: gsinks[first] != 0
+                    module :@KernelLmx (cast: (@KernelLmx) gnodes[first])
+                    while: module != 0 && module\parent != 0 && module\parent\parent != 0
+                        module := module\parent
+                    LowerOut\text_lmx_to_int\add(final Names\arena_address\lookup(arena (cast: (@) module)))
+                    LowerOut\text_word_to_int\add(final ":\n")
+                    other :size_t first
+                    while: other < groups
+                        if: gsinks[other] != 0
+                            same :@KernelLmx (cast: (@KernelLmx) gnodes[other])
+                            while: same != 0 && same\parent != 0 && same\parent\parent != 0
+                                same := same\parent
+                            if: (cast: (@byte) same) = (cast: (@byte) module)
+                                text :@LowerText (cast: (@LowerText) gsinks[other])
+                                skip :size_t 0U
+                                while: skip < text\used && text\bytes[skip] != '\n'
+                                    skip := skip + 1U
+                                if: skip < text\used
+                                    skip := skip + 1U
+                                LowerOut\text_bytes_count_to_int\add(final text\bytes + skip text\used - skip)
+                                LowerOut\text_to_int\release(text)
+                                gsinks[other] := 0
+                        other := other + 1U
+                first := first + 1U
+            Memory\address\free(gnodes)
+            if: r0sink != 0
+                LowerOut\text_bytes_count_to_int\add(final r0sink\bytes r0sink\used)
+                LowerOut\text_to_int\release(r0sink)
+            Memory\address\free(gsinks)
+            return: 0
+    ---
+    state_name_to_int:
+        state :@WalkState
+        name :@KernelLmx
+        return: int
+        # whether a Frame of a group with this head is no method: a sign of the table (a run of @ over a block that declares), a TYPE of the system (a block `T: a b`), or one of the words return,
+        # const, required, dynamic, immutable, independent and uninit
+        declares:
+            arena :@KernelArena state\arena
+            if: Operations\list_name_to_ref_sign\row(state\ops name) != 0
+                return: 1
+            if: Walk\lmx_text_to_int\among(name "return const required dynamic immutable independent uninit import") != 0
+                return: 1
+            status :int 0
+            return: (cast: (int) (Builder\arena_head_status_to_ref_lmx\classify(arena name @status 0 0) != 0))
+    ---
+    state_holder_key_to_int:
+        state :@WalkState
+        holder :@KernelLmx
+        key :@LowerText
+        return: int
+        # the Structures of a file: each one that is no include and no end is a module, and the Structures of a module are its groups; 0, or 1 where memory is short
+        # a measure of the operations a search of a name is made of, in microbenchmarks over the cells of the root (LMX_WALK_BENCH): each operation is repeated on each cell, and one line B tells its name,
+        # the ticks it took and how many times it ran
+        bench:
+            arena :@KernelArena state\arena
+            slots :@@ (cast: (@@) holder\storage)
+            rounds :size_t 2000U
+            benchstatus :int 0
+            benchtable :@KernelNameIndex Names\arena_to_ref_name_index\addresses(arena)
+            size_t: op := 0U, round := 0U, at := 0U, count := 0U, sink := 0U
+            while: op < 15U
+                started :ulong Clock\ulong\now()
+                count := 0U
+                round := 0U
+                while: round < rounds
+                    at := 0U
+                    while: at < length(holder)
+                        cell :@@ (slots + at)
+                        if: op = 0U
+                            sink := sink + (cast: (size_t) Printer\arena_place\field(arena cell))
+                        if: op = 1U
+                            sink := sink + (cast: (size_t) (Names\arena_slot\lookup(arena cell) != 0))
+                        if: op = 2U
+                            state\wanted := 0
+                            sink := sink + (cast: (size_t) Walk\state_slot_limit_to_int\headed(state cell (cast: (size_t) -1)))
+                        if: op = 3U
+                            sink := sink + (cast: (size_t) Records\value\type_of((cast: (@byte) cell@)))
+                        if: op = 4U
+                            sink := sink + (cast: (size_t) Binding\arena_name_to_int\modifier(arena Names\arena_slot\lookup(arena cell)))
+                        if: op = 5U
+                            sink := sink + (cast: (size_t) Builder\arena_head_status_to_ref_lmx\classify(arena Names\arena_slot\lookup(arena cell) @benchstatus 0 0))
+                        if: op = 6U
+                            sink := sink + (cast: (size_t) Types\arena_spelling\system(arena Names\arena_slot\lookup(arena cell)))
+                        if: op = 7U
+                            sink := sink + (cast: (size_t) Printer\arena_name\composite(arena Names\arena_slot\lookup(arena cell)))
+                        if: op = 8U
+                            sink := sink + Builder\word\ats(Names\arena_slot\lookup(arena cell))
+                        if: op = 9U
+                            sink := sink + 1U
+                        if: op = 10U
+                            sink := sink + Names\address_to_size_t\hash(cell@)
+                        if: op = 11U
+                            sink := sink + (cast: (size_t) Types\arena_to_ref_lmx\structure(arena))
+                        if: op = 12U
+                            sink := sink + (cast: (size_t) Names\arena_to_ref_name_index\addresses(arena))
+                        if: op = 13U
+                            sink := sink + (cast: (size_t) Names\name_index_address\find(benchtable cell@))
+                        if: op = 14U
+                            sink := sink + (cast: (size_t) Names\arena_address_row\find(arena cell@))
+                        count := count + 1U
+                        at := at + 1U
+                    round := round + 1U
+                line :@LowerText LowerOut\to_ref_text\new()
+                if: line = 0
+                    return: 1
+                LowerOut\text_word_to_int\add(line "BENCH|op")
+                LowerOut\text_number_to_int\write(line op)
+                LowerOut\text_char_to_int\put(line '|')
+                LowerOut\text_number_to_int\write(line (cast: (size_t) (Clock\ulong\now() - started)))
+                LowerOut\text_char_to_int\put(line '|')
+                LowerOut\text_number_to_int\write(line count)
+                LowerOut\text_char_to_int\put(line '|')
+                LowerOut\text_number_to_int\write(line sink)
+                if: state\lines != 0
+                    Platform\text\line(line\bytes)
+                LowerOut\text_to_int\release(line)
+                op := op + 1U
+            return: 0
+        modules:
+            arena :@KernelArena state\arena
+            slots :@@ (cast: (@@) holder\storage)
+            at :size_t 0U
+            while: at < length(holder)
+                name :@KernelLmx Names\arena_slot\lookup(arena slots + at)
+                if: Printer\arena_place\field(arena slots + at) = Printer\field\frame && name != 0 && Printer\arena_name_word\equals(arena name "include") = 0 && Printer\arena_name_word\equals(arena name "end") = 0
+                    made :@LowerText LowerOut\to_ref_text\new()
+                    if: made = 0
+                        return: 1
+                    LowerOut\text_lmx_to_int\add(made name)
+                    LowerOut\text_char_to_int\put(made '|')
+                    started :ulong Clock\ulong\now()
+                    finds_before :size_t state\finds
+                    scanned_before :size_t state\scanned_cells
+                    level_before :size_t state\level_cells
+                    member_before :size_t state\member_cells
+                    ends_list_before :size_t state\ends_list
+                    ends_group_before :size_t state\ends_group
+                    ends_module_before :size_t state\ends_module
+                    ends_root_before :size_t state\ends_root
+                    ends_none_before :size_t state\ends_none
+                    cells_list_before :size_t state\cells_list
+                    cells_group_before :size_t state\cells_group
+                    cells_module_before :size_t state\cells_module
+                    cells_root_before :size_t state\cells_root
+                    outcome :int Unit\state_holder_key_to_int\groups(state (cast: (@KernelLmx) (slots + at)@) made)
+                    # the measure of the module (a line S: its name, the ticks of the clock it took, the searches of names it made and the cells they read): where the time of the walk goes
+                    timing :@LowerText LowerOut\to_ref_text\new()
+                    if: timing != 0
+                        LowerOut\text_word_to_int\add(timing "S|")
+                        LowerOut\text_lmx_to_int\add(timing name)
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing (cast: (size_t) (Clock\ulong\now() - started)))
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing state\finds - finds_before)
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing state\scanned_cells - scanned_before)
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing state\level_cells - level_before)
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing state\member_cells - member_before)
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing state\ends_list - ends_list_before)
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing state\ends_group - ends_group_before)
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing state\ends_module - ends_module_before)
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing state\ends_root - ends_root_before)
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing state\ends_none - ends_none_before)
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing state\cells_list - cells_list_before)
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing state\cells_group - cells_group_before)
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing state\cells_module - cells_module_before)
+                        LowerOut\text_char_to_int\put(timing '|')
+                        LowerOut\text_number_to_int\write(timing state\cells_root - cells_root_before)
+                        if: state\lines != 0
+                            Platform\text\line(timing\bytes)
+                        LowerOut\text_to_int\release(timing)
+                    LowerOut\text_to_int\release(made)
+                    if: outcome != 0
+                        return: outcome
+                at := at + 1U
+            return: 0
+        # the Structures of a module are its groups: each one is given with the key of the module and its own name, and its methods are visited
+        groups:
+            arena :@KernelArena state\arena
+            slots :@@ (cast: (@@) holder\storage)
+            at :size_t 0U
+            while: at < length(holder)
+                name :@KernelLmx Names\arena_slot\lookup(arena slots + at)
+                if: Unit\state_slot_to_int\member(state slots + at) != 0
+                    made :@LowerText LowerOut\to_ref_text\new()
+                    if: made = 0
+                        return: 1
+                    LowerOut\text_word_to_int\add(made key\bytes)
+                    LowerOut\text_lmx_to_int\add(made name)
+                    LowerOut\text_char_to_int\put(made '|')
+                    outcome :int Unit\state_holder_key_to_int\methods(state (cast: (@KernelLmx) (slots + at)@) made)
+                    LowerOut\text_to_int\release(made)
+                    if: outcome != 0
+                        return: outcome
+                at := at + 1U
+            return: 0
+        # the DATA of a group for the flat route (design 13.12): the cells of the group that are no method, printed as the source has them in a line D|module|group|text, the breaks of the text written ~; the unit that the
+        # driver writes names them in front of the methods of the group (a group inside the group is a method here: it is told by its own D line where it is visited)
+        data:
+            printed :@KernelLmx Unit\state_holder_to_ref_lmx\printed(state holder)
+            if: printed = 0 && state\unit = 0
+                return: 0
+            if: state\unit != 0
+                if: Unit\key_to_int\selected(state key\bytes) = 0 || Unit\state_holder_to_int\has_method(state holder) = 0
+                    return: 0
+                Unit\unit_key_to_int\header(state\unit key\bytes 0U)
+                # every group stands at one level in the unit's text, under the names of its owners joined by `_` (Walk chain): the C name of a method is a function of that path
+                LowerOut\text_count_to_int\spaces(state\unit 4U)
+                Walk\state_group_text_to_int\chain(state holder state\unit)
+                LowerOut\text_word_to_int\add(state\unit ":\n")
+                if: printed != 0
+                    UnitText\unit_text_to_int\data(state\unit (cast: (@char) printed\storage) length(printed) 8U 0)
+                # the places of the owners above the group are its hidden formals: `x :@int` for the `x :int 3` of the group x, which the method of a nested group writes through (the walk passes them, hidden)
+                up :@KernelLmx holder\parent
+                while: up != 0 && up\parent != 0
+                    above :@KernelLmx 0
+                    if: Walk\state_node_to_int\os_level(state up) = 0
+                        above := Unit\state_holder_to_ref_lmx\printed(state up)
+                    if: above != 0
+                        Unit\state_holder_up_to_int\lines(state holder up above)
+                    up := up\parent
+            characters :@char 0
+            if: printed != 0
+                characters := (cast: (@char) printed\storage)
+            line :@LowerText LowerOut\to_ref_text\new()
+            if: line = 0
+                return: 1
+            LowerOut\text_word_to_int\add(line "D|")
+            LowerOut\text_word_to_int\add(line key\bytes)
+            at :size_t 0U
+            while: printed != 0 && at < length(printed)
+                if: characters[at] = '\n'
+                    LowerOut\text_char_to_int\put(line '~')
+                else:
+                    LowerOut\text_char_to_int\put(line characters[at])
+                at := at + 1U
+            if: state\lines != 0
+                Platform\text\line(line\bytes)
+            LowerOut\text_to_int\release(line)
+            return: 0
+        # the Structures of a group that are no block that declares are its methods: each one is the CODE of a method, whose lists are visited with the key of the group and its own name
+        methods:
+            arena :@KernelArena state\arena
+            slots :@@ (cast: (@@) holder\storage)
+            if: state\flat != 0
+                Unit\state_holder_key_to_int\data(state holder key)
+            at :size_t 0U
+            while: at < length(holder)
+                name :@KernelLmx Names\arena_slot\lookup(arena slots + at)
+                if: Unit\state_slot_to_int\member(state slots + at) != 0
+                    if: Unit\state_slot_to_int\nested(state slots + at) != 0
+                        # a group inside the group: its methods are keyed by its own name, as the old Lowerer keys them, with the module of the key
+                        nested_key :@LowerText LowerOut\to_ref_text\new()
+                        if: nested_key = 0
+                            return: 1
+                        k :size_t 0U
+                        while: key\bytes[k] != 0 && key\bytes[k] != '|'
+                            LowerOut\text_char_to_int\put(nested_key key\bytes[k])
+                            k := k + 1U
+                        LowerOut\text_char_to_int\put(nested_key '|')
+                        LowerOut\text_lmx_to_int\add(nested_key name)
+                        LowerOut\text_char_to_int\put(nested_key '|')
+                        nested_outcome :int Unit\state_holder_key_to_int\methods(state (cast: (@KernelLmx) (slots + at)@) nested_key)
+                        LowerOut\text_to_int\release(nested_key)
+                        if: nested_outcome != 0
+                            return: nested_outcome
+                    else:
+                        made :@LowerText LowerOut\to_ref_text\new()
+                        if: made = 0
+                            return: 1
+                        LowerOut\text_word_to_int\add(made key\bytes)
+                        LowerOut\text_lmx_to_int\add(made name)
+                        code :@KernelLmx (cast: (@KernelLmx) (slots + at)@)
+                        state\method := code
+                        state\group := holder
+                        outcome :int Unit\state_list_key_to_int\visit(state code made\bytes 0U)
+                        if: outcome = 0
+                            outcome := Unit\state_slot_key_to_int\block(state slots + at made\bytes)
+                        LowerOut\text_to_int\release(made)
+                        if: outcome != 0
+                            return: outcome
+                at := at + 1U
+            return: 0
+    ---
+    state_holder_up_to_int:
+        state :@WalkState
+        holder :@KernelLmx
+        up :@KernelLmx
+        above :@KernelLmx
+        return: int
+        # the hidden formals of the group holder that the owner up gives (above is its printed DATA): the lines of the DATA as the unit writes them, `x :@T`, each one left out where a nearer declaration of the
+        # same name shadows it (Walk state_shadow_to_int, the same question the calls ask); 1 where memory is short
+        lines:
+            made :@LowerText LowerOut\to_ref_text\new()
+            if: made = 0
+                return: 1
+            UnitText\unit_text_to_int\data(made (cast: (@char) above\storage) length(above) 8U 1)
+            bytes :@char made\bytes
+            at :size_t 0U
+            while: at < made\used
+                stop :size_t at
+                while: stop < made\used && bytes[stop] != '\n'
+                    stop := stop + 1U
+                lead :size_t at
+                while: lead < stop && bytes[lead] = ' '
+                    lead := lead + 1U
+                word_end :size_t lead
+                while: word_end < stop && bytes[word_end] != ' '
+                    word_end := word_end + 1U
+                keep :int 1
+                # a TYPE alias of the module (`Call :: @(Thread\item_to_int)`) is no place: the unit writes its pieces as pointers of the form ::, which are no formals
+                if: stop - at >= 4U && bytes[stop - 4U] = ':' && bytes[stop - 3U] = '@' && bytes[stop - 2U] = ':' && bytes[stop - 1U] = ':'
+                    keep := 0
+                if: keep != 0 && word_end > lead && bytes[word_end - 1U] != ':' && word_end + 1U < stop && bytes[word_end + 1U] = ':'
+                    named :@KernelLmx Names\arena_bytes_count\intern(state\arena bytes + lead word_end - lead)
+                    if: named = 0
+                        LowerOut\text_to_int\release(made)
+                        return: 1
+                    if: Walk\state_shadow_to_int\between(state holder up named) != 0
+                        keep := 0
+                if: keep != 0 && stop > at
+                    # the name of a hidden formal is `lm_` and its name (the name of a local of the method may be the same: C99 6.2.1)
+                    if: word_end > lead && word_end + 1U < stop && bytes[word_end + 1U] = ':'
+                        LowerOut\text_bytes_count_to_int\add(state\unit bytes + at lead - at)
+                        LowerOut\text_word_to_int\add(state\unit "lm_")
+                        LowerOut\text_bytes_count_to_int\add(state\unit bytes + lead stop - lead)
+                    else:
+                        LowerOut\text_bytes_count_to_int\add(state\unit bytes + at stop - at)
+                    LowerOut\text_char_to_int\put(state\unit '\n')
+                at := stop + 1U
+            LowerOut\text_to_int\release(made)
+            return: 0
+    ---
+    state_holder_to_int:
+        state :@WalkState
+        holder :@KernelLmx
+        return: int
+        # how deep the group stands in its module: a group of the module is 1, a group inside a group 2 (the unit writes it at four spaces for each)
+        depth:
+            level :int 1
+            up :@KernelLmx holder\parent
+            while: up != 0 && up\parent != 0 && up\parent\parent != 0
+                level := level + 1
+                up := up\parent
+            return: level
+        # whether the group holds a method or a group inside it (a Structure that is no block that declares): 0 where it holds only DATA, a group of constants, which the walk folds into its literals
+        # and the unit does not name (its places would stand as formals of no function, and a name like `static` or `inline` is a reserved word of C)
+        has_method:
+            arena :@KernelArena state\arena
+            slots :@@ (cast: (@@) holder\storage)
+            at :size_t 0U
+            while: at < length(holder)
+                name :@KernelLmx Names\arena_slot\lookup(arena slots + at)
+                if: Unit\state_slot_to_int\member(state slots + at) != 0
+                    return: 1
+                at := at + 1U
+            return: 0
+    ---
+    state_holder_to_ref_lmx:
+        state :@WalkState
+        holder :@KernelLmx
+        return: @KernelLmx
+        # the DATA of a group as the source has it, printed by the Printer: the cells of the group that are no comment, no blank and no method, held in a Structure of their own; 0 where it has none
+        printed:
+            arena :@KernelArena state\arena
+            slots :@@ (cast: (@@) holder\storage)
+            count :size_t 0U
+            at :size_t 0U
+            while: at < length(holder)
+                if: Unit\state_slot_to_int\declared(state slots + at) != 0
+                    count := count + 1U
+                at := at + 1U
+            if: count = 0U
+                return: 0
+            temp :@KernelLmx Graph\arena_parent_count\create(arena 0 count)
+            if: temp = 0
+                return: 0
+            held :@@ (cast: (@@) temp\storage)
+            at := 0U
+            count := 0U
+            while: at < length(holder)
+                if: Unit\state_slot_to_int\declared(state slots + at) != 0
+                    held[count] := slots[at]
+                    count := count + 1U
+                at := at + 1U
+            return: Printer\arena_structure\text(arena temp)
+    ---
+    state_slot_to_int:
+        state :@WalkState
+        slot :@@
+        return: int
+        # whether the Frame at slot is a group that holds a group: it is no sign, no door, no word of a statement and no block that declares, and one of its cells is a method; the old Lowerer keys the
+        # methods of a group nested in a group by the name of the inner group
+        # whether the cell at slot is DATA of its group for the flat unit: a cell that is no comment, no blank and no method (a Frame that is no sign, no TYPE of the system and no modifier is a method or a group)
+        # whether the Frame at slot holds a method: a group whose name is the word of a TYPE of the system (`uint64_t:` under an `os:` of Platform) is a group where it holds methods, and no block that declares
+        holds_method:
+            arena :@KernelArena state\arena
+            if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                return: 0
+            held :@KernelLmx (cast: (@KernelLmx) slot@)
+            held_cells :@@ (cast: (@@) held\storage)
+            held_at :size_t 0U
+            while: held_at < length(held)
+                if: Unit\state_slot_to_int\method(state held_cells + held_at) != 0
+                    return: 1
+                held_at := held_at + 1U
+            return: 0
+        # whether the cell at slot is a Structure of a group that is no DATA: a Frame of a name that is no block that declares, or one that holds methods
+        member:
+            arena :@KernelArena state\arena
+            if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                return: 0
+            member_name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: member_name = 0
+                return: 0
+            if: Unit\state_name_to_int\declares(state member_name) = 0
+                return: 1
+            return: Unit\state_slot_to_int\holds_method(state slot)
+        declared:
+            arena :@KernelArena state\arena
+            field :int Printer\arena_place\field(arena slot)
+            if: field = Printer\field\comment || field = Printer\field\skip
+                return: 0
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: field = Printer\field\frame && name != 0 && Unit\state_slot_to_int\member(state slot) != 0
+                return: 0
+            return: 1
+        nested:
+            arena :@KernelArena state\arena
+            if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                return: 0
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: name = 0 || (Unit\state_name_to_int\declares(state name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0) || Walk\lmx_text_to_int\among(name "if else while until break continue os default") != 0 || Binding\arena_name_to_int\door(arena name) != 0
+                return: 0
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            cells :@@ (cast: (@@) holder\storage)
+            i :size_t 0U
+            while: i < length(holder)
+                if: Unit\state_slot_to_int\method(state cells + i) != 0
+                    return: 1
+                i := i + 1U
+            return: 0
+        # whether the Frame at slot is a method: it is no sign, no door, no word of a statement and no block that declares, and it holds a statement of its own, which a call (whose cells are operands) never
+        # does: a Frame of a word of a statement, a declaration, or a record that is no literal
+        method:
+            arena :@KernelArena state\arena
+            if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                return: 0
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: name = 0 || (Unit\state_name_to_int\declares(state name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0) || Walk\lmx_text_to_int\among(name "if else while until break continue os default") != 0 || Binding\arena_name_to_int\door(arena name) != 0
+                return: 0
+            inner :@KernelLmx (cast: (@KernelLmx) slot@)
+            members :@@ (cast: (@@) inner\storage)
+            j :size_t 0U
+            while: j < length(inner)
+                kind :int Printer\arena_place\field(arena members + j)
+                if: kind = Printer\field\declaration
+                    return: 1
+                if: kind = Printer\field\record && Walk\state_slot_to_int\spelled(state members + j) = 0
+                    return: 1
+                if: kind = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena members + j) "if else while until return break continue os") != 0
+                    return: 1
+                j := j + 1U
+            return: 0
+    ---
+    # THE REFUSALS of the kernel's path (the lead, 19 December: where the operator asks for a unit, a method whose form is not written is one diagnostic
+    # of `errors`, and the walk goes on to collect the others; the stub stays a means of the shadow's test). The walk calls `refuse` where it met a form
+    # it does not write; the state then holds the method, the form and the name wanted. A diagnostic is an ordinary Structure (the shape of a diagnostic
+    # of sys, layout.lm2): its rule `a form is not written yet: <form> <name>` and its node, the method. 0, or 1 where memory is short
+    state_to_int:
+        state :@WalkState
+        return: int
+        refuse:
+            if: state\refused = 0
+                return: 0
+            rule :@LowerText LowerOut\to_ref_text\new()
+            if: rule = 0
+                return: 1
+            LowerOut\text_word_to_int\add(rule "a form is not written yet: ")
+            LowerOut\text_word_to_int\add(rule state\form)
+            if: state\form_name != 0
+                LowerOut\text_char_to_int\put(rule ' ')
+                LowerOut\text_lmx_to_int\add(rule state\form_name)
+            noted :int Unit\arena_refused_text_node_to_int\note(state\arena @(state\refused) rule state\method)
+            LowerOut\text_to_int\release(rule)
+            return: noted
+    ---
+    state_list_key_to_int:
+        state :@WalkState
+        list :@KernelLmx
+        key :@char
+        from :size_t
+        return: int
+        # the cells of a list of the CODE of a method from the one at `from`, each given to cell; 0, or 1 where memory is short
+        visit:
+            at :size_t from
+            while: at < length(list)
+                if: Unit\state_list_key_at_to_int\cell(state list key at) != 0
+                    return: 1
+                at := at + 1U
+            return: 0
+    ---
+    state_list_key_at_to_int:
+        state :@WalkState
+        list :@KernelLmx
+        key :@char
+        at :size_t
+        return: int
+        # the cell at `at` of a list of the CODE of a method: an operation of the table is an expression, a root, which the walk is given (an assignment that is a statement, as two: its head and its value);
+        # a block that declares gives the values of the names it declares, and its atoms are no expression; a call of a door (`c.free(p)`) is one text of the old Lowerer, which the walk does not give
+        # actuals; any other Structure is a statement or a call, whose cells are visited in turn (the condition of an if, the actuals of a call, the lines of a body); a one-cell declaration is visited from
+        # its second cell, its head `:T` being no expression; a body (a group of statements, or of one that is no operation) is visited as the statements it holds; a word, a number, a string or a group
+        # that wraps one operation is a root; 0, or 1 where memory is short
+        cell:
+            arena :@KernelArena state\arena
+            slots :@@ (cast: (@@) list\storage)
+            slot :@@ (slots + at)
+            state\list := list
+            state\index := at
+            field :int Printer\arena_place\field(arena slot)
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: field = Printer\field\frame
+                if: Unit\state_slot_key_to_int\declaring(state slot key) != 0
+                    return: Unit\state_slot_key_to_int\declared(state slot key)
+                if: name != 0 && (Binding\arena_name_to_int\door(arena name) != 0 || Walk\lmx_text_to_int\among(name "cast sizeof") != 0)
+                    return: 0
+                if: name != 0 && Operations\list_name_to_ref_sign\row(state\ops name) != 0
+                    statement :@KernelLmx (cast: (@KernelLmx) slot@)
+                    sign :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops name)
+                    # an assignment that is a statement is written by the old Lowerer as two expressions, the head and the value, with ` := ` between them (a compound one, `a += b`, as three: the head twice and the value): they are the roots here
+                    if: sign\kind = Expression\kinds\assignment && length(statement) = 2U
+                        operands :@@ (cast: (@@) statement\storage)
+                        if: Unit\state_slot_key_to_int\root(state operands key) != 0
+                            return: 1
+                        # `a += b` is written as `a = a + b`: the head twice
+                        if: Walk\lmx_text_to_int\among(name ":=") = 0 && Unit\state_slot_key_to_int\root(state operands key) != 0
+                            return: 1
+                        if: Unit\state_slot_key_to_int\root(state operands + 1U key) != 0
+                            return: 1
+                        return: 0
+                    return: Unit\state_slot_key_to_int\root(state slot key)
+                inner :@KernelLmx (cast: (@KernelLmx) slot@)
+                return: Unit\state_list_key_to_int\visit(state inner key 0U)
+            if: field = Printer\field\declaration
+                declared :@KernelLmx (cast: (@KernelLmx) slot@)
+                return: Unit\state_list_key_to_int\visit(state declared key 1U)
+            if: field = Printer\field\group
+                body :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: length(body) = 1U && Unit\state_slot_key_to_int\value(state (cast: (@@) body\storage) key) != 0
+                    return: Unit\state_slot_key_to_int\root(state slot key)
+                return: Unit\state_list_key_to_int\visit(state body key 0U)
+            if: field = Printer\field\atom && name != 0 && Walk\lmx_text_to_int\among(name "break continue return until end else") != 0
+                return: 0
+            if: field = Printer\field\atom || field = Printer\field\literal || (field = Printer\field\record && Walk\state_slot_to_int\spelled(state slot) != 0)
+                return: Unit\state_slot_key_to_int\root(state slot key)
+            return: 0
+    ---
+    state_slot_key_to_int:
+        state :@WalkState
+        slot :@@
+        key :@char
+        return: int
+        # whether the cell at slot is a value that is an expression: an operation of the table that is no assignment, which a group of one wraps as a value and no body
+        value:
+            arena :@KernelArena state\arena
+            if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                return: 0
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: name = 0
+                return: 0
+            row :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops name)
+            return: (cast: (int) (row != 0 && row\kind != Expression\kinds\assignment))
+        # whether the Frame at slot is a block that declares: a TYPE of the system heads it, or a run of @ stands over a Frame that is no sign (`@int: p`, `@Rec: n`)
+        declaring:
+            arena :@KernelArena state\arena
+            above :@@ slot
+            levels :size_t 0U
+            block :@KernelLmx (cast: (@KernelLmx) above@)
+            while: Printer\arena_place\field(arena above) = Printer\field\frame && Names\arena_slot\lookup(arena above) = state\ops\address && length(block) = 1U
+                levels := levels + 1U
+                above := (cast: (@@) block\storage)
+                block := (cast: (@KernelLmx) above@)
+            if: Printer\arena_place\field(arena above) != Printer\field\frame
+                return: 0
+            head :@KernelLmx Names\arena_slot\lookup(arena above)
+            if: head = 0 || Operations\list_name_to_ref_sign\row(state\ops head) != 0
+                return: 0
+            if: levels != 0U
+                return: 1
+            status :int 0
+            return: (cast: (int) (Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0) != 0))
+        # a block that declares: its atoms are the names it declares and no expression; the value of an assignment of it is an expression of the old Lowerer (a root), its head a name that the
+        # declaration puts in a field of a frame; any other cell is a statement. 0, or 1 where memory is short
+        declared:
+            arena :@KernelArena state\arena
+            above :@@ slot
+            block :@KernelLmx (cast: (@KernelLmx) above@)
+            while: Printer\arena_place\field(arena above) = Printer\field\frame && Names\arena_slot\lookup(arena above) = state\ops\address && length(block) = 1U
+                above := (cast: (@@) block\storage)
+                block := (cast: (@KernelLmx) above@)
+            inner :@@ (cast: (@@) block\storage)
+            at :size_t 0U
+            while: at < length(block)
+                member :@@ (inner + at)
+                state\list := block
+                state\index := at
+                if: Printer\arena_place\field(arena member) != Printer\field\atom
+                    operation :@KernelLmx (cast: (@KernelLmx) member@)
+                    if: Printer\arena_place\field(arena member) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena member) ":=") != 0 && length(operation) = 2U
+                        if: Unit\state_slot_key_to_int\root(state (cast: (@@) operation\storage) + 1U key) != 0
+                            return: 1
+                    else:
+                        if: Unit\state_list_key_at_to_int\cell(state block key at) != 0
+                            return: 1
+                at := at + 1U
+            return: 0
+        # one expression of a method, a root, given to the walk, and one line that says what the walk made of it; 0, or 1 where memory is short
+        root:
+            arena :@KernelArena state\arena
+            if: state\rows = 0
+                state\rows := LowerOut\to_ref_text\new()
+            state\form := 0
+            state\top := 0U
+            cell :@WalkType Walk\state_to_ref_type\cell(state)
+            outcome :int Walk\state_slot_out_to_int\type(state slot cell)
+            line :@LowerText LowerOut\to_ref_text\new()
+            if: line = 0
+                return: 1
+            if: outcome != 0
+                LowerOut\text_word_to_int\add(line "N|")
+                LowerOut\text_word_to_int\add(line key)
+                LowerOut\text_char_to_int\put(line '|')
+                LowerOut\text_word_to_int\add(line state\form)
+                # a name that the walk does not find is told, to see what the forms that wait are made of
+                if: state\form_name != 0 && ((Memory\text\measure(state\form) = 4U && Memory\left_right_count\compare(state\form "name" 4U) = 0) || (Memory\text\measure(state\form) > 4U && Memory\left_right_count\compare(state\form "call_" 5U) = 0) || (Memory\text\measure(state\form) >= 4U && Memory\left_right_count\compare(state\form "path" 4U) = 0) || (Memory\text\measure(state\form) = 6U && Memory\left_right_count\compare(state\form "square" 6U) = 0) || (Memory\text\measure(state\form) >= 7U && Memory\left_right_count\compare(state\form "operand" 7U) = 0) || (Memory\text\measure(state\form) = 11U && Memory\left_right_count\compare(state\form "declaration" 11U) = 0))
+                    LowerOut\text_char_to_int\put(line '|')
+                    LowerOut\text_lmx_to_int\add(line state\form_name)
+            else:
+                text :@LowerText LowerOut\to_ref_text\new()
+                if: text = 0
+                    return: 1
+                state\form := 0
+                # the cell of the root stays at the bottom of the stack: the writer checks the TYPE of a node by walking it into a cell above
+                state\top := 1U
+                written :int Walk\state_slot_text_to_int\written(state slot text)
+                if: written = 2
+                    return: 1
+                if: written = 0
+                    LowerOut\text_word_to_int\add(line "W|")
+                else:
+                    LowerOut\text_word_to_int\add(line "P|")
+                LowerOut\text_word_to_int\add(line key)
+                LowerOut\text_char_to_int\put(line '|')
+                if: cell\type = 0 || Lower\arena_type_text_to_int\spelled(arena cell\type line) = 2
+                    LowerOut\text_char_to_int\put(line '?')
+                LowerOut\text_char_to_int\put(line '|')
+                if: written = 0
+                    LowerOut\text_word_to_int\add(line text\bytes)
+                else:
+                    LowerOut\text_word_to_int\add(line state\form)
+                    # an expression that has no TYPE is told by its source, as the Printer prints it, the breaks written ~ (the first 400 bytes)
+                    if: cell\type = 0 && state\source != 0
+                        one :@KernelLmx Graph\arena_parent_count\create(state\arena 0 1U)
+                        if: one != 0
+                            held :@@ (cast: (@@) one\storage)
+                            held[0] := slot[0]
+                            shown :@KernelLmx Printer\arena_structure\text(state\arena one)
+                            if: shown != 0
+                                shown_chars :@char (cast: (@char) shown\storage)
+                                LowerOut\text_char_to_int\put(line '|')
+                                shown_at :size_t 0U
+                                while: shown_at < length(shown) && shown_at < 400U
+                                    if: shown_chars[shown_at] = '\n'
+                                        LowerOut\text_char_to_int\put(line '~')
+                                    else:
+                                        LowerOut\text_char_to_int\put(line shown_chars[shown_at])
+                                    shown_at := shown_at + 1U
+                LowerOut\text_to_int\release(text)
+            if: state\lines != 0
+                Platform\text\line(line\bytes)
+            LowerOut\text_to_int\release(line)
+            # the rows of the names that the walk resolved in this root: B|module|group|method|name|kind|place; ... (kind 1 a variable; place 1 input, 2 group, 3 module, 4 local)
+            if: state\rows != 0 && state\rows\used != 0U
+                rowline :@LowerText LowerOut\to_ref_text\new()
+                if: rowline = 0
+                    return: 1
+                LowerOut\text_word_to_int\add(rowline "B|")
+                LowerOut\text_word_to_int\add(rowline key)
+                LowerOut\text_char_to_int\put(rowline '|')
+                LowerOut\text_word_to_int\add(rowline state\rows\bytes)
+                if: state\lines != 0
+                    Platform\text\line(rowline\bytes)
+                LowerOut\text_to_int\release(rowline)
+                state\rows\used := 0U
+                state\rows\bytes[0] := 0
+            return: 0
+        # the block of a method as the walk writes its statements (slice 2): `M|module|group|method|<the line of its name and its lines, each line break written as ~>`, or, where a form waits,
+        # `X|module|group|method|<the form>`, so that the old trace `M` and this one are matched by the key; 0, or 1 where memory is short. `slot` is the cell of the method in its group, `key` the key
+        block:
+            arena :@KernelArena state\arena
+            made :@LowerText LowerOut\to_ref_text\new()
+            if: made = 0
+                return: 1
+            LowerOut\text_lmx_to_int\add(made Names\arena_slot\lookup(arena slot))
+            LowerOut\text_word_to_int\add(made ":\n")
+            state\form := 0
+            state\top := 0U
+            outcome :int Walk\state_slot_indent_text_to_int\cells(state slot 4U made)
+            line :@LowerText LowerOut\to_ref_text\new()
+            if: line = 0
+                return: 1
+            if: outcome = 0
+                LowerOut\text_word_to_int\add(line "M|")
+                LowerOut\text_word_to_int\add(line key)
+                LowerOut\text_char_to_int\put(line '|')
+                k :size_t 0U
+                while: k < made\used
+                    if: made\bytes[k] = '\n'
+                        LowerOut\text_char_to_int\put(line '~')
+                    else:
+                        LowerOut\text_char_to_int\put(line made\bytes[k])
+                    k := k + 1U
+            else:
+                if: outcome = 2
+                    return: 1
+                LowerOut\text_word_to_int\add(line "X|")
+                LowerOut\text_word_to_int\add(line key)
+                LowerOut\text_char_to_int\put(line '|')
+                LowerOut\text_word_to_int\add(line state\form)
+                # a name that the walk does not find is told, as the N lines tell it
+                if: state\form_name != 0 && Memory\text\measure(state\form) >= 4U && (Memory\left_right_count\compare(state\form "name" 4U) = 0 || Memory\left_right_count\compare(state\form "fram" 4U) = 0 || Memory\left_right_count\compare(state\form "path" 4U) = 0 || Memory\left_right_count\compare(state\form "refu" 4U) = 0 || Memory\left_right_count\compare(state\form "cast" 4U) = 0 || Memory\left_right_count\compare(state\form "oper" 4U) = 0 || Memory\left_right_count\compare(state\form "decl" 4U) = 0 || Memory\left_right_count\compare(state\form "flat" 4U) = 0 || Memory\left_right_count\compare(state\form "call" 4U) = 0 || Memory\left_right_count\compare(state\form "stat" 4U) = 0)
+                    LowerOut\text_char_to_int\put(line '|')
+                    LowerOut\text_lmx_to_int\add(line state\form_name)
+                # the statement that was being written when the first form not written was met, as the Printer prints it (LMX_WALK_SOURCE; the first 300 bytes, the breaks written ~)
+                if: state\form_statement != 0 && state\source != 0
+                    one :@KernelLmx Graph\arena_parent_count\create(state\arena 0 1U)
+                    if: one != 0
+                        held :@@ (cast: (@@) one\storage)
+                        held[0] := state\form_statement[0]
+                        shown :@KernelLmx Printer\arena_structure\text(state\arena one)
+                        if: shown != 0
+                            shown_chars :@char (cast: (@char) shown\storage)
+                            LowerOut\text_word_to_int\add(line "|S|")
+                            shown_at :size_t 0U
+                            while: shown_at < length(shown) && shown_at < 300U
+                                if: shown_chars[shown_at] = '\n'
+                                    LowerOut\text_char_to_int\put(line '~')
+                                else:
+                                    LowerOut\text_char_to_int\put(line shown_chars[shown_at])
+                                shown_at := shown_at + 1U
+            if: outcome != 0 && outcome != 2 && state\refused != 0
+                if: Unit\state_to_int\refuse(state) != 0
+                    LowerOut\text_to_int\release(made)
+                    LowerOut\text_to_int\release(line)
+                    return: 1
+            # a method whose form is not written yet stands in the unit as a stub that says its name on the error output and stops (LMX_FLAT_STUB; the closure attempt, test driver only, never in kernel/)
+            if: outcome != 0 && outcome != 2 && state\unit != 0 && state\stub != 0 && Unit\key_to_int\selected(state key) != 0
+                stub_indent :size_t 8U
+                LowerOut\text_count_to_int\spaces(state\unit stub_indent)
+                LowerOut\text_lmx_to_int\add(state\unit Names\arena_slot\lookup(arena slot))
+                LowerOut\text_word_to_int\add(state\unit ":\n")
+                LowerOut\text_count_to_int\spaces(state\unit stub_indent + 4U)
+                LowerOut\text_word_to_int\add(state\unit "c.fputs(\"waiting: ")
+                LowerOut\text_word_to_int\add(state\unit key)
+                LowerOut\text_word_to_int\add(state\unit "\\n\" c.stderr)\n")
+                LowerOut\text_count_to_int\spaces(state\unit stub_indent + 4U)
+                LowerOut\text_word_to_int\add(state\unit "c.abort()\n")
+            if: outcome = 0 && state\unit != 0 && Unit\key_to_int\selected(state key) != 0
+                UnitText\unit_text_to_int\lines(state\unit made\bytes made\used 8U)
+            if: state\lines != 0
+                Platform\text\line(line\bytes)
+            LowerOut\text_to_int\release(line)
+            LowerOut\text_to_int\release(made)
+            return: 0
+    ---
+    key_to_int:
+        state :@WalkState
+        key :@char
+        return: int
+        # how many words the key has after its module and before the end: the count of its bars `module|group|` is 2, `module|group|method` is 2, `module|group|nested|method` is 3
+        bars:
+            count :size_t 0U
+            at :size_t 0U
+            while: key[at] != 0
+                if: key[at] = '|'
+                    count := count + 1U
+                at := at + 1U
+            return: (cast: (int) count)
+        # whether the group of a key `module|group|…` is one of the words of LMX_FLAT_GROUPS (words parted by spaces or ;): the groups whose methods the unit holds; 0 where none is named
+        selected:
+            groups :@char state\groups
+            if: groups = 0
+                return: 0
+            at :size_t 0U
+            while: key[at] != 0 && key[at] != '|'
+                at := at + 1U
+            if: key[at] = 0
+                return: 0
+            # the module `layout` holds the records of the unit's declarations (UnitDeclarations prints them); a registry is no code of the unit
+            if: at = 6U && Memory\left_right_count\compare(key "layout" 6U) = 0 && groups[0] = '*'
+                return: 0
+            at := at + 1U
+            stop :size_t at
+            while: key[stop] != 0 && key[stop] != '|'
+                stop := stop + 1U
+            width :size_t stop - at
+            # LMX_FLAT_GROUPS=* selects every group of the tree but the registries `layout` and `tls`, which the declarations of the unit print (UnitDeclarations), not the functions
+            if: groups[0] = '*'
+                if: width = 6U && Memory\left_right_count\compare(key + at "layout" 6U) = 0
+                    return: 0
+                if: width = 3U && Memory\left_right_count\compare(key + at "tls" 3U) = 0
+                    return: 0
+                # the group `run` of a module is the program of a test module (its own top-level code), no code of the unit: its places stand with expressions that are no DATA
+                if: width = 3U && Memory\left_right_count\compare(key + at "run" 3U) = 0
+                    return: 0
+                return: 1
+            first :size_t 0U
+            while: groups[first] != 0
+                last :size_t first
+                while: groups[last] != 0 && groups[last] != ' ' && groups[last] != ';'
+                    last := last + 1U
+                if: last - first = width && Memory\left_right_count\compare(groups + first key + at width) = 0
+                    return: 1
+                first := last
+                while: groups[first] = ' ' || groups[first] = ';'
+                    first := first + 1U
+            return: 0
+    ---
+    unit_key_to_int:
+        unit :@LowerText
+        key :@char
+        depth :size_t
+        return: int
+        # the header of a group in the unit: the module line where the unit is empty, then the group at four spaces
+        header:
+            first :size_t 0U
+            previous :size_t 0U
+            latest :size_t 0U
+            bars :size_t 0U
+            at :size_t 0U
+            while: key[at] != 0
+                if: key[at] = '|'
+                    bars := bars + 1U
+                    if: bars = 1U
+                        first := at
+                    previous := latest
+                    latest := at
+                at := at + 1U
+            # the line of the module is written where the unit has none yet or where its last module is another one: the last line that stands at the first column of the unit is compared with the module of the key
+            lastline :size_t 0U
+            seen :size_t 0U
+            while: seen < unit\used
+                if: (seen = 0U || unit\bytes[seen - 1U] = '\n') && unit\bytes[seen] != ' ' && unit\bytes[seen] != '\n'
+                    lastline := seen
+                seen := seen + 1U
+            if: unit\used = 0U || lastline + first >= unit\used || unit\bytes[lastline + first] != ':' || Memory\left_right_count\compare(unit\bytes + lastline key first) != 0
+                LowerOut\text_bytes_count_to_int\add(unit key first)
+                LowerOut\text_word_to_int\add(unit ":\n")
+            return: 0
+    ---
+---

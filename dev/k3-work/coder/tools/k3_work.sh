@@ -5,7 +5,8 @@
 #
 #   sh tools/k3_work.sh run AGENT FOLDER [--wsl]
 #       AGENT    one name, or several joined by `+` (sonnet+coder): one tree for both — the BASE of the first, and the files of
-#                each folder over it in their order (a file of a later agent covers the same file of an earlier one).
+#                each folder over it in their order (a file of a later agent covers the same file of an earlier one). A name may
+#                hold a folder of the agent's own (coder/part1): only that folder's files are laid over, the BASE is the agent's.
 #       FOLDER   where the checkout is made, anew. A folder that is there already must be one of these checkouts (it holds the
 #                file .k3-work); any other is refused. With --wsl the folder stands in the VM, under /tmp: the archive is made
 #                here and unpacked there.
@@ -51,9 +52,11 @@ list_of() {
 base_of() {
     AGENTS="$1"
     R=$(here) || exit 2
+    # the first agent names the BASE; an agent may be named with a folder of its own under it (coder/part1): the BASE is the agent's
     ONE=$(printf '%s\n' "$AGENTS" | tr '+' ' ' | head -n 1)
+    OWNER=$(printf '%s\n' "$ONE" | cut -d/ -f1)
     [ -d "$R/dev/k3-work/$ONE" ] || { echo "no folder dev/k3-work/$ONE" >&2; exit 3; }
-    B=$(head -n 1 "$R/dev/k3-work/$ONE/BASE" 2>/dev/null | tr -d '\r ')
+    B=$(head -n 1 "$R/dev/k3-work/$OWNER/BASE" 2>/dev/null | tr -d '\r ')
     [ -n "$B" ] || B=main
     if [ "$B" = main ]; then
         git fetch -q origin main || exit 5

@@ -70,46 +70,65 @@ TABLE="$OUT/table.txt"
 FINDINGS="$OUT/findings.txt"
 : > "$TABLE"
 : > "$FINDINGS"
-clean=0; refused=0; findings=0; crashed=0
+clean=0; refused=0; findings=0; crashed=0; wrong=0
+# run_one <file> <tag> <fire|clean>: the battery's refused samples and p* probes must FIRE their row
+# (a clean answer there is a wrong answer of the gate); the kernel's sources and the accepted forms
+# must be CLEAN (a finding there is the verdict of the run). A reader refusal is reported apart
 run_one() {
-    f="$1"; tag="$2"
+    f="$1"; tag="$2"; want="$3"
     LMX_GATE_FILE="$f" LMX_GATE_BANNED="$BANNED" timeout 60 "$GATE_BIN" > "$OUT/last.out" 2> "$OUT/last.err"
     rc=$?
     first=$(grep -v '^$' "$OUT/last.out" | head -2 | tr '\n' ' ')
-    if [ "$rc" = 0 ]; then
-        clean=$((clean + 1)); printf '%s rc=0\n' "$tag" >> "$TABLE"
-    elif [ "$rc" = 2 ]; then
+    if [ "$rc" = 2 ]; then
         refused=$((refused + 1)); printf '%s rc=2 %s\n' "$tag" "$first" >> "$TABLE"
         printf 'REFUSED %s %s\n' "$tag" "$first" >> "$FINDINGS"
-    elif [ "$rc" = 1 ]; then
-        findings=$((findings + 1)); printf '%s rc=1 %s\n' "$tag" "$first" >> "$TABLE"
-        printf 'FINDING %s %s\n' "$tag" "$first" >> "$FINDINGS"
-    else
-        crashed=$((crashed + 1)); printf '%s rc=%s CRASH\n' "$tag" "$rc" >> "$TABLE"
-        printf 'CRASH %s rc=%s\n' "$tag" "$rc" >> "$FINDINGS"
+        return
     fi
+    if [ "$rc" = 1 ]; then
+        findings=$((findings + 1))
+        if [ "$want" = "clean" ]; then
+            wrong=$((wrong + 1)); printf '%s rc=1 WRONG %s\n' "$tag" "$first" >> "$TABLE"
+            printf 'FINDING %s %s\n' "$tag" "$first" >> "$FINDINGS"
+        else
+            printf '%s rc=1 fires %s\n' "$tag" "$first" >> "$TABLE"
+        fi
+        return
+    fi
+    if [ "$rc" = 0 ]; then
+        clean=$((clean + 1))
+        if [ "$want" = "clean" ]; then
+            printf '%s rc=0\n' "$tag" >> "$TABLE"
+        else
+            wrong=$((wrong + 1)); printf '%s rc=0 WRONG clean\n' "$tag" >> "$TABLE"
+            printf 'WRONG-CLEAN %s\n' "$tag" >> "$FINDINGS"
+        fi
+        return
+    fi
+    crashed=$((crashed + 1)); printf '%s rc=%s CRASH\n' "$tag" "$rc" >> "$TABLE"
+    printf 'CRASH %s rc=%s\n' "$tag" "$rc" >> "$FINDINGS"
 }
 
 # the whole tree of the kernel: the kernel's own sources, the tool's program and the recipe
 for f in "$SOURCES"/kernel/*.lm2 "$SOURCES"/tool-program.lm2 "$SOURCES"/recipe.lm2; do
     [ -f "$f" ] || continue
-    run_one "$f" "$(basename "$f")"
+    run_one "$f" "$(basename "$f")" clean
 done
 # the battery: the samples of the rows, the accepted near forms, the per-line probes where they stand
 for f in "$CHECKOUT"/lmx-dev/gate/samples/refused/*.lm2 "$CHECKOUT"/lmx-dev/gate/samples/accepted/*.lm2 \
          "$CHECKOUT"/dev/k3-work/helper/kernel-3/tests/fg_probes/*.lm2; do
     [ -f "$f" ] || continue
     case "$f" in
-        *refused/*) tag="refused/$(basename "$f" .lm2)";;
-        *accepted/*) tag="accepted/$(basename "$f" .lm2)";;
-        *) tag="probes/$(basename "$f" .lm2)";;
+        *refused/*) tag="refused/$(basename "$f" .lm2)"; want="fire";;
+        *accepted/*) tag="accepted/$(basename "$f" .lm2)"; want="clean";;
+        */c*.lm2) tag="probes/$(basename "$f" .lm2)"; want="clean";;
+        *) tag="probes/$(basename "$f" .lm2)"; want="fire";;
     esac
-    run_one "$f" "$tag"
+    run_one "$f" "$tag" "$want"
 done
 
 cat "$TABLE"
-echo "--- clean $clean, refused $refused, findings $findings, crashed $crashed"
-echo "clean=$clean refused=$refused findings=$findings crashed=$crashed" >> "$OUT/verdict.txt"
+echo "--- clean $clean, refused $refused, findings $findings, wrong $wrong, crashed $crashed"
+echo "clean=$clean refused=$refused findings=$findings wrong=$wrong crashed=$crashed" >> "$OUT/verdict.txt"
 if [ "$crashed" != 0 ]; then exit 2; fi
-if [ "$findings" != 0 ]; then exit 1; fi
+if [ "$wrong" != 0 ]; then exit 1; fi
 exit 0

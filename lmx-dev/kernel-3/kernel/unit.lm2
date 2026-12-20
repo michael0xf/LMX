@@ -675,7 +675,10 @@ Unit:
                 while: word_end < stop && bytes[word_end] != ' '
                     word_end := word_end + 1U
                 keep :int 1
-                if: word_end > lead && bytes[word_end - 1U] != ':' && word_end + 1U < stop && bytes[word_end + 1U] = ':'
+                # a TYPE alias of the module (`Call :: @(Thread\item_to_int)`) is no place: the unit writes its pieces as pointers of the form ::, which are no formals
+                if: stop - at >= 4U && bytes[stop - 4U] = ':' && bytes[stop - 3U] = '@' && bytes[stop - 2U] = ':' && bytes[stop - 1U] = ':'
+                    keep := 0
+                if: keep != 0 && word_end > lead && bytes[word_end - 1U] != ':' && word_end + 1U < stop && bytes[word_end + 1U] = ':'
                     named :@KernelLmx Names\arena_bytes_count\intern(state\arena bytes + lead word_end - lead)
                     if: named = 0
                         LowerOut\text_to_int\release(made)

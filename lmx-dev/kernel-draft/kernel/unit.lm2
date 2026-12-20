@@ -754,7 +754,13 @@ Unit:
                     if: Walk\state_shadow_to_int\between(state holder up named) != 0
                         keep := 0
                 if: keep != 0 && stop > at
-                    LowerOut\text_bytes_count_to_int\add(state\unit bytes + at stop - at)
+                    # the name of a hidden formal is `lm_` and its name (the name of a local of the method may be the same: C99 6.2.1)
+                    if: word_end > lead && word_end + 1U < stop && bytes[word_end + 1U] = ':'
+                        LowerOut\text_bytes_count_to_int\add(state\unit bytes + at lead - at)
+                        LowerOut\text_word_to_int\add(state\unit "lm_")
+                        LowerOut\text_bytes_count_to_int\add(state\unit bytes + lead stop - lead)
+                    else:
+                        LowerOut\text_bytes_count_to_int\add(state\unit bytes + at stop - at)
                     LowerOut\text_char_to_int\put(state\unit '\n')
                 at := stop + 1U
             LowerOut\text_to_int\release(made)

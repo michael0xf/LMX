@@ -776,7 +776,7 @@ Types:
                         failed := 1
                         break
                     parts[count] := (cast: (@) spelled)
-                    part_length[count] := spelled_bytes
+                    (cast: (@size_t) part_length)[count] := spelled_bytes
                     count := count + 1U
                     at := run
                     continue

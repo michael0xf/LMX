@@ -1593,6 +1593,9 @@ Walk:
                 return: 0
             if: Walk\arena_type_to_int\pointer(arena held) != 0
                 out\type := Walk\arena_type_to_ref_lmx\target(arena held)
+                # the element of a pointer to a record is the record itself: a step after it takes its address first (the text of a path writes `(@(steps[0]))\x`)
+                state\byvalue := (cast: (int) (Walk\arena_type_to_int\structure(arena out\type) != 0 && Walk\arena_type_to_int\pointer(arena out\type) = 0))
+                state\byvalue_name := base
                 state\rule := "an element of what a pointer points to is of the TYPE it points to (C99 6.5.2.1)"
                 return: 0
             if: Walk\arena_type_to_int\array(arena held) != 0
@@ -1703,7 +1706,12 @@ Walk:
             if: length(wrapped) != 1U
                 return: Walk\state_form_to_int\note(state "cast")
             made :@KernelLmx Walk\state_slot_origin_to_ref_lmx\head(state (cast: (@@) wrapped\storage) 0)
-            if: made = 0
+            # a cast to a TYPE of C (`(cast: (c.time_t) x)`): the TYPE is the adapter's, which the walk does not hold: the value is written as the cast and has no TYPE, as the word of a door has none
+            head_word :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) wrapped\storage))
+            door_cast :int 0
+            if: made = 0 && head_word != 0 && Binding\arena_name_to_int\door(arena head_word) != 0
+                door_cast := 1
+            if: made = 0 && door_cast = 0
                 return: Walk\state_form_to_int\note(state "cast")
             if: state\top + 1U > state\room
                 return: Walk\state_form_to_int\note(state "depth")
@@ -2723,9 +2731,12 @@ Walk:
             if: state\flat != 0
                 if: state\wanted = 0
                     return: Walk\state_form_to_int\note(state "flat_name")
+                # a place of an owner above the group is a hidden formal, the address of the place (the call passes it, see hidden), written under a name no source can have, `lm_x`, so that a local of the method of the
+                # same name is no redeclaration of a parameter (C99 6.2.1), and as the walk writes the dereference of a pointer, `lm_x[0]`
+                if: steps != 0U && LowerOut\text_word_to_int\add(text "lm_") != 0
+                    return: 2
                 if: LowerOut\text_lmx_to_int\add(text state\wanted) != 0
                     return: 2
-                # a place of an owner above the group is a hidden formal, the address of the place (the call passes it, see hidden): written as the walk writes the dereference of a pointer, `x[0]`
                 if: steps != 0U && LowerOut\text_word_to_int\add(text "[0]") != 0
                     return: 2
                 return: 0
@@ -2843,6 +2854,14 @@ Walk:
                     made :@KernelLmx 0
                     if: length(wrapped) = 1U
                         made := Walk\state_slot_origin_to_ref_lmx\head(state (cast: (@@) wrapped\storage) 0)
+                    # a cast to a TYPE of C (`(cast: (c.time_t) x)`): the TYPE is written as it stands, c.T being the foreign type (L1_spec section 21)
+                    if: made = 0 && length(wrapped) = 1U
+                        door_word :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) wrapped\storage))
+                        if: door_word != 0 && Binding\arena_name_to_int\door(arena door_word) != 0
+                            if: LowerOut\text_char_to_int\put(text '(') != 0 || LowerOut\text_lmx_to_int\add(text door_word) != 0 || LowerOut\text_char_to_int\put(text ')') != 0
+                                return: 2
+                            at := at + 1U
+                            continue
                     if: made = 0
                         if: length(wrapped) = 1U
                             state\wanted := Names\arena_slot\lookup(arena (cast: (@@) wrapped\storage))
@@ -2953,6 +2972,7 @@ Walk:
             # a step after the result of a call: the unit's functions answer a pointer as `void *`, so the result is given back its own TYPE, the head of the `return:` of the group of the callee, before the step
             # (`((cast: (@KernelLmx) f(x)))\storage`), which the TYPE walk of the path has taken for the result
             result_head :@KernelLmx 0
+            result_count :size_t 0U
             if: after != 0U
                 result_group :@KernelLmx state\callee\parent
                 result_cells :@@ (cast: (@@) result_group\storage)
@@ -2960,11 +2980,29 @@ Walk:
                 while: result_group != 0 && result_find < length(result_group) && result_head = 0
                     if: Printer\arena_place\field(arena result_cells + result_find) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena result_cells + result_find) "return") != 0
                         result_frame :@KernelLmx (cast: (@KernelLmx) (result_cells + result_find)@)
-                        if: length(result_frame) = 1U && Printer\arena_place\field(arena (cast: (@@) result_frame\storage)) = Printer\field\atom
-                            result_head := Names\arena_slot\lookup(arena (cast: (@@) result_frame\storage))
+                        if: length(result_frame) = 1U
+                            result_slot :@@ (cast: (@@) result_frame\storage)
+                            # the TYPE of the result as the one Reader makes it: a Frame @ over the word for each pointer, or the word with its @ (the parser service): the stars are counted, the word written after them
+                            result_stars :size_t 0U
+                            result_more :int 1
+                            while: result_more != 0
+                                result_more := 0
+                                result_holder :@KernelLmx (cast: (@KernelLmx) result_slot@)
+                                if: Printer\arena_place\field(arena result_slot) = Printer\field\frame && length(result_holder) = 1U && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena result_slot) "@") != 0
+                                    result_stars := result_stars + 1U
+                                    result_slot := (cast: (@@) result_holder\storage)
+                                    result_more := 1
+                            if: Printer\arena_place\field(arena result_slot) = Printer\field\atom
+                                result_head := Names\arena_slot\lookup(arena result_slot)
+                                result_count := result_stars
                     result_find := result_find + 1U
                 if: result_head != 0 && LowerOut\text_word_to_int\add(text "((cast: (") != 0
                     return: 2
+                result_star :size_t 0U
+                while: result_head != 0 && result_star < result_count
+                    if: LowerOut\text_char_to_int\put(text '@') != 0
+                        return: 2
+                    result_star := result_star + 1U
                 if: result_head != 0 && (LowerOut\text_lmx_to_int\add(text result_head) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0)
                     return: 2
             pathed :int named_path()
@@ -3200,7 +3238,13 @@ Walk:
                         passed := passed + 1U
                         index := index + 1U
                         continue
-                    if: hops = 0U && LowerOut\text_char_to_int\put(text '@') != 0
+                    # a caller below the owner that declares the name itself (a formal of its own: the header gives it no hidden formal) passes the address of that place, as the owner does
+                    own :int 0
+                    if: hops != 0U && Walk\state_shadow_to_int\between(state caller caller\parent state\want_name) != 0
+                        own := 1
+                    if: (hops = 0U || own != 0) && LowerOut\text_char_to_int\put(text '@') != 0
+                        return: 2
+                    if: hops != 0U && own = 0 && LowerOut\text_word_to_int\add(text "lm_") != 0
                         return: 2
                     if: LowerOut\text_lmx_to_int\add(text state\want_name) != 0
                         return: 2
@@ -3325,6 +3369,14 @@ Walk:
                         if: scan_step + 1U < length(holder) && Names\arena_bytes_count\intern(arena (cast: (@char) scan_name\storage) length(scan_name) - 1U) = element_name
                             wrap_to := scan_step
                         scan_step := 0U
+            # the same where the first operand of the path is the indexed word itself, `steps[0]\structure` with `steps :@BuilderStep`
+            wrap_head :int 0
+            head_name :@KernelLmx Names\arena_slot\lookup(arena operands)
+            if: element_value != 0 && element_name != 0 && wrap_to = 0U && head_name != 0 && length(head_name) > 1U && ((cast: (@char) head_name\storage))[length(head_name) - 1U] = '['
+                if: Names\arena_bytes_count\intern(arena (cast: (@char) head_name\storage) length(head_name) - 1U) = element_name
+                    wrap_head := 1
+            if: wrap_head != 0 && LowerOut\text_word_to_int\add(text "(@(") != 0
+                return: 2
             if: wrap_to != 0U && LowerOut\text_word_to_int\add(text "(@(") != 0
                 return: 2
             wrap :int (cast: (int) (Walk\state_slot_to_int\strength(state operands) < Walk\state_slot_to_int\strength(state slot)))
@@ -3339,6 +3391,8 @@ Walk:
             state\structures := 0
             if: outcome != 0
                 return: outcome
+            if: wrap_head != 0 && LowerOut\text_word_to_int\add(text "))") != 0
+                return: 2
             if: wrap != 0 && LowerOut\text_char_to_int\put(text ')') != 0
                 return: 2
             at :size_t 1U

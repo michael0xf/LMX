@@ -371,7 +371,7 @@ Unit:
             at :size_t 0U
             while: at < length(holder)
                 name :@KernelLmx Names\arena_slot\lookup(arena slots + at)
-                if: Printer\arena_place\field(arena slots + at) = Printer\field\frame && name != 0 && Unit\state_name_to_int\declares(state name) = 0
+                if: Unit\state_slot_to_int\member(state slots + at) != 0
                     made :@LowerText LowerOut\to_ref_text\new()
                     if: made = 0
                         return: 1
@@ -403,7 +403,9 @@ Unit:
                 # the places of the owners above the group are its hidden formals: `x :@int` for the `x :int 3` of the group x, which the method of a nested group writes through (the walk passes them, hidden)
                 up :@KernelLmx holder\parent
                 while: up != 0 && up\parent != 0 && up\parent\parent != 0
-                    above :@KernelLmx Unit\state_holder_to_ref_lmx\printed(state up)
+                    above :@KernelLmx 0
+                    if: Walk\state_node_to_int\os_level(state up) = 0
+                        above := Unit\state_holder_to_ref_lmx\printed(state up)
                     if: above != 0
                         UnitText\unit_text_to_int\data(state\unit (cast: (@char) above\storage) length(above) 8U 1)
                     up := up\parent
@@ -435,7 +437,7 @@ Unit:
             at :size_t 0U
             while: at < length(holder)
                 name :@KernelLmx Names\arena_slot\lookup(arena slots + at)
-                if: Printer\arena_place\field(arena slots + at) = Printer\field\frame && name != 0 && Unit\state_name_to_int\declares(state name) = 0
+                if: Unit\state_slot_to_int\member(state slots + at) != 0
                     if: Unit\state_slot_to_int\nested(state slots + at) != 0
                         # a group inside the group: its methods are keyed by its own name, as the old Lowerer keys them, with the module of the key
                         nested_key :@LowerText LowerOut\to_ref_text\new()
@@ -490,7 +492,7 @@ Unit:
             at :size_t 0U
             while: at < length(holder)
                 name :@KernelLmx Names\arena_slot\lookup(arena slots + at)
-                if: Printer\arena_place\field(arena slots + at) = Printer\field\frame && name != 0 && Unit\state_name_to_int\declares(state name) = 0
+                if: Unit\state_slot_to_int\member(state slots + at) != 0
                     return: 1
                 at := at + 1U
             return: 0
@@ -531,13 +533,37 @@ Unit:
         # whether the Frame at slot is a group that holds a group: it is no sign, no door, no word of a statement and no block that declares, and one of its cells is a method; the old Lowerer keys the
         # methods of a group nested in a group by the name of the inner group
         # whether the cell at slot is DATA of its group for the flat unit: a cell that is no comment, no blank and no method (a Frame that is no sign, no TYPE of the system and no modifier is a method or a group)
+        # whether the Frame at slot holds a method: a group whose name is the word of a TYPE of the system (`uint64_t:` under an `os:` of Platform) is a group where it holds methods, and no block that declares
+        holds_method:
+            arena :@KernelArena state\arena
+            if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                return: 0
+            held :@KernelLmx (cast: (@KernelLmx) slot@)
+            held_cells :@@ (cast: (@@) held\storage)
+            held_at :size_t 0U
+            while: held_at < length(held)
+                if: Unit\state_slot_to_int\method(state held_cells + held_at) != 0
+                    return: 1
+                held_at := held_at + 1U
+            return: 0
+        # whether the cell at slot is a Structure of a group that is no DATA: a Frame of a name that is no block that declares, or one that holds methods
+        member:
+            arena :@KernelArena state\arena
+            if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                return: 0
+            member_name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: member_name = 0
+                return: 0
+            if: Unit\state_name_to_int\declares(state member_name) = 0
+                return: 1
+            return: Unit\state_slot_to_int\holds_method(state slot)
         declared:
             arena :@KernelArena state\arena
             field :int Printer\arena_place\field(arena slot)
             if: field = Printer\field\comment || field = Printer\field\skip
                 return: 0
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
-            if: field = Printer\field\frame && name != 0 && Unit\state_name_to_int\declares(state name) = 0
+            if: field = Printer\field\frame && name != 0 && Unit\state_slot_to_int\member(state slot) != 0
                 return: 0
             return: 1
         nested:
@@ -545,7 +571,7 @@ Unit:
             if: Printer\arena_place\field(arena slot) != Printer\field\frame
                 return: 0
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
-            if: name = 0 || Unit\state_name_to_int\declares(state name) != 0 || Walk\lmx_text_to_int\among(name "if else while until break continue os default") != 0 || Binding\arena_name_to_int\door(arena name) != 0
+            if: name = 0 || (Unit\state_name_to_int\declares(state name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0) || Walk\lmx_text_to_int\among(name "if else while until break continue os default") != 0 || Binding\arena_name_to_int\door(arena name) != 0
                 return: 0
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
             cells :@@ (cast: (@@) holder\storage)
@@ -562,7 +588,7 @@ Unit:
             if: Printer\arena_place\field(arena slot) != Printer\field\frame
                 return: 0
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
-            if: name = 0 || Unit\state_name_to_int\declares(state name) != 0 || Walk\lmx_text_to_int\among(name "if else while until break continue os default") != 0 || Binding\arena_name_to_int\door(arena name) != 0
+            if: name = 0 || (Unit\state_name_to_int\declares(state name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0) || Walk\lmx_text_to_int\among(name "if else while until break continue os default") != 0 || Binding\arena_name_to_int\door(arena name) != 0
                 return: 0
             inner :@KernelLmx (cast: (@KernelLmx) slot@)
             members :@@ (cast: (@@) inner\storage)

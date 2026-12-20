@@ -6,7 +6,7 @@ set -u
 cd /mnt/c/Nyasha_Planet/LMX || exit 9
 RUN=dev/k3-work/helper/run
 mkdir -p "$RUN"
-rm -f "$RUN"/gates.c "$RUN"/gates.log "$RUN"/gates.bin "$RUN"/gates.rc "$RUN"/gates-timings.json
+rm -f "$RUN"/gates.c "$RUN"/gates.log "$RUN"/gates.bin "$RUN"/gates.rc "$RUN"/gates-timings.json "$RUN"/gates.out
 
 ulimit -v 4000000
 timeout 1800 python3 -B lmx-dev/bootstrap/bootstrap.py \

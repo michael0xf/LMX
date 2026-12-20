@@ -505,10 +505,11 @@ Numbers:
         hexadecimal:
             mantissa :ulonglong coefficient
             power :int exponent
+            steps :int 0
+            scale :ulonglong 1ULL
             if: coefficient != 0ULL
                 if: exponent >= 0
-                    steps :int exponent
-                    scale :ulonglong 1ULL
+                    steps := exponent
                     while: steps > 0 && scale <= ((cast: (ulonglong) -1) / 5ULL)
                         scale := scale * 5ULL
                         steps := steps - 1

@@ -1480,6 +1480,7 @@ Walk:
             if: label != 0 && Walk\lmx_text_to_int\among(label "cast") != 0
                 return: converted()
             if: state\group = 0
+                state\wanted := label
                 return: Walk\state_form_to_int\note(state "frame_nogroup")
             state\container := state\group
             state\pathtype := 0

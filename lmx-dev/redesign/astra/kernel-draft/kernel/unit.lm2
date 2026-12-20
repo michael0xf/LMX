@@ -91,6 +91,22 @@ Unit:
                             if: state\form_name != 0
                                 LowerOut\text_char_to_int\put(r0line '|')
                                 LowerOut\text_lmx_to_int\add(r0line state\form_name)
+                            if: state\form_statement != 0
+                                r0one :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+                                if: r0one != 0
+                                    r0held :@@ (cast: (@@) r0one\storage)
+                                    r0held[0] := state\form_statement[0]
+                                    r0shown :@KernelLmx Printer\arena_structure\text(arena r0one)
+                                    if: r0shown != 0
+                                        r0chars :@char (cast: (@char) r0shown\storage)
+                                        LowerOut\text_word_to_int\add(r0line "|S|")
+                                        r0at :size_t 0U
+                                        while: r0at < length(r0shown) && r0at < 200U
+                                            if: r0chars[r0at] = '\n'
+                                                LowerOut\text_char_to_int\put(r0line '~')
+                                            else:
+                                                LowerOut\text_char_to_int\put(r0line r0chars[r0at])
+                                            r0at := r0at + 1U
                             Platform\text\line(r0line\bytes)
                             LowerOut\text_to_int\release(r0line)
                     return: 1

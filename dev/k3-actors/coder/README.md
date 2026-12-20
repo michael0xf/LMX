@@ -821,3 +821,47 @@ generations goes into the repository as a tool for everybody (one command, two d
 proof 5 — every native that stays translated by generation 2 with the exit it has from the bootstrap: a program file of one root
 line for each, the acceptance driver with the tool as the producer, outside lmx-dev/bootstrap.
 
+### The generations as one command; the tool says what the walk refused; the first list of proof 5 (08:00–08:35)
+
+**Published (08:09):** main 6a403d5d0 = helper's line + Sonnet's cd5d900f6 + Haiku's a66e296e3 + my stub and my instruments (cf9a1dd78,
+47adc9f05, 1987b5095); «the seventeen pairs are EQUAL».
+
+**THE ONE COMMAND** — `tools/lmx_dev/generations_wsl.sh <the checkout>`, inside WSL; described in tools/lmx_dev/USAGE.md
+(#generations). The bootstrap of the checkout runs under python3 of the VM: 134–154 s and 588–603 MiB, where Windows took four
+minutes and 700. Three runs of it:
+
+| the tree | generation 2 = generation 3 | the binary of both | generation 1 again |
+| --- | --- | --- | --- |
+| coder-switch c2ca3f08d (Sonnet's d4c6c3faf joined with main 664e581c4, Haiku's strings, the stub) | afc37bed1260a14eac70ea00b7c23da5b5f228e3eb09fb69fbcb1a4e817216dc — 32,118 lines, 1,847,469 bytes | 4b0b30910057106d5e801b4689388bfa48299796d883113a435ca6766a019354 | 410 s, 190,480 KiB: repeats its product |
+| coder-unit 2fb1480cc (main 6a403d5d0 + the seam's answer of refusals) | bd27f25511e103111ec2a6c221ca111b89bb1ce2b5daaa076031cf6ebf1f21ca — 32,099 lines, 1,846,913 bytes | c300b04c1bdacaac58bfff610743b5219e891eaebda83e1623ce0465d680eda0 | 358 s, 190,424 KiB: repeats its product |
+| main itself (coder-tool-pub at 11d5516c4) | the run began at 08:32 | | |
+
+Generation 1 on the sources: 370–399 s and 190 MiB; generation 2: 34–41 s and 118 MiB. The hash is not fb27cf7b… any more: the
+kernel changed (helper's line, Sonnet's three newer, six lines of the seam); what must hold holds.
+
+**THE TOOL SAYS WHAT THE WALK REFUSED** — 2fb1480cc, kernel/unit.lm2, six lines. `Unit\state_slot_key_to_int\block` put the
+diagnostic into `state\refused`, wrote no line of the method and answered 0, and `write` answered 0 with it. Now a refusal in the
+Array makes the answer 1 and `errors` holds the diagnostics. The arrays case (Sonnet's row), the same generated sources, 4.5 s:
+BEFORE (generation 2 fd862379…): exit 0, NOTHING said, a C of 5,237 lines with no `ArrayCheck\run`.
+AFTER (generation 2 c300b04c…): exit 11, `a form is not written yet: array_local 31` / `in ArrayCheck\run`, then the refusal of
+the unit's text by L1Unit; no product written.
+
+**PROOF 5, THE FIRST LIST** — [NATIVES-BY-THE-TOOL-20261220.md](first-native/NATIVES-BY-THE-TOOL-20261220.md), by
+`natives_by_tool_wsl.sh`: the eleven natives that stay, 0 of 11 give a C; the tool says 20 forms the walk does not write with the
+method each stands in (`name API` in 10 cases, `path_end API`, `cast graph`, `path_end run`, `block_member item`, …) and two
+refusals of the unit's text (L1Unit: a cast TYPE that is not one system TYPE name — a cast to the door TYPE `c.time_t`,
+kernel/platform.lm2:308; the reader: an expression that the rules of the operations refuse). A local declared by a door TYPE
+(`c.timespec: interval := …`, platform.lm2:307) is refused as «a type has no C header spelling». The place of a refusal of the
+unit's TEXT is still a name without a file or a method: to do in the tool.
+
+**fable_pc's three asks** answered at 08:16: the reach table (REACH-20261220.md, corrected in b823f2024: 68 files reached, 45 not;
+1228 functions, 1225 of them methods of the kernel files), the widths (the tool computes no number from a width: `sizeof` 366 and
+`offsetof` 122 stand in the C as written), the command lines of generations 1 and 2.
+
+**The lead's order of 08:33:** the order is the refusal of a method, the generations as one command, THE PROGRAM GRAPH
+(dev/k3-actors/fable/PROGRAM-GRAPH-20261220.md, sections 2 and 3: the tool writes beside the C a second file of the product, the
+same name with `.lmx` — the bytes of the sources it read, in reading order; `main` passes its length and hash to the start call
+where the unit names a graph place; the stub finds the file beside the program, compares, reads it by the one Reader and Builder
+and makes it the graph of the Thread; on a difference the program does not start and says why), then proof 5. The `.lmx` files of
+generations 2 and 3 are compared like the C texts.
+

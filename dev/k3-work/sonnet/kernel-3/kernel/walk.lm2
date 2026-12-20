@@ -2922,6 +2922,41 @@ Walk:
                 at := at + 1U
             return: 0
     ---
+    state_text_text_text_to_ref_lmx:
+        state :@WalkState
+        module_word :@char
+        group_word :@char
+        method_word :@char
+        return: @KernelLmx
+        # the method named method_word of the group named group_word in the module named module_word at the root of the tree (the kernel's own library, called by the walk's text, where the group has more than
+        # one method: `Thread\item_to_ref_lmx\graph`, not its first): 0 where there is none
+        library:
+            arena :@KernelArena state\arena
+            top :@KernelLmx state\method
+            if: top = 0
+                return: 0
+            while: top\parent != 0
+                top := top\parent
+            roots :@@ (cast: (@@) top\storage)
+            at :size_t 0U
+            while: at < length(top)
+                if: Printer\arena_place\field(arena roots + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena roots + at) module_word) != 0
+                    module :@KernelLmx (cast: (@KernelLmx) (roots + at)@)
+                    members :@@ (cast: (@@) module\storage)
+                    member :size_t 0U
+                    while: member < length(module)
+                        if: Printer\arena_place\field(arena members + member) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena members + member) group_word) != 0
+                            held :@KernelLmx (cast: (@KernelLmx) (members + member)@)
+                            inner :@@ (cast: (@@) held\storage)
+                            inside :size_t 0U
+                            while: inside < length(held)
+                                if: Printer\arena_place\field(arena inner + inside) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena inner + inside) method_word) != 0 && Unit\state_slot_to_int\method(state inner + inside) != 0
+                                    return: (cast: (@KernelLmx) inner[inside])
+                                inside := inside + 1U
+                        member := member + 1U
+                at := at + 1U
+            return: 0
+    ---
     state_shadow_to_int:
         state :@WalkState
         group :@KernelLmx
@@ -4315,7 +4350,7 @@ Walk:
         # a path to a place of a group that no constant stands for, read, stored or taken by its address: the place of the PROGRAM GRAPH, which the program holds as the root of its Thread's graph and one load
         # of `storage[k]` for each step of the path, k the number of the field in the Structure that holds it, known when the unit is translated (PROGRAM-GRAPH-20261220, section 2; «An explicit graph
         # read or write in the program becomes the corresponding memory operation», semantics): the record of the place is `((cast: (@T) <the slot>))@`, where T is the TYPE of the place; the read, the store
-        # and the address are that one text (a store is `place@ := v`, the address `@(place)`). The root is the parent of the Thread, `Thread\ref_lmx\current()` until the hidden parameter replaces it.
+        # and the address are that one text (a store is `place@ := v`, the address `@(place)`). The root is the graph of the Thread (`Thread\item_to_ref_lmx\graph`), the Thread being `Thread\ref_lmx\current()` until the hidden parameter replaces it.
         # 0 written; the note of the refusal otherwise; 2 where memory is short
         graph_place:
             arena :@KernelArena state\arena
@@ -4329,7 +4364,7 @@ Walk:
             if: place_type = 0
                 return: Walk\state_form_to_int\note(state "graph_place_none")
             read_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_to_ref")
-            graph_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Thread" "item_to_ref_lmx")
+            graph_call :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "item_to_ref_lmx" "graph")
             current_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Thread" "ref_lmx")
             if: read_call = 0
                 return: Walk\state_form_to_int\note(state "graph_place_read")

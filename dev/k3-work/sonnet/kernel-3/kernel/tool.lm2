@@ -441,6 +441,21 @@ Tool:
                 c :@KernelLmx answer\c
                 if: c = 0 || Platform\folder_name_bytes_count\write(product_folder product (cast: (@char) c\storage) length(c)) != 0
                     result := 12
+            # THE TEXT OF THE PROGRAM beside the C (the author, 20 December: the live graph is saved by toLmx and restored by fromLmx; the program is its graph and its
+            # binary): what sys.toLmx answers of the graph that was translated, under the name of the product with the ending changed to `.lmx` (`lmx.c` gives `lmx.lmx`),
+            # which is the name the stub reads beside the binary (Stub\program_bytes_count\name: the same rule). A graph that has no spelling is no program: the tool says so
+            if: result = 0
+                text :@KernelLmx sys.toLmx(arena root)
+                text_name :@char Stub\program_bytes_count\name((cast: (@char) product\storage) length(product))
+                named :@KernelLmx 0
+                if: text_name != 0
+                    named := Names\arena_bytes_count\intern(arena text_name Memory\text\measure(text_name))
+                    Memory\address\free(text_name)
+                if: text = 0 || named = 0
+                    Platform\text\line("tool: the graph of the program has no spelling in the base grammar (sys.toLmx refused it), or memory is short: no text of the program is written")
+                    result := 13
+                if: result = 0 && Platform\folder_name_bytes_count\write(product_folder named (cast: (@char) text\storage) length(text)) != 0
+                    result := 13
             # the tool says its exit code itself once: the place of a refused text was printed above, by the step that found it
             if: result != 0
                 Platform\text_code\line("tool: exit", result)

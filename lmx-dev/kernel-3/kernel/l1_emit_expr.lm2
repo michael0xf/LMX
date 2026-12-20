@@ -271,7 +271,11 @@ L1EmitExpr:
                 word\add("(")
             if: kind = 2
                 chars :@char (cast: (@char) name\storage)
-                bytes\add(chars length(name))
+                # the prefix \ is the C dereference *p, the operand after it as its own (Opus, 20 December)
+                if: length(name) = 1U && chars[0] = '\\'
+                    word\add("*")
+                else:
+                    bytes\add(chars length(name))
                 last_kind := 1
             return: push_operation\body(list := (cast: (@KernelLmx) cell@), sign := name, mode := kind, closer := nested)
     ---
@@ -1061,6 +1065,19 @@ L1EmitExpr:
                     if: method_end != 0U
                         method_last :@@ L1Graph\slot_at\address(element method_end)
                         return: path_address\write(last := method_last)
+                    # the address of a bare name is &name: a name is no operation and gets no brackets (the rule of the one-Reader writer)
+                    if: L1Graph\slots\count(value) = 1U
+                        bare :@@ L1Graph\slot_at\address(value 0U)
+                        bare_name :@KernelLmx L1Graph\cell_name\lookup(arena bare)
+                        bare_value :@KernelLmx bare@
+                        if: bare_name != 0 && bare_value != 0 && Records\value\type_of((cast: (@byte) bare_value)) != Types\arena_to_ref_lmx\structure(arena)
+                            if: operand_begin\check(name) != 0
+                                return: 1
+                            job\operands := job\operands + 1U
+                            word\add("&")
+                            last_kind := 1
+                            bare_chars :@char (cast: (@char) bare_name\storage)
+                            return: ident_operand\write(bare_chars length(bare_name) 0)
                     if: operand_begin\check(name) != 0
                         return: 1
                     job\operands := job\operands + 1U

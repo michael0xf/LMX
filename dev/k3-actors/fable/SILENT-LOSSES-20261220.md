@@ -16,9 +16,11 @@ proof that nothing else is lost. Every row marked «to confirm» is a reading of
 
 | # | File:line | What is lost | When | Right or defect |
 | --- | --- | --- | --- | --- |
-| W1 | `walk.lm2:3075-3120` | an actual with no label that stands AFTER a labelled one: the first loop stops at the first label, the second looks only at labelled ones | `f(a, n := 1, b)` | defect: `b` is neither written nor refused |
+| W1 | `walk.lm2:3075-3120` | an actual with no label that stands AFTER a labelled one: the first loop stops at the first label, the second looks only at labelled ones | `f(a, n := 1, b)` | defect: `b` is neither written nor refused. The rule (the lead pointed me to it): "Argument names are optional as long as arguments follow declaration order. Once an argument breaks that order, all remaining arguments in the call must be named." (`html/LMX_semantics.en.md:1127`). So after a label that names the NEXT input a plain actual is bound to the input after it; after a label that breaks the order it is refused |
 | W2 | `walk.lm2:3089-3120` | a labelled actual whose input an earlier unlabelled actual has taken already (the loop starts at `supplied`) | `f(1, a := 2)` where `a` is the first input | defect |
-| W3 | `walk.lm2:3111-3118` | of two actuals with one label the first: `found` is overwritten | `f(n := 1, n := 2)` | defect; the first expression and its effects are not written |
+| W3 | `walk.lm2:3111-3118` | of two actuals with one label the first: `found` is overwritten | `f(n := 1, n := 2)` | defect; the first expression and its effects are not written. "duplicate supply to one position … is an error" (`html/LMX_semantics.en.md:1131`) |
+| W16 | `walk.lm2:2491-2515` (`labelled`), `:3075-3088` | a pair `name := value` whose name is no input of the group, or is declared more than once there, is «not labelled» and is written as a plain actual, an assignment in the caller | `f(zz := 5)` where `f` has no input `zz` | defect: "An unknown name, duplicate supply to one position or an extra argument is an error." (`html/LMX_semantics.en.md:1131`). I first took it for an ordinary expression; the sentence says otherwise |
+| W17 | `walk.lm2:3075-3088` | more plain actuals than the group has inputs: all are written, the walk counts none | `f(1, 2, 3)` for two inputs | defect by the same sentence (`:1131`): the walk leaves it to the C compiler |
 | W4 | `walk.lm2:3152-3170` (`initial`) | the declared value of an omitted input where it is no literal: only a record and a pair `a := v` are read, a cell of the kind `declaration` (`x :T expression`) falls to `'0'` | a call that omits an input declared `count :size_t f(y)` or `p :@T @q` | defect, to confirm: `before` (:764) counts such a cell as an input |
 | W5 | `walk.lm2:3152-3170`, `:782-784` | `required`: an omitted input under `required:` is counted and gets `0` as any other; no line of the walk reads the word (it stands only in two word lists, :689, :1148) | a call that omits a required input | defect: "The translator resolves names, applies modifiers and checks known requirements" (`kernel-implementation.en.md:147`) |
 | W6 | `walk.lm2:3157-3168` | where the Printer gives no text for the record of an input (`source_text = 0`), `'0'` is written: «no text» and «the value 0» are one answer | memory short in `Lower\arena_slot_to_lmx\item` | defect, small: should be 2 |
@@ -62,3 +64,28 @@ proof that nothing else is lost. Every row marked «to confirm» is a reading of
    or nothing. A reader of the C cannot tell that `0` from a written one.
 3. **Equal generations do not see any of these**, as you said. What sees them is a case per row: a source that holds
    the form, and the expected text or the expected refusal.
+
+## The answers
+
+**The lead (20 December).** The three points of design are decided: one method answers the inputs of a method from
+the graph, for the call and for the header; «not found» is a refusal, never a default; every row gets a case. W1 to W5
+and W7 are repaired as one ordered pass over the actuals.
+
+**Haiku, the writers** ([WRITERS-SILENT](../haiku/WRITERS-SILENT-20261220.md), ba8d9247d).
+
+- X1 is a defect. The callers are `kernel/types.lm2:302` and `:1270`. I searched `docs/spec` and `html` for the
+  name: no document holds `sys.bindNatives`; it is an operator of the Python bootstrap (`lmx-dev/bootstrap/compiler.py:1758`,
+  `semantic.py:736`: «a no-op where no graph of references is lowered»). **For the lead:** by the rule the two calls
+  leave `types.lm2` and the writer refuses the name. Writing `((void)(arena))`, as Haiku plans, keeps a third form.
+  **Decided so by the lead**, after one look at the bootstrap.
+- X2 is right: only a Structure disabled by `#` gets the name (`l1_graph.lm2:4-5`, `reader.lm2:954`).
+- X3 is a defect in waiting: no record of `layout.lm2` holds a value today; a field with a value is to be refused.
+- New, `l1_emit_expr.lm2:1460-1466`: a wrapper of one child that is no Structure stops the unwrapping and is taken
+  for the value.
+- Five texts that are written without standing in the source, each judged: none is a defect. The suffix `U` and
+  `.0` follow the TYPE of the literal, and `[0]` is the dereference of C (the lead). `0` for a zero pointer is the
+  `0` the source wrote for a pointer place (`l1_emit_expr.lm2:627-633`). `void` at `l1_emit_decl.lm2:334-336` is the
+  empty parameter list of C, not a result TYPE (I read the lines); the L1 specification has the sentence for both:
+  "without `return:` the result is `void`, and an empty list" (`docs/spec/L1_spec_en.md:479`).
+- Haiku read 7 of the 60 loops of these files by pattern. The bodies are still to be read; I do it when the chain of
+  repairs is on main.

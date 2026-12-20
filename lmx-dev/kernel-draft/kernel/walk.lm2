@@ -804,7 +804,8 @@ Walk:
             arena :@KernelArena state\arena
             body :@KernelLmx (cast: (@KernelLmx) slot@)
             inner :@@ (cast: (@@) body\storage)
-            at :size_t 0U
+            at :size_t state\from_cell
+            state\from_cell := 0U
             while: at < length(body)
                 state\list := body
                 state\index := at

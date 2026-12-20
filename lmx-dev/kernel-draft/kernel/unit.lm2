@@ -27,11 +27,11 @@ Unit:
             arena :@KernelArena state\arena
             start :@char Platform\name\environment("LMX_FLAT_START")
             final :@LowerText state\unit
-            if: start = 0 || final = 0
+            if: (start = 0 && state\r0 = 0) || final = 0
                 return: 1
             # the start methods
             at :size_t 0U
-            while: start[at] != 0
+            while: start != 0 && start[at] != 0
                 segments :@KernelLmx root
                 step :int 0
                 while: step < 3 && segments != 0
@@ -61,6 +61,29 @@ Unit:
                 if: start[at] = ';'
                     at := at + 1U
             state\callee := 0
+            # the code of the root of the program, R0 (the lines of the program file, the last text of the one graph): the pseudo-method `R0\R0\R0` whose statements are the cells of the root from r0_first;
+            # its text is written first, so that the calls it makes are on the work list, and stands at the end of the unit
+            r0sink :@LowerText 0
+            if: state\r0 != 0
+                r0sink := LowerOut\to_ref_text\new()
+                r0made :@LowerText LowerOut\to_ref_text\new()
+                one :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+                if: r0sink = 0 || r0made = 0 || one = 0
+                    return: 1
+                held :@@ (cast: (@@) one\storage)
+                held[0] := (cast: (@) root)
+                LowerOut\text_word_to_int\add(r0made "R0:\n")
+                state\method := root
+                state\group := root
+                state\form := 0
+                state\top := 0U
+                state\from_cell := state\r0_first
+                r0outcome :int Walk\state_slot_indent_text_to_int\cells(state held 4U r0made)
+                if: r0outcome != 0
+                    return: 1
+                LowerOut\text_word_to_int\add(r0sink "R0:\n    R0:\n        return: int\n")
+                UnitText\unit_text_to_int\lines(r0sink r0made\bytes r0made\used 8U)
+                LowerOut\text_to_int\release(r0made)
             # the groups reached, each with its sink
             gnodes :@@ (cast: (@@) Memory\count_size\allocate(4096U sizeof(size_t)))
             gsinks :@@ (cast: (@@) Memory\count_size\allocate(4096U sizeof(size_t)))
@@ -150,6 +173,9 @@ Unit:
                         other := other + 1U
                 first := first + 1U
             Memory\address\free(gnodes)
+            if: r0sink != 0
+                LowerOut\text_bytes_count_to_int\add(final r0sink\bytes r0sink\used)
+                LowerOut\text_to_int\release(r0sink)
             Memory\address\free(gsinks)
             return: 0
     ---

@@ -1,5 +1,10 @@
 # The fold's TYPE selection (opus, 20 December) — the plan
 
+STOPPED before any edit: the author's words decide, not C99's table of literals — the exact computation
+stays, a bare spelling gets an AUTOMATIC type from ONE table, and one constructor makes the record both
+the Reader and the fold call. The plan below is superseded by opus's ruling; the tables as they stand
+are in BARE-NUMBER-TABLES.md, the proposed rows in BARE-SPELLINGS-TABLE.md.
+
 BASE eaab90dd11b658273da5f79e7a319aff1dfb7962. Working copy: `dev/k3-work/helper/kernel-3/kernel/fold.lm2`.
 Opus's order: the fold's result TYPE = the TYPE that C's usual arithmetic conversions give for the
 operands' TYPEs; a numeral without suffix takes its TYPE by the table of bare spellings first

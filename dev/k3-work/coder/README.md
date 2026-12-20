@@ -26,3 +26,16 @@ lmx-dev/bootstrap, tools/lmx_dev) with these files over it, about 10 MB, in the 
 
 The record of the task: `dev/k3-actors/coder/README.md`. The chain as committed in a worktree (coder-unit, on f408b24b2):
 91f0173a1, 2495c8393, 2de88f019, a41ff5273, ddadb0226, cf54af6d6 — the same files as here.
+
+## What these files NEED from other folders (20 December 2026, 11:52)
+
+- **Sonnet's `graph_places` of WalkState** (`kernel-3/kernel/layout.lm2`, his commit c37504a5c; he counts the places of the graph
+  the walk writes). The seam reads it after the first pass to choose the start of `main`. On BASE alone the bootstrap says it:
+  «C layout 'WalkState' has no field 'graph_places'» (the first run of the small checkout of this folder, 11:43: exit 1 after
+  287 s). So these files are translated only together with his layout: one tree `sonnet+coder`, and the merge takes his
+  `layout.lm2` first or in the same commit.
+- **Haiku changes `kernel-3/kernel/l1_graph.lm2` too** (his X1, in his folder): the same file as my one method. A three-way merge
+  from BASE: my change is the two groups `arena_bytes_count` and `arena_bytes_count_refusal` near the head of the file.
+
+The generations were equal with these kernel files on a tree that held Sonnet's 93df5f008 (the C eac81b92…1127; the tool: THE
+SAME, cell for cell, 311,596 cells). With his 38957df1d no verdict yet: the bound of 900 s took the tool's run on a loaded VM.

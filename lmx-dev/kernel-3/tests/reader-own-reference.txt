@@ -908,10 +908,10 @@ structure fields=2
   frame head="int" body=structure fields=2
     atom "x"
     atom "5"
-== disabled_without_colon_refused 5 70 0
+== disabled_without_colon_refused 5 49 0
 #abc
 REFUSED 6 1:1 unexpected character in field list
-== disabled_hash_no_word_refused 3 70 0
+== disabled_hash_no_word_refused 3 49 0
 #)
 REFUSED 6 1:1 unexpected character in field list
 == empty_call_frame 4 60 0

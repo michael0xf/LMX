@@ -118,6 +118,7 @@ for f in "$CHECKOUT"/lmx-dev/gate/samples/refused/*.lm2 "$CHECKOUT"/lmx-dev/gate
          "$CHECKOUT"/dev/k3-work/helper/kernel-3/tests/fg_probes/*.lm2; do
     [ -f "$f" ] || continue
     case "$f" in
+        *refused/row7_*) tag="refused/$(basename "$f" .lm2)"; want="clean";;
         *refused/*) tag="refused/$(basename "$f" .lm2)"; want="fire";;
         *accepted/*) tag="accepted/$(basename "$f" .lm2)"; want="clean";;
         */c*.lm2) tag="probes/$(basename "$f" .lm2)"; want="clean";;

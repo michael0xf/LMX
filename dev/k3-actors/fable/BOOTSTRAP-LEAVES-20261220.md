@@ -182,3 +182,16 @@ instructions of the agents ("команды сборки в инструкция
 3. The five moves of the mixed files: who makes them, and the names of the files that receive them.
 4. `sys.check` and the driver on the tool: before the leaving, as rows 7 and the static phase need them.
 5. The install command of the pinned TinyCC for the README of the seed.
+
+## 5. Decided by the lead (Opus, 20 December)
+
+1. The windows C comes by the target as a field of the recipe, on WSL, after the leaving. It is no condition.
+2. The old road leaves `kernel/` before the accepted build.
+3. Sonnet makes the five moves, by the table of section 2: `door` and the registries to the C doors, the modifiers to
+   a file of their own, the list helpers to records, `arithmetic` and `promoted` to types, the sink of the text under
+   a name of the new route.
+4. No `sys.check` before the leaving. The static phase of the service is served by `sys.translate`, whose `errors`
+   carry the rule and the node; the place in the file is printed by coder's tool. The driver with the tool as its
+   producer is made before the leaving, by coder (row 7 of section 4).
+5. The install of the pinned TinyCC is being looked up by the lead.
+6. The scripts of rows 3, 5, 6, 7, 8 of section 4 are given out when coder's verdict on the generations is there.

@@ -768,6 +768,7 @@ Walk:
                         state\want_cell := here
                         state\want_name := Names\arena_slot\lookup(arena here)
                         state\want_required := state\mod_required
+                        state\want_head := 0
                     size[0] := size[0] + 1U
                 if: field = Printer\field\frame
                     above :@@ here
@@ -807,6 +808,8 @@ Walk:
                                         state\want_cell := inner + at
                                         state\want_name := Walk\state_member_to_ref_lmx\declared(state inner + at)
                                         state\want_required := state\mod_required
+                                        state\want_head := head
+                                        state\want_levels := levels
                                     size[0] := size[0] + 1U
                                 at := at + 1U
                 i := i + 1U
@@ -3630,37 +3633,50 @@ Walk:
                         # a method of another module has no frame of this module to give: the place is held by a local at the head of this method, at its declared source, and its address is given (the old text gave a
                         # null pointer, which stops the product where the callee uses the place)
                         state\wanted := state\want_name
-                        # the TYPE of the place: spelled from its TYPE where it is a TYPE of the system (`size_t`, `int`, a pointer to one); for a pointer to a Structure of the source (`body :@KernelLmx`) the text of its
-                        # declaration, between the colon and the value
-                        place_known :int Walk\state_slot_to_int\kept(state state\want_cell)
+                        # the TYPE of the place as its declaration writes it: a record or a declaration holds it in its own text (between the colon and the value), a member of a typed block in the head of the
+                        # block with the @ over it; a head that is no plain word (an Array block) is no TYPE written here
                         held_text :@LowerText LowerOut\to_ref_text\new()
                         if: held_text = 0
                             return: 2
-                        held_spelled :int 1
-                        if: place_known = 1
-                            held_spelled := Lower\arena_type_text_to_int\spelled(arena state\found held_text)
-                        if: held_spelled = 1
+                        held_ok :int 0
+                        if: state\want_head != 0
+                            head_chars :@char (cast: (@char) state\want_head\storage)
+                            head_at :size_t 0U
+                            held_ok := 1
+                            while: head_at < length(state\want_head)
+                                head_char :char head_chars[head_at]
+                                if: !((head_char >= 'a' && head_char <= 'z') || (head_char >= 'A' && head_char <= 'Z') || (head_char >= '0' && head_char <= '9') || head_char = '_')
+                                    held_ok := 0
+                                head_at := head_at + 1U
+                            if: length(state\want_head) = 0U
+                                held_ok := 0
+                            pointer_at :size_t 0U
+                            while: held_ok != 0 && pointer_at < state\want_levels
+                                if: LowerOut\text_char_to_int\put(held_text '@') != 0
+                                    LowerOut\text_to_int\release(held_text)
+                                    return: 2
+                                pointer_at := pointer_at + 1U
+                            if: held_ok != 0 && LowerOut\text_bytes_count_to_int\add(held_text head_chars length(state\want_head)) != 0
+                                LowerOut\text_to_int\release(held_text)
+                                return: 2
+                        else:
+                            held_item :@KernelLmx Lower\arena_slot_to_lmx\item(arena state\want_cell)
+                            if: held_item != 0
+                                held_chars :@char (cast: (@char) held_item\storage)
+                                held_from :size_t Lower\arena_text_to_size_t\type_start(held_item)
+                                held_to :size_t Lower\arena_text_to_size_t\value_start(held_item)
+                                if: held_to > length(held_item)
+                                    held_to := length(held_item)
+                                while: held_to > held_from && held_chars[held_to - 1U] = ' '
+                                    held_to := held_to - 1U
+                                if: held_from < held_to && LowerOut\text_bytes_count_to_int\add(held_text held_chars + held_from held_to - held_from) != 0
+                                    LowerOut\text_to_int\release(held_text)
+                                    return: 2
+                                if: held_from < held_to
+                                    held_ok := 1
+                        if: held_ok = 0
                             LowerOut\text_to_int\release(held_text)
-                            return: 2
-                        held_item :@KernelLmx 0
-                        held_chars :@char held_text\bytes
-                        held_from :size_t 0U
-                        held_to :size_t held_text\used
-                        if: held_spelled != 0
-                            held_item := Lower\arena_slot_to_lmx\item(arena state\want_cell)
-                            if: held_item = 0
-                                LowerOut\text_to_int\release(held_text)
-                                return: Walk\state_form_to_int\note(state "hidden_foreign")
-                            held_chars := (cast: (@char) held_item\storage)
-                            held_from := Lower\arena_text_to_size_t\type_start(held_item)
-                            held_to := Lower\arena_text_to_size_t\value_start(held_item)
-                            if: held_to > length(held_item)
-                                held_to := length(held_item)
-                            while: held_to > held_from && held_chars[held_to - 1U] = ' '
-                                held_to := held_to - 1U
-                            if: held_from >= held_to
-                                LowerOut\text_to_int\release(held_text)
-                                return: Walk\state_form_to_int\note(state "hidden_foreign_type")
+                            return: Walk\state_form_to_int\note(state "hidden_foreign_type")
                         if: state\heads = 0
                             state\heads := LowerOut\to_ref_text\new()
                         if: state\heads = 0
@@ -3669,7 +3685,7 @@ Walk:
                         state\heads_serial := state\heads_serial + 1U
                         held_serial :size_t state\heads_serial
                         held_cell :@@ state\want_cell
-                        if: LowerOut\text_word_to_int\add(state\heads "    lm_h") != 0 || LowerOut\text_number_to_int\write(state\heads held_serial) != 0 || LowerOut\text_word_to_int\add(state\heads " :") != 0 || LowerOut\text_bytes_count_to_int\add(state\heads held_chars + held_from held_to - held_from) != 0 || LowerOut\text_char_to_int\put(state\heads ' ') != 0
+                        if: LowerOut\text_word_to_int\add(state\heads "    lm_h") != 0 || LowerOut\text_number_to_int\write(state\heads held_serial) != 0 || LowerOut\text_word_to_int\add(state\heads " :") != 0 || LowerOut\text_bytes_count_to_int\add(state\heads held_text\bytes held_text\used) != 0 || LowerOut\text_char_to_int\put(state\heads ' ') != 0
                             LowerOut\text_to_int\release(held_text)
                             return: 2
                         LowerOut\text_to_int\release(held_text)

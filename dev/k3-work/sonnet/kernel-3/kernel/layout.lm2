@@ -1030,6 +1030,9 @@ layout:
         array_kind :@KernelLmx
         # 1 while the expression walked holds a reference to a method (@(M)): it has no TYPE of the walk's, and is written as the address of its C function
         method_ref_seen :int
+        # the head of the typed block that declares the input found by want_at, and the number of the @ over it (`@KernelLmx: a b` is the head KernelLmx and 1): 0 for a record or a declaration, which holds its own TYPE
+        want_head :@KernelLmx
+        want_levels :size_t
         # the binding of the actuals of the call being written (emit): the names and the cells of the inputs of the actual parent of the method in the order of their declaration, and the cell of the actual that each took (0 where none): three buffers of bind_count entries, the method and the group of the call
         bind_names :@@
         bind_cells :@@

@@ -22,7 +22,9 @@ Unit:
     # each written by the rule of CODE (html/LMX_semantics.en.md §17.1; the lead, 19 December).
     # 0 the two texts are written; 1 the unit is refused and `errors` holds its diagnostics, each the rule refused and the node
     # it refuses (a method whose form is not written, an entry that stands in no tree of the arena, a field of a registry
-    # without a spelling): the two texts are not to be read; 2 the walk could not work for want of memory
+    # without a spelling, a stub that is not in the tree): the two texts are not to be read; 2 the walk could not work for
+    # want of memory. Where the root is among the entries, the unit has the entry of the program too (`main` of `external:`),
+    # written by Unit\arena_state_root_to_out\entry before the walk starts and standing at the end of the methods
     arena_entries_declarations_methods_errors_to_int:
         arena :@KernelArena
         entries :@KernelLmx
@@ -71,6 +73,19 @@ Unit:
                             outcome := 2
                 at := at + 1U
             state\callee := 0
+            main_text :@LowerText 0
+            if: outcome = 0 && state\r0 != 0
+                # THE ENTRY of the program is written BEFORE the walk writes the unit: its three calls reach the two methods of the stub (kernel/stub.lm2),
+                # which the walk then writes like every method; the text itself stands at the end of the unit
+                main_text := LowerOut\to_ref_text\new()
+                if: main_text = 0
+                    outcome := 2
+                if: outcome = 0
+                    outcome := Unit\arena_state_root_to_out\entry(arena state root main_text)
+                    if: outcome != 0 && length(state\refused) = 0U
+                        outcome := 2
+                    if: outcome != 0 && length(state\refused) != 0U
+                        outcome := 1
             if: outcome = 0
                 outcome := Unit\state_root_to_int\reach(state root key)
                 # the loop answers 1 where it collected a refusal and where memory was short: the Array of the refusals tells them apart
@@ -78,15 +93,16 @@ Unit:
                     outcome := 2
                 if: outcome != 0 && length(state\refused) != 0U
                     outcome := 1
-            if: outcome = 0 && state\r0 != 0
-                # the entry of the program after the groups: `main`, which calls the function of R0 with the Thread
-                if: Unit\out_to_int\entry(methods) != 0
+            if: outcome = 0 && main_text != 0
+                if: LowerOut\text_bytes_count_to_int\add(methods main_text\bytes main_text\used) != 0
                     outcome := 2
+            if: main_text != 0
+                LowerOut\text_to_int\release(main_text)
             if: outcome = 0 && declarations != 0 && root != 0
                 # the declarations of the unit for the target the kernel was built for (the group Target, kernel/target.lm2), as the shadow's driver and LowerPlan
                 # write them: both writers take as their holder the root that holds the include lines and the registries, here the root of the one text. The include
                 # items of the files first, with those of the branch of an `os:` block that the target names; then the registries among the Structures of the root,
-                # `layout` and `tls` by name (the modules layout.lm2 and thread_tls.lm2)
+                # `layout`, `tls` and `prototype` by name (the modules layout.lm2, thread_tls.lm2 and atomic_doors.lm2)
                 word :@char Target\target\name()
                 target :@KernelLmx Names\arena_bytes_count\intern(arena word Memory\text\measure(word))
                 if: target = 0 || LowerOut\text_word_word_to_int\once(declarations "include: " "\"<stddef.h>\"") != 0
@@ -116,33 +132,85 @@ Unit:
             Walk\state_to_int\release(state)
             return: outcome
     ---
-    # THE ENTRY of the program, after the groups: the stub's `main`, a member of `external:` (dev/k3-actors/fable/BUILD-TOOL-20261218.md,
-    # section (f) as the lead changed it on 20 December). It reads no program text: one Message with its arena, one empty root Structure, the
-    # bare Thread on it, and the launch record {mainArgs, environment} made in that arena and written into the slot `launch` of the Thread;
-    # the function of R0 is called directly with the Thread as its one runtime parameter (nothing is made current); the arena is released and
-    # the value of R0 is the exit value of the program. Where the stub cannot start, it answers 70. 0, or 1 where memory is short
-    out_to_int:
+    # THE ENTRY of the program (dev/k3-actors/fable/BUILD-TOOL-20261218.md, section (f) as the lead decided on 20 December): `main`, the one
+    # method of `external:`, with three calls by the C names the walk gives (kernel/l1_cname.lm2: one method has one name wherever it is
+    # named). The work of the stub is two ordinary methods of the kernel (kernel/stub.lm2), written by the walk like every method: start makes
+    # the Thread the program runs on, with its launch record, and answers 0 where it cannot begin; finish releases what start took and answers
+    # the exit value of the program; between them the function of R0 is called with the Thread. The two methods are reached HERE, before the
+    # walk writes the unit, as a call reaches its callee: Walk\state_slot_text_to_int\named_path writes the name of the method that state\callee
+    # holds and puts the method on the work list. The name of R0 is made from its path alone, for no Structure of the tree holds it; where
+    # the root has no last expression the exit value is 0, as the writer of R0 answers. 0 written; 1 the stub is not in the tree, one
+    # diagnostic; 2 where memory is short
+    arena_state_root_to_out:
+        arena :@KernelArena
+        state :@WalkState
+        root :@KernelLmx
         out :@LowerText
         return: int
         entry:
-            LowerOut\text_word_to_int\add(out "external:\n    return: int\n    main:\n        argc :int\n        argv :@@char\n")
-            # one Message with its arena and one empty root Structure
-            LowerOut\text_word_to_int\add(out "        arena :@KernelArena Message\\chunk_size\\open(4096U)\n        if: arena = 0\n            return: 70\n")
-            LowerOut\text_word_to_int\add(out "        root :@KernelLmx Graph\\arena_parent_count\\create(arena 0 0U)\n")
-            # the bare Thread on that root: a Thread record and nothing of the mail, the schedule, the manager or the API tables
-            LowerOut\text_word_to_int\add(out "        thread :@KernelLmx Message\\arena_graph\\thread(arena root)\n")
-            # the launch record: the arguments of the program and its environment
-            LowerOut\text_word_to_int\add(out "        record :@KernelLmx RuntimeRecords\\arena_parent_count\\create_shape(arena 0 sizeof(ExecutorSettingsFields) / sizeof(@))\n")
-            LowerOut\text_word_to_int\add(out "        @KernelLmx:\n            arguments := RuntimeRecords\\arena_parent_count\\create_array(arena record (cast: (size_t) argc))\n            environment := ExecutorMail\\arena\\create(arena)\n")
-            LowerOut\text_word_to_int\add(out "        if: thread = 0 || record = 0 || arguments = 0 || environment = 0\n            Arena\\arena\\release(arena)\n            return: 70\n")
-            LowerOut\text_word_to_int\add(out "        slots :@@ (cast: (@@) arguments\\storage)\n        index :int 0\n        while: index < argc\n")
-            LowerOut\text_word_to_int\add(out "            bytes :@char argv[index]\n            argument :@KernelLmx ExecutorMail\\arena_parent_bytes_count\\create(arena arguments bytes Memory\\text\\measure(bytes))\n")
-            LowerOut\text_word_to_int\add(out "            if: argument = 0\n                Arena\\arena\\release(arena)\n                return: 70\n            slots[index] := argument\n            index += 1\n")
-            LowerOut\text_word_to_int\add(out "        settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) record\\storage)\n        settings\\mainArgs := arguments\n        settings\\environment := environment\n")
-            # the record is the launch of the Thread, and the function of R0 is called with the Thread
-            LowerOut\text_word_to_int\add(out "        fields :@ThreadFields Thread\\item_to_ref_ThreadFields\\fields(thread)\n        (fields\\launch)@ := RuntimeRecords\\arena_value_to_ref_ref\\make(arena record)\n")
-            LowerOut\text_word_to_int\add(out "        result :int R0\\R0\\R0(thread)\n        Arena\\arena\\release(arena)\n        return: result\n")
-            return: out\failed
+            # the two methods of the stub under the root: the module named `Stub`; in it the groups named `start` and `finish` (the formals of
+            # a method are the DATA of its group, and the two have different formals: so each is a group of one method, kernel/stub.lm2); in
+            # each group its method (arena_state_slot_to_ref_lmx\method_of). A group itself is no entry for the walk: given for one, it writes
+            # the header of its module and reaches what the method calls, and the method is not written (the thirteenth run, 20 December)
+            start :@KernelLmx 0
+            finish :@KernelLmx 0
+            cells :@@ (cast: (@@) root\storage)
+            at :size_t 0U
+            while: at < length(root) && finish = 0
+                module :@@ cells + at
+                if: Printer\arena_place\field(arena module) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena module) "Stub") != 0
+                    held :@KernelLmx (cast: (@KernelLmx) module@)
+                    inner :@@ (cast: (@@) held\storage)
+                    inside :size_t 0U
+                    while: inside < length(held)
+                        one :@@ inner + inside
+                        if: Printer\arena_place\field(arena one) = Printer\field\frame
+                            if: start = 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena one) "start") != 0
+                                start := Unit\arena_state_slot_to_ref_lmx\method_of(arena state one)
+                            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena one) "finish") != 0
+                                finish := Unit\arena_state_slot_to_ref_lmx\method_of(arena state one)
+                        inside := inside + 1U
+                at := at + 1U
+            if: start = 0 || finish = 0
+                if: Unit\arena_refused_word_node_to_int\note(arena @(state\refused) "the stub of the program is not in the tree: the module Stub has no group start or no group finish with a method (kernel/stub.lm2)" root) = 0
+                    return: 2
+                return: 1
+            # the formals of `main` are the DATA of its group, as the formals of every method are
+            LowerOut\text_word_to_int\add(out "external:\n    argc :int\n    argv :@@char\n    return: int\n    main:\n        thread :@KernelLmx ")
+            state\callee := start
+            if: Walk\state_slot_text_to_int\named_path(state 0 out) != 0
+                return: 2
+            LowerOut\text_word_to_int\add(out "(argc, argv)\n        if: thread = 0\n            return: 70\n        result :int ")
+            # the path and its length are the DATA of the group L1CName, given as named actuals (as its every caller gives them)
+            r0 :@char L1CName\name(path := "R0\\R0\\R0", path_count := 8U)
+            if: r0 = 0
+                return: 2
+            LowerOut\text_word_to_int\add(out r0)
+            Memory\address\free(r0)
+            LowerOut\text_word_to_int\add(out "(thread)\n        return: ")
+            state\callee := finish
+            if: Walk\state_slot_text_to_int\named_path(state 0 out) != 0
+                return: 2
+            state\callee := 0
+            LowerOut\text_word_to_int\add(out "(thread, result)\n")
+            return: 0
+        ---
+    # the first method of the group at slot: a method is a Frame with CODE (state_slot_to_int is_method, the rule the walk reads a group by);
+    # 0 where the group holds none
+    arena_state_slot_to_ref_lmx:
+        arena :@KernelArena
+        state :@WalkState
+        group :@@
+        return: @KernelLmx
+        method_of:
+            held :@KernelLmx (cast: (@KernelLmx) group@)
+            inner :@@ (cast: (@@) held\storage)
+            inside :size_t 0U
+            while: inside < length(held)
+                if: Unit\state_slot_to_int\method(state inner + inside) != 0
+                    return: (cast: (@KernelLmx) inner[inside])
+                inside := inside + 1U
+            return: 0
     ---
     # one diagnostic whose rule is a word, put into the Array of the refusals of the walk; 0, or 1 where memory is short
     arena_refused_word_node_to_int:

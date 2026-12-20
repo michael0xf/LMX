@@ -1,0 +1,91 @@
+include: "<stddef.h>"
+
+# A probe of the tool's own next phase on a kept unit (dev/k3-actors/coder/README.md, 20 December). The two texts named by LMX_FLAT_DECLS
+# and LMX_FLAT_SOURCE (below LMX_KERNEL_TEST_ROOT), as tests/flat_unit_probe.lm2 takes them, are read here by the ONE READER, as
+# sys.compile reads the texts of a unit back (Translator\arena_phase_errors_declarations_methods_to_ref_lmx\answer, the phase of
+# compile), on the bare Thread of the first build, and the unit is printed by L1Unit with every CODE method a function. So the answer
+# of this probe is the tool's own answer on that text, without the walk: a refusal is reported as the tool reports it (the rule, then
+# the place of its node), and the C is printed where the unit is written. The texts come from the unit the tool kept (LMX_TOOL_KEEP_UNIT),
+# cut in two by dev/k3-actors/coder/first-native/split_unit.py.
+# The exit code: 0 the C is printed; 1 no root or no name of a text; 2 to 4 no arena or Thread; 6 a text is unreadable; 7 memory is
+# short; 8 the answer could not be made, or an arena was not released; 11 the unit is refused.
+L1UnitFile:
+    import: @layout
+    return: int
+    run:
+        canonical :@KernelArena Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 2
+        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 3
+        # the bare Thread of the first build: the Reader reads an L1 text in the current one, and nothing of a service is needed
+        thread :@KernelLmx Message\arena_graph\thread(arena Graph\arena_parent_count\create(arena 0 0U))
+        if: thread = 0
+            return: 4
+        Thread\item\make_current(thread)
+        result :int L1UnitFile\arena_to_int\unit(arena)
+        Thread\item\make_current(0)
+        if: Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 8
+        return: result
+    ---
+    arena_to_int:
+        arena :@KernelArena
+        return: int
+        unit:
+            root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+            path :@char Platform\name\environment("LMX_FLAT_SOURCE")
+            decl_path :@char Platform\name\environment("LMX_FLAT_DECLS")
+            if: root = 0 || path = 0 || decl_path = 0
+                return: 1
+            count :size_t 0U
+            raw :@char TestFile\root_path_out_count\read(root path @count)
+            if: raw = 0
+                return: 6
+            text :@char (cast: (@char) Memory\count_size\allocate(count + 1U 1U))
+            if: text = 0
+                return: 7
+            Memory\destination_source_count\copy(text raw count)
+            text[count] := 0
+            Memory\address\free(raw)
+            decl_count :size_t 0U
+            decl_raw :@char TestFile\root_path_out_count\read(root decl_path @decl_count)
+            if: decl_raw = 0
+                return: 6
+            decl_text :@char (cast: (@char) Memory\count_size\allocate(decl_count + 1U 1U))
+            if: decl_text = 0
+                return: 7
+            Memory\destination_source_count\copy(decl_text decl_raw decl_count)
+            decl_text[decl_count] := 0
+            Memory\address\free(decl_raw)
+            return: L1UnitFile\arena_text_to_int\print(arena text decl_text)
+    ---
+    arena_text_to_int:
+        arena :@KernelArena
+        text :@char
+        declarations_text :@char
+        return: int
+        # the answer of the phase of compile for the two texts: the phase 1, no diagnostic of a walk; what is refused is told by `errors`
+        print:
+            @LowerText: declarations := LowerOut\to_ref_text\new(), methods := LowerOut\to_ref_text\new()
+            if: declarations = 0 || methods = 0
+                return: 7
+            if: LowerOut\text_word_to_int\add(declarations declarations_text) != 0 || LowerOut\text_word_to_int\add(methods text) != 0
+                return: 7
+            made :@KernelLmx Translator\arena_phase_errors_declarations_methods_to_ref_lmx\answer(arena 1 0 declarations methods)
+            LowerOut\text_to_int\release(declarations)
+            LowerOut\text_to_int\release(methods)
+            if: made = 0
+                return: 8
+            answer :@SysCompileFields (cast: (@SysCompileFields) made\storage)
+            if: length(answer\errors) != 0U
+                Tool\arena_errors\report(arena answer\errors)
+                return: 11
+            if: answer\c = 0
+                return: 8
+            # the C is printed by its length: an Array of char carries no zero behind its last byte
+            Platform\text_count\line((cast: (@char) answer\c\storage) length(answer\c))
+            return: 0
+    ---
+end: L1UnitFile

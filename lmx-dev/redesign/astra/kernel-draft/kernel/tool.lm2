@@ -271,10 +271,10 @@ Tool:
             return: outcome
         ---
     # the diagnostics the operator answers in `errors`, each with its place: the rule on one line, then the node it refuses:
-    # its path from the root of the file where it is a Structure, the first line of its text where it is none. The operator
-    # prints nothing; the tool that called it reports. The text of a Structure is not printed here yet: the printer of the
-    # canonical text of a Structure with fields did not answer in the first native run (19 December); when that is
-    # corrected, the name gives way to the first line of the text for a Structure too
+    # its path from the root of the file where it is a Structure; a name (an Array of characters: a cell of a path that the writer
+    # of the L1 refused), told as it is; another record is not printed yet. The operator prints nothing; the tool that called it
+    # reports. The text of a Structure is not printed here: the printer of the canonical text of a Structure with fields did not
+    # answer in the first native run (19 December)
     arena_errors:
         arena :@KernelArena
         errors :@KernelLmx
@@ -292,14 +292,15 @@ Tool:
                             if: Tool\arena_node_text_to_int\path(arena diagnostic\node place) = 0 && place\used != 0U
                                 Platform\text_count\line(place\bytes place\used)
                             LowerOut\text_to_int\release(place)
-                    else:
-                        text :@KernelLmx Printer\arena_structure\text(arena diagnostic\node)
-                        if: text != 0
-                            bytes :@char (cast: (@char) text\storage)
-                            first :size_t 0U
-                            while: first < length(text) && bytes[first] != '\n'
-                                first := first + 1U
-                            Platform\text_count\line(bytes first)
+                    # the printer of a Structure is not asked for a name: it reads cells where the name keeps its bytes (the eighth run of the tool crashed there, 20 December)
+                    if: Records\value\type_of((cast: (@byte) diagnostic\node)) = Types\arena_to_ref_lmx\characters(arena)
+                        named :@LowerText LowerOut\to_ref_text\new()
+                        if: named != 0
+                            LowerOut\text_word_to_int\add(named "at the name ")
+                            LowerOut\text_lmx_to_int\add(named diagnostic\node)
+                            if: named\failed = 0
+                                Platform\text_count\line(named\bytes named\used)
+                            LowerOut\text_to_int\release(named)
                 at := at + 1U
         ---
     # the text of the unit as the walk wrote it, kept where LMX_TOOL_KEEP_UNIT names a folder (as unit.l1): a means of diagnosis, asked
@@ -443,10 +444,11 @@ Tool:
                     answer := (cast: (@SysCompileFields) made\storage)
                     if: length(answer\errors) != 0U
                         result := 11
-                        Tool\arena_errors\report(arena answer\errors)
-                        # where the walk wrote the unit and the reader or L1Unit refused it, its text can be kept to be read by other means
+                        # where the walk wrote the unit and the reader or L1Unit refused it, its text is kept first, to be read by other means: a fault while the
+                        # diagnostics are reported must not lose it (the eighth run of the tool, 20 December, kept nothing after a fault in the report)
                         if: answer\l1 != 0
                             Tool\arena_text_to_int\kept(arena answer\l1)
+                        Tool\arena_errors\report(arena answer\errors)
             # 4. THE PRODUCT
             if: result = 0
                 c :@KernelLmx answer\c

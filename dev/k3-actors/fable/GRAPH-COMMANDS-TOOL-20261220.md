@@ -44,8 +44,12 @@ _СТРОИТ ГРАФ В ПАМЯТИ БЕЗ ПАРСИНГА_!!!! ЭТО ОЧ�
   C, carried to another platform when the kernel has to start there.
 - It is a proof of the language: LMX code builds its own graph, and the kernel is an ordinary LMX program.
 
-**D**, the one thing his words leave implicit: the program for so many cells is not written by hand; the tool,
-itself LMX, writes it from the graph in memory as LMX source, and that source is translated as any other.
+**The specification of the tool, his words:** «надо написать тулзу которая _принимает готовый LMX граф_!!!который
+таким образом может быть взят и из исходников через fromLmx!!! и создает LMX код который уже строит точную копию
+исходного графа -- всё»
+
+So: the input is a ready LMX graph, any, and so it can be the one `sys.fromLmx` reads from the sources; the output
+is LMX code that builds an exact copy of that graph. Nothing else belongs to the tool.
 
 ## 1. Where to look
 

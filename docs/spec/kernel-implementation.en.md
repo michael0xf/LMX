@@ -148,15 +148,16 @@ The translator resolves names, applies modifiers and checks known requirements. 
 
 An explicit graph read or write in L2 becomes a memory access by address. Native L2 tracks neither reads nor writes. A newly compiled entry takes effect at `endturn` after explicit compilation. [Native L2](LMX_semantics.en.md#native-l2-addresses).
 
-At the start of its own binary the kernel builds its graph in memory by a tool written in LMX: code that calls the
-common constructors. The translator translates it with the rest of the kernel, through L1 to C, as it translates any
-LMX; compiled, it builds the graph without parsing LMX. The C snapshot of the kernel is no product of its own and no
-special tool makes it: it is that same generated C, carried to another platform when the kernel has to start there.
-The kernel uses the tool for one thing only: this start, for exactly the part of the kernel that is carried so and
-then completes its own build. A graph built this way differs in nothing from the graph that `sys.fromLmx` gives. It is the only graph of its
-L3 Thread: `sys.toLmx` writes it at any moment, the full self-build starts from that text through `sys.fromLmx`,
-and `sys.fromLmx` can replace it. An ordinary program is raised by the running kernel through `sys.fromLmx`. Neither start executes arbitrary initializers or `test` to
-prepare future calls. Construction from text, `sys.fromLmx`, copy/merge results, child reservation, and
+One tool of the kernel, written in LMX, takes a ready LMX graph, which can therefore be the one `sys.fromLmx` reads
+from the sources, and creates LMX code that builds an exact copy of it. The translator translates that code with the
+rest of the kernel, through L1 to C, as it translates any LMX; compiled, it calls the common constructors and builds
+the graph without parsing LMX. The kernel uses the tool for one thing only: the start of its own binary, for exactly
+the part of the kernel that is carried to another platform as generated C and completes its own build there. The C
+snapshot of the kernel is that same generated C; no special tool makes it. A graph built this way differs in nothing
+from the graph that `sys.fromLmx` gives. It is the only graph of its L3 Thread: `sys.toLmx` writes it at any moment,
+the full self-build starts from that text through `sys.fromLmx`, and `sys.fromLmx` can replace it. An ordinary
+program is raised by the running kernel through `sys.fromLmx`. Neither start executes arbitrary initializers or
+`test` to prepare future calls. Construction from text, `sys.fromLmx`, copy/merge results, child reservation, and
 mail uses the common graph allocation and ownership mechanisms. Constant property acquisition, admission, or DATA consumption uses its own
 ordinary namespace operation; its results do not replace source receivers.
 

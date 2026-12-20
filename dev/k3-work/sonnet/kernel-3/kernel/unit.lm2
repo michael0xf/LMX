@@ -674,17 +674,9 @@ Unit:
                 Walk\state_group_text_to_int\chain(state holder state\unit)
                 LowerOut\text_word_to_int\add(state\unit ":\n")
                 if: printed != 0
-                    written_from :size_t state\unit\used
                     own_answer :int Walk\state_holder_text_to_int\own(state holder state\unit 8U)
                     if: own_answer != 0
                         Unit\arena_refused_word_node_to_int\note(state\arena @(state\refused) "an input of the group has no TYPE text for the header of its functions" state\wanted)
-                        return: 1
-                    # the inputs of the group are counted by the calls from the graph and written by the header from a text: one number, or the group is refused
-                    expected :size_t 0U
-                    state\want_on := 0
-                    Walk\state_container_cell_size_to_int\before(state holder 0 @expected)
-                    if: UnitText\unit_start_to_int\formals(state\unit written_from) != (cast: (int) expected)
-                        Unit\arena_refused_word_node_to_int\note(state\arena @(state\refused) "the header of the group declares other inputs than the graph counts for its calls" holder)
                         return: 1
                 # the places of the owners above the group are its hidden formals: `x :@int` for the `x :int 3` of the group x, which the method of a nested group writes through (the walk passes them, hidden)
                 up :@KernelLmx holder\parent

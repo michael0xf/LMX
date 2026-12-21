@@ -221,7 +221,7 @@ ParserSetCheck:
             document :@P0Document Parser\arena_to_ref_P0Document\parse_begin(own)
             if: document = 0 || split > size
                 return: 0
-            if: Parser\document_bytes_count_complete\parse_append(document source split 0) != 0 || Parser\document_to_int\parse_continue(document) != Parser\step\more
+            if: Parser\document_bytes_count_complete\parse_append(document source split 0) != 0 || Parser\document_to_int\parse_continue(document) != P0Support\step\more
                 return: 0
             size_t: stands := 0U, stands_line := 0U
             stands_phase :int 0
@@ -253,8 +253,8 @@ ParserSetCheck:
             if: document = 0
                 return: 0
             size_t: at := 0U, take := first
-            status :int Parser\step\more
-            while: status = Parser\step\more
+            status :int P0Support\step\more
+            while: status = P0Support\step\more
                 if: take > size - at
                     take := size - at
                 if: Parser\document_bytes_count_complete\parse_append(document, source + at, take, at + take = size) != 0

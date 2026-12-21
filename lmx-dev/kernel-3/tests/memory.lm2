@@ -384,25 +384,25 @@ MemoryCheck:
             if: Retention\arena_to_int\open(arena) != 0
                 return: 60
             @KernelLmx:
-                independent := Graph\arena_parent_count\create(arena 0 1U)
-                immutable := Graph\arena_parent_count\create(arena independent 1U)
-                declaration := Graph\arena_parent_count\create(arena immutable 1U)
+                first_branch := Graph\arena_parent_count\create(arena 0 1U)
+                second_branch := Graph\arena_parent_count\create(arena first_branch 1U)
+                declaration := Graph\arena_parent_count\create(arena second_branch 1U)
             sealed_number :int 41
             leaf :@byte Records\arena_description_source\write(arena Types\arena_to_ref_lmx\integer(arena) @sealed_number)
-            if: Retention\arena_to_int\close(arena) != 0 || independent = 0 || immutable = 0 || declaration = 0 || leaf = 0
+            if: Retention\arena_to_int\close(arena) != 0 || first_branch = 0 || second_branch = 0 || declaration = 0 || leaf = 0
                 return: 60
             @@:
-                top := (cast: (@@) independent\storage)
-                middle := (cast: (@@) immutable\storage)
+                top := (cast: (@@) first_branch\storage)
+                middle := (cast: (@@) second_branch\storage)
                 inner := (cast: (@@) declaration\storage)
-            top[0] := immutable
+            top[0] := second_branch
             middle[0] := declaration
             inner[0] := leaf
-            if: Retention\arena_branch\check(arena independent) != 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) declaration)) = 0 || Arena\arena_address\owns_value(arena leaf) = 0
+            if: Retention\arena_branch\check(arena first_branch) != 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) declaration)) = 0 || Arena\arena_address\owns_value(arena leaf) = 0
                 return: 61
             stray :@KernelLmx Graph\arena_parent_count\create(arena 0 0U)
             inner[0] := stray
-            if: stray = 0 || Retention\arena_branch\check(arena independent) = 0
+            if: stray = 0 || Retention\arena_branch\check(arena first_branch) = 0
                 return: 68
             inner[0] := leaf
             if: arena_to_size_t\fill(arena) != 0U
@@ -416,18 +416,18 @@ MemoryCheck:
             if: holder = 0 || token = 0
                 return: 62
             holder_slots :@@ (cast: (@@) holder\storage)
-            holder_slots[0] := independent
+            holder_slots[0] := first_branch
             if: Names\arena_slot_bytes_count\bind(arena @holder_slots[0] "independent" 11U) != 0 || Names\arena_slot_bytes_count\bind(arena @top[0] "immutable" 9U) != 0
                 return: 66
-            if: Names\arena_structure\find(arena independent) != 0 || Names\arena_structure\find(arena immutable) != @top[0]
+            if: Names\arena_structure\find(arena first_branch) != 0 || Names\arena_structure\find(arena second_branch) != @top[0]
                 return: 66
             inner[0] := junk
             if: Collection\arena_thread\collect(arena 0) != 0
                 return: 63
-            if: Arena\arena_address\owns_value(arena, (cast: (@byte) junk)) != 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) holder)) = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) independent)) = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) declaration)) = 0 || middle[0] != declaration
+            if: Arena\arena_address\owns_value(arena, (cast: (@byte) junk)) != 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) holder)) = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) first_branch)) = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) declaration)) = 0 || middle[0] != declaration
                 return: 64
             word :@KernelLmx Names\arena_slot\lookup(arena @top[0])
-            if: word = 0 || length(word) != 9U || Memory\left_right_count\compare(word\storage "immutable" 9U) != 0 || Names\arena_structure\find(arena immutable) != @top[0]
+            if: word = 0 || length(word) != 9U || Memory\left_right_count\compare(word\storage "immutable" 9U) != 0 || Names\arena_structure\find(arena second_branch) != @top[0]
                 return: 67
             inner[0] := leaf
             if: ExecutionRoots\arena_token\release(arena token) != 0

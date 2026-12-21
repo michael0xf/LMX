@@ -1699,18 +1699,9 @@ Reader:
                     part :size_t 0U
                     while: part < holds
                         part_field :@KernelLmx (cast: (@KernelLmx) expression_slots[part])
-                        if: Admission\arena_value\number(arena (cast: (@byte) part_field)) != 0
-                            # a folded number is copied into the square, so that the square is its parent (no other graph keeps the copy's old parent)
-                            part_type :@KernelLmx Records\value\type_of((cast: (@byte) part_field))
-                            copied :@byte Records\arena_description_source\write(arena part_type (cast: (@) part_field))
-                            if: copied = 0
-                                Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
-                                return: 0
-                            inside[part] := (cast: (@) copied)
-                            sys.changeParent((cast: (@KernelLmx) copied) square)
-                        else:
-                            # a structure or a name of the contents is moved into the square, as any cell is
-                            inside[part] := (cast: (@) part_field)
+                        inside[part] := (cast: (@) part_field)
+                        # sys.changeParent takes a Structure: a value (a number, a name) has no parent to change, and the call would write the square's address into its bytes
+                        if: Records\value\type_of((cast: (@byte) part_field)) = Types\arena_to_ref_lmx\structure(arena)
                             sys.changeParent(part_field square)
                         part := part + 1U
                 if: holds != 0U && expression = 0

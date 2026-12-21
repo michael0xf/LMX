@@ -459,6 +459,9 @@ MailCheck:
                 return: 100
             if: ThreadMail\arena_item\close(end_arena destination) != Post\status\ok || ThreadMail\arena_item\close(middle_arena middle) != Post\status\ok
                 return: 101
+            # an arena that ran a turn holds its Thread's activation context, and its packet is a root of the arena: the Thread closes the context before the arena is released (arena.lm2, the comment over release)
+            if: Thread\arena_item\close_context(end_arena) != 0 || Thread\arena_item\close_context(middle_arena) != 0
+                return: 103
             if: Ownership\arena\release(end_arena) != 0 || Ownership\arena\release(middle_arena) != 0 || Service\service_to_int\release(registry) != Service\status\ok
                 return: 102
             Platform\text\line("mail relay: ordinary Thread service, DOWN/UP/HERE, donor preservation, refusal PASS")

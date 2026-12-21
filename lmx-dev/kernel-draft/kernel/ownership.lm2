@@ -40,8 +40,7 @@ Ownership:
             canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(destination)
             if: canonical = 0 || canonical != Types\arena_to_ref_KernelArena\canonical(source) || source = canonical || destination = canonical
                 return: status\refused
-            roots :@KernelRootFields (cast: (@KernelRootFields) source\root\storage)
-            if: (roots\execution_roots)@ != 0
+            if: Ownership\arena\rooted(source) != 0
                 return: status\refused
             # the splice below is fallible on a malformed or intersecting chunk list: the former attach checked both lists before it
             # changed anything (lmx_arena_blocks_can_move), so the list check stays; the thread-state refusals do not
@@ -142,19 +141,36 @@ Ownership:
                 sealed_last := sealed
                 sealed := sealed\next
             return: sealed_last = arena\eternal_last
+        # 1 where the arena holds an execution root that is not the packet of its own activation context. The packet of a carrier is a root of its arena until its Thread closes the context (Thread\arena_item\close_context:
+        # retire releases it; P2-CALLBACK-CARRIER row 10), and an arena whose only root is that packet is releasable and attachable once the context is closed, which is what the checks that come first are about; the
+        # packet of the bootstrap's C runtime is no value of the arena and no root
+        rooted:
+            if: arena = 0 || arena\root = 0
+                return: 0
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            row :@KernelLmx (cast: (@KernelLmx) (roots\execution_roots)@)
+            own :@KernelLmx 0
+            if: arena\context != 0 && arena\context\packet != 0 && Arena\arena_address\owns_value(arena, (cast: (@byte) arena\context\packet)) != 0
+                own := Callback\packet_to_ref_KernelLmx\token((cast: (@KernelLmx) arena\context\packet))
+            while: row != 0
+                if: row != own
+                    return: 1
+                link :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
+                row := (cast: (@KernelLmx) (link\next)@)
+            return: 0
         releasable:
             if: arena = 0
                 return: status\ok
-            if: arena\root != 0
-                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                if: (roots\execution_roots)@ != 0
-                    return: status\refused
-                ---
+            if: Ownership\arena\rooted(arena) != 0
+                return: status\refused
             return: status\ok
         release:
             if: arena = 0
                 return: status\ok
             if: releasable() != status\ok
                 return: status\refused
-            Arena\arena\release(arena)
+            # the refusal of the arena is the refusal here: an arena that holds an activation context is closed by its Thread first (arena.lm2, the comment over release: Thread\arena_item\close_context), and a release that
+            # left it standing and answered ok was a silent leak (the lead, 21 December)
+            if: Arena\arena\release(arena) != 0
+                return: status\refused
             return: status\ok

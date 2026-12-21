@@ -387,6 +387,9 @@ layout:
         launch :@@
         # the synchronous callback packet kept visible to the collector by this Thread
         callback_packet :@@
+        # THE PROGRAM'S GRAPH, whatever Thread is current: «Граф — опубликованное состояние программы. Запись в него видна всем следующим чтениям … Незаполненный вход вызова читает своё место графа» (the author, 20 December, LMX_blog/2026-12-20-graph-is-built-before-native-code.md:36). The Thread that Stub start makes holds its own graph as the program's; any Thread made while a Thread is current takes the program's graph of that one, whatever graph it is
+        # made over, so a Thread of a test or of a child holds no graph of its own where the places of the program are read
+        program :@@
     ScheduleFields:
         owner :@@, arena :@@
         started :@ulong, limit :@ulong

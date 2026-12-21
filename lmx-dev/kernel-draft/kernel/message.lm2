@@ -128,6 +128,12 @@ Message:
                 thread\entered_from := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
                 thread\launch := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
                 thread\callback_packet := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+                # the program's graph (see layout.lm2, ThreadFields program): the program's graph of the Thread that is current when this one is made, or this Thread's own graph where none is (the Thread of the stub)
+                program :@KernelLmx graph
+                made_by :@KernelLmx Thread\ref_lmx\current()
+                if: made_by != 0 && Thread\item_to_ref_lmx\program(made_by) != 0
+                    program := Thread\item_to_ref_lmx\program(made_by)
+                thread\program := RuntimeRecords\arena_value_to_ref_ref\make(arena program)
             if: RuntimeRecords\item\complete(item) = 0
                 return: 0
             (roots\owner)@ := item

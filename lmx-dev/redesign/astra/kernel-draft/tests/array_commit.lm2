@@ -20,8 +20,8 @@ ArrayCommitCheck:
                 second := Graph\arena_parent_count\create(arena parent 0U)
                 source := RuntimeRecords\arena_parent_count\create_array(arena parent 2U)
                 destination := RuntimeRecords\arena_parent_count\create_array(arena parent 2U)
-                short := RuntimeRecords\arena_parent_count\create_array(arena parent 1U)
-            if: parent = 0 || first = 0 || second = 0 || source = 0 || destination = 0 || short = 0
+                shortened := RuntimeRecords\arena_parent_count\create_array(arena parent 1U)
+            if: parent = 0 || first = 0 || second = 0 || source = 0 || destination = 0 || shortened = 0
                 return: 10
             @@: original := (cast: (@@) source\storage), received := (cast: (@@) destination\storage)
             original[0] := first,
@@ -42,7 +42,7 @@ ArrayCommitCheck:
                 ArraySnapshot\arena_token_to_int\release(arena token)
                 return: 13
             int:
-                outcome := ArrayCommitCheck\arena_parent_first_second_source_destination_snapshot_short_to_int\exercise(arena parent first second source destination snapshot short)
+                outcome := ArrayCommitCheck\arena_parent_first_second_source_destination_snapshot_shortened_to_int\exercise(arena parent first second source destination snapshot shortened)
                 cleanup := ExecutionRoots\arena_token\release(arena destination_root)
             cleanup := cleanup + ExecutionRoots\arena_token\release(arena source_root)
             cleanup := cleanup + ArraySnapshot\arena_token_to_int\release(arena token)
@@ -50,9 +50,9 @@ ArrayCommitCheck:
                 return: 12
             return: outcome
     ---
-    arena_parent_first_second_source_destination_snapshot_short_to_int:
+    arena_parent_first_second_source_destination_snapshot_shortened_to_int:
         arena :@KernelArena
-        @KernelLmx: parent first second source destination snapshot short
+        @KernelLmx: parent first second source destination snapshot shortened
         return: int
         exercise:
             # Keep these inputs in locals: subsequent calls reuse their own DATA.
@@ -61,7 +61,7 @@ ArrayCommitCheck:
                 source_value := source
                 target := destination
                 ready := snapshot
-                other := short
+                other := shortened
                 a := first
                 b := second
                 expected_parent := parent

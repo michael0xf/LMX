@@ -127,10 +127,10 @@ ParserOutputCheck:
             Parser\document_code_line_column_message\set_diagnostic(payload 8 4U 5U "second")
             if: payload\code != 7 || payload\line != 2U || Memory\left_right\compare(payload\message "first") != 0
                 return: 61
-            if: Parser\text_byte_count_line_column\offset_from_line_column("ab\r\ncd" 6U 2U 2U) != 5U
+            if: P0Support\text_byte_count_line_column\offset_from_line_column("ab\r\ncd" 6U 2U 2U) != 5U
                 return: 62
             size_t: line := 0U, column := 0U
-            Parser\text_byte_count_index_base_line_base_column_out_line_out_column\position_in_slice("ab\r\ncd" 6U 5U 1U 1U @line @column)
+            P0Support\text_byte_count_index_base_line_base_column_out_line_out_column\position_in_slice("ab\r\ncd" 6U 5U 1U 1U @line @column)
             if: line != 2U || column != 2U
                 return: 63
             offset :size_t 0U

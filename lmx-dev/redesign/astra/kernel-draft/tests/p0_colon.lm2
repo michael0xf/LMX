@@ -120,8 +120,8 @@ P0ColonCheck:
             if: document = 0
                 return: 0
             size_t: at := 0U, take := first
-            status :int Parser\step\more
-            while: status = Parser\step\more
+            status :int P0Support\step\more
+            while: status = P0Support\step\more
                 if: take > size - at
                     take := size - at
                 if: Parser\document_bytes_count_complete\parse_append(document, source + at, take, at + take = size) != 0

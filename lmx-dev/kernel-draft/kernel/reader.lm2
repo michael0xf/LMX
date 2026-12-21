@@ -75,12 +75,12 @@ Reader:
             document\root := 0
             size_t: line := 0U, column := 0U
             if: state\code != 1
-                Parser\text_byte_count_index_base_line_base_column_out_line_out_column\position_in_slice(input count state\fault 1U 1U @line @column)
+                P0Support\text_byte_count_index_base_line_base_column_out_line_out_column\position_in_slice(input count state\fault 1U 1U @line @column)
             Parser\document_code_line_column_message\set_diagnostic(document state\code line column state\message)
             # a blank line inside a bracket: the message goes on with where the bracket opened
             if: state\code = 5 && state\opener != 0U
                 size_t: opened_line := 0U, opened_column := 0U
-                Parser\text_byte_count_index_base_line_base_column_out_line_out_column\position_in_slice(input count state\opener - 1U 1U 1U @opened_line @opened_column)
+                P0Support\text_byte_count_index_base_line_base_column_out_line_out_column\position_in_slice(input count state\opener - 1U 1U 1U @opened_line @opened_column)
                 Parser\document_number\append(document opened_line)
                 Parser\document_written\append(document ":")
                 Parser\document_number\append(document opened_column)

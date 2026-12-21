@@ -1198,7 +1198,7 @@ Scan:
             size_t: line column
             line := 0U
             column := 0U
-            Parser\text_byte_count_index_base_line_base_column_out_line_out_column\position_in_slice(slice\text, slice\count, index, slice\line, slice\column, @line, @column)
+            P0Support\text_byte_count_index_base_line_base_column_out_line_out_column\position_in_slice(slice\text, slice\count, index, slice\line, slice\column, @line, @column)
             Parser\document_code_line_column_message\set_diagnostic(document code line column message)
             return: 0
     ---

@@ -1,4 +1,5 @@
 include: "<stddef.h>"
+include: "<stdint.h>"
 
 # The walk of a method over the graph the one-pass reader wrote (stage 2 of dev/k3-frames/sonnet/ONE-PASS-DESIGN-1216.md, sections 3 and 11), form F1: the literals, the names, the
 # signs of the table, the assignment, the conditional and the group of one expression. A node gives its TYPE into the cell that its caller hands it (a stack of cells in the state:
@@ -49,10 +50,26 @@ Walk:
         # the state of a walk is given back: its list, its table of signs and its cells
         release:
             Operations\list_to_int\release(state\ops)
+            Walk\state_to_int\forget_scopes(state)
             Memory\address\free(state\reach)
             Memory\address\free(state\signs)
             Memory\address\free(state\cells)
             Memory\address\free(state)
+            return: 0
+        # the indexes of the names of the lists are given back (they are made again where a list is read again)
+        forget_scopes:
+            if: state\scopes = 0
+                return: 0
+            at :size_t 0U
+            while: at < 32U
+                entry :@ScopeIndex (state\scopes + at)
+                Memory\address\free(entry\keys)
+                Memory\address\free(entry\cells)
+                Memory\address\free(entry\next)
+                Memory\address\free(entry\heads)
+                at := at + 1U
+            Memory\address\free(state\scopes)
+            state\scopes := 0
             return: 0
         # the method in state callee is put on the work list of the unit, once: the unit is the methods that the calls reach from its start, so that no method is written that no call names (flat mode); 0, 1 where
         # memory is short
@@ -605,6 +622,224 @@ Walk:
                 right\type := left\type
             return: 0
     ---
+    state_slot_kind_to_int:
+        state :@WalkState
+        slot :@@
+        return: int
+        # what the Frame at slot holds, by its head alone, as the scan of a list reads it (state_slot_limit_to_int headed): 0 a cell that declares nothing (a call, an operation, a value), 1 a modifier, whose declarations
+        # are read as cells of the list that holds it, 2 a block whose head is a TYPE of the system or a run of @ over one, whose atoms and assignments declare. The same tests as the first lines of headed, which this is
+        # to stay equal to
+        declaring:
+            arena :@KernelArena state\arena
+            above :@@ slot
+            levels :size_t 0U
+            block :@KernelLmx (cast: (@KernelLmx) above@)
+            while: Names\arena_slot\lookup(arena above) = state\ops\address && Printer\arena_place\field(arena above) = Printer\field\frame && length(block) = 1U
+                levels := levels + 1U
+                above := (cast: (@@) block\storage)
+                block := (cast: (@KernelLmx) above@)
+            head :@KernelLmx Names\arena_slot\lookup(arena above)
+            if: head = 0
+                return: 0
+            if: levels = 0U && Builder\word\ats(head) = 0U && Walk\lmx_text_to_int\among(head "const context required immutable independent uninit") = 0 && Walk\lmx_text_to_int\among(head "void bool char schar uchar short ushort int uint long ulong longlong ulonglong float double ldouble size_t ptrdiff_t intptr_t uintptr_t wchar_t int8_t uint8_t int16_t uint16_t int32_t uint32_t int64_t uint64_t byte sbyte ssize_t lmx") = 0 && Printer\arena_name\composite(arena head) = 0 && Walk\state_door_to_ref_lmx\layout(state head) = 0
+                return: 0
+            if: Printer\arena_place\field(arena above) != Printer\field\frame
+                return: 0
+            if: levels = 0U && Modifiers\arena_name_to_int\modifier(arena head) != 0
+                return: 1
+            return: 2
+    ---
+    state_container_cell_to_int:
+        state :@WalkState
+        container :@KernelLmx
+        at :size_t
+        return: int
+        # the cell number at of container, read as the scan of a list reads each cell: a record or a declaration of the name wanted is one declaration of it, and a Frame that holds Structures is given to headed, which
+        # tells by its head what it declares; 0
+        visit:
+            arena :@KernelArena state\arena
+            slots :@@ (cast: (@@) container\storage)
+            state\scanned_cells := state\scanned_cells + 1U
+            cell :@@ (slots + at)
+            # «The walker recognizes a simple word head by its canonical pointer» (CORE section 0.5): the name of the cell is compared with the name wanted FIRST, as the pointers they are; only a cell
+            # of that name is a declaration of it, and a cell that holds Structures (a Frame, which may be a modifier or a block that declares) is given to headed, which tells by its head what it holds
+            named :@KernelLmx Names\arena_slot\lookup(arena cell)
+            structured :int (cast: (int) (Records\value\type_of((cast: (@byte) cell@)) = Types\arena_to_ref_lmx\structure(arena)))
+            if: named = state\wanted || structured != 0
+                field :int 0
+                if: named = state\wanted
+                    field := Printer\arena_place\field(arena cell)
+                if: named = state\wanted && (field = Printer\field\record || field = Printer\field\declaration)
+                    seen :int Walk\state_slot_to_int\kept(state cell)
+                    state\block := 0
+                    # the reading of the TYPE of a declaration may scan other Structures: the one this scan reads is put back for the hit
+                    state\scanned := container
+                    state\cell := cell
+                    Walk\state_known_to_int\hit(state seen)
+                if: structured != 0 && (named != state\wanted || field = Printer\field\frame)
+                    state\scanned := container
+                    Walk\state_slot_limit_to_int\headed(state cell (cast: (size_t) -1))
+            return: 0
+    ---
+    state_index_key_to_int:
+        state :@WalkState
+        index :@ScopeIndex
+        key :@KernelLmx
+        at :size_t
+        return: int
+        # one more entry of the index: the name key is declared by the cell number at; the entries of a bucket stand in the order of the cells, the cells being given from the last to the first. 1 where memory is short
+        add:
+            if: index\count = index\room
+                wider :size_t index\room * 2U + 16U
+                grown_keys :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+                grown_cells :@size_t (cast: (@size_t) Memory\count_size\allocate(wider sizeof(size_t)))
+                grown_next :@size_t (cast: (@size_t) Memory\count_size\allocate(wider sizeof(size_t)))
+                if: grown_keys = 0 || grown_cells = 0 || grown_next = 0
+                    Memory\address\free(grown_keys)
+                    Memory\address\free(grown_cells)
+                    Memory\address\free(grown_next)
+                    return: 1
+                if: index\count != 0U
+                    Memory\destination_source_count\copy(grown_keys index\keys index\count * sizeof(@))
+                    Memory\destination_source_count\copy(grown_cells index\cells index\count * sizeof(size_t))
+                    Memory\destination_source_count\copy(grown_next index\next index\count * sizeof(size_t))
+                Memory\address\free(index\keys)
+                Memory\address\free(index\cells)
+                Memory\address\free(index\next)
+                index\keys := grown_keys
+                index\cells := grown_cells
+                index\next := grown_next
+                index\room := wider
+            entry :size_t index\count
+            bucket :size_t ((cast: (size_t) (cast: (uintptr_t) key)) >> 4U) & (index\buckets - 1U)
+            index\keys[entry] := (cast: (@) key)
+            index\cells[entry] := at
+            index\next[entry] := index\heads[bucket]
+            index\heads[bucket] := entry + 1U
+            index\count := entry + 1U
+            return: 0
+    ---
+    state_index_to_int:
+        state :@WalkState
+        index :@ScopeIndex
+        at :size_t
+        return: int
+        # the names that the cell number at of the container of the index declares, given to the index: its own name where it is a record or a declaration, the members of a block that declares, the cells of a modifier
+        # (read as the cells of the list: a record, a declaration, a nested block or modifier), found with a stack of cells so that no depth is a recursion. 1 where memory is short or the stack is too small
+        cell:
+            arena :@KernelArena state\arena
+            slots :@@ (cast: (@@) index\container\storage)
+            held :@@ (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
+            if: held = 0
+                return: 1
+            top :size_t 1U
+            held[0] := (cast: (@) (slots + at))
+            while: top > 0U
+                top := top - 1U
+                current :@@ (cast: (@@) held[top])
+                named :@KernelLmx Names\arena_slot\lookup(arena current)
+                field :int Printer\arena_place\field(arena current)
+                if: named != 0 && (field = Printer\field\record || field = Printer\field\declaration)
+                    if: Walk\state_index_key_to_int\add(state index named at) != 0
+                        Memory\address\free(held)
+                        return: 1
+                if: Records\value\type_of((cast: (@byte) current@)) = Types\arena_to_ref_lmx\structure(arena)
+                    kind :int Walk\state_slot_kind_to_int\declaring(state current)
+                    above :@@ current
+                    block :@KernelLmx (cast: (@KernelLmx) above@)
+                    while: kind != 0 && Names\arena_slot\lookup(arena above) = state\ops\address && Printer\arena_place\field(arena above) = Printer\field\frame && length(block) = 1U
+                        above := (cast: (@@) block\storage)
+                        block := (cast: (@KernelLmx) above@)
+                    inner :@@ (cast: (@@) block\storage)
+                    member :size_t 0U
+                    if: kind = 2
+                        while: member < length(block)
+                            label :@KernelLmx Walk\state_member_to_ref_lmx\declared(state inner + member)
+                            if: label != 0 && Walk\state_index_key_to_int\add(state index label at) != 0
+                                Memory\address\free(held)
+                                return: 1
+                            member := member + 1U
+                    if: kind = 1
+                        if: top + length(block) > 64U
+                            Memory\address\free(held)
+                            return: 1
+                        while: member < length(block)
+                            held[top] := (cast: (@) (inner + member))
+                            top := top + 1U
+                            member := member + 1U
+            Memory\address\free(held)
+            return: 0
+        # the index is made: its buckets, its entries from the last cell of the list to the first. 1 where it could not be made
+        fill:
+            container :@KernelLmx index\container
+            count :size_t length(container)
+            buckets :size_t 16U
+            while: buckets < count * 2U + 16U
+                buckets := buckets * 2U
+            index\buckets := buckets
+            index\heads := (cast: (@size_t) Memory\count_size\allocate(buckets sizeof(size_t)))
+            index\room := count + 16U
+            index\keys := (cast: (@@) Memory\count_size\allocate(index\room sizeof(@)))
+            index\cells := (cast: (@size_t) Memory\count_size\allocate(index\room sizeof(size_t)))
+            index\next := (cast: (@size_t) Memory\count_size\allocate(index\room sizeof(size_t)))
+            index\count := 0U
+            if: index\heads = 0 || index\keys = 0 || index\cells = 0 || index\next = 0
+                return: 1
+            number :size_t count
+            while: number > 0U
+                number := number - 1U
+                if: Walk\state_index_to_int\cell(state index number) != 0
+                    return: 1
+            return: 0
+    ---
+    state_container_to_ref_index:
+        state :@WalkState
+        container :@KernelLmx
+        return: @ScopeIndex
+        # the index of the names that the cells of container declare, made at its first search and kept (the lists of the walk are read again for every name a statement uses, and a list of a thousand statements read from
+        # its first cell for each of them made the walk quadratic): 0 for a list too short to be worth it, or where the index could not be made, which the scan reads as it did
+        get:
+            if: container = 0 || state\wanted = 0 || length(container) < 16U
+                return: 0
+            if: state\scopes = 0
+                state\scopes := (cast: (@ScopeIndex) Memory\count_size\allocate(32U sizeof(ScopeIndex)))
+                if: state\scopes = 0
+                    return: 0
+            state\scope_age := state\scope_age + 1U
+            victim :size_t 0U
+            oldest :size_t (cast: (size_t) -1)
+            at :size_t 0U
+            while: at < 32U
+                entry :@ScopeIndex (state\scopes + at)
+                if: entry\container = container
+                    entry\age := state\scope_age
+                    if: entry\ready = 0
+                        return: 0
+                    return: entry
+                if: entry\container = 0
+                    victim := at
+                    oldest := 0U
+                if: entry\container != 0 && entry\age < oldest
+                    victim := at
+                    oldest := entry\age
+                at := at + 1U
+            made :@ScopeIndex (state\scopes + victim)
+            Memory\address\free(made\keys)
+            Memory\address\free(made\cells)
+            Memory\address\free(made\next)
+            Memory\address\free(made\heads)
+            made\keys := 0
+            made\cells := 0
+            made\next := 0
+            made\heads := 0
+            made\container := container
+            made\age := state\scope_age
+            made\ready := 0
+            if: Walk\state_index_to_int\fill(state made 0U) != 0
+                return: 0
+            made\ready := 1
+            return: made
+    ---
     state_container_limit_to_int:
         state :@WalkState
         container :@KernelLmx
@@ -615,35 +850,27 @@ Walk:
         # read only where the name is the one wanted; a block that declares and names it among its atoms or the left operands of its assignments; a modifier, whose declarations are read as cells of this
         # container. A cell that is none of these is no declaration, whatever it holds. 0
         scan:
-            arena :@KernelArena state\arena
             if: container = 0
                 return: 0
             state\scanned := container
-            slots :@@ (cast: (@@) container\storage)
-            i :size_t 0U
             hits_before :int state\hits
-            while: i < limit && i < length(container) && state\hits = hits_before
-                state\scanned_cells := state\scanned_cells + 1U
-                cell :@@ (slots + i)
-                # «The walker recognizes a simple word head by its canonical pointer» (CORE section 0.5): the name of the cell is compared with the name wanted FIRST, as the pointers they are; only a cell
-                # of that name is a declaration of it, and a cell that holds Structures (a Frame, which may be a modifier or a block that declares) is given to headed, which tells by its head what it holds
-                named :@KernelLmx Names\arena_slot\lookup(arena cell)
-                structured :int (cast: (int) (Records\value\type_of((cast: (@byte) cell@)) = Types\arena_to_ref_lmx\structure(arena)))
-                if: named = state\wanted || structured != 0
-                    field :int 0
-                    if: named = state\wanted
-                        field := Printer\arena_place\field(arena cell)
-                    if: named = state\wanted && (field = Printer\field\record || field = Printer\field\declaration)
-                        seen :int Walk\state_slot_to_int\kept(state cell)
-                        state\block := 0
-                        # the reading of the TYPE of a declaration may scan other Structures: the one this scan reads is put back for the hit
-                        state\scanned := container
-                        state\cell := cell
-                        Walk\state_known_to_int\hit(state seen)
-                    if: structured != 0 && (named != state\wanted || field = Printer\field\frame)
-                        state\scanned := container
-                        Walk\state_slot_limit_to_int\headed(state cell (cast: (size_t) -1))
-                i := i + 1U
+            index :@ScopeIndex Walk\state_container_to_ref_index\get(state container)
+            if: index = 0
+                i :size_t 0U
+                while: i < limit && i < length(container) && state\hits = hits_before
+                    Walk\state_container_cell_to_int\visit(state container i)
+                    i := i + 1U
+                return: 0
+            # the cells that declare the name wanted, in the order of the list, the first one before limit: the cells that declare no name are not read
+            bucket :size_t ((cast: (size_t) (cast: (uintptr_t) state\wanted)) >> 4U) & (index\buckets - 1U)
+            entry :size_t index\heads[bucket]
+            while: entry != 0U && state\hits = hits_before
+                if: index\keys[entry - 1U] = (cast: (@) state\wanted)
+                    if: index\cells[entry - 1U] >= limit
+                        break
+                    if: index\cells[entry - 1U] < length(container)
+                        Walk\state_container_cell_to_int\visit(state container index\cells[entry - 1U])
+                entry := index\next[entry - 1U]
             return: 0
     ---
     state_known_to_int:
@@ -1359,6 +1586,10 @@ Walk:
                 if: label = 0
                     state\index := state\index - 1U
                     return: Walk\state_form_to_int\note(state "block_member")
+                if: Walk\state_label_to_int\word(state label) != 0
+                    state\index := state\index - 1U
+                    state\wanted := label
+                    return: Walk\state_form_to_int\note(state "local_is_a_word")
                 LowerOut\text_count_to_int\spaces(text indent)
                 LowerOut\text_lmx_to_int\add(text label)
                 LowerOut\text_word_to_int\add(text " :")
@@ -1400,6 +1631,9 @@ Walk:
             head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena slot @declared_name)
             if: head = 0 || declared_name = 0
                 return: Walk\state_form_to_int\note(state "declaration_name")
+            if: Walk\state_label_to_int\word(state declared_name) != 0
+                state\wanted := declared_name
+                return: Walk\state_form_to_int\note(state "local_is_a_word")
             # a declaration of an Array of the language (`source :[]int [1 2 3]`, `d :[]int`): the head classifies as the TYPE of the Array, and the local is made by the library (array_local)
             array_status :int 0
             structure_node :@KernelLmx Walk\state_head_to_ref_lmx\base(state head)
@@ -3190,6 +3424,23 @@ Walk:
     # (the bootstrap gives them its own C runtime), and the walk maps them for the translator's route to the methods of the module Callback: the groups `state_label_to_ref_lmx` and the branches of `call`, `framed`, `path`, `named` that
     # name `callback` and `routine`. This table of names leaves in the same commit as the bootstrap, when the kernel lines become the LMX calls (Callback carrier make, Callback packet run, arm, disarm, done, retire; the thread routine
     # Callback thread_entry posix) and the mapping goes (the lead, 21 December).
+    state_label_to_int:
+        state :@WalkState
+        label :@KernelLmx
+        return: int
+        # whether the name that a place declares is a word of the language or of C: a word of the closed set of TYPEs (`short`), a reserved word of C99 that the translator
+        # would have to print as a name (a modifier is no such word: the kernel names places `context`). The place is refused by its NAME (the bootstrap let such names pass, and the refusal of the L1 writer names the TYPE of the place, not the name). 1 where it is one
+        word:
+            arena :@KernelArena state\arena
+            if: label = 0 || length(label) = 0U
+                return: 0
+            status :int 0
+            if: Builder\arena_head_status_to_ref_lmx\classify(arena label @status 0 0 0) != 0 && status = 0
+                return: 1
+            if: L1Text\words\reserved\name((cast: (@char) label\storage) length(label)) != 0
+                return: 1
+            return: 0
+    ---
     state_label_to_ref_lmx:
         state :@WalkState
         label :@KernelLmx
@@ -4694,10 +4945,10 @@ Walk:
                     hops := hops + 1U
                 # a caller that stands outside the module has no active frame of it: the module's places are the callee's own, at their initial state, which the caller has no place to give (no pointer): a null pointer
                 # stands for them, and a method that writes through one needs the frame of its module (a caller of the module's own); for a group that is no module it is a form not written yet
+                # «Незаполненный вход вызова читает своё место графа» (the author, 20 December, LMX_blog/2026-12-20-graph-is-built-before-native-code.md): a place of an owner that the caller cannot give, whether the owner is a
+                # module or a group, is an input not filled, and it reads its place of the graph: the place held by a local at the head of this method, at its declared source (the graph is built once and a call never writes it)
                 foreign :int 0
                 if: walker = 0
-                    if: above\parent\parent != 0
-                        return: Walk\state_form_to_int\note(state "flat_owner")
                     foreign := 1
                 index :size_t 0U
                 while: index < (cast: (size_t) -1)

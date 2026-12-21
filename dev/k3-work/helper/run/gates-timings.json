@@ -1,0 +1,22 @@
+{
+  "format": "lmx-bootstrap-timings-1",
+  "entry": "HelperGates\\run",
+  "dataModel": "lp64",
+  "targetOs": "linux",
+  "sourceFiles": 196,
+  "catalogue": false,
+  "outputBytes": 33538011,
+  "seconds": {
+    "read": 4.970868,
+    "analyze": 227.212659,
+    "resolve": 0.003636,
+    "validateEntry": 11.521074,
+    "compile": 19.743453,
+    "manifest": 0.123566,
+    "catalogue": 1.1e-05,
+    "write": 0.337729
+  },
+  "secondsTotal": 263.912997,
+  "peakRssBytes": 827654144,
+  "peakRssMethod": "getrusage RUSAGE_SELF ru_maxrss"
+}

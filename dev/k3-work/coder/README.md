@@ -5,11 +5,18 @@ line is the full name of the commit). Every edit goes to `main` at once by `sh t
 folder into `lmx-dev/kernel-3` by hand, three-way from `BASE`. A run never uses the shared checkout: `sh tools/k3_work.sh run coder
 <folder> [--wsl]`; the folder of a run goes when its result is read.
 
-`BASE` = 67a690eb30b1dee7eea53322c1863ba79c124a55 (the lead's publication of 20 December, 21:10: «published, 67a690eb3: the pair
-(writer, graph_walk, sys toLmx, pair test with both source files, printer by the Reader with main's three groups) together with
-Sonnet's chain. Set BASE to it; the merged files leave your folder. Go on with the tool»). Before it the folder stood on
-6f1dd2e2da56663856400a43795ba828a6934fa8, where GENERATIONS EQUAL was shown with the folder as it stood at 7c896d5ce (the C of
-generations 2 and 3 sha256 d9a31dcb…, the binaries 50515abb…); the tool of that kernel for the fast loop was
+`BASE` = 1fff5fa5adb30ec05d0382587aec6b1b8a758992 (the lead, 04:1x: «Main moved to 1fff5fa5a (the old road is gone: Binding, Expression,
+Typing, Lower*); rebase before your next share»; the kernel is unchanged on main after it: 96 files). The folder was rebased at 04:16:
+`kernel/layout.lm2` is main's with my four records, merged three-way from 67a690eb3 by `git merge-file` with no conflict (my 63 lines are
+what they were); `LowerOut`, which the tool writes with, stays in main (`lower_text.lm2`). A run folder holds the kernel of the BASE it was
+made at, so this BASE has a folder of its own, `/tmp/k3-work-coder-tool2`, made by `tools/k3_work.sh run coder /tmp/k3-work-coder-tool2 --wsl`
+(the sixth argument of `tool_go.sh` names it); the tool of generation 2 of this tree is `/tmp/k3-coder-gate/tool/gen2b/a/2/lmx` (sha256
+65dc71f116457672…). Before it the folder stood on 67a690eb30b1dee7eea53322c1863ba79c124a55 (the lead's publication of 20 December, 21:10:
+«published, 67a690eb3: the pair (writer, graph_walk, sys toLmx, pair test with both source files, printer by the Reader with main's three
+groups) together with Sonnet's chain. Set BASE to it; the merged files leave your folder. Go on with the tool»; its run folder
+`/tmp/k3-work-coder-tool`, its tool of generation 2 `/tmp/k3-coder-gate/tool/gen2/a/2/lmx`, sha256 3c1e357d754e9a69…). Before it the
+folder stood on 6f1dd2e2da56663856400a43795ba828a6934fa8, where GENERATIONS EQUAL was shown with the folder as it stood at 7c896d5ce (the
+C of generations 2 and 3 sha256 d9a31dcb…, the binaries 50515abb…); the tool of that kernel for the fast loop was
 `/tmp/k3-coder-tools/lmx-gen2-main6f1dd2e2d` in the VM.
 
 State (20 December, 21:20): **the pair is published.** `kernel/writer.lm2`, `kernel/graph_walk.lm2`, `kernel/sys.lm2` (`toLmx`), the
@@ -22,7 +29,47 @@ binding of compiled methods comes after it). Its record is «THE TOOL» below. (
 message is the one of my share of 14:30 by my mistake; 7f7489522 has the same files and the right message. The same mistake once more at
 6a4bdeef1, the share of 21:40: its message is the one of the share before it; the share that follows has the right one. Lesson 44.)
 
-## THE TOOL: THE SECOND VERSION (WIP, 21 December, 04:10: **red by one cell of the pair**; the second build goes by the tool of generation 2: 71 of the 113 sources of the pair written whole, 70 of the 71 alike in the arena of their graph and in an arena of its own; the kernel's own graph, 119 files, written whole: 67.8 MB of code, its measure by generation 2's tool in flight; one pointer into the storage of an Array is written at the object)
+## THE TOOL: THE SECOND VERSION (21 December, 04:40: **GREEN on the pair** by the second build of generation 2's tool on BASE 1fff5fa5a: 71 of the 71 copies alike in the arena of their graph and in an arena of its own; the kernel's own graph is written whole by build 1, 67.8 MB of code, which the Reader of generation 2 cannot take in 1.2 GiB — so the third form of the code is ordered, «THE TOOL: THE THIRD FORM» below)
+
+**The state (04:40): the pair is green on the rebased tree.** Build 1 on the 113 sources of the pair at cut 1 (v2n, 04:21–04:23, the new
+BASE with the two mends below: the bootstrap 81 s of the wall; the native 0.39 s / 5,496 KiB): **71 sources written whole, 0 refused, 42
+passed over by the Reader**; the tool 26 ms; the code 308,432 bytes. **The second build by the tool of generation 2 of the new tree** (v2n2,
+04:33: the tool exit 0, 19.99 s, 171,404 KiB; the C 21,004 lines; TinyCC 0 warnings, 0.03 s; the native exit 0, 1.95 s / 72,904 KiB):
+`cases 113`, **`alike 71`**, `read and build ms 5`, `start ms` 0 in the same arena and 0 in an arena of its own, **`graph tool: PASS`**. The
+two mends that came with the rebase: (1) the pointer into the storage of an Array: a register `storage` of the state, set where
+`GraphTool\state_pointed\resolve` finds the address in the storage of an Array, kept and given back with the other registers, and two commands
+of GraphPut whose base is the storage (`…_target_offset_storage\pointer`, `arena_item_index_target_offset_storage\element`); (2) a form
+of record that came to main with `numbers.lm2`: a record of an exact number is 16 bytes of a literal TYPE of the decimal or of the hex
+family whose carrier is the decimal TYPE; my dispatch took the carrier for an integer and refused it (6 sources of the pair: pair_002, 011,
+017, 082, 094, 095) — a record of the decimal or hex carrier is written by its bytes now, as a real is. The chain of the tool on the new
+tree (04:24–04:32, under 1,212 MiB): generation 1 by the bootstrap on `ToolEntry\run` 117.83 s / 517,352 KiB (the C 292,495 lines);
+generation 1 on the sources (98 files, 2,498,412 bytes) 364.46 s / 180,864 KiB; the C of generation 2 31,013 lines; TinyCC 0 warnings.
+
+**The measure by generation 2's tool on the old tree (04:07–04:17), a number for the lead.** The Reader of the tool takes the whole `test`
+component into one graph before any walk, and runs out of memory there: (a) the one class of the kernel's graph (67,807,925 bytes): exit 9
+at 1,160,240 KiB (1,133 MiB) after 134.76 s; (b) one class for a file (119 classes, 67,845,024 bytes; the greatest 6,188,904, walk.lm2):
+build 1 writes all 119 whole (v2per: the bootstrap 121.14 s / 931,984 KiB; the native 42.29 s / 537,344 KiB; the tool 26.4 s), and the tool
+dies the same way: exit 9 at 1,227,084 KiB (1,198 MiB) after 155.40 s. Its one line both times: «…/kernel/array_commit.lm2:0: out of
+memory while building the graph» (reader.lm2). So one class for a file changes nothing while the classes are one component; for comparison
+build 1's native reads and writes the same 67.8 MB in 32 s at 727 MiB. The curve of one class alone and of the big class cut to 4, 8, 12
+and 16 MB (`one_curve.sh`) is in «The runs» as it ends.
+
+**The lead's answer (04:2x), verbatim:** «a clear number, thank you. Two lines, in this order: 1. The code is 20 times the source it copies
+(68 MB for 3.2 MB) and the Reader takes ~18 bytes of memory a byte of text; the code shrinks, not the limit: a command a cell with
+positional actuals and short command names (GraphPut's), runs of like cells in one command, no repeated paths. Aim at no more than ~3 times
+the source; give me bytes a cell before and after. 2. The author's words are «ровно для той части ядра которая требуется как
+Си-отпечаток» (LMX_blog/2026-12-20-kernel-graph-built-by-commands.md): not necessarily the whole graph. Measure which part the kernel's
+binary actually reads from its own graph when it runs (translating itself, and the tool's run): which Structures of the Thread's graph are
+touched. If it is a small part, that part is the imprint and the rest stays in the text beside the binary as for any program. Bring the
+count; the choice of the part I bring to the author with your numbers. The curve you run now is useful for both; send it.» On the third
+form as I proposed it (the stack walk, one `put`, runs, no branch a cell): «the form is right (the stack walk, one `put`, runs, no branch a
+cell). One change: keep the kernel's naming, the group by its input and the method by its act: `GraphPut\put\open(put 69U)`, `\close`,
+`\word`, `\words`, `\integer`, `\integers`, `\text`, `\pointer`, `\bytes`. Three or four bytes more a command, and the written code reads as
+any LMX. Go.» And on the walk's refusal of a local read outside its block (04:1x): «that is the rule (a local belongs to its block), so
+declaring at the head was right.»
+
+**The bytes of a cell, before:** 275 bytes a cell of the kernel's graph (67,807,925 for 246,447), 200.6 bytes a command (338,118); the
+source is 3.2 MB: 21 times.
 
 **The order** (the lead, 00:5x, on the one open cell of the kernel's graph): «The open cell: write it now, but not as a case of Mix. The author's
 words are «точную копию исходного графа», so any object a cell of the graph points to is part of the graph, in the slots or not; a mark is an
@@ -78,7 +125,7 @@ within it is a number for the lead.
   `mk_run_source.py` of the scratch) reads the sources again, builds each copy in the arena of its graph and compares, then in an arena of
   its own, and compares there.
 
-**The state (04:10).** The second build goes by the tool of generation 2 (the rule above). Build 1 on the 113 sources of the pair at cut 1 (run
+**The state at 04:10 (on the old BASE; superseded by the one above).** The second build goes by the tool of generation 2 (the rule above). Build 1 on the 113 sources of the pair at cut 1 (run
 v2k, 03:53–03:55: the bootstrap 103 s, 931,896 KiB at the peak; TinyCC 0.16 s; the native 0.42 s / 5,564 KiB): **71 sources written whole, 0
 refused, 42 passed over by the Reader**; the tool 33 ms; the code 308,253 bytes. **The second build by generation 2's tool** (v2kp2, 03:55: the
 tool exit 0, 23.59 s, 195,328 KiB; the C 21,073 lines; TinyCC 0 warnings, 0.06 s; the native 2.73 s / 88,624 KiB): `cases 113`, **`alike 70`** —
@@ -160,14 +207,11 @@ The first run of the second version (01:40) died at pair_013 (exit 139) after ni
    without asking whether that is a system TYPE; it ends there now (a system TYPE is named by its number). A correction by reading: the
    refusal of pair_009 stayed, its cause is the class above.
 
-**Not written yet:** the one cell of case 16 (a pointer into the storage of an Array: the mend is designed, above); a recipe or a local
+**Not written yet (04:40):** the third form («THE TOOL: THE THIRD FORM»); the measure of the lead's line 2; a recipe or a local
 descriptor as an object (the lead agreed: a shared descriptor is interned again by its key, a recipe or a local descriptor is written as every
 object is; the pair's 71 sources and the kernel's own graph refuse none, so nothing asks for it yet). The string with a mark of Mix inside
-it (text.lm2:36), the open cell of the first version, is written by the general form (the census of the kernel's graph: 0 refused); whether
-its copy is exact is the comparer's to say. **Next:** the mend of the pointer, build 1 and the second build (71 of 71 alike
-expected); the kernel's own graph by the second version: the 119 files as one source are written whole (above), one class for a file
-(`perfile2/list`) is to be run; the measure of both classes by generation 2's tool under 1.2 GiB — its time, its peak, TinyCC on its C,
-the start; a class that does not fit is a number for the lead.
+it (text.lm2:36), the open cell of the first version, is written by the general form (the census of the kernel's graph: 0 refused); the copy
+of the kernel's own graph has not been compared: its class does not enter the tool of generation 2 in the second form.
 
 **Lessons of this portion:**
 
@@ -233,6 +277,55 @@ the start; a class that does not fit is a number for the lead.
 96. A comment of the kernel is a string of its graph, and a string of the graph comes into the code as a literal: every byte a literal cannot
     spell is an escape (`\"`, `\\`, `\n`, `\t`, `\r`, `\0`; a brace by its octal number). The scan for a control byte in the code is made
     before the second build: none in the 67.8 MB.
+97. A new BASE has a run folder of its own: `tools/k3_work.sh run` lays my files over the kernel of the BASE named in `BASE`, and a folder
+    made at another BASE keeps that kernel (the files that left main are still in it) — `tool_boot.sh` only lays my files over it again.
+    The sixth argument of `tool_go.sh` names the folder; the tool of generation 2 is built anew on it (`gen2_build.sh <folder> <out>`),
+    and the binary of the old tree goes on serving the measures made on that tree.
+98. The rebase of an overlay: for a file that main changed, `git merge-file -p <mine> <the file of the old BASE> <the file of main>`
+    (layout.lm2: no conflict; my 63 lines the same in both diffs); for a file that is mine alone nothing is to merge; `BASE` names the
+    new commit, and the record says which run folder and which tool belong to it.
+99. A record of an exact number (main's `numbers.lm2`) is 16 bytes of a literal TYPE whose carrier is the decimal TYPE: a TYPE is read by
+    what it holds before its family is taken for the kind of an integer.
+100. The Reader of the tool of generation 2 takes a whole component into one graph before any walk: the classes of one recipe share one
+    memory budget, so «one class for a file» divides nothing while the classes are one component.
+101. `gen2_second.sh` copies the kernel files of the checkout at its start, and its native reads the sources by the list it is given:
+    `per_second.sh` freezes the sources and the list into a folder of their own, so that a new run folder may be made while it runs.
+102. A form of code is measured by the CELLS of its own graph, not by its bytes alone: the Reader's memory and the time after the
+    reading go by the cells (a command line of the second version holds some twenty; a command of the third form must cover more than
+    one cell of the graph wherever the graph has a run).
+
+## THE TOOL: THE THIRD FORM (ordered by the lead at 04:2x: «Go»; being written; the second version above is what runs now)
+
+**Why.** The code of the second version is 21 times its source (275 bytes a cell), and the Reader of generation 2 cannot take 68 MB of it in
+1.2 GiB. The lead: «the code shrinks, not the limit … Aim at no more than ~3 times the source; give me bytes a cell before and after.»
+
+**The form** (the lead, 04:2x: «the form is right (the stack walk, one `put`, runs, no branch a cell). One change: keep the kernel's naming,
+the group by its input and the method by its act … the written code reads as any LMX»):
+
+- One actual for the tables: `put`, a record made once by `GraphPut\put\open(arena values names held)` — the arena, the tables `values`,
+  `names`, `held`, the Structures open as a stack with the next slot of each, the cell put last, the count of the commands that failed.
+- A command a cell, with positional actuals; no owner number and no slot: the parent of a Structure is the Structure open and its slot is
+  the next one, so the tree is walked as a stack.
+- The commands, by their act: `root`, `open` (a Structure is made the one open), `close`, `word`, `words` (a Structure of words, closed at
+  once: a run of like cells in one command), `text`, `pointer`, `null`, `foreign`, `bytes`; an integer by the sign of its C type
+  (`GraphPut\int\integer(put type value)`, `GraphPut\uint\integer(put type value)`) with a run `integers`; an Array with its elements; and
+  for what is met by another route than a slot (a parent, a name, a pointer): `met` (made and kept at its number), `enter` (made the one
+  open where its slot is reached), `again` (the copy of a cell met before goes into the next slot), `named`.
+- No branch a cell: a command that fails counts 1 in `put`; the start asks the count once.
+- A method of a bounded size: the stack is in `put`, so a method may end at any command.
+
+**What the graph holds, by count** (the code of the kernel's graph as the second version wrote it, 338,118 commands): 164,955 Structures
+(141,482 of them named by a spelling), 134,625 words (each named by itself), 29,466 integers, 8,787 strings, 98 pointers (88 null), 18
+records of bytes, 10 Arrays, 11 objects kept, 2 cells met again. A Structure is most often a leaf of two words, a node of two Structures, or
+a word and an integer: so `words` (a closed Structure of words) is the run that counts.
+
+**Two facts of the tool of generation 2 that the form is to meet** (the curve, «The runs»): the Reader takes the whole component into one
+graph, about 60 bytes a cell of the code; and the time after the reading grows faster than the class (a class of 5.2 MB: more than ten
+minutes, against 20 s for the kernel's own 2.5 MB) — so a class is cut into methods of a bounded size, and a command is to cover more than
+one cell wherever the graph has a run.
+
+**Not written yet:** all of it. Then the measure (the lead's line 2): which Structures of the kernel's graph its binary touches when it
+runs, translating itself and in the tool's run.
 
 ## THE TOOL: THE FIRST VERSION AS IT STOOD (21 December, 00:45: **green on the 43 sources it writes; one cell of the kernel's own graph open**; superseded by the second version above)
 
@@ -858,5 +951,18 @@ sorted, joined by `;`, with no `;` at the end) and the Python bootstrap, which t
   version, build 1 (v2kern: the bootstrap exit 0, 105.42 s / 931,460 KiB; the C 130,581 lines; TinyCC 0.12 s, 0 warnings; the native exit 0,
   32.25 s / 744,880 KiB): sources 1, written 1, 0 without the cells refused, 0 passed over; the tool 19,738 ms; 67,807,925 bytes; 138 s of
   the wall. `code_check.py` (17 s): 338,118 calls, 834 lines of its count of brackets in literals (lesson 95).
+- 21 December, 04:07–04:10: v2kern2, the one class of the kernel's graph by the tool of generation 2 of the old tree (under 1,212 MiB):
+  exit 9, 1,160,240 KiB, 134.76 s; «out of memory while building the graph».
+- 21 December, 04:10–04:14: v2per, the kernel's files one class each (119) by the second version, build 1 on the old BASE: the bootstrap
+  121.14 s / 931,984 KiB; TinyCC 0.27 s; the native 42.29 s / 537,344 KiB; written 119, 0 refused; 67,845,024 bytes; the tool 26,370 ms.
+- 21 December, 04:14–04:17: v2per2, those 119 classes by the tool of generation 2 of the old tree: exit 9, 1,227,084 KiB, 155.40 s; the
+  same refusal.
+- 21 December, 04:17–04:20: v2m, the new BASE with the mend of the pointer and without the one of the exact numbers: 65 written, 6 refused
+  (8), 42 passed over; 81 s of the wall.
+- 21 December, 04:21–04:23: v2n, the new BASE with both mends: 71 / 0 / 42; 308,432 bytes; the native 0.39 s / 5,496 KiB; 89 s of the wall.
+- 21 December, 04:24–04:32: generations 1 and 2 of the build tool on the new tree («The state», 04:40).
+- 21 December, 04:33: v2n2, the second build of the pair by that tool: exit 0; `alike 71`; `graph tool: PASS`.
+- 21 December, from 04:18: the curve (`one_curve.sh`: one class alone, then the big class cut to 4, 8, 12 and 16 MB) — its receipts
+  are added as it ends.
 - Not run on the folder after 7c896d5ce: the generations (the kernel's files did not change); `WalkText\...` and Lower's texts byte for
   byte.

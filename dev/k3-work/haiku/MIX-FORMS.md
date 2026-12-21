@@ -65,3 +65,12 @@ Totals (141 Mix case files): read whole 79, refused 62. Stream records with a br
 7. `names()` of `tests/parser_output.lm2`: the sample reads by the Reader now, its refusal 207 at the `>` after `q` (line 1, column 39): the second `<` takes `x > f` as its left operand across the Mix mark, because a method that needs only ordinary structural data may ignore Mix-marked nodes (html/LMX_semantics.en.md, 15.12); `<` and `>` are binary operators, not a composite in angle brackets (html/LMX_grammar.en.md, 150, 134, 730). The rest of the test is still P0 and moves onto the Reader when P0 leaves, like `p0_square_terminal`.
 
 Not yet checked: whether the 79 read files equal the former output (no expected text beside most of them); the error cases of F11 and F12 (their codes and places against the names).
+
+## Status 21 December (after Opus's rulings)
+
+- Marks inside strings (LMX_grammar 2.8.3): the mark is found and counted in the VALUE of the string (the graph holds the value; the spelling of its quotes is not kept). The count is characters from the first byte after the opening run; an escape of an ordinary string is one character; the text of the mark is read unescaped. A malformed escape before a mark (`\{`) keeps its backslash, and a mark right after it is not written yet (99). A mark in a one-line triple text is read; a mark in a text over several lines is not written yet (99).
+- Quoted heads (`'s': v`, `"s": v`, `'s'(a)`, `f('s': v)`): read by the Reader, written back by the printer (Writer name `plain` accepts a whole C-quoted token).
+- Missing separator (18): a word glued directly after a quoted text, its closing run included.
+- References moved to the value rule: parser-set (38 blocks shifted by the opening run length; 5 mark lines set by hand, records 429, 430, 529-531), parser-stream (4 blocks; the nested mark of `string_mark_nested` at 1 in its own value), reader-own (3 blocks).
+- Output test: the three reference samples (head, spaced, square) are read by the Reader. The helper text_to_ref_lmx still reads through the P0 body: moving it changes the Mix reading of `D{ ... }` (the reference sections are the P0 Frame reading), a decision for Opus.
+- Gates on main 9edbf2cda plus my files: printer 0, kernel_lines 0, reader 0 (parser-set 703 equal, 0 wrong, 149 not yet, 186 operations not compared; stream 107; own 132; numbers 139), walk_check 5 as on base. parser_output returns 22 at literals() (Luna's numbers slice).

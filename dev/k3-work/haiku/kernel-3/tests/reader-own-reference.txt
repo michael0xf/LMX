@@ -665,7 +665,7 @@ x: "p{(1){0}}q{mix}"
 structure fields=1
   frame head="x" body=structure fields=1
     atom ""p{(1){0}}q{mix}""
-      MIX at 11 structure fields=1
+      MIX at 10 structure fields=1
         atom "mix"
 == mark_glued_to_a_group_outside_a_string_is_malformed 7 47 0
 (1){0}
@@ -700,12 +700,12 @@ REFUSED 34 1:6 a depth dot with its group and no operation after it
 == depth_dot_with_spaces_in_the_group_after_a_word_has_no_operation 12 68 0
 x: a .(  1)
 REFUSED 34 1:6 a depth dot with its group and no operation after it
-== string_mark_depth_dot_without_operation_is_malformed_and_ignored 19 140 0
+== string_mark_depth_dot_without_operation_is_malformed_and_ignored 19 139 0
 x: "a {.(2)} {ok}"
 structure fields=1
   frame head="x" body=structure fields=1
     atom ""a {.(2)} {ok}""
-      MIX at 10 structure fields=1
+      MIX at 9 structure fields=1
         atom "ok"
 == depth_dot_with_a_group_and_an_operation_is_not_written_yet 10 83 0
 a .(0)+ b
@@ -983,7 +983,7 @@ x: "{ {a}"
 structure fields=1
   frame head="x" body=structure fields=1
     atom ""{ {a}""
-      MIX at 3 structure fields=1
+      MIX at 2 structure fields=1
         atom "a"
 == string_mark_unfinished_conditional_no_tree 13 92 0
 x: "{a ?}" y

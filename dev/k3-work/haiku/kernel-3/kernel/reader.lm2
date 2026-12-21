@@ -1784,10 +1784,11 @@ Reader:
                         held\line := state\line
                         held := held\below
                 # a mark inside the text is not written yet (the marks of a string, LMX_grammar 2.8.3), and a quoted text glued to what follows it is refused as the others are
+                # a mark of a text on one line is read below, by the marks of a string; a mark of a text over several lines is not written yet
                 size_t: k := at + run
-                while: k + run < after
+                while: after > stop && k + run < after
                     if: text[k] = '{'
-                        return: Reader\state_code_at_message\refuse(state 99 k "form not written yet: a mark inside a quoted text")
+                        return: Reader\state_code_at_message\refuse(state 99 k "form not written yet: a mark inside a quoted text over several lines")
                     k := k + 1U
                 # a word glued after the closing run is a missing separator (code 18)
                 if: after < closing_stop && Text\value\is_word_byte(text[after]) != 0
@@ -1816,6 +1817,18 @@ Reader:
                 if: text[i] = 0
                     return: Reader\state_code_at_message\refuse(state 30 i "NUL byte outside raw text and comments")
                 i := i + 1U
+            # a quoted text heads a Frame by its colon, or a call by its bracket, as a word does (its spelling, quotes included, is the name); the printer
+            # writes such a head back as the same name (Writer name `plain`), so the head is read here, not as an atom
+            if: past < stop && text[past] = '('
+                return: Reader\state_at_past_to_int\bracketed(state at past)
+            if: past < stop && text[past] = ':' && (past + 1U >= stop || (text[past + 1U] != ':' && text[past + 1U] != '=')) && state\open\square != 1
+                head :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at past - at)
+                if: head = 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                if: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\body head state\open\level + 1U) = 0
+                    return: 1
+                state\at := past + 1U
+                return: 0
             # a word glued after the quoted text is a missing separator (code 18)
             if: past < stop && Text\value\is_word_byte(text[past]) != 0
                 return: Reader\state_code_at_message\refuse(state 18 past "missing separator")
@@ -2248,23 +2261,25 @@ Reader:
     ---
     state_at_open_closed_to_int:
         state :@ReadState
-        size_t: at open closed
+        quoted_value :@char
+        size_t: open closed
         return: int
-        # The mark of a string between the braces at `open` and `closed - 1`: its text is read by the reader again, and its Structure goes after the atom of the string, named { and the
-        # number of the characters of the token before the mark (the first byte of each counted), where it takes no part in the fields. A failure inside the mark gives it no tree and
-        # no diagnostic: the string goes on without it; a form that is not written yet is that of the whole read.
+        # The mark of a string between the braces at `open` and `closed - 1`, both indexes into the VALUE of the string (the graph holds the value, LMX_grammar 2.8.3):
+        # its text is read again by the reader, and its Structure goes after the atom of the string, named { and the number of the characters of the value before
+        # it (the first byte of each counted), where it takes no part in the fields. A failure inside the mark gives it no tree and no diagnostic: the string goes on
+        # without it; a form that is not written yet is that of the whole read.
         attach:
-            text :@char state\text
-            size_t: chars := 0U, k := at, from := open + 1U
+            size_t: chars := 0U, k := 0U
             while: k < open
-                if: ((cast: (uint) (cast: (uchar) text[k])) & 192U) != 128U
+                if: ((cast: (uint) (cast: (uchar) quoted_value[k])) & 192U) != 128U
                     chars := chars + 1U
                 k := k + 1U
-            count :size_t closed - open - 2U
-            while: count != 0U && Text\value\is_horizontal_space(text[from]) != 0
+            size_t: count := closed - open - 2U
+            size_t: from := open + 1U
+            while: count != 0U && Text\value\is_horizontal_space(quoted_value[from]) != 0
                 from := from + 1U
                 count := count - 1U
-            document :@P0Document Reader\arena_source_count\read(state\arena text + from count)
+            document :@P0Document Reader\arena_source_count\read(state\arena quoted_value + from count)
             if: document = 0
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
             code :int document\code
@@ -2404,25 +2419,72 @@ Reader:
         # at its balancing }, the strings, characters, names, comments, blocks and inner marks inside it passed whole; the mark is read, and the text goes on after its }
         marks:
             text :@char state\text
-            to :size_t past - 1U
-            size_t: i := at + 1U, passed := 0U
-            while: i < to
-                if: passed != 0U
-                    skipped :size_t Scan\text_end_index_start_to_size_t\protected_end(text to i)
-                    if: skipped > i
-                        i := skipped
-                        continue
-                if: text[i] != '{'
-                    i := i + 1U
+            # the marks of the VALUE of the string (LMX_grammar 2.8.3; the graph holds the value): an ordinary string's value is its text with the C99 escapes
+            # expanded, where a malformed escape such as `\{` keeps its backslash; a triple text's value is its text as written. A mark is found there and counted there
+            size_t: start := at
+            if: text[start] = 'L'
+                start := start + 1U
+            size_t: run := 0U
+            while: start + run < past && text[start + run] = '"'
+                run := run + 1U
+            int: raw := 0
+            if: run >= 3U
+                raw := 1
+            else:
+                run := 1U
+            size_t: body := start + run, body_end := past - run
+            value :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch past - at + 1U 1U))
+            if: value = 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            size_t: made := 0U, j := body
+            # a malformed escape that stands before a mark (`\{`) keeps its backslash in the value; the Writer writes a literal that has a mark after it, not an atom
+            # with a backslash, so such a mark is not written yet (99) where it is found
+            int: bad := 0
+            size_t: bad_at := 0U
+            while: j < body_end
+                if: raw != 0 || text[j] != '\\'
+                    value[made] := text[j]
+                    made := made + 1U
+                    j := j + 1U
                     continue
-                closed :size_t Scan\text_end_index_start_to_size_t\mark_end(text to i)
+                universal :int 0
+                before :size_t j
+                code :long Literal\text_end_index_universal\escape(text, body_end, @j, @universal)
+                if: code = -1 || j = before
+                    if: before + 1U < body_end && text[before + 1U] = '{'
+                        bad := 1
+                        bad_at := made + 1U
+                    value[made] := '\\'
+                    made := made + 1U
+                    j := before + 1U
+                    continue
+                if: code = -2
+                    continue
+                if: universal != 0
+                    made := made + Literal\buffer_code\utf8(value + made, code)
+                else:
+                    value[made] := (cast: (char) code)
+                    made := made + 1U
+            size_t: vlen := made, k := 0U, passed := 0U
+            while: k < vlen
+                if: passed != 0U
+                    skipped :size_t Scan\text_end_index_start_to_size_t\protected_end(value vlen k)
+                    if: skipped > k
+                        k := skipped
+                        continue
+                if: value[k] != '{'
+                    k := k + 1U
+                    continue
+                closed :size_t Scan\text_end_index_start_to_size_t\mark_end(value vlen k)
                 if: closed = 0U
                     passed := passed + 1U
-                    i := i + 1U
+                    k := k + 1U
                     continue
-                if: Reader\state_at_open_closed_to_int\attach(state at i closed) != 0
+                if: bad != 0 && k = bad_at
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a backslash before a mark of a string")
+                if: Reader\state_at_open_closed_to_int\attach(state value k closed) != 0
                     return: 1
-                i := closed
+                k := closed
             return: 0
         # the @ that stand from `at` to `past`, each a suffix operation (the dereference) on the operand before them
         suffixes:

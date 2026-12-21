@@ -26,6 +26,9 @@ Callback:
             fields\status := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
             fields\owner := RuntimeRecords\arena_value_to_ref_ref\make(arena owner)
             fields\root_token := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+            fields\threaded := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+            fields\thread_done := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+            fields\home := RuntimeRecords\arena_value_to_ref_ref\make(arena arena)
             if: RuntimeRecords\item\complete(item) = 0
                 return: 0
             token :@KernelLmx ExecutionRoots\arena_value\retain(arena, (cast: (@byte) item))
@@ -110,6 +113,107 @@ Callback:
             (fields\entry)@ := 0,
             (fields\argument)@ := 0
             (fields\owner)@ := 0
+            return: 0
+        ---
+        # the entry of a carrier, run where it is called (a synchronous call, or the thread of the platform): the status is the answer of the entry, and the thread that held the packet says it is done
+        run:
+            fields :@CallbackFields packet_to_ref_CallbackFields\fields(packet)
+            if: fields = 0
+                return: 1
+            callee :@Entry (cast: (@Entry) (fields\entry)@)
+            if: callee = 0
+                return: 1
+            answer :int callee((fields\argument)@)
+            Memory\flag_value\store(fields\status answer)
+            if: Memory\flag\load(fields\threaded) != 0
+                Memory\flag_value\release(fields\thread_done 1)
+            return: answer
+        ---
+        # an OS thread is about to hold the packet: not done until it has run it
+        arm:
+            fields :@CallbackFields packet_to_ref_CallbackFields\fields(packet)
+            if: fields = 0
+                return: 1
+            Memory\flag_value\store(fields\thread_done 0)
+            Memory\flag_value\release(fields\threaded 1)
+            return: 0
+        ---
+        # the thread was not started after all
+        disarm:
+            fields :@CallbackFields packet_to_ref_CallbackFields\fields(packet)
+            if: fields = 0
+                return: 1
+            Memory\flag_value\release(fields\threaded 0)
+            return: 0
+        ---
+        # 1 when no OS thread holds the packet, or the thread that held it has run it: the test before a join, which does not block
+        done:
+            fields :@CallbackFields packet_to_ref_CallbackFields\fields(packet)
+            if: fields = 0
+                return: 1
+            if: Memory\flag\load(fields\threaded) = 0
+                return: 1
+            return: Memory\flag\acquire(fields\thread_done)
+        ---
+        # the packet of a carrier is given back: refused (1) while its thread has not run it, otherwise its root is released and its entry forgotten; a packet that is no packet answers 0
+        retire:
+            fields :@CallbackFields packet_to_ref_CallbackFields\fields(packet)
+            if: fields = 0
+                return: 0
+            if: Callback\packet\done(packet) = 0
+                return: 1
+            token :@KernelLmx (cast: (@KernelLmx) (fields\root_token)@)
+            arena :@KernelArena (cast: (@KernelArena) (fields\home)@)
+            if: token != 0 && arena != 0
+                if: ExecutionRoots\arena_token\release(arena token) != 0
+                    return: 1
+                (fields\root_token)@ := 0
+            (fields\entry)@ := 0,
+            (fields\argument)@ := 0
+            return: 0
+        ---
+    ---
+    # THE CARRIER OF A THREAD OR OF A SYNCHRONOUS ENTRY THAT HAS NO THREAD OF ITS OWN (the packet that the kernel hands to the C of the platform: P2-CALLBACK-CARRIER, section 8): the entry and its argument in a
+    # packet of the arena of the Thread that is current, the status of the entry, and the two flags that the gate of a join reads: threaded (an OS thread holds the packet) and thread_done (that thread has run it).
+    # It makes no Thread current: the entry runs where it is called. The packet stays a root of its arena until it is retired
+    carrier:
+        entry :@Entry
+        argument :@
+        return: @KernelLmx
+        make:
+            owner :@KernelLmx Thread\ref_lmx\current()
+            if: owner = 0 || entry = 0
+                return: 0
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(owner)
+            if: arena = 0
+                return: 0
+            item :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(CallbackFields) / sizeof(@))
+            if: item = 0
+                return: 0
+            fields :@CallbackFields (cast: (@CallbackFields) item\storage)
+            fields\entry := RuntimeRecords\arena_value_to_ref_ref\make(arena entry)
+            fields\argument := RuntimeRecords\arena_value_to_ref_ref\make(arena argument)
+            fields\status := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+            fields\owner := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+            fields\root_token := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+            fields\threaded := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+            fields\thread_done := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+            fields\home := RuntimeRecords\arena_value_to_ref_ref\make(arena arena)
+            if: RuntimeRecords\item\complete(item) = 0
+                return: 0
+            token :@KernelLmx ExecutionRoots\arena_value\retain(arena, (cast: (@byte) item))
+            if: token = 0
+                return: 0
+            (fields\root_token)@ := token
+            return: item
+        ---
+    ---
+    # the OS thread routine of the platform (pthread_create): the packet of the carrier is its argument; the routine answers nothing, the status is the packet's
+    thread_entry:
+        argument :@
+        return: @
+        posix:
+            Callback\packet\run((cast: (@KernelLmx) argument))
             return: 0
         ---
     ---

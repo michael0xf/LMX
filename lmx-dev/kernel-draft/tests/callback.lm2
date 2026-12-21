@@ -245,6 +245,48 @@ CallbackCheck:
             return: 0
         ---
     ---
+    # The gates of a carrier (Callback carrier, packet arm, disarm, done, run, retire): a packet no OS thread holds is done; an armed one is not, and refuses to be retired; the entry runs where it is called and the thread
+    # that held the packet says it is done after it; a retired packet gives its root back and forgets its entry
+    gates:
+        return: int
+        run:
+            canonical :@KernelArena Message\chunk_size\open(4096U)
+            if: canonical = 0
+                return: 1
+            arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+            if: arena = 0
+                Arena\arena\release(canonical)
+                return: 2
+            graph :@KernelLmx Graph\arena_parent_count\create(arena 0 0U)
+            owner :@KernelLmx Thread\arena_graph_limit\create(arena graph 1000U)
+            if: owner = 0
+                Arena\arena\release(arena)
+                Arena\arena\release(canonical)
+                return: 3
+            previous :@KernelLmx Thread\ref_lmx\current()
+            Thread\item\make_current(owner)
+            target :@Callback\Entry @(probe\run)
+            packet :@KernelLmx Callback\carrier\make(target (cast: (@) owner))
+            outcome :int 0
+            if: packet = 0
+                outcome := 4
+            if: outcome = 0 && (Callback\packet\done(packet) != 1 || Callback\packet\read(packet) != 0)
+                outcome := 5
+            if: outcome = 0 && (Callback\packet\arm(packet) != 0 || Callback\packet\done(packet) != 0 || Callback\packet\retire(packet) != 1)
+                outcome := 6
+            if: outcome = 0 && (Callback\packet\run(packet) != 8 || Callback\packet\read(packet) != 8 || Callback\packet\done(packet) != 1)
+                outcome := 7
+            if: outcome = 0 && (Callback\packet\arm(packet) != 0 || Callback\packet\disarm(packet) != 0 || Callback\packet\done(packet) != 1)
+                outcome := 8
+            if: outcome = 0 && (Callback\packet\retire(packet) != 0 || Callback\packet\run(packet) != 1 || Callback\packet\retire(packet) != 0)
+                outcome := 9
+            Thread\item\make_current(previous)
+            ThreadMail\arena_item\close(arena owner)
+            Arena\arena\release(arena)
+            Arena\arena\release(canonical)
+            return: outcome
+        ---
+    ---
     check:
         return: int
         run:
@@ -283,6 +325,7 @@ CallbackCheck:
             nested_outcome :int nested\run(canonical)
             release_outcome :int release_refusal\run()
             splice_outcome :int splice_refusal\run()
+            gates_outcome :int gates\run()
             Arena\arena\release(other_arena)
             Arena\arena\release(arena)
             Arena\arena\release(canonical)
@@ -294,6 +337,8 @@ CallbackCheck:
                 return: 60 + release_outcome
             if: splice_outcome != 0
                 return: 70 + splice_outcome
+            if: gates_outcome != 0
+                return: 80 + gates_outcome
             if: other_closed != 0 || owner_closed != 0
                 return: 20
             Platform\text\line("kernel callback: PASS")

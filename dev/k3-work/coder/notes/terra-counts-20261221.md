@@ -17,3 +17,24 @@ histogram_old_length_new_is_old_plus_one:
 2 3 24066
 3 4 403
 ```
+
+## Fibonacci candidate: small control
+
+The candidate came from `42c8bff32`, with the same test input and producer snapshot as the baseline above. The uninstrumented candidate completed exit 0 in 18.12 s / 159704 KiB; emitted C and lmx.lmx were byte-identical to the baseline (18.78 s). The instrumented candidate also exited 0, and its outputs were byte-identical to the uninstrumented candidate. The table multiplicity below is one table at the last checkpoint, not all tables. A table entry can repeat a page for another chunk.
+
+```
+peak_kib=159788,elapsed_s=14.10,exit=0
+
+scope=instrumented single-thread process; atexit_observed=1; otherwise checkpoint is a prefix
+ext_calls=24471 requested_old_sum=49345 copied_slots=49345 copy_ok=24471 alloc_fail=0 copy_fail=0 old_max=3 hist_overflow=0
+lookup_calls=98352 invalid=0 fallback=0 hashed=98352 hits=98352 misses=0 examined_slots=145383 max_examined=7 load_samples=96 load_sum=34.8715133667 load_max=0.497863769531
+lookup_same_key_range_miss=42755 lookup_different_key=4276
+enter_calls=51008 rebuilds=12
+insertion_kind=ordinary count=53879 examined_slots=77859 same_key=21246 different_key=2734 max_examined=7 load_sum=19267.5896454 load_max=0.499984741211
+insertion_kind=rebuild count=65539 examined_slots=89109 same_key=23335 different_key=235 max_examined=3 load_sum=8193.27614594 load_max=0.265625
+snapshot_scope=last_checkpoint_one_current_table status=1 capacity=131072 entries=52716 distinct_keys=31880 frequency_sum=52716 count_matches=1 mean_multiplicity=1.65357590966 max_multiplicity=2 keys_over_16=0 temporary_bytes=4194304
+snapshot_status_codes: 0=not_taken 1=ok 2=invalid_or_overflow 3=allocation_failure 4=count_mismatch
+histogram_old_length_new_is_old_plus_one:
+2 3 24068
+3 4 403
+```

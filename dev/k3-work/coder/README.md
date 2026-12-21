@@ -1,14 +1,16 @@
 # coder: my folder of the new order (the author, 20 December 2026)
 
-**Terra, 21 December:** BASE advanced to `f20f1280eabf1b8e1464acd68474194c9a53e4e6` (the kernel of `9c35b394f` with Sonnet's one-pass walk). `kernel/layout.lm2` was merged three-way from BASE `3162bef63` with no conflicts; Coder's four graph-tool records and main's ScopeIndex changes are retained. The updated overlay has not yet been built or checked. The earlier BASE and receipts below are historical.
+**Terra, 21 December:** BASE advanced to `f20f1280eabf1b8e1464acd68474194c9a53e4e6`. Correction: Sonnet's `9c35b394f` one-pass walk was still in his overlay, not in this BASE kernel; its publication is pending. `kernel/layout.lm2` was merged three-way from BASE `3162bef63` with no conflicts; Coder's four graph-tool records and main's ScopeIndex changes are retained. At that share, the updated overlay had not yet been built or checked. The earlier BASE and receipts below are historical.
 
 **Terra, 21 December:** the generated proof accepts `alike` only when it returns 1 in each arena. Previously 0 alone was rejected, so -1 (memory failure) could be mistaken for success. This fix is untested until the next gate.
 
-**Terra, 21 December:** in the first proof driver the local `switch` is renamed `anyway_text`: the emitted C cannot use a C keyword as a local name. Its test and value are unchanged; the new spelling has not yet been run.
+**Terra, 21 December:** in the first proof driver the local `switch` is renamed `anyway_text`: the emitted C cannot use a C keyword as a local name. Its test and value are unchanged; the new spelling has since translated successfully, but has not yet been run.
 
-**Terra, 21 December:** the small control found 12 index build/rebuild calls; 65,539 counts reinserted entries, not rebuild calls. The initial Fibonacci hash candidate was withdrawn before running it: Opus asked first to measure repeated identical page keys and compare them with collisions between distinct keys. No arena change is selected yet.
+**Terra, 21 December:** the small control found 12 index build/rebuild calls; 65,539 counts reinserted entries, not rebuild calls. The initial Fibonacci hash candidate was withdrawn before running it: Opus asked first to measure repeated identical page keys and compare them with collisions between distinct keys. At that point no arena change had been selected.
 
-**Terra, 21 December:** after counters showed 899,624,993 different-key steps versus 42,652 same-key range misses on the small control, Opus directed a 64-bit Fibonacci high-bits page hash. `kernel/arena.lm2` carries the shared helper in lookup and insertion; rebuild uses insertion. Same-key continuation and index growth remain unchanged. This candidate is untested.
+**Terra, 21 December:** after counters showed 899,624,993 different-key steps versus 42,652 same-key range misses on the small control, Opus directed a 64-bit Fibonacci high-bits page hash. `kernel/arena.lm2` carries the shared helper in lookup and insertion; rebuild uses insertion. Same-key continuation and index growth remain unchanged. At that share this candidate had not yet been tested.
+
+**Terra, 21 December:** the Fibonacci page-index candidate passed a focused L2/native check (same-page chunks, different-page collision, null/range and growth) and a targeted MemoryCheck before/after comparison, both exit 0 with equal output. The small translation output and graph also match before/after; counters and timing are in `notes/terra-counts-20261221.md`. OOM fallback, 32-bit, the large graph, generations and the full native comparison remain open.
 
 Only the files I change, under their paths, and `BASE` with the commit of `main` they start from (AGENT_RULES.md#agent-folders; the first
 line is the full name of the commit). Every edit goes to `main` at once by `sh tools/k3_share.sh coder "<state>: …"`; the lead merges the

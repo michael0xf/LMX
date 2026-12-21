@@ -273,7 +273,9 @@ Numbers:
                 if: digit < 10ULL
                     digits[23U - written] := (cast: (char) ('0' + (cast: (int) digit)))
                 else:
-                    digits[23U - written] := (cast: (char) ('a' + (cast: (int) (digit - 10ULL))))
+                    # the hexadecimal digits of a canonical name are the upper-case A to F, as the
+                    # references write them and as C99 spells the number (0x1F, the x stays lower)
+                    digits[23U - written] := (cast: (char) ('A' + (cast: (int) (digit - 10ULL))))
                 written := written + 1U
                 left := left / radix
             if: place + written > count
@@ -617,7 +619,8 @@ Numbers:
                     if: glyph < 10U
                         glyph := glyph + (cast: (size_t) '0')
                     else:
-                        glyph := glyph + ((cast: (size_t) 'a') - 10U)
+                        # the same upper-case A to F as the integer hexadecimal names above
+                        glyph := glyph + ((cast: (size_t) 'A') - 10U)
                     buffer[at + place] := (cast: (char) glyph)
                     mantissa := mantissa / 16ULL
                 Memory\destination_source_count\copy(buffer + at buffer + at + place 16U - place)

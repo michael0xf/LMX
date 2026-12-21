@@ -130,27 +130,47 @@ Fold:
                         result\type := Types\arena_to_ref_lmx\integer(arena)
                     Static\arena_code_operand_result_to_int\wrapped(arena code first result)
             else:
-                if: Fold\list_slot_value_to_int\known(list cells + 1U second) != Static\states\known || second\type = wide
-                    return: 0
-                if: second\floating != 0
-                    return: real()
-                if: first\type = 0 && second\type = 0
-                    Static\arena_code_left_right_result_to_int\exact(arena code first second result)
-                else:
-                    # an open number beside a typed one is of the first TYPE that holds its value
-                    if: first\type = 0
-                        first\type := Fold\arena_value_to_ref_lmx\carrier(arena first)
-                    if: second\type = 0
-                        second\type := Fold\arena_value_to_ref_lmx\carrier(arena second)
-                    if: first\type = 0 || second\type = 0
+                # the logical signs: the left side decides where it can, and then the right one is not
+                # read, as in C (Static logical): a false left of && and a true left of || give the
+                # result, an open integer, alone; a left that does not decide leaves the answer to the
+                # right, whose value the flow below reads
+                shortcut :int 0
+                if: code = Static\operators\logical_and || code = Static\operators\logical_or
+                    # the left side decides where it can, and then the right one is not read, as in C
+                    # (Static logical) — unless the right side holds a call: the record would take the
+                    # call out of the program, and the fold does not take a call out (the reader's own
+                    # reference: a logical whose right side is a call stays whole)
+                    nocall :int Fold\list_slot_to_int\callfree(list cells + 1U)
+                    said :int (cast: (int) (first\magnitude != 0ULL))
+                    if: code = Static\operators\logical_and && said = 0 && nocall != 0
+                        shortcut := 1
+                        result\state := Static\states\known
+                    if: code = Static\operators\logical_or && said != 0 && nocall != 0
+                        shortcut := 1
+                        result\state := Static\states\known
+                        result\magnitude := 1ULL
+                if: shortcut = 0
+                    if: Fold\list_slot_value_to_int\known(list cells + 1U second) != Static\states\known || second\type = wide
                         return: 0
-                    # a comparison and a logical sign are an int; a shift is the promoted left side; the others, the usual arithmetic conversions of the two sides
-                    result\type := Types\arena_to_ref_lmx\integer(arena)
-                    if: code = Static\operators\shift_left || code = Static\operators\shift_right
-                        result\type := Static\arena_type_to_ref_lmx\promoted(arena first\type)
-                    if: code = Static\operators\add || code = Static\operators\subtract || code = Static\operators\multiply || code = Static\operators\divide || code = Static\operators\remainder || code = Static\operators\bit_and || code = Static\operators\bit_xor || code = Static\operators\bit_or
-                        result\type := Static\arena_left_right_to_ref_lmx\arithmetic(arena first\type second\type)
-                    Static\arena_code_left_right_result_to_int\wrapped(arena code first second result)
+                    if: second\floating != 0
+                        return: real()
+                    if: first\type = 0 && second\type = 0
+                        Static\arena_code_left_right_result_to_int\exact(arena code first second result)
+                    else:
+                        # an open number beside a typed one is of the first TYPE that holds its value
+                        if: first\type = 0
+                            first\type := Fold\arena_value_to_ref_lmx\carrier(arena first)
+                        if: second\type = 0
+                            second\type := Fold\arena_value_to_ref_lmx\carrier(arena second)
+                        if: first\type = 0 || second\type = 0
+                            return: 0
+                        # a comparison and a logical sign are an int; a shift is the promoted left side; the others, the usual arithmetic conversions of the two sides
+                        result\type := Types\arena_to_ref_lmx\integer(arena)
+                        if: code = Static\operators\shift_left || code = Static\operators\shift_right
+                            result\type := Static\arena_type_to_ref_lmx\promoted(arena first\type)
+                        if: code = Static\operators\add || code = Static\operators\subtract || code = Static\operators\multiply || code = Static\operators\divide || code = Static\operators\remainder || code = Static\operators\bit_and || code = Static\operators\bit_xor || code = Static\operators\bit_or
+                            result\type := Static\arena_left_right_to_ref_lmx\arithmetic(arena first\type second\type)
+                        Static\arena_code_left_right_result_to_int\wrapped(arena code first second result)
             if: result\state != Static\states\known
                 return: 0
             # an open value that no TYPE holds (a negative one below the least long long) stays as it was read
@@ -708,4 +728,30 @@ Fold:
                 spelling := Names\arena_bytes_count\intern(arena buffer (cast: (size_t) made))
             Memory\address\free(buffer)
             return: spelling
+    ---
+    list_slot_to_int:
+        list :@OperationList
+        slot :@@
+        return: int
+        # whether the cell at slot, and everything under it, holds no call: a Frame whose name is no
+        # sign of the table is a call, and the fold does not take a call out of the program, so the
+        # value of a logical sign decides past it never. A record, a spelling, a word, a group and
+        # the frames of the signs of the table hold none. 1 where no call stands under the cell,
+        # 0 where one does
+        callfree:
+            arena :@KernelArena list\arena
+            held :@byte (cast: (@byte) slot@)
+            if: Types\value_to_ref_lmx\family(held) != Types\arena_to_ref_lmx\structure(arena)
+                return: 1
+            holder :@KernelLmx (cast: (@KernelLmx) held)
+            name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) holder))
+            if: name != 0 && Operations\list_name_to_ref_sign\row(list name) = 0
+                return: 0
+            cells :@@ (cast: (@@) holder\storage)
+            at :size_t 0U
+            while: at < length(holder)
+                if: Fold\list_slot_to_int\callfree(list cells + at) = 0
+                    return: 0
+                at := at + 1U
+            return: 1
 end: Fold

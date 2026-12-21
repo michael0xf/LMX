@@ -1862,7 +1862,32 @@ Walk:
             word :@KernelLmx Names\arena_bytes_count\intern(arena bytes + at text\used - at)
             if: word = 0
                 return: 0
-            alias_typedef :@KernelLmx Walk\state_name_to_ref_lmx\typedef(state word)
+            # THE BRIDGE of the callback carrier (see the sentence over state_label_to_ref_lmx): the packet of the C runtime of the bootstrap, `@c.LmxCallback`, is the packet of the carrier, `@KernelLmx`, on the
+            # translator's route; the table of names leaves with the bootstrap
+            if: word = Names\arena_bytes_count\intern(arena "c.LmxCallback" 13U)
+                text\used := started
+                while: ats > 0U
+                    if: LowerOut\text_char_to_int\put(text '@') != 0
+                        return: 1
+                    ats := ats - 1U
+                return: LowerOut\text_word_to_int\add(text "KernelLmx")
+            # a name in another module (`@Calls\Host`): the module is the place the alias is looked up from, the alias alone is the word of the typedef
+            alias_origin :@KernelLmx 0
+            alias_word :@KernelLmx word
+            bar :size_t length(word)
+            while: bar > 0U && ((cast: (@char) word\storage))[bar - 1U] != '\\'
+                bar := bar - 1U
+            if: bar > 1U && bar < length(word)
+                alias_origin := Walk\state_name_to_ref_lmx\path(state Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) bar - 1U))
+                alias_word := Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) + bar length(word) - bar)
+                if: alias_origin = 0 || alias_word = 0
+                    return: 0
+            # the origin of the caller (the group of a header input) stands where the name names no other module
+            kept_origin :@KernelLmx state\origin
+            if: alias_origin != 0
+                state\origin := alias_origin
+            alias_typedef :@KernelLmx Walk\state_name_to_ref_lmx\typedef(state alias_word)
+            state\origin := kept_origin
             if: alias_typedef = 0
                 return: 0
             text\used := started

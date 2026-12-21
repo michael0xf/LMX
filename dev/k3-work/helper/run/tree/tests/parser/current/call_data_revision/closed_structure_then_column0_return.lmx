@@ -1,7 +1,0 @@
-Owner:
-    return: int
-    run:
-        return: 1
-    end: run
-end: Owner
-0

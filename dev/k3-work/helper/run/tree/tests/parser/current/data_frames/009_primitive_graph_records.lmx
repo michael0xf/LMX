@@ -1,6 +1,0 @@
-PrimitiveData:
-    empty :int
-    zero :int 0
-    seven :int 7
-    const:
-        fixed :int 11

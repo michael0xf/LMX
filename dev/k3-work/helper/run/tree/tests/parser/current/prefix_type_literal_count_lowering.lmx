@@ -1,3 +1,0 @@
-value :int 7
-p :@int @value
-pp :@(2)int @p

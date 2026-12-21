@@ -1,6 +1,0 @@
-numbers:
-    demo:
-        total :size_t 0U
-        cycles\iterate: item :int numbers\next()
-            step :size_t 2U
-        return

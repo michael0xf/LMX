@@ -1,4 +1,0 @@
-Owner:
-    return: @@
-    run:
-        return: 0

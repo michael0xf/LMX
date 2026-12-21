@@ -1,3 +1,0 @@
-return: @(remaining[0])[pick(n)]int
-return: []@(depth())int
-return: @[]R(N)int

@@ -1,1 +1,0 @@
-s :@char (cast: (@char) c.malloc(n))

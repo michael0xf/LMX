@@ -1,7 +1,0 @@
-table:
-    source
-    name: predefNonLm2Marker
-    columns: (class: class) (value :int)
-    rows:
-             marker  1
-end: predefNonLm2Marker

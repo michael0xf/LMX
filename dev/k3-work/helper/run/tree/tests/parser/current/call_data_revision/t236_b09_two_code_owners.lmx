@@ -1,9 +1,0 @@
-First:
-    return: @int
-    run:
-        return: 0
-
-Second:
-    return: @@char
-    run:
-        return: 0

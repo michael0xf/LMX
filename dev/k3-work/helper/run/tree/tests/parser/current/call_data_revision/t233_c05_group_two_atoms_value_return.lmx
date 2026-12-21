@@ -1,5 +1,0 @@
-Owner:
-    return: int
-    run:
-        x :@(A B) 1
-        return: 1

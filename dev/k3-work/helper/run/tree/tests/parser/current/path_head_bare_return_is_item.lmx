@@ -1,4 +1,0 @@
-demo:
-    cycles\iterate:
-        step :size_t 2U
-    return

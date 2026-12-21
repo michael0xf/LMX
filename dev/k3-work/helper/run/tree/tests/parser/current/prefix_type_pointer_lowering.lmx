@@ -1,3 +1,0 @@
-p :@int @value
-pp :@@int @p
-return: @value

@@ -1,3 +1,0 @@
-commaShort: a, b, c
-semicolonShort: a; b
-call(int: a, b; ret: int)

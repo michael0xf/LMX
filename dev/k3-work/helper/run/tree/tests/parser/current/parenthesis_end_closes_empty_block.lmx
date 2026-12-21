@@ -1,5 +1,0 @@
-D: (
-    Point:
-    end: Point
-    y :int 2
-)

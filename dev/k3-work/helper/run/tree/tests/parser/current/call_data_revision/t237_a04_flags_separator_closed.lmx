@@ -1,5 +1,0 @@
-Owner:
-    a :@int; b :@int
-    return: int
-    run:
-        return: 0

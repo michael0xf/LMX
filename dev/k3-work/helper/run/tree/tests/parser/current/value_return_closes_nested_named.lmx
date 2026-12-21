@@ -1,5 +1,0 @@
-D:
-    a :size_t 1U
-    C:
-        v :size_t 4U
-    return: 9

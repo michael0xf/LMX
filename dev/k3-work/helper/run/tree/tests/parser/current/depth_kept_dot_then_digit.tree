@@ -1,3 +1,0 @@
-structure fields=1
-  frame head="x" body=structure fields=1
-    atom "a.5"

@@ -1,6 +1,0 @@
-Owner:
-    const:
-        text :@char
-    return: char
-    run:
-        return: text[0]

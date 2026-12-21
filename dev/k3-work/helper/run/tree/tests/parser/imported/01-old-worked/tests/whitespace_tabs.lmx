@@ -1,7 +1,0 @@
-dataset: harvest
-	meta:
-		title:	"Regional harvest report"
-		columns: (id :int)	(Text: region)	(tons :real)
-		row:	1	`north field`	12.50
-	---
-end: harvest

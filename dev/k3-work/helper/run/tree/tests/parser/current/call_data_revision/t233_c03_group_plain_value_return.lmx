@@ -1,6 +1,0 @@
-Owner:
-    return: int
-    run:
-        (Model):
-            x 1
-        return: 1

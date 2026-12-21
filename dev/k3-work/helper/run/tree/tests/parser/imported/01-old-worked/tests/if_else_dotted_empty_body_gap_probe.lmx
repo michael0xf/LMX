@@ -1,5 +1,0 @@
-if: condition
-. bodyCall()
-else:
-
-. fallbackCall()

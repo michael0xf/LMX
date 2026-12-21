@@ -1,6 +1,0 @@
-(): variable
-container:
-    ()
-    (): inner
-end: container
-

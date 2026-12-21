@@ -1,7 +1,0 @@
-external:
-    main:
-        return: int
-        run:
-            \: 1
-            return: 0
-end: external

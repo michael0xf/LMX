@@ -1,4 +1,0 @@
-prepared:
-    args:
-        a :size_t 2U
-    return

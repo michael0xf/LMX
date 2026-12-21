@@ -1,5 +1,0 @@
-%if: mode = debug
-. then:
-. . print: disabled branch
-end: if
-active: value

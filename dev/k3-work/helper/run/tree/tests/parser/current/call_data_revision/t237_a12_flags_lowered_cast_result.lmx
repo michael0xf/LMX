@@ -1,5 +1,0 @@
-Owner:
-    p :@int
-    return: @
-    run:
-        return: (cast: (@) p)

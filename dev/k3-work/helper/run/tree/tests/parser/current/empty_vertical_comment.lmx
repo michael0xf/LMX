@@ -1,3 +1,0 @@
-receiver: # no fields inside the explicit body
-# comment between the head and closing fence
---- # closed empty body

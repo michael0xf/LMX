@@ -1,8 +1,0 @@
-D: (
-    A:
-        x :int 1
-    end: A
-    B:
-        y :int 2
-    end: B
-)

@@ -274,7 +274,7 @@ probe:
     run:
         0.5
 list code
-  0.5<ldouble>
+  0.5<decimal>
 == floating_beside_int_is_double 643 68
 Rec:
     m :int 1
@@ -695,7 +695,7 @@ probe:
 list code
   (+ a<int> -0.5<double>)<double>
 text lm_s\formal_0 + -0.5
-== floating_exponent 643 46
+== floating_exponent 643 49
 Rec:
     m :int 1
     wide :long 2L
@@ -740,7 +740,7 @@ probe:
     run:
         r * 1e3
 list code
-  (* r<double> 1e3<double>)<double>
+  (* r<double> 1000.0<double>)<double>
 == name_nested_declaration_shadows_the_outer 680 35
 Rec:
     m :int 1
@@ -1492,7 +1492,7 @@ probe:
     run:
         a := 0.5
 list code
-  (:= a<int> 0.5<ldouble>)<int>
+  (:= a<int> 0.5<decimal>)<int>
 == compound_assignment_takes_the_number_as_an_operand 644 44
 Rec:
     m :int 1
@@ -2517,7 +2517,7 @@ probe:
     run:
         a := 9007199254740993.0
 list code
-  (:= a<int> 9007199254740993.0<ldouble>)<int>
+  (:= a<int> 9007199254740993.0<decimal>)<int>
 == refuse_equality_of_a_pointer_and_an_integer_variable 641 47
 Rec:
     m :int 1
@@ -6275,7 +6275,7 @@ probe:
     run:
         0.5
 list code
-  0.5<ldouble>
+  0.5<decimal>
 text 0.5L
 == open_number_beside_an_int_is_a_double_in_the_text 643 35
 Rec:
@@ -7440,7 +7440,7 @@ probe:
     run:
         1.5
 list code
-  1.5<ldouble>
+  1.5<decimal>
 == word_address 638 33
 Rec:
     m :int 1

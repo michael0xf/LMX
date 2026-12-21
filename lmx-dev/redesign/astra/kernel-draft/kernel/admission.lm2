@@ -6,7 +6,7 @@ include: "<stddef.h>"
 # where the value is not admitted; the declaration then stays its tree, which is no error. The record keeps the TYPE,
 # the value and the name, not how they were written.
 Admission:
-    import: @layout
+    import: @layout @numbers
     arena_type_literal_negate:
         arena :@KernelArena
         type :@KernelLmx
@@ -76,6 +76,76 @@ Admission:
             if: written = type
                 return: literal
             return: (cast: (@byte) Arrays\arena_description_parent_count_source\create(arena type 0 length(string) string\storage))
+    ---
+    # the exact value of a decimal record, where it is whole, without rounding
+    arena_exact_whole:
+        arena :@KernelArena
+        record :@byte
+        negative :@int
+        magnitude :@ulonglong
+        return: int
+        whole:
+            exact_negative :int 0
+            coefficient :ulonglong 0ULL
+            exponent :int 0
+            if: Numbers\arena_record_to_int\exact(arena record @exact_negative @coefficient @exponent) = 0
+                return: -1
+            while: exponent < 0 && coefficient != 0ULL && coefficient % 10ULL = 0ULL
+                coefficient := coefficient / 10ULL
+                exponent := exponent + 1
+            if: coefficient != 0ULL && exponent < 0
+                return: 0
+            value :ulonglong coefficient
+            while: exponent > 0
+                if: value > (cast: (ulonglong) -1) / 10ULL
+                    return: -1
+                value := value * 10ULL
+                exponent := exponent - 1
+            magnitude@ := value
+            negative@ := 0
+            if: value != 0ULL
+                negative@ := exact_negative
+            return: 1
+    ---
+    # a number written at a typed place, whether its text is a spelling or Reader has made a record
+    arena_type_written_number:
+        arena :@KernelArena
+        type :@KernelLmx
+        value :@byte
+        negate :int
+        return: @byte
+        record:
+            if: arena = 0 || type = 0 || value = 0
+                return: 0
+            numeric :@KernelLmx Types\item_to_ref_lmx\numeric(type)
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            if: numeric = Types\arena_to_ref_lmx\floating_class(arena) || (fields\family != Types\arena_to_ref_lmx\pointer(arena) && numeric != Types\arena_to_ref_lmx\signed_class(arena) && numeric != Types\arena_to_ref_lmx\unsigned_class(arena) && numeric != Types\arena_to_ref_lmx\logical_class(arena))
+                return: Admission\arena_type_literal_negate\record(arena type value negate)
+            source :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena value)
+            if: source = 0
+                return: Admission\arena_type_literal_negate\record(arena type value negate)
+            source_numeric :@KernelLmx Types\item_to_ref_lmx\numeric(source)
+            negative :int 0
+            magnitude :ulonglong 0ULL
+            if: source_numeric = Types\arena_to_ref_lmx\decimal(arena)
+                if: Admission\arena_exact_whole\whole(arena value @negative @magnitude) != 1
+                    return: 0
+            else:
+                if: source_numeric = Types\arena_to_ref_lmx\floating_class(arena) || Types\arena_record_to_int\integer(arena value @negative @magnitude) != 0
+                    return: 0
+            if: negate != 0 && magnitude != 0ULL
+                negative := 1 - negative
+            if: fields\family = Types\arena_to_ref_lmx\pointer(arena)
+                if: negative != 0
+                    return: 0
+                width :size_t Types\item\bytes(type)
+                if: width = 0U || width > sizeof(ulonglong)
+                    return: 0
+                greatest :ulonglong ((cast: (ulonglong) -1) >> (64U - 8U * width))
+                if: magnitude > greatest
+                    return: 0
+                return: Admission\arena_type_literal_negate\record(arena type value negate)
+            return: Types\arena_type_negative_magnitude_to_ref_byte\written(arena type negative magnitude)
     ---
     arena_type_square:
         arena :@KernelArena
@@ -202,9 +272,24 @@ Admission:
                     if: Scan\text_end_index_start_to_int\number_at((cast: (@char) digits\storage), length(digits), 0U) != 0
                         spelled := 1
                         if: walk\made != 0
-                            admitted := Literal\arena_type_text_count_negate\written(walk\arena, walk\element, (cast: (@char) digits\storage), length(digits), negate)
+                            # floating text is read directly at the element precision, once. Every other
+                            # spelling is first made into its written record, then range-checked at the place.
+                            if: Types\item_to_ref_lmx\numeric(walk\element) = Types\arena_to_ref_lmx\floating_class(walk\arena)
+                                admitted := Literal\arena_type_text_count_negate\written(walk\arena, walk\element, (cast: (@char) digits\storage), length(digits), negate)
+                            else:
+                                literal :@byte Literal\arena_literal\typed(walk\arena item)
+                                if: literal = 0
+                                    return: (cast: (size_t) -1)
+                                admitted := Admission\arena_type_written_number\record(walk\arena walk\element literal negate)
                             if: admitted = 0
                                 return: (cast: (size_t) -1)
+                else:
+                    # a numeric record made by Reader or a fold is checked as the value already written
+                    if: walk\made != 0 && Admission\arena_value\number(walk\arena item) != 0
+                        admitted := Admission\arena_type_written_number\record(walk\arena walk\element item negate)
+                        if: admitted = 0
+                            return: (cast: (size_t) -1)
+                        spelled := 1
                 if: spelled = 0 && Admission\arena_value\number(walk\arena item) = 0 && (name != 0 || Admission\arena_value\string(walk\arena item) = 0)
                     return: (cast: (size_t) -1)
                 if: admitted != 0 && Admission\walk_item_negate_count\copied(walk admitted 0 placed) != 0
@@ -279,7 +364,7 @@ Admission:
         return: int
         # the element item admitted into the element TYPE, its value copied into the Array after count others
         put:
-            admitted :@byte Admission\arena_type_literal_negate\record(walk\arena walk\element item negate)
+            admitted :@byte Admission\arena_type_written_number\record(walk\arena walk\element item negate)
             if: admitted = 0
                 return: 1
             bytes :size_t Types\item\bytes(walk\element)

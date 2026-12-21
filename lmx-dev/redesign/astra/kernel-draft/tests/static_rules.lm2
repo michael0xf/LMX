@@ -63,6 +63,7 @@ StaticRulesCheck:
         return: int
         cases:
             failed :int 0
+            none :int Static\states\none
             known :int Static\states\known
             undefined :int Static\states\undefined
             # an operation of two: the sign (a code of Static\operators), the two sides as (TYPE, sign, magnitude), and what Static must make of them in the TYPE the caller gives the result
@@ -88,6 +89,15 @@ StaticRulesCheck:
             # a conditional: the arm that the condition chooses, in the TYPE of the result
             failed := failed + StaticRulesCheck\arena_name_condition_result_to_int\conditional(arena "conditional_unsigned_arm" "int" 0 1ULL "int" 0 2ULL "uint" 0 3ULL "uint" known 0 2ULL)
             failed := failed + StaticRulesCheck\arena_name_condition_result_to_int\conditional(arena "conditional_changed_arm_keeps_the_low_bits" "int" 0 1ULL "int" 1 1ULL "uint" 0 1ULL "uint" known 0 4294967295ULL)
+            # the open half of the old static reference, recomputed by the rule (a bare number is open, the one table of numbers.lm2 gives its record, Static's own header rules the value): the casts of a bare number, and the operations with an open side
+            failed := failed + StaticRulesCheck\arena_name_type_state_negative_magnitude_result_to_int\cast(arena "cast_in_range" "uchar" known 0 200ULL known 0 200ULL)
+            failed := failed + StaticRulesCheck\arena_name_type_state_negative_magnitude_result_to_int\cast(arena "cast_out_of_range_keeps_the_low_bits" "uchar" known 0 300ULL known 0 44ULL)
+            failed := failed + StaticRulesCheck\arena_name_type_state_negative_magnitude_result_to_int\cast(arena "cast_negative_into_unsigned_keeps_the_low_bits" "uint" known 1 1ULL known 0 4294967295ULL)
+            failed := failed + StaticRulesCheck\arena_name_type_state_negative_magnitude_result_to_int\cast(arena "cast_negative_into_signed" "short" known 1 1ULL known 1 1ULL)
+            failed := failed + StaticRulesCheck\arena_name_type_state_negative_magnitude_result_to_int\cast(arena "cast_to_floating_is_none" "double" known 0 1ULL none 0 0ULL)
+            failed := failed + StaticRulesCheck\arena_name_type_state_negative_magnitude_result_to_int\cast(arena "cast_of_an_undefined_is_undefined" "int" undefined 0 0ULL undefined 0 0ULL)
+            failed := failed + StaticRulesCheck\arena_name_code_typed_open_result_to_int\open_side(arena "const_word_in_an_expression" Static\operators\multiply "int" 0 6ULL 0 2ULL known 0 12ULL)
+            failed := failed + StaticRulesCheck\arena_name_code_typed_open_result_to_int\open_side(arena "const_word_unsigned_keeps_the_low_bits" Static\operators\subtract "uint" 0 7ULL 0 8ULL known 0 4294967295ULL)
             return: failed
     ---
     arena_name_code_left_right_result_to_int:
@@ -170,6 +180,74 @@ StaticRulesCheck:
             Memory\address\free(condition)
             Memory\address\free(first)
             Memory\address\free(second)
+            Memory\address\free(result)
+            return: same
+    ---
+    # a static integer of no TYPE (a bare number, open until one takes it), or an undefined one, of the state and the sign and the magnitude given; 0 where memory is short
+    arena_state_negative_magnitude_to_ref_value:
+        arena :@KernelArena
+        state :int
+        negative :int
+        magnitude :ulonglong
+        return: @StaticValue
+        make:
+            made :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: made = 0
+                return: 0
+            made\state := state
+            made\negative := negative
+            made\magnitude := magnitude
+            made\type := 0
+            return: made
+    ---
+    # a cast of a static integer: the TYPE named takes the operand, by Static converted (the same value where the TYPE holds it, the low bits where an integer TYPE does not, none for a TYPE that is no integer one); the case is named when the answer is not the one given
+    arena_name_type_state_negative_magnitude_result_to_int:
+        arena :@KernelArena
+        name :@char
+        type :@char
+        state :int
+        negative :int
+        magnitude :ulonglong
+        result_state :int
+        result_negative :int
+        result_magnitude :ulonglong
+        return: int
+        cast:
+            operand :@StaticValue StaticRulesCheck\arena_state_negative_magnitude_to_ref_value\make(arena state negative magnitude)
+            target :@KernelLmx Literal\arena_spelled\system(arena type)
+            result :@StaticValue StaticRulesCheck\arena_state_negative_magnitude_to_ref_value\make(arena Static\states\none 0 0ULL)
+            if: operand = 0 || target = 0 || result = 0
+                return: 1
+            Static\arena_type_operand_result_to_int\converted(arena target operand result)
+            same :int StaticRulesCheck\arena_name_result_state_negative_magnitude_to_int\same(arena name result result_state result_negative result_magnitude)
+            Memory\address\free(operand)
+            Memory\address\free(result)
+            return: same
+    ---
+    # an operation whose left side carries a TYPE and whose right side is a bare number: the open side takes the first TYPE that holds its value, the operation is made in the TYPE that the usual arithmetic conversions give (Static binary); the case is named when the answer is not the one given
+    arena_name_code_typed_open_result_to_int:
+        arena :@KernelArena
+        name :@char
+        code :int
+        left_type :@char
+        left_negative :int
+        left_magnitude :ulonglong
+        open_negative :int
+        open_magnitude :ulonglong
+        result_state :int
+        result_negative :int
+        result_magnitude :ulonglong
+        return: int
+        open_side:
+            left :@StaticValue StaticRulesCheck\arena_type_negative_magnitude_to_ref_value\make(arena left_type left_negative left_magnitude)
+            right :@StaticValue StaticRulesCheck\arena_state_negative_magnitude_to_ref_value\make(arena Static\states\known open_negative open_magnitude)
+            result :@StaticValue StaticRulesCheck\arena_type_negative_magnitude_to_ref_value\make(arena "int" 0 0ULL)
+            if: left = 0 || right = 0 || result = 0
+                return: 1
+            Static\arena_code_left_right_result_to_int\binary(arena code left right result)
+            same :int StaticRulesCheck\arena_name_result_state_negative_magnitude_to_int\same(arena name result result_state result_negative result_magnitude)
+            Memory\address\free(left)
+            Memory\address\free(right)
             Memory\address\free(result)
             return: same
     ---

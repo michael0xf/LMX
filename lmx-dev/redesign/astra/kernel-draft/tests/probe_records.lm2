@@ -1,0 +1,220 @@
+# The records-at-reading probe of helper (21 December): each statement of the gates' red cases in
+# a document of its own, walked as WalkCheck walks a record (leaf, cell, type), the outcome and
+# the form printed; the nine rows of the printer gate's probe with the field the printer's
+# classifier gives each; the square source the printer gate reads back to a refusal, printed and
+# read again. One method, no nested ones (the bootstrap subset refuses an unreached inner method);
+# every text a :@char declaration, for the literal in an expression is an Array record and no C
+# string. The run folder goes when its results are read.
+ProbeRecords:
+    import: @layout
+    return: int
+    run:
+        s0 :@char "a :[2][2]int [1 2; 3 -4]\n"
+        s1 :@char "Rec:\n    m :int 1\nprobe:\n    p :@int 0\n    a :int 1\n    b :int 2\n    run:\n        p < 0\n"
+        s2 :@char "Rec:\n    m :int 1\nprobe:\n    p :@int 0\n    a :int 1\n    b :int 2\n    run:\n        p := 0\n"
+        s3 :@char "Rec:\n    m :int 1\nprobe:\n    p :@int 0\n    a :int 1\n    b :int 2\n    run:\n        a + 1 / 0\n"
+        q1 :@char "A [+: 1:0; reduce := min] B"
+        q2 :@char "A [*: 0=0, 2:1] B"
+        arena :@KernelArena 0
+        document :@P0Document 0
+        printed :@KernelLmx 0
+        back :@P0Document 0
+        state :@WalkState 0
+        written :@char 0
+        text :@char 0
+        at :size_t 0U
+        while: at < 4U
+            arena := Arena\chunk_size\create(4096U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                return: 2
+            text := s0
+            if: at = 1U
+                text := s1
+            if: at = 2U
+                text := s2
+            if: at = 3U
+                text := s3
+            document := Reader\arena_source_count\read(arena text Memory\text\measure(text))
+            if: document = 0 || document\code != 0
+                Platform\text_code\line("reader code" document\code)
+                if: document != 0
+                    Platform\text\line(document\message)
+                if: document != 0
+                    Parser\document\close(document)
+                Arena\arena\release(arena)
+                at := at + 1U
+                continue
+            root :@KernelLmx document\root
+            Platform\text_code\line("read ok, root" (cast: (int) length(root)))
+            probe :@KernelLmx WalkCheck\arena_lmx_text_to_ref_lmx\named(arena root "probe")
+            if: probe = 0
+                Platform\text\line("no probe")
+                Arena\arena\release(arena)
+                at := at + 1U
+                continue
+            method :@KernelLmx WalkCheck\arena_lmx_text_to_ref_lmx\named(arena probe "run")
+            if: method = 0
+                Platform\text\line("no method")
+                Arena\arena\release(arena)
+                at := at + 1U
+                continue
+            state := Walk\arena_to_ref_state\open(arena)
+            if: state = 0
+                return: 3
+            state\method := method
+            state\group := probe
+            slot :@@ WalkCheck\state_method_to_ref_slot\leaf(state method)
+            Platform\text_code\line("leaf field" (cast: (int) Printer\arena_place\field(arena slot)))
+            leafname :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: leafname = 0
+                Platform\text\line("leaf name none")
+            else:
+                Platform\text_code\line("leaf name len" (cast: (int) length(leafname)))
+                shown :@char (cast: (@char) Memory\count_size\allocate(length(leafname) + 1U 1U))
+                if: shown != 0
+                    Memory\destination_source_count\copy(shown (cast: (@char) leafname\storage) length(leafname))
+                    shown[length(leafname)] := 0
+                    Platform\text\line(shown)
+                    Memory\address\free(shown)
+            Platform\text_code\line("leaf spelled" (cast: (int) Walk\state_slot_to_int\spelled(state slot)))
+            cell :@WalkType Walk\state_to_ref_type\cell(state)
+            outcome :int Walk\state_slot_out_to_int\type(state slot cell)
+            Platform\text_code\line("outcome" outcome)
+            if: outcome != 0
+                if: state\form != 0
+                    Platform\text\line(state\form)
+                if: Printer\arena_place\field(arena slot) = Printer\field\frame
+                    holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                    at2 :size_t 0U
+                    while: at2 < length(holder)
+                        oslot :@@ (cast: (@@) holder\storage) + at2
+                        Platform\text_code\line("cell" (cast: (int) at2))
+                        Platform\text_code\line("cell field" (cast: (int) Printer\arena_place\field(arena oslot)))
+                        cname :@KernelLmx Names\arena_slot\lookup(arena oslot)
+                        if: cname = 0
+                            Platform\text\line("cell name none")
+                        else:
+                            Platform\text_code\line("cell name len" (cast: (int) length(cname)))
+                            ctext :@char (cast: (@char) Memory\count_size\allocate(length(cname) + 1U 1U))
+                            if: ctext != 0
+                                Memory\destination_source_count\copy(ctext (cast: (@char) cname\storage) length(cname))
+                                ctext[length(cname)] := 0
+                                Platform\text\line(ctext)
+                                Memory\address\free(ctext)
+                        Platform\text_code\line("cell spelled" (cast: (int) Walk\state_slot_to_int\spelled(state oslot)))
+                        if: cname != 0
+                            b :size_t 0U
+                            Platform\text\line("cell name bytes:")
+                            bybuf :@char (cast: (@char) Memory\count_size\allocate(8U 1U))
+                            if: bybuf != 0
+                                while: b < length(cname) && b < 4U
+                                    bybuf[0] := (cast: (char) (48 + ((cast: (int) ((cast: (@char) cname\storage))[b])) / 100))
+                                    bybuf[1] := (cast: (char) (48 + (((cast: (int) ((cast: (@char) cname\storage))[b])) / 10) % 10))
+                                    bybuf[2] := (cast: (char) (48 + ((cast: (int) ((cast: (@char) cname\storage))[b])) % 10))
+                                    bybuf[3] := 0
+                                    Platform\text\line(bybuf)
+                                    b := b + 1U
+                                Memory\address\free(bybuf)
+                        crecord :@KernelLmx Records\value\type_of((cast: (@byte) oslot@))
+                        if: crecord = 0
+                            Platform\text\line("cell record type none")
+                        else:
+                            tb :@char (cast: (@char) Memory\count_size\allocate(256U 1U))
+                            if: tb != 0
+                                tu :size_t ExpressionCheck\arena_type_written_used\spelled(arena crecord tb 0U)
+                                tb[tu] := 0
+                                Platform\text\line(tb)
+                                Memory\address\free(tb)
+                        cbound :@KernelLmx Names\arena_address\lookup(arena (cast: (@) oslot@))
+                        if: cbound = 0
+                            Platform\text\line("record bound name none")
+                        else:
+                            Platform\text_code\line("bound name len" (cast: (int) length(cbound)))
+                            bn :@char (cast: (@char) Memory\count_size\allocate(length(cbound) + 1U 1U))
+                            if: bn != 0
+                                Memory\destination_source_count\copy(bn (cast: (@char) cbound\storage) length(cbound))
+                                bn[length(cbound)] := 0
+                                Platform\text\line(bn)
+                                Memory\address\free(bn)
+                        state\wanted := 0
+                        state\form := 0
+                        ccell :@WalkType Walk\state_to_ref_type\cell(state)
+                        oc :int Walk\state_slot_out_to_int\type(state oslot ccell)
+                        Platform\text_code\line("cell outcome" oc)
+                        if: oc != 0 && state\form != 0
+                            Platform\text\line(state\form)
+                        if: state\wanted != 0
+                            Platform\text\line("wanted set")
+                        at2 := at2 + 1U
+            else:
+                written := (cast: (@char) Memory\count_size\allocate(2048U 1U))
+                if: written != 0
+                    used :size_t WalkCheck\state_slot_written_used_given_to_size_t\tree(state slot written 0U 0)
+                    written[used] := 0
+                    Platform\text\line(written)
+                    Memory\address\free(written)
+            Walk\state_to_int\release(state)
+            Parser\document\close(document)
+            Arena\arena\release(arena)
+            at := at + 1U
+        # the nine rows of the printer gate's probe: the field the printer's classifier gives each
+        arena := Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 4
+        rows :@char "a :[2][2]int [1 2; 3 -4]\nb :[][2]int [(5 6) [7 8]]\nc :[]int [1 2; 3 4]\nd :[][]int [[1 2] [3 4]]\ne :[][0]int [[] []]\nf :[][]int [[1 2] [3]]\ng :[2][2]int [[1 2] 3 4]\nh :[2][3]int [[1 2] [3 4] [5 6]]\ni :[][3]int [1 2 3 4]\n"
+        graph :@KernelLmx PrinterCheck\arena_source_count\graph(arena rows Memory\text\measure(rows))
+        if: graph = 0
+            Platform\text\line("rows graph none")
+            Arena\arena\release(arena)
+            return: 5
+        row_cells :@@ (cast: (@@) graph\storage)
+        row :size_t 0U
+        while: row < length(graph)
+            Platform\text_code\line("row" (cast: (int) row))
+            Platform\text_code\line("field" (cast: (int) Printer\arena_place\field(arena @row_cells[row])))
+            row := row + 1U
+        Arena\arena\release(arena)
+        # the square source the printer gate reads back to a refusal: what the printer writes
+        at := 0U
+        while: at < 2U
+            arena := Arena\chunk_size\create(4096U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                return: 6
+            text := q1
+            if: at = 1U
+                text := q2
+            Platform\text_code\line("square" (cast: (int) at))
+            document := Reader\arena_source_count\read(arena text Memory\text\measure(text))
+            if: document = 0 || document\code != 0
+                Platform\text_code\line("reader code" document\code)
+                if: document != 0
+                    Platform\text\line(document\message)
+                if: document != 0
+                    Parser\document\close(document)
+                Arena\arena\release(arena)
+                at := at + 1U
+                continue
+            Platform\text_code\line("read ok, root" (cast: (int) length(document\root)))
+            printed := Printer\arena_structure\text(arena document\root)
+            if: printed = 0
+                Platform\text\line("printer wrote nothing")
+                Parser\document\close(document)
+                Arena\arena\release(arena)
+                at := at + 1U
+                continue
+            Platform\text\line((cast: (@char) printed\storage))
+            back := Reader\arena_source_count\read(arena (cast: (@char) printed\storage) length(printed))
+            if: back = 0 || back\code != 0
+                if: back != 0
+                    Platform\text_code\line("back code" back\code)
+                    Platform\text\line(back\message)
+                else:
+                    Platform\text\line("no back document")
+            else:
+                Platform\text\line("back reads")
+            if: back != 0
+                Parser\document\close(back)
+            Parser\document\close(document)
+            Arena\arena\release(arena)
+            at := at + 1U
+        return: 0

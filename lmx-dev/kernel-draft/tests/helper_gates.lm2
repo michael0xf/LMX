@@ -36,6 +36,26 @@ HelperGates:
         Platform\text_code\line("fold" code)
         if: code != 0
             failed := 1
+        code := StaticRulesCheck\run()
+        Platform\text_code\line("static_rules" code)
+        if: code != 0
+            failed := 1
+        code := ParserOutputCheck\run()
+        Platform\text_code\line("parser_output" code)
+        if: code != 0
+            failed := 1
+        code := L1UnitCheck\run()
+        Platform\text_code\line("l1_unit" code)
+        if: code != 0
+            failed := 1
+        code := L1EmitStmtCheck\run()
+        Platform\text_code\line("l1_emit_stmt" code)
+        if: code != 0
+            failed := 1
+        code := L1EmitExprCheck\run()
+        Platform\text_code\line("l1_emit_expr" code)
+        if: code != 0
+            failed := 1
         code := ReaderCheck\run()
         Platform\text_code\line("reader" code)
         if: code != 0

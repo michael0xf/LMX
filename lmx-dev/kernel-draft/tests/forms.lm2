@@ -48,9 +48,9 @@ FormsCheck:
                     space := space + 1U
                 size_t:
                     next := space + 1U
-                    declarations_bytes := BindingCheck\reference_cursor\number(reference @next)
-                    methods_bytes := BindingCheck\reference_cursor\number(reference @next)
-                    expected_bytes := BindingCheck\reference_cursor\number(reference @next)
+                    declarations_bytes := ReferenceText\reference_cursor\number(reference @next)
+                    methods_bytes := ReferenceText\reference_cursor\number(reference @next)
+                    expected_bytes := ReferenceText\reference_cursor\number(reference @next)
                 @char:
                     declarations := reference + next
                     methods := declarations + declarations_bytes

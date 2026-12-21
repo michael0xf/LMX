@@ -50,25 +50,6 @@ Operand:
                 at += 1U
             return: 0
     ---
-    walk_operation_row_to_int:
-        walk :@BindingWalk
-        table :@RegistryTable
-        operation :@
-        row :@ExpressionSign
-        return: int
-        read:
-            # the table is the one of the unit in whose body the word stands (section 11, R1), given by the caller
-            allowed :int OperatorRegistry\arena_registry_operation_to_int\uses(walk\arena table operation)
-            if: allowed <= 0
-                return: allowed
-            if: row != 0
-                row\uses := allowed
-                row\priority := 170
-                row\threshold := 170
-                row\rightward := 0
-                row\kind := Operations\kinds\word
-            return: 1
-    ---
     row_to_int:
         row :@ExpressionSign
         return: int

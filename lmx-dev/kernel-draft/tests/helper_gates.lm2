@@ -20,18 +20,6 @@ HelperGates:
         Platform\text_code\line("builder_pair" code)
         if: code != 0
             failed := 1
-        code := ExpressionCheck\run()
-        Platform\text_code\line("expression" code)
-        if: code != 0
-            failed := 1
-        code := StaticCheck\run()
-        Platform\text_code\line("static" code)
-        if: code != 0
-            failed := 1
-        code := TypingCheck\run()
-        Platform\text_code\line("typing" code)
-        if: code != 0
-            failed := 1
         code := PrinterCheck\run()
         Platform\text_code\line("printer" code)
         if: code != 0

@@ -117,21 +117,6 @@
       "currentFileSha256": "838e7023146da40ae76272bef1535185ec2cf5cd9b318012cb73b80913e08418"
     },
     {
-      "path": "lmx-dev/kernel-3/tests/binding_find_fault.lm2",
-      "selectedSourceLiterals": [
-        {
-          "offset": 1085,
-          "sourceSha256": "769838b2c172f799a674946070276dc353edbeeff49f0482fed5f0a3874f0a94"
-        },
-        {
-          "offset": 1386,
-          "sourceSha256": "cbf0fc3fc97c8702459bbbae57a92d33578bf78f825da6dd84eb66b95dffc01f"
-        }
-      ],
-      "notes": [],
-      "currentFileSha256": "9ab5ec4d919914629557540e2064acaa9ae68f00c63ab8df73d974eb58c627e2"
-    },
-    {
       "path": "lmx-dev/kernel-3/tests/l1_receivers.lm2",
       "selectedSourceLiterals": [
         {
@@ -234,28 +219,6 @@
       ],
       "notes": [],
       "currentFileSha256": "4b38b90463dbfc6a022c93f3b756a204e2ce326442aeaeb9fb5019bf4f96d96e"
-    },
-    {
-      "path": "lmx-dev/kernel-3/tests/binding_find_compat.lm2",
-      "selectedSourceLiterals": [
-        {
-          "offset": 764,
-          "sourceSha256": "cbf0fc3fc97c8702459bbbae57a92d33578bf78f825da6dd84eb66b95dffc01f"
-        }
-      ],
-      "notes": [],
-      "currentFileSha256": "aad4254cd1f3fa171b6d910daf2f024d8064a0b36766b1765dcf98f0c22ffc20"
-    },
-    {
-      "path": "lmx-dev/kernel-3/tests/p6_binding_dump.lm2",
-      "selectedSourceLiterals": [
-        {
-          "offset": 229,
-          "sourceSha256": "52af58fde472d2c28e46dd50ecbe1146daf6279bc39fd1ccfd61a4b884b8e68a"
-        }
-      ],
-      "notes": [],
-      "currentFileSha256": "35de4862ecd3f7884a738eacb6bfce4d87ae14c74a9196b99f384196272ec062"
     },
     {
       "path": "lmx-dev/kernel-3/tests/parser_set.lm2",
@@ -1811,18 +1774,6 @@
   ],
   "historicalOracles": [
     {
-      "path": "lmx-dev/kernel-3/tests/binding-reference.txt",
-      "status": "HISTORICAL_ORACLE_NOT_APPLICABLE",
-      "sha256": "cf95304ddac3a8ed61c69c57b688481ef9c6a359505a9d85be21c89c66bed46b",
-      "source": "lmx-dev/old/kernel-2/tests/binding-reference.txt"
-    },
-    {
-      "path": "lmx-dev/kernel-3/tests/s3a-machine-reference.txt",
-      "status": "HISTORICAL_ORACLE_NOT_APPLICABLE",
-      "sha256": "7b365dee70a4eaf64236f3957daed7c47dc5d51a1f34e353c56264e10e06228b",
-      "source": "lmx-dev/old/kernel-2/tests/s3a-machine-reference.txt"
-    },
-    {
       "path": "lmx-dev/kernel-3/tests/static-reference.txt",
       "status": "HISTORICAL_ORACLE_NOT_APPLICABLE",
       "sha256": "4b6a6eda2585042cd6f624fa0541f511cd1fdd3a6b2fcb35eb0ee03e7cf7208e",
@@ -1851,12 +1802,6 @@
       "status": "HISTORICAL_ORACLE_NOT_APPLICABLE",
       "sha256": "06d48e1fb60ac1d33a3dcfd63bc9a6ca1ec9c50adff03c651eaa560fc990ed16",
       "source": "lmx-dev/old/kernel-2/tests/forms-reference.txt"
-    },
-    {
-      "path": "lmx-dev/kernel-3/tests/expression-reference.txt",
-      "status": "HISTORICAL_ORACLE_NOT_APPLICABLE",
-      "sha256": "0ec73f4ad39942f2b3cf6b828f917db8c3572030e51eb34cf1983b41959c5f6d",
-      "source": "lmx-dev/old/kernel-2/tests/expression-reference.txt"
     },
     {
       "path": "lmx-dev/kernel-3/tests/lexer-reference.txt",

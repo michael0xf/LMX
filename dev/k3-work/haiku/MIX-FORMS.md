@@ -1,0 +1,66 @@
+# Mix forms the former parsers read, and what the Reader does with them today
+
+Working list for bridge work on Mix (author's note of 20 December: the Mix grammar is carried over from the former parsers, where it worked; a mark is an ordinary node with the Mix sign; no table of marks). Built by haiku from:
+
+- the grammar, sections 19 (braces and Mix anchoring) and 20 (intersecting marks) in `docs/spec/LMX_grammar.en.md`;
+- the former parsers' cases: the 141 `.lmx` files of `tests/parser/current` whose names mention mix, mark or brace, and the 21 records of `parser-stream-reference.txt` whose source has a brace (the old P0 output is the expected text);
+- the Reader on origin main 9ee6e8042 plus my folder (run copy 43), read only: each case read whole, its refusal code and note, or its dump.
+
+Totals (141 Mix case files): read whole 79, refused 62. Stream records with a brace: 21 (read 8, refused 13).
+
+## Forms
+
+| # | Form (grammar) | Reader today | Case files (examples) | Stream records |
+|---|---|---|---|---|
+| F1 | bounded mark on a line: inline, tail, alone, empty, in a call, group, square (§19) | read whole | `depth_kept_mix_in_string`, `depth_kept_mix_plain`, `depth_line_quiet_depth_mark`, `depth_mix_in_string_dotted_kept`, `depth_mix_in_string_neighbors_kept`, `depth_mix_mark_dotted_refused` (+54) | mix_mark, mix_inline, mix_empty, string_mark_group (read) |
+| F2 | mark with spaces inside (§19) | read whole | `levels_mix_mark_only_end` | mix_spaced, string_mark (read) |
+| F3 | mark joined inside a word, `fo{# c}r`, and marks at a word boundary (§19) | read whole where the mark is apart (4 files); refused 99 where a word with an @ or a mark stands, and where the word has an unclosed mark | `levels_mix_word_marks_apart`, `levels_mix_word_mark_two`, `levels_mix_word_mark_end`, `levels_mix_word_mark_before_paren` (read); refused: `levels_mix_word_mark_before_step`, `levels_mix_word_mark_start`, `levels_mix_word_unclosed` | - |
+| F4 | comment in a mark, `{# )}` (§19, §2 `#` followed by space, tab or end of line); `{#)}` is refused 6 at the `#` | refused 99 "a Mix comment mark" | `levels_mix_mark_comment_close`, `mark_comment_ends_at_brace`, `mark_comment_in_call`, `mark_comment_nested`, `mark_comment_spaced_at_brace`, `mark_comment_spaced_in_call` | mix_comment (expected MIX with no fields), comment_in_mark (expected MIX with comment " )"), off_mark_paren (expected refused 6 1:7) |
+| F5 | mark that begins a line: column-0 marks queued to the next item (§19) | refused 99 "a Mix mark that begins a line" | `blank_14b_pending_mix_then_blank_then_indent`, `02-lingvamyxa__tests__l1__expr_mix_anchor`, `levels_mix_fence_fence_then_mark_line`, `levels_mix_fence_fence_then_mark_line_deeper`, `levels_mix_lead_mark_deeper`, `levels_mix_lead_mark_only_line` (+11) | mix_waits, mix_end, mix_end_inline, mix_blank, mix_leading |
+| F6 | mark over several lines; two blocks in one mark (§19) | refused 99 "a Mix mark that goes on over several lines" | `blank_10_mix_two_blocks`, `blank_10b_mix_two_blocks_at_column_zero`, `group_in_mark`, `levels_mix_mark_multiline`, `levels_mix_mark_multiline_blank`, `levels_mix_outside_unclosed` (+7) | mix_multiline, comment_mix |
+| F7 | mark with level dots (`dots still determine the level`, §19) | refused 99 "a level dot" | `levels_mix_fence_dots_mark`, `levels_mix_fence_dots_mark_only`, `levels_mix_lead_mark_dotted` | - |
+| F8 | text after a mark that begins its line (§19) | refused 99 | `levels_mix_lead_mark`, `levels_mix_word_mark_start` | - |
+| F9 | mark after a dash fence (§19 with the fence rule) | refused 99 "a dash fence with a Mix mark after it" | - | mix_dashes |
+| F10 | mark inside a quoted text over several lines (§19 marks inside a string) | refused 99 "a quoted text over several lines" | `string_mark_triple`, `string_mark_triple_multiline` | string_mark_unmatched, string_mark_nested |
+| F11 | a brace, bracket or parenthesis that closes no opener inside or around a mark: an error (§19, §2) | refused: unmatched closing brace / parenthesis / bracket (expected errors by name) | `lost_brace_after_mark`, `lost_brace_alone`, `lost_brace_in_c_surface`, `lost_brace_in_call`, `lost_brace_in_group`, `lost_brace_in_index`, `lost_brace_in_item`, `lost_brace_in_word` (+3) | - |
+| F12 | marks inside a disabled form (`#` on a form) with a grammar error inside | refused "an expression that the rules of the operations refuse" | `disabled_lost_brace`, `disabled_mark_comment`, `string_mark_disabled_item` | - |
+| F13 | overlapping marks, one region inside another (§20) | no case file: no name in `tests/parser` mentions overlap | - | - |
+
+## What the census shows per answer (case files)
+
+- 60: read: read root length 1
+- 17: refused 99: form not written yet: a Mix mark that begins a line
+- 13: refused 99: form not written yet: a Mix mark that goes on over several lines
+- 10: read: read root length 2
+- 8: refused 33: unmatched closing brace
+- 7: read: read root length 3
+- 6: refused 99: form not written yet: a Mix comment mark
+- 3: refused 207: an expression that the rules of the operations refuse
+- 3: refused 99: form not written yet: a level dot
+- 2: refused 99: form not written yet: text after a Mix mark that begins its line
+- 2: refused 99: form not written yet: a word with an @ or a Mix mark inside it
+- 2: refused 33: unmatched closing parenthesis
+- 2: refused 99: form not written yet: a quoted text over several lines
+- 1: read: read root length 6
+- 1: read: read root length 4
+- 1: refused 33: unmatched closing bracket
+- 1: refused 99: form not written yet: a word glued after a closing bracket
+- 1: refused 99: form not written yet: a block text or a raw comment
+- 1: refused 99: form not written yet: a quoted text glued to what follows it
+
+## Read whole, but named as an error or a refusal (check the expected answer before porting)
+
+- `depth_mix_mark_dotted_refused` (F1: a dotted mark; the name says refused, the Reader reads it whole)
+- `levels_mix_string_unclosed_mark_to_quote` (F10: a mark that goes on to a quote)
+- `string_mark_unclosed_then_closed` (F10: the name says it is closed later; read whole may be right)
+
+## Order of the port (one form at a time, each a case in `tests/reader-own-reference.txt`)
+
+1. F4 comment in a mark: small and stated in §19 (`{# )}`), 3 stream records and 6 files; needs the comment node of a mark, and the refusal of `#` glued to what follows inside a mark.
+2. F9 mark after a dash fence: one stream record.
+3. F8 and F5 marks that begin a line (queue to the next item): 22 files and 5 stream records; the largest rule of the list.
+4. F6 marks over several lines: 13 files and 2 stream records.
+5. F10 marks in quoted text over several lines; F7 marks with level dots.
+6. F1 to F3 read whole today: their structure is compared with the former output only where the stream reference has them (8 records); the rest need expected texts before they count as ported.
+
+Not yet checked: whether the 79 read files equal the former output (no expected text beside most of them); the error cases of F11 and F12 (their codes and places against the names).

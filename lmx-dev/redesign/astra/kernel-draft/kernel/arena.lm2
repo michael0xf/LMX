@@ -310,13 +310,31 @@ Arena:
                 chunk := chunk\next
             return: total
         ---
+    page_mask_to_size_t:
+        page :uintptr_t
+        mask :size_t
+        return: size_t
+        slot:
+            # The index has a power-of-two size. Multiply as 64-bit unsigned and use its high bits so consecutive pages spread.
+            bits :size_t 0U
+            remaining :size_t mask
+            while: remaining != 0U
+                bits += 1U
+                remaining := remaining >> 1U
+            if: bits = 0U
+                return: 0U
+            uint64_t: mixed
+            mixed := (cast: (uint64_t) page) * (((cast: (uint64_t) 2654435769U) << 32U) | (cast: (uint64_t) 2135587861U))
+            return: (cast: (size_t) (mixed >> (64U - bits))) & mask
+        ---
+    ---
     pages_chunk:
         pages :@KernelPages
         chunk :@KernelChunk
         enter:
             uintptr_t: start := (cast: (uintptr_t) chunk\bytes), page := start >> 12U
             while: page <= (start + chunk\capacity) >> 12U
-                slot :size_t ((cast: (size_t) (page ^ (page >> 8U))) & pages\mask)
+                slot :size_t Arena\page_mask_to_size_t\slot(page pages\mask)
                 while: pages\keys[slot] != 0U
                     slot := (slot + 1U) & pages\mask
                 pages\keys[slot] := page
@@ -419,7 +437,7 @@ Arena:
                     walked := Arena\head_address_count_to_ref_KernelChunk\find(arena\eternal_first address count)
                 return: walked
             uintptr_t: at := (cast: (uintptr_t) address), page := at >> 12U
-            slot :size_t ((cast: (size_t) (page ^ (page >> 8U))) & pages\mask)
+            slot :size_t Arena\page_mask_to_size_t\slot(page pages\mask)
             while: pages\keys[slot] != 0U
                 if: pages\keys[slot] = page
                     chunk :@KernelChunk

@@ -12,6 +12,8 @@
 
 **Terra, 21 December:** the Fibonacci page-index candidate passed a focused L2/native check (same-page chunks, different-page collision, null/range and growth) and a targeted MemoryCheck before/after comparison, both exit 0 with equal output. The small translation output and graph also match before/after; counters and timing are in `notes/terra-counts-20261221.md`. OOM fallback, 32-bit, the large graph, generations and the full native comparison remain open.
 
+**Terra, 21 December:** the arena candidate has generation 2 = 3, equal program texts and a repeated generation 1 (`notes/terra-generations-20261221.md`). On a complete BEFORE root, 26 native pairs have identical exit and stdout: 24 exit 0 and two equal nonzero (`walk_check` 5, `extents` 3); `notes/terra-natives-20261221.md` and its JSON hold the receipt. The initial native attempt with an incomplete root was discarded. The 12.3 MB baseline translation reached its 3600-second limit without producing C; the candidate run and later run with Sonnet's published walk remain open.
+
 Only the files I change, under their paths, and `BASE` with the commit of `main` they start from (AGENT_RULES.md#agent-folders; the first
 line is the full name of the commit). Every edit goes to `main` at once by `sh tools/k3_share.sh coder "<state>: …"`; the lead merges the
 folder into `lmx-dev/kernel-3` by hand, three-way from `BASE`. A run never uses the shared checkout: `sh tools/k3_work.sh run coder

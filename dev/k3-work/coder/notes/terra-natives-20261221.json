@@ -1,0 +1,1829 @@
+{
+  "before_root": "/tmp/k3-work-terra-coder-completebefore-f20",
+  "c_root": "/tmp/terra-coder-f20-20261221/natives",
+  "callback_c_root": "/tmp/terra-coder-f20-20261221/natives-callback",
+  "limit_kib": 1241088,
+  "tcc_sha256": "fb07d3c3d5d2ee7fbc5821dbe870c7651aea8f41dc38c089c5dcbb266f62ba89",
+  "libatomic_sha256": "d4a3c900a38ad280bb34003fbf8326fff53229d4bc4fc368bd48783b74680a36",
+  "module_count": 195,
+  "modules": "lmx-dev/kernel-3/kernel/actual_attempt.lm2;lmx-dev/kernel-3/kernel/admission.lm2;lmx-dev/kernel-3/kernel/arena.lm2;lmx-dev/kernel-3/kernel/array_commit.lm2;lmx-dev/kernel-3/kernel/array_snapshot.lm2;lmx-dev/kernel-3/kernel/arrays.lm2;lmx-dev/kernel-3/kernel/atomic_doors.lm2;lmx-dev/kernel-3/kernel/builder.lm2;lmx-dev/kernel-3/kernel/callback.lm2;lmx-dev/kernel-3/kernel/calls.lm2;lmx-dev/kernel-3/kernel/cdoor.lm2;lmx-dev/kernel-3/kernel/cdoor_records.lm2;lmx-dev/kernel-3/kernel/checkpoint.lm2;lmx-dev/kernel-3/kernel/child.lm2;lmx-dev/kernel-3/kernel/clock.lm2;lmx-dev/kernel-3/kernel/collection.lm2;lmx-dev/kernel-3/kernel/conversion_index.lm2;lmx-dev/kernel-3/kernel/conversion_table.lm2;lmx-dev/kernel-3/kernel/deliver.lm2;lmx-dev/kernel-3/kernel/execution_roots.lm2;lmx-dev/kernel-3/kernel/executor.lm2;lmx-dev/kernel-3/kernel/executor_mail.lm2;lmx-dev/kernel-3/kernel/fields.lm2;lmx-dev/kernel-3/kernel/fold.lm2;lmx-dev/kernel-3/kernel/frame_types.lm2;lmx-dev/kernel-3/kernel/graph.lm2;lmx-dev/kernel-3/kernel/graph_transfer.lm2;lmx-dev/kernel-3/kernel/graph_walk.lm2;lmx-dev/kernel-3/kernel/l1_cname.lm2;lmx-dev/kernel-3/kernel/l1_emit_decl.lm2;lmx-dev/kernel-3/kernel/l1_emit_expr.lm2;lmx-dev/kernel-3/kernel/l1_emit_fn.lm2;lmx-dev/kernel-3/kernel/l1_emit_header.lm2;lmx-dev/kernel-3/kernel/l1_emit_stmt.lm2;lmx-dev/kernel-3/kernel/l1_graph.lm2;lmx-dev/kernel-3/kernel/l1_headers.lm2;lmx-dev/kernel-3/kernel/l1_path.lm2;lmx-dev/kernel-3/kernel/l1_platform.lm2;lmx-dev/kernel-3/kernel/l1_receivers.lm2;lmx-dev/kernel-3/kernel/l1_state.lm2;lmx-dev/kernel-3/kernel/l1_text.lm2;lmx-dev/kernel-3/kernel/l1_unit.lm2;lmx-dev/kernel-3/kernel/layout.lm2;lmx-dev/kernel-3/kernel/literal.lm2;lmx-dev/kernel-3/kernel/lower_text.lm2;lmx-dev/kernel-3/kernel/manager.lm2;lmx-dev/kernel-3/kernel/memory.lm2;lmx-dev/kernel-3/kernel/message.lm2;lmx-dev/kernel-3/kernel/modifiers.lm2;lmx-dev/kernel-3/kernel/names.lm2;lmx-dev/kernel-3/kernel/numbers.lm2;lmx-dev/kernel-3/kernel/operand.lm2;lmx-dev/kernel-3/kernel/operations.lm2;lmx-dev/kernel-3/kernel/orphan.lm2;lmx-dev/kernel-3/kernel/ownership.lm2;lmx-dev/kernel-3/kernel/parser.lm2;lmx-dev/kernel-3/kernel/parser_service.lm2;lmx-dev/kernel-3/kernel/platform.lm2;lmx-dev/kernel-3/kernel/post.lm2;lmx-dev/kernel-3/kernel/printer.lm2;lmx-dev/kernel-3/kernel/process_deadline.lm2;lmx-dev/kernel-3/kernel/reader.lm2;lmx-dev/kernel-3/kernel/recipe.lm2;lmx-dev/kernel-3/kernel/record_words.lm2;lmx-dev/kernel-3/kernel/records.lm2;lmx-dev/kernel-3/kernel/reparent.lm2;lmx-dev/kernel-3/kernel/retention.lm2;lmx-dev/kernel-3/kernel/running_lane.lm2;lmx-dev/kernel-3/kernel/running_work.lm2;lmx-dev/kernel-3/kernel/runtime_records.lm2;lmx-dev/kernel-3/kernel/scan.lm2;lmx-dev/kernel-3/kernel/schedule.lm2;lmx-dev/kernel-3/kernel/service.lm2;lmx-dev/kernel-3/kernel/settle.lm2;lmx-dev/kernel-3/kernel/source_document.lm2;lmx-dev/kernel-3/kernel/square_parts.lm2;lmx-dev/kernel-3/kernel/static.lm2;lmx-dev/kernel-3/kernel/stub.lm2;lmx-dev/kernel-3/kernel/syntax_graph.lm2;lmx-dev/kernel-3/kernel/sys.lm2;lmx-dev/kernel-3/kernel/tables.lm2;lmx-dev/kernel-3/kernel/target.lm2;lmx-dev/kernel-3/kernel/text.lm2;lmx-dev/kernel-3/kernel/thread.lm2;lmx-dev/kernel-3/kernel/thread_mail.lm2;lmx-dev/kernel-3/kernel/thread_tls.lm2;lmx-dev/kernel-3/kernel/tool.lm2;lmx-dev/kernel-3/kernel/translator.lm2;lmx-dev/kernel-3/kernel/turn.lm2;lmx-dev/kernel-3/kernel/types.lm2;lmx-dev/kernel-3/kernel/unit.lm2;lmx-dev/kernel-3/kernel/unit_check.lm2;lmx-dev/kernel-3/kernel/unit_declarations.lm2;lmx-dev/kernel-3/kernel/unit_text.lm2;lmx-dev/kernel-3/kernel/walk.lm2;lmx-dev/kernel-3/kernel/walk_text.lm2;lmx-dev/kernel-3/kernel/writer.lm2;lmx-dev/kernel-3/tests/acceptance.lm2;lmx-dev/kernel-3/tests/actual_attempt.lm2;lmx-dev/kernel-3/tests/array_commit.lm2;lmx-dev/kernel-3/tests/array_snapshot.lm2;lmx-dev/kernel-3/tests/array_snapshot_oom.lm2;lmx-dev/kernel-3/tests/array_snapshot_reason.lm2;lmx-dev/kernel-3/tests/arrays.lm2;lmx-dev/kernel-3/tests/base.lm2;lmx-dev/kernel-3/tests/builder_pair.lm2;lmx-dev/kernel-3/tests/c_call_one_actual.lm2;lmx-dev/kernel-3/tests/callback.lm2;lmx-dev/kernel-3/tests/child.lm2;lmx-dev/kernel-3/tests/collect_current.lm2;lmx-dev/kernel-3/tests/collision_assertions.lm2;lmx-dev/kernel-3/tests/conversion_table.lm2;lmx-dev/kernel-3/tests/definition_collision_check.lm2;lmx-dev/kernel-3/tests/deliver_letter.lm2;lmx-dev/kernel-3/tests/enter_array_probe.lm2;lmx-dev/kernel-3/tests/enter_probe.lm2;lmx-dev/kernel-3/tests/executor.lm2;lmx-dev/kernel-3/tests/executor_mail.lm2;lmx-dev/kernel-3/tests/extents.lm2;lmx-dev/kernel-3/tests/flat_calls.lm2;lmx-dev/kernel-3/tests/flat_driver.lm2;lmx-dev/kernel-3/tests/flat_unit_probe.lm2;lmx-dev/kernel-3/tests/fold.lm2;lmx-dev/kernel-3/tests/form_gate.lm2;lmx-dev/kernel-3/tests/forms.lm2;lmx-dev/kernel-3/tests/graph_dump.lm2;lmx-dev/kernel-3/tests/graph_tables.lm2;lmx-dev/kernel-3/tests/helper_gates.lm2;lmx-dev/kernel-3/tests/kernel_lines_check.lm2;lmx-dev/kernel-3/tests/l1_emit_decl.lm2;lmx-dev/kernel-3/tests/l1_emit_expr.lm2;lmx-dev/kernel-3/tests/l1_emit_fn.lm2;lmx-dev/kernel-3/tests/l1_emit_header.lm2;lmx-dev/kernel-3/tests/l1_emit_stmt.lm2;lmx-dev/kernel-3/tests/l1_graph.lm2;lmx-dev/kernel-3/tests/l1_platform.lm2;lmx-dev/kernel-3/tests/l1_receivers.lm2;lmx-dev/kernel-3/tests/l1_state.lm2;lmx-dev/kernel-3/tests/l1_text.lm2;lmx-dev/kernel-3/tests/l1_two_routes.lm2;lmx-dev/kernel-3/tests/l1_unit.lm2;lmx-dev/kernel-3/tests/l1_unit_file.lm2;lmx-dev/kernel-3/tests/lexer.lm2;lmx-dev/kernel-3/tests/literal_typed.lm2;lmx-dev/kernel-3/tests/losses.lm2;lmx-dev/kernel-3/tests/losses_return_element.lm2;lmx-dev/kernel-3/tests/losses_return_expression.lm2;lmx-dev/kernel-3/tests/losses_return_input.lm2;lmx-dev/kernel-3/tests/losses_return_local.lm2;lmx-dev/kernel-3/tests/losses_return_local_array.lm2;lmx-dev/kernel-3/tests/losses_return_no_result.lm2;lmx-dev/kernel-3/tests/losses_type_groups.lm2;lmx-dev/kernel-3/tests/mail.lm2;lmx-dev/kernel-3/tests/memory.lm2;lmx-dev/kernel-3/tests/name_identity.lm2;lmx-dev/kernel-3/tests/names.lm2;lmx-dev/kernel-3/tests/names_index.lm2;lmx-dev/kernel-3/tests/orphan_carry.lm2;lmx-dev/kernel-3/tests/orphan_print_after_adopt.lm2;lmx-dev/kernel-3/tests/ownership.lm2;lmx-dev/kernel-3/tests/p0_colon.lm2;lmx-dev/kernel-3/tests/p0_right_tail.lm2;lmx-dev/kernel-3/tests/p0_square_terminal.lm2;lmx-dev/kernel-3/tests/p6_address_dump.lm2;lmx-dev/kernel-3/tests/pair.lm2;lmx-dev/kernel-3/tests/parser_output.lm2;lmx-dev/kernel-3/tests/parser_parallel.lm2;lmx-dev/kernel-3/tests/parser_random.lm2;lmx-dev/kernel-3/tests/parser_service.lm2;lmx-dev/kernel-3/tests/parser_set.lm2;lmx-dev/kernel-3/tests/parser_stream.lm2;lmx-dev/kernel-3/tests/physical.lm2;lmx-dev/kernel-3/tests/places.lm2;lmx-dev/kernel-3/tests/places_context.lm2;lmx-dev/kernel-3/tests/places_graph.lm2;lmx-dev/kernel-3/tests/platform_file.lm2;lmx-dev/kernel-3/tests/printer.lm2;lmx-dev/kernel-3/tests/reader_check.lm2;lmx-dev/kernel-3/tests/reader_probe.lm2;lmx-dev/kernel-3/tests/recipe.lm2;lmx-dev/kernel-3/tests/reference_text.lm2;lmx-dev/kernel-3/tests/repair_graph.lm2;lmx-dev/kernel-3/tests/running.lm2;lmx-dev/kernel-3/tests/running_message.lm2;lmx-dev/kernel-3/tests/squares.lm2;lmx-dev/kernel-3/tests/static_rules.lm2;lmx-dev/kernel-3/tests/syntax_check.lm2;lmx-dev/kernel-3/tests/test_file.lm2;lmx-dev/kernel-3/tests/text_probe.lm2;lmx-dev/kernel-3/tests/thread.lm2;lmx-dev/kernel-3/tests/thread_leave.lm2;lmx-dev/kernel-3/tests/thread_methods.lm2;lmx-dev/kernel-3/tests/tool_entry.lm2;lmx-dev/kernel-3/tests/walk_check.lm2;lmx-dev/kernel-3/tests/walk_shadow.lm2",
+  "inputs": {
+    "b/reader_check": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/b/reader_check.c",
+      "sha256": "3aee9eac34d25a44e40e2153601be80397d473d1901b3939e18af954d63e247a",
+      "entry": "ReaderCheck\\run"
+    },
+    "n/reader_check": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/n/reader_check.c",
+      "sha256": "bd7ebc0903387222509c821abfc1485565288a67f96fcac966888f15a559c752",
+      "entry": "ReaderCheck\\run"
+    },
+    "b/kernel_lines": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/b/kernel_lines.c",
+      "sha256": "eab2dd4ddaeaac5de4ab187d7d0f14b12411ce71f6927c2a140cd8e305af0459",
+      "entry": "KernelLinesCheck\\run"
+    },
+    "n/kernel_lines": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/n/kernel_lines.c",
+      "sha256": "525983ddad93694bae25e6f7bb0a7986c4ea56f28302e7096f3d1bacc984807d",
+      "entry": "KernelLinesCheck\\run"
+    },
+    "b/static_rules": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/b/static_rules.c",
+      "sha256": "31758772f04ad6b0f7d67d034766006cdd2604da269da72b0d30cd66a896ff22",
+      "entry": "StaticRulesCheck\\run"
+    },
+    "n/static_rules": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/n/static_rules.c",
+      "sha256": "d55b46e091c744d82f8d97fe4fc8fc126b7c8e2a382e05bb763e44ffdae5988b",
+      "entry": "StaticRulesCheck\\run"
+    },
+    "b/fold": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/b/fold.c",
+      "sha256": "3dd1a7a76d2f947bb492af7fcc57e3b5cba0c311a5e565c3b22e38b31db1952b",
+      "entry": "FoldCheck\\run"
+    },
+    "n/fold": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/n/fold.c",
+      "sha256": "7650d827adc0a01185a6cc2f682effa4f2111e456429a498a9ea5570de0ee06e",
+      "entry": "FoldCheck\\run"
+    },
+    "b/printer": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/b/printer.c",
+      "sha256": "7089a4caa3ee5fb328e3bf8113e4b806038bab4509ef320373d326fad750fe8a",
+      "entry": "PrinterCheck\\run"
+    },
+    "n/printer": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/n/printer.c",
+      "sha256": "f45c7578f791eb6b31726155be8cddbd3e372a36d6b37b53d4664226edfe1675",
+      "entry": "PrinterCheck\\run"
+    },
+    "b/physical": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/b/physical.c",
+      "sha256": "f95cf1cf9baff0b0ac03a7de1b6f30b6a0e7896465167f7bc72f7be9d0154fb7",
+      "entry": "PhysicalCheck\\run"
+    },
+    "n/physical": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/n/physical.c",
+      "sha256": "f22d55faaaffba50be406691d5232a2228ca700a3cf0749e5f356947e630bb36",
+      "entry": "PhysicalCheck\\run"
+    },
+    "b/arrays": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/b/arrays.c",
+      "sha256": "436da6bf7eb026ec301d510cb3c4463a427c2146d1ca56262e2016915ffcaf02",
+      "entry": "ArrayCheck\\run"
+    },
+    "n/arrays": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/n/arrays.c",
+      "sha256": "d53847e7939e8e2e32f4ab7dc347f40227d42a2b7439d93c2893c8110f763d7f",
+      "entry": "ArrayCheck\\run"
+    },
+    "b/l1_unit": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/b/l1_unit.c",
+      "sha256": "b778c50bbee3d8a5666078201c3dba0f2fe784a567491ce99c7df8ca4265f7fd",
+      "entry": "L1UnitCheck\\run"
+    },
+    "n/l1_unit": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/n/l1_unit.c",
+      "sha256": "e47583a65aa9697931da6e7c7e221c17200b3f546493c74a534f10649cc38fcf",
+      "entry": "L1UnitCheck\\run"
+    },
+    "b/walk_check": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/b/walk_check.c",
+      "sha256": "f74fa195acc408506be005b30d4bce8bcaa4d6896a32c0b256929a01306551ff",
+      "entry": "WalkCheck\\run"
+    },
+    "n/walk_check": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/n/walk_check.c",
+      "sha256": "32b0818b1dc5a6ca86ec15a7f45017e768c05d61e8cfebc8784a6c19b6e5b7a5",
+      "entry": "WalkCheck\\run"
+    },
+    "b/l1_emit_expr": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/b/l1_emit_expr.c",
+      "sha256": "0d00d42630d814a36a47bede8d5cef376f11e1b5025528c8038f3f68d627f5d5",
+      "entry": "L1EmitExprCheck\\run"
+    },
+    "n/l1_emit_expr": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/n/l1_emit_expr.c",
+      "sha256": "b744ace8919877f825be8a9cd64911a2b3b1a70341121d0e335f1f698c164142",
+      "entry": "L1EmitExprCheck\\run"
+    },
+    "b/l1_receivers": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/b/l1_receivers.c",
+      "sha256": "1203769da5dcb54202cd4df3981ec1739edfb846baf234118d01d3ac8df1462d",
+      "entry": "L1ReceiversCheck\\run"
+    },
+    "n/l1_receivers": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/n/l1_receivers.c",
+      "sha256": "12b29dcaef0db522b4f4c93fbcfc607fda3a573b8308a564f5d91910bf33bbef",
+      "entry": "L1ReceiversCheck\\run"
+    },
+    "b/l1_two_routes": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/b/l1_two_routes.c",
+      "sha256": "e1c304b0f0f86e8f0a4e8490b5db272dc097ca233ca32b590da40c4b2625fb36",
+      "entry": "L1TwoRoutes\\run"
+    },
+    "n/l1_two_routes": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/n/l1_two_routes.c",
+      "sha256": "559bb65c9b2400970645b6361962238db1831a6338014e07ed8d42cb76ab29e8",
+      "entry": "L1TwoRoutes\\run"
+    },
+    "b/l1_emit_decl": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/b/l1_emit_decl.c",
+      "sha256": "53c90e6def6a1ede72357b8036ec37b8654f84719a277adae52259b4af3dd8c7",
+      "entry": "L1EmitDeclCheck\\run"
+    },
+    "n/l1_emit_decl": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/n/l1_emit_decl.c",
+      "sha256": "94ea70ddb95e484e9f16ed9ff33ad29ee21bf1a8be9d18d27fd0cc76e201912b",
+      "entry": "L1EmitDeclCheck\\run"
+    },
+    "b/l1_emit_stmt": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/b/l1_emit_stmt.c",
+      "sha256": "c3c50e7116863064deb1cdf1cc928c359a96a5937120a70f6574688b3b0c5c38",
+      "entry": "L1EmitStmtCheck\\run"
+    },
+    "n/l1_emit_stmt": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/n/l1_emit_stmt.c",
+      "sha256": "ce2cca9c7f05f2fec1c8e3a7a0395184395dfbcef25f47c7f6a85adde1330234",
+      "entry": "L1EmitStmtCheck\\run"
+    },
+    "b/forms": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/b/forms.c",
+      "sha256": "550b209a3a4fb56bdd379909a7a7df24112386fb12e22233458098e4dc86ccb4",
+      "entry": "FormsCheck\\run"
+    },
+    "n/forms": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/n/forms.c",
+      "sha256": "19b93f60968ad1339f5237213d128eb039013c0cf995d8b3118c01e6ff93df18",
+      "entry": "FormsCheck\\run"
+    },
+    "b/builder_pair": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/b/builder_pair.c",
+      "sha256": "b1d138650a32f1962262c5a5a3d3ae159ef03d61096a1aaea19f0ff2a6e65f8c",
+      "entry": "BuilderPairCheck\\run"
+    },
+    "n/builder_pair": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/n/builder_pair.c",
+      "sha256": "f3a71e59e0453fcf55deb9d4d3dc84f06b1e0566c9ab85c0b0e6f7321e5fd57b",
+      "entry": "BuilderPairCheck\\run"
+    },
+    "b/l1_emit_fn": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/b/l1_emit_fn.c",
+      "sha256": "becbc2e20bf37b11266afb07b8441ac593208be7c79e2fb4a8458865b5441414",
+      "entry": "L1EmitFnCheck\\run"
+    },
+    "n/l1_emit_fn": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/n/l1_emit_fn.c",
+      "sha256": "92ec9650d1ddc18dfe22356fd7e3de7015600ffd3d86b87ca505adb6db7c2f16",
+      "entry": "L1EmitFnCheck\\run"
+    },
+    "b/definition_collision_check": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/b/definition_collision_check.c",
+      "sha256": "283f66154507b320ef733fb4e242da901b2aba7412ed1cbe71b3b4abef891847",
+      "entry": "DefinitionCollisionCheck\\run"
+    },
+    "n/definition_collision_check": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/n/definition_collision_check.c",
+      "sha256": "14c7c56496f77ced75b19463a8db265254413745b7238f7206c699597995c95f",
+      "entry": "DefinitionCollisionCheck\\run"
+    },
+    "b/thread": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/b/thread.c",
+      "sha256": "27ba7b3db3dda8b7c5cfbac632cd9b8fe6d0da9096a8456c016e90000e0c6e81",
+      "entry": "ThreadCheck\\run"
+    },
+    "n/thread": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/n/thread.c",
+      "sha256": "2ff0f7f39fde956f32282e5633e8ba11faa13e22eed206af620aba2a6d5bef7b",
+      "entry": "ThreadCheck\\run"
+    },
+    "b/mail": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/b/mail.c",
+      "sha256": "af64d726e17357f2b2536b433a2efca93bb969c19765818145bcef79f1049b08",
+      "entry": "MailCheck\\run"
+    },
+    "n/mail": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/n/mail.c",
+      "sha256": "07eb4dbb7b2ae3c8498069c037285cf5f355a501e0f45e10ab7325ccad87c2a8",
+      "entry": "MailCheck\\run"
+    },
+    "b/callback": {
+      "path": "/tmp/terra-coder-f20-20261221/natives-callback/b/callback.c",
+      "sha256": "c8770e8093084745c8c2ab81dd7f15df7b73104ae5e5d6e0c0af19666fb46e53",
+      "entry": "CallbackCheck\\check\\run"
+    },
+    "n/callback": {
+      "path": "/tmp/terra-coder-f20-20261221/natives-callback/n/callback.c",
+      "sha256": "f6041346295c178bb173c84799c42f01a2b960614eac5f4817e3b308d2fde06b",
+      "entry": "CallbackCheck\\check\\run"
+    },
+    "b/running": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/b/running.c",
+      "sha256": "115a9edb6e81582b417bb328024c9537780fd5e811bcbcd45bbb7a2d7ae09cdf",
+      "entry": "RunningCheck\\run"
+    },
+    "n/running": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/n/running.c",
+      "sha256": "8a8d6a22c8f142d27af4af47b82cefea9180b30cda5bebd68907452c21f56774",
+      "entry": "RunningCheck\\run"
+    },
+    "b/extents": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/b/extents.c",
+      "sha256": "e18911016bf46d6ee455352dd353dd36d19222642b92f4d3368ceb49322daa57",
+      "entry": "ExtentsCheck\\run"
+    },
+    "n/extents": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/n/extents.c",
+      "sha256": "6910272b115799c77b768d3f359a882ee7253b6ffc2ee489fe4bd232262024b9",
+      "entry": "ExtentsCheck\\run"
+    },
+    "b/p0_square_terminal": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/b/p0_square_terminal.c",
+      "sha256": "8ef465434d8778161cf1debb8f06dd730e56f3c64b06a0e0b08660b67e559c5a",
+      "entry": "P0SquareTerminalCheck\\run"
+    },
+    "n/p0_square_terminal": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/n/p0_square_terminal.c",
+      "sha256": "fe74c604de1f14f5ee05703db7a716f09d02ae6e43e574d22479ce2273aad204",
+      "entry": "P0SquareTerminalCheck\\run"
+    },
+    "b/conversion": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/b/conversion.c",
+      "sha256": "4ff3bd5ee293c1590db9ef88f4eb6ed8c23395811034b46da37420a02a6dcb1a",
+      "entry": "ConversionCheck\\run"
+    },
+    "n/conversion": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/n/conversion.c",
+      "sha256": "bce61ed824a934f2eca95fc7e543dbb3b10b715534647b0d10b9359492f3f093",
+      "entry": "ConversionCheck\\run"
+    },
+    "b/memory": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/b/memory.c",
+      "sha256": "38b07b34fb509de36c329cf2636e3b10b7a2c117299cc43bf7755d66fdbebded",
+      "entry": "MemoryCheck\\run"
+    },
+    "n/memory": {
+      "path": "/tmp/terra-coder-f20-20261221/natives/n/memory.c",
+      "sha256": "9d27df82ac57e1e060149094d41ba388febc0833c522b38d64fe1dc4f7fdb79c",
+      "entry": "MemoryCheck\\run"
+    }
+  },
+  "cases": [
+    {
+      "case": "reader_check",
+      "entry": "ReaderCheck\\run",
+      "sides": {
+        "b": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/b/reader_check.c",
+          "source_sha256": "3aee9eac34d25a44e40e2153601be80397d473d1901b3939e18af954d63e247a",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 3086,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/reader_check.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/reader_check.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/reader_check.compile.time",
+            "time_text": "peak_kib=21884 elapsed_s=0.44 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 3062,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/reader_check.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/reader_check.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/reader_check.native.time",
+            "stdout_sha256": "6d0caa8527448e4ccc1cf5dac8df93b842394b75491b5515e868614e088b5955",
+            "executable_sha256": "db49a90895f04c9e72caac8631fcbf2422ab03a9a532b7ff6923000504c80806",
+            "time_text": "peak_kib=54956 elapsed_s=13.79 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        },
+        "n": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/n/reader_check.c",
+          "source_sha256": "bd7ebc0903387222509c821abfc1485565288a67f96fcac966888f15a559c752",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 3063,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/reader_check.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/reader_check.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/reader_check.compile.time",
+            "time_text": "peak_kib=21628 elapsed_s=0.29 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 3041,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/reader_check.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/reader_check.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/reader_check.native.time",
+            "stdout_sha256": "6d0caa8527448e4ccc1cf5dac8df93b842394b75491b5515e868614e088b5955",
+            "executable_sha256": "81a717947e54d6d5b30c946b8fae739914d6a53eeaa6e15289cfcc7dffc5123b",
+            "time_text": "peak_kib=55028 elapsed_s=12.57 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        }
+      },
+      "verdict": "EQUAL_ZERO"
+    },
+    {
+      "case": "kernel_lines",
+      "entry": "KernelLinesCheck\\run",
+      "sides": {
+        "b": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/b/kernel_lines.c",
+          "source_sha256": "eab2dd4ddaeaac5de4ab187d7d0f14b12411ce71f6927c2a140cd8e305af0459",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 3010,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/kernel_lines.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/kernel_lines.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/kernel_lines.compile.time",
+            "time_text": "peak_kib=21628 elapsed_s=0.28 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 3018,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/kernel_lines.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/kernel_lines.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/kernel_lines.native.time",
+            "stdout_sha256": "199a59a713d5085f224c2e43358ce3206ddf911dfacef40ae44b62a711297943",
+            "executable_sha256": "6749f96781c012bc1bdc4461840511eb6960cecf993cab4d5e3c4b10a58a072c",
+            "time_text": "peak_kib=214584 elapsed_s=117.63 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        },
+        "n": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/n/kernel_lines.c",
+          "source_sha256": "525983ddad93694bae25e6f7bb0a7986c4ea56f28302e7096f3d1bacc984807d",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 2746,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/kernel_lines.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/kernel_lines.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/kernel_lines.compile.time",
+            "time_text": "peak_kib=21660 elapsed_s=0.31 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 2748,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/kernel_lines.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/kernel_lines.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/kernel_lines.native.time",
+            "stdout_sha256": "199a59a713d5085f224c2e43358ce3206ddf911dfacef40ae44b62a711297943",
+            "executable_sha256": "d19fb99af0375219c3df8ef1f39e48f0a9089165720e9546478a6aa13ab662e0",
+            "time_text": "peak_kib=214652 elapsed_s=119.54 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        }
+      },
+      "verdict": "EQUAL_ZERO"
+    },
+    {
+      "case": "static_rules",
+      "entry": "StaticRulesCheck\\run",
+      "sides": {
+        "b": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/b/static_rules.c",
+          "source_sha256": "31758772f04ad6b0f7d67d034766006cdd2604da269da72b0d30cd66a896ff22",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 3789,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/static_rules.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/static_rules.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/static_rules.compile.time",
+            "time_text": "peak_kib=10024 elapsed_s=0.13 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 3790,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/static_rules.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/static_rules.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/static_rules.native.time",
+            "stdout_sha256": "b03b0f77af1e9c8d169ca23a3b16cd947d914a2fbdd3444a041bc9ece671486e",
+            "executable_sha256": "08c640bba7d4566aef2b522222ec05f3822c7ee3a228f1bdfa074f321bb7b970",
+            "time_text": "peak_kib=2836 elapsed_s=0.01 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        },
+        "n": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/n/static_rules.c",
+          "source_sha256": "d55b46e091c744d82f8d97fe4fc8fc126b7c8e2a382e05bb763e44ffdae5988b",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 3776,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/static_rules.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/static_rules.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/static_rules.compile.time",
+            "time_text": "peak_kib=10204 elapsed_s=0.10 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 3760,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/static_rules.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/static_rules.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/static_rules.native.time",
+            "stdout_sha256": "b03b0f77af1e9c8d169ca23a3b16cd947d914a2fbdd3444a041bc9ece671486e",
+            "executable_sha256": "cfda6c65e415391998b9d138647a2ed237a80d96b53e3c16ec675be7358ff81d",
+            "time_text": "peak_kib=2868 elapsed_s=0.01 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        }
+      },
+      "verdict": "EQUAL_ZERO"
+    },
+    {
+      "case": "fold",
+      "entry": "FoldCheck\\run",
+      "sides": {
+        "b": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/b/fold.c",
+          "source_sha256": "3dd1a7a76d2f947bb492af7fcc57e3b5cba0c311a5e565c3b22e38b31db1952b",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 3762,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/fold.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/fold.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/fold.compile.time",
+            "time_text": "peak_kib=17404 elapsed_s=0.24 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 3744,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/fold.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/fold.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/fold.native.time",
+            "stdout_sha256": "022dac711f004d72c8daf383c764f14e756ef62016143ce76d6737fa302db4a1",
+            "executable_sha256": "692d78f19316f4c6079021c463b5c1bf91b256b8bbeca7c674888a9b936867e0",
+            "time_text": "peak_kib=5196 elapsed_s=0.21 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        },
+        "n": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/n/fold.c",
+          "source_sha256": "7650d827adc0a01185a6cc2f682effa4f2111e456429a498a9ea5570de0ee06e",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 3738,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/fold.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/fold.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/fold.compile.time",
+            "time_text": "peak_kib=17404 elapsed_s=0.22 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 3723,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/fold.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/fold.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/fold.native.time",
+            "stdout_sha256": "022dac711f004d72c8daf383c764f14e756ef62016143ce76d6737fa302db4a1",
+            "executable_sha256": "3aee555dbe7551e5b557821e1f0f05461a4ad71a4cf4688fe2b390f68a6bb3a5",
+            "time_text": "peak_kib=5172 elapsed_s=0.17 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        }
+      },
+      "verdict": "EQUAL_ZERO"
+    },
+    {
+      "case": "printer",
+      "entry": "PrinterCheck\\run",
+      "sides": {
+        "b": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/b/printer.c",
+          "source_sha256": "7089a4caa3ee5fb328e3bf8113e4b806038bab4509ef320373d326fad750fe8a",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 3725,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/printer.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/printer.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/printer.compile.time",
+            "time_text": "peak_kib=23192 elapsed_s=0.30 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 3711,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/printer.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/printer.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/printer.native.time",
+            "stdout_sha256": "6117b48ef855549599668a05089a1e4f351edbe55bd39b453dbf4c77f722ccd5",
+            "executable_sha256": "087f6163d3c63110c1cde9dda7fe89cd45dae066243b35a68b45c750001c4b6f",
+            "time_text": "peak_kib=9320 elapsed_s=1.63 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        },
+        "n": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/n/printer.c",
+          "source_sha256": "f45c7578f791eb6b31726155be8cddbd3e372a36d6b37b53d4664226edfe1675",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 3696,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/printer.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/printer.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/printer.compile.time",
+            "time_text": "peak_kib=22908 elapsed_s=0.28 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 3672,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/printer.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/printer.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/printer.native.time",
+            "stdout_sha256": "6117b48ef855549599668a05089a1e4f351edbe55bd39b453dbf4c77f722ccd5",
+            "executable_sha256": "7e822d066dd25fe8d53898b6b333f9e833eb564d86c65de5b47bf79071adc883",
+            "time_text": "peak_kib=9544 elapsed_s=1.26 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        }
+      },
+      "verdict": "EQUAL_ZERO"
+    },
+    {
+      "case": "physical",
+      "entry": "PhysicalCheck\\run",
+      "sides": {
+        "b": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/b/physical.c",
+          "source_sha256": "f95cf1cf9baff0b0ac03a7de1b6f30b6a0e7896465167f7bc72f7be9d0154fb7",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 3659,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/physical.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/physical.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/physical.compile.time",
+            "time_text": "peak_kib=12244 elapsed_s=0.15 exit=0",
+            "stderr_sha256": "a00aaf6c888429a1421dd10cb6d262be9e8894942b29aeacab6395e6e7570b05",
+            "stderr_bytes": 118,
+            "stderr_excerpt": "/tmp/terra-coder-f20-20261221/natives/b/physical.c:59800: warning: cast between pointer and integer of different size\n"
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 3656,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/physical.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/physical.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/physical.native.time",
+            "stdout_sha256": "d6a06b54cfe33feca447f82fa42968f34a7839667c15b3c726d056290e86025b",
+            "executable_sha256": "701a4d5916d10c446dde5c203e0e3b962aa706e08306ded07e3a42c9d314181d",
+            "time_text": "peak_kib=4036 elapsed_s=0.06 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        },
+        "n": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/n/physical.c",
+          "source_sha256": "f22d55faaaffba50be406691d5232a2228ca700a3cf0749e5f356947e630bb36",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 3654,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/physical.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/physical.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/physical.compile.time",
+            "time_text": "peak_kib=13436 elapsed_s=0.15 exit=0",
+            "stderr_sha256": "34802a5b8063ac1a8f2991b9880a59c46072781344abad58c9a3a2dbc1b2bc1d",
+            "stderr_bytes": 118,
+            "stderr_excerpt": "/tmp/terra-coder-f20-20261221/natives/n/physical.c:60032: warning: cast between pointer and integer of different size\n"
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 3659,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/physical.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/physical.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/physical.native.time",
+            "stdout_sha256": "d6a06b54cfe33feca447f82fa42968f34a7839667c15b3c726d056290e86025b",
+            "executable_sha256": "30bfc1306000e7f03d41e98b2b94556d6d31b10f25af302d3459ed8f2cfef0d1",
+            "time_text": "peak_kib=3984 elapsed_s=0.05 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        }
+      },
+      "verdict": "EQUAL_ZERO"
+    },
+    {
+      "case": "arrays",
+      "entry": "ArrayCheck\\run",
+      "sides": {
+        "b": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/b/arrays.c",
+          "source_sha256": "436da6bf7eb026ec301d510cb3c4463a427c2146d1ca56262e2016915ffcaf02",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 3663,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/arrays.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/arrays.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/arrays.compile.time",
+            "time_text": "peak_kib=9692 elapsed_s=0.09 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 3662,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/arrays.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/arrays.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/arrays.native.time",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "executable_sha256": "f80980a8110f1b71d6298a6d4d92e7940bc0aecaa321830f286868acb38f6cda",
+            "time_text": "peak_kib=2780 elapsed_s=0.01 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        },
+        "n": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/n/arrays.c",
+          "source_sha256": "d53847e7939e8e2e32f4ab7dc347f40227d42a2b7439d93c2893c8110f763d7f",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 3664,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/arrays.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/arrays.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/arrays.compile.time",
+            "time_text": "peak_kib=9712 elapsed_s=0.11 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 3664,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/arrays.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/arrays.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/arrays.native.time",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "executable_sha256": "e64918506f91ef7c99c60f3d68a083cd0e635f6b64e180c57d4fc40ff15d67a0",
+            "time_text": "peak_kib=2768 elapsed_s=0.01 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        }
+      },
+      "verdict": "EQUAL_ZERO"
+    },
+    {
+      "case": "l1_unit",
+      "entry": "L1UnitCheck\\run",
+      "sides": {
+        "b": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/b/l1_unit.c",
+          "source_sha256": "b778c50bbee3d8a5666078201c3dba0f2fe784a567491ce99c7df8ca4265f7fd",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 3666,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_unit.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_unit.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_unit.compile.time",
+            "time_text": "peak_kib=39108 elapsed_s=0.65 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 3807,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_unit.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_unit.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_unit.native.time",
+            "stdout_sha256": "c7f63999b2a5390700fab094aea0fcb6b18451ffb4751af33899c1215161151a",
+            "executable_sha256": "47d0ff360822f6565fecb71fee6ddf88b16a0834124b138c9672f187d317282d",
+            "time_text": "peak_kib=10004 elapsed_s=0.04 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        },
+        "n": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/n/l1_unit.c",
+          "source_sha256": "e47583a65aa9697931da6e7c7e221c17200b3f546493c74a534f10649cc38fcf",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 3806,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_unit.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_unit.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_unit.compile.time",
+            "time_text": "peak_kib=39124 elapsed_s=0.53 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 3790,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_unit.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_unit.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_unit.native.time",
+            "stdout_sha256": "c7f63999b2a5390700fab094aea0fcb6b18451ffb4751af33899c1215161151a",
+            "executable_sha256": "622be49cdd0e051df5672e352df887975599ae38e78843b75ce37f423ac5cf1b",
+            "time_text": "peak_kib=10008 elapsed_s=0.06 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        }
+      },
+      "verdict": "EQUAL_ZERO"
+    },
+    {
+      "case": "walk_check",
+      "entry": "WalkCheck\\run",
+      "sides": {
+        "b": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/b/walk_check.c",
+          "source_sha256": "f74fa195acc408506be005b30d4bce8bcaa4d6896a32c0b256929a01306551ff",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 3791,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/walk_check.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/walk_check.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/walk_check.compile.time",
+            "time_text": "peak_kib=24628 elapsed_s=0.36 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 5,
+            "available_mib_before": 3779,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/walk_check.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/walk_check.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/walk_check.native.time",
+            "stdout_sha256": "c1bee2cbe97bd19719f98ec1865997ad57ac2c84c085993c6a070f656eddc19a",
+            "executable_sha256": "46153468cce71db09400b8386869cb9a87c2ffab72a75e1c394360d7a5e365fb",
+            "time_text": "Command exited with non-zero status 5\npeak_kib=22984 elapsed_s=7.16 exit=5",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0,
+            "stdout_tail": ">\n  rule applied last:\na word is of the TYPE it was declared with\nthe reader refuses:\ncounted_rank_marker\nform not written yet: a bracket glued to what is no word 99\nthe reader refuses:\ncounted_depth_marker\nform not written yet: a word glued after a closing bracket 99\nthe reader refuses:\ncounted_rank_depth_marker\nform not written yet: a bracket glued to what is no word 99\nthe reader refuses:\ncounted_square_depth_marker\nform not written yet: an @ glued on both sides 99\nrecords 239\nrecords whose expectation stands in the own reference, not compared 18\nrefusals that the reference expects, not walked 45\nsources that the reader refuses 10\nsources with no group probe or no method run (or, in the typing reference, of several cells) 5\nexpected texts that hold lists, not compared 9\nexpressions that hold a form not written yet 41\ncompared, equal 109\ncompared, different 2\ntexts compared, equal 0\ntexts compared, different 0\nform not written yet:\ndereference\n  expressions 5\nform not written yet:\ndeclaration\n  expressions 16\nform not written yet:\nname\n  expressions 4\nform not written yet:\narray\n  expressions 1\nform not written yet:\ncall_callable\n  expressions 1\nform not written yet:\ngroup_of_many\n  expressions 3\nform not written yet:\npath_other\n  expressions 5\nform not written yet:\ncall_method\n  expressions 4\nform not written yet:\ncall_result\n  expressions 2\nlmx-dev/kernel-3/tests/walk-own-reference.txt\ndifferent:\nname_that_two_imports_expose_is_ambiguous\nrun:\n        q\\m\n\n  expected: not written, the form\n  the walk gave an outcome 0\ndifferent:\nrefuse_two_declarations_at_one_level\nrun:\n        v :int 1\n        v :double 2.5\n        v + 1\n\n  expected: not written, the form\n  the walk gave an outcome 0\nrecords 170\nrecords whose expectation stands in the own reference, not compared 0\nrefusals that the reference expects, not walked 0\nsources that the reader refuses 0\nsources with no group probe or no method run (or, in the typing reference, of several cells) 0\nexpected texts that hold lists, not compared 0\nexpressions that hold a form not written yet 0\ncompared, equal 168\ncompared, different 2\ntexts compared, equal 81\ntexts compared, different 0\nown records not compared equal 2\n"
+          }
+        },
+        "n": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/n/walk_check.c",
+          "source_sha256": "32b0818b1dc5a6ca86ec15a7f45017e768c05d61e8cfebc8784a6c19b6e5b7a5",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 3928,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/walk_check.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/walk_check.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/walk_check.compile.time",
+            "time_text": "peak_kib=24700 elapsed_s=0.35 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 5,
+            "available_mib_before": 3905,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/walk_check.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/walk_check.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/walk_check.native.time",
+            "stdout_sha256": "c1bee2cbe97bd19719f98ec1865997ad57ac2c84c085993c6a070f656eddc19a",
+            "executable_sha256": "66ba9f37cea891bb3ab8cb44c84f09a55ac3a797c67643a718f064c0dd12e61b",
+            "time_text": "Command exited with non-zero status 5\npeak_kib=22872 elapsed_s=6.87 exit=5",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0,
+            "stdout_tail": ">\n  rule applied last:\na word is of the TYPE it was declared with\nthe reader refuses:\ncounted_rank_marker\nform not written yet: a bracket glued to what is no word 99\nthe reader refuses:\ncounted_depth_marker\nform not written yet: a word glued after a closing bracket 99\nthe reader refuses:\ncounted_rank_depth_marker\nform not written yet: a bracket glued to what is no word 99\nthe reader refuses:\ncounted_square_depth_marker\nform not written yet: an @ glued on both sides 99\nrecords 239\nrecords whose expectation stands in the own reference, not compared 18\nrefusals that the reference expects, not walked 45\nsources that the reader refuses 10\nsources with no group probe or no method run (or, in the typing reference, of several cells) 5\nexpected texts that hold lists, not compared 9\nexpressions that hold a form not written yet 41\ncompared, equal 109\ncompared, different 2\ntexts compared, equal 0\ntexts compared, different 0\nform not written yet:\ndereference\n  expressions 5\nform not written yet:\ndeclaration\n  expressions 16\nform not written yet:\nname\n  expressions 4\nform not written yet:\narray\n  expressions 1\nform not written yet:\ncall_callable\n  expressions 1\nform not written yet:\ngroup_of_many\n  expressions 3\nform not written yet:\npath_other\n  expressions 5\nform not written yet:\ncall_method\n  expressions 4\nform not written yet:\ncall_result\n  expressions 2\nlmx-dev/kernel-3/tests/walk-own-reference.txt\ndifferent:\nname_that_two_imports_expose_is_ambiguous\nrun:\n        q\\m\n\n  expected: not written, the form\n  the walk gave an outcome 0\ndifferent:\nrefuse_two_declarations_at_one_level\nrun:\n        v :int 1\n        v :double 2.5\n        v + 1\n\n  expected: not written, the form\n  the walk gave an outcome 0\nrecords 170\nrecords whose expectation stands in the own reference, not compared 0\nrefusals that the reference expects, not walked 0\nsources that the reader refuses 0\nsources with no group probe or no method run (or, in the typing reference, of several cells) 0\nexpected texts that hold lists, not compared 0\nexpressions that hold a form not written yet 0\ncompared, equal 168\ncompared, different 2\ntexts compared, equal 81\ntexts compared, different 0\nown records not compared equal 2\n"
+          }
+        }
+      },
+      "verdict": "EQUAL_NONZERO"
+    },
+    {
+      "case": "l1_emit_expr",
+      "entry": "L1EmitExprCheck\\run",
+      "sides": {
+        "b": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/b/l1_emit_expr.c",
+          "source_sha256": "0d00d42630d814a36a47bede8d5cef376f11e1b5025528c8038f3f68d627f5d5",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5164,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_emit_expr.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_emit_expr.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_emit_expr.compile.time",
+            "time_text": "peak_kib=30972 elapsed_s=0.54 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5151,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_emit_expr.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_emit_expr.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_emit_expr.native.time",
+            "stdout_sha256": "b9d12c647a326e5b174b0d75061206c4686b3dd4eb8b5280c6e3ea9836feed7c",
+            "executable_sha256": "ff239357c03051802fbfdb20628668902d508c0df18b2e8a45bf32d08706762c",
+            "time_text": "peak_kib=8600 elapsed_s=0.05 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        },
+        "n": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/n/l1_emit_expr.c",
+          "source_sha256": "b744ace8919877f825be8a9cd64911a2b3b1a70341121d0e335f1f698c164142",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5153,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_emit_expr.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_emit_expr.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_emit_expr.compile.time",
+            "time_text": "peak_kib=31000 elapsed_s=0.38 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5154,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_emit_expr.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_emit_expr.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_emit_expr.native.time",
+            "stdout_sha256": "b9d12c647a326e5b174b0d75061206c4686b3dd4eb8b5280c6e3ea9836feed7c",
+            "executable_sha256": "ed8bf263208e587099e56bf06dcac80cfdff94be0eafe5ef09828f3e3e84c858",
+            "time_text": "peak_kib=8608 elapsed_s=0.05 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        }
+      },
+      "verdict": "EQUAL_ZERO"
+    },
+    {
+      "case": "l1_receivers",
+      "entry": "L1ReceiversCheck\\run",
+      "sides": {
+        "b": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/b/l1_receivers.c",
+          "source_sha256": "1203769da5dcb54202cd4df3981ec1739edfb846baf234118d01d3ac8df1462d",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5157,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_receivers.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_receivers.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_receivers.compile.time",
+            "time_text": "peak_kib=29400 elapsed_s=0.48 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5146,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_receivers.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_receivers.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_receivers.native.time",
+            "stdout_sha256": "83607daba4d1d1f9b5f24a0bf64c44399bb4274857c7d0af6e680c6a46f96b16",
+            "executable_sha256": "bc40d39d06234be8554c2385eb5956299a0927d41e198b99aecf78cddeef3bbb",
+            "time_text": "peak_kib=9116 elapsed_s=0.28 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        },
+        "n": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/n/l1_receivers.c",
+          "source_sha256": "12b29dcaef0db522b4f4c93fbcfc607fda3a573b8308a564f5d91910bf33bbef",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5145,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_receivers.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_receivers.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_receivers.compile.time",
+            "time_text": "peak_kib=29140 elapsed_s=0.37 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5133,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_receivers.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_receivers.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_receivers.native.time",
+            "stdout_sha256": "83607daba4d1d1f9b5f24a0bf64c44399bb4274857c7d0af6e680c6a46f96b16",
+            "executable_sha256": "52ab529a3c069fe7330662a634abc8061a65026d0bb565022e8738eeedbf36fd",
+            "time_text": "peak_kib=9112 elapsed_s=0.34 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        }
+      },
+      "verdict": "EQUAL_ZERO"
+    },
+    {
+      "case": "l1_two_routes",
+      "entry": "L1TwoRoutes\\run",
+      "sides": {
+        "b": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/b/l1_two_routes.c",
+          "source_sha256": "e1c304b0f0f86e8f0a4e8490b5db272dc097ca233ca32b590da40c4b2625fb36",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5126,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_two_routes.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_two_routes.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_two_routes.compile.time",
+            "time_text": "peak_kib=28660 elapsed_s=0.52 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5131,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_two_routes.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_two_routes.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_two_routes.native.time",
+            "stdout_sha256": "027904cdca27cf91a254f650c678cfe0ae4a417b5829912577a0b0496f56c980",
+            "executable_sha256": "9f9b4ea1a49f8aefee127685fb0049de66041c6022f80c695468f1c768746f3b",
+            "time_text": "peak_kib=7804 elapsed_s=0.09 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        },
+        "n": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/n/l1_two_routes.c",
+          "source_sha256": "559bb65c9b2400970645b6361962238db1831a6338014e07ed8d42cb76ab29e8",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5131,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_two_routes.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_two_routes.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_two_routes.compile.time",
+            "time_text": "peak_kib=28696 elapsed_s=0.42 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5131,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_two_routes.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_two_routes.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_two_routes.native.time",
+            "stdout_sha256": "027904cdca27cf91a254f650c678cfe0ae4a417b5829912577a0b0496f56c980",
+            "executable_sha256": "6cf3ea39ea5c3fe2ddcff2d095141bb383a181e9468be1877ef7a0054cde8e54",
+            "time_text": "peak_kib=7780 elapsed_s=0.07 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        }
+      },
+      "verdict": "EQUAL_ZERO"
+    },
+    {
+      "case": "l1_emit_decl",
+      "entry": "L1EmitDeclCheck\\run",
+      "sides": {
+        "b": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/b/l1_emit_decl.c",
+          "source_sha256": "53c90e6def6a1ede72357b8036ec37b8654f84719a277adae52259b4af3dd8c7",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5130,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_emit_decl.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_emit_decl.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_emit_decl.compile.time",
+            "time_text": "peak_kib=29432 elapsed_s=0.49 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5126,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_emit_decl.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_emit_decl.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_emit_decl.native.time",
+            "stdout_sha256": "67dd1e2d87770aa75ebee6843a69b7e1da1678ee99b6ad997b7de7b4a87b2305",
+            "executable_sha256": "9c87e26121c75fc8f93bb2f303d4a47924232c9d19af79ed7d8c6ed226ad15e7",
+            "time_text": "peak_kib=7972 elapsed_s=0.03 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        },
+        "n": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/n/l1_emit_decl.c",
+          "source_sha256": "94ea70ddb95e484e9f16ed9ff33ad29ee21bf1a8be9d18d27fd0cc76e201912b",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5126,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_emit_decl.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_emit_decl.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_emit_decl.compile.time",
+            "time_text": "peak_kib=29416 elapsed_s=0.42 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5132,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_emit_decl.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_emit_decl.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_emit_decl.native.time",
+            "stdout_sha256": "67dd1e2d87770aa75ebee6843a69b7e1da1678ee99b6ad997b7de7b4a87b2305",
+            "executable_sha256": "e0220548fc4e75ee2943ba221fabf7b3791184b7e4f0cbebb3317cb31e3006aa",
+            "time_text": "peak_kib=7972 elapsed_s=0.03 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        }
+      },
+      "verdict": "EQUAL_ZERO"
+    },
+    {
+      "case": "l1_emit_stmt",
+      "entry": "L1EmitStmtCheck\\run",
+      "sides": {
+        "b": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/b/l1_emit_stmt.c",
+          "source_sha256": "c3c50e7116863064deb1cdf1cc928c359a96a5937120a70f6574688b3b0c5c38",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5132,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_emit_stmt.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_emit_stmt.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_emit_stmt.compile.time",
+            "time_text": "peak_kib=36532 elapsed_s=0.47 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5128,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_emit_stmt.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_emit_stmt.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_emit_stmt.native.time",
+            "stdout_sha256": "efcb643b4f9c65a0f19bc1ac9cb35233615e7b6c2704af01455e3317b8a1bd0e",
+            "executable_sha256": "7624b6e9c0f47ae1d3477880837c0165822f7439e45b0d1779f8810c16f26c40",
+            "time_text": "peak_kib=9196 elapsed_s=0.06 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        },
+        "n": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/n/l1_emit_stmt.c",
+          "source_sha256": "ce2cca9c7f05f2fec1c8e3a7a0395184395dfbcef25f47c7f6a85adde1330234",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5128,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_emit_stmt.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_emit_stmt.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_emit_stmt.compile.time",
+            "time_text": "peak_kib=36452 elapsed_s=0.60 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5143,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_emit_stmt.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_emit_stmt.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_emit_stmt.native.time",
+            "stdout_sha256": "efcb643b4f9c65a0f19bc1ac9cb35233615e7b6c2704af01455e3317b8a1bd0e",
+            "executable_sha256": "8e7915f799f828e175a7e7f928f14af972e2d2c08ff61d636f1e2012e3c2e8ff",
+            "time_text": "peak_kib=9200 elapsed_s=0.04 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        }
+      },
+      "verdict": "EQUAL_ZERO"
+    },
+    {
+      "case": "forms",
+      "entry": "FormsCheck\\run",
+      "sides": {
+        "b": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/b/forms.c",
+          "source_sha256": "550b209a3a4fb56bdd379909a7a7df24112386fb12e22233458098e4dc86ccb4",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5143,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/forms.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/forms.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/forms.compile.time",
+            "time_text": "peak_kib=39220 elapsed_s=0.60 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5136,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/forms.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/forms.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/forms.native.time",
+            "stdout_sha256": "a3bd549facae7438b768c3b1356c06d9c56da7339a5872946dcad0968667b753",
+            "executable_sha256": "cb24b2d912d7895f37be030223c37557d330512b781352bf3356cef581b8af46",
+            "time_text": "peak_kib=10648 elapsed_s=0.14 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        },
+        "n": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/n/forms.c",
+          "source_sha256": "19b93f60968ad1339f5237213d128eb039013c0cf995d8b3118c01e6ff93df18",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5136,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/forms.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/forms.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/forms.compile.time",
+            "time_text": "peak_kib=39204 elapsed_s=0.66 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5138,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/forms.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/forms.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/forms.native.time",
+            "stdout_sha256": "a3bd549facae7438b768c3b1356c06d9c56da7339a5872946dcad0968667b753",
+            "executable_sha256": "f5883172f230819605b664dfc6769c330c9e1e69c8ed1be4e0eee090997b282e",
+            "time_text": "peak_kib=10652 elapsed_s=0.15 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        }
+      },
+      "verdict": "EQUAL_ZERO"
+    },
+    {
+      "case": "builder_pair",
+      "entry": "BuilderPairCheck\\run",
+      "sides": {
+        "b": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/b/builder_pair.c",
+          "source_sha256": "b1d138650a32f1962262c5a5a3d3ae159ef03d61096a1aaea19f0ff2a6e65f8c",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5137,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/builder_pair.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/builder_pair.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/builder_pair.compile.time",
+            "time_text": "peak_kib=17916 elapsed_s=0.26 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5129,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/builder_pair.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/builder_pair.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/builder_pair.native.time",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "executable_sha256": "b8db15eccb7f791ecaeba5d5214079a3570b9416ba7fae629e97f710cce5698c",
+            "time_text": "peak_kib=4712 elapsed_s=0.02 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        },
+        "n": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/n/builder_pair.c",
+          "source_sha256": "f3a71e59e0453fcf55deb9d4d3dc84f06b1e0566c9ab85c0b0e6f7321e5fd57b",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5131,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/builder_pair.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/builder_pair.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/builder_pair.compile.time",
+            "time_text": "peak_kib=17644 elapsed_s=0.24 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5138,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/builder_pair.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/builder_pair.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/builder_pair.native.time",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "executable_sha256": "dc77cbacf38d90d7dc556876b4a5c9325fbba5d8ecdadd4e3d4e7c77871e2730",
+            "time_text": "peak_kib=4716 elapsed_s=0.03 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        }
+      },
+      "verdict": "EQUAL_ZERO"
+    },
+    {
+      "case": "l1_emit_fn",
+      "entry": "L1EmitFnCheck\\run",
+      "sides": {
+        "b": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/b/l1_emit_fn.c",
+          "source_sha256": "becbc2e20bf37b11266afb07b8441ac593208be7c79e2fb4a8458865b5441414",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5141,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_emit_fn.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_emit_fn.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_emit_fn.compile.time",
+            "time_text": "peak_kib=37612 elapsed_s=0.49 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5136,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_emit_fn.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_emit_fn.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/l1_emit_fn.native.time",
+            "stdout_sha256": "fd3915abd4f58c50c6ff8e44f4572ea8e05da574a7ca0d36b318796168520e71",
+            "executable_sha256": "cd0e40e4141def6dd815d5eb5064605a48972685477ae87928d6d705275dc9fc",
+            "time_text": "peak_kib=9476 elapsed_s=0.02 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        },
+        "n": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/n/l1_emit_fn.c",
+          "source_sha256": "92ec9650d1ddc18dfe22356fd7e3de7015600ffd3d86b87ca505adb6db7c2f16",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5138,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_emit_fn.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_emit_fn.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_emit_fn.compile.time",
+            "time_text": "peak_kib=37672 elapsed_s=0.51 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5122,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_emit_fn.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_emit_fn.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/l1_emit_fn.native.time",
+            "stdout_sha256": "fd3915abd4f58c50c6ff8e44f4572ea8e05da574a7ca0d36b318796168520e71",
+            "executable_sha256": "5824903d03eb2d1dccb1e2f4e176fd1e4e4c159bc5ed155b0b02897dc17a8cd5",
+            "time_text": "peak_kib=9452 elapsed_s=0.03 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        }
+      },
+      "verdict": "EQUAL_ZERO"
+    },
+    {
+      "case": "definition_collision_check",
+      "entry": "DefinitionCollisionCheck\\run",
+      "sides": {
+        "b": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/b/definition_collision_check.c",
+          "source_sha256": "283f66154507b320ef733fb4e242da901b2aba7412ed1cbe71b3b4abef891847",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5120,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/definition_collision_check.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/definition_collision_check.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/definition_collision_check.compile.time",
+            "time_text": "peak_kib=37588 elapsed_s=0.68 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5126,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/definition_collision_check.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/definition_collision_check.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/definition_collision_check.native.time",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "executable_sha256": "ea7cfb9b5c1078c26853fd5c6d78e24b17c4cb5eb21f7f4d70dd9a853e740799",
+            "time_text": "peak_kib=9068 elapsed_s=0.03 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        },
+        "n": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/n/definition_collision_check.c",
+          "source_sha256": "14c7c56496f77ced75b19463a8db265254413745b7238f7206c699597995c95f",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5129,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/definition_collision_check.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/definition_collision_check.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/definition_collision_check.compile.time",
+            "time_text": "peak_kib=37616 elapsed_s=0.45 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5131,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/definition_collision_check.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/definition_collision_check.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/definition_collision_check.native.time",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "executable_sha256": "1e060f7714506282c1cc41f46bd26f3825cc68ab96c6969d59f5cd9ec0a75748",
+            "time_text": "peak_kib=9064 elapsed_s=0.02 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        }
+      },
+      "verdict": "EQUAL_ZERO"
+    },
+    {
+      "case": "thread",
+      "entry": "ThreadCheck\\run",
+      "sides": {
+        "b": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/b/thread.c",
+          "source_sha256": "27ba7b3db3dda8b7c5cfbac632cd9b8fe6d0da9096a8456c016e90000e0c6e81",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5131,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/thread.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/thread.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/thread.compile.time",
+            "time_text": "peak_kib=15280 elapsed_s=0.12 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5132,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/thread.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/thread.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/thread.native.time",
+            "stdout_sha256": "b8364ec9a21c996f54cd2c5cd1e0d79371ded9b2c1bdd345fc9d505b98b1f615",
+            "executable_sha256": "5e081c7e35d3a9fd5257dc0304a674704a3b56a03b23b2fb47e87a81fe262b0f",
+            "time_text": "peak_kib=4624 elapsed_s=0.02 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        },
+        "n": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/n/thread.c",
+          "source_sha256": "2ff0f7f39fde956f32282e5633e8ba11faa13e22eed206af620aba2a6d5bef7b",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5131,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/thread.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/thread.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/thread.compile.time",
+            "time_text": "peak_kib=15440 elapsed_s=0.14 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5131,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/thread.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/thread.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/thread.native.time",
+            "stdout_sha256": "b8364ec9a21c996f54cd2c5cd1e0d79371ded9b2c1bdd345fc9d505b98b1f615",
+            "executable_sha256": "94b6c8ed12bf49e6cb72f1fa7e1917c6409bd3386cf6769b9db171c7ae6b0659",
+            "time_text": "peak_kib=4616 elapsed_s=0.02 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        }
+      },
+      "verdict": "EQUAL_ZERO"
+    },
+    {
+      "case": "mail",
+      "entry": "MailCheck\\run",
+      "sides": {
+        "b": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/b/mail.c",
+          "source_sha256": "af64d726e17357f2b2536b433a2efca93bb969c19765818145bcef79f1049b08",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5133,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/mail.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/mail.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/mail.compile.time",
+            "time_text": "peak_kib=16548 elapsed_s=0.13 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5136,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/mail.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/mail.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/mail.native.time",
+            "stdout_sha256": "8444c979572779c86bcc4ebda934d9143f3f93ce82507094882eddc87e38f2e6",
+            "executable_sha256": "f8ea16e2d4bd3273f4d4dbdd9b86bd669dde6d6ccfdcf6dafff3e8eb33754426",
+            "time_text": "peak_kib=4940 elapsed_s=0.01 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        },
+        "n": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/n/mail.c",
+          "source_sha256": "07eb4dbb7b2ae3c8498069c037285cf5f355a501e0f45e10ab7325ccad87c2a8",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5134,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/mail.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/mail.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/mail.compile.time",
+            "time_text": "peak_kib=16584 elapsed_s=0.17 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5134,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/mail.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/mail.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/mail.native.time",
+            "stdout_sha256": "8444c979572779c86bcc4ebda934d9143f3f93ce82507094882eddc87e38f2e6",
+            "executable_sha256": "1d350498d0a134a65e0c5a28650ab35511242bb07f8f484ce5f8f6f13fecd670",
+            "time_text": "peak_kib=5072 elapsed_s=0.01 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        }
+      },
+      "verdict": "EQUAL_ZERO"
+    },
+    {
+      "case": "callback",
+      "entry": "CallbackCheck\\check\\run",
+      "sides": {
+        "b": {
+          "source": "/tmp/terra-coder-f20-20261221/natives-callback/b/callback.c",
+          "source_sha256": "c8770e8093084745c8c2ab81dd7f15df7b73104ae5e5d6e0c0af19666fb46e53",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5135,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/callback.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/callback.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/callback.compile.time",
+            "time_text": "peak_kib=15544 elapsed_s=0.15 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5135,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/callback.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/callback.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/callback.native.time",
+            "stdout_sha256": "adcc41a16126bfb2ea40e6bda5559830a6efa902862ed27e9c17eff600e46d19",
+            "executable_sha256": "d7ffe74c7301905a816df898361f72923eab308603e48b2e126438f99ce30104",
+            "time_text": "peak_kib=4788 elapsed_s=0.03 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        },
+        "n": {
+          "source": "/tmp/terra-coder-f20-20261221/natives-callback/n/callback.c",
+          "source_sha256": "f6041346295c178bb173c84799c42f01a2b960614eac5f4817e3b308d2fde06b",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5135,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/callback.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/callback.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/callback.compile.time",
+            "time_text": "peak_kib=15584 elapsed_s=0.24 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5138,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/callback.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/callback.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/callback.native.time",
+            "stdout_sha256": "adcc41a16126bfb2ea40e6bda5559830a6efa902862ed27e9c17eff600e46d19",
+            "executable_sha256": "6355b1dc309bafecc677a96f8b3407f56ff3cd2b5d1a8ca10e1940e394aa3fc0",
+            "time_text": "peak_kib=4656 elapsed_s=0.04 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        }
+      },
+      "verdict": "EQUAL_ZERO"
+    },
+    {
+      "case": "running",
+      "entry": "RunningCheck\\run",
+      "sides": {
+        "b": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/b/running.c",
+          "source_sha256": "115a9edb6e81582b417bb328024c9537780fd5e811bcbcd45bbb7a2d7ae09cdf",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5144,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/running.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/running.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/running.compile.time",
+            "time_text": "peak_kib=15884 elapsed_s=0.20 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5145,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/running.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/running.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/running.native.time",
+            "stdout_sha256": "f81b3f781a7826a1910a6a50c3b4e2cc6015d56c771e1ad8cadb5b5b7f1d3236",
+            "executable_sha256": "3e1740c3164ed14b7416abe8c4683aa6e49dfaca6f858c66ae6c5517e9cadac6",
+            "time_text": "peak_kib=6400 elapsed_s=0.49 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        },
+        "n": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/n/running.c",
+          "source_sha256": "8a8d6a22c8f142d27af4af47b82cefea9180b30cda5bebd68907452c21f56774",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5146,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/running.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/running.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/running.compile.time",
+            "time_text": "peak_kib=15944 elapsed_s=0.16 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5146,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/running.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/running.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/running.native.time",
+            "stdout_sha256": "f81b3f781a7826a1910a6a50c3b4e2cc6015d56c771e1ad8cadb5b5b7f1d3236",
+            "executable_sha256": "9e6b9fd8e4da09e55748a2f6ed265d64cd56e5c9bd752b041a1e7b38fb2950a4",
+            "time_text": "peak_kib=6376 elapsed_s=0.48 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        }
+      },
+      "verdict": "EQUAL_ZERO"
+    },
+    {
+      "case": "extents",
+      "entry": "ExtentsCheck\\run",
+      "sides": {
+        "b": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/b/extents.c",
+          "source_sha256": "e18911016bf46d6ee455352dd353dd36d19222642b92f4d3368ceb49322daa57",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5141,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/extents.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/extents.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/extents.compile.time",
+            "time_text": "peak_kib=17660 elapsed_s=0.19 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 3,
+            "available_mib_before": 5141,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/extents.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/extents.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/extents.native.time",
+            "stdout_sha256": "e6fa69250ec43f1e8b174c15dac02d2404ca9e294cd749593653f841031d7b5f",
+            "executable_sha256": "db310fc199138045027ce23a64e48f3c5c0ca81a87d45397bf07c77240d1a609",
+            "time_text": "Command exited with non-zero status 3\npeak_kib=6140 elapsed_s=0.29 exit=3",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0,
+            "stdout_tail": "s8_priority_of_a_sign_is_an_extent\n  red: the head is no TYPE of an Array that the Builder knows (an extent it left as written)\nred extent cases: 1\n"
+          }
+        },
+        "n": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/n/extents.c",
+          "source_sha256": "6910272b115799c77b768d3f359a882ee7253b6ffc2ee489fe4bd232262024b9",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5143,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/extents.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/extents.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/extents.compile.time",
+            "time_text": "peak_kib=17532 elapsed_s=0.25 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 3,
+            "available_mib_before": 5145,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/extents.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/extents.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/extents.native.time",
+            "stdout_sha256": "e6fa69250ec43f1e8b174c15dac02d2404ca9e294cd749593653f841031d7b5f",
+            "executable_sha256": "d8611fbbd6729ffb5ee4a96aa0a6437d9c64a9e3c9bf5e03bf255303e1d73788",
+            "time_text": "Command exited with non-zero status 3\npeak_kib=6128 elapsed_s=0.33 exit=3",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0,
+            "stdout_tail": "s8_priority_of_a_sign_is_an_extent\n  red: the head is no TYPE of an Array that the Builder knows (an extent it left as written)\nred extent cases: 1\n"
+          }
+        }
+      },
+      "verdict": "EQUAL_NONZERO"
+    },
+    {
+      "case": "p0_square_terminal",
+      "entry": "P0SquareTerminalCheck\\run",
+      "sides": {
+        "b": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/b/p0_square_terminal.c",
+          "source_sha256": "8ef465434d8778161cf1debb8f06dd730e56f3c64b06a0e0b08660b67e559c5a",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5145,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/p0_square_terminal.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/p0_square_terminal.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/p0_square_terminal.compile.time",
+            "time_text": "peak_kib=21484 elapsed_s=0.20 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5140,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/p0_square_terminal.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/p0_square_terminal.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/p0_square_terminal.native.time",
+            "stdout_sha256": "8f1fe2742ce4c0351793419d73984b3329910980085f0c3e1e7f52ae52ac50e0",
+            "executable_sha256": "b1a2504c591d66a64e37092fdc17c02742860b9b560c0dfb904be4c9e25d8c00",
+            "time_text": "peak_kib=5020 elapsed_s=0.02 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        },
+        "n": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/n/p0_square_terminal.c",
+          "source_sha256": "fe74c604de1f14f5ee05703db7a716f09d02ae6e43e574d22479ce2273aad204",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5140,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/p0_square_terminal.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/p0_square_terminal.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/p0_square_terminal.compile.time",
+            "time_text": "peak_kib=21532 elapsed_s=0.27 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5145,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/p0_square_terminal.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/p0_square_terminal.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/p0_square_terminal.native.time",
+            "stdout_sha256": "8f1fe2742ce4c0351793419d73984b3329910980085f0c3e1e7f52ae52ac50e0",
+            "executable_sha256": "41d40e7a771cffad1c95c150c545349a6863a5ef37e63c26057887e5de3204f6",
+            "time_text": "peak_kib=5036 elapsed_s=0.02 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        }
+      },
+      "verdict": "EQUAL_ZERO"
+    },
+    {
+      "case": "conversion",
+      "entry": "ConversionCheck\\run",
+      "sides": {
+        "b": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/b/conversion.c",
+          "source_sha256": "4ff3bd5ee293c1590db9ef88f4eb6ed8c23395811034b46da37420a02a6dcb1a",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5145,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/conversion.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/conversion.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/conversion.compile.time",
+            "time_text": "peak_kib=10292 elapsed_s=0.16 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5146,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/conversion.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/conversion.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/conversion.native.time",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "executable_sha256": "73e35b5e064108ca8253ee143c8d9a6742becd31c4b2ec2aef9244c97495c72c",
+            "time_text": "peak_kib=2876 elapsed_s=0.01 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        },
+        "n": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/n/conversion.c",
+          "source_sha256": "bce61ed824a934f2eca95fc7e543dbb3b10b715534647b0d10b9359492f3f093",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5145,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/conversion.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/conversion.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/conversion.compile.time",
+            "time_text": "peak_kib=10472 elapsed_s=0.11 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5145,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/conversion.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/conversion.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/conversion.native.time",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "executable_sha256": "377ccc3f7e9c2c15fef5ac3f3e469b7932f874095857ccd4f756edf34fc46008",
+            "time_text": "peak_kib=2876 elapsed_s=0.01 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        }
+      },
+      "verdict": "EQUAL_ZERO"
+    },
+    {
+      "case": "memory",
+      "entry": "MemoryCheck\\run",
+      "sides": {
+        "b": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/b/memory.c",
+          "source_sha256": "38b07b34fb509de36c329cf2636e3b10b7a2c117299cc43bf7755d66fdbebded",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5145,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/memory.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/memory.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/memory.compile.time",
+            "time_text": "peak_kib=14076 elapsed_s=0.12 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5136,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/b/memory.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/b/memory.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/b/memory.native.time",
+            "stdout_sha256": "a3a59f85f4e2aca9165c00c2c5da7dbf61f5f82bf4b7ba7a4357c09e2cae8327",
+            "executable_sha256": "38b576e51459089e756b7810a32e3c579aaf9ad0f59ff0630460a3cb29878ebe",
+            "time_text": "peak_kib=3920 elapsed_s=0.02 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        },
+        "n": {
+          "source": "/tmp/terra-coder-f20-20261221/natives/n/memory.c",
+          "source_sha256": "9d27df82ac57e1e060149094d41ba388febc0833c522b38d64fe1dc4f7fdb79c",
+          "compile": {
+            "exit": 0,
+            "available_mib_before": 5137,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/memory.compile.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/memory.compile.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/memory.compile.time",
+            "time_text": "peak_kib=14184 elapsed_s=0.15 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          },
+          "native": {
+            "exit": 0,
+            "available_mib_before": 5127,
+            "stdout": "/tmp/terra-coder-f20-20261221/natives-full/n/memory.native.stdout",
+            "stderr": "/tmp/terra-coder-f20-20261221/natives-full/n/memory.native.stderr",
+            "time": "/tmp/terra-coder-f20-20261221/natives-full/n/memory.native.time",
+            "stdout_sha256": "a3a59f85f4e2aca9165c00c2c5da7dbf61f5f82bf4b7ba7a4357c09e2cae8327",
+            "executable_sha256": "60f91c965aef67d25a647ffd1f64ec6adc4adacb0fcd5264277a09771ba7482a",
+            "time_text": "peak_kib=3924 elapsed_s=0.02 exit=0",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0
+          }
+        }
+      },
+      "verdict": "EQUAL_ZERO"
+    }
+  ],
+  "complete": true,
+  "equal_zero": 24,
+  "equal_nonzero": 2,
+  "different": 0,
+  "unavailable": 0,
+  "provenance": {
+    "before_commit": "f20f1280eabf1b8e1464acd68474194c9a53e4e6",
+    "candidate_arena_share": "42c8bff32",
+    "full_before_archive_paths": [
+      "lmx-dev",
+      "tests",
+      "tools"
+    ],
+    "note": "temporary paths may be removed after results are read; input C and stdout digests remain below"
+  }
+}

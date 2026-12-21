@@ -1899,6 +1899,25 @@ Walk:
             if: LowerOut\text_lmx_to_int\add(text alias_typedef) != 0
                 return: 1
             return: 0
+        # the two C strings that name the method called and its input, for the read of a place of the graph: `"Group\\method", "input"` (the names of the callee of the binding and the input of state want_name; empty where there are none)
+        graph_names:
+            arena :@KernelArena state\arena
+            callee :@KernelLmx state\bind_callee
+            if: LowerOut\text_char_to_int\put(text '"') != 0
+                return: 2
+            if: callee != 0 && callee\parent != 0
+                group_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) callee\parent))
+                method_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) callee))
+                if: group_name != 0 && method_name != 0
+                    if: LowerOut\text_lmx_to_int\add(text group_name) != 0 || LowerOut\text_word_to_int\add(text "\\\\") != 0 || LowerOut\text_lmx_to_int\add(text method_name) != 0
+                        return: 2
+            if: LowerOut\text_word_to_int\add(text "\", \"") != 0
+                return: 2
+            if: state\want_name != 0 && LowerOut\text_lmx_to_int\add(text state\want_name) != 0
+                return: 2
+            if: LowerOut\text_char_to_int\put(text '"') != 0
+                return: 2
+            return: 0
         written_type:
             arena :@KernelArena state\arena
             if: state\want_head != 0
@@ -3656,9 +3675,7 @@ Walk:
     # THE BRIDGE OF THE CALLBACK CARRIER, until the Python bootstrap leaves: while generation 1 is the bootstrap, the kernel keeps `sys.c\callback(entry payload)`, `c.lmx_callback_arm|disarm|done|release|call` and `c.lmx_callback_posix`
     # (the bootstrap gives them its own C runtime), and the walk maps them for the translator's route to the methods of the module Callback: the groups `state_label_to_ref_lmx` and the branches of `call`, `framed`, `path`, `named` that
     # name `callback` and `routine`. This table of names leaves in the same commit as the bootstrap, when the kernel lines become the LMX calls (Callback carrier make, Callback packet run, arm, disarm, done, retire; the thread routine
-    # Callback thread_entry posix) and the mapping goes (the lead, 21 December). THE ARENA OF A PACKET (P2-CALLBACK-CARRIER, section 4: `maker\make(arena entry payload)`, the arena is an input; row 10: the packet is
-    # freed before the context of its arena): `sys.c\callback(entry payload)` is the call Callback carrier make(arena entry payload), the arena being the input named `arena` of the method that holds the call, the arena
-    # that the payload was just made in (thread.lm2 open_context, running_work.lm2, process_deadline.lm2); a call site that has no input named `arena` is refused with that name (callback_arena), never guessed (the lead, 21 December).
+    # Callback thread_entry posix) and the mapping goes (the lead, 21 December).
     state_label_to_int:
         state :@WalkState
         label :@KernelLmx
@@ -4711,7 +4728,7 @@ Walk:
             state\top := state\top - 1U
             if: outcome != 0 || state\callee = 0
                 return: Walk\state_form_to_int\note(state "call_target")
-            # in the code of the root only, `Thread\ref_lmx\current()` is the one runtime parameter of R0, the Thread that the stub hands it and enters (Stub start: the Thread is the current one from there to finish, for every method): the root reads it as its formal `thread`
+            # in the code of the root only, `Thread\ref_lmx\current()` is the one runtime parameter of R0, the Thread that the stub hands it (item 6a: nothing is made current): written as its formal `thread`
             if: state\r0 != 0 && state\method\parent = 0
                 current_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) state\callee))
                 current_group :@KernelLmx Names\arena_address\lookup(arena (cast: (@) state\callee\parent))
@@ -4893,16 +4910,6 @@ Walk:
                 values[index] := 0
                 index := index + 1U
             next :size_t 0U
-            # THE BRIDGE of the carrier (see the sentence over state_label_to_ref_lmx): the first input of Callback carrier make, the arena, is the input named arena of the site; the actuals fill the others
-            bridge :int 0
-            # (a call of the method written in the kernel names all three inputs: the bridge is the operator's two actuals)
-            if: length(holder) = 2U && saved = Walk\state_name_to_ref_lmx\path(state Names\arena_bytes_count\intern(arena "Callback\\carrier\\make" 21U))
-                bridge := 1
-                next := 1U
-                state\wanted := Names\arena_bytes_count\intern(arena "arena" 5U)
-                state\found := 0
-                if: Walk\state_to_int\find(state) != 1
-                    return: Walk\state_form_to_int\note(state "callback_arena")
             ordered :int 1
             k :size_t 0U
             while: k < length(holder)
@@ -4952,11 +4959,6 @@ Walk:
                     return: Walk\state_form_to_int\note(state "autofill_formal")
                 if: at != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
                     return: 2
-                if: bridge != 0 && at = 0U
-                    if: LowerOut\text_word_to_int\add(text "arena") != 0
-                        return: 2
-                    at := at + 1U
-                    continue
                 # a `required` input that no actual supplies: «For a direct call the translator refuses a call that does not supply a `required` input» (html LMX_semantics 1171)
                 if: values[at] = 0 && needed[at] != 0
                     state\wanted := formal_name
@@ -5292,7 +5294,7 @@ Walk:
             if: place_type = 0 && place_text = 0
                 return: Walk\state_form_to_int\note(state "graph_place_none")
             read_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_to_ref")
-            graph_call :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "item_to_ref_lmx" "graph")
+            graph_call :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "item_to_ref_lmx" "program")
             current_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Thread" "ref_lmx")
             if: read_call = 0
                 return: Walk\state_form_to_int\note(state "graph_place_read")
@@ -5369,8 +5371,9 @@ Walk:
             state\path_owner := 0
             if: node = 0
                 return: Walk\state_form_to_int\note(state "graph_place_owner")
-            read_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_to_ref")
-            graph_call :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "item_to_ref_lmx" "graph")
+            # THE PLACE IS READ FROM THE PROGRAM'S GRAPH, whatever Thread is current: «Граф — опубликованное состояние программы. Запись в него видна всем следующим чтениям … Незаполненный вход вызова читает своё место графа» (the author, 20 December, LMX_blog/2026-12-20-graph-is-built-before-native-code.md:36). `current()` is the Thread that runs; the graph it holds as the program's is the one the place stands in
+            read_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_method_input_to_ref")
+            graph_call :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "item_to_ref_lmx" "program")
             current_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Thread" "ref_lmx")
             if: read_call = 0
                 return: Walk\state_form_to_int\note(state "graph_place_read")
@@ -5405,7 +5408,12 @@ Walk:
                     child := child\parent
                     climbed := climbed + 1U
                 number :size_t Records\arena_list_child_to_size_t\position(arena child\parent child)
-                if: LowerOut\text_number_to_int\write(text number) != 0 || LowerOut\text_word_to_int\add(text "U)") != 0
+                if: LowerOut\text_number_to_int\write(text number) != 0 || LowerOut\text_word_to_int\add(text "U, ") != 0
+                    return: 2
+                # the place may be missing from the graph: the read says so loudly, with the method and the input it was made for (state bind_callee and want_name)
+                if: Walk\state_text_to_int\graph_names(state text) != 0
+                    return: 2
+                if: LowerOut\text_char_to_int\put(text ')') != 0
                     return: 2
                 if: step + 1U < depth
                     if: LowerOut\text_word_to_int\add(text ", ") != 0

@@ -2389,11 +2389,19 @@ Reader:
                 return: 0
             b :char text[index - 1U]
             return: Text\value\is_field_space(b) = 0 && b != ',' && b != ';' && b != '(' && b != '[' && b != '{' && b != ':'
-        # whether what stands at `index` is glued to what ends before it: that is no space, separator, closing bracket or comment, which are what lets a sign be a suffix
+        # whether what stands at `index` is glued to what ends before it: that is no space, separator, closing bracket or comment, which are what lets a sign be a suffix.
+        # A Mix mark that stands at `index` is passed over as if absent (LMX_grammar 2.8.1: a mark between a sign and the next word must not glue them), so the byte
+        # after the marks decides: `@{ q } lmx` is spaced, `@{q}lmx` is glued. A mark that is not closed is text, as it is everywhere else
         glued_after:
-            if: index >= stop
+            size_t: after := index
+            while: after < stop && text[after] = '{'
+                closed :size_t Scan\text_end_index_start_to_size_t\mark_end(text stop after)
+                if: closed = 0U
+                    break
+                after := closed
+            if: after >= stop
                 return: 0
-            a :char text[index]
+            a :char text[after]
             return: Text\value\is_field_space(a) = 0 && a != ',' && a != ';' && a != ')' && a != ']' && a != '}' && a != '#'
     ---
     state_at_stop_past_to_int:
@@ -2491,10 +2499,16 @@ Reader:
             if: value = 0
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
             size_t: made := 0U, j := body
-            # a malformed escape that stands before a mark (`\{`) keeps its backslash in the value; the Writer writes a literal that has a mark after it, not an atom
-            # with a backslash, so such a mark is not written yet (99) where it is found
-            int: bad := 0
-            size_t: bad_at := 0U
+            # a malformed escape that stands before a brace (`\{`) keeps its backslash in the value, and the brace after it is no mark of the string (LMX_grammar 2.8.3:
+            # a candidate the Reader does not write is no mark; the string stands whole with its backslash kept, and no string refuses for a mark). Its position is kept
+            # in bad_mask, one byte for each byte of the value, so that each such candidate is passed over and none is read as a mark
+            bad_mask :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch past - at + 1U 1U))
+            if: bad_mask = 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            size_t: clear := 0U
+            while: clear < past - at + 1U
+                bad_mask[clear] := 0
+                clear := clear + 1U
             while: j < body_end
                 if: raw != 0 || text[j] != '\\'
                     value[made] := text[j]
@@ -2506,8 +2520,7 @@ Reader:
                 code :long Literal\text_end_index_universal\escape(text, body_end, @j, @universal)
                 if: code = -1 || j = before
                     if: before + 1U < body_end && text[before + 1U] = '{'
-                        bad := 1
-                        bad_at := made + 1U
+                        bad_mask[made + 1U] := 1
                     value[made] := '\\'
                     made := made + 1U
                     j := before + 1U
@@ -2534,8 +2547,10 @@ Reader:
                     passed := passed + 1U
                     k := k + 1U
                     continue
-                if: bad != 0 && k = bad_at
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a backslash before a mark of a string")
+                # a brace after a malformed escape is no mark: the string stands whole with its backslash kept, and the candidate is passed over
+                if: bad_mask[k] != 0
+                    k := closed
+                    continue
                 if: Reader\state_at_open_closed_to_int\attach(state value k closed) != 0
                     return: 1
                 k := closed

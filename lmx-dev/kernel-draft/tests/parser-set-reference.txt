@@ -784,12 +784,10 @@ tests/parser/current/string_mark_comment.lmxstructure fields=1
 tests/parser/current/string_mark_quote_inside.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""a{b \" c}d""
-== 123 52 131 0 0 0 0 0 0
+== 123 52 80 0 0 0 0 0 0
 tests/parser/current/string_mark_backslash_brace.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""a\{b}c""
-      MIX at 2 structure fields=1
-        atom "b"
 == 124 50 90 0 0 0 0 0 0
 tests/parser/current/string_mark_disabled_item.lmxstructure fields=2
   atom "%"

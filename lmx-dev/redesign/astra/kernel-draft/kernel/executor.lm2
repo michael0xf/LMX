@@ -243,16 +243,20 @@ Executor:
             canonical :@KernelArena (cast: (@KernelArena) (fields\canonical)@)
             if: Ownership\arena\releasable(parent_arena) != 0 || Ownership\arena\releasable(canonical) != 0
                 return: 0
-            # R0's executor token may remain until the final release.
+            # R0's executor token may remain until the final release, and the packet of the arena's own activation context (a carrier's packet is a root of its arena until its Thread closes the
+            # context: P2-CALLBACK-CARRIER row 10; the packet of the bootstrap's C runtime is no root): any other root refuses
             arena :@KernelArena (cast: (@KernelArena) (fields\arena)@)
             roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-            held :@KernelLmx (cast: (@KernelLmx) (roots\execution_roots)@)
-            if: held != (cast: (@KernelLmx) (fields\root_token)@)
-                return: 0
-            if: held = 0
-                return: 1
-            link :@KernelLinkFields (cast: (@KernelLinkFields) held\storage)
-            return: (link\next)@ = 0
+            row :@KernelLmx (cast: (@KernelLmx) (roots\execution_roots)@)
+            own :@KernelLmx 0
+            if: arena\context != 0 && arena\context\packet != 0 && Arena\arena_address\owns_value(arena, (cast: (@byte) arena\context\packet)) != 0
+                own := Callback\packet_to_ref_KernelLmx\token((cast: (@KernelLmx) arena\context\packet))
+            while: row != 0
+                if: row != (cast: (@KernelLmx) (fields\root_token)@) && row != own
+                    return: 0
+                link :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
+                row := (cast: (@KernelLmx) (link\next)@)
+            return: 1
         ---
     bit:
         stop :int 1

@@ -173,7 +173,7 @@ ParserOutputCheck:
             return: depth_graph()
         # each sample is read by the Reader, and its graph, printed by GraphDump, is compared with the structure the grammar gives: 2.8.1 (each {...} after a word
         # is a Mix mark, a separate document), 6.1 (the scope \ is a value of its own), 5.5 (the square brackets of an expression are a square). A sample the
-        # grammar refuses (`<` and `>` are binary signs with no left operand: trees and heads) is checked for its refusal, 207. literals and records (Luna's slice)
+        # operations refuse is checked for its refusal (heads: 34, `>` waits for its right operand when its bracket closes; the mark after `>` stays among the fields, LMX_grammar 2.8.1); trees is accepted, and its graph is checked, the marks standing as the grammar places them. literals and records (Luna's slice)
         # and depth (a Mix mark beside an operation, 15.12: the placement is open) keep their P0 sections until their owners decide
         samples:
             @char:
@@ -189,6 +189,7 @@ ParserOutputCheck:
                 calls_expected
                 squares_expected
                 paths_expected
+                trees_expected
             words := "D{ x{ a + b } p \\ field f{ g ( ) ( a b ) } }"
             literals := "D{ x{ 5 0x1f 010 10U 1.5 'c' L'd' \"a\\nb\" } }"
             calls := "D{ f{ a ,, c } g{ } h{ a b } }"
@@ -198,6 +199,8 @@ ParserOutputCheck:
             # written. GraphDump writes a declaration record as its Frame, so these refused cases also stay as written.
             trees := "D{ int{ x f{ } } @char{ s \"ab\" } < [ ] int >{ a [ 1 2 ] } char{ c 300 } uint{ v - 1 } bool{ b 2 } @int{ p 0 } }"
             heads := "D{ @Model{ m } < [ n + 1 ] int >{ a } }"
+            # the graph of trees: `<` takes @char and the empty square, `>` takes int and char, the marks stay among the fields (LMX_grammar 2.8.1)
+            trees_expected := "structure fields=2\n  atom \"D\"\n  MIX structure fields=13\n    atom \"int\"\n    MIX structure fields=3\n      atom \"x\"\n      atom \"f\"\n      MIX structure fields=0\n    frame head=\"<\" body=structure fields=2\n      frame head=\"@\" body=structure fields=1\n        atom \"char\"\n      Square structure fields=0\n    MIX structure fields=2\n      atom \"s\"\n      atom \"\"ab\"\"\n    frame head=\">\" body=structure fields=2\n      atom \"int\"\n      atom \"char\"\n    MIX structure fields=2\n      atom \"a\"\n      Square structure fields=2\n        atom \"1\"\n        atom \"2\"\n    MIX structure fields=2\n      atom \"c\"\n      atom \"300\"\n    atom \"uint\"\n    MIX structure fields=1\n      frame head=\"-\" body=structure fields=2\n        atom \"v\"\n        atom \"1\"\n    atom \"bool\"\n    MIX structure fields=2\n      atom \"b\"\n      atom \"2\"\n    frame head=\"@\" body=structure fields=1\n      atom \"int\"\n    MIX structure fields=2\n      atom \"p\"\n      atom \"0\"\n"
             paths := "D{ a \\ b{ 1 } }"
             words_expected := "structure fields=2\n  atom \"D\"\n  MIX structure fields=7\n    atom \"x\"\n    MIX structure fields=1\n      frame head=\"+\" body=structure fields=2\n        atom \"a\"\n        atom \"b\"\n    atom \"p\"\n    atom \"\\\"\n    atom \"field\"\n    atom \"f\"\n    MIX structure fields=3\n      atom \"g\"\n      structure fields=0\n      structure fields=2\n        atom \"a\"\n        atom \"b\"\n"
             calls_expected := "structure fields=2\n  atom \"D\"\n  MIX structure fields=6\n    atom \"f\"\n    MIX structure fields=3\n      atom \"a\"\n      PositionalSkip atom \"\"\n      atom \"c\"\n    atom \"g\"\n    MIX structure fields=0\n    atom \"h\"\n    MIX structure fields=2\n      atom \"a\"\n      atom \"b\"\n"
@@ -213,9 +216,11 @@ ParserOutputCheck:
                 return: 13
             if: named_text\matches("records" records) = 0
                 return: 14
-            if: sample_refused\matches(arena "trees" trees 207) = 0
+            if: sample_graph\matches(arena "trees" trees trees_expected) = 0
                 return: 15
-            if: sample_refused\matches(arena "heads" heads 207) = 0
+            # the operations' own rule, by its message «an operation waits for its second operand when its bracket or line closes» (code 34; the mark rule uses
+            # the same number for `){` and `}{` only, not for a sign): `>` has no right operand, and the same with the mark after it passed over
+            if: sample_refused\matches(arena "heads" heads 34) = 0
                 return: 16
             if: sample_graph\matches(arena "paths" paths paths_expected) = 0
                 return: 18

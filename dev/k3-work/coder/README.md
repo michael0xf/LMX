@@ -22,6 +22,61 @@ binding of compiled methods comes after it). Its record is «THE TOOL» below. (
 message is the one of my share of 14:30 by my mistake; 7f7489522 has the same files and the right message. The same mistake once more at
 6a4bdeef1, the share of 21:40: its message is the one of the share before it; the share that follows has the right one. Lesson 44.)
 
+## THE TOOL AS IT STANDS (WIP, 20 December, 23:45: **red**)
+
+The tool, its commands and its proof are written, and the first build stands: the kernel with them is translated by the Python bootstrap
+(97–130 s, 887 MiB at the peak) and runs by the pinned TinyCC. **The second build is not through yet.** Three times the bootstrap refused
+the code the tool wrote, and each refusal is mended: (1) 22:55, `a continued bounded line must be deeper than its opening line`: the
+closing parenthesis of a command, the `U` of two actuals and a space were not written; (2) 23:05, `vertical call actuals are outside the
+bootstrap subset`: the code of a group stood under a label `build:` while the group was called by its own name — the code of a group
+stands under a label and is called by it (`GraphBuilt_nootuild`), as in the kernel; (3) 23:25, `an unreached CODE call`: the second
+build called `GraphBuilt_0…42` while a class is named by the number of its source (to 112). The run with the three is going. The numbers
+of the kernel's own graph are not measured yet. This section goes before the design of the first version («THE TOOL: THE FIRST DESIGN»
+below), which it supersedes.
+
+| the file | what it holds |
+| --- | --- |
+| `kernel-3/kernel/graph_tool.lm2` | `GraphTool`, another writer over `GraphWalk`. `GraphTool\arena_structure_name_cut_out_refused\write(arena structure name cut out @refused)`: the source of one class `<name>` into the `LowerText` out, the code that builds an exact copy of the Structure in an arena that has started; 0, or the number of a refusal (`GraphTool\refusal`: memory 1, name 2, type 3, parent 4, text 5, array 6, pointer 7, value 8, wide 9) with the cell refused in `refused@`. |
+| `kernel-3/kernel/graph_put.lm2` | `GraphPut`, the commands the written code calls. A command is the constructors of the kernel in order (`Graph\arena_parent_count\create`, `Records\arena_description_source\write`, `Records\arena_description\fresh`, `Records\arena_description_parent_count\create`, `Graph\arena_owner_index_value\put`, `Names\arena_address_record\bind`) and what no one constructor of the kernel does: the cell kept at its number in `values`, put into the slot of its owner and named, in one call. 0 where done, 1 where a step fails. |
+| `kernel-3/kernel/layout.lm2` | BASE's file and three records after it: `GraphToolTable` (the addresses met and their numbers), `GraphToolPart` (a method begun: its body and the place it began at), `GraphToolState`. |
+| `kernel-3/tests/graph_tool.lm2` | the proof in two builds (below). |
+| `notes/old-route-reader-differ.md` | for haiku: the 154 graphs whose reading by the route of the old road (his two writer forms) differs from main's — 142 of the parser set, 11 samples of the stream, the single trip — each with its place and its line. |
+
+**The code the tool writes.** One class, `GraphBuilt_<n>`, for one graph (the name is the caller's); the code of a group stands under
+a label and is called by it:
+
+- `start\build(arena)` makes three tables: `values` (the copy of the cell of number k stands at `values[k + 1]`; the root at `values[0]`;
+  the numbers are those of `GraphWalk`), `names` (one record a spelling, by `Names\arena_bytes_count\intern`; filled by
+  `spellings\fill`), `held` (the TYPE descriptions that are neither of the system set nor primaries, by the intern of `Types`; filled by
+  `types\fill`); it calls `root\build` and gives `(cast: (@KernelLmx) values[0])`.
+- `root\build` makes the root (its parent: 0, the root of the arena, or a cell of the graph; its count of cells), then calls
+  `part_<k>\build` for every Structure at depth 1. `part_<k>\build` holds the commands of the cells of that Structure and of the
+  Structures under it down to the cut: the cut is the greatest depth at which a Structure begins a method of its own.
+- A cell is one line: `if: GraphPut\<command>(arena values <number>U <owner>U <slot>U names <name>U held <type>U …) != 0` and
+  `return: 1` under it. A TYPE is a number: 0..32 the system TYPE at that offset of the namespace; 33..61 a primary; from 100 a
+  description of `held` by its number less 100. A name is the number of its spelling in `names`; 0 is no name.
+- The commands: `make` (the root), `structure`, `word` (a record of no bytes), `null`, `pointer` (to the copy of a cell met before, by its
+  number), `again` (a cell met before), `string`, `<type>_value\put` (23 integer types), `real4`, `real8`, `real16` (a real by its
+  bytes, the least significant first).
+
+**The proof** (`tests/graph_tool.lm2`), two builds, both by the Python bootstrap in the VM: build 1 is `GraphToolCheck\make`: every path
+of the file `GT_SOURCES` is read by `Platform\path_out_count\read`, read as `sys.fromLmx` reads (the Reader, the Builder), the graph is
+given to the tool, and the class it writes goes to `GT_OUT` as `graph_built_<n>.lm2`; at its end: the sources, those written, those
+passed over, the ms of the tool, the bytes. Build 1 also writes `graph_tool_run.lm2`, the class `GraphToolRun`: build 2 is
+`GraphToolRun\run`, translated with the classes written. It reads the same sources, calls `GraphBuilt_n\start\build(arena)` in the arena
+of the graph, compares the copy with the graph by `Pair\arena_left_right_rules\equal` and asks that none of its four rules was used (so the
+equality is exact; a copy alike by a rule only is a failure), then calls it once more in an arena of its own and says the time of both. End: `cases`, `alike`, `read and build ms`, `start ms, the same arena`, `start ms, an arena of its own`, `graph tool: PASS`.
+
+**The numbers so far** (the 113 sources of the pair as single files, cut 1, 22:55, build 1): the tool took 15 ms for them all and wrote
+43 classes (3,203 lines, 138,632 bytes; the smallest 1,497 bytes); 42 sources are passed over (the Reader refuses a single file of
+them); 28 are refused by the tool: 19 by `name` (a Structure bound as a name: a composite name), 6 by `type` (an Array: a string of
+integers, a string of `wchar_t`), 3 by `pointer` (the digits record of a big number, `99999999999999999999` and `1e999`: a cell no slot
+of the graph holds).
+
+**Next:** the second build green on these sources; the kernel's one source (`/tmp/k3-coder-gate/tool/one/list` in the VM: 119 files
+read as one, 3,250,728 bytes) at cut 0, 1, 2 for the three numbers (the length of the code; the translator and TinyCC on it; the start in
+the same arena and in an arena of its own); then the questions to the lead with the numbers.
+
 ## THE ORDER AND THE DECISIONS OF THE AUTHOR (20 December, by the lead)
 
 - «Не надо никакие настройки нигде хранить -- Live Graph сохраняется toLmx и из него же восстанавливается … мы его реализуем
@@ -36,7 +91,8 @@ message is the one of my share of 14:30 by my mistake; 7f7489522 has the same fi
   for it); **toLmx with the proof of the pair is my present piece**; the tool that builds a graph in memory without parsing is mine right
   after it, and its shape waits for the page of fable_pc: «надо написать тулзу которая _принимает готовый LMX граф_ … и создает LMX код
   который уже строит точную копию исходного графа -- всё». Its test: the sources read by `sys.fromLmx`, the graph given to the tool, the
-  code it made translated and run, the copy compared with the first graph by `alike`.
+  code it made translated and run, the copy compared with the first graph by `alike`. **The state of the tool is in «THE TOOL AS IT
+STANDS» above.**
 - «cut toLmx in two from the start: the walk (which cell comes next, its kind, its name, a value met before) and the writer of a form. No
   general framework for it, only that the walk does not print.»
 - **The brackets (the lead, 14:35).** «The parser retains every group» (html/LMX_grammar.en.md:1244): a bracket is a node, so toLmx writes
@@ -58,8 +114,9 @@ TEST in tests/, called by its own program. CARE: the texts of single records tha
 
 ## The files
 
-What the folder holds now: `BASE`, this record, and two files that are not of the kernel's tree. The files of the tool come here as
-they are written (`kernel-3/kernel/…`: a path that begins with `kernel-3/` lands under `lmx-dev/` in a checkout of a run).
+What the folder holds now: `BASE`, this record, the files of the tool («THE TOOL AS IT STANDS»: `kernel-3/kernel/graph_tool.lm2`,
+`kernel-3/kernel/graph_put.lm2`, `kernel-3/kernel/layout.lm2`, `kernel-3/tests/graph_tool.lm2`, `notes/old-route-reader-differ.md`) and
+two files that are not of the kernel's tree. A path that begins with `kernel-3/` lands under `lmx-dev/` in a checkout of a run.
 
 | the file | what it holds |
 | --- | --- |
@@ -84,7 +141,7 @@ they are written (`kernel-3/kernel/…`: a path that begins with `kernel-3/` lan
 
 Not in this folder any more: `stub.lm2` with the pieces of the Thread (main's now), the probes of the stub, the scratch tests `zc*.lm2`.
 
-## THE TOOL (the author's: a graph in, LMX code that builds its copy)
+## THE TOOL: THE FIRST DESIGN (21:30; superseded by «THE TOOL AS IT STANDS» above, kept for what was read of the kernel)
 
 **The order** (the lead, 20 December, after the pair): «you go to the author's TOOL now (a graph in, LMX code that builds its exact copy out; its test:
 sources by fromLmx, the code made, translated and run, the copy cell by cell with `alike` exact, no numeral rule). The binding of compiled methods
@@ -418,6 +475,38 @@ sorted, joined by `;`, with no `;` at the end) and the Python bootstrap, which t
     `bal.py` of the scratch says whether every line holds whole brackets before a run is started.
 46. A native that dies (exit 139) loses what it had on its output: the output is buffered when it goes to a file. `c.fflush(c.NULL)` after
     a line that must be seen, as the tests do.
+47. The steps of `GraphWalk`: `over` 0, `begin` 1, `leaf` 2, `end` 3, `short` -1. The loop is `step > 0`, and `end` is no cell: at it
+    `walk\place` is still the Structure that closed, which taken for a cell writes its command a second time.
+48. A formal and a method of one group cannot share a name, nor a local and a formal; there is no recursion in the subset of the
+    bootstrap; a local of another method is not visible («unknown name»): a formal.
+49. Read a file before Write or Edit after a change of the context.
+50. An out-parameter of a record pointer: the formal is `:@@` and the local of the caller `: @ 0`, assigned `(cast: (@) x)` in the
+    callee («cannot supply @@KernelLmx to @KernelLmx» otherwise).
+51. The bootstrap says one refusal at a run, 97–166 s each. `arity_check.py` (the actuals of every call against the formals of its group)
+    and `gen_check.py` (the shape of every line of the code the tool wrote) of the scratch go before a run.
+52. A cell of the number n of the walk has its copy at `values[n + 1]`: the root is not numbered.
+53. `Types\…\intern` and `…\find` take `arena` once (the class path names the kinds).
+54. Sources are `.lm2` (`*.lmx` finds nothing).
+55. An environment variable does not pass from Git Bash into WSL: the arguments of the script do.
+56. A list of sources holds paths: each file is read by `Platform\path_out_count\read` before the Reader; a path line given as a source is
+    refused by all.
+57. A file of the kernel alone is refused by the Reader (code 207): the kernel is one source of all its files, two line breaks between
+    two (`mk_one_source.sh` of the scratch).
+58. `GraphTool\arena_item\kind` answers 32 for the primary structure TYPE (the first slot of the namespace of the system TYPEs wins): a
+    check of a Structure against 36 refused every one of them (67 sources).
+59. In the code the tool writes every actual of `size_t` carries its `U`, and a space follows it: a number written after another without
+    it is one expression («a continued bounded line must be deeper than its opening line», at the next line); a command closes its
+    parenthesis before ` != 0`.
+60. The code of a group with formals stands under a label and is called by it, `Class\group\label`, as the kernel writes it. With the
+    label and a call by the group's name the bootstrap says «vertical call actuals are outside the bootstrap subset» (the label is read
+    as a call under the method); without the label «DATA declares no result» (the group with `return:` is read as DATA).
+61. The bytes of a real are one actual each, with its `U`.
+62. A brace in a string literal of the code is an octal escape (the Printer writes a `{` that a `}` follows so too).
+63. A class the tool wrote is named by the number of its source among all the sources of the list, not among those written: the
+    second build calls the classes by the numbers the first build wrote (an unreached class is «role discovery is unsupported for an
+    unreached CODE call to an unclassified block»).
+64. A share is asked for when the lead asks (23:00: «share the tool's state as it stands … red is fine, then hourly»): the record says
+    what stands and what does not, with the numbers there are.
 
 ## The runs
 

@@ -11,3 +11,11 @@ Written against BASE (607c39bb7). Steps 1 to 4 of the leaving of the old road ar
 What is still refused in the 14 carrier cases is not the carrier: the declaration with a PATH TYPE (`entry :@Calls\Host`) is read by the Reader as three atoms (Haiku's mend), and the `c.` cast TYPE of the L1 writer (Haiku's bridge 1).
 
 The inventory of the old road: `OLD-ROAD-INVENTORY.md` (its steps are done).
+
+## The one-pass walk (21 December)
+
+- `kernel/walk.lm2` + `kernel/layout.lm2`: the scan of a list of the CODE no longer reads it from its first cell for every name: `ScopeIndex` (layout) holds, for a list of 16 cells or more, the cells that declare each name, made at the first search of the list and kept in `state\scopes` (32 lists at once, the least recently used goes); `Walk\state_container_to_ref_index\get`, `state_index_to_int` (fill, cell), `state_container_cell_to_int\visit` (the one cell read as before), `state_slot_kind_to_int\declaring` (what `headed` tells by the head alone). The time of one method of N statements, by the tool: N=3200 112.5 s before, 12.3 s after (N=100 9.8 s: flat).
+- The owner rule: a call from a method that is no lower than the owner of the callee's places passes them as the author says («Незаполненный вход вызова читает своё место графа»), for a group as for the module (`hidden`, `foreign`).
+- A place named by a word of the language or of C (`short`) is refused by its name: `local_is_a_word`.
+- Tests: `tests/array_commit.lm2` (`short` -> `shortened`), `tests/memory.lm2` (`independent`, `immutable` -> `first_branch`, `second_branch`).
+- Not mine, still open: Unit\state_list_key (unit.lm2:917) is the second scan of Coder's list; at the walk's level the first scan was the whole of the growth in my probe (a method of statements declaring locals).

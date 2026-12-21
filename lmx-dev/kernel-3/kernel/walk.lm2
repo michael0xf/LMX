@@ -5032,19 +5032,80 @@ Walk:
             if: LowerOut\text_char_to_int\put(text ')') != 0
                 return: 2
             return: 0
-        # the input whose cell is in state want_cell, left out by the call, read from the graph: the record of the place with a value, in a group that is not a constants group (a group of literal places only)
-        # nor holds a pointer place; the TYPE of the record as its declaration writes it. -1 where the input is no such place (the caller writes its declared value instead); 0 written; the note of the
-        # refusal or 2 where memory is short otherwise
+        # whether the body of the method that is called (state bind_callee) names the input called state want_name: «Операция получает те значения, которые действительно требуются её контракту»
+        # (html/LMX_semantics.ru.md:558). An input that the body never names is not required by its contract, so the graph is not read for it. 1 where the body names it, or where that cannot be told
+        # (no method, a body deeper than 256 levels, memory short); 0 where no cell of the body is named by it. Every cell of the body is looked at once, every level, with a stack of the walk's own
+        input_named:
+            arena :@KernelArena state\arena
+            callee :@KernelLmx state\bind_callee
+            wanted :@KernelLmx state\want_name
+            if: callee = 0 || wanted = 0 || length(wanted) = 0U
+                return: 1
+            nodes :@@ (cast: (@@) Memory\count_size\allocate(256U sizeof(size_t)))
+            positions :@size_t (cast: (@size_t) Memory\count_size\allocate(256U sizeof(size_t)))
+            if: nodes = 0 || positions = 0
+                Memory\address\free(nodes)
+                Memory\address\free(positions)
+                return: 1
+            wanted_chars :@char (cast: (@char) wanted\storage)
+            depth :size_t 1U
+            nodes[0] := (cast: (@) callee)
+            positions[0] := 0U
+            named :int 0
+            while: depth > 0U && named = 0
+                node :@KernelLmx (cast: (@KernelLmx) nodes[depth - 1U])
+                at :size_t positions[depth - 1U]
+                if: at >= length(node)
+                    depth := depth - 1U
+                    continue
+                positions[depth - 1U] := at + 1U
+                slots :@@ (cast: (@@) node\storage)
+                here :@@ slots + at
+                name :@KernelLmx Names\arena_slot\lookup(arena here)
+                if: name != 0 && name = wanted
+                    named := 1
+                if: name != 0 && named = 0 && length(name) > length(wanted)
+                    # a name that holds the input as a word of its own: a path `input\x`, a pointer step `input@`, an address `@input`, a subscript `input[i]`
+                    name_chars :@char (cast: (@char) name\storage)
+                    start :size_t 0U
+                    while: named = 0 && start + length(wanted) <= length(name)
+                        same :size_t 0U
+                        while: same < length(wanted) && name_chars[start + same] = wanted_chars[same]
+                            same := same + 1U
+                        if: same = length(wanted)
+                            left_word :int 0
+                            right_word :int 0
+                            if: start > 0U
+                                left_char :char name_chars[start - 1U]
+                                left_word := (cast: (int) ((left_char >= 'a' && left_char <= 'z') || (left_char >= 'A' && left_char <= 'Z') || (left_char >= '0' && left_char <= '9') || left_char = '_'))
+                            if: start + length(wanted) < length(name)
+                                right_char :char name_chars[start + length(wanted)]
+                                right_word := (cast: (int) ((right_char >= 'a' && right_char <= 'z') || (right_char >= 'A' && right_char <= 'Z') || (right_char >= '0' && right_char <= '9') || right_char = '_'))
+                            if: left_word = 0 && right_word = 0
+                                named := 1
+                        start := start + 1U
+                kind :int Printer\arena_place\field(arena here)
+                if: named = 0 && (kind = Printer\field\frame || kind = Printer\field\group || kind = Printer\field\square || kind = Printer\field\declaration || kind = Printer\field\disabled_group || kind = Printer\field\disabled_square)
+                    if: depth >= 256U
+                        named := 1
+                    else:
+                        nodes[depth] := (cast: (@) here@)
+                        positions[depth] := 0U
+                        depth := depth + 1U
+            Memory\address\free(nodes)
+            Memory\address\free(positions)
+            return: named
+        # the input whose cell is in state want_cell, left out by the call, read from the graph: «Незаполненный вход вызова читает своё место графа; число вместо чтения даёт только `const`» (the author, 20 December,
+        # LMX_blog/2026-12-20-graph-is-built-before-native-code.md:36): the record of the place, with a written value or with none, the TYPE of the record as its declaration writes it. -1 where the input is a
+        # place written `const` (its value stands in place of the read; the caller writes it) or a cell that is no record; 0 written; the note of the refusal or 2 where memory is short otherwise
         graph_input:
             group :@KernelLmx state\path_owner
             arena :@KernelArena state\arena
             cell :@@ state\want_cell
-            if: Printer\arena_place\field(arena cell) != Printer\field\record || WalkText\arena_group_to_int\constants(arena group) != 0
+            if: state\want_const != 0 || Printer\arena_place\field(arena cell) != Printer\field\record
                 return: -1
-            source_text :@KernelLmx WalkText\arena_slot_to_lmx\item(arena cell)
-            if: source_text = 0
-                return: 2
-            if: WalkText\arena_text_to_size_t\value_start(source_text) >= length(source_text)
+            # an input that the body of the callee never names is not required by its contract: no read is made for it, its declared value stands
+            if: input_named() = 0
                 return: -1
             saved_head :@KernelLmx state\want_head
             state\want_head := 0

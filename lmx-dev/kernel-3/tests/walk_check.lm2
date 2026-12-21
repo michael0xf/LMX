@@ -61,8 +61,8 @@ WalkCheck:
                 while: reference[space] != ' '
                     space := space + 1U
                 next :size_t (space + 1U)
-                source_bytes :size_t BindingCheck\reference_cursor\number(reference @next)
-                expected_bytes :size_t BindingCheck\reference_cursor\number(reference @next)
+                source_bytes :size_t ReferenceText\reference_cursor\number(reference @next)
+                expected_bytes :size_t ReferenceText\reference_cursor\number(reference @next)
                 reference[space] := 0
                 taken :int 0
                 if: owned != 0 && WalkCheck\text_count_name_to_int\listed(owned, owned_count, reference + at + 3U) != 0
@@ -329,13 +329,13 @@ WalkCheck:
                 written[used] := '('
                 used := used + 1U
                 if: use = 2
-                    used := ExpressionCheck\written_used_text\add(written used "pre ")
+                    used := ReferenceText\written_used_text\add(written used "pre ")
                 if: use = 3
-                    used := ExpressionCheck\written_used_text\add(written used "post ")
+                    used := ReferenceText\written_used_text\add(written used "post ")
                 if: use = 4
-                    used := ExpressionCheck\written_used_text\add(written used "?")
+                    used := ReferenceText\written_used_text\add(written used "?")
                 else:
-                    used := BindingCheck\written_at_lmx\copy(written used Operations\list_name_to_ref_lmx\sign(state\ops name))
+                    used := ReferenceText\written_at_lmx\copy(written used Operations\list_name_to_ref_lmx\sign(state\ops name))
                 inner :@@ (cast: (@@) holder\storage)
                 # an open number, and an integer taken as an address, are shown with the TYPE that the operation gives them: the two operands of an operation of two, the two branches of a conditional, are walked and decided here, a sign over
                 # an open number shows the TYPE of its own node
@@ -388,7 +388,7 @@ WalkCheck:
                     if: use = 5 && at >= 1U
                         if: stepping = 0
                             stepping := Walk\state_step_to_int\advance(state inner + at)
-                        used := BindingCheck\written_at_lmx\copy(written used Names\arena_slot\lookup(arena inner + at))
+                        used := ReferenceText\written_at_lmx\copy(written used Names\arena_slot\lookup(arena inner + at))
                         # a step with an index closes its bracket (`link[]`), a call of a method has a colon
                         stepname :@KernelLmx Names\arena_slot\lookup(arena inner + at)
                         if: stepname != 0 && length(stepname) > 1U && ((cast: (@char) stepname\storage))[length(stepname) - 1U] = '['
@@ -401,7 +401,7 @@ WalkCheck:
                         written[used] := '<'
                         used := used + 1U
                         if: state\steptype != 0 && stepping = 0
-                            used := ExpressionCheck\arena_type_written_used\spelled(arena state\steptype written used)
+                            used := ReferenceText\arena_type_written_used\spelled(arena state\steptype written used)
                         else:
                             written[used] := '?'
                             used := used + 1U
@@ -417,13 +417,13 @@ WalkCheck:
                 used := used + 1U
             else:
                 if: Names\arena_slot\lookup(arena slot) != 0
-                    used := BindingCheck\written_at_lmx\copy(written used Names\arena_slot\lookup(arena slot))
+                    used := ReferenceText\written_at_lmx\copy(written used Names\arena_slot\lookup(arena slot))
                 # a group is written by its spelling, as the typing reference writes it: `(a + b)<int>`; the line end of the printer is not part of it
                 # a literal that has no name (a character constant, `'a'`) is written by its spelling too
                 if: Printer\arena_place\field(arena slot) = Printer\field\group || (Printer\arena_place\field(arena slot) = Printer\field\literal && Names\arena_slot\lookup(arena slot) = 0)
                     spelling :@KernelLmx WalkText\arena_slot_to_lmx\item(arena slot)
                     if: spelling != 0
-                        used := BindingCheck\written_at_lmx\copy(written used spelling)
+                        used := ReferenceText\written_at_lmx\copy(written used spelling)
                         if: used > 0U && written[used - 1U] = '\n'
                             used := used - 1U
                 # a call of a method by its name is written as the step of a path is: its name, a colon and its TYPE
@@ -443,7 +443,7 @@ WalkCheck:
             written[used] := '<'
             used := used + 1U
             if: cell\type != 0
-                used := ExpressionCheck\arena_type_written_used\spelled(arena cell\type written used)
+                used := ReferenceText\arena_type_written_used\spelled(arena cell\type written used)
             else:
                 written[used] := '?'
                 used := used + 1U
@@ -545,10 +545,10 @@ WalkCheck:
                 Memory\destination_source_count\copy(got text\bytes used)
             if: outcome = 1 && state\form != 0
                 if: Memory\text\measure(state\form) >= 7U && Memory\left_right_count\compare(state\form "refused" 7U) = 0
-                    used := ExpressionCheck\written_used_text\add(got used "refused")
+                    used := ReferenceText\written_used_text\add(got used "refused")
                 else:
-                    used := ExpressionCheck\written_used_text\add(got used "nyw ")
-                    used := ExpressionCheck\written_used_text\add(got used state\form)
+                    used := ReferenceText\written_used_text\add(got used "nyw ")
+                    used := ReferenceText\written_used_text\add(got used state\form)
             got[used] := 0
             if: used = bytes && Memory\left_right_count\compare(got expected bytes) = 0
                 stats[8] := stats[8] + 1U

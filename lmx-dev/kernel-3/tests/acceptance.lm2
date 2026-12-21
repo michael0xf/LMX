@@ -35,16 +35,8 @@ DraftAcceptance:
             return: PrinterCheck\run()
         if: Memory\left_right\compare(selected "parser_random") = 0
             return: ParserRandomCheck\run()
-        if: Memory\left_right\compare(selected "binding") = 0
-            return: BindingCheck\run()
-        if: Memory\left_right\compare(selected "binding_draft") = 0
-            return: BindingDraftCheck\run()
-        if: Memory\left_right\compare(selected "expression") = 0
-            return: ExpressionCheck\run()
-        if: Memory\left_right\compare(selected "expression_draft") = 0
-            return: ExpressionDraftCheck\run()
-        if: Memory\left_right\compare(selected "typing") = 0
-            return: TypingCheck\run()
+        if: Memory\left_right\compare(selected "static_rules") = 0
+            return: StaticRulesCheck\run()
         if: Memory\left_right\compare(selected "graph_tables") = 0
             return: GraphTablesCheck\run()
         if: Memory\left_right\compare(selected "arrays") = 0

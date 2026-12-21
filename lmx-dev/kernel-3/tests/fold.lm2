@@ -35,8 +35,8 @@ FoldCheck:
                 space := space + 1U
             size_t:
                 next := space + 1U
-                source_bytes := BindingCheck\reference_cursor\number(reference @next)
-                expected_bytes := BindingCheck\reference_cursor\number(reference @next)
+                source_bytes := ReferenceText\reference_cursor\number(reference @next)
+                expected_bytes := ReferenceText\reference_cursor\number(reference @next)
             if: FoldCheck\source_count_expected_bytes_to_int\case(reference + next, source_bytes, reference + next + source_bytes, expected_bytes) = 0
                 reference[space] := 0
                 Platform\text\line("failed case:")

@@ -23,14 +23,7 @@ binding_draft	binding_draft.lm2	BindingDraftCheck\run	0
 expression	expression.lm2	ExpressionCheck\run	0	
 expression_draft	expression_draft.lm2	ExpressionDraftCheck\run	0	
 actual_attempt	actual_attempt.lm2	ActualAttemptCheck\run	0	
-lower	lower.lm2	LowerCheck\run	0	
-l1_control_flow	l1_control_flow.lm2	L1ControlFlowCheck\run	0	
-l1_binding_jump	l1_binding_jump.lm2	L1BindingJumpCheck\run	0	
-lower_control_roundtrip	lower_control_roundtrip.lm2	LowerControlRoundtripCheck\run	0	
 binding_find_compat	binding_find_compat.lm2	BindingFindCompatCheck\run	0	
-lower_draft	lower_draft.lm2	LowerDraftCheck\run	0	
-lower_run	lower_run.lm2	LowerRunCheck\run	0	
-lower_case	lower_case.lm2	LowerCaseCheck\run	0	
 typing	typing.lm2	TypingCheck\run	0	
 static	static.lm2	StaticCheck\run	0	
 graph_tables	graph_tables.lm2	GraphTablesCheck\run	0	
@@ -47,7 +40,6 @@ ownership	ownership.lm2	OwnershipCheck\run	0
 name_identity	name_identity.lm2	NameIdentityCheck\run	0	
 data_contract	data_contract.lm2	DataContractCheck\run	0	
 names_index	names_index.lm2	NamesIndexCheck\run	0	
-registry_check	registry_check.lm2	RegistryCheck\run	0	
 child	child.lm2	ChildCheck\run	0	
 callback	callback.lm2	CallbackCheck\check\run	0	
 running_message	running_message.lm2	RunningMessageCheck\run	0	
@@ -72,4 +64,3 @@ l1_receivers	l1_receivers.lm2	L1ReceiversCheck\run	0
 l1_emit_fn	l1_emit_fn.lm2	L1EmitFnCheck\run	0	
 l1_platform	l1_platform.lm2	L1PlatformCheck\run	0	
 l1_unit	l1_unit.lm2	L1UnitCheck\run	0	
-l1_callee	l1_callee.lm2	L1CalleeCheck\run	0	

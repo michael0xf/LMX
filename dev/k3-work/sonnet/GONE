@@ -1,16 +1,36 @@
-# Paths (relative to the repository root) that this folder DELETES from the tree: the shell files of the translation service and their tests (step 2 of the leaving of the old road).
-# k3_work.sh lays only files; a deletion is told here for the lead's merge and for my own runs (tools of mine remove these after laying the folder).
-lmx-dev/kernel-3/kernel/translation_worker.lm2
-lmx-dev/kernel-3/kernel/translation_result.lm2
-lmx-dev/kernel-3/kernel/translation_service.lm2
-lmx-dev/kernel-3/kernel/translation_packet.lm2
-lmx-dev/kernel-3/kernel/translation_map.lm2
-lmx-dev/kernel-3/tests/translation_map.lm2
-lmx-dev/kernel-3/tests/translation_packet_owner.lm2
-lmx-dev/kernel-3/tests/translation_packet_smoke.lm2
-lmx-dev/kernel-3/tests/translation_result.lm2
-lmx-dev/kernel-3/tests/translation_result_invalid.lm2
-lmx-dev/kernel-3/tests/translation_service.lm2
-lmx-dev/kernel-3/tests/translation_service_mail.lm2
-lmx-dev/kernel-3/tests/translation_service_start.lm2
-lmx-dev/kernel-3/tests/translation_worker.lm2
+# Paths (relative to the repository root) that this folder DELETES from the tree: step 3 of the leaving of the old road (the old lowering, the Translation module, Haiku's B: the writers read no binding log).
+# k3_work.sh lays only files; a deletion is told here for the lead's merge and for my own runs (apply_gone.sh removes these after laying the folder). Step 2's paths are gone on main (d8bbe80d0).
+lmx-dev/kernel-3/kernel/lower.lm2
+lmx-dev/kernel-3/kernel/lower_call.lm2
+lmx-dev/kernel-3/kernel/lower_callback.lm2
+lmx-dev/kernel-3/kernel/lower_control.lm2
+lmx-dev/kernel-3/kernel/lower_ref.lm2
+lmx-dev/kernel-3/kernel/lower_synth.lm2
+lmx-dev/kernel-3/kernel/lower_unit.lm2
+lmx-dev/kernel-3/kernel/lowered.lm2
+lmx-dev/kernel-3/kernel/translation.lm2
+lmx-dev/kernel-3/tests/lower.lm2
+lmx-dev/kernel-3/tests/lower_case.lm2
+lmx-dev/kernel-3/tests/lower_draft.lm2
+lmx-dev/kernel-3/tests/lower_run.lm2
+lmx-dev/kernel-3/tests/lower_control_roundtrip.lm2
+lmx-dev/kernel-3/tests/frame_name_check.lm2
+lmx-dev/kernel-3/tests/registry_check.lm2
+lmx-dev/kernel-3/tests/translation.lm2
+lmx-dev/kernel-3/tests/lower-array-actual.txt
+lmx-dev/kernel-3/tests/lower-array-address-minimal.txt
+lmx-dev/kernel-3/tests/lower-array-binding-minimal.txt
+lmx-dev/kernel-3/tests/lower-call-groups.txt
+lmx-dev/kernel-3/tests/lower-call-order.txt
+lmx-dev/kernel-3/tests/lower-reference.txt
+lmx-dev/kernel-3/tests/lower-run-reference.txt
+lmx-dev/kernel-3/tests/registry_check-reference.txt
+lmx-dev/kernel-3/tests/translation-array-receivers.txt
+lmx-dev/kernel-3/tests/translation-entries.txt
+lmx-dev/kernel-3/tests/translation-library.txt
+lmx-dev/kernel-3/tests/translation-program.txt
+lmx-dev/kernel-3/kernel/l1_callee.lm2
+lmx-dev/kernel-3/tests/l1_callee.lm2
+lmx-dev/kernel-3/tests/definition_unreached_check.lm2
+# the workflow of the macOS cross-build rode the draft translator (check_kernel_draft.py --case lower_case, c99.py --p5 and the translation-entries of the draft): nothing of it stands on the ordinary route; both its steps and the execute job die with it
+.github/workflows/c99-macos.yml

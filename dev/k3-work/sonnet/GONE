@@ -1,0 +1,16 @@
+# Paths (relative to the repository root) that this folder DELETES from the tree: the shell files of the translation service and their tests (step 2 of the leaving of the old road).
+# k3_work.sh lays only files; a deletion is told here for the lead's merge and for my own runs (tools of mine remove these after laying the folder).
+lmx-dev/kernel-3/kernel/translation_worker.lm2
+lmx-dev/kernel-3/kernel/translation_result.lm2
+lmx-dev/kernel-3/kernel/translation_service.lm2
+lmx-dev/kernel-3/kernel/translation_packet.lm2
+lmx-dev/kernel-3/kernel/translation_map.lm2
+lmx-dev/kernel-3/tests/translation_map.lm2
+lmx-dev/kernel-3/tests/translation_packet_owner.lm2
+lmx-dev/kernel-3/tests/translation_packet_smoke.lm2
+lmx-dev/kernel-3/tests/translation_result.lm2
+lmx-dev/kernel-3/tests/translation_result_invalid.lm2
+lmx-dev/kernel-3/tests/translation_service.lm2
+lmx-dev/kernel-3/tests/translation_service_mail.lm2
+lmx-dev/kernel-3/tests/translation_service_start.lm2
+lmx-dev/kernel-3/tests/translation_worker.lm2

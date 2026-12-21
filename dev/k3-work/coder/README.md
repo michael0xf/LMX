@@ -6,6 +6,8 @@
 
 **Terra, 21 December:** in the first proof driver the local `switch` is renamed `anyway_text`: the emitted C cannot use a C keyword as a local name. Its test and value are unchanged; the new spelling has not yet been run.
 
+**Terra, 21 December:** the small control found 12 index build/rebuild calls; 65,539 counts reinserted entries, not rebuild calls. The initial Fibonacci hash candidate was withdrawn before running it: Opus asked first to measure repeated identical page keys and compare them with collisions between distinct keys. No arena change is selected yet.
+
 Only the files I change, under their paths, and `BASE` with the commit of `main` they start from (AGENT_RULES.md#agent-folders; the first
 line is the full name of the commit). Every edit goes to `main` at once by `sh tools/k3_share.sh coder "<state>: …"`; the lead merges the
 folder into `lmx-dev/kernel-3` by hand, three-way from `BASE`. A run never uses the shared checkout: `sh tools/k3_work.sh run coder

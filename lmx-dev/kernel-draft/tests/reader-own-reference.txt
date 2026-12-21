@@ -991,3 +991,12 @@ structure fields=1
   frame head="x" body=structure fields=2
     atom ""{a ?}""
     atom "y"
+== dash_fence_separate_mark 12 79 0
+a
+--- {m}
+b
+structure fields=3
+  atom "a"
+  MIX structure fields=1
+    atom "m"
+  atom "b"

@@ -791,6 +791,12 @@ Reader:
             if: from < content && Scan\text_end_index_start_to_int\comment_at(text content from) != 0
                 if: Reader\state_list_text_count_to_int\comment(state top text + (from + 1U) content - from - 1U) != 0
                     return: 1
+            # the Mix markup that the fence line carries stands in the list of its level, before the Structure the fence opens: each mark is a field of top
+            # (LMX_grammar 2.6.1, the author's sentence on what may follow a fence)
+            if: from < content && text[from] = '{'
+                state\at := from
+                if: Reader\state_stop_to_int\elements(state lend) != 0
+                    return: 1
             marked :@ReadList Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\anon 0 level + 1U)
             if: marked = 0
                 return: 1
@@ -829,7 +835,7 @@ Reader:
                 return: -1
             return: (cast: (int) level)
         # whether the line is a fence of dashes, a marker (grammar 16): 3 to 80 dashes, then spaces and perhaps a comment (1); 0 where it is not one; -1 where it is refused: more than
-        # 80 dashes (code 25), text after the dashes (code 26: only the fence, spaces and a comment may stand on the line), or a Mix mark after them (not written yet)
+        # 80 dashes (code 25), text after the dashes (code 26: only the fence, spaces and a comment may stand on the line), or Mix markup after them, read after the fence (LMX_grammar 2.6.1)
         fence:
             text :@char state\text
             size_t: i := first
@@ -844,8 +850,25 @@ Reader:
                 i := i + 1U
             if: i >= stop || Scan\text_end_index_start_to_int\comment_at(text stop i) != 0
                 return: 1
+            # what follows the fence may be horizontal whitespace, a comment and separately attached Mix markup (the author's sentence, LMX_grammar 2.6.1: «It can be
+            # followed by horizontal whitespace, a `#` comment and separately attached Mix markup»): each mark stands among spaces and closes on this line; the fence
+            # closes as a fence, and item reads the marks after it as their own fields. A mark that goes on over several lines is not written yet (-2)
             if: text[i] = '{'
-                return: -1
+                size_t: k := i
+                while: k < stop
+                    if: Text\value\is_horizontal_space(text[k]) != 0
+                        k := k + 1U
+                        continue
+                    if: Scan\text_end_index_start_to_int\comment_at(text stop k) != 0
+                        break
+                    if: text[k] != '{'
+                        Reader\state_code_at_message\refuse(state 26 first "dash delimiter line must contain only the dash fence, whitespace, or a line comment")
+                        return: -1
+                    closed :size_t Scan\text_end_index_start_to_size_t\mark_end(text stop k)
+                    if: closed = 0U
+                        return: -2
+                    k := closed
+                return: 1
             Reader\state_code_at_message\refuse(state 26 first "dash delimiter line must contain only the dash fence, whitespace, or a line comment")
             return: -1
         # A line with fields: its level, the comment lines before it, the lists it closes and opens, its fields. A Frame it opened with fields on its line takes the later
@@ -854,8 +877,10 @@ Reader:
             if: Scan\text_end_index_start_to_int\level_dot_at(state\text stop first) != 0
                 return: Reader\state_code_at_message\refuse(state 99 first "form not written yet: a level dot")
             fenced :int fence()
-            if: fenced < 0
-                return: Reader\state_code_at_message\refuse(state 99 first "form not written yet: a dash fence with a Mix mark after it")
+            if: fenced = -1
+                return: 1
+            if: fenced = -2
+                return: Reader\state_code_at_message\refuse(state 99 first "form not written yet: a Mix mark that goes on over several lines")
             # a run of three or more = or * that begins a line opens a block text or a raw comment (grammar 19, 2.7); a semicolon that begins a line goes on with the line above it
             if: (state\text[first] = '=' || state\text[first] = '*') && first + 2U < stop && state\text[first + 1U] = state\text[first] && state\text[first + 2U] = state\text[first]
                 return: Reader\state_code_at_message\refuse(state 99 first "form not written yet: a block text or a raw comment")

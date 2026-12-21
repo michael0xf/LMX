@@ -227,7 +227,7 @@ def main() -> int:
             if head and head.group(1) not in NOT_A_STRUCTURE and head.group(1)[0].isupper():
                 caller = head.group(1)
             for found in CALL.finditer(line):
-                calls[found.group(1) + found.group(2)].append((file.name, number, caller))
+                calls[(found.group(1) + found.group(2)).lower()].append((file.name, number, caller))
 
     # the calls a module makes to its own groups, written without the module's name (`rule\\no_name(...)` inside L1Callee)
     for file in files:
@@ -245,7 +245,7 @@ def main() -> int:
                 if line.lstrip(" ").startswith("#"):
                     continue
                 if bare.search(line):
-                    calls[module + method].append((file.name, number, module))
+                    calls[(module + method).lower()].append((file.name, number, module))
 
     out: list[str] = []
     reached: list[str] = []
@@ -310,7 +310,9 @@ def main() -> int:
             out.append("| method in the unit | called from (file:line, in the module of the caller) |")
             out.append("| --- | --- |")
             for method in held:
-                who = sorted(set(calls.get(module + method, [])))
+                # a method written with its module at its head (L1Callee\text) is called by the path that the module writes once
+                key_method = method[len(module) + 1:] if method.startswith(module + "\\") else method
+                who = sorted(set(calls.get((module + key_method).lower(), [])))
                 by_file: dict[str, list[int]] = defaultdict(list)
                 for called_in, number, caller in who:
                     by_file["%s (%s)" % (called_in, caller)].append(number)

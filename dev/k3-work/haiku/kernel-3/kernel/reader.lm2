@@ -1458,6 +1458,19 @@ Reader:
                                 k := k + 1U
                             if: k >= stop || text[k] = '}' || text[k] = ')' || text[k] = ']' || text[k] = ',' || text[k] = ';' || Text\value\is_line_break(text[k]) != 0
                                 return: Reader\state_code_at_message\refuse(state 34 at "a depth dot with its group and no operation after it")
+                    # a depth dot with a group and an operation after it (`.(0)+`) is the depth modifier that is not written yet, under its own name
+                    if: at + 1U < stop && text[at + 1U] = '('
+                        return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a depth dot with an operation after its group")
+                    # a dot standing alone, with a space before it and a space, a mark or the end after it, is the atom `.` (grammar 433); a mark after it stays among the fields (2.8.1)
+                    # the spaces before the dot run back to a word or a closer of the same line: a dot after the line's start or after another dot is a level dot (431)
+                    size_t: before := at
+                    while: before > 0U && Text\value\is_horizontal_space(text[before - 1U]) != 0
+                        before := before - 1U
+                    if: before > 0U && before < at && text[before - 1U] != '.' && Text\value\is_line_break(text[before - 1U]) = 0 && (at + 1U >= stop || Text\value\is_line_break(text[at + 1U]) != 0 || Text\value\is_field_space(text[at + 1U]) != 0 || text[at + 1U] = '{')
+                        state\at := at + 1U
+                        if: Reader\state_at_past_to_int\word(state at at + 1U) != 0
+                            return: 1
+                        return: 0
                     return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a dot that no word holds")
                 if: text[at] = '%'
                     return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a percent sign")

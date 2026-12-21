@@ -27,9 +27,8 @@ include: "<stddef.h>"
 # вычислять»): `+ - * /`, the prefix `+ -`, the six comparisons and `! && ||`. Its result is open: a record of the decimal family over ldouble, named by the exact decimal (`0.3`, `3.0`, `1e30`), whose value is that
 # spelling read at ldouble precision; a place reads the digits of the name at its own precision (Types arena_type_record_negate). A division by zero, a quotient that is no finite decimal (`1 / 3.0`), a coefficient beyond
 # 64 bits, a number that does not fit an ldouble, `% << >> & ^ | ~` of a floating number, and every operand with a suffix or a TYPE stay as read (C evaluates float and double in the precision of the target). A conditional
-# whose condition is a known number is its selected arm: an arm that is an open number becomes the finished record of its value, as the result of every operation of the fold is — an operation whose operands are
-# all such numbers is computed exactly, and its result is such a number again (LMX_semantics #primitive-graph-values, the sentence beside 654); an arm that is no open number (a record that stands already, a word, a
-# number with a suffix or a TYPE, a character constant) stays as it is, with its own value and TYPE, and the arm that is not selected is not read (docs/spec/TERNARY_AND_SLICES.en.md: «The method obtains the condition and only the selected arm»).
+# whose condition is a known number is its selected arm, as it stands: a bare numeral is the record the reader made of it at the reading (the one constructor), and anything else keeps its own record or spelling, with
+# its own value and TYPE, and the arm that is not selected is not read (docs/spec/TERNARY_AND_SLICES.en.md: «The method obtains the condition and only the selected arm»).
 Fold:
     import: @layout
     list_to_int:
@@ -131,27 +130,47 @@ Fold:
                         result\type := Types\arena_to_ref_lmx\integer(arena)
                     Static\arena_code_operand_result_to_int\wrapped(arena code first result)
             else:
-                if: Fold\list_slot_value_to_int\known(list cells + 1U second) != Static\states\known || second\type = wide
-                    return: 0
-                if: second\floating != 0
-                    return: real()
-                if: first\type = 0 && second\type = 0
-                    Static\arena_code_left_right_result_to_int\exact(arena code first second result)
-                else:
-                    # an open number beside a typed one is of the first TYPE that holds its value
-                    if: first\type = 0
-                        first\type := Fold\arena_value_to_ref_lmx\carrier(arena first)
-                    if: second\type = 0
-                        second\type := Fold\arena_value_to_ref_lmx\carrier(arena second)
-                    if: first\type = 0 || second\type = 0
+                # the logical signs: the left side decides where it can, and then the right one is not
+                # read, as in C (Static logical): a false left of && and a true left of || give the
+                # result, an open integer, alone; a left that does not decide leaves the answer to the
+                # right, whose value the flow below reads
+                shortcut :int 0
+                if: code = Static\operators\logical_and || code = Static\operators\logical_or
+                    # the left side decides where it can, and then the right one is not read, as in C
+                    # (Static logical) — unless the right side holds a call: the record would take the
+                    # call out of the program, and the fold does not take a call out (the reader's own
+                    # reference: a logical whose right side is a call stays whole)
+                    nocall :int Fold\list_slot_to_int\callfree(list cells + 1U)
+                    said :int (cast: (int) (first\magnitude != 0ULL))
+                    if: code = Static\operators\logical_and && said = 0 && nocall != 0
+                        shortcut := 1
+                        result\state := Static\states\known
+                    if: code = Static\operators\logical_or && said != 0 && nocall != 0
+                        shortcut := 1
+                        result\state := Static\states\known
+                        result\magnitude := 1ULL
+                if: shortcut = 0
+                    if: Fold\list_slot_value_to_int\known(list cells + 1U second) != Static\states\known || second\type = wide
                         return: 0
-                    # a comparison and a logical sign are an int; a shift is the promoted left side; the others, the usual arithmetic conversions of the two sides
-                    result\type := Types\arena_to_ref_lmx\integer(arena)
-                    if: code = Static\operators\shift_left || code = Static\operators\shift_right
-                        result\type := Static\arena_type_to_ref_lmx\promoted(arena first\type)
-                    if: code = Static\operators\add || code = Static\operators\subtract || code = Static\operators\multiply || code = Static\operators\divide || code = Static\operators\remainder || code = Static\operators\bit_and || code = Static\operators\bit_xor || code = Static\operators\bit_or
-                        result\type := Static\arena_left_right_to_ref_lmx\arithmetic(arena first\type second\type)
-                    Static\arena_code_left_right_result_to_int\wrapped(arena code first second result)
+                    if: second\floating != 0
+                        return: real()
+                    if: first\type = 0 && second\type = 0
+                        Static\arena_code_left_right_result_to_int\exact(arena code first second result)
+                    else:
+                        # an open number beside a typed one is of the first TYPE that holds its value
+                        if: first\type = 0
+                            first\type := Fold\arena_value_to_ref_lmx\carrier(arena first)
+                        if: second\type = 0
+                            second\type := Fold\arena_value_to_ref_lmx\carrier(arena second)
+                        if: first\type = 0 || second\type = 0
+                            return: 0
+                        # a comparison and a logical sign are an int; a shift is the promoted left side; the others, the usual arithmetic conversions of the two sides
+                        result\type := Types\arena_to_ref_lmx\integer(arena)
+                        if: code = Static\operators\shift_left || code = Static\operators\shift_right
+                            result\type := Static\arena_type_to_ref_lmx\promoted(arena first\type)
+                        if: code = Static\operators\add || code = Static\operators\subtract || code = Static\operators\multiply || code = Static\operators\divide || code = Static\operators\remainder || code = Static\operators\bit_and || code = Static\operators\bit_xor || code = Static\operators\bit_or
+                            result\type := Static\arena_left_right_to_ref_lmx\arithmetic(arena first\type second\type)
+                        Static\arena_code_left_right_result_to_int\wrapped(arena code first second result)
             if: result\state != Static\states\known
                 return: 0
             # an open value that no TYPE holds (a negative one below the least long long) stays as it was read
@@ -203,10 +222,13 @@ Fold:
                 return: 0
             slot@ := made
             return: 1
-        # a conditional of three positions whose condition is a known number is its selected arm: an arm that is an open number (a bare numeral of the rows from 1 to 6) becomes the finished record of its
-        # value, as the result of every operation of the fold is (such a number again); an arm that is no open number (a record that stands already, a word, a number with a suffix or a TYPE, a character
-        # constant) stays as it is, whether the other arm is known or not, and the arm that is not selected is not read (docs/spec/TERNARY_AND_SLICES.en.md). The condition is true where it is not zero. A
-        # condition that is not known keeps the conditional. 1 where the arm or its record is in the cell, 0 where the conditional stays
+        # a conditional of three positions whose condition is a known number is its selected arm, as it
+        # stands: a bare numeral is the record the reader made of it at the reading (the one constructor),
+        # and anything else — a spelling the exact form does not hold, a number with a suffix or TYPE, a
+        # character constant, a word, a record a computation left — stands as it is, whether the other arm
+        # is known or not; the arm that is not selected is not read (docs/spec/TERNARY_AND_SLICES.en.md).
+        # The condition is true where it is not zero. A condition that is not known keeps the conditional.
+        # 1 where the arm is in the cell, 0 where the conditional stays
         chosen:
             arena :@KernelArena list\arena
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
@@ -310,9 +332,11 @@ Fold:
                 Static\arena_record_result_to_int\literal(arena held value)
                 if: value\state != Static\states\known
                     return: value\state
-                # a record of the decimal family is an open number that an operation made, and a character constant is a number as it is written: both are open; a wide character constant is not read
+                # a record of a family of the one table (decimal, octal, hex) is an open number that the
+                # reading or an operation made, and a character constant is a number as it is written: all
+                # are open; a wide character constant is not read
                 family :@KernelLmx Types\value_to_ref_lmx\family(held)
-                if: family = Types\arena_to_ref_lmx\decimal(arena)
+                if: family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\octal(arena) || family = Types\arena_to_ref_lmx\hex(arena)
                     value\type := 0
                 if: family = Types\arena_to_ref_lmx\quoted(arena)
                     if: value\type = Literal\arena_spelled\system(arena "wchar_t")
@@ -717,4 +741,30 @@ Fold:
                 spelling := Names\arena_bytes_count\intern(arena buffer (cast: (size_t) made))
             Memory\address\free(buffer)
             return: spelling
+    ---
+    list_slot_to_int:
+        list :@OperationList
+        slot :@@
+        return: int
+        # whether the cell at slot, and everything under it, holds no call: a Frame whose name is no
+        # sign of the table is a call, and the fold does not take a call out of the program, so the
+        # value of a logical sign decides past it never. A record, a spelling, a word, a group and
+        # the frames of the signs of the table hold none. 1 where no call stands under the cell,
+        # 0 where one does
+        callfree:
+            arena :@KernelArena list\arena
+            held :@byte (cast: (@byte) slot@)
+            if: Types\value_to_ref_lmx\family(held) != Types\arena_to_ref_lmx\structure(arena)
+                return: 1
+            holder :@KernelLmx (cast: (@KernelLmx) held)
+            name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) holder))
+            if: name != 0 && Operations\list_name_to_ref_sign\row(list name) = 0
+                return: 0
+            cells :@@ (cast: (@@) holder\storage)
+            at :size_t 0U
+            while: at < length(holder)
+                if: Fold\list_slot_to_int\callfree(list cells + at) = 0
+                    return: 0
+                at := at + 1U
+            return: 1
 end: Fold

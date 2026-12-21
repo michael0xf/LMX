@@ -3,7 +3,9 @@ include: "<stddef.h>"
 # The stream of P0 (design stage-2-parser, PORT step 3). Each case of parser-stream-reference.txt
 # (lmx-dev/redesign/sonnet/parser-port/parser_stream_samples.py) is read whole, byte by byte, by sevens and in two parts
 # split at every place; each reading prints as the former P0 printed the tree, or as its refusal. Then the places where
-# a reading waits, and files.
+# a reading waits, and files. The two exact numbers of dot_numbers follow the one canonical name of the record
+# (the lead, 21 December: the rule, not the former style — the formatting of the spelling is not kept), so the
+# reference holds the plain forms 500.0 and 713000000000.0 where the former printed 5e+02 and 7.13e+11.
 ParserStreamCheck:
     import: @layout
     return: int
@@ -131,8 +133,8 @@ ParserStreamCheck:
                 if: document = 0
                     return: 5
                 size_t: at := 0U, take := first
-                status :int P0Support\step\more
-                while: status = P0Support\step\more
+                status :int Parser\step\more
+                while: status = Parser\step\more
                     if: take > size - at
                         take := size - at
                     if: Parser\document_bytes_count_complete\parse_append(document, source + at, take, at + take = size) != 0
@@ -218,13 +220,13 @@ ParserStreamCheck:
                 return: 70
             size_t: offset := 0U, line := 0U
             phase :int 0
-            if: Parser\document_bytes_count_complete\parse_append(document "a:\n    b" 8U 0) != 0 || Parser\document_to_int\parse_continue(document) != P0Support\step\more
+            if: Parser\document_bytes_count_complete\parse_append(document "a:\n    b" 8U 0) != 0 || Parser\document_to_int\parse_continue(document) != Parser\step\more
                 return: 71
-            if: Parser\document_offset_line_phase_to_int\stream_wait_place(document @offset @line @phase) != 1 || offset != 3U || line != 2U || phase != P0Support\phase\layout
+            if: Parser\document_offset_line_phase_to_int\stream_wait_place(document @offset @line @phase) != 1 || offset != 3U || line != 2U || phase != Parser\phase\layout
                 return: 72
-            if: Parser\document_bytes_count_complete\parse_append(document "\n===\nx" 6U 0) != 0 || Parser\document_to_int\parse_continue(document) != P0Support\step\more
+            if: Parser\document_bytes_count_complete\parse_append(document "\n===\nx" 6U 0) != 0 || Parser\document_to_int\parse_continue(document) != Parser\step\more
                 return: 73
-            if: Parser\document_offset_line_phase_to_int\stream_wait_place(document @offset @line @phase) != 1 || offset != 9U || line != 3U || phase != P0Support\phase\fence
+            if: Parser\document_offset_line_phase_to_int\stream_wait_place(document @offset @line @phase) != 1 || offset != 9U || line != 3U || phase != Parser\phase\fence
                 return: 74
             if: Parser\document_bytes_count_complete\parse_append(document "\n===\n" 5U 1) != 0 || Parser\document_to_int\parse_continue(document) != 0
                 return: 75

@@ -2090,6 +2090,32 @@ Reader:
                     return: literal
             if: Literal\text_count\literal(text count) != 0
                 if: Scan\text_end_index_start_to_int\number_at(text count 0U) != 0
+                    # a bare numeral the exact form of which the one constructor holds is its record at once,
+                    # bound to its canonical name (one name, not two: a read `2` and a computed `2` are the
+                    # same record with the same name, and formatting is not kept — the author, 7 Dec; so
+                    # `0.50` is `0.5` and `1e2` is `100`). The exact form holds nothing that is rounded: a
+                    # numeral it refuses keeps the spelling as written, a record of literal_spelling with its
+                    # digits (03 numeric operand), and so does a numeral with a suffix
+                    made :@byte Numbers\arena_text_count_to_ref_byte\automatic(state\arena text count)
+                    if: made != 0
+                        place :@char (cast: (@char) Memory\count_size\allocate(96U 1U))
+                        if: place = 0
+                            Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                            return: 0
+                        named :int Numbers\arena_record_buffer_count_to_int\name(state\arena made place 96U)
+                        if: named = 0
+                            Memory\address\free(place)
+                            Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                            return: 0
+                        word :@KernelLmx Names\arena_bytes_count\intern(state\arena place (cast: (size_t) named))
+                        Memory\address\free(place)
+                        if: word = 0
+                            Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                            return: 0
+                        if: Names\arena_address_record\bind(state\arena made word) != 0
+                            Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                            return: 0
+                        return: made
                     numeric :@KernelLmx Names\arena_bytes_count\intern(state\arena text count)
                     if: numeric = 0
                         Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")

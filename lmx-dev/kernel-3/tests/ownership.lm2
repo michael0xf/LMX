@@ -409,25 +409,25 @@ OwnershipCheck:
             @KernelArena:
                 source := canonical_to_ref_KernelArena\plain(canonical)
                 destination := canonical_to_ref_KernelArena\plain(canonical)
-            immutable :@KernelLmx arena_number\create(source 73)
-            if: source = 0 || destination = 0 || immutable = 0
+            frozen :@KernelLmx arena_number\create(source 73)
+            if: source = 0 || destination = 0 || frozen = 0
                 return: 201
             eternal_roots :@KernelLmx Graph\arena_parent_count\create(source 0 1U)
             if: eternal_roots = 0
                 return: 201
             root_slots :@@ (cast: (@@) eternal_roots\storage)
-            root_slots[0] := immutable
-            shared :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(source destination immutable eternal_roots)
-            if: shared != immutable
+            root_slots[0] := frozen
+            shared :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(source destination frozen eternal_roots)
+            if: shared != frozen
                 return: 202
-            if: Retention\arena_branch\check(source immutable) != 0
+            if: Retention\arena_branch\check(source frozen) != 0
                 return: 203
-            original :@@ (cast: (@@) immutable\storage)
-            if: Arena\arena_address\owns_value(source, (cast: (@byte) original[0])) = 0 || Arena\arena_address\owns_address(source, (cast: (@byte) immutable\storage) + 1U) = 0
+            original :@@ (cast: (@@) frozen\storage)
+            if: Arena\arena_address\owns_value(source, (cast: (@byte) original[0])) = 0 || Arena\arena_address\owns_address(source, (cast: (@byte) frozen\storage) + 1U) = 0
                 return: 204
             collector :@KernelLmx Graph\arena_parent_count\create(source 0 3U)
             collected :@@ (cast: (@@) collector\storage)
-            collected[0] := immutable
+            collected[0] := frozen
             collected[1] := original[0]
             physical :@ original[0]
             collected[2] := RuntimeRecords\arena_value_to_ref_ref\make(source physical)
@@ -435,7 +435,7 @@ OwnershipCheck:
             if: copied = 0 || copied = collector
                 return: 205
             @@: copy_slots := (cast: (@@) copied\storage), retained_pointer := (cast: (@@) copy_slots[2])
-            if: copy_slots[0] != immutable || copy_slots[1] != original[0] || retained_pointer@ != original[0]
+            if: copy_slots[0] != frozen || copy_slots[1] != original[0] || retained_pointer@ != original[0]
                 return: 206
             bad :@KernelLmx arena_number\create(source 5)
             foreign :@int RuntimeRecords\arena_value_to_ref_int\make(destination 9)
@@ -461,8 +461,8 @@ OwnershipCheck:
                 grandchild := arena_to_ref_lmx\owner(grand_arena)
             if: Thread\arena_parent_child\add(old_arena old_parent child) != 0 || Thread\arena_parent_child\add(child_arena child grandchild) != 0
                 return: 302
-            immutable :@KernelLmx arena_number\create(old_arena 91)
-            if: Retention\arena_branch\check(old_arena immutable) != 0
+            frozen :@KernelLmx arena_number\create(old_arena 91)
+            if: Retention\arena_branch\check(old_arena frozen) != 0
                 return: 303
             @KernelLmx:
                 child_graph := arena_to_ref_lmx\graph(child_arena)
@@ -470,10 +470,10 @@ OwnershipCheck:
             @@:
                 child_slots := (cast: (@@) child_graph\storage)
                 grand_slots := (cast: (@@) grand_graph\storage)
-                original := (cast: (@@) immutable\storage)
-            child_slots[0] := immutable
+                original := (cast: (@@) frozen\storage)
+            child_slots[0] := frozen
             child_slots[1] := original[0]
-            grand_slots[0] := immutable
+            grand_slots[0] := frozen
             if: Reparent\child_proposed\preflight(child new_parent) != Reparent\status\owner_refused
                 return: 306
             if: Thread\child_parent\move(child new_parent) != Thread\status\owner_refused || Thread\parent_child\contains(old_parent child) = 0 || Thread\item_to_size_t\count(new_parent) != 0U
@@ -481,7 +481,7 @@ OwnershipCheck:
             if: Reparent\child_proposed\prepare(child new_parent) != 0
                 return: 308
             materialized :@KernelLmx (cast: (@KernelLmx) child_slots[0])
-            if: materialized = immutable || materialized = 0 || grand_slots[0] != materialized || Arena\arena_address\owns_value(child_arena, (cast: (@byte) materialized)) = 0
+            if: materialized = frozen || materialized = 0 || grand_slots[0] != materialized || Arena\arena_address\owns_value(child_arena, (cast: (@byte) materialized)) = 0
                 return: 309
             materialized_slots :@@ (cast: (@@) materialized\storage)
             if: child_slots[1] != materialized_slots[0] || materialized_slots[1] != materialized || Arena\arena_address\owns_value(child_arena, (cast: (@byte) materialized)) = 0
@@ -574,17 +574,17 @@ OwnershipCheck:
                 child := arena_to_ref_lmx\owner(child_arena)
             if: Thread\arena_parent_child\add(parent_arena parent child) != 0
                 return: 402
-            immutable :@KernelLmx arena_number\create(parent_arena 110)
-            if: Retention\arena_branch\check(parent_arena immutable) != 0
+            frozen :@KernelLmx arena_number\create(parent_arena 110)
+            if: Retention\arena_branch\check(parent_arena frozen) != 0
                 return: 403
             graph :@KernelLmx arena_to_ref_lmx\graph(child_arena)
             slots :@@ (cast: (@@) graph\storage)
-            slots[0] := immutable
+            slots[0] := frozen
             absent :@ slots[1]
             if: Reparent\child\preflight(child) != Reparent\status\owner_refused || Reparent\child\prepare(child) != 0
                 return: 404
             prepared :@KernelLmx (cast: (@KernelLmx) slots[0])
-            if: prepared = immutable || Arena\arena_address\owns_value(child_arena, (cast: (@byte) prepared)) = 0 || Thread\item_to_ref_lmx\parent(child) != parent || arena_to_ref_lmx\graph(child_arena) != graph
+            if: prepared = frozen || Arena\arena_address\owns_value(child_arena, (cast: (@byte) prepared)) = 0 || Thread\item_to_ref_lmx\parent(child) != parent || arena_to_ref_lmx\graph(child_arena) != graph
                 return: 405
             if: Reparent\child\preflight(child) != 0
                 return: 406
@@ -610,19 +610,19 @@ OwnershipCheck:
             @KernelLmx:
                 graph := Graph\arena_parent_count\create(arena 0 3U)
                 item := Message\arena_graph\plain(arena graph)
-                immutable := arena_number\create(creator 123)
-            if: item = 0 || immutable = 0 || Retention\arena_branch\check(creator immutable) != 0
+                frozen := arena_number\create(creator 123)
+            if: item = 0 || frozen = 0 || Retention\arena_branch\check(creator frozen) != 0
                 return: 502
-            @@: source := (cast: (@@) immutable\storage), slots := (cast: (@@) graph\storage)
-            slots[0] := immutable
+            @@: source := (cast: (@@) frozen\storage), slots := (cast: (@@) graph\storage)
+            slots[0] := frozen
             slots[1] := source[0]
             absent :@ slots[2]
-            if: Reparent\arena_item_view\preflight(arena item arena) != Reparent\status\invalid || slots[0] != immutable
+            if: Reparent\arena_item_view\preflight(arena item arena) != Reparent\status\invalid || slots[0] != frozen
                 return: 503
             if: Reparent\arena_item_view\preflight(arena item creator) != Reparent\status\owner_refused || Reparent\arena_item_view\prepare(arena item creator) != 0
                 return: 504
             copied :@KernelLmx (cast: (@KernelLmx) slots[0])
-            if: copied = 0 || copied = immutable || Arena\arena_address\owns_value(arena, (cast: (@byte) copied)) = 0
+            if: copied = 0 || copied = frozen || Arena\arena_address\owns_value(arena, (cast: (@byte) copied)) = 0
                 return: 505
             copied_slots :@@ (cast: (@@) copied\storage)
             if: copied_slots[1] != copied || slots[1] != copied_slots[0] || Reparent\arena_item_view\preflight(arena item arena) != 0

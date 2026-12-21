@@ -90,6 +90,20 @@ L1UnitCheck:
                 return: 0
         ---
         checks:
+            # a control head is printed as the C form of its control (section 7m): l1_jump(done) is a goto, l1_label(done) a label, and
+            # no head is left in the text as a call
+            control_declarations :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "include: \"<stdio.h>\"\n"))
+            control_methods :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "external:\n    return: int\n    main:\n        l1_jump(done)\n        l1_label(done)\n        return: 0\n"))
+            if: control_declarations = 0 || control_methods = 0
+                return: 240
+            control_text :@char L1Unit\write(arena := arena, declarations := control_declarations, methods := control_methods, source := "control.lm2", every := 1)
+            if: control_text = 0
+                return: 241
+            if: c.strstr(control_text "goto lm_l1_label_done;") = 0 || c.strstr(control_text "lm_l1_label_done: ;") = 0 || c.strstr(control_text "l1_label(") != 0 || c.strstr(control_text "l1_jump(") != 0
+                Platform\text\line(control_text)
+                Memory\address\free(control_text)
+                return: 242
+            Memory\address\free(control_text)
             # the three parts in order: the header of the declarations, the statics, a blank line, and the functions (static
             # for Clock\ticks, which is not exported; the external group's method keeps its written name)
             declarations :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "include: \"<stdio.h>\"\n"))

@@ -486,3 +486,109 @@ L1Graph:
                 return: L1Graph\assign_target\of(arena first_cell)
             return: L1Graph\cell_name\lookup(arena first_cell)
     ---
+    # the visibility of a control name at a statement, from the graph alone (section 7m): a name is visible when a declaration before the
+    # statement names it, in its list and in the enclosing blocks up to the method (each block read up to the cell that holds the block
+    # below it), or when a member of the Structure that holds the method has that name (the old lookup started from that group)
+    # 1 visible, 0 absent, -2 invalid
+    control_visible:
+        arena :@KernelArena
+        code :@KernelLmx
+        list :@KernelLmx
+        slot :@@
+        name :@KernelLmx
+        return: int
+        visible:
+            if: arena = 0 || code = 0 || list = 0 || slot = 0 || name = 0
+                return: -2
+            if: control_rooted\of(code := code, list := list) = 0
+                return: -2
+            @KernelLmx: current := list
+            limit :@@ slot
+            reached :int 0
+            size_t: hops := 0U
+            while: current != 0 && hops < 64U
+                count :size_t L1Graph\slots\count(current)
+                at :size_t 0U
+                while: at < count
+                    cell :@@ L1Graph\slot_at\address(current at)
+                    if: cell = limit
+                        break
+                    @KernelLmx: declared := control_declared\of(arena := arena, cell := cell)
+                    if: declared != 0 && control_same\test(a := declared, b := name) != 0
+                        return: 1
+                    at := at + 1U
+                if: current = code
+                    reached := 1
+                    break
+                @KernelLmx: parent := current\parent
+                if: parent = 0
+                    return: -2
+                holder :@@ 0
+                held :size_t 0U
+                while: held < L1Graph\slots\count(parent)
+                    pcell :@@ L1Graph\slot_at\address(parent held)
+                    pvalue :@KernelLmx pcell@
+                    if: pvalue = current
+                        holder := pcell
+                        break
+                    held := held + 1U
+                if: holder = 0
+                    return: -2
+                limit := holder
+                current := parent
+                hops := hops + 1U
+            if: reached = 0
+                return: -2
+            @KernelLmx: holds := code\parent
+            if: holds != 0
+                members :size_t L1Graph\slots\count(holds)
+                member :size_t 0U
+                while: member < members
+                    mcell :@@ L1Graph\slot_at\address(holds member)
+                    if: control_same\test(a := L1Graph\cell_name\lookup(arena mcell), b := name) != 0
+                        return: 1
+                    member := member + 1U
+            return: 0
+    ---
+    # the name a cell declares, for a declaration only (a typed declaration or a typed block); a call or a statement declares nothing
+    control_declared:
+        arena :@KernelArena
+        cell :@@
+        return: @KernelLmx
+        of:
+            if: cell = 0
+                return: 0
+            if: L1Graph\declaration_type\record(arena cell) = 0 && L1Graph\declaration_cell\is(arena cell) = 0
+                return: 0
+            return: L1Graph\declaration_name\lookup(arena cell)
+    ---
+    control_same:
+        a :@KernelLmx
+        b :@KernelLmx
+        return: int
+        test:
+            if: a = 0 || b = 0 || length(a) != length(b)
+                return: 0
+            if: Memory\left_right_count\compare((cast: (@char) a\storage) (cast: (@char) b\storage) length(a)) != 0
+                return: 0
+            return: 1
+    ---
+    # the chain of parents from list reaches the method group code without a cycle (the rooted check of the binding control)
+    control_rooted:
+        code :@KernelLmx
+        list :@KernelLmx
+        return: int
+        of:
+            @KernelLmx: slow := list, fast := list
+            while: slow != code
+                if: slow = 0
+                    return: 0
+                slow := slow\parent
+                if: fast != 0
+                    fast := fast\parent
+                if: fast != 0
+                    fast := fast\parent
+                if: slow != 0 && slow = fast && slow != code
+                    return: 0
+            return: 1
+    ---

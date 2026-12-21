@@ -96,6 +96,9 @@ L1EmitExprCheck:
                 return: 0
         ---
         checks:
+            # a qualified call after a binary operator is not a method path without the binding: the operator stays between its operands
+            if: written\expect("x: 2 + Normal\\value() - 9", "(2 + (Normal->value())) - 9") != 0
+                return: 64
             # the texts of the former printer, whose L1 form is the same
             if: written\expect("x: lm_own_alloc_fails - 1" "lm_own_alloc_fails - 1") != 0
                 return: 10

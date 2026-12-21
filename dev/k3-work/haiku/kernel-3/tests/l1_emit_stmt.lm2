@@ -83,7 +83,39 @@ L1EmitStmtCheck:
                     return: 6
                 return: 0
         ---
+        # a control head (section 7m) is reserved when a member of the Structure that holds its method has its name, and free when none has
+        # it: the graph is read by the Reader, and the check is control_visible, the one the statement printer and the binding share
+        visibility:
+            @char: text
+            int: expected
+            return: int
+            visible:
+                unit_list :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena text))
+                if: unit_list = 0
+                    return: 1
+                external_cell :@@ L1Graph\slot_at\address(unit_list 0U)
+                external :@KernelLmx external_cell@
+                if: external = 0 || L1Graph\slots\count(external) < 2U
+                    return: 2
+                main_cell :@@ L1Graph\slot_at\address(external 1U)
+                main :@KernelLmx main_cell@
+                if: main = 0 || L1Graph\slots\count(main) < 1U
+                    return: 3
+                statement :@@ L1Graph\slot_at\address(main 0U)
+                head :@KernelLmx L1Graph\cell_name\lookup(arena statement)
+                if: head = 0
+                    return: 4
+                result :int L1Graph\control_visible\visible(arena := arena, code := main, list := main, slot := statement, name := head)
+                if: result != expected
+                    return: 5
+                return: 0
+        ---
         checks:
+            # the control heads: a label whose name a member of its Structure holds is reserved (1), and one that no member holds is free (0)
+            if: visibility\visible(text := "external:\n    return: int\n    main:\n        l1_label(done)\n        return: 0\n    l1_label:\n        return: 7\n", expected := 1) != 0
+                return: 60
+            if: visibility\visible(text := "external:\n    return: int\n    main:\n        l1_label(done)\n        return: 0\n", expected := 0) != 0
+                return: 61
             # := assignments (L1_spec section 19): a path head is unspaced, the value keeps the spaces of section 7l.3
             if: written\expect("stack\\items := 0\n" "    (stack->items) = 0;\n") != 0
                 return: 10

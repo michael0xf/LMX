@@ -1,6 +1,9 @@
 # The gates of the one-constructor slice, driven together for the dev loop: each check answers its own
 # code, the driver prints it and goes on; a case whose code is not 0 is rerun alone for the proof, and
-# the run folder goes when its results are read.
+# the run folder goes when its results are read. The two natives the driver alone did not hold, the
+# walk_check (WalkCheck) and the physical records (PhysicalCheck), run last: a change of the records'
+# shapes that only they read sat unseen in the slice of 20–21 December until the lead's joined tree
+# refused both.
 HelperGates:
     return: int
     run:
@@ -47,6 +50,14 @@ HelperGates:
             failed := 1
         code := ReaderCheck\run()
         Platform\text_code\line("reader" code)
+        if: code != 0
+            failed := 1
+        code := PhysicalCheck\run()
+        Platform\text_code\line("physical" code)
+        if: code != 0
+            failed := 1
+        code := WalkCheck\run()
+        Platform\text_code\line("walk_check" code)
         if: code != 0
             failed := 1
         if: failed != 0

@@ -10,6 +10,9 @@ include: "<stddef.h>"
 # number is written and the carrier only the width of its value («только не путать с {int value}
 # {long value}…»); the expected text is written from the ruling, not from a run: the row of numbers.lm2
 # the spelling takes, the exact value in the record itself, and what is not defined stays as it was read.
+# The texts are written for the LP64 data model, the target of the gate runs; where long is 32 bits the
+# same case of a hexadecimal integer above the width of int takes longlong, not long (Static holding reads
+# the widths of the target).
 FoldCheck:
     import: @layout
     return: int

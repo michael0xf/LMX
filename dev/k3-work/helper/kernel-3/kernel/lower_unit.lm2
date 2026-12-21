@@ -1,0 +1,646 @@
+include: "<stddef.h>"
+
+# The plan of the unit a lowering writes (P5, module LowerPlan, record LowerUnit in layout.lm2; design/stage-3-translator/P5-LOWERING.md): the groups whose methods were lowered, the frames of their
+# places, the methods themselves, and the two texts of L1 the unit ends with, the declarations and the methods. The record of the unit
+# is LowerUnit in layout.lm2; the lowering of one method into it is Lower\unit_grouping_to_int\method. Nothing here walks the graph of
+# a method: it holds what the methods leave, and writes it out in the order of the program, a group once with all the methods in it.
+LowerPlan:
+    import: @layout
+    # a new unit over the roots of the program (the array of the documents that were read) and the target it is written for, the name of the branch an os
+    # Structure takes (0 for none): 0 where memory is short
+    to_ref_unit:
+        @KernelLmx: roots target
+        return: @LowerUnit
+        new:
+            made :@LowerUnit (cast: (@LowerUnit) Memory\count_size\allocate(1U sizeof(LowerUnit)))
+            if: made = 0
+                return: 0
+            made\roots := roots
+            made\target := target
+            made\bodies := LowerOut\to_ref_text\new()
+            made\declarations := LowerOut\to_ref_text\new()
+            made\methods_text := LowerOut\to_ref_text\new()
+            made\synthetic := LowerOut\to_ref_text\new()
+            made\groups := LowerOut\to_ref_text\new()
+            if: made\bodies = 0 || made\declarations = 0 || made\methods_text = 0 || made\synthetic = 0 || made\groups = 0
+                LowerPlan\unit_to_int\release(made)
+                return: 0
+            return: made
+    ---
+    unit_to_int:
+        unit :@LowerUnit
+        return: int
+        # everything the unit holds is given back
+        release:
+            if: unit = 0
+                return: 0
+            at :size_t 0U
+            while: at < unit\owner_count
+                Memory\address\free(unit\owners[at]\places)
+                Memory\address\free(unit\owners[at]\shape_facts)
+                at := at + 1U
+            Memory\address\free(unit\owners)
+            Memory\address\free(unit\methods)
+            Memory\address\free(unit\entries)
+            LowerOut\text_to_int\release(unit\bodies)
+            LowerOut\text_to_int\release(unit\declarations)
+            LowerOut\text_to_int\release(unit\methods_text)
+            LowerOut\text_to_int\release(unit\synthetic)
+            LowerOut\text_to_int\release(unit\groups)
+            Memory\address\free(unit\references)
+            Memory\address\free(unit)
+            return: 0
+    ---
+    # the name of a record of a layout in the L1 text, in ONE place: the struct that the declarations of the layout write (unit_arena_lmx_text_to_int records) and the field of a shape that names the
+    # record (arena_fact_text_to_int type) both take it from here, so that one record is never spelled two ways. The name of the cell that holds the record in its registry; 0 where it has none
+    arena_record_to_ref_lmx:
+        arena :@KernelArena
+        record :@KernelLmx
+        return: @KernelLmx
+        name:
+            return: Lower\arena_structure_to_lmx\named(arena record)
+    ---
+    # Write a proven descriptor as an L1 field TYPE. Binding kind is a
+    # spelling fact, not proof of TYPE identity. Record and model heads stay
+    # unknown until Binding supplies their resolved owner and levels.
+    arena_fact_text_to_int:
+        arena :@KernelArena
+        fact :@LowerShapeFact
+        out :@LowerText
+        return: int
+        type:
+            if: arena = 0 || fact = 0 || out = 0
+                return: 2
+            if: out\failed != 0
+                return: 1
+            if: fact\kind = Binding\kinds\model
+                return: 2
+            # a record of a layout: the levels of @ over its name, the name of its struct in the declarations of the layout (LowerPlan unit_arena_lmx_text_to_int records)
+            if: fact\kind = Binding\kinds\record
+                if: fact\type != 0 || fact\owner = 0
+                    return: 2
+                record_name :@KernelLmx LowerPlan\arena_record_to_ref_lmx\name(arena fact\owner)
+                if: record_name = 0
+                    return: 2
+                size_t: pointers := 0U
+                while: pointers < fact\levels
+                    if: LowerOut\text_char_to_int\put(out '@') != 0
+                        return: 1
+                    pointers := pointers + 1U
+                if: LowerOut\text_lmx_to_int\add(out record_name) != 0
+                    return: 1
+                return: 0
+            if: fact\kind = Binding\kinds\signature
+                if: (fact\type = 0 && fact\owner = 0) || (fact\type != 0 && fact\owner != 0)
+                    return: 2
+                return: LowerOut\text_word_to_int\add(out "@KernelLmx")
+            if: fact\type = 0 || fact\owner != 0 || fact\levels != 0U
+                return: 2
+            temporary :@LowerText LowerOut\to_ref_text\new()
+            if: temporary = 0
+                return: 1
+            status :int Lower\arena_type_text_to_int\spelled(arena fact\type temporary)
+            if: status = 0 && temporary\used = 0U
+                status := 2
+            if: status = 0 && LowerOut\text_bytes_count_to_int\add(out temporary\bytes temporary\used) != 0
+                status := 1
+            LowerOut\text_to_int\release(temporary)
+            return: status
+    ---
+    # A transient pointer to the captured representative. It must not be
+    # retained across a plan growth, which can move the owners array.
+    unit_index_to_ref_owner:
+        unit :@LowerUnit
+        index :size_t
+        return: @LowerOwner
+        representative:
+            if: unit = 0 || unit\owners = 0 || index >= unit\owner_count || unit\owners[index]\shape_known != 1
+                return: 0
+            at :size_t unit\owners[index]\shape_representative
+            if: at >= unit\owner_count || unit\owners[at]\shape_known != 1 || unit\owners[at]\shape_representative != at
+                return: 0
+            return: unit\owners + at
+    ---
+    # One L1 record per proven signature shape. The caller chooses its
+    # representative owner after exact shape comparison. Only indexed
+    # generated members are emitted; user NAMEs remain graph facts. A null
+    # fcell_i means formal_i itself holds a ready value.
+    arena_owner_text_to_int:
+        arena :@KernelArena
+        owner :@LowerOwner
+        out :@LowerText
+        return: int
+        shape:
+            if: arena = 0 || owner = 0 || out = 0
+                return: 2
+            if: out\failed != 0
+                return: 1
+            temporary :@LowerText LowerOut\to_ref_text\new()
+            if: temporary = 0
+                return: 1
+            status :int LowerPlan\arena_owner_text_to_int\shape_raw(arena owner temporary)
+            if: status = 0 && LowerOut\text_bytes_count_to_int\add(out temporary\bytes temporary\used) != 0
+                status := 1
+            LowerOut\text_to_int\release(temporary)
+            return: status
+        shape_raw:
+            if: owner\data = 0 || owner\shape_known != 1 || owner\shape_has_result < 0 || owner\shape_has_result > 1
+                return: 2
+            if: owner\shape_has_result = 1 && owner\count = (cast: (size_t) -1)
+                return: 2
+            total :size_t owner\count + (cast: (size_t) owner\shape_has_result)
+            if: total != 0U && owner\shape_facts = 0
+                return: 2
+            if: LowerOut\text_word_to_int\add(out "struct: ") != 0
+                return: 1
+            named :int LowerCall\arena_target_text_prefix_to_int\generated(arena owner\data out "S_")
+            if: named != 0
+                return: named
+            if: LowerOut\text_char_to_int\put(out '\n') != 0
+                return: 1
+            # The formals first, in the order of the DATA, then their cells: the places of a typed declaration group are consecutive in the DATA and of one TYPE, so they stand adjacent in the
+            # record, at the stride of the TYPE, which is the dense [n]T of the semantics (LMX_semantics.en.md 3.5); the address of a place that would observe it is written by S4-B
+            # (until then refused, kernel3_place_address_pending), and a group of the CODE is a record of its own, LmG_<k>, of the same layout (S4-A)
+            i :size_t 0U
+            while: i < owner\count
+                if: LowerOut\text_word_to_int\add(out "    formal_") != 0 || LowerOut\text_number_to_int\write(out i) != 0 || LowerOut\text_word_to_int\add(out " :") != 0
+                    return: 1
+                formal_written :int LowerPlan\arena_fact_text_to_int\type(arena owner\shape_facts + i out)
+                if: formal_written != 0
+                    return: formal_written
+                if: LowerOut\text_word_to_int\add(out " 0\n") != 0
+                    return: 1
+                i := i + 1U
+            i := 0U
+            while: i < owner\count
+                if: LowerOut\text_word_to_int\add(out "    fcell_") != 0 || LowerOut\text_number_to_int\write(out i) != 0 || LowerOut\text_word_to_int\add(out " :@LmFCellHead 0\n") != 0
+                    return: 1
+                i := i + 1U
+            if: owner\shape_has_result = 1
+                if: LowerOut\text_word_to_int\add(out "    result :") != 0
+                    return: 1
+                result_written :int LowerPlan\arena_fact_text_to_int\type(arena owner\shape_facts + owner\count out)
+                if: result_written != 0
+                    return: result_written
+                if: LowerOut\text_word_to_int\add(out " 0\n") != 0
+                    return: 1
+            if: total = 0U && LowerOut\text_word_to_int\add(out "    unused :uchar 0\n") != 0
+                return: 1
+            return: 0
+    ---
+    # Emit one typed deferred cell for a captured formal TYPE. The name is
+    # derived from the formal's proven TYPE representative, not its spelling.
+    unit_owner_formal_arena_text_to_int:
+        unit :@LowerUnit
+        size_t: owner_index formal_index
+        arena :@KernelArena
+        out :@LowerText
+        return: int
+        fcell:
+            if: unit = 0 || unit\owners = 0 || owner_index >= unit\owner_count || arena = 0 || out = 0
+                return: 2
+            if: out\failed != 0
+                return: 1
+            owner :@LowerOwner unit\owners + owner_index
+            if: owner\shape_known != 1 || owner\shape_facts = 0 || formal_index >= owner\count
+                return: 2
+            temporary :@LowerText LowerOut\to_ref_text\new()
+            if: temporary = 0
+                return: 1
+            status :int LowerOut\text_word_to_int\add(temporary "struct: ")
+            if: status = 0
+                status := LowerCall\unit_owner_formal_arena_text_to_int\fcell(unit owner_index formal_index arena temporary)
+            if: status = 0 && LowerOut\text_word_to_int\add(temporary "\n    head :LmFCellHead 0\n    value :") != 0
+                status := 1
+            if: status = 0
+                status := LowerPlan\arena_fact_text_to_int\type(arena owner\shape_facts + formal_index temporary)
+            if: status = 0 && LowerOut\text_word_to_int\add(temporary " 0\n") != 0
+                status := 1
+            if: status = 0 && LowerOut\text_bytes_count_to_int\add(out temporary\bytes temporary\used) != 0
+                status := 1
+            LowerOut\text_to_int\release(temporary)
+            return: status
+    ---
+    # One declaration per captured representative, regardless of plan
+    # registration order. Unknown owners emit nothing. This writer does not
+    # change any representative or publish a partial declaration sequence.
+    unit_arena_text_to_int_shapes:
+        unit :@LowerUnit
+        arena :@KernelArena
+        out :@LowerText
+        return: int
+        write:
+            if: unit = 0 || arena = 0 || out = 0 || (unit\owner_count != 0U && unit\owners = 0)
+                return: 2
+            if: out\failed != 0
+                return: 1
+            temporary :@LowerText LowerOut\to_ref_text\new()
+            if: temporary = 0
+                return: 1
+            status :int LowerPlan\unit_arena_text_to_int_shapes\lines(unit arena temporary)
+            if: status = 0 && LowerOut\text_bytes_count_to_int\add(out temporary\bytes temporary\used) != 0
+                status := 1
+            LowerOut\text_to_int\release(temporary)
+            return: status
+        lines:
+            has_formals :int 0
+            at :size_t 0U
+            while: at < unit\owner_count
+                owner :@LowerOwner unit\owners + at
+                if: owner\shape_known = 1 && owner\count != 0U
+                    has_formals := 1
+                at := at + 1U
+            if: has_formals = 1
+                if: LowerOut\text_word_to_int\add(out "fnptr: LmFCellRun (origin :@; index :size_t; cell :@LmFCellHead) int\nstruct: LmFCellHead\n    state :uchar 0\n    run :LmFCellRun 0\n    origin :@ 0\n    index :size_t 0\n") != 0
+                    return: 1
+            at := 0U
+            while: at < unit\owner_count
+                owner :@LowerOwner unit\owners + at
+                if: owner\shape_known = 1
+                    if: owner\count != 0U && owner\shape_facts = 0
+                        return: 2
+                    formal :size_t 0U
+                    while: formal < owner\count
+                        fact :@LowerShapeFact owner\shape_facts + formal
+                        if: fact\cell_owner >= unit\owner_count
+                            return: 2
+                        first_owner :@LowerOwner unit\owners + fact\cell_owner
+                        if: first_owner\shape_known != 1 || first_owner\shape_facts = 0 || fact\cell_index >= first_owner\count
+                            return: 2
+                        first :@LowerShapeFact first_owner\shape_facts + fact\cell_index
+                        if: first\cell_owner != fact\cell_owner || first\cell_index != fact\cell_index
+                            return: 2
+                        if: fact\cell_owner = at && fact\cell_index = formal
+                            written :int LowerPlan\unit_owner_formal_arena_text_to_int\fcell(unit at formal arena out)
+                            if: written != 0
+                                return: written
+                        formal := formal + 1U
+                at := at + 1U
+            at := 0U
+            while: at < unit\owner_count
+                owner :@LowerOwner unit\owners + at
+                if: owner\shape_known = 1
+                    representative :size_t owner\shape_representative
+                    if: representative >= unit\owner_count || unit\owners[representative]\shape_known != 1 || unit\owners[representative]\shape_representative != representative
+                        return: 2
+                    if: representative = at
+                        written :int LowerPlan\arena_owner_text_to_int\shape(arena owner out)
+                        if: written != 0
+                            return: written
+                else:
+                    if: owner\shape_known != 0
+                        return: 2
+                at := at + 1U
+            return: 0
+    ---
+    unit_lmx_to_int:
+        unit :@LowerUnit
+        structure :@KernelLmx
+        return: int
+        # the number, from 1, of the method of the unit that is the Structure; 0 where none is
+        method_at:
+            at :size_t 0U
+            while: at < unit\method_count
+                if: unit\methods[at]\code = structure
+                    return: (cast: (int) at) + 1
+                at := at + 1U
+            return: 0
+        # whether a method of the unit stands below the Structure
+        above:
+            at :size_t 0U
+            while: at < unit\method_count
+                up :@KernelLmx unit\methods[at]\code\parent
+                while: up != 0
+                    if: up = structure
+                        return: 1
+                    up := up\parent
+                at := at + 1U
+            return: 0
+        # the method that a call of the unit names, kept once with a cell that says its group LmEntry_<cname> was written (two cells for each); 0, 1 where memory is short
+        target:
+            at :size_t 0U
+            while: at < unit\entry_count
+                if: (cast: (@KernelLmx) unit\entries[2U * at]) = structure
+                    return: 0
+                at := at + 1U
+            if: unit\entry_count >= unit\entry_room
+                room :size_t (2U * unit\entry_room + 8U)
+                grown :@@ (cast: (@@) Memory\count_size\allocate(2U * room sizeof(@)))
+                if: grown = 0
+                    return: 1
+                if: unit\entry_count != 0U
+                    Memory\destination_source_count\copy(grown unit\entries 2U * unit\entry_count * sizeof(@))
+                Memory\address\free(unit\entries)
+                unit\entries := grown
+                unit\entry_room := room
+            unit\entries[2U * unit\entry_count] := (cast: (@) structure)
+            unit\entries[2U * unit\entry_count + 1U] := 0
+            unit\entry_count := unit\entry_count + 1U
+            return: 0
+        # the number, from 1, of the owner whose DATA is the Structure; 0 where none is
+        owner_at:
+            at :size_t 0U
+            while: at < unit\owner_count
+                if: unit\owners[at]\data = structure
+                    return: (cast: (int) at) + 1
+                at := at + 1U
+            return: 0
+    ---
+    # Emit the headers of each module contributing a method or an ABI registry, including its selected OS branch.
+    unit_arena_text_to_int:
+        unit :@LowerUnit
+        arena :@KernelArena
+        out :@LowerText
+        return: int
+        includes:
+            held :@@ (cast: (@@) unit\roots\storage)
+            module :size_t 0U
+            while: module < length(unit\roots)
+                top :@KernelLmx (cast: (@KernelLmx) held[module])
+                module := module + 1U
+                if: LowerPlan\unit_lmx_to_int\above(unit top) = 0
+                    if: LowerPlan\arena_top_to_int\has_registry(arena top) = 0
+                        continue
+                if: UnitDeclarations\arena_module_target_out_to_int\includes(arena top unit\target out) != 0
+                    return: 1
+            return: 0
+        # the registries that stand at the root of a module, written into the declarations of the unit as the printers read them: a layout, as the struct forms of its
+        # records, and a tls registry (the OS-thread-local places) as it was written; 0 written, 1 where memory is short, 2 where a field has no spelling
+        registries:
+            held :@@ (cast: (@@) unit\roots\storage)
+            module :size_t 0U
+            while: module < length(unit\roots)
+                registered :int UnitDeclarations\arena_module_target_out_to_int\registries(arena (cast: (@KernelLmx) held[module]) unit\target out)
+                module := module + 1U
+                if: registered != 0
+                    return: registered
+            return: 0
+    ---
+    arena_top_to_int:
+        arena :@KernelArena
+        top :@KernelLmx
+        return: int
+        has_registry:
+            items :@@ (cast: (@@) top\storage)
+            at :size_t 0U
+            while: at < length(top)
+                slot :@@ (items + at)
+                at := at + 1U
+                if: Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\structure(arena)
+                    continue
+                name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: Printer\arena_name_word\equals(arena name "layout") != 0 || Printer\arena_name_word\equals(arena name "tls") != 0
+                    return: 1
+            return: 0
+    ---
+    # the entry of the unit in L1: an exported method of the name given that makes the context (its cells, one for each frame of the unit) and the frame of
+    # the group of the entry method, calls the method with them, gives the memory back and returns what the method returned; appended to the methods text
+    # after the unit is finished. 0, 1 where memory is short, 2 where the method has no path
+    unit_arena_lmx_char_to_int:
+        unit :@LowerUnit
+        arena :@KernelArena
+        method :@KernelLmx
+        exported :@char
+        process_entry :int 0
+        return: int
+        entry:
+            out :@LowerText unit\methods_text
+            dynamic :int (unit\frame_count != 0U || unit\reference_count != 0U || unit\callback_release != 0)
+            if: dynamic != 0 && LowerOut\text_word_word_to_int\once(unit\declarations "include: " "\"<stdlib.h>\"") != 0
+                return: 1
+            found :int LowerPlan\unit_lmx_to_int\owner_at(unit method\parent)
+            number :size_t 0U
+            if: found != 0
+                number := unit\owners[found - 1]\number
+            # the group of the Entry of the exported method stands before the function that calls it, where no call of the unit has written it
+            registered :size_t unit\entry_count
+            if: found = 0 || LowerPlan\unit_lmx_to_int\target(unit method) != 0
+                return: 1
+            if: unit\entry_count > registered && LowerPlan\unit_arena_to_int\entries(unit arena) != 0
+                return: 1
+            if: LowerOut\text_word_to_int\add(out "external:\n    return: int\n    ") != 0 || LowerOut\text_word_to_int\add(out exported) != 0 || LowerOut\text_word_to_int\add(out ":\n") != 0
+                return: 1
+            if: dynamic = 0
+                if: LowerOut\text_word_to_int\add(out "        lm_context :Ctx\n        lm_e :@Ctx @lm_context\n        lm_e\\cells := 0,\n") != 0
+                    return: 1
+            else:
+                if: LowerOut\text_word_to_int\add(out "        lm_cells :@@ c.calloc(") != 0 || LowerOut\text_number_to_int\write(out unit\frame_count + 1U) != 0 || LowerOut\text_word_to_int\add(out " sizeof(@))\n        lm_e :@Ctx c.calloc(1 sizeof(Ctx))\n        lm_e\\cells := lm_cells,\n") != 0
+                    return: 1
+            if: unit\reference_count != 0U
+                if: LowerOut\text_word_to_int\add(out "        lm_e\\methods := c.calloc(") != 0 || LowerOut\text_number_to_int\write(out unit\reference_count) != 0 || LowerOut\text_word_to_int\add(out " sizeof(@)),\n") != 0
+                    return: 1
+            # the record of the shape of the owner of the exported method, zeroed and given the declared values of its places (an entry gets no actuals: the declared
+            # value is the source of its place), and the call of the method through its Entry
+            if: found = 0
+                return: 1
+            shape_owner :@LowerOwner LowerPlan\unit_index_to_ref_owner\representative(unit (cast: (size_t) (found - 1)))
+            if: shape_owner = 0
+                return: 1
+            if: LowerOut\text_word_to_int\add(out "        lm_local :") != 0 || LowerCall\arena_target_text_prefix_to_int\generated(arena shape_owner\data out "S_") != 0 || LowerOut\text_word_to_int\add(out "\n        lm_p :@") != 0 || LowerCall\arena_target_text_prefix_to_int\generated(arena shape_owner\data out "S_") != 0 || LowerOut\text_word_to_int\add(out " @lm_local\n        lm_local := sys\\c\\zero(c.") != 0 || LowerCall\arena_target_text_prefix_to_int\generated(arena shape_owner\data out "S_") != 0 || LowerOut\text_word_to_int\add(out "),\n") != 0
+                return: 1
+            if: number != 0U && unit\owners[found - 1]\init_bytes != 0U
+                if: LowerOut\text_word_to_int\add(out "        LmInit_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out "\\init(") != 0 || LowerRef\unit_number_text_word_to_int\env(unit number out "lm_e") != 0 || LowerOut\text_word_to_int\add(out "lm_p)\n") != 0
+                    return: 1
+            if: LowerOut\text_word_to_int\add(out "        ") != 0 || LowerCall\arena_target_text_prefix_to_int\generated(arena method out "LmEntry_") != 0 || LowerOut\text_word_to_int\add(out "\\run(lm_e, lm_p)\n") != 0
+                return: 1
+            if: unit\owners[found - 1]\shape_has_result = 1
+                if: LowerOut\text_word_to_int\add(out "        lm_r :int lm_p\\result\n") != 0
+                    return: 1
+            else:
+                if: LowerOut\text_word_to_int\add(out "        lm_r :int 0\n") != 0
+                    return: 1
+            if: unit\reference_count != 0U && LowerOut\text_word_to_int\add(out "        c.free(lm_e\\methods)\n") != 0
+                return: 1
+            if: dynamic != 0 && LowerOut\text_word_to_int\add(out "        c.free(lm_e)\n        c.free(lm_cells)\n") != 0
+                return: 1
+            if: process_entry != 0 && LowerOut\text_word_to_int\add(out "        c.LMX_TLS_RELEASE()\n") != 0
+                return: 1
+            if: LowerOut\text_word_to_int\add(out "        return: lm_r\n") != 0
+                return: 1
+            return: 0
+    ---
+    unit_arena_to_int:
+        unit :@LowerUnit
+        arena :@KernelArena
+        return: int
+        # the two texts of the unit written out of what the methods left: 0, 1 where memory is short
+        finish:
+            if: LowerPlan\unit_arena_to_int\declarations(unit arena) != 0 || LowerPlan\unit_arena_to_int\inits(unit arena) != 0
+                return: 1
+            grouped :int LowerPlan\unit_arena_to_int\tree(unit arena)
+            if: grouped != 0
+                return: grouped
+            referenced :int LowerPlan\unit_arena_to_int\references(unit arena)
+            if: referenced != 0
+                return: referenced
+            if: LowerPlan\unit_arena_to_int\entries(unit arena) != 0
+                return: 1
+            return: LowerCallback\unit_to_int\env(unit)
+        # the groups the references of the unit write at no node of the source, a bridge and a row for each, and the installer that calls the rows: LmInstall\run(e, arena), which
+        # sys\bindNatives(arena) is lowered to; 0 written, 1 where memory is short
+        references:
+            out :@LowerText unit\methods_text
+            if: unit\synthetic\used != 0U && LowerOut\text_bytes_count_to_int\add(out unit\synthetic\bytes unit\synthetic\used) != 0
+                return: 1
+            if: unit\natives = 0 && unit\reference_count = 0U
+                return: 0
+            if: LowerOut\text_word_to_int\add(out "LmInstall:\n    lm_e :@Ctx\n    arena :@\n    return: int\n    run:\n") != 0
+                return: 1
+            at :size_t 0U
+            while: at < unit\reference_count
+                if: LowerOut\text_word_to_int\add(out "        LmRow_") != 0 || LowerOut\text_number_to_int\write(out at) != 0 || LowerOut\text_word_to_int\add(out "\\put(lm_e, arena)\n") != 0
+                    return: 1
+                at := at + 1U
+            return: LowerOut\text_word_to_int\add(out "        return: 0\n")
+        # the declarations text: the include the frames need, the records of the layouts, the record of the context, which holds a cell for each frame, and the record
+        # of each shape, from its facts; 0 written, 1 where memory is short. THE ORDER IS PART OF THE RULE: the layouts of every module root are written here, before any shape, in this one method,
+        # so that a field of a shape that names a record of a layout (arena_fact_text_to_int type) always stands after the struct of that record, wherever the record stands in the sources (the case
+        # record_declared_after_its_use of lower_run has the layout after the method that uses it)
+        declarations:
+            out :@LowerText unit\declarations
+            # the includes: what the frames call (memset), then those of the modules that hold a method of the unit
+            if: LowerOut\text_word_word_to_int\once(out "include: " "\"<string.h>\"") != 0
+                return: 1
+            if: LowerPlan\unit_arena_text_to_int\includes(unit arena out) != 0
+                return: 1
+            # the registries the draft declares in its roots: the records of a layout, which the sys\c\layout of the draft prints, and the thread-local places
+            registered :int LowerPlan\unit_arena_text_to_int\registries(unit arena out)
+            if: registered != 0
+                return: registered
+            if: LowerOut\text_word_to_int\add(out "struct: Ctx\n    cells :@@ 0\n") != 0
+                return: 1
+            if: unit\reference_count != 0U && LowerOut\text_word_to_int\add(out "    methods :@@ 0\n") != 0
+                return: 1
+            # the signature record of each shape, with the head and the typed cells of the formals that the records point to
+            shaped :int LowerPlan\unit_arena_text_to_int_shapes\write(unit arena out)
+            if: shaped != 0
+                return: 1
+            # the record of each typed declaration group of two or more names, which a method declares as a local (Lower job_root_indent_to_int declaration_items): after the records of the
+            # layouts, which the fields of a group may name, and the ones of the shapes
+            if: unit\groups\used != 0U && LowerOut\text_bytes_count_to_int\add(out unit\groups\bytes unit\groups\used) != 0
+                return: 1
+            # the type of the function that a call through the description of a frame calls, a bridge: the context and the record of the places, the result the description gives
+            at :size_t 0U
+            while: at < unit\owner_count
+                if: unit\owners[at]\bridged != 0
+                    bridge_result :@KernelLmx Lower\arena_data_to_lmx\returned(arena unit\owners[at]\data)
+                    if: LowerOut\text_word_to_int\add(out "fnptr: Bridge_") != 0 || LowerOut\text_number_to_int\write(out unit\owners[at]\number) != 0 || LowerOut\text_word_to_int\add(out " (lm_e :@Ctx; args :@)") != 0
+                        return: 1
+                    if: bridge_result != 0
+                        if: LowerOut\text_char_to_int\put(out ' ') != 0 || LowerOut\text_lmx_to_int\add(out bridge_result) != 0
+                            return: 1
+                    if: LowerOut\text_char_to_int\put(out '\n') != 0
+                        return: 1
+                at := at + 1U
+            return: LowerCallback\unit_to_int\declarations(unit)
+        # the functions that give a frame its defaults: zero bytes, then the literal each place was written with
+        inits:
+            out :@LowerText unit\methods_text
+            at :size_t 0U
+            while: at < unit\owner_count
+                if: unit\owners[at]\number != 0U && unit\owners[at]\init_bytes != 0U
+                    shape_owner :@LowerOwner LowerPlan\unit_index_to_ref_owner\representative(unit at)
+                    if: shape_owner = 0
+                        return: 1
+                    if: LowerOut\text_word_to_int\add(out "LmInit_") != 0 || LowerOut\text_number_to_int\write(out unit\owners[at]\number) != 0 || LowerOut\text_word_to_int\add(out ":\n") != 0
+                        return: 1
+                    if: unit\owners[at]\context_init != 0 && LowerOut\text_word_to_int\add(out "    lm_e :@Ctx\n") != 0
+                        return: 1
+                    if: LowerOut\text_word_to_int\add(out "    lm_s :@") != 0 || LowerCall\arena_target_text_prefix_to_int\generated(arena shape_owner\data out "S_") != 0 || LowerOut\text_word_to_int\add(out "\n    init:\n") != 0
+                        return: 1
+                    if: LowerOut\text_text_start_bytes_indent_to_int\indented(out unit\bodies unit\owners[at]\init_start unit\owners[at]\init_bytes 8U) != 0
+                        return: 1
+                at := at + 1U
+            return: 0
+        # the groups LmEntry_<cname> of the methods that the calls of the unit name, each once: the Entry of a target takes the context and the signature record of the call,
+        # publishes the record as the active instance of its owner where the owner has a cell, calls the body, stores the result in the record and gives the cell back; 0
+        # written, 1 where memory is short or a rule refuses. The publication in the cell of the context (lm_e\cells) is the old lexical mechanism, kept TEMPORARILY so that the lexical
+        # places keep working until slice S2 replaces it by the chain of the active activations (Opus's ruling of 16 December 2026): no new mechanism is added here
+        entries:
+            out :@LowerText unit\methods_text
+            at :size_t 0U
+            while: at < unit\entry_count
+                if: unit\entries[2U * at + 1U] = 0
+                    method :@KernelLmx (cast: (@KernelLmx) unit\entries[2U * at])
+                    found :int LowerPlan\unit_lmx_to_int\owner_at(unit method\parent)
+                    if: found = 0
+                        return: 1
+                    holder_at :size_t (cast: (size_t) (found - 1))
+                    shape_owner :@LowerOwner LowerPlan\unit_index_to_ref_owner\representative(unit holder_at)
+                    if: shape_owner = 0
+                        return: 1
+                    number :size_t unit\owners[holder_at]\number
+                    if: LowerCall\arena_target_text_prefix_to_int\generated(arena method out "LmEntry_") != 0 || LowerOut\text_word_to_int\add(out ":\n    lm_e :@Ctx\n    lm_s :@") != 0 || LowerCall\arena_target_text_prefix_to_int\generated(arena shape_owner\data out "S_") != 0 || LowerOut\text_word_to_int\add(out "\n    run:\n") != 0
+                        return: 1
+                    if: number != 0U
+                        if: LowerOut\text_word_to_int\add(out "        saved :@") != 0 || LowerCall\arena_target_text_prefix_to_int\generated(arena shape_owner\data out "S_") != 0 || LowerOut\text_word_to_int\add(out " lm_e\\cells[") != 0 || LowerOut\text_number_to_int\write(out number - 1U) != 0 || LowerOut\text_word_to_int\add(out "]\n        lm_e\\cells[") != 0 || LowerOut\text_number_to_int\write(out number - 1U) != 0 || LowerOut\text_word_to_int\add(out "] := lm_s,\n") != 0
+                            return: 1
+                    if: LowerOut\text_word_to_int\add(out "        ") != 0
+                        return: 1
+                    if: unit\owners[holder_at]\shape_has_result = 1 && LowerOut\text_word_to_int\add(out "lm_s\\result := ") != 0
+                        return: 1
+                    if: LowerCall\arena_lmx_to_int\path(arena method out) != 0 || LowerOut\text_word_to_int\add(out "(lm_e, lm_s)") != 0
+                        return: 1
+                    if: unit\owners[holder_at]\shape_has_result = 1 && LowerOut\text_char_to_int\put(out ',') != 0
+                        return: 1
+                    if: LowerOut\text_char_to_int\put(out '\n') != 0
+                        return: 1
+                    if: number != 0U
+                        if: LowerOut\text_word_to_int\add(out "        lm_e\\cells[") != 0 || LowerOut\text_number_to_int\write(out number - 1U) != 0 || LowerOut\text_word_to_int\add(out "] := saved,\n") != 0
+                            return: 1
+                    unit\entries[2U * at + 1U] := (cast: (@) method)
+                at := at + 1U
+            return: 0
+        # the groups that stand above a method, in the order of the program, each once: its name, the header where it holds methods, then
+        # what stands in it, the methods with their lines and the groups below
+        tree:
+            out :@LowerText unit\methods_text
+            @@:
+                held := (cast: (@@) unit\roots\storage)
+                nodes := (cast: (@@) Memory\count_size\allocate(unit\depth + 2U sizeof(@)))
+            next :@size_t (cast: (@size_t) Memory\count_size\allocate(unit\depth + 2U sizeof(size_t)))
+            outcome :int 0
+            if: nodes = 0 || next = 0
+                outcome := 1
+            root_at :size_t 0U
+            while: outcome = 0 && root_at < length(unit\roots)
+                height :size_t 1U
+                nodes[0] := held[root_at]
+                next[0] := 0U
+                while: outcome = 0 && height != 0U
+                    here :@KernelLmx (cast: (@KernelLmx) nodes[height - 1U])
+                    child :size_t next[height - 1U]
+                    if: child >= length(here)
+                        height := height - 1U
+                        continue
+                    next[height - 1U] := child + 1U
+                    cells :@@ (cast: (@@) here\storage)
+                    if: Records\value\type_of((cast: (@byte) cells[child])) != Types\arena_to_ref_lmx\structure(arena)
+                        continue
+                    below :@KernelLmx (cast: (@KernelLmx) cells[child])
+                    indent :size_t ((height - 1U) * 4U)
+                    method :int LowerPlan\unit_lmx_to_int\method_at(unit below)
+                    if: method != 0
+                        made :size_t (cast: (size_t) (method - 1))
+                        if: LowerOut\text_text_start_bytes_indent_to_int\indented(out unit\bodies unit\methods[made]\start unit\methods[made]\bytes indent) != 0
+                            outcome := 1
+                        continue
+                    if: LowerPlan\unit_lmx_to_int\above(unit below) = 0
+                        continue
+                    if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_lmx_to_int\add(out Names\arena_slot\lookup(arena cells + child)) != 0 || LowerOut\text_word_to_int\add(out ":\n") != 0
+                        outcome := 1
+                        continue
+                    owner :int LowerPlan\unit_lmx_to_int\owner_at(unit below)
+                    if: owner != 0
+                        held_owner :size_t (cast: (size_t) (owner - 1))
+                        if: LowerOut\text_text_start_bytes_indent_to_int\indented(out unit\bodies unit\owners[held_owner]\header_start unit\owners[held_owner]\header_bytes indent + 4U) != 0
+                            outcome := 1
+                            continue
+                    nodes[height] := (cast: (@) below)
+                    next[height] := 0U
+                    height := height + 1U
+                root_at := root_at + 1U
+            Memory\address\free(nodes)
+            Memory\address\free(next)
+            return: outcome
+    ---

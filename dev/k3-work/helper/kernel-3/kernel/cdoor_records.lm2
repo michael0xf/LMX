@@ -1,0 +1,16 @@
+include: "<stdio.h>"
+
+# C-interface records of phase C of stage 3 (CORE §0.5; L2_L3_CODING_INSTRUCTION §0.6). FILE is a fact of the C
+# interface: <stdio.h> defines it and it is known only by pointer, so a receiver prints `#include <stdio.h>` for it and
+# never a struct. stdout and stderr are records of the pointer type `@c.FILE`; each value is read from C by its
+# `value` method, because a declaration without a value is uninitialized and a door value is not a DATA initializer.
+# The receivers of sys\c\... that print these declarations come with the L1 writer in phase P2.
+CDoorRecords:
+    stdout:
+        return: @c.FILE
+        value:
+            return: c.stdout
+    stderr:
+        return: @c.FILE
+        value:
+            return: c.stderr

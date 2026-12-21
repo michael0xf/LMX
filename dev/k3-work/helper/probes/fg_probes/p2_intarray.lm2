@@ -1,0 +1,4 @@
+p2_intarray.lm2
+Sample:
+    run:
+        int[]: values

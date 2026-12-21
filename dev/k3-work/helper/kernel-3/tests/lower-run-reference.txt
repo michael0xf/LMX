@@ -1,0 +1,958 @@
+== named_actual_effect_order 0 486
+probe:
+    return: int
+    run:
+        return: Counter\run(0)
+Counter:
+    int: calls
+    return: int
+    step:
+        return: int
+        next:
+            calls := calls + 1
+            return: calls
+    run:
+        value :int Target\run(y := Counter\step\next(), x := Counter\step\next())
+        if: value != 21
+            return: 1
+        if: calls != 2
+            return: 2
+        return: 0
+Target:
+    int: x
+    int: y
+    return: int
+    run:
+        return: x * 10 + y
+== sum_literals 3 137
+pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+probe:
+    return: int
+    run:
+        return: pair\sum(1 2)
+== sum_nested_actual 31 151
+pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+probe:
+    return: int
+    run:
+        return: pair\sum(1 pair\sum(10 20))
+== sum_through_doubled 11 242
+pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+doubled:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: pair\sum(a b) * 2
+probe:
+    return: int
+    run:
+        return: pair\sum(5 doubled\sum(1 2))
+== a_call_owns_its_place 11 218
+a:
+    int: a
+    return: int
+    read:
+        return: a
+    fill:
+        a := 1
+        first :int read()
+        read(7)
+        return: first * 10 + read()
+probe:
+    return: int
+    run:
+        return: a\fill()
+== recursion_with_a_copy 1201 419
+n:
+    int: n
+    return: int
+    kept:
+        mine :int n
+        if: mine <= 1
+            return: 1
+        product :int kept(mine - 1)
+        return: mine * product
+    shared:
+        if: n <= 1
+            return: 1
+        product :int shared(n - 1)
+        return: product * n
+    check:
+        product :int kept(5)
+        return: product * 10 + n
+probe:
+    return: int
+    run:
+        return: n\check(1)
+== recursion_owns_its_input 120 420
+n:
+    int: n
+    return: int
+    kept:
+        mine :int n
+        if: mine <= 1
+            return: 1
+        product :int kept(mine - 1)
+        return: mine * product
+    shared:
+        if: n <= 1
+            return: 1
+        product :int shared(n - 1)
+        return: product * n
+    check:
+        product :int kept(5)
+        return: product * 10 + n
+probe:
+    return: int
+    run:
+        return: n\shared(5)
+== string_literal 5 102
+include: "<string.h>"
+probe:
+    return: int
+    run:
+        return: (cast: (int) c.strlen("hello"))
+== char_literals 75 87
+probe:
+    return: int
+    run:
+        return: (cast: (int) 'A') + (cast: (int) '\n')
+== hex_and_octal 39 59
+probe:
+    return: int
+    run:
+        return: 0x1F + 010
+== float_literal 10 74
+probe:
+    return: int
+    run:
+        return: (cast: (int) (2.5 * 4.0))
+== or_stops_at_a_true_left 11 344
+probe:
+    return: int
+    run:
+        return: tick\run(0)
+tick:
+    int: calls
+    return: int
+    asked:
+        int: value
+        return: int
+        ask:
+            calls := calls + 1
+            return: value
+    run:
+        r :int 0
+        if: asked\ask(1) != 0 || asked\ask(1) != 0
+            r := 1
+        return: r * 10 + calls
+== or_goes_on_at_a_false_left 12 344
+probe:
+    return: int
+    run:
+        return: tick\run(0)
+tick:
+    int: calls
+    return: int
+    asked:
+        int: value
+        return: int
+        ask:
+            calls := calls + 1
+            return: value
+    run:
+        r :int 0
+        if: asked\ask(0) != 0 || asked\ask(1) != 0
+            r := 1
+        return: r * 10 + calls
+== and_stops_at_a_false_left 1 344
+probe:
+    return: int
+    run:
+        return: tick\run(0)
+tick:
+    int: calls
+    return: int
+    asked:
+        int: value
+        return: int
+        ask:
+            calls := calls + 1
+            return: value
+    run:
+        r :int 0
+        if: asked\ask(0) != 0 && asked\ask(1) != 0
+            r := 1
+        return: r * 10 + calls
+== and_goes_on_at_a_true_left 12 344
+probe:
+    return: int
+    run:
+        return: tick\run(0)
+tick:
+    int: calls
+    return: int
+    asked:
+        int: value
+        return: int
+        ask:
+            calls := calls + 1
+            return: value
+    run:
+        r :int 0
+        if: asked\ask(1) != 0 && asked\ask(1) != 0
+            r := 1
+        return: r * 10 + calls
+== lexical_place_without_a_frame 5 223
+outer:
+    x :int 5
+    return: int
+    inner:
+        return: int
+        get:
+            return: x
+    change:
+        x := 7
+        return: inner\get()
+probe:
+    return: int
+    run:
+        return: outer\inner\get()
+== lexical_place_with_the_frame 7 220
+outer:
+    x :int 5
+    return: int
+    inner:
+        return: int
+        get:
+            return: x
+    change:
+        x := 7
+        return: inner\get()
+probe:
+    return: int
+    run:
+        return: outer\change()
+== ref_call_through_a_reference 82 828
+Lowered:
+    arena_to_ref_lmx:
+        @: arena
+        return: @
+        record:
+            return: (cast: (@) c.calloc(1 8))
+    arena_key_pointer_to_int:
+        @: arena
+        @: key
+        @: pointer
+        return: int
+        row:
+            c.lm_stub_put(key pointer)
+            return: 0
+    reference_to_ref:
+        @: reference
+        return: @
+        bridge:
+            return: (cast: (@) c.lm_stub_get(reference))
+Shape:
+    int: a
+    int: b
+    return: int
+S :: @Shape
+Pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+    difference:
+        return: a - b
+probe:
+    return: int
+    run:
+        arena :@lmx 0
+        sys\bindNatives(arena)
+        add :@S @Pair\sum
+        take :@S @Pair\difference
+        x :int add(5 3)
+        y :int take(5 3)
+        return: x * 10 + y
+== ref_default_in_the_entry 7 678
+Lowered:
+    arena_to_ref_lmx:
+        @: arena
+        return: @
+        record:
+            return: (cast: (@) c.calloc(1 8))
+    arena_key_pointer_to_int:
+        @: arena
+        @: key
+        @: pointer
+        return: int
+        row:
+            c.lm_stub_put(key pointer)
+            return: 0
+    reference_to_ref:
+        @: reference
+        return: @
+        bridge:
+            return: (cast: (@) c.lm_stub_get(reference))
+Shape:
+    int: a
+    int: b
+    return: int
+S :: @Shape
+Pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+    difference:
+        return: a - b
+Table:
+    add :@ @Pair\sum
+    return: int
+    run:
+        return: 7
+== ref_default_address 82 880
+Lowered:
+    arena_to_ref_lmx:
+        @: arena
+        return: @
+        record:
+            return: (cast: (@) c.calloc(1 8))
+    arena_key_pointer_to_int:
+        @: arena
+        @: key
+        @: pointer
+        return: int
+        row:
+            c.lm_stub_put(key pointer)
+            return: 0
+    reference_to_ref:
+        @: reference
+        return: @
+        bridge:
+            return: (cast: (@) c.lm_stub_get(reference))
+probe:
+    return: int
+    run:
+        arena :@lmx 0
+        sys\bindNatives(arena)
+        return: Table\run()
+Shape:
+    int: a
+    int: b
+    return: int
+S :: @Shape
+Pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+    difference:
+        return: a - b
+Table:
+    add :@S @Pair\sum
+    take :@S @Pair\difference
+    return: int
+    run:
+        x :int add(5 3)
+        y :int take(5 3)
+        return: x * 10 + y
+== ref_assignment_and_actual 82 890
+Lowered:
+    arena_to_ref_lmx:
+        @: arena
+        return: @
+        record:
+            return: (cast: (@) c.calloc(1 8))
+    arena_key_pointer_to_int:
+        @: arena
+        @: key
+        @: pointer
+        return: int
+        row:
+            c.lm_stub_put(key pointer)
+            return: 0
+    reference_to_ref:
+        @: reference
+        return: @
+        bridge:
+            return: (cast: (@) c.lm_stub_get(reference))
+Shape:
+    int: left
+    int: right
+    return: int
+S :: @Shape
+Pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+    difference:
+        return: a - b
+probe:
+    return: int
+    run:
+        arena :@lmx 0
+        sys\bindNatives(arena)
+        chosen :@S @Pair\sum
+        chosen := @Pair\difference
+        return: Use\run(@Pair\sum) * 10 + chosen(5 3)
+Use:
+    @S: target
+    return: int
+    run:
+        return: target(5 3)
+== ref_bare_method 2 796
+Lowered:
+    arena_to_ref_lmx:
+        @: arena
+        return: @
+        record:
+            return: (cast: (@) c.calloc(1 8))
+    arena_key_pointer_to_int:
+        @: arena
+        @: key
+        @: pointer
+        return: int
+        row:
+            c.lm_stub_put(key pointer)
+            return: 0
+    reference_to_ref:
+        @: reference
+        return: @
+        bridge:
+            return: (cast: (@) c.lm_stub_get(reference))
+Shape:
+    int: a
+    int: b
+    return: int
+S :: @Shape
+Pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+    difference:
+        return: a - b
+    invoke:
+        chosen :@S @difference
+        return: chosen(a b)
+probe:
+    return: int
+    run:
+        arena :@lmx 0
+        sys\bindNatives(arena)
+        return: Pair\invoke(5 3)
+== fact_keeps_the_caller_place 120 171
+probe:
+    return: int
+    run:
+        return: f\fact(5)
+f:
+    int: n
+    return: int
+    fact:
+        if: n <= 1
+            return: 1
+        return: fact(n - 1) * n
+== bump_leaves_the_caller_place 106 173
+probe:
+    return: int
+    run:
+        return: g\run(100)
+g:
+    int: x
+    return: int
+    bump:
+        x := x + 1
+        return: x
+    run:
+        return: bump(5) + x
+== declared_value_in_the_entry 5 63
+probe:
+    x :int 5
+    return: int
+    run:
+        return: x
+== omitted_input_takes_the_active_value 120 174
+probe:
+    return: int
+    run:
+        return: g\f(6) + g\f2()
+g:
+    i :int 5
+    return: int
+    f:
+        i := i + 1
+        return: f2()
+    f2:
+        return: i * 10
+== fact_through_a_declaration 120 194
+probe:
+    return: int
+    run:
+        return: f\fact(5)
+f:
+    int: n
+    return: int
+    fact:
+        if: n <= 1
+            return: 1
+        rest :int fact(n - 1)
+        return: rest * n
+== bump_through_a_declaration 106 190
+probe:
+    return: int
+    run:
+        return: g\run(100)
+g:
+    int: x
+    return: int
+    bump:
+        x := x + 1
+        return: x
+    run:
+        r :int bump(5)
+        return: r + x
+== record_formal_in_the_shape 7 189
+probe:
+    return: int
+    run:
+        return: Holder\run(0)
+layout:
+    Box:
+        int: value
+end: layout
+sys\c\layout:
+Holder:
+    @Box: box
+    return: int
+    run:
+        return: 7
+== record_result_through_a_call 5 239
+probe:
+    return: int
+    run:
+        box :@Box Holder\make()
+        if: box = 0
+            return: 5
+        return: 6
+Holder:
+    return: @Box
+    make:
+        return: 0
+layout:
+    Box:
+        int: value
+end: layout
+sys\c\layout:
+== record_declared_after_its_use 7 189
+probe:
+    return: int
+    run:
+        return: Holder\run(0)
+Holder:
+    @Box: box
+    return: int
+    run:
+        return: 7
+layout:
+    Box:
+        int: value
+end: layout
+sys\c\layout:
+== pointer_head_local 5 179
+probe:
+    return: int
+    run:
+        nothing :@ Holder\make()
+        if: nothing = 0
+            return: 5
+        return: 6
+Holder:
+    return: @
+    make:
+        return: 0
+== pointer_head_local_of_a_record_result 5 246
+probe:
+    return: int
+    run:
+        anything :@ Holder\make()
+        if: anything = 0
+            return: 5
+        return: 6
+Holder:
+    return: @Box
+    make:
+        return: 0
+layout:
+    Box:
+        int: value
+end: layout
+sys\c\layout:
+== double_pointer_head_local_with_a_group 5 183
+probe:
+    return: int
+    run:
+        nothing :@@ (Holder\make())
+        if: nothing = 0
+            return: 5
+        return: 6
+Holder:
+    return: @@
+    make:
+        return: 0
+== group_two_names_with_values 21 95
+probe:
+    return: int
+    run:
+        int: one := 1, two := 2
+        return: one + two * 10
+== group_names_then_assigned 20 101
+probe:
+    return: int
+    run:
+        int: a b
+        a := 4
+        b := 5
+        return: a * b
+== group_item_uses_the_earlier_one 6 99
+probe:
+    return: int
+    run:
+        int: base := 3, twice := base + base
+        return: twice
+== group_with_a_call_value 7 164
+probe:
+    return: int
+    run:
+        int: first := Holder\make(), second := 2
+        return: first + second
+Holder:
+    return: int
+    make:
+        return: 5
+== group_multiline 6 105
+probe:
+    return: int
+    run:
+        int:
+            x := 2
+            y := 3
+        return: x * y
+== group_of_record_pointers 5 230
+probe:
+    return: int
+    run:
+        @Box: left right
+        left := 0
+        right := 0
+        if: left = 0 && right = 0
+            return: 5
+        return: 6
+layout:
+    Box:
+        int: value
+end: layout
+sys\c\layout:
+== group_item_address 1 115
+probe:
+    return: int
+    run:
+        int: first := 1, second := 2
+        step :@ @second
+        return: first
+== indexed_input_pointer 121 145
+probe:
+    return: int
+    run:
+        return: Holder\second("xyz")
+Holder:
+    text :@char
+    return: int
+    second:
+        return: text[1]
+== indexed_input_written_through 9 160
+probe:
+    return: int
+    run:
+        cell :int 3
+        Holder\store(@cell)
+        return: cell
+Holder:
+    target :@int
+    store:
+        target[0] := 9
+== group_first_item_address 2 115
+probe:
+    return: int
+    run:
+        int: first := 1, second := 2
+        step :@ @first
+        return: second
+== group_single_item_address 4 98
+probe:
+    return: int
+    run:
+        int: only := 4
+        step :@ @only
+        return: only
+== group_middle_item_address 3 127
+probe:
+    return: int
+    run:
+        int: first := 1, second := 2, third := 3
+        step :@ @second
+        return: third
+== group_pointer_walk 3 131
+probe:
+    return: int
+    run:
+        int: first := 1, second := 2, third := 3
+        step :@int @first
+        return: step[2]
+== group_address_to_callee 21 190
+Holder:
+    target :@int
+    store:
+        target[0] := 20
+probe:
+    return: int
+    run:
+        int: first := 1, second := 2
+        Holder\store(@second)
+        return: first + second
+== address_of_formal_to_callee 20 217
+Inner:
+    target :@int
+    store:
+        target[0] := 20
+Outer:
+    int: value
+    return: int
+    run:
+        Inner\store(@value)
+        return: value
+probe:
+    return: int
+    run:
+        return: Outer\run(5)
+== address_of_indexed_formal 20 262
+Inner:
+    target :@int
+    store:
+        target[0] := 20
+Outer:
+    values :@int
+    return: int
+    second:
+        Inner\store(@values[1])
+        return: values[1]
+probe:
+    return: int
+    run:
+        int: a := 1, b := 2
+        return: Outer\second(@a)
+== address_of_indexed_group_item 2 175
+probe:
+    return: int
+    run:
+        @int: cursor, other
+        int: first := 1, second := 2
+        cursor := @first
+        other := @cursor[1]
+        return: other[0]
+== address_of_formal_returned 1 152
+Holder:
+    int: value
+    return: @int
+    get:
+        return: @value
+probe:
+    return: int
+    run:
+        p :@int Holder\get(5)
+        return: 1
+== address_of_pointer_element_returned 2 190
+Holder:
+    values :@int
+    return: @int
+    get:
+        return: @values[1]
+probe:
+    return: int
+    run:
+        int: a := 1, b := 2
+        p :@int Holder\get(@a)
+        return: p[0]
+== address_of_local_pointer_element_returned 2 218
+Holder:
+    values :@int
+    return: @int
+    get:
+        cursor :@int values
+        return: @cursor[1]
+probe:
+    return: int
+    run:
+        int: a := 1, b := 2
+        p :@int Holder\get(@a)
+        return: p[0]
+== reference_formal_omitted 7 254
+probe:
+    return: int
+    run:
+        return: Holder\keep()
+layout:
+    KernelLmx:
+        int: value
+end: layout
+sys\c\layout:
+Shape:
+    int: a
+    int: b
+    return: int
+S :: @Shape
+Holder:
+    chosen :@S
+    return: int
+    keep:
+        return: 7
+== reference_formal_passed_along 7 333
+probe:
+    return: int
+    run:
+        return: Outer\keep()
+layout:
+    KernelLmx:
+        int: value
+end: layout
+sys\c\layout:
+Shape:
+    int: a
+    int: b
+    return: int
+S :: @Shape
+Holder:
+    chosen :@S
+    return: int
+    keep:
+        return: 7
+Outer:
+    held :@S
+    return: int
+    keep:
+        return: Holder\keep(held)
+== reference_formals_of_two_signatures 9 347
+probe:
+    return: int
+    run:
+        return: Holder\keep() + Other\keep()
+layout:
+    KernelLmx:
+        int: value
+end: layout
+sys\c\layout:
+Shape:
+    int: a
+    int: b
+    return: int
+S :: @Shape
+T :: @Shape
+Holder:
+    chosen :@S
+    return: int
+    keep:
+        return: 7
+Other:
+    chosen :@T
+    return: int
+    keep:
+        return: 2
+== deref_word_local 7 96
+probe:
+    return: int
+    run:
+        int: cell := 7
+        p :@int @cell
+        return: p@
+== address_then_deref 5 78
+probe:
+    return: int
+    run:
+        int: cell := 5
+        return: @cell@
+== deref_group_place 6 167
+holder:
+    target :@int
+    return: int
+    read:
+        return: (target)@
+probe:
+    return: int
+    run:
+        int: cell := 6
+        return: holder\read(@cell)
+== deref_input_word 8 165
+holder:
+    target :@int
+    return: int
+    read:
+        return: target@
+probe:
+    return: int
+    run:
+        int: cell := 8
+        return: holder\read(@cell)
+== deref_assigned 9 161
+holder:
+    target :@int
+    store:
+        target@ := 9
+probe:
+    return: int
+    run:
+        int: cell := 3
+        holder\store(@cell)
+        return: cell
+== deref_group_assigned 9 163
+holder:
+    target :@int
+    store:
+        (target)@ := 9
+probe:
+    return: int
+    run:
+        int: cell := 3
+        holder\store(@cell)
+        return: cell
+== deref_local_assigned 9 114
+probe:
+    return: int
+    run:
+        int: cell := 3
+        p :@int @cell
+        p@ := 9
+        return: cell

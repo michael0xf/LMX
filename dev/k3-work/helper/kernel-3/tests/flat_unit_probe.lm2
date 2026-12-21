@@ -1,0 +1,154 @@
+include: "<stddef.h>"
+
+# A probe of the FLAT route to C (design 13.12, opus's order of 18 December): the text named by LMX_FLAT_SOURCE (below LMX_KERNEL_TEST_ROOT) is read as L1, the methods of its `external:` group are the entries
+# of the unit, the calls of the bodies are bound by the old Binding (a bridge: the walk knows the target of every call and will hand it to L1Unit, 13.x), and L1Unit prints the C of the unit to the
+# output. The script of the scratchpad appends a `main`, compiles with the pinned TinyCC and runs. The exit code: 0 the unit is printed; 1 no root or no source; 2 to 5 no arena, thread or parser service;
+# 6 the source is unreadable; 7 no memory; 8 no graph; 9 the entries are refused; 10 a call is refused (the rule is printed); 11 the unit is refused (the rule is printed).
+FlatUnitProbe:
+    import: @layout
+    return: int
+    run:
+        canonical :@KernelArena Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 2
+        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 3
+        thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 3600000U)
+        if: thread = 0
+            return: 4
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 5
+        Thread\item\make_current(thread)
+        result :int FlatUnitProbe\arena_to_int\unit(arena)
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 16
+        return: result
+    ---
+    arena_to_int:
+        arena :@KernelArena
+        return: int
+        unit:
+            root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+            path :@char Platform\name\environment("LMX_FLAT_SOURCE")
+            if: root = 0 || path = 0
+                return: 1
+            count :size_t 0U
+            raw :@char TestFile\root_path_out_count\read(root path @count)
+            if: raw = 0
+                return: 6
+            text :@char (cast: (@char) Memory\count_size\allocate(count + 1U 1U))
+            if: text = 0
+                return: 7
+            Memory\destination_source_count\copy(text raw count)
+            text[count] := 0
+            Memory\address\free(raw)
+            # LMX_FLAT_DECLS names the file of the declarations (below the root, as the source is): the unit is then printed the way the driver of the flat route prints it, with no Binding, from the two
+            # texts that the driver dumped (LMX_FLAT_DUMP): the L1 writers are tried on them without the walk
+            decl_path :@char Platform\name\environment("LMX_FLAT_DECLS")
+            if: decl_path != 0
+                decl_count :size_t 0U
+                decl_raw :@char TestFile\root_path_out_count\read(root decl_path @decl_count)
+                if: decl_raw = 0
+                    return: 6
+                decl_text :@char (cast: (@char) Memory\count_size\allocate(decl_count + 1U 1U))
+                if: decl_text = 0
+                    return: 7
+                Memory\destination_source_count\copy(decl_text decl_raw decl_count)
+                decl_text[decl_count] := 0
+                Memory\address\free(decl_raw)
+                return: FlatUnitProbe\arena_text_to_int\flat(arena text decl_text)
+            return: FlatUnitProbe\arena_text_to_int\print(arena text "include: \"<stddef.h>\"\n")
+    ---
+    arena_text_to_int:
+        arena :@KernelArena
+        text :@char
+        declarations_text :@char
+        return: int
+        # the C of the unit whose L1 text is given: the entries are the methods of its `external:` group, the calls are bound by the old Binding (a bridge, 13.x), and L1Unit prints the unit; the entry of the driver
+        # (tests/flat_driver.lm2) too
+        print:
+            @KernelLmx:
+                declarations := L1Graph\read\source(arena PrinterCheck\arena_text\made(arena declarations_text))
+                methods := L1Graph\read\source(arena PrinterCheck\arena_text\made(arena text))
+            if: declarations = 0 || methods = 0
+                return: 8
+            roots :@KernelLmx Graph\arena_parent_count\create(arena 0 2U)
+            if: roots = 0
+                return: 7
+            items :@@ (cast: (@@) roots\storage)
+            items[0] := (cast: (@) methods),
+            items[1] := (cast: (@) declarations)
+            work :@BindingWork (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            refusal :@BindingRefusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            walk :@BindingWalk Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
+            if: work = 0 || refusal = 0 || walk = 0
+                return: 7
+            walk\declarations := declarations
+            if: L1Unit\arena_methods_work_to_int\exports(arena methods work) != 0 || work\count = 0U
+                return: 9
+            # the entries first, then each method that a bound call added to the work
+            at :size_t 0U
+            bound :int 0
+            while: bound = 0 && at < work\count
+                code :@KernelLmx (cast: (@KernelLmx) work\items[at])
+                bound := Binding\walk_group_code_refusal_work_to_int\bind_l1(walk code\parent code refusal work)
+                at := at + 1U
+            if: bound != 0
+                if: refusal\rule != 0
+                    Platform\text\line(refusal\rule)
+                return: 10
+            detail :@char 0
+            culprit :@KernelLmx 0
+            printed :@char L1Unit\write(arena := arena, declarations := declarations, methods := methods, source := "flat-places.txt", calls := walk, work := work, refused_rule := @detail, refused_node := @culprit)
+            if: printed = 0
+                if: detail != 0
+                    Platform\text\line(detail)
+                return: 11
+            Platform\text\line(printed)
+            Memory\address\free(printed)
+            Binding\walk_to_int\release(walk)
+            Memory\address\free(work\items)
+            Memory\address\free(work)
+            Memory\address\free(refusal\path)
+            Memory\address\free(refusal)
+            return: 0
+        # the C of a unit that the walk wrote (the driver's route): no binding at all; the calls name their methods by their C names (Walk named_path) and every CODE member of a group is a function (L1Unit
+        # every); the entries are the members of the `external:` group, exported under their written names
+        flat:
+            @KernelLmx:
+                declarations := L1Graph\read\source(arena PrinterCheck\arena_text\made(arena declarations_text))
+                methods := L1Graph\read\source(arena PrinterCheck\arena_text\made(arena text))
+            if: declarations = 0 || methods = 0
+                return: 8
+            detail :@char 0
+            culprit :@KernelLmx 0
+            printed :@char L1Unit\write(arena := arena, declarations := declarations, methods := methods, source := "flat.txt", every := 1, refused_rule := @detail, refused_node := @culprit)
+            if: printed = 0
+                if: detail != 0
+                    Platform\text\line(detail)
+                # where it was refused: the names of the node and of the Structures above it (six at most); a node that is no Structure is a name, which is told as it is
+                trail :@LowerText LowerOut\to_ref_text\new()
+                if: trail != 0 && culprit != 0
+                    LowerOut\text_word_to_int\add(trail "refused at: ")
+                    if: Records\value\type_of((cast: (@byte) culprit)) = Types\arena_to_ref_lmx\characters(arena)
+                        LowerOut\text_lmx_to_int\add(trail culprit)
+                    else:
+                        above :@KernelLmx culprit
+                        steps :int 0
+                        while: above != 0 && steps < 6 && Records\value\type_of((cast: (@byte) above)) = Types\arena_to_ref_lmx\structure(arena)
+                            shown :@KernelLmx Names\arena_address\lookup(arena (cast: (@) above))
+                            if: shown != 0
+                                LowerOut\text_lmx_to_int\add(trail shown)
+                            LowerOut\text_char_to_int\put(trail ' ')
+                            above := above\parent
+                            steps := steps + 1
+                    Platform\text\line(trail\bytes)
+                    LowerOut\text_to_int\release(trail)
+                return: 11
+            Platform\text\line(printed)
+            Memory\address\free(printed)
+            return: 0
+    ---
+end: FlatUnitProbe

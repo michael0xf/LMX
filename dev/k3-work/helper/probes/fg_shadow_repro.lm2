@@ -1,0 +1,20 @@
+# The repro of the bootstrap bug of 21 December (helper): a method that declares its own formals
+# with the SAME NAMES as the block's formals reads garbage instead of the arguments.
+#
+# Files: fg_shadow_prog.lm2 (the caller) + fg_shadow_shad.lm2 (the Shadow block).
+# Build: bootstrap.py <kernel> prog.lm2 shad2.lm2 --entry 'Prog\run', then tcc.
+# Observed: "out 137851664" then "in 4223310" — the method's `arena` is NOT the argument
+# (the number differs per build; in the form gate it once sat at a constant -67448 from the
+# real pointer, once made the null check of the body fire at once). Expected: the two numbers
+# equal. With the two bare declarations under `inner:` removed (the block's formals used
+# directly, as in the fixed form_gate.lm2), the numbers come out equal.
+#
+# The generated C: body_l_Shadow_inner declares local_l_arena_13 and copies *(&local_l_arena_13)
+# = v_21, but v_21 was read through the wrong activation, so the copy brings the wrong value;
+# the call site fills the BLOCK frame correctly. One diagnostic observed on the way: prints
+# between the calls changed which garbage appeared, and a bounds build (tcc -b) reported the
+# invalid access inside Types\arena_to_ref_lmx reads reached through Printer\arena_place\field.
+# A smaller note from the same digging: a method head written INSIDE a method body is refused
+# by the bootstrap subset with "vertical call actuals are outside the bootstrap subset"
+# (completion.py:283 refuses a colon statement that is not a declared type and has children);
+# every bare declaration itself (primitive or pointer, shadowing or not) translates.

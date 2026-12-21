@@ -85,7 +85,7 @@ Typing:
                     at :size_t 0U
                     while: at < walk\lists[index]\count
                         made :@ExpressionNode (walk\nodes + (walk\roots[walk\lists[index]\first + at] - 1U))
-                        if: made\sort != Expression\sorts\type && (made\type != 0 || made\owner != 0) && Typing\arena_made_to_int\number(arena made) = 0
+                        if: made\sort != Operations\sorts\type && (made\type != 0 || made\owner != 0) && Typing\arena_made_to_int\number(arena made) = 0
                             if: ranked = 0 || Typing\arena_made_to_int\sizes(arena made) = 0
                                 return: Expression\walk_rule_slot_to_int\refused(walk "E21" made\slot)
                         at := at + 1U
@@ -101,7 +101,7 @@ Typing:
                 at :size_t Typing\walk_index_to_size_t\wanted(walk index)
                 while: at != (cast: (size_t) -1) && at < walk\lists[index]\count
                     root :size_t walk\roots[walk\lists[index]\first + at]
-                    if: walk\nodes[root - 1U]\sort = Expression\sorts\type
+                    if: walk\nodes[root - 1U]\sort = Operations\sorts\type
                         return: Expression\walk_rule_slot_to_int\refused(walk "E15" walk\nodes[root - 1U]\slot)
                     at := at + 1U
                 index := index + 1U
@@ -236,7 +236,7 @@ Typing:
             made :@ExpressionNode (walk\nodes + (number - 1U))
             if: made\form = Expression\forms\infix || made\form = Expression\forms\prefix || made\form = Expression\forms\suffix
                 sign :@ExpressionSign Expression\walk_slot_to_ref_sign\of(walk made\slot)
-                if: sign != 0 && sign\kind = Expression\kinds\word
+                if: sign != 0 && sign\kind = Operations\kinds\word
                     return: Typing\walk_number_sign_to_int\method(walk number sign)
                 ---
             outcome :int 0
@@ -271,7 +271,7 @@ Typing:
             if: field = Printer\field\square
                 return: squared()
             if: field = Printer\field\record || field = Printer\field\declaration
-                made\sort := Expression\sorts\value
+                made\sort := Operations\sorts\value
                 return: Typing\walk_made_slot_container_to_int\declared(walk made made\slot 0)
             return: 0
         # a word: a variable is of the TYPE it was declared with, with a pointer for each @ it starts with; a TYPE is that TYPE, written;
@@ -286,7 +286,7 @@ Typing:
                 return: 0
             ats :size_t Builder\word\ats(name)
             if: result\kind = Binding\denotes\variable
-                made\sort := Expression\sorts\value
+                made\sort := Operations\sorts\value
                 if: Typing\walk_made_slot_container_to_int\declared(walk made result\target result\container) < 0
                     return: -1
                 Typing\arena_made_size_t_to_int\pointered(arena made ats)
@@ -294,8 +294,8 @@ Typing:
                 if: length(name) > 1U && ats < length(name) && ((cast: (@char) name\storage)[length(name) - 1U]) = '@'
                     return: Typing\arena_made_to_int\target(arena made)
                 return: 0
-            if: result\kind = Binding\denotes\type || (result\kind = Binding\denotes\structure && made\sort = Expression\sorts\type)
-                made\sort := Expression\sorts\type
+            if: result\kind = Binding\denotes\type || (result\kind = Binding\denotes\structure && made\sort = Operations\sorts\type)
+                made\sort := Operations\sorts\type
                 made\type := Builder\arena_word\base(arena name)
                 if: made\type = 0 && result\target != 0
                     made\owner := (cast: (@KernelLmx) (result\target)@)
@@ -316,15 +316,15 @@ Typing:
                 return: Typing\walk_number_closed_to_int\framed(walk number)
             # type(x) is the lmx value in the type word of x (semantics 1091): a value of the lmx TYPE
             if: RecordWords\RecordWord\code(arena head) = RecordWords\RecordCode\type_word
-                made\sort := Expression\sorts\value
+                made\sort := Operations\sorts\value
                 made\type := Types\arena_to_ref_lmx\structure(arena)
                 return: 0
             if: RecordWords\RecordWord\code(arena head) = RecordWords\RecordCode\length_word
-                made\sort := Expression\sorts\value
+                made\sort := Operations\sorts\value
                 made\type := Types\arena_to_ref_lmx\size(arena)
                 return: 0
             if: Printer\arena_name_word\equals(arena head "cast") != 0 || Printer\arena_name_word\equals(arena head "zero") != 0
-                made\sort := Expression\sorts\value
+                made\sort := Operations\sorts\value
                 taken :size_t Expression\walk_number_index_to_size_t\child(walk number 0U)
                 if: taken != 0U
                     shown :@ExpressionNode (walk\nodes + (taken - 1U))
@@ -337,7 +337,7 @@ Typing:
             if: result\kind = Binding\denotes\method || (result\kind = Binding\denotes\variable && result\noun = Binding\nouns\call)
                 return: Typing\walk_made_result_to_int\returned(walk made result)
             if: result\noun = Binding\nouns\declaration
-                made\sort := Expression\sorts\value
+                made\sort := Operations\sorts\value
                 return: Typing\walk_made_slot_container_to_int\declared(walk made result\target result\container)
             return: 0
         # a word glued to a square, a[i]: the element of what the word is. A square that carries the occurrence of a member,
@@ -348,7 +348,7 @@ Typing:
             binding :@BindingWalk walk\binding
             made :@ExpressionNode (walk\nodes + (number - 1U))
             result :@BindingResult Binding\walk_slot_to_ref_result\result(binding made\slot)
-            made\sort := Expression\sorts\value
+            made\sort := Operations\sorts\value
             if: result = 0
                 return: 0
             if: result\selection = Binding\selections\expression
@@ -363,12 +363,12 @@ Typing:
         # an increment after its argument is of what it increments
         suffix:
             @ExpressionNode: made := walk\nodes + (number - 1U), held := walk\nodes + (made\left - 1U)
-            made\sort := Expression\sorts\value
+            made\sort := Operations\sorts\value
             Typing\made_other_to_int\copy(made held)
             # the suffix of the sign @ is the dereference: one level of pointer less (++ and -- keep the TYPE)
             arena :@KernelArena walk\binding\arena
             sign :@ExpressionSign Expression\walk_slot_to_ref_sign\of(walk made\slot)
-            if: sign != 0 && sign\kind = Expression\kinds\address
+            if: sign != 0 && sign\kind = Operations\kinds\address
                 return: Typing\arena_made_to_int\target(arena made)
             return: 0
         # a free square after a value: the element of what the value is. A square that carries the occurrence of a member,
@@ -378,7 +378,7 @@ Typing:
             arena :@KernelArena walk\binding\arena
             binding :@BindingWalk walk\binding
             @ExpressionNode: made := walk\nodes + (number - 1U), held := walk\nodes + (made\left - 1U)
-            made\sort := Expression\sorts\value
+            made\sort := Operations\sorts\value
             result :@BindingResult Binding\walk_slot_to_ref_result\result(binding made\slot)
             if: result != 0 && result\selection != 0
                 if: result\selection = Binding\selections\expression
@@ -401,7 +401,7 @@ Typing:
         literal:
             arena :@KernelArena walk\binding\arena
             made :@ExpressionNode (walk\nodes + (number - 1U))
-            made\sort := Expression\sorts\value
+            made\sort := Operations\sorts\value
             written :@KernelLmx Records\value\type_of((cast: (@byte) (made\slot)@))
             fields :@KernelTypeFields (cast: (@KernelTypeFields) written\storage)
             family :@KernelLmx fields\family
@@ -431,29 +431,29 @@ Typing:
             sign :@ExpressionSign Expression\walk_slot_to_ref_sign\of(walk made\slot)
             if: sign = 0
                 return: 0
-            if: sign\kind = Expression\kinds\step
+            if: sign\kind = Operations\kinds\step
                 Typing\made_other_to_int\copy(made right)
                 made\sort := right\sort
                 # the pointers a path of a TYPE starts with belong to the whole path, @Calls\Body is the pointer TYPE; in a VALUE the address binds before the step, so @x\y is (@x)\y as @ x\y is
                 # (LMX_semantics 2091; the place of a selected path is addressed by @(S\p), LMX_grammar 1097): the step has the TYPE of its right side
-                if: right\sort = Expression\sorts\type
+                if: right\sort = Operations\sorts\type
                     return: Typing\arena_made_size_t_to_int\pointered(arena made Typing\walk_size_t_to_size_t\leading(walk made\left))
                 return: 0
-            made\sort := Expression\sorts\value
-            if: sign\kind = Expression\kinds\assignment
+            made\sort := Operations\sorts\value
+            if: sign\kind = Operations\kinds\assignment
                 # a labelled actual, name := value, takes the TYPE of its value: the label names the input it fills, and the value fills it
                 if: Typing\walk_size_t_to_int\labelled(walk number) != 0
                     Typing\made_other_to_int\copy(made right)
                     return: 0
                 Typing\made_other_to_int\copy(made left)
                 return: 0
-            if: sign\kind = Expression\kinds\comparison || sign\kind = Expression\kinds\logical
+            if: sign\kind = Operations\kinds\comparison || sign\kind = Operations\kinds\logical
                 made\type := Types\arena_to_ref_lmx\integer(arena)
                 return: 0
-            if: sign\kind = Expression\kinds\shift
+            if: sign\kind = Operations\kinds\shift
                 made\type := Static\arena_type_to_ref_lmx\promoted(arena left\type)
                 return: 0
-            if: sign\kind != Expression\kinds\arithmetic && sign\kind != Expression\kinds\bitwise
+            if: sign\kind != Operations\kinds\arithmetic && sign\kind != Operations\kinds\bitwise
                 return: 0
             # a pointer is moved by a number, and two pointers are told apart by one
             name :@KernelLmx Names\arena_slot\lookup(arena made\slot)
@@ -478,20 +478,20 @@ Typing:
             sign :@ExpressionSign Expression\walk_slot_to_ref_sign\of(walk made\slot)
             if: sign = 0
                 return: 0
-            made\sort := Expression\sorts\value
-            if: sign\kind = Expression\kinds\step
+            made\sort := Operations\sorts\value
+            if: sign\kind = Operations\kinds\step
                 Typing\made_other_to_int\copy(made held)
                 return: Typing\arena_made_to_int\target(arena made)
-            if: sign\kind = Expression\kinds\address
+            if: sign\kind = Operations\kinds\address
                 Typing\made_other_to_int\copy(made held)
                 return: Typing\arena_made_size_t_to_int\pointered(arena made 1U)
-            if: sign\kind = Expression\kinds\increment
+            if: sign\kind = Operations\kinds\increment
                 Typing\made_other_to_int\copy(made held)
                 return: 0
-            if: sign\kind = Expression\kinds\logical
+            if: sign\kind = Operations\kinds\logical
                 made\type := Types\arena_to_ref_lmx\integer(arena)
                 return: 0
-            if: sign\kind = Expression\kinds\arithmetic || sign\kind = Expression\kinds\bitwise
+            if: sign\kind = Operations\kinds\arithmetic || sign\kind = Operations\kinds\bitwise
                 made\type := Static\arena_type_to_ref_lmx\promoted(arena held\type)
             return: 0
         # a conditional is of the TYPE both arms have, or of the usual arithmetic conversions of the two where both are numbers
@@ -501,7 +501,7 @@ Typing:
                 made := walk\nodes + (number - 1U)
                 first := walk\nodes + (made\right - 1U)
                 other := walk\nodes + (made\second - 1U)
-            made\sort := Expression\sorts\value
+            made\sort := Operations\sorts\value
             if: Typing\made_other_to_int\same(first other) != 0
                 Typing\made_other_to_int\copy(made first)
                 return: 0
@@ -519,7 +519,7 @@ Typing:
             here\negative := 0
             here\magnitude := 0ULL
             here\type := made\type
-            if: made\type = 0 || made\sort != Expression\sorts\value
+            if: made\type = 0 || made\sort != Operations\sorts\value
                 return: 0
             if: made\form = Expression\forms\operand
                 return: operand_valued()
@@ -534,7 +534,7 @@ Typing:
         framed:
             arena :@KernelArena walk\binding\arena
             made :@ExpressionNode (walk\nodes + (number - 1U))
-            made\sort := Expression\sorts\value
+            made\sort := Operations\sorts\value
             made\type := Types\arena_to_ref_lmx\size(arena)
             if: Binding\walk_slot_to_int\query(walk\binding made\slot) != 0
                 made\type := Types\arena_to_ref_lmx\integer(arena)
@@ -605,7 +605,7 @@ Typing:
             made :@ExpressionNode (walk\nodes + (number - 1U))
             here :@StaticValue (walk\values + (number - 1U))
             sign :@ExpressionSign Expression\walk_slot_to_ref_sign\of(walk made\slot)
-            if: sign != 0 && sign\kind = Expression\kinds\step && made\right != 0U
+            if: sign != 0 && sign\kind = Operations\kinds\step && made\right != 0U
                 Memory\destination_source_count\copy(here walk\values + (made\right - 1U) sizeof(StaticValue))
                 return: 0
             code :int Static\arena_name_to_int\operator(arena Names\arena_slot\lookup(arena made\slot))
@@ -654,7 +654,7 @@ Typing:
                 if: here\form != Expression\forms\infix
                     break
                 sign :@ExpressionSign Expression\walk_slot_to_ref_sign\of(walk here\slot)
-                if: sign = 0 || sign\kind != Expression\kinds\step
+                if: sign = 0 || sign\kind != Operations\kinds\step
                     return: 0U
                 at := here\left
             first :@ExpressionNode (walk\nodes + (at - 1U))
@@ -744,7 +744,7 @@ Typing:
             arena :@KernelArena walk\binding\arena
             made :@ExpressionNode (walk\nodes + (number - 1U))
             value :@StaticValue (walk\values + (number - 1U))
-            made\sort := Expression\sorts\value
+            made\sort := Operations\sorts\value
             value\state := Static\states\none
             # A registered use obtains its result through the very same
             # call contract. TYPE substitution belongs to that common path.
@@ -795,7 +795,7 @@ Typing:
         returned:
             arena :@KernelArena walk\binding\arena
             binding :@BindingWalk walk\binding
-            made\sort := Expression\sorts\value
+            made\sort := Operations\sorts\value
             described :@@ Binding\walk_result_to_ref\returned(binding result)
             if: described = 0
                 return: 0
@@ -1201,10 +1201,10 @@ Typing:
             # the dereference written behind its operand, (x)@, is a place as the one written before it is
             if: here\form = Expression\forms\suffix
                 behind :@ExpressionSign Expression\walk_slot_to_ref_sign\of(walk here\slot)
-                return: (cast: (int) (behind != 0 && behind\kind = Expression\kinds\address))
+                return: (cast: (int) (behind != 0 && behind\kind = Operations\kinds\address))
             if: here\form = Expression\forms\prefix || here\form = Expression\forms\infix
                 sign :@ExpressionSign Expression\walk_slot_to_ref_sign\of(walk here\slot)
-                if: sign = 0 || sign\kind != Expression\kinds\step
+                if: sign = 0 || sign\kind != Operations\kinds\step
                     return: 0
                 if: here\form = Expression\forms\prefix
                     return: 1
@@ -1280,7 +1280,7 @@ Typing:
             arena :@KernelArena walk\binding\arena
             value :size_t Expression\walk_node_to_size_t\unwrapped(walk root)
             from :@ExpressionNode (walk\nodes + (value - 1U))
-            if: from\sort = Expression\sorts\type
+            if: from\sort = Operations\sorts\type
                 return: 1
             literal :@@ Typing\walk_size_t_to_ref\literal(walk value)
             if: literal != 0 && into\type != 0

@@ -1,0 +1,18 @@
+include: "<stdio.h>"
+
+# The address of an INPUT of the group is the address of a C parameter of the call: a frame place like a local (see losses_return_local.lm2). This file MUST be refused by the translator
+# naming `LossesReturnInput\keep\make` (exit 11, rule `return_local_address`).
+LossesReturnInput:
+    import: @layout
+    keep:
+        n :int 5
+        return: @int
+        make:
+            return: @n
+    ---
+    return: int
+    run:
+        pointer :@int keep\make()
+        if: pointer = 0
+            return: 1
+        return: 0

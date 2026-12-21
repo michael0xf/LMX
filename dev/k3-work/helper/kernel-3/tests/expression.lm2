@@ -363,7 +363,7 @@ ExpressionCheck:
         typed:
             written[used] := '<'
             used := used + 1U
-            if: Expression\walk_node_to_int\sort(grouping item) = Expression\sorts\type
+            if: Expression\walk_node_to_int\sort(grouping item) = Operations\sorts\type
                 used := ExpressionCheck\written_used_text\add(written used "TYPE ")
             @KernelLmx:
                 type := Expression\walk_node_to_lmx\type(grouping item)

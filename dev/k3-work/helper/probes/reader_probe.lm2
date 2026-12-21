@@ -1,0 +1,284 @@
+include: "<stddef.h>"
+
+# The honest profile probe of the Reader and the Builder over the text the build tool itself reads (opus's order of 20
+# December, after the first probe was found reading refusals: it checked only `document = 0`, and a refused document is
+# not 0). A reading counts only when the document's code is 0 and the cells of its root are counted. The text: every
+# file of lmx-dev/kernel-3/kernel in the order of their names (tool.lm2 reads the folder by the order of the names),
+# then tool-program.lm2, joined - the gate script lays it at big/kernel_all.lm2. The two phases run apart, as
+# LMX_PROBE_PHASE says ("builder", or the reader without it), so that the sampler's chains never mix them.
+ReaderProbe:
+    import: @layout
+    return: int
+    run:
+        file :@char Platform\name\environment("LMX_PROBE_FILE")
+        if: file = 0
+            return: 1
+        Platform\text\line("reader probe: entered")
+        phase :@char Platform\name\environment("LMX_PROBE_PHASE")
+        builder :int 0
+        linear :int 0
+        if: phase != 0 && Memory\left_right_count\compare(phase "builder" 7U) = 0
+            builder := 1
+        if: phase != 0 && Memory\left_right_count\compare(phase "linear" 6U) = 0
+            linear := 1
+        if: builder != 0
+            told :int ReaderProbe\root_to_int\builder(file)
+            return: told
+        if: linear != 0
+            told :int ReaderProbe\root_to_int\linear(file)
+            return: told
+        told :int ReaderProbe\root_to_int\reader(file)
+        return: told
+    ---
+    root_to_int:
+        file :@char
+        return: int
+        reader:
+            # the old unit of the first probe: the document's code, its line and column, its words
+            old :@char Platform\name\environment("LMX_PROBE_OLD")
+            if: old != 0
+                ReaderProbe\name\one(old)
+            count :size_t 0U
+            text :@char Platform\path_out_count\read(file @(count))
+            if: text = 0 || count = 0U
+                Platform\text\line("reader probe: the kernel text did not read")
+                return: 2
+            Platform\text_code\line("kernel text bytes" (cast: (int) count))
+            began :size_t Clock\size_t\now()
+            a1 :@KernelArena Arena\chunk_size\create(4096U)
+            if: a1 = 0 || Types\arena_to_int\start(a1) != 0
+                return: 3
+            d1 :@P0Document Reader\arena_source_count\read(a1 text count)
+            if: d1 = 0 || d1\code != 0
+                return: ReaderProbe\document_to_int\said(d1 4)
+            a2 :@KernelArena Arena\chunk_size\create(4096U)
+            if: a2 = 0 || Types\arena_to_int\start(a2) != 0
+                return: 3
+            d2 :@P0Document Reader\arena_source_count\read(a2 text count)
+            if: d2 = 0 || d2\code != 0
+                return: ReaderProbe\document_to_int\said(d2 4)
+            a3 :@KernelArena Arena\chunk_size\create(4096U)
+            if: a3 = 0 || Types\arena_to_int\start(a3) != 0
+                return: 3
+            d3 :@P0Document Reader\arena_source_count\read(a3 text count)
+            if: d3 = 0 || d3\code != 0
+                return: ReaderProbe\document_to_int\said(d3 4)
+            till :size_t Clock\size_t\now()
+            Platform\text_code\line("reader: three readings, milliseconds" (cast: (int) (till - began)))
+            cells1 :size_t ReaderProbe\arena_root_to_size_t\cells(a1 d1\root)
+            Platform\text_code\line("cells of root one" (cast: (int) cells1))
+            cells2 :size_t ReaderProbe\arena_root_to_size_t\cells(a2 d2\root)
+            Platform\text_code\line("cells of root two" (cast: (int) cells2))
+            cells3 :size_t ReaderProbe\arena_root_to_size_t\cells(a3 d3\root)
+            Platform\text_code\line("cells of root three" (cast: (int) cells3))
+            Parser\document\close(d1)
+            Arena\arena\release(a1)
+            Parser\document\close(d2)
+            Arena\arena\release(a2)
+            Parser\document\close(d3)
+            Arena\arena\release(a3)
+            # the densifier of the sampler: the same reading twenty times more, a fresh arena each; the wall of the
+            # three readings above is the measure, this loop only gives the sampler its chains
+            Platform\text\line("reader probe: the densifier of the sampler begins")
+            round :uint 0U
+            while: round < 20U
+                arena :@KernelArena Arena\chunk_size\create(4096U)
+                if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                    return: 5
+                document :@P0Document Reader\arena_source_count\read(arena text count)
+                if: document = 0 || document\code != 0
+                    return: ReaderProbe\document_to_int\said(document 6)
+                Parser\document\close(document)
+                Arena\arena\release(arena)
+                round += 1U
+            Memory\address\free(text)
+            Platform\text\line("reader probe: the reader phase is done")
+            return: 0
+        builder:
+            # the Builder apart: read, then build, three rounds measured by the clock, then twenty more for the sampler
+            count :size_t 0U
+            text :@char Platform\path_out_count\read(file @(count))
+            if: text = 0 || count = 0U
+                Platform\text\line("reader probe: the kernel text did not read")
+                return: 2
+            Platform\text_code\line("kernel text bytes" (cast: (int) count))
+            round :uint 0U
+            while: round < 23U
+                arena :@KernelArena Arena\chunk_size\create(4096U)
+                if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                    return: 3
+                document :@P0Document Reader\arena_source_count\read(arena text count)
+                if: document = 0 || document\code != 0
+                    return: ReaderProbe\document_to_int\said(document 4)
+                began :size_t Clock\size_t\now()
+                built :int Builder\arena_root\graph(arena document\root)
+                till :size_t Clock\size_t\now()
+                if: built != 0
+                    Platform\text_code\line("builder refused, code" built)
+                    Platform\text_code\line("builder refused, round" (cast: (int) round))
+                    return: 7
+                if: round < 3U
+                    Platform\text_code\line("builder round, milliseconds" (cast: (int) (till - began)))
+                Parser\document\close(document)
+                Arena\arena\release(arena)
+                round += 1U
+            Memory\address\free(text)
+            Platform\text\line("reader probe: the builder phase is done")
+            return: 0
+        linear:
+            # the first third, two thirds and the whole, three readings each: the time and the cells of each
+            a :@char Platform\name\environment("LMX_PROBE_A")
+            b :@char Platform\name\environment("LMX_PROBE_B")
+            Platform\text\line("the first third:")
+            t1 :int ReaderProbe\name_to_int\thrice(a)
+            if: t1 != 0
+                return: t1
+            Platform\text\line("two thirds:")
+            t2 :int ReaderProbe\name_to_int\thrice(b)
+            if: t2 != 0
+                return: t2
+            Platform\text\line("the whole:")
+            t3 :int ReaderProbe\name_to_int\thrice(file)
+            if: t3 != 0
+                return: t3
+            return: 0
+    ---
+    name_to_int:
+        name :@char
+        return: int
+        once:
+            # one reading: the milliseconds of the Reader alone, then the cells of the root
+            count :size_t 0U
+            text :@char Platform\path_out_count\read(name @(count))
+            if: text = 0 || count = 0U
+                Platform\text\line("reader probe: a text did not read")
+                return: 1
+            began :size_t Clock\size_t\now()
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                Memory\address\free(text)
+                return: 2
+            document :@P0Document Reader\arena_source_count\read(arena text count)
+            till :size_t Clock\size_t\now()
+            if: document = 0 || document\code != 0
+                told :int ReaderProbe\document_to_int\said(document 3)
+                if: document != 0
+                    Parser\document\close(document)
+                Arena\arena\release(arena)
+                Memory\address\free(text)
+                return: told
+            Platform\text_code\line("reading, milliseconds" (cast: (int) (till - began)))
+            cells :size_t ReaderProbe\arena_root_to_size_t\cells(arena document\root)
+            Platform\text_code\line("cells" (cast: (int) cells))
+            Parser\document\close(document)
+            Arena\arena\release(arena)
+            Memory\address\free(text)
+            return: 0
+        thrice:
+            r1 :int ReaderProbe\name_to_int\once(name)
+            if: r1 != 0
+                return: r1
+            r2 :int ReaderProbe\name_to_int\once(name)
+            if: r2 != 0
+                return: r2
+            r3 :int ReaderProbe\name_to_int\once(name)
+            if: r3 != 0
+                return: r3
+            return: 0
+    ---
+    name:
+        name :@char
+        return: int
+        one:
+            count :size_t 0U
+            text :@char Platform\path_out_count\read(name @(count))
+            if: text = 0 || count = 0U
+                Platform\text\line("the old unit did not read from the disk")
+                return: 1
+            Platform\text\line("the old unit:")
+            Platform\text\line(name)
+            Platform\text_code\line("bytes" (cast: (int) count))
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                Memory\address\free(text)
+                return: 2
+            document :@P0Document Reader\arena_source_count\read(arena text count)
+            if: document = 0 || document\code != 0
+                told :int ReaderProbe\document_to_int\said(document 1)
+                if: document != 0
+                    Parser\document\close(document)
+                Arena\arena\release(arena)
+                Memory\address\free(text)
+                return: told
+            cells :size_t ReaderProbe\arena_root_to_size_t\cells(arena document\root)
+            Platform\text_code\line("cells of the root" (cast: (int) cells))
+            Parser\document\close(document)
+            Arena\arena\release(arena)
+            Memory\address\free(text)
+            return: 0
+    ---
+    document_to_int:
+        document :@P0Document
+        code :int
+        return: int
+        said:
+            if: document = 0
+                Platform\text\line("reader probe: no document came back")
+            if: document != 0
+                Platform\text_code\line("refused, code" document\code)
+                Platform\text_code\line("at line" (cast: (int) document\line))
+                Platform\text_code\line("at column" (cast: (int) document\column))
+                Platform\text\line(document\message)
+            return: code
+    ---
+    arena_root_to_size_t:
+        arena :@KernelArena
+        root :@KernelLmx
+        return: size_t
+        cells:
+            # every Structure under the root, walked on a stack exactly as Builder\arena_root\graph walks it, counted
+            if: arena = 0 || root = 0
+                return: 0U
+            capacity :size_t 64U
+            steps :@BuilderStep (cast: (@BuilderStep) Memory\count_size\allocate(capacity sizeof(BuilderStep)))
+            if: steps = 0
+                return: 0U
+            steps[0]\structure := root
+            steps[0]\next := 0U
+            steps[0]\declaring := 0
+            count :size_t 1U
+            total :size_t 1U
+            failed :int 0
+            while: count != 0U && failed = 0
+                step :@BuilderStep (steps + (count - 1U))
+                at :@KernelLmx step\structure
+                if: step\next < length(at)
+                    if: count + 2U > capacity
+                        grown :@BuilderStep (cast: (@BuilderStep) Memory\count_size\allocate(2U * capacity, sizeof(BuilderStep)))
+                        if: grown = 0
+                            failed := 1
+                            continue
+                        Memory\destination_source_count\copy(grown steps count * sizeof(BuilderStep))
+                        Memory\address\free(steps)
+                        steps := grown
+                        capacity := 2U * capacity
+                    ---
+                    slot :@@ ((cast: (@@) at\storage) + step\next)
+                    step\next := step\next + 1U
+                    name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                    if: name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\structure(arena)
+                        steps[count]\structure := name
+                        steps[count]\next := 0U
+                        steps[count]\declaring := 0
+                        count := count + 1U
+                        total := total + 1U
+                    if: Records\value\type_of((cast: (@byte) slot@)) = Types\arena_to_ref_lmx\structure(arena)
+                        steps[count]\structure := (cast: (@KernelLmx) slot@)
+                        steps[count]\next := 0U
+                        steps[count]\declaring := 0
+                        count := count + 1U
+                        total := total + 1U
+                    continue
+                count := count - 1U
+            Memory\address\free(steps)
+            return: total

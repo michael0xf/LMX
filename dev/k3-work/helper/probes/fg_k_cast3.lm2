@@ -1,0 +1,5 @@
+Sample:
+    run:
+        narrow :uint (cast: (@ulonglong) whole)@
+        if: count = (cast: (size_t) -1)
+            return: 0

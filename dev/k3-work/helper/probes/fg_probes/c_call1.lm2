@@ -1,0 +1,4 @@
+c_call1.lm2
+Sample:
+    run:
+        call: @C

@@ -505,6 +505,45 @@ layout:
         list :@KernelLmx
         at :size_t, column :size_t
         text :@char
+    # the walk of a graph for a writer (kernel/graph_walk.lm2): the Structures open, the outermost first, with the index of the next cell of each; the addresses met, in
+    # the order of their first meeting, and the table that finds one (the number of an address and one; 0 an empty place); what the last step stopped at
+    GraphWalkState:
+        arena :@KernelArena
+        structure :@KernelLmx
+        open :@@
+        next :@size_t
+        count :size_t, room :size_t
+        met :@@
+        met_count :size_t, met_room :size_t
+        table :@size_t
+        table_room :size_t
+        place :@KernelLmx
+        slot :@@
+        kind :int
+        name :@KernelLmx
+        type :@KernelLmx
+        value :@byte
+        number :size_t
+        again :int
+    # a form the writer of the base grammar has open (kernel/writer.lm2): the Structure and its place, its role and, for an operation, its use, the column of its
+    # line, how many of its cells are written, its flags, the operation that waits for the form's own cell where no sign climbs through it, and whether a comma
+    # ends the line of its cell in the lines form
+    WriterForm:
+        node :@KernelLmx
+        slot :@@
+        role :int, use :int
+        column :size_t, written :size_t
+        flags :int
+        outer :@KernelLmx
+        stopped :int
+        comma :int
+    # the writer of the base grammar at work: the page of the printer, the forms open, the walk and the table of the signs
+    WriterState:
+        page :@PrinterState
+        forms :@WriterForm
+        count :size_t, room :size_t
+        walk :@GraphWalkState
+        signs :@OperationList
     # the C facilities requested by the bodies emitted for a unit
     L1CUses:
         tls :int
@@ -1021,6 +1060,40 @@ layout:
         sys_name :@KernelLmx
         # 1 while the operand of an operation or the item of an index is written: a call there answers its own TYPE (a pointer is stepped by the size of what it points to, which `void *` does not know)
         cast_call :int
+        graph_type :@KernelLmx
+        # the TYPE of the place that graph_place reads, as text, where the place is an input that a call leaves out (graph_input): 0 where graph_type holds it
+        graph_text :@LowerText
+        # the method that a path names and does not call (`@(PlacesCheck\pair\sum)`): its address is the address of its C function; 0 where the path names none
+        method_ref :@KernelLmx
+        # the TYPE of the Array that a declaration cell heads (a declaration the Builder did not admit as a record), given to array_local: 0 where the cell is a record that holds its own TYPE
+        array_kind :@KernelLmx
+        # the name and the square of the elements of a typed block of an Array (`[]@char: names := ["a" "b"]`), given to array_local with its TYPE (array_kind): 0 where the declaration cell holds them
+        array_name :@KernelLmx
+        array_square :@@
+        # 1 while the expression walked holds a reference to a method (@(M)): it has no TYPE of the walk's, and is written as the address of its C function
+        method_ref_seen :int
+        # the head of the typed block that declares the input found by want_at, and the number of the @ over it (`@KernelLmx: a b` is the head KernelLmx and 1): 0 for a record or a declaration, which holds its own TYPE
+        want_head :@KernelLmx
+        want_levels :size_t
+        # the binding of the actuals of the call being written (emit): the names and the cells of the inputs of the actual parent of the method in the order of their declaration, and the cell of the actual that each took (0 where none): three buffers of bind_count entries, the method and the group of the call
+        bind_names :@@
+        bind_cells :@@
+        bind_values :@@
+        bind_count :size_t
+        bind_callee :@KernelLmx
+        bind_group :@KernelLmx
+        # whether the input found by want_at stands under `required:` (want_required), and while a modifier block is being read, whether it is the one (mod_required); bind_required: the same for each input of the call being written
+        want_required :int, mod_required :int
+        # the same for a `const:` block: the input is a constant, which is its own number (html LMX_semantics, const)
+        want_const :int, mod_const :int
+        # 1 where the declaration whose TYPE the walk could not tell is declared by a TYPE of C (a door: its TYPE is the adapter's), 0 where the TYPE word is none that the walk knows: kept_door is the answer of kept, unknown_door the one that find gives with its answer 2
+        kept_door :int, unknown_door :int
+        bind_required :@int
+        # the locals at the head of the method being written (lm_h1 ...): a place of another module that the call must give its address is held there at its declared source; the serial numbers them
+        heads :@LowerText
+        heads_serial :size_t
+        # the number of the local Arrays written so far: the names of their pieces (lm_a1, lm_x1, lm_e1) stand apart in a method
+        array_serial :size_t
         # the value of the root (R0): 1 while the last cell of the root is waiting to be written as `return: <expression>` (the root's last evaluated expression is the exit value, html 17.1), and 1 in ret_done once a
         # return of the root has been written
         ret_word :int, ret_done :int

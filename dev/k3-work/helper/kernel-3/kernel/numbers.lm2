@@ -621,7 +621,9 @@ Numbers:
             Memory\address\free(buffer)
             if: read != 1
                 return: 0
-            if: negative != 0 && coefficient != 0ULL
-                value@ := -value@
+            # the digits carry the sign already (buffer_count_to_int\exact writes a minus where the
+            # number is negative): nothing negates here again, or a negative exact number would land
+            # in the place as its magnitude (`y :double -2.0` would hold 2.0 — the round-trip of the
+            # printer's literals showed it, 20 December)
             return: 1
 end: Numbers

@@ -1,0 +1,3 @@
+Sample:
+    run:
+        x :@byte (cast: (@KernelRootFields) y\root\storage)

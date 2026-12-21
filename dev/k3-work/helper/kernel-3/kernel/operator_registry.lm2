@@ -1,0 +1,268 @@
+# sys.operators is ordinary LMX data: { operation :@, template :lmx }.
+# A template publishes integer left/right, each 0 or 1. Names are resolved
+# while preparing the registry. The dispatch key is the actual method address.
+# This service belongs to translation/interpretation, never implicit L2 native.
+OperatorRegistry:
+    import: @layout
+    arena_root_to_ref_mark:
+        arena :@KernelArena
+        root :@KernelLmx
+        return: @KernelRootMark
+        # the mark of a root that was prepared: the first mark of the chain (the newest) whose root is this one; 0 where the root has none, which is where it was never prepared
+        # and where a revert, a collection or a join dropped the chain
+        find:
+            if: arena = 0 || arena\root = 0 || root = 0
+                return: 0
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            mark :@KernelRootMark (cast: (@KernelRootMark) (roots\root_marks)@)
+            while: mark != 0
+                if: mark\root = root
+                    return: mark
+                mark := mark\next
+            return: 0
+        # the mark of the root, made at its first preparation, with no registry (0): the mark that the root has already where it has one, so that a root has one mark at a time;
+        # 0 where there is no memory. What the preparation made of the root is written into the field registry of the mark after it
+        make:
+            mark :@KernelRootMark OperatorRegistry\arena_root_to_ref_mark\find(arena root)
+            if: mark != 0
+                return: mark
+            if: arena = 0 || arena\root = 0 || root = 0
+                return: 0
+            mark := (cast: (@KernelRootMark) Arena\arena_count_alignment\allocate(arena sizeof(KernelRootMark) sys.alignof(KernelRootMark)))
+            if: mark = 0
+                return: 0
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            mark\root := root
+            mark\registry := 0
+            mark\next := (cast: (@KernelRootMark) (roots\root_marks)@)
+            (roots\root_marks)@ := (cast: (@) mark)
+            return: mark
+    ---
+    arena_record_word:
+        arena :@KernelArena
+        record :@KernelLmx
+        word :@char
+        return: @@
+        field:
+            name :@KernelLmx Names\arena_bytes_count\intern(arena word Memory\text\measure(word))
+            return: Names\arena_structure_name_index\field(arena record name 0U)
+    ---
+    arena_registry_operation_to_int:
+        arena :@KernelArena
+        registry :@RegistryTable
+        operation :@
+        return: int
+        # the usage bits that the prepared rows give the method at operation: 0 where no row is for it. Only the prepared rows are read,
+        # never the raw records of the graph
+        uses:
+            if: registry = 0 || operation = 0
+                return: 0
+            allowed :int 0
+            i :size_t 0U
+            while: i < registry\count
+                row :@RegistryRow (registry\rows + i)
+                i += 1U
+                if: (cast: (@) row\method) != operation
+                    continue
+                if: row\left != 0 && row\right != 0
+                    allowed := allowed | Operand\uses\infix
+                else:
+                    if: row\left != 0
+                        allowed := allowed | Operand\uses\suffix
+                    else:
+                        allowed := allowed | Operand\uses\prefix
+                    ---
+            return: allowed
+    ---
+    arena_record_field_bound_to_ref_result:
+        walk :@BindingWalk
+        record :@KernelLmx
+        word :@char
+        refusal :@BindingRefusal
+        return: @BindingResult
+        # the result of the last word of the value of the field named word, read by its slot: the record was visited as DATA before
+        # (bind's setup), which read the value as the expression it is. 0 where the value or its result is absent (refusal holds E23)
+        last:
+            arena :@KernelArena walk\arena
+            slot :@@ OperatorRegistry\arena_record_word\field(arena record word)
+            if: slot = 0 || slot@ = 0
+                refusal\rule := "E23"
+                refusal\slot := slot
+                return: 0
+            fields :@KernelLmx (cast: (@KernelLmx) slot@)
+            if: fields = 0 || fields\storage = 0 || length(fields) = 0U
+                refusal\rule := "E23"
+                refusal\slot := slot
+                return: 0
+            value_cell :@@ ((cast: (@@) fields\storage) + (length(fields) - 1U))
+            value :@KernelLmx (cast: (@KernelLmx) value_cell@)
+            if: value = 0 || value\storage = 0 || length(value) = 0U
+                refusal\rule := "E23"
+                refusal\slot := slot
+                return: 0
+            last_cell :@@ ((cast: (@@) value\storage) + (length(value) - 1U))
+            found :@BindingResult Binding\walk_slot_to_ref_result\result(walk last_cell)
+            if: found = 0
+                refusal\rule := "E23"
+                refusal\slot := slot
+                return: 0
+            return: found
+    ---
+    arena_registry_prepare_to_ref:
+        walk :@BindingWalk
+        registry :@KernelLmx
+        refusal :@BindingRefusal
+        return: @RegistryTable
+        # The raw registry of one root is prepared into the arena once, as its rows: one per record, the method that its operation denotes,
+        # its template and the two integers of the template. Each field is bound by the binder's visit of that field's own list, and the
+        # LAST result of the visit is the last word of its path (a METHOD for operation, a Structure for template). 0 where the registry is
+        # malformed (refusal holds E23 and the slot of the record); 0 without refusal where there is no registry. The graph is not written.
+        ready:
+            arena :@KernelArena walk\arena
+            if: registry = 0
+                return: 0
+            if: Types\value_to_ref_lmx\family((cast: (@byte) registry)) != Types\arena_to_ref_lmx\structure(arena)
+                refusal\rule := "E23"
+                refusal\slot := 0
+                return: 0
+            count :size_t length(registry)
+            table :@RegistryTable (cast: (@RegistryTable) Arena\arena_count_alignment\allocate(arena, sizeof(RegistryTable), sys.alignof(RegistryTable)))
+            if: table = 0
+                return: 0
+            rows :@RegistryRow (cast: (@RegistryRow) Arena\arena_count_alignment\allocate(arena, count * sizeof(RegistryRow), sys.alignof(RegistryRow)))
+            if: rows = 0 && count != 0U
+                return: 0
+            items :@@ (cast: (@@) registry\storage)
+            i :size_t 0U
+            while: i < count
+                record :@KernelLmx (cast: (@KernelLmx) items[i])
+                here :@@ (items + i)
+                i += 1U
+                if: record = 0 || Types\value_to_ref_lmx\family((cast: (@byte) record)) != Types\arena_to_ref_lmx\structure(arena)
+                    refusal\rule := "E23"
+                    refusal\slot := here
+                    return: 0
+                walk\group := record
+                walk\refusal := refusal
+                visited :int Binding\walk_list_to_int\visit(walk record 0)
+                if: visited != 0
+                    refusal\rule := "E23"
+                    refusal\slot := here
+                    return: 0
+                op :@BindingResult OperatorRegistry\arena_record_field_bound_to_ref_result\last(walk record "operation" refusal)
+                if: op = 0
+                    return: 0
+                # a method IS a Structure (D2's probe): the operation is a Structure with CODE. The kind is structure; the target is a Structure
+                # whose CODE is read by the predicate Opus names (not yet in the kernel: no new test of CODE is written here)
+                if: op\kind != Binding\denotes\structure || op\target = 0
+                    refusal\rule := "E23"
+                    refusal\slot := here
+                    return: 0
+                model :@BindingResult OperatorRegistry\arena_record_field_bound_to_ref_result\last(walk record "template" refusal)
+                if: model = 0
+                    return: 0
+                if: model\kind != Binding\denotes\structure || model\target = 0
+                    refusal\rule := "E23"
+                    refusal\slot := here
+                    return: 0
+                template :@KernelLmx (cast: (@KernelLmx) (model\target)@)
+                left_cell :@@ OperatorRegistry\arena_record_word\field(arena template "left")
+                right_cell :@@ OperatorRegistry\arena_record_word\field(arena template "right")
+                if: left_cell = 0 || right_cell = 0
+                    refusal\rule := "E23"
+                    refusal\slot := here
+                    return: 0
+                if: Types\value_to_ref_lmx\family((cast: (@byte) left_cell@)) != Types\arena_to_ref_lmx\integer(arena) || Types\value_to_ref_lmx\family((cast: (@byte) right_cell@)) != Types\arena_to_ref_lmx\integer(arena)
+                    refusal\rule := "E23"
+                    refusal\slot := here
+                    return: 0
+                left :int ((cast: (@int) left_cell@))@
+                right :int ((cast: (@int) right_cell@))@
+                if: left < 0 || left > 1 || right < 0 || right > 1 || (left = 0 && right = 0)
+                    refusal\rule := "E23"
+                    refusal\slot := here
+                    return: 0
+                row :@RegistryRow (rows + (i - 1U))
+                row\method := (cast: (@KernelLmx) (op\target)@)
+                row\template := template
+                row\left := left
+                row\right := right
+            table\rows := rows
+            table\count := count
+            return: table
+    ---
+    arena_module_top_to_ref_lmx:
+        method :@KernelLmx
+        return: @KernelLmx
+        # the module a method belongs to: the top of its parent chain, the root of its structure; 0 where there is no method
+        top:
+            if: method = 0
+                return: 0
+            top :@KernelLmx method
+            while: top\parent != 0
+                top := top\parent
+            return: top
+    ---
+    arena_method_module_table_to_ref_lmx:
+        arena :@KernelArena
+        roots :@KernelLmx
+        method :@KernelLmx
+        word :@KernelLmx
+        return: @KernelLmx
+        # The table of the module that CONTAINS the method: its top must be one of the roots, and in that root only the dotted word
+        # sys.operators is looked up. 0 where that module is no root or declares no table. The other roots are never read.
+        table:
+            if: roots = 0 || method = 0 || word = 0
+                return: 0
+            module :@KernelLmx OperatorRegistry\arena_module_top_to_ref_lmx\top(method)
+            owners :@@ (cast: (@@) roots\storage)
+            m :size_t 0U
+            found :int 0
+            while: m < length(roots)
+                if: (cast: (@KernelLmx) owners[m]) = module
+                    found := 1
+                m += 1U
+            if: found = 0
+                return: 0
+            slot :@@ Names\arena_structure_name_index\field(arena module word 0U)
+            if: slot = 0
+                return: 0
+            return: (cast: (@KernelLmx) slot@)
+    ---
+    arena_roots_tables_check_to_int:
+        arena :@KernelArena
+        roots :@KernelLmx
+        word :@KernelLmx
+        refusal :@BindingRefusal
+        return: int
+        # CHECK once, at job start: the table of every root that declares one is prepared into the mark of that root, so that the install
+        # finds the rows there. 0 where all are ready, 1 where one is malformed (refusal holds E23 and its slot), -1 where memory is short
+        check:
+            if: roots = 0 || word = 0
+                return: 0
+            owners :@@ (cast: (@@) roots\storage)
+            m :size_t 0U
+            while: m < length(roots)
+                owner :@KernelLmx (cast: (@KernelLmx) owners[m])
+                m += 1U
+                if: owner = 0
+                    continue
+                slot :@@ Names\arena_structure_name_index\field(arena owner word 0U)
+                if: slot = 0 || slot@ = 0
+                    continue
+                table :@KernelLmx (cast: (@KernelLmx) slot@)
+                mark :@KernelRootMark OperatorRegistry\arena_root_to_ref_mark\make(arena owner)
+                if: mark = 0
+                    return: -1
+                if: mark\registry != 0
+                    continue
+                walk :@BindingWalk Binding\arena_roots_target_to_ref_walk\make(arena roots owner)
+                if: walk = 0
+                    return: -1
+                prepared :@RegistryTable OperatorRegistry\arena_registry_prepare_to_ref\ready(walk table refusal)
+                Binding\walk_to_int\release(walk)
+                if: prepared = 0
+                    return: 1
+                mark\registry := prepared
+            return: 0
+    ---

@@ -1,0 +1,55 @@
+# The cases of calls for the flat route (design 13.12), checked by the driver (tests/flat_driver.lm2): a named actual gives the input it names (`n := 4`), the input that no actual supplies takes the active value or
+# zero. The expected value is 41: the method check reads its own n, which the named actual supplied.
+FlatCalls:
+    n:
+        n :int
+        return: int
+        check:
+            return: n * 10 + 1
+    ---
+    caller:
+        return: int
+        go:
+            return: n\check(n := 4)
+    ---
+    w:
+        x :int 7
+        return: int
+        read:
+            return: x
+    ---
+    same:
+        x :int 7
+        return: int
+        read:
+            return: x
+        set_then_read:
+            x := 5
+            return: read()
+    ---
+    other:
+        x :int 1
+        return: int
+        go:
+            x := 5
+            return: w\read()
+    ---
+    K:
+        a :int 4
+    ---
+    reader:
+        return: int
+        go:
+            return: K\a + 1
+    ---
+    badwrite:
+        return: int
+        go:
+            K\a := 5
+            return: 0
+    ---
+    badaddress:
+        return: int
+        go:
+            p :@int @(K\a)
+            return: 0

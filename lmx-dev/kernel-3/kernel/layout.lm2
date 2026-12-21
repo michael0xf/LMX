@@ -287,6 +287,8 @@ layout:
         tail :int, mark :int, declared :int, square :int
         # what the semicolons said of the roots: events (index * 2 + 1: the root at index stands by itself; index * 2: a block ends after the first index roots)
         marks :@size_t, mark_count :size_t, mark_room :size_t
+        # of a Mix mark: the columns of the lines outside it, which wait while it is open (its own lines are measured from column zero, LMX_grammar 2.8.1)
+        outer_columns :@size_t, outer_count :size_t, outer_room :size_t
     KernelChunk:
         next :@KernelChunk
         capacity :size_t, used :size_t

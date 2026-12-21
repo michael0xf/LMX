@@ -1046,3 +1046,14 @@ a:
 
 . . . b
 REFUSED 13 3:7 source level jumps too deep
+== mark_levels_from_column_zero_281 19 198 0
+x:
+    y: {
+z: 1
+}
+structure fields=1
+  frame head="x" body=structure fields=1
+    frame head="y" body=structure fields=1
+      MIX structure fields=1
+        frame head="z" body=structure fields=1
+          atom "1"

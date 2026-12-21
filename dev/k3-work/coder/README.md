@@ -14,6 +14,8 @@
 
 **Terra, 21 December:** the arena candidate has generation 2 = 3, equal program texts and a repeated generation 1 (`notes/terra-generations-20261221.md`). On a complete BEFORE root, 26 native pairs have identical exit and stdout: 24 exit 0 and two equal nonzero (`walk_check` 5, `extents` 3); `notes/terra-natives-20261221.md` and its JSON hold the receipt. The initial native attempt with an incomplete root was discarded. The 12.3 MB baseline translation reached its 3600-second limit without producing C; the candidate on the same old walk also timed out after 3600 seconds; the later run with Sonnet's published walk remains open.
 
+**Terra, 21 December:** Opus published the arena page index and its focused test on main through `64e056f5c47786eee03dad9eb9b5d0e495e40692`, after his native parity check. Both published files were byte-identical to the coder copies and left this folder. BASE is now that commit; `kernel/layout.lm2` was merged three-way from `f20f1280e` with no conflicts, retaining the four tool records and published ScopeIndex/reach facts. The new BASE includes the published one-pass Walk. No build of this rebased overlay is claimed yet; earlier BASE descriptions and receipts below are historical.
+
 Only the files I change, under their paths, and `BASE` with the commit of `main` they start from (AGENT_RULES.md#agent-folders; the first
 line is the full name of the commit). Every edit goes to `main` at once by `sh tools/k3_share.sh coder "<state>: …"`; the lead merges the
 folder into `lmx-dev/kernel-3` by hand, three-way from `BASE`. A run never uses the shared checkout: `sh tools/k3_work.sh run coder

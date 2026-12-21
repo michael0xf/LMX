@@ -38,3 +38,22 @@ histogram_old_length_new_is_old_plus_one:
 2 3 24068
 3 4 403
 ```
+
+## Baseline full input: partial checkpoint
+
+The separate instrumented baseline on the 12,329,576-byte generated graph input timed out after 3600 seconds. The last checkpoint below is a prefix, not a complete-run count; the initial count can include one lookup/extend in progress.
+
+```
+Command exited with non-zero status 124
+peak_kib=534160,elapsed_s=3600.15,exit=124
+
+scope=instrumented single-thread process; atexit_observed=0; otherwise checkpoint is a prefix
+ext_calls=109837 requested_old_sum=220072 copied_slots=220070 copy_ok=109836 alloc_fail=0 copy_fail=0 old_max=3 hist_overflow=0
+lookup_calls=262144 invalid=0 fallback=0 hashed=262143 hits=262143 misses=0 examined_slots=4863087055 max_examined=52987 load_samples=255 load_sum=92.1458320618 load_max=0.498291015625
+enter_calls=96146 rebuilds=13
+insertion_kind=ordinary count=94115 examined_slots=1335110746 max_examined=52987 load_sum=33278.3562889 load_max=0.499992370605
+insertion_kind=rebuild count=131077 examined_slots=991426096 max_examined=24060 load_sum=16385.6511497 load_max=0.265625
+histogram_old_length_new_is_old_plus_one:
+2 3 109439
+3 4 398
+```

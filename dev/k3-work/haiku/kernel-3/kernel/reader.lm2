@@ -2317,11 +2317,9 @@ Reader:
             Parser\document\close(document)
             if: code = 1
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
-            # «A malformed candidate inside a string is ignored as a mark without invalidating the string» (LMX_grammar 2.8.3, with the example `x: "text{)}text{mix}"`): where the text between the braces
-            # is malformed by the grammar (a mark in none of the positions of 2.8.1, code 34), it is no mark of the string, and the string stays a string with that text. A form that is valid and that the
-            # reader does not write yet (code 99) stays a refusal, inside a string as outside (Opus's ruling of 18 December: the depth mark `{.(2)}` is valid and is not dropped)
-            if: code = 99
-                return: Reader\state_code_at_message\refuse(state 99 open "form not written yet: a form inside a mark of a string")
+            # «A malformed candidate inside a string is ignored as a mark without invalidating the string» (LMX_grammar 2.8.3, with the example `x: "text{)}text{mix}"`).
+            # A candidate the Reader does not read is no mark of its string, whether it is malformed (code 34) or a form the Reader does not write yet (code 99):
+            # the string stands whole with its text and the line that holds it reads; a candidate never refuses the line (ruling of 21 December, Opus).
             if: code != 0 || tree = 0
                 return: 0
             spelled :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch 24U 1U))

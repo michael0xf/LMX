@@ -670,9 +670,11 @@ structure fields=1
 == mark_glued_to_a_group_outside_a_string_is_malformed 7 47 0
 (1){0}
 REFUSED 34 1:4 a mark glued to what is no word
-== string_mark_the_reader_does_not_write_stays_a_refusal 14 70 0
+== string_mark_the_reader_does_not_write_stays_a_string 14 82 0
 x: "p{(1)x}q"
-REFUSED 99 1:6 form not written yet: a form inside a mark of a string
+structure fields=1
+  frame head="x" body=structure fields=1
+    atom ""p{(1)x}q""
 == depth_dot_after_a_word_with_a_space_has_no_operation 7 68 0
 a .(0)
 REFUSED 34 1:3 a depth dot with its group and no operation after it

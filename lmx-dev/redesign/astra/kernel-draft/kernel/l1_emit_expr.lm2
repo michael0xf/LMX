@@ -1050,8 +1050,9 @@ L1EmitExpr:
                     declared_record :int 0
                     if: spelled = 0 && stars > 0U && L1Headers\declared\named(arena unit_declarations base_text base_size) != 0
                         declared_record := 1
-                    # a function pointer type the unit declares is cast to by value, by its name: the cast of a raw address to a callable (H10)
-                    if: spelled = 0 && stars = 0U && L1Headers\declared\named(arena unit_declarations base_text base_size 1) != 0
+                    # a function pointer type the unit declares is cast to by its name: by value, the cast of a raw address to a callable (H10), and with stars over it as over any declared TYPE, `ThreadCheck_Host **` (a TYPE is
+                    # one form at any place: the lead, 21 December), which the walk writes for the record of a place that holds a callable
+                    if: spelled = 0 && declared_record = 0 && L1Headers\declared\named(arena unit_declarations base_text base_size 1) != 0
                         declared_record := 1
                     # a foreign TYPE c.T (L1_spec section 21) is written by its C name as it stands, without its door: (time_t), and a pointer
                     # to one with its stars, (FILE *); a tag the platform gives is written with struct, as type_text writes it

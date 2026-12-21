@@ -1133,6 +1133,20 @@ A thin handle does not prove resource validity or authority; its wrapper contrac
 
 **Как вычисляет построитель.** Построитель вычисляет выражение тем же группировщиком и по тем же правилам операций, что и интерпретатор. Результат тот же, что даёт это выражение после трансляции, скомпилированное как C99, а не как скопированный текст. Поэтому TYPE результата даёт само выражение, и отдельного выбора представления для него нет. Универсального типа для всех числовых записей нет. Таблица записей голых чисел, как можно более полная, даёт каждой записи без суффикса автоматически присвоенный тип, который точно её держит: из машинных целых и типов с плавающей точкой, `bigint`, `decimal` и `real` ([числовые типы](#mathematics)). Группировщик вычисляет группы, которые можно вычислить, по стандартным правилам приведения этих примитивных типов. При трансляции транслятор снова вызывает группировщик и проверяет больше — соответствие переменным и пользовательским методам: автоматически присвоенный тип автоматически же приводится к реально требуемому.
 
+**Числа без суффикса.** Таблица назначает тип по тому, как число написано:
+
+| Написано | Примеры | Назначенный тип |
+|---|---|---|
+| Десятичное целое | `0`, `123`, `2147483648` | первый знаковый машинный целый тип, который вмещает значение, в порядке C99 для константы, затем `ulonglong` выше знакового диапазона; выше 2^64 − 1 — `bigint` |
+| Восьмеричное или шестнадцатеричное целое | `0123`, `0x7B`, `0xFFFFFFFF` | машинные целые типы в порядке C99 для такой константы, включая беззнаковые; выше 2^64 − 1 — `bigint` |
+| Десятичная дробь или форма с показателем | `0.5`, `.25`, `1e9`, `1.25e-3` | `decimal`: точно написанное значение, не двоичное приближение |
+| Шестнадцатеричное плавающее число | `0x1.8p+2` | точно написанное значение |
+| Символьная константа | `'a'`, `'\n'`, `L'w'` | `int`; `wchar_t` для `L'w'` |
+
+Операция, все операнды которой — такие числа, вычисляется точно, и её результат снова такое число: `0.1 + 0.2` — это ровно `0.3`. Рядом с операндом объявленного TYPE или в месте объявленного TYPE число приводится к этому TYPE по [таблице конвертации](#conversion-context). При построении ничего не округляется: операция, чей точный результат нельзя записать, остаётся в графе как написана.
+
+Запись такого числа называет, как оно написано, — `{typeDecimal value}`, `{typeHex value}`, — а `{int value}` — это значение места, объявленного `int`, как в первой строке таблицы ниже.
+
 | Написано | Что получает граф | Что остаётся выполнить |
 |---|---|---|
 | `x :int (2 + 2)` | Непосредственный лист `x` с записью `{int 4}` | Использовать значение при потреблении объявления |
@@ -1878,6 +1892,20 @@ The graph contains declarations, finished values and code still to be run. The p
 When a primitive value in an assignment, initializer or supplied argument is determined, the graph builder stores it in a `{type value}` record with the receiving role's TYPE. This does not mean every numeric atom is turned in advance into a ready machine value: an unresolved numeric operand retains its spelling under the rule below. The common grouper establishes operand boundaries and operation order. The builder knows every kernel operator, including operators spelled with letters, and computes a known result of a defined operation during construction. This rule applies throughout DATA and CODE, including nested expressions, type counters, Array elements and return values.
 
 **How the builder computes.** The builder computes an expression with the same grouper and the same operation rules as the interpreter. Its result is the one that the same expression gives after translation, compiled as C99, not as copied text. The TYPE of a result is therefore the TYPE the expression gives, and no separate choice of a representation is made for it. No universal type exists for every numeric spelling. A table of bare-number spellings, as complete as possible, gives each spelling written without a suffix an automatically assigned type that holds it exactly, among the machine integers and floating-point types, `bigint`, `decimal` and `real` ([numeric types](#mathematics)). The grouper computes the groups that can be computed by the standard conversion rules of these primitive types. At translation the translator calls the grouper again and checks more, against variables and user methods: an automatically assigned type is automatically converted to the type actually required.
+
+**Numbers written without a suffix.** The table assigns the type by how the number is written:
+
+| Written form | Examples | Type assigned |
+|---|---|---|
+| Decimal integer | `0`, `123`, `2147483648` | the first signed machine integer type that holds the value, in C99's order for a constant, then `ulonglong` above the signed range; beyond 2^64 − 1, `bigint` |
+| Octal or hexadecimal integer | `0123`, `0x7B`, `0xFFFFFFFF` | the machine integer types in C99's order for such a constant, unsigned ranks included; beyond 2^64 − 1, `bigint` |
+| Decimal fraction or exponent form | `0.5`, `.25`, `1e9`, `1.25e-3` | `decimal`: exactly the written value, not a binary approximation |
+| Hexadecimal floating number | `0x1.8p+2` | exactly the written value |
+| Character constant | `'a'`, `'\n'`, `L'w'` | `int`; `wchar_t` for `L'w'` |
+
+An operation whose operands are all such numbers is computed exactly, and its result is such a number again: `0.1 + 0.2` is exactly `0.3`. Beside an operand of a declared TYPE, or in a place of a declared TYPE, the number is converted to that TYPE by the [conversion table](#conversion-context). Nothing is rounded during construction: an operation whose exact result cannot be recorded stays in the graph as written.
+
+The record of such a number names how it is written — `{typeDecimal value}`, `{typeHex value}` — while `{int value}` is the value of a place declared `int`, as in the first row of the table below.
 
 | Written form | Graph contents | Work left for execution |
 |---|---|---|

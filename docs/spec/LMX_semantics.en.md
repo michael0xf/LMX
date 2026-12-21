@@ -653,6 +653,20 @@ When a primitive value in an assignment, initializer or supplied argument is det
 
 **How the builder computes.** The builder computes an expression with the same grouper and the same operation rules as the interpreter. Its result is the one that the same expression gives after translation, compiled as C99, not as copied text. The TYPE of a result is therefore the TYPE the expression gives, and no separate choice of a representation is made for it. No universal type exists for every numeric spelling. A table of bare-number spellings, as complete as possible, gives each spelling written without a suffix an automatically assigned type that holds it exactly, among the machine integers and floating-point types, `bigint`, `decimal` and `real` ([numeric types](#mathematics)). The grouper computes the groups that can be computed by the standard conversion rules of these primitive types. At translation the translator calls the grouper again and checks more, against variables and user methods: an automatically assigned type is automatically converted to the type actually required.
 
+**Numbers written without a suffix.** The table assigns the type by how the number is written:
+
+| Written form | Examples | Type assigned |
+|---|---|---|
+| Decimal integer | `0`, `123`, `2147483648` | the first signed machine integer type that holds the value, in C99's order for a constant, then `ulonglong` above the signed range; beyond 2^64 − 1, `bigint` |
+| Octal or hexadecimal integer | `0123`, `0x7B`, `0xFFFFFFFF` | the machine integer types in C99's order for such a constant, unsigned ranks included; beyond 2^64 − 1, `bigint` |
+| Decimal fraction or exponent form | `0.5`, `.25`, `1e9`, `1.25e-3` | `decimal`: exactly the written value, not a binary approximation |
+| Hexadecimal floating number | `0x1.8p+2` | exactly the written value |
+| Character constant | `'a'`, `'\n'`, `L'w'` | `int`; `wchar_t` for `L'w'` |
+
+An operation whose operands are all such numbers is computed exactly, and its result is such a number again: `0.1 + 0.2` is exactly `0.3`. Beside an operand of a declared TYPE, or in a place of a declared TYPE, the number is converted to that TYPE by the [conversion table](#conversion-context). Nothing is rounded during construction: an operation whose exact result cannot be recorded stays in the graph as written.
+
+The record of such a number names how it is written — `{typeDecimal value}`, `{typeHex value}` — while `{int value}` is the value of a place declared `int`, as in the first row of the table below.
+
 | Written form | Graph contents | Work left for execution |
 |---|---|---|
 | `x :int (2 + 2)` | A directly named leaf `x` with record `{int 4}` | Use the value when consuming the declaration |

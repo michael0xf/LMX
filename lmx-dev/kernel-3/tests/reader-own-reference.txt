@@ -1057,3 +1057,8 @@ structure fields=1
       MIX structure fields=1
         frame head="z" body=structure fields=1
           atom "1"
+== quoted_triple_inner_run_142 14 80 0
+x: """a""b"""
+structure fields=1
+  frame head="x" body=structure fields=1
+    atom ""a\"\"b""

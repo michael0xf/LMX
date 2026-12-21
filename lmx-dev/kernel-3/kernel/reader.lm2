@@ -1149,7 +1149,11 @@ Reader:
             while: list\kind = Reader\kind\body && list\line = state\line
                 list\tail := list\ops\root_count != 0U
                 list := list\below
-            state\at := Reader\state_end_to_size_t\next(state end)
+            # the item ends on the line where its last field is read: after `end` when a quoted text went over lines (LMX_grammar 1.4.2)
+            size_t: last := end
+            if: state\at > end
+                last := Reader\state_line_end_to_size_t\of(state state\at)
+            state\at := Reader\state_end_to_size_t\next(state last)
             return: 0
     ---
     state_stop_to_int:
@@ -1170,21 +1174,27 @@ Reader:
         # the rest of a line from where it stands: its words, the heads of its Frames, and the comment that ends it
         elements:
             text :@char state\text
+            # the line of the list ends at `limit`: a quoted text that goes on over the lines after this one (LMX_grammar 1.4.2) moves the limit to the line where it closes,
+            # and the rest of that line is still this item (no recursion: the same loop reads on)
+            size_t: limit := stop
             while: state\code = 0
-                while: state\at < stop && Text\value\is_horizontal_space(text[state\at]) != 0
+                while: state\at < limit && Text\value\is_horizontal_space(text[state\at]) != 0
                     state\at := state\at + 1U
-                if: state\at >= stop
+                if: state\at >= limit
                     break
-                if: Scan\text_end_index_start_to_int\comment_at(text stop state\at) != 0
-                    if: Reader\state_at_stop_to_int\trailing(state state\at stop) != 0
+                if: Scan\text_end_index_start_to_int\comment_at(text limit state\at) != 0
+                    if: Reader\state_at_stop_to_int\trailing(state state\at limit) != 0
                         return: 1
                     # a comment inside a Mix mark ends at the closing brace, which the loop reads next (LMX_grammar 648: within a Mix document `}` ends a line comment)
-                    if: state\at < stop
+                    if: state\at < limit
                         continue
                     return: 0
                 size_t: before := state\at
-                if: Reader\state_at_stop_to_int\element(state state\at stop) != 0
+                if: Reader\state_at_stop_to_int\element(state state\at limit) != 0
                     return: 1
+                # only a quoted text (its first byte is a quote) goes on over the lines after this one
+                if: state\code = 0 && state\at > limit && (text[before] = '"' || text[before] = '\'')
+                    limit := Reader\state_line_end_to_size_t\of(state state\at)
                 # the progress check: an element that returned without advancing the position would read the same text again, forever. Code 98 is a kernel error of the reader
                 # (the position of the element is the position given). Every element of the present forms advances, so no source reaches it now: it is the guard of the loop
                 if: state\code = 0 && state\at <= before
@@ -1754,8 +1764,39 @@ Reader:
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a quoted text glued to what is before it")
             if: before = '.'
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a quoted text glued after a dot")
-            if: Text\text_byte_count_index\starts_multiline_quote(text stop at) != 0
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a quoted text over several lines")
+            # a quoted text of three or more quotes (LMX_grammar 1.4.2) closes with the same run, and a line break belongs to the text: where it closes on this line it is one
+            # atom, whose value is written as a C string (state_quoted_value_to_int); one that goes on over a later line is not written yet
+            run :size_t (cast: (size_t) Text\text_byte_count_index\starts_multiline_quote(text state\end at))
+            if: run != 0U
+                if: run > 80U
+                    return: Reader\state_code_at_message\refuse(state 23 at "a quoted text of more than 80 quotes")
+                size_t: after := 0U
+                if: Scan\text_end_index_start_out_end\find_multiline_quote_end(text state\end at @after) = 0
+                    return: Reader\state_code_at_message\refuse(state 4 at "unterminated multiline quoted text")
+                # a quoted text that goes on over the lines up to its closing run passes their line breaks (LMX_grammar 1.4.2): each is counted, and the line where it closes
+                # is the one the rest of the item is read on; the lists of this line that were opened on its first line follow it
+                size_t: closing_stop := stop
+                if: after > stop
+                    size_t: first_line := state\line
+                    closing_stop := Reader\state_across_to_size_t\lines(state Reader\state_line_end_to_size_t\of(state stop) after)
+                    held :@ReadList state\open
+                    while: held\kind = Reader\kind\body && held\line = first_line
+                        held\line := state\line
+                        held := held\below
+                # a mark inside the text is not written yet (the marks of a string, LMX_grammar 2.8.3), and a quoted text glued to what follows it is refused as the others are
+                size_t: k := at + run
+                while: k + run < after
+                    if: text[k] = '{'
+                        return: Reader\state_code_at_message\refuse(state 99 k "form not written yet: a mark inside a quoted text")
+                    k := k + 1U
+                if: after < closing_stop && Text\value\is_field_space(text[after]) = 0 && text[after] != ',' && text[after] != ';' && text[after] != ')' && text[after] != ']' && text[after] != '}'
+                    return: Reader\state_code_at_message\refuse(state 99 after "form not written yet: a quoted text glued to what follows it")
+                if: Reader\state_quoted_value_to_int\triple(state at after run quote) != 0
+                    return: 1
+                state\at := after
+                if: after > stop
+                    return: 0
+                return: Reader\state_at_past_to_int\marks(state at after)
             past :size_t at + 1U
             if: quote = '`'
                 while: past < stop && text[past] != '`'
@@ -1873,6 +1914,104 @@ Reader:
                 return: Reader\state_at_past_to_int\word(state at past)
             state\at := past
             return: Reader\state_at_past_to_int\word(state at past)
+    ---
+    state_line_end_to_size_t:
+        state :@ReadState
+        size_t: at
+        return: size_t
+        # where the line that holds `at` ends: at its line break, or at the end of the text
+        of:
+            size_t: pos := at
+            while: pos < state\end && Text\source_byte_count_index\line_break_width_at(state\text state\end pos) = 0U
+                pos := pos + 1U
+            return: pos
+    ---
+    state_across_to_size_t:
+        state :@ReadState
+        size_t: at past
+        return: size_t
+        # a quoted text that goes on over the lines up to `past` passes their line breaks, from the first one at `at`: each is counted in the state's line, and the line break of
+        # the line that holds `past` is returned (LMX_grammar 1.4.2: line breaks belong to the text and do not set levels)
+        lines:
+            size_t: pos := at
+            while: pos < past
+                width :size_t Text\source_byte_count_index\line_break_width_at(state\text state\end pos)
+                if: width = 0U
+                    pos := pos + 1U
+                    continue
+                state\line := state\line + 1U
+                pos := Reader\state_line_end_to_size_t\of(state pos + width)
+            return: pos
+    ---
+    state_quoted_value_to_int:
+        state :@ReadState
+        size_t: at after run
+        char: quote
+        return: int
+        # The value of a quoted text of `run` quotes at `at` to `after` (LMX_grammar 1.4.2) as the C string it stands for: the text between the runs, where an interior run longer than
+        # the opening one loses one quote and a shorter one stays in full; the quotes and the backslashes are escaped, a line break is \n and a byte of 0 is \0. The atom is read from
+        # that string as a word is, and the text of the reader is put back
+        triple:
+            text :@char state\text
+            size_t: from := at + run
+            size_t: to := after - run
+            size_t: capacity := 2U * (to - from) + 4U
+            buffer :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch capacity 1U))
+            if: buffer = 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            size_t: out := 0U
+            buffer[out] := '"'
+            out := out + 1U
+            size_t: i := from
+            while: i < to
+                c :char text[i]
+                # a line break written as CR LF is one break of the text (the CR is not written)
+                if: c = '\r' && i + 1U < to && text[i + 1U] = '\n'
+                    i := i + 1U
+                    continue
+                if: c = quote
+                    size_t: r := 0U
+                    while: i + r < to && text[i + r] = c
+                        r := r + 1U
+                    size_t: keep := r
+                    if: r > run
+                        keep := r - 1U
+                    size_t: k := 0U
+                    while: k < keep
+                        if: c = '"'
+                            buffer[out] := '\\'
+                            out := out + 1U
+                        buffer[out] := c
+                        out := out + 1U
+                        k := k + 1U
+                    i := i + r
+                    continue
+                if: c = '\\' || c = '"'
+                    buffer[out] := '\\'
+                    out := out + 1U
+                    buffer[out] := c
+                    out := out + 1U
+                else:
+                    if: c = '\n'
+                        buffer[out] := '\\'
+                        out := out + 1U
+                        buffer[out] := 'n'
+                    else:
+                        if: c = 0
+                            buffer[out] := '\\'
+                            out := out + 1U
+                            buffer[out] := '0'
+                        else:
+                            buffer[out] := c
+                    out := out + 1U
+                i := i + 1U
+            buffer[out] := '"'
+            out := out + 1U
+            save :@char state\text
+            state\text := buffer
+            made :int Reader\state_at_past_to_int\word(state 0U out)
+            state\text := save
+            return: made
     ---
     state_at_stop_to_size_t:
         state :@ReadState

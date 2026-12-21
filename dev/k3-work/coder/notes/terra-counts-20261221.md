@@ -57,3 +57,32 @@ histogram_old_length_new_is_old_plus_one:
 2 3 109439
 3 4 398
 ```
+
+## Fibonacci full input on the old walk: partial checkpoint
+
+The plain candidate and separate instrumented process both timed out after 3600 seconds; neither produced the full translated C. The checkpoint is a prefix, not a full-run count.
+
+Plain run:
+```
+Command exited with non-zero status 124
+peak_kib=539028,elapsed_s=3600.08,exit=124
+```
+
+Instrumented run and last checkpoint:
+```
+Command exited with non-zero status 124
+peak_kib=539468,elapsed_s=3600.08,exit=124
+
+scope=instrumented single-thread process; atexit_observed=0; otherwise checkpoint is a prefix
+ext_calls=77390 requested_old_sum=155178 copied_slots=155176 copy_ok=77389 alloc_fail=0 copy_fail=0 old_max=3 hist_overflow=0
+lookup_calls=196609 invalid=0 fallback=0 hashed=196608 hits=196608 misses=0 examined_slots=287585 max_examined=6 load_samples=192 load_sum=72.3215866089 load_max=0.498260498047
+lookup_same_key_range_miss=83751 lookup_different_key=7226
+enter_calls=88350 rebuilds=13
+insertion_kind=ordinary count=70332 examined_slots=99368 same_key=26480 different_key=2556 max_examined=6 load_sum=25814.8686829 load_max=0.499992370605
+insertion_kind=rebuild count=131077 examined_slots=178869 same_key=47792 different_key=0 max_examined=2 load_sum=16385.6511497 load_max=0.265625
+snapshot_scope=last_checkpoint_one_current_table status=1 capacity=262144 entries=70374 distinct_keys=43881 frequency_sum=70374 count_matches=1 mean_multiplicity=1.60374649621 max_multiplicity=2 keys_over_16=0 temporary_bytes=8388608
+snapshot_status_codes: 0=not_taken 1=ok 2=invalid_or_overflow 3=allocation_failure 4=count_mismatch
+histogram_old_length_new_is_old_plus_one:
+2 3 76992
+3 4 398
+```

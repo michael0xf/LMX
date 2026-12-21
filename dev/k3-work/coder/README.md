@@ -19,7 +19,8 @@ main's three groups at its end) and `tests/text_probe.lm2` are in `lmx-dev/kerne
 STANDS»). **The author's tool is my present piece** (the lead's word after the pair: a graph in, LMX code that builds its exact copy;
 its test: the sources by `fromLmx`, the code made, translated and run, the copy cell by cell by `alike` exact, no numeral rule; the
 binding of compiled methods comes after it). Its record is «THE TOOL» below. (The folder first went to main at b166ad77b, whose
-message is the one of my share of 14:30 by my mistake; 7f7489522 has the same files and the right message.)
+message is the one of my share of 14:30 by my mistake; 7f7489522 has the same files and the right message. The same mistake once more at
+6a4bdeef1, the share of 21:40: its message is the one of the share before it; the share that follows has the right one. Lesson 44.)
 
 ## THE ORDER AND THE DECISIONS OF THE AUTHOR (20 December, by the lead)
 
@@ -409,6 +410,14 @@ sorted, joined by `;`, with no `;` at the end) and the Python bootstrap, which t
     method of the second is «a form is not written yet: call_method <method>». The methods go into one group, with all the formals.
 43. `Types\arena_to_ref_lmx` has no `numeric`: the numeric class of a description is `Types\item_to_ref_lmx\numeric(item)`. The walk
     says «call_method numeric» for the name that is not there, which is right.
+44. The message of a share is a file that is read before it is written, and the share starts only when the Write has said so: twice
+    (b166ad77b, 6a4bdeef1) the share ran in one batch with a Write that failed, and went out with the message of the share before it.
+    Nothing of main is rewritten for that; the next share carries the right message.
+45. A line of a source is read as a continued one while a bracket of the line before is open: the bootstrap says «a continued bounded line
+    must be deeper than its opening line» and names the NEXT line (21:17 of zcc.lm2 was `k := k + 1` after a line that lacked a `)`).
+    `bal.py` of the scratch says whether every line holds whole brackets before a run is started.
+46. A native that dies (exit 139) loses what it had on its output: the output is buffered when it goes to a file. `c.fflush(c.NULL)` after
+    a line that must be seen, as the tests do.
 
 ## The runs
 

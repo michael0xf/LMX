@@ -257,27 +257,17 @@ P0SquareTerminalCheck:
             @KernelLmx:
                 empty := Graph\arena_parent_count\create(arena 0 0U)
                 ordinary := Graph\arena_parent_count\create(arena 0 1U)
-                malformed := Graph\arena_parent_count\create(arena 0 1U)
-                present := Graph\arena_parent_count\create(arena 0 2U)
                 sentinel := Names\arena_bytes_count\intern(arena "sentinel" 8U)
             atom :@byte Records\arena_description\fresh(arena Types\arena_to_ref_lmx\name(arena))
-            if: empty = 0 || ordinary = 0 || malformed = 0 || present = 0 || sentinel = 0 || atom = 0
+            if: empty = 0 || ordinary = 0 || sentinel = 0 || atom = 0
                 return: 43
             @@:
                 one := (cast: (@@) ordinary\storage)
-                bad := (cast: (@@) malformed\storage)
-                valid := (cast: (@@) present\storage)
-            one[0] := atom,
-            bad[0] := atom,
-            valid[0] := atom,
-            valid[1] := atom
-            if: Names\arena_slot_bytes_count\bind(arena @one[0] "i" 1U) != 0 || Names\arena_slot_bytes_count\bind(arena @bad[0] "]" 1U) != 0 || Names\arena_slot_bytes_count\bind(arena @valid[0] "i" 1U) != 0 || Names\arena_slot_bytes_count\bind(arena @valid[1] "]field" 6U) != 0
+            one[0] := atom
+            if: Names\arena_slot_bytes_count\bind(arena @one[0] "i" 1U) != 0
                 return: 44
             @KernelLmx:
                 ordinary_raw := Names\arena_slot\lookup(arena @one[0])
-                malformed_raw := Names\arena_slot\lookup(arena @bad[0])
-                first_raw := Names\arena_slot\lookup(arena @valid[0])
-                tail_raw := Names\arena_slot\lookup(arena @valid[1])
             end :size_t 88U
             output :@KernelLmx sentinel
             if: SquareParts\arena_square_end_to_int\view(arena empty @end) != SquareParts\status\absent || end != 0U || SquareParts\arena_square_output_to_int\base(arena empty @output) != 1 || output != 0
@@ -288,27 +278,75 @@ P0SquareTerminalCheck:
             output := sentinel
             if: SquareParts\arena_square_end_to_int\view(arena ordinary @end) != SquareParts\status\absent || end != 1U || SquareParts\arena_square_output_to_int\base(arena ordinary @output) != 1 || output != 0
                 return: 46
-            end := 88U,
-            output := sentinel
-            if: SquareParts\arena_square_end_to_int\view(arena malformed @end) != SquareParts\status\invalid || end != 0U || SquareParts\arena_square_output_to_int\base(arena malformed @output) != SquareParts\status\invalid || output != 0
-                return: 47
-            end := 88U,
-            output := sentinel
-            if: SquareParts\arena_square_end_to_int\view(arena present @end) != SquareParts\status\present || end != 1U || SquareParts\arena_square_output_to_int\base(arena present @output) != 0 || output = 0 || Printer\arena_name_word\equals(arena output "field") = 0
-                return: 48
-            end := 88U,
-            output := sentinel
-            if: SquareParts\arena_square_end_to_int\view(arena 0 @end) != SquareParts\status\invalid || end != 0U || SquareParts\arena_square_output_to_int\base(arena 0 @output) != SquareParts\status\invalid || output != 0
-                return: 49
-            end := 88U,
-            output := sentinel
-            if: SquareParts\arena_square_end_to_int\view(0 present @end) != SquareParts\status\invalid || end != 0U || SquareParts\arena_square_output_to_int\base(0 present @output) != SquareParts\status\invalid || output != 0
-                return: 50
-            if: SquareParts\arena_square_end_to_int\view(arena present 0) != SquareParts\status\invalid || SquareParts\arena_square_output_to_int\base(arena present 0) != SquareParts\status\invalid
-                return: 51
-            if: length(empty) != 0U || length(ordinary) != 1U || length(malformed) != 1U || length(present) != 2U || ordinary\storage != (cast: (@) one) || malformed\storage != (cast: (@) bad) || present\storage != (cast: (@) valid) || parent(empty) != 0 || parent(ordinary) != 0 || parent(malformed) != 0 || parent(present) != 0
+            if: length(empty) != 0U || length(ordinary) != 1U || ordinary\storage != (cast: (@) one) || parent(empty) != 0 || parent(ordinary) != 0
                 return: 52
-            if: one[0] != atom || bad[0] != atom || valid[0] != atom || valid[1] != atom || Names\arena_slot\lookup(arena @one[0]) != ordinary_raw || Names\arena_slot\lookup(arena @bad[0]) != malformed_raw || Names\arena_slot\lookup(arena @valid[0]) != first_raw || Names\arena_slot\lookup(arena @valid[1]) != tail_raw
+            if: one[0] != atom || Names\arena_slot\lookup(arena @one[0]) != ordinary_raw
                 return: 53
+            # the square with a tail is the Reader's: its source is read, not built by hand (a NAME `]field` is no name)
+            result :int P0SquareTerminalCheck\arena_status_reader_to_int\present(arena)
+            if: result != 0
+                return: result
+            # the malformed squares are refused by the Reader with its note; the refusal is the check
+            result := P0SquareTerminalCheck\arena_status_refusal_to_int\refused(arena "v :[3]]field\n")
+            if: result != 0
+                return: result
+            result := P0SquareTerminalCheck\arena_status_refusal_to_int\refused(arena "v :[1\n")
+            if: result != 0
+                return: result
             Platform\text\line("SquareParts statuses: PASS")
             return: 0
+    ---
+    arena_status_reader_to_int:
+        arena :@KernelArena
+        return: int
+        present:
+            source :@char "v :[n]int\n"
+            document :@P0Document Reader\arena_source_count\read(arena source Memory\text\measure(source))
+            if: document = 0
+                return: 3
+            if: document\code != 0 || document\root = 0
+                Parser\document\close(document)
+                return: 60
+            root :@KernelLmx document\root
+            root_slots :@@ (cast: (@@) root\storage)
+            if: length(root) != 1U || Printer\arena_place\field(arena @root_slots[0]) != Printer\field\declaration
+                Parser\document\close(document)
+                return: 61
+            declared :@KernelLmx 0
+            head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena @root_slots[0] @declared)
+            if: head = 0 || length(head) != 1U || head\storage = 0
+                Parser\document\close(document)
+                return: 62
+            head_parts :@@ (cast: (@@) head\storage)
+            square :@KernelLmx (cast: (@KernelLmx) head_parts[0])
+            square_slots :@@ (cast: (@@) square\storage)
+            result :int 0
+            end :size_t 88U
+            output :@KernelLmx 0
+            if: SquareParts\arena_square_end_to_int\view(arena square @end) != SquareParts\status\present || end != 1U || SquareParts\arena_square_output_to_int\base(arena square @output) != 0 || output = 0 || Printer\arena_name_word\equals(arena output "int") = 0
+                result := 48
+            if: result = 0 && (SquareParts\arena_square_end_to_int\view(arena 0 @end) != SquareParts\status\invalid || end != 0U || SquareParts\arena_square_output_to_int\base(arena 0 @output) != SquareParts\status\invalid || output != 0)
+                result := 49
+            if: result = 0 && (SquareParts\arena_square_end_to_int\view(0 square @end) != SquareParts\status\invalid || end != 0U || SquareParts\arena_square_output_to_int\base(0 square @output) != SquareParts\status\invalid || output != 0)
+                result := 50
+            if: result = 0 && (SquareParts\arena_square_end_to_int\view(arena square 0) != SquareParts\status\invalid || SquareParts\arena_square_output_to_int\base(arena square 0) != SquareParts\status\invalid)
+                result := 51
+            if: result = 0 && (length(square) != 2U || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @square_slots[0] "n") = 0 || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @square_slots[1] "]int") = 0)
+                result := 52
+            Parser\document\close(document)
+            return: result
+    ---
+    arena_status_refusal_to_int:
+        arena :@KernelArena
+        source :@char
+        return: int
+        refused:
+            document :@P0Document Reader\arena_source_count\read(arena source Memory\text\measure(source))
+            if: document = 0
+                return: 3
+            note :@char document\message
+            result :int 0
+            if: document\code = 0 || note = 0 || note[0] = 0
+                result := 63
+            Parser\document\close(document)
+            return: result

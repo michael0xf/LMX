@@ -1,0 +1,66 @@
+# case	test file	entry	expected exit	note
+# The cases of the acceptance by the tool (dev/k3-actors/fable/BOOTSTRAP-LEAVES-20261220.md, proof 5): the 72 programs of lmx-dev/bootstrap/check_kernel_draft.py CASES, one line each.
+# expected exit: the exit the native has (0 where nothing else); 134 is SIGABRT as the shell reports it; n/a: the case cannot run under TinyCC (the driver says so and counts it apart).
+base	base.lm2	DraftChecks\run	0	
+physical	physical.lm2	PhysicalCheck\run	0	
+names	names.lm2	NamesCheck\run	0	
+conversions	conversion_table.lm2	ConversionCheck\run	0	
+lexer	lexer.lm2	LexerCheck\run	0	
+literal_typed	literal_typed.lm2	LiteralTypedCheck\run	0	
+parser_output	parser_output.lm2	ParserOutputCheck\run	0	
+parser_borrowed	parser_output.lm2	ParserOutputCheck\borrowed_case\run	0	
+p0_right_tail	p0_right_tail.lm2	P0RightTailCheck\run	0	
+p0_square_terminal	p0_square_terminal.lm2	P0SquareTerminalCheck\run	0	
+p0_colon	p0_colon.lm2	P0ColonCheck\run	0	
+builder_pair	builder_pair.lm2	BuilderPairCheck\run	0	
+parser_stream	parser_stream.lm2	ParserStreamCheck\run	0	
+parser_set	parser_set.lm2	ParserSetCheck\run	0	
+parser_service	parser_service.lm2	ParserServiceCheck\run	0	
+printer	printer.lm2	PrinterCheck\run	0	
+parser_random	parser_random.lm2	ParserRandomCheck\run	0	
+binding	binding.lm2	BindingCheck\run	0	
+binding_draft	binding_draft.lm2	BindingDraftCheck\run	0	
+expression	expression.lm2	ExpressionCheck\run	0	
+expression_draft	expression_draft.lm2	ExpressionDraftCheck\run	0	
+actual_attempt	actual_attempt.lm2	ActualAttemptCheck\run	0	
+binding_find_compat	binding_find_compat.lm2	BindingFindCompatCheck\run	0	
+typing	typing.lm2	TypingCheck\run	0	
+static	static.lm2	StaticCheck\run	0	
+graph_tables	graph_tables.lm2	GraphTablesCheck\run	0	
+arrays	arrays.lm2	ArrayCheck\run	0	
+s3a_machine	s3a_machine.lm2	S3aMachineCheck\run	0	
+array_commit	array_commit.lm2	ArrayCommitCheck\run	0	
+array_snapshot	array_snapshot.lm2	ArraySnapshotCheck\run	0	
+array_snapshot_reason	array_snapshot_reason.lm2	ArraySnapshotReasonCheck\run	0	
+array_snapshot_oom	array_snapshot_oom.lm2	ArraySnapshotOOMCheck\run	0	
+places	places.lm2	PlacesCheck\run	0	
+mail	mail.lm2	MailCheck\run	0	
+memory	memory.lm2	MemoryCheck\run	0	
+ownership	ownership.lm2	OwnershipCheck\run	0	
+name_identity	name_identity.lm2	NameIdentityCheck\run	0	
+data_contract	data_contract.lm2	DataContractCheck\run	0	
+names_index	names_index.lm2	NamesIndexCheck\run	0	
+child	child.lm2	ChildCheck\run	0	
+callback	callback.lm2	CallbackCheck\check\run	0	
+running_message	running_message.lm2	RunningMessageCheck\run	0	
+thread_leave	thread_leave.lm2	ThreadLeaveCheck\run	0	
+collect_current	collect_current.lm2	CollectCurrentCheck\run	0	
+forms	forms.lm2	FormsCheck\run	0	
+thread	thread.lm2	ThreadCheck\run	0	
+running	running.lm2	RunningCheck\run	0	
+executor	executor.lm2	ExecutorCheck\R0	0	
+executor_watchdog	executor.lm2	ExecutorCheck\watchdog\run	n/a	needs GNU ld (--wrap); under TinyCC the case is not applicable
+executor_mail	executor_mail.lm2	ExecutorMailCheck\run	0	
+deadline_expiry	running.lm2	RunningCheck\expired	134	SIGABRT: the close deadline aborts the process
+c_call_one_actual	c_call_one_actual.lm2	CDoorProbe\run	7	the probe returns 7 (one C door call)
+l1_graph	l1_graph.lm2	L1GraphCheck\run	0	
+l1_text	l1_text.lm2	L1TextCheck\run	0	
+l1_state	l1_state.lm2	L1StateCheck\run	0	
+l1_emit_expr	l1_emit_expr.lm2	L1EmitExprCheck\run	0	
+l1_emit_stmt	l1_emit_stmt.lm2	L1EmitStmtCheck\run	0	
+l1_emit_decl	l1_emit_decl.lm2	L1EmitDeclCheck\run	0	
+l1_emit_header	l1_emit_header.lm2	L1EmitHeaderCheck\run	0	
+l1_receivers	l1_receivers.lm2	L1ReceiversCheck\run	0	
+l1_emit_fn	l1_emit_fn.lm2	L1EmitFnCheck\run	0	
+l1_platform	l1_platform.lm2	L1PlatformCheck\run	0	
+l1_unit	l1_unit.lm2	L1UnitCheck\run	0	

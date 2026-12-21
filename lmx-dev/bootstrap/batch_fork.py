@@ -1,7 +1,7 @@
 """bootstrap.py --batch FILE --jobs N on Linux: the entries of one analysed program, translated by N forked workers.
 
 After the one analysis and the one typing (batch.analyse_once, batch.prepare) the entries are grouped by family (the part of
-the case name before the first `_`: lower, lower_run, lower_draft and lower_case are one family). The flow memory of a batch
+the case name before the first `_`: array, array_commit, array_snapshot and array_snapshot_reason are one family). The flow memory of a batch
 process keeps the callee regions of the entries it has seen, so the cases of one family share their work only in the same
 process. Therefore a worker takes whole families, never single cases: the families are dealt to the workers, the largest first,
 to the least loaded one, and each worker runs its families one after another, in the order they first appear in the file.

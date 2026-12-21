@@ -66,17 +66,6 @@
       "reviewResolution": "The Unicode singleton ёж$ :int 3 is migrated explicitly. The old spelling in notes records the initial migration review, not a remaining current declaration."
     },
     {
-      "path": "lmx-dev/kernel-3/tests/lower.lm2",
-      "selectedSourceLiterals": [
-        {
-          "offset": 14806,
-          "sourceSha256": "a208f56e8e98d352a6caec0f78d5ae673dcb1c359345c8493af391fbdc518ead"
-        }
-      ],
-      "notes": [],
-      "currentFileSha256": "ac3d1ae844e393ae8959f3002a73bf6a6b62532db731c38095a64bc15a5b6fb4"
-    },
-    {
       "path": "lmx-dev/kernel-3/tests/l1_emit_header.lm2",
       "selectedSourceLiterals": [
         {
@@ -218,21 +207,6 @@
       ],
       "notes": [],
       "currentFileSha256": "69ef5a952b9083180e486e74a15bd899aa61c544b62759f059feec0cabf51013"
-    },
-    {
-      "path": "lmx-dev/kernel-3/tests/lower_control_roundtrip.lm2",
-      "selectedSourceLiterals": [
-        {
-          "offset": 3913,
-          "sourceSha256": "4a1f010921dfedb3fb5dffe566ffb1fb3ea3d5613405976f13dac097cf9213b5"
-        },
-        {
-          "offset": 8164,
-          "sourceSha256": "5cede997c0367729a2508df19295837f27d1251a608539bbdcb7ae7234702a58"
-        }
-      ],
-      "notes": [],
-      "currentFileSha256": "e93a9e4af2ed7f90892cdd782e2ab8e04a931abe6031e1096ce7ae479b31a624"
     },
     {
       "path": "lmx-dev/kernel-3/tests/l1_emit_fn.lm2",
@@ -444,21 +418,6 @@
       ],
       "notes": [],
       "currentFileSha256": "d984cdb8a06be094731097bf935898cdba5ff42a749a606ce038947c60a6a4e7"
-    },
-    {
-      "path": "lmx-dev/kernel-3/tests/l1_callee.lm2",
-      "selectedSourceLiterals": [
-        {
-          "offset": 3112,
-          "sourceSha256": "0abd492823e2cdce46eb63fd0ee8764015bb5ff2fd9a379e04a6f23bc45e5185"
-        },
-        {
-          "offset": 4608,
-          "sourceSha256": "0000118834e7b6f36e59ad00e189c972fd131427e263267a5ef78dde179dba8d"
-        }
-      ],
-      "notes": [],
-      "currentFileSha256": "bcfaaa0c2b2b94b7d3087306c2ea7bdcc06226fe4b8ca7861501276e52f01527"
     },
     {
       "path": "lmx-dev/kernel-3/tests/parser_random.lm2",
@@ -1706,17 +1665,6 @@
       "currentFileSha256": "a1f09101cb2c92e7e8d9c39642449f554535981d87ac06c1a75525e546d1352d"
     },
     {
-      "path": "lmx-dev/kernel-3/tests/lower_run.lm2",
-      "selectedSourceLiterals": [
-        {
-          "offset": 8665,
-          "sourceSha256": "7b6d74cc5ede81c9c553517bca7d7122f941bac19346fefee702689951851960"
-        }
-      ],
-      "notes": [],
-      "currentFileSha256": "ab1f5ad93b69ce30ec82ed6314f989ac363c788b2aad1625d7227c3b43c6743a"
-    },
-    {
       "path": "lmx-dev/kernel-3/tests/parser_output.lm2",
       "selectedSourceLiterals": [
         {
@@ -1851,56 +1799,12 @@
   ],
   "plainInputs": [
     {
-      "path": "lmx-dev/kernel-3/tests/translation-program.txt",
-      "status": "CURRENT_SOURCE_NOT_RUN",
-      "notes": []
-    },
-    {
-      "path": "lmx-dev/kernel-3/tests/lower-call-groups.txt",
-      "status": "CURRENT_SOURCE_NOT_RUN",
-      "notes": []
-    },
-    {
-      "path": "lmx-dev/kernel-3/tests/lower-array-address-minimal.txt",
-      "status": "CURRENT_SOURCE_NOT_RUN",
-      "notes": []
-    },
-    {
       "path": "lmx-dev/kernel-3/tests/parser-stream-long.txt",
       "status": "CURRENT_SOURCE_NOT_RUN",
       "notes": []
     },
     {
-      "path": "lmx-dev/kernel-3/tests/translation-entries.txt",
-      "status": "ENTRY_LIST"
-    },
-    {
-      "path": "lmx-dev/kernel-3/tests/translation-library.txt",
-      "status": "CURRENT_SOURCE_NOT_RUN",
-      "notes": []
-    },
-    {
       "path": "lmx-dev/kernel-3/tests/header-p0-input.txt",
-      "status": "CURRENT_SOURCE_NOT_RUN",
-      "notes": []
-    },
-    {
-      "path": "lmx-dev/kernel-3/tests/lower-array-actual.txt",
-      "status": "CURRENT_SOURCE_NOT_RUN",
-      "notes": []
-    },
-    {
-      "path": "lmx-dev/kernel-3/tests/lower-array-binding-minimal.txt",
-      "status": "CURRENT_SOURCE_NOT_RUN",
-      "notes": []
-    },
-    {
-      "path": "lmx-dev/kernel-3/tests/lower-call-order.txt",
-      "status": "CURRENT_SOURCE_NOT_RUN",
-      "notes": []
-    },
-    {
-      "path": "lmx-dev/kernel-3/tests/translation-array-receivers.txt",
       "status": "CURRENT_SOURCE_NOT_RUN",
       "notes": []
     }
@@ -1949,12 +1853,6 @@
       "source": "lmx-dev/old/kernel-2/tests/forms-reference.txt"
     },
     {
-      "path": "lmx-dev/kernel-3/tests/lower-run-reference.txt",
-      "status": "HISTORICAL_ORACLE_NOT_APPLICABLE",
-      "sha256": "3a983c4a70de2effc50069194a7cdb59006eef6d9df868e3380459d527994fe2",
-      "source": "lmx-dev/old/kernel-2/tests/lower-run-reference.txt"
-    },
-    {
       "path": "lmx-dev/kernel-3/tests/expression-reference.txt",
       "status": "HISTORICAL_ORACLE_NOT_APPLICABLE",
       "sha256": "0ec73f4ad39942f2b3cf6b828f917db8c3572030e51eb34cf1983b41959c5f6d",
@@ -1977,12 +1875,6 @@
       "status": "HISTORICAL_ORACLE_NOT_APPLICABLE",
       "sha256": "05e22c1ce6f0befa1e5f565832dd4f9582b1129d7363fe6f9f64dee544d5b3a4",
       "source": "lmx-dev/old/kernel-2/tests/typing-reference.txt"
-    },
-    {
-      "path": "lmx-dev/kernel-3/tests/lower-reference.txt",
-      "status": "HISTORICAL_ORACLE_NOT_APPLICABLE",
-      "sha256": "409ef2df69a22d7a1b398a3411f65d6cb9195367d5c76a34bfbc0aba82a11b80",
-      "source": "lmx-dev/old/kernel-2/tests/lower-reference.txt"
     },
     {
       "path": "lmx-dev/kernel-3/tests/parser-output-reference.txt",

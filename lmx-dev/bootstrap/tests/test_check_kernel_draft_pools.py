@@ -129,7 +129,7 @@ class AcceptancePoolsTest(unittest.TestCase):
             self.assertEqual(order, ["first", "second"])
             self.assertEqual([case["result"] for case in cases], ["passed", "passed"])
 
-    def test_shared_and_lowered_path_still_compiles_then_executes(self):
+    def test_the_shared_path_still_compiles_then_executes(self):
         phases = []
         work = {"case": "first", "result": "notRun"}
         with patch.object(checker, "compile_case", side_effect=lambda *a, **k: phases.append("compile")), \

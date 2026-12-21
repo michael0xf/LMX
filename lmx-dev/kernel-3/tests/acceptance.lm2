@@ -43,14 +43,6 @@ DraftAcceptance:
             return: ExpressionCheck\run()
         if: Memory\left_right\compare(selected "expression_draft") = 0
             return: ExpressionDraftCheck\run()
-        if: Memory\left_right\compare(selected "lower") = 0
-            return: LowerCheck\run()
-        if: Memory\left_right\compare(selected "lower_draft") = 0
-            return: LowerDraftCheck\run()
-        if: Memory\left_right\compare(selected "lower_run") = 0
-            return: LowerRunCheck\run()
-        if: Memory\left_right\compare(selected "lower_case") = 0
-            return: LowerCaseCheck\run()
         if: Memory\left_right\compare(selected "typing") = 0
             return: TypingCheck\run()
         if: Memory\left_right\compare(selected "graph_tables") = 0
@@ -112,6 +104,4 @@ DraftAcceptance:
             return: L1PlatformCheck\run()
         if: Memory\left_right\compare(selected "l1_unit") = 0
             return: L1UnitCheck\run()
-        if: Memory\left_right\compare(selected "l1_callee") = 0
-            return: L1CalleeCheck\run()
         return: 251

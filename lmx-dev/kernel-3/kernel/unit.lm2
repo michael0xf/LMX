@@ -1246,7 +1246,8 @@ Unit:
             width :size_t stop - at
             # LMX_FLAT_GROUPS=* selects every group of the tree but the registries `layout` and `tls`, which the declarations of the unit print (UnitDeclarations), not the functions
             if: groups[0] = '*'
-                if: width = 6U && Memory\left_right_count\compare(key + at "layout" 6U) = 0
+                # the registry `layout:` of the C interface (`sys.c\layout:`) is meant, not any group that is named so: a module may hold a group `layout` of its own (Scan has one: its methods are code)
+                if: width = 6U && at = 6U && Memory\left_right_count\compare(key "sys.c" 5U) = 0 && Memory\left_right_count\compare(key + at "layout" 6U) = 0
                     return: 0
                 if: width = 3U && Memory\left_right_count\compare(key + at "tls" 3U) = 0
                     return: 0

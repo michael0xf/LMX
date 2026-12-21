@@ -10,7 +10,7 @@ sys.path.insert(0, str(TESTS.parent))
 
 import batch_fork  # noqa: E402
 
-NAMES = ["lower", "lower_run", "lower_draft", "lower_case", "binding", "binding_draft", "expression", "parser_output",
+NAMES = ["array", "array_commit", "array_snapshot", "array_snapshot_reason", "binding", "binding_draft", "expression", "parser_output",
          "parser_stream", "l1_unit", "l1_text", "base"]
 ITEMS = [{"case": name, "entry": name + "\\run"} for name in NAMES]
 
@@ -46,7 +46,7 @@ class DealTests(unittest.TestCase):
         return shares
 
     def test_two_workers_take_whole_families_and_the_largest_goes_first(self):
-        # lower (4) to worker 0; binding (2) and parser (2) to worker 1; l1 (2) to worker 0 (equal load, lower index);
+        # array (4) to worker 0; binding (2) and parser (2) to worker 1; l1 (2) to worker 0 (equal load, lower index);
         # expression (1) and base (1) to worker 1, the least loaded
         shares = self.check(2)
         self.assertEqual(shares, [[0, 1, 2, 3, 9, 10], [4, 5, 6, 7, 8, 11]])

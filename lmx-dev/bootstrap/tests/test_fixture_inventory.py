@@ -47,19 +47,19 @@ class FixtureInventoryTest(unittest.TestCase):
         (new_tests / "acceptance.lm2").write_text("new")
         (new / "bootstrap-check.json").write_text("{}")
         for directory, text in ((self.tests, "old"), (new_tests, "new")):
-            (directory / "lower-reference.txt").write_text(text)
+            (directory / "header-p0-expected.txt").write_text(text)
 
         def closure(root, source, entry, target):
             return {"manifest": str(source.parent.parent / "bootstrap-check.json"), "sources": [str(source)],
                     "entry": entry, "target_os": "linux", "data_model": "lp64"}
 
         with patch.object(checker, "source_set", side_effect=closure):
-            _, old_before = checker.source_inventory(r"LowerCheck\run", self.runner)
-            request, new_before = checker.source_inventory(r"LowerCheck\run", self.runner, tree_root="lmx-dev/kernel-3")
+            _, old_before = checker.source_inventory(r"L1EmitHeaderCheck\run", self.runner)
+            request, new_before = checker.source_inventory(r"L1EmitHeaderCheck\run", self.runner, tree_root="lmx-dev/kernel-3")
             self.assertEqual(request["manifest"], str(new / "bootstrap-check.json"))
-            (new_tests / "lower-reference.txt").write_text("changed")
-            _, old_after = checker.source_inventory(r"LowerCheck\run", self.runner)
-            _, new_after = checker.source_inventory(r"LowerCheck\run", self.runner, tree_root="lmx-dev/kernel-3")
+            (new_tests / "header-p0-expected.txt").write_text("changed")
+            _, old_after = checker.source_inventory(r"L1EmitHeaderCheck\run", self.runner)
+            _, new_after = checker.source_inventory(r"L1EmitHeaderCheck\run", self.runner, tree_root="lmx-dev/kernel-3")
         self.assertEqual(old_before, old_after)
         self.assertNotEqual(new_before, new_after)
         self.assertTrue(all("kernel-3" not in name for name in old_before))
@@ -74,16 +74,16 @@ class FixtureInventoryTest(unittest.TestCase):
             checker.source_inventory(r"DraftChecks\run", self.runner, tree_root="lmx-dev/kernel-3")
 
     def test_in_place_fixture_change_during_execution_marks_case_stale(self):
-        reference = self.tests / "lower-reference.txt"
-        extra = self.tests / "translation-entries.txt"
+        reference = self.tests / "header-p0-expected.txt"
+        extra = self.tests / "header-p0-input.txt"
         reference.write_text("before")
         extra.write_text("same")
-        directory = self.root / "build/kernel-draft/run/lower"
+        directory = self.root / "build/kernel-draft/run/l1_emit_header"
         directory.mkdir(parents=True)
         binary = directory / "program"
         binary.write_bytes(b"executable")
-        request, before = checker.source_inventory(r"LowerCheck\run", self.runner, cwd=directory)
-        work = {"case": "lower", "entry": request["entry"], "directory": str(directory),
+        request, before = checker.source_inventory(r"L1EmitHeaderCheck\run", self.runner, cwd=directory)
+        work = {"case": "l1_emit_header", "entry": request["entry"], "directory": str(directory),
                 "executable": {"path": str(binary), "sha256": checker.sha(binary)}}
         ctx = {"before": before, "request": request}
 
@@ -99,15 +99,15 @@ class FixtureInventoryTest(unittest.TestCase):
         self.assertIn("changed during this case", work["message"])
 
     def test_failed_native_exit_keeps_its_error_and_records_changed_fixture(self):
-        reference = self.tests / "lower-reference.txt"
+        reference = self.tests / "header-p0-expected.txt"
         reference.write_text("before")
-        (self.tests / "translation-entries.txt").write_text("same")
-        cwd = self.root / "build/kernel-draft/run/lower"
+        (self.tests / "header-p0-input.txt").write_text("same")
+        cwd = self.root / "build/kernel-draft/run/l1_emit_header"
         cwd.mkdir(parents=True)
         binary = cwd / "program"
         binary.write_bytes(b"executable")
-        request, before = checker.source_inventory(r"LowerCheck\run", self.runner, cwd=cwd)
-        work = {"case": "lower", "entry": request["entry"], "directory": str(cwd),
+        request, before = checker.source_inventory(r"L1EmitHeaderCheck\run", self.runner, cwd=cwd)
+        work = {"case": "l1_emit_header", "entry": request["entry"], "directory": str(cwd),
                 "executable": {"path": str(binary), "sha256": checker.sha(binary)}}
 
         def fail_and_change(*args, **kwargs):
@@ -136,7 +136,7 @@ class FixtureInventoryTest(unittest.TestCase):
         self.assertEqual(self.source_set_mock.call_count, 1)
 
     def test_unrelated_fixture_does_not_mark_an_individual_case_stale(self):
-        reference = self.tests / "lower-reference.txt"
+        reference = self.tests / "header-p0-expected.txt"
         reference.write_text("before")
         _, before = checker.source_inventory(r"DraftChecks\run", self.runner)
         reference.write_text("after")
@@ -218,22 +218,22 @@ class FixtureInventoryTest(unittest.TestCase):
         self.assertTrue(checker.run_is_stale({"source": "same"}, {"source": "same"}, [{"stale": True}]))
         self.assertFalse(checker.run_is_stale({"source": "same"}, {"source": "same"}, [{"stale": False}]))
 
-    def test_lowered_snapshot_matches_the_union_including_case_cwd(self):
+    def test_run_snapshot_matches_the_union_including_case_cwd(self):
         for name in ("parser-stream-reference.txt", "parser-stream-long.txt"):
             (self.tests / name).write_bytes(b"fixture")
         fence = self.root / "tests/parser/current/standalone_fence.lmx"
         fence.parent.mkdir(parents=True)
         fence.write_bytes(b"fixture")
-        cwd = self.root / "build/kernel-draft/run/lowered-parser_stream"
+        cwd = self.root / "build/kernel-draft/run/parser_stream"
         cwd.mkdir(parents=True)
-        _, translator = checker.source_inventory(r"LowerCaseCheck\run", self.runner)
+        _, translator = checker.source_inventory(r"FormsCheck\run", self.runner)
         _, case = checker.source_inventory(r"ParserStreamCheck\run", self.runner, cwd=cwd)
-        after = checker.run_inventory([r"LowerCaseCheck\run", r"ParserStreamCheck\run"],
+        after = checker.run_inventory([r"FormsCheck\run", r"ParserStreamCheck\run"],
                                       self.runner, cwd=cwd)
         self.assertEqual({**translator, **case}, after)
 
     def test_fixture_symlink_outside_root_is_rejected(self):
-        fixture = self.tests / "lower-reference.txt"
+        fixture = self.tests / "header-p0-expected.txt"
         original_resolve = Path.resolve
 
         def resolved(path, *args, **kwargs):
@@ -243,7 +243,7 @@ class FixtureInventoryTest(unittest.TestCase):
 
         with patch.object(Path, "resolve", resolved):
             with self.assertRaisesRegex(ValueError, "Fixture resolves outside the project"):
-                checker.source_inventory(r"LowerCheck\run", self.runner)
+                checker.source_inventory(r"L1EmitHeaderCheck\run", self.runner)
 
 
 if __name__ == "__main__":

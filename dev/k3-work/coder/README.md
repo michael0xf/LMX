@@ -22,21 +22,70 @@ binding of compiled methods comes after it). Its record is «THE TOOL» below. (
 message is the one of my share of 14:30 by my mistake; 7f7489522 has the same files and the right message. The same mistake once more at
 6a4bdeef1, the share of 21:40: its message is the one of the share before it; the share that follows has the right one. Lesson 44.)
 
-## THE TOOL AS IT STANDS (WIP, 20 December, 23:45: **red**)
+## THE TOOL AS IT STANDS (WIP, 21 December, 00:45: **green on the 43 sources it writes; one cell of the kernel's own graph open**)
+
+**The second build is through and green.** On the 113 sources of the pair (cut 1): build 1 (the bootstrap 94 s, 887 MiB at the peak; the tool
+13–16 ms) writes 43 classes (3,246 lines, 143,230 bytes), passes 42 sources over (the Reader refuses a single file) and refuses 28; build 2
+(the bootstrap 105 s, 945 MiB at the peak; TinyCC 0.17 s on a C of 173,097 lines) reads the sources again, calls the 43 starts and compares
+each copy with its graph: `alike 43`, no rule of the comparer used, no copy that differs or gives 0; `read and build ms 19`, `start ms, the
+same arena 2`, `start ms, an arena of its own 3`. Exit 1 only by the contract of the test: the 28 sources refused. The mends of the bootstrap's
+refusals of the code are in: a value is written `(cast: (<the C type of the command's formal>) <digits>U)` (`LL` too where it is of eight
+bytes); the root of the code is `(cast: (@KernelLmx) values[0U])`; the `end` step of the walk is no cell (a command was written twice for
+the last cell of every Structure); a space before a parent; the bytes of a real one actual each.
+
+**The kernel's own graph** (the 119 files of the kernel read as one source, 3,253,194 bytes, 60,323 lines; the Reader and the Builder
+14 s). The tool goes through it in 9.4 s. It holds 246,447 cells; 246,446 are written: 4,417 spellings, 55 TYPE descriptions, 192 methods at
+cut 1 (`root`, 191 `part_<k>`, `spellings`, `types`, `start`). The code is **49,447,637 bytes, 499,518 lines** — 15 times the source it is
+the copy of (13 bytes of the source a cell, 200 a command). Two kinds of cells were not written at 23:45:
+
+1. *A pointer to the characters of a string a declaration gives it* (`suffix :@char "ULL"`, fold.lm2:634): the Builder makes for it an Array
+   of a fixed extent with one zero past it, outside the slots of the graph (`Admission\arena_type_literal_negate\record` → `pointer_string`),
+   and the record of the pointer holds the address of its first character. **Written now** by the command
+   `GraphPut\arena_values_number_owner_slot_names_name_held_type_character_count_text_offset\terminated`: the Array by the constructor of
+   Admission itself, the characters copied, the pointer at its offset. The tool finds it by the region of the arena that holds the address
+   (`Arena\arena_address_to_ref_KernelOwned\read`), asks that it is such an Array (the family characters, one axis of a fixed extent equal
+   to its length, the element the target TYPE of the pointer) and refuses any other address still. The comparer of the pair needs no change:
+   its rule of two pointers compares the strings they point at.
+2. *One cell open:* `structure :@char " \t\r\n,;()[]{}#`\"'"` (text.lm2:36), a string with a mark of Mix inside it. The graph holds an
+   Array of `char` of a fixed extent whose parent is a Structure outside the slots of the graph (the cell of the literal points at it), and
+   that Structure's parent is the CODE of the method. It is the form of a mark of Mix that the pair counts among its two known refusals of
+   the writer; the tool refuses it as `parent`. A copy of it needs an object outside the slots that stands in a cell of the graph too, so a
+   pointer or a parent written after the cell it names: a second pass of the code (the design «aside» below). One cell of 246,447.
+
+**Two means of the proof, for this measure.** (a) *The census:* where `counts` and `first` are given, the tool no longer stops at the first
+cell refused; it counts the cells by the number of the refusal, keeps the first eight of each number, cuts the command begun out of its
+method and goes on to the end; the answer is the refusal met first. So one run tells every kind of cell a graph holds that the tool cannot
+write (the kernel's graph: one `pointer`, one `parent`; no composite name, no Array of another TYPE, no wide string). (b) *`GT_ANYWAY`:*
+where it is named, the class of a refused graph is written all the same, without the cells refused, and the source counts as written (the
+verdict 4): a measure of the length and the time, **not a proof** (the copy differs in the cells left out; build 2 says so). The diagnostics of
+a refusal name the cell by its place (`@634 > Text > value > is_word_byte > structure > cell 1`), its TYPE, and for a pointer the Array it
+points at.
+
+**The second build on the kernel's graph** (cut 1, `GT_ANYWAY`: 49.4 MB of code translated by the Python bootstrap, TinyCC, the start in the
+same arena and in an arena of its own) **is running**; its numbers are in the next share. Before it the estimate: a command line holds
+about 25 cells, so the code of 246,446 commands is read as 6 millions of cells, 25 times the source it copies.
+
+**Next:** the numbers of the three cuts (0, 1, 2) and the three questions to the lead (the files of the snapshot: one class for the whole
+kernel or one for a file; the root the tool is given; the grouping of the methods, where TinyCC or the start is heavy); the 28 refusals of
+the pair's sources and the cell of the mark of Mix by the design «aside»; the fixed `tests/pair.lm2` (the census of a source counts from
+zero: the comparer adds into `rules`) is in this folder from this share on, as helper asked.
+
+## THE TOOL AS IT STOOD (20 December, 23:45: **red**)
 
 The tool, its commands and its proof are written, and the first build stands: the kernel with them is translated by the Python bootstrap
 (97–130 s, 887 MiB at the peak) and runs by the pinned TinyCC. **The second build is not through yet.** Three times the bootstrap refused
 the code the tool wrote, and each refusal is mended: (1) 22:55, `a continued bounded line must be deeper than its opening line`: the
 closing parenthesis of a command, the `U` of two actuals and a space were not written; (2) 23:05, `vertical call actuals are outside the
 bootstrap subset`: the code of a group stood under a label `build:` while the group was called by its own name — the code of a group
-stands under a label and is called by it (`GraphBuilt_nootuild`), as in the kernel; (3) 23:25, `an unreached CODE call`: the second
+stands under a label and is called by it (`GraphBuilt_n
+ootuild`), as in the kernel; (3) 23:25, `an unreached CODE call`: the second
 build called `GraphBuilt_0…42` while a class is named by the number of its source (to 112). The run with the three is going. The numbers
 of the kernel's own graph are not measured yet. This section goes before the design of the first version («THE TOOL: THE FIRST DESIGN»
 below), which it supersedes.
 
 | the file | what it holds |
 | --- | --- |
-| `kernel-3/kernel/graph_tool.lm2` | `GraphTool`, another writer over `GraphWalk`. `GraphTool\arena_structure_name_cut_out_refused\write(arena structure name cut out @refused)`: the source of one class `<name>` into the `LowerText` out, the code that builds an exact copy of the Structure in an arena that has started; 0, or the number of a refusal (`GraphTool\refusal`: memory 1, name 2, type 3, parent 4, text 5, array 6, pointer 7, value 8, wide 9) with the cell refused in `refused@`. |
+| `kernel-3/kernel/graph_tool.lm2` | `GraphTool`, another writer over `GraphWalk`. `GraphTool\arena_structure_name_cut_out_refused_counts_first\write(arena structure name cut out @refused counts first)`: the source of one class `<name>` into the `LowerText` out, the code that builds an exact copy of the Structure in an arena that has started; 0, or the number of a refusal (`GraphTool\refusal`: memory 1, name 2, type 3, parent 4, text 5, array 6, pointer 7, value 8, wide 9) with the cell refused in `refused@`; `counts` and `first` (or 0) ask the census. |
 | `kernel-3/kernel/graph_put.lm2` | `GraphPut`, the commands the written code calls. A command is the constructors of the kernel in order (`Graph\arena_parent_count\create`, `Records\arena_description_source\write`, `Records\arena_description\fresh`, `Records\arena_description_parent_count\create`, `Graph\arena_owner_index_value\put`, `Names\arena_address_record\bind`) and what no one constructor of the kernel does: the cell kept at its number in `values`, put into the slot of its owner and named, in one call. 0 where done, 1 where a step fails. |
 | `kernel-3/kernel/layout.lm2` | BASE's file and three records after it: `GraphToolTable` (the addresses met and their numbers), `GraphToolPart` (a method begun: its body and the place it began at), `GraphToolState`. |
 | `kernel-3/tests/graph_tool.lm2` | the proof in two builds (below). |
@@ -56,8 +105,8 @@ a label and is called by it:
   `return: 1` under it. A TYPE is a number: 0..32 the system TYPE at that offset of the namespace; 33..61 a primary; from 100 a
   description of `held` by its number less 100. A name is the number of its spelling in `names`; 0 is no name.
 - The commands: `make` (the root), `structure`, `word` (a record of no bytes), `null`, `pointer` (to the copy of a cell met before, by its
-  number), `again` (a cell met before), `string`, `<type>_value\put` (23 integer types), `real4`, `real8`, `real16` (a real by its
-  bytes, the least significant first).
+  number), `again` (a cell met before), `string`, `terminated` (a pointer to the characters of a string a declaration gives it),
+  `<type>_value\put` (23 integer types), `real4`, `real8`, `real16` (a real by its bytes, the least significant first).
 
 **The proof** (`tests/graph_tool.lm2`), two builds, both by the Python bootstrap in the VM: build 1 is `GraphToolCheck\make`: every path
 of the file `GT_SOURCES` is read by `Platform\path_out_count\read`, read as `sys.fromLmx` reads (the Reader, the Builder), the graph is
@@ -115,8 +164,8 @@ TEST in tests/, called by its own program. CARE: the texts of single records tha
 ## The files
 
 What the folder holds now: `BASE`, this record, the files of the tool («THE TOOL AS IT STANDS»: `kernel-3/kernel/graph_tool.lm2`,
-`kernel-3/kernel/graph_put.lm2`, `kernel-3/kernel/layout.lm2`, `kernel-3/tests/graph_tool.lm2`, `notes/old-route-reader-differ.md`) and
-two files that are not of the kernel's tree. A path that begins with `kernel-3/` lands under `lmx-dev/` in a checkout of a run.
+`kernel-3/kernel/graph_put.lm2`, `kernel-3/kernel/layout.lm2`, `kernel-3/tests/graph_tool.lm2`, `notes/old-route-reader-differ.md`),
+`kernel-3/tests/pair.lm2` (main's file and one mend: the census of a source counts from zero) and two files that are not of the kernel's tree. A path that begins with `kernel-3/` lands under `lmx-dev/` in a checkout of a run.
 
 | the file | what it holds |
 | --- | --- |
@@ -507,6 +556,22 @@ sorted, joined by `;`, with no `;` at the end) and the Python bootstrap, which t
     unreached CODE call to an unclassified block»).
 64. A share is asked for when the lead asks (23:00: «share the tool's state as it stands … red is fine, then hourly»): the record says
     what stands and what does not, with the numbers there are.
+65. One run, one refusal: the bootstrap and the native take two minutes and a half for a run of the kernel's graph, and each refusal of
+    the tool showed one cell. A census costs one run for all: the walk goes on past a cell refused, counts it by the number of the refusal,
+    keeps its cell, and cuts the command begun out of the text of its method (the text keeps `used`, so `used := where the command began`).
+    A Structure refused is opened as one written is, that the depth stays balanced.
+66. `Pair\arena_root_failing\shown` prints a Structure from the pointers of its storage: on a record whose storage is characters it reads
+    bytes as pointers (a segfault, and the lines stdout held are lost). Print a Structure, and `c.fflush` before what may fail.
+67. Never a draft in `new_string` of an edit: at 00:05 a thinking with its unfinished code went into graph_tool.lm2 (79 lines of prose).
+    Mended at once by lines; the lesson is to write the code whole in the thinking first and to paste the finished text only.
+68. Two groups of one name with other formals are one group with two labels: `GraphToolCheck\arena_lmx_lmx` (`where`, `pointed`); a formal
+    renamed by the merge is renamed in every label (`record` became `cell`).
+69. `Platform\text_code\line` takes a text and one number: more numbers are more lines.
+70. `name :@char "text"` makes no record of the string: `Admission\arena_type_literal_negate\record` makes an Array of a fixed extent
+    with one zero past it (`pointer_string`) outside the slots of the graph, and the pointer holds the address of its first character. The
+    kernel's graph holds one such cell for 246,447 (fold.lm2:634) and one string with a mark of Mix inside it (text.lm2:36).
+71. The environment of the native run is made by hand in `gate_boot3.sh` (`export … GT_CUT=…`): a new variable is added there or it is not
+    seen. A switch of a run is a file beside the scripts (`anyway`), not a variable of Git Bash.
 
 ## The runs
 
@@ -543,5 +608,12 @@ sorted, joined by `;`, with no `;` at the end) and the Python bootstrap, which t
   / 874224 KiB; the native 50 s / 207824 KiB; 2045 cases: 1404 alike, 38 known, 602 refused by the Reader, 1 written text refused).
 - 20 December, 20:35: the printer gate through the bootstrap with the three groups of main back in `tests/printer.lm2`: the bootstrap
   exit 0 on the kernel and the 120 tests (129 s / 876448 KiB), TinyCC 0 warnings, the native exit 0 (1.32 s / 8916 KiB), PASS.
+- 20 December, 23:00–23:40: both builds of the tool's proof on the 113 sources of the pair (`/tmp/k3-coder-gate/tool/pair1`; the
+  bootstrap 94 s / 908168 KiB and 105 s / 967360 KiB; TinyCC 0.17 s; the native 0.2 s): 43 written, `alike 43`, start 2 ms in the same
+  arena and 3 ms in an arena of its own; 28 refused by the tool (19 a composite name, 6 an Array, 3 the digits of a big number).
+- 21 December, 00:05–00:30: the kernel's own graph (119 files as one source), build 1: five runs, 104–144 s of the bootstrap, 0.91 GiB at
+  the peak; the native 18–27 s, 225–260 MiB at the peak. The first four for the refusal and its diagnostics; the census: one `pointer`,
+  one `parent`. The fifth (`anyway`): the code written, 49,447,637 bytes.
+- 21 December, 00:35: both builds on the kernel's own graph at cut 1, `anyway`: **running** when this was written.
 - Not run on the folder after 7c896d5ce: the generations (the kernel's files did not change); `WalkText\...` and Lower's texts byte for
   byte.

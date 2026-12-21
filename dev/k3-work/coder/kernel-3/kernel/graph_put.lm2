@@ -177,6 +177,30 @@ GraphPut:
                 return: 1
             return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @pointed))
         ---
+    arena_values_number_owner_slot_names_name_held_type_character_count_text_offset:
+        arena :@KernelArena
+        values :@@
+        size_t: number owner slot
+        names :@@
+        size_t: name
+        held :@@
+        size_t: type character
+        count :size_t
+        text :@char
+        offset :size_t
+        return: int
+        # a pointer to the characters of a string a declaration gives it: the Array of count characters of the element TYPE of number character and
+        # of that fixed extent, made as Admission makes one for a pointer, with one zero past the extent, its characters those of the literal
+        # text; then the record of the pointer TYPE, which holds the address of its character number offset
+        terminated:
+            element :@KernelLmx GraphPut\arena_held_index\type(arena held character)
+            made :@KernelLmx Admission\arena_element_count\terminated(arena element count)
+            if: made = 0
+                return: 1
+            Memory\destination_source_count\copy(made\storage text count * Types\item\bytes(element))
+            first :@ (cast: (@) ((cast: (@char) made\storage) + offset))
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @first))
+        ---
     arena_values_number_owner_slot_names_name_held_type_parent_text_count:
         arena :@KernelArena
         values :@@

@@ -10,7 +10,8 @@ include: "<stddef.h>"
 # Structure begins a method of its own (1 where GT_CUT is not named).
 # The first build says at its end the sources, those whose code is written, those passed over, the ms of the tool over them and the bytes of
 # their code; 0 where the code of every source that reads is written; 1 where the tool refuses one; 2 where a file or the arena is not
-# there; 3 where memory is short or a file is not written. A source the Reader or the Builder refuses is passed over, and it is passed over
+# there; 3 where memory is short or a file is not written. Where GT_ANYWAY is named, a graph the tool refuses has its code written all the
+# same, without the cells refused (their count by the number of the refusal is said), and the source counts as written: a measure, not a proof. A source the Reader or the Builder refuses is passed over, and it is passed over
 # by the second build as well. The second build says at its end the cases, those alike, the ms of the reading and the building, the ms of
 # the starts in the same arena and the ms of the starts in an arena of their own; 0 where every copy is alike to its graph; 1 where one
 # differs, where the code gives 0, or where no code was written for a source that reads.
@@ -26,6 +27,10 @@ GraphToolCheck:
         if: listing = 0 || folder = 0
             Platform\text\line("GraphToolCheck: no file of sources in GT_SOURCES, or no folder in GT_OUT")
             return: 2
+        # where GT_ANYWAY is named, the code of a graph the tool refuses is written all the same, without the cells refused, and counted apart
+        anyway :int 0
+        if: Platform\name\environment("GT_ANYWAY") != 0
+            anyway := 1
         cut :int 1
         spelled :@char Platform\name\environment("GT_CUT")
         if: spelled != 0
@@ -39,6 +44,7 @@ GraphToolCheck:
         number :int 0
         outcome :int 0
         written :int 0
+        anyway_written :int 0
         passed :int 0
         tool_ms :size_t 0U
         bytes :size_t 0U
@@ -68,12 +74,14 @@ GraphToolCheck:
                     Memory\address\free(path)
                     return: 3
                 Platform\text\line(path)
-                verdict :int GraphToolCheck\arena_int_int_char_size_t_spent_size_folder\case(arena number cut text size @tool_ms @bytes folder)
+                verdict :int GraphToolCheck\arena_int_int_char_size_t_spent_size_folder_int\case(arena number cut text size @tool_ms @bytes folder anyway)
                 Memory\address\free(text)
                 Memory\address\free(path)
-                if: verdict = 0
+                if: verdict = 0 || verdict = 4
                     numbers[(cast: (size_t) written)] := number
                     written := written + 1
+                if: verdict = 4
+                    anyway_written := anyway_written + 1
                 if: verdict = 1
                     outcome := 1
                 if: verdict = 2
@@ -84,17 +92,20 @@ GraphToolCheck:
             at := at + 1U
         Platform\text_code\line("sources" number)
         Platform\text_code\line("written" written)
+        Platform\text_code\line("written without the cells refused" anyway_written)
         Platform\text_code\line("passed over" passed)
         Platform\text_code\line("tool ms" (cast: (int) tool_ms))
         Platform\text_code\line("bytes" (cast: (int) bytes))
         if: GraphToolCheck\arena_char_int_int\run_source(arena folder written numbers) != 0
             return: 3
-        if: outcome = 0
+        if: outcome = 0 && anyway_written = 0
             Platform\text\line("graph tool: the code of every source that reads is written")
+        if: outcome = 0 && anyway_written != 0
+            Platform\text\line("graph tool: the code of every source that reads is written, that of some without the cells refused")
         c.fflush(c.NULL)
         return: outcome
     ---
-    arena_int_int_char_size_t_spent_size_folder:
+    arena_int_int_char_size_t_spent_size_folder_int:
         arena :@KernelArena
         number :int
         cut :int
@@ -103,10 +114,11 @@ GraphToolCheck:
         spent :@size_t
         size :@size_t
         folder :@char
+        anyway :int
         return: int
         # one source: 0 where the code of its graph is written; 1 where the tool refuses the graph; 2 where the source is passed over, refused
-        # by the Reader or by the Builder; 3 where memory is short or the file is not written. The ms of the tool go into spent@, the bytes
-        # of the code into size@
+        # by the Reader or by the Builder; 3 where memory is short or the file is not written; 4 where the graph is refused and its code is
+        # written all the same (anyway is not 0), without the cells refused. The ms of the tool go into spent@, the bytes of the code into size@
         case:
             first :@P0Document Reader\arena_source_count\read(arena source count)
             if: first = 0
@@ -129,18 +141,70 @@ GraphToolCheck:
             LowerOut\text_number_to_int\write(name (cast: (size_t) number))
             LowerOut\text_char_to_int\put(name (cast: (char) 0))
             refused :@ 0
+            # the census of the cells refused: by the number of the refusal, the first eight of each
+            counts :@int (cast: (@int) Memory\count_size\allocate(10U sizeof(int)))
+            firsts :@@ (cast: (@@) Memory\count_size\allocate(80U sizeof(@)))
+            if: counts = 0 || firsts = 0
+                Memory\address\free(counts)
+                Memory\address\free(firsts)
+                return: 3
+            at :size_t 0U
+            while: at < 80U
+                firsts[at] := 0
+                if: at < 10U
+                    counts[at] := 0
+                at := at + 1U
             began :size_t Clock\size_t\now()
-            failed :int GraphTool\arena_structure_name_cut_out_refused\write(arena first\root name\bytes cut out @refused)
+            failed :int GraphTool\arena_structure_name_cut_out_refused_counts_first\write(arena first\root name\bytes cut out @refused counts firsts)
             spent@ := spent@ + (Clock\size_t\now() - began)
             if: failed != 0
                 Platform\text\line("--- the tool refuses the graph")
                 Platform\text_code\line("refusal" failed)
                 Platform\text\line(GraphTool\refusal_to_ref_char\word(failed))
                 GraphToolCheck\arena_item\described(arena (cast: (@KernelLmx) refused))
-                Pair\arena_root_failing\shown(arena first\root (cast: (@KernelLmx) refused))
-                Parser\document\close(first)
-                c.fflush(c.NULL)
-                return: 1
+                code :int 1
+                while: code < 10
+                    if: counts[code] != 0
+                        Platform\text_code\line("--- cells refused by the number" code)
+                        Platform\text_code\line("the cells" counts[code])
+                    code := code + 1
+                kept :int 0
+                while: kept < 8 && kept < counts[failed]
+                    Platform\text_code\line("the cell of that number" kept)
+                    one :@KernelLmx (cast: (@KernelLmx) firsts[(cast: (size_t) failed) * 8U + (cast: (size_t) kept)])
+                    GraphToolCheck\arena_item\described(arena one)
+                    GraphToolCheck\arena_lmx_lmx\where(arena first\root one)
+                    if: failed = GraphTool\refusal\pointer
+                        GraphToolCheck\arena_lmx_lmx\pointed(arena first\root one)
+                    if: failed = GraphTool\refusal\parent
+                        # the parent the cell has: what it is, and where it stands
+                        GraphToolCheck\arena_item\described(arena one\parent)
+                        GraphToolCheck\arena_lmx_lmx\where(arena first\root one\parent)
+                        # the parent and the parent of that one, each on one line where it is a small one
+                        c.fflush(c.NULL)
+                        if: Pair\arena_structure\cells(arena one\parent) < 4000U
+                            Pair\arena_root_failing\shown(arena one\parent 0)
+                        c.fflush(c.NULL)
+                        if: one\parent\parent != 0
+                            GraphToolCheck\arena_item\described(arena one\parent\parent)
+                            if: Pair\arena_structure\cells(arena one\parent\parent) < 4000U
+                                Pair\arena_root_failing\shown(arena one\parent\parent 0)
+                        c.fflush(c.NULL)
+                    kept := kept + 1
+                Memory\address\free(counts)
+                Memory\address\free(firsts)
+                counts := 0
+                firsts := 0
+                if: anyway = 0
+                    # the graph on one line where it is a small one: its cells are counted by a walk of it
+                    if: Pair\arena_structure\cells(arena first\root) < 20000U
+                        Pair\arena_root_failing\shown(arena first\root (cast: (@KernelLmx) refused))
+                    Parser\document\close(first)
+                    c.fflush(c.NULL)
+                    return: 1
+                # the code is kept all the same: the copy lacks the cells refused
+                Platform\text_code\line("--- the code is written without the cells refused, the first refusal" failed)
+                Platform\text\line(GraphTool\refusal_to_ref_char\word(failed))
             LowerOut\text_word_to_int\add(path folder)
             LowerOut\text_word_to_int\add(path "/graph_built_")
             LowerOut\text_number_to_int\write(path (cast: (size_t) number))
@@ -151,6 +215,8 @@ GraphToolCheck:
                 Platform\text\line("--- the file of the code is not written")
                 if: stream != 0
                     Platform\stream\close(stream)
+                Memory\address\free(counts)
+                Memory\address\free(firsts)
                 Parser\document\close(first)
                 c.fflush(c.NULL)
                 return: 3
@@ -162,7 +228,9 @@ GraphToolCheck:
             LowerOut\text_to_int\release(path)
             Parser\document\close(first)
             c.fflush(c.NULL)
-            return: 0
+            if: failed = 0
+                return: 0
+            return: 4
         ---
     arena_item:
         arena :@KernelArena
@@ -191,11 +259,130 @@ GraphToolCheck:
             if: (fields\numeric)@ != 0
                 flags := flags + 16
             Platform\text_code\line("axes 1, template 2, requirements 4, rank 8, numeric 16" flags)
-            if: GraphTool\arena_item\kind(arena fields\family) = 36
-                # a Structure: how many cells, and of what kinds
+            if: GraphTool\arena_item\kind(arena fields\family) = 32 || GraphTool\arena_item\kind(arena fields\family) = 36
+                # a Structure: how many cells it holds
                 Platform\text_code\line("the cells" (cast: (int) length(item)))
+                if: item\parent = 0
+                    Platform\text\line("the parent of it is 0")
+                else:
+                    if: item\parent = arena\root
+                        Platform\text\line("the parent of it is the root of the arena")
+                    else:
+                        Platform\text\line("the parent of it is another Structure")
             return: 0
         ---
+    arena_lmx_lmx:
+        arena :@KernelArena
+        structure :@KernelLmx
+        cell :@KernelLmx
+        return: int
+        # where a cell stands in a Structure: one line with the name of every Structure open around it, the outermost first (a Structure
+        # without a name: @ and its number in the one around it), and its number among the cells of the innermost; 1 where the cell stands
+        # there, 0 where it does not
+        where:
+            room :size_t 4096U
+            open :@@ (cast: (@@) Memory\count_size\allocate(room sizeof(@)))
+            next :@size_t (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
+            line :@LowerText LowerOut\to_ref_text\new()
+            if: open = 0 || next = 0 || line = 0
+                Memory\address\free(open)
+                Memory\address\free(next)
+                LowerOut\text_to_int\release(line)
+                return: 0
+            open[0] := structure
+            next[0] := 0U
+            depth :size_t 1U
+            found :int 0
+            while: depth != 0U && found = 0
+                node :@KernelLmx open[depth - 1U]
+                if: next[depth - 1U] = length(node)
+                    depth := depth - 1U
+                else:
+                    at :size_t next[depth - 1U]
+                    next[depth - 1U] := at + 1U
+                    cells :@@ (cast: (@@) node\storage)
+                    one :@KernelLmx (cast: (@KernelLmx) cells[at])
+                    if: one = cell
+                        found := 1
+                        level :size_t 0U
+                        while: level < depth
+                            name :@KernelLmx Names\arena_address\lookup(arena open[level])
+                            if: level != 0U
+                                LowerOut\text_word_to_int\add(line " > ")
+                            if: name != 0
+                                LowerOut\text_lmx_to_int\add(line name)
+                            else:
+                                LowerOut\text_word_to_int\add(line "@")
+                                LowerOut\text_number_to_int\write(line next[level] - 1U)
+                            level := level + 1U
+                        LowerOut\text_word_to_int\add(line " > cell ")
+                        LowerOut\text_number_to_int\write(line at)
+                    else:
+                        if: Records\value\type_of((cast: (@byte) one)) = Types\arena_to_ref_lmx\structure(arena)
+                            if: depth < room
+                                open[depth] := one
+                                next[depth] := 0U
+                                depth := depth + 1U
+            if: found = 0
+                LowerOut\text_word_to_int\add(line "not a cell of the Structure")
+            Platform\text\line(line\bytes)
+            LowerOut\text_to_int\release(line)
+            Memory\address\free(open)
+            Memory\address\free(next)
+            return: found
+        ---
+        # where a pointer record that the tool refuses points: whether the record is named, the address in two halves of four bytes, the number
+        # of every cell of the graph whose value, slot or storage holds that address, and the Array storage of the arena that holds it
+        pointed:
+            target :@ (cast: (@@) (cast: (@byte) cell))@
+            whole :size_t (cast: (size_t) target)
+            Platform\text_code\line("the address, above" (cast: (int) (whole >> 32)))
+            Platform\text_code\line("the address, below" (cast: (int) (whole & 4294967295U)))
+            walk :@GraphWalkState GraphWalk\arena_structure\open(arena structure)
+            if: walk = 0
+                return: 1
+            step :int GraphWalk\walk_to_int\step(walk)
+            while: step != GraphWalk\step\over && step != GraphWalk\step\short
+                if: step != GraphWalk\step\end
+                    if: walk\value = (cast: (@byte) target)
+                        Platform\text_code\line("the address is the value of the cell" (cast: (int) walk\number))
+                    if: walk\place = (cast: (@KernelLmx) target)
+                        Platform\text_code\line("the address is the cell" (cast: (int) walk\number))
+                    if: walk\slot = (cast: (@@) target)
+                        Platform\text_code\line("the address is the slot of the cell" (cast: (int) walk\number))
+                    fields :@KernelTypeFields (cast: (@KernelTypeFields) walk\type\storage)
+                    if: GraphTool\arena_item\kind(arena fields\family) = 42
+                        held :@KernelLmx (cast: (@KernelLmx) walk\value)
+                        storage :size_t (cast: (size_t) held\storage)
+                        width :size_t Types\item\bytes(Arrays\arena_description\dense(arena walk\type))
+                        if: storage <= whole && whole < storage + length(held) * width
+                            Platform\text_code\line("the address is in the storage of the cell" (cast: (int) walk\number))
+                            Platform\text_code\line("the address is in the storage, at" (cast: (int) (whole - storage)))
+                step := GraphWalk\walk_to_int\step(walk)
+            GraphWalk\walk\close(walk)
+            if: Names\arena_address\lookup(arena (cast: (@) cell)) != 0
+                Platform\text\line("the pointer record is named")
+            region :@KernelOwned Arena\arena_address_to_ref_KernelOwned\read(arena (cast: (@byte) target))
+            if: region = 0
+                Platform\text\line("no Array storage of the arena holds the address")
+                if: Arena\arena_address\owns_value(arena (cast: (@byte) target)) != 0
+                    # a record or a Structure of the arena stands at the address
+                    GraphToolCheck\arena_item\described(arena (cast: (@KernelLmx) target))
+            else:
+                # the TYPE of the Array that holds the address, its cells, the place of the address in it and the parent of the Array
+                GraphToolCheck\arena_item\described(arena region\owner)
+                Platform\text_code\line("the cells of the Array" (cast: (int) length(region\owner)))
+                Platform\text_code\line("held in the Array, at" (cast: (int) (whole - (cast: (size_t) region\start))))
+                if: region\owner\parent = 0
+                    Platform\text\line("the parent of the Array is 0")
+                else:
+                    if: region\owner\parent = arena\root
+                        Platform\text\line("the parent of the Array is the root of the arena")
+                    else:
+                        Platform\text\line("the parent of the Array is another Structure")
+            return: 0
+        ---
+    ---
     arena_char_int_int:
         arena :@KernelArena
         folder :@char

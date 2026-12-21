@@ -558,8 +558,8 @@ layout:
     # the tool that writes a graph as the code that builds its copy at work (kernel/graph_tool.lm2): the arena, the walk, the name of the
     # class it writes, the Structure the copy is built of, the texts of the methods of the class (the root's, then one for each depth where a
     # Structure begins a method), the greatest depth where one begins, the Structures open with the number of each and the slot of its next
-    # cell, the methods begun for Structures, the tables of the cells, of the spellings and of the TYPE descriptions, and what was refused
-    # with the cell of it
+    # cell, the methods begun for Structures, the tables of the cells, of the spellings and of the TYPE descriptions, what was refused
+    # with the cell of it, and where a census is asked, the cells refused counted by the number of their refusal
     GraphToolState:
         arena :@KernelArena
         walk :@GraphWalkState
@@ -577,6 +577,11 @@ layout:
         held :@GraphToolTable
         refused :int
         refused_at :@KernelLmx
+        # where the caller asks for a census (0 stops at the first cell refused): how many cells each number of a refusal took (10 places),
+        # the first eight cells of each number in their order (80 places), and the number of the refusal met first, the one answered
+        counts :@int
+        first :@@
+        answer :int
     # the C facilities requested by the bodies emitted for a unit
     L1CUses:
         tls :int

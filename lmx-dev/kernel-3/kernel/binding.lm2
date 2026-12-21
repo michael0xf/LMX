@@ -1321,7 +1321,7 @@ Binding:
                     walk\refusal\rule := "l1_control_form",
                     walk\refusal\slot := slot
                     return: 1
-                collision :int BindingControl\walk_code_list_slot_name_live_to_int\visible(walk walk\code top\list slot head 1)
+                collision :int L1Graph\control_visible\visible(arena := arena, code := walk\code, list := top\list, slot := slot, name := head)
                 if: collision = -1
                     return: -1
                 if: collision < 0

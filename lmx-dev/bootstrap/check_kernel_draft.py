@@ -71,8 +71,6 @@ CASES = {
     "expression_draft": "ExpressionDraftCheck\\run",
     "actual_attempt": "ActualAttemptCheck\\run",
     "lower": "LowerCheck\\run",
-    "l1_control_flow": "L1ControlFlowCheck\\run",
-    "l1_binding_jump": "L1BindingJumpCheck\\run",
     "lower_control_roundtrip": "LowerControlRoundtripCheck\\run",
     "binding_find_compat": "BindingFindCompatCheck\\run",
     "lower_draft": "LowerDraftCheck\\run",

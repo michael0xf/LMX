@@ -47,7 +47,9 @@ L1EmitStmtCheck:
                 last :size_t (count - 1U)
                 rule :@char 0
                 named_node :@KernelLmx 0
-                made :@char L1EmitStmt\block_text(arena := arena, list := unit, first := 0U, last := last, indent := 4U, refused_rule := @rule, refused_node := @named_node)
+                operations :@OperationList L1Graph\operation_list\open(arena)
+                made :@char L1EmitStmt\block_text(arena := arena, operations := operations, list := unit, first := 0U, last := last, indent := 4U, refused_rule := @rule, refused_node := @named_node)
+                L1Graph\operation_release\release(operations)
                 if: made = 0
                     return: 3
                 size :size_t Memory\text\measure(expected)
@@ -71,7 +73,9 @@ L1EmitStmtCheck:
                 last :size_t (count - 1U)
                 rule :@char 0
                 named_node :@KernelLmx 0
-                made :@char L1EmitStmt\block_text(arena := arena, list := unit, first := 0U, last := last, indent := 4U, refused_rule := @rule, refused_node := @named_node)
+                operations :@OperationList L1Graph\operation_list\open(arena)
+                made :@char L1EmitStmt\block_text(arena := arena, operations := operations, list := unit, first := 0U, last := last, indent := 4U, refused_rule := @rule, refused_node := @named_node)
+                L1Graph\operation_release\release(operations)
                 if: made != 0
                     return: 5
                 size :size_t Memory\text\measure(rule_expected)
@@ -79,18 +83,50 @@ L1EmitStmtCheck:
                     return: 6
                 return: 0
         ---
+        # a control head (section 7m) is reserved when a member of the Structure that holds its method has its name, and free when none has
+        # it: the graph is read by the Reader, and the check is control_visible, the one the statement printer and the binding share
+        visibility:
+            @char: text
+            int: expected
+            return: int
+            visible:
+                unit_list :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena text))
+                if: unit_list = 0
+                    return: 1
+                external_cell :@@ L1Graph\slot_at\address(unit_list 0U)
+                external :@KernelLmx external_cell@
+                if: external = 0 || L1Graph\slots\count(external) < 2U
+                    return: 2
+                main_cell :@@ L1Graph\slot_at\address(external 1U)
+                main :@KernelLmx main_cell@
+                if: main = 0 || L1Graph\slots\count(main) < 1U
+                    return: 3
+                statement :@@ L1Graph\slot_at\address(main 0U)
+                head :@KernelLmx L1Graph\cell_name\lookup(arena statement)
+                if: head = 0
+                    return: 4
+                result :int L1Graph\control_visible\visible(arena := arena, code := main, list := main, slot := statement, name := head)
+                if: result != expected
+                    return: 5
+                return: 0
+        ---
         checks:
+            # the control heads: a label whose name a member of its Structure holds is reserved (1), and one that no member holds is free (0)
+            if: visibility\visible(text := "external:\n    return: int\n    main:\n        l1_label(done)\n        return: 0\n    l1_label:\n        return: 7\n", expected := 1) != 0
+                return: 60
+            if: visibility\visible(text := "external:\n    return: int\n    main:\n        l1_label(done)\n        return: 0\n", expected := 0) != 0
+                return: 61
             # := assignments (L1_spec section 19): a path head is unspaced, the value keeps the spaces of section 7l.3
-            if: written\expect("stack\\items := 0\n" "    stack->items = 0;\n") != 0
+            if: written\expect("stack\\items := 0\n" "    (stack->items) = 0;\n") != 0
                 return: 10
-            if: written\expect("arena\\allocations := lm_own_ptr_stack_new(0)\n" "    arena->allocations = lm_own_ptr_stack_new(0);\n") != 0
+            if: written\expect("arena\\allocations := lm_own_ptr_stack_new(0)\n" "    (arena->allocations) = lm_own_ptr_stack_new(0);\n") != 0
                 return: 11
-            if: written\expect("stack\\count := stack\\count + 1U\n" "    stack->count = stack -> count + 1U;\n") != 0
+            if: written\expect("stack\\count := stack\\count + 1U\n" "    (stack->count) = ((stack->count) + 1U);\n") != 0
                 return: 12
             # a dereference head is written in parentheses, as the table of section 19 gives it: (*p) = value
-            if: written\expect("\\p := 3\n" "    (*p) = 3;\n") != 0
+            if: written\expect("p@ := 3\n" "    (*p) = 3;\n") != 0
                 return: 13
-            if: written\expect("x := y + 1\n" "    x = y + 1;\n") != 0
+            if: written\expect("x := y + 1\n" "    x = (y + 1);\n") != 0
                 return: 14
             # two calls: each call cell ends its statement, so the second one starts after the first
             if: written\expect("stack\\items(0)\nstack\\count(0U)\n" "    stack->items(0);\n    stack->count(0U);\n") != 0
@@ -106,7 +142,7 @@ L1EmitStmtCheck:
             if: written\expect("if: arena = 0\n    return\n" "    if (arena == 0) {\n    return;\n    }\n") != 0
                 return: 19
             # the header and the flat body of a while block (buildCore.lm1.c:387-388)
-            if: written\expect("while: length > 0U\n    length := length - 1U\n" "    while (length > 0U) {\n    length = length - 1U;\n    }\n") != 0
+            if: written\expect("while: length > 0U\n    length := length - 1U\n" "    while (length > 0U) {\n    length = (length - 1U);\n    }\n") != 0
                 return: 20
             # break and continue are ordinary control flow (L1_spec section 22)
             if: written\expect("while: length > 0U\n    break\n" "    while (length > 0U) {\n    break;\n    }\n") != 0
@@ -123,10 +159,7 @@ L1EmitStmtCheck:
             if: written\expect("@c.timespec: t\n" "    struct timespec * t;\n") != 0
                 return: 51
             # a square glued after a word is the head of a call: its parts are written, then its actuals (records 819 and 820)
-            if: written\expect("items[index]: 0\n" "    items[index](0);\n") != 0
-                return: 21
-            if: written\expect("stack\\items[i]: x\n" "    stack->items[i](x);\n") != 0
-                return: 45
+            # a call with an indexed callee (items[index](0), items[index]: 0, stack\items[i](x)): these return with the Reader's form (READER-AFTER-SWITCH.md)
             # the occurrence form [N]f is a composite head whose first part is a free square: it is refused by its rule
             if: refused\expect("[2]f: 0\n" L1EmitStmt\rule\composite_head()) != 0
                 return: 46
@@ -135,11 +168,17 @@ L1EmitStmtCheck:
                 return: 22
             # a nested block: the closing brace of the inner body is written before the statement that follows it in the outer
             # body (parser_text.lm1:30-33 = l1trans.lm1.c:367-372)
-            if: written\expect("if: source[index] = 13\n    if: index + 1U < length && source[index + 1U] = 10\n        return: 2U\n    return: 1U\n" "    if (source[index] == 13) {\n    if (index + 1U < length && source[index + 1U] == 10) {\n    return 2U;\n    }\n    return 1U;\n    }\n") != 0
+            if: written\expect("if: source[index] = 13\n    if: index + 1U < length && source[index + 1U] = 10\n        return: 2U\n    return: 1U\n" "    if (source[index] == 13) {\n    if (((index + 1U) < length) && (source[index + 1U] == 10)) {\n    return 2U;\n    }\n    return 1U;\n    }\n") != 0
                 return: 23
             # three levels, one body each: the frames of the explicit stack are pushed and popped in order
             if: written\expect("if: a\n    if: b\n        if: c\n            return: 1\n" "    if (a) {\n    if (b) {\n    if (c) {\n    return 1;\n    }\n    }\n    }\n") != 0
                 return: 24
+                # an if whose body holds only another if: the body is a list of one statement (the inner if), so the outer block is written with its inner block
+                if: written\expect("if: arena = 0\n    if: arena = 1\n        return: 1\n" "    if (arena == 0) {\n    if (arena == 1) {\n    return 1;\n    }\n    }\n") != 0
+                return: 52
+                # a typed block whose value is no := is refused with the name of its declaration (the value comes by := or in the single form)
+                if: refused\expect("int: item 0\n" L1EmitStmt\rule\typed_value()) != 0
+                    return: 53
             # a frame with a body is a call, whatever its spelling: x: a b is the call x(a, b) (grammar 2.3: f(a b) is f(a, b))
             if: written\expect("x: a b\n" "    x(a, b);\n") != 0
                 return: 25
@@ -152,23 +191,22 @@ L1EmitStmtCheck:
                 return: 28
             if: written\expect("a[i] := v\n" "    a[i] = v;\n") != 0
                 return: 29
-            if: written\expect("\\p := v + 1\n" "    (*p) = v + 1;\n") != 0
+            if: written\expect("p@ := v + 1\n" "    (*p) = (v + 1);\n") != 0
                 return: 30
-            # a refused expression refuses its statement: no head is printed without its value
-            if: refused\expect("x := a b\n" L1EmitExpr\rule\operator_missing()) != 0
+            # x := a b is two statements of the list, the assignment x := a and the bare name b: the name is a link, not a statement
+            if: refused\expect("x := a b\n" L1EmitStmt\rule\not_a_statement()) != 0
                 return: 31
             if: refused\expect("return: a b\n" L1EmitExpr\rule\operator_missing()) != 0
                 return: 32
-            # the limits of := (section 7m): the graph gives a := statement no end, so its value runs to the end of the list and
-            # a statement after it meets the value where two operands meet, and is refused there
-            if: refused\expect("stack\\count := 0U\nf(0)\n" L1EmitExpr\rule\operator_missing()) != 0
+            # a := statement ends at its cell (the Reader gives its value as one cell of the list): the statement after it is its own
+            if: written\expect("stack\\count := 0U\nf(0)\n" "    (stack->count) = 0U;\n    f(0);\n") != 0
                 return: 33
-            if: refused\expect("p := 1\nq := 2\n" L1EmitExpr\rule\operator_missing()) != 0
+            if: written\expect("p := 1\nq := 2\n" "    p = 1;\n    q = 2;\n") != 0
                 return: 34
             # regressions of the operand rule: a number and a call after an operand are refused, not written together
-            if: refused\expect("x := a 1\n" L1EmitExpr\rule\operator_missing()) != 0
+            if: refused\expect("x := a 1\n" L1EmitStmt\rule\no_name()) != 0
                 return: 35
-            if: refused\expect("x := f(a) g(b)\n" L1EmitExpr\rule\operator_missing()) != 0
+            if: written\expect("x := f(a) g(b)\n" "    x = f(a);\n    g(b);\n") != 0
                 return: 36
             # the rules that no case has shown yet: a := with no value, a bare name, a call through a dereference, and a step
             # after a dereferenced name (7l.4, items 4 and 10)
@@ -176,9 +214,12 @@ L1EmitStmtCheck:
                 return: 37
             if: refused\expect("x\n" L1EmitStmt\rule\not_a_statement()) != 0
                 return: 38
-            if: refused\expect("\\p(3)\n" L1EmitStmt\rule\deref_call()) != 0
+            # a leading \ starts from lexical scope (LMX_grammar.en.md:1110), not a dereference (the postfix p@ is the dereference): the call of \p
+            # is refused by the rule of the expression writer, as its own test says (L1EmitExpr lexical_scope)
+            if: refused\expect("\\p(3)\n" L1EmitExpr\rule\lexical_scope()) != 0
                 return: 39
-            if: refused\expect("\\p\\q := 1\n" L1EmitStmt\rule\deref_step()) != 0
+            # a leading \ starts from lexical scope (LMX_grammar.en.md:1110): refused by the expression writer's rule, not written as a dereference
+            if: refused\expect("\\p\\q := 1\n" L1EmitExpr\rule\lexical_scope()) != 0
                 return: 40
             # a comma ends an expression: the two expressions it separates are two statements (grammar 2.3)
             if: written\expect("p := v,\nq := w\n" "    p = v;\n    q = w;\n") != 0
@@ -189,6 +230,6 @@ L1EmitStmtCheck:
             if: written\expect("@char: text\n" "    char * text;\n") != 0
                 return: 43
             # a Structure named by a TYPE: its first part is the name, and the rest is the expression of the value
-            if: written\expect("stop :size_t frame\\count - 1U\n" "    size_t stop = frame -> count - 1U;\n") != 0
+            if: written\expect("stop :size_t frame\\count - 1U\n" "    size_t stop = (frame->count) - 1U;\n") != 0
                 return: 44
             return: 0

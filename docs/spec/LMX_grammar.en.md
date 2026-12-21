@@ -845,7 +845,7 @@ c
 
 The tree is `a`, an anonymous Structure holding `b`, and `c`. After `a: x` instead of `a`, the marker stands at the open level of `a`, and the continuation Structure of `a` holds the marker's anonymous Structure with `b`.
 
-A fence of 3–80 dashes after the leading zone has the same role. Only horizontal whitespace and a `#` comment may follow it. It calls no method, has no argument, and cannot prefix `else:`, `return:`, or another item. On a decrease, it admits closing several open levels down to its own level K; a following K + 1 item may open a new anonymous Structure.
+A fence of 3–80 dashes after the leading zone has the same role. It can be followed by horizontal whitespace, a `#` comment and separately attached Mix markup. It calls no method, has no argument, and cannot prefix `else:`, `return:`, or another item. On a decrease, it admits closing several open levels down to its own level K; a following K + 1 item may open a new anonymous Structure.
 
 An anonymous Structure is delimited by the common source levels, markers, paired delimiters, blank-line full boundary and EOF. Written end and return forms keep their ordinary positions and acquire their roles from the consuming context. A blank line closes the entire current block to its document root without opening a following anonymous sibling. Matrix rows and nested arrays use these same structural rules.
 

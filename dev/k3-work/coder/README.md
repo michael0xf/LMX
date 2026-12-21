@@ -5,23 +5,20 @@ line is the full name of the commit). Every edit goes to `main` at once by `sh t
 folder into `lmx-dev/kernel-3` by hand, three-way from `BASE`. A run never uses the shared checkout: `sh tools/k3_work.sh run coder
 <folder> [--wsl]`; the folder of a run goes when its result is read.
 
-`BASE` = 6f1dd2e2da56663856400a43795ba828a6934fa8 (the lead's word of 17:00: `Lower`'s methods for the walk live in main's
-`kernel/walk_text.lm2`, `WalkText`; the byte-equal check of the texts of single records is for `WalkText\arena_slot_to_lmx\item` and Lower's
-together). GENERATIONS EQUAL on the tree of main there with the folder as it stood at b97fc1e1f (the C of generations 2 and 3 sha256
-d9a31dcb…, the binaries 50515abb…). The tool of that kernel for the fast loop: `/tmp/k3-coder-tools/lmx-gen2-main6f1dd2e2d` in the VM.
+`BASE` = 67a690eb30b1dee7eea53322c1863ba79c124a55 (the lead's publication of 20 December, 21:10: «published, 67a690eb3: the pair
+(writer, graph_walk, sys toLmx, pair test with both source files, printer by the Reader with main's three groups) together with
+Sonnet's chain. Set BASE to it; the merged files leave your folder. Go on with the tool»). Before it the folder stood on
+6f1dd2e2da56663856400a43795ba828a6934fa8, where GENERATIONS EQUAL was shown with the folder as it stood at 7c896d5ce (the C of
+generations 2 and 3 sha256 d9a31dcb…, the binaries 50515abb…); the tool of that kernel for the fast loop was
+`/tmp/k3-coder-tools/lmx-gen2-main6f1dd2e2d` in the VM.
 
-State: **the pair is taken by the lead** (20 December: he took 32f711332 with Sonnet's de0345eb4); the second file of sources and the
-kernel's files as cases came after it. `sys.toLmx` writes the base grammar with the walk apart from the writer. GENERATIONS EQUAL on
-7c896d5ce (the C of generations 2 and 3 sha256 d9a31dcb…, the binaries 50515abb…), and the kernel's files are as at 7c896d5ce still. The
-proof, `tests/pair.lm2`, and the printer gate, `tests/printer.lm2` by the Reader, are green through the Python bootstrap on BASE + the
-folder. With the Reader's own refusals and the two known refusals of the writer counted by name and passed over, the pair test reads three
-kinds of sources: the 117 files of the kernel (by the module list of the driver): 117 alike; `tests/pair-sources.txt` (113): 70 alike, 42
-refused by the Reader, 1 written text the Reader refuses; `tests/pair-corpus.txt` (1815: the 308 samples of the study and the texts of the
-corpus of reader_check): 1217 alike, 0 that differ, 38 known, 560 refused by the Reader. `lower_draft`: exit 0 on BASE alone and with the
-folder. The lead's two words of 17:05 are done (below). Open: the port of Mix (37 marks outside a string); **the author's tool is my present piece** (the
-lead's word after the pair: a graph in, LMX code that builds its exact copy; its test by `alike` exact; the binding of compiled methods
-comes after it). 20 December, 20:40: the three groups of main's `tests/printer.lm2` that other tests call are back in my file (the lead's
-remark: five tests were refused by the bootstrap without them). (The folder first went to main at b166ad77b, whose
+State (20 December, 21:20): **the pair is published.** `kernel/writer.lm2`, `kernel/graph_walk.lm2`, `kernel/sys.lm2` (`toLmx`), the
+three records of `kernel/layout.lm2`, `tests/pair.lm2`, `tests/pair-sources.txt`, `tests/pair-corpus.txt`, `tests/printer.lm2` (with
+main's three groups at its end) and `tests/text_probe.lm2` are in `lmx-dev/kernel-3` of main, byte for byte as they left my folder
+(`layout.lm2` there holds five lines of Sonnet's more); they have left this folder. What the proof gave is kept below («THE PROOF AS IT
+STANDS»). **The author's tool is my present piece** (the lead's word after the pair: a graph in, LMX code that builds its exact copy;
+its test: the sources by `fromLmx`, the code made, translated and run, the copy cell by cell by `alike` exact, no numeral rule; the
+binding of compiled methods comes after it). Its record is «THE TOOL» below. (The folder first went to main at b166ad77b, whose
 message is the one of my share of 14:30 by my mistake; 7f7489522 has the same files and the right message.)
 
 ## THE ORDER AND THE DECISIONS OF THE AUTHOR (20 December, by the lead)
@@ -60,7 +57,17 @@ TEST in tests/, called by its own program. CARE: the texts of single records tha
 
 ## The files
 
+What the folder holds now: `BASE`, this record, and two files that are not of the kernel's tree. The files of the tool come here as
+they are written (`kernel-3/kernel/…`: a path that begins with `kernel-3/` lands under `lmx-dev/` in a checkout of a run).
+
 | the file | what it holds |
+| --- | --- |
+| `drafts/stub.start-by-fromLmx.lm2` | the draft of the start by fromLmx, written 12:10 and held (the lead, 17:20: Sonnet takes the draft over) |
+| `notes/graph-program-counts.md` | the count of the cells of the kernel's graph by kind and of the calls a graph built by commands needs (sent to fable_pc) |
+
+## The files as they left the folder (published in 67a690eb3)
+
+| the file | what it held |
 | --- | --- |
 | `kernel-3/kernel/graph_walk.lm2` | `GraphWalk`: the walk of a graph on a stack of its own. `GraphWalk\arena_structure\open(arena structure)`; `GraphWalk\walk_to_int\step(walk)` gives the next step: `over`, `begin` (a Structure at `walk\slot`), `leaf` (a cell that is no Structure), `end` (the Structure that closed is `walk\place`), `short` (memory). For a cell: its place, kind (`Printer\arena_place\field`), name, TYPE, value, the number of its address and whether it was met before (`again`). It writes nothing. |
 | `kernel-3/kernel/writer.lm2` | `Writer`: the writer of a form on a stack of 16-or-more forms (`WriterForm`). `Writer\arena_structure\text(arena structure)` is what `sys.toLmx` calls; `Writer\arena_structure_to_int\refusal(arena structure @text @place)` gives 0 and the text, or the number of the failure (`Writer\failure`) with the cell it failed on. A composite name and the head of a TYPE are written by the jobs of the old Printer on the page of the writer. |
@@ -75,6 +82,61 @@ TEST in tests/, called by its own program. CARE: the texts of single records tha
 | `notes/graph-program-counts.md` | the count of the cells of the kernel's graph by kind and of the calls a graph built by commands needs (sent to fable_pc) |
 
 Not in this folder any more: `stub.lm2` with the pieces of the Thread (main's now), the probes of the stub, the scratch tests `zc*.lm2`.
+
+## THE TOOL (the author's: a graph in, LMX code that builds its copy)
+
+**The order** (the lead, 20 December, after the pair): «you go to the author's TOOL now (a graph in, LMX code that builds its exact copy out; its test:
+sources by fromLmx, the code made, translated and run, the copy cell by cell with `alike` exact, no numeral rule). The binding of compiled methods
+by name comes after the tool.» And: «the page is dev/k3-actors/fable/GRAPH-COMMANDS-TOOL-20261220.md. Read it with this order of authority: the
+author's sentence in LMX_blog/2026-12-20-kernel-graph-built-by-commands.md is the specification; from the page take section 1 (where to look) and
+section 3 (your graph_walk is the walk, the tool is another writer over it). Anything on that page about printing C or L1 is superseded: the tool
+writes LMX source, the translator does the rest.»
+
+**The specification** (the author, `LMX_blog/2026-12-20-kernel-graph-built-by-commands.md`): «надо написать тулзу которая _принимает готовый LMX
+граф_!!!который таким образом может быть взят и из исходников через fromLmx!!! и создает LMX код который уже строит точную копию исходного графа --
+всё»; «Это просто тулза на LMX которая в откомпилированном состоянии _СТРОИТ ГРАФ В ПАМЯТИ БЕЗ ПАРСИНГА_!!!! ЭТО ОЧЕНЬ ВАЖНО ПОТОМУ ЧТО ЭТО
+ПРВЕРКА ЗАЯВЛЕННЫХ ВОЗМОЖНОСТЕЙ ЯЗЫКА!!!»; «И надо отдельно указать что граф такой в памятии ничем не отличается от графа который пришел от
+fromLmx»; «что значит это фраза? Я не вводил ограничение на число генерируемых Си функций из метода LMX».
+
+**What the page gives** (fable_pc, the two sections the lead named): section 1, the old tool of the former chain
+(`dev/leaf_writer/opus/l1/tree13/src/l2src/l2_graph_tool.lm2`) and its order — one map of the addresses met before, each address written once by
+its number: the TYPEs, the nodes (a Structure exists before any edge to it is followed), the name rows, the parents at the end; and the list of what
+a graph is made of (scope, structure, word, value, absent, array, string pointer, name, comment), with the constructors of `kernel/records.lm2`,
+`kernel/names.lm2` and `kernel/builder.lm2` as what the commands call. Section 3: the tool is the walk of `sys.toLmx` with another output — the
+same walk, a writer of LMX CODE instead of LMX DATA.
+
+**What a graph is, where the commands meet it** (read in the kernel's sources on 20 December, BASE 67a690eb3):
+
+- A value is its TYPE's description, then its bytes: `Records\value\type_of(value)`. A Structure, a string and an Array are a `KernelLmx`
+  (`parent`, `length`, `storage`); the cells of a Structure are the pointers in its storage. The parent of a Structure is its first field
+  (`sys.changeParent(value parent)`), not a cell.
+- The constructors the commands have: `Graph\arena_parent_count\create(arena parent count)` (a Structure of absent pointers),
+  `Graph\arena_owner_index_value\put(arena owner index value)`, `Records\arena_description_source\write(arena description source)` (a record of
+  any TYPE from the bytes at an address), `Records\arena_description\fresh(arena description)` (a record of no bytes: a word),
+  `Records\arena_description_parent_count\create(arena description parent count)` (a string or an Array of an element TYPE),
+  `Literal\arena_bytes_count\text(arena bytes count)`, `Memory\destination_source_count\copy`, `sys.changeParent`.
+- A name is a relation of the arena, not a field: `Names\arena_bytes_count\intern(arena bytes count)` makes the spelling (one record per text)
+  and `Names\arena_address_record\bind(arena address record)` binds it to the address of a cell; a composite name is a Structure of parts.
+- A TYPE is one of three things (types.lm2): the 33 TYPEs of the closed set, each a slot of the namespace `roots\types` by its spelling
+  (`int` and `uint` are the primaries `integer` and `unsigned_integer` under their spellings); a primary (`Types\arena_to_ref_lmx\<name>`); or a
+  shared description, interned once in the rows of the canonical arena by its key (family, bytes, alignment, target, axes):
+  `Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern`. A description with a template or a marker of requirements
+  or rank is a recipe: made for one execution, never found by a key.
+
+**The shape of the tool and of its code** (as it is written; the numbers and the refusals met come here as they are measured):
+
+- `kernel/graph_tool.lm2`: `GraphTool`, another writer over `GraphWalk`: `GraphTool\arena_structure_out\write(arena structure out)` writes into a
+  `LowerText` the source of one class, the code that builds a copy of the Structure in an arena that has started. The walk says each cell once by
+  the number of its address; the code holds a table `values` where the copy of the cell of that number is put, so a cell met before is one read.
+- `kernel/graph_put.lm2`: `GraphPut`, the commands the written code calls, one for a kind of cell: a word, a scalar of a TYPE, a string, a
+  Structure. Each is the constructors above in order: make, put into the slot, bind the name; 0 when done, 1 where memory is short.
+- A Structure of the graph is a method of the written class: it makes the Structure, keeps it in `values`, fills its cells, gives it back. The
+  methods call one another by the numbers of the walk, so a cycle and a cell met before are one read of `values`.
+- The test (`tests/graph_tool.lm2`): each source is read by `sys.fromLmx`; the tool writes the code; that code, translated with the kernel, is
+  run on the same source: the copy is compared with the graph of the Reader by `alike` exact.
+
+**Open, to ask the lead with the first numbers:** the files of the snapshot (the commands cover that part alone); the root the tool is given (the
+document of one text, or the graph of the Thread); a recipe TYPE (refused by the first version, counted).
 
 ## THE PROOF AS IT STANDS
 

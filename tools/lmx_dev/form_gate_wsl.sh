@@ -115,14 +115,20 @@ for f in "$SOURCES"/kernel/*.lm2 "$SOURCES"/tool-program.lm2 "$SOURCES"/recipe.l
 done
 # the battery: the samples of the rows, the accepted near forms, the per-line probes where they stand
 for f in "$CHECKOUT"/lmx-dev/gate/samples/refused/*.lm2 "$CHECKOUT"/lmx-dev/gate/samples/accepted/*.lm2 \
-         "$CHECKOUT"/dev/k3-work/helper/kernel-3/tests/fg_probes/*.lm2; do
+         "$CHECKOUT"/dev/k3-work/helper/probes/fg_probes/*.lm2; do
     [ -f "$f" ] || continue
+    # the probe's kind is its base name: c* stand for the accepted door forms, p* for the fires; the
+    # path alone cannot tell, a /mnt/c checkout makes */c*.lm2 match every probe
+    base="$(basename "$f")"
     case "$f" in
-        *refused/row7_*) tag="refused/$(basename "$f" .lm2)"; want="clean";;
-        *refused/*) tag="refused/$(basename "$f" .lm2)"; want="fire";;
-        *accepted/*) tag="accepted/$(basename "$f" .lm2)"; want="clean";;
-        */c*.lm2) tag="probes/$(basename "$f" .lm2)"; want="clean";;
-        *) tag="probes/$(basename "$f" .lm2)"; want="fire";;
+        *refused/row7_*) tag="refused/${base%.lm2}"; want="clean";;
+        *refused/*) tag="refused/${base%.lm2}"; want="fire";;
+        *accepted/*) tag="accepted/${base%.lm2}"; want="clean";;
+        *)
+            case "$base" in
+                c*.lm2) tag="probes/${base%.lm2}"; want="clean";;
+                *) tag="probes/${base%.lm2}"; want="fire";;
+            esac;;
     esac
     run_one "$f" "$tag" "$want"
 done

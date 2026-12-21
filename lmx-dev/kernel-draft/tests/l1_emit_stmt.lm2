@@ -173,12 +173,12 @@ L1EmitStmtCheck:
             # three levels, one body each: the frames of the explicit stack are pushed and popped in order
             if: written\expect("if: a\n    if: b\n        if: c\n            return: 1\n" "    if (a) {\n    if (b) {\n    if (c) {\n    return 1;\n    }\n    }\n    }\n") != 0
                 return: 24
-                # an if whose body holds only another if: the body is a list of one statement (the inner if), so the outer block is written with its inner block
-                if: written\expect("if: arena = 0\n    if: arena = 1\n        return: 1\n" "    if (arena == 0) {\n    if (arena == 1) {\n    return 1;\n    }\n    }\n") != 0
+            # an if whose body holds only another if: the body is a list of one statement (the inner if), so the outer block is written with its inner block
+            if: written\expect("if: arena = 0\n    if: arena = 1\n        return: 1\n" "    if (arena == 0) {\n    if (arena == 1) {\n    return 1;\n    }\n    }\n") != 0
                 return: 52
-                # a typed block whose value is no := is refused with the name of its declaration (the value comes by := or in the single form)
-                if: refused\expect("int: item 0\n" L1EmitStmt\rule\typed_value()) != 0
-                    return: 53
+            # a typed block whose value is no := is refused with the name of its declaration (the value comes by := or in the single form)
+            if: refused\expect("int: item 0\n" L1EmitStmt\rule\typed_value()) != 0
+                return: 53
             # a frame with a body is a call, whatever its spelling: x: a b is the call x(a, b) (grammar 2.3: f(a b) is f(a, b))
             if: written\expect("x: a b\n" "    x(a, b);\n") != 0
                 return: 25

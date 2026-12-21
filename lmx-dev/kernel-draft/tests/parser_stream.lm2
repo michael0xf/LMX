@@ -133,8 +133,8 @@ ParserStreamCheck:
                 if: document = 0
                     return: 5
                 size_t: at := 0U, take := first
-                status :int Parser\step\more
-                while: status = Parser\step\more
+                status :int P0Support\step\more
+                while: status = P0Support\step\more
                     if: take > size - at
                         take := size - at
                     if: Parser\document_bytes_count_complete\parse_append(document, source + at, take, at + take = size) != 0
@@ -220,13 +220,13 @@ ParserStreamCheck:
                 return: 70
             size_t: offset := 0U, line := 0U
             phase :int 0
-            if: Parser\document_bytes_count_complete\parse_append(document "a:\n    b" 8U 0) != 0 || Parser\document_to_int\parse_continue(document) != Parser\step\more
+            if: Parser\document_bytes_count_complete\parse_append(document "a:\n    b" 8U 0) != 0 || Parser\document_to_int\parse_continue(document) != P0Support\step\more
                 return: 71
-            if: Parser\document_offset_line_phase_to_int\stream_wait_place(document @offset @line @phase) != 1 || offset != 3U || line != 2U || phase != Parser\phase\layout
+            if: Parser\document_offset_line_phase_to_int\stream_wait_place(document @offset @line @phase) != 1 || offset != 3U || line != 2U || phase != P0Support\phase\layout
                 return: 72
-            if: Parser\document_bytes_count_complete\parse_append(document "\n===\nx" 6U 0) != 0 || Parser\document_to_int\parse_continue(document) != Parser\step\more
+            if: Parser\document_bytes_count_complete\parse_append(document "\n===\nx" 6U 0) != 0 || Parser\document_to_int\parse_continue(document) != P0Support\step\more
                 return: 73
-            if: Parser\document_offset_line_phase_to_int\stream_wait_place(document @offset @line @phase) != 1 || offset != 9U || line != 3U || phase != Parser\phase\fence
+            if: Parser\document_offset_line_phase_to_int\stream_wait_place(document @offset @line @phase) != 1 || offset != 9U || line != 3U || phase != P0Support\phase\fence
                 return: 74
             if: Parser\document_bytes_count_complete\parse_append(document "\n===\n" 5U 1) != 0 || Parser\document_to_int\parse_continue(document) != 0
                 return: 75

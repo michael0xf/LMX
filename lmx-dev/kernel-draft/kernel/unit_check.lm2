@@ -27,6 +27,16 @@ UnitCheck:
             marks :size_t 0U
             # one pass: every name of the form l_..._<16 hex> is a mark; its hash goes to the table of the declared ones where its line starts at the first column
             while: at < count
+                if: text[at] = '"' || text[at] = '\''
+                    # a C string or character literal is no call: the name of a function written in one (a test that compares a name with its expected text) names no call; its end is the quote that no backslash holds
+                    quote :char text[at]
+                    at := at + 1U
+                    while: at < count && text[at] != quote
+                        if: text[at] = '\\' && at + 1U < count
+                            at := at + 1U
+                        at := at + 1U
+                    at := at + 1U
+                    continue
                 if: text[at] = 'l' && at + 1U < count && text[at + 1U] = '_' && (at = 0U || UnitCheck\letter_to_int\word(text[at - 1U]) = 0)
                     stop :size_t at + 2U
                     while: stop < count && UnitCheck\letter_to_int\word(text[stop]) != 0
@@ -61,6 +71,16 @@ UnitCheck:
                         line_start := 0
                         if: at + 1U < count && text[at + 1U] != ' ' && text[at + 1U] != '\t' && text[at + 1U] != '\n'
                             line_start := 1
+                        at := at + 1U
+                        continue
+                    if: text[at] = '"' || text[at] = '\''
+                        # a C string or character literal is no call: the name of a function written in one (a test that compares a name with its expected text) names no call; its end is the quote that no backslash holds
+                        quote :char text[at]
+                        at := at + 1U
+                        while: at < count && text[at] != quote
+                            if: text[at] = '\\' && at + 1U < count
+                                at := at + 1U
+                            at := at + 1U
                         at := at + 1U
                         continue
                     if: text[at] = 'l' && at + 1U < count && text[at + 1U] = '_' && (at = 0U || UnitCheck\letter_to_int\word(text[at - 1U]) = 0)

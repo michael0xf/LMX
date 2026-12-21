@@ -767,7 +767,7 @@
       "target": "lmx-dev/kernel-draft/tests/l1_emit_stmt.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/l1_emit_stmt.lm2",
       "previousActiveSha256": "3ab7605c2bfa9730f6edb6c4934f14c712dd3570ebc0289c19e6cbd1b3b934e7",
-      "sha256": "80656ee0dadc30fd434880550e338d738d033b544403e3e332b8a5f221b23ec5"
+      "sha256": "eea575f83c6b4e897a1cd3a17a9dd0c6a1613ffec6864c16d9bec1d5c9e750b8"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/l1_graph.lm2",
@@ -845,7 +845,7 @@
       "target": "lmx-dev/kernel-draft/tests/ownership.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/ownership.lm2",
       "previousActiveSha256": "8483857556ad0717476dffacacfab539a47eefe0d5c99339fab0cb4c46d75e35",
-      "sha256": "630da0c444d30fe61e3da57ca19be6a7cd50728482319102fae5f60dd3673e71"
+      "sha256": "a4fa85f16aeea96eca40aece7b898ed041f9e23888220171fa7265b64b3ef0a8"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/p0-colon-before.txt",
@@ -935,7 +935,7 @@
       "target": "lmx-dev/kernel-draft/tests/parser_stream.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/parser_stream.lm2",
       "previousActiveSha256": "61136b14889d2f30090a3cd12c160edbc97a830565de8bb688c95e6d1c9cd593",
-      "sha256": "67379a45f20f08fe4849fc0e8a1041eb57af95ab03e82ff6013950801899d28c"
+      "sha256": "8c8727a65661068ba15ca39b764ac8f3e7f85fbba2a6852971a827b6106d53d7"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/physical.lm2",
@@ -1786,7 +1786,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/l1_emit_stmt.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/l1_emit_stmt.lm2",
       "previousActiveSha256": "b48d528504cb9f49b338174d97ad653838e9bb7154ed8108ddd226ae86426f38",
-      "sha256": "80656ee0dadc30fd434880550e338d738d033b544403e3e332b8a5f221b23ec5"
+      "sha256": "eea575f83c6b4e897a1cd3a17a9dd0c6a1613ffec6864c16d9bec1d5c9e750b8"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/l1_graph.lm2",
@@ -1864,7 +1864,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/ownership.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/ownership.lm2",
       "previousActiveSha256": "126e1399f4eb4adfe5e73a873f38b777f0f116c263f14e2b1ca58b44149642c7",
-      "sha256": "630da0c444d30fe61e3da57ca19be6a7cd50728482319102fae5f60dd3673e71"
+      "sha256": "a4fa85f16aeea96eca40aece7b898ed041f9e23888220171fa7265b64b3ef0a8"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/p0-colon-before.txt",
@@ -1954,7 +1954,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/parser_stream.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/parser_stream.lm2",
       "previousActiveSha256": "550fb26b577073f5d852c01051a1cbdd04d0418c8ff33d384f93ca127754a82e",
-      "sha256": "67379a45f20f08fe4849fc0e8a1041eb57af95ab03e82ff6013950801899d28c"
+      "sha256": "8c8727a65661068ba15ca39b764ac8f3e7f85fbba2a6852971a827b6106d53d7"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/physical.lm2",

@@ -1,0 +1,161 @@
+# coder: a probe of the Printer piece, not a gate. The text build/probe/cases/list.txt names texts by a line. For every one the probe reads
+# the text by the one method and prints the cells of the graph the Builder makes of the tree of the Reader on one line: an atom or a
+# literal by its name, a record name:, a comment #text, a group (cells), a Structure with a name name{cells}, a [...] name[cells].
+# A text the Reader refuses is named with its line and its message.
+include: "<stddef.h>"
+
+TextProbe:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 2
+        count :size_t 0U
+        listing :@char Platform\path_out_count\read("build/probe/cases/list.txt" @count)
+        if: listing = 0
+            Platform\text\line("TextProbe: no list at build/probe/cases/list.txt")
+            return: 2
+        at :size_t 0U
+        outcome :int 0
+        number :int 0
+        while: at < count
+            end :size_t at
+            while: end < count && listing[end] != '\n' && listing[end] != '\r'
+                end := end + 1U
+            if: end > at
+                number := number + 1
+                size :size_t end - at
+                path :@char (cast: (@char) Memory\count_size\allocate(size + 1U, 1U))
+                if: path = 0
+                    return: 3
+                Memory\destination_source_count\copy(path, listing + at, size)
+                verdict :int TextProbe\arena_path_number\case(arena path number)
+                if: verdict != 0 && outcome = 0
+                    outcome := verdict
+                Memory\address\free(path)
+            at := end
+            while: at < count && (listing[at] = '\n' || listing[at] = '\r')
+                at := at + 1U
+        return: outcome
+    ---
+    arena_path_number:
+        arena :@KernelArena
+        path :@char
+        number :int
+        return: int
+        case:
+            head :@LowerText LowerOut\to_ref_text\new()
+            if: head = 0
+                return: 3
+            LowerOut\text_word_to_int\add(head "=== case ")
+            LowerOut\text_number_to_int\write(head (cast: (size_t) number))
+            LowerOut\text_word_to_int\add(head " ")
+            LowerOut\text_word_to_int\add(head path)
+            LowerOut\text_char_to_int\put(head '\n')
+            Platform\text_count\line(head\bytes head\used)
+            LowerOut\text_to_int\release(head)
+            c.fflush(c.NULL)
+            count :size_t 0U
+            bytes :@char Platform\path_out_count\read(path @count)
+            if: bytes = 0
+                Platform\text\line("TextProbe: the text is not read")
+                return: 2
+            document :@P0Document Reader\arena_source_count\read(arena bytes count)
+            if: document = 0
+                Platform\text\line("TextProbe: the Reader gave no document")
+                return: 2
+            if: document\code != 0
+                Platform\path_line_text_detail\report(path document\line document\message "")
+            else:
+                if: Builder\arena_root\graph(arena document\root) = 0
+                    verdict :int TextProbe\arena_root\compact(arena document\root)
+                else:
+                    Platform\text\line("TextProbe: the Builder refused the tree")
+            Parser\document\close(document)
+            c.fflush(c.NULL)
+            return: 0
+    ---
+    arena_root:
+        arena :@KernelArena
+        root :@KernelLmx
+        return: int
+        # every cell of the graph on one line, by a stack and no recursion: the opener of a Structure, its cells, its closer
+        compact:
+            room :size_t 8192U
+            slots :@@ (cast: (@@) Memory\count_size\allocate(room sizeof(@)))
+            modes :@char (cast: (@char) Memory\count_size\allocate(room 1U))
+            line :@LowerText LowerOut\to_ref_text\new()
+            outcome :int 0
+            if: slots = 0 || modes = 0 || line = 0
+                outcome := 3
+            count :size_t 1U
+            if: outcome = 0
+                slots[0] := (cast: (@) root)
+                modes[0] := '\0'
+            while: count != 0U && outcome = 0
+                count := count - 1U
+                place :@@ slots + count
+                kind :int Printer\arena_place\field(arena place)
+                if: modes[count] != '\0'
+                    if: kind = Printer\field\group
+                        LowerOut\text_char_to_int\put(line ')')
+                    if: kind = Printer\field\square
+                        LowerOut\text_char_to_int\put(line ']')
+                    if: kind = Printer\field\frame || kind = Printer\field\declaration
+                        LowerOut\text_char_to_int\put(line '}')
+                else:
+                    if: kind = Printer\field\group
+                        LowerOut\text_char_to_int\put(line '(')
+                    if: kind = Printer\field\comment
+                        LowerOut\text_char_to_int\put(line '#')
+                        text :@KernelLmx (cast: (@KernelLmx) place@)
+                        bytes :@char (cast: (@char) text\storage)
+                        i :size_t 0U
+                        while: i < length(text)
+                            if: bytes[i] = '\n' || bytes[i] = '\r' || bytes[i] = '#'
+                                LowerOut\text_char_to_int\put(line ' ')
+                            else:
+                                LowerOut\text_char_to_int\put(line bytes[i])
+                            i := i + 1U
+                    if: kind != Printer\field\group && kind != Printer\field\comment
+                        name :@KernelLmx Names\arena_slot\lookup(arena place)
+                        if: kind = Printer\field\square && name != 0 && length(name) != 0U
+                            LowerOut\text_bytes_count_to_int\add(line, (cast: (@char) name\storage), length(name) - 1U)
+                        if: kind != Printer\field\square && name != 0 && length(name) != 0U
+                            LowerOut\text_lmx_to_int\add(line name)
+                        if: name = 0 || length(name) = 0U
+                            LowerOut\text_number_to_int\write(line (cast: (size_t) kind))
+                    if: kind = Printer\field\record
+                        LowerOut\text_char_to_int\put(line ':')
+                    if: kind = Printer\field\frame || kind = Printer\field\declaration
+                        LowerOut\text_char_to_int\put(line '{')
+                    if: kind = Printer\field\square
+                        LowerOut\text_word_to_int\add(line " [")
+                    if: kind = Printer\field\mark || kind = Printer\field\string_mark || kind = Printer\field\skip || kind = Printer\field\disabled_group || kind = Printer\field\disabled_square || kind = Printer\field\disabled_mark || kind = Printer\field\depth
+                        LowerOut\text_word_to_int\add(line "<")
+                        LowerOut\text_number_to_int\write(line (cast: (size_t) kind))
+                        LowerOut\text_word_to_int\add(line ">")
+                    if: kind = Printer\field\frame || kind = Printer\field\declaration || kind = Printer\field\square || kind = Printer\field\group
+                        body :@KernelLmx (cast: (@KernelLmx) place@)
+                        if: count + length(body) + 1U > room
+                            LowerOut\text_word_to_int\add(line " … the stack is full here")
+                            outcome := 4
+                        if: outcome = 0
+                            slots[count] := place@
+                            modes[count] := 'x'
+                            count := count + 1U
+                            cells :@@ (cast: (@@) body\storage)
+                            at :size_t length(body)
+                            while: at > 0U
+                                at := at - 1U
+                                slots[count] := cells[at]
+                                modes[count] := '\0'
+                                count := count + 1U
+            LowerOut\text_char_to_int\put(line '\n')
+            if: line != 0
+                Platform\text_count\line(line\bytes line\used)
+                LowerOut\text_to_int\release(line)
+            Memory\address\free(slots)
+            Memory\address\free(modes)
+            return: outcome

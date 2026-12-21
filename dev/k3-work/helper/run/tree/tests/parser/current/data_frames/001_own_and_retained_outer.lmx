@@ -1,0 +1,59 @@
+Scope:
+    x :int 5
+    return: int
+    C:
+        return: x
+    Deep:
+        return: int
+        read:
+            return: x
+        write:
+            x := 12
+            return: x
+        end: write
+    end: Deep
+    Main:
+        x := 9
+        int: ownRead := C(), outerRead := Deep\read()
+        return: ownRead * 10 + outerRead
+    WriteMain:
+        x := 9
+        Deep\write()
+        return: x
+    ExplicitMain:
+        x := 9
+        supplied :int C(2)
+        return: supplied * 10 + x
+    change:
+        before :int x
+        x := 10
+        return: before
+    Omitted:
+        x := 9
+        before :int change()
+        return: before * 10 + x
+    Supplied:
+        x := 9
+        before :int change(7)
+        return: before * 10 + x
+    Shadow:
+        x :int
+        return: int
+        change:
+            x := 10
+            return: x
+        end: change
+    end: Shadow
+    Shadowed:
+        x := 9
+        Shadow\change()
+        return: x
+    requireHere:
+        required: x
+        return: x
+    CheckMissing:
+        x := 9
+        return: requireHere()
+    CheckZero:
+        x := 9
+        return: requireHere(0)

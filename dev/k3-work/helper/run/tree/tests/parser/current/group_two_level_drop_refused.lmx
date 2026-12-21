@@ -1,0 +1,6 @@
+D: (
+    Outer:
+        Inner:
+            x :int 1
+    y :int 2
+)

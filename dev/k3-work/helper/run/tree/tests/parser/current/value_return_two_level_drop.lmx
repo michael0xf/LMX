@@ -1,0 +1,6 @@
+offer:
+    credit :size_t 1U
+    post:
+        ask:
+            v :size_t 2U
+    return: 1

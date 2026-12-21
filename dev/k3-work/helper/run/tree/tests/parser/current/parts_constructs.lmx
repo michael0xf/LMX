@@ -1,0 +1,25 @@
+top:
+    call: f(a
+        b)
+    square: [x
+        y]
+{m: 1}
+    item: `a.b`
+doc:
+===
+alpha {m: 1} beta
+{) {z}
+===
+end: doc
+a: 1
+****
+text
+
+more
+****
+b: "q{d}e"
+---
+after: 2
+% x: f(a, [b])
+    % y: 1
+z: 1

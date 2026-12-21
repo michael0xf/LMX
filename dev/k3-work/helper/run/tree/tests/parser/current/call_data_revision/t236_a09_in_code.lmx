@@ -1,0 +1,6 @@
+Owner:
+    p :@int
+    return: int
+    run:
+        q :@int p
+        return: q@

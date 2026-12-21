@@ -1,0 +1,9 @@
+L2:
+    external:
+        main:
+            return: int
+            run:
+                variable :int 17
+                return: c.variable != 17
+    end: external
+end: L2

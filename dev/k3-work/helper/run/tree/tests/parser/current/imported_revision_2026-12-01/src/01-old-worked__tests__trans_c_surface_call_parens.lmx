@@ -1,0 +1,55 @@
+L2:
+    table:
+        source
+        name: class
+        columns: (class: class) (class: kind)
+        rows:
+                 LmBranch  layout
+    end: table
+    table:
+        source
+        name: LmBranch
+        columns: (class: class) (class: `field.class`) (`field.index` :size_t) (`field.address-depth` :size_t)
+        rows:
+                 value  int  0  0
+    end: table
+    table:
+        source
+        name: `layout.backend`
+        columns: (class: class) (class: backend)
+        rows:
+                 LmBranch  c.struct
+    end: table
+    table:
+        source
+        name: `fn.thread-context.none`
+        columns: (class: class) (value :int)
+        rows:
+                 add   1
+                 wrap  1
+    end: table
+    layout
+    add:
+        left :int
+        right :int
+        return: int
+        run:
+            return: left + right
+    ---
+    wrap:
+        value :int
+        return: int
+        run:
+            return: value
+    ---
+    external:
+        main:
+            return: int
+            run:
+                variable :int 5
+                c.struct: c.LmBranch branch
+                branchRef :LmBranch @branch
+                c.branch.value := 23
+                return: c.add(c.variable, c.wrap(c.add(2, c.branchRef->value))) != 30
+    end: external
+end: L2

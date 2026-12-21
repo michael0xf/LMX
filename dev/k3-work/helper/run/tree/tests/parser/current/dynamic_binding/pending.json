@@ -1,0 +1,157 @@
+{
+  "revision": "2026-12-14",
+  "kind": "pending_production_parser_inputs",
+  "production_parser": "NOT_RUN",
+  "production_runtime": "NOT_RUN",
+  "registered_in_current_expectations": false,
+  "existing_suite": "tests/parser/current/expectations.json",
+  "runtime_expectations": "tests/l2/dynamic_binding/expectations.pending.json",
+  "reason": "The archive includes explicitly outdated selfbuild sources for reference. Their current Graph/P0 conformance is not established; no guessed tree golden, exit-only success or replacement parser is introduced.",
+  "source_count": 12,
+  "sources": [
+    {
+      "id": "dynamic_binding__001_typed_own",
+      "source": "tests/parser/current/dynamic_binding/001_typed_own.lmx",
+      "canonical_source": "docs/spec/examples/dynamic_binding/001_typed_own.lm3",
+      "sha256": "4bf12bc474ad21f6fe2025c5790bf2550439df3dfbab9f956f114eedaacd8542",
+      "bytes": 217,
+      "incoming_sha256": "3b2e6f6d0feb00d0efb258d98ba56f941ea2ca8e85383756237b75516b6d527b",
+      "source_revision_id": "dynamic_binding__001_typed_own.20261214.4bf12bc474ad",
+      "historical_h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed.",
+      "graph_expectation": "Operator occurrences are structures with operator head and operand storage. A singleton declaration stores the named final typed value; a storage stream is not an expression."
+    },
+    {
+      "id": "dynamic_binding__002_computed_formal",
+      "source": "tests/parser/current/dynamic_binding/002_computed_formal.lmx",
+      "canonical_source": "docs/spec/examples/dynamic_binding/002_computed_formal.lm3",
+      "sha256": "0e94c7174907172bc720b5ffed7353fc66d6dea25c530f7dc4378c93e4ce9639",
+      "bytes": 307,
+      "incoming_sha256": "669db8b2c9584e9f8ca2e9b021a644851c21d3959844e06962939d3a48e3442f",
+      "source_revision_id": "dynamic_binding__002_computed_formal.20261214.0e94c7174907",
+      "graph_expectation": "Operator occurrences are structures with operator head and operand storage. A singleton declaration stores the named final typed value; a storage stream is not an expression."
+    },
+    {
+      "id": "dynamic_binding__003_computed_local",
+      "source": "tests/parser/current/dynamic_binding/003_computed_local.lmx",
+      "canonical_source": "docs/spec/examples/dynamic_binding/003_computed_local.lm3",
+      "sha256": "54b2bb25e5a7dd70c784a7e991413a35acd78c99dcaf0d7e9ab79ea9c65f4841",
+      "bytes": 256,
+      "incoming_sha256": "4ae5ccdab07f99c79df04c43f95f69cd4981070559950ff88303a6e3ba16ac31",
+      "source_revision_id": "dynamic_binding__003_computed_local.20261214.54b2bb25e5a7",
+      "historical_h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed.",
+      "graph_expectation": "Operator occurrences are structures with operator head and operand storage. A singleton declaration stores the named final typed value; a storage stream is not an expression."
+    },
+    {
+      "id": "dynamic_binding__004_external_place",
+      "source": "tests/parser/current/dynamic_binding/004_external_place.lmx",
+      "canonical_source": "docs/spec/examples/dynamic_binding/004_external_place.lm3",
+      "sha256": "4f64e79b78ce5772a41231371595167c19ba752d149c1b3807cfdc830a0d88a4",
+      "bytes": 210,
+      "incoming_sha256": "ec6edb7fa0594753a4497b16aa0133666dbbcc85d516de8524167aaa947bbad0",
+      "source_revision_id": "dynamic_binding__004_external_place.20261214.4f64e79b78ce",
+      "historical_h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed.",
+      "graph_expectation": "Operator occurrences are structures with operator head and operand storage. A singleton declaration stores the named final typed value; a storage stream is not an expression."
+    },
+    {
+      "id": "dynamic_binding__005_lexical_and_default",
+      "source": "tests/parser/current/dynamic_binding/005_lexical_and_default.lmx",
+      "canonical_source": "docs/spec/examples/dynamic_binding/005_lexical_and_default.lm3",
+      "sha256": "031c4b2102a3cdef3427fd5d8539ae8132bc933bfb873998b3ef741d7152c7d9",
+      "bytes": 467,
+      "incoming_sha256": "7bda9d1cb6397397438d9d6cd0bdb87ea6d61f6317217b3cd634bb433b880a9d",
+      "source_revision_id": "dynamic_binding__005_lexical_and_default.20261214.031c4b2102a3",
+      "graph_expectation": "Operator occurrences are structures with operator head and operand storage. A singleton declaration stores the named final typed value; a storage stream is not an expression."
+    },
+    {
+      "id": "dynamic_binding__006_unmarked_missing",
+      "source": "tests/parser/current/dynamic_binding/006_unmarked_missing.lmx",
+      "canonical_source": "docs/spec/examples/dynamic_binding/006_unmarked_missing.lm3",
+      "sha256": "17c657be74820376712c1b3e612b74afdfa33589ab961ddb419483f3395dfd0e",
+      "bytes": 165,
+      "source_revision_id": "dynamic_binding__006_unmarked_missing.20261214.17c657be7482",
+      "graph_expectation": "Operator occurrences are structures with operator head and operand storage. A singleton declaration stores the named final typed value; a storage stream is not an expression.",
+      "incoming_sha256": "0f83962781d067971130efed121377ee4684e506d8a6e0b345e2612292938043"
+    },
+    {
+      "id": "dynamic_binding__007_source_write_permission",
+      "source": "tests/parser/current/dynamic_binding/007_source_write_permission.lmx",
+      "canonical_source": "docs/spec/examples/dynamic_binding/007_source_write_permission.lm3",
+      "sha256": "6cf1883eb427e7f2e1f4106af8d73771265eb95300e4472a8a28e07e33123db4",
+      "bytes": 381,
+      "incoming_sha256": "fd5b14dc3dc6cd5b901d0d922959445645482d9f77d5763c762755d0aa73b88c",
+      "source_revision_id": "dynamic_binding__007_source_write_permission.20261214.6cf1883eb427",
+      "historical_h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed.",
+      "graph_expectation": "Operator occurrences are structures with operator head and operand storage. A singleton declaration stores the named final typed value; a storage stream is not an expression."
+    },
+    {
+      "id": "array_expressions__002_fused_update",
+      "source": "tests/parser/current/dynamic_binding/008_fused_update.lmx",
+      "canonical_source": "docs/spec/examples/array_expressions/fused_update.lm3",
+      "sha256": "d741adf8ff3bcdd7437d2e738e5c59cfa8de8c4c16378991f07c55c6329a36c7",
+      "bytes": 653,
+      "incoming_sha256": "d1c522e94c6029e202f432e4380b853af9f03467f7a69e47436af4e0700056a2",
+      "source_revision_id": "array_expressions__002_fused_update.20261214.d741adf8ff3b",
+      "historical_h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed.",
+      "graph_expectation": "Operator occurrences are structures with operator head and operand storage. A singleton declaration stores the named final typed value; a storage stream is not an expression."
+    },
+    {
+      "id": "assignment_forms__012_fused_assignment",
+      "source": "tests/parser/current/dynamic_binding/009_fused_assignment.lmx",
+      "canonical_source": "docs/spec/examples/assignment_forms/012_fused_assignment.lm3",
+      "sha256": "79f2911e1ee47811f8fab9b3783f0fce70ec4a9421f1994f75bfe978be50c09f",
+      "bytes": 242,
+      "incoming_sha256": "27092ec3eb60a4685ecc00c3cba436844dca6049cf2f7af7e1f84fb35b592396",
+      "source_revision_id": "assignment_forms__012_fused_assignment.20261214.79f2911e1ee4",
+      "historical_h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed.",
+      "graph_expectation": "Operator occurrences are structures with operator head and operand storage. A singleton declaration stores the named final typed value; a storage stream is not an expression."
+    },
+    {
+      "id": "array_expressions__008_matrix_bridge_models",
+      "source": "tests/parser/current/dynamic_binding/010_matrix_bridge_models.lmx",
+      "canonical_source": "docs/spec/examples/array_expressions/matrix_bridge_models.lm3",
+      "sha256": "11e4308c475dd8f50b1594693b99688795765e69696b9fdd3c4926e075599ac2",
+      "bytes": 2487,
+      "required_loaded_lmx_sources": [
+        "docs/core_catalog/types/common_models.lmx"
+      ],
+      "incoming_sha256": "e743c6169fe25d60929d3ac71719836302c05f3b9f17a4002c791be53f962c6b",
+      "source_revision_id": "array_expressions__008_matrix_bridge_models.20261214.11e4308c475d",
+      "arguments": "reverseAxisAccess(array := @values, axis := 1) supplies two named arguments. The semicolon inside [1 2 3; 4 5 6] still separates rows.",
+      "historical_h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed. A plain path item prints as a frame head with an empty body (blank_01_factory, line 35: product\\read).",
+      "graph_expectation": "Operator occurrences are structures with operator head and operand storage. A singleton declaration stores the named final typed value; a storage stream is not an expression."
+    },
+    {
+      "id": "dynamic_binding__008_frame_value_binding",
+      "source": "tests/parser/current/dynamic_binding/008_frame_value_binding.lmx",
+      "canonical_source": "docs/spec/examples/dynamic_binding/008_frame_value_binding.lm3",
+      "source_revision_id": "dynamic_binding__008_frame_value_binding.20261214.bd57ec65bb97",
+      "sha256": "bd57ec65bb973d918aee1e46d00defa333925332e4bccc37331da164a2905d80",
+      "bytes": 643,
+      "incoming_sha256": "33d0eefc6652388e51218483c08400e25fe8425a7df472d202bb4aed1afe032c",
+      "historical_h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed. A plain path item prints as a frame head with an empty body (blank_01_factory, line 35: product\\read).",
+      "graph_expectation": "Operator occurrences are structures with operator head and operand storage. A singleton declaration stores the named final typed value; a storage stream is not an expression."
+    },
+    {
+      "id": "dynamic_binding__009_uninit_graph_write_rejected",
+      "source": "tests/parser/current/dynamic_binding/009_uninit_graph_write_rejected.lmx",
+      "canonical_source": "docs/spec/examples/dynamic_binding/009_uninit_graph_write_rejected.lm3",
+      "source_revision_id": "dynamic_binding__009_uninit_graph_write_rejected.20261214.6cc643ae88e7",
+      "sha256": "6cc643ae88e7c9b3fb4e284c82f877a11d2669c4ffddd8c6dca5aef03de52200",
+      "bytes": 238,
+      "historical_h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed. A plain path item prints as a frame head with an empty body (blank_01_factory, line 35: product\\read).",
+      "graph_expectation": "Operator occurrences are structures with operator head and operand storage. A singleton declaration stores the named final typed value; a storage stream is not an expression.",
+      "incoming_sha256": "85a9a831c80809980d3df01b73768bdf3cab7c46efa83a21aacb45525829f64c"
+    }
+  ],
+  "required_checks": [
+    "Parse the exact same bytes with the production P0 through the existing graph tool; retain complete source ranges, modifier heads, nested Structures and literal call actuals.",
+    "Keep the typed context declaration subtree, including T or type(sample). Check that P0 retains the written heads. Reject an omitted type at semantic use without inferring it from the supplied value.",
+    "After reviewing a real complete tree or exact diagnostic, add expectations to the existing parser-suite schema. Keep parser acceptance distinct from binding/type/runtime behavior.",
+    "Replay accepted sources through the existing parser-bounds and parts facilities (whole, lines, bytes or chunk as appropriate); do not introduce a separate parser.",
+    "For negative runtime cases, successful parsing is expected as a normative target. The specified ordinary refusal must occur at the semantic demand, not be replaced by a crash, timeout or arbitrary parser error."
+  ],
+  "whole_corpus_grammar_call_data_migration": "See tests/l2/current/migration.json and tests/REVIEW_2026-12-02_DRAFTS.md; static review is not production parsing.",
+  "source_role": "Mirrored DATA fragments for existing production parsing and ordinary invocation after normal R0 startup; not complete alternate launch programs",
+  "legacy_scope_audit": "tests/LEGACY_CALL_DATA_AUDIT_2026-11-29.json",
+  "source_profile": "repair-2026-12-14"
+}

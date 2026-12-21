@@ -1,0 +1,8 @@
+FusedAssignment:
+    values :[]
+    int: scale bias
+    return: @
+    run:
+        throws: copy(@(fuse\throws)) copy(@(`*`\throws)) copy(@(`+`\throws)) copy(@(`:=`\throws))
+        values := fuse(values * scale + bias)
+        return: values

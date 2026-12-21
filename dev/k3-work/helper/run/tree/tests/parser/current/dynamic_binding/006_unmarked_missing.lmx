@@ -1,0 +1,11 @@
+PlainInput:
+    x :int
+    return: int
+    read:
+        return: x
+
+RunUnmarkedMissing:
+    return: int
+    run:
+        x :int 21
+        return: PlainInput\read()

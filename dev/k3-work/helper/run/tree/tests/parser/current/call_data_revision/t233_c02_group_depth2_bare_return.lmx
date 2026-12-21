@@ -1,0 +1,4 @@
+Owner:
+    run:
+        x :@@(Model) 1
+        return

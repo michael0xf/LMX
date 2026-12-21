@@ -1,0 +1,100 @@
+# A generated L1 group and a user group can have exactly the same path.
+# The unit must reject two definitions while allowing their prototypes.
+# The group LmEntry_<cname> that the lowerer writes for a target stands against a door-declared C name of the same spelling too: L1 refuses it (the case entry).
+DefinitionCollisionCheck:
+    import: @layout
+    return: int
+    run:
+        canonical :@KernelArena Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 101
+        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            Ownership\arena\release(canonical)
+            return: 102
+        thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            Ownership\arena\release(arena)
+            Ownership\arena\release(canonical)
+            return: 103
+        if: ParserService\arena_thread\start(arena thread) != 0
+            ThreadMail\arena_item\close(arena thread)
+            Ownership\arena\release(arena)
+            Ownership\arena\release(canonical)
+            return: 104
+        previous :@KernelLmx Thread\ref_lmx\current()
+        Thread\item\make_current(thread)
+        result :int DefinitionCollisionCheck\arena_to_int\check(arena)
+        Thread\item\make_current(previous)
+        if: Settle\item_arena_deadline\one_level(thread arena Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 105
+        return: result
+    ---
+    arena_to_int:
+        arena :@KernelArena
+        return: int
+        check:
+            generated :int DefinitionCollisionCheck\arena_source_expected_to_int\check(arena "Unit:\n    LmPrepare_l_T_f_6cd5dc19e1f7c6b1:\n        run:\n            return\n    LmPrepare_l_T_f_6cd5dc19e1f7c6b1:\n        run:\n            return\n" "duplicate C name 'l_Unit_LmPrepare_l_T_f_6cd5dc19e1f7c6b1_ru_2d2bccbe6be14c7a' for paths 'Unit\\LmPrepare_l_T_f_6cd5dc19e1f7c6b1\\run' and 'Unit\\LmPrepare_l_T_f_6cd5dc19e1f7c6b1\\run' (P2-C-BODIES section 7n)" 0)
+            if: generated != 0
+                return: generated
+            plain :int DefinitionCollisionCheck\arena_source_expected_to_int\check(arena "Unit:\n    Plain:\n        run:\n            return\n    Plain:\n        run:\n            return\n" "duplicate C name 'l_Unit_Plain_run_cc96655bf27e7e3a' for paths 'Unit\\Plain\\run' and 'Unit\\Plain\\run' (P2-C-BODIES section 7n)" 0)
+            if: plain != 0
+                return: plain + 20
+            exported :int DefinitionCollisionCheck\arena_source_expected_to_int\check(arena "external:\n    same:\n        return\nexternal:\n    same:\n        return\n" "duplicate C name 'same' for paths 'external\\same' and 'external\\same' (P2-C-BODIES section 7n)" 0)
+            if: exported != 0
+                return: exported + 40
+            mixed :int DefinitionCollisionCheck\arena_source_expected_to_int\check(arena "Unit:\n    Plain:\n        run:\n            return\nexternal:\n    l_Unit_Plain_run_cc96655bf27e7e3a:\n        return\n" "duplicate C name 'l_Unit_Plain_run_cc96655bf27e7e3a' for paths 'Unit\\Plain\\run' and 'external\\l_Unit_Plain_run_cc96655bf27e7e3a' (P2-C-BODIES section 7n)" 1)
+            if: mixed != 0
+                return: mixed + 60
+            entry :int DefinitionCollisionCheck\arena_source_expected_to_int\check(arena "Unit:\n    LmEntry_l_T_f_6cd5dc19e1f7c6b1:\n        run:\n            return\nexternal:\n    l_Unit_LmEntry_l_T_f_6cd5dc19e1f7c6b1_run_9b048431a92f5693:\n        return\n" "duplicate C name 'l_Unit_LmEntry_l_T_f_6cd5dc19e1f7c6b1_run_9b048431a92f5693' for paths 'Unit\\LmEntry_l_T_f_6cd5dc19e1f7c6b1\\run' and 'external\\l_Unit_LmEntry_l_T_f_6cd5dc19e1f7c6b1_run_9b048431a92f5693' (P2-C-BODIES section 7n)" 1)
+            if: entry != 0
+                return: entry + 80
+            return: 0
+    ---
+    arena_source_expected_to_int:
+        arena :@KernelArena
+        @char: source expected
+        prototype_collision :int
+        return: int
+        check:
+            parsed :@P0Document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+            if: parsed = 0
+                Platform\text\line("parser: could not create document")
+                return: 12
+            if: parsed\code != 0
+                Platform\text_code\line("parser refusal", parsed\code)
+                if: parsed\message != 0
+                    Platform\text\line(parsed\message)
+                Parser\document\close(parsed)
+                return: 13
+            Parser\document\close(parsed)
+            body :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena source))
+            if: body = 0
+                Platform\text\line("L1Graph returned no graph after successful direct parsing")
+                return: 3
+            detail :@char 0
+            culprit :@KernelLmx 0
+            result :int 0
+            prototypes :@char L1EmitFn\unit_text(arena := arena, unit_body := body, prototypes := 1, every := 1, refused_rule := @detail, refused_node := @culprit)
+            if: prototypes = 0
+                if: prototype_collision = 0 || detail = 0 || culprit = 0
+                    result := 8
+                else:
+                    if: Memory\left_right\compare(detail expected) != 0
+                        result := 11
+            else:
+                Memory\address\free(prototypes)
+                if: prototype_collision != 0
+                    result := 8
+            if: result = 0 && prototype_collision = 0
+                emitted :@char L1EmitFn\unit_text(arena := arena, unit_body := body, every := 1, refused_rule := @detail, refused_node := @culprit)
+                if: emitted != 0
+                    Memory\address\free(emitted)
+                    result := 9
+                else:
+                    if: detail = 0 || culprit = 0
+                        result := 10
+                    else:
+                        if: Memory\left_right\compare(detail expected) != 0
+                            result := 11
+            return: result

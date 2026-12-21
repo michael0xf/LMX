@@ -1,0 +1,75 @@
+L2:
+    predef: "fixtures/registry_view_parity_base.lm2"
+    table:
+        source
+        name: `registry.view.parity.lookup`
+        columns: (class: class) (value :@char)
+        rows:
+                 default      localDefault
+                 localExact   localExactValue
+                 shadow       localShadowValue
+                 duplicate    localDuplicateFirst
+                 duplicate    localDuplicateLast
+    end: table
+    table:
+        source
+        name: `registry.view.parity.multi`
+        columns: (class: class) (left :@char) (right :@char)
+        rows:
+                 localMulti   localLeft         localRight
+                 sharedMulti  localSharedLeft   None
+                 noneLeft     None              rightSurvives
+    end: table
+    table:
+        source
+        name: `registry.view.parity.keyonly`
+        columns: (class: class)
+        rows:
+                 localKeyOnly
+                 duplicateKeyOnly
+                 None
+    end: table
+    table:
+        source
+        name: `registry.view.parity.allnone`
+        columns: (class: class) (left :@char) (middle :@char) (right :@char)
+        rows:
+                 localAllNone      None       None         None
+                 duplicateAllNone  None       None         None
+                 duplicateAllNone  None       None         None
+    end: table
+    table:
+        source
+        name: `registry.view.parity.duplicateColumns`
+        columns: (class: class) (value :@char) (value :@char)
+        rows:
+                 localDuplicateColumns  localFirst  localSecond
+                 partialDuplicate       survives    None
+    end: table
+    join: (registryViewParityWideA registryViewParityWideB) registryViewParityWideJoined
+        source
+        columns: (class: class) (left :@char) (middle :@char) (right :@char)
+        rows:
+                 localWide       localLeft  None         localRight
+                 localWideNone   None       None         None
+                 sharedWide      localLast  localMiddle  None
+    end: join
+    join: (registryViewParityJoinBase) registryViewParityJoined
+        source
+        columns: (class: class) (value :@char)
+        rows:
+                 localJoin  localJoinValue
+    end: join
+    join: (registryViewParityNamespaceBase) namespace
+        source
+        columns: (class: class) (class: `receiver.type`)
+        rows:
+    end: join
+    external:
+        main:
+            return: int
+            run:
+                registryViewParityAssert: 1 = 1
+                return: 0
+    end: external
+end: L2

@@ -1,0 +1,31 @@
+L2:
+    table:
+        source
+        name: class
+        columns: (class: class) (class: kind)
+        rows:
+                 optionalFlag      decimal
+                 `None.cell`       relation
+    end: table
+    table:
+        source
+        name: `None.cell`
+        columns: (class: class) (value :int)
+        rows:
+                 optionalFlag      0
+    end: table
+    table:
+        source
+        name: `registry.none-cell.smoke`
+        columns: (class: class) (optionalFlag: flag)  (payload :@char)
+        rows:
+                 skipped           0                    kept
+                 present           7                    kept
+    end: table
+    external:
+        main:
+            return: int
+            run:
+                return: 0
+    end: external
+end: L2

@@ -1,0 +1,6 @@
+GRAPH-BEFORE-BEGIN
+z: 0
+y: ((f 1 2) 3)
+x: (f a (g 2 3))
+GRAPH-BEFORE-END
+GRAPH-PARTS parts 4 need-more 2 readings 2 equal 2

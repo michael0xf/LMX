@@ -1,0 +1,8 @@
+Owner:
+    const:
+        text :@char
+    n :size_t
+    out :@size_t
+    return: size_t
+    run:
+        return: n

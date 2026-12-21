@@ -1,0 +1,21 @@
+ExternalReadWrite:
+    context: x :int
+    Worker:
+        return: int
+        read:
+            return: x
+        write:
+            x := 9
+            return: x
+
+RunUnmarkedRead:
+    return: int
+    run:
+        x :int 5
+        return: ExternalReadWrite\Worker\read()
+
+RunUnmarkedWrite:
+    return: int
+    run:
+        x :int 5
+        return: ExternalReadWrite\Worker\write()

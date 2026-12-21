@@ -1,0 +1,12 @@
+structure fields=3
+  frame head="z" body=structure fields=1
+    atom "0"
+  frame head="x" body=structure fields=1
+    frame head="f" body=structure fields=2
+      atom "a"
+      frame head="g" body=structure fields=2
+        atom "b"
+        atom "c"
+  frame head="y" body=structure fields=1
+    atom "1"
+PARTS parts 6 need-more 6 readings 1 equal 1 moves 5

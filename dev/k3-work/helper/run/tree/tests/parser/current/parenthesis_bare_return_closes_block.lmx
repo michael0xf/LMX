@@ -1,0 +1,6 @@
+D: (
+    Point:
+        x :int 4
+    return
+    y :int 2
+)

@@ -1,0 +1,36 @@
+structure fields=7 ##
+  frame head="f" body=structure fields=2 ## {COMPACT}
+    structure fields=1 ## [SEMICOLON]
+      atom "1" ## [SEP]
+    structure fields=1 ##
+      atom "2" ##
+  frame head="f" body=structure fields=2 ## {COMPACT}
+    structure fields=1 ##
+      atom "1" ##
+    structure fields=1 ##
+      atom "2" ##
+  frame head="f" body=structure fields=2 ## {COMPACT}
+    structure fields=1 ## [SEP]
+      atom "1" ##
+    structure fields=1 ##
+      atom "2" ##
+  frame head="f" body=structure fields=2 ## {COMPACT}
+    atom "1" ## [SEP]
+    atom "2" ##
+  frame head="Elsewhere" body=structure fields=2 ## {COMPACT}
+    structure fields=2 ## [SEMICOLON]
+      atom "1" ##
+      atom "2" ## [SEP]
+    structure fields=2 ##
+      atom "3" ##
+      atom "4" ##
+  Square structure fields=2 ## [SQUARE]
+    structure fields=1 ## [SEMICOLON]
+      atom "1" ## [SEP]
+    structure fields=1 ##
+      atom "2" ##
+  frame head="Block" body=structure fields=2 ## {COLON}
+    structure fields=1 ## [SEMICOLON]
+      atom "1" ## [SEP]
+    structure fields=1 ##
+      atom "2" ##

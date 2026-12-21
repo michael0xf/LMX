@@ -1,0 +1,36 @@
+L2:
+    table:
+        source
+        name: class
+        columns: (class: class) (class: kind)
+        rows:
+            LmRawBox  primitive
+    end: table
+.
+    table:
+        source
+        name: LmRawBox
+        columns: (class: class) (class: `field.class`) (`field.index` :size_t) (`field.address-depth` :size_t)
+        rows:
+            value  int  0  0
+    end: table
+.
+    table:
+        source
+        name: `layout.backend`
+        columns: (class: class) (class: backend)
+        rows:
+            LmRawBox  c.struct
+    end: table
+.
+    layout
+.
+    external:
+        main:
+            return: int
+            run:
+                c.array: boxes :[2]LmRawBox
+                c.boxes[1].value := 7
+                return: c.boxes[1].value != 7
+    end: external
+end: L2

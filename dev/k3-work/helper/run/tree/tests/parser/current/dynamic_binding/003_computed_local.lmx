@@ -1,0 +1,13 @@
+LocalReader:
+    sample :int
+    return: int
+    read:
+        context: type(sample): x
+        x := x + 4
+        return: x
+
+RunComputedLocal:
+    return: int
+    run:
+        int: x := 5, received := LocalReader\read(x)
+        return: received * 10 + x

@@ -1,0 +1,8 @@
+structure fields=2
+  frame head="h" body=structure fields=1
+    frame head="py.c.f" body=structure fields=1
+      atom "1"
+  frame head="u" body=structure fields=1
+    frame head="py.py.f" body=structure fields=1
+      atom "1"
+PARTS parts 18 need-more 9 readings 9 equal 9 moves 18

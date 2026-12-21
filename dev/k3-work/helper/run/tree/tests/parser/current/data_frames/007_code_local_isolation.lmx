@@ -1,0 +1,26 @@
+ReadArgument:
+    value :int
+    return: int
+    read:
+        return: value
+
+WriteObject:
+    state :@
+    write:
+        state\value := 7
+
+Positive:
+    return: @
+    run:
+        int: local := 9, received := ReadArgument\read(local)
+        object :@ (value :int 0)
+        WriteObject\write(object)
+        return: (local received object\value)
+
+MissingLocal:
+    return: int
+    helper:
+        return: hidden
+    run:
+        hidden :int 9
+        return: helper()

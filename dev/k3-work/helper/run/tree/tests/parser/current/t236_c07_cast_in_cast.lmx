@@ -1,0 +1,1 @@
+z :int (cast: (int) (cast: (@) (cast: (@@char) x)))

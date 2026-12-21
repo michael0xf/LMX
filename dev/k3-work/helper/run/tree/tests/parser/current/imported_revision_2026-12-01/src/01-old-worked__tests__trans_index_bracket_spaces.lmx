@@ -1,0 +1,11 @@
+L2:
+    external:
+        main:
+            return: int
+            run:
+                values :[4]int [10 20 30 40]
+                index :int 2
+                values[index - 1] := 99
+                return: values[index - 1] != 99
+    end: external
+end: L2

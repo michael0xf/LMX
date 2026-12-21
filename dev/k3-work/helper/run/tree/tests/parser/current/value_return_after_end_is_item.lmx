@@ -1,0 +1,4 @@
+S:
+    v :size_t 4U
+end: S
+return: 9

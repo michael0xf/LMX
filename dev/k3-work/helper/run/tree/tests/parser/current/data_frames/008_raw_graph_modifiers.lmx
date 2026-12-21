@@ -1,0 +1,19 @@
+Model:
+    const:
+        value :int 5
+    return: int
+    inspect:
+        Model\const\value := 8
+        return: value
+
+Check:
+    return: @
+    run:
+        Model\const\value := 5
+        int:
+            live := Model\inspect()
+            named := Model\const\value
+        Model\const\(0)value := 9
+        occurrence :int Model\const\(0)value
+        Model\const\value := 5
+        return: (live named occurrence)

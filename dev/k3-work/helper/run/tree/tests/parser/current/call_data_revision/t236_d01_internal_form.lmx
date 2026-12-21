@@ -1,0 +1,9 @@
+p :@int (@cell)
+pp :@@int (@p)
+
+Owner:
+    const:
+        text :@char
+    return: @int
+    run:
+        return: p

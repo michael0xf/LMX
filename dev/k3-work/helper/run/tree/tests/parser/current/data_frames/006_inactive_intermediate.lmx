@@ -1,0 +1,24 @@
+Probe:
+    evaluations :int 0
+    return: int
+    initialize:
+        \evaluations += 1
+        return: 77
+
+Outer:
+    value :int 3
+    return: @
+    Middle:
+        unused :int Probe\initialize()
+        Deep:
+            return: int
+            read:
+                return: value
+            end: read
+        end: Deep
+    end: Middle
+    run:
+        Probe\evaluations := 0
+        value := 7
+        observed :int Middle\Deep\read()
+        return: (observed Probe\evaluations)

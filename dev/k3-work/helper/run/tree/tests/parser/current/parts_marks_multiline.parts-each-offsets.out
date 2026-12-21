@@ -1,0 +1,16 @@
+structure fields=3
+  frame head="x" body=structure fields=1
+    MIX structure fields=1
+      frame head="p" body=structure fields=1
+        structure fields=2
+          atom "q"
+          atom "r"
+  MIX structure fields=4
+    atom "a"
+    atom ""x ( y""
+    atom "b"
+    structure fields=1
+      atom "c"
+  frame head="y" body=structure fields=1
+    atom "1"
+PARTS parts 12 need-more 6 readings 6 equal 6 moves 12

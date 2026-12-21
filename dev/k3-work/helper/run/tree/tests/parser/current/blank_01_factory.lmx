@@ -1,0 +1,27 @@
+Product:
+    payload :int
+    return: int
+    read:
+        return: payload
+    create:
+        return: Product
+        small:
+            \payload := 10
+            return: (copy(Product))
+        large:
+            \payload := 20
+            return: (copy(Product))
+
+add1:
+    @: product Product
+    return: int
+    execute:
+        return: product\read() + 1
+
+Demo:
+    return: int
+    run:
+        import: Product add1
+        first :int execute(create\small())
+        second :int execute(create\large())
+        return: first + second

@@ -1,0 +1,4 @@
+Owner:
+    run:
+        y :int 3
+        return

@@ -1,0 +1,9 @@
+D: (
+    f(
+        Point:
+            x :int 1
+        end: Point
+        y
+    )
+    z
+)

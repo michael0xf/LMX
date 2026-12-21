@@ -648,7 +648,7 @@
       "target": "lmx-dev/kernel-draft/tests/reader-own-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/reader-own-reference.txt",
       "previousActiveSha256": null,
-      "sha256": "c94b31281f69fd0c4deb9e80f326946782846765844813c1a35edca9e78eef21"
+      "sha256": "c5bad68aa56b1d3101a0259f50e65a2d6ec59a69c6f16c10fb7f21bd20bfffa3"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/reader-probe-sources.txt",
@@ -1667,7 +1667,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/reader-own-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/reader-own-reference.txt",
       "previousActiveSha256": null,
-      "sha256": "c94b31281f69fd0c4deb9e80f326946782846765844813c1a35edca9e78eef21"
+      "sha256": "c5bad68aa56b1d3101a0259f50e65a2d6ec59a69c6f16c10fb7f21bd20bfffa3"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/reader-probe-sources.txt",

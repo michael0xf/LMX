@@ -951,3 +951,43 @@ structure fields=1
       frame head="\" body=structure fields=2
         atom "probe"
         atom "run"
+== mix_comment_mark_kept 13 132 1
+x: a {# )} b
+structure fields=1
+  frame head="x" body=structure fields=3
+    atom "a"
+    MIX structure fields=1
+      comment " )"
+    atom "b"
+== mix_comment_mark_dropped 13 113 0
+f(a {# )} b)
+structure fields=1
+  frame head="f" body=structure fields=3
+    atom "a"
+    MIX structure fields=0
+    atom "b"
+== mix_comment_hash_glued_refused 12 49 0
+x: a {#)} b
+REFUSED 6 1:7 unexpected character in field list
+== mix_comment_mark_nested_kept 15 167 1
+x: {a {# c} b}
+structure fields=1
+  frame head="x" body=structure fields=1
+    MIX structure fields=3
+      atom "a"
+      MIX structure fields=1
+        comment " c"
+      atom "b"
+== string_mark_unclosed_outer_inner_kept 11 130 0
+x: "{ {a}"
+structure fields=1
+  frame head="x" body=structure fields=1
+    atom ""{ {a}""
+      MIX at 3 structure fields=1
+        atom "a"
+== string_mark_unfinished_conditional_no_tree 13 92 0
+x: "{a ?}" y
+structure fields=1
+  frame head="x" body=structure fields=2
+    atom ""{a ?}""
+    atom "y"

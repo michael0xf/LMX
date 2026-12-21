@@ -1054,9 +1054,19 @@ Reader:
                     return: 0
             head :@KernelLmx 0
             closing :char ')'
+            # a comment that stands in a Mix mark (`{# )}`, LMX_grammar 19): a # followed by a space, a tab or the end of the line starts a comment, which runs
+            # to the mark's own `}`; the comment is a field of the mark's Structure, and the closer follows it. A mark whose `}` is not on this line goes on over
+            # several lines (not written yet). A # followed by another sign is no comment: the mark opens, and the # is refused in its field list (code 6, `{#)}`)
+            comment_close :size_t 0U
+            comment_mark :int 0
             if: text[at] = '{'
-                if: at + 1U < stop && text[at + 1U] = '#'
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a Mix comment mark")
+                if: at + 1U < stop && text[at + 1U] = '#' && (at + 2U >= stop || text[at + 2U] = ' ' || text[at + 2U] = '\t')
+                    comment_close := at + 2U
+                    while: comment_close < stop && text[comment_close] != '}'
+                        comment_close := comment_close + 1U
+                    if: comment_close >= stop
+                        return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a Mix mark that goes on over several lines")
+                    comment_mark := 1
                 head := Names\arena_bytes_count\intern(state\arena "{" 1U)
                 closing := '}'
                 if: head = 0
@@ -1097,6 +1107,11 @@ Reader:
             list\closer := closing
             list\opened := at
             list\square := square
+            if: comment_mark != 0
+                if: Reader\state_list_text_count_to_int\comment(state list text + (at + 2U) comment_close - at - 2U) != 0
+                    return: 1
+                state\at := comment_close
+                return: 0
             # a Mix mark that begins its line: the rest of the line goes with it (the old reader makes one anonymous Structure of them), which is not written yet
             size_t: k := at
             while: k > 0U && Text\value\is_horizontal_space(text[k - 1U]) != 0

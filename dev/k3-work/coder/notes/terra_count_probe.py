@@ -76,9 +76,9 @@ static void ct_dump(void) {
     fclose(f);
 }
 static void ct_checkpoint(void *pages) {
-    if ((ct_hash & 262143ULL) == 0) {
+    if ((ct_hash & 16383ULL) == 0) {
         time_t now = time(NULL);
-        if (now >= ct_last + 10) { ct_last = now; ct_snapshot(pages); ct_dump(); }
+        if (now >= ct_last + 5) { ct_last = now; ct_snapshot(pages); ct_dump(); }
     }
 }
 static void ct_end_lookup(unsigned long long steps, int hit) {

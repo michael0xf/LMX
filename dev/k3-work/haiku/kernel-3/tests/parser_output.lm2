@@ -280,24 +280,24 @@ ParserOutputCheck:
             if: Records\value\type_of((cast: (@byte) chars)) != Types\arena_to_ref_lmx\characters(arena) || length(chars) != 2U || parent(chars) != d || slot_name\is(d 8U "s") = 0
                 return: 36
             return: 0
-        # the name atom is one record of an arena; a composite name is the Structure of its parts; a named Structure is
-        # found from its slot
+        # the name atom is one record of an arena, and a named Structure is found from its slot. The sample of names is read by the
+        # grammar: its `< >` are no brackets of a composite name, since the signs `< >` "mark boundaries and form operators"
+        # (html/LMX_grammar.en.md, line 150), and the relations `<`, `<=`, `>`, `>=` are binary and left (the operator table).
+        # A binary operation is a Structure headed by its operator with two operands (html line 134), separated from both operands
+        # by a separator (html line 730). An operation's operand search may pass Mix-marked nodes over: "A method that needs only
+        # ordinary structural data may ignore Mix-marked nodes" (html/LMX_semantics.en.md, 15.12). So the second `<` takes `x > f`
+        # as its left operand, and the `>` after `q` has no right operand: its only right neighbour is the Mix mark, which is passed
+        # over, and then the end of the source. The Reader refuses the source with code 207 at that `>`, line 1, column 39.
         names:
-            d :@KernelLmx frame\inside("D{ a b < [ 2 ] x > f{ a } < @ [ 2 ] q >{ } }")
-            if: d = 0 || length(d) != 5U
+            sample :@char "D{ a b < [ 2 ] x > f{ a } < @ [ 2 ] q >{ } }"
+            document :@P0Document Reader\arena_source_count\read(arena sample Memory\text\measure(sample))
+            if: document = 0
                 return: 40
-            atom :@byte Records\arena_description\fresh(arena Types\arena_to_ref_lmx\name(arena))
-            if: slot_value\at(d 0U) != atom || slot_value\at(d 1U) != atom || slot_value\at(d 2U) != atom || slot_name\is(d 1U "b") = 0
+            # the place of the refusal: line 1, column 39, the `>` after `q` (columns count from 1)
+            if: document\code != 207 || document\line != 1U || document\column != 39U
+                Parser\document\close(document)
                 return: 41
-            parts :@KernelLmx Names\arena_slot\lookup(arena, (cast: (@@) d\storage) + 2U)
-            if: parts = 0 || length(parts) != 2U || slot_name\is(parts 0U "[") = 0 || atom_slot\is(parts 1U "x") = 0
-                return: 42
-            f :@KernelLmx (cast: (@KernelLmx) slot_value\at(d 3U))
-            if: parent(f) != d || Names\arena_structure\find(arena f) != (cast: (@@) d\storage) + 3U
-                return: 43
-            head :@KernelLmx Names\arena_slot\lookup(arena, (cast: (@@) d\storage) + 4U)
-            if: head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena) || length(head) != 3U
-                return: 44
+            Parser\document\close(document)
             return: 0
         # P0 keeps glued pointer words as one canonical name per slot; the
         # spaced form is separate, and a square remains a composite head. A single

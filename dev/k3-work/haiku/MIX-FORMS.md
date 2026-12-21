@@ -56,11 +56,12 @@ Totals (141 Mix case files): read whole 79, refused 62. Stream records with a br
 
 ## Order of the port (one form at a time, each a case in `tests/reader-own-reference.txt`)
 
-1. F4 comment in a mark: small and stated in §19 (`{# )}`), 3 stream records and 6 files; needs the comment node of a mark, and the refusal of `#` glued to what follows inside a mark.
-2. F9 mark after a dash fence: one stream record.
+1. F4 comment in a mark: small and stated in §19 (`{# )}`), 3 stream records and 6 files; needs the comment node of a mark, and the refusal of `#` glued to what follows inside a mark. Done: reader 313001860, own cases 313001860 and ded909af2 (the unfinished conditional in a string mark, by the grammar).
+2. F9 mark after a dash fence: one stream record. Done in the reader (the marks after the fence are read in `marker`; own case `dash_fence_separate_mark`; the grammar's 2.6.1 sentence); on main with dceaaaa97.
 3. F8 and F5 marks that begin a line (queue to the next item): 22 files and 5 stream records; the largest rule of the list.
 4. F6 marks over several lines: 13 files and 2 stream records.
 5. F10 marks in quoted text over several lines; F7 marks with level dots.
 6. F1 to F3 read whole today: their structure is compared with the former output only where the stream reference has them (8 records); the rest need expected texts before they count as ported.
+7. `names()` of `tests/parser_output.lm2`: the sample reads by the Reader now, its refusal 207 at the `>` after `q` (line 1, column 39): the second `<` takes `x > f` as its left operand across the Mix mark, because a method that needs only ordinary structural data may ignore Mix-marked nodes (html/LMX_semantics.en.md, 15.12); `<` and `>` are binary operators, not a composite in angle brackets (html/LMX_grammar.en.md, 150, 134, 730). The rest of the test is still P0 and moves onto the Reader when P0 leaves, like `p0_square_terminal`.
 
 Not yet checked: whether the 79 read files equal the former output (no expected text beside most of them); the error cases of F11 and F12 (their codes and places against the names).

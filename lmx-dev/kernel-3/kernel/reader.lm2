@@ -1833,11 +1833,20 @@ Reader:
                 return: Reader\state_at_past_to_int\marks(state at after)
             past :size_t at + 1U
             if: quote = '`'
-                while: past < stop && text[past] != '`'
-                    past := past + 1U
-                if: past >= stop
+                # the name closes at the first backtick that is not doubled: a doubled internal backtick is two characters of the name (LMX_grammar 2.x, Exact names:
+                # «A doubled internal backtick also retains both characters»), so `a``b` is one name
+                exact_close :size_t past
+                while: exact_close < stop
+                    if: text[exact_close] != '`'
+                        exact_close := exact_close + 1U
+                        continue
+                    if: exact_close + 1U < stop && text[exact_close + 1U] = '`'
+                        exact_close := exact_close + 2U
+                        continue
+                    break
+                if: exact_close >= stop
                     return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: an exact name that does not close on its line")
-                past := past + 1U
+                past := exact_close + 1U
             else:
                 past := Scan\text_end_index_quote_index\scan_c_quoted_token(text stop at)
                 if: past <= at + 1U

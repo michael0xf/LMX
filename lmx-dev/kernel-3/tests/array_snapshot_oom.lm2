@@ -6,8 +6,8 @@ ArraySnapshotOOMCheck:
     import: @layout
     return: int
     run:
-        if: Thread\ref_lmx\current() != 0
-            return: 1
+        # a standalone process entry that stands outside every Thread: the program of the translator starts it inside the Thread of the root (R0), which is put down here, as no Thread is current where the bootstrap starts it
+        Thread\item\make_current(0)
         canonical :@KernelArena Message\chunk_size\open(32768U)
         if: canonical = 0
             return: 2

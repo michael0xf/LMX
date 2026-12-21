@@ -14,8 +14,9 @@
 # written by the tool) is found by its start (kernel/stub.lm2).
 #
 # Usage: bash acceptance_by_tool_wsl.sh <the checkout in the VM> <the binary of the tool (generation 2) in the VM> <an out folder /tmp/k3-coder-…>
-#            [--jobs N] [--table FILE] [<case> …]
+#            [--jobs N] [--table FILE] [--env-launch] [<case> …]
 #        Without cases: every line of the table. --jobs N runs N cases at once (default 3; one tool run holds up to 1.2 GiB).
+#        --env-launch: the tool is a generation 1 (built by the Python bootstrap), which takes the four launch values from LMX_TOOL_* and not from its arguments.
 # Output: one line for each case — `case | PASS`, `case | FAIL exit N, expected M`, `case | TCC <first line>`, `case | REFUSED <first line the tool said>`,
 #        `case | N/A <why>` — then the refusals counted by their first line, then one summary. Files: OUT/results.tsv (the lines), OUT/<case>/ (every
 #        output of the case).
@@ -27,6 +28,7 @@ OUT="${3:-}"
 JOBS=3
 TABLE=""
 CASES=""
+ENVLAUNCH=0
 if [ "$#" -lt 3 ]; then
     echo "usage: sh acceptance_by_tool_wsl.sh <the checkout> <the binary of the tool> <an out folder under /tmp/k3-coder-*> [--jobs N] [--table FILE] [<case> …]" >&2
     exit 2
@@ -36,6 +38,7 @@ while [ "$#" -gt 0 ]; do
     case "$1" in
         --jobs) JOBS="$2"; shift 2 ;;
         --table) TABLE="$2"; shift 2 ;;
+        --env-launch) ENVLAUNCH=1; shift ;;
         *) CASES="$CASES $1"; shift ;;
     esac
 done
@@ -54,7 +57,7 @@ if [ -e "$OUT" ]; then
     exit 2
 fi
 mkdir -p "$OUT" || exit 2
-export CHECKOUT TOOL OUT SOURCES TABLE
+export CHECKOUT TOOL OUT SOURCES TABLE ENVLAUNCH
 export TCC=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/bin/tcc
 export TCC_LIBDIR=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc
 export ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
@@ -96,7 +99,11 @@ cp "$SOURCES"/kernel/*.lm2 "$folder/sources/kernel/" || exit 2
 for need in $(python3 "$OUT/closure.py" "$SOURCES/tests" "$file"); do cp "$SOURCES/tests/$need" "$folder/sources/test/$need" || exit 2; done
 printf 'recipe:\n    components: kernel test\n    product: "lmx.c"\n    checks:\n' > "$folder/sources/recipe.lm2"
 printf '%s()\n' "$entry" > "$folder/sources/program.lm2"
-( cd "$folder" && ulimit -v $((1212 * 1024)) && exec timeout 900 "$TOOL" "$folder/sources/recipe.lm2" "$folder/sources" "$folder/sources/program.lm2" "$folder/product" > "$folder/tool.out" 2> "$folder/tool.err" )
+if [ "$ENVLAUNCH" = 1 ]; then
+    ( cd "$folder" && ulimit -v $((1212 * 1024)) && LMX_TOOL_RECIPE="$folder/sources/recipe.lm2" LMX_TOOL_SOURCES="$folder/sources" LMX_TOOL_PROGRAM="$folder/sources/program.lm2" LMX_TOOL_PRODUCT="$folder/product" exec timeout 900 "$TOOL" > "$folder/tool.out" 2> "$folder/tool.err" )
+else
+    ( cd "$folder" && ulimit -v $((1212 * 1024)) && exec timeout 900 "$TOOL" "$folder/sources/recipe.lm2" "$folder/sources" "$folder/sources/program.lm2" "$folder/product" > "$folder/tool.out" 2> "$folder/tool.err" )
+fi
 if [ ! -f "$folder/product/lmx.c" ]; then
     said=$(cat "$folder/tool.out" "$folder/tool.err" 2> /dev/null | grep -v '^[[:space:]]*$' | head -n 1 | cut -c1-200)
     [ -n "$said" ] || said="the tool said nothing and wrote no C"
@@ -108,7 +115,9 @@ if [ "$?" != 0 ]; then
     result "TCC $(grep -m1 -v '^[[:space:]]*$' "$folder/compile.out" | cut -c1-200)"
     exit 0
 fi
-( cd "$CHECKOUT" && ulimit -v $((1212 * 1024)) && exec timeout 120 "$folder/product/lmx" > "$folder/run.out" 2> "$folder/run.err" )
+# the tests that read files of the checkout ask for its root and its modules, as the draft's acceptance gave them (LMX_KERNEL_TEST_ROOT, LMX_KERNEL_TEST_MODULES: the paths of the kernel and the tests from the root, joined by semicolons)
+MODULES=$(cd "$CHECKOUT" && ls lmx-dev/kernel-3/kernel/*.lm2 lmx-dev/kernel-3/tests/*.lm2 | tr '\n' ';' | sed 's/;$//')
+( cd "$CHECKOUT" && ulimit -v $((1212 * 1024)) && exec env LMX_KERNEL_TEST_ROOT="$CHECKOUT" LMX_KERNEL_TEST_MODULES="$MODULES" LMX_KERNEL_TEST_CASE="$name" timeout 120 "$folder/product/lmx" > "$folder/run.out" 2> "$folder/run.err" )
 ran=$?
 if [ "$ran" = "$expected" ]; then result "PASS"; else result "FAIL exit $ran, expected $expected"; fi
 SH

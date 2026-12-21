@@ -1,0 +1,122 @@
+include: "<stddef.h>"
+
+# P0 builds the graph of what is written as it reads (kernel 2.0; design stage-2-parser, PORT step 2). The fields of an
+# open body wait in the scratch arena of the parse; a closed body is a Structure of the graph arena with its name rows.
+# Nothing stands beside the graph. The parser reads a data grammar and knows no TYPE: sys\fromLmx runs Builder over its
+# graph, value or tree.
+P0Support:
+    import: @layout
+    text_count_out_start_out_stop_to_int:
+        const: text :@char
+        count :size_t
+        @size_t: out_start out_stop
+        return: int
+        # the content of a string word whose marks are read (html/LMX_grammar.en.md#mix-overlay, "2.8.3 Marks inside strings"): of "...", L"...", a series of quotes or a
+        # block text; 0 where the word is no string
+        string_content:
+            if: count < 2U
+                return: 0
+            sign :char text[0]
+            fence :size_t 0U
+            while: fence < count && text[fence] = sign
+                fence := fence + 1U
+            if: (sign = '"' || sign = '\'' || sign = '=') && fence >= 3U && fence + fence <= count
+                size_t: start := fence, stop := count - fence
+                if: sign = '='
+                    # a block text: after its fence line, before the break of its closing one
+                    while: start < stop && Text\value\is_horizontal_space(text[start]) != 0
+                        start := start + 1U
+                    start := start + Text\source_byte_count_index\line_break_width_at(text count start)
+                    if: stop > start && text[stop - 1U] = '\n'
+                        stop := stop - 1U
+                    if: stop > start && text[stop - 1U] = '\r'
+                        stop := stop - 1U
+                    ---
+                out_start@ := start,
+                out_stop@ := stop
+                return: 1
+            quote :size_t 0U
+            if: sign = 'L'
+                quote := 1U
+            if: text[quote] != '"' || count < quote + 2U
+                return: 0
+            out_start@ := quote + 1U,
+            out_stop@ := count - 1U
+            return: 1
+    ---
+    text_byte_count_line_column:
+        const: text :@char
+        size_t: byte_count line column
+        return: size_t
+        offset_from_line_column:
+            size_t:
+                i := 0U
+                current_line := 1U
+                current_column := 1U
+            while: i < byte_count
+                if: current_line = line && current_column = column
+                    return: i
+                if: text[i] = '\r'
+                    current_line := current_line + 1U
+                    current_column := 1U
+                    if: i + 1U < byte_count && text[i + 1U] = '\n'
+                        i := i + 1U
+                    ---
+                else:
+                    if: text[i] = '\n'
+                        current_line := current_line + 1U
+                        current_column := 1U
+                    else:
+                        current_column := current_column + 1U
+                    ---
+                i := i + 1U
+            return: i
+    ---
+    text_byte_count_index_base_line_base_column_out_line_out_column:
+        const: text :@char
+        size_t: byte_count index base_line base_column
+        @size_t: out_line out_column
+        position_in_slice:
+            size_t:
+                line := base_line
+                column := base_column
+                stop := index
+            if: stop > byte_count
+                stop := byte_count
+            i :size_t 0U
+            while: i < stop
+                width :size_t Text\source_byte_count_index\line_break_width_at(text stop i)
+                if: width != 0U
+                    line := line + 1U
+                    column := 1U
+                    i := i + width
+                    continue
+                column := column + 1U
+                i := i + 1U
+            out_line@ := line,
+            out_column@ := column
+    ---
+    # The stream of P0 (P0-SCOPE steps 3 and 5): a source read line by line, whole or in parts. Each line has its level;
+    # an open level holds its body until it closes, and a closed body becomes the Structure or the record of its slot. A
+    # comment or a Mix mark waits for the item after it; a --- line or a line of dots alone waits for the level of the
+    # next line. A bracket group of several lines and a Mix mark are read by streams of their own, kept on a stack. A step
+    # answers step\*; a source that still arrives answers more where bytes are needed.
+    step:
+        stopped :int 0
+        advanced :int 1
+        ended :int 2
+        more :int 3
+        not_fence :int 4
+    phase:
+        top :int 0
+        layout :int 1
+        fence :int 2
+    event:
+        item :int 0
+        delimiter :int 1
+        block_string :int 2
+    # what a stream reads: the source, the content of a bracket group, or the document of a Mix mark
+    form:
+        source :int 0
+        group :int 1
+        mix :int 2

@@ -38,9 +38,13 @@ L1EmitExpr:
     take :size_t 0U
     # the index of the first cell written: a statement printed from its place in a list starts there (0 for a stream)
     from :size_t 0U
+    # the finished walk of the binding of the unit, and the root of the unit: a call bound to a method of the unit is written
+    # by the C name of its full path (section 7q); 0 where no binding is given, and then every call is written as before
+    calls :@BindingWalk 0
     # the declarations of the unit, given by the statement printer: a pointer to a record they declare is spelled with its name (H3)
     @KernelLmx: unit_declarations := 0, tls_registry := 0
     c_uses :@L1CUses 0
+    callee_root :@KernelLmx 0
     # the list of the operations of the unit, opened by the one who begins it and given to the writer as an actual (L1Graph\operation\open)
     operations :@OperationList 0
     return: @char
@@ -90,13 +94,16 @@ L1EmitExpr:
             return: "out of memory for an expression text"
         ---
         type_class:
-            return: "a TYPE argument of sizeof is a word, and a pointer TYPE begins with @: this argument is neither"
+            return: "a TYPE argument of sizeof is read by binding: with no binding log its class is not known, so an @ argument is refused"
         ---
         native_callback:
             return: "sys\\c\\callback needs the callback runtime of the bootstrap, which has no LMX description (section 7r)"
         ---
         zero_type:
             return: "sys\\c\\zero takes one foreign object TYPE c.T (L2 section 21)"
+        ---
+        not_type:
+            return: "the first actual of sys\\alignof and sys\\c\\zero is a TYPE in binding's log; this word is bound to another kind (section 7s)"
         ---
     ---
     # a refusal: the rule and the graph name of the node it refuses are written into the caller's records while they are
@@ -1011,6 +1018,8 @@ L1EmitExpr:
                 # sizeof of a TYPE is written as its C spelling (section 7r); a value argument is written as any call
                 if: n = 6U && L1Text\words\equals\text(chars n "sizeof") != 0
                     sized_class :int sizeof_form\class(value)
+                    if: sized_class = 2
+                        return: 1
                     if: sized_class = 1
                         return: sizeof_form\write(value was_deref)
                 if: n = 4U && chars[0] = 'c' && chars[1] = 'a' && chars[2] = 's' && chars[3] = 't'
@@ -1076,6 +1085,13 @@ L1EmitExpr:
                         return: refusal\refuse(rule\deref_call(), name)
                     if: L1Graph\slots\count(value) = 0U
                         return: refusal\refuse(rule\empty(), name)
+                    # the single-element wrappers are removed first (html/LMX_semantics.en.md:513 and :624): @( X ) with one element X is @X,
+                    # so a path to a method of the unit takes the address of its function (H10); the & and the brackets stay for a Frame place
+                    element :@KernelLmx single_element\unwrap(value)
+                    method_end :size_t group_path_address\of(element)
+                    if: method_end != 0U
+                        method_last :@@ L1Graph\slot_at\address(element method_end)
+                        return: path_address\write(last := method_last)
                     # the address of a bare name is &name: a name is no operation and gets no brackets (the rule of the one-Reader writer)
                     if: L1Graph\slots\count(value) = 1U
                         bare :@@ L1Graph\slot_at\address(value 0U)
@@ -1103,8 +1119,18 @@ L1EmitExpr:
                 if: operand_begin\check(name) != 0
                     return: 1
                 job\operands := job\operands + 1U
-                if: call_name\write(chars n name) != 0
-                    return: 1
+                bound :@BindingResult 0
+                if: calls != 0
+                    bound := Binding\walk_slot_to_ref_result\result(calls, cell)
+                if: bound != 0 && bound\noun = Binding\nouns\call && bound\kind = Binding\denotes\method
+                    callee :@char L1Callee\text(arena := arena, unit_body := callee_root, result := bound, refused_rule := refused_rule, refused_node := refused_node)
+                    if: callee = 0
+                        return: 1
+                    word\add(callee)
+                    Memory\address\free(callee)
+                else:
+                    if: call_name\write(chars n name) != 0
+                        return: 1
                 word\add("(")
                 return: push\body(3 value 0)
             # a name with a value that is no stream and no literal is no form of an expression
@@ -1250,22 +1276,28 @@ L1EmitExpr:
                 return: sys_call\at(list fifth)
             return: 0U
     ---
-    # whether the cell of a TYPE argument is a TYPE (section 7s): the class is read by the word, as sizeof reads it.
-    # 1 where it is a TYPE; 0 where it is refused with its rule, type_class
+    # whether the cell of a TYPE argument is a TYPE in binding's log (section 7s): the class is read by the word, as sizeof reads it.
+    # 1 where it is a TYPE; 0 where it is refused with its rule, which is type_class without a log and not_type where the log binds another kind
     type_argument:
         slot :@@
         return: int
         is:
-            # an argument whose name starts with @ is a pointer TYPE (the same reading as sizeof's class)
-            argument :@KernelLmx L1Graph\cell_name\lookup(arena slot)
-            if: argument != 0 && length(argument) > 0U && (cast: (int) ((cast: (@byte) argument\storage)[0])) = 64
-                return: 1
-            # a word is a TYPE or a place, both written as the C spelling of the word (a record, c.T or a system TYPE)
-            if: argument != 0 && length(argument) > 0U
-                first_byte :int (cast: (int) ((cast: (@byte) argument\storage)[0]))
-                if: (first_byte >= 65 && first_byte <= 90) || (first_byte >= 97 && first_byte <= 122) || first_byte = 95
+            if: calls = 0
+                # with no binding log an argument whose name starts with @ is a pointer TYPE (the same reading as sizeof's class)
+                argument :@KernelLmx L1Graph\cell_name\lookup(arena slot)
+                if: argument != 0 && length(argument) > 0U && (cast: (int) ((cast: (@byte) argument\storage)[0])) = 64
                     return: 1
-            refusal\refuse(rule\type_class(), 0)
+                # a word, with no log to say what it names: a TYPE or a place, both written as the C spelling of the word (a record, c.T or a system TYPE)
+                if: argument != 0 && length(argument) > 0U
+                    first_byte :int (cast: (int) ((cast: (@byte) argument\storage)[0]))
+                    if: (first_byte >= 65 && first_byte <= 90) || (first_byte >= 97 && first_byte <= 122) || first_byte = 95
+                        return: 1
+                refusal\refuse(rule\type_class(), 0)
+                return: 0
+            bound :@BindingResult Binding\walk_slot_to_ref_result\result(calls, slot)
+            if: bound != 0 && bound\kind = Binding\denotes\type
+                return: 1
+            refusal\refuse(rule\not_type(), 0)
             return: 0
     ---
     # the text of a sys form whose call is at call (section 7r): sys\alignof(T) is offsetof(struct { char c; T v; }, v); sys\c\zero(c.T)
@@ -1304,7 +1336,8 @@ L1EmitExpr:
                 return: 1
             return: operand_done\mark(0)
     ---
-    # the class of the first actual of sizeof (section 7r): 1 where it is a TYPE (a pointer TYPE begins with @), 0 where it is a value
+    # the class of the first actual of sizeof (section 7r): 1 where binding reads it as a TYPE, 0 where it is a value, and 2 where it is an
+    # @ TYPE with no binding log to read its class (refused with its rule). The class comes from binding, not from the @ alone
     sizeof_form:
         value :@KernelLmx
         was_deref :int
@@ -1316,8 +1349,13 @@ L1EmitExpr:
             child_name :@KernelLmx L1Graph\cell_name\lookup(arena child_slot)
             if: child_name = 0 || length(child_name) = 0U
                 return: 0
-            # an argument that starts with @ is a pointer TYPE, of the size and alignment of a pointer either way (L1 semantics is ours)
-            if: (cast: (int) ((cast: (@byte) child_name\storage)[0])) = 64
+            if: calls = 0
+                # with no binding log an argument that starts with @ is a pointer TYPE, of the size and alignment of a pointer either way (L1 semantics is ours)
+                if: (cast: (int) ((cast: (@byte) child_name\storage)[0])) = 64
+                    return: 1
+                return: 0
+            bound :@BindingResult Binding\walk_slot_to_ref_result\result(calls, child_slot)
+            if: bound != 0 && bound\kind = Binding\denotes\type
                 return: 1
             return: 0
         ---
@@ -1354,11 +1392,56 @@ L1EmitExpr:
                             if: sys_write\write(job\list start form_at) != 0
                                 failed := 1
                         else:
-                            one\step(cell)
+                            # a path of the unit that ends in a call of a method is written at that call, its cells are skipped (section 7q)
+                            call_at :size_t path_call\of(list := job\list, start := start)
+                            if: call_at != 0U
+                                job\at := call_at + 1U
+                                call_cell :@@ L1Graph\slot_at\address(job\list call_at)
+                                one\step(call_cell)
+                            else:
+                                # an @ path of the unit that ends in a method that is not called is the address of its function (H10)
+                                address_at :size_t path_address\of(list := job\list, start := start)
+                                if: address_at != 0U
+                                    job\at := address_at + 1U
+                                    address_cell :@@ L1Graph\slot_at\address(job\list address_at)
+                                    if: path_address\write(last := address_cell) != 0
+                                        failed := 1
+                                else:
+                                    one\step(cell)
             ---
             return: 0
         ---
     ---
+    # the index of the call bound to a method at the end of the path that starts at start in list, or 0 where there is none. The path
+    # is a plain word, then steps and plain words, then the call (section 7q); a Structure cell that is no bound method ends the scan
+    path_call:
+        list :@KernelLmx
+        start :size_t
+        return: size_t
+        of:
+            if: calls = 0
+                return: 0U
+            count :size_t L1Graph\slots\count(list)
+            if: start >= count || count - start < 3U
+                return: 0U
+            first :@@ L1Graph\slot_at\address(list start)
+            if: plain_word\check(first) = 0
+                return: 0U
+            k :size_t (start + 1U)
+            while: k + 1U < count
+                step :@@ L1Graph\slot_at\address(list k)
+                step_name :@KernelLmx L1Graph\cell_name\lookup(arena step)
+                if: step_name = 0 || length(step_name) != 1U || (cast: (int) ((cast: (@byte) step_name\storage)[0])) != 92
+                    return: 0U
+                cell :@@ L1Graph\slot_at\address(list k + 1U)
+                bound :@BindingResult Binding\walk_slot_to_ref_result\result(calls, cell)
+                if: bound != 0 && bound\noun = Binding\nouns\call && bound\kind = Binding\denotes\method
+                    return: k + 1U
+                if: plain_word\check(cell) = 0
+                    return: 0U
+                k := k + 2U
+            return: 0U
+        ---
     # the list of the element of a group that holds one element: a group of one element is that element, so the wrappers are
     # removed until an atom, an empty or a multi-field group is reached (html/LMX_semantics.en.md:513 and :624): (((X))) is X
     single_element:
@@ -1377,6 +1460,118 @@ L1EmitExpr:
                     current := only_value
             return: current
         ---
+    ---
+    # the index of the last word of a path of a method of the unit written without its @, when the path is the whole list: a plain
+    # word, then steps and plain words, the last word bound as a Structure by name (not called); 0 where the list is not such a path
+    # (H10, the element of a group: html/LMX_semantics.en.md:513 and :624)
+    group_path_address:
+        list :@KernelLmx
+        return: size_t
+        of:
+            if: calls = 0
+                return: 0U
+            count :size_t L1Graph\slots\count(list)
+            if: count < 3U
+                return: 0U
+            first :@@ L1Graph\slot_at\address(list 0U)
+            if: plain_word\check(first) = 0
+                return: 0U
+            size_t: k := 1U
+            while: k + 1U < count
+                @@: step word
+                step := L1Graph\slot_at\address(list k)
+                word := L1Graph\slot_at\address(list k + 1U)
+                if: path_part\check(step) = 0 || path_part\check(word) = 0 || plain_word\check(word) = 0
+                    return: 0U
+                step_name :@KernelLmx L1Graph\cell_name\lookup(arena step)
+                if: length(step_name) != 1U || (cast: (int) ((cast: (@byte) step_name\storage)[0])) != 92
+                    return: 0U
+                k := k + 2U
+            if: k != count
+                return: 0U
+            end_cell :@@ L1Graph\slot_at\address(list count - 1U)
+            bound :@BindingResult Binding\walk_slot_to_ref_result\result(calls, end_cell)
+            if: bound != 0 && bound\noun = Binding\nouns\name && bound\kind = Binding\denotes\structure
+                return: count - 1U
+            return: 0U
+        ---
+    ---
+    ---
+    # the index of the last word of the @ path that starts at start in list when the path is the address of a method of the unit: a word that
+    # starts with @, then steps and plain words, the last one bound as a Structure by name (not called). 0 where the cells are no such path (H10)
+    path_address:
+        list :@KernelLmx
+        start :size_t
+        last :@@
+        return: size_t
+        of:
+            if: calls = 0
+                return: 0U
+            count :size_t L1Graph\slots\count(list)
+            if: start + 2U >= count
+                return: 0U
+            first :@@ L1Graph\slot_at\address(list start)
+            first_name :@KernelLmx L1Graph\cell_name\lookup(arena first)
+            if: first_name = 0 || length(first_name) < 2U || (cast: (@char) first_name\storage)[0] != '@' || plain_word\check(first) = 0
+                return: 0U
+            size_t: k := start + 1U, end_at := 0U
+            while: k + 1U < count
+                @@: step word
+                step := L1Graph\slot_at\address(list k)
+                word := L1Graph\slot_at\address(list k + 1U)
+                if: path_part\check(step) = 0 || path_part\check(word) = 0 || plain_word\check(word) = 0
+                    return: 0U
+                step_name :@KernelLmx L1Graph\cell_name\lookup(arena step)
+                if: length(step_name) != 1U || (cast: (int) ((cast: (@byte) step_name\storage)[0])) != 92
+                    return: 0U
+                end_at := k + 1U
+                k := k + 2U
+            if: end_at = 0U
+                return: 0U
+            end_cell :@@ L1Graph\slot_at\address(list end_at)
+            bound :@BindingResult Binding\walk_slot_to_ref_result\result(calls, end_cell)
+            if: bound != 0 && bound\noun = Binding\nouns\name && bound\kind = Binding\denotes\structure
+                return: end_at
+            return: 0U
+        ---
+        # the C name of the function whose address the path ending at last holds, as an operand; 1 where refused
+        write:
+            bound :@BindingResult Binding\walk_slot_to_ref_result\result(calls, last)
+            if: operand_begin\check(0) != 0
+                return: 1
+            callee :@char L1Callee\reference(arena := arena, unit_body := callee_root, result := bound, refused_rule := refused_rule, refused_node := refused_node)
+            if: callee = 0
+                return: 1
+            word\add(callee)
+            Memory\address\free(callee)
+            return: operand_done\mark(0)
+    ---
+    # a name cell with no Structure value and no step: the first word of a path
+    plain_word:
+        cell :@@
+        return: int
+        check:
+            name :@KernelLmx L1Graph\cell_name\lookup(arena cell)
+            if: name = 0 || length(name) = 0U
+                return: 0
+            if: length(name) = 1U && (cast: (int) ((cast: (@byte) name\storage)[0])) = 92
+                return: 0
+            value :@KernelLmx cell@
+            if: value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            return: 1
+    ---
+    # a cell that may stand inside a path: a step, or a plain word
+    path_part:
+        cell :@@
+        return: int
+        check:
+            name :@KernelLmx L1Graph\cell_name\lookup(arena cell)
+            if: name = 0 || length(name) = 0U
+                return: 0
+            if: length(name) = 1U && (cast: (int) ((cast: (@byte) name\storage)[0])) = 92
+                return: 1
+            return: plain_word\check(cell)
     ---
     # the text of the stream of body, without brackets around it: 0 when a form is refused or the memory is out
     expr_text:

@@ -1063,6 +1063,10 @@ layout:
         graph_type :@KernelLmx
         # the TYPE of the place that graph_place reads, as text, where the place is an input that a call leaves out (graph_input): 0 where graph_type holds it
         graph_text :@LowerText
+        # the module that declared the alias that aliased found last (its typedef is named by it: two modules may hold an alias of one name)
+        alias_owner :@KernelLmx
+        # where the text of a TYPE starts in the text being written (aliased_tail rewrites it from there)
+        type_mark :size_t
         # the method that a path names and does not call (`@(PlacesCheck\pair\sum)`): its address is the address of its C function; 0 where the path names none
         method_ref :@KernelLmx
         # the TYPE of the Array that a declaration cell heads (a declaration the Builder did not admit as a record), given to array_local: 0 where the cell is a record that holds its own TYPE

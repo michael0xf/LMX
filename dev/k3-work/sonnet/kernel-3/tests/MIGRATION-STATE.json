@@ -190,21 +190,6 @@
       "currentFileSha256": "44dec3b3b972e948b106de5e6d00358f3be63db297a6885c4f6e30571ea6abf8"
     },
     {
-      "path": "lmx-dev/kernel-3/tests/l1_binding_jump.lm2",
-      "selectedSourceLiterals": [
-        {
-          "offset": 2960,
-          "sourceSha256": "4a1f010921dfedb3fb5dffe566ffb1fb3ea3d5613405976f13dac097cf9213b5"
-        },
-        {
-          "offset": 6645,
-          "sourceSha256": "23c2848b5f98c8fbfaa532e9b76bdc912596250a179bb91d8047eab474e31bc8"
-        }
-      ],
-      "notes": [],
-      "currentFileSha256": "099221f7615e00b35dc0a9905577f02b7e45bbf1ad4ccc175946f6a9e12ca53b"
-    },
-    {
       "path": "lmx-dev/kernel-3/tests/forms.lm2",
       "selectedSourceLiterals": [
         {
@@ -459,21 +444,6 @@
       ],
       "notes": [],
       "currentFileSha256": "d984cdb8a06be094731097bf935898cdba5ff42a749a606ce038947c60a6a4e7"
-    },
-    {
-      "path": "lmx-dev/kernel-3/tests/l1_control_flow.lm2",
-      "selectedSourceLiterals": [
-        {
-          "offset": 3032,
-          "sourceSha256": "4a1f010921dfedb3fb5dffe566ffb1fb3ea3d5613405976f13dac097cf9213b5"
-        },
-        {
-          "offset": 4680,
-          "sourceSha256": "9eee273cae53323fe68f7919914b854f1f4aeb6531aff8dfd862e9865cf37f1a"
-        }
-      ],
-      "notes": [],
-      "currentFileSha256": "ddfaff2f7c6ff7d0bb221c16a2d0438a28c76ac95b2a746ce75039c3a3c7c312"
     },
     {
       "path": "lmx-dev/kernel-3/tests/l1_callee.lm2",

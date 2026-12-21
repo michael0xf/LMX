@@ -268,7 +268,17 @@ L1EmitDecl:
                         return: refusal\refuse(rule\spelling(), owner\of(arena current name))
                     base := (cast: (@char) spelled\storage)
                     base_size := length(spelled)
-            if: by_record = 0
+            # a return type (name given): the reader gives its TYPE as a Frame `@` for each level, the word or the door as the operand of the
+            # last one, so the head is only the mark; the written TYPE is read from the cell (L1Graph written_type)
+            if: by_record = 0 && (name != 0 || L1Graph\written_name\of(arena := arena, cell := current) != 0)
+                @KernelLmx: result_written := L1Graph\written_type\read(arena := arena, cell := current, steps := @steps)
+                if: result_written = 0
+                    base := "void"
+                    base_size := 4U
+                if: result_written != 0
+                    base := (cast: (@char) result_written\storage)
+                    base_size := length(result_written)
+            if: by_record = 0 && name = 0 && L1Graph\written_name\of(arena := arena, cell := current) = 0
                 steps := L1Graph\pointer_depth\leading(arena head)
                 base := (cast: (@char) head\storage) + steps
                 base_size := length(head) - steps
@@ -276,6 +286,7 @@ L1EmitDecl:
                 if: base_size = 0U
                     base := "void"
                     base_size := 4U
+            if: by_record = 0
                 # a door name c.T is the foreign C type T, written without its door (L1_spec section 21)
                 if: base_size > 2U && base[0] = 'c' && base[1] = '.'
                     base := base + 2U

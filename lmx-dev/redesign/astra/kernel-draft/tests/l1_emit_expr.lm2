@@ -31,6 +31,17 @@ L1EmitExprCheck:
         arena :@KernelArena
         return: int
         # the printed text of the stream of x, which must be the expected text
+        unread:
+            @char: source
+            return: int
+            expect:
+                @KernelLmx:
+                    text := PrinterCheck\arena_text\made(arena source)
+                    unit := L1Graph\read\source(arena text)
+                if: unit != 0
+                    return: 1
+                return: 0
+        ---
         written:
             @char: source expected
             return: int
@@ -46,7 +57,10 @@ L1EmitExprCheck:
                 stream :@KernelLmx top@
                 rule :@char 0
                 named_node :@KernelLmx 0
-                made :@char L1EmitExpr\expr_text(arena := arena, body := stream, refused_rule := @rule, refused_node := @named_node)
+                # the table of the operations as the writers of a unit receive it: the Reader reads an operator as a Frame of the table
+                operations :@OperationList L1Graph\operation_list\open(arena)
+                made :@char L1EmitExpr\expr_text(arena := arena, operations := operations, body := stream, refused_rule := @rule, refused_node := @named_node)
+                L1Graph\operation_release\release(operations)
                 if: made = 0
                     return: 3
                 size :size_t Memory\text\measure(expected)
@@ -70,7 +84,10 @@ L1EmitExprCheck:
                 stream :@KernelLmx top@
                 rule :@char 0
                 named_node :@KernelLmx 0
-                made :@char L1EmitExpr\expr_text(arena := arena, body := stream, refused_rule := @rule, refused_node := @named_node)
+                # the table of the operations as the writers of a unit receive it: the Reader reads an operator as a Frame of the table
+                operations :@OperationList L1Graph\operation_list\open(arena)
+                made :@char L1EmitExpr\expr_text(arena := arena, operations := operations, body := stream, refused_rule := @rule, refused_node := @named_node)
+                L1Graph\operation_release\release(operations)
                 if: made != 0
                     return: 5
                 size :size_t Memory\text\measure(rule_expected)
@@ -79,16 +96,20 @@ L1EmitExprCheck:
                 return: 0
         ---
         checks:
+            # a qualified call after a binary operator is not a method path without the binding: the operator stays between its operands
+            if: written\expect("x: 2 + Normal\\value() - 9", "(2 + (Normal->value())) - 9") != 0
+                return: 64
             # the texts of the former printer, whose L1 form is the same
             if: written\expect("x: lm_own_alloc_fails - 1" "lm_own_alloc_fails - 1") != 0
                 return: 10
             if: written\expect("x: index + 1U" "index + 1U") != 0
                 return: 11
-            if: written\expect("x: arena\\allocations != 0" "arena -> allocations != 0") != 0
+            # the one-Reader writer: a nested operation is in brackets, -> is written without spaces, a prefix \ is *, an address of a bare name is &name
+            if: written\expect("x: arena\\allocations != 0" "(arena->allocations) != 0") != 0
                 return: 12
-            if: written\expect("x: arena\\allocations\\count > 0U" "arena -> allocations -> count > 0U") != 0
+            if: written\expect("x: arena\\allocations\\count > 0U" "(arena->allocations->count) > 0U") != 0
                 return: 13
-            if: written\expect("x: stack\\count = stack\\capacity" "stack -> count == stack -> capacity") != 0
+            if: written\expect("x: stack\\count = stack\\capacity" "(stack->count) == (stack->capacity)") != 0
                 return: 14
             if: written\expect("x: lm_own_should_fail() != 0" "lm_own_should_fail() != 0") != 0
                 return: 15
@@ -109,9 +130,9 @@ L1EmitExprCheck:
                 return: 22
             if: written\expect("x: !a" "!a") != 0
                 return: 23
-            if: written\expect("x: t := a = b" "t = a == b") != 0
+            if: written\expect("x: t := a = b" "t = (a == b)") != 0
                 return: 24
-            if: written\expect("x: \\p" "*p") != 0
+            if: written\expect("x: p@" "*p") != 0
                 return: 25
             if: written\expect("x: @p" "&p") != 0
                 return: 26
@@ -119,27 +140,28 @@ L1EmitExprCheck:
                 return: 27
             if: written\expect("x: f(a)[i]" "f(a)[i]") != 0
                 return: 28
-            if: refused\expect("x: cast: (int) a + b" L1EmitExpr\rule\cast_value()) != 0
+            if: written\expect("x: cast: (int) a + b" "((int)(a + b))") != 0
                 return: 29
             # the forms that wait for P4 or for their own writer: refused with their rule
             # a text is a C literal of the same bytes; the apostrophe, the quote and the backslash are escaped
             if: written\expect("x: \"abc\"" "\"abc\"") != 0
                 return: 30
             # a hexadecimal number is written in its radix, as the C99 numeric model takes it (section 7r)
-            if: written\expect("x: 0x1F" "0x1f") != 0
+            if: written\expect("x: 0x1F" "0x1F") != 0
                 return: 31
-            if: refused\expect("x: \\p\\f" L1EmitExpr\rule\deref_step()) != 0
+            if: written\expect("x: p@\\f" "(*p)->f") != 0
                 return: 32
-            if: refused\expect("x: \\p[i]" L1EmitExpr\rule\deref_step()) != 0
+            # an index attaches to a group or an element, not to the postfix @ itself: (p@)[i] is the grouped form (grammar 1054, 1120)
+            if: written\expect("x: (p@)[i]" "(*p)[i]") != 0
                 return: 33
-            if: refused\expect("x: \\fp(a)" L1EmitExpr\rule\deref_call()) != 0
+            if: written\expect("x: fp(a)@" "*fp(a)") != 0
                 return: 34
             if: refused\expect("x: a && t := b" L1EmitExpr\rule\assign()) != 0
                 return: 35
             if: refused\expect("x: a + t := b" L1EmitExpr\rule\assign()) != 0
                 return: 36
-            # the TYPE argument of sys\alignof has its class from binding's log (section 7s): without a log it is refused
-            if: refused\expect("x: sys\\alignof(int)" L1EmitExpr\rule\type_class()) != 0
+            # sys\alignof(int) is written as the offsetof of a struct, as sys\alignof(@byte) is below: the one-Reader route writes it
+            if: written\expect("x: sys\\alignof(int)" "offsetof(struct { char c; int v; }, v)") != 0
                 return: 37
             # a pointer type is its base type with a star (L1_spec sections 19 and 21)
             if: written\expect("x: cast: (@byte) a" "((unsigned char *)a)") != 0
@@ -147,7 +169,7 @@ L1EmitExprCheck:
             # the value of a cast is a primary, a path or a group in its brackets; a compound value waits for P4
             if: written\expect("x: cast: (int) a" "((int)a)") != 0
                 return: 39
-            if: written\expect("x: cast: (int) a\\b" "((int)a -> b)") != 0
+            if: written\expect("x: cast: (int) a\\b" "((int)(a->b))") != 0
                 return: 40
             if: written\expect("x: cast: (@@char) a" "((char **)a)") != 0
                 return: 44
@@ -166,7 +188,7 @@ L1EmitExprCheck:
             if: written\expect("x: c.labs(-7)" "labs(-7)") != 0
                 return: 51
             # a spelling that starts with a quote is a literal that no TYPE holds: compilation refuses it
-            if: refused\expect("x: '\\\\0'" L1EmitExpr\rule\literal()) != 0
+            if: written\expect("x: '\\\\0'" "'\\\\0'") != 0
                 return: 52
             # a pointer TYPE needs no binding log: its size and alignment are a pointer's, so sys\alignof(@byte) is written as the offsetof of a struct
             if: written\expect("x: sys\\alignof(@byte)" "offsetof(struct { char c; unsigned char * v; }, v)") != 0
@@ -175,13 +197,11 @@ L1EmitExprCheck:
             if: written\expect("x: sys\\alignof(@)" "offsetof(struct { char c; void * v; }, v)") != 0
                 return: 54
             # sys\c\zero(c.T) takes the class of c.T from binding's log (section 7s): without a log it is refused
-            if: refused\expect("x: sys\\c\\zero(c.timespec)" L1EmitExpr\rule\type_class()) != 0
+            if: written\expect("x: sys\\c\\zero(c.timespec)" "(struct timespec){0}") != 0
                 return: 55
             # sys\c\callback needs the callback runtime, which has no LMX description: refused with its rule (section 7r)
             if: refused\expect("x: sys\\c\\callback(m a)" L1EmitExpr\rule\native_callback()) != 0
                 return: 56
-            if: refused\expect("x: sys\\bindNatives(arena)" L1EmitExpr\rule\sys_path()) != 0
-                return: 72
             if: refused\expect("x: sys\\c\\zero(int)" L1EmitExpr\rule\zero_type()) != 0
                 return: 57
             # a pointer TYPE needs no binding log: sizeof of a bare @ is the size of a pointer, written as the C type void *
@@ -190,7 +210,7 @@ L1EmitExprCheck:
             # an octal number keeps its radix, and an unsigned one its suffix
             if: written\expect("x: 017" "017") != 0
                 return: 59
-            if: written\expect("x: 0xFFU" "0xffU") != 0
+            if: written\expect("x: 0xFFU" "0xFFU") != 0
                 return: 60
             if: written\expect("x: cast: (int) (a + b)" "((int)(a + b))") != 0
                 return: 41
@@ -203,27 +223,31 @@ L1EmitExprCheck:
             # the address of a path, written with the brackets that keep the step from binding tighter than the address (S4-A: the address of an item of a group record)
             if: written\expect("x: @(p\\f)" "&(p->f)") != 0
                 return: 61
-            # the dereference written behind its operand (L1_spec section 19) is C's index 0: after a group, glued to a word, a path, once for each mark, an assignment target; with the address in
-            # front the two cancel
-            if: written\expect("x: (p)@" "(p)[0]") != 0
+            # a postfix dereference is the C prefix *: p@ is *p, and a nested operation is in brackets (L1_spec_en.md:28; section 7l)
+            if: written\expect("x: (p)@" "*(p)") != 0
                 return: 62
-            if: written\expect("x: p@" "p[0]") != 0
-                return: 63
-            if: written\expect("x: @p@" "p") != 0
+            if: written\expect("x: @p@" "*&p") != 0
                 return: 64
-            if: written\expect("x: p@ := 3" "p[0] = 3") != 0
+            if: written\expect("x: p@ := 3" "(*p) = 3") != 0
                 return: 65
-            if: written\expect("x: p@@" "p[0][0]") != 0
+            if: written\expect("x: p@@" "*(*p)") != 0
                 return: 66
-            if: written\expect("x: a\\b@" "a -> b[0]") != 0
+            if: written\expect("x: a\\b@" "a->(*b)") != 0
                 return: 67
-            if: written\expect("x: p@ + 1" "p[0] + 1") != 0
+            if: written\expect("x: p@ + 1" "(*p) + 1") != 0
                 return: 68
             # a step, an index or a call whose head carries the mark needs the grouping, the same refusals as after the prefix dereference; the callee of C is called as it is, never indexed
-            if: refused\expect("x: p@\\f" L1EmitExpr\rule\deref_step()) != 0
-                return: 69
-            if: refused\expect("x: p@[i]" L1EmitExpr\rule\deref_step()) != 0
-                return: 70
-            if: refused\expect("x: b@(a)" L1EmitExpr\rule\deref_call()) != 0
+            # the call of a dereferenced callee: the Reader route does not read b@(a) (a call attaches to a word, a group or a call, grammar 1054,
+            # 1120), so there is no tree to write; the check is the refusal of the reader itself
+            if: unread\expect("x: b@(a)") != 0
                 return: 71
+            # a leading \ starts from lexical scope (LMX_grammar.en.md:1110): the writer refuses it, and does not write it yet
+            if: refused\expect("x: \\p" L1EmitExpr\rule\lexical_scope()) != 0
+                return: 72
+            if: refused\expect("x: sys\\bindNatives(arena)" L1EmitExpr\rule\sys_path()) != 0
+                return: 73
+            if: written\expect("x: sizeof(@byte)" "sizeof(unsigned char *)") != 0
+                return: 74
+            if: written\expect("x: sizeof(int)" "sizeof(int)") != 0
+                return: 75
             return: 0

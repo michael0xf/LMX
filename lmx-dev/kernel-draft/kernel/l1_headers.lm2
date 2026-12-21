@@ -617,6 +617,12 @@ L1Headers:
                 head := L1Graph\declaration_head\of(arena at)
                 if: head = 0 || L1Graph\declaration_type\record(arena at) != 0
                     return: 0
+                # a pointer TYPE whose head is only the mark (the reader gives `@T` as a Frame `@` over T): the word is the written TYPE
+                if: L1Graph\pointer_depth\leading(arena head) = length(head)
+                    size_t: marks := 0U
+                    head := L1Graph\written_type\read(arena := arena, cell := at, steps := @marks)
+                    if: head = 0
+                        return: 0
                 if: Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\characters(arena)
                     return: 0
                 return: L1Headers\words\word\of(arena state (cast: (@char) head\storage) length(head))

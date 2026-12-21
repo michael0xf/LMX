@@ -37,3 +37,9 @@ stacks:
 1094 l_Names_name_index_address_find_10570ed9e81fd241 > l_Names_arena_address_row_find_1088f4b89df623b3 > l_Names_arena_address_lookup_1735bcae148265ef > l_Names_arena_slot_lookup_8783aa280e3cc2e5 > l_Printer_arena_place_field_3beeca4ea3bc28f8 > l_Walk_state_container_cell_size_to_int_be_43587971f71219a3 > l_Walk_state_slot_text_to_int_hidden_ce955d4de9ed70de
 873 l_Types_arena_bytes_description_get_d95b1510575c2650 > l_Types_arena_spelling_system_6b100e4caf98612d > l_Builder_arena_word_base_f704c711b4335f0d > l_Builder_arena_head_status_to_ref_lmx_cla_5a193d830fdc095b > l_Walk_state_container_cell_size_to_int_be_43587971f71219a3 > l_Walk_state_slot_text_to_int_hidden_ce955d4de9ed70de > l_Walk_state_slot_text_to_int_bind_write_14fdd2c93ecfcfd9
 ```
+
+## Source review of pair 1176
+
+`layout.lm2:15–17` defines the 24-byte `KernelLmx` as `parent` pointer, `length`, `storage` pointer. `GraphTool\arena_item\kind` maps `roots\meta` to family 33, and `Types.start` constructs that meta description for `sizeof(KernelLmx)`. In `GraphTool\arena_pairs_address_address\record`, the whole-object path recognizes family 42 and family 32 of `sizeof(KernelLmx)`, but not family 33; the latter falls through to `Memory\left_right_count\compare(one two width)`. Thus the first and third differing 8-byte words are at `parent` and `storage` offsets for the 24-byte KernelLmx layout. This identifies a raw-address comparison in this case; it does not determine whether the generated copy has correctly relocated the pointers.
+
+Next distinguishing check: inspect each object's parent and storage against the appropriate original or fresh arena and compare the objects reached through the existing graph pairing rules. This determines whether the failure is solely the comparator or also a writer relocation defect. Do not treat a change to the comparator as proof of correct relocation.

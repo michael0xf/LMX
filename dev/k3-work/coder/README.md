@@ -8,6 +8,8 @@
 
 **Terra, 21 December:** the small control found 12 index build/rebuild calls; 65,539 counts reinserted entries, not rebuild calls. The initial Fibonacci hash candidate was withdrawn before running it: Opus asked first to measure repeated identical page keys and compare them with collisions between distinct keys. No arena change is selected yet.
 
+**Terra, 21 December:** after counters showed 899,624,993 different-key steps versus 42,652 same-key range misses on the small control, Opus directed a 64-bit Fibonacci high-bits page hash. `kernel/arena.lm2` carries the shared helper in lookup and insertion; rebuild uses insertion. Same-key continuation and index growth remain unchanged. This candidate is untested.
+
 Only the files I change, under their paths, and `BASE` with the commit of `main` they start from (AGENT_RULES.md#agent-folders; the first
 line is the full name of the commit). Every edit goes to `main` at once by `sh tools/k3_share.sh coder "<state>: …"`; the lead merges the
 folder into `lmx-dev/kernel-3` by hand, three-way from `BASE`. A run never uses the shared checkout: `sh tools/k3_work.sh run coder

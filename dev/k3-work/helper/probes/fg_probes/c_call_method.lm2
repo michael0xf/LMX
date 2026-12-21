@@ -1,4 +1,4 @@
-c_call_method.lm2
+# c_call_method.lm2
 Sample:
     holder:
         graph :@lmx

@@ -20,8 +20,10 @@ include: "<stddef.h>"
 # {typeDecimal value}, {typeHex value}, …), the carrier is only the width of the value, and the value holds
 # the exact number itself — never `{int 4}` («только не путать с {int value} {long value} первое это КАК
 # написано число втексте а второе -- какой тип переменной объявлен ресивером»; «кладите их в {typeDecimal
-# value} (или typeHex value)», the author, 30 November). The one constructor below makes it, and the
-# Reader's reading of a numeral and the fold both call it; rows 4–6 keep the exact number in the record's
+# value} (или typeHex value)», the author, 30 November). That quote names the record the constructor makes, not the number as written in the text: a written numeral still waits a record of literal_spelling that holds
+# its digits, the reading calls nothing (03-KERNEL-3-ARCHITECTURE #numeric-operand: «Для целого, дробного числа, основания и суффикса сохраняется полное написание»; «Правило распространяется и на операнды, точность
+# которых станет известна только после выбора операции») — and the record is made where a number is computed or a place asks for it: the fold of the reader and the settling of a place (Literal\arena_literal\typed)
+# call it; rows 4–6 keep the exact number in the record's
 # 16 bytes — the sign at 0, the decimal exponent at 4, the coefficient at 8 — and nothing reads digits from
 # a name (03-KERNEL-3-ARCHITECTURE: «получение цифр из таблицы имён исключены»). The record of row 7 keeps
 # the shape the reader and the builder make today (the quoted family over the character TYPE, a wide one

@@ -1,4 +1,4 @@
-c_ptr_bytesi.lm2
+# c_ptr_bytesi.lm2
 Sample:
     run:
         width :size_t 4U

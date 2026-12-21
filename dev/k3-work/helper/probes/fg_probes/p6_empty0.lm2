@@ -1,4 +1,4 @@
-p6_empty0.lm2
+# p6_empty0.lm2
 Sample:
     run:
         empty :[0]int

@@ -1,4 +1,4 @@
-c_data_path_declared.lm2
+# c_data_path_declared.lm2
 Sample:
     run:
         data :int 0

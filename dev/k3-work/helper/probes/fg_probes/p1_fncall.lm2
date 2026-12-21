@@ -1,4 +1,4 @@
-p1_fncall.lm2
+# p1_fncall.lm2
 Sample:
     run:
         x :int fncall(add 1 2)

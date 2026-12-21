@@ -1,4 +1,4 @@
-c_ptr_cast.lm2
+# c_ptr_cast.lm2
 Sample:
     run:
         slot :size_t 0U

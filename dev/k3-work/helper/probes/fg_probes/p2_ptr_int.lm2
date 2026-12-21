@@ -1,4 +1,4 @@
-p2_ptr_int.lm2
+# p2_ptr_int.lm2
 Sample:
     run:
         p :@ (int @x)

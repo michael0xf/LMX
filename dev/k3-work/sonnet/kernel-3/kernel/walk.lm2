@@ -5310,7 +5310,7 @@ Walk:
                 return: Walk\state_form_to_int\note(state "graph_place_cell")
             if: place_type = 0 && place_text = 0
                 return: Walk\state_form_to_int\note(state "graph_place_none")
-            read_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_to_ref")
+            read_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_method_input_to_ref")
             graph_call :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "item_to_ref_lmx" "program")
             current_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Thread" "ref_lmx")
             if: read_call = 0
@@ -5371,7 +5371,12 @@ Walk:
                         child := child\parent
                         climbed := climbed + 1U
                     number := Records\arena_list_child_to_size_t\position(arena child\parent child)
-                if: LowerOut\text_number_to_int\write(text number) != 0 || LowerOut\text_word_to_int\add(text "U)") != 0
+                if: LowerOut\text_number_to_int\write(text number) != 0 || LowerOut\text_word_to_int\add(text "U, ") != 0
+                    return: 2
+                # the place may be missing from the graph: the read says so loudly, with the method and the input it was made for
+                if: Walk\state_text_to_int\graph_names(state text) != 0
+                    return: 2
+                if: LowerOut\text_char_to_int\put(text ')') != 0
                     return: 2
                 if: step + 1U < depth
                     if: LowerOut\text_word_to_int\add(text ", ") != 0

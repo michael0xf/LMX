@@ -741,6 +741,17 @@ layout:
         # 1 where the cell holds an integer that no TYPE has chosen (OPEN-NUMBER-1217): a number written with no suffix, or a result of the fold of the reader that is named by its digits alone; the place
         # that receives it gives it its TYPE (the right side of an assignment), as the operation that takes it gives it the first TYPE that holds its value
         bare :int
+    # the names that the cells of a list of the CODE declare, by name: the cell of the list that the index was made for, and for each name the cells (in the order of the list) that hold a declaration of it: a record or
+    # a declaration under that name, or a block that declares it among its members (a modifier holds declarations of its own, read as cells of the list that holds it). A query asks for the first of them before the cell
+    # where the name is used; so that a list of a thousand statements is read once, and not once for every name that a statement uses. entries: key (the name), cell (its number in the list), next (the entry that stands
+    # after it in the bucket, in the order of the cells); heads: the first entry of each bucket
+    ScopeIndex:
+        container :@KernelLmx
+        keys :@@, cells :@size_t, next :@size_t, heads :@size_t
+        count :size_t, room :size_t, buckets :size_t
+        # 1 where the index is complete, 0 where it could not be made (the scan reads the list as it did)
+        ready :int
+        age :size_t
     # the state of a walk over the graph the one-pass reader wrote: the table of the signs and the names of the operations (which only say the use and the priority of a head), the list
     # the statement being walked stands in and its position in it, the group that holds the method (its DATA is seen whole), the name being looked for and the TYPE found for it, a stack
     # of cells for the TYPEs of the operands of the operation being walked (no TYPE is kept in a table), and the first form the walk does not write yet, 0 where none was met
@@ -787,6 +798,9 @@ layout:
         # the work list of the unit: the methods that the calls written so far name, each once (Walk reached), the cells of an array of pointers to their Structures; the unit writes the methods that stand on it
         reach :@@
         reach_count :size_t, reach_room :size_t
+        # the indexes of the names that the lists of the CODE declare (Walk state_container_to_ref_index): a few, the lists the walk is in and those that hold it; scope_age says which was used last
+        scopes :@ScopeIndex
+        scope_age :size_t
         # the last step with an index that the TYPE walk of a path walked: 1 where its element is a record by value (the next step then needs the address of it), and the member it indexed
         byvalue :int
         byvalue_name :@KernelLmx

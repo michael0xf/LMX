@@ -176,6 +176,13 @@ Writer:
             at :size_t form\written
             role :int form\role
             if: role = Writer\role\document
+                # a field of the root that begins with a dot standing alone would start its line as a level: after an atom or a literal before it, it follows that
+                # field on the same line, after a comma (the Reader reads the fields of one form so); after a head or a comment it keeps its line
+                if: at != 0U
+                    if: (Printer\arena_place\field(state\page\arena (cast: (@@) form\node\storage) + (at - 1U)) = Printer\field\atom || Printer\arena_place\field(state\page\arena (cast: (@@) form\node\storage) + (at - 1U)) = Printer\field\literal) && Writer\first_lone_dot\test(state\page\arena (cast: (@@) form\node\storage) + at state\signs) != 0
+                        Printer\state_word\write(state\page ",")
+                        Printer\state\space(state\page)
+                        return
                 Printer\state_column\newline(state\page 0U)
                 return
             if: role = Writer\role\head
@@ -767,6 +774,9 @@ Writer:
             bytes :@char (cast: (@char) name\storage)
             if: bytes[0] = '`'
                 return: count >= 2U && bytes[count - 1U] = '`'
+            # a quoted name, one whole C-quoted token as the Reader reads it at a head (`'s'`, `"s"`), reads back as the same name where a word stands
+            if: bytes[0] = '"' || bytes[0] = '\''
+                return: Scan\text_end_index_quote_index\scan_c_quoted_token(bytes count 0U) = count
             return: Writer\bytes_count_to_int\word(bytes count)
         # whether a name is the head var[]: the index of an item that is no word, which the Reader makes outside the table of the signs
         index:
@@ -908,6 +918,25 @@ Writer:
         # the use of the operation at the place (Writer use)
         operation:
             return: Writer\arena_place_list_to_int\use(arena list (cast: (@KernelLmx) slot@))
+    ---
+    # whether the first token of the field at slot is a dot that stands alone (LMX_grammar 433): a line that begins with a dot is read as a level (431), so the root
+    # writes such a field after the field before it, after a comma, on the same line; the first field of a binary operation is its left operand, read down the operands
+    first_lone_dot:
+        arena :@KernelArena
+        slot :@@
+        list :@OperationList
+        return: int
+        test:
+            cur :@@ slot
+            while: Printer\arena_place\field(arena cur) = Printer\field\frame
+                node :@KernelLmx (cast: (@KernelLmx) cur@)
+                if: length(node) != 2U || Writer\arena_place_list_to_int\use(arena list node) != Writer\use\two
+                    return: 0
+                cur := (cast: (@@) node\storage)
+            if: Printer\arena_place\field(arena cur) != Printer\field\atom
+                return: 0
+            name :@KernelLmx Names\arena_slot\lookup(arena cur)
+            return: name != 0 && length(name) = 1U && ((cast: (@char) name\storage))@ = '.'
     ---
     arena_place_list_to_int:
         arena :@KernelArena

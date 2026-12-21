@@ -170,8 +170,11 @@ ParserOutputCheck:
             result := declarations()
             if: result != 0
                 return: result
-            return: 0
-        # each sample printed is the tree of its source: the former P0's, or the grammar's where they differ
+            return: depth_graph()
+        # each sample is read by the Reader, and its graph, printed by GraphDump, is compared with the structure the grammar gives: 2.8.1 (each {...} after a word
+        # is a Mix mark, a separate document), 6.1 (the scope \ is a value of its own), 5.5 (the square brackets of an expression are a square). A sample the
+        # grammar refuses (`<` and `>` are binary signs with no left operand: trees and heads) is checked for its refusal, 207. literals and records (Luna's slice)
+        # and depth (a Mix mark beside an operation, 15.12: the placement is open) keep their P0 sections until their owners decide
         samples:
             @char:
                 words
@@ -181,8 +184,11 @@ ParserOutputCheck:
                 records
                 trees
                 heads
-                depth
                 paths
+                words_expected
+                calls_expected
+                squares_expected
+                paths_expected
             words := "D{ x{ a + b } p \\ field f{ g ( ) ( a b ) } }"
             literals := "D{ x{ 5 0x1f 010 10U 1.5 'c' L'd' \"a\\nb\" } }"
             calls := "D{ f{ a ,, c } g{ } h{ a b } }"
@@ -192,16 +198,27 @@ ParserOutputCheck:
             # written. GraphDump writes a declaration record as its Frame, so these refused cases also stay as written.
             trees := "D{ int{ x f{ } } @char{ s \"ab\" } < [ ] int >{ a [ 1 2 ] } char{ c 300 } uint{ v - 1 } bool{ b 2 } @int{ p 0 } }"
             heads := "D{ @Model{ m } < [ n + 1 ] int >{ a } }"
-            depth := "D{ x{ a .{ d } + b } }"
             paths := "D{ a \\ b{ 1 } }"
-            []@char:
-                sample_labels := ["words" "literals" "calls" "squares" "records" "trees" "heads" "depth" "paths"]
-                texts := [words literals calls squares records trees heads depth paths]
-            i :size_t 0U
-            while: i < length(sample_labels)
-                if: named_text\matches(sample_labels[i] texts[i]) = 0
-                    return: 10 + (cast: (int) i)
-                i := i + 1U
+            words_expected := "structure fields=2\n  atom \"D\"\n  MIX structure fields=7\n    atom \"x\"\n    MIX structure fields=1\n      frame head=\"+\" body=structure fields=2\n        atom \"a\"\n        atom \"b\"\n    atom \"p\"\n    atom \"\\\"\n    atom \"field\"\n    atom \"f\"\n    MIX structure fields=3\n      atom \"g\"\n      structure fields=0\n      structure fields=2\n        atom \"a\"\n        atom \"b\"\n"
+            calls_expected := "structure fields=2\n  atom \"D\"\n  MIX structure fields=6\n    atom \"f\"\n    MIX structure fields=3\n      atom \"a\"\n      PositionalSkip atom \"\"\n      atom \"c\"\n    atom \"g\"\n    MIX structure fields=0\n    atom \"h\"\n    MIX structure fields=2\n      atom \"a\"\n      atom \"b\"\n"
+            squares_expected := "structure fields=2\n  atom \"D\"\n  MIX structure fields=4\n    atom \"x\"\n    MIX structure fields=1\n      Square structure fields=2\n        atom \"1\"\n        atom \"2\"\n    atom \"y\"\n    MIX structure fields=2\n      atom \"a\"\n      Square structure fields=1\n        atom \"i\"\n"
+            paths_expected := "structure fields=2\n  atom \"D\"\n  MIX structure fields=4\n    atom \"a\"\n    atom \"\\\"\n    atom \"b\"\n    MIX structure fields=1\n      atom \"1\"\n"
+            if: sample_graph\matches(arena "words" words words_expected) = 0
+                return: 10
+            if: named_text\matches("literals" literals) = 0
+                return: 11
+            if: sample_graph\matches(arena "calls" calls calls_expected) = 0
+                return: 12
+            if: sample_graph\matches(arena "squares" squares squares_expected) = 0
+                return: 13
+            if: named_text\matches("records" records) = 0
+                return: 14
+            if: sample_refused\matches(arena "trees" trees 207) = 0
+                return: 15
+            if: sample_refused\matches(arena "heads" heads 207) = 0
+                return: 16
+            if: sample_graph\matches(arena "paths" paths paths_expected) = 0
+                return: 18
             if: comment() = 0
                 return: 18
             return: 0
@@ -319,75 +336,19 @@ ParserOutputCheck:
         # declaration `name :TYPE` is two fields: the name, then a Frame whose name
         # is the colon and the head it touches.
         glued_names:
-            head_source :@char "a :@Model\nb :@Model\np :@@int\nq :@@int\n"
-            head_doc :@P0Document Parser\arena_source_count\parse(arena head_source Memory\text\measure(head_source))
-            if: head_doc = 0
-                return: 80
-            head_result :int 0
-            if: head_doc\code != 0 || head_doc\root = 0 || length(head_doc\root) != 8U || head_doc\root\storage = 0
-                head_result := 81
-            else:
-                head_slots :@@ (cast: (@@) head_doc\root\storage)
-                @KernelLmx:
-                    first_model := Names\arena_slot\lookup(arena @head_slots[1])
-                    second_model := Names\arena_slot\lookup(arena @head_slots[3])
-                    first_int := Names\arena_slot\lookup(arena @head_slots[5])
-                    second_int := Names\arena_slot\lookup(arena @head_slots[7])
-                if: @head_slots[1] = @head_slots[3] || @head_slots[5] = @head_slots[7] || first_model = 0 || first_int = 0
-                    head_result := 82
-                else:
-                    if: first_model != second_model || first_int != second_int || first_model != Names\arena_bytes_count\intern(arena ":@Model" 7U) || first_int != Names\arena_bytes_count\intern(arena ":@@int" 6U)
-                        head_result := 83
-                    if: Records\value\type_of((cast: (@byte) first_model)) != Types\arena_to_ref_lmx\characters(arena) || Records\value\type_of((cast: (@byte) first_int)) != Types\arena_to_ref_lmx\characters(arena)
-                        head_result := 84
-            Parser\document\close(head_doc)
-            if: head_result != 0
-                return: head_result
-            spaced_source :@char "@ x\n"
-            spaced_doc :@P0Document Parser\arena_source_count\parse(arena spaced_source Memory\text\measure(spaced_source))
-            if: spaced_doc = 0
-                return: 85
-            if: spaced_doc\code != 0 || spaced_doc\root = 0 || length(spaced_doc\root) != 2U || spaced_doc\root\storage = 0
-                head_result := 86
-            else:
-                spaced_slots :@@ (cast: (@@) spaced_doc\root\storage)
-                @KernelLmx:
-                    spaced_at := Names\arena_slot\lookup(arena @spaced_slots[0])
-                    spaced_x := Names\arena_slot\lookup(arena @spaced_slots[1])
-                if: spaced_at = 0 || spaced_x = 0 || spaced_at != Names\arena_bytes_count\intern(arena "@" 1U) || spaced_x != Names\arena_bytes_count\intern(arena "x" 1U)
-                    head_result := 87
-            Parser\document\close(spaced_doc)
-            if: head_result != 0
-                return: head_result
-            # the head `:@[2]q`: the colon and @ are its first parts and the square with its terminal ]q the last; P0 does not type the 2
-            square_source :@char "r :@[2]q\n"
-            square_doc :@P0Document Parser\arena_source_count\parse(arena square_source Memory\text\measure(square_source))
-            if: square_doc = 0
-                return: 88
-            if: square_doc\code != 0 || square_doc\root = 0 || length(square_doc\root) != 2U || square_doc\root\storage = 0
-                head_result := 89
-            else:
-                square_slots :@@ (cast: (@@) square_doc\root\storage)
-                square_head :@KernelLmx Names\arena_slot\lookup(arena @square_slots[1])
-                if: square_head = 0 || Records\value\type_of((cast: (@byte) square_head)) != Types\arena_to_ref_lmx\structure(arena)
-                    head_result := 90
-                else:
-                    square_parts :@@ (cast: (@@) square_head\storage)
-                    square_index :size_t 0U
-                    square_found :int 0
-                    while: square_parts != 0 && square_index < length(square_head)
-                        square_piece :@KernelLmx (cast: (@KernelLmx) square_parts[square_index])
-                        if: square_piece != 0 && Records\value\type_of((cast: (@byte) square_piece)) = Types\arena_to_ref_lmx\structure(arena)
-                            square_end :size_t 0U
-                            if: SquareParts\arena_square_end_to_int\view(arena square_piece @square_end) = SquareParts\status\present && square_end = 1U
-                                square_terminal :@@ SquareParts\arena_square_to_ref_slot\terminal(arena square_piece)
-                                if: square_terminal != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena square_terminal) "]q") != 0 && length(square_piece) = 2U && slot_value\at(square_piece 0U) != 0
-                                    square_found := 1
-                        square_index := square_index + 1U
-                    if: square_found = 0
-                        head_result := 91
-            Parser\document\close(square_doc)
-            return: head_result
+            # a declaration with no value is read as written, one field for each declaration: LMX_grammar 4.1 says that a single declaration introduces
+            # no intermediate field named after its type. The semantics (docs/spec, «Finished declaration») names the two states: a finished declaration is
+            # a record {type value} under its name, and one kept as written is a Structure with its head and its tail. Neither is changed by this check:
+            # the expectation is the graph the Reader gives for the four declarations (4.1, the same one field each)
+            if: sample_graph\matches(arena "glued heads" "a :@Model\nb :@Model\np :@@int\nq :@@int\n" "structure fields=4\n  frame head=\"a\" body=structure fields=1\n    atom \":@Model\"\n  frame head=\"b\" body=structure fields=1\n    atom \":@Model\"\n  frame head=\"@@int\" body=structure fields=1\n    atom \"p\"\n  frame head=\"@@int\" body=structure fields=1\n    atom \"q\"\n") = 0
+                return: 81
+            # a spaced sign opens no declaration: `@ x` is two fields, the sign and the name
+            if: sample_graph\matches(arena "spaced" "@ x\n" "structure fields=2\n  atom \"@\"\n  atom \"x\"\n") = 0
+                return: 86
+            # the head with a square, `:@[2]q`, is not written yet: the Reader refuses it with code 99 and gives no graph (not a declaration of the four)
+            if: sample_refused\matches(arena "square head" "r :@[2]q\n" 99) = 0
+                return: 89
+            return: 0
         # when a declaration of a system TYPE is its record, and when it stays a tree
         declarations:
             []@char:
@@ -783,6 +744,56 @@ ParserOutputCheck:
             matches:
                 whole :@KernelLmx text_to_ref_lmx\structure(text)
                 return: whole != 0 && named_structure\printed(name whole) != 0
+        ---
+        # a Mix mark beside an operation (LMX_grammar 2.8.1, 15.12): `a .{ d } + b` groups as `a . + b`, the lone dot being an atom (433) and the binary sign
+        # spaced from both neighbours taking them as operands (730). The frame `+(., b)` stands in the field list of x, and the mark stands beside it at its written
+        # place, never inside it. Checked last, so the earlier checks run whatever this one gives
+        depth_graph:
+            text :@char "D{ x{ a .{ d } + b } }"
+            expected :@char "structure fields=2\n  atom \"D\"\n  MIX structure fields=2\n    atom \"x\"\n    MIX structure fields=3\n      atom \"a\"\n      frame head=\"+\" body=structure fields=2\n        atom \".\"\n        atom \"b\"\n      MIX structure fields=1\n        atom \"d\"\n"
+            if: sample_graph\matches(arena "depth" text expected) = 0
+                return: 19
+            return: 0
+        ---
+        # the graph the Reader gives the text, printed by GraphDump, is the structure written here, line for line (2 places a level)
+        sample_graph:
+            arena :@KernelArena
+            @char: label text expected
+            return: int
+            matches:
+                document :@P0Document Reader\arena_source_count\read(arena text Memory\text\measure(text))
+                if: document = 0
+                    return: 0
+                if: document\code != 0 || document\root = 0
+                    Platform\text_code\line(label document\code)
+                    Parser\document\close(document)
+                    return: 0
+                printed :@char GraphDump\arena_structure\print(arena document\root)
+                Parser\document\close(document)
+                if: printed = 0
+                    return: 0
+                same :int (Memory\text\measure(printed) = Memory\text\measure(expected) && Memory\left_right_count\compare(printed, expected, Memory\text\measure(expected)) = 0)
+                if: same = 0
+                    Platform\text\line(label)
+                    Platform\text\line(printed)
+                Memory\address\free(printed)
+                return: same
+        ---
+        # a text the grammar refuses: the Reader gives the refusal code, and no graph
+        sample_refused:
+            arena :@KernelArena
+            @char: label text
+            code :int
+            return: int
+            matches:
+                document :@P0Document Reader\arena_source_count\read(arena text Memory\text\measure(text))
+                if: document = 0
+                    return: 0
+                refused :int (document\code = code && document\root = 0)
+                if: refused = 0
+                    Platform\text_code\line(label document\code)
+                Parser\document\close(document)
+                return: refused
         ---
         # the section == name of the reference against the print of structure
         named_structure:

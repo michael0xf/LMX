@@ -915,6 +915,12 @@ L1EmitExpr:
             top :size_t (count - 1U)
             job :@L1ExprJob (jobs + top)
             kind :int job\kind
+            # a Mix mark is a superstructure: base code passes it over, so it is no operand, in a string literal or beside an operation; its name begins with {
+            @KernelLmx: mark_name := L1Graph\cell_name\lookup(arena cell)
+            if: mark_name != 0 && length(mark_name) != 0U
+                mark_chars :@char (cast: (@char) mark_name\storage)
+                if: mark_chars[0] = '{'
+                    return: 0
             # the second operand of a two-sided operation is written after its sign, which is the operation's own, not a cell
             if: kind = 6 && job\mode = 1 && job\operands = 1U
                 operation_infix\infix(job\sign)

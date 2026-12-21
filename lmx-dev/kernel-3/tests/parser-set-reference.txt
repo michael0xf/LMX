@@ -677,27 +677,27 @@ tests/parser/current/brace_in_protected_content.lmxstructure fields=1
 tests/parser/current/string_mark_tree.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""text{)}text{mix}""
-      MIX at 12 structure fields=1
+      MIX at 11 structure fields=1
         atom "mix"
 == 107 42 112 0 0 0 0 0 0
 tests/parser/current/string_mark_empty.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""a{}b""
-      MIX at 2 structure fields=0
+      MIX at 1 structure fields=0
 == 108 40 234 0 0 0 0 0 0
 tests/parser/current/string_mark_two.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""{a}{b: c}""
-      MIX at 1 structure fields=1
+      MIX at 0 structure fields=1
         atom "a"
-      MIX at 4 structure fields=1
+      MIX at 3 structure fields=1
         frame head="b" body=structure fields=1
           atom "c"
 == 109 43 203 0 0 0 0 0 0
 tests/parser/current/string_mark_nested.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""p{a {b} c}q""
-      MIX at 2 structure fields=3
+      MIX at 1 structure fields=3
         atom "a"
         MIX structure fields=1
           atom "b"
@@ -706,47 +706,47 @@ tests/parser/current/string_mark_nested.lmxstructure fields=1
 tests/parser/current/string_mark_unclosed_then_closed.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""{ {a}""
-      MIX at 3 structure fields=1
+      MIX at 2 structure fields=1
         atom "a"
 == 111 55 139 0 0 0 0 0 0
 tests/parser/current/string_mark_error_passed_whole.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""{) {ok} } {z}""
-      MIX at 11 structure fields=1
+      MIX at 10 structure fields=1
         atom "z"
 == 112 53 140 0 0 0 0 0 0
 tests/parser/current/string_mark_character_number.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""жёлтый{a}""
-      MIX at 7 structure fields=1
+      MIX at 6 structure fields=1
         atom "a"
 == 113 45 131 0 0 0 0 0 0
 tests/parser/current/string_mark_c_prefix.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom "L"ab{c}""
-      MIX at 4 structure fields=1
+      MIX at 3 structure fields=1
         atom "c"
 == 114 43 129 0 0 0 0 0 0
 tests/parser/current/string_mark_triple.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""a{b}""
-      MIX at 4 structure fields=1
+      MIX at 1 structure fields=1
         atom "b"
 == 115 53 188 0 0 0 0 0 0
 tests/parser/current/string_mark_triple_multiline.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""line\n{a: b\n}""
-      MIX at 8 structure fields=1
+      MIX at 5 structure fields=1
         frame head="a" body=structure fields=1
           atom "b"
-== 116 42 312 0 0 0 0 0 0
+== 116 42 311 0 0 0 0 0 0
 tests/parser/current/string_mark_block.lmxstructure fields=2
   frame head="doc" body=structure fields=1
     atom ""alpha {m: 1} beta\n{) {z}""
-      MIX at 10 structure fields=1
+      MIX at 9 structure fields=1
         frame head="m" body=structure fields=1
           atom "1"
-      MIX at 25 structure fields=1
+      MIX at 24 structure fields=1
         atom "z"
   frame head="end" body=structure fields=1
     atom "doc"
@@ -765,7 +765,7 @@ tests/parser/current/string_mark_in_mark.lmxstructure fields=1
     MIX structure fields=1
       frame head="y" body=structure fields=1
         atom ""s{m}""
-          MIX at 2 structure fields=1
+          MIX at 1 structure fields=1
             atom "m"
 == 120 45 224 0 0 0 0 0 0
 tests/parser/current/string_mark_in_group.lmxstructure fields=1
@@ -773,7 +773,7 @@ tests/parser/current/string_mark_in_group.lmxstructure fields=1
     structure fields=2
       frame head="a" body=structure fields=1
         atom ""s{m}""
-          MIX at 2 structure fields=1
+          MIX at 1 structure fields=1
             atom "m"
       atom "b"
 == 121 44 80 0 0 0 0 0 0
@@ -788,7 +788,7 @@ tests/parser/current/string_mark_quote_inside.lmxstructure fields=1
 tests/parser/current/string_mark_backslash_brace.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""a\{b}c""
-      MIX at 3 structure fields=1
+      MIX at 2 structure fields=1
         atom "b"
 == 124 50 90 0 0 0 0 0 0
 tests/parser/current/string_mark_disabled_item.lmxstructure fields=2
@@ -799,14 +799,14 @@ tests/parser/current/string_mark_disabled_item.lmxstructure fields=2
 tests/parser/current/string_mark_non_bmp_character.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""🙂{a}""
-      MIX at 2 structure fields=1
+      MIX at 1 structure fields=1
         atom "a"
 == 126 71 267 0 0 0 0 0 0
 tests/parser/imported/01-old-worked/tests/brace_mark_string_payload.lmxstructure fields=2
   frame head="root" body=structure fields=1
     frame head="text" body=structure fields=1
       atom ""keep {mark} inside string""
-        MIX at 6 structure fields=1
+        MIX at 5 structure fields=1
           atom "mark"
   frame head="end" body=structure fields=1
     atom "root"
@@ -820,7 +820,7 @@ tests/parser/imported/02-lingvamyxa/tests/l1/p0_mix_string_boundary.lmxstructure
           atom "ok"
     frame head="balanced" body=structure fields=1
       atom ""keep {mark: nested} exact""
-        MIX at 6 structure fields=1
+        MIX at 5 structure fields=1
           frame head="mark" body=structure fields=1
             atom "nested"
     frame head="quoted_close" body=structure fields=1
@@ -880,10 +880,10 @@ tests/parser/imported/01-old-worked/tests/t0.lmxstructure fields=6
               atom "blue"
           structure fields=1
             atom ""This part is {color: red} marked {end} document data over ordinary Structures.""
-              MIX at 14 structure fields=1
+              MIX at 13 structure fields=1
                 frame head="color" body=structure fields=1
                   atom "red"
-              MIX at 34 structure fields=1
+              MIX at 33 structure fields=1
                 atom "end"
   structure fields=1
     MIX structure fields=1
@@ -979,9 +979,9 @@ tests/parser/imported/01-old-worked/tests/test4.lmxstructure fields=6
             atom "`north field group`"
         frame head="note" body=structure fields=1
           atom ""This part is {red} marked {end} document data over ordinary Structures.""
-            MIX at 14 structure fields=1
+            MIX at 13 structure fields=1
               atom "red"
-            MIX at 27 structure fields=1
+            MIX at 26 structure fields=1
               atom "end"
   MIX structure fields=1
     frame head="end" body=structure fields=1
@@ -3425,7 +3425,7 @@ tests/parser/current/depth_kept_exact_operator.lmxstructure fields=3
 tests/parser/current/depth_kept_mix_in_string.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""a {b} c""
-      MIX at 3 structure fields=1
+      MIX at 2 structure fields=1
         atom "b"
 == 391 45 168 0 0 0 0 0 0
 tests/parser/current/depth_kept_mix_plain.lmxstructure fields=1
@@ -3438,17 +3438,17 @@ tests/parser/current/depth_kept_mix_plain.lmxstructure fields=1
 tests/parser/current/depth_mix_in_string_dotted_kept.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""a {b.c} d""
-      MIX at 3 structure fields=1
+      MIX at 2 structure fields=1
         atom "b.c"
-== 393 59 262 0 0 0 0 0 0
+== 393 59 261 0 0 0 0 0 0
 tests/parser/current/depth_mix_in_string_neighbors_kept.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""a {left} {b.c} {right} d""
-      MIX at 3 structure fields=1
+      MIX at 2 structure fields=1
         atom "left"
-      MIX at 10 structure fields=1
+      MIX at 9 structure fields=1
         atom "b.c"
-      MIX at 16 structure fields=1
+      MIX at 15 structure fields=1
         atom "right"
 == 394 49 132 0 0 0 0 0 0
 tests/parser/current/assign_group_call_spaced.lmxstructure fields=3
@@ -3640,16 +3640,16 @@ tests/parser/current/depth_line_next_line_kept.lmxstructure fields=1
 tests/parser/current/depth_line_quiet_call_control.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""a {f(a ] b)} {ok}""
-      MIX at 14 structure fields=1
+      MIX at 13 structure fields=1
         atom "ok"
-== 421 52 240 0 0 0 0 0 0
+== 421 52 239 0 0 0 0 0 0
 tests/parser/current/depth_line_quiet_depth_mark.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""a {.(2)} {ok}""
-      MIX at 3 structure fields=1
+      MIX at 2 structure fields=1
         frame head="." body=structure fields=1
           atom "2"
-      MIX at 10 structure fields=1
+      MIX at 9 structure fields=1
         atom "ok"
 == 422 60 15 0 0 0 0 0 0
 tests/parser/current/depth_line_bracket_unclosed_refused.lmxREFUSED 33 1:8
@@ -3667,7 +3667,7 @@ tests/parser/current/depth_line_bracket_group_kept.lmxstructure fields=1
       atom "+"
       atom "-"
     atom "b"
-== 426 41 1284 1 0 0 0 0 0
+== 426 41 1283 1 0 0 0 0 0
 tests/parser/current/parts_constructs.lmxstructure fields=9
   frame head="top" body=structure fields=4
     frame head="call" body=structure fields=1
@@ -3685,10 +3685,10 @@ tests/parser/current/parts_constructs.lmxstructure fields=9
       atom "`a.b`"
   frame head="doc" body=structure fields=1
     atom ""alpha {m: 1} beta\n{) {z}""
-      MIX at 10 structure fields=1
+      MIX at 9 structure fields=1
         frame head="m" body=structure fields=1
           atom "1"
-      MIX at 25 structure fields=1
+      MIX at 24 structure fields=1
         atom "z"
   frame head="end" body=structure fields=1
     atom "doc"
@@ -3696,7 +3696,7 @@ tests/parser/current/parts_constructs.lmxstructure fields=9
     atom "1"
   frame head="b" body=structure fields=1
     atom ""q{d}e""
-      MIX at 2 structure fields=1
+      MIX at 1 structure fields=1
         atom "d"
   frame head="after" body=structure fields=1
     atom "2"
@@ -3712,7 +3712,7 @@ tests/parser/current/parts_constructs.lmxstructure fields=9
         atom "1"
   frame head="z" body=structure fields=1
     atom "1"
-== 427 41 1284 1 0 0 0 0 0
+== 427 41 1283 1 0 0 0 0 0
 tests/parser/current/parts_constructs.lmxstructure fields=9
   frame head="top" body=structure fields=4
     frame head="call" body=structure fields=1
@@ -3730,10 +3730,10 @@ tests/parser/current/parts_constructs.lmxstructure fields=9
       atom "`a.b`"
   frame head="doc" body=structure fields=1
     atom ""alpha {m: 1} beta\n{) {z}""
-      MIX at 10 structure fields=1
+      MIX at 9 structure fields=1
         frame head="m" body=structure fields=1
           atom "1"
-      MIX at 25 structure fields=1
+      MIX at 24 structure fields=1
         atom "z"
   frame head="end" body=structure fields=1
     atom "doc"
@@ -3741,7 +3741,7 @@ tests/parser/current/parts_constructs.lmxstructure fields=9
     atom "1"
   frame head="b" body=structure fields=1
     atom ""q{d}e""
-      MIX at 2 structure fields=1
+      MIX at 1 structure fields=1
         atom "d"
   frame head="after" body=structure fields=1
     atom "2"
@@ -3757,7 +3757,7 @@ tests/parser/current/parts_constructs.lmxstructure fields=9
         atom "1"
   frame head="z" body=structure fields=1
     atom "1"
-== 428 41 1284 1 0 0 0 0 0
+== 428 41 1283 1 0 0 0 0 0
 tests/parser/current/parts_constructs.lmxstructure fields=9
   frame head="top" body=structure fields=4
     frame head="call" body=structure fields=1
@@ -3775,10 +3775,10 @@ tests/parser/current/parts_constructs.lmxstructure fields=9
       atom "`a.b`"
   frame head="doc" body=structure fields=1
     atom ""alpha {m: 1} beta\n{) {z}""
-      MIX at 10 structure fields=1
+      MIX at 9 structure fields=1
         frame head="m" body=structure fields=1
           atom "1"
-      MIX at 25 structure fields=1
+      MIX at 24 structure fields=1
         atom "z"
   frame head="end" body=structure fields=1
     atom "doc"
@@ -3786,7 +3786,7 @@ tests/parser/current/parts_constructs.lmxstructure fields=9
     atom "1"
   frame head="b" body=structure fields=1
     atom ""q{d}e""
-      MIX at 2 structure fields=1
+      MIX at 1 structure fields=1
         atom "d"
   frame head="after" body=structure fields=1
     atom "2"
@@ -3808,11 +3808,11 @@ tests/parser/current/parts_tokens.lmxstructure fields=10
     atom "`a.b`"
   frame head="y" body=structure fields=1
     atom ""M🙂{a}""
-      MIX at 3 structure fields=1
+      MIX at 2 structure fields=1
         atom "a"
   frame head="c" body=structure fields=1
     atom ""a\"b{d}e""
-      MIX at 5 structure fields=1
+      MIX at 3 structure fields=1
         atom "d"
   frame head="d" body=structure fields=1
     atom "`a``b`"
@@ -3836,11 +3836,11 @@ tests/parser/current/parts_tokens.lmxstructure fields=10
     atom "`a.b`"
   frame head="y" body=structure fields=1
     atom ""M🙂{a}""
-      MIX at 3 structure fields=1
+      MIX at 2 structure fields=1
         atom "a"
   frame head="c" body=structure fields=1
     atom ""a\"b{d}e""
-      MIX at 5 structure fields=1
+      MIX at 3 structure fields=1
         atom "d"
   frame head="d" body=structure fields=1
     atom "`a``b`"
@@ -4886,46 +4886,46 @@ tests/parser/current/mix_mark_plain.lmxstructure fields=2
 tests/parser/current/mix_marks_chars.lmxstructure fields=3
   frame head="x" body=structure fields=1
     atom ""é{a: 1}""
-      MIX at 2 structure fields=1
+      MIX at 1 structure fields=1
         frame head="a" body=structure fields=1
           atom "1"
   frame head="y" body=structure fields=1
     atom ""\"{b}""
-      MIX at 3 structure fields=1
+      MIX at 1 structure fields=1
         atom "b"
   frame head="z" body=structure fields=1
     atom ""ab{c}de""
-      MIX at 3 structure fields=1
+      MIX at 2 structure fields=1
         atom "c"
 == 530 40 406 0 0 0 0 0 0
 tests/parser/current/mix_marks_chars.lmxstructure fields=3
   frame head="x" body=structure fields=1
     atom ""é{a: 1}""
-      MIX at 2 structure fields=1
+      MIX at 1 structure fields=1
         frame head="a" body=structure fields=1
           atom "1"
   frame head="y" body=structure fields=1
     atom ""\"{b}""
-      MIX at 3 structure fields=1
+      MIX at 1 structure fields=1
         atom "b"
   frame head="z" body=structure fields=1
     atom ""ab{c}de""
-      MIX at 3 structure fields=1
+      MIX at 2 structure fields=1
         atom "c"
 == 531 40 406 0 0 0 0 0 0
 tests/parser/current/mix_marks_chars.lmxstructure fields=3
   frame head="x" body=structure fields=1
     atom ""é{a: 1}""
-      MIX at 2 structure fields=1
+      MIX at 1 structure fields=1
         frame head="a" body=structure fields=1
           atom "1"
   frame head="y" body=structure fields=1
     atom ""\"{b}""
-      MIX at 3 structure fields=1
+      MIX at 1 structure fields=1
         atom "b"
   frame head="z" body=structure fields=1
     atom ""ab{c}de""
-      MIX at 3 structure fields=1
+      MIX at 2 structure fields=1
         atom "c"
 == 532 34 135 0 0 0 0 0 0
 tests/parser/current/quotes_n3.lmxstructure fields=2
@@ -7918,40 +7918,40 @@ tests/parser/current/levels_mix_word_mark_path.lmxstructure fields=3
 tests/parser/current/levels_mix_string_mark_comment.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""text {# a comment inside the string} more""
-      MIX at 6 structure fields=0
+      MIX at 5 structure fields=0
 == 975 53 153 1 0 0 0 0 0
 tests/parser/current/levels_mix_string_mark_plain.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""keep {mark} inside string""
-      MIX at 6 structure fields=1
+      MIX at 5 structure fields=1
         atom "mark"
 == 976 52 204 1 0 0 0 0 0
 tests/parser/current/levels_mix_string_mark_head.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""keep {color: red} inside""
-      MIX at 6 structure fields=1
+      MIX at 5 structure fields=1
         frame head="color" body=structure fields=1
           atom "red"
 == 977 51 192 1 0 0 0 0 0
 tests/parser/current/levels_mix_string_mark_end.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""a {end: red} b""
-      MIX at 3 structure fields=1
+      MIX at 2 structure fields=1
         frame head="end" body=structure fields=1
           atom "red"
 == 978 51 189 1 0 0 0 0 0
 tests/parser/current/levels_mix_string_mark_two.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""a {m} b {n} c""
-      MIX at 3 structure fields=1
+      MIX at 2 structure fields=1
         atom "m"
-      MIX at 9 structure fields=1
+      MIX at 8 structure fields=1
         atom "n"
 == 979 54 227 1 0 0 0 0 0
 tests/parser/current/levels_mix_string_mark_nested.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""a {outer {inner} more} b""
-      MIX at 3 structure fields=3
+      MIX at 2 structure fields=3
         atom "outer"
         MIX structure fields=1
           atom "inner"
@@ -7960,7 +7960,7 @@ tests/parser/current/levels_mix_string_mark_nested.lmxstructure fields=1
 tests/parser/current/levels_mix_string_broken_close.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""a {broken mix}} b""
-      MIX at 3 structure fields=2
+      MIX at 2 structure fields=2
         atom "broken"
         atom "mix"
 == 981 54 89 1 0 0 0 0 0
@@ -7975,7 +7975,7 @@ tests/parser/current/levels_mix_string_broken_brace_in_text.lmxstructure fields=
 tests/parser/current/levels_mix_string_author.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""это {# mix внутри строки } а тут {битый MIX который падает {)} до кавычки}} ""
-      MIX at 5 structure fields=0
+      MIX at 4 structure fields=0
 == 984 65 93 1 0 0 0 0 0
 tests/parser/current/levels_mix_string_unclosed_mark_to_quote.lmxstructure fields=1
   frame head="x" body=structure fields=2

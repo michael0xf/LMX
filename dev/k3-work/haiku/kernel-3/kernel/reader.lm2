@@ -626,6 +626,77 @@ Reader:
             state\at := Reader\state_end_to_size_t\next(state end)
             return: 0
     ---
+    state_marks_alone_to_int:
+        state :@ReadState
+        size_t: first stop
+        return: int
+        # 1 where the line from `first` holds Mix marks only: each one a whole `{...}` that closes on the line, spaces between them, and a comment after them; 0 where other text stands on it
+        line:
+            text :@char state\text
+            size_t: at := first
+            while: at < stop && Text\value\is_horizontal_space(text[at]) != 0
+                at := at + 1U
+            if: at >= stop || text[at] != '{'
+                return: 0
+            while: at < stop
+                while: at < stop && Text\value\is_horizontal_space(text[at]) != 0
+                    at := at + 1U
+                if: at >= stop || Scan\text_end_index_start_to_int\comment_at(text stop at) != 0
+                    break
+                if: text[at] != '{'
+                    return: 0
+                closed :size_t Scan\text_end_index_start_to_size_t\mark_end(text stop at)
+                if: closed = 0U
+                    return: 0
+                at := closed
+            return: 1
+    ---
+    state_next_indent_to_size_t:
+        state :@ReadState
+        size_t: first end
+        return: size_t
+        # the indent of the item that a line of Mix marks alone is queued to (grammar 2.8.1): the next ordinary item after the comment lines and the lines of marks alone
+        # that follow the line ending at `end`; where a blank line or the end of the text comes first, the marks stay in the current block (see block_indent)
+        line:
+            size_t: at := Reader\state_end_to_size_t\next(state end)
+            while: at < state\end
+                size_t: nfirst := 0U, nindent := 0U, nstop := 0U, nend := 0U
+                seen :int Reader\state_at_first_indent_stop_end_to_int\look(state at @nfirst @nindent @nstop @nend)
+                if: seen = Reader\shape\comment
+                    at := Reader\state_end_to_size_t\next(state nend)
+                    continue
+                if: seen = Reader\shape\item && nfirst < nstop && Reader\state_marks_alone_to_int\line(state nfirst nstop) != 0
+                    at := Reader\state_end_to_size_t\next(state nend)
+                    continue
+                if: seen = Reader\shape\item && nfirst < nstop
+                    return: nindent
+                break
+            return: Reader\state_block_indent_to_size_t\above(state first)
+    ---
+    state_block_indent_to_size_t:
+        state :@ReadState
+        size_t: first
+        return: size_t
+        # the indent of the block that a line of Mix marks alone stays in when no item follows it: the nearest line above that holds an item (comment lines and lines of
+        # marks alone are passed over); 0 where a blank line or the start of the text stands there first
+        above:
+            size_t: start := first
+            while: start > 0U && state\text[start - 1U] != '\n'
+                start := start - 1U
+            while: start > 0U
+                size_t: pstart := start - 1U
+                while: pstart > 0U && state\text[pstart - 1U] != '\n'
+                    pstart := pstart - 1U
+                size_t: pf := 0U, pi := 0U, ps := 0U, pe := 0U
+                seen :int Reader\state_at_first_indent_stop_end_to_int\look(state pstart @pf @pi @ps @pe)
+                if: seen = Reader\shape\comment || (seen = Reader\shape\item && pf < ps && Reader\state_marks_alone_to_int\line(state pf ps) != 0)
+                    start := pstart
+                    continue
+                if: seen = Reader\shape\item && pf < ps
+                    return: pi
+                return: 0U
+            return: 0U
+    ---
     state_at_first_indent_stop_end_to_int:
         state :@ReadState
         at :size_t
@@ -884,9 +955,17 @@ Reader:
             # a run of three or more = or * that begins a line opens a block text or a raw comment (grammar 19, 2.7); a semicolon that begins a line goes on with the line above it
             if: (state\text[first] = '=' || state\text[first] = '*') && first + 2U < stop && state\text[first + 1U] = state\text[first] && state\text[first + 2U] = state\text[first]
                 return: Reader\state_code_at_message\refuse(state 99 first "form not written yet: a block text or a raw comment")
-            # a line that begins with a Mix mark goes on with the line above it (the references mix_waits, mix_end, mix_leading): that is read only where nothing is open
-            if: state\text[first] = '{' && (indent != 0U || state\open\kind != Reader\kind\root)
-                return: Reader\state_code_at_message\refuse(state 99 first "form not written yet: a Mix mark that begins a line")
+            # a line of Mix marks alone is queued to the next ordinary item (grammar 2.8.1: "Marks on separate, unindented lines belong to the next ordinary item. If a blank
+            # line or the document end comes first, they remain in the current block."): at column zero under an open list it takes the indent of that next item, and where a
+            # blank line or the end comes first it stays at the root, which closes the open lists; an indented one follows its ordinary level. A leading mark with text after
+            # it is read as before: at column zero under no open list, and refused otherwise (not written yet)
+            if: state\text[first] = '{'
+                if: Reader\state_marks_alone_to_int\line(state first stop) != 0
+                    if: indent = 0U && state\open\kind != Reader\kind\root
+                        indent := Reader\state_next_indent_to_size_t\line(state first end)
+                else:
+                    if: indent != 0U || state\open\kind != Reader\kind\root
+                        return: Reader\state_code_at_message\refuse(state 99 first "form not written yet: a Mix mark that begins a line")
             level :int level_of()
             if: level < 0
                 return: 1

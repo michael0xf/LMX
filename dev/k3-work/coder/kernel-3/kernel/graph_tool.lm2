@@ -2146,7 +2146,7 @@ GraphTool:
                 return: 1
             if: GraphTool\arena_item\kind(pairs\arena left) >= 0 || GraphTool\arena_item\kind(pairs\other right) >= 0
                 return: GraphTool\arena_pairs_left_right\same(pairs left right)
-            if: GraphTool\arena_item_type\family(pairs\arena left) = 33
+            if: GraphTool\arena_item_type\family(pairs\arena Records\value\type_of((cast: (@byte) left))) = 33
                 return: GraphTool\arena_pairs_left_right\same(pairs left right)
             return: GraphTool\arena_pairs_left_right\pair(pairs left right)
         # the axes of a TYPE: none on both sides, or as many, each of the same kind and, for a size, of the same number
@@ -2345,13 +2345,20 @@ GraphTool:
             return: 1
         # a pair of cells by what they hold: of one TYPE; a Structure, a string or an Array is an object of the graphs, a pair of its own
         # number (its length, its parent and its cells or its elements are compared with that pair); a literal by the TYPE it describes and
-        # what that holds; a pointer by what it points at; a word by its name and its place among the pairs; the rest by their bytes
+        # what that holds; a pointer by what it points at; a word by its name and its place among the pairs; a TYPE as a TYPE; a number
+        # by its bytes. Only a number is compared by its bytes: the bytes of anything else may hold addresses of its own arena, and a
+        # record of another TYPE is not said alike
         record:
             type :@KernelLmx Records\value\type_of((cast: (@byte) one))
             if: GraphTool\arena_pairs_left_right\same(pairs type Records\value\type_of((cast: (@byte) two))) = 0
                 pairs\why := 7
                 return: 0
             family :int GraphTool\arena_item_type\family(pairs\arena type)
+            if: family = 33
+                if: GraphTool\arena_pairs_left_right\same(pairs (cast: (@KernelLmx) one) (cast: (@KernelLmx) two)) = 0
+                    pairs\why := 7
+                    return: 0
+                return: 1
             whole :int 0
             if: family = 42
                 whole := 1
@@ -2382,6 +2389,10 @@ GraphTool:
                     pairs\held_two := two
                     return: 0
                 return: 1
+            # the numbers, the ones the tool writes by their value or their bytes: the integers, float, double, ldouble, real, a decimal
+            if: GraphTool\kind\command(family) < 0 && family != 13 && family != 14 && family != 15 && family != 41 && family != 52 && family != 53
+                pairs\why := 7
+                return: 0
             if: Memory\left_right_count\compare(one two width) != 0
                 pairs\why := 4
                 return: 0

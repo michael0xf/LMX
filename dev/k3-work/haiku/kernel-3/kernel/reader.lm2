@@ -1305,7 +1305,9 @@ Reader:
             # colon names follows it) whose name is the Structure of the parts, the colon alone first and then a Square for each `[...]`, which is the TYPE head that Builder reads
             # (`coloned`, `head`, `classify`); what goes on after the squares in another form is not written yet
             if: at + 1U < stop && text[at + 1U] = '['
-                runner :size_t Reader\state_at_stop_to_size_t\run(state at + 1U stop)
+                runner :size_t Reader\state_at_stop_to_size_t\run_expression(state at + 1U stop)
+                if: runner = at + 1U
+                    runner := Reader\state_at_stop_to_size_t\run(state at + 1U stop)
                 if: runner = at + 1U || (runner < stop && (text[runner] = '(' || text[runner] = '[' || text[runner] = ':' || text[runner] = '{' || text[runner] = '\\' || text[runner] = '.' || text[runner] = '@'))
                     return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE goes on after its squares in another form")
                 squares :@KernelLmx Reader\state_at_past_colon_to_ref_lmx\parts(state at + 1U runner 1)
@@ -1697,7 +1699,19 @@ Reader:
                     part :size_t 0U
                     while: part < holds
                         part_field :@KernelLmx (cast: (@KernelLmx) expression_slots[part])
-                        inside[part] := (cast: (@) part_field)
+                        if: Admission\arena_value\number(arena (cast: (@byte) part_field)) != 0
+                            # a folded number is copied into the square, so that the square is its parent (no other graph keeps the copy's old parent)
+                            part_type :@KernelLmx Records\value\type_of((cast: (@byte) part_field))
+                            copied :@byte Records\arena_description_source\write(arena part_type (cast: (@) part_field))
+                            if: copied = 0
+                                Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                                return: 0
+                            inside[part] := (cast: (@) copied)
+                            sys.changeParent((cast: (@KernelLmx) copied) square)
+                        else:
+                            # a structure or a name of the contents is moved into the square, as any cell is
+                            inside[part] := (cast: (@) part_field)
+                            sys.changeParent(part_field square)
                         part := part + 1U
                 if: holds != 0U && expression = 0
                     count_record :@byte Reader\state_at_past_to_ref_byte\value(state from + 1U shut_at)

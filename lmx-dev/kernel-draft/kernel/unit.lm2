@@ -957,7 +957,7 @@ Unit:
                     statement :@KernelLmx (cast: (@KernelLmx) slot@)
                     sign :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops name)
                     # an assignment that is a statement is written by the old Lowerer as two expressions, the head and the value, with ` := ` between them (a compound one, `a += b`, as three: the head twice and the value): they are the roots here
-                    if: sign\kind = Expression\kinds\assignment && length(statement) = 2U
+                    if: sign\kind = Operations\kinds\assignment && length(statement) = 2U
                         operands :@@ (cast: (@@) statement\storage)
                         if: Unit\state_slot_key_to_int\root(state operands key) != 0
                             return: 1
@@ -998,7 +998,7 @@ Unit:
             if: name = 0
                 return: 0
             row :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops name)
-            return: (cast: (int) (row != 0 && row\kind != Expression\kinds\assignment))
+            return: (cast: (int) (row != 0 && row\kind != Operations\kinds\assignment))
         # whether the Frame at slot is a block that declares: a TYPE of the system heads it, or a run of @ stands over a Frame that is no sign (`@int: p`, `@Rec: n`)
         declaring:
             arena :@KernelArena state\arena

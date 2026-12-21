@@ -11,7 +11,7 @@ CallbackCheck:
         bridge:
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(owner)
             canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
-            return: Lowered\reference_to_ref\bridge(canonical\root)
+            return: Tables\reference_to_ref\bridge(canonical\root)
         ---
     ---
     probe:
@@ -125,7 +125,7 @@ CallbackCheck:
                 return: 2
             outer_target :@Callback\Entry @(probe\outer)
             inner_target :@Callback\Entry @(probe\inner)
-            if: Lowered\arena_key_pointer_to_int\row(first canonical\root (cast: (@) outer_target)) != 0 || Lowered\arena_key_pointer_to_int\row(second canonical\root (cast: (@) inner_target)) != 0
+            if: Tables\arena_key_pointer_to_int\row(first canonical\root (cast: (@) outer_target)) != 0 || Tables\arena_key_pointer_to_int\row(second canonical\root (cast: (@) inner_target)) != 0
                 return: 4
             Thread\item\make_current(inner_owner)
             inner :@KernelLmx Callback\maker\make(second inner_target inner_owner)

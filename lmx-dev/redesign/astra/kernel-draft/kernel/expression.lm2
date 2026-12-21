@@ -27,26 +27,6 @@ Expression:
         separator :int 7
         head :int 8
     ---
-    # what a sign types as: an arithmetic operation takes the usual arithmetic conversions, a bitwise one too, a shift the promotion of its
-    # left side, a comparison or a logical one is an int, an assignment is what its left side is, the step of a path selects a member, and
-    # the sign @ takes an address
-    kinds:
-        arithmetic :int 1
-        bitwise :int 2
-        shift :int 3
-        comparison :int 4
-        logical :int 5
-        assignment :int 6
-        step :int 7
-        address :int 8
-        increment :int 9
-        other :int 10
-        word :int 11
-    ---
-    # what a node is, once it is typed: nothing known, a value, or a TYPE written as an operand
-    sorts:
-        value :int 1, type :int 2
-    ---
     binding_to_ref_walk:
         binding :@BindingWalk
         return: @ExpressionWalk
@@ -74,31 +54,31 @@ Expression:
                 return: 0
             refused :int 0
             # the assignments and the alias, which bind to the right below all the rest
-            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk ":= .: += -= *= /= %= <<= >>= &= |= ^= **= ::" Operand\uses\infix 10 1 0 Expression\kinds\assignment)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk ":= .: += -= *= /= %= <<= >>= &= |= ^= **= ::" Operand\uses\infix 10 1 0 Operations\kinds\assignment)
             # the conditional binds to the right above the assignments, and its colon is a sign that takes no argument of its own
-            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "?" Operand\uses\infix 15 1 0 Expression\kinds\other)
-            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk ":" 0 15 0 0 Expression\kinds\other)
-            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "||" Operand\uses\infix 20 0 0 Expression\kinds\logical)
-            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "&&" Operand\uses\infix 30 0 0 Expression\kinds\logical)
-            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "|" Operand\uses\infix 40 0 0 Expression\kinds\bitwise)
-            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "^" Operand\uses\infix 50 0 0 Expression\kinds\bitwise)
-            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "&" Operand\uses\infix 60 0 0 Expression\kinds\bitwise)
-            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "= !=" Operand\uses\infix 70 0 0 Expression\kinds\comparison)
-            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "< <= > >=" Operand\uses\infix 80 0 0 Expression\kinds\comparison)
-            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "<< >>" Operand\uses\infix 90 0 0 Expression\kinds\shift)
-            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "->" Operand\uses\infix 100 0 0 Expression\kinds\other)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "?" Operand\uses\infix 15 1 0 Operations\kinds\other)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk ":" 0 15 0 0 Operations\kinds\other)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "||" Operand\uses\infix 20 0 0 Operations\kinds\logical)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "&&" Operand\uses\infix 30 0 0 Operations\kinds\logical)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "|" Operand\uses\infix 40 0 0 Operations\kinds\bitwise)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "^" Operand\uses\infix 50 0 0 Operations\kinds\bitwise)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "&" Operand\uses\infix 60 0 0 Operations\kinds\bitwise)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "= !=" Operand\uses\infix 70 0 0 Operations\kinds\comparison)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "< <= > >=" Operand\uses\infix 80 0 0 Operations\kinds\comparison)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "<< >>" Operand\uses\infix 90 0 0 Operations\kinds\shift)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "->" Operand\uses\infix 100 0 0 Operations\kinds\other)
             # plus and minus take two arguments or one after them, whose argument holds what binds as tight as unary minus does
-            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "+ -" Operand\uses\infix | Operand\uses\prefix 100 0 130 Expression\kinds\arithmetic)
-            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "* / %" Operand\uses\infix 110 0 0 Expression\kinds\arithmetic)
-            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "**" Operand\uses\infix 131 1 0 Expression\kinds\other)
-            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "~" Operand\uses\prefix 0 0 130 Expression\kinds\bitwise)
-            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "!" Operand\uses\prefix 0 0 140 Expression\kinds\logical)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "+ -" Operand\uses\infix | Operand\uses\prefix 100 0 130 Operations\kinds\arithmetic)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "* / %" Operand\uses\infix 110 0 0 Operations\kinds\arithmetic)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "**" Operand\uses\infix 131 1 0 Operations\kinds\other)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "~" Operand\uses\prefix 0 0 130 Operations\kinds\bitwise)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "!" Operand\uses\prefix 0 0 140 Operations\kinds\logical)
             # the address binds before the dereference, which binds before the step (LMX_semantics 3.x: @x@ is (@x)@): the prefix @ waits for its argument with the strength 160 (its threshold),
             # the suffix @ is an operation of priority 155, and the step is 150, as the suffixes ++ and -- are
-            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "@" Operand\uses\prefix 155 0 160 Expression\kinds\address)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "@" Operand\uses\prefix 155 0 160 Operations\kinds\address)
             # the step of a path, and the dereference of what follows it, bind as the suffixes do, and tighter than every prefix
-            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "\\" Operand\uses\infix | Operand\uses\prefix 150 0 140 Expression\kinds\step)
-            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "++ --" Operand\uses\prefix 150 0 140 Expression\kinds\increment)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "\\" Operand\uses\infix | Operand\uses\prefix 150 0 140 Operations\kinds\step)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "++ --" Operand\uses\prefix 150 0 140 Operations\kinds\increment)
             if: refused != 0
                 Expression\walk_to_int\release(walk)
                 return: 0
@@ -380,9 +360,9 @@ Expression:
             # what the node is as an argument: a TYPE written as an operand, or a value; the typing refines it
             class :int walk\fields[walk\here]\class
             if: class = Operand\class\type
-                made\sort := Expression\sorts\type
+                made\sort := Operations\sorts\type
             if: class = Operand\class\value
-                made\sort := Expression\sorts\value
+                made\sort := Operations\sorts\value
             return: walk\node_count
     ---
     walk_slot_form_strength_to_int:
@@ -1000,7 +980,7 @@ Expression:
                 usage := Operand\left_right_allowed_to_int\usage(left right allowed)
             if: usage = 0 || sign = 0
                 return: Expression\walk_rule_slot_to_int\refused(walk "E7" slot)
-            if: sign\kind = Expression\kinds\word
+            if: sign\kind = Operations\kinds\word
                 checked :int Expression\walk_sign_usage_slot_to_int\inputs(walk sign usage slot)
                 if: checked != 0
                     return: checked

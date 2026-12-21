@@ -106,3 +106,32 @@ Tables:
                     return: row
                 row := (cast: (@KernelLmx) (fields\next)@)
             return: 0
+    # the native row of a method: the code that a reference to the method stands for (the address of its bridge) in the table of the arena, as the row of a graph
+    # holds the body that runs it (Calls arena_graph_body install); 0 where the row is put
+    arena_key_pointer_to_int:
+        arena :@KernelArena
+        key :@KernelLmx
+        pointer :@
+        return: int
+        row:
+            if: arena = 0 || key = 0 || pointer = 0
+                return: 1
+            entry :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, key, sizeof(NativeEntryFields) / sizeof(@))
+            if: entry = 0
+                return: 1
+            fields :@NativeEntryFields (cast: (@NativeEntryFields) entry\storage)
+            fields\body := RuntimeRecords\arena_value_to_ref_ref\make(arena pointer)
+            if: fields\body = 0
+                return: 1
+            return: Tables\arena_key_value\native(arena key entry)
+        ---
+    # the code that a reference stands for, by its row in the table of the arena of the current Thread; 0 where the Thread has no arena or no row holds the reference
+    reference_to_ref:
+        reference :@
+        return: @
+        bridge:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            body :@ 0
+            if: arena = 0 || reference = 0 || Tables\arena_key_body\read(arena reference @body) != 0
+                return: 0
+            return: body

@@ -16,6 +16,26 @@ include: "<stddef.h>"
 # (E2), 3 an empty first arm (E3), 4 an empty second arm (E4), 5 a colon that closes none (E5), 7 a sign with no operand where it stands (E7); -1 where memory is short.
 Operations:
     import: @layout
+    # what a sign types as: an arithmetic operation takes the usual arithmetic conversions, a bitwise one too, a shift the promotion of its
+    # left side, a comparison or a logical one is an int, an assignment is what its left side is, the step of a path selects a member, and
+    # the sign @ takes an address
+    kinds:
+        arithmetic :int 1
+        bitwise :int 2
+        shift :int 3
+        comparison :int 4
+        logical :int 5
+        assignment :int 6
+        step :int 7
+        address :int 8
+        increment :int 9
+        other :int 10
+        word :int 11
+    ---
+    # what a node is, once it is typed: nothing known, a value, or a TYPE written as an operand
+    sorts:
+        value :int 1, type :int 2
+    ---
     arena_signs_count_to_ref_list:
         arena :@KernelArena
         signs :@ExpressionSign

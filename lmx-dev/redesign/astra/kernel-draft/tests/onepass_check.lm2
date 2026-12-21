@@ -156,7 +156,7 @@ OnePassCheck:
                         named := named + 1U
                 if: class = Operand\class\operation
                     sign :@ExpressionSign Expression\walk_slot_to_ref_sign\of(grouping slot)
-                    if: sign != 0 && sign\kind = Expression\kinds\word
+                    if: sign != 0 && sign\kind = Operations\kinds\word
                         return: 0
                     if: Names\arena_slot\lookup(arena slot) != grouping\colon
                         form :int OnePassCheck\grouping_slot_to_int\form(grouping slot)

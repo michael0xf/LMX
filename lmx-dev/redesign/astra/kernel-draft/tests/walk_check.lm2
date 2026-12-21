@@ -358,7 +358,7 @@ WalkCheck:
                     else:
                         Walk\state_left_right_to_int\decide(state lc rc)
                     sign :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops name)
-                    if: use = 4 || (use = 1 && sign != 0 && sign\kind = Expression\kinds\comparison)
+                    if: use = 4 || (use = 1 && sign != 0 && sign\kind = Operations\kinds\comparison)
                         Walk\state_left_right_to_int\nulled(state lc rc)
                     if: lc\open != 0 || lc\type != before_left
                         first_shown := lc\type
@@ -421,7 +421,7 @@ WalkCheck:
                 # a group is written by its spelling, as the typing reference writes it: `(a + b)<int>`; the line end of the printer is not part of it
                 # a literal that has no name (a character constant, `'a'`) is written by its spelling too
                 if: Printer\arena_place\field(arena slot) = Printer\field\group || (Printer\arena_place\field(arena slot) = Printer\field\literal && Names\arena_slot\lookup(arena slot) = 0)
-                    spelling :@KernelLmx Lower\arena_slot_to_lmx\item(arena slot)
+                    spelling :@KernelLmx WalkText\arena_slot_to_lmx\item(arena slot)
                     if: spelling != 0
                         used := BindingCheck\written_at_lmx\copy(written used spelling)
                         if: used > 0U && written[used - 1U] = '\n'

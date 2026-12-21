@@ -1,0 +1,25 @@
+include: "<stdio.h>"
+
+# The address of an element of heap storage through a pointer, `@slots[i]`, is no frame place and is written as it stands (the two returns of the kernel that take such an address: names.lm2 and
+# records.lm2). This file MUST translate and run: a later widening of the refusal must not take it.
+LossesReturnElement:
+    import: @layout
+    keep:
+        slots :@int
+        index :size_t
+        return: @int
+        element:
+            return: @slots[index]
+    ---
+    return: int
+    run:
+        block :@int (cast: (@int) Memory\count_size\allocate(4U sizeof(int)))
+        if: block = 0
+            return: 1
+        block[2] := 7
+        found :@int keep\element(block 2U)
+        if: found != @block[2] || found@ != 7
+            return: 2
+        Memory\address\free(block)
+        Platform\text\line("returned element: PASS")
+        return: 0

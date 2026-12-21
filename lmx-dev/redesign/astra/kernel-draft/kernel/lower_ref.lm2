@@ -1484,7 +1484,7 @@ LowerRef:
                 return: 2
             @KernelLmx:
                 record_callee := LowerSynth\arena_roots_text_to_ref_lmx\found(arena binding\roots "Lowered\\arena_to_ref_lmx\\record")
-                row_callee := LowerSynth\arena_roots_text_to_ref_lmx\found(arena binding\roots "Lowered\\arena_key_pointer_to_int\\row")
+                row_callee := LowerSynth\arena_roots_text_to_ref_lmx\found(arena binding\roots "Tables\\arena_key_pointer_to_int\\row")
             if: record_callee = 0 || row_callee = 0
                 return: Lower\job_slot_rule_to_int\refuse(job 0 "reference_library")
             if: Binding\work_method\add(binding\work record_callee) < 0 || Binding\work_method\add(binding\work row_callee) < 0
@@ -1645,7 +1645,7 @@ LowerRef:
     ---
     # a call through a reference, after its actuals were written into the variables of their own (section 7.1): the places of the description take their values in
     # the frame record the function declares for it, which no cell holds (a description has no state to share); the row of the reference in the table of the arena of
-    # the current Thread gives the bridge, Lowered\reference_to_ref\bridge; the bridge is called with the context and the record, and gives the result the description names.
+    # the current Thread gives the bridge, Tables\reference_to_ref\bridge; the bridge is called with the context and the record, and gives the result the description names.
     # The lines are at indent; the call stands in its line as lm_r<k> unless the statement gives its result away. 0 written, 1 where it is refused, 2 where memory is short
     job_call_owner_site_indent_discard_to_int:
         job :@LowerJob
@@ -1680,7 +1680,7 @@ LowerRef:
                     which := which + 1U
                 bound := bound + 1U
             # the bridge the table of the arena holds for the reference: a call of the library, its actual the variable that holds the reference
-            lookup :@KernelLmx LowerSynth\arena_roots_text_to_ref_lmx\found(arena binding\roots "Lowered\\reference_to_ref\\bridge")
+            lookup :@KernelLmx LowerSynth\arena_roots_text_to_ref_lmx\found(arena binding\roots "Tables\\reference_to_ref\\bridge")
             if: lookup = 0
                 return: Lower\job_slot_rule_to_int\refuse(job slot "reference_library")
             if: Binding\work_method\add(binding\work lookup) < 0

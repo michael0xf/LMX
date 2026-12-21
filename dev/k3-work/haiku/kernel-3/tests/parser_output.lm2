@@ -168,7 +168,10 @@ ParserOutputCheck:
             if: result != 0
                 return: result
             return: declarations()
-        # each sample printed is the tree of its source: the former P0's, or the grammar's where they differ
+        # each sample is read by the Reader, and its graph, printed by GraphDump, is compared with the structure the grammar gives: 2.8.1 (each {...} after a word
+        # is a Mix mark, a separate document), 6.1 (the scope \ is a value of its own), 5.5 (the square brackets of an expression are a square). A sample the
+        # grammar refuses (`<` and `>` are binary signs with no left operand: trees and heads) is checked for its refusal, 207. literals and records (Luna's slice)
+        # and depth (a Mix mark beside an operation, 15.12: the placement is open) keep their P0 sections until their owners decide
         samples:
             @char:
                 words
@@ -180,6 +183,10 @@ ParserOutputCheck:
                 heads
                 depth
                 paths
+                words_expected
+                calls_expected
+                squares_expected
+                paths_expected
             words := "D{ x{ a + b } p \\ field f{ g ( ) ( a b ) } }"
             literals := "D{ x{ 5 0x1f 010 10U 1.5 'c' L'd' \"a\\nb\" } }"
             calls := "D{ f{ a ,, c } g{ } h{ a b } }"
@@ -189,14 +196,28 @@ ParserOutputCheck:
             heads := "D{ @Model{ m } < [ n + 1 ] int >{ a } }"
             depth := "D{ x{ a .{ d } + b } }"
             paths := "D{ a \\ b{ 1 } }"
-            []@char:
-                sample_labels := ["words" "literals" "calls" "squares" "records" "trees" "heads" "depth" "paths"]
-                texts := [words literals calls squares records trees heads depth paths]
-            i :size_t 0U
-            while: i < length(sample_labels)
-                if: named_text\matches(sample_labels[i] texts[i]) = 0
-                    return: 10 + (cast: (int) i)
-                i := i + 1U
+            words_expected := "structure fields=2\n  atom \"D\"\n  MIX structure fields=7\n    atom \"x\"\n    MIX structure fields=1\n      frame head=\"+\" body=structure fields=2\n        atom \"a\"\n        atom \"b\"\n    atom \"p\"\n    atom \"\\\"\n    atom \"field\"\n    atom \"f\"\n    MIX structure fields=3\n      atom \"g\"\n      structure fields=0\n      structure fields=2\n        atom \"a\"\n        atom \"b\"\n"
+            calls_expected := "structure fields=2\n  atom \"D\"\n  MIX structure fields=6\n    atom \"f\"\n    MIX structure fields=3\n      atom \"a\"\n      PositionalSkip atom \"\"\n      atom \"c\"\n    atom \"g\"\n    MIX structure fields=0\n    atom \"h\"\n    MIX structure fields=2\n      atom \"a\"\n      atom \"b\"\n"
+            squares_expected := "structure fields=2\n  atom \"D\"\n  MIX structure fields=4\n    atom \"x\"\n    MIX structure fields=1\n      Square structure fields=2\n        atom \"1\"\n        atom \"2\"\n    atom \"y\"\n    MIX structure fields=2\n      atom \"a\"\n      Square structure fields=1\n        atom \"i\"\n"
+            paths_expected := "structure fields=2\n  atom \"D\"\n  MIX structure fields=4\n    atom \"a\"\n    atom \"\\\"\n    atom \"b\"\n    MIX structure fields=1\n      atom \"1\"\n"
+            if: sample_graph\matches(arena "words" words words_expected) = 0
+                return: 10
+            if: named_text\matches("literals" literals) = 0
+                return: 11
+            if: sample_graph\matches(arena "calls" calls calls_expected) = 0
+                return: 12
+            if: sample_graph\matches(arena "squares" squares squares_expected) = 0
+                return: 13
+            if: named_text\matches("records" records) = 0
+                return: 14
+            if: sample_refused\matches(arena "trees" trees 207) = 0
+                return: 15
+            if: sample_refused\matches(arena "heads" heads 207) = 0
+                return: 16
+            if: named_text\matches("depth" depth) = 0
+                return: 17
+            if: sample_graph\matches(arena "paths" paths paths_expected) = 0
+                return: 18
             if: comment() = 0
                 return: 18
             return: 0
@@ -749,6 +770,46 @@ ParserOutputCheck:
             matches:
                 whole :@KernelLmx text_to_ref_lmx\structure(text)
                 return: whole != 0 && named_structure\printed(name whole) != 0
+        ---
+        # the graph the Reader gives the text, printed by GraphDump, is the structure written here, line for line (2 places a level)
+        sample_graph:
+            arena :@KernelArena
+            @char: label text expected
+            return: int
+            matches:
+                document :@P0Document Reader\arena_source_count\read(arena text Memory\text\measure(text))
+                if: document = 0
+                    return: 0
+                if: document\code != 0 || document\root = 0
+                    Platform\text_code\line(label document\code)
+                    Parser\document\close(document)
+                    return: 0
+                printed :@char GraphDump\arena_structure\print(arena document\root)
+                Parser\document\close(document)
+                if: printed = 0
+                    return: 0
+                same :int (Memory\text\measure(printed) = Memory\text\measure(expected) && Memory\left_right_count\compare(printed, expected, Memory\text\measure(expected)) = 0)
+                if: same = 0
+                    Platform\text\line(label)
+                    Platform\text\line(printed)
+                Memory\address\free(printed)
+                return: same
+        ---
+        # a text the grammar refuses: the Reader gives the refusal code, and no graph
+        sample_refused:
+            arena :@KernelArena
+            @char: label text
+            code :int
+            return: int
+            matches:
+                document :@P0Document Reader\arena_source_count\read(arena text Memory\text\measure(text))
+                if: document = 0
+                    return: 0
+                refused :int (document\code = code && document\root = 0)
+                if: refused = 0
+                    Platform\text_code\line(label document\code)
+                Parser\document\close(document)
+                return: refused
         ---
         # the section == name of the reference against the print of structure
         named_structure:

@@ -22,7 +22,7 @@ binding of compiled methods comes after it). Its record is «THE TOOL» below. (
 message is the one of my share of 14:30 by my mistake; 7f7489522 has the same files and the right message. The same mistake once more at
 6a4bdeef1, the share of 21:40: its message is the one of the share before it; the share that follows has the right one. Lesson 44.)
 
-## THE TOOL: THE SECOND VERSION (WIP, 21 December, 02:25: **red**)
+## THE TOOL: THE SECOND VERSION (WIP, 21 December, 04:10: **red by one cell of the pair**; the second build goes by the tool of generation 2: 71 of the 113 sources of the pair written whole, 70 of the 71 alike in the arena of their graph and in an arena of its own; the kernel's own graph, 119 files, written whole: 67.8 MB of code, its measure by generation 2's tool in flight; one pointer into the storage of an Array is written at the object)
 
 **The order** (the lead, 00:5x, on the one open cell of the kernel's graph): «The open cell: write it now, but not as a case of Mix. The author's
 words are «точную копию исходного графа», so any object a cell of the graph points to is part of the graph, in the slots or not; a mark is an
@@ -30,15 +30,24 @@ ordinary node (his words of today). The general form is the one your `values` ta
 met by any route (a slot, a parent, a pointer of a literal), and a reference to an object not made yet is filled after it is made. If the walk
 does not reach objects outside the slots, the walk is widened, once, for every pointer, not for this string. Then the 28 of the pair (composite
 names, Arrays, big digits) by the same rule. On the 49 MB: measure first; if TinyCC or the start are heavy, the commands shrink (one line for a
-run of cells of one kind), not the graph.» And (03:0x, on the three kinds of a TYPE description that types.lm2 names): «agreed on the TYPEs: a
-shared descriptor is interned again by its key (the same row, as the kernel itself does), a recipe or a local descriptor is an object the cell
-points at and is written as every object is. Share red now with what stands (v2 + the two mends), then hourly; the pair green, then
-generation 2's measure.» (02:1x.) And (01:2x, on a measure by the bootstrap): «the bootstrap is not the measure: the written code of the kernel's graph
-will be translated by our tool (generation 2), the one that is to remain. Measure the 49 MB class (and the per-file classes) with generation
-2's tool: its time, its peak, TinyCC on its C, the start. The bootstrap's 2400 s only says the bootstrap is slow, which we know. Keep the
-peak ≤ ~1 GB (ulimit -v) and say if it is not.»
+run of cells of one kind), not the graph.» And (02:1x, on the three kinds of a TYPE description that types.lm2 names): «68 of 113, good. No repair
+of the bootstrap: it leaves, and its three quirks are its own. Your second build (the written code translated, run, compared) goes by generation
+2's tool from now on, not by the bootstrap; it is the translator that will translate this code for good, and that is the measure we want.
+And keep within the rule: a run with ulimit -v 4 GB is over our ~1 GB per build; set ulimit -v to ~1.2 GB, and if generation 2 cannot take a
+class within it, that is a number for me (the code shrinks then, one command for a run of cells).» And (02:35, on the same three kinds):
+«agreed on the TYPEs: a shared descriptor is interned again by its key (the same row, as the kernel itself does), a recipe or a local descriptor
+is an object the cell points at and is written as every object is. Share red now with what stands (v2 + the two mends), then hourly; the pair
+green, then generation 2's measure.» And (01:2x, on a measure by the bootstrap): «the bootstrap is not the measure: the written code of the kernel's
+graph will be translated by our tool (generation 2), the one that is to remain. Measure the 49 MB class (and the per-file classes) with
+generation 2's tool: its time, its peak, TinyCC on its C, the start. The bootstrap's 2400 s only says the bootstrap is slow, which we know.
+Keep the peak ≤ ~1 GB (ulimit -v) and say if it is not.» And (03:43): «your folder is from 02:25; share what stands (the pair run and the first
+measure by generation 2, red is fine).»
 
-**The form as it is written** (`kernel/graph_tool.lm2`, 2,166 lines; `GraphPut` is made anew by a generator of the scratch,
+**The rule of the second build (02:35).** The second build of the proof is made by the binary of generation 2 of the build tool on my tree (BASE
+and the files of my folder), never by the Python bootstrap; every step of it under `ulimit -v` of 1,212 MiB. A class that the tool cannot take
+within it is a number for the lead.
+
+**The form as it is written** (`kernel/graph_tool.lm2`, 2,236 lines; `GraphPut` is made anew by a generator of the scratch,
 `kernel/graph_put.lm2`, 1,327 lines):
 
 - An object is met by any route that points at it: a slot (the walk of GraphWalk), a parent (`GraphTool\state_parent\number`), a name (a
@@ -50,23 +59,80 @@ peak ≤ ~1 GB (ulimit -v) and say if it is not.»
   the root, by its owner and slot. A cell met before goes into its slot by
   `arena_values_number_owner_slot_names_name_held_type_target\again(arena values n owner slot name target)`.
 - The ancestors of an object met by another route are met first, the outermost first (`GraphTool\state_lmx\chain`: the chain is walked, not
-  recursed).
+  recursed); an object met before keeps the number of its first meeting, the root among them.
 - A TYPE: a system TYPE or a primary by its number (0..61); a shared description by its number from 100, in the table `held`, made in
   `types\fill` by `Types\…\intern(arena family bytes alignment target axes 0 0 0)`, its axes made anew by
   `GraphPut\arena_axes_size_t_size_t_int\axis` where it holds any; the description of a Structure has that Structure for its target, and the
   Structure is an object of the graph. The tool asks of each description that the interner finds it by its key (`Types\…\find`), as the
-  kernel's own `Types\arena_type_to_int\shared` does; a system TYPE ends the chain of the descriptions (it is no row).
+  kernel's own `Types\arena_type_to_int\shared` does; a system TYPE ends the chain of the descriptions (it is no row). Every description
+  that has axes has a Structure of its own in `types\fill`, declared at the head of the method (`axes<n>`); the interner keeps a copy of them.
 - The comparer of the tool, `GraphTool\arena_left_arena_right\alike(arena other left right @stopped @why @one @two)`: a graph and its copy
-  object by object — the length, the parent, the cells, the bytes of a string or an Array, a pointer by what it points at, the name, the TYPE
-  by what it holds (the family, the bytes, the alignment, the target, the axes); two objects met together keep their pair. 1 alike, 0 differs
-  (`why`: 2 the parent, 3 a cell, 4 the bytes, 5 a pointer, 6 the name, 7 the TYPE), -1 memory. So the second build needs no rule of the
-  pair's comparer.
+  object by object — the name, the TYPE, the length, the parent, the cells, the bytes of a string or an Array, a pointer by what it points
+  at; a cell that is a Structure, a string or an Array is an object of the graphs and is compared as its own pair; a word (a record of no
+  bytes) by its name and its place among the pairs; a TYPE by what it holds (the family, the bytes, the alignment, the target, the axes; a
+  system TYPE and a primary by their number, so two arenas are compared as one); two objects met together keep their pair. 1 alike, 0 differs
+  (`why`: 1 the length, 2 the parent, 3 a cell, 4 the bytes, 5 a pointer, 6 the name, 7 the TYPE), -1 memory. So the second build needs no
+  rule of the pair's comparer.
 - The proof (`tests/graph_tool.lm2`): build 1 as before, and the census always on (a cell refused is counted by the number of its refusal;
   the first three cells of each number are said); the second build (`GraphToolRun`, the last group of the file, written into it by
   `mk_run_source.py` of the scratch) reads the sources again, builds each copy in the arena of its graph and compares, then in an arena of
   its own, and compares there.
 
-**The state (02:12).** The kernel with the second version is translated by the Python bootstrap (157 s, 930,680 KiB at the peak; TinyCC 0.36
+**The state (04:10).** The second build goes by the tool of generation 2 (the rule above). Build 1 on the 113 sources of the pair at cut 1 (run
+v2k, 03:53–03:55: the bootstrap 103 s, 931,896 KiB at the peak; TinyCC 0.16 s; the native 0.42 s / 5,564 KiB): **71 sources written whole, 0
+refused, 42 passed over by the Reader**; the tool 33 ms; the code 308,253 bytes. **The second build by generation 2's tool** (v2kp2, 03:55: the
+tool exit 0, 23.59 s, 195,328 KiB; the C 21,073 lines; TinyCC 0 warnings, 0.06 s; the native 2.73 s / 88,624 KiB): `cases 113`, **`alike 70`** —
+in the arena of the graph and in an arena of its own alike —, `read and build ms 7`, `start ms 0` both ways. **One copy differs**: case 16
+(pair_017: `f 1.5f 100L 0x1FU 017 1.0e3 0x1p3 2.5L a`), «what differs: 5 a pointer». Its cause is found and the mend is designed, not written:
+in the graph the record of the pointer holds an address in the STORAGE of an Array (a string of two characters); `GraphTool\state_pointed\resolve`
+reduces such an address to the owner and its offset, and the pointer command's base is `values[target]`, the Array OBJECT, whose first word
+is its parent, not its storage (a record is `{parent, length, storage}`). The mend: a register `storage` of the state and two commands of GraphPut
+whose base is the storage of the Array.
+
+**The kernel's own graph by the second version** (v2kern, 04:02–04:05: the 119 files of the kernel as one source; the bootstrap 105.42 s /
+931,460 KiB at the peak; the C 130,581 lines; TinyCC 0.12 s, 0 warnings; the native 32.25 s / 744,880 KiB): **written whole — 1 source, 0
+cells refused, 0 passed over** (the first version left one cell open); the tool 19.7 s; the code **67,807,925 bytes, 683,830 lines**. 338,118
+calls of the commands of GraphPut: 164,954 Structures, 134,625 words, 29,466 integers, 8,787 strings, 98 pointers (88 null), 18 reals, 10
+Arrays, 11 objects kept, 2 cells met again. No control byte and no byte over 127 in the code; a string is spelled by escapes (`\"`, `\\`,
+`\n`, `\t`, `\r`, `\0`, and a brace by its octal number). `code_check.py`: every call has its label and its count of actuals (its 834 lines
+are its own count of brackets inside string literals: lesson 95). **The measure by generation 2's tool** (v2kern2, started 04:07:24: the
+67.8 MB as one class, bounded by 7200 s, under 1,212 MiB) was in flight while this share was made; its numbers go into the next share.
+
+**The tool of generation 2 on my tree** (`/tmp/k3-coder-gate/tool/gen2/a/2/lmx`, sha256 3c1e357d754e9a69…; built 02:34–02:44 by
+`gen2_build.sh` of the scratch from BASE and the files of my folder laid over a copy of the kernel, under `ulimit -v` 1,212 MiB): generation 1 by
+the bootstrap on `ToolEntry\run` 131.28 s / 655,348 KiB (its C 302,553 lines; TinyCC 0.42 s, 0 warnings); generation 1 on the sources (the C
+of generation 2: 32,229 lines, 1,868,283 bytes) 434.39 s / 234,656 KiB; TinyCC 0.06 s, 0 warnings. Generations 2 and 3 take four arguments:
+`<recipe.lm2> <sources folder> <program file> <product folder>`. Generation 3 is not built (EQUAL on my tree is not shown). The translator
+was built from BASE and my overlay: the publication tree has neither `GraphPut` nor my records of `layout.lm2`.
+
+**What the second build by generation 2's tool found in the writer (02:44–03:55), and the mends** (each refusal is the tool of generation 2 on the
+code my writer wrote; its text names the line):
+
+1. The name of a command was written without the underscore after `held_type` (`…held_typeparent_count\structure`,
+   `…held_typetarget\again`: «a form is not written yet: path_level …», 95 + 66 + 1 lines); the reals of GraphPut were joined as one text
+   (`b 0   b 1 …`) and their groups named without the underscore («name b», 3 lines); the scalar command had `_value\put` after its actuals
+   («call_method …held_type_int(arena values 2U 1U 0U names 1U held 100U_value\put (cast: (int) 7))», 63 lines); a spelling met by another
+   route wrote a third closing bracket; the last run of an Array gave 8 or 12 bytes to the command of sixteen. Mended in the writer and in the
+   generator; `code_check.py` of the scratch (every call of the code against the groups of GraphPut: 3,464 calls, 0 findings) runs on the code
+   of build 1 before every second build.
+2. The first second build that translated (v2g2, 03:05: the tool 47.44 s / 213,988 KiB; the C 26,933 lines; the native 4.80 s): `alike 4` of
+   113. By the diagnostics of the scratch (`diag_second.sh`: a copy of the code with a print of the two objects of the pair that differs, by
+   `patch_shown.py`, `patch_dump.py`, `patch_dump2.py`, `patch_types.py`, `patch_point.py`), four faults of the writer:
+   - the root, met again as the parent of its cells, was made a second time (two copies of the root more, the Frames' parent wrong; the code
+     667,513 → 308,360 bytes): `state_lmx\chain` answers the number of an object met before, the root among them;
+   - the registers of a cell met before (its address and its name) stayed those of the cell before it (the `again` commands were named
+     «b»): they are set before the branch «met before / now», in the walk's loop and in `state\fill`;
+   - one Structure `axes` for every description of `types\fill` (changed between two interns: the third Array TYPE took the key of the second):
+     a Structure for each (`axes<n>`), declared at the head of the method;
+   - the comparer: a Structure compared by its first word (its parent); a word by its TYPE alone; a system TYPE compared as a target by pair
+     (so every copy in an arena of its own differed with «4 the bytes»). The comparer's rule is above.
+3. The first form of the last mend (a local declared inside `if: arena != 0` and read outside it) was refused by the tool of generation 2
+   («a form is not written yet: name axes0» ×17; exit 11, 28.58 s): **a local belongs to its block** (lesson 85).
+4. The three refusals of the 02:12 state were two faults of the tool's reading, mended after the share of 02:25: a record of an axis was
+   known by the number 34 where `arena_item\kind` gives `size` another number (the axes are read by identity); the target of a pointer TYPE (a
+   system TYPE) was met as a Structure (a target is met only where it is a Structure). Run v2d (02:26): 71 / 0 / 42.
+
+**The state at 02:12 (superseded by the one above).** The kernel with the second version is translated by the Python bootstrap (157 s, 930,680 KiB at the peak; TinyCC 0.36
 s on a C of 129,748 lines; the native 1.94 s, 5,676 KiB). Build 1 on the 113 sources of the pair at cut 1, with the census on: **68 sources
 written whole** (the first version wrote 43), **3 refused in some cells** (pair_009, pair_013, pair_017), **42 passed over by the Reader**;
 the tool 95 ms; the code 645,237 bytes. **The pair is not green:** the second build (the comparer of the tool) has not run on the second
@@ -94,10 +160,14 @@ The first run of the second version (01:40) died at pair_013 (exit 139) after ni
    without asking whether that is a system TYPE; it ends there now (a system TYPE is named by its number). A correction by reading: the
    refusal of pair_009 stayed, its cause is the class above.
 
-**Not written yet:** the class above (an Array whose TYPE has axes); a recipe or a local descriptor as an object (the tool refuses it with
-3); the string with a mark of Mix inside it (text.lm2:36) by the general form: its Array has for its parent a Structure outside the slots,
-the CODE of the method. **After the pair:** the kernel's own graph by the second version (every cell, the census read), then the measure
-with the tool of generation 2.
+**Not written yet:** the one cell of case 16 (a pointer into the storage of an Array: the mend is designed, above); a recipe or a local
+descriptor as an object (the lead agreed: a shared descriptor is interned again by its key, a recipe or a local descriptor is written as every
+object is; the pair's 71 sources and the kernel's own graph refuse none, so nothing asks for it yet). The string with a mark of Mix inside
+it (text.lm2:36), the open cell of the first version, is written by the general form (the census of the kernel's graph: 0 refused); whether
+its copy is exact is the comparer's to say. **Next:** the mend of the pointer, build 1 and the second build (71 of 71 alike
+expected); the kernel's own graph by the second version: the 119 files as one source are written whole (above), one class for a file
+(`perfile2/list`) is to be run; the measure of both classes by generation 2's tool under 1.2 GiB — its time, its peak, TinyCC on its C,
+the start; a class that does not fit is a number for the lead.
 
 **Lessons of this portion:**
 
@@ -133,6 +203,36 @@ with the tool of generation 2.
 84. `Platform\name\environment(name)` gives an empty text, not 0, for a variable that is set to nothing: `gate_boot3.sh` exports
     `GT_ANYWAY="${GT_ANYWAY:-}"`, so from 00:35 on every run made without the switch was a measure (the code of a refused graph written
     without the cells refused) and said so in its last line. The test reads a variable as named where it is set and not empty.
+85. A local declared in an indented block belongs to that block: the tool of generation 2 refuses to read it outside («a form is not written
+    yet: name axes0»), and what follows is a refusal of L1Unit («a cast TYPE that is not one system TYPE name is not written in this
+    slice») at the cast of it. A local that is given in one branch and read in another is declared at the head of the method.
+86. A record is `[the prefix word of the TYPE][bytes]`, and the three words of a Structure or a string are `{parent, length, storage}`: the
+    first word of a Structure is its parent. I took it for the storage in a diagnostic and in the comparer. The storage is read by the field
+    (`region\owner\storage` in `GraphTool\state_pointed\resolve`), never by the first word.
+87. Names are one relation of an arena by the ADDRESS of the cell (`Names\arena_address\lookup`; `arena_slot\lookup` is the same relation
+    «at the caller boundary only»). The name of a cell met before is looked up again at that cell.
+88. A pointer to the characters of a string (`suffix :@char "ULL"`) holds an address in the storage of an Array, not the Array: a pointer
+    command has two bases, the object (`values[target]`) and its storage (`(cast: (@char) pointed\storage) + offset`).
+89. The diagnostics of the second build are patches of the run source (`diag_second.sh <patch of the source> <patch of the code> <code
+    folder> <copy folder> <out folder> <list> <cut>`): `patch_shown.py` (the cells of the pair's two objects), `patch_dump.py` (a dump of
+    both, depth at most 5), `patch_dump2.py` (the same and, where a copy differs, the whole graph from its root and the whole copy),
+    `patch_types.py` (the TYPE of every object and cell: number, family, bytes, alignment, template, requirements, rank, target, axes),
+    `patch_point.py` (for a record of 8 bytes: the address held, whether it is in the storage of an Array and at what offset, whether it is
+    the start of a record, the words around). `dump_diff.py` (Windows) prints a graph and its copy object by object from the dump.
+90. The out folders of `diag_second.sh` and `gen2_second.sh` must not exist: a run that stops at once leaves its own; look at it and remove
+    it by its literal path before the next.
+91. The Python of Windows cannot open `/tmp/…` in code: the path is passed as an argument (`"$(cygpath -w /tmp/<file>)"`) or the file is
+    copied into the scratch. The `python3` of Git Bash is the broken one (`C:\OSGeo4W`): `.venv/lmx-dev/Scripts/python.exe` is the one to
+    call, with the script in a file of the scratch.
+92. The kind of a TYPE (`GraphTool\arena_item\kind`) is asked in the arena of the object: asked in another arena, it answers -1.
+93. A TYPE cannot pass as an argument through `wsl` with `)` in it: it is passed without its brackets (`@`, `@char`).
+94. The tool of generation 2 takes 23–48 s and 195–214 MiB on the 71 classes of the pair (308–667 KB of code); the bootstrap takes 93–155 s
+    on build 1. The two are not one measure: the second build translates the code alone, build 1 the whole kernel with the tool in it.
+95. `code_check.py` counts a bracket inside a string literal of the code as a bracket of the command (834 lines of the kernel's code, all
+    `…\string` commands whose text holds a `(`): its count of brackets is to skip a literal; a finding of that kind is read by the line.
+96. A comment of the kernel is a string of its graph, and a string of the graph comes into the code as a literal: every byte a literal cannot
+    spell is an escape (`\"`, `\\`, `\n`, `\t`, `\r`, `\0`; a brace by its octal number). The scan for a control byte in the code is made
+    before the second build: none in the 67.8 MB.
 
 ## THE TOOL: THE FIRST VERSION AS IT STOOD (21 December, 00:45: **green on the 43 sources it writes; one cell of the kernel's own graph open**; superseded by the second version above)
 
@@ -737,5 +837,26 @@ sorted, joined by `;`, with no `;` at the end) and the Python bootstrap, which t
   (signal 11), the native 0.26 s / 5,160 KiB.
 - 21 December, 02:05–02:12: the second version with the two mends, build 1 on the pair with the census (the bootstrap 157.13 s / 930,680
   KiB; TinyCC 0.36 s; the native 1.94 s / 5,676 KiB): 68 written, 3 refused in some cells (3), 42 passed over.
+- 21 December, 02:26–02:44: build 1 on the pair under `ulimit -v` 1.2 GiB with the two mends after the share (v2d: 71 written whole, 0
+  refused, 42 passed over; the bootstrap 125 s; the tool 74 ms; 665,000 bytes) and with the spelling mend (v2e, 134 s: 71 / 0 / 42; 87 ms;
+  664,988 bytes).
+- 21 December, 02:34–02:44: generations 1 and 2 of the build tool on my tree («The state», 04:05).
+- 21 December, 02:44–02:57: the first second builds by generation 2's tool, on the code of v2e (v2e2: the tool exit 11, 22.50 s / 173,352 KiB)
+  and of v2f (v2f2: exit 11, 42.84 s / 180,460 KiB): the refusals of item 1. The probes by the same tool: the comparer
+  (`alike_probe.lm2`: exit 0, nothing refused, the C 13,470 lines); the 81 commands of GraphPut (`probe_put_all`: exit 0).
+- 21 December, 03:02–03:06: v2g (build 1: 71 / 0 / 42; 93 s of the wall; the tool 50 ms; 667,513 bytes) and v2g2 (the tool exit 0, 47.44 s /
+  213,988 KiB; the C 26,933 lines; TinyCC 0.04 s; the native 4.80 s / 96,500 KiB): `alike 4` of 113.
+- 21 December, 03:26–03:29: v2h (71 / 0 / 42; the bootstrap 119 s / 931,712 KiB; the tool 32 ms; 308,360 bytes) and v2h2 (22.70 s / 195,748
+  KiB; the C 21,058 lines; the native 2.43 s / 88,492 KiB): `alike 68` in the arena of the graph.
+- 21 December, 03:41–03:44: v2i (71 / 0 / 42; 308,546 bytes) and v2i2: the tool refuses the code (exit 11, 28.58 s / 169,508 KiB).
+- 21 December, 03:45–03:49: v2j (71 / 0 / 42; the bootstrap 154 s / 931,884 KiB; TinyCC 0.19 s; the native 0.58 s; the tool 44 ms; 308,253
+  bytes) and v2j2 (37.79 s / 195,292 KiB; the C 21,039 lines; TinyCC 0.07 s; the native 3.92 s / 88,364 KiB): `alike 70`, in both arenas.
+- 21 December, 03:53–03:55: v2k (71 / 0 / 42; the bootstrap 103 s / 931,896 KiB; TinyCC 0.16 s; the native 0.42 s / 5,564 KiB; the tool 33
+  ms; 308,253 bytes, those of v2j) and v2kp2 (the same code with the diagnostic `patch_point.py`: 23.59 s / 195,328 KiB; the C 21,073 lines;
+  TinyCC 0.06 s; the native 2.73 s / 88,624 KiB): `alike 70`, one pointer (case 16).
+- 21 December, 04:02–04:05: the kernel's own graph (the 119 files as one source, `/tmp/k3-coder-gate/tool/kernel2/list`) by the second
+  version, build 1 (v2kern: the bootstrap exit 0, 105.42 s / 931,460 KiB; the C 130,581 lines; TinyCC 0.12 s, 0 warnings; the native exit 0,
+  32.25 s / 744,880 KiB): sources 1, written 1, 0 without the cells refused, 0 passed over; the tool 19,738 ms; 67,807,925 bytes; 138 s of
+  the wall. `code_check.py` (17 s): 338,118 calls, 834 lines of its count of brackets in literals (lesson 95).
 - Not run on the folder after 7c896d5ce: the generations (the kernel's files did not change); `WalkText\...` and Lower's texts byte for
   byte.

@@ -597,7 +597,7 @@ layout:
         first :@@
         answer :int
     # the comparer of the tool at work (kernel/graph_tool.lm2): the arenas of the two graphs, on each side the addresses met (two of one
-    # number are a pair), how many pairs are made, and what differs in the pair that differs
+    # number are a pair), how many pairs are made, what differs in the pair that differs, and where a pointer differs the two pointer records
     GraphToolPairs:
         left :@GraphToolTable
         right :@GraphToolTable
@@ -605,6 +605,8 @@ layout:
         other :@KernelArena
         count :size_t
         why :int
+        held_one :@
+        held_two :@
     # the C facilities requested by the bodies emitted for a unit
     L1CUses:
         tls :int

@@ -1060,7 +1060,7 @@ GraphPut:
                 return: 1
             return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
         ---
-    arena_values_held_typeb0_b1_b2_b3:
+    arena_values_held_type_b0_b1_b2_b3:
         arena :@KernelArena
         values :@@
         held :@@
@@ -1082,7 +1082,7 @@ GraphPut:
             Memory\address\free(bytes)
             return: made
         ---
-    arena_values_number_owner_slot_names_name_held_typeb0_b1_b2_b3:
+    arena_values_number_owner_slot_names_name_held_type_b0_b1_b2_b3:
         arena :@KernelArena
         values :@@
         size_t: number owner slot
@@ -1094,12 +1094,12 @@ GraphPut:
         return: int
         # a real of 4 bytes given one by one, the least significant first, into a record that holds as many: the bytes of a real are all that a text of the language may not spell, then kept, put and named
         real4:
-            made :@byte GraphPut\arena_values_held_typeb0_b1_b2_b3\real4(arena values held type b 0   b 1   b 2   b 3)
+            made :@byte GraphPut\arena_values_held_type_b0_b1_b2_b3\real4(arena values held type b0 b1 b2 b3)
             if: made = 0
                 return: 1
             return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
         ---
-    arena_values_held_typeb0_b1_b2_b3_b4_b5_b6_b7:
+    arena_values_held_type_b0_b1_b2_b3_b4_b5_b6_b7:
         arena :@KernelArena
         values :@@
         held :@@
@@ -1125,7 +1125,7 @@ GraphPut:
             Memory\address\free(bytes)
             return: made
         ---
-    arena_values_number_owner_slot_names_name_held_typeb0_b1_b2_b3_b4_b5_b6_b7:
+    arena_values_number_owner_slot_names_name_held_type_b0_b1_b2_b3_b4_b5_b6_b7:
         arena :@KernelArena
         values :@@
         size_t: number owner slot
@@ -1137,12 +1137,12 @@ GraphPut:
         return: int
         # a real of 8 bytes given one by one, the least significant first, into a record that holds as many: the bytes of a real are all that a text of the language may not spell, then kept, put and named
         real8:
-            made :@byte GraphPut\arena_values_held_typeb0_b1_b2_b3_b4_b5_b6_b7\real8(arena values held type b 0   b 1   b 2   b 3   b 4   b 5   b 6   b 7)
+            made :@byte GraphPut\arena_values_held_type_b0_b1_b2_b3_b4_b5_b6_b7\real8(arena values held type b0 b1 b2 b3 b4 b5 b6 b7)
             if: made = 0
                 return: 1
             return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
         ---
-    arena_values_held_typeb0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15:
+    arena_values_held_type_b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15:
         arena :@KernelArena
         values :@@
         held :@@
@@ -1176,7 +1176,7 @@ GraphPut:
             Memory\address\free(bytes)
             return: made
         ---
-    arena_values_number_owner_slot_names_name_held_typeb0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15:
+    arena_values_number_owner_slot_names_name_held_type_b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15:
         arena :@KernelArena
         values :@@
         size_t: number owner slot
@@ -1188,7 +1188,7 @@ GraphPut:
         return: int
         # a real of 16 bytes given one by one, the least significant first, into a record that holds as many: the bytes of a real are all that a text of the language may not spell, then kept, put and named
         real16:
-            made :@byte GraphPut\arena_values_held_typeb0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15\real16(arena values held type b 0   b 1   b 2   b 3   b 4   b 5   b 6   b 7   b 8   b 9   b 1 0   b 1 1   b 1 2   b 1 3   b 1 4   b 1 5)
+            made :@byte GraphPut\arena_values_held_type_b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15\real16(arena values held type b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15)
             if: made = 0
                 return: 1
             return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)

@@ -277,6 +277,8 @@ GraphToolCheck:
                     same := 2
             Platform\text_code\line("find gives for the key of the TYPE: nothing 0, itself 1, another 2" same)
             Platform\text_code\line("the axes as the tool reads them: none 0, sizes 1, another record -1" GraphTool\arena_lmx\held(arena (cast: (@KernelLmx) (fields\axes)@)))
+            Platform\text_code\line("the number of the size TYPE among the system TYPEs" GraphTool\arena_item\kind(arena Types\arena_to_ref_lmx\size(arena)))
+            Platform\text_code\line("the number of the absent size TYPE among the system TYPEs" GraphTool\arena_item\kind(arena Types\arena_to_ref_lmx\absent_size(arena)))
             Platform\text_code\line("the kind of the family as the tool reads it" GraphTool\arena_item\kind(arena fields\family))
             where :int 0
             if: type\parent = arena\root

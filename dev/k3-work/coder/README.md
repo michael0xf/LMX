@@ -5,7 +5,14 @@ line is the full name of the commit). Every edit goes to `main` at once by `sh t
 folder into `lmx-dev/kernel-3` by hand, three-way from `BASE`. A run never uses the shared checkout: `sh tools/k3_work.sh run coder
 <folder> [--wsl]`; the folder of a run goes when its result is read.
 
-`BASE` = 1fff5fa5adb30ec05d0382587aec6b1b8a758992 (the lead, 04:1x: «Main moved to 1fff5fa5a (the old road is gone: Binding, Expression,
+`BASE` = 3162bef63aab699d08dc47d58d6992f31a648d7b (main with Sonnet's one-pass walk as it stands and Haiku's bridges 4 and 5; the folder was
+rebased to it at 07:14–07:17 on 21 December: `kernel/layout.lm2` is main's with my four records, merged three-way from 1fff5fa5a by
+`git merge-file -p` with no conflict (main had added three lines of a record; my 79 lines are what they were); its run folder is
+`/tmp/k3-work-coder-tool3` (made by `tools/k3_work.sh run coder /tmp/k3-work-coder-tool3 --wsl`), its tool of generation 2
+`/tmp/k3-coder-gate/tool/gen2c/a/2/lmx`. With the rebase a leftover left the folder: `kernel-3/tests/pair.lm2`, older than main's by the
+lead's correction, had stayed in it after the pair was published and had covered main's file in every run folder of mine.)
+
+Before it the folder stood on 1fff5fa5adb30ec05d0382587aec6b1b8a758992 (the lead, 04:1x: «Main moved to 1fff5fa5a (the old road is gone: Binding, Expression,
 Typing, Lower*); rebase before your next share»; the kernel is unchanged on main after it: 96 files). The folder was rebased at 04:16:
 `kernel/layout.lm2` is main's with my four records, merged three-way from 67a690eb3 by `git merge-file` with no conflict (my 63 lines are
 what they were); `LowerOut`, which the tool writes with, stays in main (`lower_text.lm2`). A run folder holds the kernel of the BASE it was
@@ -25,7 +32,9 @@ main's three groups at its end) and `tests/text_probe.lm2` are in `lmx-dev/kerne
 (`layout.lm2` there holds five lines of Sonnet's more); they have left this folder. What the proof gave is kept below («THE PROOF AS IT
 STANDS»). **The author's tool is my present piece** (the lead's word after the pair: a graph in, LMX code that builds its exact copy;
 its test: the sources by `fromLmx`, the code made, translated and run, the copy cell by cell by `alike` exact, no numeral rule; the
-binding of compiled methods comes after it). Its record is «THE TOOL» below. (The folder first went to main at b166ad77b, whose
+binding of compiled methods comes after it). Its record is «THE TOOL» below. The third form of the code is green on the pair (21 December,
+07:10: 71 of the 71 copies alike by the second build of generation 2's tool, «THE TOOL: THE THIRD FORM»); the kernel's own graph with the
+bound 100 on the rebased tree is what stands now. (The folder first went to main at b166ad77b, whose
 message is the one of my share of 14:30 by my mistake; 7f7489522 has the same files and the right message. The same mistake once more at
 6a4bdeef1, the share of 21:40: its message is the one of the share before it; the share that follows has the right one. Lesson 44.)
 
@@ -293,39 +302,122 @@ of the kernel's own graph has not been compared: its class does not enter the to
 102. A form of code is measured by the CELLS of its own graph, not by its bytes alone: the Reader's memory and the time after the
     reading go by the cells (a command line of the second version holds some twenty; a command of the third form must cover more than
     one cell of the graph wherever the graph has a run).
+103. A record is not named as a class: a record of the name of a class hides the groups of the class from the walk of the translator
+    (`path_level` for every method of it, the first failure of a method alone said).
+104. A method is named by its act, never by a word that names a system TYPE: `Walk\state_slot_to_int\callable` counts no such method
+    callable, and `call_callable <the word>` is said of every call of it. `call_callable` names the LABEL called, not a result dropped.
+105. Two texts that mean one thing are written by one rule: GraphPut read `-2` as «a parent that is none» and the writer wrote `0` there,
+    as the second version had. Where a protocol has two ends, the constants of the one are read in the other before the first run.
+106. The written code ran for the first time in the second build of generation 2: a protocol is proven by a run of both ends, build 1
+    alone proves the writer. A probe for a count of failures: a copy of the code with `Platform\text_code\line("<n> <command>" put\failed)`
+    after every command (`t3_probe.py`), run by the tool of generation 2 in 40 s.
+107. A number is taken BEFORE the step that may number other objects: `state\cells\met_count - 1U` read after `GraphTool\state_cell\numbered`
+    was the number of a name met by another route, not of the cell.
+108. The stack of the code and the stack of the writer are one stack: every rule of the one (a Structure full is dropped; one of no cell is
+    full at once; one not full is closed by a command) holds in the other at the same command.
+109. A bound compares like with like: `depth` (Structures) against `frames` (slots) let a write past the stack.
+110. A file that is published on main is to LEAVE my folder the same hour: `kernel-3/tests/pair.lm2` stayed three hours and covered
+    main's corrected file in every run folder of mine (`tools/k3_work.sh` lays every file of the folder over the kernel of the BASE).
+    After a rebase: `git ls-files dev/k3-work/coder` against `lmx-dev/kernel-3` of main, and every common file is compared.
+111. The overlay of a share goes before the measure on a new BASE is waited for: the state proven on the old BASE is shared as it is, the
+    rebase and the proof on the new BASE are a share of their own.
+112. A Structure met the first time by its slot: the walk gives `begin` only for the structure TYPE (`GraphWalk\walk_to_int\step`: any
+    other TYPE is a leaf), so a Structure of a described TYPE comes as a leaf and is kept, its cells written after the walk.
 
-## THE TOOL: THE THIRD FORM (ordered by the lead at 04:2x: «Go»; being written; the second version above is what runs now)
+## THE TOOL: THE THIRD FORM (ordered by the lead at 04:2x: «Go»; 21 December, 07:10: **GREEN on the pair by the second build of generation 2's tool**: 71 of the 71 copies alike; the kernel's own graph with the bound 100 is next)
 
 **Why.** The code of the second version is 21 times its source (275 bytes a cell), and the Reader of generation 2 cannot take 68 MB of it in
 1.2 GiB. The lead: «the code shrinks, not the limit … Aim at no more than ~3 times the source; give me bytes a cell before and after.»
 
 **The form** (the lead, 04:2x: «the form is right (the stack walk, one `put`, runs, no branch a cell). One change: keep the kernel's naming,
-the group by its input and the method by its act … the written code reads as any LMX»):
+the group by its input and the method by its act … the written code reads as any LMX»), as it is written:
 
-- One actual for the tables: `put`, a record made once by `GraphPut\put\open(arena values names held)` — the arena, the tables `values`,
-  `names`, `held`, the Structures open as a stack with the next slot of each, the cell put last, the count of the commands that failed.
+- `kernel/graph_put.lm2` (made by a generator of the scratch, `mk_graph_put3.py`: the integer commands are one text with the C type
+  changed): the class `GraphPut`, 61 groups. The code makes one state, `put`, by `GraphPut\arena_held_cells_depth\put(arena held cells depth)`
+  (the record `GraphPutState`: the arena, the table of the TYPE descriptions the code holds, the table of the objects the code numbered, the
+  Structures open as a stack with the slot of the next cell of each, the root of the copy, whether the next object stands in no slot and under
+  which parent, the count of the commands that failed); every command takes it first and answers `int`: 0 done.
 - A command a cell, with positional actuals; no owner number and no slot: the parent of a Structure is the Structure open and its slot is
-  the next one, so the tree is walked as a stack.
-- The commands, by their act: `root`, `open` (a Structure is made the one open), `close`, `word`, `words` (a Structure of words, closed at
-  once: a run of like cells in one command), `text`, `pointer`, `null`, `foreign`, `bytes`; an integer by the sign of its C type
-  (`GraphPut\int\integer(put type value)`, `GraphPut\uint\integer(put type value)`) with a run `integers`; an Array with its elements; and
-  for what is met by another route than a slot (a parent, a name, a pointer): `met` (made and kept at its number), `enter` (made the one
-  open where its slot is reached), `again` (the copy of a cell met before goes into the next slot), `named`.
-- No branch a cell: a command that fails counts 1 in `put`; the start asks the count once.
-- A method of a bounded size: the stack is in `put`, so a method may end at any command.
+  the next one, so the tree is walked as a stack. The last cell of a Structure closes it: a Structure is full when every slot of it is taken,
+  and the copy drops it from its stack then (`GraphPut\put\settle`); one whose cells were not all written is closed by
+  `GraphPut\put\close(put)`.
+- The commands, the group by its input and the method by its act: `GraphPut\put_int_type_count_name\origin` (the root of the copy, under
+  the parent given), `\apart` (a Structure met by another route than a slot: made in no slot, its cells written after the walk),
+  `GraphPut\put_type_count_name\shaped` and `GraphPut\put_count_name\open` (a Structure the walk goes into), `…\kept` (one it does not go
+  into: a cell of a slot, its cells written after the walk, from `GraphPut\put_number\enter`), `GraphPut\put_name\word` (a word),
+  `GraphPut\put_name\words` (a row of words in one command), `GraphPut\put_name_text\words` (a Structure whose cells are all words, one
+  command), `GraphPut\put_chars_count\spelling` (a spelling that names itself), `GraphPut\put_chars_count_name\text` (a string of one
+  command), `…put_type_count_capacity_reserved_name\array`, `put_number_count\zero`, `put_number_count_chars\piece`,
+  `put_number_count_b0_…_b15\bytes` (an Array and runs of its bytes), `put_type_<the C type>_name\write` (an integer, 23 C types),
+  `put_type_b0_…_name\real4`, `real8`, `real16` (a real or a record of an exact number by its bytes), `put_name\null`,
+  `put_address_name\foreign`, `put_target_offset_name\pointer`, `put_target_storage_offset_name\pointer`,
+  `put_type_target_offset_name\pointer`, `put_type_target_storage_offset_name\pointer` (a pointer),
+  `arena_axes_size_t_size_t_int\axis` (an axis of a TYPE description),
+  `put_target\again` (a cell met before), `put_cell_name\bind` (a name that is a Structure), `put_above\met`, `put_above\under` (the parent
+  of the object the next command makes: given by a number, -2 none, -3 the root of the arena, else the object of that number). A TYPE is a
+  number: 0..32 a system TYPE by its offset, 33..61 a primary, from 100 a description the code holds in `held` and interns again by its key.
+- No branch a cell: a command that fails counts 1 in `put\failed` and changes nothing else; the start asks the count once:
+  `copy :@KernelLmx 0`, `if: put\failed = 0 → copy := put\root`.
+- The class is cut into methods by a bound (the commands a method holds at most; 1000 where the bound is 0): the commands of the first
+  stand in `start\build`, then a call of every other method in order (`<Class>\part_<n>\build(put)`), then those methods, then `types\fill`.
+  The stack is in `put`, so a method may end between two cells.
+
+**The green (07:10, BASE 1fff5fa5a, the share 7096219c0).** Build 1 by the bootstrap on the 113 sources of the pair at bound 1000: the
+bootstrap 98 s / 715,988 KiB; the native exit 0 / 5,388 KiB; **71 classes written, 42 passed over by the Reader, 0 refused**; 130,996 bytes
+of code; `code_check.py` 0 findings. The second build by the tool of generation 2 of that tree (gen2b, sha256 65dc71f116457672…): the tool
+exit 0, 17.89 s / 161,096 KiB; the C 18,036 lines, 814,730 bytes; TinyCC 0 warnings; the native exit 0 / 69,196 KiB: `cases 113`,
+**`alike 71`**, no copy that differs or gives 0, **`graph tool: PASS`**. The numbers on the pair: 677 cells, 917 commands, **193.5 bytes a
+cell, 142.9 a command** (the second version: 275 and 200.6); each class carries about 640 bytes of its own (the head, the state, the
+release, `types\fill`) whatever its size, so the times of a small source say nothing: the kernel's graph is the measure.
+
+**What the first runs of the written code showed** (the code had never run before the second build of generation 2 at 06:53):
+
+1. Every class gave 0. The writer wrote a parent that is none as `0`, as the second version had, and GraphPut reads `-2` as none and `0` as
+   the object of number 0: the root of every class was refused by its first command (`put\failed` was 1 and `copy` stayed 0). `-2` is
+   written now (`GraphTool\text_int\given`). The heap error of that run (`free(): invalid next size (fast)`) was not seen after; its cell
+   was not looked for.
+2. 69 of 71 then (07:01). pair_086: `GraphTool\state_size_t_int\structure` opened the Structure on the stack of the writer under
+   `state\cells\met_count - 1U` AFTER the cell was numbered, and the name of the cell was a Structure, met by another route meanwhile and
+   numbered in between: the Structure open in the writer was that name, three cells long, so an `under` and a `close` stood in the code with
+   no Structure for them (`close` at depth 0). The number is taken before the cell is numbered.
+3. pair_113: a Structure of no cell that the pass after the walk enters stayed on the stack of the code (`GraphPut\put_number\enter` did not
+   settle) while the writer dropped it at once; the next `enter` was past the bound and the word after it had no slot. `enter` settles now.
+4. The bound of the stack of the state compared a count of Structures (`depth`) with a count of slots (`frames` = 2 × (the deepest + 1)): a
+   write past the stack was possible where the code went deeper than declared. Slots are compared with slots.
+5. `GraphTool\state_out\tail` wrote the calls of the other methods into the start BEFORE the commands of the first method. No class of the
+   pair has a second method at bound 1000; the kernel's graph would have broken on it. The commands stand first.
+6. `GraphPut\put\release` answered nothing in a group that answers `int` (two warnings of TinyCC): it answers 0.
+
+**Two name rules, learned from the walk of the translator** (the lead, 06:50: ««call_callable» … is said when the name a call resolves to
+is no callable method … Rename the record first and run»): a record is not named as a class — the record of the state was `GraphPut`, as
+the class, and `path_level` found none of the 71 + 45 + 4 groups (`a RECORD named as the class hides the class's groups`); it is
+`GraphPutState`. A method is named by its act, never by a word that names a system TYPE — the 23 integer commands were labelled `int`,
+`uint`, `long`, `wchar_t`… and `call_callable` refused them (`Walk\state_slot_to_int\callable`: a word naming a system TYPE is no method
+the walk counts callable); they are `write`. An int call as a statement is written by generation 2 as it is by C: the commands keep their
+answers.
+
+**The three defects of the first run of build 1** (06:10, mended before the share 60dd7bfc3): a Structure of words was not skipped in the
+walk after its command, so the walk went into its words and their `end` closed the Structure open (the stack of the code lost one at each;
+at depth 0 a count was written 8 bytes before a block: exit 134, `corrupted size vs. prev_size`; found by a trace of the returns of the
+writer, `trace_patch.py`); every name stood between two pairs of quotes (`escaped` brings its own; `state_text_name\written` returns it
+alone, and a row of words or a Structure of words is one literal by the new label `shown`); the commands of the first method stood after
+the `---` of `start`.
+
+**What stands before the measure.** On the rebased tree (BASE 3162bef63) build 1 writes 74 classes (the Reader there reads three sources
+more: 39 passed over; 136,143 bytes; the bootstrap 94 s / 723,756 KiB); the tool of generation 2 of that tree is being built
+(`gen2c`), then the pair again by it, then the kernel's own graph with the bound 100, the bytes a cell before and after for the lead, and
+the generations on my tree. After them the measure the lead asked (his line 2): which Structures of the kernel's graph its binary touches
+when it runs, translating itself and in the tool's run.
 
 **What the graph holds, by count** (the code of the kernel's graph as the second version wrote it, 338,118 commands): 164,955 Structures
 (141,482 of them named by a spelling), 134,625 words (each named by itself), 29,466 integers, 8,787 strings, 98 pointers (88 null), 18
 records of bytes, 10 Arrays, 11 objects kept, 2 cells met again. A Structure is most often a leaf of two words, a node of two Structures, or
-a word and an integer: so `words` (a closed Structure of words) is the run that counts.
+a word and an integer: so `words` (a Structure of words in one command) is the run that counts.
 
-**Two facts of the tool of generation 2 that the form is to meet** (the curve, «The runs»): the Reader takes the whole component into one
-graph, about 60 bytes a cell of the code; and the time after the reading grows faster than the class (a class of 5.2 MB: more than ten
-minutes, against 20 s for the kernel's own 2.5 MB) — so a class is cut into methods of a bounded size, and a command is to cover more than
-one cell wherever the graph has a run.
-
-**Not written yet:** all of it. Then the measure (the lead's line 2): which Structures of the kernel's graph its binary touches when it
-runs, translating itself and in the tool's run.
+**Two facts of the tool of generation 2 that the form meets** (the curve, «The runs»): the Reader takes the whole component into one
+graph, about 60 bytes a cell of the code; and the time after the reading grew faster than the class with the former walk (a class of
+5.2 MB: more than ten minutes, against 20 s for the kernel's own 2.5 MB) — so a class is cut into methods of a bounded size, and a command
+covers more than one cell wherever the graph has a run.
 
 ## THE TOOL: THE FIRST VERSION AS IT STOOD (21 December, 00:45: **green on the 43 sources it writes; one cell of the kernel's own graph open**; superseded by the second version above)
 

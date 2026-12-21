@@ -436,6 +436,9 @@ layout:
         entry :@@, argument :@@
         status :@int
         owner :@@, root_token :@@
+        # a carrier of an OS thread (or of a synchronous entry that has no Thread of its own): whether an OS thread holds it, whether that thread has run it, and the arena that holds the packet (for the release of its root)
+        threaded :@int, thread_done :@int
+        home :@@
     RetentionVisitFields:
         value :@@, description :@@
         bytes :@size_t

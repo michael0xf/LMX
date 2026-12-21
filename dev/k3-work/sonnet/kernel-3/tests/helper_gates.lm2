@@ -1,0 +1,43 @@
+# The gates of the one-constructor slice, driven together for the dev loop: each check answers its own
+# code, the driver prints it and goes on; a case whose code is not 0 is rerun alone for the proof, and
+# the run folder goes when its results are read.
+HelperGates:
+    return: int
+    run:
+        failed :int 0
+        code :int LiteralTypedCheck\run()
+        Platform\text_code\line("literal_typed" code)
+        if: code != 0
+            failed := 1
+        code := ConversionCheck\run()
+        Platform\text_code\line("conversions" code)
+        if: code != 0
+            failed := 1
+        code := BuilderPairCheck\run()
+        Platform\text_code\line("builder_pair" code)
+        if: code != 0
+            failed := 1
+        code := PrinterCheck\run()
+        Platform\text_code\line("printer" code)
+        if: code != 0
+            failed := 1
+        code := FormsCheck\run()
+        Platform\text_code\line("forms" code)
+        if: code != 0
+            failed := 1
+        code := KernelLinesCheck\run()
+        Platform\text_code\line("kernel_lines" code)
+        if: code != 0
+            failed := 1
+        code := FoldCheck\run()
+        Platform\text_code\line("fold" code)
+        if: code != 0
+            failed := 1
+        code := ReaderCheck\run()
+        Platform\text_code\line("reader" code)
+        if: code != 0
+            failed := 1
+        if: failed != 0
+            return: 1
+        Platform\text\line("helper gates: PASS")
+        return: 0

@@ -55,7 +55,6 @@ lmx-dev/kernel-3/tests/s3a_machine.lm2
 lmx-dev/kernel-3/tests/static.lm2
 lmx-dev/kernel-3/tests/p6_binding_dump.lm2
 lmx-dev/kernel-3/tests/onepass_check.lm2
-lmx-dev/kernel-3/tests/helper_gates.lm2
 lmx-dev/kernel-3/tests/binding-reference.txt
 lmx-dev/kernel-3/tests/expression-reference.txt
 lmx-dev/kernel-3/tests/s3a-machine-reference.txt

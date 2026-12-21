@@ -793,3 +793,89 @@ list head
   (+ 2147483647<int> 1<int>)<int>
 list frame [2147483647 + 1]int
   z<[2147483648]int>
+== refuse_extent_negative 606 87
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    [0 - 1]int: sneg
+    return: int
+    run:
+        sneg
+refused: the head of the declared place is invalid (the extent is never given a value)
+== refuse_extent_division_by_zero 606 87
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    [1 / 0]int: sdiv
+    return: int
+    run:
+        sdiv
+refused: the head of the declared place is invalid (the extent is never given a value)

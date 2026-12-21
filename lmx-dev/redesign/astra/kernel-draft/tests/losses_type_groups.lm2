@@ -15,11 +15,23 @@ LossesTypeGroups:
         twice:
             return: 14UL
     ---
+    # a group named by a TYPE word whose methods hold assignments and a call alone, no declaration, no branch and no return (fable_pc D1): it is a group of two methods, not a typed block with a name `set`.
+    # Red before: the writer took it for a block, `set` was never defined and the translator now refuses the call that names it
+    ushort:
+        total :ushort 0
+        set:
+            total := 1
+            noted()
+        ---
+        noted:
+            total := 2
+    ---
     return: int
     run:
         if: size_t\once() != 7U
             return: 1
         if: ulong\twice() != 14UL
             return: 2
+        ushort\set()
         Platform\text\line("type groups: PASS")
         return: 0

@@ -64,6 +64,17 @@ WalkText:
                     if: LowerOut\text_word_to_int\add(text "@KernelLmx") != 0
                         return: 1
                     return: 0
+                # a Structure of the source is written by its own name: the description of a Structure is a row of the family of lmx whose target is that Structure
+                if: fields\family = Types\arena_to_ref_lmx\structure(arena)
+                    held :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+                    spelled_structure :@KernelLmx 0
+                    if: held != 0
+                        spelled_structure := Names\arena_address\lookup(arena (cast: (@) held))
+                    if: spelled_structure = 0
+                        return: 2
+                    if: LowerOut\text_lmx_to_int\add(text spelled_structure) != 0
+                        return: 1
+                    return: 0
                 named :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena current)
                 if: named = 0
                     return: 2

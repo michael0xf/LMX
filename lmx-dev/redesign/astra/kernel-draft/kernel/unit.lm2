@@ -113,6 +113,14 @@ Unit:
                     outcome := 2
                 if: outcome = 0 && UnitDeclarations\arena_module_target_out_to_int\includes(arena root target declarations) != 0
                     outcome := 2
+                # the signatures that the aliases of the modules name (`S :: @Shape`): the typedefs `fnptr: S (…) result` of the declarations
+                if: outcome = 0
+                    aliased_answer :int Walk\state_holder_text_to_int\aliases(state root declarations 0U)
+                    if: aliased_answer = 2
+                        outcome := 2
+                    if: aliased_answer = 1
+                        outcome := 1
+                        Unit\arena_refused_word_node_to_int\note(arena @(state\refused) "a signature that an alias names has an input with no TYPE text" root)
                 if: outcome = 0
                     registered :int UnitDeclarations\arena_module_target_out_to_int\registries(arena root target declarations)
                     if: registered = 1

@@ -135,7 +135,9 @@ Builder:
         head :@KernelLmx
         status :@int
         @@: marker template
+        structure :@KernelLmx
         return: @KernelLmx
+        # `structure` is the TYPE that the base word of the head names where it names a Structure of the source (the walk resolved it, the pointers of the word over it, 0 where the head has none): it is the base then
         # 0 for a known or genuinely unknown TYPE; 2 invalid square and 3
         # failure to allocate the terminal's base. The caller must not treat
         # either nonzero status as an unknown TYPE.
@@ -167,9 +169,13 @@ Builder:
                         return: 0
                     if: tail_status = 0
                         made := Builder\arena_word\base(arena tail)
+                        if: made = 0 && structure != 0
+                            made := structure
                         i := length(head)
                 else:
                     made := Builder\arena_word\base(arena Names\arena_slot\lookup(arena @slots[i]))
+                    if: made = 0 && structure != 0
+                        made := structure
             while: i > 0U && (made != 0 || baseless != 0)
                 # a counted group by value: a depth @(k) is k pointers over what
                 # stands right of it, a rank [](k) is one unwritten axis per count

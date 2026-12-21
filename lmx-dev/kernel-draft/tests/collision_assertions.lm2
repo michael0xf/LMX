@@ -4,13 +4,7 @@ CollisionAssertions:
         first :int DefinitionCollisionCheck\run()
         if: first != 0
             return: first
-        second :int DefinitionUnreachedCheck\run()
-        if: second != 0
-            return: second + 120
         third :int L1EmitFnCheck\run()
         if: third != 0
             return: third + 150
-        fourth :int FrameNameCheck\run()
-        if: fourth != 0
-            return: fourth + 230
         return: 0

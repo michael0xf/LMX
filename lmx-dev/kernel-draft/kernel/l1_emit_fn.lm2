@@ -23,18 +23,12 @@ L1EmitFn:
     function_path :@char 0
     function_exported :int 0
     unit_body :@KernelLmx 0
-    # the finished walk of the binding of the unit (section 7q): the calls of a body are written by the C names of their methods;
-    # 0 where no binding is given
-    calls :@BindingWalk 0
     operations :@OperationList 0
     # the declarations of the unit, given by the unit writer: a head that names a Structure declared there is a record TYPE (see L1EmitStmt)
     @KernelLmx: unit_declarations := 0, tls_registry := 0
     c_uses :@L1CUses 0
-    # the work of the binding of the unit (section 7q): every entry and every Structure the entries call is a function of the unit;
-    # 0 where no work is given, and then only the exported members of the external groups are functions
-    work :@BindingWork 0
-    # 1 where no work is given and every CODE member of a group of a module (three levels below the body of the unit) is a function of the unit (the text of the new route holds the groups at one level, and the calls name their methods by their C names, so no
-    # binding is needed to know which Structures are functions); 0 keeps the rule above
+    # 1: every CODE member of a group of a module (three levels below the body of the unit: the module, the group, the method) is a function
+    # of the unit; 0: only the members of the external groups that they export are functions
     every :int 0
     # 1 makes unit_text print the prototype of each CODE method of unit_body (its static part, section 7p) instead of its function
     prototypes :int 0
@@ -203,7 +197,7 @@ L1EmitFn:
             count :size_t L1Graph\slots\count(code)
             body :@char 0
             if: count != 0U
-                body := L1EmitStmt\block_text(arena := arena, operations := operations, list := code, first := 0U, last := count - 1U, indent := 4U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := unit_body, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses)
+                body := L1EmitStmt\block_text(arena := arena, operations := operations, list := code, first := 0U, last := count - 1U, indent := 4U, refused_rule := refused_rule, refused_node := refused_node, callee_root := unit_body, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses)
                 if: body = 0
                     Memory\address\free(signature)
                     return: 0
@@ -275,30 +269,23 @@ L1EmitFn:
             return: 0
         return: method_text\text(arena := arena, data := function_data, code := function_code, name := interned, exported := 0)
     ---
-    # the functions of a unit (section 7q): a Structure listed by the work of the binding is a function, and so is a member of a
-    # top-level group named external, which exports it under its written name (section 21). The work holds the entries of the unit
-    # and every Structure they call; a Structure that no entry and no call reaches is data, and is not written
+    # the functions of a unit (section 7q): every CODE member of a group of a module is a function where every is 1 (the walk wrote the C name
+    # of each call into the text, so no list of the binding is needed); otherwise only the members of a top-level group named external are
+    # functions, the ones it exports (exported_by)
     listed:
         fnode :@KernelLmx
         return: int
         test:
-            if: work = 0
-                if: every = 0
-                    return: 0
-                # a method stands three levels below the body of the unit: the module, the group (a nested group is joined to its owners by `_` in its name), the method
-                every_group :@KernelLmx fnode\parent
-                if: every_group = 0 || every_group\parent = 0
-                    return: 0
-                every_module :@KernelLmx every_group\parent
-                if: every_module\parent = 0 || (cast: (@byte) every_module\parent) != (cast: (@byte) unit_body)
-                    return: 0
-                return: 1
-            k :size_t 0U
-            while: k < work\count
-                if: (cast: (@KernelLmx) work\items[k]) = fnode
-                    return: 1
-                k := k + 1U
-            return: 0
+            if: every = 0
+                return: 0
+            # a method stands three levels below the body of the unit: the module, the group (a nested group is joined to its owners by `_` in its name), the method
+            every_group :@KernelLmx fnode\parent
+            if: every_group = 0 || every_group\parent = 0
+                return: 0
+            every_module :@KernelLmx every_group\parent
+            if: every_module\parent = 0 || (cast: (@byte) every_module\parent) != (cast: (@byte) unit_body)
+                return: 0
+            return: 1
     ---
     # a member of a top-level group named external (section 21)
     exported_by:

@@ -1,7 +1,7 @@
 # The declarations of a unit, written as the root of L1 declarations that L1Unit\write prints the head of the C unit from (fable_pc's UNIT-DECLARATIONS note, item 2 of the first self-translation): the
 # include items of the modules (and those of the branch of an `os:` block that the target selects), the records of a `layout` registry as the struct forms of L1, and a `tls` registry as it was written.
 # A registry holds records only: a Structure named `layout` or `tls` that holds methods is a group, whatever its name, and is left alone.
-# They were the methods of the old plan of the lowering (LowerPlan, lower_unit.lm2), which calls them from here: one copy.
+# They were the methods of the old plan of the lowering, which is gone: this is the one copy.
 UnitDeclarations:
     import: @layout
     arena_holder_out_to_int:

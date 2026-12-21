@@ -1113,7 +1113,7 @@ Typing:
                     found\rule := 0
                     if: SquareParts\arena_square_to_size_t\index_count(arena square) = 1U
                         only :@byte (cast: (@byte) (cast: (@@) square\storage)[0])
-                        if: Admission\arena_value\number(arena only) != 0 && Types\item_to_ref_lmx\numeric(Types\arena_record_to_ref_lmx\numeric(arena only)) = Types\arena_to_ref_lmx\floating_class(arena)
+                        if: Admission\arena_value\number(arena only) != 0 && (Types\item_to_ref_lmx\numeric(Types\arena_record_to_ref_lmx\numeric(arena only)) = Types\arena_to_ref_lmx\floating_class(arena) || Types\item_to_ref_lmx\numeric(Types\arena_record_to_ref_lmx\numeric(arena only)) = Types\arena_to_ref_lmx\decimal(arena))
                             found\rule := "E20"
                             return: 1
                     state :int Extent\arena_square_first_result_to_int\evaluate(arena square 0U found)
@@ -1122,7 +1122,7 @@ Typing:
                     if: state = Static\states\known && found\negative != 0 && found\magnitude != 0ULL
                         found\rule := "E20"
                         return: 1
-                    if: found\type != 0 && Types\item_to_ref_lmx\numeric(found\type) = Types\arena_to_ref_lmx\floating_class(arena)
+                    if: found\type != 0 && (Types\item_to_ref_lmx\numeric(found\type) = Types\arena_to_ref_lmx\floating_class(arena) || Types\item_to_ref_lmx\numeric(found\type) = Types\arena_to_ref_lmx\decimal(arena))
                         found\rule := "E20"
                         return: 1
                 i := i + 1U

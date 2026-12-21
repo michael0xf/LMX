@@ -508,7 +508,9 @@ Builder:
             if: Admission\arena_value\number(arena written) = 0
                 return: 0
             literal :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena written)
-            if: literal = 0 || Types\item_to_ref_lmx\numeric(literal) = Types\arena_to_ref_lmx\floating_class(arena)
+            # a floating number and an exact one (the decimal TYPE) keep the extent for the run, where the
+            # book's rule of the extent decides it (12.1.2)
+            if: literal = 0 || Types\item_to_ref_lmx\numeric(literal) = Types\arena_to_ref_lmx\floating_class(arena) || Types\item_to_ref_lmx\numeric(literal) = Types\arena_to_ref_lmx\decimal(arena)
                 return: 0
             return: Types\arena_type_record_negate\admitted(arena Types\arena_to_ref_lmx\size(arena) written 0)
     ---

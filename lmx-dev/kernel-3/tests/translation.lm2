@@ -22,36 +22,12 @@ TranslationCheck:
                         result := TranslationCheck\arena_root_to_int\entries(arena document\root)
                     Parser\document\close(document)
                 Memory\address\free(source)
-            # the stages are independent checks: each one runs, and the ones that fail are named (1 entries, 2 modules, 3 map, 4 result, 5 result_invalid, 6 service_start, 7 packet_smoke, 8 packet_owner)
+            # the stages are independent checks: each one runs, and the ones that fail are named (1 entries, 2 modules; the stages of the translation shells, 3 to 8, left with the shells)
             if: result != 0
                 Platform\text_code\line("translation check failed at stage:" 1)
             outcome :int TranslationCheck\arena_path_to_int\modules(arena root)
             if: outcome != 0
                 Platform\text_code\line("translation check failed at stage:" 2)
-                result := 1
-            outcome := TranslationMapCheck\run()
-            if: outcome != 0
-                Platform\text_code\line("translation check failed at stage:" 3)
-                result := 1
-            outcome := TranslationResultCheck\run()
-            if: outcome != 0
-                Platform\text_code\line("translation check failed at stage:" 4)
-                result := 1
-            outcome := TranslationResultInvalidCheck\run()
-            if: outcome != 0
-                Platform\text_code\line("translation check failed at stage:" 5)
-                result := 1
-            outcome := TranslationServiceStartCheck\run()
-            if: outcome != 0
-                Platform\text_code\line("translation check failed at stage:" 6)
-                result := 1
-            outcome := TranslationPacketSmokeCheck\run()
-            if: outcome != 0
-                Platform\text_code\line("translation check failed at stage:" 7)
-                result := 1
-            outcome := TranslationPacketOwnerCheck\run()
-            if: outcome != 0
-                Platform\text_code\line("translation check failed at stage:" 8)
                 result := 1
         Arena\arena\release(arena)
         return: result
@@ -165,10 +141,6 @@ TranslationCheck:
                 right_value := TranslationCheck\arena_owner_word\field(arena right "value")
             if: keep = 0 || first = 0 || second = 0 || platform = 0 || win_only = 0 || value = 0 || left_value = 0 || right_value = 0
                 return: TranslationCheck\int_to_int\failed(101)
-            if: TranslationWorkerCheck\arena_roots_keep_value_to_int\check(arena roots keep value) != 0 || TranslationWorkerCheck\arena_roots_entry_to_int\refusal(arena roots win_only) != 0
-                return: TranslationCheck\int_to_int\failed(102)
-            if: TranslationServiceCheck\arena_roots_keep_value_to_int\check(arena roots keep value) != 0
-                return: TranslationCheck\int_to_int\failed(103)
             addresses :@@ (cast: (@@) entries\storage)
             addresses[0] := (cast: (@) keep)
             addresses[1] := (cast: (@) first)

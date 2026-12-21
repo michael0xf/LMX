@@ -220,9 +220,11 @@ Fold:
         slot :@@
         value :@StaticValue
         return: int
-        # the integer that the cell at slot is, in value, and its state (Static states): a number as written without a suffix is open, of no TYPE (type 0), and one with a suffix has the TYPE that
-        # C99 6.4.4.1 gives it; a floating number and the digits that are not a number are none; a number that an operation made is a record of the decimal family (open) or of its numeric TYPE,
-        # a character constant is a record of the quoted family (open, a wide one none), and a group of one expression is the integer that the expression is; none for anything else
+        # the integer that the cell at slot is, in value, and its state (Static states): a number as written without a suffix is open, of no TYPE (type 0) — an integer as its value gives it, a
+        # number of the rows from 4 to 6 as its exact form (a sign, a coefficient, a decimal exponent, the floating flag) — and one with a suffix has the TYPE that C99 6.4.4.1 gives it; the
+        # digits that are not a number are none; a number that an operation made is the record of the one constructor (its exact form, or an integer over the first TYPE that holds it), and a
+        # record that a TYPE was chosen for is of its numeric TYPE; a character constant is a record of the quoted family (open, a wide one none), and a group of one expression is the integer
+        # that the expression is; none for anything else
         known:
             arena :@KernelArena list\arena
             value\state := Static\states\none
@@ -241,7 +243,19 @@ Fold:
                 if: row < 1 || row > 6
                     return: value\state
                 if: row >= 4
-                    return: Fold\text_count_value_to_int\real(text count value)
+                    # a bare number of the rows from 4 to 6, exactly: the value form — a sign, a coefficient
+                    # of at most 64 bits, a decimal exponent — from the one parse of the table (numbers.lm2)
+                    below :int 0
+                    coefficient :ulonglong 0ULL
+                    exponent :int 0
+                    if: Numbers\text_count_exact_to_int\spelling(text count @below @coefficient @exponent) = 0
+                        return: value\state
+                    value\floating := 1
+                    value\magnitude := coefficient
+                    value\negative := below
+                    value\exponent := exponent
+                    value\state := Static\states\known
+                    return: value\state
                 radix :uint 0U
                 read :ulonglong 0ULL
                 ending :int 0
@@ -256,6 +270,19 @@ Fold:
                 value\state := Static\states\known
                 return: value\state
             if: Admission\arena_value\number(arena held) != 0
+                # an exact number that the one constructor made (a bare spelling, or a result of the fold):
+                # its value form — a sign, a coefficient, a decimal exponent — is read from the record
+                # itself; open, of no TYPE, like the spelling it came from
+                below :int 0
+                coefficient :ulonglong 0ULL
+                exponent :int 0
+                if: Numbers\arena_record_to_int\exact(arena held @below @coefficient @exponent) != 0
+                    value\negative := below
+                    value\magnitude := coefficient
+                    value\exponent := exponent
+                    value\floating := 1
+                    value\state := Static\states\known
+                    return: value\state
                 # a floating number that an operation made is a record of the decimal family over ldouble, named by its exact decimal; any other floating record has its TYPE chosen and is not known
                 counted :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena held)
                 if: counted != 0 && Types\item_to_ref_lmx\numeric(counted) = Types\arena_to_ref_lmx\floating_class(arena)
@@ -579,9 +606,9 @@ Fold:
         arena :@KernelArena
         value :@StaticValue
         return: @byte
-        # the finished record of a static integer, named by its canonical spelling; 0 where the value is none or no TYPE holds it, or memory is short. An open one (a value of no TYPE) is a record of the
-        # decimal family, which says how a number is written, over the first TYPE that holds its value (Fold arena_value_to_ref_lmx carrier), the value a number in the bytes of that TYPE, named by
-        # its digits and a minus; a typed one is the plain `{type value}` record that Static makes, with the suffix of its TYPE in the name
+        # the finished record of a static integer, named by its canonical spelling; 0 where the value is none or no TYPE holds it, or memory is short. An open one (a value of no TYPE) is the record of the one
+        # constructor (numbers.lm2): the decimal family, which says how a number is written, over the first TYPE that holds its value, the value the number in the bytes of that TYPE, named by its
+        # digits and a minus; a typed one is the plain `{type value}` record that Static makes, with the suffix of its TYPE in the name
         finished:
             if: value\floating != 0
                 return: real()
@@ -589,30 +616,24 @@ Fold:
             if: spelling = 0
                 return: 0
             kept :@KernelLmx value\type
-            if: kept = 0
-                value\type := Fold\arena_value_to_ref_lmx\carrier(arena value)
-                if: value\type = 0
+            if: kept != 0
+                plain :@byte Static\arena_value_to_ref_byte\record(arena value)
+                if: plain = 0 || Names\arena_address_record\bind(arena plain spelling) != 0
                     return: 0
-            plain :@byte Static\arena_value_to_ref_byte\record(arena value)
-            result :@byte plain
-            if: plain != 0 && kept = 0
-                result := Literal\arena_family_type_source\record(arena Types\arena_to_ref_lmx\decimal(arena) value\type (cast: (@) plain))
-            value\type := kept
-            if: result = 0 || Names\arena_address_record\bind(arena result spelling) != 0
+                return: plain
+            made :@byte Numbers\arena_negative_magnitude_to_ref_byte\automatic(arena value\negative value\magnitude)
+            if: made = 0 || Names\arena_address_record\bind(arena made spelling) != 0
                 return: 0
-            return: result
-        # the finished record of a floating number that no TYPE has chosen (FLOAT-FOLD-1217): a record of the decimal family over ldouble, whose value is the number read from its exact spelling at ldouble precision, named
-        # by that spelling; 0 where the number does not fit an ldouble (it is not finite, or it is not zero and reads as zero) or memory is short
+            return: made
+        # the finished record of an exact number that no TYPE has chosen: the record of its value form — the
+        # decimal TYPE as the carrier of the form, a sign, a coefficient of at most 64 bits and a decimal
+        # exponent, the row's decimal family over it — named by its canonical spelling; 0 where the exact
+        # form does not hold it (nothing is rounded) or memory is short
         real:
             spelling :@KernelLmx Fold\arena_value_to_ref_lmx\real_spelled(arena value)
             if: spelling = 0
                 return: 0
-            number :ldouble 0
-            if: Literal\text_count_precision_value\floating((cast: (@char) spelling\storage) length(spelling) 2 @number) != 1
-                return: 0
-            if: number = 0.0 && value\magnitude != 0ULL
-                return: 0
-            made :@byte Literal\arena_family_type_source\record(arena Types\arena_to_ref_lmx\decimal(arena) Literal\arena_spelled\system(arena "ldouble") @number)
+            made :@byte Numbers\arena_family_negative_magnitude_exponent_to_ref_byte\exact(arena Types\arena_to_ref_lmx\decimal(arena) value\negative value\magnitude value\exponent)
             if: made = 0 || Names\arena_address_record\bind(arena made spelling) != 0
                 return: 0
             return: made
@@ -665,91 +686,18 @@ Fold:
             spelling :@KernelLmx Names\arena_bytes_count\intern(arena buffer + at 48U - at)
             Memory\address\free(buffer)
             return: spelling
-        # the canonical name of a floating number that no TYPE has chosen: its exact decimal, the digits of the coefficient with a point where the exponent puts one (`0.3`, `12.5`, `300.0`, `0.000125`) or with an
-        # exponent where the number is very large or very small (`1e30`, `2.5e-9`), a minus before them where it is negative, no suffix; 0 where memory is short
+        # the canonical name of an exact number that no TYPE has chosen: its exact decimal, the digits of the
+        # coefficient with a point where the exponent puts one (`0.3`, `12.5`, `300.0`, `0.000125`) or with an
+        # exponent where the number is very large or very small (`1e30`, `2.5e-9`), a minus before them where it
+        # is negative, no suffix — the one digits machine of numbers.lm2 writes it; 0 where memory is short
         real_spelled:
             buffer :@char (cast: (@char) Memory\count_size\allocate(96U 1U))
-            digits :@char (cast: (@char) Memory\count_size\allocate(24U 1U))
-            if: buffer = 0 || digits = 0
-                Memory\address\free(buffer)
-                Memory\address\free(digits)
+            if: buffer = 0
                 return: 0
-            at :size_t 0U
-            count :size_t 0U
-            left :ulonglong value\magnitude
-            while: left != 0ULL
-                digits[23U - count] := (cast: (char) ('0' + (cast: (int) (left % 10ULL))))
-                count := count + 1U
-                left := left / 10ULL
-            first :@char digits + (24U - count)
-            point :int (cast: (int) count) + value\exponent
-            if: value\negative != 0 && value\magnitude != 0ULL
-                buffer[at] := '-'
-                at := at + 1U
-            if: value\magnitude = 0ULL
-                buffer[at] := '0'
-                buffer[at + 1U] := '.'
-                buffer[at + 2U] := '0'
-                at := at + 3U
-            else:
-                if: value\exponent >= 0 && point <= 21
-                    Memory\destination_source_count\copy(buffer + at first count)
-                    at := at + count
-                    zeros :int value\exponent
-                    while: zeros > 0
-                        buffer[at] := '0'
-                        at := at + 1U
-                        zeros := zeros - 1
-                    buffer[at] := '.'
-                    buffer[at + 1U] := '0'
-                    at := at + 2U
-                else:
-                    if: value\exponent < 0 && point > 0
-                        Memory\destination_source_count\copy(buffer + at first (cast: (size_t) point))
-                        at := at + (cast: (size_t) point)
-                        buffer[at] := '.'
-                        at := at + 1U
-                        Memory\destination_source_count\copy(buffer + at first + (cast: (size_t) point) count - (cast: (size_t) point))
-                        at := at + count - (cast: (size_t) point)
-                    else:
-                        if: point <= 0 && point > -6
-                            buffer[at] := '0'
-                            buffer[at + 1U] := '.'
-                            at := at + 2U
-                            leading :int 0 - point
-                            while: leading > 0
-                                buffer[at] := '0'
-                                at := at + 1U
-                                leading := leading - 1
-                            Memory\destination_source_count\copy(buffer + at first count)
-                            at := at + count
-                        else:
-                            buffer[at] := first[0]
-                            at := at + 1U
-                            if: count > 1U
-                                buffer[at] := '.'
-                                at := at + 1U
-                                Memory\destination_source_count\copy(buffer + at first + 1U count - 1U)
-                                at := at + count - 1U
-                            buffer[at] := 'e'
-                            at := at + 1U
-                            ten :int point - 1
-                            if: ten < 0
-                                buffer[at] := '-'
-                                at := at + 1U
-                                ten := 0 - ten
-                            tail :size_t 0U
-                            reversed :ulonglong (cast: (ulonglong) ten)
-                            while: reversed != 0ULL
-                                digits[tail] := (cast: (char) ('0' + (cast: (int) (reversed % 10ULL))))
-                                tail := tail + 1U
-                                reversed := reversed / 10ULL
-                            while: tail != 0U
-                                tail := tail - 1U
-                                buffer[at] := digits[tail]
-                                at := at + 1U
-            spelling :@KernelLmx Names\arena_bytes_count\intern(arena buffer at)
+            made :int Numbers\buffer_count_to_int\exact(buffer 96U value\negative value\magnitude value\exponent)
+            spelling :@KernelLmx 0
+            if: made != 0
+                spelling := Names\arena_bytes_count\intern(arena buffer (cast: (size_t) made))
             Memory\address\free(buffer)
-            Memory\address\free(digits)
             return: spelling
 end: Fold

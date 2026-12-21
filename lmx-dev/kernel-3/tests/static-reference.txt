@@ -428,7 +428,7 @@ probe:
         18446744073709551615ULL
 list code
   18446744073709551615ULL<ulonglong 18446744073709551615>
-== lit_double_is_none 584 24
+== lit_double_is_none 584 25
 Rec:
     m :int 1
     wide :long 2L
@@ -470,7 +470,7 @@ probe:
     run:
         1.5
 list code
-  1.5<double>
+  1.5<decimal>
 == lit_string_is_none 586 26
 Rec:
     m :int 1

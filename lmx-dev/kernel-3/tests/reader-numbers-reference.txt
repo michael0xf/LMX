@@ -386,11 +386,11 @@ structure fields=1
   frame head="<<" body=structure fields=2
     atom "1~"
     atom "64~"
-== fold_a_sum_of_open_numbers_beyond_64_bits_stays 25 107 2
+== fold_a_sum_of_open_numbers_beyond_64_bits_stays 25 110 2
 18446744073709551615 + 1
 structure fields=1
   frame head="+" body=structure fields=2
-    atom "18446744073709551615~"
+    atom "18446744073709551615ULL~"
     atom "1~"
 == fold_a_difference_of_open_numbers_above_the_greatest_long_long_is_exact 25 49 2
 18446744073709551615 - 1
@@ -643,20 +643,18 @@ structure fields=1
 12345678901234567890.5 + 1
 structure fields=1
   frame head="+" body=structure fields=2
-    atom "1.2345678901234567e+19~"
+    atom "12345678901234567890.5~"
     atom "1~"
 == fold_a_sum_beyond_64_bits_stays 48 130 2
 18446744073709551615.0 + 18446744073709551615.0
 structure fields=1
   frame head="+" body=structure fields=2
-    atom "1.8446744073709552e+19~"
-    atom "1.8446744073709552e+19~"
-== fold_a_floating_number_beyond_the_ldouble_stays 11 93 2
+    atom "18446744073709551615.0~"
+    atom "18446744073709551615.0~"
+== fold_a_floating_number_beyond_the_ldouble_stays 11 35 2
 1e5000 * 1
 structure fields=1
-  frame head="*" body=structure fields=2
-    atom "1e5000~"
-    atom "1~"
+  atom "1e5000"
 == fold_the_minus_of_a_floating_zero_stays 5 76 2
 -0.0
 structure fields=1

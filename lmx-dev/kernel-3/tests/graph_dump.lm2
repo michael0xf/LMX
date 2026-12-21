@@ -308,6 +308,13 @@ GraphDump:
                     if: Admission\arena_type_count_storage\defaulted(arena type length(array) array\storage) != 0
                         return: 0U
                     return: 1U
+                exact_negative :int 0
+                exact_coefficient :ulonglong 0ULL
+                exact_exponent :int 0
+                if: Numbers\arena_record_to_int\exact(arena written @exact_negative @exact_coefficient @exact_exponent) = 1
+                    if: exact_negative != 0
+                        return: 2U
+                    return: 1U
                 if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\signed_class(arena) && record_width\negative(written, Types\item\bytes(type)) != 0
                     return: 2U
                 return: 1U
@@ -589,6 +596,22 @@ GraphDump:
                     array :@KernelLmx (cast: (@KernelLmx) literal)
                     string_count_element\add((cast: (@byte) array\storage), length(array), Arrays\arena_description\dense(arena type))
                     return
+                # a record of an exact number (the rows from 4 to 6 of the one table of bare numbers): the
+                # decimal TYPE is the carrier of its value form, a sign, a coefficient and a decimal exponent,
+                # and the record is written as the digits of its own canonical name — the same digits the
+                # printer writes, which read back to the same record
+                exact_negative :int 0
+                exact_coefficient :ulonglong 0ULL
+                exact_exponent :int 0
+                if: Numbers\arena_record_to_int\exact(arena literal @exact_negative @exact_coefficient @exact_exponent) = 1
+                    exact_place :@char (cast: (@char) Memory\count_size\allocate(96U 1U))
+                    if: exact_place != 0
+                        exact_made :int Numbers\arena_record_buffer_count_to_int\name(arena literal exact_place 96U)
+                        if: exact_made != 0
+                            bytes_count\add(exact_place (cast: (size_t) exact_made))
+                            Memory\address\free(exact_place)
+                            return
+                        Memory\address\free(exact_place)
                 target :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena literal)
                 if: target = 0
                     target := (cast: (@KernelLmx) (type_fields\target)@)
@@ -665,6 +688,17 @@ GraphDump:
                 type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
                 if: type_fields\family = Types\arena_to_ref_lmx\characters(arena)
                     written()
+                    return
+                exact_negative :int 0
+                exact_coefficient :ulonglong 0ULL
+                exact_exponent :int 0
+                if: Numbers\arena_record_to_int\exact(arena literal @exact_negative @exact_coefficient @exact_exponent) = 1
+                    exact_place :@char (cast: (@char) Memory\count_size\allocate(96U 1U))
+                    if: exact_place != 0
+                        exact_made :int Numbers\arena_record_buffer_count_to_int\name(arena literal exact_place 96U)
+                        if: exact_made != 0
+                            bytes_count\add(exact_place (cast: (size_t) exact_made))
+                        Memory\address\free(exact_place)
                     return
                 typed_value\add(type literal)
         ---

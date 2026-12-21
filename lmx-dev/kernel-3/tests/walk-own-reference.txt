@@ -552,7 +552,7 @@ probe:
     run:
         0.5 + 0.25
 list code
-  0.75<ldouble>
+  0.75<decimal>
 text 0.75L
 == floating_suffix_f_is_float 644 71
 Rec:
@@ -5221,7 +5221,7 @@ probe:
     run:
         0.5 + 0.25
 list code
-  0.75<ldouble>
+  0.75<decimal>
 text 0.75L
 == path_address 585 76
 Rec:
@@ -6322,7 +6322,7 @@ probe:
     run:
         1 + 0.5
 list code
-  1.5<ldouble>
+  1.5<decimal>
 text 1.5L
 == fold_a_floating_sum_takes_the_precision_of_the_place 651 45
 Rec:

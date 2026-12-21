@@ -6583,7 +6583,7 @@ tests/parser/current/dot_five_mid_line.lmxstructure fields=1
 == 806 42 75 0 0 0 0 0 0
 tests/parser/current/dot_five_exponent.lmxstructure fields=2
   frame head="x" body=structure fields=0
-  atom "5e+02"
+  atom "500.0"
 == 807 45 112 0 0 0 0 0 0
 tests/parser/current/double_equals_spaced.lmxstructure fields=1
   frame head="x" body=structure fields=4

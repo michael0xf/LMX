@@ -7,6 +7,10 @@ include: "<stddef.h>"
 # no-space catalogue if it has one, the first forty with what was read. Then the whole set goes through the parser
 # service, each graph that of the parser called in place and built; then a[i] and a [i] are one graph, and the comma
 # rule, .(E), the squares and heads give theirs.
+# Numbers in this set: a decimal is printed as its exact value with the fewest digits and at least one after the point, as the
+# numerals of the Reader do (`10.00` is `10.0`, `12.50` is `12.5`; the numbers reference has `4.0` for `1.5 + 2.5`). The former P0
+# printed the C double of such a value (`1e+01`); the five records that did so (128, 129, 913, 915, 916) carry `10.0` now, by
+# Opus's ruling 3 on the numerals (the author's words of 7 December: never the C double).
 ParserSetCheck:
     import: @layout
     return: int

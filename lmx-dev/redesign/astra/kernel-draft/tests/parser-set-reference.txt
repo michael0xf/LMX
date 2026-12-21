@@ -831,7 +831,7 @@ tests/parser/imported/02-lingvamyxa/tests/l1/p0_mix_string_boundary.lmxstructure
       atom "survives"
   frame head="end" body=structure fields=1
     atom "root"
-== 128 48 3584 0 0 0 0 0 0
+== 128 48 3583 0 0 0 0 0 0
 tests/parser/imported/01-old-worked/tests/t0.lmxstructure fields=6
   MIX structure fields=1
     frame head="style" body=structure fields=1
@@ -921,7 +921,7 @@ tests/parser/imported/01-old-worked/tests/t0.lmxstructure fields=6
         atom "3"
         atom "`east ridge`"
         atom "barley"
-        atom "1e+01"
+        atom "10.0"
         atom "0.16"
         atom "4"
         atom "`river lowland`"
@@ -936,7 +936,7 @@ tests/parser/imported/01-old-worked/tests/t0.lmxstructure fields=6
   MIX structure fields=1
     frame head="end" body=structure fields=1
       atom "system"
-== 129 51 3445 0 0 0 0 0 0
+== 129 51 3444 0 0 0 0 0 0
 tests/parser/imported/01-old-worked/tests/test4.lmxstructure fields=6
   MIX structure fields=1
     frame head="style" body=structure fields=1
@@ -1027,7 +1027,7 @@ tests/parser/imported/01-old-worked/tests/test4.lmxstructure fields=6
         atom "3"
         atom ""east ridge""
         atom "barley"
-        atom "1e+01"
+        atom "10.0"
         atom "0.16"
         MIX structure fields=1
           atom "cyan"
@@ -7309,7 +7309,7 @@ tests/parser/imported/01-old-worked/tests/string_continuation_indent.lmxstructur
       atom ""alpha    beta""
   frame head="end" body=structure fields=1
     atom "doc"
-== 913 58 1985 0 0 0 0 0 0
+== 913 58 1984 0 0 0 0 0 0
 tests/parser/imported/01-old-worked/tests/tail_cutters.lmxstructure fields=2
   frame head="dataset" body=structure fields=2
     atom "harvest"
@@ -7357,7 +7357,7 @@ tests/parser/imported/01-old-worked/tests/tail_cutters.lmxstructure fields=2
           atom "3"
           atom "`east ridge`"
           atom "barley"
-          atom "1e+01"
+          atom "10.0"
           atom "0.16"
           atom "4"
           atom "`river lowland`"
@@ -7382,7 +7382,7 @@ tests/parser/imported/01-old-worked/tests/tail_words_in_short_and_paren.lmxstruc
         atom "item"
         frame head="until" body=structure fields=1
           atom "done"
-== 915 51 1985 0 0 0 0 0 0
+== 915 51 1984 0 0 0 0 0 0
 tests/parser/imported/01-old-worked/tests/test2.lmxstructure fields=2
   frame head="dataset" body=structure fields=2
     atom "harvest"
@@ -7430,7 +7430,7 @@ tests/parser/imported/01-old-worked/tests/test2.lmxstructure fields=2
           atom "3"
           atom "`east ridge`"
           atom "barley"
-          atom "1e+01"
+          atom "10.0"
           atom "0.16"
           atom "4"
           atom "`river lowland`"
@@ -7439,7 +7439,7 @@ tests/parser/imported/01-old-worked/tests/test2.lmxstructure fields=2
           atom "0.22"
   frame head="end" body=structure fields=1
     atom "harvest"
-== 916 58 1923 0 0 0 0 0 0
+== 916 58 1922 0 0 0 0 0 0
 tests/parser/imported/01-old-worked/tests/test2_strict.lmxstructure fields=1
   frame head="dataset" body=structure fields=2
     atom "harvest"
@@ -7487,7 +7487,7 @@ tests/parser/imported/01-old-worked/tests/test2_strict.lmxstructure fields=1
           atom "3"
           atom "`east ridge`"
           atom "barley"
-          atom "1e+01"
+          atom "10.0"
           atom "0.16"
           atom "4"
           atom "`river lowland`"

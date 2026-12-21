@@ -479,10 +479,10 @@ GraphTool:
         text :@LowerText
         above :int
         return: int
-        # the parent of an object as an actual of the code: the number of the copy of an object, -3 the root of the arena, 0 where there is none
+        # the parent of an object as an actual of the code: the number of the copy of an object, -3 the root of the arena, -2 where there is none
         given:
             if: above = -2
-                return: LowerOut\text_char_to_int\put(text '0')
+                return: LowerOut\text_word_to_int\add(text "-2")
             if: above = -3
                 return: LowerOut\text_word_to_int\add(text "-3")
             return: LowerOut\text_number_to_int\write(text (cast: (size_t) above))
@@ -1006,7 +1006,8 @@ GraphTool:
                 return: 1
             if: LowerOut\text_word_to_int\add(text spelled) != 0 || LowerOut\text_word_to_int\add(text "_name\\") != 0
                 return: 1
-            if: LowerOut\text_word_to_int\add(text spelled) != 0 || LowerOut\text_word_to_int\add(text "(put ") != 0
+            # the command is named by its act: a word that names a system TYPE is no method the walk of the translator counts callable
+            if: LowerOut\text_word_to_int\add(text "write") != 0 || LowerOut\text_word_to_int\add(text "(put ") != 0
                 return: 1
             if: LowerOut\text_number_to_int\write(text (cast: (size_t) index)) != 0 || LowerOut\text_word_to_int\add(text "U ") != 0
                 return: 1
@@ -1293,9 +1294,11 @@ GraphTool:
                 spelled := "shaped"
             if: GraphTool\state_text_index\head(state state\body index spelled) != 0
                 return: 1
+            # the number the Structure takes: the name of its cell may be a Structure, met by another route while the cell is numbered
+            number :size_t state\cells\met_count
             if: GraphTool\state_cell\numbered(state) != 0
                 return: 1
-            return: GraphTool\state_open\open(state state\cells\met_count - 1U)
+            return: GraphTool\state_open\open(state number)
         ---
         # a Structure of a TYPE the walk does not go into, a cell of a slot: its command, then it goes among those whose cells are written after the walk
         kept:
@@ -1961,13 +1964,16 @@ GraphTool:
                 return: 1
             if: LowerOut\text_word_to_int\add(out "U sizeof(@)))\n            if: held = 0\n                return: 0\n            if: ") != 0
                 return: 1
-            if: LowerOut\text_word_to_int\add(out state\name) != 0 || LowerOut\text_word_to_int\add(out "\\types\\fill(arena held) != 0\n                return: 0\n            put :@GraphPut GraphPut\\arena_held_cells_depth\\put(arena held ") != 0
+            if: LowerOut\text_word_to_int\add(out state\name) != 0 || LowerOut\text_word_to_int\add(out "\\types\\fill(arena held) != 0\n                return: 0\n            put :@GraphPutState GraphPut\\arena_held_cells_depth\\put(arena held ") != 0
                 return: 1
             if: LowerOut\text_number_to_int\write(out state\cells\met_count) != 0
                 return: 1
             if: LowerOut\text_word_to_int\add(out "U ") != 0 || LowerOut\text_number_to_int\write(out state\deepest) != 0
                 return: 1
             if: LowerOut\text_word_to_int\add(out "U)\n            if: put = 0\n                return: 0\n") != 0
+                return: 1
+            # the commands of the first method stand in the start itself, before the calls of the other methods and the copy
+            if: LowerOut\text_bytes_count_to_int\add(out top\bytes top\used) != 0
                 return: 1
             at :size_t 1U
             while: at < state\body_count
@@ -1980,9 +1986,6 @@ GraphTool:
                     if: LowerOut\text_word_to_int\add(out "\\build(put)\n") != 0
                         return: 1
                 at := at + 1U
-            # the commands of the first method stand in the start itself, before the copy is answered
-            if: LowerOut\text_bytes_count_to_int\add(out top\bytes top\used) != 0
-                return: 1
             if: LowerOut\text_word_to_int\add(out "            copy :@KernelLmx 0\n            if: put\\failed = 0\n                copy := put\\root\n            GraphPut\\put\\release(put)\n            Memory\\address\\free(held)\n            return: copy\n    ---\n") != 0
                 return: 1
             at := 1U
@@ -1991,7 +1994,7 @@ GraphTool:
                 if: later\used != 0U
                     if: LowerOut\text_word_to_int\add(out "    part_") != 0 || LowerOut\text_number_to_int\write(out at) != 0
                         return: 1
-                    if: LowerOut\text_word_to_int\add(out ":\n        put :@GraphPut\n        return: int\n        build:\n") != 0
+                    if: LowerOut\text_word_to_int\add(out ":\n        put :@GraphPutState\n        return: int\n        build:\n") != 0
                         return: 1
                     if: LowerOut\text_bytes_count_to_int\add(out later\bytes later\used) != 0
                         return: 1

@@ -14,6 +14,7 @@ include: "<stdint.h>"
 # else the object of that number. A TYPE is a number: 0..32 the TYPE at that offset of the namespace of the system TYPEs, in the canonical
 # order of its spellings; 33..61 a primary, in the order of arena_held_index below; from 100, the description the code holds at that number
 # less 100. A command that fails counts one in the failed of the state and changes nothing else; the code asks the count once, at its end.
+# The state itself is the record GraphPutState. A command is named by its act, never by a word that names a system TYPE.
 # The cell is made by the constructors of the kernel alone (Records, Graph, Names, Types, Arrays, Memory): a command stands here for what no
 # one constructor of the kernel makes, a cell together with its number, its place and its name.
 GraphPut:
@@ -23,10 +24,10 @@ GraphPut:
         held :@@
         cells :size_t
         depth :size_t
-        return: @GraphPut
+        return: @GraphPutState
         # the state of the code: the arena, the table of the TYPE descriptions the code holds, room for the cells the code numbers and for the Structures it has open at one time (one more than the deepest)
         put:
-            made :@GraphPut (cast: (@GraphPut) Memory\count_size\allocate(1U sizeof(GraphPut)))
+            made :@GraphPutState (cast: (@GraphPutState) Memory\count_size\allocate(1U sizeof(GraphPutState)))
             if: made = 0
                 return: 0
             made\objects := (cast: (@@) Memory\count_size\allocate((cells + 1U) sizeof(@)))
@@ -49,15 +50,16 @@ GraphPut:
             return: made
         ---
     put:
-        put :@GraphPut
+        put :@GraphPutState
         return: int
         # the memory of the state is given back: the copy stays in the arena
         release:
             if: put = 0
-                return
+                return: 0
             Memory\address\free(put\objects)
             Memory\address\free(put\stack)
             Memory\address\free(put)
+            return: 0
         ---
         # the Structure open is dropped, full or not: the code closes one whose cells were not all written
         close:
@@ -79,7 +81,7 @@ GraphPut:
             return: 0
         ---
     put_number_to_ref_lmx:
-        put :@GraphPut
+        put :@GraphPutState
         size_t: number
         return: @KernelLmx
         # the object of number number: 0, with a failure counted, where no object has that number
@@ -90,15 +92,18 @@ GraphPut:
             return: (cast: (@KernelLmx) put\objects[number])
         ---
     put_number:
-        put :@GraphPut
+        put :@GraphPutState
         size_t: number
         return: int
-        # the Structure of number number, made before and not opened, is the Structure open now, its next cell the first: the cells of a Structure that are not written in their place are written so
+        # the Structure of number number, made before and not opened, is the Structure open now, its next cell the first: the cells of a Structure that are not written in their place are written so; one of no cell is full at once and is dropped, as the last cell of a Structure drops it
         enter:
             if: number >= put\count
                 put\failed := put\failed + 1
                 return: 1
-            return: GraphPut\put_object\enter(put put\objects[number])
+            if: GraphPut\put_object\enter(put put\objects[number]) != 0
+                return: 1
+            GraphPut\put\settle(put)
+            return: 0
         ---
     arena_held_index:
         arena :@KernelArena
@@ -173,7 +178,7 @@ GraphPut:
             return: (cast: (@KernelLmx) held[index - 100U])
         ---
     put_int:
-        put :@GraphPut
+        put :@GraphPutState
         above :int
         return: @KernelLmx
         # the parent of a number: -2 none, -3 the root of the arena, else the object of that number; where the number is of no object, a failure is counted and 0 is answered
@@ -188,7 +193,7 @@ GraphPut:
             return: (cast: (@KernelLmx) put\objects[above])
         ---
     put_above:
-        put :@GraphPut
+        put :@GraphPutState
         above :int
         return: int
         # the next command makes an object met by another route than a slot: it stands in no slot, under the parent of that number (-2 none, -3 the root of the arena, else the object of that number)
@@ -204,7 +209,7 @@ GraphPut:
             return: 0
         ---
     put_object:
-        put :@GraphPut
+        put :@GraphPutState
         object :@
         return: int
         # the object made by a command is numbered in the order of the making: it stands in the table of the objects
@@ -237,9 +242,9 @@ GraphPut:
             put\stack[top + 1U] := (cast: (@) (slot + 1U))
             return: 0
         ---
-        # the object is the Structure open now, the slot of its next cell the first
+        # the object is the Structure open now, the slot of its next cell the first; a Structure more than the stack has room for is a failure (frames is a count of slots, depth of Structures)
         enter:
-            if: put\depth = put\frames
+            if: 2U * put\depth = put\frames
                 put\failed := put\failed + 1
                 return: 1
             put\stack[2U * put\depth] := object
@@ -248,7 +253,7 @@ GraphPut:
             return: 0
         ---
     put_object_text:
-        put :@GraphPut
+        put :@GraphPutState
         object :@
         text :@char
         return: int
@@ -267,8 +272,11 @@ GraphPut:
                 return: 1
             return: 0
         ---
-        # a cell made by a command: numbered; into the next slot of the Structure open where it is not an object met by another route; named by the text; then what a command said of the next object holds no more, and every Structure that is full is dropped
+        # a cell made by a command: numbered; into the next slot of the Structure open where it is not an object met by another route; named by the text; then what a command said of the next object holds no more, and every Structure that is full is dropped; a cell that is 0 (no record was made) is a failure counted and is not numbered
         cell:
+            if: object = 0
+                put\failed := put\failed + 1
+                return: 1
             if: GraphPut\put_object\number(put object) != 0
                 return: 1
             if: put\apart = 0 && GraphPut\put_object\place(put object) != 0
@@ -281,7 +289,7 @@ GraphPut:
             return: 0
         ---
     put_type_count_parent:
-        put :@GraphPut
+        put :@GraphPutState
         type :@KernelLmx
         count :size_t
         parent :@KernelLmx
@@ -303,7 +311,7 @@ GraphPut:
             return: made
         ---
     put_count_name:
-        put :@GraphPut
+        put :@GraphPutState
         count :size_t
         name :@char
         return: int
@@ -333,7 +341,7 @@ GraphPut:
             return: GraphPut\put_object_text\cell(put (cast: (@) made) name)
         ---
     put_type_count_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         count :size_t
         name :@char
@@ -364,7 +372,7 @@ GraphPut:
             return: GraphPut\put_object_text\cell(put (cast: (@) made) name)
         ---
     put_int_type_count_name:
-        put :@GraphPut
+        put :@GraphPutState
         above :int
         type :size_t
         count :size_t
@@ -393,7 +401,7 @@ GraphPut:
             return: GraphPut\put_object_text\cell(put (cast: (@) made) name)
         ---
     put_name_text:
-        put :@GraphPut
+        put :@GraphPutState
         name :@char
         text :@char
         return: int
@@ -414,6 +422,7 @@ GraphPut:
                     at := at + 1U
             made :@KernelLmx GraphPut\put_type_count_parent\make(put Types\arena_to_ref_lmx\structure(put\arena) count parent)
             if: made = 0
+                put\failed := put\failed + 1
                 return: 1
             if: GraphPut\put_object_text\cell(put (cast: (@) made) name) != 0
                 return: 1
@@ -439,7 +448,7 @@ GraphPut:
             return: 0
         ---
     put_name:
-        put :@GraphPut
+        put :@GraphPutState
         name :@char
         return: int
         # a word: a record of no bytes of the TYPE name, named by the spelling of the text
@@ -474,7 +483,7 @@ GraphPut:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena Types\arena_to_ref_lmx\pointer(put\arena) @empty)) name)
         ---
     put_type_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         name :@char
         return: int
@@ -487,7 +496,7 @@ GraphPut:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @empty)) name)
         ---
     put_type_address_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         size_t: address
         name :@char
@@ -498,7 +507,7 @@ GraphPut:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @source)) name)
         ---
     put_type_target_offset_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         size_t: target offset
         name :@char
@@ -513,7 +522,7 @@ GraphPut:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @at)) name)
         ---
     put_type_target_storage_offset_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         size_t: target offset
         name :@char
@@ -528,7 +537,7 @@ GraphPut:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @at)) name)
         ---
     put_chars_count:
-        put :@GraphPut
+        put :@GraphPutState
         chars :@char
         count :size_t
         return: int
@@ -541,7 +550,7 @@ GraphPut:
             return: GraphPut\put_object_text\cell(put (cast: (@) made) chars)
         ---
     put_chars_count_name:
-        put :@GraphPut
+        put :@GraphPutState
         chars :@char
         count :size_t
         name :@char
@@ -561,7 +570,7 @@ GraphPut:
             return: GraphPut\put_object_text\cell(put (cast: (@) made) name)
         ---
     put_target_offset_name:
-        put :@GraphPut
+        put :@GraphPutState
         size_t: target offset
         name :@char
         return: int
@@ -575,7 +584,7 @@ GraphPut:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena Types\arena_to_ref_lmx\pointer(put\arena) @at)) name)
         ---
     put_target_storage_offset_name:
-        put :@GraphPut
+        put :@GraphPutState
         size_t: target offset
         name :@char
         return: int
@@ -589,7 +598,7 @@ GraphPut:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena Types\arena_to_ref_lmx\pointer(put\arena) @at)) name)
         ---
     put_address_name:
-        put :@GraphPut
+        put :@GraphPutState
         size_t: address
         name :@char
         return: int
@@ -599,7 +608,7 @@ GraphPut:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena Types\arena_to_ref_lmx\pointer(put\arena) @source)) name)
         ---
     put_target:
-        put :@GraphPut
+        put :@GraphPutState
         size_t: target
         return: int
         # a cell met before, by a slot or by another route: the object of number target, made before, goes into the next slot of the Structure open
@@ -613,7 +622,7 @@ GraphPut:
             return: 0
         ---
     put_cell_name:
-        put :@GraphPut
+        put :@GraphPutState
         size_t: cell name
         return: int
         # the cell of number cell takes for its name the Structure of number name: a name that is a Structure is met as every object is
@@ -624,237 +633,237 @@ GraphPut:
             return: Names\arena_address_record\bind(put\arena (cast: (@byte) put\objects[cell]) (cast: (@KernelLmx) put\objects[name]))
         ---
     put_type_schar_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         value :schar
         name :@char
         return: int
         # a record of the TYPE of number type that holds the schar value, made as Records makes one from the bytes of a value, named by the text
-        schar:
+        write:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @value)) name)
         ---
     put_type_uchar_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         value :uchar
         name :@char
         return: int
         # a record of the TYPE of number type that holds the uchar value, made as Records makes one from the bytes of a value, named by the text
-        uchar:
+        write:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @value)) name)
         ---
     put_type_short_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         value :short
         name :@char
         return: int
         # a record of the TYPE of number type that holds the short value, made as Records makes one from the bytes of a value, named by the text
-        short:
+        write:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @value)) name)
         ---
     put_type_ushort_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         value :ushort
         name :@char
         return: int
         # a record of the TYPE of number type that holds the ushort value, made as Records makes one from the bytes of a value, named by the text
-        ushort:
+        write:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @value)) name)
         ---
     put_type_int_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         value :int
         name :@char
         return: int
         # a record of the TYPE of number type that holds the int value, made as Records makes one from the bytes of a value, named by the text
-        int:
+        write:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @value)) name)
         ---
     put_type_uint_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         value :uint
         name :@char
         return: int
         # a record of the TYPE of number type that holds the uint value, made as Records makes one from the bytes of a value, named by the text
-        uint:
+        write:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @value)) name)
         ---
     put_type_long_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         value :long
         name :@char
         return: int
         # a record of the TYPE of number type that holds the long value, made as Records makes one from the bytes of a value, named by the text
-        long:
+        write:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @value)) name)
         ---
     put_type_ulong_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         value :ulong
         name :@char
         return: int
         # a record of the TYPE of number type that holds the ulong value, made as Records makes one from the bytes of a value, named by the text
-        ulong:
+        write:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @value)) name)
         ---
     put_type_longlong_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         value :longlong
         name :@char
         return: int
         # a record of the TYPE of number type that holds the longlong value, made as Records makes one from the bytes of a value, named by the text
-        longlong:
+        write:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @value)) name)
         ---
     put_type_ulonglong_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         value :ulonglong
         name :@char
         return: int
         # a record of the TYPE of number type that holds the ulonglong value, made as Records makes one from the bytes of a value, named by the text
-        ulonglong:
+        write:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @value)) name)
         ---
     put_type_size_t_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         value :size_t
         name :@char
         return: int
         # a record of the TYPE of number type that holds the size_t value, made as Records makes one from the bytes of a value, named by the text
-        size_t:
+        write:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @value)) name)
         ---
     put_type_ptrdiff_t_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         value :ptrdiff_t
         name :@char
         return: int
         # a record of the TYPE of number type that holds the ptrdiff_t value, made as Records makes one from the bytes of a value, named by the text
-        ptrdiff_t:
+        write:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @value)) name)
         ---
     put_type_intptr_t_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         value :intptr_t
         name :@char
         return: int
         # a record of the TYPE of number type that holds the intptr_t value, made as Records makes one from the bytes of a value, named by the text
-        intptr_t:
+        write:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @value)) name)
         ---
     put_type_uintptr_t_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         value :uintptr_t
         name :@char
         return: int
         # a record of the TYPE of number type that holds the uintptr_t value, made as Records makes one from the bytes of a value, named by the text
-        uintptr_t:
+        write:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @value)) name)
         ---
     put_type_wchar_t_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         value :wchar_t
         name :@char
         return: int
         # a record of the TYPE of number type that holds the wchar_t value, made as Records makes one from the bytes of a value, named by the text
-        wchar_t:
+        write:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @value)) name)
         ---
     put_type_int8_t_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         value :int8_t
         name :@char
         return: int
         # a record of the TYPE of number type that holds the int8_t value, made as Records makes one from the bytes of a value, named by the text
-        int8_t:
+        write:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @value)) name)
         ---
     put_type_uint8_t_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         value :uint8_t
         name :@char
         return: int
         # a record of the TYPE of number type that holds the uint8_t value, made as Records makes one from the bytes of a value, named by the text
-        uint8_t:
+        write:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @value)) name)
         ---
     put_type_int16_t_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         value :int16_t
         name :@char
         return: int
         # a record of the TYPE of number type that holds the int16_t value, made as Records makes one from the bytes of a value, named by the text
-        int16_t:
+        write:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @value)) name)
         ---
     put_type_uint16_t_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         value :uint16_t
         name :@char
         return: int
         # a record of the TYPE of number type that holds the uint16_t value, made as Records makes one from the bytes of a value, named by the text
-        uint16_t:
+        write:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @value)) name)
         ---
     put_type_int32_t_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         value :int32_t
         name :@char
         return: int
         # a record of the TYPE of number type that holds the int32_t value, made as Records makes one from the bytes of a value, named by the text
-        int32_t:
+        write:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @value)) name)
         ---
     put_type_uint32_t_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         value :uint32_t
         name :@char
         return: int
         # a record of the TYPE of number type that holds the uint32_t value, made as Records makes one from the bytes of a value, named by the text
-        uint32_t:
+        write:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @value)) name)
         ---
     put_type_int64_t_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         value :int64_t
         name :@char
         return: int
         # a record of the TYPE of number type that holds the int64_t value, made as Records makes one from the bytes of a value, named by the text
-        int64_t:
+        write:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @value)) name)
         ---
     put_type_uint64_t_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         value :uint64_t
         name :@char
         return: int
         # a record of the TYPE of number type that holds the uint64_t value, made as Records makes one from the bytes of a value, named by the text
-        uint64_t:
+        write:
             return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @value)) name)
         ---
     put_type_b0_b1_b2_b3_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         size_t: b0 b1 b2 b3
         name :@char
@@ -874,7 +883,7 @@ GraphPut:
             return: GraphPut\put_object_text\cell(put (cast: (@) made) name)
         ---
     put_type_b0_b1_b2_b3_b4_b5_b6_b7_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         size_t: b0 b1 b2 b3 b4 b5 b6 b7
         name :@char
@@ -898,7 +907,7 @@ GraphPut:
             return: GraphPut\put_object_text\cell(put (cast: (@) made) name)
         ---
     put_type_b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         size_t: b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15
         name :@char
@@ -930,7 +939,7 @@ GraphPut:
             return: GraphPut\put_object_text\cell(put (cast: (@) made) name)
         ---
     put_type_count_capacity_reserved_name:
-        put :@GraphPut
+        put :@GraphPutState
         type :size_t
         count :size_t
         capacity :size_t
@@ -959,7 +968,7 @@ GraphPut:
             return: GraphPut\put_object_text\cell(put (cast: (@) made) name)
         ---
     put_number_count:
-        put :@GraphPut
+        put :@GraphPutState
         size_t: number count
         return: int
         # count elements of the Array of number number, from its first, are zero
@@ -974,7 +983,7 @@ GraphPut:
             return: 0
         ---
     put_number_count_chars:
-        put :@GraphPut
+        put :@GraphPutState
         size_t: number count
         chars :@char
         return: int
@@ -992,7 +1001,7 @@ GraphPut:
             return: 0
         ---
     put_number_count_b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15:
-        put :@GraphPut
+        put :@GraphPutState
         size_t: number count at
         size_t: b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15
         return: int
@@ -1033,7 +1042,7 @@ GraphPut:
             return: 0
         ---
     put_number_index:
-        put :@GraphPut
+        put :@GraphPutState
         size_t: number index
         return: int
         # the element of number index of the Array of pointers of number number is a null pointer
@@ -1053,7 +1062,7 @@ GraphPut:
             return: 0
         ---
     put_number_index_address:
-        put :@GraphPut
+        put :@GraphPutState
         size_t: number index
         address :size_t
         return: int
@@ -1073,7 +1082,7 @@ GraphPut:
             return: 0
         ---
     put_number_index_target_offset:
-        put :@GraphPut
+        put :@GraphPutState
         size_t: number index
         size_t: target offset
         return: int
@@ -1098,7 +1107,7 @@ GraphPut:
             return: 0
         ---
     put_number_index_target_offset_storage:
-        put :@GraphPut
+        put :@GraphPutState
         size_t: number index
         size_t: target offset
         return: int

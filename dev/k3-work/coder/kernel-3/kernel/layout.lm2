@@ -539,8 +539,9 @@ layout:
     # holds, the objects the code numbered (the copy of the object of a number stands at that number; room one more than the greatest
     # number), the Structures open (a Structure and the number of the slot its next cell takes, the deepest first) and room for them, the
     # Structure the copy is built of, whether the object a command makes now stands in no slot and under which parent (-1 the Structure
-    # open, -2 none, -3 the root of the arena, else the number of an object), and how many commands failed
-    GraphPut:
+    # open, -2 none, -3 the root of the arena, else the number of an object), and how many commands failed. The record is not named as
+    # the class of the commands (GraphPut, kernel/graph_put.lm2): a record of the name of a class hides its groups from the walk
+    GraphPutState:
         arena :@KernelArena
         held :@@
         objects :@@

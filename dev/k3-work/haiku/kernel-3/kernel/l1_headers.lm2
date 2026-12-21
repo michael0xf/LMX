@@ -58,6 +58,16 @@ L1Headers:
                 i += 1U
                 slot := cells\nth(arena unit i)
             return: 0
+        # the registry global: the plain process globals of a unit (L1Receivers global_unit_text), as tls is the registry of its OS-thread-local places
+        globals:
+            i :size_t 0U
+            slot :@@ cells\nth(arena unit i)
+            while: slot != 0
+                if: heads\same(arena L1Graph\cell_name\lookup(arena slot) "global" 6U) != 0
+                    return: slot@
+                i += 1U
+                slot := cells\nth(arena unit i)
+            return: 0
     ---
     arena_registry_word_count:
         arena :@KernelArena
@@ -569,6 +579,9 @@ L1Headers:
                 return: "executable body"
             # the registry tls is printed by the unit writer, as its OS-thread-local places (L1Receivers tls_unit_text)
             if: L1Headers\heads\same(arena head "tls" 3U) != 0
+                return: 0
+            # the registry global is printed by the unit writer, as its plain static places (L1Receivers global_unit_text)
+            if: L1Headers\heads\same(arena head "global" 6U) != 0
                 return: 0
             if: L1Headers\heads\same(arena head "predef" 6U) != 0
                 return: 0

@@ -1242,6 +1242,14 @@ GraphTool:
             state\slots[top] := state\slots[top] + words
             return: step
         ---
+    structure_kind:
+        arena :@KernelArena
+        return: int
+        # the number of the structure TYPE among the system TYPEs, as the code writes it: a Structure of that TYPE is made by the short
+        # commands (GraphPut\put_count_name\open and \kept), with its count alone
+        number:
+            return: GraphTool\arena_item\kind(arena Types\arena_to_ref_lmx\structure(arena))
+        ---
     state_text_index:
         state :@GraphToolState
         text :@LowerText
@@ -1251,7 +1259,7 @@ GraphTool:
         # the command that makes a Structure, of the TYPE of number index and of the cells of the Structure state\at, named as its cell is: spelled is the label (open, shaped, kept); the group is that of the structure TYPE where index is its number, else that of a TYPE by number
         head:
             object :@KernelLmx (cast: (@KernelLmx) state\at)
-            if: index = 36
+            if: index = GraphTool\structure_kind\number(state\arena)
                 if: LowerOut\text_word_to_int\add(text "            GraphPut\\put_count_name\\") != 0
                     return: 1
             else:
@@ -1259,7 +1267,7 @@ GraphTool:
                     return: 1
             if: LowerOut\text_word_to_int\add(text spelled) != 0 || LowerOut\text_word_to_int\add(text "(put ") != 0
                 return: 1
-            if: index != 36
+            if: index != GraphTool\structure_kind\number(state\arena)
                 if: LowerOut\text_number_to_int\write(text (cast: (size_t) index)) != 0 || LowerOut\text_word_to_int\add(text "U ") != 0
                     return: 1
             if: LowerOut\text_number_to_int\write(text length(object)) != 0 || LowerOut\text_word_to_int\add(text "U ") != 0
@@ -1290,7 +1298,7 @@ GraphTool:
             if: GraphTool\state_under\place(state object above) != 0
                 return: 1
             spelled :@char "open"
-            if: index != 36
+            if: index != GraphTool\structure_kind\number(state\arena)
                 spelled := "shaped"
             if: GraphTool\state_text_index\head(state state\body index spelled) != 0
                 return: 1

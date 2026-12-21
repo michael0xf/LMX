@@ -33,8 +33,10 @@ main's three groups at its end) and `tests/text_probe.lm2` are in `lmx-dev/kerne
 STANDS»). **The author's tool is my present piece** (the lead's word after the pair: a graph in, LMX code that builds its exact copy;
 its test: the sources by `fromLmx`, the code made, translated and run, the copy cell by cell by `alike` exact, no numeral rule; the
 binding of compiled methods comes after it). Its record is «THE TOOL» below. The third form of the code is green on the pair (21 December,
-07:10: 71 of the 71 copies alike by the second build of generation 2's tool, «THE TOOL: THE THIRD FORM»); the kernel's own graph with the
-bound 100 on the rebased tree is what stands now. (The folder first went to main at b166ad77b, whose
+07:10: 71 of the 71 copies alike by the second build of generation 2's tool, «THE TOOL: THE THIRD FORM»); the kernel's own graph is written
+whole at the bound 100 (07:23: 13,313,786 bytes, 51.7 bytes a cell, 5.23 times the source; the lead, 07:28: «5.2 times is fine»), the
+generations are EQUAL on the rebased tree (07:39), and the measure the lead asked is begun: which part of its graph the kernel's binary reads
+when it runs (line 2 below). (The folder first went to main at b166ad77b, whose
 message is the one of my share of 14:30 by my mistake; 7f7489522 has the same files and the right message. The same mistake once more at
 6a4bdeef1, the share of 21:40: its message is the one of the share before it; the share that follows has the right one. Lesson 44.)
 
@@ -403,11 +405,42 @@ writer, `trace_patch.py`); every name stood between two pairs of quotes (`escape
 alone, and a row of words or a Structure of words is one literal by the new label `shown`); the commands of the first method stood after
 the `---` of `start`.
 
-**What stands before the measure.** On the rebased tree (BASE 3162bef63) build 1 writes 74 classes (the Reader there reads three sources
-more: 39 passed over; 136,143 bytes; the bootstrap 94 s / 723,756 KiB); the tool of generation 2 of that tree is being built
-(`gen2c`), then the pair again by it, then the kernel's own graph with the bound 100, the bytes a cell before and after for the lead, and
-the generations on my tree. After them the measure the lead asked (his line 2): which Structures of the kernel's graph its binary touches
-when it runs, translating itself and in the tool's run.
+**On the rebased tree (BASE 3162bef63; the run folder `/tmp/k3-work-coder-tool3`).** Build 1 of the pair by the bootstrap (07:16, the
+files as at the share 549b90ce8): 74 classes written (the Reader there reads three sources more: 39 passed over), 136,143 bytes; the
+bootstrap 94 s / 723,756 KiB. The tool of generation 2 of that tree (`gen2_build.sh`, 07:17:39–07:25:01): generation 1 by the bootstrap
+124.71 s / 531,892 KiB (the C 297,698 lines); generation 1 on the sources 316.71 s / 186,600 KiB (the C 31,646 lines / 1,818,157 bytes,
+sha256 2f4db46e0cb10de9…); TinyCC 0 warnings; `/tmp/k3-coder-gate/tool/gen2c/a/2/lmx`, sha256 466c39792e7bde9a….
+
+**The kernel's own graph, bound 100 (07:23:30–07:25:19, on that tree, the code with every Structure as `shaped`).** Build 1 by the
+bootstrap on the 98 files of the kernel as one source (`/tmp/k3-coder-gate/tool/t3kern/kernel.lmx`, 2,545,455 bytes / 47,818 lines;
+`t3_k1.sh`): written whole (one source; 0 refused, 0 passed over); the tool 8.8 s (19.7 s before the one-pass walk); **13,313,786 bytes,
+208,853 lines, 195,082 commands, 1,950 parts**; the native 18.40 s / 384,896 KiB; `put(arena held 257742U 27U)`: 257,741 objects
+numbered, the deepest 27. **51.7 bytes a cell, 68.2 a command, 1.32 cells a command, 5.23 times the source** (the second version: 275 a
+cell, 21 times). Where the bytes stand: the actuals with their brackets 5,334,012 (40.1 %); the path `GraphPut\<group>\` 4,836,682
+(36.3 %); the indentation 2,340,984 (17.6 %); the labels 1,065,057 (8.0 %). The commands by count: `put_type_count_name\shaped` 96,241;
+`put_name\words` 36,043; `put_name_text\words` 31,423; `put_type_int_name\write` 15,514; `put_chars_count_name\text` 6,487;
+`put_type_uint_name\write` 5,035; `put_type_name\empty` 1,873; `put_type_schar_name\write` 1,306; `put_type_size_t_name\write` 594;
+`put_type_ulonglong_name\write` 241; `put_above\under` 120; `put_name\null` 59; …; `put_number\enter` 16; `put_type_count_name\kept`
+10; `put_int_type_count_name\apart` 6. The Structures of one cell: 14,938 hold one Structure; 5,834 one command of words; 4,468 one
+integer; 485 one string.
+
+I sent these numbers to the lead at 07:27 with three ways to make the code smaller: 1 the names of the groups gone (about −4.8 MB: 3.35
+times); 2 the short `open` and `kept` for a Structure of the structure TYPE (about −0.39 MB); 3 one command for a chain of Structures of one
+cell (about −1 MB). **The lead (07:28), verbatim:** «5.2 times is fine: the size mattered only for the Reader's memory, and 13 MB is far
+under the limit. Keep the naming (no 1), keep 2, skip 3 unless the second build shows a need. When the second build of the kernel's graph
+and the generations are through, line 2: which part of its graph the kernel's binary reads when it runs; then I take your numbers to the
+author.» So 2 stands in `kernel/graph_tool.lm2` (the run folder `/tmp/k3-work-coder-tool4` has it): the dead test `index = 36` in
+`state_text_index\head` and `state_size_t_int\structure` (the structure TYPE is 32 in the code, so `open` was never written and every
+Structure stood as `32U`) is `GraphTool\structure_kind\number(state\arena)` now, and a Structure of the structure TYPE is written
+`GraphPut\put_count_name\open(put <count>U "<name>")` or `\kept(put <count>U "<name>")`: four bytes less a Structure. 1 and 3 are not made.
+
+**The generations on the rebased tree (ended 07:39:48; `/tmp/k3-work-coder-tool3`, the files as at the share 549b90ce8;
+`tools/lmx_dev/generations_wsl.sh`; `/tmp/k3-coder-gate/tool/gens3`).** **GENERATIONS EQUAL, THE TEXTS OF THE PROGRAM EQUAL, generation 1
+repeats its product.** Generation 1 by the bootstrap 122.45 s / 531,572 KiB, built 0.51 s / 38,676 KiB; generation 1 on the sources 379.90 s
+/ 183,504 KiB (the C of generation 2: 31,646 lines, 1,818,157 bytes); generation 2 on the sources **35.04 s / 167,484 KiB**; the C of
+generations 2 and 3 one sha256 (2f4db46e0cb10de9…), the binaries one (466c39792e7bde9a…), the texts of the program one (2,282,520 bytes,
+0e9e27645c41c5ef…); generation 1 again 384.13 s / 183,280 KiB. TinyCC fb07d3c3d5d2ee7f…, libatomic d4a3c900a38ad280…. The files of the
+folder changed after it began (the short `open`): the generations run again on the final tree.
 
 **What the graph holds, by count** (the code of the kernel's graph as the second version wrote it, 338,118 commands): 164,955 Structures
 (141,482 of them named by a spelling), 134,625 words (each named by itself), 29,466 integers, 8,787 strings, 98 pointers (88 null), 18

@@ -606,6 +606,7 @@ Reader:
         return: int
         # a blank line closes every list down to the root and starts the columns again; it adds no field
         blank:
+            state\has_last := 0
             while: state\open\below != 0
                 if: Reader\state_list_to_int\close(state state\open) != 0
                     return: 1
@@ -666,6 +667,57 @@ Reader:
                     width := width + 1U
                 k := k + 1U
             return: width
+    ---
+    state_level_dots_to_size_t:
+        state :@ReadState
+        size_t: at stop
+        return: size_t
+        # the number of level dots that lead the text from `at` (grammar 2.4, LMX_grammar lines 431 and 433): a dot that is not directly before a digit or before `(`; the spaces
+        # and tabs between the dots do not change the level
+        dots_count:
+            text :@char state\text
+            size_t: n := 0U
+            while: at < stop && text[at] = '.' && (at + 1U >= stop || (Text\value\is_decimal_digit(text[at + 1U]) = 0 && text[at + 1U] != '('))
+                n := n + 1U
+                at := at + 1U
+                while: at < stop && Text\value\is_horizontal_space(text[at]) != 0
+                    at := at + 1U
+            return: n
+    ---
+    state_level_dots_end_to_size_t:
+        state :@ReadState
+        size_t: at stop
+        return: size_t
+        # the position where the text after the level dots from `at` begins: after the last of them and the spaces that follow it; `at` where no level dot stands
+        after:
+            text :@char state\text
+            size_t: from := at
+            while: from < stop && text[from] = '.' && (from + 1U >= stop || (Text\value\is_decimal_digit(text[from + 1U]) = 0 && text[from + 1U] != '('))
+                from := from + 1U
+                while: from < stop && Text\value\is_horizontal_space(text[from]) != 0
+                    from := from + 1U
+            return: from
+    ---
+    state_next_dots_to_size_t:
+        state :@ReadState
+        size_t: end
+        return: size_t
+        # the level dots of the next item that a line of Mix marks alone is queued to (the look-ahead of its indent): the dots of an item at column zero, 0 where none
+        line:
+            size_t: at := Reader\state_end_to_size_t\next(state end)
+            while: at < state\end
+                size_t: nfirst := 0U, nindent := 0U, nstop := 0U, nend := 0U
+                seen :int Reader\state_at_first_indent_stop_end_to_int\look(state at @nfirst @nindent @nstop @nend)
+                if: seen = Reader\shape\comment
+                    at := Reader\state_end_to_size_t\next(state nend)
+                    continue
+                if: seen = Reader\shape\item && nfirst < nstop && Reader\state_marks_alone_to_int\line(state nfirst nstop) != 0
+                    at := Reader\state_end_to_size_t\next(state nend)
+                    continue
+                if: seen = Reader\shape\item && nfirst < nstop && nindent = 0U
+                    return: Reader\state_level_dots_to_size_t\dots_count(state nfirst nstop)
+                break
+            return: 0U
     ---
     state_marks_alone_to_int:
         state :@ReadState
@@ -882,13 +934,13 @@ Reader:
                 anon\opened := first
             return: 0
         # A marker at the level K (a fence of dashes; grammar 16) closes the lists deeper than K and stands in the body of the level one above it, with no Structure around it:
-        # the anonymous Structure it opens takes the lines at K + 1. One more than a level below the deepest open one is refused (a level cannot be skipped).
+        # the anonymous Structure it opens takes the lines at K + 1. One more than a level below the deepest open one is refused with code 8 (grammar 2.6.1; the refusal of LMX P0's pending delimiter, stream 66).
         marker:
             if: reach() != 0
                 return: 1
             top :@ReadList state\open
             if: top\level < level && level != top\level + 1U
-                return: Reader\state_code_at_message\refuse(state 13 first "source level jumps too deep")
+                return: Reader\state_code_at_message\refuse(state 8 first "source level has no open parent structure")
             # the fence ends the expression that waits in its list, as a blank line and a comma do: nothing waits into the Structure it opens (the one closing path)
             if: Reader\state_expression_end_to_int\expression_done(state top first) != 0
                 return: 1
@@ -986,13 +1038,27 @@ Reader:
         # A line with fields: its level, the comment lines before it, the lists it closes and opens, its fields. A Frame it opened with fields on its line takes the later
         # lines in one anonymous Structure, which is told here, where the line ends. A marker line has no fields: it acts where it stands.
         item:
-            if: Scan\text_end_index_start_to_int\level_dot_at(state\text stop first) != 0
-                return: Reader\state_code_at_message\refuse(state 99 first "form not written yet: a level dot")
             fenced :int fence()
             if: fenced = -1
                 return: 1
             if: fenced = -2
                 return: Reader\state_code_at_message\refuse(state 99 first "form not written yet: a Mix mark that goes on over several lines")
+            # leading dots at column zero set the level (grammar 2.4, LMX_grammar lines 431 and 433): `.` is level 1, `. .` is level 2, and the spaces between them do not
+            # change it; a line with nothing after its dots, or only a comment, is a marker line (grammar 16)
+            size_t: dotted := 0U, dot_from := 0U, dot_to := 0U, queued := 0U
+            if: indent = 0U
+                dotted := Reader\state_level_dots_to_size_t\dots_count(state first stop)
+                if: dotted != 0U
+                    first := Reader\state_level_dots_end_to_size_t\after(state first stop)
+                    # the item after the dots stands at its own column (the dots set the level, not the column), and a fence may follow the dots (grammar 16)
+                    indent := Reader\state_width_to_size_t\start(state first)
+                    fenced := fence()
+                    if: fenced = -1
+                        return: 1
+                    if: fenced = -2
+                        return: Reader\state_code_at_message\refuse(state 99 first "form not written yet: a Mix mark that goes on over several lines")
+                    if: first >= stop || Scan\text_end_index_start_to_int\comment_at(state\text stop first) != 0
+                        fenced := 1
             # a run of three or more = or * that begins a line opens a block text or a raw comment (grammar 19, 2.7); a semicolon that begins a line goes on with the line above it
             if: (state\text[first] = '=' || state\text[first] = '*') && first + 2U < stop && state\text[first + 1U] = state\text[first] && state\text[first + 2U] = state\text[first]
                 return: Reader\state_code_at_message\refuse(state 99 first "form not written yet: a block text or a raw comment")
@@ -1000,10 +1066,12 @@ Reader:
             # line or the document end comes first, they remain in the current block."): at column zero under an open list it takes the indent of that next item, and where a
             # blank line or the end comes first it stays at the root, which closes the open lists; an indented one follows its ordinary level. A leading mark with text after
             # it is read as before: at column zero under no open list, and refused otherwise (not written yet)
-            if: state\text[first] = '{'
+            # a line whose dots set its level is no line that begins with a mark: the mark after the dots is an ordinary mark of the line
+            if: dotted = 0U && state\text[first] = '{'
                 if: Reader\state_marks_alone_to_int\line(state first stop) != 0
                     if: indent = 0U && state\open\kind != Reader\kind\root
                         indent := Reader\state_next_indent_to_size_t\line(state first end)
+                        queued := Reader\state_next_dots_to_size_t\line(state end)
                 else:
                     # a leading mark counts as indentation: the item after the marks takes the level of its column, at the root too (grammar 2.8.1, LMX_grammar line 669);
                     # a level dot there is the dotted form, not written yet
@@ -1011,12 +1079,34 @@ Reader:
                     if: item_at = 0U
                         return: Reader\state_code_at_message\refuse(state 99 first "form not written yet: a Mix mark that goes on over several lines")
                     if: item_at < stop
-                        if: Scan\text_end_index_start_to_int\level_dot_at(state\text stop item_at) != 0
-                            return: Reader\state_code_at_message\refuse(state 99 item_at "form not written yet: a level dot after a Mix mark")
-                        indent := Reader\state_width_to_size_t\start(state item_at)
-            level :int level_of()
+                        # the dots after the marks set the level, the mark counting for nothing there (LMX_grammar line 669: "in dotted notation the dots still determine the level")
+                        dotted := Reader\state_level_dots_to_size_t\dots_count(state item_at stop)
+                        if: dotted != 0U
+                            dot_from := item_at
+                            dot_to := Reader\state_level_dots_end_to_size_t\after(state item_at stop)
+                            indent := Reader\state_width_to_size_t\start(state dot_to)
+                            if: dot_to >= stop
+                                return: Reader\state_code_at_message\refuse(state 99 item_at "form not written yet: a mark with level dots and no item after them")
+                        else:
+                            indent := Reader\state_width_to_size_t\start(state item_at)
+            # the level of a dotted line is its dots' (LMX_grammar 2.4): the columns of the indentation do not stand for it
+            level :int 0
+            if: dotted != 0U
+                level := (cast: (int) dotted)
+            else:
+                level := level_of()
             if: level < 0
                 return: 1
+            # a line of marks alone stands at the level of the dots of the item it is queued to
+            if: queued != 0U
+                level := (cast: (int) queued)
+            # a line goes at most one level deeper than the line before it (LMX P0 item line: "source level increase must be one step", stream 52, parser-set 891);
+            # a line of marks alone that is queued to the next item is no line of its own, and the lines of marks and of dots are counted alike
+            if: queued = 0U && state\has_last != 0 && (cast: (size_t) level) > state\last_level + 1U
+                return: Reader\state_code_at_message\refuse(state 13 first "source level increase must be one step")
+            if: queued = 0U
+                state\has_last := 1
+                state\last_level := (cast: (size_t) level)
             # a separator that begins the line follows the last field above it (grammar 2.3, FABLE-SEMICOLON-LINE-1216): comment lines before it change nothing (they close only)
             separated :int (state\text[first] = ';' || state\text[first] = ',')
             placing :int fenced
@@ -1048,6 +1138,11 @@ Reader:
                 if: Reader\state_level_first_to_int\enter(state (cast: (size_t) level) first) != 0
                     return: 1
                 state\at := first
+            # a dotted item after leading marks: the marks are read up to the dots, then the item after them
+            if: dot_to != 0U
+                if: Reader\state_stop_to_int\elements(state dot_from) != 0
+                    return: 1
+                state\at := dot_to
             if: Reader\state_stop_to_int\elements(state stop) != 0
                 return: 1
             # a bracket that the line leaves open goes on over the next lines; the short forms that this line opened above it tell whether they had fields

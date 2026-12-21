@@ -90,10 +90,11 @@ structure fields=1
         atom "2"
     frame head="char" body=structure fields=2
       atom "c"
-      atom "','"
-    frame head="uint" body=structure fields=2
+      atom "300"
+    frame head="uint" body=structure fields=3
       atom "v"
-      atom "4294967295"
+      atom "-"
+      atom "1"
     frame head="bool" body=structure fields=2
       atom "b"
       atom "2"

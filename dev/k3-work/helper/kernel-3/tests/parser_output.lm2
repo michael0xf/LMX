@@ -152,7 +152,6 @@ ParserOutputCheck:
         count :size_t
         return: int
         check:
-            probe_shapes()
             result :int samples()
             if: result != 0
                 return: result
@@ -162,32 +161,15 @@ ParserOutputCheck:
             result := records()
             if: result != 0
                 return: result
+            result := names()
+            if: result != 0
+                return: result
             result := glued_names()
             if: result != 0
                 return: result
             result := declarations()
             if: result != 0
                 return: result
-            # the names check is probed separately (it moves on the base and on main as well: the composite
-            # reading of < [ 2 ] x > is Square{2} and the atom x, six fields; the probe decides the rule)
-            return: names()
-        ---
-        # TEMP PROBE (helper, 21 December): the refusal shapes on the kernel under test, kept(92) or settled(93) per shape
-        probe_shapes:
-            []@char:
-                texts := ["short{ s 32768 }" "int{ n 0x80000000 }" "@int{ p - 1 }" "float{ f 1.0e39 }"]
-            i :size_t 0U
-            while: i < length(texts)
-                whole :@KernelLmx text_to_ref_lmx\structure(texts[i])
-                if: whole = 0 || length(whole) != 1U
-                    Platform\text_code\line(texts[i] 91)
-                else:
-                    if: Records\value\type_of((cast: (@byte) slot_value\at(whole 0U))) = Types\arena_to_ref_lmx\structure(arena)
-                        Platform\text_code\line(texts[i] 92)
-                    else:
-                        Platform\text_code\line(texts[i] 93)
-                ---
-                i := i + 1U
             return: 0
         # each sample printed is the tree of its source: the former P0's, or the grammar's where they differ
         samples:
@@ -206,12 +188,8 @@ ParserOutputCheck:
             calls := "D{ f{ a ,, c } g{ } h{ a b } }"
             squares := "D{ x{ [ 1 2 ] } y{ a [ i ] } }"
             records := "D{ int{ x 5 } int{ n - 5 } char{ c 'a' } int{ u } @@int{ pp } @{ q } lmx{ m } < [ 2 ] int >{ a } < [ ] char >{ s \"ab\" } }"
-            # the short form settles where the TYPE admits what is written (the lead, 21 December; the author,
-            # LMX_blog/2026-11-30-data-and-assignment.md:133): a declared place holds the record of its TYPE, and the
-            # automatic record converts there by the conversion table, kept low bits where the value does not fit; the
-            # dump writes a declaration record as its Frame, so only the char and uint atoms change: 300 becomes the
-            # char record of its low bits, - 1 the uint record 4294967295; the frames whose TYPE refuses the value
-            # (f{ } into int, the string into @char, [ ] int) stay the tree they were written as
+            # A declared place settles only where its TYPE admits the value in range; an out-of-range value stays as
+            # written. GraphDump writes a declaration record as its Frame, so these refused cases also stay as written.
             trees := "D{ int{ x f{ } } @char{ s \"ab\" } < [ ] int >{ a [ 1 2 ] } char{ c 300 } uint{ v - 1 } bool{ b 2 } @int{ p 0 } }"
             heads := "D{ @Model{ m } < [ n + 1 ] int >{ a } }"
             depth := "D{ x{ a .{ d } + b } }"

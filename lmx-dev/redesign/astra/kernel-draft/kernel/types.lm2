@@ -309,7 +309,16 @@ Types:
         system:
             roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
             roots\name := Types\arena_bytes_alignment\primary(arena 0U 1U)
-            roots\decimal := Types\arena_bytes_alignment\primary(arena 0U 1U)
+            # the decimal TYPE is also the carrier of the exact number: its record holds the value form, a sign, a
+            # coefficient of at most 64 bits and a decimal exponent (16 bytes), and its numeric class is itself — the
+            # record of an automatic `4.0` is `{decimal …}`, never `{int …}` («только не путать с {int value}
+            # {long value}: первое это КАК написано число в тексте, а второе -- какой тип переменной объявлен
+            # ресивером»; the author, 30 November). The machine records of a decimal writing keep the carrier of their
+            # suffix (float, double, ldouble) beside the decimal family, so the TYPE tells a form record from a
+            # machine one and nothing reads digits from a name
+            roots\decimal := Types\arena_bytes_alignment\primary(arena 16U 8U)
+            decimal_fields :@KernelTypeFields (cast: (@KernelTypeFields) roots\decimal\storage)
+            (decimal_fields\numeric)@ := roots\decimal
             roots\hex := Types\arena_bytes_alignment\primary(arena 0U 1U)
             roots\octal := Types\arena_bytes_alignment\primary(arena 0U 1U)
             roots\quoted := Types\arena_bytes_alignment\primary(arena 0U 1U)
@@ -965,7 +974,10 @@ Types:
                 return: 0
             source :@KernelLmx Records\value\type_of(record)
             source_fields :@KernelTypeFields (cast: (@KernelTypeFields) source\storage)
-            if: source_fields\family = Types\arena_to_ref_lmx\decimal(arena) || source_fields\family = Types\arena_to_ref_lmx\hex(arena) || source_fields\family = Types\arena_to_ref_lmx\octal(arena) || source_fields\family = Types\arena_to_ref_lmx\quoted(arena)
+            # the carrier of a machine writing (a suffix, a place): the family's target. The decimal TYPE
+            # itself, whose target is none, is the carrier of an exact number: it is returned here, and the
+            # caller asks the value form of the record where it needs the number
+            if: (source_fields\family = Types\arena_to_ref_lmx\decimal(arena) || source_fields\family = Types\arena_to_ref_lmx\hex(arena) || source_fields\family = Types\arena_to_ref_lmx\octal(arena) || source_fields\family = Types\arena_to_ref_lmx\quoted(arena)) && (cast: (@KernelLmx) (source_fields\target)@) != 0
                 source := (cast: (@KernelLmx) (source_fields\target)@)
             if: Types\item_to_ref_lmx\numeric(source) = 0
                 return: 0
@@ -1005,6 +1017,9 @@ Types:
         integer:
             source :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena record)
             if: source = 0 || Types\item_to_ref_lmx\numeric(source) = Types\arena_to_ref_lmx\floating_class(arena)
+                return: 1
+            # an exact number (the decimal TYPE, the value form: sign, coefficient, exponent) is no plain integer
+            if: Types\item_to_ref_lmx\numeric(source) = Types\arena_to_ref_lmx\decimal(arena)
                 return: 1
             width :size_t Types\item\bytes(source)
             ulonglong:
@@ -1084,40 +1099,20 @@ Types:
         admitted:
             if: arena = 0 || type = 0 || record = 0 || Types\item_to_ref_lmx\numeric(type) = 0
                 return: 0
-            source :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena record)
-            if: source = 0
-                return: 0
-            width :size_t Types\item\bytes(source)
-            if: Types\item_to_ref_lmx\numeric(source) = Types\arena_to_ref_lmx\floating_class(arena)
-                held :ldouble width_to_ldouble\read(width)
-                digits_to_int\read(@held)
-                if: negate != 0
-                    held := -held
-                return: number\written(held)
-            negative :int 0
-            magnitude :ulonglong 0ULL
-            Types\arena_record_to_int\integer(arena record @negative @magnitude)
-            if: negate != 0 && magnitude != 0ULL
-                negative := 1 - negative
-            return: negative_magnitude\written(negative magnitude)
-        digits_to_int:
-            held :@ldouble
-            return: int
-            # a floating number that a fold made is a record of the decimal family over ldouble named by its exact decimal, which says more than the ldouble does: a floating place reads those digits at its own precision,
-            # one rounding, the same on every host (FLOAT-FOLD-1217; html 2.1: «the initializer is read directly at ldouble precision»). 1 where held was read from the digits; 0 where the record is no such number
-            # (a TYPE chosen by a suffix keeps its value) or the place is no floating TYPE
-            read:
-                if: Types\value_to_ref_lmx\family(record) != Types\arena_to_ref_lmx\decimal(arena) || Types\item_to_ref_lmx\numeric(type) != Types\arena_to_ref_lmx\floating_class(arena)
+            # a numeral whose exact value no carrier holds stays a spelling (nothing is rounded at the
+            # reading); a floating place reads its digits at the place's own precision, one rounding
+            # (FLOAT-FOLD-1217, html 2.1: «the initializer is read directly at ldouble precision»). The
+            # digits are the value of the record itself; none is read from the table of names
+            if: Records\value\type_of(record) = Types\arena_to_ref_lmx\literal_spelling(arena)
+                if: Types\item_to_ref_lmx\numeric(type) != Types\arena_to_ref_lmx\floating_class(arena)
                     return: 0
-                if: Types\arena_record_to_ref_lmx\numeric(arena record) != Literal\arena_spelled\system(arena "ldouble")
+                held :@@ (cast: (@@) record)
+                characters :@KernelLmx (cast: (@KernelLmx) held@)
+                if: characters = 0
                     return: 0
-                named :@KernelLmx Names\arena_address\lookup(arena (cast: (@) record))
-                if: named = 0 || length(named) = 0U
-                    return: 0
-                text :@char (cast: (@char) named\storage)
-                count :size_t length(named)
-                ending :char text[count - 1U]
-                if: ending < '0' || ending > '9'
+                text :@char (cast: (@char) characters\storage)
+                count :size_t length(characters)
+                if: count = 0U
                     return: 0
                 skip :size_t 0U
                 if: text[0] = '-'
@@ -1131,11 +1126,54 @@ Types:
                 digits :ldouble 0
                 if: Literal\text_count_precision_value\floating(text + skip count - skip precision @digits) != 1
                     return: 0
-                if: skip != 0U
+                if: negate != 0
                     digits := -digits
-                held@ := digits
-                return: 1
-        ---
+                return: number\written(digits)
+            source :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena record)
+            if: source = 0
+                return: 0
+            width :size_t Types\item\bytes(source)
+            # an exact number: the value form in the record (a sign, a coefficient, a decimal exponent) is
+            # converted at the place's precision, one rounding, from the value itself; no digits are read from
+            # a name (03-KERNEL-3-ARCHITECTURE: «получение цифр из таблицы имён исключены»)
+            if: Types\item_to_ref_lmx\numeric(source) = Types\arena_to_ref_lmx\decimal(arena)
+                negative :int 0
+                coefficient :ulonglong 0ULL
+                exponent :int 0
+                if: Numbers\arena_record_to_int\exact(arena record @negative @coefficient @exponent) = 0
+                    return: 0
+                held :ldouble 0
+                if: Numbers\arena_type_negative_coefficient_exponent_to_int\place(arena type negative coefficient exponent @held) != 0
+                    if: negate != 0
+                        held := -held
+                    return: number\written(held)
+                # a place of an integer or logical TYPE holds the number where the value is a whole one that
+                # fits it exactly (`x :int 2.0` holds 2, the rule of the declared place); anything else no carrier
+                # holds, and nothing is rounded
+                place_kind :@KernelLmx Types\item_to_ref_lmx\numeric(type)
+                if: place_kind = Types\arena_to_ref_lmx\floating_class(arena) || place_kind = Types\arena_to_ref_lmx\opaque_class(arena) || exponent < 0 || exponent > 39
+                    return: 0
+                whole :ulonglong coefficient
+                tens :int exponent
+                while: tens > 0
+                    if: whole > (cast: (ulonglong) -1) / 10ULL
+                        return: 0
+                    whole := whole * 10ULL
+                    tens := tens - 1
+                if: negate != 0 && whole != 0ULL
+                    negative := 1 - negative
+                return: negative_magnitude\written(negative whole)
+            if: Types\item_to_ref_lmx\numeric(source) = Types\arena_to_ref_lmx\floating_class(arena)
+                held :ldouble width_to_ldouble\read(width)
+                if: negate != 0
+                    held := -held
+                return: number\written(held)
+            negative :int 0
+            magnitude :ulonglong 0ULL
+            Types\arena_record_to_int\integer(arena record @negative @magnitude)
+            if: negate != 0 && magnitude != 0ULL
+                negative := 1 - negative
+            return: negative_magnitude\written(negative magnitude)
         width_to_ldouble:
             width :size_t
             return: ldouble

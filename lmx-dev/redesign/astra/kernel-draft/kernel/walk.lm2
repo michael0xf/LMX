@@ -1894,8 +1894,9 @@ Walk:
                 return: 0
             last :char text[count - 1U]
             return: (cast: (int) (last != 'f' && last != 'F' && last != 'l' && last != 'L'))
-        # whether the cell at slot holds a floating result of the fold of the reader: a record, not a spelling, of the decimal family over ldouble, which has a name that ends in a digit (the criterion of
-        # Types arena_type_record_negate digits_to_int, of the Printer and of the dump); a number typed from its text is a double unless it has a suffix, which ends its name in a letter
+        # whether the cell at slot holds a floating result of the fold of the reader: a record, not a spelling, of the decimal family whose carrier is the exact form (the one constructor: a sign, a coefficient, a
+        # decimal exponent) or, in a graph of the former road, over ldouble — named by its exact decimal, which ends in a digit (the criterion of Types arena_type_record_negate and of the Printer); a number typed
+        # from its text is a double unless it has a suffix, which ends its name in a letter
         fold_number:
             arena :@KernelArena state\arena
             field :int Printer\arena_place\field(arena slot)
@@ -1904,7 +1905,8 @@ Walk:
             record :@byte (cast: (@byte) slot@)
             if: Records\value\type_of(record) = Types\arena_to_ref_lmx\literal_spelling(arena) || Types\value_to_ref_lmx\family(record) != Types\arena_to_ref_lmx\decimal(arena)
                 return: 0
-            if: Types\arena_record_to_ref_lmx\numeric(arena record) != Literal\arena_spelled\system(arena "ldouble")
+            numeric :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena record)
+            if: numeric != Literal\arena_spelled\system(arena "ldouble") && numeric != Types\arena_to_ref_lmx\decimal(arena)
                 return: 0
             named :@KernelLmx Names\arena_address\lookup(arena (cast: (@) record))
             if: named = 0 || length(named) = 0U

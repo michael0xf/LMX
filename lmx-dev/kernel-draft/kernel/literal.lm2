@@ -240,10 +240,24 @@ Literal:
             const: text :@char (cast: (@char) characters\storage)
             count :size_t length(characters)
             row :int Numbers\text_count_to_int\row(text count)
-            if: row >= 4 && row <= 6
-                return: Literal\arena_literal_text_count\floating(arena literal text count)
-            if: row >= 1 && row <= 3
+            # a suffix names a TYPE, which keeps its own record: the typed paths read it as they read it
+            suffixed :int 0
+            if: count != 0U
+                ending :char text[count - 1U]
+                suffixed := (cast: (int) (ending = 'u' || ending = 'U' || ending = 'l' || ending = 'L' || ending = 'f' || ending = 'F'))
+            if: suffixed != 0 && row >= 1 && row <= 3
                 return: Literal\arena_literal_text_count\integer(arena literal text count)
+            if: suffixed != 0 && row >= 4 && row <= 6
+                return: Literal\arena_literal_text_count\floating(arena literal text count)
+            # a bare spelling (no suffix): the one constructor makes its record — the TYPE says how the
+            # number is written, the value holds the exact number (the one table in numbers.lm2); a
+            # character constant keeps the record the reader and the builder make today
+            if: row >= 1 && row <= 6
+                made :@byte Numbers\arena_text_count_to_ref_byte\automatic(arena text count)
+                if: made != 0
+                    return: made
+                # no carrier holds the value exactly: nothing is rounded, the spelling stays a spelling
+                return: literal
             if: row = 7
                 return: Literal\arena_literal_text_count\character(arena literal text count)
             return: Literal\arena_literal_text_count\wide(arena literal text count)

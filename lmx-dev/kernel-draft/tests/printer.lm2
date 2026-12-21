@@ -67,8 +67,18 @@ PrinterCheck:
             places :@@ (cast: (@@) unheld\storage)
             i :size_t 0U
             while: i < length(unheld)
-                if: Records\value\type_of((cast: (@byte) places[i])) != Types\arena_to_ref_lmx\literal_spelling(arena) || (Names\arena_slot\lookup(arena @places[i]) != 0) != (i < 2U)
-                    return: 27
+                # 1e999 is typed by the pass of Builder: the record holds its exact form (the ruling of 20
+                # December, the record's TYPE says how the number is written), and its spelling names the
+                # record; the other three stay spellings named for numbers only
+                if: i = 1U
+                    exact_negative :int 0
+                    exact_coefficient :ulonglong 0ULL
+                    exact_exponent :int 0
+                    if: Records\value\type_of((cast: (@byte) places[i])) = Types\arena_to_ref_lmx\literal_spelling(arena) || Numbers\arena_record_to_int\exact(arena (cast: (@byte) places[i]) @exact_negative @exact_coefficient @exact_exponent) != 1 || exact_coefficient != 1ULL || exact_exponent != 999 || (Names\arena_slot\lookup(arena @places[i]) = 0)
+                        return: 27
+                else:
+                    if: Records\value\type_of((cast: (@byte) places[i])) != Types\arena_to_ref_lmx\literal_spelling(arena) || (Names\arena_slot\lookup(arena @places[i]) != 0) != (i < 2U)
+                        return: 27
                 i := i + 1U
             # a declaration the translator admits is the record itself, under its name: no Frame headed by the TYPE holds it
             explicit_source :@char "x :int 5\n"

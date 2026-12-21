@@ -257,7 +257,7 @@ probe:
         5ULL
 list code
   5ULL<ulonglong>
-== lit_double 584 24
+== lit_double 584 25
 Rec:
     m :int 1
     wide :long 2L
@@ -299,7 +299,7 @@ probe:
     run:
         1.5
 list code
-  1.5<double>
+  1.5<decimal>
 == lit_float 585 24
 Rec:
     m :int 1
@@ -1589,7 +1589,7 @@ probe:
     run:
         g + 1.5
 list code
-  (+ g<float> 1.5<double>)<double>
+  (+ g<float> 1.5<decimal>)<float>
 == add_chars_promoted 588 39
 Rec:
     m :int 1
@@ -8607,7 +8607,7 @@ list head
   (+ a<int> 1<int>)<int>
 list frame [a + 1]int
   z<[a + 1]int>
-== extent_of_a_mixed_word 596 125
+== extent_of_a_mixed_word 596 127
 Rec:
     m :int 1
     wide :long 2L
@@ -8651,7 +8651,7 @@ probe:
 list code
   [a * 1.5]int:<[a * 1.5]int>
 list head
-  (* a<int> 1.5<double>)<double>
+  (* a<int> 1.5<decimal>)<decimal>
 list frame [a * 1.5]int
   z<[a * 1.5]int>
 == extent_of_a_double_is_the_run's 590 80
@@ -9773,7 +9773,7 @@ probe:
     run:
         @(zz)int: z
 refused B1 1 22 0
-== word_generic_infix 345 52
+== word_generic_infix 345 54
 Forms:
     binary:
         left :int 1
@@ -9794,7 +9794,7 @@ probe:
     run:
         8 Actions\accelerate 2.5
 list code
-  (accelerate 8<int> 2.5<double>)<double>
+  (accelerate 8<int> 2.5<decimal>)<decimal>
 == word_generic_prefix 341 41
 Forms:
     prefix:
@@ -9987,7 +9987,7 @@ list code
 list frame accelerate
   8<int> => origin
   3<int> => limit
-== generic_mixed_positions 157 84
+== generic_mixed_positions 157 85
 Mixed:
     lmx: Kind
     Kind: a
@@ -10004,7 +10004,7 @@ list code
   (\ Mixed<?> m:<int>)<int>
 list frame m
   x<int> => a
-  3.5<double> => d
+  3.5<decimal> => d
 == deref_word 583 20
 Rec:
     m :int 1
@@ -10307,7 +10307,7 @@ probe:
     run:
         a := @ q\m
 refused E7 1 22 1
-== percent_infix_common_type 327 54
+== percent_infix_common_type 327 56
 Forms:
     binary:
         left :int 1
@@ -10327,4 +10327,4 @@ probe:
     run:
         200 Percent\addPercent 2.5
 list code
-  (addPercent 200<int> 2.5<double>)<double>
+  (addPercent 200<int> 2.5<decimal>)<decimal>

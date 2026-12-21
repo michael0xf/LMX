@@ -464,6 +464,10 @@ ExpressionCheck:
                     continue
                 spelled :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena current)
                 if: spelled = 0
+                    # the decimal TYPE, the carrier of the value form of an exact number, carries no
+                    # system name: the drivers write its word here
+                    if: current = Types\arena_to_ref_lmx\decimal(arena)
+                        return: ExpressionCheck\written_used_text\add(written used "decimal")
                     written[used] := '?'
                     return: used + 1U
                 return: BindingCheck\written_at_lmx\copy(written used spelled)

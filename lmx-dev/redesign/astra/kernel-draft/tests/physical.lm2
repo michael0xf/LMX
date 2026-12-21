@@ -393,12 +393,14 @@ PhysicalCheck:
             kept_high :@byte word_record_negate\admitted("uchar" quoted 0)
             if: kept_high = 0 || (cast: (int) (cast: (@uchar) kept_high)@) != 255
                 return: 107
-            # a floating place reads the digits of a fold's record at its own precision, one rounding (FLOAT-FOLD-1217): the exact decimal 1.0000000596046447753906251 is above the middle between 1 and the next float, and the
-            # ldouble nearest to it is the middle itself, which the cast of that ldouble to a float would round down to 1; the digits round it up
+            # a floating place reads the digits of a spelling at its own precision, one rounding (FLOAT-FOLD-1217): the exact decimal 1.0000000596046447753906251 is above the middle between 1 and the next float, and
+            # the ldouble nearest to it is the middle itself, which the cast of that ldouble to a float would round down to 1; the digits round it up. No carrier holds the value exactly: the one constructor keeps
+            # the spelling (nothing is rounded), and the place reads the record itself
             near :ldouble Memory\text_end_to_ldouble\parse("1.0000000596046447753906251" 0)
-            fold_type :@KernelLmx Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\decimal(arena) spelled\system("ldouble"))
-            folded :@byte Records\arena_description_source\write(arena fold_type @near)
-            if: folded = 0 || Names\arena_address_record\bind(arena folded Names\arena_bytes_count\intern(arena "1.0000000596046447753906251" 27U)) != 0
+            if: Numbers\arena_text_count_to_ref_byte\automatic(arena "1.0000000596046447753906251" 27U) != 0
+                return: 108
+            folded :@byte Literal\arena_bytes_count\literal(arena "1.0000000596046447753906251" 27U)
+            if: folded = 0
                 return: 108
             rounded_up :@byte word_record_negate\admitted("float" folded 0)
             if: rounded_up = 0 || (cast: (@float) rounded_up)@ != 1.00000012f || (cast: (@float) rounded_up)@ = 1.0f

@@ -1199,23 +1199,6 @@ layout:
         cursor :size_t
         failed :int, finished :int
         operators :@KernelLmx, operators_module :@KernelLmx, operators_ready :int, setup_message :@char
-    TranslationMapNode:
-        original :@KernelLmx, representation :@KernelLmx, token :@KernelLmx
-    TranslationOccurrence:
-        node_id :size_t, index :size_t
-        empty :int
-    TranslationMapState:
-        arena :@KernelArena, scratch :@KernelArena
-        roots :@KernelLmx, root_token :@KernelLmx, admitted :@KernelLmx
-        nodes :@TranslationMapNode
-        node_count :size_t, node_room :size_t
-        occurrences :@TranslationOccurrence
-        occurrence_count :size_t, occurrence_room :size_t
-        failed :int, sealed :int
-    TranslationPacketState:
-        map :@TranslationMapState
-        donor :@KernelArena
-        payload :@KernelLmx, letter :@KernelLmx
     # one lowering of a method (P5, kernel/lower.lm2, lower_call.lm2): the unit it is part of, the grouping it reads, the text of its lines
     # and the text of what stands at the top of its function, the stack of what is left to write of the expression being written, the
     # stack of the blocks of statements that are open, the frames whose local records the function declares (and how many), the frames of

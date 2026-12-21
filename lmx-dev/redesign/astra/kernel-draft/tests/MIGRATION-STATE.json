@@ -1740,21 +1740,6 @@
       "currentFileSha256": "6181f78177cc3308da2b5b48b8a1160f54110e0c9f24f96c0067fc2c41f3309f"
     },
     {
-      "path": "lmx-dev/kernel-3/tests/translation_service_start.lm2",
-      "selectedSourceLiterals": [
-        {
-          "offset": 3499,
-          "sourceSha256": "291a03cc6052b03ca64cbfca38f039e00cf59846aeea3fe238b51c6334adf383"
-        },
-        {
-          "offset": 6989,
-          "sourceSha256": "d6d92bdd1dd7006811663fb8aeeb212b701356c804d71c9c02c22b917f07855a"
-        }
-      ],
-      "notes": [],
-      "currentFileSha256": "17519dcb065160709f323fe5b841dbc7b3100bcc168008ce41d8e06eab0145a0"
-    },
-    {
       "path": "lmx-dev/kernel-3/tests/l1_state.lm2",
       "selectedSourceLiterals": [
         {

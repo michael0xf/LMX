@@ -685,6 +685,26 @@ Printer:
                 array :@KernelLmx (cast: (@KernelLmx) value)
                 Printer\state_units_count_element\string(state, (cast: (@byte) array\storage), length(array), Arrays\arena_description\dense(arena type))
                 return
+            # a record of an exact number (the rows from 4 to 6 of the one table of bare numbers): the decimal
+            # TYPE is the carrier of its value form, a sign, a coefficient and a decimal exponent, and the record
+            # is written as the numeral of its own canonical name — the digits of the value form, which read back
+            # to the same record. The digits come from the value; nothing reads them from a name
+            exact_negative :int 0
+            exact_coefficient :ulonglong 0ULL
+            exact_exponent :int 0
+            if: Numbers\arena_record_to_int\exact(arena value @exact_negative @exact_coefficient @exact_exponent) = 1
+                exact_place :@char (cast: (@char) Memory\count_size\allocate(96U 1U))
+                if: exact_place = 0
+                    state\failed := 1
+                    return
+                exact_made :int Numbers\arena_record_buffer_count_to_int\name(arena value exact_place 96U)
+                if: exact_made = 0
+                    Memory\address\free(exact_place)
+                    state\failed := 1
+                    return
+                Printer\state_bytes_count\write(state exact_place (cast: (size_t) exact_made))
+                Memory\address\free(exact_place)
+                return
             target :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena value)
             if: target = 0
                 target := (cast: (@KernelLmx) (fields\target)@)
@@ -1067,6 +1087,26 @@ Printer:
             target :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena value)
             if: target = 0
                 return: 0
+            # a record of an exact number: the name stands where it is a bare spelling of the same row (the
+            # family of a hexadecimal floating number is hex) whose exact form — a sign, a coefficient, a
+            # decimal exponent — is the form the record holds; a minus before the digits is the name's own
+            if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\decimal(arena)
+                exact_kind :int Numbers\text_count_to_int\row(text count)
+                if: exact_kind < 4 || exact_kind > 6
+                    return: 0
+                if: (exact_kind = 6) != (fields\family = Types\arena_to_ref_lmx\hex(arena))
+                    return: 0
+                exact_negative :int 0
+                exact_coefficient :ulonglong 0ULL
+                exact_exponent :int 0
+                if: Numbers\text_count_exact_to_int\spelling(text count @exact_negative @exact_coefficient @exact_exponent) = 0
+                    return: 0
+                record_negative :int 0
+                record_coefficient :ulonglong 0ULL
+                record_exponent :int 0
+                if: Numbers\arena_record_to_int\exact(arena value @record_negative @record_coefficient @record_exponent) = 0
+                    return: 0
+                return: (cast: (int) (exact_negative = record_negative && exact_coefficient = record_coefficient && exact_exponent = record_exponent))
             if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\floating_class(arena)
                 hex :int (count > 1U && text[0] = '0' && (text[1] = 'x' || text[1] = 'X'))
                 if: hex != (fields\family = Types\arena_to_ref_lmx\hex(arena))

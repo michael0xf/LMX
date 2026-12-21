@@ -217,6 +217,14 @@ Reader:
             made :@KernelLmx Reader\state_list_to_ref_lmx\made(state list)
             if: made = 0
                 return: 1
+            # a Mix mark is noted among the roots of the list below, where it is written: the operations pass it over, as they pass a comment, so no place of an
+            # operand and no last operand changes
+            if: list\kind = Reader\kind\bracket && list\closer = '}'
+                if: Operations\list_item_to_int\note(below\ops (cast: (@) made)) != 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                if: list\head != 0 && Names\arena_address_record\bind(state\arena made list\head) != 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                return: 0
             # the Structure takes the place kept for it: among the roots of the list below, or in the operation that holds that place
             if: list\pholder = 0
                 below\ops\roots[list\pindex] := (cast: (@) made)
@@ -530,7 +538,8 @@ Reader:
         return: @ReadList
         # a new list on top of the stack; where there is a list below, the place of its Structure is kept in it at once, by the one empty Structure that stands for it as an
         # operand of the list below until the list closes
-        push:
+        # the new list, not yet placed in the list below (push places it, mark does not)
+        start:
             made :@ReadList (cast: (@ReadList) Arena\arena_count_alignment\allocate(state\scratch sizeof(ReadList) sys.alignof(ReadList)))
             if: made = 0
                 Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
@@ -546,12 +555,29 @@ Reader:
             if: made\ops = 0
                 Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
                 return: 0
+            return: made
+        ---
+        push:
+            made :@ReadList Reader\state_kind_head_level_to_ref_list\start(state kind head level)
+            if: made = 0
+                return: 0
             if: made\below != 0
                 if: Reader\state_list_value_to_int\append(state made\below (cast: (@byte) state\hold)) != 0
                     return: 0
                 made\place := (cast: (@) state\hold)
                 made\pholder := made\below\ops\holder
                 made\pindex := made\below\ops\index
+            state\open := made
+            return: made
+        ---
+        # a Mix mark's list: no value is placed in the list below (a mark is no operand; the operations pass it over, LMX_grammar 2.8.1 and 15.12). Its Structure
+        # is noted among the roots of that list where it is written, when the mark closes (state_list_to_int\close)
+        mark:
+            made :@ReadList Reader\state_kind_head_level_to_ref_list\start(state kind head level)
+            if: made = 0
+                return: 0
+            if: made\below != 0
+                made\below\mark := 1
             state\open := made
             return: made
     ---
@@ -1376,7 +1402,11 @@ Reader:
             size_t: depth := state\column_count
             if: closing = '}'
                 depth := 0U
-            list :@ReadList Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\bracket head depth)
+            list :@ReadList
+            if: closing = '}'
+                list := Reader\state_kind_head_level_to_ref_list\mark(state Reader\kind\bracket head depth)
+            else:
+                list := Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\bracket head depth)
             if: list = 0
                 return: 1
             list\closer := closing

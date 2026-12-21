@@ -41,12 +41,3 @@ structure fields=1
   frame head="D" body=structure fields=1
     frame head="f" body=structure fields=1
       atom "a"
-== depth
-structure fields=1
-  frame head="D" body=structure fields=1
-    frame head="x" body=structure fields=4
-      atom "a"
-      frame head="." body=structure fields=1
-        atom "d"
-      atom "+"
-      atom "b"

@@ -167,7 +167,10 @@ ParserOutputCheck:
             result := glued_names()
             if: result != 0
                 return: result
-            return: declarations()
+            result := declarations()
+            if: result != 0
+                return: result
+            return: depth_refused()
         # each sample is read by the Reader, and its graph, printed by GraphDump, is compared with the structure the grammar gives: 2.8.1 (each {...} after a word
         # is a Mix mark, a separate document), 6.1 (the scope \ is a value of its own), 5.5 (the square brackets of an expression are a square). A sample the
         # grammar refuses (`<` and `>` are binary signs with no left operand: trees and heads) is checked for its refusal, 207. literals and records (Luna's slice)
@@ -181,7 +184,6 @@ ParserOutputCheck:
                 records
                 trees
                 heads
-                depth
                 paths
                 words_expected
                 calls_expected
@@ -194,7 +196,6 @@ ParserOutputCheck:
             records := "D{ int{ x 5 } int{ n - 5 } char{ c 'a' } int{ u } @@int{ pp } @{ q } lmx{ m } < [ 2 ] int >{ a } < [ ] char >{ s \"ab\" } }"
             trees := "D{ int{ x f{ } } @char{ s \"ab\" } < [ ] int >{ a [ 1 2 ] } char{ c 300 } uint{ v - 1 } bool{ b 2 } @int{ p 0 } }"
             heads := "D{ @Model{ m } < [ n + 1 ] int >{ a } }"
-            depth := "D{ x{ a .{ d } + b } }"
             paths := "D{ a \\ b{ 1 } }"
             words_expected := "structure fields=2\n  atom \"D\"\n  MIX structure fields=7\n    atom \"x\"\n    MIX structure fields=1\n      frame head=\"+\" body=structure fields=2\n        atom \"a\"\n        atom \"b\"\n    atom \"p\"\n    atom \"\\\"\n    atom \"field\"\n    atom \"f\"\n    MIX structure fields=3\n      atom \"g\"\n      structure fields=0\n      structure fields=2\n        atom \"a\"\n        atom \"b\"\n"
             calls_expected := "structure fields=2\n  atom \"D\"\n  MIX structure fields=6\n    atom \"f\"\n    MIX structure fields=3\n      atom \"a\"\n      PositionalSkip atom \"\"\n      atom \"c\"\n    atom \"g\"\n    MIX structure fields=0\n    atom \"h\"\n    MIX structure fields=2\n      atom \"a\"\n      atom \"b\"\n"
@@ -214,8 +215,6 @@ ParserOutputCheck:
                 return: 15
             if: sample_refused\matches(arena "heads" heads 207) = 0
                 return: 16
-            if: named_text\matches("depth" depth) = 0
-                return: 17
             if: sample_graph\matches(arena "paths" paths paths_expected) = 0
                 return: 18
             if: comment() = 0
@@ -770,6 +769,13 @@ ParserOutputCheck:
             matches:
                 whole :@KernelLmx text_to_ref_lmx\structure(text)
                 return: whole != 0 && named_structure\printed(name whole) != 0
+        ---
+        # a Mix mark beside an operation (LMX_grammar 2.8.1, 15.12): `a .{ d } + b` groups as `a . + b`, and the rules of the operations refuse that, as they refuse it
+        # without the mark (the mark is no operand). Checked last, so the earlier checks run whatever this one gives
+        depth_refused:
+            if: sample_refused\matches(arena "depth" "D{ x{ a .{ d } + b } }" 207) = 0
+                return: 19
+            return: 0
         ---
         # the graph the Reader gives the text, printed by GraphDump, is the structure written here, line for line (2 places a level)
         sample_graph:

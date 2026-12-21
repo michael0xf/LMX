@@ -74,3 +74,10 @@ Not yet checked: whether the 79 read files equal the former output (no expected 
 - References moved to the value rule: parser-set (38 blocks shifted by the opening run length; 5 mark lines set by hand, records 429, 430, 529-531), parser-stream (4 blocks; the nested mark of `string_mark_nested` at 1 in its own value), reader-own (3 blocks).
 - Output test: the three reference samples (head, spaced, square) are read by the Reader. The helper text_to_ref_lmx still reads through the P0 body: moving it changes the Mix reading of `D{ ... }` (the reference sections are the P0 Frame reading), a decision for Opus.
 - Gates on main 9edbf2cda plus my files: printer 0, kernel_lines 0, reader 0 (parser-set 703 equal, 0 wrong, 149 not yet, 186 operations not compared; stream 107; own 132; numbers 139), walk_check 5 as on base. parser_output returns 22 at literals() (Luna's numbers slice).
+
+## Status 21 December (Opus's ruling on marks and operations)
+
+- A Mix mark is never an operand. Its list is opened without a place in the list below (`state_kind_head_level_to_ref_list\mark`); its Structure is noted among the roots of that list where it is written, when the mark closes. The operations pass it over: they group as if it were not there (last operand and its place are unchanged).
+- Where the mark stands: in the field list at its written place, beside the operation's frame, never inside it. Examples: `1 {m} + 2` gives the value of the folded sum with the mark after it; `{m} 1 + 2` gives the mark before it.
+- depth (`D{ x{ a .{ d } + b } }`): checked at the end of the output test's chain as a refusal (207). The reader accepts `a . + b` in every context probed (`x: a . + b`, `a . + b` on its own line, with and without a final line break, an indented line), so the refusal is not reached yet: open question for Opus (is a lone `.` as the left operand of an infix sign refused by the rules?).
+- Gates unchanged after the change: printer 0, kernel_lines 0, reader 0 (parser-set 703 equal, 0 wrong, 149 not yet, 186 operations not compared; stream 107; own 132; numbers 139), walk_check 5 as on base.

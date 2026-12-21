@@ -27,9 +27,8 @@ include: "<stddef.h>"
 # вычислять»): `+ - * /`, the prefix `+ -`, the six comparisons and `! && ||`. Its result is open: a record of the decimal family over ldouble, named by the exact decimal (`0.3`, `3.0`, `1e30`), whose value is that
 # spelling read at ldouble precision; a place reads the digits of the name at its own precision (Types arena_type_record_negate). A division by zero, a quotient that is no finite decimal (`1 / 3.0`), a coefficient beyond
 # 64 bits, a number that does not fit an ldouble, `% << >> & ^ | ~` of a floating number, and every operand with a suffix or a TYPE stay as read (C evaluates float and double in the precision of the target). A conditional
-# whose condition is a known number is its selected arm: an arm that is an open number becomes the finished record of its value, as the result of every operation of the fold is — an operation whose operands are
-# all such numbers is computed exactly, and its result is such a number again (LMX_semantics #primitive-graph-values, the sentence beside 654); an arm that is no open number (a record that stands already, a word, a
-# number with a suffix or a TYPE, a character constant) stays as it is, with its own value and TYPE, and the arm that is not selected is not read (docs/spec/TERNARY_AND_SLICES.en.md: «The method obtains the condition and only the selected arm»).
+# whose condition is a known number is its selected arm, as it stands: a bare numeral is the record the reader made of it at the reading (the one constructor), and anything else keeps its own record or spelling, with
+# its own value and TYPE, and the arm that is not selected is not read (docs/spec/TERNARY_AND_SLICES.en.md: «The method obtains the condition and only the selected arm»).
 Fold:
     import: @layout
     list_to_int:
@@ -203,33 +202,23 @@ Fold:
                 return: 0
             slot@ := made
             return: 1
-        # a conditional of three positions whose condition is a known number is its selected arm: an arm that is an open number (a bare numeral of the rows from 1 to 6) becomes the finished record of its
-        # value, as the result of every operation of the fold is (such a number again); an arm that is no open number (a record that stands already, a word, a number with a suffix or a TYPE, a character
-        # constant) stays as it is, whether the other arm is known or not, and the arm that is not selected is not read (docs/spec/TERNARY_AND_SLICES.en.md). The condition is true where it is not zero. A
-        # condition that is not known keeps the conditional. 1 where the arm or its record is in the cell, 0 where the conditional stays
+        # a conditional of three positions whose condition is a known number is its selected arm, as it
+        # stands: a bare numeral is the record the reader made of it at the reading (the one constructor),
+        # and anything else — a spelling the exact form does not hold, a number with a suffix or TYPE, a
+        # character constant, a word, a record a computation left — stands as it is, whether the other arm
+        # is known or not; the arm that is not selected is not read (docs/spec/TERNARY_AND_SLICES.en.md).
+        # The condition is true where it is not zero. A condition that is not known keeps the conditional.
+        # 1 where the arm is in the cell, 0 where the conditional stays
         chosen:
-            arena :@KernelArena list\arena
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
             cells :@@ (cast: (@@) holder\storage)
             first :@StaticValue values
-            arm :@StaticValue values + 1U
             if: Fold\list_slot_value_to_int\known(list cells first) != Static\states\known
                 return: 0
-            picked :@@
             if: first\magnitude != 0ULL
-                picked := cells + 1
+                slot@ := cells[1]
             else:
-                picked := cells + 2
-            # the selected open number gets the record of the one constructor; where the exact form does not
-            # hold it (nothing is rounded) or memory is short, the arm stays as it was read
-            held :@byte (cast: (@byte) picked@)
-            if: Records\value\type_of(held) = Types\arena_to_ref_lmx\literal_spelling(arena)
-                if: Fold\list_slot_value_to_int\known(list picked arm) = Static\states\known
-                    made :@byte Fold\arena_value_to_ref_byte\finished(arena arm)
-                    if: made != 0
-                        slot@ := made
-                        return: 1
-            slot@ := picked@
+                slot@ := cells[2]
             return: 1
     ---
     list_slot_value_to_int:
@@ -310,9 +299,11 @@ Fold:
                 Static\arena_record_result_to_int\literal(arena held value)
                 if: value\state != Static\states\known
                     return: value\state
-                # a record of the decimal family is an open number that an operation made, and a character constant is a number as it is written: both are open; a wide character constant is not read
+                # a record of a family of the one table (decimal, octal, hex) is an open number that the
+                # reading or an operation made, and a character constant is a number as it is written: all
+                # are open; a wide character constant is not read
                 family :@KernelLmx Types\value_to_ref_lmx\family(held)
-                if: family = Types\arena_to_ref_lmx\decimal(arena)
+                if: family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\octal(arena) || family = Types\arena_to_ref_lmx\hex(arena)
                     value\type := 0
                 if: family = Types\arena_to_ref_lmx\quoted(arena)
                     if: value\type = Literal\arena_spelled\system(arena "wchar_t")

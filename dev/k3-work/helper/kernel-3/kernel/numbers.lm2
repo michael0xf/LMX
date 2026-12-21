@@ -20,10 +20,10 @@ include: "<stddef.h>"
 # {typeDecimal value}, {typeHex value}, …), the carrier is only the width of the value, and the value holds
 # the exact number itself — never `{int 4}` («только не путать с {int value} {long value} первое это КАК
 # написано число втексте а второе -- какой тип переменной объявлен ресивером»; «кладите их в {typeDecimal
-# value} (или typeHex value)», the author, 30 November). That quote names the record the constructor makes, not the number as written in the text: a written numeral still waits a record of literal_spelling that holds
-# its digits, the reading calls nothing (03-KERNEL-3-ARCHITECTURE #numeric-operand: «Для целого, дробного числа, основания и суффикса сохраняется полное написание»; «Правило распространяется и на операнды, точность
-# которых станет известна только после выбора операции») — and the record is made where a number is computed or a place asks for it: the fold of the reader and the settling of a place (Literal\arena_literal\typed)
-# call it; rows 4–6 keep the exact number in the record's
+# value} (или typeHex value)», the author, 30 November). The record is made where the number is computed or where the reading already holds its exact form: the Reader makes it at once for a bare numeral the exact
+# form holds, bound to its canonical name — one name, not two, for a read `2` and a computed `2` are one record with the same name (formatting is not kept, the author, 7 Dec) — and the fold of the reader and the
+# settling of a place (Literal\arena_literal\typed) call the constructor for the rest; a numeral whose exact form no carrier holds, and one with a suffix, keep the spelling as written, a record of literal_spelling
+# that holds its digits (03-KERNEL-3-ARCHITECTURE #numeric-operand); rows 4–6 keep the exact number in the record's
 # 16 bytes — the sign at 0, the decimal exponent at 4, the coefficient at 8 — and nothing reads digits from
 # a name (03-KERNEL-3-ARCHITECTURE: «получение цифр из таблицы имён исключены»). The record of row 7 keeps
 # the shape the reader and the builder make today (the quoted family over the character TYPE, a wide one
@@ -205,13 +205,83 @@ Numbers:
             exact_negative :int 0
             exact_coefficient :ulonglong 0ULL
             exact_exponent :int 0
-            if: Numbers\arena_record_to_int\exact(arena record @exact_negative @exact_coefficient @exact_exponent) != 1
+            if: Numbers\arena_record_to_int\exact(arena record @exact_negative @exact_coefficient @exact_exponent) = 1
+                type :@KernelLmx Records\value\type_of(record)
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                if: fields\family = Types\arena_to_ref_lmx\hex(arena)
+                    return: Numbers\buffer_count_to_int\hexadecimal(buffer count exact_negative exact_coefficient exact_exponent)
+                return: Numbers\buffer_count_to_int\exact(buffer count exact_negative exact_coefficient exact_exponent)
+            # an integer record of the one table or of a computation (the rows from 1 to 3; a writing with
+            # a suffix keeps a spelling and never comes here): the value in the bytes of its TYPE, and the
+            # family says how the number is written — decimal digits, an octal `0` with its digits, a
+            # hexadecimal `0x` with its digits. No leading zeros; zero is `0`, `0x0`; a minus before the
+            # digits where the value of a signed TYPE is negative. 0 where the record is no such number
+            family :@KernelLmx Types\value_to_ref_lmx\family(record)
+            if: family != Types\arena_to_ref_lmx\decimal(arena) && family != Types\arena_to_ref_lmx\octal(arena) && family != Types\arena_to_ref_lmx\hex(arena)
                 return: 0
-            type :@KernelLmx Records\value\type_of(record)
-            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
-            if: fields\family = Types\arena_to_ref_lmx\hex(arena)
-                return: Numbers\buffer_count_to_int\hexadecimal(buffer count exact_negative exact_coefficient exact_exponent)
-            return: Numbers\buffer_count_to_int\exact(buffer count exact_negative exact_coefficient exact_exponent)
+            target :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena record)
+            if: target = 0
+                return: 0
+            kind :@KernelLmx Types\item_to_ref_lmx\numeric(target)
+            if: kind != Types\arena_to_ref_lmx\signed_class(arena) && kind != Types\arena_to_ref_lmx\unsigned_class(arena)
+                return: 0
+            width :size_t Types\item\bytes(target)
+            if: width = 0U || width > 8U
+                return: 0
+            value :ulonglong 0ULL
+            at :size_t 0U
+            while: at < width
+                value := value | (cast: (ulonglong) (record[at])) << (8U * at)
+                at := at + 1U
+            mask :ulonglong (cast: (ulonglong) -1)
+            if: width != 8U
+                mask := (cast: (ulonglong) -1) >> (64U - 8U * width)
+            negative :int 0
+            if: kind = Types\arena_to_ref_lmx\signed_class(arena) && (value >> (8U * width - 1U)) != 0ULL
+                negative := 1
+                value := ((cast: (ulonglong) 0) - value) & mask
+            place :size_t 0U
+            if: negative != 0
+                buffer[place] := '-'
+                place := place + 1U
+            if: family != Types\arena_to_ref_lmx\decimal(arena)
+                if: family = Types\arena_to_ref_lmx\hex(arena)
+                    buffer[place] := '0'
+                    buffer[place + 1U] := 'x'
+                    place := place + 2U
+                else:
+                    buffer[place] := '0'
+                    place := place + 1U
+            radix :ulonglong 10ULL
+            if: family = Types\arena_to_ref_lmx\octal(arena)
+                radix := 8ULL
+            if: family = Types\arena_to_ref_lmx\hex(arena)
+                radix := 16ULL
+            digits :@char (cast: (@char) Memory\count_size\allocate(24U 1U))
+            if: digits = 0
+                return: 0
+            written :size_t 0U
+            left :ulonglong value
+            # zero: the decimal digits `0`, a hexadecimal `0x0`; an octal `0` is the prefix alone, no
+            # significant digits follow it. The digit stands at the end of the scratch table, where the
+            # copy of the last written digits takes it
+            if: left = 0ULL && family != Types\arena_to_ref_lmx\octal(arena)
+                digits[24U - 1U] := '0'
+                written := 1U
+            while: left != 0ULL
+                digit :ulonglong left % radix
+                if: digit < 10ULL
+                    digits[23U - written] := (cast: (char) ('0' + (cast: (int) digit)))
+                else:
+                    digits[23U - written] := (cast: (char) ('a' + (cast: (int) (digit - 10ULL))))
+                written := written + 1U
+                left := left / radix
+            if: place + written > count
+                Memory\address\free(digits)
+                return: 0
+            Memory\destination_source_count\copy(buffer + place digits + (24U - written) written)
+            Memory\address\free(digits)
+            return: (cast: (int) (place + written))
     ---
     text_count_exact_to_int:
         const: text :@char

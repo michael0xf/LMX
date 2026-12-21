@@ -258,4 +258,10 @@ L1EmitExprCheck:
                 return: 74
             if: written\expect("x: sizeof(int)" "sizeof(int)") != 0
                 return: 75
+            # a Mix mark in a string literal is no operand: the string keeps its text and the mark is passed over (LMX_grammar 2.8.3)
+            if: written\expect("x: \"a{}b\"", "\"a{}b\"") != 0
+                return: 79
+            # a Mix mark beside an operation is passed over: the operation keeps its two operands (LMX_grammar 2.8.1)
+            if: written\expect("x: a {m} + b", "a + b") != 0
+                return: 80
             return: 0

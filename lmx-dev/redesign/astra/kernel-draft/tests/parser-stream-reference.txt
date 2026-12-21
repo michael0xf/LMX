@@ -956,7 +956,7 @@ y: 1
 structure fields=2
   frame head="x" body=structure fields=3
     atom ""a{m}""
-      MIX at 2 structure fields=1
+      MIX at 1 structure fields=1
         atom "m"
     atom "b"
     atom "c"
@@ -967,10 +967,10 @@ x: "{(}{a ?}{z}" y
 structure fields=1
   frame head="x" body=structure fields=2
     atom ""{(}{a ?}{z}""
-      MIX at 4 structure fields=2
+      MIX at 3 structure fields=2
         atom "a"
         atom "?"
-      MIX at 9 structure fields=1
+      MIX at 8 structure fields=1
         atom "z"
     atom "y"
 == string_mark_unmatched 20 86 0
@@ -983,10 +983,10 @@ x: """a{p: "q{r}"}"""
 structure fields=1
   frame head="x" body=structure fields=1
     atom ""a{p: \"q{r}\"}""
-      MIX at 4 structure fields=1
+      MIX at 1 structure fields=1
         frame head="p" body=structure fields=1
           atom ""q{r}""
-            MIX at 2 structure fields=1
+            MIX at 1 structure fields=1
               atom "r"
 == string_mark_group 19 172 0
 D: (
@@ -996,7 +996,7 @@ structure fields=1
   frame head="D" body=structure fields=1
     structure fields=2
       atom ""{a}""
-        MIX at 1 structure fields=1
+        MIX at 0 structure fields=1
           atom "a"
       atom "b"
 == off_atom 3 49 0

@@ -132,9 +132,10 @@ WalkText:
             fields :@KernelTypeFields (cast: (@KernelTypeFields) kind\storage)
             return: (cast: (int) (fields\family = Types\arena_to_ref_lmx\characters(arena) && fields\target != 0))
     ---
-    # whether a group holds places of literal values only, a record each that was written with its value (int: known 1): the constants of the program, which are
-    # the literals they were written with where a path names one, Static\states\known is 1 (P5 section 6, constants). A group that holds a method, or a place
-    # with no value, is none
+    # whether a group holds places each of which was WRITTEN with a value, of any kind: the constants of the program, which are what they were written with where a path names one (Static\states\known is 1:
+    # P5 section 6, constants). A written value is a literal of a record (`x :int 5`) as much as a method reference written in a declaration (`answer :@Host @(P\lexical\answer)`): the address of a method is
+    # fixed by the program as a number is, and is no state of it (the lead, 21 December: the author's rule of the graph reads the STATE of the program; the graph that gives a C function from a node of a method is the
+    # native binding by name, a later item of the plan). A group that holds a method, or a place with no written value, is none
     arena_group_to_int:
         arena :@KernelArena
         group :@KernelLmx
@@ -148,6 +149,13 @@ WalkText:
                 kind :int Printer\arena_place\field(arena fields + i)
                 i := i + 1U
                 if: kind = Printer\field\comment || kind = Printer\field\skip
+                    continue
+                if: kind = Printer\field\declaration
+                    # a place declared with a TYPE and a value (`answer :@Host @(P\lexical\answer)`): the Structure named by the place holds the head and then the value
+                    written_body :@KernelLmx (cast: (@KernelLmx) (fields + (i - 1U))@)
+                    if: length(written_body) < 2U
+                        return: 0
+                    records := records + 1U
                     continue
                 if: kind != Printer\field\record || Printer\arena_value_to_int\written(arena (cast: (@byte) fields[i - 1U])) = 0
                     return: 0

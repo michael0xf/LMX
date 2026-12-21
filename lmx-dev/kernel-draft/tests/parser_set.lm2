@@ -109,6 +109,8 @@ ParserSetCheck:
             thread :@KernelLmx Thread\arena_graph_limit\create(asking, Graph\arena_parent_count\create(asking 0 0U), 10000U)
             if: thread = 0 || ParserService\arena_thread\start(asking thread) != 0
                 return: 61
+            # the Thread that is current where the test starts (the program's own, in the product) is the one the places of the program are read through: it is taken up again at the end, not put down
+            caller :@KernelLmx Thread\ref_lmx\current()
             Thread\item\make_current(thread)
             size_t: at := 0U, failed := 0U
             while: at < count && failed < 3U
@@ -134,7 +136,7 @@ ParserSetCheck:
                 Memory\address\free(source)
                 Memory\address\free(path)
                 at := cursor + path_bytes + expected_bytes
-            Thread\item\make_current(0)
+            Thread\item\make_current(caller)
             if: Settle\item_arena_deadline\one_level(thread, asking, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(asking thread) != 0 || Ownership\arena\release(asking) != 0 || Ownership\arena\release(canonical) != 0
                 return: 63
             if: failed != 0U

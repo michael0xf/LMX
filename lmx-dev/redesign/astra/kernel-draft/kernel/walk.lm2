@@ -1115,20 +1115,23 @@ Walk:
         #
         # one expression, written after what the line holds: its TYPE is walked first, so that the writer can ask it
         expression:
-            # the last expression of the code of the root is its value: `return: ` stands before it
-            if: state\ret_word != 0
-                state\ret_word := 0
-                state\ret_done := 1
-                if: LowerOut\text_word_to_int\add(text "return: ") != 0
-                    return: 2
+            # the last expression of the code of the root is its value: `return: ` stands before it, unless it is the call of a method that gives none (the result description of its group is none, as the entry of a test
+            # that ends by itself): the call is then the statement and the exit value of the program is 0
+            wants_return :int (cast: (int) (state\ret_word != 0))
+            state\ret_word := 0
             state\form := 0
             state\top := 0U
+            state\callee := 0
             cell :@WalkType Walk\state_to_ref_type\cell(state)
             if: cell = 0
                 return: Walk\state_form_to_int\note(state "depth")
             outcome :int Walk\state_slot_out_to_int\type(state slot cell)
             if: outcome != 0
                 return: 1
+            if: wants_return != 0 && !(state\callee != 0 && state\callee\parent != 0 && Walk\state_group_to_int\declares_result(state state\callee\parent) = 0)
+                state\ret_done := 1
+                if: LowerOut\text_word_to_int\add(text "return: ") != 0
+                    return: 2
             state\form := 0
             state\top := 1U
             return: Walk\state_slot_text_to_int\written(state slot text)
@@ -5010,6 +5013,8 @@ Walk:
                         # an input that the call leaves out and that is a place of the graph with a value reads that place at the call (the author, 21 December: the graph is the memory of the program; a group of
                         # literal places only is its constants, which stay the literals): the declared value is only what the graph was built with
                         state\path_owner := group
+                        # the input that the read is made for names itself in the loud refusal of a place the graph does not hold
+                        state\want_name := formal_name
                         graph_part :int graph_input()
                         if: graph_part < 0
                             initial_part :int initial()
@@ -5295,7 +5300,18 @@ Walk:
             constant_name :@KernelLmx 0
             constant_head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena state\path_cell @constant_name)
             if: constant_head != 0 && Builder\word\ats(constant_head) != 0U
-                return: 0
+                # a place of a pointer holds a method reference written in its declaration (`answer :@Host @(P\lexical\answer)`): the address of a method is fixed by the program, a constant as a number is; its value is
+                # written as the declaration writes it (the address of the function); any other pointer place is a variable
+                reference_body :@KernelLmx (cast: (@KernelLmx) (state\path_cell)@)
+                if: length(reference_body) < 2U
+                    return: 0
+                reference_cells :@@ (cast: (@@) reference_body\storage)
+                reference_head :@KernelLmx Names\arena_slot\lookup(arena reference_cells + 1U)
+                if: Printer\arena_place\field(arena reference_cells + 1U) != Printer\field\frame || reference_head = 0 || length(reference_head) != 1U || ((cast: (@char) reference_head\storage))[0] != '@'
+                    return: 0
+                if: Walk\state_slot_text_to_int\node(state reference_cells + 1U text) != 0
+                    return: 2
+                return: 1
             if: WalkText\arena_slot_to_int\value_text(arena state\path_cell text) != 0
                 return: 2
             return: 1
@@ -5317,7 +5333,7 @@ Walk:
                 return: Walk\state_form_to_int\note(state "graph_place_cell")
             if: place_type = 0 && place_text = 0
                 return: Walk\state_form_to_int\note(state "graph_place_none")
-            read_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_to_ref")
+            read_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_method_input_to_ref")
             graph_call :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "item_to_ref_lmx" "program")
             current_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Thread" "ref_lmx")
             if: read_call = 0
@@ -5378,7 +5394,12 @@ Walk:
                         child := child\parent
                         climbed := climbed + 1U
                     number := Records\arena_list_child_to_size_t\position(arena child\parent child)
-                if: LowerOut\text_number_to_int\write(text number) != 0 || LowerOut\text_word_to_int\add(text "U)") != 0
+                if: LowerOut\text_number_to_int\write(text number) != 0 || LowerOut\text_word_to_int\add(text "U, ") != 0
+                    return: 2
+                # the place may be missing from the graph: the read says so loudly, with the method and the input it was made for
+                if: Walk\state_text_to_int\graph_names(state text) != 0
+                    return: 2
+                if: LowerOut\text_char_to_int\put(text ')') != 0
                     return: 2
                 if: step + 1U < depth
                     if: LowerOut\text_word_to_int\add(text ", ") != 0

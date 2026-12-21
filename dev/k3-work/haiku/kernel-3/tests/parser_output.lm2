@@ -305,7 +305,7 @@ ParserOutputCheck:
         # is the colon and the head it touches.
         glued_names:
             head_source :@char "a :@Model\nb :@Model\np :@@int\nq :@@int\n"
-            head_doc :@P0Document Parser\arena_source_count\parse(arena head_source Memory\text\measure(head_source))
+            head_doc :@P0Document Reader\arena_source_count\read(arena head_source Memory\text\measure(head_source))
             if: head_doc = 0
                 return: 80
             head_result :int 0
@@ -329,7 +329,7 @@ ParserOutputCheck:
             if: head_result != 0
                 return: head_result
             spaced_source :@char "@ x\n"
-            spaced_doc :@P0Document Parser\arena_source_count\parse(arena spaced_source Memory\text\measure(spaced_source))
+            spaced_doc :@P0Document Reader\arena_source_count\read(arena spaced_source Memory\text\measure(spaced_source))
             if: spaced_doc = 0
                 return: 85
             if: spaced_doc\code != 0 || spaced_doc\root = 0 || length(spaced_doc\root) != 2U || spaced_doc\root\storage = 0
@@ -346,7 +346,7 @@ ParserOutputCheck:
                 return: head_result
             # the head `:@[2]q`: the colon and @ are its first parts and the square with its terminal ]q the last; P0 does not type the 2
             square_source :@char "r :@[2]q\n"
-            square_doc :@P0Document Parser\arena_source_count\parse(arena square_source Memory\text\measure(square_source))
+            square_doc :@P0Document Reader\arena_source_count\read(arena square_source Memory\text\measure(square_source))
             if: square_doc = 0
                 return: 88
             if: square_doc\code != 0 || square_doc\root = 0 || length(square_doc\root) != 2U || square_doc\root\storage = 0

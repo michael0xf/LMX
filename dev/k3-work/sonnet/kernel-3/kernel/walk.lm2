@@ -1958,14 +1958,20 @@ Walk:
                         state\type_mark := text\used
                         if: LowerOut\text_bytes_count_to_int\add(text line_chars + type_from type_to - type_from) != 0
                             return: 2
-                        if: Walk\state_text_to_int\aliased_tail(state text) != 0
+                        # the alias of the TYPE is looked up from the group that holds the input (the header is written before any method of it is walked: no method stands to look from)
+                        state\origin := holder
+                        aliasing :int Walk\state_text_to_int\aliased_tail(state text)
+                        state\origin := 0
+                        if: aliasing != 0
                             return: 2
                         if: LowerOut\text_bytes_count_to_int\add(text line_chars + type_to line_end - type_to) != 0
                             return: 2
                 else:
                     if: LowerOut\text_lmx_to_int\add(text state\want_name) != 0 || LowerOut\text_word_to_int\add(text " :") != 0
                         return: 2
+                    state\origin := holder
                     typed_answer :int Walk\state_text_to_int\wanted_type(state text)
+                    state\origin := 0
                     if: typed_answer = 1
                         return: 2
                     if: typed_answer != 0
@@ -2290,6 +2296,12 @@ Walk:
             type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0 Walk\state_head_to_ref_lmx\base(state head))
             if: type = 0 && status = 0
                 type := Walk\state_head_to_ref_lmx\pointed(state head)
+            # a TYPE path (`action :@Calls\Host entry`): the head is the Structure of one part, the Frame `\`(`@`(Calls), Host), whose TYPE is read as a cast's is (the Structure looked up from the module it names)
+            if: type = 0 && length(head) = 1U && Records\value\type_of((cast: (@byte) head)) = Types\arena_to_ref_lmx\structure(arena)
+                path_type :@KernelLmx Walk\state_slot_origin_to_ref_lmx\head(state (cast: (@@) head\storage) 0)
+                if: path_type != 0
+                    type := path_type
+                    status := 0
             if: type = 0 || status != 0
                 state\kept_door := (cast: (int) (CDoor\arena_name_to_int\door(arena head) != 0))
                 return: 2

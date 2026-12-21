@@ -1000,3 +1000,25 @@ structure fields=3
   MIX structure fields=1
     atom "m"
   atom "b"
+== mix_leading_column_body_669 9 115 0
+a:
+{c} b
+structure fields=1
+  frame head="a" body=structure fields=2
+    MIX structure fields=1
+      atom "c"
+    atom "b"
+== mix_leading_column_refused_669 20 67 0
+f:
+    {m}  a
+    b
+REFUSED 17 3:5 unindent does not match any outer indentation level
+== mix_leading_root_group_669 28 200 0
+{color: red}    item: value
+structure fields=1
+  structure fields=2
+    MIX structure fields=1
+      frame head="color" body=structure fields=1
+        atom "red"
+    frame head="item" body=structure fields=1
+      atom "value"

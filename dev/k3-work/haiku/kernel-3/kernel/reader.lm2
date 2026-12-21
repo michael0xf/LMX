@@ -626,6 +626,47 @@ Reader:
             state\at := Reader\state_end_to_size_t\next(state end)
             return: 0
     ---
+    state_leading_item_to_size_t:
+        state :@ReadState
+        size_t: first stop
+        return: size_t
+        # the position of the first ordinary item after the Mix marks that begin the line at `first` (grammar 2.8.1, LMX_grammar line 669: "A leading mark is placed before the
+        # ordinary item at that item's level"): the marks and the spaces between them are skipped; `stop` where no item follows them, 0 where a mark does not close on the line
+        position:
+            text :@char state\text
+            size_t: at := first
+            while: at < stop
+                while: at < stop && Text\value\is_horizontal_space(text[at]) != 0
+                    at := at + 1U
+                if: at >= stop || text[at] != '{'
+                    break
+                closed :size_t Scan\text_end_index_start_to_size_t\mark_end(text stop at)
+                if: closed = 0U
+                    return: 0U
+                at := closed
+            if: at > stop
+                return: stop
+            return: at
+    ---
+    state_width_to_size_t:
+        state :@ReadState
+        size_t: at
+        return: size_t
+        # the width of the text from the start of its physical line to `at`, a tab going to the next stop of eight as the columns of a line do: the column where an item begins
+        start:
+            text :@char state\text
+            size_t: first := at
+            while: first > 0U && text[first - 1U] != '\n'
+                first := first - 1U
+            size_t: width := 0U, k := first
+            while: k < at
+                if: text[k] = '\t'
+                    width := Scan\column\tab_stop(width)
+                else:
+                    width := width + 1U
+                k := k + 1U
+            return: width
+    ---
     state_marks_alone_to_int:
         state :@ReadState
         size_t: first stop
@@ -964,8 +1005,15 @@ Reader:
                     if: indent = 0U && state\open\kind != Reader\kind\root
                         indent := Reader\state_next_indent_to_size_t\line(state first end)
                 else:
-                    if: indent != 0U || state\open\kind != Reader\kind\root
-                        return: Reader\state_code_at_message\refuse(state 99 first "form not written yet: a Mix mark that begins a line")
+                    # a leading mark counts as indentation: the item after the marks takes the level of its column, at the root too (grammar 2.8.1, LMX_grammar line 669);
+                    # a level dot there is the dotted form, not written yet
+                    size_t: item_at := Reader\state_leading_item_to_size_t\position(state first stop)
+                    if: item_at = 0U
+                        return: Reader\state_code_at_message\refuse(state 99 first "form not written yet: a Mix mark that goes on over several lines")
+                    if: item_at < stop
+                        if: Scan\text_end_index_start_to_int\level_dot_at(state\text stop item_at) != 0
+                            return: Reader\state_code_at_message\refuse(state 99 item_at "form not written yet: a level dot after a Mix mark")
+                        indent := Reader\state_width_to_size_t\start(state item_at)
             level :int level_of()
             if: level < 0
                 return: 1
@@ -1133,7 +1181,7 @@ Reader:
                 before := text[at - 1U]
             # a Mix mark after a word, which the scanner did not cut into it (`for{mark}`), or a ( after a mark (`a{m}(b)`): the mark stays among the fields (LMX_grammar 2.8.1: «at a word boundary, after a space, before `(`, `[` or `:`, or after `.`, `\` or `@`, the mark remains among the fields»)
             glued_mark :int (text[at] = '{' && Text\value\is_word_byte(before) != 0) || (text[at] = '(' && before = '}')
-            if: glued_mark = 0 && Text\value\is_field_space(before) = 0 && before != ',' && before != ';' && before != '(' && before != '[' && before != '{' && before != ':' && before != '@' && Text\value\is_sign(before) = 0 && ((before != ']' && before != ')') || text[at] != '[')
+            if: glued_mark = 0 && Text\value\is_field_space(before) = 0 && before != ',' && before != ';' && before != '(' && before != '[' && before != '{' && before != '}' && before != ':' && before != '@' && Text\value\is_sign(before) = 0 && ((before != ']' && before != ')') || text[at] != '[')
                 # a Mix mark `{` glued to a closing bracket, `){0}`, stands in none of the positions of LMX_grammar 2.8.1 («at a word boundary, after a space, before `(`, `[` or `:`, or after `.`, `\`
                 # or `@`, the mark remains among the fields»; «a mark inside a word disappears»; a closing bracket is none of those): it is malformed, with a code of its own (34), which a string
                 # ignores (2.8.3) and a source outside a string refuses («a grammar error inside Mix outside a string makes the source invalid»). A mark glued to a word is a valid one (the
@@ -1274,12 +1322,6 @@ Reader:
                 while: held\kind = Reader\kind\body && held\line = list\line
                     held\line := state\line
                     held := held\below
-            if: lead != 0
-                size_t: j := at + 1U
-                while: j < stop && Text\value\is_horizontal_space(text[j]) != 0
-                    j := j + 1U
-                if: j < stop && Scan\text_end_index_start_to_int\comment_at(text stop j) = 0
-                    return: Reader\state_code_at_message\refuse(state 99 j "form not written yet: text after a Mix mark that begins its line")
             state\at := at + 1U
             return: 0
         # A comma parts the fields: it ends the expression in progress (and a single declaration), and where nothing stands since the last separator it keeps a skipped position in

@@ -230,15 +230,28 @@ Fold:
         # The condition is true where it is not zero. A condition that is not known keeps the conditional.
         # 1 where the arm is in the cell, 0 where the conditional stays
         chosen:
+            arena :@KernelArena list\arena
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
             cells :@@ (cast: (@@) holder\storage)
             first :@StaticValue values
+            arm :@StaticValue values + 1U
             if: Fold\list_slot_value_to_int\known(list cells first) != Static\states\known
                 return: 0
+            picked :@@
             if: first\magnitude != 0ULL
-                slot@ := cells[1]
+                picked := cells + 1
             else:
-                slot@ := cells[2]
+                picked := cells + 2
+            # the selected open number gets the record of the one constructor; where the exact form does not
+            # hold it (nothing is rounded) or memory is short, the arm stays as it was read
+            held :@byte (cast: (@byte) picked@)
+            if: Records\value\type_of(held) = Types\arena_to_ref_lmx\literal_spelling(arena)
+                if: Fold\list_slot_value_to_int\known(list picked arm) = Static\states\known
+                    made :@byte Fold\arena_value_to_ref_byte\finished(arena arm)
+                    if: made != 0
+                        slot@ := made
+                        return: 1
+            slot@ := picked@
             return: 1
     ---
     list_slot_value_to_int:

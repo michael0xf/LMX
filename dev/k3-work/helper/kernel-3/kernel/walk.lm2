@@ -52,6 +52,7 @@ Walk:
             Operations\list_to_int\release(state\ops)
             Walk\state_to_int\forget_scopes(state)
             Memory\address\free(state\reach)
+            Memory\address\free(state\reach_table)
             Memory\address\free(state\signs)
             Memory\address\free(state\cells)
             Memory\address\free(state)
@@ -61,12 +62,14 @@ Walk:
             if: state\scopes = 0
                 return: 0
             at :size_t 0U
-            while: at < 32U
+            while: at < 64U
                 entry :@ScopeIndex (state\scopes + at)
                 Memory\address\free(entry\keys)
                 Memory\address\free(entry\cells)
                 Memory\address\free(entry\next)
                 Memory\address\free(entry\heads)
+                Memory\address\free(entry\os_cells)
+                Memory\address\free(entry\import_cells)
                 at := at + 1U
             Memory\address\free(state\scopes)
             state\scopes := 0
@@ -76,11 +79,29 @@ Walk:
         reached:
             if: state\flat = 0 || state\callee = 0
                 return: 0
-            at :size_t 0U
-            while: at < state\reach_count
-                if: (cast: (@byte) state\reach[at]) = (cast: (@byte) state\callee)
+            # the table of the list: found by the address of the method, its probe linear (the table is at most half full)
+            if: (state\reach_count + 1U) * 2U > state\reach_slots
+                wide :size_t state\reach_slots * 2U
+                if: wide < 256U
+                    wide := 256U
+                table :@size_t (cast: (@size_t) Memory\count_size\allocate(wide sizeof(size_t)))
+                if: table = 0
+                    return: 1
+                number :size_t 0U
+                while: number < state\reach_count
+                    place :size_t (((cast: (size_t) (cast: (uintptr_t) state\reach[number])) >> 4U) ^ ((cast: (size_t) (cast: (uintptr_t) state\reach[number])) >> 17U)) & (wide - 1U)
+                    while: table[place] != 0U
+                        place := (place + 1U) & (wide - 1U)
+                    table[place] := number + 1U
+                    number := number + 1U
+                Memory\address\free(state\reach_table)
+                state\reach_table := table
+                state\reach_slots := wide
+            at :size_t (((cast: (size_t) (cast: (uintptr_t) state\callee)) >> 4U) ^ ((cast: (size_t) (cast: (uintptr_t) state\callee)) >> 17U)) & (state\reach_slots - 1U)
+            while: state\reach_table[at] != 0U
+                if: (cast: (@byte) state\reach[state\reach_table[at] - 1U]) = (cast: (@byte) state\callee)
                     return: 0
-                at := at + 1U
+                at := (at + 1U) & (state\reach_slots - 1U)
             if: state\reach_count = state\reach_room
                 wider :size_t state\reach_room * 2U + 64U
                 grown :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(size_t)))
@@ -93,6 +114,7 @@ Walk:
                 state\reach_room := wider
             state\reach[state\reach_count] := (cast: (@) state\callee)
             state\reach_count := state\reach_count + 1U
+            state\reach_table[at] := state\reach_count
             return: 0
         # whether the name that state wanted is declared where the walk looks for it, level by level from the list the statement stands in up to the method: 0 where it is declared at none; 1 where the nearest
         # level holds one declaration of it, its TYPE in state found and where it stands in state place (1 a local: a cell of a list of the CODE of the method, looked at back from the statement; 2 a place of
@@ -769,6 +791,23 @@ Walk:
                             member := member + 1U
             Memory\address\free(held)
             return: 0
+        # the Frame cell number at of the container of the index, given to the index by its head; the cells headed `os` and `import` also stand in their own lists. The cells are given from the last to the first, so that the
+        # entries of a bucket and the two lists stand in the order of the list, the lists from their end (os_count, import_count are what they hold). 1 where memory is short
+        frame_cell:
+            arena :@KernelArena state\arena
+            slots :@@ (cast: (@@) index\container\storage)
+            named :@KernelLmx Names\arena_slot\lookup(arena slots + at)
+            if: named = 0 || Printer\arena_place\field(arena slots + at) != Printer\field\frame
+                return: 0
+            if: Walk\state_index_key_to_int\add(state index named at) != 0
+                return: 1
+            if: length(named) = 2U && Printer\arena_name_word\equals(arena named "os") != 0
+                index\os_cells[index\os_count] := at
+                index\os_count := index\os_count + 1U
+            if: length(named) = 6U && Printer\arena_name_word\equals(arena named "import") != 0
+                index\import_cells[index\import_count] := at
+                index\import_count := index\import_count + 1U
+            return: 0
         # the index is made: its buckets, its entries from the last cell of the list to the first. 1 where it could not be made
         fill:
             container :@KernelLmx index\container
@@ -785,33 +824,43 @@ Walk:
             index\count := 0U
             if: index\heads = 0 || index\keys = 0 || index\cells = 0 || index\next = 0
                 return: 1
+            if: index\kind = 1
+                index\os_cells := (cast: (@size_t) Memory\count_size\allocate(index\room sizeof(size_t)))
+                index\import_cells := (cast: (@size_t) Memory\count_size\allocate(index\room sizeof(size_t)))
+                if: index\os_cells = 0 || index\import_cells = 0
+                    return: 1
             number :size_t count
             while: number > 0U
                 number := number - 1U
-                if: Walk\state_index_to_int\cell(state index number) != 0
-                    return: 1
+                if: index\kind = 1
+                    if: Walk\state_index_to_int\frame_cell(state index number) != 0
+                        return: 1
+                else:
+                    if: Walk\state_index_to_int\cell(state index number) != 0
+                        return: 1
             return: 0
     ---
     state_container_to_ref_index:
         state :@WalkState
         container :@KernelLmx
+        kind :int
         return: @ScopeIndex
         # the index of the names that the cells of container declare, made at its first search and kept (the lists of the walk are read again for every name a statement uses, and a list of a thousand statements read from
         # its first cell for each of them made the walk quadratic): 0 for a list too short to be worth it, or where the index could not be made, which the scan reads as it did
         get:
-            if: container = 0 || state\wanted = 0 || length(container) < 16U
+            if: container = 0 || (kind = 0 && state\wanted = 0)
                 return: 0
             if: state\scopes = 0
-                state\scopes := (cast: (@ScopeIndex) Memory\count_size\allocate(32U sizeof(ScopeIndex)))
+                state\scopes := (cast: (@ScopeIndex) Memory\count_size\allocate(64U sizeof(ScopeIndex)))
                 if: state\scopes = 0
                     return: 0
             state\scope_age := state\scope_age + 1U
             victim :size_t 0U
             oldest :size_t (cast: (size_t) -1)
             at :size_t 0U
-            while: at < 32U
+            while: at < 64U
                 entry :@ScopeIndex (state\scopes + at)
-                if: entry\container = container
+                if: entry\container = container && entry\kind = kind
                     entry\age := state\scope_age
                     if: entry\ready = 0
                         return: 0
@@ -828,10 +877,17 @@ Walk:
             Memory\address\free(made\cells)
             Memory\address\free(made\next)
             Memory\address\free(made\heads)
+            Memory\address\free(made\os_cells)
+            Memory\address\free(made\import_cells)
             made\keys := 0
             made\cells := 0
             made\next := 0
             made\heads := 0
+            made\os_cells := 0
+            made\import_cells := 0
+            made\os_count := 0U
+            made\import_count := 0U
+            made\kind := kind
             made\container := container
             made\age := state\scope_age
             made\ready := 0
@@ -854,12 +910,8 @@ Walk:
                 return: 0
             state\scanned := container
             hits_before :int state\hits
-            index :@ScopeIndex Walk\state_container_to_ref_index\get(state container)
+            index :@ScopeIndex Walk\state_container_to_ref_index\get(state container 0)
             if: index = 0
-                i :size_t 0U
-                while: i < limit && i < length(container) && state\hits = hits_before
-                    Walk\state_container_cell_to_int\visit(state container i)
-                    i := i + 1U
                 return: 0
             # the cells that declare the name wanted, in the order of the list, the first one before limit: the cells that declare no name are not read
             bucket :size_t ((cast: (size_t) (cast: (uintptr_t) state\wanted)) >> 4U) & (index\buckets - 1U)
@@ -1659,6 +1711,28 @@ Walk:
                 # an Array whose element is a pointer to a Structure of the source (`primary :[]@KernelLmx [roots\meta …]`): the TYPE of the Array holds the TYPE node of that Structure, which a program
                 # has only as a read of its graph (the start that builds the graph in C): not written yet, said by its own name
                 if: Printer\arena_name\composite(arena head) != 0
+                    # a path TYPE (`action :@Calls\Host entry`): the head is the Structure of one part, the Frame `\`(`@`(Calls), Host) that a cast holds for the same TYPE (reader.lm2 makes the colon and the Frame, the
+                    # Builder takes the colon off); the Frame is written as a cast writes it, the one @ of an alias of a signature being the alias itself
+                    written_at :size_t text\used
+                    head_parts :@@ (cast: (@@) head\storage)
+                    LowerOut\text_count_to_int\spaces(text indent)
+                    LowerOut\text_lmx_to_int\add(text declared_name)
+                    LowerOut\text_word_to_int\add(text " :")
+                    shown :int 2
+                    if: length(head) = 1U
+                        shown := Walk\state_head_text_to_int\shown(state head_parts 0 text)
+                    if: shown = 1
+                        return: 2
+                    if: shown = 0
+                        if: body_cells = 2U
+                            LowerOut\text_char_to_int\put(text ' ')
+                            valued :int Walk\state_slot_indent_text_to_int\expression(state inner + 1U indent text)
+                            if: valued != 0
+                                return: valued
+                        if: LowerOut\text_char_to_int\put(text '\n') != 0
+                            return: 2
+                        return: 0
+                    text\used := written_at
                     state\wanted := declared_name
                     return: Walk\state_form_to_int\note(state "array_of_structure")
                 return: Walk\state_form_to_int\note(state "declaration_head")
@@ -1670,20 +1744,15 @@ Walk:
             word_ats :size_t Builder\word\ats(word)
             if: word_ats != 0U && word_ats < length(word)
                 alias_tail :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) + word_ats length(word) - word_ats)
-                alias_word :@KernelLmx 0
+                alias_typedef :@KernelLmx 0
                 if: alias_tail != 0
-                    alias_word := Walk\state_name_to_ref_lmx\aliased(state alias_tail)
-                if: alias_word != 0
-                    shape_tail :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) alias_word\storage) + Builder\word\ats(alias_word) length(alias_word) - Builder\word\ats(alias_word))
-                    shape_found :@KernelLmx 0
-                    if: shape_tail != 0
-                        shape_found := Walk\state_name_to_ref_lmx\structure(state shape_tail)
-                    if: shape_found != 0 && Walk\state_group_to_int\declares_result(state shape_found) != 0
-                        word := alias_tail
+                    alias_typedef := Walk\state_name_to_ref_lmx\typedef(state alias_tail)
+                if: alias_typedef != 0
+                    word := alias_typedef
+                    word_ats := word_ats - 1U
+                    while: word_ats > 0U
+                        LowerOut\text_char_to_int\put(text '@')
                         word_ats := word_ats - 1U
-                        while: word_ats > 0U
-                            LowerOut\text_char_to_int\put(text '@')
-                            word_ats := word_ats - 1U
             LowerOut\text_lmx_to_int\add(text word)
             if: body_cells = 2U
                 LowerOut\text_char_to_int\put(text ' ')
@@ -1693,6 +1762,60 @@ Walk:
             if: LowerOut\text_char_to_int\put(text '\n') != 0
                 return: 2
             return: 0
+    ---
+    state_head_text_to_int:
+        state :@WalkState
+        cursor :@@
+        made :@KernelLmx
+        text :@LowerText
+        return: int
+        # the TYPE that the head of a cast or of a declaration names, written to text as the source has it: 0 written; 1 where memory is short; 2 where the head has no spelling here (a form that is not written yet).
+        # `made` is the TYPE the head classified as, 0 where the head is no cast (a declaration): a head with no @ in front of its word is then no spelling
+        shown:
+            arena :@KernelArena state\arena
+            shown_type :int 2
+            # the head of a TYPE written as parts (`@KernelLmx`: a Frame named @ over a word, once for each @; a pointer to a Structure of the source has no spelling as a system TYPE) is written as the
+            # source has it, the @ glued to the word, which is what the old Lowerer writes (`cast((@KernelRootFields), root\storage)`)
+            stars :int 0
+            while: Printer\arena_place\field(arena cursor) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cursor) "@") != 0 && length((cast: (@KernelLmx) cursor@)) = 1U
+                stars := stars + 1
+                cursor := (cast: (@@) (cast: (@KernelLmx) cursor@)\storage)
+            # `@Calls\Body`: a name in another module: the module is the place the name is looked up from, the name alone is written (the typedef and the Structures are global in C)
+            cast_origin :@KernelLmx 0
+            if: Printer\arena_place\field(arena cursor) = Printer\field\frame
+                step_holder :@KernelLmx (cast: (@KernelLmx) cursor@)
+                step_name :@KernelLmx Names\arena_slot\lookup(arena cursor)
+                if: step_name != 0 && length(step_name) = 1U && ((cast: (@char) step_name\storage))[0] = '\\' && length(step_holder) = 2U
+                    step_cells :@@ (cast: (@@) step_holder\storage)
+                    # the @ of `@Calls\Body` binds the name before the step: `\`(`@`(Calls), Body)
+                    first_cell :@@ step_cells
+                    while: Printer\arena_place\field(arena first_cell) = Printer\field\frame && length((cast: (@KernelLmx) first_cell@)) = 1U && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena first_cell) "@") != 0
+                        first_cell := (cast: (@@) (cast: (@KernelLmx) first_cell@)\storage)
+                        stars := stars + 1
+                    if: Printer\arena_place\field(arena first_cell) = Printer\field\atom && Printer\arena_place\field(arena step_cells + 1U) = Printer\field\atom
+                        cast_origin := Walk\state_name_to_ref_lmx\structure(state Names\arena_slot\lookup(arena first_cell))
+                        if: cast_origin != 0
+                            cursor := step_cells + 1U
+            if: stars != 0 && Printer\arena_place\field(arena cursor) = Printer\field\atom
+                cast_word :@KernelLmx Names\arena_slot\lookup(arena cursor)
+                state\origin := cast_origin
+                cast_typedef :@KernelLmx Walk\state_name_to_ref_lmx\typedef(state cast_word)
+                state\origin := 0
+                # an alias of a signature is the function pointer itself: its `@` is the one level, its name the typedef of the unit
+                if: cast_typedef != 0
+                    stars := stars - 1
+                    cast_word := cast_typedef
+                shown_type := 0
+                while: stars > 0 && shown_type = 0
+                    shown_type := LowerOut\text_char_to_int\put(text '@')
+                    stars := stars - 1
+                if: shown_type = 0
+                    shown_type := LowerOut\text_lmx_to_int\add(text cast_word)
+            else:
+                if: stars = 0
+                    if: made != 0
+                        shown_type := WalkText\arena_type_text_to_int\spelled(arena made text)
+            return: shown_type
     ---
     state_member_to_ref_lmx:
         state :@WalkState
@@ -1717,6 +1840,66 @@ Walk:
         # typed block in the head of the block with the @ over it (`@KernelLmx: unit holder` is `@KernelLmx`); a head that is no plain word (an Array block) is no TYPE written here. 0 written; 1 where
         # memory is short; 2 where there is no TYPE text
         wanted_type:
+            arena :@KernelArena state\arena
+            state\type_mark := text\used
+            outcome :int Walk\state_text_to_int\written_type(state text)
+            if: outcome != 0
+                return: outcome
+            return: Walk\state_text_to_int\aliased_tail(state text)
+        # a TYPE written `@Body` from state type_mark to the end of the text, where Body is an alias of a signature, is the function pointer, the typedef of the unit (`Module_Body`): the @ of the alias being the one
+        # level. 0 written (the text may be as it was), 1 where memory is short
+        aliased_tail:
+            arena :@KernelArena state\arena
+            started :size_t state\type_mark
+            bytes :@char (cast: (@char) text\bytes)
+            at :size_t started
+            ats :size_t 0U
+            while: at < text\used && bytes[at] = '@'
+                ats := ats + 1U
+                at := at + 1U
+            if: ats = 0U || at >= text\used
+                return: 0
+            word :@KernelLmx Names\arena_bytes_count\intern(arena bytes + at text\used - at)
+            if: word = 0
+                return: 0
+            # THE BRIDGE of the callback carrier (see the sentence over state_label_to_ref_lmx): the packet of the C runtime of the bootstrap, `@c.LmxCallback`, is the packet of the carrier, `@KernelLmx`, on the
+            # translator's route; the table of names leaves with the bootstrap
+            if: word = Names\arena_bytes_count\intern(arena "c.LmxCallback" 13U)
+                text\used := started
+                while: ats > 0U
+                    if: LowerOut\text_char_to_int\put(text '@') != 0
+                        return: 1
+                    ats := ats - 1U
+                return: LowerOut\text_word_to_int\add(text "KernelLmx")
+            # a name in another module (`@Calls\Host`): the module is the place the alias is looked up from, the alias alone is the word of the typedef
+            alias_origin :@KernelLmx 0
+            alias_word :@KernelLmx word
+            bar :size_t length(word)
+            while: bar > 0U && ((cast: (@char) word\storage))[bar - 1U] != '\\'
+                bar := bar - 1U
+            if: bar > 1U && bar < length(word)
+                alias_origin := Walk\state_name_to_ref_lmx\path(state Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) bar - 1U))
+                alias_word := Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) + bar length(word) - bar)
+                if: alias_origin = 0 || alias_word = 0
+                    return: 0
+            # the origin of the caller (the group of a header input) stands where the name names no other module
+            kept_origin :@KernelLmx state\origin
+            if: alias_origin != 0
+                state\origin := alias_origin
+            alias_typedef :@KernelLmx Walk\state_name_to_ref_lmx\typedef(state alias_word)
+            state\origin := kept_origin
+            if: alias_typedef = 0
+                return: 0
+            text\used := started
+            ats := ats - 1U
+            while: ats > 0U
+                if: LowerOut\text_char_to_int\put(text '@') != 0
+                    return: 1
+                ats := ats - 1U
+            if: LowerOut\text_lmx_to_int\add(text alias_typedef) != 0
+                return: 1
+            return: 0
+        written_type:
             arena :@KernelArena state\arena
             if: state\want_head != 0
                 head_chars :@char (cast: (@char) state\want_head\storage)
@@ -1784,12 +1967,36 @@ Walk:
                     line_chars :@char (cast: (@char) line_item\storage)
                     while: line_end > 0U && line_chars[line_end - 1U] = ' '
                         line_end := line_end - 1U
-                    if: LowerOut\text_bytes_count_to_int\add(text line_chars line_end) != 0
-                        return: 2
+                    # the name and the colon as written, then the TYPE (an alias of a signature as its typedef), then the rest of the line (a value) as written
+                    type_from :size_t WalkText\arena_text_to_size_t\type_start(line_item)
+                    type_to :size_t WalkText\arena_text_to_size_t\value_start(line_item)
+                    if: type_to > line_end
+                        type_to := line_end
+                    while: type_to > type_from && line_chars[type_to - 1U] = ' '
+                        type_to := type_to - 1U
+                    if: type_from >= type_to || type_to > line_end
+                        if: LowerOut\text_bytes_count_to_int\add(text line_chars line_end) != 0
+                            return: 2
+                    else:
+                        if: LowerOut\text_bytes_count_to_int\add(text line_chars type_from) != 0
+                            return: 2
+                        state\type_mark := text\used
+                        if: LowerOut\text_bytes_count_to_int\add(text line_chars + type_from type_to - type_from) != 0
+                            return: 2
+                        # the alias of the TYPE is looked up from the group that holds the input (the header is written before any method of it is walked: no method stands to look from)
+                        state\origin := holder
+                        aliasing :int Walk\state_text_to_int\aliased_tail(state text)
+                        state\origin := 0
+                        if: aliasing != 0
+                            return: 2
+                        if: LowerOut\text_bytes_count_to_int\add(text line_chars + type_to line_end - type_to) != 0
+                            return: 2
                 else:
                     if: LowerOut\text_lmx_to_int\add(text state\want_name) != 0 || LowerOut\text_word_to_int\add(text " :") != 0
                         return: 2
+                    state\origin := holder
                     typed_answer :int Walk\state_text_to_int\wanted_type(state text)
+                    state\origin := 0
                     if: typed_answer = 1
                         return: 2
                     if: typed_answer != 0
@@ -1862,8 +2069,22 @@ Walk:
                                     if: Printer\arena_place\field(arena cells + look) = Printer\field\frame && Names\arena_slot\lookup(arena cells + look) = shape_name
                                         shape := (cast: (@KernelLmx) (cells + look)@)
                                     look := look + 1U
+                                # the signature given by a method, `Body :: @(Calls\body_data)`: the steps of the path from the root, each in the Structure found
+                                if: shape = 0 && shape_name != 0 && length(shape_name) = 1U && ((cast: (@char) shape_name\storage))[0] = '\\' && Printer\arena_place\field(arena given) = Printer\field\frame
+                                    path_holder :@KernelLmx (cast: (@KernelLmx) given@)
+                                    path_cells :@@ (cast: (@@) path_holder\storage)
+                                    shape := holder
+                                    step_at :size_t 0U
+                                    while: shape != 0 && step_at < length(path_holder)
+                                        shape := Walk\state_holder_name_to_ref_lmx\level(state shape Names\arena_slot\lookup(arena path_cells + step_at))
+                                        if: state\named != 1
+                                            shape := 0
+                                        step_at := step_at + 1U
                                 if: shape != 0 && Walk\state_group_to_int\declares_result(state shape) != 0
-                                    if: LowerOut\text_word_to_int\add(text "fnptr: ") != 0 || LowerOut\text_lmx_to_int\add(text Names\arena_slot\lookup(arena inner)) != 0 || LowerOut\text_word_to_int\add(text " (") != 0
+                                    module_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) module))
+                                    if: module_name = 0
+                                        return: 2
+                                    if: LowerOut\text_word_to_int\add(text "fnptr: ") != 0 || LowerOut\text_lmx_to_int\add(text module_name) != 0 || LowerOut\text_char_to_int\put(text '_') != 0 || LowerOut\text_lmx_to_int\add(text Names\arena_slot\lookup(arena inner)) != 0 || LowerOut\text_word_to_int\add(text " (") != 0
                                         return: 2
                                     index :size_t 0U
                                     while: index < (cast: (size_t) -1)
@@ -2100,6 +2321,12 @@ Walk:
             type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0 Walk\state_head_to_ref_lmx\base(state head))
             if: type = 0 && status = 0
                 type := Walk\state_head_to_ref_lmx\pointed(state head)
+            # a TYPE path (`action :@Calls\Host entry`): the head is the Structure of one part, the Frame `\`(`@`(Calls), Host), whose TYPE is read as a cast's is (the Structure looked up from the module it names)
+            if: type = 0 && length(head) = 1U && Records\value\type_of((cast: (@byte) head)) = Types\arena_to_ref_lmx\structure(arena)
+                path_type :@KernelLmx Walk\state_slot_origin_to_ref_lmx\head(state (cast: (@@) head\storage) 0)
+                if: path_type != 0
+                    type := path_type
+                    status := 0
             if: type = 0 || status != 0
                 state\kept_door := (cast: (int) (CDoor\arena_name_to_int\door(arena head) != 0))
                 return: 2
@@ -3100,64 +3327,132 @@ Walk:
             arena :@KernelArena state\arena
             state\named := 0
             first :@KernelLmx 0
-            slots :@@ (cast: (@@) holder\storage)
-            at :size_t 0U
             imports :int 0
-            while: at < length(holder) && first = 0
-                state\level_cells := state\level_cells + 1U
-                # the name of the cell is compared with the name wanted as a pointer FIRST; only a cell of that name, or of the length of `import`, is read any further
-                label :@KernelLmx Names\arena_slot\lookup(arena slots + at)
-                # an `os:` Structure of this level: the cells of the branch that the unit is built for (state target, `default` where it is 0) are cells of the level
-                if: label != 0 && length(label) = 2U && Printer\arena_name_word\equals(arena label "os") != 0 && Printer\arena_place\field(arena slots + at) = Printer\field\frame
-                    os_cell :@KernelLmx (cast: (@KernelLmx) (slots + at)@)
-                    os_branches :@@ (cast: (@@) os_cell\storage)
-                    os_picked :@@ 0
-                    os_other :@@ 0
-                    branch :size_t 0U
-                    while: branch < length(os_cell)
-                        branch_name :@KernelLmx Names\arena_slot\lookup(arena os_branches + branch)
-                        if: branch_name != 0 && Printer\arena_place\field(arena os_branches + branch) = Printer\field\frame
-                            if: state\target != 0 && branch_name = state\target
-                                os_picked := os_branches + branch
-                            if: Printer\arena_name_word\equals(arena branch_name "default") != 0
-                                os_other := os_branches + branch
-                        branch := branch + 1U
-                    if: os_picked = 0
-                        os_picked := os_other
-                    if: os_picked != 0
-                        chosen_cell :@KernelLmx (cast: (@KernelLmx) os_picked@)
-                        chosen_cells :@@ (cast: (@@) chosen_cell\storage)
-                        chosen_at :size_t 0U
-                        while: chosen_at < length(chosen_cell)
-                            if: Names\arena_slot\lookup(arena chosen_cells + chosen_at) = name && Printer\arena_place\field(arena chosen_cells + chosen_at) = Printer\field\frame && first = 0
-                                state\named := state\named + 1
-                                first := (cast: (@KernelLmx) (chosen_cells + chosen_at)@)
-                            chosen_at := chosen_at + 1U
-                if: label != 0 && (label = name || length(label) = 6U) && Printer\arena_place\field(arena slots + at) = Printer\field\frame
-                    if: label = name
-                        # a block named by a word of the system that only declares (`size_t: deadline now`: atoms or assignments, no method) is no Structure to be named by a path: the group of the same word (Clock size_t) is
-                        if: Walk\state_frame_to_int\declaring(state (cast: (@KernelLmx) (slots + at)@)) = 0
-                            state\named := state\named + 1
-                            first := (cast: (@KernelLmx) (slots + at)@)
-                    else:
-                        if: label != 0 && Printer\arena_name_word\equals(arena label "import") != 0
-                            imports := 1
-                at := at + 1U
-            # the imports of the level are looked at only where the level itself holds no Structure of the name: the first hit, going back from the use, ends the search (the import is a level further out)
+            index :@ScopeIndex Walk\state_container_to_ref_index\get(state holder 1)
+            if: index = 0
+                return: 0
+            # the cells that can act, in the order of the list: those headed by the name wanted, by `os` and by `import`, merged from the entries of the bucket of the name and the two lists (these stand from their
+            # end: the last cell first)
+            none :size_t (cast: (size_t) -1)
+            bucket :size_t ((cast: (size_t) (cast: (uintptr_t) name)) >> 4U) & (index\buckets - 1U)
+            entry :size_t index\heads[bucket]
+            os_left :size_t index\os_count
+            import_left :size_t index\import_count
+            while: first = 0
+                while: entry != 0U && index\keys[entry - 1U] != (cast: (@) name)
+                    entry := index\next[entry - 1U]
+                from_name :size_t none
+                if: entry != 0U
+                    from_name := index\cells[entry - 1U]
+                from_os :size_t none
+                if: os_left != 0U
+                    from_os := index\os_cells[os_left - 1U]
+                from_import :size_t none
+                if: import_left != 0U
+                    from_import := index\import_cells[import_left - 1U]
+                position :size_t from_name
+                if: from_os < position
+                    position := from_os
+                if: from_import < position
+                    position := from_import
+                if: position = none
+                    break
+                if: from_name = position
+                    entry := index\next[entry - 1U]
+                if: from_os = position
+                    os_left := os_left - 1U
+                if: from_import = position
+                    import_left := import_left - 1U
+                first := Walk\state_holder_at_to_int\cell(state holder name position)
+                if: first = 0 && Walk\state_holder_import_to_int\import_here(state holder name position) != 0
+                    imports := 1
             if: first = 0 && imports != 0
-                at := 0U
-                while: at < length(holder) && first = 0
-                    state\level_cells := state\level_cells + 1U
-                    import_label :@KernelLmx Names\arena_slot\lookup(arena slots + at)
-                    if: import_label != 0 && length(import_label) = 6U && Printer\arena_place\field(arena slots + at) = Printer\field\frame && Printer\arena_name_word\equals(arena import_label "import") != 0
-                        imported :@KernelLmx (cast: (@KernelLmx) (slots + at)@)
-                        operands :@@ (cast: (@@) imported\storage)
-                        k :size_t 0U
-                        while: k < length(imported) && first = 0
-                            first := Walk\state_slot_name_to_ref_lmx\exposed(state operands + k name)
-                            k := k + 1U
-                    at := at + 1U
+                import_left := index\import_count
+                while: import_left != 0U && first = 0
+                    import_left := import_left - 1U
+                    first := Walk\state_holder_at_to_int\import_cell(state holder name index\import_cells[import_left])
             return: first
+    ---
+    state_holder_at_to_int:
+        state :@WalkState
+        holder :@KernelLmx
+        name :@KernelLmx
+        position :size_t
+        return: @KernelLmx
+        # the cell number at of holder, as the level search reads it: a Frame of the name wanted is a Structure of the level (the first one is the answer, each counted in state named), a Frame headed
+        # `os` hands its branch's cells to the level, any other cell is nothing here (an `import` is told by import_here). The cells are given in the order of the list
+        cell:
+            arena :@KernelArena state\arena
+            slots :@@ (cast: (@@) holder\storage)
+            at :size_t position
+            state\level_cells := state\level_cells + 1U
+            found :@KernelLmx 0
+            # the name of the cell is compared with the name wanted as a pointer FIRST; only a cell of that name, or of the length of `import`, is read any further
+            label :@KernelLmx Names\arena_slot\lookup(arena slots + at)
+            # an `os:` Structure of this level: the cells of the branch that the unit is built for (state target, `default` where it is 0) are cells of the level
+            if: label != 0 && length(label) = 2U && Printer\arena_name_word\equals(arena label "os") != 0 && Printer\arena_place\field(arena slots + at) = Printer\field\frame
+                os_cell :@KernelLmx (cast: (@KernelLmx) (slots + at)@)
+                os_branches :@@ (cast: (@@) os_cell\storage)
+                os_picked :@@ 0
+                os_other :@@ 0
+                branch :size_t 0U
+                while: branch < length(os_cell)
+                    branch_name :@KernelLmx Names\arena_slot\lookup(arena os_branches + branch)
+                    if: branch_name != 0 && Printer\arena_place\field(arena os_branches + branch) = Printer\field\frame
+                        if: state\target != 0 && branch_name = state\target
+                            os_picked := os_branches + branch
+                        if: Printer\arena_name_word\equals(arena branch_name "default") != 0
+                            os_other := os_branches + branch
+                    branch := branch + 1U
+                if: os_picked = 0
+                    os_picked := os_other
+                if: os_picked != 0
+                    chosen_cell :@KernelLmx (cast: (@KernelLmx) os_picked@)
+                    chosen_cells :@@ (cast: (@@) chosen_cell\storage)
+                    chosen_at :size_t 0U
+                    while: chosen_at < length(chosen_cell)
+                        if: Names\arena_slot\lookup(arena chosen_cells + chosen_at) = name && Printer\arena_place\field(arena chosen_cells + chosen_at) = Printer\field\frame && found = 0
+                            state\named := state\named + 1
+                            found := (cast: (@KernelLmx) (chosen_cells + chosen_at)@)
+                        chosen_at := chosen_at + 1U
+            if: label != 0 && (label = name || length(label) = 6U) && Printer\arena_place\field(arena slots + at) = Printer\field\frame
+                if: label = name
+                    # a block named by a word of the system that only declares (`size_t: deadline now`: atoms or assignments, no method) is no Structure to be named by a path: the group of the same word (Clock size_t) is
+                    if: Walk\state_frame_to_int\declaring(state (cast: (@KernelLmx) (slots + at)@)) = 0
+                        state\named := state\named + 1
+                        found := (cast: (@KernelLmx) (slots + at)@)
+            return: found
+        # the cell number at of holder, an `import` of the level: the Structure of the name that it exposes, the first one
+        import_cell:
+            arena :@KernelArena state\arena
+            slots :@@ (cast: (@@) holder\storage)
+            at :size_t position
+            found :@KernelLmx 0
+            state\level_cells := state\level_cells + 1U
+            import_label :@KernelLmx Names\arena_slot\lookup(arena slots + at)
+            if: import_label != 0 && length(import_label) = 6U && Printer\arena_place\field(arena slots + at) = Printer\field\frame && Printer\arena_name_word\equals(arena import_label "import") != 0
+                imported :@KernelLmx (cast: (@KernelLmx) (slots + at)@)
+                operands :@@ (cast: (@@) imported\storage)
+                k :size_t 0U
+                while: k < length(imported) && found = 0
+                    found := Walk\state_slot_name_to_ref_lmx\exposed(state operands + k name)
+                    k := k + 1U
+            return: found
+    ---
+    state_holder_import_to_int:
+        state :@WalkState
+        holder :@KernelLmx
+        name :@KernelLmx
+        position :size_t
+        return: int
+        # whether the cell number at of holder is an `import` that is no Structure of the name wanted (a level that holds one is looked at again for what it exposes)
+        import_here:
+            arena :@KernelArena state\arena
+            slots :@@ (cast: (@@) holder\storage)
+            label :@KernelLmx Names\arena_slot\lookup(arena slots + position)
+            if: label = 0 || label = name || length(label) != 6U || Printer\arena_place\field(arena slots + position) != Printer\field\frame
+                return: 0
+            return: Printer\arena_name_word\equals(arena label "import")
     ---
     state_name_to_ref_lmx:
         state :@WalkState
@@ -3166,6 +3461,14 @@ Walk:
         # the Structure that a bare name selects, as any reference atom does (semantics, #reference-atoms: «a direct reference atom can resolve backward and upward through the visible lexical tree»):
         # from the method upward to the root of the tree, the nearest level that holds the name decides; a level that holds it twice makes it ambiguous without an occurrence (B5), which is none
         structure:
+            # a PATH of names, `Calls\body_data`: the first name from the method up, each next name in the Structure found
+            if: name != 0 && length(name) > 2U
+                path_bytes :@char (cast: (@char) name\storage)
+                path_at :size_t 0U
+                while: path_at < length(name)
+                    if: path_bytes[path_at] = '\\'
+                        return: Walk\state_name_to_ref_lmx\path(state name)
+                    path_at := path_at + 1U
             holder :@KernelLmx state\method
             if: state\origin != 0
                 holder := state\origin
@@ -3178,8 +3481,66 @@ Walk:
                     return: 0
                 holder := holder\parent
             return: 0
+        # the signature that a name stands for as an alias (`Body :: @(Calls\body_data)`, `S :: @Shape`): the Structure that gives the inputs and the `return:`, where it declares a result; 0 where the name is no alias of one.
+        # The alias is looked up from the method upward (or from state origin); the TYPE the alias names is then the function pointer `fnptr: S` of the declarations of the unit, the `@` right of `::` being no level
+        signature:
+            arena :@KernelArena state\arena
+            alias_word :@KernelLmx Walk\state_name_to_ref_lmx\aliased(state name)
+            if: alias_word = 0 || Builder\word\ats(alias_word) >= length(alias_word)
+                return: 0
+            alias_ats :size_t Builder\word\ats(alias_word)
+            shape_name :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) alias_word\storage) + alias_ats length(alias_word) - alias_ats)
+            if: shape_name = 0
+                return: 0
+            shape :@KernelLmx Walk\state_name_to_ref_lmx\structure(state shape_name)
+            if: shape != 0 && Walk\state_group_to_int\declares_result(state shape) != 0
+                return: shape
+            return: 0
+        # the name of the typedef that an alias of a signature is in the C of the unit: the name of the module that declares it, an underscore, the alias (`Callback_Entry`: two modules hold an `Entry`, and the
+        # typedefs of a unit stand in one list); 0 where the name is no alias of a signature
+        typedef:
+            arena :@KernelArena state\arena
+            shape :@KernelLmx Walk\state_name_to_ref_lmx\signature(state name)
+            if: shape = 0 || state\alias_owner = 0
+                return: 0
+            owner_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) state\alias_owner))
+            if: owner_name = 0
+                return: 0
+            typedef_text :@LowerText LowerOut\to_ref_text\new()
+            if: typedef_text = 0
+                return: 0
+            LowerOut\text_lmx_to_int\add(typedef_text owner_name)
+            LowerOut\text_char_to_int\put(typedef_text '_')
+            LowerOut\text_lmx_to_int\add(typedef_text name)
+            made :@KernelLmx Names\arena_bytes_count\intern(arena typedef_text\bytes typedef_text\used)
+            LowerOut\text_to_int\release(typedef_text)
+            return: made
+        # the Structure that a PATH of names selects, `Module\group` (names joined by \): the first name as `structure` selects it, from the method upward, then each next name in the Structure found;
+        # 0 where one of them is none
+        path:
+            arena :@KernelArena state\arena
+            path_bytes :@char (cast: (@char) name\storage)
+            current :@KernelLmx 0
+            start :size_t 0U
+            at :size_t 0U
+            while: at <= length(name)
+                if: at = length(name) || path_bytes[at] = '\\'
+                    part :@KernelLmx Names\arena_bytes_count\intern(arena path_bytes + start at - start)
+                    if: part = 0 || at = start
+                        return: 0
+                    if: current = 0
+                        current := Walk\state_name_to_ref_lmx\structure(state part)
+                    else:
+                        current := Walk\state_holder_name_to_ref_lmx\level(state current part)
+                        if: state\named != 1
+                            return: 0
+                    if: current = 0
+                        return: 0
+                    start := at + 1U
+                at := at + 1U
+            return: current
         # the TYPE alias that a name stands for (`S :: @Shape`: the Frame `::` of the list that declares it, with the name and the TYPE it gives, here the @ over a word), looked up as a Structure is, from
-        # the method upward: the word the alias gives with its @ written before it, or 0
+        # the method upward: the word the alias gives with its @ written before it, or 0. The TYPE may be given by the signature of a method, `Body :: @(Calls\body_data)`: the word is then the path `Calls\body_data`
         aliased:
             arena :@KernelArena state\arena
             holder :@KernelLmx state\method
@@ -3204,6 +3565,25 @@ Walk:
                                 pointers := pointers + 1U
                                 given := (cast: (@@) step\storage)
                             word :@KernelLmx Names\arena_slot\lookup(arena given)
+                            if: Printer\arena_place\field(arena given) = Printer\field\frame && word != 0 && length(word) = 1U && ((cast: (@char) word\storage))[0] = '\\'
+                                # `@(Calls\body_data)`: the steps of the path, atoms, joined by \ into one word
+                                path_holder :@KernelLmx (cast: (@KernelLmx) given@)
+                                path_cells :@@ (cast: (@@) path_holder\storage)
+                                path_text :@LowerText LowerOut\to_ref_text\new()
+                                if: path_text = 0
+                                    return: 0
+                                step_at :size_t 0U
+                                while: step_at < length(path_holder)
+                                    step_name :@KernelLmx Names\arena_slot\lookup(arena path_cells + step_at)
+                                    if: step_name = 0 || Printer\arena_place\field(arena path_cells + step_at) != Printer\field\atom
+                                        LowerOut\text_to_int\release(path_text)
+                                        return: 0
+                                    if: step_at != 0U
+                                        LowerOut\text_char_to_int\put(path_text '\\')
+                                    LowerOut\text_lmx_to_int\add(path_text step_name)
+                                    step_at := step_at + 1U
+                                word := Names\arena_bytes_count\intern(arena path_text\bytes path_text\used)
+                                LowerOut\text_to_int\release(path_text)
                             if: word = 0 || length(word) = 0U
                                 return: 0
                             spelled_text :@LowerText LowerOut\to_ref_text\new()
@@ -3215,6 +3595,7 @@ Walk:
                             LowerOut\text_lmx_to_int\add(spelled_text word)
                             joined :@KernelLmx Names\arena_bytes_count\intern(arena spelled_text\bytes spelled_text\used)
                             LowerOut\text_to_int\release(spelled_text)
+                            state\alias_owner := holder
                             return: joined
                     at := at + 1U
                 holder := holder\parent
@@ -3820,6 +4201,25 @@ Walk:
                 under :@KernelLmx (cast: (@KernelLmx) described@)
                 described := (cast: (@@) under\storage)
                 runs := runs + 1U
+            module_origin :@KernelLmx 0
+            if: Printer\arena_place\field(arena described) = Printer\field\frame
+                # `Calls\Body`: a name in another module: the module is the place the name is looked up from
+                path_name :@KernelLmx Names\arena_slot\lookup(arena described)
+                path_holder :@KernelLmx (cast: (@KernelLmx) described@)
+                if: path_name = 0 || length(path_name) != 1U || ((cast: (@char) path_name\storage))[0] != '\\' || length(path_holder) != 2U
+                    return: 0
+                path_cells :@@ (cast: (@@) path_holder\storage)
+                # the @ of `@Calls\Body` binds the name before the step: `\`(`@`(Calls), Body); the runs are the pointers of the TYPE
+                first_cell :@@ path_cells
+                while: Printer\arena_place\field(arena first_cell) = Printer\field\frame && length((cast: (@KernelLmx) first_cell@)) = 1U && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena first_cell) "@") != 0
+                    first_cell := (cast: (@@) (cast: (@KernelLmx) first_cell@)\storage)
+                    runs := runs + 1U
+                if: Printer\arena_place\field(arena first_cell) != Printer\field\atom || Printer\arena_place\field(arena path_cells + 1U) != Printer\field\atom
+                    return: 0
+                module_origin := Walk\state_name_to_ref_lmx\structure(state Names\arena_slot\lookup(arena first_cell))
+                if: module_origin = 0
+                    return: 0
+                described := path_cells + 1U
             if: Printer\arena_place\field(arena described) != Printer\field\atom
                 return: 0
             word :@KernelLmx Names\arena_slot\lookup(arena described)
@@ -3827,6 +4227,8 @@ Walk:
             type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena word @status 0 0)
             if: type = 0 && status = 0
                 state\origin := origin
+                if: module_origin != 0
+                    state\origin := module_origin
                 if: runs != 0U
                     type := Walk\state_head_to_ref_lmx\structure(state word)
                 else:
@@ -4229,20 +4631,7 @@ Walk:
                     if: bare != 0 && Builder\word\ats(bare) = length(bare) && Printer\arena_place\field(arena (cast: (@@) wrapped\storage)) = Printer\field\atom
                         shown_type := LowerOut\text_lmx_to_int\add(text bare)
                     else:
-                        # the head of a TYPE written as parts (`@KernelLmx`: a Frame named @ over a word, once for each @; a pointer to a Structure of the source has no spelling as a system TYPE) is written as the
-                        # source has it, the @ glued to the word, which is what the old Lowerer writes (`cast((@KernelRootFields), root\storage)`)
-                        cursor :@@ (cast: (@@) wrapped\storage)
-                        stars :int 0
-                        while: Printer\arena_place\field(arena cursor) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cursor) "@") != 0 && length((cast: (@KernelLmx) cursor@)) = 1U
-                            if: LowerOut\text_char_to_int\put(text '@') != 0
-                                return: 2
-                            stars := stars + 1
-                            cursor := (cast: (@@) (cast: (@KernelLmx) cursor@)\storage)
-                        if: stars != 0 && Printer\arena_place\field(arena cursor) = Printer\field\atom
-                            shown_type := LowerOut\text_lmx_to_int\add(text Names\arena_slot\lookup(arena cursor))
-                        else:
-                            if: stars = 0
-                                shown_type := WalkText\arena_type_text_to_int\spelled(arena made text)
+                        shown_type := Walk\state_head_text_to_int\shown(state (cast: (@@) wrapped\storage) made text)
                     if: shown_type = 1
                         return: 2
                     if: shown_type != 0

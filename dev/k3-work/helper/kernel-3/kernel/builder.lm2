@@ -115,14 +115,6 @@ Builder:
                 if: pair = 2
                     i := i + 1U
                     continue
-                # the short form of the single declaration, `T{ name value }`: the Frame whose slot name is the TYPE, one
-                # declared name first, then what the value writes after it; the Frame settles where the TYPE admits what
-                # is written, and stays the tree it was written as where it does not (the lead, 21 December: a declared
-                # place holds the record of its TYPE, and an automatic record converts there by the conversion table)
-                short_status :int 0
-                if: Builder\arena_structure_index_status_to_int\short(arena structure i @short_status) != 0
-                    i := i + 1U
-                    continue
                 # a Frame headed by a TYPE is a declaration group (`int: a := 1, b`): it stays the tree it was written as, whatever its names and values; the one
                 # reading of Binding takes its NAMEs from it. `int: x 5`, with no :=, is no declaration with a value and is no longer made into the record x = 5
                 i := i + 1U
@@ -548,9 +540,6 @@ Builder:
         negative :@int
         magnitude :@ulonglong
         return: int
-        # the value of an exact number (a decimal TYPE: its sign, its coefficient and its exponent, Numbers\arena_record_to_int\exact): 1 where it is a
-        # whole number, with its sign in negative and its magnitude in magnitude (no negative zero); 0 where it is a noninteger; -1 where it is not read
-        # here (no exact number, or more than 64 bits). Nothing is rounded: a negative exponent is taken off the coefficient only where it has zeros
         whole:
             exact_negative :int 0
             coefficient :ulonglong 0ULL
@@ -776,10 +765,11 @@ Builder:
                 if: Scan\text_end_index_start_to_int\number_at((cast: (@char) digits\storage), length(digits), 0U) != 0
                     if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\floating_class(arena)
                         return: Literal\arena_type_text_count_negate\written(arena, type, (cast: (@char) digits\storage), length(digits), negate)
-                    tail := Literal\arena_literal\typed(arena tail)
-                    if: tail = 0
-                        return: 0
                 # a character or a string takes the record the walk would have given it
+                # A non-floating numeral is typed too, then the checked place path reads its exact record.
+                tail := Literal\arena_literal\typed(arena tail)
+                if: tail = 0
+                    return: 0
             literal :@byte Builder\arena_value_name_negate\literal_value(arena, tail, written_name, @negate)
             if: literal = 0
                 return: 0
@@ -1077,40 +1067,6 @@ Builder:
                 status@ := 1
                 return: 3
             structure\length := length(structure) - 1U
-            return: 1
-        ---
-        # The short form of the single declaration, `T{ name value }`: the Frame whose slot name is the TYPE, one declared
-        # name first, then what the value writes after it; the Frame settles where the TYPE admits what is written and stays
-        # the tree it was written as where it does not (the lead, 21 December: a declared place holds the record of its
-        # TYPE, and an automatic record converts there by the conversion table). 1 where the slot became the record
-        short:
-            slots :@@ (cast: (@@) structure\storage)
-            frame :@KernelLmx (cast: (@KernelLmx) slots[index])
-            name :@KernelLmx Names\arena_slot\lookup(arena @slots[index])
-            type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena name status 0 0)
-            if: type = 0
-                return: 0
-            inner :@@ (cast: (@@) frame\storage)
-            if: length(frame) = 0U || Records\value\type_of((cast: (@byte) inner[0U])) != Types\arena_to_ref_lmx\name(arena)
-                return: 0
-            declared :@KernelLmx Names\arena_slot\lookup(arena inner)
-            if: declared = 0
-                return: 0
-            # the declared name of the short form passes the same check as the pair's: a word of the program, not a
-            # sign or a glued head (`int{ < @ b > 5 }` reads `@b` for a name now and stays the tree it was written as)
-            if: Builder\arena_value_name\declared_name(arena, (cast: (@byte) inner[0U]), declared) = 0
-                return: 0
-            record :@byte Builder\arena_slots_count_type\value(arena, inner + 1U, length(frame) - 1U, type)
-            if: record = 0
-                return: 0
-            slots[index] := record
-            if: Names\arena_slot_record\rename(arena @slots[index] declared) != 0
-                status@ := 1
-                return: 0
-            made :@KernelLmx Records\value\type_of(record)
-            made_fields :@KernelTypeFields (cast: (@KernelTypeFields) made\storage)
-            if: made_fields\family = Types\arena_to_ref_lmx\structure(arena) || made_fields\family = Types\arena_to_ref_lmx\characters(arena)
-                sys.changeParent((cast: (@KernelLmx) record) structure)
             return: 1
     ---
     arena_value_name_negate:

@@ -127,6 +127,8 @@ CallbackCheck:
             inner_target :@Callback\Entry @(probe\inner)
             if: Tables\arena_key_pointer_to_int\row(first canonical\root (cast: (@) outer_target)) != 0 || Tables\arena_key_pointer_to_int\row(second canonical\root (cast: (@) inner_target)) != 0
                 return: 4
+            # the Thread that is current here (the program's own, in the product) is taken up again after the two packets are made: the places of the program are read through it
+            caller :@KernelLmx Thread\ref_lmx\current()
             Thread\item\make_current(inner_owner)
             inner :@KernelLmx Callback\maker\make(second inner_target inner_owner)
             if: inner = 0
@@ -135,7 +137,7 @@ CallbackCheck:
             outer :@KernelLmx Callback\maker\make(first outer_target (cast: (@) inner))
             if: outer = 0
                 return: 6
-            Thread\item\make_current(0)
+            Thread\item\make_current(caller)
             # with the packets alive, neither arena can be released, and a collection keeps both packets
             if: Ownership\arena\releasable(first) != Ownership\status\refused || Ownership\arena\releasable(second) != Ownership\status\refused
                 return: 11
@@ -143,7 +145,7 @@ CallbackCheck:
                 return: 12
             if: Arena\arena_address\held_value(first, (cast: (@byte) outer)) = 0 || Arena\arena_address\held_value(second, (cast: (@byte) inner)) = 0
                 return: 13
-            if: Callback\packet\enter(outer) != 0 || Callback\packet\read(outer) != 23 || Thread\ref_lmx\current() != 0
+            if: Callback\packet\enter(outer) != 0 || Callback\packet\read(outer) != 23 || Thread\ref_lmx\current() != caller
                 return: 7
             if: Callback\packet\release(outer) != 0 || Callback\packet\release(inner) != 0
                 return: 8

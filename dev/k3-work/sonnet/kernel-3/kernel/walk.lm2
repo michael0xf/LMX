@@ -5032,19 +5032,14 @@ Walk:
             if: LowerOut\text_char_to_int\put(text ')') != 0
                 return: 2
             return: 0
-        # the input whose cell is in state want_cell, left out by the call, read from the graph: the record of the place with a value, in a group that is not a constants group (a group of literal places only)
-        # nor holds a pointer place; the TYPE of the record as its declaration writes it. -1 where the input is no such place (the caller writes its declared value instead); 0 written; the note of the
-        # refusal or 2 where memory is short otherwise
+        # the input whose cell is in state want_cell, left out by the call, read from the graph: «Незаполненный вход вызова читает своё место графа; число вместо чтения даёт только `const`» (the author, 20 December,
+        # LMX_blog/2026-12-20-graph-is-built-before-native-code.md:36): the record of the place, with a written value or with none, the TYPE of the record as its declaration writes it. -1 where the input is a
+        # place written `const` (its value stands in place of the read; the caller writes it) or a cell that is no record; 0 written; the note of the refusal or 2 where memory is short otherwise
         graph_input:
             group :@KernelLmx state\path_owner
             arena :@KernelArena state\arena
             cell :@@ state\want_cell
-            if: Printer\arena_place\field(arena cell) != Printer\field\record || WalkText\arena_group_to_int\constants(arena group) != 0
-                return: -1
-            source_text :@KernelLmx WalkText\arena_slot_to_lmx\item(arena cell)
-            if: source_text = 0
-                return: 2
-            if: WalkText\arena_text_to_size_t\value_start(source_text) >= length(source_text)
+            if: state\want_const != 0 || Printer\arena_place\field(arena cell) != Printer\field\record
                 return: -1
             saved_head :@KernelLmx state\want_head
             state\want_head := 0

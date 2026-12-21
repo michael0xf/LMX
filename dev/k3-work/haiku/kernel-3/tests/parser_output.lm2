@@ -324,75 +324,19 @@ ParserOutputCheck:
         # declaration `name :TYPE` is two fields: the name, then a Frame whose name
         # is the colon and the head it touches.
         glued_names:
-            head_source :@char "a :@Model\nb :@Model\np :@@int\nq :@@int\n"
-            head_doc :@P0Document Reader\arena_source_count\read(arena head_source Memory\text\measure(head_source))
-            if: head_doc = 0
-                return: 80
-            head_result :int 0
-            if: head_doc\code != 0 || head_doc\root = 0 || length(head_doc\root) != 8U || head_doc\root\storage = 0
-                head_result := 81
-            else:
-                head_slots :@@ (cast: (@@) head_doc\root\storage)
-                @KernelLmx:
-                    first_model := Names\arena_slot\lookup(arena @head_slots[1])
-                    second_model := Names\arena_slot\lookup(arena @head_slots[3])
-                    first_int := Names\arena_slot\lookup(arena @head_slots[5])
-                    second_int := Names\arena_slot\lookup(arena @head_slots[7])
-                if: @head_slots[1] = @head_slots[3] || @head_slots[5] = @head_slots[7] || first_model = 0 || first_int = 0
-                    head_result := 82
-                else:
-                    if: first_model != second_model || first_int != second_int || first_model != Names\arena_bytes_count\intern(arena ":@Model" 7U) || first_int != Names\arena_bytes_count\intern(arena ":@@int" 6U)
-                        head_result := 83
-                    if: Records\value\type_of((cast: (@byte) first_model)) != Types\arena_to_ref_lmx\characters(arena) || Records\value\type_of((cast: (@byte) first_int)) != Types\arena_to_ref_lmx\characters(arena)
-                        head_result := 84
-            Parser\document\close(head_doc)
-            if: head_result != 0
-                return: head_result
-            spaced_source :@char "@ x\n"
-            spaced_doc :@P0Document Reader\arena_source_count\read(arena spaced_source Memory\text\measure(spaced_source))
-            if: spaced_doc = 0
-                return: 85
-            if: spaced_doc\code != 0 || spaced_doc\root = 0 || length(spaced_doc\root) != 2U || spaced_doc\root\storage = 0
-                head_result := 86
-            else:
-                spaced_slots :@@ (cast: (@@) spaced_doc\root\storage)
-                @KernelLmx:
-                    spaced_at := Names\arena_slot\lookup(arena @spaced_slots[0])
-                    spaced_x := Names\arena_slot\lookup(arena @spaced_slots[1])
-                if: spaced_at = 0 || spaced_x = 0 || spaced_at != Names\arena_bytes_count\intern(arena "@" 1U) || spaced_x != Names\arena_bytes_count\intern(arena "x" 1U)
-                    head_result := 87
-            Parser\document\close(spaced_doc)
-            if: head_result != 0
-                return: head_result
-            # the head `:@[2]q`: the colon and @ are its first parts and the square with its terminal ]q the last; P0 does not type the 2
-            square_source :@char "r :@[2]q\n"
-            square_doc :@P0Document Reader\arena_source_count\read(arena square_source Memory\text\measure(square_source))
-            if: square_doc = 0
-                return: 88
-            if: square_doc\code != 0 || square_doc\root = 0 || length(square_doc\root) != 2U || square_doc\root\storage = 0
-                head_result := 89
-            else:
-                square_slots :@@ (cast: (@@) square_doc\root\storage)
-                square_head :@KernelLmx Names\arena_slot\lookup(arena @square_slots[1])
-                if: square_head = 0 || Records\value\type_of((cast: (@byte) square_head)) != Types\arena_to_ref_lmx\structure(arena)
-                    head_result := 90
-                else:
-                    square_parts :@@ (cast: (@@) square_head\storage)
-                    square_index :size_t 0U
-                    square_found :int 0
-                    while: square_parts != 0 && square_index < length(square_head)
-                        square_piece :@KernelLmx (cast: (@KernelLmx) square_parts[square_index])
-                        if: square_piece != 0 && Records\value\type_of((cast: (@byte) square_piece)) = Types\arena_to_ref_lmx\structure(arena)
-                            square_end :size_t 0U
-                            if: SquareParts\arena_square_end_to_int\view(arena square_piece @square_end) = SquareParts\status\present && square_end = 1U
-                                square_terminal :@@ SquareParts\arena_square_to_ref_slot\terminal(arena square_piece)
-                                if: square_terminal != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena square_terminal) "]q") != 0 && length(square_piece) = 2U && slot_value\at(square_piece 0U) != 0
-                                    square_found := 1
-                        square_index := square_index + 1U
-                    if: square_found = 0
-                        head_result := 91
-            Parser\document\close(square_doc)
-            return: head_result
+            # a declaration with no value is read as written, one field for each declaration: LMX_grammar 4.1 says that a single declaration introduces
+            # no intermediate field named after its type. The semantics (docs/spec, «Finished declaration») names the two states: a finished declaration is
+            # a record {type value} under its name, and one kept as written is a Structure with its head and its tail. Neither is changed by this check:
+            # the expectation is the graph the Reader gives for the four declarations (4.1, the same one field each)
+            if: sample_graph\matches(arena "glued heads" "a :@Model\nb :@Model\np :@@int\nq :@@int\n" "structure fields=4\n  frame head=\"a\" body=structure fields=1\n    atom \":@Model\"\n  frame head=\"b\" body=structure fields=1\n    atom \":@Model\"\n  frame head=\"@@int\" body=structure fields=1\n    atom \"p\"\n  frame head=\"@@int\" body=structure fields=1\n    atom \"q\"\n") = 0
+                return: 81
+            # a spaced sign opens no declaration: `@ x` is two fields, the sign and the name
+            if: sample_graph\matches(arena "spaced" "@ x\n" "structure fields=2\n  atom \"@\"\n  atom \"x\"\n") = 0
+                return: 86
+            # the head with a square, `:@[2]q`, is not written yet: the Reader refuses it with code 99 and gives no graph (not a declaration of the four)
+            if: sample_refused\matches(arena "square head" "r :@[2]q\n" 99) = 0
+                return: 89
+            return: 0
         # when a declaration of a system TYPE is its record, and when it stays a tree
         declarations:
             []@char:

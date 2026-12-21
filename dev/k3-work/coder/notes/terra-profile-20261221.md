@@ -1,0 +1,35 @@
+# Graph translator: initial CPU profile, 21 December 2026
+
+A separate sampling run used the C emitted for the updated tool on BASE f20f1280eabf1b8e1464acd68474194c9a53e4e6, with Coder overlay including the `alike != 1` fix in 7ec8121be. The input was the 12,329,576-byte generated code for the 99-file kernel graph. It did not change or interrupt the independently running proof.
+
+Sonnet's SIGPROF sampler (2 ms CPU timer; frame pointers; symbols from nm) was appended to the generated C, built by the pinned TinyCC with -g. Only its sample file path was changed to an isolated /tmp path. The timed run was deliberately stopped by timeout at 120 seconds wall; exit 124 is not a semantic result. The periodic sample dump gives an early-phase profile, not a profile of the whole translation. Samples do not by themselves establish the cause of the expensive calls.
+
+```
+Command exited with non-zero status 124
+peak_kib=461856,elapsed_s=120.05,exit=124
+
+samples=29614
+malformed_rows=0
+self:
+16025 54.11% l_Arena_arena_address_count_to_ref_KernelC_c862120580512175
+5578 18.84% l_Arena_pages_chunk_enter_da8573d3915f83b0
+4136 13.97% l_Names_name_index_address_find_10570ed9e81fd241
+794 2.68% <shared-library>
+209 0.71% l_Walk_state_holder_name_to_ref_lmx_level_5c7ea83a886bd078
+203 0.69% l_Names_name_index_row_put_address_d7ec47459b2b1bc8
+180 0.61% l_Text_value_is_sign_dcc6bebceeaee3f7
+134 0.45% l_Records_arena_description_bytes_alignmen_e168da14e342531c
+133 0.45% l_Names_arena_address_row_find_1088f4b89df623b3
+131 0.44% l_Text_value_is_word_byte_f549e9369235ee01
+100 0.34% l_Records_value_type_of_c049245e97768a6c
+99 0.33% l_Names_name_index_text_find_1f42e4f277ee9958
+stacks:
+15512 l_Arena_arena_address_count_to_ref_KernelC_c862120580512175 > l_Arena_arena_address_count_held_9c30976ed9dd3403 > l_Arena_arena_address_held_value_c499d1d772ed9ff9 > l_Graph_arena_source_source_index_destinat_ce0679abf0d6cde7 > l_Operations_list_to_int_extend_422dc36b18fec05b > l_Operations_list_name_to_int_infix_f7e70bdf2d841063 > l_Reader_state_at_stop_to_int_sign_ba92817a356ba2ed
+1538 l_Arena_pages_chunk_enter_da8573d3915f83b0 > l_Arena_arena_to_ref_KernelPages_index_c41afdfa86a3df37 > l_Arena_arena_chunk_add_3f0cbdbbb23dde3a > l_Arena_arena_count_alignment_owner_alloca_eae4b798e92da5f0 > l_Records_arena_description_parent_count_c_4bee5d5dbaa84860 > l_Graph_arena_parent_count_create_55362791b70265e7 > l_Reader_state_list_to_ref_lmx_made_c22fb2a6fc67e91d
+1527 l_Names_name_index_address_find_10570ed9e81fd241 > l_Names_arena_address_row_find_1088f4b89df623b3 > l_Names_arena_address_lookup_1735bcae148265ef > l_Names_arena_slot_lookup_8783aa280e3cc2e5 > l_Walk_state_holder_name_to_ref_lmx_level_5c7ea83a886bd078 > l_Walk_state_name_to_ref_lmx_structure_698a7e9a531917c6 > l_Walk_state_slot_out_to_int_start_aa25154c4d1d0809
+1088 l_Names_name_index_address_find_10570ed9e81fd241 > l_Names_arena_address_row_find_1088f4b89df623b3 > l_Names_arena_address_lookup_1735bcae148265ef > l_Names_arena_slot_lookup_8783aa280e3cc2e5 > l_Walk_state_holder_name_to_ref_lmx_level_5c7ea83a886bd078 > l_Walk_state_name_to_ref_lmx_structure_698a7e9a531917c6 > l_Walk_state_head_to_ref_lmx_structure_4b16cd69cdd0986d
+1013 l_Arena_pages_chunk_enter_da8573d3915f83b0 > l_Arena_arena_chunk_add_3f0cbdbbb23dde3a > l_Arena_arena_count_alignment_owner_alloca_eae4b798e92da5f0 > l_Arena_arena_count_alignment_allocate_a484f9774cd0b134 > l_Records_arena_description_bytes_alignmen_e168da14e342531c > l_Records_arena_description_source_write_137e7290aa0bfb1a > l_Records_arena_description_parent_count_c_4bee5d5dbaa84860
+793 <shared-library>
+735 l_Arena_pages_chunk_enter_da8573d3915f83b0 > l_Arena_arena_to_ref_KernelPages_index_c41afdfa86a3df37 > l_Arena_arena_chunk_add_3f0cbdbbb23dde3a > l_Arena_arena_count_alignment_owner_alloca_eae4b798e92da5f0 > l_Arena_arena_count_alignment_allocate_a484f9774cd0b134 > l_Records_arena_description_bytes_alignmen_e168da14e342531c > l_Records_arena_description_source_write_137e7290aa0bfb1a
+666 l_Arena_pages_chunk_enter_da8573d3915f83b0 > l_Arena_arena_chunk_add_3f0cbdbbb23dde3a > l_Arena_arena_count_alignment_owner_alloca_eae4b798e92da5f0 > l_Arena_arena_count_alignment_allocate_a484f9774cd0b134 > l_Records_arena_description_bytes_alignmen_e168da14e342531c > l_Records_arena_description_source_write_137e7290aa0bfb1a > l_Names_arena_address_record_bind_03a679e4433b68f4
+```

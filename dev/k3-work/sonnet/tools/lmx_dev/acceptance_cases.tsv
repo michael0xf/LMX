@@ -19,6 +19,7 @@ parser_service	parser_service.lm2	ParserServiceCheck\run	0
 printer	printer.lm2	PrinterCheck\run	0	
 parser_random	parser_random.lm2	ParserRandomCheck\run	0	
 actual_attempt	actual_attempt.lm2	ActualAttemptCheck\run	0	
+static_rules	static_rules.lm2	StaticRulesCheck\run	0	
 graph_tables	graph_tables.lm2	GraphTablesCheck\run	0	
 arrays	arrays.lm2	ArrayCheck\run	0	
 array_commit	array_commit.lm2	ArrayCommitCheck\run	0	

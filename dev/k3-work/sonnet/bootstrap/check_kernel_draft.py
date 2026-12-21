@@ -66,6 +66,7 @@ CASES = {
     "printer": "PrinterCheck\\run",
     "parser_random": "ParserRandomCheck\\run",
     "actual_attempt": "ActualAttemptCheck\\run",
+    "static_rules": "StaticRulesCheck\\run",
     "graph_tables": "GraphTablesCheck\\run",
     "arrays": "ArrayCheck\\run",
     "array_commit": "ArrayCommitCheck\\run",

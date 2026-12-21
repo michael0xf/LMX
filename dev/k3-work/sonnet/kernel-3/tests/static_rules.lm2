@@ -1,0 +1,176 @@
+include: "<stddef.h>"
+
+# The rules of Static for integers that carry their TYPE (design/stage-3-translator/P4-EXPRESSIONS.md, section 8): the operations of C on a side that has a TYPE of its own are made in the TYPE
+# that the usual arithmetic conversions give, and every conversion and every result keeps the low bits (LMX_semantics 2.6); what is not defined (a shift by the width of the promoted left side)
+# is undefined. The cases are the nodes of tests/static-reference.txt (the old StaticCheck, which read that file through Binding, Expression and Typing) that have an operand of a TYPE
+# of its own, a suffixed number or a number of a TYPE, taken with the values and the TYPEs the reference gives them, unchanged: Static is called on them directly. A number written with
+# no suffix is OPEN (OPEN-NUMBER-1217: no TYPE until one takes it), and the cases that rest on it are not here (they are the open half, written with the fold that reads a bare numeral).
+StaticRulesCheck:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0
+            return: 1
+        if: Types\arena_to_int\start(arena) != 0
+            Arena\arena\release(arena)
+            return: 2
+        failed :int StaticRulesCheck\arena_to_int\cases(arena)
+        Arena\arena\release(arena)
+        if: failed != 0
+            Platform\text_code\line("kernel static_rules: failed cases" failed)
+            return: 3
+        Platform\text\line("kernel static_rules: PASS")
+        return: 0
+    ---
+    # a static integer of the TYPE named: a known one, of the sign and the magnitude given; 0 where memory is short
+    arena_type_negative_magnitude_to_ref_value:
+        arena :@KernelArena
+        type :@char
+        negative :int
+        magnitude :ulonglong
+        return: @StaticValue
+        make:
+            made :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: made = 0
+                return: 0
+            made\state := Static\states\known
+            made\negative := negative
+            made\magnitude := magnitude
+            made\type := Literal\arena_spelled\system(arena type)
+            return: made
+    ---
+    # whether the static integer that Static made is the one expected: the state, and for a known one its sign and its magnitude; the case is named when it is not
+    arena_name_result_state_negative_magnitude_to_int:
+        arena :@KernelArena
+        name :@char
+        result :@StaticValue
+        state :int
+        negative :int
+        magnitude :ulonglong
+        return: int
+        same:
+            if: result\state != state
+                Platform\text\line(name)
+                return: 1
+            if: state = Static\states\known && (result\negative != negative || result\magnitude != magnitude)
+                Platform\text\line(name)
+                return: 1
+            return: 0
+    ---
+    arena_to_int:
+        arena :@KernelArena
+        return: int
+        cases:
+            failed :int 0
+            known :int Static\states\known
+            undefined :int Static\states\undefined
+            # an operation of two: the sign (a code of Static\operators), the two sides as (TYPE, sign, magnitude), and what Static must make of them in the TYPE the caller gives the result
+            failed := failed + StaticRulesCheck\arena_name_code_left_right_result_to_int\binary(arena "add_unsigned" Static\operators\add "int" 0 1ULL "uint" 0 2ULL "uint" known 0 3ULL)
+            failed := failed + StaticRulesCheck\arena_name_code_left_right_result_to_int\binary(arena "add_wider" Static\operators\add "uint" 0 1ULL "longlong" 0 2ULL "longlong" known 0 3ULL)
+            failed := failed + StaticRulesCheck\arena_name_code_left_right_result_to_int\binary(arena "add_unsigned_wider" Static\operators\add "int" 0 1ULL "ulonglong" 0 2ULL "ulonglong" known 0 3ULL)
+            failed := failed + StaticRulesCheck\arena_name_code_left_right_result_to_int\binary(arena "multiply_wider" Static\operators\multiply "longlong" 0 100000ULL "longlong" 0 100000ULL "longlong" known 0 10000000000ULL)
+            failed := failed + StaticRulesCheck\arena_name_code_left_right_result_to_int\binary(arena "unsigned_below_zero_keeps_the_low_bits" Static\operators\subtract "uint" 0 0ULL "int" 0 1ULL "uint" known 0 4294967295ULL)
+            failed := failed + StaticRulesCheck\arena_name_code_left_right_result_to_int\binary(arena "unsigned_overflow_keeps_the_low_bits" Static\operators\add "uint" 0 4294967295ULL "uint" 0 1ULL "uint" known 0 0ULL)
+            failed := failed + StaticRulesCheck\arena_name_code_left_right_result_to_int\binary(arena "unsigned_longlong_overflow_keeps_the_low_bits" Static\operators\add "ulonglong" 0 18446744073709551615ULL "int" 0 1ULL "ulonglong" known 0 0ULL)
+            failed := failed + StaticRulesCheck\arena_name_code_left_right_result_to_int\binary(arena "bit_or_unsigned" Static\operators\bit_or "int" 0 1ULL "uint" 0 2ULL "uint" known 0 3ULL)
+            failed := failed + StaticRulesCheck\arena_name_code_left_right_result_to_int\binary(arena "bit_or_changed_operand_keeps_the_low_bits" Static\operators\bit_or "int" 1 1ULL "uint" 0 0ULL "uint" known 0 4294967295ULL)
+            failed := failed + StaticRulesCheck\arena_name_code_left_right_result_to_int\binary(arena "shift_left_unsigned" Static\operators\shift_left "uint" 0 1ULL "int" 0 31ULL "uint" known 0 2147483648ULL)
+            failed := failed + StaticRulesCheck\arena_name_code_left_right_result_to_int\binary(arena "shift_left_unsigned_by_the_width" Static\operators\shift_left "uint" 0 1ULL "int" 0 32ULL "uint" undefined 0 0ULL)
+            failed := failed + StaticRulesCheck\arena_name_code_left_right_result_to_int\binary(arena "shift_left_longlong" Static\operators\shift_left "longlong" 0 1ULL "int" 0 40ULL "longlong" known 0 1099511627776ULL)
+            failed := failed + StaticRulesCheck\arena_name_code_left_right_result_to_int\binary(arena "compare_unsigned" Static\operators\less "int" 0 1ULL "uint" 0 2ULL "int" known 0 1ULL)
+            failed := failed + StaticRulesCheck\arena_name_code_left_right_result_to_int\binary(arena "compare_negative_with_unsigned_is_made_in_the_unsigned" Static\operators\less "int" 1 1ULL "uint" 0 0ULL "int" known 0 0ULL)
+            failed := failed + StaticRulesCheck\arena_name_code_left_right_result_to_int\binary(arena "compare_wider" Static\operators\equal "longlong" 0 1ULL "int" 0 1ULL "int" known 0 1ULL)
+            # an operation of one (the minus of one operand is the sign subtract, the code negation is the `!`)
+            failed := failed + StaticRulesCheck\arena_name_code_operand_result_to_int\unary(arena "complement_unsigned" Static\operators\complement "uint" 0 0ULL "uint" known 0 4294967295ULL)
+            failed := failed + StaticRulesCheck\arena_name_code_operand_result_to_int\unary(arena "minus_unsigned_keeps_the_low_bits" Static\operators\subtract "uint" 0 1ULL "uint" known 0 4294967295ULL)
+            failed := failed + StaticRulesCheck\arena_name_code_operand_result_to_int\unary(arena "minus_unsigned_zero" Static\operators\subtract "uint" 0 0ULL "uint" known 0 0ULL)
+            # a conditional: the arm that the condition chooses, in the TYPE of the result
+            failed := failed + StaticRulesCheck\arena_name_condition_result_to_int\conditional(arena "conditional_unsigned_arm" "int" 0 1ULL "int" 0 2ULL "uint" 0 3ULL "uint" known 0 2ULL)
+            failed := failed + StaticRulesCheck\arena_name_condition_result_to_int\conditional(arena "conditional_changed_arm_keeps_the_low_bits" "int" 0 1ULL "int" 1 1ULL "uint" 0 1ULL "uint" known 0 4294967295ULL)
+            return: failed
+    ---
+    arena_name_code_left_right_result_to_int:
+        arena :@KernelArena
+        name :@char
+        code :int
+        left_type :@char
+        left_negative :int
+        left_magnitude :ulonglong
+        right_type :@char
+        right_negative :int
+        right_magnitude :ulonglong
+        result_type :@char
+        state :int
+        negative :int
+        magnitude :ulonglong
+        return: int
+        binary:
+            left :@StaticValue StaticRulesCheck\arena_type_negative_magnitude_to_ref_value\make(arena left_type left_negative left_magnitude)
+            right :@StaticValue StaticRulesCheck\arena_type_negative_magnitude_to_ref_value\make(arena right_type right_negative right_magnitude)
+            result :@StaticValue StaticRulesCheck\arena_type_negative_magnitude_to_ref_value\make(arena result_type 0 0ULL)
+            if: left = 0 || right = 0 || result = 0
+                return: 1
+            Static\arena_code_left_right_result_to_int\binary(arena code left right result)
+            same :int StaticRulesCheck\arena_name_result_state_negative_magnitude_to_int\same(arena name result state negative magnitude)
+            Memory\address\free(left)
+            Memory\address\free(right)
+            Memory\address\free(result)
+            return: same
+    ---
+    arena_name_code_operand_result_to_int:
+        arena :@KernelArena
+        name :@char
+        code :int
+        operand_type :@char
+        operand_negative :int
+        operand_magnitude :ulonglong
+        result_type :@char
+        state :int
+        negative :int
+        magnitude :ulonglong
+        return: int
+        unary:
+            operand :@StaticValue StaticRulesCheck\arena_type_negative_magnitude_to_ref_value\make(arena operand_type operand_negative operand_magnitude)
+            result :@StaticValue StaticRulesCheck\arena_type_negative_magnitude_to_ref_value\make(arena result_type 0 0ULL)
+            if: operand = 0 || result = 0
+                return: 1
+            Static\arena_code_operand_result_to_int\unary(arena code operand result)
+            same :int StaticRulesCheck\arena_name_result_state_negative_magnitude_to_int\same(arena name result state negative magnitude)
+            Memory\address\free(operand)
+            Memory\address\free(result)
+            return: same
+    ---
+    arena_name_condition_result_to_int:
+        arena :@KernelArena
+        name :@char
+        condition_type :@char
+        condition_negative :int
+        condition_magnitude :ulonglong
+        first_type :@char
+        first_negative :int
+        first_magnitude :ulonglong
+        second_type :@char
+        second_negative :int
+        second_magnitude :ulonglong
+        result_type :@char
+        state :int
+        negative :int
+        magnitude :ulonglong
+        return: int
+        conditional:
+            condition :@StaticValue StaticRulesCheck\arena_type_negative_magnitude_to_ref_value\make(arena condition_type condition_negative condition_magnitude)
+            first :@StaticValue StaticRulesCheck\arena_type_negative_magnitude_to_ref_value\make(arena first_type first_negative first_magnitude)
+            second :@StaticValue StaticRulesCheck\arena_type_negative_magnitude_to_ref_value\make(arena second_type second_negative second_magnitude)
+            result :@StaticValue StaticRulesCheck\arena_type_negative_magnitude_to_ref_value\make(arena result_type 0 0ULL)
+            if: condition = 0 || first = 0 || second = 0 || result = 0
+                return: 1
+            Static\arena_condition_first_second_result_to_int\chosen(arena condition first second result)
+            same :int StaticRulesCheck\arena_name_result_state_negative_magnitude_to_int\same(arena name result state negative magnitude)
+            Memory\address\free(condition)
+            Memory\address\free(first)
+            Memory\address\free(second)
+            Memory\address\free(result)
+            return: same
+    ---
+end: StaticRulesCheck

@@ -35,6 +35,8 @@ DraftAcceptance:
             return: PrinterCheck\run()
         if: Memory\left_right\compare(selected "parser_random") = 0
             return: ParserRandomCheck\run()
+        if: Memory\left_right\compare(selected "static_rules") = 0
+            return: StaticRulesCheck\run()
         if: Memory\left_right\compare(selected "graph_tables") = 0
             return: GraphTablesCheck\run()
         if: Memory\left_right\compare(selected "arrays") = 0

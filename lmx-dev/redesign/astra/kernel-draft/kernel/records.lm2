@@ -228,9 +228,11 @@ Records:
         # the number of the field of list that is the Structure child, the length of list where none is
         position:
             slots :@@ (cast: (@@) list\storage)
+            structure_type :@KernelLmx Types\arena_to_ref_lmx\structure(arena)
             i :size_t 0U
             while: i < length(list)
-                if: Records\value\type_of((cast: (@byte) slots[i])) = Types\arena_to_ref_lmx\structure(arena) && (cast: (@KernelLmx) slots[i]) = child
+                # the cell is compared with the child as a pointer FIRST: a cell that is another address is none of them, and its header is not read (the header of each cell of a long list was the cost of every climb of the walk)
+                if: (cast: (@KernelLmx) slots[i]) = child && Records\value\type_of((cast: (@byte) slots[i])) = structure_type
                     return: i
                 i := i + 1U
             return: length(list)

@@ -673,6 +673,11 @@ layout:
         # 1 where the index is complete, 0 where it could not be made (the scan reads the list as it did)
         ready :int
         age :size_t
+        # 0 the index of the names that the cells declare, 1 the index of the Frame cells by their head (the level search of a Structure by its name); in the second the cells headed `os` and `import` stand in their own
+        # lists, in the order of the list
+        kind :int
+        os_cells :@size_t, import_cells :@size_t
+        os_count :size_t, import_count :size_t
     # the state of a walk over the graph the one-pass reader wrote: the table of the signs and the names of the operations (which only say the use and the priority of a head), the list
     # the statement being walked stands in and its position in it, the group that holds the method (its DATA is seen whole), the name being looked for and the TYPE found for it, a stack
     # of cells for the TYPEs of the operands of the operation being walked (no TYPE is kept in a table), and the first form the walk does not write yet, 0 where none was met
@@ -719,6 +724,8 @@ layout:
         # the work list of the unit: the methods that the calls written so far name, each once (Walk reached), the cells of an array of pointers to their Structures; the unit writes the methods that stand on it
         reach :@@
         reach_count :size_t, reach_room :size_t
+        # the methods of the work list by their address: a table of the numbers (plus one) of the list, its size a power of two (reach_slots), so that a method is told to be on the list without reading the list
+        reach_table :@size_t, reach_slots :size_t
         # the indexes of the names that the lists of the CODE declare (Walk state_container_to_ref_index): a few, the lists the walk is in and those that hold it; scope_age says which was used last
         scopes :@ScopeIndex
         scope_age :size_t

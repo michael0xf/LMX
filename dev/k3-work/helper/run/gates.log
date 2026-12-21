@@ -1,2 +1,3 @@
-bootstrap: tests/fold.lm2:19:5: unknown name 'BindingCheck'
-translate rc 1
+translate rc 0
+dev/k3-work/helper/run/gates.c:394665: warning: cast between pointer and integer of different size
+tcc rc 0

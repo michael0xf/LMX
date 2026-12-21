@@ -263,6 +263,8 @@ layout:
         template :@OperationList
         hold :@KernelLmx
         columns :@size_t, column_count :size_t, column_room :size_t
+        # the level of the last item or marker line, and whether one stands (a blank line clears it): a line goes at most one level deeper than that line (LMX P0 item line)
+        has_last :size_t, last_level :size_t
         code :int, fault :size_t, message :@char
         # where the opening sign of the bracket that a refusal names stands, plus one (a blank line inside a bracket points at the blank line and names that sign), 0 where none
         opener :size_t
@@ -285,6 +287,8 @@ layout:
         tail :int, mark :int, declared :int, square :int
         # what the semicolons said of the roots: events (index * 2 + 1: the root at index stands by itself; index * 2: a block ends after the first index roots)
         marks :@size_t, mark_count :size_t, mark_room :size_t
+        # of a Mix mark: the columns of the lines outside it, which wait while it is open (its own lines are measured from column zero, LMX_grammar 2.8.1)
+        outer_columns :@size_t, outer_count :size_t, outer_room :size_t
     KernelChunk:
         next :@KernelChunk
         capacity :size_t, used :size_t
@@ -383,6 +387,9 @@ layout:
         launch :@@
         # the synchronous callback packet kept visible to the collector by this Thread
         callback_packet :@@
+        # THE PROGRAM'S GRAPH, whatever Thread is current: «Граф — опубликованное состояние программы. Запись в него видна всем следующим чтениям … Незаполненный вход вызова читает своё место графа» (the author, 20 December, LMX_blog/2026-12-20-graph-is-built-before-native-code.md:36). The Thread that Stub start makes holds its own graph as the program's; any Thread made while a Thread is current takes the program's graph of that one, whatever graph it is
+        # made over, so a Thread of a test or of a child holds no graph of its own where the places of the program are read
+        program :@@
     ScheduleFields:
         owner :@@, arena :@@
         started :@ulong, limit :@ulong

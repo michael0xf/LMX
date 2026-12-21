@@ -1,5 +1,8 @@
 # coder: my folder of the new order (the author, 20 December 2026)
 
+**Terra, 21 December (handover):** BASE rebased from `64e056f5c47786eee03dad9eb9b5d0e495e40692` to `bbd960e8a5d1b88a19b467b0dbbd1bf728e17bf1`. `kernel/layout.lm2` was merged three-way without conflicts; the only difference from the new main layout is the existing four GraphTool records. No build or runtime check has yet been run on the rebased overlay. Detailed handover: `from_terra.md` in this folder; the earlier 237.17 s translation and fresh-arena failure refer to the old BASE.
+
+
 **Terra, 21 December:** BASE advanced to `f20f1280eabf1b8e1464acd68474194c9a53e4e6`. Correction: Sonnet's `9c35b394f` one-pass walk was still in his overlay, not in this BASE kernel; its publication is pending. `kernel/layout.lm2` was merged three-way from BASE `3162bef63` with no conflicts; Coder's four graph-tool records and main's ScopeIndex changes are retained. At that share, the updated overlay had not yet been built or checked. The earlier BASE and receipts below are historical.
 
 **Terra, 21 December:** the generated proof accepts `alike` only when it returns 1 in each arena. Previously 0 alone was rejected, so -1 (memory failure) could be mistaken for success. This fix is untested until the next gate.

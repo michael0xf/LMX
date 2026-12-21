@@ -1,0 +1,199 @@
+include: "<stddef.h>"
+
+# The fold of the Reader over the operations of bare and typed numbers (opus's ruling of 20 December, the
+# one table of bare spellings): each case of fold-reference.txt is a source of its own that the one-pass
+# reader reads (Reader\arena_source_count\read — the fold runs where the reader makes the list), and the
+# roots of what it read are printed in one line, each cell as its name and its record between < and >:
+# the word of the TYPE of the record (a finished primitive, automatic or typed), `spelling` where the
+# cell is still a numeral that waits for its place, `none` where the cell holds no record (an operation
+# the fold left as it was read). An automatic record prints as `<family carrier>` — the TYPE says how the
+# number is written and the carrier only the width of its value («только не путать с {int value}
+# {long value}…»); the expected text is written from the ruling, not from a run: the row of numbers.lm2
+# the spelling takes, the exact value in the record itself, and what is not defined stays as it was read.
+FoldCheck:
+    import: @layout
+    return: int
+    run:
+        root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        if: root = 0
+            return: 1
+        count :size_t 0U
+        reference :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/fold-reference.txt" @count)
+        if: reference = 0
+            return: 2
+        size_t:
+            at := 0U
+            found := 0U
+            failed := 0U
+        while: at < count
+            # == name source-bytes expected-bytes
+            space :size_t (at + 3U)
+            while: reference[space] != ' '
+                space := space + 1U
+            size_t:
+                next := space + 1U
+                source_bytes := ReferenceText\reference_cursor\number(reference @next)
+                expected_bytes := ReferenceText\reference_cursor\number(reference @next)
+            if: FoldCheck\source_count_expected_bytes_to_int\case(reference + next, source_bytes, reference + next + source_bytes, expected_bytes) = 0
+                reference[space] := 0
+                Platform\text\line("failed case:")
+                Platform\text\line(reference + at + 3U)
+                failed := failed + 1U
+            at := next + source_bytes + expected_bytes
+            found := found + 1U
+        Memory\address\free(reference)
+        if: failed != 0U
+            Platform\text_code\line("failed cases:" (cast: (int) failed))
+            return: 3
+        if: found < 19U
+            return: 4
+        Platform\text\line("kernel fold: PASS")
+        return: 0
+    ---
+    source_count_expected_bytes_to_int:
+        const: source :@char
+        count :size_t
+        const: expected :@char
+        bytes :size_t
+        return: int
+        # one case: read in an arena of its own, the roots printed in one line, compared with the expected
+        case:
+            own :@KernelArena Arena\chunk_size\create(4096U)
+            if: own = 0 || Types\arena_to_int\start(own) != 0
+                return: 1
+            document :@P0Document Reader\arena_source_count\read(own source count)
+            if: document = 0
+                Memory\address\free(own)
+                return: 1
+            same :int 0
+            written :@char (cast: (@char) Memory\count_size\allocate(4096U 1U))
+            if: written != 0 && document\code = 0
+                used :size_t 0U
+                cells :@@ (cast: (@@) document\root\storage)
+                total :size_t length(document\root)
+                at :size_t 0U
+                while: at < total
+                    if: at != 0U
+                        written[used] := ' '
+                        used := used + 1U
+                    used := FoldCheck\arena_cell_written_used\one(own (cast: (@byte) cells[at]) written used)
+                    at := at + 1U
+                # the expected holds its own line's end, as the references write them
+                written[used] := '\n'
+                used := used + 1U
+                written[used] := 0
+                same := (cast: (int) (used = bytes && Memory\left_right_count\compare(written expected bytes) = 0))
+                if: same = 0
+                    Platform\text\line(written)
+            Memory\address\free(written)
+            Parser\document\close(document)
+            Arena\arena\release(own)
+            return: same
+    ---
+    arena_cell_written_used:
+        arena :@KernelArena
+        cell :@byte
+        written :@char
+        used :size_t
+        return: size_t
+        # one root: its name, then its record between < and >: the word of the TYPE of the value (the
+        # target of a numeral family record, the TYPE itself otherwise), `spelling` for a numeral that
+        # waits, `none` where no record is held
+        one:
+            name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) cell))
+            if: name != 0
+                chars :@char (cast: (@char) name\storage)
+                count :size_t length(name)
+                Memory\destination_source_count\copy(written + used chars count)
+                used := used + count
+            held :@byte cell
+            kind :@KernelLmx Records\value\type_of(held)
+            written[used] := '<'
+            used := used + 1U
+            if: kind = Types\arena_to_ref_lmx\literal_spelling(arena)
+                used := FoldCheck\written_used_text\add(written used "spelling>")
+                return: used
+            if: kind = 0
+                used := FoldCheck\written_used_text\add(written used "none>")
+                return: used
+            shown :@KernelLmx kind
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) kind\storage)
+            family :@KernelLmx fields\family
+            if: family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena) || family = Types\arena_to_ref_lmx\quoted(arena)
+                # an automatic record: its TYPE says how the number is written, the carrier only the width
+                used := FoldCheck\arena_family_written_used\word(arena family written used)
+                written[used] := ' '
+                used := used + 1U
+                shown := (cast: (@KernelLmx) (fields\target)@)
+            else:
+                if: Types\item_to_ref_lmx\numeric(kind) = 0
+                    used := FoldCheck\written_used_text\add(written used "none>")
+                    return: used
+            used := FoldCheck\arena_type_written_used\word(arena shown written used)
+            written[used] := '>'
+            return: used + 1U
+    ---
+    arena_family_written_used:
+        arena :@KernelArena
+        family :@KernelLmx
+        written :@char
+        used :size_t
+        return: size_t
+        # the word of a numeral family: how the number is written
+        word:
+            if: family = Types\arena_to_ref_lmx\decimal(arena)
+                return: FoldCheck\written_used_text\add(written used "decimal")
+            if: family = Types\arena_to_ref_lmx\hex(arena)
+                return: FoldCheck\written_used_text\add(written used "hex")
+            if: family = Types\arena_to_ref_lmx\octal(arena)
+                return: FoldCheck\written_used_text\add(written used "octal")
+            if: family = Types\arena_to_ref_lmx\quoted(arena)
+                return: FoldCheck\written_used_text\add(written used "quoted")
+            return: FoldCheck\written_used_text\add(written used "?")
+    ---
+    arena_type_written_used:
+        arena :@KernelArena
+        type :@KernelLmx
+        written :@char
+        used :size_t
+        return: size_t
+        # the word of a system TYPE, as the printer spells it
+        word:
+            if: type = Literal\arena_spelled\system(arena "int")
+                return: FoldCheck\written_used_text\add(written used "int")
+            if: type = Literal\arena_spelled\system(arena "uint")
+                return: FoldCheck\written_used_text\add(written used "uint")
+            if: type = Literal\arena_spelled\system(arena "long")
+                return: FoldCheck\written_used_text\add(written used "long")
+            if: type = Literal\arena_spelled\system(arena "ulong")
+                return: FoldCheck\written_used_text\add(written used "ulong")
+            if: type = Literal\arena_spelled\system(arena "longlong")
+                return: FoldCheck\written_used_text\add(written used "longlong")
+            if: type = Literal\arena_spelled\system(arena "ulonglong")
+                return: FoldCheck\written_used_text\add(written used "ulonglong")
+            if: type = Literal\arena_spelled\system(arena "float")
+                return: FoldCheck\written_used_text\add(written used "float")
+            if: type = Literal\arena_spelled\system(arena "double")
+                return: FoldCheck\written_used_text\add(written used "double")
+            if: type = Literal\arena_spelled\system(arena "ldouble")
+                return: FoldCheck\written_used_text\add(written used "ldouble")
+            if: type = Literal\arena_spelled\system(arena "char")
+                return: FoldCheck\written_used_text\add(written used "char")
+            if: type = Literal\arena_spelled\system(arena "size_t")
+                return: FoldCheck\written_used_text\add(written used "size_t")
+            if: type = Types\arena_to_ref_lmx\decimal(arena)
+                return: FoldCheck\written_used_text\add(written used "decimal")
+            return: FoldCheck\written_used_text\add(written used "?")
+    ---
+    written_used_text:
+        written :@char
+        used :size_t
+        const: text :@char
+        return: size_t
+        # a word written at used, its length returned past it
+        add:
+            count :size_t Memory\text\measure(text)
+            Memory\destination_source_count\copy(written + used text count)
+            return: used + count
+    ---
+end: FoldCheck

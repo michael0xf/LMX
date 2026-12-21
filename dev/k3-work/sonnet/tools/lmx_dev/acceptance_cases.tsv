@@ -18,17 +18,9 @@ parser_set	parser_set.lm2	ParserSetCheck\run	0
 parser_service	parser_service.lm2	ParserServiceCheck\run	0	
 printer	printer.lm2	PrinterCheck\run	0	
 parser_random	parser_random.lm2	ParserRandomCheck\run	0	
-binding	binding.lm2	BindingCheck\run	0	
-binding_draft	binding_draft.lm2	BindingDraftCheck\run	0	
-expression	expression.lm2	ExpressionCheck\run	0	
-expression_draft	expression_draft.lm2	ExpressionDraftCheck\run	0	
 actual_attempt	actual_attempt.lm2	ActualAttemptCheck\run	0	
-binding_find_compat	binding_find_compat.lm2	BindingFindCompatCheck\run	0	
-typing	typing.lm2	TypingCheck\run	0	
-static	static.lm2	StaticCheck\run	0	
 graph_tables	graph_tables.lm2	GraphTablesCheck\run	0	
 arrays	arrays.lm2	ArrayCheck\run	0	
-s3a_machine	s3a_machine.lm2	S3aMachineCheck\run	0	
 array_commit	array_commit.lm2	ArrayCommitCheck\run	0	
 array_snapshot	array_snapshot.lm2	ArraySnapshotCheck\run	0	
 array_snapshot_reason	array_snapshot_reason.lm2	ArraySnapshotReasonCheck\run	0	
@@ -38,7 +30,6 @@ mail	mail.lm2	MailCheck\run	0
 memory	memory.lm2	MemoryCheck\run	0	
 ownership	ownership.lm2	OwnershipCheck\run	0	
 name_identity	name_identity.lm2	NameIdentityCheck\run	0	
-data_contract	data_contract.lm2	DataContractCheck\run	0	
 names_index	names_index.lm2	NamesIndexCheck\run	0	
 child	child.lm2	ChildCheck\run	0	
 callback	callback.lm2	CallbackCheck\check\run	0	

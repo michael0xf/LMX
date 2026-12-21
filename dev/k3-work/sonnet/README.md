@@ -1,6 +1,6 @@
 # sonnet — files on top of main (BASE)
 
-Written against BASE (8df88c0af). Step 1 and step 2 of the leaving of the old road are on main (67a690eb3, d8bbe80d0). The folder holds, verified by generations EQUAL and the texts of the program EQUAL, natives before/after (against pure main), and the acceptance by the tool:
+Written against BASE (8df88c0af); steps 3 and 4 are one folder. Step 1 and step 2 of the leaving of the old road are on main (67a690eb3, d8bbe80d0). The folder holds, verified by generations EQUAL and the texts of the program EQUAL, natives before/after (against pure main), and the acceptance by the tool:
 
 **Step 3 — the old lowering leaves, with Haiku's B taken as it stands (`GONE` lists the paths):**
 
@@ -10,6 +10,12 @@ Written against BASE (8df88c0af). Step 1 and step 2 of the leaving of the old ro
 - `bootstrap/check_kernel_draft.py`: the `--lowered` route (`run_lowered`, `LOWERED_ONLY`, `keep_cases`, the case `lower_case` as translator) and the cases whose tests left are out; `batch_fork.py` and `tests/test_*.py` of the bootstrap follow (the three tests of `run_lowered` are removed; the family example is `array`). The Python driver tests that were red on main before this (`test_fixture_inventory` and others: their temp root has no `lmx-dev/kernel-3`) are kept red as they are.
 - `.github/workflows/c99-macos.yml` is deleted: both its steps and its execute job rode the draft translator (`--case lower_case`, `c99.py --p5`, the draft's `translation-entries.txt`); nothing of it stands on the ordinary route.
 - Haiku's B (`dev/k3-work/haiku/B`): `l1_emit_expr`, `l1_emit_stmt`, `l1_emit_fn`, `l1_unit` and the tests `l1_emit_fn`, `flat_unit_probe`, `definition_collision_check`, as they stand.
+
+**Step 4 — the Binding chain leaves (`GONE`; closes proof 4):**
+
+- kernel: `binding`, `binding_control`, `expression`, `extent`, `typing`, `operator_registry`; `operand.lm2` loses its one method that read the table through a `BindingWalk` (`walk_operation_row_to_int`); `layout.lm2` loses 25 records only these used (`BindingWalk`, `BindingData`, `BindingResult`, ..., `ExpressionWalk`, `RegistryTable`, `RegistryRow`, `KernelRootMark`) and the field `bound :@BindingResult` of `ExpressionSign`.
+- tests: `binding`, `binding_draft`, `binding_find_compat`, `binding_find_fault`, `binding_name_fault`, `data_contract`, `expression`, `expression_draft`, `typing`, `s3a_machine`, `static` (the test; the module `Static` stays), `p6_binding_dump`, `onepass_check`, `helper_gates` and the reference texts `binding-reference.txt`, `expression-reference.txt`, `s3a-machine-reference.txt`. The helpers that live tests still used (the cursor over a reference file, the bytes a name or a text adds, the head of a TYPE as the references write it) are the new `tests/reference_text.lm2` (module `ReferenceText`); `fold`, `forms`, `walk_check` call it; `names_index` loses its section 7 (the marks of the old registry).
+- `bootstrap/check_kernel_draft.py`: the nine case lines and the three fixture lines of the removed tests; `acceptance_cases.tsv`: the nine cases (54 left).
 
 **Before step 3, not yet on main (all in the share 9f1b98438 and after):**
 

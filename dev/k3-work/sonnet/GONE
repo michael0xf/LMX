@@ -34,3 +34,28 @@ lmx-dev/kernel-3/tests/l1_callee.lm2
 lmx-dev/kernel-3/tests/definition_unreached_check.lm2
 # the workflow of the macOS cross-build rode the draft translator (check_kernel_draft.py --case lower_case, c99.py --p5 and the translation-entries of the draft): nothing of it stands on the ordinary route; both its steps and the execute job die with it
 .github/workflows/c99-macos.yml
+
+# step 4: the Binding chain (Binding, BindingControl, Expression, Extent, Typing, OperatorRegistry), the tests of it and their reference texts
+lmx-dev/kernel-3/kernel/binding.lm2
+lmx-dev/kernel-3/kernel/binding_control.lm2
+lmx-dev/kernel-3/kernel/expression.lm2
+lmx-dev/kernel-3/kernel/extent.lm2
+lmx-dev/kernel-3/kernel/typing.lm2
+lmx-dev/kernel-3/kernel/operator_registry.lm2
+lmx-dev/kernel-3/tests/binding.lm2
+lmx-dev/kernel-3/tests/binding_draft.lm2
+lmx-dev/kernel-3/tests/binding_find_compat.lm2
+lmx-dev/kernel-3/tests/binding_find_fault.lm2
+lmx-dev/kernel-3/tests/binding_name_fault.lm2
+lmx-dev/kernel-3/tests/data_contract.lm2
+lmx-dev/kernel-3/tests/expression.lm2
+lmx-dev/kernel-3/tests/expression_draft.lm2
+lmx-dev/kernel-3/tests/typing.lm2
+lmx-dev/kernel-3/tests/s3a_machine.lm2
+lmx-dev/kernel-3/tests/static.lm2
+lmx-dev/kernel-3/tests/p6_binding_dump.lm2
+lmx-dev/kernel-3/tests/onepass_check.lm2
+lmx-dev/kernel-3/tests/helper_gates.lm2
+lmx-dev/kernel-3/tests/binding-reference.txt
+lmx-dev/kernel-3/tests/expression-reference.txt
+lmx-dev/kernel-3/tests/s3a-machine-reference.txt

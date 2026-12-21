@@ -173,7 +173,7 @@ ParserOutputCheck:
             return: depth_graph()
         # each sample is read by the Reader, and its graph, printed by GraphDump, is compared with the structure the grammar gives: 2.8.1 (each {...} after a word
         # is a Mix mark, a separate document), 6.1 (the scope \ is a value of its own), 5.5 (the square brackets of an expression are a square). A sample the
-        # grammar refuses (`<` and `>` are binary signs with no left operand: trees and heads) is checked for its refusal, 207. literals and records (Luna's slice)
+        # operations refuse is checked for its refusal (heads: 34, `>` waits for its right operand when its bracket closes; the mark after `>` stays among the fields, LMX_grammar 2.8.1); trees is accepted, and its graph is checked, the marks standing as the grammar places them. literals and records (Luna's slice)
         # and depth (a Mix mark beside an operation, 15.12: the placement is open) keep their P0 sections until their owners decide
         samples:
             @char:
@@ -189,13 +189,18 @@ ParserOutputCheck:
                 calls_expected
                 squares_expected
                 paths_expected
+                trees_expected
             words := "D{ x{ a + b } p \\ field f{ g ( ) ( a b ) } }"
             literals := "D{ x{ 5 0x1f 010 10U 1.5 'c' L'd' \"a\\nb\" } }"
             calls := "D{ f{ a ,, c } g{ } h{ a b } }"
             squares := "D{ x{ [ 1 2 ] } y{ a [ i ] } }"
             records := "D{ int{ x 5 } int{ n - 5 } char{ c 'a' } int{ u } @@int{ pp } @{ q } lmx{ m } < [ 2 ] int >{ a } < [ ] char >{ s \"ab\" } }"
+            # A declared place settles only where its TYPE admits the value in range; an out-of-range value stays as
+            # written. GraphDump writes a declaration record as its Frame, so these refused cases also stay as written.
             trees := "D{ int{ x f{ } } @char{ s \"ab\" } < [ ] int >{ a [ 1 2 ] } char{ c 300 } uint{ v - 1 } bool{ b 2 } @int{ p 0 } }"
             heads := "D{ @Model{ m } < [ n + 1 ] int >{ a } }"
+            # the graph of trees: `<` takes @char and the empty square, `>` takes int and char, the marks stay among the fields (LMX_grammar 2.8.1)
+            trees_expected := "structure fields=2\n  atom \"D\"\n  MIX structure fields=13\n    atom \"int\"\n    MIX structure fields=3\n      atom \"x\"\n      atom \"f\"\n      MIX structure fields=0\n    frame head=\"<\" body=structure fields=2\n      frame head=\"@\" body=structure fields=1\n        atom \"char\"\n      Square structure fields=0\n    MIX structure fields=2\n      atom \"s\"\n      atom \"\"ab\"\"\n    frame head=\">\" body=structure fields=2\n      atom \"int\"\n      atom \"char\"\n    MIX structure fields=2\n      atom \"a\"\n      Square structure fields=2\n        atom \"1\"\n        atom \"2\"\n    MIX structure fields=2\n      atom \"c\"\n      atom \"300\"\n    atom \"uint\"\n    MIX structure fields=1\n      frame head=\"-\" body=structure fields=2\n        atom \"v\"\n        atom \"1\"\n    atom \"bool\"\n    MIX structure fields=2\n      atom \"b\"\n      atom \"2\"\n    frame head=\"@\" body=structure fields=1\n      atom \"int\"\n    MIX structure fields=2\n      atom \"p\"\n      atom \"0\"\n"
             paths := "D{ a \\ b{ 1 } }"
             words_expected := "structure fields=2\n  atom \"D\"\n  MIX structure fields=7\n    atom \"x\"\n    MIX structure fields=1\n      frame head=\"+\" body=structure fields=2\n        atom \"a\"\n        atom \"b\"\n    atom \"p\"\n    atom \"\\\"\n    atom \"field\"\n    atom \"f\"\n    MIX structure fields=3\n      atom \"g\"\n      structure fields=0\n      structure fields=2\n        atom \"a\"\n        atom \"b\"\n"
             calls_expected := "structure fields=2\n  atom \"D\"\n  MIX structure fields=6\n    atom \"f\"\n    MIX structure fields=3\n      atom \"a\"\n      PositionalSkip atom \"\"\n      atom \"c\"\n    atom \"g\"\n    MIX structure fields=0\n    atom \"h\"\n    MIX structure fields=2\n      atom \"a\"\n      atom \"b\"\n"
@@ -211,9 +216,11 @@ ParserOutputCheck:
                 return: 13
             if: named_text\matches("records" records) = 0
                 return: 14
-            if: sample_refused\matches(arena "trees" trees 207) = 0
+            if: sample_graph\matches(arena "trees" trees trees_expected) = 0
                 return: 15
-            if: sample_refused\matches(arena "heads" heads 207) = 0
+            # the operations' own rule, by its message «an operation waits for its second operand when its bracket or line closes» (code 34; the mark rule uses
+            # the same number for `){` and `}{` only, not for a sign): `>` has no right operand, and the same with the mark after it passed over
+            if: sample_refused\matches(arena "heads" heads 34) = 0
                 return: 16
             if: sample_graph\matches(arena "paths" paths paths_expected) = 0
                 return: 18
@@ -251,11 +258,21 @@ ParserOutputCheck:
                 return: 28
             if: literal_slot\is(x 0U "decimal" "int") = 0 || literal_slot\is(x 1U "hex" "int") = 0 || literal_slot\is(x 2U "octal" "int") = 0
                 return: 21
-            if: literal_slot\is(x 3U "decimal" "uint") = 0 || literal_slot\is(x 4U "decimal" "double") = 0
+            # 1.5 moved with the one constructor (the lead, 21 December): a bare decimal fraction is the exact
+            # record of the table's row 4, whose family is decimal and whose carrier is the decimal TYPE itself.
+            # 10U keeps the typed record the suffix names: a suffix names a TYPE and keeps its own record
+            # (literal.lm2 typed, the suffix paths), so the old assertion here stands
+            if: literal_slot\is(x 3U "decimal" "uint") = 0 || literal_slot\is(x 4U "decimal" "decimal") = 0
                 return: 22
             if: literal_slot\is(x 5U "quoted" "char") = 0 || literal_slot\is(x 6U "quoted" "wchar_t") = 0
                 return: 23
-            if: ((cast: (@int) slot_value\at(x 1U)))@ != 31 || ((cast: (@int) slot_value\at(x 2U)))@ != 8 || ((cast: (@double) slot_value\at(x 4U)))@ != 1.5
+            # the exact record of 1.5 holds its number in the 16 bytes (the sign at 0, the decimal exponent at
+            # 4, the coefficient at 8), read through Numbers' accessor; the integer records of 0x1f and 010 keep
+            # the machine bytes of their carriers
+            exact_negative :int 0
+            exact_coefficient :ulonglong 0ULL
+            exact_exponent :int 0
+            if: ((cast: (@int) slot_value\at(x 1U)))@ != 31 || ((cast: (@int) slot_value\at(x 2U)))@ != 8 || Numbers\arena_record_to_int\exact(arena slot_value\at(x 4U) @exact_negative @exact_coefficient @exact_exponent) = 0 || exact_negative != 0 || exact_coefficient != 15ULL || exact_exponent != -1
                 return: 24
             string :@KernelLmx (cast: (@KernelLmx) slot_value\at(x 7U))
             if: Records\value\type_of((cast: (@byte) string)) != Types\arena_to_ref_lmx\characters(arena) || length(string) != 3U || parent(string) != x
@@ -359,12 +376,25 @@ ParserOutputCheck:
                 addresses := ["@int{ p - 1 }" "@int{ p 1.5 }" "@int{ p x }" "@int{ p @i }" "@int{ p \"ab\" }" "@char{ s L\"ab\" }" "@{ q \"ab\" }"]
             # an extent that is no integer literal, an element no Array holds, a string of another length or element
             []@char:
-                extents := ["< [ n ] int >{ k }" "< [ - 1 ] int >{ k }" "< [ 2.0 ] int >{ k }" "< [ ] void >{ z }"]
+                extents := ["< [ n ] int >{ k }" "< [ - 1 ] int >{ k }" "< [ ] void >{ z }"]
                 strings := ["< [ 3 ] char >{ t \"ab\" }" "< [ ] int >{ a \"ab\" }" "< [ ] char >{ s 'a' }"]
             # elements that are no admitted literals, too few or many, rows among elements and rows against an extent
             squares :[]@char ["< [ ] int >{ a [ 1 b ] }" "< [ ] int >{ a [ 1 - ] }" "< [ ] uchar >{ a [ 300 ] }" "< [ 3 ] int >{ a [ 1 2 ] }" "< [ ] @ int >{ s [ \"a\" ] }" "int{ a [ 1 ] }" "< [ 2 ] [ 3 ] int >{ m [ [ 1 2 ] [ 3 4 ] [ 5 6 ] ] }" "< [ 2 ] [ 2 ] int >{ m [ [ 1 2 ] 3 4 ] }" "< [ 2 ] [ 2 ] int >{ m [ [ 1 2 ] [ 3 ] ] }"]
             if: listed\trees(expressions) = 0 || listed\trees(shapes) = 0 || listed\trees(values) = 0 || listed\trees(extents) = 0 || listed\trees(strings) = 0 || listed\trees(addresses) = 0 || listed\trees(squares) = 0
                 return: 51
+            # ARRAY_STORAGE 1.2: the exact value 2.0 is the finite nonnegative integer 2, so the TYPE is [2]int.
+            decimal_axis :@byte slot_text\first("< [ 2.0 ] int >{ k }")
+            if: decimal_axis = 0
+                Platform\text_code\line("< [ 2.0 ] int >{ k }" 72)
+                return: 72
+            decimal_axis_type :@KernelLmx Records\value\type_of(decimal_axis)
+            decimal_axis_fields :@KernelTypeFields (cast: (@KernelTypeFields) decimal_axis_type\storage)
+            if: decimal_axis_fields\family != Types\arena_to_ref_lmx\characters(arena) || length((cast: (@KernelLmx) decimal_axis)) != 2U
+                Platform\text_code\line("< [ 2.0 ] int >{ k }" 72)
+                return: 72
+            if: Arrays\arena_description\dense(arena decimal_axis_type) != Types\arena_to_ref_lmx\integer(arena)
+                Platform\text_code\line("< [ 2.0 ] int >{ k }" 73)
+                return: 73
             # a Frame after a \ ends a path and declares nothing
             stepped :@KernelLmx text_to_ref_lmx\structure("p \\ int{ x 5 }")
             if: stepped = 0 || length(stepped) != 3U || Records\value\type_of((cast: (@byte) slot_value\at(stepped 2U))) != Types\arena_to_ref_lmx\structure(arena)
@@ -580,7 +610,13 @@ ParserOutputCheck:
                     expected := Types\arena_to_ref_lmx\octal(arena)
                 if: Memory\left_right\compare(family "quoted") = 0
                     expected := Types\arena_to_ref_lmx\quoted(arena)
-                return: type_fields\family = expected && (type_fields\target)@ = spelled\system(target) && (Names\arena_slot\lookup(arena, (cast: (@@) structure\storage) + position) = 0) = (expected = Types\arena_to_ref_lmx\quoted(arena))
+                target_type :@KernelLmx spelled\system(target)
+                # the decimal TYPE is the carrier of the exact record and names itself; it is no row of the
+                # system TYPEs table (types.lm2 spelling_at: the 33 machine names and lmx), so the spelled
+                # table does not hold it and the target compares against the family root itself
+                if: Memory\left_right\compare(target "decimal") = 0
+                    target_type := Types\arena_to_ref_lmx\decimal(arena)
+                return: type_fields\family = expected && (type_fields\target)@ = target_type && (Names\arena_slot\lookup(arena, (cast: (@@) structure\storage) + position) = 0) = (expected = Types\arena_to_ref_lmx\quoted(arena))
         ---
         atom_slot:
             structure :@KernelLmx

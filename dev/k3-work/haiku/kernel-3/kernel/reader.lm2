@@ -1789,6 +1789,9 @@ Reader:
                     if: text[k] = '{'
                         return: Reader\state_code_at_message\refuse(state 99 k "form not written yet: a mark inside a quoted text")
                     k := k + 1U
+                # a word glued after the closing run is a missing separator (code 18)
+                if: after < closing_stop && Text\value\is_word_byte(text[after]) != 0
+                    return: Reader\state_code_at_message\refuse(state 18 after "missing separator")
                 if: after < closing_stop && Text\value\is_field_space(text[after]) = 0 && text[after] != ',' && text[after] != ';' && text[after] != ')' && text[after] != ']' && text[after] != '}'
                     return: Reader\state_code_at_message\refuse(state 99 after "form not written yet: a quoted text glued to what follows it")
                 if: Reader\state_quoted_value_to_int\triple(state at after run quote) != 0
@@ -1813,6 +1816,9 @@ Reader:
                 if: text[i] = 0
                     return: Reader\state_code_at_message\refuse(state 30 i "NUL byte outside raw text and comments")
                 i := i + 1U
+            # a word glued after the quoted text is a missing separator (code 18)
+            if: past < stop && Text\value\is_word_byte(text[past]) != 0
+                return: Reader\state_code_at_message\refuse(state 18 past "missing separator")
             if: past < stop && Text\value\is_field_space(text[past]) = 0 && text[past] != ',' && text[past] != ';' && text[past] != ')' && text[past] != ']' && text[past] != '}'
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a quoted text glued to what follows it")
             state\at := past

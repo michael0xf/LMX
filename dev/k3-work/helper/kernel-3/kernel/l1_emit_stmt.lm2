@@ -60,6 +60,9 @@ L1EmitStmt:
         no_name:
             return: "a cell of a statement has no name"
         ---
+        typed_value:
+            return: "a value of a typed block comes by := (int: item := value), or in the single form (item :int value)"
+        ---
         no_value:
             return: "an assignment has no value after its :="
         ---
@@ -77,9 +80,6 @@ L1EmitStmt:
         ---
         control_missing:
             return: "an L1 jump target is not declared in its function"
-        ---
-        control_binding:
-            return: "L1 control statements in a unit need its L1 binding context"
         ---
         control_context:
             return: "the L1 control statement has no reconstructible lexical context"
@@ -290,8 +290,8 @@ L1EmitStmt:
                     else:
                         if: step\check(part_name) != 0
                             if: previous = 0
-                                word\add("*")
-                                previous := 3
+                                # a leading \ starts from lexical scope (LMX_grammar.en.md:1110): not written here; the dereference is the postfix @
+                                refusal\refuse(L1EmitExpr\rule\lexical_scope(), part_name)
                             else:
                                 if: previous = 1
                                     word\add("->")
@@ -379,14 +379,15 @@ L1EmitStmt:
                 if: deref_head != 0
                     word\add(")")
             word\add(" = ")
-            value_text :@char L1EmitExpr\expr_text(arena := arena, operations := operations, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := source, from := op + 1U, take := end + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+            # the value is the one cell after the := (the Reader gives it as one cell of the list): the statement ends after that cell
+            value_text :@char L1EmitExpr\expr_text(arena := arena, operations := operations, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := source, from := op + 1U, take := op + 2U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
             if: value_text = 0
                 failed := 1
                 return: end + 1U
             word\add(value_text)
             Memory\address\free(value_text)
             word\add(";\n")
-            return: end + 1U
+            return: op + 2U
     ---
     # whether binding's log classes the cell as a declaration (section 7s): a head that names a TYPE of the records, such as a door
     # c.timespec with its layout record among the roots of the walk, makes the cell a declaration, as a system TYPE head does. 0 without a log
@@ -473,13 +474,26 @@ L1EmitStmt:
                             value := inside
                             value_from := 0U
                 else:
+                    # a typed block under a pointer TYPE (`@int: item := value`): its cells are the group of the Frame that holds the name
+                    @KernelLmx: typed_group := L1Graph\written_group\of(arena := arena, cell := cell)
+                    if: typed_group != 0
+                        value := typed_group
                     first :@@ L1Graph\slot_at\address(value 0U)
-                    variable := L1Graph\cell_name\lookup(arena first)
+                    if: L1Graph\assign_sign\is(arena first) != 0
+                        # int: item := value: the name is the target of the :=, and its second cell is the value
+                        variable := L1Graph\assign_target\of(arena first)
+                        value := first@
+                        value_from := 1U
+                        has_value := 1
+                    else:
+                        variable := L1Graph\cell_name\lookup(arena first)
+                        # a cell after the name that is no := is no value of a typed block (the value comes by := or in the single form)
+                        if: L1Graph\slots\count(value) > 1U
+                            refusal\refuse(rule\typed_value(), variable)
+                            return: 1
                     if: variable = 0
                         refusal\refuse(rule\no_name(), name)
                         return: 1
-                    if: L1Graph\slots\count(value) > 1U
-                        has_value := 1
             else:
                 typed := 1
                 if: declared != 0
@@ -614,32 +628,17 @@ L1EmitStmt:
                 return: 0
             return: Memory\left_right_count\compare(left\storage right\storage length(left)) = 0
     ---
+    # the control head of a statement (section 7m): a name that a declaration or a member of the method's Structure holds is reserved. The
+    # check reads the graph alone: the method's code is callee_root, and no binding is read; a block without a method has no check
     control_context_check:
         source :@KernelLmx
         slot :@@
         name :@KernelLmx
         return: int
         run:
-            # Unitless block_text remains a low-level statement-printer API.
             if: callee_root = 0
                 return: 0
-            if: calls = 0 || calls\arena != arena || calls\roots = 0 || calls\declarations != unit_declarations
-                return: refusal\refuse(rule\control_binding(), name)
-            if: Records\value\type_of((cast: (@byte) calls\roots)) != Types\arena_to_ref_lmx\structure(arena)
-                return: refusal\refuse(rule\control_binding(), name)
-            roots :@@ (cast: (@@) calls\roots\storage)
-            i :size_t 0U
-            held :int 0
-            while: i < length(calls\roots)
-                if: (cast: (@KernelLmx) roots[i]) = callee_root
-                    held := 1
-                    break
-                i := i + 1U
-            if: held = 0
-                return: refusal\refuse(rule\control_binding(), name)
-            collision :int BindingControl\walk_code_list_slot_name_live_to_int\visible(calls list source slot name 0)
-            if: collision = -1
-                return: refusal\refuse(rule\memory(), 0)
+            collision :int L1Graph\control_visible\visible(arena := arena, code := callee_root, list := source, slot := slot, name := name)
             if: collision < 0
                 return: refusal\refuse(rule\control_context(), name)
             if: collision != 0
@@ -702,6 +701,28 @@ L1EmitStmt:
             return: 0
     ---
     # one statement of the list from index at to end, written at the indentation; the index after it is returned
+    # an operand that is no value (`x :=`): a cell with no name whose TYPE is neither a number, a text, a quoted constant nor a group.
+    # The Reader gives the empty operand of a := sign such a cell, of the uninitialized TYPE (L1_spec section 7l)
+    # an operand that is no value (`x :=`): a cell with no name whose TYPE is an absent family, the kernel's placeholder for a value that is
+    # not written (absent_size, absent_pointer). The Reader gives the empty operand of a := sign such a cell (L1_spec section 7l)
+    empty_operand:
+        arena :@KernelArena
+        cell :@@
+        return: int
+        test:
+            if: cell = 0
+                return: 1
+            @KernelLmx: value := cell@
+            if: value = 0
+                return: 1
+            kind :@KernelLmx Records\value\type_of((cast: (@byte) value))
+            if: kind = 0
+                return: 1
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) kind\storage)
+            if: fields\family = Types\arena_to_ref_lmx\absent_size(arena) || fields\family = Types\arena_to_ref_lmx\absent_pointer(arena)
+                return: 1
+            return: 0
+    ---
     statement_at:
         source :@KernelLmx
         size_t: at end
@@ -709,6 +730,25 @@ L1EmitStmt:
         run:
             cell :@@ L1Graph\slot_at\address(source at)
             name :@KernelLmx L1Graph\cell_name\lookup(arena cell)
+            # an := sign with no value (`x :=`): its second child must be an operand; an empty one is refused by its rule
+            if: name != 0 && name_is\check(name ":=") != 0
+                @KernelLmx: sign_group := cell@
+                size_t: sign_count := 0U
+                if: sign_group != 0 && Records\value\type_of((cast: (@byte) sign_group)) = Types\arena_to_ref_lmx\structure(arena)
+                    sign_count := L1Graph\slots\count(sign_group)
+                if: sign_count < 2U
+                    refusal\refuse(rule\no_value(), name)
+                    failed := 1
+                    return: at + 1U
+                value_cell :@@ L1Graph\slot_at\address(sign_group 1U)
+                if: L1Graph\cell_name\lookup(arena value_cell) = 0 && empty_operand\test(arena := arena, cell := value_cell) != 0
+                    refusal\refuse(rule\no_value(), name)
+                    failed := 1
+                    return: at + 1U
+            # an operation statement that the Builder names by its sign (the Frame of `x := a + b` is named `:=`): the table of the operations decides it
+            if: name != 0 && name_is\check(name ":=") != 0 && L1Graph\operation_use\use(arena operations cell) != 0
+                spaces\add()
+                return: operation_statement\body(source := source, at := at, end := end)
             if: name = 0
                 # an operation statement (CORE, one-pass reader): the Frame of a sign, such as `x := a + b`, is one unnamed cell, written as an expression
                 if: L1Graph\operation_use\use(arena operations cell) != 0
@@ -908,14 +948,16 @@ L1EmitStmt:
         size_t: at end
         return: size_t
         body:
-            statement_text :@char L1EmitExpr\expr_text(arena := arena, operations := operations, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := source, from := at, take := end + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+            # a statement of the list is the cell at its index (the Reader gives each statement as one cell of the list):
+            # the expression is that cell alone, and the statement after it begins at the next index
+            statement_text :@char L1EmitExpr\expr_text(arena := arena, operations := operations, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := source, from := at, take := at + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
             if: statement_text = 0
                 failed := 1
-                return: end + 1U
+                return: at + 1U
             word\add(statement_text)
             Memory\address\free(statement_text)
             word\add(";\n")
-            return: end + 1U
+            return: at + 1U
     ---
     block_text:
         if: list = 0 || last < first

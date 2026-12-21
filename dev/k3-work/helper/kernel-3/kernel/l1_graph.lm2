@@ -119,9 +119,11 @@ L1Graph:
         # Structure named by the variable (the table, by its address) whose first cell is the head of the TYPE, `:T`, and then what it is given (`b :@Point 0` is
         # `b{ :@Point 0 }`). A bare `TYPE: name` is a Frame headed by its TYPE. The writers below read all three through declaration_cell, declaration_head,
         # declaration_name and declaration_type, never by the shape of one of them.
+        # IN THIS THREAD, BY THE ONE READER (the lead, 20 December): the text is read here and the clean graph is made in the arena given,
+        # with no parser service and no second Thread. The graph is the one the parser service built before: the two routes were compared
+        # cell by cell (tests/l1_two_routes.lm2) and give the same cells, apart from the operand Frames and the streams of the old reader
         source:
-            graph :@KernelLmx sys.fromLmx(arena text)
-            return: graph
+            return: L1Graph\arena_bytes_count\read(arena, (cast: (@char) text\storage), length(text))
     ---
     cell_name:
         arena :@KernelArena
@@ -298,6 +300,37 @@ L1Graph:
     ---
     # System-typed records are named on their slot, and so is a single declaration of one cell (its Structure is named by the variable); other
     # declarations name their first child.
+    # a typed block whose name comes by := (`int: item := value`): its first cell is the := sign, whose group holds the target
+    # and the value. is tells that sign (two cells); of gives the target, the first cell of its group
+    assign_sign:
+        arena :@KernelArena
+        cell :@@
+        return: int
+        is:
+            if: cell = 0
+                return: 0
+            @KernelLmx: sign := cell@
+            if: sign = 0 || Records\value\type_of((cast: (@byte) sign)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            @KernelLmx: sign_name := L1Graph\cell_name\lookup(arena cell)
+            if: sign_name = 0 || L1Graph\head_equals\same(arena sign_name ":=") = 0
+                return: 0
+            if: L1Graph\slots\count(sign) != 2U
+                return: 0
+            return: 1
+    ---
+    assign_target:
+        arena :@KernelArena
+        cell :@@
+        return: @KernelLmx
+        of:
+            if: cell = 0
+                return: 0
+            @KernelLmx: sign := cell@
+            if: sign = 0
+                return: 0
+            return: L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(sign 0U))
+    ---
     declaration_name:
         arena :@KernelArena
         cell :@@
@@ -309,13 +342,21 @@ L1Graph:
                 return: L1Graph\cell_name\lookup(arena cell)
             if: cell@ != 0 && Builder\arena_place_declared_to_ref_lmx\head(arena cell 0) != 0
                 return: L1Graph\cell_name\lookup(arena cell)
+            # a pointer TYPE over the Frame that holds the name (`@c.FILE: f`): the name is the first cell of that Frame
+            @KernelLmx: pointer_named := L1Graph\written_name\of(arena := arena, cell := cell)
+            if: pointer_named != 0
+                return: pointer_named
             value :@KernelLmx cell@
             if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
                 return: 0
             first :size_t L1Graph\first_active\index(arena value 0U)
             if: first >= L1Graph\slots\count(value)
                 return: 0
-            return: L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(value first))
+            first_cell :@@ L1Graph\slot_at\address(value first)
+            # a typed block whose name comes by := (`int: item := value`): the name is the target of that sign
+            if: L1Graph\assign_sign\is(arena first_cell) != 0
+                return: L1Graph\assign_target\of(arena first_cell)
+            return: L1Graph\cell_name\lookup(arena first_cell)
     ---
     # the number of pointer steps of a TYPE: 1 for @int, 0 for int
     type_pointer_depth:
@@ -346,4 +387,208 @@ L1Graph:
                     return: current
                 current := (cast: (@KernelLmx) (fields\target)@)
             return: current
+    ---
+    # the written TYPE of a cell that a result names: the run of pointer marks, then the word or the door it names. The reader gives
+    # each `@` as a Frame of its own, with the next level as its operand, so the cell of `@T` is named `@` and holds `T`; the old form
+    # gives `@T` as one word. steps gets the number of marks; the result is the word after them, or 0 for a bare `@` (a pointer to void)
+    written_type:
+        arena :@KernelArena
+        cell :@@
+        steps :@size_t
+        return: @KernelLmx
+        read:
+            size_t: depth := 0U
+            current :@@ cell
+            while: depth < 16U
+                if: current = 0
+                    steps@ := depth
+                    return: 0
+                name :@KernelLmx L1Graph\cell_name\lookup(arena current)
+                if: name = 0
+                    steps@ := depth
+                    return: 0
+                marks :size_t L1Graph\pointer_depth\leading(arena name)
+                if: marks = 0U
+                    steps@ := depth
+                    return: name
+                if: marks < length(name)
+                    steps@ := depth + marks
+                    return: Names\arena_bytes_count\intern(arena, (cast: (@char) name\storage) + marks, length(name) - marks)
+                depth := depth + marks
+                @KernelLmx: value := current@
+                if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
+                    steps@ := depth
+                    return: 0
+                first :size_t L1Graph\first_active\index(arena value 0U)
+                if: first >= L1Graph\slots\count(value)
+                    steps@ := depth
+                    return: 0
+                current := L1Graph\slot_at\address(value first)
+            steps@ := depth
+            return: 0
+    ---
+    # the declared name of a TYPE that a pointer heads over a Frame (`@c.FILE: f`: the pointer over the Frame `c.FILE`, which holds the name `f`):
+    # the first cell of that Frame; 0 where the cell is no pointer over a Frame, so the other readers keep their own rules
+    written_group:
+        arena :@KernelArena
+        cell :@@
+        return: @KernelLmx
+        of:
+            if: cell = 0
+                return: 0
+            first_name :@KernelLmx L1Graph\cell_name\lookup(arena cell)
+            if: first_name = 0 || L1Graph\pointer_depth\leading(arena first_name) = 0U
+                return: 0
+            size_t: depth := 0U
+            current :@@ cell
+            while: depth < 16U
+                if: current = 0
+                    return: 0
+                name :@KernelLmx L1Graph\cell_name\lookup(arena current)
+                if: name = 0
+                    return: 0
+                marks :size_t L1Graph\pointer_depth\leading(arena name)
+                if: marks = 0U
+                    word_value :@KernelLmx current@
+                    if: word_value = 0 || Records\value\type_of((cast: (@byte) word_value)) != Types\arena_to_ref_lmx\structure(arena)
+                        return: 0
+                    word_first :size_t L1Graph\first_active\index(arena word_value 0U)
+                    if: word_first >= L1Graph\slots\count(word_value)
+                        return: 0
+                    return: word_value
+                if: marks < length(name)
+                    return: 0
+                depth := depth + marks
+                mark_value :@KernelLmx current@
+                if: mark_value = 0 || Records\value\type_of((cast: (@byte) mark_value)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                mark_first :size_t L1Graph\first_active\index(arena mark_value 0U)
+                if: mark_first >= L1Graph\slots\count(mark_value)
+                    return: 0
+                current := L1Graph\slot_at\address(mark_value mark_first)
+            return: 0
+    ---
+    # the name of a typed block that a pointer TYPE stands over (`@c.FILE: f`, `@int: item := value`): the first cell of the Frame
+    # that holds the name, or the target of its :=; 0 where the cell is no such block
+    written_name:
+        arena :@KernelArena
+        cell :@@
+        return: @KernelLmx
+        of:
+            @KernelLmx: group := L1Graph\written_group\of(arena := arena, cell := cell)
+            if: group = 0
+                return: 0
+            first :size_t L1Graph\first_active\index(arena group 0U)
+            if: first >= L1Graph\slots\count(group)
+                return: 0
+            first_cell :@@ L1Graph\slot_at\address(group first)
+            if: L1Graph\assign_sign\is(arena first_cell) != 0
+                return: L1Graph\assign_target\of(arena first_cell)
+            return: L1Graph\cell_name\lookup(arena first_cell)
+    ---
+    # the visibility of a control name at a statement, from the graph alone (section 7m): a name is visible when a declaration before the
+    # statement names it, in its list and in the enclosing blocks up to the method (each block read up to the cell that holds the block
+    # below it), or when a member of the Structure that holds the method has that name (the old lookup started from that group)
+    # 1 visible, 0 absent, -2 invalid
+    control_visible:
+        arena :@KernelArena
+        code :@KernelLmx
+        list :@KernelLmx
+        slot :@@
+        name :@KernelLmx
+        return: int
+        visible:
+            if: arena = 0 || code = 0 || list = 0 || slot = 0 || name = 0
+                return: -2
+            if: control_rooted\of(code := code, list := list) = 0
+                return: -2
+            @KernelLmx: current := list
+            limit :@@ slot
+            reached :int 0
+            size_t: hops := 0U
+            while: current != 0 && hops < 64U
+                count :size_t L1Graph\slots\count(current)
+                at :size_t 0U
+                while: at < count
+                    cell :@@ L1Graph\slot_at\address(current at)
+                    if: cell = limit
+                        break
+                    @KernelLmx: declared := control_declared\of(arena := arena, cell := cell)
+                    if: declared != 0 && control_same\test(a := declared, b := name) != 0
+                        return: 1
+                    at := at + 1U
+                if: current = code
+                    reached := 1
+                    break
+                @KernelLmx: parent := current\parent
+                if: parent = 0
+                    return: -2
+                holder :@@ 0
+                held :size_t 0U
+                while: held < L1Graph\slots\count(parent)
+                    pcell :@@ L1Graph\slot_at\address(parent held)
+                    pvalue :@KernelLmx pcell@
+                    if: pvalue = current
+                        holder := pcell
+                        break
+                    held := held + 1U
+                if: holder = 0
+                    return: -2
+                limit := holder
+                current := parent
+                hops := hops + 1U
+            if: reached = 0
+                return: -2
+            @KernelLmx: holds := code\parent
+            if: holds != 0
+                members :size_t L1Graph\slots\count(holds)
+                member :size_t 0U
+                while: member < members
+                    mcell :@@ L1Graph\slot_at\address(holds member)
+                    if: control_same\test(a := L1Graph\cell_name\lookup(arena mcell), b := name) != 0
+                        return: 1
+                    member := member + 1U
+            return: 0
+    ---
+    # the name a cell declares, for a declaration only (a typed declaration or a typed block); a call or a statement declares nothing
+    control_declared:
+        arena :@KernelArena
+        cell :@@
+        return: @KernelLmx
+        of:
+            if: cell = 0
+                return: 0
+            if: L1Graph\declaration_type\record(arena cell) = 0 && L1Graph\declaration_cell\is(arena cell) = 0
+                return: 0
+            return: L1Graph\declaration_name\lookup(arena cell)
+    ---
+    control_same:
+        a :@KernelLmx
+        b :@KernelLmx
+        return: int
+        test:
+            if: a = 0 || b = 0 || length(a) != length(b)
+                return: 0
+            if: Memory\left_right_count\compare((cast: (@char) a\storage) (cast: (@char) b\storage) length(a)) != 0
+                return: 0
+            return: 1
+    ---
+    # the chain of parents from list reaches the method group code without a cycle (the rooted check of the binding control)
+    control_rooted:
+        code :@KernelLmx
+        list :@KernelLmx
+        return: int
+        of:
+            @KernelLmx: slow := list, fast := list
+            while: slow != code
+                if: slow = 0
+                    return: 0
+                slow := slow\parent
+                if: fast != 0
+                    fast := fast\parent
+                if: fast != 0
+                    fast := fast\parent
+                if: slow != 0 && slow = fast && slow != code
+                    return: 0
+            return: 1
     ---

@@ -109,19 +109,9 @@ FormsCheck:
             if: declarations_graph = 0 || methods_graph = 0
                 Platform\text\line("the lowered text is not read by L1Graph")
                 return: 0
-            group_cell :@@ L1Graph\slot_at\address(methods_graph 0U)
-            group_value :@KernelLmx group_cell@
-            members :size_t L1Graph\slots\count(group_value)
-            method_cell :@@ L1Graph\slot_at\address(group_value members - 1U)
-            method_value :@KernelLmx method_cell@
-            work :@BindingWork (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
-            if: work = 0
-                return: 0
-            if: Binding\work_method\add(work method_value) < 0
-                return: 0
             rule :@char 0
             culprit :@KernelLmx 0
-            unit :@char L1Unit\write(arena := arena, declarations := declarations_graph, methods := methods_graph, source := "forms.lm2", work := work, refused_rule := @rule, refused_node := @culprit)
+            unit :@char L1Unit\write(arena := arena, declarations := declarations_graph, methods := methods_graph, source := "forms.lm2", every := 1, refused_rule := @rule, refused_node := @culprit)
             if: unit = 0
                 Platform\text\line("L1Unit refused the form:")
                 if: rule != 0

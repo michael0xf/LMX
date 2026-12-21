@@ -159,7 +159,8 @@ Reader:
             if: seen = Reader\shape\item
                 return: Reader\state_run_first_indent_stop_end_to_int\item(state began first indent stop end)
             pending :@ReadList Reader\state_to_ref_list\bracket(state)
-            if: pending != 0
+            # a blank line inside a Mix mark does not end the mark: `blank` closes the blocks down to it (LMX_grammar 2.8.1)
+            if: pending != 0 && (pending\closer != '}' || seen != Reader\shape\blank)
                 return: Reader\state_list_seen_to_int\unfinished(state pending seen)
             if: Reader\state_run_limit_level_first_fenced_to_int\place(state began state\at 0U 0U 0) != 0
                 return: 1
@@ -177,12 +178,6 @@ Reader:
             while: list != 0 && list\kind != Reader\kind\bracket
                 list := list\below
             return: list
-        # the innermost Mix mark that is open (a bracket that waits for a }), 0 where none is
-        mark:
-            list :@ReadList state\open
-            while: list != 0 && (list\kind != Reader\kind\bracket || list\closer != '}')
-                list := list\below
-            return: list
     ---
     state_list_seen_to_int:
         state :@ReadState
@@ -191,10 +186,10 @@ Reader:
         return: int
         # A bracket is open where the form ends: a blank line (grammar 14: the block completes up to the root, and an unclosed bounded form is an error at that boundary: code 5 at the
         # blank line, which names the opening sign), a line that is not deeper than the line the bracket opened on, or the end of the text (code 5 at its opening sign). A Mix mark that
-        # holds fields is read over one line only: that is not written yet.
+        # stays open over the next lines until its `}` (LMX_grammar 2.8.1); where the text ends with it open, it is code 31 at its opening sign.
         unfinished:
-            if: Reader\state_to_ref_list\mark(state) != 0
-                return: Reader\state_code_at_message\refuse(state 99 list\opened "form not written yet: a Mix mark that goes on over several lines")
+            if: list\closer = '}'
+                return: Reader\state_code_at_message\refuse(state 31 list\opened "unclosed Mix mark")
             if: seen = Reader\shape\blank
                 state\opener := list\opened + 1U
                 return: Reader\state_code_at_message\refuse(state 5 state\at "blank line inside an unclosed form (the opening delimiter is at ")
@@ -211,6 +206,11 @@ Reader:
         close:
             below :@ReadList list\below
             state\open := below
+            # a Mix mark gives back the columns of the lines outside it
+            if: list\kind = Reader\kind\bracket && list\closer = '}'
+                state\columns := list\outer_columns
+                state\column_count := list\outer_count
+                state\column_room := list\outer_room
             # an anonymous list that a line opened and that got no field writes nothing: its place goes
             if: list\kind = Reader\kind\anon && list\ops\root_count = 0U
                 return: drop()
@@ -607,7 +607,9 @@ Reader:
         # a blank line closes every list down to the root and starts the columns again; it adds no field
         blank:
             state\has_last := 0
-            while: state\open\below != 0
+            # the blocks close down to the innermost Mix mark that is open, or to the root (LMX_grammar 2.8.1: a blank line closes blocks to the local Mix root)
+            pending :@ReadList Reader\state_to_ref_list\bracket(state)
+            while: state\open != pending && state\open\below != 0
                 if: Reader\state_list_to_int\close(state state\open) != 0
                     return: 1
             # the roots written since the last blank line end a fragment: a semicolon parts what stands between two blank lines alone (grammar 2.3: a segment spans nonblank lines);
@@ -977,10 +979,8 @@ Reader:
         # (it ends the bracket, and with it the lists the bracket holds).
         level_of:
             bracket :@ReadList Reader\state_to_ref_list\bracket(state)
-            if: bracket != 0
-                if: Reader\state_to_ref_list\mark(state) != 0
-                    Reader\state_code_at_message\refuse(state 99 first "form not written yet: a Mix mark that goes on over several lines")
-                    return: -1
+            # a Mix mark measures its lines from column zero (LMX_grammar 2.8.1): no line of it is held to the column of the line it opened on
+            if: bracket != 0 && bracket\closer != '}'
                 opening :size_t state\columns[bracket\level - 1U]
                 if: state\text[first] = bracket\closer && indent >= opening
                     return: (cast: (int) bracket\level)
@@ -1076,9 +1076,8 @@ Reader:
                     # a leading mark counts as indentation: the item after the marks takes the level of its column, at the root too (grammar 2.8.1, LMX_grammar line 669);
                     # a level dot there is the dotted form, not written yet
                     size_t: item_at := Reader\state_leading_item_to_size_t\position(state first stop)
-                    if: item_at = 0U
-                        return: Reader\state_code_at_message\refuse(state 99 first "form not written yet: a Mix mark that goes on over several lines")
-                    if: item_at < stop
+                    # a leading mark that goes on over a later line is the item of its line (LMX_grammar 2.8.1): the line stands at its own column, and the mark is read as an open bracket
+                    if: item_at != 0U && item_at < stop
                         # the dots after the marks set the level, the mark counting for nothing there (LMX_grammar line 669: "in dotted notation the dots still determine the level")
                         dotted := Reader\state_level_dots_to_size_t\dots_count(state item_at stop)
                         if: dotted != 0U
@@ -1177,7 +1176,12 @@ Reader:
                 if: state\at >= stop
                     break
                 if: Scan\text_end_index_start_to_int\comment_at(text stop state\at) != 0
-                    return: Reader\state_at_stop_to_int\trailing(state state\at stop)
+                    if: Reader\state_at_stop_to_int\trailing(state state\at stop) != 0
+                        return: 1
+                    # a comment inside a Mix mark ends at the closing brace, which the loop reads next (LMX_grammar 648: within a Mix document `}` ends a line comment)
+                    if: state\at < stop
+                        continue
+                    return: 0
                 size_t: before := state\at
                 if: Reader\state_at_stop_to_int\element(state state\at stop) != 0
                     return: 1
@@ -1196,7 +1200,17 @@ Reader:
             home :@ReadList state\open
             while: home\kind = Reader\kind\body && home\line = state\line
                 home := home\below
-            return: Reader\state_list_text_count_to_int\comment(state home state\text + (at + 1U) stop - at - 1U)
+            # within a Mix document the closing `}` ends a line comment (LMX_grammar 648): inside a mark the comment stops at the first `}` of its line, which closes the mark
+            size_t: end_at := stop
+            held :@ReadList state\open
+            while: held != 0 && (held\kind != Reader\kind\bracket || held\closer != '}')
+                held := held\below
+            if: held != 0
+                end_at := at + 1U
+                while: end_at < stop && state\text[end_at] != '}'
+                    end_at := end_at + 1U
+            state\at := end_at
+            return: Reader\state_list_text_count_to_int\comment(state home state\text + (at + 1U) end_at - at - 1U)
         # the head of a square operation: the sign right after its [, an atom, or the head of a Frame when a colon is glued after it (`[*: 1:0]`); what follows it in the square
         # is square-level (element, piece): no word or number heads a Frame there
         square_head:
@@ -1348,12 +1362,27 @@ Reader:
                         head := key
             if: square = 0 && closing = ']'
                 square := 2
-            list :@ReadList Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\bracket head state\column_count)
+            # a Mix mark starts its own columns at column zero, its root at level 0 (LMX_grammar 2.8.1: levels inside braces are measured from column zero, not from the brace)
+            size_t: depth := state\column_count
+            if: closing = '}'
+                depth := 0U
+            list :@ReadList Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\bracket head depth)
             if: list = 0
                 return: 1
             list\closer := closing
             list\opened := at
             list\square := square
+            if: closing = '}'
+                list\outer_columns := state\columns
+                list\outer_count := state\column_count
+                list\outer_room := state\column_room
+                own :@size_t (cast: (@size_t) Arena\arena_count_alignment\allocate(state\scratch 8U * sizeof(size_t) sys.alignof(size_t)))
+                if: own = 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                own[0] := 0U
+                state\columns := own
+                state\column_count := 1U
+                state\column_room := 8U
             if: comment_mark != 0
                 if: Reader\state_list_text_count_to_int\comment(state list text + (at + 2U) comment_close - at - 2U) != 0
                     return: 1

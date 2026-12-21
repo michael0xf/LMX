@@ -1,13 +1,17 @@
 include: "<stddef.h>"
 include: "<stdint.h>"
 
-# The commands that the code kernel/graph_tool.lm2 writes calls: one call makes a cell, keeps it at its number, puts it into the slot of its
-# owner and names it. The cell is made by the constructors of the kernel alone (Records, Graph, Names, Types): a command stands here only
-# for what no one constructor of the kernel makes, a cell together with its place and its name.
-# values is the table of that code: the copy of the cell of a number stands at that number. A TYPE is named by its number: 0..32 the TYPE at
-# that offset of the namespace of the system TYPEs, in the canonical order of its spellings; 33..61 a primary, in the order of arena_held_index
-# below; from 100, the description the code holds at that number less 100. A name is the number of its spelling in the table names of that
-# code: 0 is no name. Every command gives 0 where the cell is made, kept, put and named, and 1 where any of it fails.
+# The commands that the code kernel/graph_tool.lm2 writes calls. A cell of a slot is made, kept at its number, put into the slot of its
+# owner and named by one command (a group whose name holds owner_slot_names_name_held_type). An object met by another route than a
+# slot (a parent, a pointer, a name) is made by a label of a group arena_values_held_type..., which answers it, and kept by one command.
+# The cell is made by the constructors of the kernel alone (Records, Graph, Names, Types, Arrays, Memory): a command stands here for
+# what no one constructor of the kernel makes, a cell together with its place and its name.
+# values is the table of that code: the copy of the object of a number stands
+# at that number and one: the root is the object of number 0. A TYPE is
+# named by its number: 0..32 the TYPE at that offset of the namespace of the system TYPEs, in the canonical order of its spellings; 33..61
+# a primary, in the order of arena_held_index below; from 100, the description the code holds at that number less 100. A name is the number
+# of its spelling in the table names of that code: 0 is no name. Every command gives 0 where the cell is made, kept, put and named, and 1
+# where any of it fails; a label that makes answers the cell or 0.
 GraphPut:
     import: @layout
     arena_held_index:
@@ -90,19 +94,78 @@ GraphPut:
         size_t: name
         made :@byte
         return: int
-        # a record made is kept at its number, put into the slot of the owner of that number and takes the name of number name
+        # a cell made is kept at its number, put into the slot of the owner of that number and takes the name of number name; the owner is a Structure of the primary TYPE, written as Graph writes one, or of another TYPE of the family, written in its place
         place:
             if: made = 0
                 return: 1
             holder :@KernelLmx (cast: (@KernelLmx) values[owner])
-            if: holder = 0
+            if: holder = 0 || slot >= length(holder)
                 return: 1
             values[number] := made
-            if: Graph\arena_owner_index_value\put(arena holder slot made) != 0
-                return: 1
+            if: Records\value\type_of((cast: (@byte) holder)) = Types\arena_to_ref_lmx\structure(arena)
+                if: Graph\arena_owner_index_value\put(arena holder slot made) != 0
+                    return: 1
+            else:
+                cells :@@ (cast: (@@) holder\storage)
+                cells[slot] := made
             if: name != 0U && Names\arena_address_record\bind(arena made (cast: (@KernelLmx) names[name])) != 0
                 return: 1
             return: 0
+        ---
+    arena_values_number_names_name_made:
+        arena :@KernelArena
+        values :@@
+        size_t: number
+        names :@@
+        size_t: name
+        made :@byte
+        return: int
+        # an object met by another route than a slot, made: kept at its number and named by number name
+        keep:
+            if: made = 0
+                return: 1
+            values[number] := made
+            if: name != 0U && Names\arena_address_record\bind(arena made (cast: (@KernelLmx) names[name])) != 0
+                return: 1
+            return: 0
+        ---
+    arena_values_number_names:
+        arena :@KernelArena
+        values :@@
+        size_t: number
+        names :@@
+        size_t: name
+        return: int
+        # an object that is a spelling, a text that names itself: the spelling of number name is the copy, kept at number number
+        spelling:
+            made :@byte (cast: (@byte) names[name])
+            if: made = 0
+                return: 1
+            values[number] := made
+            return: 0
+        ---
+    arena_values_number_name:
+        arena :@KernelArena
+        values :@@
+        size_t: number name
+        return: int
+        # the cell of number number takes for its name the Structure of number name, met as every object is
+        bind:
+            if: values[number] = 0 || values[name] = 0
+                return: 1
+            return: Names\arena_address_record\bind(arena (cast: (@) values[number]) (cast: (@KernelLmx) values[name]))
+        ---
+    arena_values_number_owner_slot_names_name:
+        arena :@KernelArena
+        values :@@
+        size_t: number owner slot
+        names :@@
+        size_t: name
+        return: int
+        # a cell that is a spelling, a text that names itself: the spelling of number name is the copy, kept, put and named
+        spelling:
+            made :@byte (cast: (@byte) names[name])
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
         ---
     arena_values_parent_count:
         arena :@KernelArena
@@ -110,13 +173,35 @@ GraphPut:
         parent :@KernelLmx
         count :size_t
         return: int
-        # the root of the copy, number 0: a Structure of count cells and that parent, made as Graph makes one
+        # the root of the copy, the object of number 0: a Structure of count cells and that parent, made as Graph makes one
         make:
             made :@KernelLmx Graph\arena_parent_count\create(arena parent count)
             if: made = 0
                 return: 1
-            values[0] := made
+            values[1] := made
             return: 0
+        ---
+    arena_values_held_type_parent_count:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        parent :@KernelLmx
+        count :size_t
+        return: @KernelLmx
+        # a Structure of the TYPE of number type, of count cells and that parent: made as Graph makes one, every cell a record of absence
+        structure:
+            made :@KernelLmx Records\arena_description_parent_count\create(arena GraphPut\arena_held_index\type(arena held type) parent count)
+            if: made = 0
+                return: 0
+            cells :@@ (cast: (@@) made\storage)
+            index :size_t 0U
+            while: index < count
+                cells[index] := Records\arena_description\fresh(arena Types\arena_to_ref_lmx\absent_pointer(arena))
+                if: cells[index] = 0
+                    return: 0
+                index := index + 1U
+            return: made
         ---
     arena_values_number_owner_slot_names_name_held_type_parent_count:
         arena :@KernelArena
@@ -131,75 +216,27 @@ GraphPut:
         return: int
         # a Structure that is the cell of the slot of the owner: made with its parent and count cells, as Graph makes one, then kept, put and named
         structure:
-            made :@KernelLmx Graph\arena_parent_count\create(arena parent count)
+            made :@KernelLmx GraphPut\arena_values_held_type_parent_count\structure(arena values held type parent count)
             if: made = 0
                 return: 1
             return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name (cast: (@byte) made))
         ---
-    arena_values_number_owner_slot_names_name_held_type:
+    arena_values_held_type_parent_text_count:
         arena :@KernelArena
         values :@@
-        size_t: number owner slot
-        names :@@
-        size_t: name
         held :@@
         size_t: type
-        return: int
-        # a word: a record of no bytes, whose identity is its address and its name
-        word:
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description\fresh(arena GraphPut\arena_held_index\type(arena held type)))
-        # a pointer that is null: a record of the pointer TYPE that holds no address
-        null:
-            empty :@ 0
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @empty))
-        ---
-    arena_values_number_owner_slot_names_name_held_type_target:
-        arena :@KernelArena
-        values :@@
-        size_t: number owner slot
-        names :@@
-        size_t: name
-        held :@@
-        size_t: type
-        size_t: target
-        return: int
-        # a cell met before: the copy of the cell of number target is put into the slot of the owner again and takes the name of number name
-        again:
-            made :@byte (cast: (@byte) values[target])
-            if: made = 0
-                return: 1
-            values[number] := made
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
-        # a pointer to the cell of number target: a record of the pointer TYPE that holds the address of the copy of that cell
-        pointer:
-            pointed :@ (cast: (@) values[target])
-            if: pointed = 0
-                return: 1
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @pointed))
-        ---
-    arena_values_number_owner_slot_names_name_held_type_character_count_text_offset:
-        arena :@KernelArena
-        values :@@
-        size_t: number owner slot
-        names :@@
-        size_t: name
-        held :@@
-        size_t: type character
-        count :size_t
+        parent :@KernelLmx
         text :@char
-        offset :size_t
-        return: int
-        # a pointer to the characters of a string a declaration gives it: the Array of count characters of the element TYPE of number character and
-        # of that fixed extent, made as Admission makes one for a pointer, with one zero past the extent, its characters those of the literal
-        # text; then the record of the pointer TYPE, which holds the address of its character number offset
-        terminated:
-            element :@KernelLmx GraphPut\arena_held_index\type(arena held character)
-            made :@KernelLmx Admission\arena_element_count\terminated(arena element count)
+        count :size_t
+        return: @KernelLmx
+        # a string of count characters: a record of the TYPE of number type, made as Records makes a string, whose bytes are those of the literal text
+        string:
+            made :@KernelLmx Records\arena_description_parent_count\create(arena GraphPut\arena_held_index\type(arena held type) parent count)
             if: made = 0
-                return: 1
-            Memory\destination_source_count\copy(made\storage text count * Types\item\bytes(element))
-            first :@ (cast: (@) ((cast: (@char) made\storage) + offset))
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @first))
+                return: 0
+            Memory\destination_source_count\copy(made\storage text count)
+            return: made
         ---
     arena_values_number_owner_slot_names_name_held_type_parent_text_count:
         arena :@KernelArena
@@ -213,13 +250,182 @@ GraphPut:
         text :@char
         count :size_t
         return: int
-        # a string of count characters: a record of the TYPE of number type, made as Records makes a string, whose bytes are those of the literal text
+        # a string that is the cell of the slot of the owner: made as Records makes a string, with that parent and the bytes of the literal text, then kept, put and named
         string:
-            made :@KernelLmx Records\arena_description_parent_count\create(arena GraphPut\arena_held_index\type(arena held type) parent count)
+            made :@KernelLmx GraphPut\arena_values_held_type_parent_text_count\string(arena values held type parent text count)
             if: made = 0
                 return: 1
-            Memory\destination_source_count\copy(made\storage text count)
             return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name (cast: (@byte) made))
+        ---
+    arena_values_held_type_parent_count_capacity_reserved:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        parent :@KernelLmx
+        count :size_t
+        capacity :size_t
+        reserved :int
+        return: @KernelLmx
+        # an Array of the TYPE of number type: of capacity elements and that parent, as Records makes one, its length count, the elements past the length zero; where reserved is not 0, the capacity is entered as the Arrays enter it
+        array:
+            description :@KernelLmx GraphPut\arena_held_index\type(arena held type)
+            made :@KernelLmx Records\arena_description_parent_count\create(arena description parent capacity)
+            if: made = 0
+                return: 0
+            made\length := count
+            bytes :size_t Types\item\bytes(Arrays\arena_description\dense(arena description))
+            if: capacity > count
+                Memory\destination_value_count\fill((cast: (@byte) made\storage) + count * bytes, 0, (capacity - count) * bytes)
+            if: reserved != 0 && Arrays\arena_item_capacity_count\put(arena made capacity count) != 0
+                return: 0
+            return: made
+        ---
+    arena_values_number_owner_slot_names_name_held_type_parent_count_capacity_reserved:
+        arena :@KernelArena
+        values :@@
+        size_t: number owner slot
+        names :@@
+        size_t: name
+        held :@@
+        size_t: type
+        parent :@KernelLmx
+        count :size_t
+        capacity :size_t
+        reserved :int
+        return: int
+        # an Array that is the cell of the slot of the owner: made with its parent, its count, its capacity and its reserve, then kept, put and named
+        array:
+            made :@KernelLmx GraphPut\arena_values_held_type_parent_count_capacity_reserved\array(arena values held type parent count capacity reserved)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name (cast: (@byte) made))
+        ---
+    arena_values_held_type:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        return: @byte
+        # a word: a record of no bytes, whose identity is its address and its name
+        word:
+            return: Records\arena_description\fresh(arena GraphPut\arena_held_index\type(arena held type))
+        # a pointer that is null: a record of the pointer TYPE that holds no address
+        null:
+            empty :@ 0
+            return: Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @empty)
+        ---
+    arena_values_number_owner_slot_names_name_held_type:
+        arena :@KernelArena
+        values :@@
+        size_t: number owner slot
+        names :@@
+        size_t: name
+        held :@@
+        size_t: type
+        return: int
+        # a word: a record of no bytes, whose identity is its address and its name, then kept, put and named
+        word:
+            made :@byte GraphPut\arena_values_held_type\word(arena values held type)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        # a pointer that is null: a record of the pointer TYPE that holds no address, then kept, put and named
+        null:
+            made :@byte GraphPut\arena_values_held_type\null(arena values held type)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_number_owner_slot_names_name_held_type_target:
+        arena :@KernelArena
+        values :@@
+        size_t: number owner slot
+        names :@@
+        size_t: name
+        held :@@
+        size_t: type
+        size_t: target
+        return: int
+        # a cell met before, by a slot or by another route: the copy of the cell of number target is put into the slot of the owner again and takes the name of number name
+        again:
+            made :@byte (cast: (@byte) values[target])
+            if: made = 0
+                return: 1
+            values[number] := made
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_held_type_target_offset:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        size_t: target offset
+        return: @byte
+        # a pointer to the byte at offset of the copy of the object or the record of number target: a record of the pointer TYPE that holds that address
+        pointer:
+            pointed :@ (cast: (@) values[target])
+            if: pointed = 0
+                return: 0
+            at :@ (cast: (@) ((cast: (@char) pointed) + offset))
+            return: Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @at)
+        ---
+    arena_values_number_owner_slot_names_name_held_type_target_offset:
+        arena :@KernelArena
+        values :@@
+        size_t: number owner slot
+        names :@@
+        size_t: name
+        held :@@
+        size_t: type
+        size_t: target offset
+        return: int
+        # a pointer to the byte at offset of the copy of the object or the record of number target: a record of the pointer TYPE that holds that address, then kept, put and named
+        pointer:
+            made :@byte GraphPut\arena_values_held_type_target_offset\pointer(arena values held type target offset)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_held_type_address:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        size_t: address
+        return: @byte
+        # a pointer whose address the copy keeps as it is: a record of the pointer TYPE that holds it
+        foreign:
+            source :@ (cast: (@) address)
+            return: Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @source)
+        ---
+    arena_values_number_owner_slot_names_name_held_type_address:
+        arena :@KernelArena
+        values :@@
+        size_t: number owner slot
+        names :@@
+        size_t: name
+        held :@@
+        size_t: type
+        size_t: address
+        return: int
+        # a pointer whose address the copy keeps as it is: a record of the pointer TYPE that holds it, then kept, put and named
+        foreign:
+            made :@byte GraphPut\arena_values_held_type_address\foreign(arena values held type address)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_held_type_schar_value:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        value :schar
+        return: @byte
+        # a record of the TYPE of number type that holds the schar value, made as Records makes one from the bytes of a value
+        put:
+            return: Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value)
         ---
     arena_values_number_owner_slot_names_name_held_type_schar_value:
         arena :@KernelArena
@@ -231,9 +437,23 @@ GraphPut:
         size_t: type
         value :schar
         return: int
-        # a record of the TYPE of number type that holds the schar value, made as Records makes one from the bytes of a value
+        # a record of the TYPE of number type that holds the schar value, made as Records makes one from the bytes of a value, then kept, put and named
         put:
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value))
+            made :@byte GraphPut\arena_values_held_type_schar_value\put(arena values held type value)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_held_type_uchar_value:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        value :uchar
+        return: @byte
+        # a record of the TYPE of number type that holds the uchar value, made as Records makes one from the bytes of a value
+        put:
+            return: Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value)
         ---
     arena_values_number_owner_slot_names_name_held_type_uchar_value:
         arena :@KernelArena
@@ -245,9 +465,23 @@ GraphPut:
         size_t: type
         value :uchar
         return: int
-        # a record of the TYPE of number type that holds the uchar value, made as Records makes one from the bytes of a value
+        # a record of the TYPE of number type that holds the uchar value, made as Records makes one from the bytes of a value, then kept, put and named
         put:
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value))
+            made :@byte GraphPut\arena_values_held_type_uchar_value\put(arena values held type value)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_held_type_short_value:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        value :short
+        return: @byte
+        # a record of the TYPE of number type that holds the short value, made as Records makes one from the bytes of a value
+        put:
+            return: Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value)
         ---
     arena_values_number_owner_slot_names_name_held_type_short_value:
         arena :@KernelArena
@@ -259,9 +493,23 @@ GraphPut:
         size_t: type
         value :short
         return: int
-        # a record of the TYPE of number type that holds the short value, made as Records makes one from the bytes of a value
+        # a record of the TYPE of number type that holds the short value, made as Records makes one from the bytes of a value, then kept, put and named
         put:
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value))
+            made :@byte GraphPut\arena_values_held_type_short_value\put(arena values held type value)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_held_type_ushort_value:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        value :ushort
+        return: @byte
+        # a record of the TYPE of number type that holds the ushort value, made as Records makes one from the bytes of a value
+        put:
+            return: Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value)
         ---
     arena_values_number_owner_slot_names_name_held_type_ushort_value:
         arena :@KernelArena
@@ -273,9 +521,23 @@ GraphPut:
         size_t: type
         value :ushort
         return: int
-        # a record of the TYPE of number type that holds the ushort value, made as Records makes one from the bytes of a value
+        # a record of the TYPE of number type that holds the ushort value, made as Records makes one from the bytes of a value, then kept, put and named
         put:
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value))
+            made :@byte GraphPut\arena_values_held_type_ushort_value\put(arena values held type value)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_held_type_int_value:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        value :int
+        return: @byte
+        # a record of the TYPE of number type that holds the int value, made as Records makes one from the bytes of a value
+        put:
+            return: Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value)
         ---
     arena_values_number_owner_slot_names_name_held_type_int_value:
         arena :@KernelArena
@@ -287,9 +549,23 @@ GraphPut:
         size_t: type
         value :int
         return: int
-        # a record of the TYPE of number type that holds the int value, made as Records makes one from the bytes of a value
+        # a record of the TYPE of number type that holds the int value, made as Records makes one from the bytes of a value, then kept, put and named
         put:
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value))
+            made :@byte GraphPut\arena_values_held_type_int_value\put(arena values held type value)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_held_type_uint_value:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        value :uint
+        return: @byte
+        # a record of the TYPE of number type that holds the uint value, made as Records makes one from the bytes of a value
+        put:
+            return: Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value)
         ---
     arena_values_number_owner_slot_names_name_held_type_uint_value:
         arena :@KernelArena
@@ -301,9 +577,23 @@ GraphPut:
         size_t: type
         value :uint
         return: int
-        # a record of the TYPE of number type that holds the uint value, made as Records makes one from the bytes of a value
+        # a record of the TYPE of number type that holds the uint value, made as Records makes one from the bytes of a value, then kept, put and named
         put:
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value))
+            made :@byte GraphPut\arena_values_held_type_uint_value\put(arena values held type value)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_held_type_long_value:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        value :long
+        return: @byte
+        # a record of the TYPE of number type that holds the long value, made as Records makes one from the bytes of a value
+        put:
+            return: Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value)
         ---
     arena_values_number_owner_slot_names_name_held_type_long_value:
         arena :@KernelArena
@@ -315,9 +605,23 @@ GraphPut:
         size_t: type
         value :long
         return: int
-        # a record of the TYPE of number type that holds the long value, made as Records makes one from the bytes of a value
+        # a record of the TYPE of number type that holds the long value, made as Records makes one from the bytes of a value, then kept, put and named
         put:
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value))
+            made :@byte GraphPut\arena_values_held_type_long_value\put(arena values held type value)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_held_type_ulong_value:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        value :ulong
+        return: @byte
+        # a record of the TYPE of number type that holds the ulong value, made as Records makes one from the bytes of a value
+        put:
+            return: Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value)
         ---
     arena_values_number_owner_slot_names_name_held_type_ulong_value:
         arena :@KernelArena
@@ -329,9 +633,23 @@ GraphPut:
         size_t: type
         value :ulong
         return: int
-        # a record of the TYPE of number type that holds the ulong value, made as Records makes one from the bytes of a value
+        # a record of the TYPE of number type that holds the ulong value, made as Records makes one from the bytes of a value, then kept, put and named
         put:
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value))
+            made :@byte GraphPut\arena_values_held_type_ulong_value\put(arena values held type value)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_held_type_longlong_value:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        value :longlong
+        return: @byte
+        # a record of the TYPE of number type that holds the longlong value, made as Records makes one from the bytes of a value
+        put:
+            return: Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value)
         ---
     arena_values_number_owner_slot_names_name_held_type_longlong_value:
         arena :@KernelArena
@@ -343,9 +661,23 @@ GraphPut:
         size_t: type
         value :longlong
         return: int
-        # a record of the TYPE of number type that holds the longlong value, made as Records makes one from the bytes of a value
+        # a record of the TYPE of number type that holds the longlong value, made as Records makes one from the bytes of a value, then kept, put and named
         put:
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value))
+            made :@byte GraphPut\arena_values_held_type_longlong_value\put(arena values held type value)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_held_type_ulonglong_value:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        value :ulonglong
+        return: @byte
+        # a record of the TYPE of number type that holds the ulonglong value, made as Records makes one from the bytes of a value
+        put:
+            return: Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value)
         ---
     arena_values_number_owner_slot_names_name_held_type_ulonglong_value:
         arena :@KernelArena
@@ -357,9 +689,23 @@ GraphPut:
         size_t: type
         value :ulonglong
         return: int
-        # a record of the TYPE of number type that holds the ulonglong value, made as Records makes one from the bytes of a value
+        # a record of the TYPE of number type that holds the ulonglong value, made as Records makes one from the bytes of a value, then kept, put and named
         put:
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value))
+            made :@byte GraphPut\arena_values_held_type_ulonglong_value\put(arena values held type value)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_held_type_size_value:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        value :size_t
+        return: @byte
+        # a record of the TYPE of number type that holds the size_t value, made as Records makes one from the bytes of a value
+        put:
+            return: Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value)
         ---
     arena_values_number_owner_slot_names_name_held_type_size_value:
         arena :@KernelArena
@@ -371,9 +717,23 @@ GraphPut:
         size_t: type
         value :size_t
         return: int
-        # a record of the TYPE of number type that holds the size_t value, made as Records makes one from the bytes of a value
+        # a record of the TYPE of number type that holds the size_t value, made as Records makes one from the bytes of a value, then kept, put and named
         put:
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value))
+            made :@byte GraphPut\arena_values_held_type_size_value\put(arena values held type value)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_held_type_ptrdiff_value:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        value :ptrdiff_t
+        return: @byte
+        # a record of the TYPE of number type that holds the ptrdiff_t value, made as Records makes one from the bytes of a value
+        put:
+            return: Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value)
         ---
     arena_values_number_owner_slot_names_name_held_type_ptrdiff_value:
         arena :@KernelArena
@@ -385,9 +745,23 @@ GraphPut:
         size_t: type
         value :ptrdiff_t
         return: int
-        # a record of the TYPE of number type that holds the ptrdiff_t value, made as Records makes one from the bytes of a value
+        # a record of the TYPE of number type that holds the ptrdiff_t value, made as Records makes one from the bytes of a value, then kept, put and named
         put:
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value))
+            made :@byte GraphPut\arena_values_held_type_ptrdiff_value\put(arena values held type value)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_held_type_intptr_value:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        value :intptr_t
+        return: @byte
+        # a record of the TYPE of number type that holds the intptr_t value, made as Records makes one from the bytes of a value
+        put:
+            return: Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value)
         ---
     arena_values_number_owner_slot_names_name_held_type_intptr_value:
         arena :@KernelArena
@@ -399,9 +773,23 @@ GraphPut:
         size_t: type
         value :intptr_t
         return: int
-        # a record of the TYPE of number type that holds the intptr_t value, made as Records makes one from the bytes of a value
+        # a record of the TYPE of number type that holds the intptr_t value, made as Records makes one from the bytes of a value, then kept, put and named
         put:
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value))
+            made :@byte GraphPut\arena_values_held_type_intptr_value\put(arena values held type value)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_held_type_uintptr_value:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        value :uintptr_t
+        return: @byte
+        # a record of the TYPE of number type that holds the uintptr_t value, made as Records makes one from the bytes of a value
+        put:
+            return: Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value)
         ---
     arena_values_number_owner_slot_names_name_held_type_uintptr_value:
         arena :@KernelArena
@@ -413,9 +801,23 @@ GraphPut:
         size_t: type
         value :uintptr_t
         return: int
-        # a record of the TYPE of number type that holds the uintptr_t value, made as Records makes one from the bytes of a value
+        # a record of the TYPE of number type that holds the uintptr_t value, made as Records makes one from the bytes of a value, then kept, put and named
         put:
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value))
+            made :@byte GraphPut\arena_values_held_type_uintptr_value\put(arena values held type value)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_held_type_wchar_value:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        value :wchar_t
+        return: @byte
+        # a record of the TYPE of number type that holds the wchar_t value, made as Records makes one from the bytes of a value
+        put:
+            return: Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value)
         ---
     arena_values_number_owner_slot_names_name_held_type_wchar_value:
         arena :@KernelArena
@@ -427,9 +829,23 @@ GraphPut:
         size_t: type
         value :wchar_t
         return: int
-        # a record of the TYPE of number type that holds the wchar_t value, made as Records makes one from the bytes of a value
+        # a record of the TYPE of number type that holds the wchar_t value, made as Records makes one from the bytes of a value, then kept, put and named
         put:
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value))
+            made :@byte GraphPut\arena_values_held_type_wchar_value\put(arena values held type value)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_held_type_int8_value:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        value :int8_t
+        return: @byte
+        # a record of the TYPE of number type that holds the int8_t value, made as Records makes one from the bytes of a value
+        put:
+            return: Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value)
         ---
     arena_values_number_owner_slot_names_name_held_type_int8_value:
         arena :@KernelArena
@@ -441,9 +857,23 @@ GraphPut:
         size_t: type
         value :int8_t
         return: int
-        # a record of the TYPE of number type that holds the int8_t value, made as Records makes one from the bytes of a value
+        # a record of the TYPE of number type that holds the int8_t value, made as Records makes one from the bytes of a value, then kept, put and named
         put:
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value))
+            made :@byte GraphPut\arena_values_held_type_int8_value\put(arena values held type value)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_held_type_uint8_value:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        value :uint8_t
+        return: @byte
+        # a record of the TYPE of number type that holds the uint8_t value, made as Records makes one from the bytes of a value
+        put:
+            return: Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value)
         ---
     arena_values_number_owner_slot_names_name_held_type_uint8_value:
         arena :@KernelArena
@@ -455,9 +885,23 @@ GraphPut:
         size_t: type
         value :uint8_t
         return: int
-        # a record of the TYPE of number type that holds the uint8_t value, made as Records makes one from the bytes of a value
+        # a record of the TYPE of number type that holds the uint8_t value, made as Records makes one from the bytes of a value, then kept, put and named
         put:
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value))
+            made :@byte GraphPut\arena_values_held_type_uint8_value\put(arena values held type value)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_held_type_int16_value:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        value :int16_t
+        return: @byte
+        # a record of the TYPE of number type that holds the int16_t value, made as Records makes one from the bytes of a value
+        put:
+            return: Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value)
         ---
     arena_values_number_owner_slot_names_name_held_type_int16_value:
         arena :@KernelArena
@@ -469,9 +913,23 @@ GraphPut:
         size_t: type
         value :int16_t
         return: int
-        # a record of the TYPE of number type that holds the int16_t value, made as Records makes one from the bytes of a value
+        # a record of the TYPE of number type that holds the int16_t value, made as Records makes one from the bytes of a value, then kept, put and named
         put:
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value))
+            made :@byte GraphPut\arena_values_held_type_int16_value\put(arena values held type value)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_held_type_uint16_value:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        value :uint16_t
+        return: @byte
+        # a record of the TYPE of number type that holds the uint16_t value, made as Records makes one from the bytes of a value
+        put:
+            return: Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value)
         ---
     arena_values_number_owner_slot_names_name_held_type_uint16_value:
         arena :@KernelArena
@@ -483,9 +941,23 @@ GraphPut:
         size_t: type
         value :uint16_t
         return: int
-        # a record of the TYPE of number type that holds the uint16_t value, made as Records makes one from the bytes of a value
+        # a record of the TYPE of number type that holds the uint16_t value, made as Records makes one from the bytes of a value, then kept, put and named
         put:
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value))
+            made :@byte GraphPut\arena_values_held_type_uint16_value\put(arena values held type value)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_held_type_int32_value:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        value :int32_t
+        return: @byte
+        # a record of the TYPE of number type that holds the int32_t value, made as Records makes one from the bytes of a value
+        put:
+            return: Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value)
         ---
     arena_values_number_owner_slot_names_name_held_type_int32_value:
         arena :@KernelArena
@@ -497,9 +969,23 @@ GraphPut:
         size_t: type
         value :int32_t
         return: int
-        # a record of the TYPE of number type that holds the int32_t value, made as Records makes one from the bytes of a value
+        # a record of the TYPE of number type that holds the int32_t value, made as Records makes one from the bytes of a value, then kept, put and named
         put:
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value))
+            made :@byte GraphPut\arena_values_held_type_int32_value\put(arena values held type value)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_held_type_uint32_value:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        value :uint32_t
+        return: @byte
+        # a record of the TYPE of number type that holds the uint32_t value, made as Records makes one from the bytes of a value
+        put:
+            return: Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value)
         ---
     arena_values_number_owner_slot_names_name_held_type_uint32_value:
         arena :@KernelArena
@@ -511,9 +997,23 @@ GraphPut:
         size_t: type
         value :uint32_t
         return: int
-        # a record of the TYPE of number type that holds the uint32_t value, made as Records makes one from the bytes of a value
+        # a record of the TYPE of number type that holds the uint32_t value, made as Records makes one from the bytes of a value, then kept, put and named
         put:
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value))
+            made :@byte GraphPut\arena_values_held_type_uint32_value\put(arena values held type value)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_held_type_int64_value:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        value :int64_t
+        return: @byte
+        # a record of the TYPE of number type that holds the int64_t value, made as Records makes one from the bytes of a value
+        put:
+            return: Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value)
         ---
     arena_values_number_owner_slot_names_name_held_type_int64_value:
         arena :@KernelArena
@@ -525,9 +1025,23 @@ GraphPut:
         size_t: type
         value :int64_t
         return: int
-        # a record of the TYPE of number type that holds the int64_t value, made as Records makes one from the bytes of a value
+        # a record of the TYPE of number type that holds the int64_t value, made as Records makes one from the bytes of a value, then kept, put and named
         put:
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value))
+            made :@byte GraphPut\arena_values_held_type_int64_value\put(arena values held type value)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_held_type_uint64_value:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        value :uint64_t
+        return: @byte
+        # a record of the TYPE of number type that holds the uint64_t value, made as Records makes one from the bytes of a value
+        put:
+            return: Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value)
         ---
     arena_values_number_owner_slot_names_name_held_type_uint64_value:
         arena :@KernelArena
@@ -539,11 +1053,36 @@ GraphPut:
         size_t: type
         value :uint64_t
         return: int
-        # a record of the TYPE of number type that holds the uint64_t value, made as Records makes one from the bytes of a value
+        # a record of the TYPE of number type that holds the uint64_t value, made as Records makes one from the bytes of a value, then kept, put and named
         put:
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) @value))
+            made :@byte GraphPut\arena_values_held_type_uint64_value\put(arena values held type value)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
         ---
-    arena_values_number_owner_slot_names_name_held_type_b0_b1_b2_b3:
+    arena_values_held_typeb0_b1_b2_b3:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        size_t: b0 b1 b2 b3
+        return: @byte
+        # a real of 4 bytes given one by one, the least significant first, into a record that holds as many: the bytes of a real are all that a text of the language may not spell
+        real4:
+            bytes :@char (cast: (@char) Memory\count_size\allocate(4U 1U))
+            if: bytes = 0
+                return: 0
+            bytes[0] := (cast: (char) b0)
+            bytes[1] := (cast: (char) b1)
+            bytes[2] := (cast: (char) b2)
+            bytes[3] := (cast: (char) b3)
+            made :@byte Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) bytes)
+            if: made = 0
+                return: 0
+            Memory\address\free(bytes)
+            return: made
+        ---
+    arena_values_number_owner_slot_names_name_held_typeb0_b1_b2_b3:
         arena :@KernelArena
         values :@@
         size_t: number owner slot
@@ -553,36 +1092,25 @@ GraphPut:
         size_t: type
         size_t: b0 b1 b2 b3
         return: int
-        # a real of 4 bytes given one by one, the least significant first, into a record that holds as many: the bytes of a real are all that a text of the language may not spell
+        # a real of 4 bytes given one by one, the least significant first, into a record that holds as many: the bytes of a real are all that a text of the language may not spell, then kept, put and named
         real4:
-            bytes :@char (cast: (@char) Memory\count_size\allocate(4U 1U))
-            if: bytes = 0
-                return: 1
-            bytes[0] := (cast: (char) b0)
-            bytes[1] := (cast: (char) b1)
-            bytes[2] := (cast: (char) b2)
-            bytes[3] := (cast: (char) b3)
-            made :@byte Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) bytes)
+            made :@byte GraphPut\arena_values_held_typeb0_b1_b2_b3\real4(arena values held type b 0   b 1   b 2   b 3)
             if: made = 0
                 return: 1
-            Memory\address\free(bytes)
             return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
         ---
-    arena_values_number_owner_slot_names_name_held_type_b0_b1_b2_b3_b4_b5_b6_b7:
+    arena_values_held_typeb0_b1_b2_b3_b4_b5_b6_b7:
         arena :@KernelArena
         values :@@
-        size_t: number owner slot
-        names :@@
-        size_t: name
         held :@@
         size_t: type
         size_t: b0 b1 b2 b3 b4 b5 b6 b7
-        return: int
+        return: @byte
         # a real of 8 bytes given one by one, the least significant first, into a record that holds as many: the bytes of a real are all that a text of the language may not spell
         real8:
             bytes :@char (cast: (@char) Memory\count_size\allocate(8U 1U))
             if: bytes = 0
-                return: 1
+                return: 0
             bytes[0] := (cast: (char) b0)
             bytes[1] := (cast: (char) b1)
             bytes[2] := (cast: (char) b2)
@@ -593,11 +1121,11 @@ GraphPut:
             bytes[7] := (cast: (char) b7)
             made :@byte Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) bytes)
             if: made = 0
-                return: 1
+                return: 0
             Memory\address\free(bytes)
-            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+            return: made
         ---
-    arena_values_number_owner_slot_names_name_held_type_b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15:
+    arena_values_number_owner_slot_names_name_held_typeb0_b1_b2_b3_b4_b5_b6_b7:
         arena :@KernelArena
         values :@@
         size_t: number owner slot
@@ -605,13 +1133,27 @@ GraphPut:
         size_t: name
         held :@@
         size_t: type
-        size_t: b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15
+        size_t: b0 b1 b2 b3 b4 b5 b6 b7
         return: int
+        # a real of 8 bytes given one by one, the least significant first, into a record that holds as many: the bytes of a real are all that a text of the language may not spell, then kept, put and named
+        real8:
+            made :@byte GraphPut\arena_values_held_typeb0_b1_b2_b3_b4_b5_b6_b7\real8(arena values held type b 0   b 1   b 2   b 3   b 4   b 5   b 6   b 7)
+            if: made = 0
+                return: 1
+            return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_values_held_typeb0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15:
+        arena :@KernelArena
+        values :@@
+        held :@@
+        size_t: type
+        size_t: b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15
+        return: @byte
         # a real of 16 bytes given one by one, the least significant first, into a record that holds as many: the bytes of a real are all that a text of the language may not spell
         real16:
             bytes :@char (cast: (@char) Memory\count_size\allocate(16U 1U))
             if: bytes = 0
-                return: 1
+                return: 0
             bytes[0] := (cast: (char) b0)
             bytes[1] := (cast: (char) b1)
             bytes[2] := (cast: (char) b2)
@@ -630,7 +1172,156 @@ GraphPut:
             bytes[15] := (cast: (char) b15)
             made :@byte Records\arena_description_source\write(arena GraphPut\arena_held_index\type(arena held type) bytes)
             if: made = 0
-                return: 1
+                return: 0
             Memory\address\free(bytes)
+            return: made
+        ---
+    arena_values_number_owner_slot_names_name_held_typeb0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15:
+        arena :@KernelArena
+        values :@@
+        size_t: number owner slot
+        names :@@
+        size_t: name
+        held :@@
+        size_t: type
+        size_t: b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15
+        return: int
+        # a real of 16 bytes given one by one, the least significant first, into a record that holds as many: the bytes of a real are all that a text of the language may not spell, then kept, put and named
+        real16:
+            made :@byte GraphPut\arena_values_held_typeb0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15\real16(arena values held type b 0   b 1   b 2   b 3   b 4   b 5   b 6   b 7   b 8   b 9   b 1 0   b 1 1   b 1 2   b 1 3   b 1 4   b 1 5)
+            if: made = 0
+                return: 1
             return: GraphPut\arena_values_number_owner_slot_names_name_made\place(arena values number owner slot names name made)
+        ---
+    arena_item_count:
+        arena :@KernelArena
+        item :@KernelLmx
+        count :size_t
+        return: int
+        # count elements of the Array item, from its first, are zero
+        zero:
+            description :@KernelLmx Records\value\type_of((cast: (@byte) item))
+            element :@KernelLmx Arrays\arena_description\dense(arena description)
+            if: element = 0 || count > length(item)
+                return: 1
+            Memory\destination_value_count\fill(item\storage 0 count * Types\item\bytes(element))
+            return: 0
+        ---
+    arena_item_count_text:
+        arena :@KernelArena
+        item :@KernelLmx
+        count :size_t
+        text :@char
+        return: int
+        # count elements of the Array item, from its first: the bytes of the literal text
+        elements:
+            description :@KernelLmx Records\value\type_of((cast: (@byte) item))
+            element :@KernelLmx Arrays\arena_description\dense(arena description)
+            if: element = 0 || count > length(item)
+                return: 1
+            return: Records\arena_description_place_source_count\put(arena element (cast: (@byte) item\storage) text count)
+        ---
+    arena_item_count_b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15:
+        arena :@KernelArena
+        item :@KernelLmx
+        size_t: count at
+        size_t: b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15
+        return: int
+        # count bytes (16 at most) of the Array item, at the byte at of its storage, given one by one: the bytes a literal cannot spell
+        bytes:
+            description :@KernelLmx Records\value\type_of((cast: (@byte) item))
+            element :@KernelLmx Arrays\arena_description\dense(arena description)
+            if: element = 0
+                return: 1
+            total :size_t length(item) * Types\item\bytes(element)
+            if: count > 16U || at > total || count > total - at
+                return: 1
+            given :@char (cast: (@char) Memory\count_size\allocate(16U 1U))
+            if: given = 0
+                return: 1
+            given[0] := (cast: (char) b0)
+            given[1] := (cast: (char) b1)
+            given[2] := (cast: (char) b2)
+            given[3] := (cast: (char) b3)
+            given[4] := (cast: (char) b4)
+            given[5] := (cast: (char) b5)
+            given[6] := (cast: (char) b6)
+            given[7] := (cast: (char) b7)
+            given[8] := (cast: (char) b8)
+            given[9] := (cast: (char) b9)
+            given[10] := (cast: (char) b10)
+            given[11] := (cast: (char) b11)
+            given[12] := (cast: (char) b12)
+            given[13] := (cast: (char) b13)
+            given[14] := (cast: (char) b14)
+            given[15] := (cast: (char) b15)
+            Memory\destination_source_count\copy((cast: (@byte) ((cast: (@char) item\storage) + at)) given count)
+            Memory\address\free(given)
+            return: 0
+        ---
+    arena_item_index:
+        arena :@KernelArena
+        item :@KernelLmx
+        size_t: index
+        return: int
+        # the element of number index of the Array item of pointers is a null pointer
+        element:
+            description :@KernelLmx Records\value\type_of((cast: (@byte) item))
+            element :@KernelLmx Arrays\arena_description\dense(arena description)
+            if: element = 0 || index >= length(item)
+                return: 1
+            empty :@ 0
+            place :@byte (cast: (@byte) ((cast: (@@) item\storage) + index))
+            return: Records\arena_value_source\assign(arena place @empty)
+        ---
+    arena_item_index_address:
+        arena :@KernelArena
+        item :@KernelLmx
+        size_t: index address
+        return: int
+        # the element of number index of the Array item of pointers is a pointer whose address the copy keeps as it is
+        element:
+            description :@KernelLmx Records\value\type_of((cast: (@byte) item))
+            element :@KernelLmx Arrays\arena_description\dense(arena description)
+            if: element = 0 || index >= length(item)
+                return: 1
+            kept :@ (cast: (@) address)
+            place :@byte (cast: (@byte) ((cast: (@@) item\storage) + index))
+            return: Records\arena_value_source\assign(arena place @kept)
+        ---
+    arena_item_index_target_offset:
+        arena :@KernelArena
+        values :@@
+        item :@KernelLmx
+        size_t: index target offset
+        return: int
+        # the element of number index of the Array item of pointers: a pointer to the byte at offset of the copy of the object or the record of number target
+        element:
+            description :@KernelLmx Records\value\type_of((cast: (@byte) item))
+            element :@KernelLmx Arrays\arena_description\dense(arena description)
+            if: element = 0 || index >= length(item)
+                return: 1
+            pointed :@ (cast: (@) values[target])
+            if: pointed = 0
+                return: 1
+            at :@ (cast: (@) ((cast: (@char) pointed) + offset))
+            place :@byte (cast: (@byte) ((cast: (@@) item\storage) + index))
+            return: Records\arena_value_source\assign(arena place @at)
+        ---
+    arena_axes_size_t_size_t_int:
+        arena :@KernelArena
+        axes :@KernelLmx
+        size_t: at extent
+        absent :int
+        return: int
+        # the axis at of the axes of an Array TYPE: an extent, a record of size; or, where absent is not 0, a record of absence, as the Arrays make them
+        axis:
+            cells :@@ (cast: (@@) axes\storage)
+            if: axes = 0 || at >= length(axes)
+                return: 1
+            if: absent != 0
+                cells[at] := Records\arena_description\fresh(arena Types\arena_to_ref_lmx\absent_size(arena))
+            else:
+                cells[at] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @extent)
+            return: (cast: (int) (cells[at] = 0))
         ---

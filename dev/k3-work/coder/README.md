@@ -22,7 +22,119 @@ binding of compiled methods comes after it). Its record is «THE TOOL» below. (
 message is the one of my share of 14:30 by my mistake; 7f7489522 has the same files and the right message. The same mistake once more at
 6a4bdeef1, the share of 21:40: its message is the one of the share before it; the share that follows has the right one. Lesson 44.)
 
-## THE TOOL AS IT STANDS (WIP, 21 December, 00:45: **green on the 43 sources it writes; one cell of the kernel's own graph open**)
+## THE TOOL: THE SECOND VERSION (WIP, 21 December, 02:25: **red**)
+
+**The order** (the lead, 00:5x, on the one open cell of the kernel's graph): «The open cell: write it now, but not as a case of Mix. The author's
+words are «точную копию исходного графа», so any object a cell of the graph points to is part of the graph, in the slots or not; a mark is an
+ordinary node (his words of today). The general form is the one your `values` table already has for cycles: an object is made when it is first
+met by any route (a slot, a parent, a pointer of a literal), and a reference to an object not made yet is filled after it is made. If the walk
+does not reach objects outside the slots, the walk is widened, once, for every pointer, not for this string. Then the 28 of the pair (composite
+names, Arrays, big digits) by the same rule. On the 49 MB: measure first; if TinyCC or the start are heavy, the commands shrink (one line for a
+run of cells of one kind), not the graph.» And (03:0x, on the three kinds of a TYPE description that types.lm2 names): «agreed on the TYPEs: a
+shared descriptor is interned again by its key (the same row, as the kernel itself does), a recipe or a local descriptor is an object the cell
+points at and is written as every object is. Share red now with what stands (v2 + the two mends), then hourly; the pair green, then
+generation 2's measure.» (02:1x.) And (01:2x, on a measure by the bootstrap): «the bootstrap is not the measure: the written code of the kernel's graph
+will be translated by our tool (generation 2), the one that is to remain. Measure the 49 MB class (and the per-file classes) with generation
+2's tool: its time, its peak, TinyCC on its C, the start. The bootstrap's 2400 s only says the bootstrap is slow, which we know. Keep the
+peak ≤ ~1 GB (ulimit -v) and say if it is not.»
+
+**The form as it is written** (`kernel/graph_tool.lm2`, 2,166 lines; `GraphPut` is made anew by a generator of the scratch,
+`kernel/graph_put.lm2`, 1,327 lines):
+
+- An object is met by any route that points at it: a slot (the walk of GraphWalk), a parent (`GraphTool\state_parent\number`), a name (a
+  Structure bound as the name of a cell: `GraphTool\state_number\named`), a pointer of a record (`GraphTool\state_pointed\resolve`). The tool
+  numbers the objects and the records of the graph in a table of its own (`state\cells`), each once, by the number of its first meeting: the
+  root is 0, and the copy of the object of number n stands at `values[n + 1]`. A cell the walk says is written into the slot of its owner; an
+  object met by another route takes the form that makes it and keeps it at its number (`arena_values_number_names_name_made\keep`, and the
+  forms `…_held_type_…` for a record); a Structure among them goes into a queue, and its cells are written after the walk into the method of
+  the root, by its owner and slot. A cell met before goes into its slot by
+  `arena_values_number_owner_slot_names_name_held_type_target\again(arena values n owner slot name target)`.
+- The ancestors of an object met by another route are met first, the outermost first (`GraphTool\state_lmx\chain`: the chain is walked, not
+  recursed).
+- A TYPE: a system TYPE or a primary by its number (0..61); a shared description by its number from 100, in the table `held`, made in
+  `types\fill` by `Types\…\intern(arena family bytes alignment target axes 0 0 0)`, its axes made anew by
+  `GraphPut\arena_axes_size_t_size_t_int\axis` where it holds any; the description of a Structure has that Structure for its target, and the
+  Structure is an object of the graph. The tool asks of each description that the interner finds it by its key (`Types\…\find`), as the
+  kernel's own `Types\arena_type_to_int\shared` does; a system TYPE ends the chain of the descriptions (it is no row).
+- The comparer of the tool, `GraphTool\arena_left_arena_right\alike(arena other left right @stopped @why @one @two)`: a graph and its copy
+  object by object — the length, the parent, the cells, the bytes of a string or an Array, a pointer by what it points at, the name, the TYPE
+  by what it holds (the family, the bytes, the alignment, the target, the axes); two objects met together keep their pair. 1 alike, 0 differs
+  (`why`: 2 the parent, 3 a cell, 4 the bytes, 5 a pointer, 6 the name, 7 the TYPE), -1 memory. So the second build needs no rule of the
+  pair's comparer.
+- The proof (`tests/graph_tool.lm2`): build 1 as before, and the census always on (a cell refused is counted by the number of its refusal;
+  the first three cells of each number are said); the second build (`GraphToolRun`, the last group of the file, written into it by
+  `mk_run_source.py` of the scratch) reads the sources again, builds each copy in the arena of its graph and compares, then in an arena of
+  its own, and compares there.
+
+**The state (02:12).** The kernel with the second version is translated by the Python bootstrap (157 s, 930,680 KiB at the peak; TinyCC 0.36
+s on a C of 129,748 lines; the native 1.94 s, 5,676 KiB). Build 1 on the 113 sources of the pair at cut 1, with the census on: **68 sources
+written whole** (the first version wrote 43), **3 refused in some cells** (pair_009, pair_013, pair_017), **42 passed over by the Reader**;
+the tool 95 ms; the code 645,237 bytes. **The pair is not green:** the second build (the comparer of the tool) has not run on the second
+version yet, and the three refusals are one class — every Array whose TYPE has axes (pair_013: `a :[2][2]int`, `b :[][2]int`, `g`; pair_017:
+two Arrays and one pointer record) is refused with 3: the tool asks that the interner finds the description by its key, and `find` gives 0 for
+these. The diagnostic run (02:19, the bootstrap 120.85 s / 930,904 KiB; for each cell refused it says what the kernel's own
+`Types\arena_type_to_int\shared` answers of its TYPE, what `find` gives for the key of it, how the tool reads the axes, and where the
+description stands) says the cause: the kernel says of each of these TYPEs that it is shared, and `find` gives the item itself; what refuses
+the cell is the tool's own reading of the axes: it knows a record of the axes for a size by the number 34, and `GraphTool\arena_item\kind`
+gives the `size` TYPE another number — by all evidence the number of its slot in the namespace of the system TYPEs (`size_t`), as it gives
+`int` 7 and not 38 (lesson 58; a line of the next run says it). The axes are to be read by identity (`Types\arena_to_ref_lmx\size`,
+`…\absent_size`). The third source shows one more fault of the tool: after the descriptions are numbered, it met the target of a pointer TYPE
+(the `char` the pointer points at, a system TYPE) as a Structure it describes; only a Structure (a target whose TYPE is the structure TYPE) is
+met so. Both mends and a run of both builds follow this share.
+
+The first run of the second version (01:40) died at pair_013 (exit 139) after nine sources written. Two faults of the tool, found at
+01:58–02:08:
+
+1. **The registers of a cell were those of the state.** The cell being written (its address, its name, its owner and slot, the offset of a
+   pointer) stood in five fields of the state, and an object met by another route in the middle of a command — the parent of an Array that no
+   slot of the walk had said yet — overwrote them with its own: the command then read the TYPE of that parent (`Types\item\bytes` of 0: the
+   crash). An object met by another route is now written by registers of its own, and the five are given back (`GraphTool\state_lmx\kept`
+   and `GraphTool\state_byte\lonely` keep them; the bodies are `GraphTool\state_lmx_object\kept` and `GraphTool\state_byte_record\lonely`).
+2. **A system TYPE is no description.** The chain of the descriptions a TYPE is built on went down into the target of the innermost one
+   without asking whether that is a system TYPE; it ends there now (a system TYPE is named by its number). A correction by reading: the
+   refusal of pair_009 stayed, its cause is the class above.
+
+**Not written yet:** the class above (an Array whose TYPE has axes); a recipe or a local descriptor as an object (the tool refuses it with
+3); the string with a mark of Mix inside it (text.lm2:36) by the general form: its Array has for its parent a Structure outside the slots,
+the CODE of the method. **After the pair:** the kernel's own graph by the second version (every cell, the census read), then the measure
+with the tool of generation 2.
+
+**Lessons of this portion:**
+
+72. The parser of the Python bootstrap reads a BLANK LINE between the groups of a file as the end of the package: the file is then several
+    top-level statements, and the bootstrap says «each bootstrap input needs one top-level package Structure» at 1:1, while the native
+    kernel-3 reader (MCP `check_file`) accepts the file. A file of the kernel has one blank line, after its include; none between two groups
+    and none inside one. (`top_count.py` of the scratch says how many top-level statements that parser sees in a file.)
+73. The bootstrap refuses a label that has the name of a formal of its group («repeated declarations require occurrence addressing outside the
+    bootstrap subset», `lmx-dev/bootstrap/model.py` 1396 and 1739): the labels `parent:` and `pointed:` are `given:` and `held:` now.
+    (`label_scan.py` of the scratch finds them before a run.)
+74. A formal named `parent` of a scalar TYPE is refused («graph access requires a ready terminal value; an uninitialized or computed
+    declaration has no such place»): the word `parent` is a graph access. The name is `above` now; a formal `parent :@KernelLmx` passes.
+75. Where a crash is to be found and the VM has no debugger: the C of the bootstrap is built once more by the pinned TinyCC with `-g`, with a
+    main of its own that takes the faults (SIGSEGV, SIGBUS), prints the address of the instruction, the address it touched and the words of
+    the stack that lie in the text of the program, and exits 139; `nm -n` gives the function of each address (`run_segv.sh`, `segv_main.c`
+    of the scratch). The main the bootstrap prints is `int main(void)`. The main of the wrapper is compiled apart: with `-Dmain=…` on the
+    command of both files the wrapper's own `main` is renamed too («defined twice»). A preload cannot do it: TinyCC keeps no constructor of
+    a shared object, and the natives are stripped.
+76. The fields of a state that say the cell being written are no stack: anything that may meet an object in their middle takes them by value
+    and gives them back.
+77. `Arrays\arena_description\dense` gives 0 for an Array whose element is a Structure or another Array TYPE, and `Types\item\bytes` of 0
+    dies. Ask first, as the kernel's own `Arrays\arena_description_parent_count_source\create` does.
+78. `Arena\arena_address\owns_value` says yes for an address inside the storage of an Array too (it looks at the eight bytes before only):
+    the storage of an Array is asked first (`Arena\arena_address_to_ref_KernelOwned\read`), as `GraphTool\state_pointed\resolve` does.
+79. The switch `anyway` is a file beside the scripts of the scratch: a run made while it stands is a measure, not a proof (the run of 01:40
+    had it on: «the code is written without the cells refused»). It stands for a measure only and goes at once after it.
+80. A list of sources given to `tool_go.sh` is in the form of the VM (`/mnt/c/…`): a path of Git Bash is «no list of sources».
+81. A text with a backslash that a script writes into a tracked file is a raw string: `\b` of a patch of this record became a backspace
+    (byte 8), and `tools/check_docs.py` of main stops on it («control bytes in tracked text»). Its scan goes before a share.
+82. In the VM a command with quotes or `$(…)` inside it is a script file under the scratch folder, run as `MSYS_NO_PATHCONV=1 wsl -d Ubuntu
+    -- sh /mnt/c/…/<script>`: an inline `sh -c '…'` loses them.
+83. The three sentences of 72–74 are the behaviour of the Python bootstrap, to be reported to its owner and not repaired here (the lead).
+84. `Platform\name\environment(name)` gives an empty text, not 0, for a variable that is set to nothing: `gate_boot3.sh` exports
+    `GT_ANYWAY="${GT_ANYWAY:-}"`, so from 00:35 on every run made without the switch was a measure (the code of a refused graph written
+    without the cells refused) and said so in its last line. The test reads a variable as named where it is set and not empty.
+
+## THE TOOL: THE FIRST VERSION AS IT STOOD (21 December, 00:45: **green on the 43 sources it writes; one cell of the kernel's own graph open**; superseded by the second version above)
 
 **The second build is through and green.** On the 113 sources of the pair (cut 1): build 1 (the bootstrap 94 s, 887 MiB at the peak; the tool
 13–16 ms) writes 43 classes (3,246 lines, 143,230 bytes), passes 42 sources over (the Reader refuses a single file) and refuses 28; build 2
@@ -62,7 +174,8 @@ a refusal name the cell by its place (`@634 > Text > value > is_word_byte > stru
 points at.
 
 **The second build on the kernel's graph** (cut 1, `GT_ANYWAY`: 49.4 MB of code translated by the Python bootstrap, TinyCC, the start in the
-same arena and in an arena of its own) **is running**; its numbers are in the next share. Before it the estimate: a command line holds
+same arena and in an arena of its own) **ended at the timeout of the bootstrap** (2400 s): it measures the bootstrap only («The runs»; the
+lead, 01:2x: the bootstrap is not the measure). The measure by the tool of generation 2 is still to be made. Before it the estimate: a command line holds
 about 25 cells, so the code of 246,446 commands is read as 6 millions of cells, 25 times the source it copies.
 
 **Next:** the numbers of the three cuts (0, 1, 2) and the three questions to the lead (the files of the snapshot: one class for the whole
@@ -78,7 +191,7 @@ the code the tool wrote, and each refusal is mended: (1) 22:55, `a continued bou
 closing parenthesis of a command, the `U` of two actuals and a space were not written; (2) 23:05, `vertical call actuals are outside the
 bootstrap subset`: the code of a group stood under a label `build:` while the group was called by its own name — the code of a group
 stands under a label and is called by it (`GraphBuilt_n
-ootuild`), as in the kernel; (3) 23:25, `an unreached CODE call`: the second
+oot\build`), as in the kernel; (3) 23:25, `an unreached CODE call`: the second
 build called `GraphBuilt_0…42` while a class is named by the number of its source (to 112). The run with the three is going. The numbers
 of the kernel's own graph are not measured yet. This section goes before the design of the first version («THE TOOL: THE FIRST DESIGN»
 below), which it supersedes.
@@ -614,6 +727,15 @@ sorted, joined by `;`, with no `;` at the end) and the Python bootstrap, which t
 - 21 December, 00:05–00:30: the kernel's own graph (119 files as one source), build 1: five runs, 104–144 s of the bootstrap, 0.91 GiB at
   the peak; the native 18–27 s, 225–260 MiB at the peak. The first four for the refusal and its diagnostics; the census: one `pointer`,
   one `parent`. The fifth (`anyway`): the code written, 49,447,637 bytes.
-- 21 December, 00:35: both builds on the kernel's own graph at cut 1, `anyway`: **running** when this was written.
+- 21 December, 23:46–00:29: both builds on the kernel's own graph at cut 1, `anyway` (`/tmp/k3-coder-gate/tool/kernel`): build 1 by the
+  bootstrap 146.94 s / 915,020 KiB, TinyCC 0.25 s, the native 29.24 s / 260,792 KiB; the code 499,518 lines, 49,447,637 bytes. Build 2 on
+  that code: the bootstrap stopped at its timeout (2400 s, 156,880 KiB): **the bootstrap is not the measure** (the lead, 01:2x).
+- 21 December, 00:40–00:54: the kernel's files one class each (119 classes, 690,552 lines; the greatest 6,188,894 bytes): build 1 by the
+  bootstrap 134.08 s / 914,968 KiB, the native 18.80 s / 132,992 KiB; build 2: the bootstrap ended by signal 15 at 1606.76 s, 4,020,324 KiB
+  (the limit of `ulimit -v`).
+- 21 December, 01:40: the second version, build 1 on the pair (the bootstrap 132.73 s / 929,656 KiB; TinyCC 0.21 s): died at pair_013
+  (signal 11), the native 0.26 s / 5,160 KiB.
+- 21 December, 02:05–02:12: the second version with the two mends, build 1 on the pair with the census (the bootstrap 157.13 s / 930,680
+  KiB; TinyCC 0.36 s; the native 1.94 s / 5,676 KiB): 68 written, 3 refused in some cells (3), 42 passed over.
 - Not run on the folder after 7c896d5ce: the generations (the kernel's files did not change); `WalkText\...` and Lower's texts byte for
   byte.

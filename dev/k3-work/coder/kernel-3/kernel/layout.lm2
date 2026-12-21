@@ -558,8 +558,9 @@ layout:
     # the tool that writes a graph as the code that builds its copy at work (kernel/graph_tool.lm2): the arena, the walk, the name of the
     # class it writes, the Structure the copy is built of, the texts of the methods of the class (the root's, then one for each depth where a
     # Structure begins a method), the greatest depth where one begins, the Structures open with the number of each and the slot of its next
-    # cell, the methods begun for Structures, the tables of the cells, of the spellings and of the TYPE descriptions, what was refused
-    # with the cell of it, and where a census is asked, the cells refused counted by the number of their refusal
+    # cell, the methods begun for Structures, the tables of the objects and the records of the graph (each once, by the number of its first
+    # meeting by any route; the root is 0), of the spellings and of the TYPE descriptions, what was refused with the cell of it, and where
+    # a census is asked, the cells refused counted by the number of their refusal
     GraphToolState:
         arena :@KernelArena
         walk :@GraphWalkState
@@ -577,11 +578,33 @@ layout:
         held :@GraphToolTable
         refused :int
         refused_at :@KernelLmx
+        # the cell being written: the text its command goes to, the number of the Structure that owns it and the slot it takes there (the
+        # owner -1 where the object is kept at its number, met by another route than a slot), the cell itself, its name, and the offset of
+        # the byte a pointer points at into the object or the record it points at
+        body :@LowerText
+        owner :int
+        slot :size_t
+        at :@byte
+        named :@KernelLmx
+        offset :size_t
+        # the Structures whose cells are written after the walk, by number, in the order they were made; the first not written yet
+        queue :@size_t
+        queue_count :size_t, queue_room :size_t
+        queue_first :size_t
         # where the caller asks for a census (0 stops at the first cell refused): how many cells each number of a refusal took (10 places),
         # the first eight cells of each number in their order (80 places), and the number of the refusal met first, the one answered
         counts :@int
         first :@@
         answer :int
+    # the comparer of the tool at work (kernel/graph_tool.lm2): the arenas of the two graphs, on each side the addresses met (two of one
+    # number are a pair), how many pairs are made, and what differs in the pair that differs
+    GraphToolPairs:
+        left :@GraphToolTable
+        right :@GraphToolTable
+        arena :@KernelArena
+        other :@KernelArena
+        count :size_t
+        why :int
     # the C facilities requested by the bodies emitted for a unit
     L1CUses:
         tls :int

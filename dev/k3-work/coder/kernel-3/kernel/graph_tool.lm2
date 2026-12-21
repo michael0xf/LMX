@@ -1,11 +1,14 @@
 include: "<stddef.h>"
 
 # The tool of the author (20 December 2026): it takes a graph that stands in an arena and writes the source of one class, the code that builds
-# an exact copy of the graph where that code runs, without a parsing; kernel/graph_put.lm2 names the commands that code calls. It is the walk
-# of sys.toLmx with another output: GraphWalk says each cell once, and the tool makes one command of it. The copy of the cell of a number
-# stands in the table values of the code at that number and one (the copy of the root is 0): a cell met before, a parent and a pointer to a
-# cell are one read of that table. The class is cut into methods: the root is one, and a Structure begins one more where its depth is not
-# greater than the cut the caller gives. What the tool cannot write it refuses, and gives the cell.
+# an exact copy of the graph where that code runs, without a parsing; kernel/graph_put.lm2 names the commands that code calls. An object of
+# the graph is met by any route that points at it, a slot, a parent, a name or a pointer, and is made at its first meeting: the copy of the
+# object of a number stands in the table values of the code at that number and one (the root is the object of number 0), so every route is
+# one read of that table. The cells of a Structure met in a slot are said by the walk of it (GraphWalk) and written in their order; the
+# cells of an object met by another route, and of a Structure of a TYPE the walk does not go into, are written after the walk, into the
+# method of the root. A TYPE is not copied: the code interns it again as the kernel does. The class is cut into methods: the root is one,
+# and a Structure begins one more where its depth is not greater than the cut the caller gives. What the tool cannot write it refuses, and
+# gives the cell. The comparer of the tool (arena_left_arena_right) says whether a graph and its copy are alike, object by object.
 GraphTool:
     import: @layout
     refusal:
@@ -13,7 +16,7 @@ GraphTool:
         name :int 2
         type :int 3
         parent :int 4
-        text :int 5
+        empty :int 5
         array :int 6
         pointer :int 7
         value :int 8
@@ -25,17 +28,17 @@ GraphTool:
         # the words of a refusal
         word:
             if: refusal = GraphTool\refusal\name
-                return: "the name of the cell is not one spelling"
+                return: "the name of the cell is neither a spelling nor a Structure of the arena"
             if: refusal = GraphTool\refusal\type
-                return: "the TYPE of the cell has axes, a template or a marker, or is not a description the kernel interns"
+                return: "the TYPE of the cell has a template or a marker, is not a description the kernel interns, or holds an axis that is another record than a size"
             if: refusal = GraphTool\refusal\parent
-                return: "the parent of the cell is neither 0, the root of the arena nor a cell of the graph"
-            if: refusal = GraphTool\refusal\text
-                return: "a string that holds a zero byte"
+                return: "the parent of an object is neither 0, the root of the arena nor a Structure of the arena"
+            if: refusal = GraphTool\refusal\empty
+                return: "a Structure met by another route than a slot holds a cell that is 0"
             if: refusal = GraphTool\refusal\array
-                return: "a string of characters wider than a byte"
+                return: "an Array whose element is neither a scalar nor a pointer, or an element of no bytes"
             if: refusal = GraphTool\refusal\pointer
-                return: "a pointer to what is neither null, a cell of the graph met before it, nor the characters of a string a declaration gives it"
+                return: "a pointer into the memory of the arena that is neither a record, an object, nor the storage of an Array of it"
             if: refusal = GraphTool\refusal\value
                 return: "a record of a TYPE the tool does not write"
             if: refusal = GraphTool\refusal\wide
@@ -70,13 +73,13 @@ GraphTool:
         table :@GraphToolTable
         address :@
         return: int
-        # the number of an address among those met, -1 where it is not met
+        # the number of an address among those met, -1 where it is not met; an entry whose number is not below the count was taken back (a census cuts the cells of a command away, and their numbers with them)
         find:
             if: table = 0 || address = 0 || table\table_room = 0U
                 return: -1
             at :size_t (((cast: (size_t) address) >> 3U) * 2654435761U) & (table\table_room - 1U)
             while: table\table[at] != 0U
-                if: table\met[table\table[at] - 1U] = address
+                if: table\table[at] <= table\met_count && table\met[table\table[at] - 1U] = address
                     return: (cast: (int) table\table[at]) - 1
                 at := at + 1U
                 if: at = table\table_room
@@ -114,7 +117,7 @@ GraphTool:
         ---
     state_release:
         state :@GraphToolState
-        # the memory of a state at work is given back: its texts, the methods begun, the tables, the walk, the stack and the state
+        # the memory of a state at work is given back: its texts, the methods begun, the tables, the queue, the walk, the stack and the state
         close:
             if: state = 0
                 return
@@ -138,6 +141,7 @@ GraphTool:
                 Memory\address\free(state\held\met)
                 Memory\address\free(state\held\table)
                 Memory\address\free(state\held)
+            Memory\address\free(state\queue)
             if: state\walk != 0
                 GraphWalk\walk\close(state\walk)
             Memory\address\free(state\numbers)
@@ -216,6 +220,17 @@ GraphTool:
             if: item = roots\floating_class
                 return: 60
             return: -1
+        ---
+    arena_item_type:
+        arena :@KernelArena
+        type :@KernelLmx
+        return: int
+        # the kind of the family of a TYPE (GraphTool\arena_item\kind): a Structure 32, a description 33, a pointer 35, a string 42
+        family:
+            if: type = 0
+                return: -1
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            return: GraphTool\arena_item\kind(arena fields\family)
         ---
     kind:
         kind :int
@@ -443,13 +458,42 @@ GraphTool:
                 if: LowerOut\text_char_to_int\put(text (cast: (char) ('0' + digit))) != 0
                     return: 1
             return: LowerOut\text_char_to_int\put(text (cast: (char) 34))
+        # count bytes, each one actual of the code: a space, the byte, U
+        listed:
+            i :size_t 0U
+            while: i < count
+                if: LowerOut\text_word_to_int\add(text " ") != 0
+                    return: 1
+                if: LowerOut\text_number_to_int\write(text (cast: (size_t) ((cast: (@uchar) bytes) + i)@)) != 0
+                    return: 1
+                if: LowerOut\text_word_to_int\add(text "U") != 0
+                    return: 1
+                i := i + 1U
+            return: 0
+        ---
+    text_int:
+        text :@LowerText
+        above :int
+        return: int
+        # the parent of an object as an actual of the code: 0, the root of the arena, or the copy of an object by its number
+        given:
+            if: above = -2
+                return: LowerOut\text_char_to_int\put(text '0')
+            if: above = -3
+                return: LowerOut\text_word_to_int\add(text "arena\\root")
+            if: LowerOut\text_word_to_int\add(text "(cast: (@KernelLmx) values[") != 0
+                return: 1
+            if: LowerOut\text_number_to_int\write(text (cast: (size_t) above) + 1U) != 0
+                return: 1
+            return: LowerOut\text_word_to_int\add(text "U])")
         ---
     state_type:
         state :@GraphToolState
         type :@KernelLmx
         return: int
         # the number of a TYPE in the code: its kind where it is a system TYPE, else 100 and its number among the descriptions the code holds;
-        # the descriptions it is built on are numbered first. -1 where the tool refuses it or memory is short
+        # the descriptions it is built on are numbered first, and a Structure it describes is met as every object is. -1 where the tool
+        # refuses it or memory is short
         index:
             kind :int GraphTool\arena_item\kind(state\arena type)
             if: kind >= 0
@@ -460,12 +504,12 @@ GraphTool:
             chain :@@ (cast: (@@) Memory\count_size\allocate(16U sizeof(@)))
             if: chain = 0
                 state\refused := GraphTool\refusal\memory
-                state\refused_at := state\walk\place
+                state\refused_at := (cast: (@KernelLmx) state\at)
                 return: -1
             count :size_t 0U
             over :@KernelLmx type
             failed :int 0
-            # the descriptions to number, the outermost first, up to where one is numbered already or is a system TYPE
+            # the descriptions to number, the outermost first, up to where one is numbered already, is a system TYPE, or is no description
             while: over != 0 && failed = 0
                 if: count = 16U
                     failed := GraphTool\refusal\type
@@ -473,22 +517,28 @@ GraphTool:
                     chain[count] := over
                     count := count + 1U
                     fields :@KernelTypeFields (cast: (@KernelTypeFields) over\storage)
-                    if: (fields\axes)@ != 0 || (fields\template)@ != 0 || (fields\requirements)@ != 0 || (fields\rank)@ != 0
+                    if: (fields\template)@ != 0 || (fields\requirements)@ != 0 || (fields\rank)@ != 0
                         failed := GraphTool\refusal\type
                     else:
                         if: GraphTool\arena_item\kind(state\arena fields\family) < 0
                             failed := GraphTool\refusal\type
                         else:
+                            if: GraphTool\arena_lmx\held(state\arena (cast: (@KernelLmx) (fields\axes)@)) = -1
+                                failed := GraphTool\refusal\type
                             over := (cast: (@KernelLmx) (fields\target)@)
+                            # a system TYPE is named by its number: it is no description to number
                             if: over = 0 || GraphTool\arena_item\kind(state\arena over) >= 0 || GraphTool\table_address\find(state\held over) >= 0
                                 over := 0
-            # the innermost first; each must be a description the kernel interns
+                            else:
+                                if: GraphTool\arena_item_type\family(state\arena Records\value\type_of((cast: (@byte) over))) != 33
+                                    over := 0
+            # the innermost first; each must be a description the kernel interns, by the key of the interner
             i :size_t count
             while: i > 0U && failed = 0
                 i := i - 1U
                 one :@KernelLmx (cast: (@KernelLmx) chain[i])
-                fields :@KernelTypeFields (cast: (@KernelTypeFields) one\storage)
-                if: Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\find(state\arena fields\family (fields\bytes)@ (fields\alignment)@ (cast: (@KernelLmx) (fields\target)@) 0 0 0 0) = 0
+                own :@KernelTypeFields (cast: (@KernelTypeFields) one\storage)
+                if: Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\find(state\arena own\family (own\bytes)@ (own\alignment)@ (cast: (@KernelLmx) (own\target)@) (cast: (@KernelLmx) (own\axes)@) 0 0 0) = 0
                     failed := GraphTool\refusal\type
                 else:
                     if: GraphTool\table_address\put(state\held one) != 0
@@ -496,9 +546,33 @@ GraphTool:
             Memory\address\free(chain)
             if: failed != 0
                 state\refused := failed
-                state\refused_at := state\walk\place
+                state\refused_at := (cast: (@KernelLmx) state\at)
                 return: -1
+            # a Structure the TYPE describes, where it is one, is an object of the graph: met as every object is
+            whole :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            target :@KernelLmx (cast: (@KernelLmx) (whole\target)@)
+            if: target != 0 && GraphTool\table_address\find(state\held target) < 0
+                if: GraphTool\arena_item_type\family(state\arena Records\value\type_of((cast: (@byte) target))) != 33
+                    if: GraphTool\state_address\meet(state (cast: (@) target)) < 0
+                        return: -1
             return: ((cast: (int) state\held\met_count) + 99)
+        ---
+    arena_lmx:
+        arena :@KernelArena
+        axes :@KernelLmx
+        return: int
+        # the axes of a TYPE: 0 where there are none, 1 where each is a record of a size or of an absent size (the code writes those), -1 where another record stands among them
+        held:
+            if: axes = 0
+                return: 0
+            cells :@@ (cast: (@@) axes\storage)
+            i :size_t 0U
+            while: i < length(axes)
+                kind :int GraphTool\arena_item\kind(arena Records\value\type_of((cast: (@byte) cells[i])))
+                if: kind != 34 && kind != 43
+                    return: -1
+                i := i + 1U
+            return: 1
         ---
     state_type_text:
         state :@GraphToolState
@@ -520,19 +594,35 @@ GraphTool:
             if: LowerOut\text_number_to_int\write(text (cast: (size_t) number)) != 0
                 return: 1
             return: LowerOut\text_word_to_int\add(text "U)")
+        # the target of a TYPE as an actual of the code: a TYPE as expression writes it, or the copy of the Structure it describes
+        target:
+            if: type = 0
+                return: LowerOut\text_char_to_int\put(text '0')
+            if: GraphTool\arena_item_type\family(state\arena Records\value\type_of((cast: (@byte) type))) = 33
+                return: GraphTool\state_type_text\expression(state type text)
+            met :int GraphTool\table_address\find(state\cells (cast: (@) type))
+            if: met < 0
+                return: 1
+            if: LowerOut\text_word_to_int\add(text "(cast: (@KernelLmx) values[") != 0
+                return: 1
+            if: LowerOut\text_number_to_int\write(text (cast: (size_t) met) + 1U) != 0
+                return: 1
+            return: LowerOut\text_word_to_int\add(text "U])")
         ---
     state_name:
         state :@GraphToolState
         name :@KernelLmx
         return: int
-        # the number of the spelling of a name in the code: 0 where the cell has no name; a spelling goes among those of the code where it is
-        # not there; -1 where the name is no spelling or memory is short
+        # the number of the spelling of a name in the code: 0 where the cell has no name or its name is a Structure (bound by another line);
+        # a spelling goes among those of the code where it is not there; -1 where the name is another record or memory is short
         spelling:
             if: name = 0
                 return: 0
+            if: Printer\arena_name\composite(state\arena name) != 0
+                return: 0
             if: GraphTool\arena_item\kind(state\arena Records\value\type_of((cast: (@byte) name))) != 42
                 state\refused := GraphTool\refusal\name
-                state\refused_at := state\walk\place
+                state\refused_at := name
                 return: -1
             met :int GraphTool\table_address\find(state\spellings name)
             if: met >= 0
@@ -543,30 +633,50 @@ GraphTool:
                 return: -1
             return: (cast: (int) state\spellings\met_count)
         ---
-    state_parent_text:
+    state_number:
         state :@GraphToolState
-        parent :@KernelLmx
-        text :@LowerText
+        number :size_t
         return: int
-        # the parent of a Structure of the graph as the code names it: 0, the root of the arena, the copy of a cell by its number
-        written:
-            if: parent = 0
-                return: LowerOut\text_char_to_int\put(text '0')
-            if: parent = state\arena\root
-                return: LowerOut\text_word_to_int\add(text "arena\\root")
-            if: parent = state\root
-                return: LowerOut\text_word_to_int\add(text "(cast: (@KernelLmx) values[0U])")
-            met :int GraphTool\table_address\find(state\cells parent)
+        # where the name of the cell being written is a Structure, the copy of that Structure is bound to the cell as its name; the Structure
+        # is met as every object is
+        named:
+            name :@KernelLmx state\named
+            if: name = 0
+                return: 0
+            if: Printer\arena_name\composite(state\arena name) = 0
+                return: 0
+            met :int GraphTool\state_address\meet(state (cast: (@) name))
             if: met < 0
-                state\refused := GraphTool\refusal\parent
-                state\refused_at := parent
                 return: 1
-            # the copy of the cell of a number stands at that number and one
-            if: LowerOut\text_word_to_int\add(text "(cast: (@KernelLmx) values[") != 0
+            text :@LowerText state\body
+            if: LowerOut\text_word_to_int\add(text "            if: GraphPut\\arena_values_number_name\\bind(arena values ") != 0
+                return: 1
+            if: LowerOut\text_number_to_int\write(text number + 1U) != 0 || LowerOut\text_word_to_int\add(text "U ") != 0
                 return: 1
             if: LowerOut\text_number_to_int\write(text (cast: (size_t) met) + 1U) != 0
                 return: 1
-            return: LowerOut\text_word_to_int\add(text "U])")
+            return: LowerOut\text_word_to_int\add(text "U) != 0\n                return: 1\n")
+        # whether the TYPE description of that number, among those the code holds, has axes the code writes
+        shaped:
+            type :@KernelLmx (cast: (@KernelLmx) state\held\met[number])
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            axes :@KernelLmx (cast: (@KernelLmx) (fields\axes)@)
+            if: axes = 0 || length(axes) = 0U
+                return: 0
+            return: 1
+        ---
+    state_parent:
+        state :@GraphToolState
+        parent :@KernelLmx
+        return: int
+        # the parent of an object for the code: the number of its copy, met now where it was not met before; -2 where the parent is 0; -3
+        # where it is the root of the arena; -1 where the tool refuses it or memory is short
+        number:
+            if: parent = 0
+                return: -2
+            if: parent = state\arena\root
+                return: -3
+            return: GraphTool\state_lmx\chain(state parent)
         ---
     state_open:
         state :@GraphToolState
@@ -607,284 +717,246 @@ GraphTool:
                 at := (cast: (size_t) state\cut)
             return: (cast: (@LowerText) state\bodies[at])
         ---
-    state_text_number_name_index:
+    state_text_size_t_int_text:
         state :@GraphToolState
         text :@LowerText
         number :size_t
-        name :int
         index :int
+        spelled :@char
         return: int
-        # the head of a command: the cell by its number, the Structure that owns it and the slot it takes there, the name and the TYPE
+        # the head of a command up to its TYPE: a cell by its number, the Structure that owns it and the slot it takes there, its name; an
+        # object met by another route by its number, kept, the label spelled that makes it named
         head:
-            at :size_t state\depth - 1U
-            owner :size_t state\numbers[at]
-            slot :size_t state\slots[at]
-            state\slots[at] := slot + 1U
-            if: LowerOut\text_word_to_int\add(text "(arena values ") != 0 || LowerOut\text_number_to_int\write(text number) != 0
+            name :int GraphTool\state_name\spelling(state state\named)
+            if: name < 0
                 return: 1
-            if: LowerOut\text_word_to_int\add(text "U ") != 0 || LowerOut\text_number_to_int\write(text owner) != 0
+            if: LowerOut\text_word_to_int\add(text "            if: GraphPut\\arena_values_number_") != 0
                 return: 1
-            if: LowerOut\text_word_to_int\add(text "U ") != 0 || LowerOut\text_number_to_int\write(text slot) != 0
+            if: state\owner >= 0
+                if: LowerOut\text_word_to_int\add(text "owner_slot_") != 0
+                    return: 1
+            if: LowerOut\text_word_to_int\add(text "names_name_") != 0
                 return: 1
-            if: LowerOut\text_word_to_int\add(text "U names ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) name)) != 0 || LowerOut\text_word_to_int\add(text "U") != 0
+            if: state\owner < 0
+                if: LowerOut\text_word_to_int\add(text "made\\keep(arena values ") != 0
+                    return: 1
+            else:
+                if: LowerOut\text_word_to_int\add(text "held_type") != 0 || LowerOut\text_word_to_int\add(text spelled) != 0
+                    return: 1
+                if: LowerOut\text_word_to_int\add(text "(arena values ") != 0
+                    return: 1
+            if: LowerOut\text_number_to_int\write(text number + 1U) != 0
                 return: 1
-            if: LowerOut\text_word_to_int\add(text " held ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) index)) != 0 || LowerOut\text_word_to_int\add(text "U") != 0
+            if: state\owner >= 0
+                if: LowerOut\text_word_to_int\add(text "U ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) state\owner) + 1U) != 0
+                    return: 1
+                if: LowerOut\text_word_to_int\add(text "U ") != 0 || LowerOut\text_number_to_int\write(text state\slot) != 0
+                    return: 1
+            if: LowerOut\text_word_to_int\add(text "U names ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) name)) != 0
+                return: 1
+            if: LowerOut\text_word_to_int\add(text "U") != 0
+                return: 1
+            if: state\owner < 0
+                if: LowerOut\text_word_to_int\add(text " (cast: (@byte) GraphPut\\arena_values_held_type") != 0
+                    return: 1
+                if: LowerOut\text_word_to_int\add(text spelled) != 0 || LowerOut\text_word_to_int\add(text "(arena values held ") != 0
+                    return: 1
+            else:
+                if: LowerOut\text_word_to_int\add(text " held ") != 0
+                    return: 1
+            if: LowerOut\text_number_to_int\write(text (cast: (size_t) index)) != 0 || LowerOut\text_word_to_int\add(text "U") != 0
                 return: 1
             return: 0
         ---
     text_end:
-        text :@LowerText
+        state :@GraphToolState
         return: int
-        # the end of a command: its failure ends the method
+        # the end of a command: its failure ends the method; a command that keeps an object closes the cast and the command that keeps it too
         end:
-            return: LowerOut\text_word_to_int\add(text ") != 0\n                return: 1\n")
+            if: state\owner < 0
+                return: LowerOut\text_word_to_int\add(state\body "))) != 0\n                return: 1\n")
+            return: LowerOut\text_word_to_int\add(state\body ") != 0\n                return: 1\n")
         ---
-    state_index:
+    state_int_size_t:
         state :@GraphToolState
-        index :int
+        number :size_t
         return: int
-        # a string of single bytes: its text as a literal, its parent, a command of its TYPE
-        string:
-            value :@KernelLmx (cast: (@KernelLmx) state\walk\value)
-            count :size_t length(value)
-            bytes :@char (cast: (@char) value\storage)
-            i :size_t 0U
-            while: i < count
-                if: bytes[i] = 0
-                    state\refused := GraphTool\refusal\text
-                    state\refused_at := value
-                    return: 1
-                i := i + 1U
-            name :int GraphTool\state_name\spelling(state state\walk\name)
-            if: name < 0
+        # a cell met before, by a slot or by another route: the copy of the object of number number goes into the slot of its owner again
+        met:
+            text :@LowerText state\body
+            if: GraphTool\state_text_size_t_int_text\head(state text number 0 "target\\again") != 0
                 return: 1
-            text :@LowerText GraphTool\state_depth\body(state state\depth)
-            if: LowerOut\text_word_to_int\add(text "            if: GraphPut\\arena_values_number_owner_slot_names_name_held_type_parent_text_count\\string") != 0
-                return: 1
-            if: GraphTool\state_text_number_name_index\head(state text state\walk\number + 1U name index) != 0
-                return: 1
-            if: LowerOut\text_char_to_int\put(text ' ') != 0 || GraphTool\state_parent_text\written(state value\parent text) != 0
-                return: 1
-            if: LowerOut\text_char_to_int\put(text ' ') != 0 || GraphTool\text_bytes_count\escaped(text bytes count) != 0
-                return: 1
-            if: LowerOut\text_char_to_int\put(text ' ') != 0 || LowerOut\text_number_to_int\write(text count) != 0
+            if: LowerOut\text_word_to_int\add(text " ") != 0 || LowerOut\text_number_to_int\write(text number + 1U) != 0
                 return: 1
             if: LowerOut\text_word_to_int\add(text "U") != 0
                 return: 1
-            return: GraphTool\text_end\end(text)
+            if: GraphTool\text_end\end(state) != 0
+                return: 1
+            return: GraphTool\state_number\named(state number)
         ---
-    state_index_pointed:
+    state_size_t_int:
         state :@GraphToolState
+        number :size_t
         index :int
-        pointed :@
         return: int
-        # a pointer record: null; one to a cell of the graph met before, by the number of that cell; or one to the characters of a string a
-        # declaration gives it, which the command of it makes as the kernel makes one
-        pointer:
-            name :int GraphTool\state_name\spelling(state state\walk\name)
+        # the object or the record state\at, of number number, by what its TYPE holds: a Structure, a string or an Array, or a record
+        written:
+            family :int GraphTool\arena_item_type\family(state\arena Records\value\type_of(state\at))
+            if: family = 32 && Types\item\bytes(Records\value\type_of(state\at)) = sizeof(KernelLmx)
+                return: GraphTool\state_size_t_int\node(state number index)
+            if: family = 42
+                return: GraphTool\state_size_t_int\characters(state number index)
+            return: GraphTool\state_size_t_int\record(state number index)
+        # a spelling: a text that names itself, a child of the root of the arena: the copy is the spelling of the code
+        spelling:
+            name :int GraphTool\state_name\spelling(state state\named)
             if: name < 0
                 return: 1
-            text :@LowerText GraphTool\state_depth\body(state state\depth)
-            if: pointed = 0
-                if: LowerOut\text_word_to_int\add(text "            if: GraphPut\\arena_values_number_owner_slot_names_name_held_type\\null") != 0
-                    return: 1
-                if: GraphTool\state_text_number_name_index\head(state text state\walk\number + 1U name index) != 0
-                    return: 1
-                return: GraphTool\text_end\end(text)
-            met :int GraphTool\table_address\find(state\cells pointed)
-            if: met < 0
-                return: GraphTool\state_index_pointed_name_text\terminated(state index pointed name text)
-            if: LowerOut\text_word_to_int\add(text "            if: GraphPut\\arena_values_number_owner_slot_names_name_held_type_target\\pointer") != 0
+            text :@LowerText state\body
+            if: LowerOut\text_word_to_int\add(text "            if: GraphPut\\arena_values_number_") != 0
                 return: 1
-            if: GraphTool\state_text_number_name_index\head(state text state\walk\number + 1U name index) != 0
+            if: state\owner >= 0
+                if: LowerOut\text_word_to_int\add(text "owner_slot_") != 0
+                    return: 1
+            if: LowerOut\text_word_to_int\add(text "names_name") != 0
                 return: 1
-            # the copy of the cell of a number stands at that number and one
-            if: LowerOut\text_word_to_int\add(text " ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) met) + 1U) != 0
+            if: LowerOut\text_word_to_int\add(text "\\spelling(arena values ") != 0
+                return: 1
+            if: LowerOut\text_number_to_int\write(text number + 1U) != 0 || LowerOut\text_word_to_int\add(text "U") != 0
+                return: 1
+            if: state\owner >= 0
+                if: LowerOut\text_word_to_int\add(text " ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) state\owner) + 1U) != 0
+                    return: 1
+                if: LowerOut\text_word_to_int\add(text "U ") != 0 || LowerOut\text_number_to_int\write(text state\slot) != 0
+                    return: 1
+                if: LowerOut\text_word_to_int\add(text "U") != 0
+                    return: 1
+            if: LowerOut\text_word_to_int\add(text " names ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) name)) != 0
                 return: 1
             if: LowerOut\text_word_to_int\add(text "U") != 0
                 return: 1
-            return: GraphTool\text_end\end(text)
-        ---
-    state_holder_element_size:
-        state :@GraphToolState
-        holder :@KernelLmx
-        element :@KernelLmx
-        count :@size_t
-        return: int
-        # whether holder is the Array a string declares for a pointer to the characters of element: of that fixed extent, of one axis; it gives
-        # how many characters it holds; 0 where it is another Array
-        terminated:
-            arena :@KernelArena state\arena
-            type :@KernelLmx Records\value\type_of((cast: (@byte) holder))
-            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
-            if: fields\family != Types\arena_to_ref_lmx\characters(arena) || Arrays\arena_description\dense(arena type) != element
-                return: 0
-            axes :@KernelLmx (cast: (@KernelLmx) (fields\axes)@)
-            if: axes = 0 || length(axes) != 1U
-                return: 0
-            extent :@byte Records\owner_index_to_ref\read(axes 0)
-            if: extent = 0 || Records\value\type_of(extent) != Types\arena_to_ref_lmx\size(arena)
-                return: 0
-            if: (cast: (@size_t) extent)@ != length(holder)
-                return: 0
-            count@ := length(holder)
-            return: 1
-    ---
-    state_index_pointed_name_text:
-        state :@GraphToolState
-        index :int
-        pointed :@
-        name :int
-        text :@LowerText
-        return: int
-        # a pointer to the characters of an Array a string declares for a pointer (Admission pointer_string): the command terminated, with the
-        # element TYPE, the characters and the number of the character it points at; refused where the address is not the storage of such an Array
-        terminated:
-            arena :@KernelArena state\arena
-            fields :@KernelTypeFields (cast: (@KernelTypeFields) state\walk\type\storage)
-            element :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
-            if: GraphTool\state_type\index(state element) < 0
+            return: GraphTool\text_end\end(state)
+        # a Structure: its parent is met first, then the command that makes it with its parent and its count
+        node:
+            object :@KernelLmx (cast: (@KernelLmx) state\at)
+            above :int GraphTool\state_parent\number(state object\parent)
+            if: above = -1
                 return: 1
-            region :@KernelOwned Arena\arena_address_to_ref_KernelOwned\read(arena (cast: (@byte) pointed))
-            count :size_t 0U
-            if: region = 0 || region\owner = 0 || GraphTool\state_holder_element_size\terminated(state region\owner element @count) = 0
-                state\refused := GraphTool\refusal\pointer
-                state\refused_at := state\walk\place
+            text :@LowerText state\body
+            if: GraphTool\state_text_size_t_int_text\head(state text number index "parent_count\\structure") != 0
                 return: 1
-            holder :@KernelLmx region\owner
+            if: LowerOut\text_char_to_int\put(text ' ') != 0 || GraphTool\text_int\given(text above) != 0
+                return: 1
+            if: LowerOut\text_char_to_int\put(text ' ') != 0 || LowerOut\text_number_to_int\write(text length(object)) != 0
+                return: 1
+            if: LowerOut\text_word_to_int\add(text "U") != 0 || GraphTool\text_end\end(state) != 0
+                return: 1
+            return: GraphTool\state_number\named(state number)
+        # a string or an Array: a string of the TYPE of characters itself, as long as its storage, without a reserve and without a zero byte is one command with its text; any other is made as an Array, with its capacity, and its elements are written after it
+        characters:
+            arena :@KernelArena state\arena
+            object :@KernelLmx (cast: (@KernelLmx) state\at)
+            if: state\named = object && object\parent = arena\root
+                return: GraphTool\state_size_t_int\spelling(state number index)
+            type :@KernelLmx Records\value\type_of(state\at)
+            element :@KernelLmx Arrays\arena_description\dense(arena type)
+            if: element = 0 || Types\item\bytes(element) = 0U
+                state\refused := GraphTool\refusal\array
+                state\refused_at := object
+                return: 1
             width :size_t Types\item\bytes(element)
-            # the character the pointer points at: from the first to the zero past the extent
-            offset :size_t (cast: (size_t) pointed) - (cast: (size_t) holder\storage)
-            if: offset > count * width
-                state\refused := GraphTool\refusal\pointer
-                state\refused_at := state\walk\place
+            count :size_t length(object)
+            bytes :@char (cast: (@char) object\storage)
+            above :int GraphTool\state_parent\number(state object\parent)
+            if: above = -1
                 return: 1
-            bytes :@char (cast: (@char) holder\storage)
-            i :size_t 0U
-            while: i < count * width
-                if: bytes[i] = 0
-                    state\refused := GraphTool\refusal\text
-                    state\refused_at := state\walk\place
+            # the capacity of its storage as the arena holds it, where the Array is the owner of it; a reserve is one the Arrays entered
+            capacity :size_t count
+            region :@KernelOwned Arena\arena_address_to_ref_KernelOwned\read(arena (cast: (@byte) object\storage))
+            if: region != 0 && region\owner = object
+                capacity := region\bytes / width
+            reserved :int 0
+            if: Arrays\arena_item\find(arena object) != 0
+                reserved := 1
+            plain :int 0
+            if: index = 42 && capacity = count && reserved = 0
+                plain := 1
+                i :size_t 0U
+                while: i < count
+                    if: bytes[i] = 0
+                        plain := 0
+                    i := i + 1U
+            text :@LowerText state\body
+            if: plain != 0
+                if: GraphTool\state_text_size_t_int_text\head(state text number index "parent_text_count\\string") != 0
                     return: 1
-                i := i + 1U
-            if: LowerOut\text_word_to_int\add(text "            if: GraphPut\\arena_values_number_owner_slot_names_name_held_type_character_count_text_offset\\terminated") != 0
+                if: LowerOut\text_char_to_int\put(text ' ') != 0 || GraphTool\text_int\given(text above) != 0
+                    return: 1
+                if: LowerOut\text_char_to_int\put(text ' ') != 0 || GraphTool\text_bytes_count\escaped(text bytes count) != 0
+                    return: 1
+                if: LowerOut\text_char_to_int\put(text ' ') != 0 || LowerOut\text_number_to_int\write(text count) != 0
+                    return: 1
+                if: LowerOut\text_word_to_int\add(text "U") != 0 || GraphTool\text_end\end(state) != 0
+                    return: 1
+                return: GraphTool\state_number\named(state number)
+            if: GraphTool\state_text_size_t_int_text\head(state text number index "parent_count_capacity_reserved\\array") != 0
                 return: 1
-            if: GraphTool\state_text_number_name_index\head(state text state\walk\number + 1U name index) != 0
-                return: 1
-            if: LowerOut\text_char_to_int\put(text ' ') != 0 || GraphTool\state_type_text\expression(state element text) != 0
+            if: LowerOut\text_char_to_int\put(text ' ') != 0 || GraphTool\text_int\given(text above) != 0
                 return: 1
             if: LowerOut\text_char_to_int\put(text ' ') != 0 || LowerOut\text_number_to_int\write(text count) != 0
                 return: 1
-            if: LowerOut\text_word_to_int\add(text "U ") != 0 || GraphTool\text_bytes_count\escaped(text bytes count * width) != 0
+            if: LowerOut\text_word_to_int\add(text "U ") != 0 || LowerOut\text_number_to_int\write(text capacity) != 0
                 return: 1
-            if: LowerOut\text_char_to_int\put(text ' ') != 0 || LowerOut\text_number_to_int\write(text count) != 0
+            if: LowerOut\text_word_to_int\add(text "U ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) reserved)) != 0
                 return: 1
-            if: LowerOut\text_word_to_int\add(text "U ") != 0 || LowerOut\text_number_to_int\write(text offset) != 0
+            if: LowerOut\text_word_to_int\add(text "U") != 0 || GraphTool\text_end\end(state) != 0
                 return: 1
-            if: LowerOut\text_word_to_int\add(text "U") != 0
+            if: GraphTool\state_size_t\elements(state number) != 0
                 return: 1
-            return: GraphTool\text_end\end(text)
-        ---
-    state_index_count:
-        state :@GraphToolState
-        index :int
-        count :size_t
-        return: int
-        # a real of count bytes (4, 8 or 16): its bytes one by one, the least significant first, into a record of its TYPE
-        floating:
-            if: count != 4U && count != 8U && count != 16U
-                state\refused := GraphTool\refusal\value
-                state\refused_at := state\walk\place
-                return: 1
-            name :int GraphTool\state_name\spelling(state state\walk\name)
-            if: name < 0
-                return: 1
-            text :@LowerText GraphTool\state_depth\body(state state\depth)
-            spelled :@char 0
-            if: count = 4U
-                spelled := "b0_b1_b2_b3\\real4"
-            if: count = 8U
-                spelled := "b0_b1_b2_b3_b4_b5_b6_b7\\real8"
-            if: count = 16U
-                spelled := "b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15\\real16"
-            if: LowerOut\text_word_to_int\add(text "            if: GraphPut\\arena_values_number_owner_slot_names_name_held_type_") != 0
-                return: 1
-            if: LowerOut\text_word_to_int\add(text spelled) != 0
-                return: 1
-            if: GraphTool\state_text_number_name_index\head(state text state\walk\number + 1U name index) != 0
-                return: 1
-            i :size_t 0U
-            while: i < count
-                # every byte is one actual of its own
-                if: LowerOut\text_word_to_int\add(text " ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) ((cast: (@uchar) state\walk\value) + i)@)) != 0
+            return: GraphTool\state_number\named(state number)
+        # a record: a word; a real by its bytes; a pointer by what it points at; an integer by its value; a literal by what it holds
+        record:
+            arena :@KernelArena state\arena
+            at :@byte state\at
+            type :@KernelLmx Records\value\type_of(at)
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            family :int GraphTool\arena_item_type\family(arena type)
+            target :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+            width :size_t Types\item\bytes(type)
+            if: family = 52 || family = 53 || family = 54 || family = 55
+                # a literal: what it holds is of its target TYPE
+                family := -1
+                width := 0U
+                if: target != 0
+                    family := GraphTool\arena_item_type\family(arena target)
+                    width := Types\item\bytes(target)
+            text :@LowerText state\body
+            if: width = 0U
+                # a word: a record of no bytes
+                if: GraphTool\state_text_size_t_int_text\head(state text number index "\\word") != 0
                     return: 1
-                if: LowerOut\text_word_to_int\add(text "U") != 0
+                if: GraphTool\text_end\end(state) != 0
                     return: 1
-                i := i + 1U
-            return: GraphTool\text_end\end(text)
-        ---
-    state_command_width:
-        state :@GraphToolState
-        command :int
-        width :size_t
-        return: int
-        # a record of an integer TYPE, or of a literal of that TYPE: the value as the machine holds it, and a command of its C type
-        scalar:
-            if: Types\arena_item_to_size_t\held(state\arena state\walk\type) != width
-                state\refused := GraphTool\refusal\wide
-                state\refused_at := state\walk\place
-                return: 1
-            index :int GraphTool\state_type\index(state state\walk\type)
-            if: index < 0
-                return: 1
-            name :int GraphTool\state_name\spelling(state state\walk\name)
-            if: name < 0
-                return: 1
-            text :@LowerText GraphTool\state_depth\body(state state\depth)
-            if: LowerOut\text_word_to_int\add(text "            if: GraphPut\\arena_values_number_owner_slot_names_name_held_type_") != 0
-                return: 1
-            if: LowerOut\text_word_to_int\add(text GraphTool\command\formal(command)) != 0 || LowerOut\text_word_to_int\add(text "_value\\put") != 0
-                return: 1
-            if: GraphTool\state_text_number_name_index\head(state text state\walk\number + 1U name index) != 0
-                return: 1
-            sign :int 1
-            if: command = 2 || command = 4 || command = 6 || command = 8 || command = 10 || command = 11
-                sign := 0
-            if: command = 14 || command = 17 || command = 19 || command = 21 || command = 23
-                sign := 0
-            # the value is cast to the TYPE of the formal of the command; an unsigned literal carries U, and LL too where it is of eight bytes
-            if: LowerOut\text_word_to_int\add(text " (cast: (") != 0 || LowerOut\text_word_to_int\add(text GraphTool\command\spelled(command)) != 0
-                return: 1
-            if: LowerOut\text_word_to_int\add(text ") ") != 0
-                return: 1
-            if: GraphTool\text_address_width_int\value(text state\walk\value width sign) != 0
-                return: 1
-            if: sign = 0
-                if: LowerOut\text_word_to_int\add(text "U") != 0
-                    return: 1
-                if: width = 8U
-                    if: LowerOut\text_word_to_int\add(text "LL") != 0
-                        return: 1
-            if: LowerOut\text_char_to_int\put(text ')') != 0
-                return: 1
-            return: GraphTool\text_end\end(text)
-        ---
-    state:
-        state :@GraphToolState
-        return: int
-        # a Structure that is a cell met the first time: a command where it is under the method of another, and a method of its own where its
-        # depth is not greater than the cut
+                return: GraphTool\state_number\named(state number)
+            command :int GraphTool\kind\command(family)
+            if: command >= 0
+                return: GraphTool\state_command_width_size_t\scalar(state command width number)
+            if: family = 13 || family = 14 || family = 15 || family = 41
+                return: GraphTool\state_index_count_size_t\floating(state index width number)
+            if: width = sizeof(@)
+                if: family = 35 || family = 47 || family = 48 || family = 56 || family = 32
+                    return: GraphTool\state_size_t_int_pointed\held(state number index (cast: (@@) at)@)
+            state\refused := GraphTool\refusal\value
+            state\refused_at := (cast: (@KernelLmx) at)
+            return: 1
+        # a Structure that is a cell met the first time by its slot, of the TYPE the walk goes into: a command where it is under the method of another, and a method of its own where its depth is not greater than the cut
         structure:
-            walk :@GraphWalkState state\walk
-            name :int GraphTool\state_name\spelling(state walk\name)
-            if: name < 0
-                return: 1
-            index :int GraphTool\state_type\index(state walk\type)
-            if: index < 0
-                return: 1
-            number :size_t walk\number + 1U
             depth :size_t state\depth
-            text :@LowerText GraphTool\state_depth\body(state depth)
+            object :@KernelLmx (cast: (@KernelLmx) state\at)
+            above :int GraphTool\state_parent\number(state object\parent)
+            if: above = -1
+                return: 1
+            body :@LowerText GraphTool\state_depth\body(state depth)
             if: depth <= (cast: (size_t) state\cut)
                 # the Structure begins a method: the call of it stands where the Structure is a cell, its command is the first of the method
                 if: state\part_count = state\part_room
@@ -899,8 +971,8 @@ GraphTool:
                     state\part_room := wider
                 part :size_t state\part_count
                 state\parts[part]\body := depth
-                text := (cast: (@LowerText) state\bodies[depth])
-                state\parts[part]\begin := text\used
+                body := (cast: (@LowerText) state\bodies[depth])
+                state\parts[part]\begin := body\used
                 state\part_count := part + 1U
                 outer :@LowerText GraphTool\state_depth\body(state depth)
                 if: LowerOut\text_word_to_int\add(outer "            if: ") != 0 || LowerOut\text_word_to_int\add(outer state\name) != 0
@@ -909,102 +981,566 @@ GraphTool:
                     return: 1
                 if: LowerOut\text_word_to_int\add(outer "\\build(arena values names held) != 0\n                return: 1\n") != 0
                     return: 1
-            if: LowerOut\text_word_to_int\add(text "            if: GraphPut\\arena_values_number_owner_slot_names_name_held_type_parent_count\\structure") != 0
+            state\body := body
+            if: GraphTool\state_text_size_t_int_text\head(state body number index "parent_count\\structure") != 0
                 return: 1
-            if: GraphTool\state_text_number_name_index\head(state text number name index) != 0
+            if: LowerOut\text_char_to_int\put(body ' ') != 0 || GraphTool\text_int\given(body above) != 0
                 return: 1
-            if: LowerOut\text_char_to_int\put(text ' ') != 0 || GraphTool\state_parent_text\written(state (cast: (@KernelLmx) walk\value)\parent text) != 0
+            if: LowerOut\text_char_to_int\put(body ' ') != 0 || LowerOut\text_number_to_int\write(body length(object)) != 0
                 return: 1
-            if: LowerOut\text_char_to_int\put(text ' ') != 0 || LowerOut\text_number_to_int\write(text length(walk\place)) != 0
+            if: LowerOut\text_word_to_int\add(body "U") != 0 || GraphTool\text_end\end(state) != 0
                 return: 1
-            if: LowerOut\text_word_to_int\add(text "U") != 0
-                return: 1
-            if: GraphTool\text_end\end(text) != 0
+            if: GraphTool\state_number\named(state number) != 0
                 return: 1
             return: GraphTool\state_open\open(state number)
-        # a cell met before: the copy of it goes into the slot of its owner again and takes its name
-        met:
-            name :int GraphTool\state_name\spelling(state state\walk\name)
-            if: name < 0
+        ---
+    state_size_t:
+        state :@GraphToolState
+        number :size_t
+        return: int
+        # the object of number number goes among those whose cells are written after the walk
+        queue:
+            if: state\queue_count = state\queue_room
+                wider :size_t 2U * state\queue_room + 64U
+                grown :@size_t (cast: (@size_t) Memory\count_size\allocate(wider sizeof(size_t)))
+                if: grown = 0
+                    return: 1
+                if: state\queue_count != 0U
+                    Memory\destination_source_count\copy(grown state\queue state\queue_count * sizeof(size_t))
+                Memory\address\free(state\queue)
+                state\queue := grown
+                state\queue_room := wider
+            state\queue[state\queue_count] := number
+            state\queue_count := state\queue_count + 1U
+            return: 0
+        # the elements of the Array of number number, written after the command that made it: a pointer by what it points at; the bytes of a scalar element all zero in one command, a text of single bytes without a zero in one with its text, else by runs of 16 bytes
+        elements:
+            arena :@KernelArena state\arena
+            object :@KernelLmx (cast: (@KernelLmx) state\at)
+            type :@KernelLmx Records\value\type_of(state\at)
+            element :@KernelLmx Arrays\arena_description\dense(arena type)
+            if: element = 0
+                state\refused := GraphTool\refusal\array
+                state\refused_at := (cast: (@KernelLmx) state\at)
                 return: 1
-            text :@LowerText GraphTool\state_depth\body(state state\depth)
-            if: LowerOut\text_word_to_int\add(text "            if: GraphPut\\arena_values_number_owner_slot_names_name_held_type_target\\again") != 0
+            width :size_t Types\item\bytes(element)
+            count :size_t length(object)
+            text :@LowerText state\body
+            i :size_t 0U
+            if: Types\arena_type_to_int\scalar(arena element) = 0
+                # pointers
+                items :@@ (cast: (@@) object\storage)
+                while: i < count
+                    if: GraphTool\state_size_t_size_t_size_t\element(state number i (cast: (@) items[i])) != 0
+                        return: 1
+                    i := i + 1U
+                return: 0
+            total :size_t count * width
+            bytes :@char (cast: (@char) object\storage)
+            zero :int 1
+            plain :int 0
+            if: width = 1U
+                plain := 1
+            while: i < total
+                if: bytes[i] != 0
+                    zero := 0
+                else:
+                    plain := 0
+                i := i + 1U
+            if: zero != 0
+                if: count = 0U
+                    return: 0
+                if: LowerOut\text_word_to_int\add(text "            if: GraphPut\\arena_item_count\\zero(arena (cast: (@KernelLmx) values[") != 0
+                    return: 1
+                if: LowerOut\text_number_to_int\write(text number + 1U) != 0 || LowerOut\text_word_to_int\add(text "U]) ") != 0
+                    return: 1
+                if: LowerOut\text_number_to_int\write(text count) != 0 || LowerOut\text_word_to_int\add(text "U) != 0\n                return: 1\n") != 0
+                    return: 1
+                return: 0
+            if: plain != 0
+                if: LowerOut\text_word_to_int\add(text "            if: GraphPut\\arena_item_count_text\\elements(arena (cast: (@KernelLmx) values[") != 0
+                    return: 1
+                if: LowerOut\text_number_to_int\write(text number + 1U) != 0 || LowerOut\text_word_to_int\add(text "U]) ") != 0
+                    return: 1
+                if: LowerOut\text_number_to_int\write(text count) != 0 || LowerOut\text_word_to_int\add(text " ") != 0
+                    return: 1
+                if: GraphTool\text_bytes_count\escaped(text bytes count) != 0 || LowerOut\text_word_to_int\add(text ") != 0\n                return: 1\n") != 0
+                    return: 1
+                return: 0
+            at :size_t 0U
+            while: at < total
+                size :size_t total - at
+                if: size > 16U
+                    size := 16U
+                if: LowerOut\text_word_to_int\add(text "            if: GraphPut\\arena_item_count_b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15\\bytes(arena (cast: (@KernelLmx) values[") != 0
+                    return: 1
+                if: LowerOut\text_number_to_int\write(text number + 1U) != 0 || LowerOut\text_word_to_int\add(text "U]) ") != 0
+                    return: 1
+                if: LowerOut\text_number_to_int\write(text size) != 0 || LowerOut\text_word_to_int\add(text "U ") != 0
+                    return: 1
+                if: LowerOut\text_number_to_int\write(text at) != 0 || LowerOut\text_word_to_int\add(text "U") != 0
+                    return: 1
+                if: GraphTool\text_bytes_count\listed(text bytes + at size) != 0
+                    return: 1
+                if: LowerOut\text_word_to_int\add(text ") != 0\n                return: 1\n") != 0
+                    return: 1
+                at := at + size
+            return: 0
+        ---
+    state_size_t_size_t_size_t:
+        state :@GraphToolState
+        number :size_t
+        index :size_t
+        pointed :@
+        return: int
+        # the element of number index of an Array of pointers: a null pointer; one whose address the copy keeps; or one to the byte at an offset of the copy of an object or a record
+        element:
+            target :int GraphTool\state_pointed\resolve(state pointed)
+            if: target = -1
                 return: 1
-            if: GraphTool\state_text_number_name_index\head(state text state\walk\number + 1U name 0) != 0
+            text :@LowerText state\body
+            if: LowerOut\text_word_to_int\add(text "            if: GraphPut\\arena_item_index") != 0
                 return: 1
-            if: LowerOut\text_word_to_int\add(text " ") != 0 || LowerOut\text_number_to_int\write(text state\walk\number + 1U) != 0
+            if: target >= 0
+                if: LowerOut\text_word_to_int\add(text "_target_offset") != 0
+                    return: 1
+            else:
+                if: target = -3
+                    if: LowerOut\text_word_to_int\add(text "_address") != 0
+                        return: 1
+            if: LowerOut\text_word_to_int\add(text "\\element(arena ") != 0
+                return: 1
+            if: target >= 0
+                if: LowerOut\text_word_to_int\add(text "values ") != 0
+                    return: 1
+            if: LowerOut\text_word_to_int\add(text "(cast: (@KernelLmx) values[") != 0 || LowerOut\text_number_to_int\write(text number + 1U) != 0
+                return: 1
+            if: LowerOut\text_word_to_int\add(text "U] ") != 0 || LowerOut\text_number_to_int\write(text index) != 0
                 return: 1
             if: LowerOut\text_word_to_int\add(text "U") != 0
                 return: 1
-            return: GraphTool\text_end\end(text)
-        # a cell that is no Structure: one command by what its TYPE holds
-        leaf:
-            arena :@KernelArena state\arena
-            walk :@GraphWalkState state\walk
-            type :@KernelLmx walk\type
-            name :int GraphTool\state_name\spelling(state walk\name)
-            if: name < 0
+            if: target >= 0
+                if: LowerOut\text_word_to_int\add(text " ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) target) + 1U) != 0
+                    return: 1
+                if: LowerOut\text_word_to_int\add(text "U ") != 0 || LowerOut\text_number_to_int\write(text state\offset) != 0
+                    return: 1
+                if: LowerOut\text_word_to_int\add(text "U") != 0
+                    return: 1
+            else:
+                if: target = -3
+                    if: LowerOut\text_word_to_int\add(text " ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) pointed)) != 0
+                        return: 1
+                    if: LowerOut\text_word_to_int\add(text "U") != 0
+                        return: 1
+            return: LowerOut\text_word_to_int\add(text ") != 0\n                return: 1\n")
+        ---
+    state_index_count_size_t:
+        state :@GraphToolState
+        index :int
+        count :size_t
+        number :size_t
+        return: int
+        # a real of count bytes (4, 8 or 16): its bytes one by one, the least significant first, into a record of its TYPE
+        floating:
+            if: count != 4U && count != 8U && count != 16U
+                state\refused := GraphTool\refusal\value
+                state\refused_at := (cast: (@KernelLmx) state\at)
                 return: 1
+            text :@LowerText state\body
+            spelled :@char 0
+            if: count = 4U
+                spelled := "b0_b1_b2_b3\\real4"
+            if: count = 8U
+                spelled := "b0_b1_b2_b3_b4_b5_b6_b7\\real8"
+            if: count = 16U
+                spelled := "b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15\\real16"
+            if: GraphTool\state_text_size_t_int_text\head(state text number index spelled) != 0
+                return: 1
+            i :size_t 0U
+            while: i < count
+                # every byte is one actual of its own
+                if: LowerOut\text_word_to_int\add(text " ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) ((cast: (@uchar) state\at) + i)@)) != 0
+                    return: 1
+                if: LowerOut\text_word_to_int\add(text "U") != 0
+                    return: 1
+                i := i + 1U
+            if: GraphTool\text_end\end(state) != 0
+                return: 1
+            return: GraphTool\state_number\named(state number)
+        ---
+    state_command_width_size_t:
+        state :@GraphToolState
+        command :int
+        width :size_t
+        number :size_t
+        return: int
+        # a record of an integer TYPE, or of a literal of that TYPE: the value as the machine holds it, and a command of its C type
+        scalar:
+            if: Types\arena_item_to_size_t\held(state\arena Records\value\type_of(state\at)) != width
+                state\refused := GraphTool\refusal\wide
+                state\refused_at := (cast: (@KernelLmx) state\at)
+                return: 1
+            index :int GraphTool\state_type\index(state Records\value\type_of(state\at))
+            if: index < 0
+                return: 1
+            text :@LowerText state\body
+            if: GraphTool\state_text_size_t_int_text\head(state text number index GraphTool\command\formal(command)) != 0
+                return: 1
+            if: LowerOut\text_word_to_int\add(text "_value\\put") != 0
+                return: 1
+            sign :int 1
+            if: command = 2 || command = 4 || command = 6 || command = 8 || command = 10 || command = 11
+                sign := 0
+            if: command = 14 || command = 17 || command = 19 || command = 21 || command = 23
+                sign := 0
+            # the value is cast to the TYPE of the formal of the command; an unsigned literal carries U, and LL too where it is of eight bytes
+            if: LowerOut\text_word_to_int\add(text " (cast: (") != 0 || LowerOut\text_word_to_int\add(text GraphTool\command\spelled(command)) != 0
+                return: 1
+            if: LowerOut\text_word_to_int\add(text ") ") != 0
+                return: 1
+            if: GraphTool\text_address_width_int\value(text state\at width sign) != 0
+                return: 1
+            if: sign = 0
+                if: LowerOut\text_word_to_int\add(text "U") != 0
+                    return: 1
+                if: width = 8U
+                    if: LowerOut\text_word_to_int\add(text "LL") != 0
+                        return: 1
+            if: LowerOut\text_char_to_int\put(text ')') != 0 || GraphTool\text_end\end(state) != 0
+                return: 1
+            return: GraphTool\state_number\named(state number)
+        ---
+    state_size_t_int_pointed:
+        state :@GraphToolState
+        number :size_t
+        index :int
+        pointed :@
+        return: int
+        # a pointer record: null; one whose address the copy keeps as it is; or one to the byte at an offset of the copy of an object or a record, met now where it was not met before
+        held:
+            target :int GraphTool\state_pointed\resolve(state pointed)
+            if: target = -1
+                return: 1
+            text :@LowerText state\body
+            if: target = -2
+                if: GraphTool\state_text_size_t_int_text\head(state text number index "\\null") != 0
+                    return: 1
+                if: GraphTool\text_end\end(state) != 0
+                    return: 1
+                return: GraphTool\state_number\named(state number)
+            if: target = -3
+                if: GraphTool\state_text_size_t_int_text\head(state text number index "address\\foreign") != 0
+                    return: 1
+                if: LowerOut\text_word_to_int\add(text " ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) pointed)) != 0
+                    return: 1
+                if: LowerOut\text_word_to_int\add(text "U") != 0 || GraphTool\text_end\end(state) != 0
+                    return: 1
+                return: GraphTool\state_number\named(state number)
+            if: GraphTool\state_text_size_t_int_text\head(state text number index "target_offset\\pointer") != 0
+                return: 1
+            if: LowerOut\text_word_to_int\add(text " ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) target) + 1U) != 0
+                return: 1
+            if: LowerOut\text_word_to_int\add(text "U ") != 0 || LowerOut\text_number_to_int\write(text state\offset) != 0
+                return: 1
+            if: LowerOut\text_word_to_int\add(text "U") != 0 || GraphTool\text_end\end(state) != 0
+                return: 1
+            return: GraphTool\state_number\named(state number)
+        ---
+    state_int:
+        state :@GraphToolState
+        begin :int
+        return: int
+        # a cell met the first time by its slot, its number taken already (state\at and state\named say the cell; state\body, state\owner and
+        # state\slot where its command goes): a Structure the walk goes into (begin) is written by the rule of a method; any other is written
+        # by what its TYPE holds, and a Structure of another TYPE goes among those whose cells are written after the walk
+        cell:
+            type :@KernelLmx Records\value\type_of(state\at)
             index :int GraphTool\state_type\index(state type)
             if: index < 0
                 return: 1
-            text :@LowerText GraphTool\state_depth\body(state state\depth)
-            if: Types\item\bytes(type) = 0U
-                # a word: a record of no bytes
-                if: LowerOut\text_word_to_int\add(text "            if: GraphPut\\arena_values_number_owner_slot_names_name_held_type\\word") != 0
-                    return: 1
-                if: GraphTool\state_text_number_name_index\head(state text walk\number + 1U name index) != 0
-                    return: 1
-                return: GraphTool\text_end\end(text)
-            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
-            family :int GraphTool\arena_item\kind(arena fields\family)
-            target :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
-            width :size_t Types\item\bytes(type)
-            if: family = 52 || family = 53 || family = 54 || family = 55
-                # a literal: what it holds is of its target TYPE
-                family := -1
-                width := 0U
-                if: target != 0
-                    family := GraphTool\arena_item\kind(arena target)
-                    width := Types\item\bytes(target)
-            if: family = 42
-                # a string is the primary characters TYPE itself; another TYPE of that family is an Array the tool does not write
-                if: GraphTool\arena_item\kind(arena type) != 42
-                    state\refused := GraphTool\refusal\array
-                    state\refused_at := walk\place
-                    return: 1
-                return: GraphTool\state_index\string(state index)
-            if: family < 0 || width = 0U
-                state\refused := GraphTool\refusal\value
-                state\refused_at := walk\place
+            number :size_t state\cells\met_count - 1U
+            if: begin != 0
+                return: GraphTool\state_size_t_int\structure(state number index)
+            failed :int GraphTool\state_size_t_int\written(state number index)
+            if: failed = 0 && GraphTool\arena_item_type\family(state\arena type) = 32 && Types\item\bytes(type) = sizeof(KernelLmx)
+                failed := GraphTool\state_size_t\queue(state number)
+            return: failed
+        ---
+    state_pointed:
+        state :@GraphToolState
+        pointed :@
+        return: int
+        # where a pointer points, for the code: the number of the object or the record at that address (the offset into it is in
+        # state\offset); -2 a null pointer; -3 an address outside the arena, which the copy keeps as it is; -1 where the tool refuses it or
+        # memory is short. The storage of an Array is asked first: an address in it has the bytes of the Arena before it, as a record has
+        resolve:
+            arena :@KernelArena state\arena
+            state\offset := 0U
+            if: pointed = 0
+                return: -2
+            if: Arena\arena_address\owns_address(arena (cast: (@byte) pointed)) = 0
+                return: -3
+            region :@KernelOwned Arena\arena_address_to_ref_KernelOwned\read(arena (cast: (@byte) pointed))
+            if: region != 0 && region\owner != 0
+                state\offset := (cast: (size_t) pointed) - (cast: (size_t) region\owner\storage)
+                return: GraphTool\state_lmx\chain(state region\owner)
+            if: Arena\arena_address\owns_value(arena (cast: (@byte) pointed)) != 0
+                return: GraphTool\state_address\meet(state pointed)
+            state\refused := GraphTool\refusal\pointer
+            state\refused_at := (cast: (@KernelLmx) state\at)
+            return: -1
+        ---
+    state_address:
+        state :@GraphToolState
+        address :@
+        return: int
+        # the object or the record at address, by its number: met before, the number it took; met the first time, it is made now, kept at the
+        # next number (an object after the ancestors it has that are not met yet); -1 where the tool refuses it or memory is short
+        meet:
+            met :int GraphTool\table_address\find(state\cells address)
+            if: met >= 0
+                return: met
+            if: Arena\arena_address\owns_value(state\arena (cast: (@byte) address)) = 0
+                state\refused := GraphTool\refusal\pointer
+                state\refused_at := (cast: (@KernelLmx) state\at)
+                return: -1
+            type :@KernelLmx Records\value\type_of((cast: (@byte) address))
+            canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(state\arena)
+            if: Arena\arena_address\owns_value(state\arena (cast: (@byte) type)) = 0
+                if: canonical = 0 || Arena\arena_address\owns_value(canonical (cast: (@byte) type)) = 0
+                    state\refused := GraphTool\refusal\pointer
+                    state\refused_at := (cast: (@KernelLmx) state\at)
+                    return: -1
+            if: GraphTool\arena_item_type\family(state\arena type) = 42
+                return: GraphTool\state_lmx\kept(state (cast: (@KernelLmx) address))
+            if: GraphTool\arena_item_type\family(state\arena type) = 32 && Types\item\bytes(type) = sizeof(KernelLmx)
+                return: GraphTool\state_lmx\kept(state (cast: (@KernelLmx) address))
+            return: GraphTool\state_byte\lonely(state (cast: (@byte) address))
+        ---
+    state_lmx:
+        state :@GraphToolState
+        object :@KernelLmx
+        return: int
+        # an object that is a Structure: the ancestors of it that are not met yet are made first, the outermost first (the chain is walked,
+        # not recursed), then the object
+        chain:
+            room :size_t 64U
+            elders :@@ (cast: (@@) Memory\count_size\allocate(room sizeof(@)))
+            if: elders = 0
+                state\refused := GraphTool\refusal\memory
+                state\refused_at := object
+                return: -1
+            count :size_t 0U
+            over :@KernelLmx object\parent
+            failed :int 0
+            arena :@KernelArena state\arena
+            while: over != 0 && failed = 0
+                if: over = arena\root || GraphTool\table_address\find(state\cells (cast: (@) over)) >= 0
+                    over := 0
+                else:
+                    if: count = room
+                        wider :size_t 2U * room
+                        grown :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+                        if: grown = 0
+                            failed := GraphTool\refusal\memory
+                        else:
+                            Memory\destination_source_count\copy(grown elders count * sizeof(@))
+                            Memory\address\free(elders)
+                            elders := grown
+                            room := wider
+                    if: failed = 0
+                        elders[count] := (cast: (@) over)
+                        count := count + 1U
+                        if: Arena\arena_address\owns_value(arena (cast: (@byte) over)) = 0
+                            failed := GraphTool\refusal\parent
+                        else:
+                            over_type :@KernelLmx Records\value\type_of((cast: (@byte) over))
+                            if: GraphTool\arena_item_type\family(arena over_type) != 32 || Types\item\bytes(over_type) != sizeof(KernelLmx)
+                                failed := GraphTool\refusal\parent
+                        if: failed != 0
+                            state\refused_at := over
+                        over := over\parent
+            i :size_t count
+            while: i > 0U && failed = 0
+                i := i - 1U
+                if: GraphTool\state_lmx\kept(state (cast: (@KernelLmx) elders[i])) < 0
+                    failed := -1
+            Memory\address\free(elders)
+            if: failed != 0
+                if: failed > 0
+                    state\refused := failed
+                return: -1
+            return: GraphTool\state_lmx\kept(state object)
+        # an object met the first time by a route other than its slot: it takes the next number, and the command that makes it is written in the form that keeps it at that number; a Structure goes among those whose cells are written after the walk. The registers of the cell whose writing met it (the cell, its name, its owner and its slot, the offset of a pointer) are kept: the object met is written by its own
+        kept:
+            at :@byte state\at
+            named :@KernelLmx state\named
+            owner :int state\owner
+            slot :size_t state\slot
+            offset :size_t state\offset
+            answer :int GraphTool\state_lmx_object\kept(state object)
+            state\at := at
+            state\named := named
+            state\owner := owner
+            state\slot := slot
+            state\offset := offset
+            return: answer
+    ---
+    state_lmx_object:
+        state :@GraphToolState
+        object :@KernelLmx
+        return: int
+        # the object met by another route, written by the registers of its own: its command makes it and keeps it at its number
+        kept:
+            number :size_t state\cells\met_count
+            if: GraphTool\table_address\put(state\cells (cast: (@) object)) != 0
+                state\refused := GraphTool\refusal\memory
+                state\refused_at := object
+                return: -1
+            type :@KernelLmx Records\value\type_of((cast: (@byte) object))
+            state\at := (cast: (@byte) object)
+            state\named := Names\arena_address\lookup(state\arena (cast: (@) object))
+            state\owner := -1
+            index :int GraphTool\state_type\index(state type)
+            if: index < 0
+                return: -1
+            family :int GraphTool\arena_item_type\family(state\arena type)
+            failed :int 0
+            if: family = 32
+                failed := GraphTool\state_size_t_int\node(state number index)
+            else:
+                failed := GraphTool\state_size_t_int\characters(state number index)
+            if: failed != 0
+                return: -1
+            if: family = 32
+                if: GraphTool\state_size_t\queue(state number) != 0
+                    state\refused := GraphTool\refusal\memory
+                    state\refused_at := object
+                    return: -1
+            return: (cast: (int) number)
+        ---
+    state_byte:
+        state :@GraphToolState
+        address :@byte
+        return: int
+        # a record met the first time by a route other than its slot (the first byte of it is what a pointer points at): it takes the next
+        # number, and the command that makes it is written in the form that keeps it at that number. The registers of the cell whose writing
+        # met it are kept, as GraphTool\state_lmx\kept keeps them
+        lonely:
+            at :@byte state\at
+            named :@KernelLmx state\named
+            owner :int state\owner
+            slot :size_t state\slot
+            offset :size_t state\offset
+            answer :int GraphTool\state_byte_record\lonely(state address)
+            state\at := at
+            state\named := named
+            state\owner := owner
+            state\slot := slot
+            state\offset := offset
+            return: answer
+    ---
+    state_byte_record:
+        state :@GraphToolState
+        address :@byte
+        return: int
+        # the record met by another route, written by the registers of its own
+        lonely:
+            number :size_t state\cells\met_count
+            if: GraphTool\table_address\put(state\cells (cast: (@) address)) != 0
+                state\refused := GraphTool\refusal\memory
+                state\refused_at := (cast: (@KernelLmx) address)
+                return: -1
+            state\at := address
+            state\named := Names\arena_address\lookup(state\arena address)
+            state\owner := -1
+            index :int GraphTool\state_type\index(state Records\value\type_of(address))
+            if: index < 0
+                return: -1
+            if: GraphTool\state_size_t_int\record(state number index) != 0
+                return: -1
+            return: (cast: (int) number)
+        ---
+    state:
+        state :@GraphToolState
+        return: int
+        # the cells of the objects made by another route than a slot, and of the Structures of a TYPE the walk does not go into: each into the
+        # slot of its object, in the order the objects were made, into the method of the root
+        fill:
+            state\body := (cast: (@LowerText) state\bodies[0])
+            while: state\queue_first < state\queue_count && state\refused = 0
+                number :size_t state\queue[state\queue_first]
+                state\queue_first := state\queue_first + 1U
+                object :@KernelLmx (cast: (@KernelLmx) state\cells\met[number])
+                slots :@@ (cast: (@@) object\storage)
+                at :size_t 0U
+                while: at < length(object) && state\refused = 0
+                    state\owner := (cast: (int) number)
+                    state\slot := at
+                    one :@ (cast: (@) slots[at])
+                    met :int GraphTool\table_address\find(state\cells one)
+                    began :size_t state\body\used
+                    taken :size_t state\cells\met_count
+                    queued :size_t state\queue_count
+                    if: met >= 0
+                        if: GraphTool\state_int_size_t\met(state met) != 0 && state\refused = 0
+                            state\refused := GraphTool\refusal\memory
+                    else:
+                        if: one = 0
+                            state\refused := GraphTool\refusal\empty
+                            state\refused_at := object
+                        else:
+                            if: GraphTool\table_address\put(state\cells one) != 0
+                                state\refused := GraphTool\refusal\memory
+                                state\refused_at := object
+                            else:
+                                state\at := (cast: (@byte) one)
+                                state\named := Names\arena_address\lookup(state\arena one)
+                                if: GraphTool\state_int\cell(state 0) != 0 && state\refused = 0
+                                    state\refused := GraphTool\refusal\memory
+                    if: state\refused != 0 && state\counts != 0 && state\refused != GraphTool\refusal\memory
+                        # the census: the cell is counted and kept among the first of its number, its command is cut away with the numbers it
+                        # took and the objects it put in the queue, and the pass goes on
+                        code :int state\refused
+                        state\counts[code] := state\counts[code] + 1
+                        if: state\counts[code] <= 8
+                            state\first[(cast: (size_t) code) * 8U + (cast: (size_t) state\counts[code]) - 1U] := one
+                        if: state\answer = 0
+                            state\answer := code
+                        state\body\used := began
+                        state\cells\met_count := taken
+                        state\queue_count := queued
+                        state\refused := 0
+                    at := at + 1U
+            if: state\refused != 0
                 return: 1
-            command :int GraphTool\kind\command(family)
-            if: command >= 0
-                return: GraphTool\state_command_width\scalar(state command width)
-            if: family = 13 || family = 14 || family = 15 || family = 41
-                return: GraphTool\state_index_count\floating(state index width)
-            if: family = 35 || family = 47 || family = 48
-                return: GraphTool\state_index_pointed\pointer(state index (cast: (@@) walk\value)@)
-            state\refused := GraphTool\refusal\value
-            state\refused_at := walk\place
-            return: 1
+            return: 0
         ---
     state_root:
         state :@GraphToolState
         return: int
-        # the method of the root up to the command that makes it
+        # the method of the root up to the command that makes it: the root is the object of number 0
         head:
             top :@LowerText (cast: (@LowerText) state\bodies[0])
+            state\body := top
+            state\owner := -1
+            state\at := (cast: (@byte) state\root)
+            state\named := Names\arena_address\lookup(state\arena (cast: (@) state\root))
+            above :int GraphTool\state_parent\number(state state\root\parent)
+            if: above = -1
+                return: 1
             # the code of a group stands under a label and is called by it: Class\group\label
             if: LowerOut\text_word_to_int\add(top "    root:\n        arena :@KernelArena\n        values :@@\n        names :@@\n        held :@@\n        return: int\n        build:\n") != 0
                 return: 1
             if: LowerOut\text_word_to_int\add(top "            if: GraphPut\\arena_values_parent_count\\make(arena values ") != 0
                 return: 1
-            if: GraphTool\state_parent_text\written(state (cast: (@KernelLmx) state\walk\open[0])\parent top) != 0
+            if: GraphTool\text_int\given(top above) != 0
                 return: 1
             if: LowerOut\text_char_to_int\put(top ' ') != 0 || LowerOut\text_number_to_int\write(top length(state\root)) != 0
                 return: 1
             if: LowerOut\text_word_to_int\add(top "U) != 0\n                return: 1\n") != 0
+                return: 1
+            if: GraphTool\state_number\named(state 0U) != 0
                 return: 1
             return: GraphTool\state_open\open(state 0U)
         ---
@@ -1018,11 +1554,13 @@ GraphTool:
         counts :@int
         first :@@
         return: int
-        # the source of a class of that name that builds a copy of the Structure, written into out: 0 written; the number of a refusal, with
-        # the cell of it in refused@, where the tool refuses the graph or memory is short. cut is the greatest depth at which a Structure
-        # begins a method of its own (the root is 1). A census is asked where counts is not 0 (10 places; first has then 80): a cell refused is
-        # counted by the number of its refusal and its command cut away, the walk goes on to the end; the class is written all the same, and
-        # the answer is the refusal met first (0 where there is none): the copy then lacks the cells refused
+        # the source of a class of that name that builds a copy of the graph whose root is the Structure, written into out: 0 written; the
+        # number of a refusal, with the cell of it in refused@, where the tool refuses the graph or memory is short. cut is the greatest depth
+        # at which a Structure begins a method of its own (the root is 1). A census is asked where counts is not 0 (10 places; first has then
+        # 80): a cell the tool refuses is counted by the number of its refusal, its command is cut away with the numbers it took and the
+        # objects it put in the queue, and the walk goes on to the end; a Structure whose own command is refused is not walked into. The
+        # class is written all the same, and the answer is the refusal met first (0 where there is none): the copy then lacks the cells
+        # refused
         write:
             if: arena = 0 || structure = 0 || name = 0 || out = 0 || cut < 0
                 return: GraphTool\refusal\memory
@@ -1037,11 +1575,13 @@ GraphTool:
             state\cells := (cast: (@GraphToolTable) Memory\count_size\allocate(1U sizeof(GraphToolTable)))
             state\spellings := (cast: (@GraphToolTable) Memory\count_size\allocate(1U sizeof(GraphToolTable)))
             state\held := (cast: (@GraphToolTable) Memory\count_size\allocate(1U sizeof(GraphToolTable)))
+            state\queue := (cast: (@size_t) Memory\count_size\allocate(1024U sizeof(size_t)))
+            state\queue_room := 1024U
             state\walk := GraphWalk\arena_structure\open(arena structure)
             state\counts := counts
             state\first := first
             state\answer := 0
-            if: state\bodies = 0 || state\cells = 0 || state\spellings = 0 || state\held = 0 || state\walk = 0
+            if: state\bodies = 0 || state\cells = 0 || state\spellings = 0 || state\held = 0 || state\queue = 0 || state\walk = 0
                 state\refused := GraphTool\refusal\memory
             if: state\refused = 0
                 at :size_t 0U
@@ -1050,6 +1590,10 @@ GraphTool:
                     if: state\bodies[at] = 0
                         state\refused := GraphTool\refusal\memory
                     at := at + 1U
+            if: state\refused = 0
+                # the root is the object of number 0
+                if: GraphTool\table_address\put(state\cells (cast: (@) structure)) != 0
+                    state\refused := GraphTool\refusal\memory
             if: state\refused = 0
                 if: GraphTool\state_root\head(state) != 0 && state\refused = 0
                     state\refused := GraphTool\refusal\memory
@@ -1060,57 +1604,87 @@ GraphTool:
                         # the Structure that closed is no cell of a command
                         state\depth := state\depth - 1U
                     else:
-                        if: state\walk\again = 0
-                            if: GraphTool\table_address\put(state\cells state\walk\place) != 0
+                        top :size_t state\depth - 1U
+                        state\body := GraphTool\state_depth\body(state state\depth)
+                        state\owner := (cast: (int) state\numbers[top])
+                        state\slot := state\slots[top]
+                        state\slots[top] := state\slot + 1U
+                        met :int GraphTool\table_address\find(state\cells (cast: (@) state\walk\place))
+                        if: met >= 0
+                            # met before, by the walk or by another route: the copy of it goes into the slot; a Structure is not walked into again
+                            if: GraphTool\state_int_size_t\met(state met) != 0 && state\refused = 0
+                                state\refused := GraphTool\refusal\memory
+                            if: step = GraphWalk\step\begin
+                                GraphWalk\walk\skip(state\walk)
+                        else:
+                            if: GraphTool\table_address\put(state\cells (cast: (@) state\walk\place)) != 0
                                 state\refused := GraphTool\refusal\memory
                                 state\refused_at := state\walk\place
                             else:
                                 # the command of the cell is written into the text of its method: that of the Structure itself where it begins one, else that of the depth it is at; a method that begins writes its call into the one of the depth above
-                                body :@LowerText GraphTool\state_depth\body(state state\depth)
-                                began :size_t body\used
-                                wrote :@LowerText body
-                                wrote_began :size_t began
-                                if: step = GraphWalk\step\begin && state\depth <= (cast: (size_t) state\cut)
-                                    wrote := (cast: (@LowerText) state\bodies[state\depth])
-                                    wrote_began := wrote\used
+                                outer :@LowerText state\body
+                                began :size_t outer\used
                                 parts :size_t state\part_count
-                                failed :int 0
+                                taken :size_t state\cells\met_count
+                                queued :size_t state\queue_count
+                                state\at := state\walk\value
+                                state\named := state\walk\name
+                                begins :int 0
                                 if: step = GraphWalk\step\begin
-                                    failed := GraphTool\state\structure(state)
-                                else:
-                                    failed := GraphTool\state\leaf(state)
+                                    begins := 1
+                                failed :int GraphTool\state_int\cell(state begins)
                                 if: failed != 0
                                     code :int state\refused
                                     if: code = 0
                                         code := GraphTool\refusal\memory
                                     if: state\counts != 0 && code != GraphTool\refusal\memory
-                                        # the census: the cell is counted and kept among the first of its number, its command and the call of its method are cut away, and the walk goes on; a Structure refused is open as one written is
+                                        # the census: the cell is counted and kept among the first of its number, its command and the call of its method are cut away with the numbers it took and the objects it put in the queue, and the walk goes on; a Structure refused is not walked into
                                         state\counts[code] := state\counts[code] + 1
                                         if: state\counts[code] <= 8
                                             state\first[(cast: (size_t) code) * 8U + (cast: (size_t) state\counts[code]) - 1U] := (cast: (@) state\walk\place)
                                         if: state\answer = 0
                                             state\answer := code
+                                        wrote :@LowerText state\body
+                                        wrote_began :size_t began
+                                        if: state\part_count > parts
+                                            wrote := (cast: (@LowerText) state\bodies[state\parts[parts]\body])
+                                            wrote_began := state\parts[parts]\begin
                                         wrote\used := wrote_began
-                                        body\used := began
+                                        outer\used := began
                                         state\part_count := parts
+                                        state\cells\met_count := taken
+                                        state\queue_count := queued
+                                        state\refused := 0
                                         if: step = GraphWalk\step\begin
-                                            if: GraphTool\state_open\open(state state\walk\number + 1U) != 0
-                                                code := GraphTool\refusal\memory
+                                            GraphWalk\walk\skip(state\walk)
                                     if: code = GraphTool\refusal\memory
                                         state\refused := code
-                        else:
-                            if: GraphTool\state\met(state) != 0 && state\refused = 0
-                                state\refused := GraphTool\refusal\memory
-                            if: step = GraphWalk\step\begin
-                                GraphWalk\walk\skip(state\walk)
                     step := GraphWalk\walk_to_int\step(state\walk)
                 if: step < 0 && state\refused = 0
+                    # the walk stops short where memory is, or at a cell that is 0: the cell it stopped at is read of the record of the walk
                     state\refused := GraphTool\refusal\memory
-                if: state\counts != 0 && state\refused = 0
-                    # the census answers the refusal met first, with its first cell
-                    state\refused := state\answer
+                    if: state\walk\count != 0U
+                        held :@KernelLmx (cast: (@KernelLmx) state\walk\open[state\walk\count - 1U])
+                        past :size_t state\walk\next[state\walk\count - 1U]
+                        cells :@@ (cast: (@@) held\storage)
+                        if: past != 0U && (cast: (@) cells[past - 1U]) = 0
+                            state\refused := GraphTool\refusal\empty
+                            state\refused_at := held
+            if: state\refused = 0
+                if: GraphTool\state\fill(state) != 0 && state\refused = 0
+                    state\refused := GraphTool\refusal\memory
+            if: state\counts != 0 && state\refused = 0
+                # the census answers the refusal met first, with its first cell
+                state\refused := state\answer
+                if: state\answer != 0
                     state\refused_at := (cast: (@KernelLmx) state\first[(cast: (size_t) state\answer) * 8U])
-            if: state\refused = 0 || state\counts != 0
+            # the class is written where nothing is refused, and in a census where memory is not what is
+            written :int 0
+            if: state\refused = 0
+                written := 1
+            if: state\counts != 0 && state\refused != GraphTool\refusal\memory
+                written := 1
+            if: written != 0
                 if: GraphTool\state_out\tail(state out) != 0
                     state\refused := GraphTool\refusal\memory
             if: refused != 0
@@ -1123,8 +1697,8 @@ GraphTool:
         state :@GraphToolState
         out :@LowerText
         return: int
-        # the whole of the class into out: its start, the method of the root, the methods of the Structures, then those that fill the tables
-        # of the spellings and of the TYPE descriptions
+        # the whole of the class into out: its start, the method of the root (the cells of the objects met by another route after those the
+        # walk said), the methods of the Structures, then those that fill the tables of the spellings and of the TYPE descriptions
         tail:
             cut :size_t (cast: (size_t) state\cut)
             top :@LowerText (cast: (@LowerText) state\bodies[0])
@@ -1132,7 +1706,7 @@ GraphTool:
                 return: 1
             if: LowerOut\text_word_to_int\add(out ":\n    import: @layout\n    start:\n        arena :@KernelArena\n        return: @KernelLmx\n        build:\n            values :@@ (cast: (@@) Memory\\count_size\\allocate(") != 0
                 return: 1
-            if: LowerOut\text_number_to_int\write(out state\walk\met_count + 2U) != 0
+            if: LowerOut\text_number_to_int\write(out state\cells\met_count + 1U) != 0
                 return: 1
             if: LowerOut\text_word_to_int\add(out "U sizeof(@)))\n            names :@@ (cast: (@@) Memory\\count_size\\allocate(") != 0
                 return: 1
@@ -1150,7 +1724,7 @@ GraphTool:
                 return: 1
             if: LowerOut\text_word_to_int\add(out state\name) != 0
                 return: 1
-            if: LowerOut\text_word_to_int\add(out "\\root\\build(arena values names held) != 0\n                return: 0\n            copy :@KernelLmx (cast: (@KernelLmx) values[0])\n            Memory\\address\\free(values)\n            Memory\\address\\free(names)\n            Memory\\address\\free(held)\n            return: copy\n    ---\n") != 0
+            if: LowerOut\text_word_to_int\add(out "\\root\\build(arena values names held) != 0\n                return: 0\n            copy :@KernelLmx (cast: (@KernelLmx) values[1])\n            Memory\\address\\free(values)\n            Memory\\address\\free(names)\n            Memory\\address\\free(held)\n            return: copy\n    ---\n") != 0
                 return: 1
             if: LowerOut\text_bytes_count_to_int\add(out top\bytes top\used) != 0
                 return: 1
@@ -1199,6 +1773,16 @@ GraphTool:
                 i := i + 1U
             if: LowerOut\text_word_to_int\add(out "            return: 0\n        ---\n    types:\n        arena :@KernelArena\n        held :@@\n        return: int\n        fill:\n") != 0
                 return: 1
+            # where a description the code holds has axes, the method keeps one Structure for them
+            shaped :int 0
+            i := 0U
+            while: i < state\held\met_count
+                if: GraphTool\state_number\shaped(state i) != 0
+                    shaped := 1
+                i := i + 1U
+            if: shaped != 0
+                if: LowerOut\text_word_to_int\add(out "            axes :@KernelLmx 0\n") != 0
+                    return: 1
             i := 0U
             while: i < state\held\met_count
                 if: GraphTool\state_held\held(state i out) != 0
@@ -1221,10 +1805,39 @@ GraphTool:
         number :size_t
         text :@LowerText
         return: int
-        # one line of the method that fills the table of the TYPE descriptions: the description of that number, by the intern of the kernel
+        # the lines of the method that fills the table of the TYPE descriptions for the description of that number: where it has axes, the
+        # Structure the method keeps for them is made and an axis is put by a command; then the description, by the intern of the kernel
         held:
             type :@KernelLmx (cast: (@KernelLmx) state\held\met[number])
             fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            axes :@KernelLmx (cast: (@KernelLmx) (fields\axes)@)
+            if: axes != 0
+                if: length(axes) != 0U
+                    if: LowerOut\text_word_to_int\add(text "            if: axes = 0\n                axes := Graph\\arena_parent_count\\create(arena 0 ") != 0
+                        return: 1
+                    if: LowerOut\text_number_to_int\write(text length(axes)) != 0
+                        return: 1
+                    if: LowerOut\text_word_to_int\add(text "U)\n") != 0
+                        return: 1
+                    slots :@@ (cast: (@@) axes\storage)
+                    i :size_t 0U
+                    while: i < length(axes)
+                        axis :@ (cast: (@) slots[i])
+                        if: LowerOut\text_word_to_int\add(text "            if: GraphPut\\arena_axes_size_t_size_t_int\\axis(arena axes ") != 0
+                            return: 1
+                        if: LowerOut\text_number_to_int\write(text i) != 0 || LowerOut\text_word_to_int\add(text "U ") != 0
+                            return: 1
+                        if: Records\value\type_of((cast: (@byte) axis)) = Types\arena_to_ref_lmx\absent_size(state\arena)
+                            if: LowerOut\text_word_to_int\add(text "0U 1") != 0
+                                return: 1
+                        else:
+                            if: LowerOut\text_number_to_int\write(text (cast: (@size_t) axis)@) != 0
+                                return: 1
+                            if: LowerOut\text_word_to_int\add(text "U 0") != 0
+                                return: 1
+                        if: LowerOut\text_word_to_int\add(text ") != 0\n                return: 1\n") != 0
+                            return: 1
+                        i := i + 1U
             if: LowerOut\text_word_to_int\add(text "            held[") != 0 || LowerOut\text_number_to_int\write(text number) != 0
                 return: 1
             if: LowerOut\text_word_to_int\add(text "U] := Types\\arena_family_bytes_alignment_target_shape_requirements_template_rank\\intern(arena ") != 0
@@ -1239,5 +1852,315 @@ GraphTool:
                 return: 1
             if: GraphTool\state_type_text\expression(state (cast: (@KernelLmx) (fields\target)@) text) != 0
                 return: 1
-            return: LowerOut\text_word_to_int\add(text " 0 0 0 0)\n")
+            if: LowerOut\text_char_to_int\put(text ' ') != 0
+                return: 1
+            if: axes != 0 && length(axes) != 0U
+                if: LowerOut\text_word_to_int\add(text "(cast: (@KernelLmx) axes)") != 0
+                    return: 1
+            else:
+                if: LowerOut\text_char_to_int\put(text '0') != 0
+                    return: 1
+            return: LowerOut\text_word_to_int\add(text " 0 0 0)\n")
+        ---
+    arena_pairs_left_right:
+        pairs :@GraphToolPairs
+        left :@KernelLmx
+        right :@KernelLmx
+        return: int
+        # two TYPE descriptions say one TYPE: the same one; two the kernel made for the system, by their kind; else the same family, bytes
+        # and alignment, no template, no requirements and no rank that is computed, and the same target and the same axes
+        same:
+            if: left = right
+                return: 1
+            if: left = 0 || right = 0
+                return: 0
+            kind :int GraphTool\arena_item\kind(pairs\arena left)
+            other :int GraphTool\arena_item\kind(pairs\other right)
+            if: kind >= 0 || other >= 0
+                if: kind != other
+                    return: 0
+                return: 1
+            one :@KernelTypeFields (cast: (@KernelTypeFields) left\storage)
+            two :@KernelTypeFields (cast: (@KernelTypeFields) right\storage)
+            if: (one\bytes)@ != (two\bytes)@ || (one\alignment)@ != (two\alignment)@
+                return: 0
+            if: (one\template)@ != 0 || (two\template)@ != 0 || (one\requirements)@ != 0 || (two\requirements)@ != 0
+                return: 0
+            if: (one\rank)@ != 0 || (two\rank)@ != 0
+                return: 0
+            if: GraphTool\arena_pairs_left_right\same(pairs one\family two\family) = 0
+                return: 0
+            if: GraphTool\arena_pairs_left_right\target(pairs (cast: (@KernelLmx) (one\target)@) (cast: (@KernelLmx) (two\target)@)) = 0
+                return: 0
+            return: GraphTool\arena_pairs_left_right\axes(pairs (cast: (@KernelLmx) (one\axes)@) (cast: (@KernelLmx) (two\axes)@))
+        # the target of a TYPE: none on both sides; a description, by same; anything else is an object of the graphs, by pair
+        target:
+            if: left = 0 || right = 0
+                if: left != right
+                    return: 0
+                return: 1
+            if: GraphTool\arena_item_type\family(pairs\arena left) = 33
+                return: GraphTool\arena_pairs_left_right\same(pairs left right)
+            return: GraphTool\arena_pairs_left_right\pair(pairs left right)
+        # the axes of a TYPE: none on both sides, or as many, each of the same kind and, for a size, of the same number
+        axes:
+            if: left = 0 || right = 0
+                if: left != right
+                    return: 0
+                return: 1
+            if: length(left) != length(right)
+                return: 0
+            one :@@ (cast: (@@) left\storage)
+            two :@@ (cast: (@@) right\storage)
+            i :size_t 0U
+            while: i < length(left)
+                a :@ (cast: (@) one[i])
+                b :@ (cast: (@) two[i])
+                if: a = 0 || b = 0
+                    return: 0
+                kind :int GraphTool\arena_item\kind(pairs\arena Records\value\type_of((cast: (@byte) a)))
+                if: kind != GraphTool\arena_item\kind(pairs\other Records\value\type_of((cast: (@byte) b)))
+                    return: 0
+                if: kind = 34
+                    if: (cast: (@size_t) a)@ != (cast: (@size_t) b)@
+                        return: 0
+                i := i + 1U
+            return: 1
+        # two objects or two records are a pair: met on the left, the one on the right must be its pair; met on the right already, they are
+        # not a pair; met by neither, they take the next number; -1 where memory is short
+        pair:
+            if: left = 0 || right = 0
+                if: left != right
+                    return: 0
+                return: 1
+            met :int GraphTool\table_address\find(pairs\left (cast: (@) left))
+            if: met >= 0
+                if: GraphTool\table_address\find(pairs\right (cast: (@) right)) != met
+                    return: 0
+                return: 1
+            if: GraphTool\table_address\find(pairs\right (cast: (@) right)) >= 0
+                return: 0
+            if: GraphTool\table_address\put(pairs\left (cast: (@) left)) != 0 || GraphTool\table_address\put(pairs\right (cast: (@) right)) != 0
+                return: -1
+            pairs\count := pairs\count + 1U
+            return: 1
+        ---
+    arena_pairs_object_object:
+        pairs :@GraphToolPairs
+        one :@KernelLmx
+        two :@KernelLmx
+        return: int
+        # a pair of objects of one number: alike where they are of one TYPE and one name and hold the same, a Structure its length, its
+        # parent and its cells, a string or an Array its length, its parent and its elements; where they are not, pairs\why says what differs
+        objects:
+            if: GraphTool\arena_pairs_object_object\named(pairs one two) = 0
+                return: 0
+            type :@KernelLmx Records\value\type_of((cast: (@byte) one))
+            if: GraphTool\arena_pairs_left_right\same(pairs type Records\value\type_of((cast: (@byte) two))) = 0
+                pairs\why := 7
+                return: 0
+            family :int GraphTool\arena_item_type\family(pairs\arena type)
+            if: family = 32 && Types\item\bytes(type) = sizeof(KernelLmx)
+                if: length(one) != length(two)
+                    pairs\why := 1
+                    return: 0
+                if: GraphTool\arena_pairs_object_object\parents(pairs one\parent two\parent) = 0
+                    return: 0
+                return: GraphTool\arena_pairs_object_object\cells(pairs one two)
+            if: family = 42
+                return: GraphTool\arena_pairs_object_object\storage(pairs one two)
+            return: GraphTool\arena_pairs_address_address\record(pairs (cast: (@) one) (cast: (@) two))
+        # the names of a pair: none on both sides; two spellings of the same bytes; two Structures, by pair
+        named:
+            name :@KernelLmx Names\arena_address\lookup(pairs\arena (cast: (@) one))
+            other :@KernelLmx Names\arena_address\lookup(pairs\other (cast: (@) two))
+            if: name = 0 || other = 0
+                if: name != other
+                    pairs\why := 6
+                    return: 0
+                return: 1
+            if: Printer\arena_name\composite(pairs\arena name) != 0
+                if: Printer\arena_name\composite(pairs\other other) = 0
+                    pairs\why := 6
+                    return: 0
+                if: GraphTool\arena_pairs_left_right\pair(pairs name other) = 0
+                    pairs\why := 6
+                    return: 0
+                return: 1
+            if: length(name) != length(other)
+                pairs\why := 6
+                return: 0
+            if: Memory\left_right_count\compare(name\storage other\storage length(name)) != 0
+                pairs\why := 6
+                return: 0
+            return: 1
+        # the parents of a pair: none on both sides; the root of each arena; anything else is an object of the graphs, by pair
+        parents:
+            if: one = 0 || two = 0
+                if: one != two
+                    pairs\why := 2
+                    return: 0
+                return: 1
+            if: one = pairs\arena\root || two = pairs\other\root
+                if: one != pairs\arena\root || two != pairs\other\root
+                    pairs\why := 2
+                    return: 0
+                return: 1
+            if: GraphTool\arena_pairs_left_right\pair(pairs one two) = 0
+                pairs\why := 2
+                return: 0
+            return: 1
+        # the cells of a pair of Structures: 0 on both sides, or two records by record
+        cells:
+            items :@@ (cast: (@@) one\storage)
+            others :@@ (cast: (@@) two\storage)
+            i :size_t 0U
+            while: i < length(one)
+                item :@ (cast: (@) items[i])
+                other :@ (cast: (@) others[i])
+                if: item = 0 || other = 0
+                    if: item != other
+                        pairs\why := 3
+                        return: 0
+                else:
+                    if: GraphTool\arena_pairs_address_address\record(pairs item other) = 0
+                        return: 0
+                i := i + 1U
+            return: 1
+        # the elements of a pair of strings or Arrays: of a scalar TYPE by their bytes; of pointers one by one
+        storage:
+            if: length(one) != length(two)
+                pairs\why := 1
+                return: 0
+            if: GraphTool\arena_pairs_object_object\parents(pairs one\parent two\parent) = 0
+                return: 0
+            element :@KernelLmx Arrays\arena_description\dense(pairs\arena Records\value\type_of((cast: (@byte) one)))
+            if: element = 0
+                pairs\why := 7
+                return: 0
+            if: Types\arena_type_to_int\scalar(pairs\arena element) != 0
+                if: Memory\left_right_count\compare(one\storage two\storage length(one) * Types\item\bytes(element)) != 0
+                    pairs\why := 4
+                    return: 0
+                return: 1
+            if: Types\item\bytes(element) != sizeof(@)
+                pairs\why := 4
+                return: 0
+            items :@@ (cast: (@@) one\storage)
+            others :@@ (cast: (@@) two\storage)
+            i :size_t 0U
+            while: i < length(one)
+                if: GraphTool\arena_pairs_address_address\pointed(pairs (cast: (@) items[i]) (cast: (@) others[i])) = 0
+                    return: 0
+                i := i + 1U
+            return: 1
+        ---
+    arena_pairs_address_address:
+        pairs :@GraphToolPairs
+        one :@
+        two :@
+        return: int
+        # what two pointers of one number point at: nothing on both sides; the same byte of two Arrays that are a pair; two objects of the
+        # graphs, by pair; the same address outside both arenas
+        pointed:
+            if: one = 0 || two = 0
+                if: one != two
+                    pairs\why := 5
+                    return: 0
+                return: 1
+            region :@KernelOwned Arena\arena_address_to_ref_KernelOwned\read(pairs\arena (cast: (@byte) one))
+            other :@KernelOwned Arena\arena_address_to_ref_KernelOwned\read(pairs\other (cast: (@byte) two))
+            if: region != 0 && region\owner != 0
+                if: other = 0 || other\owner = 0
+                    pairs\why := 5
+                    return: 0
+                if: (cast: (size_t) one) - (cast: (size_t) region\owner\storage) != (cast: (size_t) two) - (cast: (size_t) other\owner\storage)
+                    pairs\why := 5
+                    return: 0
+                if: GraphTool\arena_pairs_left_right\pair(pairs region\owner other\owner) = 0
+                    pairs\why := 5
+                    return: 0
+                return: 1
+            if: other != 0 && other\owner != 0
+                pairs\why := 5
+                return: 0
+            if: Arena\arena_address\owns_value(pairs\arena (cast: (@byte) one)) != 0
+                if: GraphTool\arena_pairs_left_right\pair(pairs (cast: (@KernelLmx) one) (cast: (@KernelLmx) two)) = 0
+                    pairs\why := 5
+                    return: 0
+                return: 1
+            if: Arena\arena_address\owns_value(pairs\other (cast: (@byte) two)) != 0
+                pairs\why := 5
+                return: 0
+            if: one != two
+                pairs\why := 5
+                return: 0
+            return: 1
+        # a pair of records by their value: of one TYPE; a literal by the TYPE it describes and what that holds; a pointer by what it points
+        # at; the rest by their bytes; a record of no bytes by its TYPE alone
+        record:
+            type :@KernelLmx Records\value\type_of((cast: (@byte) one))
+            if: GraphTool\arena_pairs_left_right\same(pairs type Records\value\type_of((cast: (@byte) two))) = 0
+                pairs\why := 7
+                return: 0
+            family :int GraphTool\arena_item_type\family(pairs\arena type)
+            width :size_t Types\item\bytes(type)
+            if: family = 52 || family = 53 || family = 54 || family = 55
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                held :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+                family := GraphTool\arena_item_type\family(pairs\arena held)
+                width := Types\item\bytes(held)
+            if: width = 0U
+                return: 1
+            if: family = 35 || family = 47 || family = 48 || family = 56 || family = 32
+                return: GraphTool\arena_pairs_address_address\pointed(pairs (cast: (@@) one)@ (cast: (@@) two)@)
+            if: Memory\left_right_count\compare(one two width) != 0
+                pairs\why := 4
+                return: 0
+            return: 1
+        ---
+    arena_left_arena_right:
+        arena :@KernelArena
+        other :@KernelArena
+        left :@KernelLmx
+        right :@KernelLmx
+        stopped :@size_t
+        why :@int
+        one :@@
+        two :@@
+        return: int
+        # the graph of left, in arena, is alike to the graph of right, in other: 1. 0 where they are not: the number of the pair that differs
+        # in stopped@, what differs in why@ (1 the length, 2 the parent, 3 a cell, 4 the bytes, 5 a pointer, 6 the name, 7 the TYPE) and the
+        # two of that pair in one@ and two@. -1 where memory is short. Every object is met once: two of one number are a pair, and what a
+        # cell on one side points at must be the pair of what its pair points at
+        alike:
+            pairs :@GraphToolPairs (cast: (@GraphToolPairs) Memory\count_size\allocate(1U sizeof(GraphToolPairs)))
+            if: pairs = 0
+                return: -1
+            pairs\arena := arena
+            pairs\other := other
+            pairs\left := (cast: (@GraphToolTable) Memory\count_size\allocate(1U sizeof(GraphToolTable)))
+            pairs\right := (cast: (@GraphToolTable) Memory\count_size\allocate(1U sizeof(GraphToolTable)))
+            answer :int -1
+            if: pairs\left != 0 && pairs\right != 0
+                answer := GraphTool\arena_pairs_left_right\pair(pairs left right)
+                at :size_t 0U
+                while: at < pairs\count && answer > 0
+                    answer := GraphTool\arena_pairs_object_object\objects(pairs (cast: (@KernelLmx) pairs\left\met[at]) (cast: (@KernelLmx) pairs\right\met[at]))
+                    if: answer = 0
+                        stopped@ := at
+                        why@ := pairs\why
+                        one@ := pairs\left\met[at]
+                        two@ := pairs\right\met[at]
+                    at := at + 1U
+            if: pairs\left != 0
+                Memory\address\free(pairs\left\met)
+                Memory\address\free(pairs\left\table)
+                Memory\address\free(pairs\left)
+            if: pairs\right != 0
+                Memory\address\free(pairs\right\met)
+                Memory\address\free(pairs\right\table)
+                Memory\address\free(pairs\right)
+            Memory\address\free(pairs)
+            return: answer
         ---

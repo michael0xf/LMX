@@ -5,9 +5,10 @@ include: "<stddef.h>"
 # graph to the tool, and the tool writes the source of one class, GraphBuilt_<n>, the code that builds a copy of that graph without a
 # parsing; the class goes into the folder GT_OUT as graph_built_<n>.lm2. Beside them the first build writes graph_tool_run.lm2, the class
 # GraphToolRun, the second build: it is translated with those classes, reads the same sources again, calls the start of each class in the
-# same arena, and compares the copy with the graph cell by cell, exactly (no rule of the comparer is on); then it calls the start once more
-# in an arena of its own for each source, and says the time of both. GT_CUT is the cut the tool is given: the greatest depth at which a
-# Structure begins a method of its own (1 where GT_CUT is not named).
+# same arena, and compares the copy with its graph by the comparer of the tool (GraphTool\arena_left_arena_right\alike: every object met
+# by a slot, a parent, a name or a pointer; no rule of a comparer is on); then it calls the start once more in an arena of its own for each
+# source, and compares that copy with its graph there. GT_CUT is the cut the tool is given: the greatest depth at which a Structure begins
+# a method of its own (1 where GT_CUT is not named).
 # The first build says at its end the sources, those whose code is written, those passed over, the ms of the tool over them and the bytes of
 # their code; 0 where the code of every source that reads is written; 1 where the tool refuses one; 2 where a file or the arena is not
 # there; 3 where memory is short or a file is not written. Where GT_ANYWAY is named, a graph the tool refuses has its code written all the
@@ -27,9 +28,11 @@ GraphToolCheck:
         if: listing = 0 || folder = 0
             Platform\text\line("GraphToolCheck: no file of sources in GT_SOURCES, or no folder in GT_OUT")
             return: 2
-        # where GT_ANYWAY is named, the code of a graph the tool refuses is written all the same, without the cells refused, and counted apart
+        # where GT_ANYWAY is named (and not empty: a variable set to nothing is not named), the code of a graph the tool refuses is written
+        # all the same, without the cells refused, and counted apart
         anyway :int 0
-        if: Platform\name\environment("GT_ANYWAY") != 0
+        switch :@char Platform\name\environment("GT_ANYWAY")
+        if: switch != 0 && switch@ != 0
             anyway := 1
         cut :int 1
         spelled :@char Platform\name\environment("GT_CUT")
@@ -162,35 +165,38 @@ GraphToolCheck:
                 Platform\text_code\line("refusal" failed)
                 Platform\text\line(GraphTool\refusal_to_ref_char\word(failed))
                 GraphToolCheck\arena_item\described(arena (cast: (@KernelLmx) refused))
+                # every number of a refusal the census counted: how many cells, and the first three of them
                 code :int 1
+                kept :int 0
                 while: code < 10
                     if: counts[code] != 0
                         Platform\text_code\line("--- cells refused by the number" code)
                         Platform\text_code\line("the cells" counts[code])
+                        Platform\text\line(GraphTool\refusal_to_ref_char\word(code))
+                        kept := 0
+                        while: kept < 3 && kept < counts[code]
+                            Platform\text_code\line("the cell" kept)
+                            one :@KernelLmx (cast: (@KernelLmx) firsts[(cast: (size_t) code) * 8U + (cast: (size_t) kept)])
+                            GraphToolCheck\arena_item\described(arena one)
+                            GraphToolCheck\arena_lmx_lmx\where(arena first\root one)
+                            if: code = GraphTool\refusal\pointer
+                                GraphToolCheck\arena_lmx_lmx\pointed(arena first\root one)
+                            if: code = GraphTool\refusal\parent
+                                # the parent the cell has: what it is, and where it stands
+                                GraphToolCheck\arena_item\described(arena one\parent)
+                                GraphToolCheck\arena_lmx_lmx\where(arena first\root one\parent)
+                                # the parent and the parent of that one, each on one line where it is a small one
+                                c.fflush(c.NULL)
+                                if: Pair\arena_structure\cells(arena one\parent) < 4000U
+                                    Pair\arena_root_failing\shown(arena one\parent 0)
+                                c.fflush(c.NULL)
+                                if: one\parent\parent != 0
+                                    GraphToolCheck\arena_item\described(arena one\parent\parent)
+                                    if: Pair\arena_structure\cells(arena one\parent\parent) < 4000U
+                                        Pair\arena_root_failing\shown(arena one\parent\parent 0)
+                                c.fflush(c.NULL)
+                            kept := kept + 1
                     code := code + 1
-                kept :int 0
-                while: kept < 8 && kept < counts[failed]
-                    Platform\text_code\line("the cell of that number" kept)
-                    one :@KernelLmx (cast: (@KernelLmx) firsts[(cast: (size_t) failed) * 8U + (cast: (size_t) kept)])
-                    GraphToolCheck\arena_item\described(arena one)
-                    GraphToolCheck\arena_lmx_lmx\where(arena first\root one)
-                    if: failed = GraphTool\refusal\pointer
-                        GraphToolCheck\arena_lmx_lmx\pointed(arena first\root one)
-                    if: failed = GraphTool\refusal\parent
-                        # the parent the cell has: what it is, and where it stands
-                        GraphToolCheck\arena_item\described(arena one\parent)
-                        GraphToolCheck\arena_lmx_lmx\where(arena first\root one\parent)
-                        # the parent and the parent of that one, each on one line where it is a small one
-                        c.fflush(c.NULL)
-                        if: Pair\arena_structure\cells(arena one\parent) < 4000U
-                            Pair\arena_root_failing\shown(arena one\parent 0)
-                        c.fflush(c.NULL)
-                        if: one\parent\parent != 0
-                            GraphToolCheck\arena_item\described(arena one\parent\parent)
-                            if: Pair\arena_structure\cells(arena one\parent\parent) < 4000U
-                                Pair\arena_root_failing\shown(arena one\parent\parent 0)
-                        c.fflush(c.NULL)
-                    kept := kept + 1
                 Memory\address\free(counts)
                 Memory\address\free(firsts)
                 counts := 0
@@ -259,6 +265,28 @@ GraphToolCheck:
             if: (fields\numeric)@ != 0
                 flags := flags + 16
             Platform\text_code\line("axes 1, template 2, requirements 4, rank 8, numeric 16" flags)
+            # what the kernel says of the description and where it stands: its own predicate of a shared one; what find gives for the key of
+            # it (nothing, this very item, another); the axes as the tool reads them; the parent of it; whether the arena is its own canonical
+            Platform\text_code\line("the kernel says the TYPE is shared" Types\arena_type_to_int\shared(arena type))
+            found :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\find(arena fields\family (fields\bytes)@ (fields\alignment)@ (cast: (@KernelLmx) (fields\target)@) (cast: (@KernelLmx) (fields\axes)@) 0 0 0)
+            same :int 0
+            if: found = type
+                same := 1
+            else:
+                if: found != 0
+                    same := 2
+            Platform\text_code\line("find gives for the key of the TYPE: nothing 0, itself 1, another 2" same)
+            Platform\text_code\line("the axes as the tool reads them: none 0, sizes 1, another record -1" GraphTool\arena_lmx\held(arena (cast: (@KernelLmx) (fields\axes)@)))
+            Platform\text_code\line("the kind of the family as the tool reads it" GraphTool\arena_item\kind(arena fields\family))
+            where :int 0
+            if: type\parent = arena\root
+                where := 1
+            else:
+                if: type\parent != 0
+                    where := 2
+            Platform\text_code\line("the parent of the TYPE: none 0, the root of the arena 1, another 2" where)
+            Platform\text_code\line("the arena is its own canonical" (cast: (int) (Types\arena_to_ref_KernelArena\canonical(arena) = arena)))
+            Platform\text_code\line("the arena is ready" arena\ready)
             if: GraphTool\arena_item\kind(arena fields\family) = 32 || GraphTool\arena_item\kind(arena fields\family) = 36
                 # a Structure: how many cells it holds
                 Platform\text_code\line("the cells" (cast: (int) length(item)))
@@ -389,14 +417,17 @@ GraphToolCheck:
         written :int
         numbers :@int
         return: int
-        # the source of the second build goes into the folder: the class GraphToolRun, whose run reads the sources again, calls the start of
-        # every class written, in the same arena and compares each copy with its graph, then once more in an arena of its own; the times are said
+        # the source of the second build goes into the folder: the class GraphToolRun, whose run reads the sources again, calls the start
+        # of every class written in the same arena and compares each copy with its graph by the comparer of the tool, then calls the
+        # start once more in an arena of its own and compares that copy with its graph there; the times are said at the end
         run_source:
             out :@LowerText LowerOut\to_ref_text\new()
             path :@LowerText LowerOut\to_ref_text\new()
             if: out = 0 || path = 0
                 return: 1
-            if: LowerOut\text_word_to_int\add(out "include: \"<stddef.h>\"\n\n# coder: written by tests/graph_tool.lm2 (GraphToolCheck\\make): the second build of the proof of the tool of the author. It reads the\n# sources of GT_SOURCES again, as the first build read them, calls the start of every class the tool wrote in the same arena, compares\n# the copy with the graph cell by cell, exactly, then calls the start once more in an arena of its own; the times are said at the end.\n# Exit: 0 where every copy is alike to its graph; 1 where one differs, where the code gives 0, or where no code was written for a source\n# that reads; 2 where a file or the arena is not there; 3 where memory is short.\nGraphToolRun:\n    import: @layout\n    return: int\n    run:\n        arena :@KernelArena Arena\\chunk_size\\create(4096U)\n        if: arena = 0 || Types\\arena_to_int\\start(arena) != 0\n            return: 2\n        listing :@char Platform\\name\\environment(\"GT_SOURCES\")\n        if: listing = 0\n            Platform\\text\\line(\"GraphToolRun: no file of sources in GT_SOURCES\")\n            return: 2\n        count :size_t 0U\n        sources :@char Platform\\path_out_count\\read(listing @count)\n        if: sources = 0\n            Platform\\text\\line(\"GraphToolRun: the file of sources is not read\")\n            return: 2\n        rules :@int (cast: (@int) Memory\\count_size\\allocate(4U sizeof(int)))\n        if: rules = 0\n            return: 3\n        at :size_t 0U\n        number :int 0\n        outcome :int 0\n        alike :int 0\n        read_ms :size_t 0U\n        same_ms :size_t 0U\n        own_ms :size_t 0U\n        while: at < count\n            from :size_t at\n            while: at < count && sources[at] != '\\n'\n                at := at + 1U\n            to :size_t at\n            if: to > from && sources[to - 1U] = '\\r'\n                to := to - 1U\n            if: to > from\n                path :@char (cast: (@char) Memory\\count_size\\allocate(to - from + 1U 1U))\n                if: path = 0\n                    return: 3\n                Memory\\destination_source_count\\copy(path sources + from to - from)\n                path[to - from] := 0\n                size :size_t 0U\n                text :@char Platform\\path_out_count\\read(path @size)\n                if: text = 0\n                    Platform\\text\\line(\"--- the file of the source is not read\")\n                    Memory\\address\\free(path)\n                    return: 3\n                Platform\\text_code\\line(\"=== case\" number)\n                began :size_t Clock\\size_t\\now()\n                first :@P0Document Reader\\arena_source_count\\read(arena text size)\n                if: first = 0\n                    return: 3\n                if: first\\code != 0\n                    Platform\\text_code\\line(\"--- the Reader refuses the source, code\" (cast: (int) first\\code))\n                    Platform\\text\\line(first\\message)\n                else:\n                    if: Builder\\arena_root\\graph(arena first\\root) != 0\n                        Platform\\text\\line(\"--- the Builder refuses the source: passed over\")\n                    else:\n                        built :size_t Clock\\size_t\\now()\n                        read_ms := read_ms + (built - began)\n                        done :int 0\n") != 0
+            if: LowerOut\text_word_to_int\add(out "include: \"<stddef.h>\"\n\n# coder: written by tests/graph_tool.lm2 (GraphToolCheck\\make): the second build of the proof of the tool of the author. It reads the\n# sources of GT_SOURCES again, as the first build read them, calls the start of every class the tool wrote in the same arena and compares\n# the copy with its graph by the comparer of the tool (every object is met by a slot, a parent, a name or a pointer); then it calls the\n# start once more in an arena of its own and compares that copy with its graph there. The times are said at the end.\n# Exit: 0 where every copy is alike to its graph; 1 where one differs, where the code gives 0, or where no code was written for a source\n# that reads; 2 where a file or the arena is not there; 3 where memory is short.\nGraphToolRun:\n    import: @layout\n    return: int\n    run:\n        arena :@KernelArena Arena\\chunk_size\\create(4096U)\n        if: arena = 0 || Types\\arena_to_int\\start(arena) != 0\n            return: 2\n        listing :@char Platform\\name\\environment(\"GT_SOURCES\")\n        if: listing = 0\n            Platform\\text\\line(\"GraphToolRun: no file of sources in GT_SOURCES\")\n            return: 2\n        count :size_t 0U\n        sources :@char Platform\\path_out_count\\read(listing @count)\n        if: sources = 0\n            Platform\\text\\line(\"GraphToolRun: the file of sources is not read\")\n            return: 2\n        at :size_t 0U\n        number :int 0\n        outcome :int 0\n        alike :int 0\n        read_ms :size_t 0U\n        same_ms :size_t 0U\n        own_ms :size_t 0U\n        while: at < count\n            from :size_t at\n            while: at < count && sources[at] != '\\n'\n                at := at + 1U\n            to :size_t at\n            if: to > from && sources[to - 1U] = '\\r'\n                to := to - 1U\n") != 0
+                return: 1
+            if: LowerOut\text_word_to_int\add(out "            if: to > from\n                path :@char (cast: (@char) Memory\\count_size\\allocate(to - from + 1U 1U))\n                if: path = 0\n                    return: 3\n                Memory\\destination_source_count\\copy(path sources + from to - from)\n                path[to - from] := 0\n                size :size_t 0U\n                text :@char Platform\\path_out_count\\read(path @size)\n                if: text = 0\n                    Platform\\text\\line(\"--- the file of the source is not read\")\n                    Memory\\address\\free(path)\n                    return: 3\n                Platform\\text_code\\line(\"=== case\" number)\n                began :size_t Clock\\size_t\\now()\n                first :@P0Document Reader\\arena_source_count\\read(arena text size)\n                if: first = 0\n                    return: 3\n                if: first\\code != 0\n                    Platform\\text_code\\line(\"--- the Reader refuses the source, code\" (cast: (int) first\\code))\n                    Platform\\text\\line(first\\message)\n                else:\n                    if: Builder\\arena_root\\graph(arena first\\root) != 0\n                        Platform\\text\\line(\"--- the Builder refuses the source: passed over\")\n                    else:\n                        built :size_t Clock\\size_t\\now()\n                        read_ms := read_ms + (built - began)\n                        done :int 0\n                        copy :@KernelLmx 0\n                        apart :@KernelLmx 0\n                        stopped :size_t 0U\n                        why :int 0\n                        one :@ 0\n                        two :@ 0\n") != 0
                 return: 1
             i :int 0
             while: i < written
@@ -404,14 +435,14 @@ GraphToolCheck:
                     return: 1
                 if: LowerOut\text_number_to_int\write(out (cast: (size_t) numbers[(cast: (size_t) i)])) != 0
                     return: 1
-                if: LowerOut\text_word_to_int\add(out "\n                            done := 1\n                            copy :@KernelLmx GraphBuilt_") != 0
+                if: LowerOut\text_word_to_int\add(out "\n                            done := 1\n                            launched :size_t Clock\\size_t\\now()\n                            copy := GraphBuilt_") != 0
                     return: 1
                 if: LowerOut\text_number_to_int\write(out (cast: (size_t) numbers[(cast: (size_t) i)])) != 0
                     return: 1
-                if: LowerOut\text_word_to_int\add(out "\\start\\build(arena)\n                            started :size_t Clock\\size_t\\now()\n                            same_ms := same_ms + (started - built)\n                            rule :size_t 0U\n                            while: rule < 4U\n                                rules[rule] := 0\n                                rule := rule + 1U\n                            if: copy = 0\n                                Platform\\text\\line(\"--- the code gives 0\")\n                                outcome := 1\n                            else:\n                                if: Pair\\arena_left_right_rules\\equal(arena first\\root copy rules) = 0 || rules[0] != 0 || rules[1] != 0 || rules[2] != 0 || rules[3] != 0\n                                    Platform\\text\\line(\"--- the copy differs from the graph, or is alike by a rule of the comparer only: the graph, then the copy\")\n                                    Pair\\arena_root_failing\\shown(arena first\\root 0)\n                                    Pair\\arena_root_failing\\shown(arena copy 0)\n                                    outcome := 1\n                                else:\n                                    Platform\\text\\line(\"--- alike\")\n                                    alike := alike + 1\n") != 0
+                if: LowerOut\text_word_to_int\add(out "\\start\\build(arena)\n                            started :size_t Clock\\size_t\\now()\n                            same_ms := same_ms + (started - launched)\n") != 0
                     return: 1
                 i := i + 1
-            if: LowerOut\text_word_to_int\add(out "                        if: done = 0\n                            Platform\\text\\line(\"--- no code was written for a source that reads\")\n                            outcome := 1\n                        fresh :@KernelArena Arena\\chunk_size\\create(4096U)\n                        if: fresh = 0 || Types\\arena_to_int\\start(fresh) != 0\n                            Platform\\text\\line(\"--- no arena of its own for the copy\")\n                            outcome := 1\n                        else:\n                            begun :size_t Clock\\size_t\\now()\n") != 0
+            if: LowerOut\text_word_to_int\add(out "                        if: done = 0\n                            Platform\\text\\line(\"--- no code was written for a source that reads\")\n                            outcome := 1\n                        else:\n                            if: copy = 0\n                                Platform\\text\\line(\"--- the code gives 0\")\n                                outcome := 1\n                            else:\n                                if: GraphTool\\arena_left_arena_right\\alike(arena arena first\\root copy @stopped @why @one @two) = 0\n                                    Platform\\text\\line(\"--- the copy differs from the graph\")\n                                    GraphToolRun\\arena_size_t_int\\differs(arena stopped why one two)\n                                    outcome := 1\n                                else:\n                                    Platform\\text\\line(\"--- alike\")\n                                    alike := alike + 1\n                        fresh :@KernelArena Arena\\chunk_size\\create(4096U)\n                        if: fresh = 0 || Types\\arena_to_int\\start(fresh) != 0\n                            Platform\\text\\line(\"--- no arena of its own for the copy\")\n                            outcome := 1\n                        else:\n                            begun :size_t Clock\\size_t\\now()\n") != 0
                 return: 1
             i := 0
             while: i < written
@@ -419,14 +450,16 @@ GraphToolCheck:
                     return: 1
                 if: LowerOut\text_number_to_int\write(out (cast: (size_t) numbers[(cast: (size_t) i)])) != 0
                     return: 1
-                if: LowerOut\text_word_to_int\add(out "\n                                apart :@KernelLmx GraphBuilt_") != 0
+                if: LowerOut\text_word_to_int\add(out "\n                                apart := GraphBuilt_") != 0
                     return: 1
                 if: LowerOut\text_number_to_int\write(out (cast: (size_t) numbers[(cast: (size_t) i)])) != 0
                     return: 1
-                if: LowerOut\text_word_to_int\add(out "\\start\\build(fresh)\n                                if: apart = 0\n                                    Platform\\text\\line(\"--- the code gives 0 in an arena of its own\")\n                                    outcome := 1\n") != 0
+                if: LowerOut\text_word_to_int\add(out "\\start\\build(fresh)\n") != 0
                     return: 1
                 i := i + 1
-            if: LowerOut\text_word_to_int\add(out "                            ended :size_t Clock\\size_t\\now()\n                            own_ms := own_ms + (ended - begun)\n                            Arena\\arena\\release(fresh)\n                Parser\\document\\close(first)\n                Memory\\address\\free(text)\n                Memory\\address\\free(path)\n                number := number + 1\n                c.fflush(c.NULL)\n            at := at + 1U\n        Platform\\text_code\\line(\"cases\" number)\n        Platform\\text_code\\line(\"alike\" alike)\n        Platform\\text_code\\line(\"read and build ms\" (cast: (int) read_ms))\n        Platform\\text_code\\line(\"start ms, the same arena\" (cast: (int) same_ms))\n        Platform\\text_code\\line(\"start ms, an arena of its own\" (cast: (int) own_ms))\n        if: outcome = 0\n            Platform\\text\\line(\"graph tool: PASS\")\n        c.fflush(c.NULL)\n        return: outcome\n    ---\n") != 0
+            if: LowerOut\text_word_to_int\add(out "                            ended :size_t Clock\\size_t\\now()\n                            own_ms := own_ms + (ended - begun)\n                            if: done != 0\n                                if: apart = 0\n                                    Platform\\text\\line(\"--- the code gives 0 in an arena of its own\")\n                                    outcome := 1\n                                else:\n                                    if: GraphTool\\arena_left_arena_right\\alike(arena fresh first\\root apart @stopped @why @one @two) = 0\n                                        Platform\\text\\line(\"--- the copy in an arena of its own differs from the graph\")\n                                        GraphToolRun\\arena_size_t_int\\differs(arena stopped why one two)\n                                        outcome := 1\n                            Arena\\arena\\release(fresh)\n                Parser\\document\\close(first)\n                Memory\\address\\free(text)\n                Memory\\address\\free(path)\n                number := number + 1\n                c.fflush(c.NULL)\n            at := at + 1U\n        Platform\\text_code\\line(\"cases\" number)\n        Platform\\text_code\\line(\"alike\" alike)\n        Platform\\text_code\\line(\"read and build ms\" (cast: (int) read_ms))\n        Platform\\text_code\\line(\"start ms, the same arena\" (cast: (int) same_ms))\n        Platform\\text_code\\line(\"start ms, an arena of its own\" (cast: (int) own_ms))\n        if: outcome = 0\n            Platform\\text\\line(\"graph tool: PASS\")\n        c.fflush(c.NULL)\n        return: outcome\n    ---\n    arena_size_t_int:\n        arena :@KernelArena\n        stopped :size_t\n        why :int\n        one :@\n        two :@\n        return: int\n        # a pair of the comparer that differs: its number, what differs, and the two of it\n") != 0
+                return: 1
+            if: LowerOut\text_word_to_int\add(out "        differs:\n            Platform\\text_code\\line(\"the pair\" (cast: (int) stopped))\n            Platform\\text_code\\line(\"what differs: 1 the length, 2 the parent, 3 a cell, 4 the bytes, 5 a pointer, 6 the name, 7 the TYPE\" why)\n            GraphToolRun\\arena_item\\shown(arena (cast: (@KernelLmx) one))\n            GraphToolRun\\arena_item\\shown(arena (cast: (@KernelLmx) two))\n            return: 0\n        ---\n    arena_item:\n        arena :@KernelArena\n        item :@KernelLmx\n        return: int\n        # one of a pair that differs: its family, its bytes, its cells, and whether it is named\n        shown:\n            if: item = 0\n                Platform\\text\\line(\"0\")\n                return: 0\n            type :@KernelLmx Records\\value\\type_of((cast: (@byte) item))\n            family :int GraphTool\\arena_item_type\\family(arena type)\n            Platform\\text_code\\line(\"the family\" family)\n            Platform\\text_code\\line(\"the bytes\" (cast: (int) Types\\item\\bytes(type)))\n            if: family = 32 && Types\\item\\bytes(type) = sizeof(KernelLmx)\n                Platform\\text_code\\line(\"the cells\" (cast: (int) length(item)))\n            if: family = 42\n                Platform\\text_code\\line(\"the cells\" (cast: (int) length(item)))\n            if: Names\\arena_address\\lookup(arena (cast: (@) item)) != 0\n                Platform\\text\\line(\"it is named\")\n            return: 0\n        ---\n") != 0
                 return: 1
             LowerOut\text_word_to_int\add(path folder)
             LowerOut\text_word_to_int\add(path "/graph_tool_run.lm2")

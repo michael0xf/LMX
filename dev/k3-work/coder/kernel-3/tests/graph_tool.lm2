@@ -31,8 +31,8 @@ GraphToolCheck:
         # where GT_ANYWAY is named (and not empty: a variable set to nothing is not named), the code of a graph the tool refuses is written
         # all the same, without the cells refused, and counted apart
         anyway :int 0
-        switch :@char Platform\name\environment("GT_ANYWAY")
-        if: switch != 0 && switch@ != 0
+        anyway_text :@char Platform\name\environment("GT_ANYWAY")
+        if: anyway_text != 0 && anyway_text@ != 0
             anyway := 1
         # the bound: the digits of GT_BOUND, decimal
         bound :size_t 1000U

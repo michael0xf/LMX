@@ -4,6 +4,8 @@
 
 **Terra, 21 December:** the generated proof accepts `alike` only when it returns 1 in each arena. Previously 0 alone was rejected, so -1 (memory failure) could be mistaken for success. This fix is untested until the next gate.
 
+**Terra, 21 December:** in the first proof driver the local `switch` is renamed `anyway_text`: the emitted C cannot use a C keyword as a local name. Its test and value are unchanged; the new spelling has not yet been run.
+
 Only the files I change, under their paths, and `BASE` with the commit of `main` they start from (AGENT_RULES.md#agent-folders; the first
 line is the full name of the commit). Every edit goes to `main` at once by `sh tools/k3_share.sh coder "<state>: …"`; the lead merges the
 folder into `lmx-dev/kernel-3` by hand, three-way from `BASE`. A run never uses the shared checkout: `sh tools/k3_work.sh run coder

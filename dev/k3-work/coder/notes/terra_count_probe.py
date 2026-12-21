@@ -8,6 +8,7 @@ The counters assume a single executing thread, as in this translator run; a
 multithreaded execution requires a different, thread-safe instrumenter.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -109,7 +110,13 @@ text = edit_function(text, sig_index, sig_enter, index)
 next_enter = "static size_t l_Arena_head_to_size_t_pages_3adb80a8985476f5(KernelChunk * head)"
 def enter(s):
     s = once(s, "{\n    uintptr_t start", "{\n    ++ct_enter;\n    uintptr_t start")
-    s = once(s, "    size_t slot = ((((size_t)(page ^ (page >> 8U))))) & (pages->mask);\n", "    unsigned int ct_kind = ct_in_rebuild ? 1 : 0;\n    unsigned long long ct_steps = 1;\n    double ct_load = (double)pages->count / ((double)pages->mask + 1.0);\n    ++ct_insert[ct_kind]; ct_insert_load_sum[ct_kind] += ct_load;\n    if (ct_load > ct_insert_load_max[ct_kind]) ct_insert_load_max[ct_kind] = ct_load;\n    size_t slot = ((((size_t)(page ^ (page >> 8U))))) & (pages->mask);\n")
+    pattern = r"    size_t slot = [^\n]+;\n"
+    matches = list(re.finditer(pattern, s))
+    if len(matches) != 1:
+        raise ValueError(f"expected one insertion slot declaration, got {len(matches)}")
+    at = matches[0].start()
+    setup = "    unsigned int ct_kind = ct_in_rebuild ? 1 : 0;\n    unsigned long long ct_steps = 1;\n    double ct_load = (double)pages->count / ((double)pages->mask + 1.0);\n    ++ct_insert[ct_kind]; ct_insert_load_sum[ct_kind] += ct_load;\n    if (ct_load > ct_insert_load_max[ct_kind]) ct_insert_load_max[ct_kind] = ct_load;\n"
+    s = s[:at] + setup + s[at:]
     s = once(s, "    while ((pages->keys[slot]) != 0U) {\n", "    while ((pages->keys[slot]) != 0U) {\n    ++ct_steps;\n    if (pages->keys[slot] == page) ++ct_insert_same[ct_kind]; else ++ct_insert_different[ct_kind];\n")
     return once(s, "    (pages->keys[slot]) = page;", "    ct_insert_steps[ct_kind] += ct_steps;\n    if (ct_steps > ct_insert_max[ct_kind]) ct_insert_max[ct_kind] = ct_steps;\n    (pages->keys[slot]) = page;")
 text = edit_function(text, sig_enter, next_enter, enter)

@@ -45,6 +45,12 @@ Thread:
             if: fields = 0
                 return: 0
             return: (cast: (@KernelLmx) (fields\graph)@)
+        # the program's graph: where the places of the program are read, whatever Thread is current (ThreadFields program; the author's sentence of 20 December is over the layout field)
+        program:
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+            if: fields = 0
+                return: 0
+            return: (cast: (@KernelLmx) (fields\program)@)
         # the launch record of the first build, which the stub sets before it calls R0; 0 where it set none
         launch:
             fields :@ThreadFields item_to_ref_ThreadFields\fields(item)

@@ -266,7 +266,7 @@ CallbackCheck:
             previous :@KernelLmx Thread\ref_lmx\current()
             Thread\item\make_current(owner)
             target :@Callback\Entry @(probe\run)
-            packet :@KernelLmx Callback\carrier\make(target (cast: (@) owner))
+            packet :@KernelLmx Callback\carrier\make(arena target (cast: (@) owner))
             outcome :int 0
             if: packet = 0
                 outcome := 4

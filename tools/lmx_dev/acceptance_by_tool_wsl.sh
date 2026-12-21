@@ -116,6 +116,13 @@ if [ "$?" != 0 ]; then
     exit 0
 fi
 # the tests that read files of the checkout ask for its root and its modules, as the draft's acceptance gave them (LMX_KERNEL_TEST_ROOT, LMX_KERNEL_TEST_MODULES: the paths of the kernel and the tests from the root, joined by semicolons)
+# the tests of the printer and of the parser read the sources of the repository's own tests/ (tests/parser/current/..., named by the references of the kernel's tests from the root): a work checkout holds the kernel, the bootstrap and the tools
+# only, so the root of such a run lacks them and the test stops at its first file (exit 7). The tests/ of the WSL clone of the repository (or LMX_TESTS_DIR) stands in the root as a link: static data the run only reads
+TESTS_SRC="${LMX_TESTS_DIR:-}"
+for candidate in /opt/apps/LMX/tests /mnt/c/Nyasha_Planet/LMX/tests; do
+    if [ -z "$TESTS_SRC" ] && [ -d "$candidate/parser" ]; then TESTS_SRC="$candidate"; fi
+done
+if [ ! -e "$CHECKOUT/tests" ] && [ -n "$TESTS_SRC" ]; then ln -s "$TESTS_SRC" "$CHECKOUT/tests"; fi
 MODULES=$(cd "$CHECKOUT" && ls lmx-dev/kernel-3/kernel/*.lm2 lmx-dev/kernel-3/tests/*.lm2 | tr '\n' ';' | sed 's/;$//')
 ( cd "$CHECKOUT" && ulimit -v $((1212 * 1024)) && exec env LMX_KERNEL_TEST_ROOT="$CHECKOUT" LMX_KERNEL_TEST_MODULES="$MODULES" LMX_KERNEL_TEST_CASE="$name" timeout 120 "$folder/product/lmx" > "$folder/run.out" 2> "$folder/run.err" )
 ran=$?

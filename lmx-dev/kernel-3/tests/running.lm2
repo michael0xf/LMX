@@ -235,6 +235,9 @@ RunningCheck:
             return: counted_result
         Platform\text\line("kernel running lanes, TLS, clocks and deadline disarm: PASS")
         Thread\item\make_current(0)
+        # an arena that ran a turn holds its Thread's activation context, whose packet is a root of the arena: the Thread closes the context before the arena is released (arena.lm2, the comment over release)
+        if: Thread\arena_item\close_context(root_arena) != 0
+            return: 301
         if: Ownership\arena\release(root_arena) != 0 || Ownership\arena\release(root_canonical) != 0
             return: 93
         return: 0
@@ -280,6 +283,9 @@ RunningCheck:
             return: 42
         if: Thread\parent_child\remove(parent child) != 0 || ThreadMail\arena_item\close(child_arena child) != 0 || ThreadMail\arena_item\close(parent_arena parent) != 0
             return: 26
+        # an arena that ran a turn holds its Thread's activation context, whose packet is a root of the arena: the Thread closes the context before the arena is released (arena.lm2, the comment over release)
+        if: Thread\arena_item\close_context(child_arena) != 0 || Thread\arena_item\close_context(parent_arena) != 0
+            return: 28
         if: Ownership\arena\release(child_arena) != 0 || Ownership\arena\release(parent_arena) != 0 || Ownership\arena\release(canonical) != 0
             return: 27
         return: 0
@@ -320,6 +326,9 @@ RunningCheck:
             return: 36
         if: Thread\parent_child\remove(parent child) != 0 || ThreadMail\arena_item\close(child_arena child) != 0 || ThreadMail\arena_item\close(parent_arena parent) != 0
             return: 37
+        # an arena that ran a turn holds its Thread's activation context, whose packet is a root of the arena: the Thread closes the context before the arena is released (arena.lm2, the comment over release)
+        if: Thread\arena_item\close_context(child_arena) != 0 || Thread\arena_item\close_context(parent_arena) != 0
+            return: 302
         if: Ownership\arena\release(child_arena) != 0 || Ownership\arena\release(parent_arena) != 0 || Ownership\arena\release(canonical) != 0
             return: 38
         return: 0
@@ -505,6 +514,9 @@ RunningCheck:
             return: 69
         if: ThreadMail\arena_item\close(grand_arena grandchild) != 0 || ThreadMail\arena_item\close(bare_arena bare) != 0 || ThreadMail\arena_item\close(child_arena child) != 0 || ThreadMail\arena_item\close(parent_arena parent) != 0
             return: 61
+        # an arena that ran a turn holds its Thread's activation context, whose packet is a root of the arena: the Thread closes the context before the arena is released (arena.lm2, the comment over release)
+        if: Thread\arena_item\close_context(grand_arena) != 0 || Thread\arena_item\close_context(bare_arena) != 0 || Thread\arena_item\close_context(child_arena) != 0 || Thread\arena_item\close_context(parent_arena) != 0
+            return: 303
         if: Ownership\arena\release(grand_arena) != 0 || Ownership\arena\release(bare_arena) != 0 || Ownership\arena\release(child_arena) != 0 || Ownership\arena\release(parent_arena) != 0 || Ownership\arena\release(canonical) != 0
             return: 62
         return: 0

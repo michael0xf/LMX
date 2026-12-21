@@ -179,6 +179,23 @@ Records:
             fields :@@ (cast: (@@) owner\storage)
             return: fields[index]
         ---
+    # the same read, for the place of an input that a call leaves out (the author, 20 December: «Незаполненный вход вызова читает своё место графа»): the graph that does not hold the place is no fault and no zero and
+    # no declared value but a loud refusal that names the method and the input, written on the standard error before the program stops (the lead, 21 December)
+    owner_index_method_input_to_ref:
+        owner :@KernelLmx
+        index :size_t
+        method :@char
+        input :@char
+        return: @
+        read:
+            if: owner = 0 || index >= length(owner)
+                c.fputs("the graph holds no place for the input " c.stderr)
+                c.fputs(input c.stderr)
+                c.fputs(" of the method " c.stderr)
+                Platform\text\abort(method)
+            fields :@@ (cast: (@@) owner\storage)
+            return: fields[index]
+        ---
     arena_description:
         arena :@KernelArena
         description :@KernelLmx

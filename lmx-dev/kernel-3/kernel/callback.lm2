@@ -173,19 +173,27 @@ Callback:
             return: 0
         ---
     ---
+    packet_to_ref_KernelLmx:
+        packet :@KernelLmx
+        return: @KernelLmx
+        # the root token that keeps the packet visible to the collector (0 once the packet is retired): the one root of its arena that its own activation context holds
+        token:
+            fields :@CallbackFields packet_to_ref_CallbackFields\fields(packet)
+            if: fields = 0
+                return: 0
+            return: (cast: (@KernelLmx) (fields\root_token)@)
+        ---
+    ---
     # THE CARRIER OF A THREAD OR OF A SYNCHRONOUS ENTRY THAT HAS NO THREAD OF ITS OWN (the packet that the kernel hands to the C of the platform: P2-CALLBACK-CARRIER, section 8): the entry and its argument in a
-    # packet of the arena of the Thread that is current, the status of the entry, and the two flags that the gate of a join reads: threaded (an OS thread holds the packet) and thread_done (that thread has run it).
+    # packet of the arena it is given (the arena that holds the payload: P2-CALLBACK-CARRIER, section 4, `maker\make(arena entry payload)`), the status of the entry, and the two flags that the gate of a join reads: threaded (an OS thread holds the packet) and thread_done (that thread has run it).
     # It makes no Thread current: the entry runs where it is called. The packet stays a root of its arena until it is retired
     carrier:
+        arena :@KernelArena
         entry :@Entry
         argument :@
         return: @KernelLmx
         make:
-            owner :@KernelLmx Thread\ref_lmx\current()
-            if: owner = 0 || entry = 0
-                return: 0
-            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(owner)
-            if: arena = 0
+            if: arena = 0 || entry = 0
                 return: 0
             item :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(CallbackFields) / sizeof(@))
             if: item = 0

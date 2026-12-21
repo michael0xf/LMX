@@ -81,6 +81,9 @@ ThreadCheck:
                     return: 1
                 if: (fields\mail)@ != 0 && ThreadMail\arena_item\close(arena item) != 0
                     return: 1
+                # an arena that ran a turn holds its Thread's activation context, whose packet is a root of the arena: the Thread closes the context before the arena is released (arena.lm2, the comment over release)
+                if: Thread\arena_item\close_context(arena) != 0
+                    return: 1
                 return: Ownership\arena\release(arena)
         ---
         all:

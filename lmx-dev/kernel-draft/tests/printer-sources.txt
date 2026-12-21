@@ -109,3 +109,6 @@
 == [](2)@(3): v
 == @@@@int: v
 == [][][]int: v
+== entry :@Calls\Host
+== target :@Callback\Entry @(probe\run)
+== (cast: (@Calls\Body) body)

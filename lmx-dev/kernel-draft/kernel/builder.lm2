@@ -235,6 +235,10 @@ Builder:
                     if: SquareParts\arena_square_end_to_int\view(arena, (cast: (@KernelLmx) slots[i - 1U]), @square_end) = SquareParts\status\invalid
                         status@ := SquareParts\status\invalid
                         return: 0
+                    # a square refused as an extent (a negative integer, or an operator over written numbers: `1 / 0`) gives no TYPE
+                    if: Builder\arena_square_refusal\refusal(arena, (cast: (@KernelLmx) slots[i - 1U])) != 0
+                        status@ := SquareParts\status\invalid
+                        return: 0
                     made := Builder\arena_element_slots_count\array(arena made @slots[i - 1U] 1U marker template)
                     if: made != 0
                         made := Builder\arena_type_count\pointers(arena made square_kind - 1U template)
@@ -258,6 +262,12 @@ Builder:
                         status@ := SquareParts\status\invalid
                         return: 0
                     check := check + 1U
+                refused_at :size_t first
+                while: refused_at < i
+                    if: Builder\arena_square_refusal\refusal(arena, (cast: (@KernelLmx) slots[refused_at])) != 0
+                        status@ := SquareParts\status\invalid
+                        return: 0
+                    refused_at := refused_at + 1U
                 made := Builder\arena_element_slots_count\array(arena, made, @slots[first], i - first marker, template)
                 i := first
             return: made
@@ -288,6 +298,9 @@ Builder:
                 at :@KernelLmx (cast: (@KernelLmx) slots[i])
                 # (a) the extent read first: a non-zero answer is a literal by value (a number, or the number that
                 # the Reader folded: [4], [2 * 3], [2 - 2])
+                if: Printer\arena_place\field(arena slots + i) = Printer\field\square && Builder\arena_square_refusal\refusal(arena at) != 0
+                    status@ := SquareParts\status\invalid
+                    return: -1
                 extent :@byte Builder\arena_square\extent(arena at)
                 if: extent != 0
                     i := i + 1U
@@ -508,20 +521,102 @@ Builder:
             if: Admission\arena_value\number(arena written) = 0
                 return: 0
             literal :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena written)
-            # a floating number and an exact one (the decimal TYPE) keep the extent for the run, where the
-            # book's rule of the extent decides it (12.1.2)
-            if: literal = 0 || Types\item_to_ref_lmx\numeric(literal) = Types\arena_to_ref_lmx\floating_class(arena) || Types\item_to_ref_lmx\numeric(literal) = Types\arena_to_ref_lmx\decimal(arena)
+            # an exact number is known at construction: a whole nonnegative one is the extent of its value (ARRAY_STORAGE 1.2); the negative and
+            # the noninteger ones are refused before this (arena_square_refusal)
+            if: literal != 0 && Types\item_to_ref_lmx\numeric(literal) = Types\arena_to_ref_lmx\decimal(arena)
+                exact_negative :int 0
+                exact_magnitude :ulonglong 0ULL
+                if: Builder\arena_exact_whole\whole(arena written @exact_negative @exact_magnitude) != 1 || exact_negative != 0
+                    return: 0
+                return: Types\arena_type_negative_magnitude_to_ref_byte\written(arena Types\arena_to_ref_lmx\size(arena) 0 exact_magnitude)
+            # a floating number keeps the extent for the run, where the book's rule of the extent decides it (12.1.2)
+            if: literal = 0 || Types\item_to_ref_lmx\numeric(literal) = Types\arena_to_ref_lmx\floating_class(arena)
                 return: 0
             return: Types\arena_type_record_negate\admitted(arena Types\arena_to_ref_lmx\size(arena) written 0)
     ---
-    arena_square_to_int:
+    arena_exact_whole:
+        arena :@KernelArena
+        record :@byte
+        negative :@int
+        magnitude :@ulonglong
+        return: int
+        # the value of an exact number (a decimal TYPE: its sign, its coefficient and its exponent, Numbers\arena_record_to_int\exact): 1 where it is a
+        # whole number, with its sign in negative and its magnitude in magnitude (no negative zero); 0 where it is a noninteger; -1 where it is not read
+        # here (no exact number, or more than 64 bits). Nothing is rounded: a negative exponent is taken off the coefficient only where it has zeros
+        whole:
+            exact_negative :int 0
+            coefficient :ulonglong 0ULL
+            exponent :int 0
+            if: Numbers\arena_record_to_int\exact(arena record @exact_negative @coefficient @exponent) = 0
+                return: -1
+            while: exponent < 0 && coefficient != 0ULL && coefficient % 10ULL = 0ULL
+                coefficient := coefficient / 10ULL
+                exponent := exponent + 1
+            if: coefficient != 0ULL && exponent < 0
+                return: 0
+            value :ulonglong coefficient
+            while: exponent > 0
+                if: value > (cast: (ulonglong) -1) / 10ULL
+                    return: -1
+                value := value * 10ULL
+                exponent := exponent - 1
+            magnitude@ := value
+            negative@ := 0
+            if: value != 0ULL
+                negative@ := exact_negative
+            return: 1
+    ---
+    arena_square_refusal:
         arena :@KernelArena
         square :@KernelLmx
         return: int
-        # whether the square holds a field that no expression of records alone has: a word of the program (a variable, a named constant, a call's head), a string, a square: 1 where it does,
-        # 0 where it holds records alone (numbers, characters, signs, the words of the system TYPEs, sys, sys.priority; sizeof and alignof are the C compiler's: a field that is none), -1 where memory is short. The
-        # fields of the square, and of each group or body it opens, are read from a stack of lists, so that no depth of the expression overflows
-        words:
+        # 1 where the square is refused as an extent: a folded exact number that is noninteger or negative, or a negative integer (`[2.5]`, `[-2.5]`,
+        # `[0 - 1]`: the -1 the Reader folds), or a square that
+        # holds no name at any depth and folds to no value (`[1 / 0]`, `[(1 / 0) + 2]`, `[-(1 / 0)]`: undefined, never given a value). A word, a call,
+        # sys.priority or sizeof is a runtime extent; a floating or a decimal number keeps its extent for the run (12.1.2)
+        refusal:
+            count :size_t SquareParts\arena_square_to_size_t\index_count(arena square)
+            # one cell: the square of the Reader's fold. A square of several cells is the representation the Typing reads, its refusal is its own (E18)
+            if: count != 1U
+                return: 0
+            only :@@ (cast: (@@) square\storage)
+            written :@byte (cast: (@byte) only[0])
+            if: Admission\arena_value\number(arena written) != 0
+                literal :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena written)
+                if: literal != 0 && Types\item_to_ref_lmx\numeric(literal) = Types\arena_to_ref_lmx\decimal(arena)
+                    exact_negative :int 0
+                    exact_magnitude :ulonglong 0ULL
+                    exact :int Builder\arena_exact_whole\whole(arena written @exact_negative @exact_magnitude)
+                    if: exact = 0
+                        return: 1
+                    if: exact = 1 && exact_negative != 0
+                        return: 1
+                    return: 0
+                if: literal = 0 || Types\item_to_ref_lmx\numeric(literal) != Types\arena_to_ref_lmx\signed_class(arena)
+                    return: 0
+                negative :int 0
+                magnitude :ulonglong 0ULL
+                if: Types\arena_record_to_int\integer(arena written @negative @magnitude) != 0
+                    return: 0
+                return: negative
+            # an expression (a Frame: an operator, a call, sys.priority) that holds no name at any depth and folds to no value; a string or a TYPE word
+            # is not an expression, its refusal is the Typing's (E21, E15)
+            if: Printer\arena_place\field(arena only) != Printer\field\frame
+                return: 0
+            return: Builder\arena_square_names\walk(arena square 1) = 0
+    ---
+    arena_square_names:
+        arena :@KernelArena
+        square :@KernelLmx
+        # 0 for the classification of the words of a head (an operator is a call there, sys.priority is records alone); 1 for the refusal of an extent
+        operators :int
+        return: int
+        # whether the square holds a field that no expression of records alone has (a word of the program: a variable, a named constant, a call's head;
+        # a string; a square), 1 where it does; 0 where it holds records alone (numbers, characters, signs, the words of the system TYPEs, sys; sizeof and
+        # alignof are the C compiler's: a field that is none), -1 where memory is short. With operators 1, an operator (a Frame named by a sign) holds its
+        # operands, read as a group's are, and sys.priority is a name. The fields of the square, and of each group or body it opens, are read from a stack
+        # of lists, so that no depth of the expression overflows
+        walk:
             end :size_t 0U
             view :int SquareParts\arena_square_end_to_int\view(arena square @end)
             if: view = SquareParts\status\invalid
@@ -559,11 +654,18 @@ Builder:
                 else:
                     if: kind = Printer\field\frame
                         # sizeof and alignof are the C compiler's of the target (an extent obtained when the declaration runs): they are no record of the Reader's, so the square is no extent of records
-                        # alone; sys.priority takes a sign, a list of its own
+                        # alone; sys.priority takes a sign, a list of its own (with operators, the refusal of an extent, it is a name: a runtime extent)
                         if: name != 0 && length(name) = 12U && Memory\left_right_count\compare((cast: (@char) name\storage) "sys.priority" 12U) = 0
-                            opens := 1
+                            if: operators = 0
+                                opens := 1
+                            else:
+                                answer := 1
                         else:
-                            answer := 1
+                            # an operator (`1 / 0`, `-(1 / 0)`) holds its operands: with operators they are walked as a group's are
+                            if: operators != 0 && name != 0 && length(name) != 0U && Text\value\is_sign(((cast: (@char) name\storage))@) != 0
+                                opens := 1
+                            else:
+                                answer := 1
                     else:
                         if: kind != Printer\field\atom
                             answer := 1
@@ -594,6 +696,16 @@ Builder:
             Memory\address\free(lists)
             Memory\address\free(nexts)
             return: answer
+    ---
+    arena_square_to_int:
+        arena :@KernelArena
+        square :@KernelLmx
+        return: int
+        # whether the square holds a field that no expression of records alone has: a word of the program (a variable, a named constant, a call's head), a string, a square: 1 where it does,
+        # 0 where it holds records alone (numbers, characters, signs, the words of the system TYPEs, sys, sys.priority; sizeof and alignof are the C compiler's: a field that is none), -1 where memory is short. The
+        # fields of the square, and of each group or body it opens, are read from a stack of lists, so that no depth of the expression overflows
+        words:
+            return: Builder\arena_square_names\walk(arena square 0)
     ---
     arena_value_name:
         arena :@KernelArena

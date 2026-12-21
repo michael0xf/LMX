@@ -173,6 +173,14 @@ L1EmitExprCheck:
                 return: 40
             if: written\expect("x: cast: (@@char) a" "((char **)a)") != 0
                 return: 44
+            # a foreign TYPE c.T is written by its C name as it stands, without its door (L1_spec section 21); a pointer to one with its star,
+            # and a tag the platform gives with struct
+            if: written\expect("x: cast: (c.time_t) a" "((time_t)a)") != 0
+                return: 76
+            if: written\expect("x: cast: (@c.FILE) a" "((FILE *)a)") != 0
+                return: 77
+            if: written\expect("x: cast: (@c.timespec) a" "((struct timespec *)a)") != 0
+                return: 78
             if: written\expect("x: '\\\\'" "'\\\\'") != 0
                 return: 45
             if: written\expect("x: '\"'" "'\\\"'") != 0

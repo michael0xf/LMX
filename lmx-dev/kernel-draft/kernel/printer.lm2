@@ -17,11 +17,18 @@ Printer:
         closed :int 4
         # The final ]field atom of a square, after its index has printed.
         square_terminal :int 5
+        # one field of a list (its at), written with the flags of its list
+        operand :int 6
+        # the name of an operator, written as it stands (its list is the name)
+        operator_name :int 7
     flag:
         # the first field of the list stands after a space, as after the : of a short form
         led :int 1
         # The final terminal NAME is emitted separately after the index.
         square_index :int 2
+        # an operation inside a square stands inline, as the source writes it (`rows() + 1`), not as a short form; the bit goes
+        # down to the operands and to the groups and calls inside them, and no further
+        inline_operation :int 4
     # what a field is
     field:
         atom :int 0
@@ -129,6 +136,20 @@ Printer:
                     if: job\at >= end
                         state\count := state\count - 1U
                         continue
+                if: job\kind = Printer\job\operator_name
+                    sign_name :@KernelLmx job\list
+                    sign_column :size_t job\column
+                    state\count := state\count - 1U
+                    Printer\state_name_column\written(state sign_name sign_column)
+                    continue
+                if: job\kind = Printer\job\operand
+                    operand_list :@KernelLmx job\list
+                    operand_at :size_t job\at
+                    operand_column :size_t job\column
+                    operand_flags :int job\flags
+                    state\count := state\count - 1U
+                    Printer\state_list_at_column_flags\field(state operand_list operand_at operand_column operand_flags)
+                    continue
                 if: job\at >= length(job\list)
                     state\count := state\count - 1U
                     continue
@@ -140,7 +161,7 @@ Printer:
                 if: job\kind = Printer\job\inline
                     Printer\state_list_at_column_flags\inline(state job\list at job\column job\flags)
                     continue
-                Printer\state_list_at_column_flags\field(state job\list at job\column 0)
+                Printer\state_list_at_column_flags\field(state job\list at job\column job\flags)
             ---
         # a space between two tokens of a line
         space:
@@ -376,10 +397,41 @@ Printer:
                 return
             body :@KernelLmx (cast: (@KernelLmx) value)
             inner :size_t (state\column + 4U)
+            # a path is written glued, `Calls\Host`, wherever it stands, and a unary @ over an atom adjoins it, `@Calls` (LMX_grammar 1120); the jobs are pushed last first
+            if: kind = Printer\field\frame && name != 0 && length(name) = 1U && length(body) = 2U && ((cast: (@char) name\storage))@ = '\\'
+                Printer\state_kind_list_column_flags\push(state Printer\job\operand body inner 0)
+                state\jobs[state\count - 1U]\at := 1U
+                Printer\state_text\push(state "\\")
+                Printer\state_kind_list_column_flags\push(state Printer\job\operand body inner 0)
+                state\jobs[state\count - 1U]\at := 0U
+                return
+            if: kind = Printer\field\frame && name != 0 && length(name) = 1U && length(body) = 1U && ((cast: (@char) name\storage))@ = '@'
+                adjoin_cells :@@ (cast: (@@) body\storage)
+                if: Printer\arena_place\field(state\arena adjoin_cells + 0U) = Printer\field\atom
+                    Printer\state_kind_list_column_flags\push(state Printer\job\operand body inner 0)
+                    state\jobs[state\count - 1U]\at := 0U
+                    Printer\state_text\push(state "@")
+                    return
+            # an operation (a Frame named by a sign) inside a square stands inline, as the source writes it: `rows() + 1`, its operands in
+            # order with the operator between them; a unary one before its operand (`-x`). The jobs are pushed last first
+            if: kind = Printer\field\frame && (flags & Printer\flag\inline_operation) != 0 && name != 0 && length(name) != 0U && Text\value\is_sign(((cast: (@char) name\storage))@) != 0 && length(body) != 0U
+                operands :size_t length(body)
+                k :size_t operands
+                while: k > 0U
+                    k := k - 1U
+                    Printer\state_kind_list_column_flags\push(state Printer\job\operand body inner flags)
+                    state\jobs[state\count - 1U]\at := k
+                    if: k > 0U
+                        Printer\state_text\push(state " ")
+                        Printer\state_kind_list_column_flags\push(state Printer\job\operator_name name inner 0)
+                        Printer\state_text\push(state " ")
+                if: operands = 1U
+                    Printer\state_kind_list_column_flags\push(state Printer\job\operator_name name inner 0)
+                return
             if: kind = Printer\field\frame
                 if: Printer\arena_place\callable(arena place) != 0
                     Printer\state_text\push(state ")")
-                    Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner 0)
+                    Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner flags & Printer\flag\inline_operation)
                     Printer\state_text\push(state "(")
                     Printer\state_name_column\written(state name column)
                     return
@@ -398,10 +450,11 @@ Printer:
                     return
                 if: view = SquareParts\status\present
                     Printer\state_kind_list_column_flags\push(state Printer\job\square_terminal body inner 0)
-                    Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner Printer\flag\square_index)
+                    Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner Printer\flag\square_index + Printer\flag\inline_operation)
                 else:
                     Printer\state_text\push(state "]")
-                    Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner 0)
+                    # a square without its terminal (a square of a head, before the last one) is inline as well: its operations stand inline
+                    Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner Printer\flag\inline_operation)
                 Printer\state_name_column\written(state name column)
                 return
             @char: opening := "(", closing := ")"
@@ -416,7 +469,7 @@ Printer:
                 Printer\state_word\write(state ".")
             Printer\state_word\write(state opening)
             Printer\state_text\push(state closing)
-            Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner 0)
+            Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner flags & Printer\flag\inline_operation)
     ---
     # a head or a composite word: its string, or its parts side by side; the # of a disabled one, which one part holds,
     # stands before them all
@@ -441,7 +494,8 @@ Printer:
                     state\hashed := part
                     break
                 i := i + 1U
-            Printer\state_kind_list_column_flags\push(state Printer\job\parts name column 0)
+            # the parts of a composite name are written side by side on one line: an operation among them (a square of a head) stands inline
+            Printer\state_kind_list_column_flags\push(state Printer\job\parts name column Printer\flag\inline_operation)
     ---
     # a comment, which ends its line: # and its text where # may take it, else the *** block that gives that text
     state_place_column:

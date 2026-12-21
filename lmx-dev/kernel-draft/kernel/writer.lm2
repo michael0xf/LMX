@@ -220,10 +220,14 @@ Writer:
                         Printer\state\space(state\page)
                     return
                 if: form\use = Writer\use\two && at = 1U
-                    Printer\state\space(state\page)
                     sign :@KernelLmx Names\arena_slot\lookup(state\page\arena form\slot)
+                    # the path \ is written glued, `Calls\Host`, wherever it stands; the other binary signs stand between spaces
+                    path :int length(sign) = 1U && ((cast: (@char) sign\storage))@ = '\\'
+                    if: path = 0
+                        Printer\state\space(state\page)
                     Printer\state_bytes_count\write(state\page (cast: (@char) sign\storage) length(sign))
-                    Printer\state\space(state\page)
+                    if: path = 0
+                        Printer\state\space(state\page)
                 return
             # a call, a group, a square
             if: (form\flags & Writer\flag\lines) != 0
@@ -386,6 +390,11 @@ Writer:
                     form\role := Writer\role\head
                 else:
                     form\use := Writer\arena_slot_list_to_int\operation(arena slot state\signs)
+                    # a unary @ over one atom adjoins it, a TYPE path is `@Calls\Host` (LMX_grammar 1120): where the table gives no use, the @ is a prefix
+                    if: form\use = 0 && name != 0 && length(name) = 1U && length(form\node) = 1U && ((cast: (@char) name\storage))@ = '@'
+                        cells_of :@@ (cast: (@@) form\node\storage)
+                        if: Printer\arena_place\field(arena cells_of + 0U) = Printer\field\atom
+                            form\use := Writer\use\prefix
                     if: form\use != 0
                         form\role := Writer\role\operation
                         if: Writer\arena_name_to_int\index(arena name) != 0
@@ -468,7 +477,9 @@ Writer:
                     form\flags := Writer\flag\opened
                 return
             if: role = Writer\role\operation
-                if: form\use = Writer\use\prefix
+                if: form\use = Writer\use\prefix && length(name) = 1U && ((cast: (@char) name\storage))@ = '@'
+                    Printer\state_bytes_count\write(state\page (cast: (@char) name\storage) length(name))
+                if: form\use = Writer\use\prefix && (length(name) != 1U || ((cast: (@char) name\storage))@ != '@')
                     sign :@KernelLmx Operations\list_name_to_ref_lmx\sign(state\signs name)
                     Printer\state_bytes_count\write(state\page (cast: (@char) sign\storage) length(sign))
                 return
@@ -774,11 +785,12 @@ Writer:
                 return: 1
             return: Writer\bytes_count_to_int\word(bytes + 1 count - 1U)
         # whether a name that is no word and no exact name is written as it is where a word stands: the name of a disabled Structure, with its # (LMX_grammar
-        # 2.7); a colon with no head on its left, one or two, an atom in a square (LMX_grammar 5.5.1); the scope \ (LMX_grammar 6.1: a \ b is three values)
+        # 2.7); a colon with no head on its left, one or two, an atom in a square (LMX_grammar 5.5.1); the scope \ (LMX_grammar 6.1: a \ b is three values); the dot alone (433)
         kept:
             if: Writer\arena_name_to_int\disabled(arena name) != 0
                 return: 1
-            return: Printer\arena_name_word\equals(arena name ":") != 0 || Printer\arena_name_word\equals(arena name "::") != 0 || Printer\arena_name_word\equals(arena name "\\") != 0
+            # the atom `.` standing alone (LMX_grammar 433): a dot between spaces is the name the Reader reads, and no word
+            return: Printer\arena_name_word\equals(arena name ":") != 0 || Printer\arena_name_word\equals(arena name "::") != 0 || Printer\arena_name_word\equals(arena name "\\") != 0 || Printer\arena_name_word\equals(arena name ".") != 0
         # whether a name is the spelling of a number: all of it is a number by the scanner of the Reader, or a minus and one. The canonical spelling of a
         # number obtained by computation begins with its minus (LMX_semantics: the canonical spelling of the result supplies the name)
         numeral:

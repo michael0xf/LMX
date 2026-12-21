@@ -1047,7 +1047,12 @@ L1EmitExpr:
                     # a function pointer type the unit declares is cast to by value, by its name: the cast of a raw address to a callable (H10)
                     if: spelled = 0 && stars = 0U && L1Headers\declared\named(arena unit_declarations base_text base_size 1) != 0
                         declared_record := 1
-                    if: spelled = 0 && declared_record = 0
+                    # a foreign TYPE c.T (L1_spec section 21) is written by its C name as it stands, without its door: (time_t), and a pointer
+                    # to one with its stars, (FILE *); a tag the platform gives is written with struct, as type_text writes it
+                    foreign :int 0
+                    if: spelled = 0 && declared_record = 0 && base_size > 2U && base_text[0] = 'c' && base_text[1] = '.'
+                        foreign := 1
+                    if: spelled = 0 && declared_record = 0 && foreign = 0
                         return: refusal\refuse(rule\cast_type(), name)
                     if: operand_begin\check(name) != 0
                         return: 1
@@ -1056,7 +1061,12 @@ L1EmitExpr:
                     if: declared_record != 0
                         bytes\add(base_text base_size)
                     else:
-                        word\add(spelled)
+                        if: foreign != 0
+                            if: L1Text\struct_tag\is(base_text + 2U base_size - 2U) != 0
+                                word\add("struct ")
+                            bytes\add(base_text + 2U base_size - 2U)
+                        else:
+                            word\add(spelled)
                     if: stars > 0U
                         word\add(" ")
                         star :size_t 0U

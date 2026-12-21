@@ -86,6 +86,38 @@ Reader:
                 Parser\document_number\append(document opened_column)
                 Parser\document_written\append(document ")")
             return: document
+    # 1 where an operation (a Structure named by a sign of the table) of the expression holds an empty operand (the absent pointer TYPE) at any depth,
+    # else 0. The common reader keeps such an operation (its ruling: the graph is valid and its walk refuses the value where a method needs it), so a
+    # square of an extent that is read whole is refused here: an expression that leaves an operand empty is no size (kernel_lines: such a tree is unsound)
+    expression_absent_operand:
+        arena :@KernelArena
+        signs :@ExpressionSign
+        signs_count :size_t
+        value :@KernelLmx
+        return: int
+        walk:
+            if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) value))
+            operation :int 0
+            size_t: k := 0U
+            while: name != 0 && k < signs_count
+                if: signs[k]\name = name
+                    operation := 1
+                k := k + 1U
+            absent :@KernelLmx Types\arena_to_ref_lmx\absent_pointer(arena)
+            slots :@@ (cast: (@@) value\storage)
+            count :size_t length(value)
+            size_t: i := 0U
+            while: i < count
+                item :@ slots[i]
+                if: operation != 0 && Records\value\type_of((cast: (@byte) item)) = absent
+                    return: 1
+                child :@KernelLmx (cast: (@KernelLmx) item)
+                if: Reader\expression_absent_operand\walk(arena signs signs_count child) != 0
+                    return: 1
+                i := i + 1U
+            return: 0
     ---
     state_code_at_message:
         state :@ReadState
@@ -448,6 +480,13 @@ Reader:
         made:
             arena :@KernelArena state\arena
             ops :@OperationList list\ops
+            # the rule of a binary sign (two operands): an operation that waits for its operand when its bracket or line closes is refused, with this note, except
+            # the absent operand of `:=` (L1 7l); a question mark that no colon closed keeps the refusal of the operations (usage 4)
+            if: ops\waiting != 0
+                waiting_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) ops\waiting))
+                if: Operations\list_node_to_int\usage(ops ops\waiting) != 4 && (waiting_name = 0 || Printer\arena_name_word\equals(arena waiting_name ":=") = 0)
+                    Reader\state_code_at_message\refuse(state 34 state\at "an operation waits for its second operand when its bracket or line closes")
+                    return: 0
             outcome :int Operations\list_to_int\close(ops)
             if: outcome != 0
                 Reader\state_code_at_message\refuse(state 200 + outcome state\at "an expression that the rules of the operations refuse")
@@ -1000,7 +1039,9 @@ Reader:
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a bracket glued to what is no word")
             # a head that is a run of squares and a word with a colon glued after it (`[]@char:`): the Frame named by the Structure of the squares, whose body is on top from here
             if: text[at] = '['
-                run_end :size_t Reader\state_at_stop_to_size_t\run(state at stop)
+                run_end :size_t Reader\state_at_stop_to_size_t\run_expression(state at stop)
+                if: run_end = at
+                    run_end := Reader\state_at_stop_to_size_t\run(state at stop)
                 if: run_end > at && run_end < stop && text[run_end] = ':' && (run_end + 1U >= stop || (text[run_end + 1U] != ':' && text[run_end + 1U] != '='))
                     if: text[run_end - 1U] = ']'
                         return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a head of squares with no base word")
@@ -1303,7 +1344,9 @@ Reader:
             # colon names follows it) whose name is the Structure of the parts, the colon alone first and then a Square for each `[...]`, which is the TYPE head that Builder reads
             # (`coloned`, `head`, `classify`); what goes on after the squares in another form is not written yet
             if: at + 1U < stop && text[at + 1U] = '['
-                runner :size_t Reader\state_at_stop_to_size_t\run(state at + 1U stop)
+                runner :size_t Reader\state_at_stop_to_size_t\run_expression(state at + 1U stop)
+                if: runner = at + 1U
+                    runner := Reader\state_at_stop_to_size_t\run(state at + 1U stop)
                 if: runner = at + 1U || (runner < stop && (text[runner] = '(' || text[runner] = '[' || text[runner] = ':' || text[runner] = '{' || text[runner] = '\\' || text[runner] = '.' || text[runner] = '@'))
                     return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE goes on after its squares in another form")
                 squares :@KernelLmx Reader\state_at_past_colon_to_ref_lmx\parts(state at + 1U runner 1)
@@ -1337,6 +1380,42 @@ Reader:
                 limit := step
             if: limit < stop && (text[limit] = '(' || text[limit] = '[' || text[limit] = ':' || text[limit] = '{' || text[limit] = '\\' || text[limit] = '.' || text[limit] = '@')
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE is a path that goes on in another form")
+            if: limit > past
+                # a TYPE path is ONE expression, as a cast holds its TYPE (`(cast: (@Calls\Host) x)`: the Frame `\` of it): the Frame of the declaration is
+                # headed by that Structure, read from the text of the path as a source of its own; no step is an atom of the body
+                size_t: tail := limit - at - 1U
+                typed :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch tail + 2U 1U))
+                if: typed = 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                Memory\destination_source_count\copy(typed, text + at + 1U, tail)
+                typed_document :@P0Document Reader\arena_source_count\read(state\arena typed tail)
+                if: typed_document = 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                if: typed_document\code != 0 || typed_document\root = 0 || length(typed_document\root) != 1U
+                    Parser\document\close(typed_document)
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE path is no single expression")
+                typed_cells :@@ (cast: (@@) typed_document\root\storage)
+                path_expression :@KernelLmx (cast: (@KernelLmx) typed_cells[0])
+                Parser\document\close(typed_document)
+                if: path_expression = 0
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE path is no single expression")
+                # the TYPE head is the Structure of the parts with the colon first, as a square TYPE's is (the colon, then the Structure the path reads as); the path
+                # expression is its second cell, the Frame `\` that a cast holds for the same TYPE
+                alone :@byte Reader\state_at_past_to_ref_byte\atom(state at at + 1U)
+                parts :@KernelLmx Graph\arena_parent_count\create(state\arena 0 2U)
+                if: alone = 0 || parts = 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                path_slots :@@ (cast: (@@) parts\storage)
+                path_slots[0] := (cast: (@) alone)
+                path_slots[1] := (cast: (@) path_expression)
+                if: Records\value\type_of((cast: (@byte) path_expression)) = Types\arena_to_ref_lmx\structure(state\arena)
+                    sys.changeParent(path_expression parts)
+                path_cell :@ReadList Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\body parts state\open\level + 1U)
+                if: path_cell = 0
+                    return: 1
+                path_cell\declared := 1
+                state\at := limit
+                return: 0
             # the Frame the colon names: its head is the word `:T`, its body what follows on the line
             head :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at past - at)
             if: head = 0
@@ -1345,14 +1424,6 @@ Reader:
             if: made = 0
                 return: 1
             made\declared := 1
-            size_t: cursor := past
-            while: cursor < limit
-                if: Reader\state_at_past_to_int\word(state cursor cursor + 1U) != 0
-                    return: 1
-                steps_end :size_t Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text stop cursor + 1U)
-                if: Reader\state_at_past_to_int\word(state cursor + 1U steps_end) != 0
-                    return: 1
-                cursor := steps_end
             state\at := limit
             return: 0
         # A run of @ where a piece begins. Glued to the operand after it, it is the address, a prefix operation for each @, and the operand is read next; glued to the one before
@@ -1454,6 +1525,19 @@ Reader:
                                 k := k + 1U
                             if: k >= stop || text[k] = '}' || text[k] = ')' || text[k] = ']' || text[k] = ',' || text[k] = ';' || Text\value\is_line_break(text[k]) != 0
                                 return: Reader\state_code_at_message\refuse(state 34 at "a depth dot with its group and no operation after it")
+                    # a depth dot with a group and an operation after it (`.(0)+`) is the depth modifier that is not written yet, under its own name
+                    if: at + 1U < stop && text[at + 1U] = '('
+                        return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a depth dot with an operation after its group")
+                    # a dot standing alone, with a space before it and a space, a mark or the end after it, is the atom `.` (grammar 433); a mark after it stays among the fields (2.8.1)
+                    # the spaces before the dot run back to a word or a closer of the same line: a dot after the line's start or after another dot is a level dot (431)
+                    size_t: before := at
+                    while: before > 0U && Text\value\is_horizontal_space(text[before - 1U]) != 0
+                        before := before - 1U
+                    if: before > 0U && before < at && text[before - 1U] != '.' && Text\value\is_line_break(text[before - 1U]) = 0 && (at + 1U >= stop || Text\value\is_line_break(text[at + 1U]) != 0 || Text\value\is_field_space(text[at + 1U]) != 0 || text[at + 1U] = '{')
+                        state\at := at + 1U
+                        if: Reader\state_at_past_to_int\word(state at at + 1U) != 0
+                            return: 1
+                        return: 0
                     return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a dot that no word holds")
                 if: text[at] = '%'
                     return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a percent sign")
@@ -1527,6 +1611,43 @@ Reader:
                 if: piece_end > i
                     i := piece_end
             return: i
+        # the index of the `]` that closes the `[` at `at`, counting the square, parenthesis and brace pairs inside it, on its line; `stop` where none closes
+        square_closer:
+            text :@char state\text
+            size_t: depth := 0U, j := at
+            while: j < stop && Text\value\is_line_break(text[j]) = 0
+                if: text[j] = '[' || text[j] = '(' || text[j] = '{'
+                    depth := depth + 1U
+                if: text[j] = ']' || text[j] = ')' || text[j] = '}'
+                    depth := depth - 1U
+                    if: depth = 0U
+                        if: text[j] = ']'
+                            return: j
+                        return: stop
+                j := j + 1U
+            return: stop
+        # the end of a TYPE head whose squares hold an expression (`[2 * 2][3]int`, `[2][1 + 2]int`, `[2 * 2]@int`), from `at`: each square is
+        # closed by square_closer, and one run of word bytes glued after the last of them (the TYPE) ends it; `at` where no such head stands, and where
+        # every square holds nothing or a count in digits (the run above reads those)
+        run_expression:
+            text :@char state\text
+            size_t: i := at, expression := 0U
+            while: i < stop && text[i] = '['
+                size_t: shut := Reader\state_at_stop_to_size_t\square_closer(state i stop)
+                if: shut >= stop
+                    return: at
+                size_t: k := i + 1U
+                while: k < shut && text[k] >= '0' && text[k] <= '9'
+                    k := k + 1U
+                if: k != shut
+                    expression := 1U
+                i := shut + 1U
+            if: expression = 0U || i >= stop || Scan\character\is_word_start_byte(text[i]) = 0
+                return: at
+            piece_end :size_t Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text stop i)
+            if: piece_end <= i
+                return: at
+            return: piece_end
     ---
     state_at_past_to_ref_byte:
         state :@ReadState
@@ -1587,9 +1708,9 @@ Reader:
             arena :@KernelArena state\arena
             size_t: rank := 0U, i := at
             while: i < past && text[i] = '['
-                size_t: j := i + 1U
-                while: j < past && text[j] != ']'
-                    j := j + 1U
+                size_t: j := Reader\state_at_stop_to_size_t\square_closer(state i past)
+                if: j >= past
+                    return: 0
                 rank := rank + 1U
                 i := j + 1U
             if: rank = 0U
@@ -1610,12 +1731,52 @@ Reader:
                 slots[0] := (cast: (@) alone)
             size_t: turn := 0U, from := at
             while: turn < rank
-                shut_at :size_t from + 1U
-                while: shut_at < past && text[shut_at] != ']'
-                    shut_at := shut_at + 1U
+                shut_at :size_t Reader\state_at_stop_to_size_t\square_closer(state from past)
                 holds :size_t 0U
+                expression :@KernelLmx 0
                 if: shut_at > from + 1U
                     holds := 1U
+                    size_t: digit := from + 1U
+                    while: digit < shut_at && text[digit] >= '0' && text[digit] <= '9'
+                        digit := digit + 1U
+                    if: digit != shut_at
+                        # the contents are read as the square they are: `[contents]` is one square of the common reader, which folds its records when it closes
+                        size_t: inner := shut_at - from - 1U
+                        bracket :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch inner + 3U 1U))
+                        if: bracket = 0
+                            Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                            return: 0
+                        bracket[0] := '['
+                        Memory\destination_source_count\copy(bracket + 1U, text + from + 1U, inner)
+                        bracket[inner + 1U] := ']'
+                        document :@P0Document Reader\arena_source_count\read(arena bracket inner + 2U)
+                        if: document = 0
+                            Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                            return: 0
+                        if: document\code != 0
+                            Reader\state_code_at_message\refuse(state document\code from + 1U document\message)
+                            Parser\document\close(document)
+                            return: 0
+                        if: document\root = 0 || length(document\root) != 1U
+                            Parser\document\close(document)
+                            return: 0
+                        root_cells :@@ (cast: (@@) document\root\storage)
+                        expression := (cast: (@KernelLmx) root_cells[0])
+                        Parser\document\close(document)
+                        if: expression = 0
+                            return: 0
+                        # an operation of the expression with an empty operand (`[1 -]`) is no size: refused as malformed, never kept as a tree with an empty operand
+                        size_t: signs_count := 0U
+                        signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @signs_count)
+                        if: signs = 0
+                            Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                            return: 0
+                        empty :int Reader\expression_absent_operand\walk(arena signs signs_count expression)
+                        Memory\address\free(signs)
+                        if: empty != 0
+                            Reader\state_code_at_message\refuse(state 34 from + 1U "an operation in a square leaves an operand empty")
+                            return: 0
+                        holds := length(expression)
                 ended :size_t 0U
                 if: turn + 1U = rank && shut_at + 1U < past
                     ended := 1U
@@ -1624,7 +1785,17 @@ Reader:
                     Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
                     return: 0
                 inside :@@ (cast: (@@) square\storage)
-                if: holds != 0U
+                if: expression != 0
+                    expression_slots :@@ (cast: (@@) expression\storage)
+                    part :size_t 0U
+                    while: part < holds
+                        part_field :@KernelLmx (cast: (@KernelLmx) expression_slots[part])
+                        inside[part] := (cast: (@) part_field)
+                        # sys.changeParent takes a Structure: a value (a number, a name) has no parent to change, and the call would write the square's address into its bytes
+                        if: Records\value\type_of((cast: (@byte) part_field)) = Types\arena_to_ref_lmx\structure(arena)
+                            sys.changeParent(part_field square)
+                        part := part + 1U
+                if: holds != 0U && expression = 0
                     count_record :@byte Reader\state_at_past_to_ref_byte\value(state from + 1U shut_at)
                     if: count_record = 0
                         return: 0

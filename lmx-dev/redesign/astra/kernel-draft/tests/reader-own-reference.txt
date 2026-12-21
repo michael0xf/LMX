@@ -707,9 +707,9 @@ structure fields=1
     atom ""a {.(2)} {ok}""
       MIX at 10 structure fields=1
         atom "ok"
-== depth_dot_with_a_group_and_an_operation_is_not_written_yet 10 62 0
+== depth_dot_with_a_group_and_an_operation_is_not_written_yet 10 83 0
 a .(0)+ b
-REFUSED 99 1:3 form not written yet: a dot that no word holds
+REFUSED 99 1:3 form not written yet: a depth dot with an operation after its group
 == sign_both_glued_is_malformed 4 70 0
 1+2
 REFUSED 207 1:2 an expression that the rules of the operations refuse
@@ -918,3 +918,36 @@ REFUSED 6 1:1 unexpected character in field list
 f()
 structure fields=1
   frame head="f" body=structure fields=0
+== decl_type_path_is_cast_shaped 20 204 0
+entry :@Calls\\Host
+structure fields=1
+  frame head="entry" body=structure fields=2
+    atom ":"
+    frame head="\" body=structure fields=2
+      frame head="@" body=structure fields=1
+        atom "Calls"
+      atom "Host"
+== cast_type_path_control 29 273 0
+(cast: (@Calls\\Host) entry)
+structure fields=1
+  structure fields=1
+    frame head="cast" body=structure fields=2
+      structure fields=1
+        frame head="\" body=structure fields=2
+          frame head="@" body=structure fields=1
+            atom "Calls"
+          atom "Host"
+      atom "entry"
+== decl_type_path_with_value_is_cast_shaped 39 337 0
+target :@Callback\\Entry @(probe\\run)
+structure fields=1
+  frame head="target" body=structure fields=3
+    atom ":"
+    frame head="\" body=structure fields=2
+      frame head="@" body=structure fields=1
+        atom "Callback"
+      atom "Entry"
+    frame head="@" body=structure fields=1
+      frame head="\" body=structure fields=2
+        atom "probe"
+        atom "run"

@@ -985,3 +985,9 @@ structure fields=1
     atom ""{ {a}""
       MIX at 3 structure fields=1
         atom "a"
+== string_mark_unfinished_conditional_no_tree 13 92 0
+x: "{a ?}" y
+structure fields=1
+  frame head="x" body=structure fields=2
+    atom ""{a ?}""
+    atom "y"

@@ -141,6 +141,24 @@ Translator:
                 if: detail != 0
                     return: Translator\arena_made_rule_node_to_ref_lmx\refused(arena made detail culprit)
                 return: Translator\arena_made_rule_node_to_ref_lmx\refused(arena made "the unit is refused and names no rule" 0)
+            # the methods that the C calls and does not declare (the lead, 20 December: a method that is called in the unit and not written is a refusal with its name, whatever the cause): the translator
+            # refuses it here, so that sys.compile says it and not only the tool
+            lost_first :size_t 0U
+            lost_width :size_t 0U
+            lost :int UnitCheck\text_count_first_width_to_int\find(printed, Memory\text\measure(printed), @lost_first, @lost_width)
+            if: lost > 0
+                lost_rule :@LowerText LowerOut\to_ref_text\new()
+                if: lost_rule = 0
+                    Memory\address\free(printed)
+                    return: 0
+                if: LowerOut\text_word_to_int\add(lost_rule "a method that the unit calls is not written in it: ") != 0 || LowerOut\text_bytes_count_to_int\add(lost_rule printed + lost_first lost_width) != 0
+                    LowerOut\text_to_int\release(lost_rule)
+                    Memory\address\free(printed)
+                    return: 0
+                lost_made :@KernelLmx Translator\arena_made_rule_node_to_ref_lmx\refused(arena made lost_rule\bytes 0)
+                LowerOut\text_to_int\release(lost_rule)
+                Memory\address\free(printed)
+                return: lost_made
             fields :@SysCompileFields (cast: (@SysCompileFields) made\storage)
             fields\c := Translator\arena_parent_bytes_count\text(arena made printed Memory\text\measure(printed))
             Memory\address\free(printed)

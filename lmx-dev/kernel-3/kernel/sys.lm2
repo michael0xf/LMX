@@ -17,12 +17,13 @@ sys:
         if: arena = 0 || operand = 0
             return: 0
         return: ParserService\arena_text_count\read(arena, (cast: (@char) operand\storage), length(operand))
-    # The canonical text of the fields of a Structure as a char array, which fromLmx reads back into an equal one. 0
-    # where no arena was given.
+    # The text of a Structure in the base grammar as a char array, which fromLmx reads back into an equal one (kernel/writer.lm2
+    # says each kind of cell by one rule). 0 where no arena or no operand was given, memory is short, or a cell of the graph
+    # has no spelling in the base grammar (Writer arena_structure_to_int refusal names it).
     toLmx:
         if: arena = 0 || operand = 0
             return: 0
-        return: Printer\arena_structure\text(arena operand)
+        return: Writer\arena_structure\text(arena operand)
     # The L1 text of the unit of the entries and its diagnostics: an ordinary Structure with `l1` and `errors`
     # (kernel-implementation.en.md:1100-1101). The operand is the Array of the addresses of the entries in a graph that is
     # read already (docs/spec/CORE.md:844); the operator keeps no count of them. A refused source is told by `errors`, never

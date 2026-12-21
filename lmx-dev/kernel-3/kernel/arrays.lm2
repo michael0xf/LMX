@@ -329,6 +329,33 @@ Arrays:
                 return: 0
             return: Records\arena_description\fresh(arena Types\arena_to_ref_lmx\absent_size(arena))
     ---
+    structure_levels_axes_count_to_ref_lmx:
+        structure :@KernelLmx
+        levels :size_t
+        axes :@KernelLmx
+        count :size_t
+        return: @KernelLmx
+        # an Array whose element is a pointer, `levels` of them, to a Structure of the source: `structure` is its node, read from the graph of the program by the code that makes the Array (the walk writes the
+        # path). The element TYPE is the description of that Structure (the family of lmx whose target is the Structure), then the pointers over it; the axes and the count are as in the other
+        array:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+            if: arena = 0 || canonical = 0 || structure = 0 || axes = 0
+                return: 0
+            element :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\structure(arena) sizeof(KernelLmx) sys.alignof(KernelLmx) structure 0 0 0 0)
+            if: element = 0
+                return: 0
+            depth :size_t 0U
+            while: depth < levels
+                element := Types\arena_item\pointer(arena element)
+                if: element = 0
+                    return: 0
+                depth += 1U
+            description :@KernelLmx Types\arena_element_axes\intern(arena element axes)
+            if: description = 0
+                return: 0
+            return: Arrays\arena_description_parent_count_source\create(arena description 0 count 0)
+    ---
     offset_levels_axes_count_to_ref_lmx:
         size_t: offset levels
         axes :@KernelLmx

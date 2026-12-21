@@ -26,7 +26,21 @@ Stub:
             if: arena = 0
                 Ownership\arena\release(canonical)
                 return: 0
-            root :@KernelLmx Graph\arena_parent_count\create(arena 0 0U)
+            # THE GRAPH OF THE PROGRAM: read from the text beside the binary, under the name the binary was started by (the Reader, then the
+            # Builder: sys.fromLmx), and it is the root of the Thread. Where it is not read, the program does not start: the method that
+            # read it has said why, with the name of the file, and `main` answers 70; there is no empty root in its place
+            program :@char 0
+            if: argc > 0
+                program := argv[0]
+            root :@KernelLmx 0
+            if: program = 0
+                Platform\text\line("the program does not start: it was started under no name, and its text stands beside the program under that name")
+            else:
+                root := Stub\program_to_ref_lmx\read(arena program)
+            if: root = 0
+                Ownership\arena\release(arena)
+                Ownership\arena\release(canonical)
+                return: 0
             thread :@KernelLmx Message\arena_graph\thread(arena root)
             # the launch record: the arguments of the program and its environment
             record :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena 0 sizeof(ExecutorSettingsFields) / sizeof(@))
@@ -94,5 +108,63 @@ Stub:
             if: canonical != 0
                 Ownership\arena\release(canonical)
             return: result
+        ---
+    program_bytes_count:
+        program :@char
+        count :size_t
+        return: @char
+        # the name of the TEXT of the program on a heap block with a closing zero (the caller frees it): the name of the program with the
+        # ending of its last part changed to `.lmx` (`lmx` gives `lmx.lmx`, `a/lmx.exe` gives `a/lmx.lmx`); the folder stays. 0 where
+        # memory is short. The tool names the file it writes the same way (kernel/tool.lm2, Tool\arena_lmx_to_ref_lmx\text_name)
+        name:
+            # kept: the bytes of the name before the ending of its last part (the whole name where it has none); the folder stays.
+            # (Until 12:15 a name without an ending, as every binary of ours — `lmx` — kept only its folder.)
+            kept :size_t count
+            at :size_t count
+            stop :int 0
+            while: at > 0U && stop = 0
+                at := at - 1U
+                if: program[at] = 47 || program[at] = 92
+                    stop := 1
+                else:
+                    if: program[at] = 46 && kept = count
+                        kept := at
+            made :@char (cast: (@char) Memory\count_size\allocate(kept + 5U, 1U))
+            if: made = 0
+                return: 0
+            Memory\destination_source_count\copy(made program kept)
+            Memory\destination_source_count\copy(made + kept ".lmx" 4U)
+            return: made
+        ---
+    program_to_ref_lmx:
+        arena :@KernelArena
+        program :@char
+        return: @KernelLmx
+        # the graph of the program from the text beside it, the program started under the name `program`: that text is what sys.toLmx
+        # wrote of the graph that was translated, and it is read as sys.fromLmx reads — the Reader, then the Builder (the one method,
+        # kernel/l1_graph.lm2: the start says why where the reader refuses, which the operator does not). The root of the graph; 0 where
+        # the text is not read or the reader refuses it: said on the output, and the program does not start
+        read:
+            name :@char Stub\program_bytes_count\name(program Memory\text\measure(program))
+            if: name = 0
+                return: 0
+            count :size_t 0U
+            text :@char Platform\path_out_count\read(name @count)
+            if: text = 0
+                Platform\path_line_text_detail\report(program 0U "the program does not start: the text of the program is not read beside it, under its name with the ending .lmx: " name)
+                Memory\address\free(name)
+                return: 0
+            root :@KernelLmx 0
+            refusal :@P0Document 0
+            root := L1Graph\arena_bytes_count_refusal\read(arena text count @refusal)
+            if: root = 0
+                if: refusal = 0
+                    Platform\text\line("the program does not start: no memory to read the graph of the program")
+                else:
+                    Platform\path_line_text_detail\report(name refusal\line refusal\message "")
+                    Parser\document\close(refusal)
+            Memory\address\free(text)
+            Memory\address\free(name)
+            return: root
         ---
 end: Stub

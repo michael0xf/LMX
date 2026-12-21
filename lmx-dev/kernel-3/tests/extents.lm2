@@ -6,8 +6,9 @@ include: "<stddef.h>"
 # (extent_of_an_overflowing_sum) that the old road read with Binding, Expression, Typing and Static and the Builder folded for; extents-reference.txt holds them, sources and expected answers unchanged: the
 # answer compared is the TYPE between < and > of the first line that names the declared place, the rest of the old print (the lists of the nodes and their TYPEs) is the old Typing's.
 # The fold is the Reader's: «When their operands are known and the result is defined, it computes that result during construction» (html LMX_semantics 179). A case is RED while the Reader refuses its
-# source or the Builder gives another TYPE, and the line says why. Today (20 December) the sources written as `[2 * 2][3]int: sm` read, and the typed block of a head with blanks in the squares stands as a
-# Frame of the head whose squares the Reader's fold closes; a LOCAL `x :[2 * 2]int` is refused by the Reader (reader.lm2:1308, a blank inside a square), which this file does not use.
+# source or the Builder gives another TYPE, and the line says why. Today (21 December) ALL of them are red by the first reason: the Reader refuses the head form itself, `[2 * 2][3]int: sm` («a word glued
+# after a closing bracket») and `[2 * 2]@int: sa2` («an @ glued on both sides»); they wait for that form of the Reader, and no case shows the fold running yet. A LOCAL `x :[2 * 2]int` is refused too
+# (reader.lm2:1308, a blank inside a square); this file does not use it.
 ExtentsCheck:
     import: @layout
     return: int
@@ -81,13 +82,22 @@ ExtentsCheck:
                     written :@LowerText LowerOut\to_ref_text\new()
                     status :int 0
                     type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena Names\arena_slot\lookup(arena block) @status 0 0)
+                    # a case that expects a refusal (`refused…` first): the Builder's status for the head is the refusal, E18 (an extent that is never given a value: `[1 / 0]`) or E20 (a negative one: `[0 - 1]`)
+                    wants_refusal :int (cast: (int) (expected_bytes >= 7U && Memory\left_right_count\compare(expected "refused" 7U) = 0))
                     if: written = 0
                         Platform\text\line("  red: memory is short")
                     else:
-                        if: status != 0
+                        if: wants_refusal != 0
+                            if: status != 0
+                                outcome := 0
+                            else:
+                                Platform\text\line(name)
+                                Platform\text\line("  red: the Builder gives a TYPE to a head that must be refused")
+                        else:
+                         if: status != 0
                             Platform\text\line(name)
                             Platform\text\line("  red: the Builder refuses the head of the declared place")
-                        else:
+                         else:
                             if: type = 0
                                 Platform\text\line(name)
                                 Platform\text\line("  red: the head is no TYPE of an Array that the Builder knows (an extent it left as written)")

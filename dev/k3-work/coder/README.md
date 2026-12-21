@@ -2,6 +2,8 @@
 
 **Terra, 21 December:** BASE advanced to `f20f1280eabf1b8e1464acd68474194c9a53e4e6` (the kernel of `9c35b394f` with Sonnet's one-pass walk). `kernel/layout.lm2` was merged three-way from BASE `3162bef63` with no conflicts; Coder's four graph-tool records and main's ScopeIndex changes are retained. The updated overlay has not yet been built or checked. The earlier BASE and receipts below are historical.
 
+**Terra, 21 December:** the generated proof accepts `alike` only when it returns 1 in each arena. Previously 0 alone was rejected, so -1 (memory failure) could be mistaken for success. This fix is untested until the next gate.
+
 Only the files I change, under their paths, and `BASE` with the commit of `main` they start from (AGENT_RULES.md#agent-folders; the first
 line is the full name of the commit). Every edit goes to `main` at once by `sh tools/k3_share.sh coder "<state>: …"`; the lead merges the
 folder into `lmx-dev/kernel-3` by hand, three-way from `BASE`. A run never uses the shared checkout: `sh tools/k3_work.sh run coder

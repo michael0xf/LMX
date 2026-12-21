@@ -1154,7 +1154,7 @@ The first two lines have a separately bounded group on each side. In the remaini
 <a id="positions"></a>
 ### 7.1 Unicode and line endings
 
-Source text accepts Unicode. LF, CRLF and CR line endings are retained as written; a CRLF pair counts as one line ending and is not converted to LF.
+Source text accepts Unicode. A line ends with LF; CR is ignored.
 
 <a id="automaton"></a>
 ### 7.2 Common nesting rules
@@ -1246,9 +1246,9 @@ The parser retains every group. Removing single-element wrappers during [express
 ```ebnf
     program             ::= { empty_line | physical_item }
 
-    // Unicode is accepted. Written line endings are retained, not normalized.
-    newline             ::= CRLF | LF | CR
-    // CRLF is one line ending. A protected literal's line endings are content.
+    // Unicode is accepted. A line ends with LF; CR is ignored.
+    newline             ::= LF
+    // A protected literal's line endings are content.
 
     physical_item       ::= raw_file_comment_block
                           | block_string_literal

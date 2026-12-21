@@ -129,13 +129,13 @@ Methods are Structures too. Their DATA and CODE, including a shared parent of se
 
 ## 3. Source bytes, lines, and coordinates
 
-Source text may use LF, CRLF or CR line breaks. The parser preserves their spelling: a CRLF pair counts as one line break and is not converted to LF. Inside a protected literal, a line break is content and does not change the surrounding structure's nesting.
+A line ends with LF; CR is ignored. Inside a protected literal, a line break is content and does not change the surrounding structure's nesting.
 
 ### Coordinate details
 
-A source range is specified by byte offsets. Line and column coordinates are added for error messages. In the sequence `a`, CR, LF, `b`, the letter `b` has byte offset 3 and coordinates 2:1 when lines and columns are counted from one. The LF position within CRLF has the coordinates after its CR.
+A source range is specified by byte offsets. Line and column coordinates are added for error messages. In the sequence `a`, LF, `b`, the letter `b` has byte offset 2 and coordinates 2:1 when lines and columns are counted from one.
 
-The right endpoint of a range is excluded. If the range ends between CR and LF, only CR is counted inside it. Decoding a string value does not change source coordinates. Generated text files use LF.
+The right endpoint of a range is excluded. Decoding a string value does not change source coordinates. Generated text files use LF.
 
 Source: §15.0.
 
@@ -752,7 +752,7 @@ Structures already built remain intact. A blank line adds no field or action; se
 
 Blankness is determined from the source line before comments are removed. A line containing `#`, level dots or other text is not blank. Inside a multiline literal, exact name, block text or raw comment, blank lines remain content.
 
-The syntax of a body disabled with `#` uses the same boundary checks. CRLF, LF and CR have the same structural effect and retain their [source ranges](#positions). A single break between nonblank lines, or one trailing line break, does not form a blank line.
+The syntax of a body disabled with `#` uses the same boundary checks. A single break between nonblank lines, or one trailing line break, does not form a blank line.
 
 For example, the blank line below closes all three nested bodies before `Next`:
 
@@ -787,7 +787,7 @@ that blank line adds no boundary and is redundant.
 | 9 | A blank line with an open inner `(` or `[` | An error at the full boundary; the delimiter is not supplied and the blank line is not skipped. |
 | 10 | Two blocks inside a Mix separated by a blank line, with a correct closing `}` | The first local block is closed; the second stays in the same Mix document; the outer form is not closed. |
 | 11 | The last correct block ends with EOF, with a final LF and without it | Both variants are admissible and give the same tree. |
-| 12 | LF, CRLF and lone CR; different portions of the input in streaming reading | The tree is the same; the coordinates take into account the source width of the line break; the event does not depend on the buffer boundaries. |
+| 12 | LF with and without an ignored CR; different portions of the input in streaming reading | The tree is the same; the event does not depend on the buffer boundaries. |
 | 13 | Parse → output of the source → reparse | The structure of the tree is kept; formatting inserts no blank lines that break a block. |
 | 14 | A deferred line with only Mix, then a blank line and a new declaration | The binding is completed before the full boundary and does not pass to the next declaration. |
 | 15 | An empty `f:`, then a blank line and a new root declaration | `f` has an empty body equivalent to `f()`; the new declaration does not get into it. |
@@ -1613,9 +1613,9 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
 ```ebnf
     program             ::= { empty_line | physical_item }
 
-    // Unicode is accepted. Written line endings are retained, not normalized.
-    newline             ::= CRLF | LF | CR
-    // CRLF is one line ending. A protected literal's line endings are content.
+    // Unicode is accepted. A line ends with LF; CR is ignored.
+    newline             ::= LF
+    // A protected literal's line endings are content.
 
     physical_item       ::= raw_file_comment_block
                           | block_string_literal

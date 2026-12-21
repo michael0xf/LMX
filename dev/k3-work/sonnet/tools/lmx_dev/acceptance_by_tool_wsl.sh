@@ -115,7 +115,9 @@ if [ "$?" != 0 ]; then
     result "TCC $(grep -m1 -v '^[[:space:]]*$' "$folder/compile.out" | cut -c1-200)"
     exit 0
 fi
-( cd "$CHECKOUT" && ulimit -v $((1212 * 1024)) && exec timeout 120 "$folder/product/lmx" > "$folder/run.out" 2> "$folder/run.err" )
+# the tests that read files of the checkout ask for its root and its modules, as the draft's acceptance gave them (LMX_KERNEL_TEST_ROOT, LMX_KERNEL_TEST_MODULES: the paths of the kernel and the tests from the root, joined by semicolons)
+MODULES=$(cd "$CHECKOUT" && ls lmx-dev/kernel-3/kernel/*.lm2 lmx-dev/kernel-3/tests/*.lm2 | tr '\n' ';' | sed 's/;$//')
+( cd "$CHECKOUT" && ulimit -v $((1212 * 1024)) && exec env LMX_KERNEL_TEST_ROOT="$CHECKOUT" LMX_KERNEL_TEST_MODULES="$MODULES" LMX_KERNEL_TEST_CASE="$name" timeout 120 "$folder/product/lmx" > "$folder/run.out" 2> "$folder/run.err" )
 ran=$?
 if [ "$ran" = "$expected" ]; then result "PASS"; else result "FAIL exit $ran, expected $expected"; fi
 SH

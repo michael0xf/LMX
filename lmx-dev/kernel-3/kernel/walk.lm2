@@ -294,25 +294,25 @@ Walk:
             if: (sign_first >= 'a' && sign_first <= 'z') || (sign_first >= 'A' && sign_first <= 'Z') || (sign_first >= '0' && sign_first <= '9') || sign_first = '_'
                 return: 0
             if: Walk\lmx_text_to_int\among(name ":= .: += -= *= /= %= <<= >>= &= |= ^= **=") != 0
-                return: Expression\kinds\assignment
+                return: Operations\kinds\assignment
             if: Walk\lmx_text_to_int\among(name "|| && !") != 0
-                return: Expression\kinds\logical
+                return: Operations\kinds\logical
             if: Walk\lmx_text_to_int\among(name "| ^ & ~") != 0
-                return: Expression\kinds\bitwise
+                return: Operations\kinds\bitwise
             if: Walk\lmx_text_to_int\among(name "= != < <= > >=") != 0
-                return: Expression\kinds\comparison
+                return: Operations\kinds\comparison
             if: Walk\lmx_text_to_int\among(name "<< >>") != 0
-                return: Expression\kinds\shift
+                return: Operations\kinds\shift
             if: Walk\lmx_text_to_int\among(name "+ - * / %") != 0
-                return: Expression\kinds\arithmetic
+                return: Operations\kinds\arithmetic
             if: Walk\lmx_text_to_int\among(name "\\") != 0
-                return: Expression\kinds\step
+                return: Operations\kinds\step
             if: Walk\lmx_text_to_int\among(name "@") != 0
-                return: Expression\kinds\address
+                return: Operations\kinds\address
             if: Walk\lmx_text_to_int\among(name "++ --") != 0
-                return: Expression\kinds\increment
+                return: Operations\kinds\increment
             if: Walk\lmx_text_to_int\among(name "?: : -> ** ::") != 0
-                return: Expression\kinds\other
+                return: Operations\kinds\other
             return: 0
     ---
     arena_type_to_int:
@@ -416,26 +416,26 @@ Walk:
             if: held = 0
                 state\rule := "an operand that has no TYPE gives the operation none"
                 return: 0
-            if: kind = Expression\kinds\logical
+            if: kind = Operations\kinds\logical
                 if: Walk\arena_type_to_int\number(arena held) = 0 && Walk\arena_type_to_int\pointer(arena held) = 0
                     state\rule := "the operand of ! has a scalar TYPE (C99 6.5.3.3)"
                     return: 0
                 state\rule := "a logical negation is an int"
                 return: Types\arena_to_ref_lmx\integer(arena)
-            if: kind = Expression\kinds\address
+            if: kind = Operations\kinds\address
                 state\rule := "an address is a pointer to what it takes"
                 return: Walk\arena_type_to_ref_lmx\pointered(arena held)
-            if: kind = Expression\kinds\increment
+            if: kind = Operations\kinds\increment
                 if: Walk\arena_type_to_int\number(arena held) = 0 && Walk\arena_type_to_int\pointer(arena held) = 0
                     state\rule := "the operand of ++ and -- has a real or a pointer TYPE (C99 6.5.3.1)"
                     return: 0
                 state\rule := "an increment is of what it increments"
                 return: held
-            if: kind = Expression\kinds\bitwise
+            if: kind = Operations\kinds\bitwise
                 if: Walk\arena_type_to_int\integral(arena held) = 0
                     state\rule := "the operand of ~ has an integer TYPE (C99 6.5.3.3)"
                     return: 0
-            if: kind != Expression\kinds\bitwise && Walk\arena_type_to_int\number(arena held) = 0
+            if: kind != Operations\kinds\bitwise && Walk\arena_type_to_int\number(arena held) = 0
                 state\rule := "the operand of a unary + or - has an arithmetic TYPE (C99 6.5.3.3)"
                 return: 0
             state\rule := "a sign or a complement is the promotion of its operand"
@@ -443,7 +443,7 @@ Walk:
         # an operation of one operand after it: the dereference is what the pointer points to, an increment is what it increments
         suffixed:
             arena :@KernelArena state\arena
-            if: kind = Expression\kinds\address
+            if: kind = Operations\kinds\address
                 state\rule := "a dereference is what the pointer points to"
                 return: Walk\arena_type_to_ref_lmx\target(arena held)
             if: held != 0 && Walk\arena_type_to_int\number(arena held) = 0 && Walk\arena_type_to_int\pointer(arena held) = 0
@@ -467,31 +467,31 @@ Walk:
             if: row = 0
                 return: 0
             kind :int row\kind
-            if: kind = Expression\kinds\assignment
+            if: kind = Operations\kinds\assignment
                 state\rule := "an assignment is what its left side is"
                 return: left
-            if: kind = Expression\kinds\logical
+            if: kind = Operations\kinds\logical
                 if: Walk\arena_left_right_to_int\scalars(arena left right) = 0
                     state\rule := "the operands of && and || have scalar TYPEs (C99 6.5.13, 6.5.14)"
                     return: 0
                 state\rule := "a logical operation is an int"
                 return: Types\arena_to_ref_lmx\integer(arena)
-            if: kind = Expression\kinds\comparison
+            if: kind = Operations\kinds\comparison
                 if: Walk\arena_left_right_to_int\comparable(arena left right) = 0
                     state\rule := "the operands of a comparison are two numbers or two pointers to one TYPE; two links by = and !=; a pointer and an integer as written too (LMX_semantics: contextual literal conversion; C99 6.5.8, 6.5.9)"
                     return: 0
                 state\rule := "a comparison is an int"
                 return: Types\arena_to_ref_lmx\integer(arena)
-            if: kind = Expression\kinds\shift
+            if: kind = Operations\kinds\shift
                 if: Walk\arena_type_to_int\integral(arena left) = 0 || Walk\arena_type_to_int\integral(arena right) = 0
                     state\rule := "the operands of a shift have integer TYPEs (C99 6.5.7)"
                     return: 0
                 state\rule := "a shift is the promotion of its left side"
                 return: Walk\arena_type_to_ref_lmx\promoted(arena left)
-            if: kind != Expression\kinds\arithmetic && kind != Expression\kinds\bitwise
+            if: kind != Operations\kinds\arithmetic && kind != Operations\kinds\bitwise
                 state\rule := "a sign that is no arithmetic or bitwise operation has no TYPE"
                 return: 0
-            if: kind = Expression\kinds\bitwise || Walk\lmx_text_to_int\among(name "%") != 0
+            if: kind = Operations\kinds\bitwise || Walk\lmx_text_to_int\among(name "%") != 0
                 if: Walk\arena_type_to_int\integral(arena left) = 0 || Walk\arena_type_to_int\integral(arena right) = 0
                     state\rule := "the operands of % and of & ^ | have integer TYPEs (C99 6.5.5, 6.5.10 to 6.5.12)"
                     return: 0
@@ -1242,6 +1242,12 @@ Walk:
                 if: length(body) = 1U && state\group != 0 && Walk\state_group_to_int\declares_result(state state\group) = 0
                     state\wanted := Names\arena_slot\lookup(state\arena slot)
                     return: Walk\state_form_to_int\note(state "return_no_result")
+                # the address of a place of the frame of this very call, or of the result of an expression, is no value the caller can keep («the storage for a returned local is the language's, and the collector
+                # frees it», LMX_blog 2026-12-20-returned-local-storage; html #returned-local-storage): the C would return `&x` of a frame local, a wrong program that no one is told of. The form is
+                # refused with its name until that storage is built. The address of an element of heap storage (`@slots[i]`) or a field through a pointer is no such case
+                if: length(body) = 1U && Walk\state_slot_to_int\frame_address(state inner) != 0
+                    state\wanted := Names\arena_slot\lookup(state\arena slot)
+                    return: Walk\state_form_to_int\note(state "return_local_address")
                 state\ret_done := 1
                 LowerOut\text_count_to_int\spaces(text indent)
                 LowerOut\text_word_to_int\add(text "return")
@@ -1720,6 +1726,53 @@ Walk:
         state :@WalkState
         slot :@@
         return: int
+        # whether the value at slot is the address of a place of the frame of the call that stands in the method: `@x` with x a local of the method or an input of its group (a C parameter of the call), or
+        # `@(expression)` over an operation or a call, whose result is a temporary of the frame. 1 where it is, 0 for any other form (an element of heap storage, a field through a pointer, a method reference `@(M)`).
+        # No flow is followed: `p :@int @x` and then `return: p` returns a pointer value, as C does, and passes; only the address taken in the `return:` itself is the case
+        frame_address:
+            arena :@KernelArena state\arena
+            if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                return: 0
+            sign :@KernelLmx Names\arena_slot\lookup(arena slot)
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            if: sign = 0 || length(holder) != 1U || Printer\arena_name_word\equals(arena sign "@") = 0
+                return: 0
+            operand :@@ (cast: (@@) holder\storage)
+            kind :int Printer\arena_place\field(arena operand)
+            named :@KernelLmx 0
+            if: kind = Printer\field\atom
+                named := Names\arena_slot\lookup(arena operand)
+            # an operation or a call under the @ (the Reader keeps no group where one is written round it): its result is a temporary of the frame; a step of a path `\` is not
+            if: kind = Printer\field\frame
+                operand_head :@KernelLmx Names\arena_slot\lookup(arena operand)
+                return: (cast: (int) (operand_head != 0 && Printer\arena_name_word\equals(arena operand_head "\\") = 0))
+            if: kind = Printer\field\group
+                group_holder :@KernelLmx (cast: (@KernelLmx) operand@)
+                if: length(group_holder) = 1U
+                    inside :@@ (cast: (@@) group_holder\storage)
+                    inside_kind :int Printer\arena_place\field(arena inside)
+                    if: inside_kind = Printer\field\atom
+                        named := Names\arena_slot\lookup(arena inside)
+                    else:
+                        # an operation or a call in the group: its result is a temporary of the frame; a path (`Module\method`) is a method reference or a place of the graph and stays
+                        if: inside_kind = Printer\field\frame
+                            inside_head :@KernelLmx Names\arena_slot\lookup(arena inside)
+                            return: (cast: (int) (inside_head != 0 && Printer\arena_name_word\equals(arena inside_head "\\") = 0))
+                        return: 0
+            if: named = 0
+                return: 0
+            # a name declared in the method (a local, at any depth of its blocks) or in its group (an input): the level that declares it is the method or the group or lies below one of them; a place of a
+            # module above them (DATA of the module, hidden) is none
+            state\wanted := named
+            found :int Walk\state_to_int\find(state)
+            if: found != 1 && found != 2
+                return: 0
+            owner :@KernelLmx state\first_owner
+            while: owner != 0
+                if: owner = state\method || (state\group != 0 && owner = state\group)
+                    return: 1
+                owner := owner\parent
+            return: 0
         # whether a source of an omitted input names a declared place: «A computed initializer is an available source even before it runs» (semantics, 17.3.2), but its names are read in the scope of the
         # declaration (the DATA of the callee's group), not of the caller, and a name of another input of the group cannot be handed over by a call of C: the form waits (the note says so). 0 where it names
         # none, 1 where it does, 2 where memory is short. Every atom of the source is asked of find with the callee's scope; no recursion (a stack of 256 cells)
@@ -1895,7 +1948,7 @@ Walk:
             row :@ExpressionSign 0
             if: name != 0
                 row := Operations\list_name_to_ref_sign\row(state\ops name)
-            if: row = 0 || row\kind != Expression\kinds\address
+            if: row = 0 || row\kind != Operations\kinds\address
                 return: 0
             inner :@KernelLmx (cast: (@KernelLmx) slot@)
             if: length(inner) != 1U
@@ -1962,7 +2015,7 @@ Walk:
             use :int Operations\list_node_to_int\usage(state\ops (cast: (@KernelLmx) slot@))
             if: use = 5
                 return: 1
-            return: (cast: (int) (row\kind = Expression\kinds\address && use = 3))
+            return: (cast: (int) (row\kind = Operations\kinds\address && use = 3))
     ---
     state_slot_out_to_int:
         state :@WalkState
@@ -2039,7 +2092,7 @@ Walk:
                 return: number()
             fields :@KernelTypeFields (cast: (@KernelTypeFields) written\storage)
             family :@KernelLmx fields\family
-            out\sort := Expression\sorts\value
+            out\sort := Operations\sorts\value
             state\rule := "a literal is of the TYPE it is written with: a number or a character constant of the TYPE its record holds, a string of its Array"
             # a number that was written has the TYPE its family descriptor targets, a number that an operation made (the fold of the reader) is a record of its numeric TYPE (CORE 2.1: a ready value keeps
             # its actual TYPE): Types arena_record_to_ref_lmx numeric answers for both
@@ -2074,7 +2127,7 @@ Walk:
             characters :@KernelLmx (cast: (@KernelLmx) held@)
             text :@char (cast: (@char) characters\storage)
             count :size_t length(characters)
-            out\sort := Expression\sorts\value
+            out\sort := Operations\sorts\value
             # the text of a number that is not written yet is told by the shadow (state wanted)
             state\wanted := characters
             row :int Numbers\text_count_to_int\row(text count)
@@ -2122,12 +2175,12 @@ Walk:
             # `"abc"<[]char>`; an inference from that record, not a sentence of its own)
             if: length(name) >= 2U && ((cast: (@char) name\storage))[0] = '"' && ((cast: (@char) name\storage))[length(name) - 1U] = '"'
                 out\type := Types\arena_to_ref_lmx\characters(arena)
-                out\sort := Expression\sorts\value
+                out\sort := Operations\sorts\value
                 state\rule := "a string is of the TYPE of an Array of char (a text in double quotes: the typing reference of a string)"
                 return: 0
             # a word of a door, `c.stdout`, `c.SIZE_MAX`: «`c.name` selects a foreign C symbol; its adapter defines arguments, result, and ownership» (L2 specification): a value whose TYPE is the adapter's, none here
             if: CDoor\arena_name_to_int\door(arena name) != 0
-                out\sort := Expression\sorts\value
+                out\sort := Operations\sorts\value
                 out\type := 0
                 state\rule := "the TYPE of a symbol of C is the adapter's (L2 specification, c.name)"
                 return: 0
@@ -2141,14 +2194,14 @@ Walk:
                 if: state\unknown_door = 0
                     state\wanted := name
                     return: Walk\state_form_to_int\note(state "name_type")
-                out\sort := Expression\sorts\value
+                out\sort := Operations\sorts\value
                 out\type := 0
                 state\rule := "the TYPE of a variable of C is the adapter's (L2 specification, c.name)"
                 return: 0
             if: seen != 1
                 return: Walk\state_form_to_int\note(state "name")
             out\type := state\found
-            out\sort := Expression\sorts\value
+            out\sort := Operations\sorts\value
             state\rule := "a word is of the TYPE it was declared with"
             # the row of the name, for the trace (step R of the switch): `name|kind|place`, kind 1 a variable, place as Binding says where a variable stands, by the level the declaration was found at
             # (Binding found: CODE is local 4; else the Structure of the group is input 1, a Structure with no parent is the module 3, any other is group 2)
@@ -2232,7 +2285,7 @@ Walk:
             state\pathtype := 0
             outcome :int Walk\state_step_to_int\advance(state slot)
             if: outcome = 0
-                out\sort := Expression\sorts\value
+                out\sort := Operations\sorts\value
                 out\type := state\pathtype
                 state\rule := "the TYPE of a call is the result description of the group of its method (semantics, a callable: its actual parent supplies any result description)"
             return: outcome
@@ -2263,7 +2316,7 @@ Walk:
             state\top := state\top - 1U
             if: outcome != 0
                 return: outcome
-            out\sort := Expression\sorts\value
+            out\sort := Operations\sorts\value
             out\type := 0
             if: at\type = 0 || Walk\arena_type_to_int\integral(arena at\type) = 0
                 state\rule := "the index of a square has an integer TYPE (C99 6.5.2.1)"
@@ -2305,7 +2358,7 @@ Walk:
             state\top := state\top - 1U
             if: outcome != 0
                 return: outcome
-            out\sort := Expression\sorts\value
+            out\sort := Operations\sorts\value
             out\type := 0
             if: held = 0 || integral = 0
                 state\rule := "the index of a square has an integer TYPE (C99 6.5.2.1)"
@@ -2340,7 +2393,7 @@ Walk:
             held :@KernelLmx Walk\state_head_to_ref_lmx\pointed(state Names\arena_bytes_count\intern(arena "@KernelLmx" 10U))
             if: held = 0
                 return: Walk\state_form_to_int\note(state "call_parent")
-            out\sort := Expression\sorts\value
+            out\sort := Operations\sorts\value
             out\type := held
             state\rule := "parent(S) is of the TYPE of the header field parent (layout.lm2: @KernelLmx)"
             return: 0
@@ -2360,14 +2413,14 @@ Walk:
             state\top := state\top - i
             if: outcome != 0
                 return: outcome
-            out\sort := Expression\sorts\value
+            out\sort := Operations\sorts\value
             out\type := 0
             state\rule := "the TYPE of a call of a C function is the adapter's (L2 specification, c.name)"
             return: 0
         # sizeof and length: the size of a TYPE or of a value, and the length of an Array, are of the TYPE size_t (C99 6.5.3.4: «the value of the result is of the type size_t»); what they hold is not walked here
         sized:
             arena :@KernelArena state\arena
-            out\sort := Expression\sorts\value
+            out\sort := Operations\sorts\value
             out\type := Literal\arena_spelled\system(arena "size_t")
             state\rule := "sizeof, length and sys.alignof are of the TYPE size_t (C99 6.5.3.4; the alignment operator of C11 6.5.3.4 is the core of sys.alignof, L2 coding instruction)"
             return: 0
@@ -2397,7 +2450,7 @@ Walk:
             state\top := state\top - 1U
             if: outcome != 0
                 return: outcome
-            out\sort := Expression\sorts\value
+            out\sort := Operations\sorts\value
             out\type := made
             state\rule := "a cast is of the TYPE it names (a machine cast, L2 specification)"
             return: 0
@@ -2415,7 +2468,7 @@ Walk:
                 if: label != 0 && Walk\state_to_int\find(state) = 0
                     state\container := Walk\state_name_to_ref_lmx\structure(state label)
                     out\type := 0
-                    out\sort := Expression\sorts\value
+                    out\sort := Operations\sorts\value
                     if: state\container = 0
                         return: Walk\state_form_to_int\note(state "name")
                     return: 0
@@ -2434,7 +2487,7 @@ Walk:
                 return: Walk\state_form_to_int\note(state "depth")
             # the operator `sys.c\zero(c.T)`: a value of the TYPE of C that the call names, which the walk does not hold (L2 section 21)
             if: length(holder) = 2U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands) "sys.c") != 0 && Printer\arena_place\field(arena operands + 1U) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands + 1U) "zero") != 0
-                out\sort := Expression\sorts\value
+                out\sort := Operations\sorts\value
                 out\type := 0
                 state\rule := "sys.c\\zero(c.T) is a zeroed object of the TYPE of C that it names (L2 specification, section 21)"
                 return: 0
@@ -2483,7 +2536,7 @@ Walk:
             if: outcome = 0 && state\flow = 0 && current != 0 && (Walk\arena_type_to_int\structure(arena current) != 0 || Walk\arena_type_to_int\structure(arena Walk\arena_type_to_ref_lmx\target(arena current)) != 0)
                 outcome := Walk\state_form_to_int\note(state "structure")
             if: outcome = 0
-                out\sort := Expression\sorts\value
+                out\sort := Operations\sorts\value
                 out\type := current
                 if: current = 0
                     state\rule := "a member of a path has the TYPE of its declaration in the Structure that the path has reached (semantics, paths); where there is none the path has none"
@@ -2497,7 +2550,7 @@ Walk:
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
             row :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops name)
             kind :int row\kind
-            if: kind = 0 || kind = Expression\kinds\step || kind = Expression\kinds\other || kind = Expression\kinds\address || kind = Expression\kinds\increment
+            if: kind = 0 || kind = Operations\kinds\step || kind = Operations\kinds\other || kind = Operations\kinds\address || kind = Operations\kinds\increment
                 return: Walk\state_form_to_int\note(state "sign")
             if: state\top + 2U > state\room
                 return: Walk\state_form_to_int\note(state "depth")
@@ -2510,26 +2563,26 @@ Walk:
             if: outcome = 0 && (Walk\arena_type_to_int\array(arena left\type) != 0 || Walk\arena_type_to_int\array(arena right\type) != 0)
                 outcome := Walk\state_form_to_int\note(state "array")
             if: outcome = 0 && (Walk\arena_type_to_int\link(arena left\type) != 0 || Walk\arena_type_to_int\link(arena right\type) != 0)
-                if: kind != Expression\kinds\comparison || Walk\lmx_text_to_int\among(name "= !=") = 0 || Walk\arena_type_to_int\link(arena left\type) = 0 || Walk\arena_type_to_int\link(arena right\type) = 0
+                if: kind != Operations\kinds\comparison || Walk\lmx_text_to_int\among(name "= !=") = 0 || Walk\arena_type_to_int\link(arena left\type) = 0 || Walk\arena_type_to_int\link(arena right\type) = 0
                     outcome := Walk\state_form_to_int\note(state "lmx")
             if: outcome = 0
                 if: Walk\lmx_text_to_int\among(name ":=") != 0
                     Walk\state_left_right_to_int\placed(state left right)
                 else:
                     Walk\state_left_right_to_int\decide(state left right)
-                if: kind = Expression\kinds\comparison
+                if: kind = Operations\kinds\comparison
                     Walk\state_left_right_to_int\nulled(state left right)
                 out\type := Walk\state_name_left_right_to_ref_lmx\infix(state name left\type right\type)
-                out\sort := Expression\sorts\value
+                out\sort := Operations\sorts\value
                 if: left\type = 0 || right\type = 0
                     out\type := 0
                     state\rule := "an operand that has no TYPE gives the operation none"
-                if: kind = Expression\kinds\assignment && Walk\state_slot_to_int\place(state operands) = 0
+                if: kind = Operations\kinds\assignment && Walk\state_slot_to_int\place(state operands) = 0
                     out\type := 0
                     state\rule := "the left side of an assignment is a place (E8; CORE 5: an operation consumes each occurrence as a value, a place or an unevaluated expression by its contract; C99 6.5.16)"
                 # a compound assignment `a op= b` has a TYPE where `a op b` has one and the place takes it (html #compound-assign: it computes with the old value and the right side, then stores
                 # under the rules of :=; C99 6.5.16.2): the slice assignment, the power and the signature are forms not written yet, as ** is
-                if: kind = Expression\kinds\assignment && Walk\lmx_text_to_int\among(name ":=") = 0
+                if: kind = Operations\kinds\assignment && Walk\lmx_text_to_int\among(name ":=") = 0
                     if: Walk\lmx_text_to_int\among(name ".: **= ::") != 0
                         outcome := Walk\state_form_to_int\note(state "sign")
                     else:
@@ -2550,9 +2603,9 @@ Walk:
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
             row :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops name)
             kind :int row\kind
-            if: kind = Expression\kinds\step
+            if: kind = Operations\kinds\step
                 return: Walk\state_form_to_int\note(state "dereference")
-            if: kind != Expression\kinds\arithmetic && kind != Expression\kinds\bitwise && kind != Expression\kinds\logical && kind != Expression\kinds\address && kind != Expression\kinds\increment
+            if: kind != Operations\kinds\arithmetic && kind != Operations\kinds\bitwise && kind != Operations\kinds\logical && kind != Operations\kinds\address && kind != Operations\kinds\increment
                 return: Walk\state_form_to_int\note(state "sign")
             if: state\top + 1U > state\room
                 return: Walk\state_form_to_int\note(state "depth")
@@ -2560,13 +2613,13 @@ Walk:
             outcome :int Walk\state_slot_out_to_int\type(state (cast: (@@) holder\storage) held)
             if: outcome = 0 && Walk\arena_type_to_int\array(arena held\type) != 0
                 outcome := Walk\state_form_to_int\note(state "array")
-            if: outcome = 0 && Walk\arena_type_to_int\link(arena held\type) != 0 && (kind = Expression\kinds\arithmetic || kind = Expression\kinds\bitwise || kind = Expression\kinds\logical)
+            if: outcome = 0 && Walk\arena_type_to_int\link(arena held\type) != 0 && (kind = Operations\kinds\arithmetic || kind = Operations\kinds\bitwise || kind = Operations\kinds\logical)
                 outcome := Walk\state_form_to_int\note(state "lmx")
             if: outcome = 0
-                out\sort := Expression\sorts\value
+                out\sort := Operations\sorts\value
                 out\type := Walk\state_kind_held_to_ref_lmx\prefixed(state kind held\type)
-                out\open := (cast: (int) (held\open != 0 && kind = Expression\kinds\arithmetic))
-                if: (kind = Expression\kinds\address || kind = Expression\kinds\increment) && Walk\state_slot_to_int\place(state (cast: (@@) holder\storage)) = 0
+                out\open := (cast: (int) (held\open != 0 && kind = Operations\kinds\arithmetic))
+                if: (kind = Operations\kinds\address || kind = Operations\kinds\increment) && Walk\state_slot_to_int\place(state (cast: (@@) holder\storage)) = 0
                     out\type := 0
                     state\rule := "the operand of @ before it and of ++ and -- is a place (CORE 5: an operation consumes each occurrence as a value or a place by its contract; C99 6.5.2.4, 6.5.3.1, 6.5.3.2)"
             state\top := state\top - 1U
@@ -2578,7 +2631,7 @@ Walk:
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
             row :@ExpressionSign Operations\list_name_to_ref_sign\row(state\ops name)
             kind :int row\kind
-            if: kind != Expression\kinds\address && kind != Expression\kinds\increment
+            if: kind != Operations\kinds\address && kind != Operations\kinds\increment
                 return: Walk\state_form_to_int\note(state "sign")
             if: state\top + 1U > state\room
                 return: Walk\state_form_to_int\note(state "depth")
@@ -2587,9 +2640,9 @@ Walk:
             if: outcome = 0 && Walk\arena_type_to_int\array(arena held\type) != 0
                 outcome := Walk\state_form_to_int\note(state "array")
             if: outcome = 0
-                out\sort := Expression\sorts\value
+                out\sort := Operations\sorts\value
                 out\type := Walk\state_kind_held_to_ref_lmx\suffixed(state kind held\type)
-                if: kind = Expression\kinds\increment && Walk\state_slot_to_int\place(state (cast: (@@) holder\storage)) = 0
+                if: kind = Operations\kinds\increment && Walk\state_slot_to_int\place(state (cast: (@@) holder\storage)) = 0
                     out\type := 0
                     state\rule := "the operand of ++ and -- after it is a place (CORE 5; C99 6.5.2.4)"
             state\top := state\top - 1U
@@ -2618,7 +2671,7 @@ Walk:
                 Walk\state_left_right_to_int\decide(state first other)
                 Walk\state_left_right_to_int\nulled(state first other)
                 out\type := Walk\state_name_left_right_to_ref_lmx\conditional(state 0 first\type other\type)
-                out\sort := Expression\sorts\value
+                out\sort := Operations\sorts\value
                 if: tested\type = 0 || first\type = 0 || other\type = 0
                     out\type := 0
                     state\rule := "an operand that has no TYPE gives the operation none"

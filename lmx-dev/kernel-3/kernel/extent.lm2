@@ -292,9 +292,9 @@ Extent:
                 return: Typing\walk_number_closed_to_int\grouped(walk number)
             if: field = Printer\field\atom
                 made\type := Builder\arena_word\base(arena Names\arena_slot\lookup(arena made\slot))
-                made\sort := Expression\sorts\type
+                made\sort := Operations\sorts\type
                 if: made\type = 0
-                    made\sort := Expression\sorts\value
+                    made\sort := Operations\sorts\value
                 return: 0
             return: Typing\walk_number_closed_to_int\framed(walk number)
 end: Extent

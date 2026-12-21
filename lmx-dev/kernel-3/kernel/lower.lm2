@@ -812,7 +812,7 @@ Lower:
                 # unlowered method must never be emitted as an L1 sign.
                 if: form = Expression\forms\infix || form = Expression\forms\prefix || form = Expression\forms\suffix
                     operation :@ExpressionSign Expression\walk_slot_to_ref_sign\of(grouping slot)
-                    if: operation != 0 && operation\kind = Expression\kinds\word
+                    if: operation != 0 && operation\kind = Operations\kinds\word
                         return: Lower\job_slot_rule_to_int\refuse(job slot "operator_call")
                 if: form = Expression\forms\infix && Printer\arena_name_word\equals(arena sign "\\") != 0
                     # a TYPE written as a path, @probe\S, that names a signature is a pointer to the record Lmx

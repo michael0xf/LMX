@@ -3656,7 +3656,9 @@ Walk:
     # THE BRIDGE OF THE CALLBACK CARRIER, until the Python bootstrap leaves: while generation 1 is the bootstrap, the kernel keeps `sys.c\callback(entry payload)`, `c.lmx_callback_arm|disarm|done|release|call` and `c.lmx_callback_posix`
     # (the bootstrap gives them its own C runtime), and the walk maps them for the translator's route to the methods of the module Callback: the groups `state_label_to_ref_lmx` and the branches of `call`, `framed`, `path`, `named` that
     # name `callback` and `routine`. This table of names leaves in the same commit as the bootstrap, when the kernel lines become the LMX calls (Callback carrier make, Callback packet run, arm, disarm, done, retire; the thread routine
-    # Callback thread_entry posix) and the mapping goes (the lead, 21 December).
+    # Callback thread_entry posix) and the mapping goes (the lead, 21 December). THE ARENA OF A PACKET (P2-CALLBACK-CARRIER, section 4: `maker\make(arena entry payload)`, the arena is an input; row 10: the packet is
+    # freed before the context of its arena): `sys.c\callback(entry payload)` is the call Callback carrier make(arena entry payload), the arena being the input named `arena` of the method that holds the call, the arena
+    # that the payload was just made in (thread.lm2 open_context, running_work.lm2, process_deadline.lm2); a call site that has no input named `arena` is refused with that name (callback_arena), never guessed (the lead, 21 December).
     state_label_to_int:
         state :@WalkState
         label :@KernelLmx
@@ -4709,7 +4711,7 @@ Walk:
             state\top := state\top - 1U
             if: outcome != 0 || state\callee = 0
                 return: Walk\state_form_to_int\note(state "call_target")
-            # in the code of the root only, `Thread\ref_lmx\current()` is the one runtime parameter of R0, the Thread that the stub hands it (item 6a: nothing is made current): written as its formal `thread`
+            # in the code of the root only, `Thread\ref_lmx\current()` is the one runtime parameter of R0, the Thread that the stub hands it and enters (Stub start: the Thread is the current one from there to finish, for every method): the root reads it as its formal `thread`
             if: state\r0 != 0 && state\method\parent = 0
                 current_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) state\callee))
                 current_group :@KernelLmx Names\arena_address\lookup(arena (cast: (@) state\callee\parent))
@@ -4891,6 +4893,16 @@ Walk:
                 values[index] := 0
                 index := index + 1U
             next :size_t 0U
+            # THE BRIDGE of the carrier (see the sentence over state_label_to_ref_lmx): the first input of Callback carrier make, the arena, is the input named arena of the site; the actuals fill the others
+            bridge :int 0
+            # (a call of the method written in the kernel names all three inputs: the bridge is the operator's two actuals)
+            if: length(holder) = 2U && saved = Walk\state_name_to_ref_lmx\path(state Names\arena_bytes_count\intern(arena "Callback\\carrier\\make" 21U))
+                bridge := 1
+                next := 1U
+                state\wanted := Names\arena_bytes_count\intern(arena "arena" 5U)
+                state\found := 0
+                if: Walk\state_to_int\find(state) != 1
+                    return: Walk\state_form_to_int\note(state "callback_arena")
             ordered :int 1
             k :size_t 0U
             while: k < length(holder)
@@ -4940,6 +4952,11 @@ Walk:
                     return: Walk\state_form_to_int\note(state "autofill_formal")
                 if: at != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
                     return: 2
+                if: bridge != 0 && at = 0U
+                    if: LowerOut\text_word_to_int\add(text "arena") != 0
+                        return: 2
+                    at := at + 1U
+                    continue
                 # a `required` input that no actual supplies: «For a direct call the translator refuses a call that does not supply a `required` input» (html LMX_semantics 1171)
                 if: values[at] = 0 && needed[at] != 0
                     state\wanted := formal_name

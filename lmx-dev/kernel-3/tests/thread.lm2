@@ -239,11 +239,13 @@ ThreadCheck:
             if: item = 0
                 return: 40
             fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(item)
+            # the current Thread after the turn is the one that was current before it (the invariant), none where none was: the product starts inside the program's Thread, which stays current (Stub start)
+            caller :@KernelLmx Thread\ref_lmx\current()
             if: Thread\item_entry_now\turn(item bindings\answer 1U) != 0
                 return: 41
             if: Memory\flag\load(fields\running) != 1 || Memory\flag\load(fields\success) != 0 || Memory\flag\load(fields\handoff_ready) != 0
                 return: 42
-            if: (fields\turn)@ != 1U || (fields\body_status)@ != 0 || Thread\ref_lmx\current() != 0
+            if: (fields\turn)@ != 1U || (fields\body_status)@ != 0 || Thread\ref_lmx\current() != caller
                 return: 43
             if: Thread\item_entry_now\turn(item bindings\success 2U) != 0 || Thread\item_to_int\relinquish(item) != 0 || Settle\item\ready(item) = 0
                 return: 44

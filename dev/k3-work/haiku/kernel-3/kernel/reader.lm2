@@ -86,6 +86,38 @@ Reader:
                 Parser\document_number\append(document opened_column)
                 Parser\document_written\append(document ")")
             return: document
+    # 1 where an operation (a Structure named by a sign of the table) of the expression holds an empty operand (the absent pointer TYPE) at any depth,
+    # else 0. The common reader keeps such an operation (its ruling: the graph is valid and its walk refuses the value where a method needs it), so a
+    # square of an extent that is read whole is refused here: an expression that leaves an operand empty is no size (kernel_lines: such a tree is unsound)
+    expression_absent_operand:
+        arena :@KernelArena
+        signs :@ExpressionSign
+        signs_count :size_t
+        value :@KernelLmx
+        return: int
+        walk:
+            if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) value))
+            operation :int 0
+            size_t: k := 0U
+            while: name != 0 && k < signs_count
+                if: signs[k]\name = name
+                    operation := 1
+                k := k + 1U
+            absent :@KernelLmx Types\arena_to_ref_lmx\absent_pointer(arena)
+            slots :@@ (cast: (@@) value\storage)
+            count :size_t length(value)
+            size_t: i := 0U
+            while: i < count
+                item :@ slots[i]
+                if: operation != 0 && Records\value\type_of((cast: (@byte) item)) = absent
+                    return: 1
+                child :@KernelLmx (cast: (@KernelLmx) item)
+                if: Reader\expression_absent_operand\walk(arena signs signs_count child) != 0
+                    return: 1
+                i := i + 1U
+            return: 0
     ---
     state_code_at_message:
         state :@ReadState
@@ -448,6 +480,13 @@ Reader:
         made:
             arena :@KernelArena state\arena
             ops :@OperationList list\ops
+            # the rule of a binary sign (two operands): an operation that waits for its operand when its bracket or line closes is refused, with this note, except
+            # the absent operand of `:=` (L1 7l); a question mark that no colon closed keeps the refusal of the operations (usage 4)
+            if: ops\waiting != 0
+                waiting_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) ops\waiting))
+                if: Operations\list_node_to_int\usage(ops ops\waiting) != 4 && (waiting_name = 0 || Printer\arena_name_word\equals(arena waiting_name ":=") = 0)
+                    Reader\state_code_at_message\refuse(state 34 state\at "an operation waits for its second operand when its bracket or line closes")
+                    return: 0
             outcome :int Operations\list_to_int\close(ops)
             if: outcome != 0
                 Reader\state_code_at_message\refuse(state 200 + outcome state\at "an expression that the rules of the operations refuse")
@@ -1341,6 +1380,42 @@ Reader:
                 limit := step
             if: limit < stop && (text[limit] = '(' || text[limit] = '[' || text[limit] = ':' || text[limit] = '{' || text[limit] = '\\' || text[limit] = '.' || text[limit] = '@')
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE is a path that goes on in another form")
+            if: limit > past
+                # a TYPE path is ONE expression, as a cast holds its TYPE (`(cast: (@Calls\Host) x)`: the Frame `\` of it): the Frame of the declaration is
+                # headed by that Structure, read from the text of the path as a source of its own; no step is an atom of the body
+                size_t: tail := limit - at - 1U
+                typed :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch tail + 2U 1U))
+                if: typed = 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                Memory\destination_source_count\copy(typed, text + at + 1U, tail)
+                typed_document :@P0Document Reader\arena_source_count\read(state\arena typed tail)
+                if: typed_document = 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                if: typed_document\code != 0 || typed_document\root = 0 || length(typed_document\root) != 1U
+                    Parser\document\close(typed_document)
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE path is no single expression")
+                typed_cells :@@ (cast: (@@) typed_document\root\storage)
+                path_expression :@KernelLmx (cast: (@KernelLmx) typed_cells[0])
+                Parser\document\close(typed_document)
+                if: path_expression = 0
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE path is no single expression")
+                # the TYPE head is the Structure of the parts with the colon first, as a square TYPE's is (the colon, then the Structure the path reads as); the path
+                # expression is its second cell, the Frame `\` that a cast holds for the same TYPE
+                alone :@byte Reader\state_at_past_to_ref_byte\atom(state at at + 1U)
+                parts :@KernelLmx Graph\arena_parent_count\create(state\arena 0 2U)
+                if: alone = 0 || parts = 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                path_slots :@@ (cast: (@@) parts\storage)
+                path_slots[0] := (cast: (@) alone)
+                path_slots[1] := (cast: (@) path_expression)
+                if: Records\value\type_of((cast: (@byte) path_expression)) = Types\arena_to_ref_lmx\structure(state\arena)
+                    sys.changeParent(path_expression parts)
+                path_cell :@ReadList Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\body parts state\open\level + 1U)
+                if: path_cell = 0
+                    return: 1
+                path_cell\declared := 1
+                state\at := limit
+                return: 0
             # the Frame the colon names: its head is the word `:T`, its body what follows on the line
             head :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at past - at)
             if: head = 0
@@ -1349,14 +1424,6 @@ Reader:
             if: made = 0
                 return: 1
             made\declared := 1
-            size_t: cursor := past
-            while: cursor < limit
-                if: Reader\state_at_past_to_int\word(state cursor cursor + 1U) != 0
-                    return: 1
-                steps_end :size_t Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text stop cursor + 1U)
-                if: Reader\state_at_past_to_int\word(state cursor + 1U steps_end) != 0
-                    return: 1
-                cursor := steps_end
             state\at := limit
             return: 0
         # A run of @ where a piece begins. Glued to the operand after it, it is the address, a prefix operation for each @, and the operand is read next; glued to the one before
@@ -1697,6 +1764,17 @@ Reader:
                         expression := (cast: (@KernelLmx) root_cells[0])
                         Parser\document\close(document)
                         if: expression = 0
+                            return: 0
+                        # an operation of the expression with an empty operand (`[1 -]`) is no size: refused as malformed, never kept as a tree with an empty operand
+                        size_t: signs_count := 0U
+                        signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @signs_count)
+                        if: signs = 0
+                            Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                            return: 0
+                        empty :int Reader\expression_absent_operand\walk(arena signs signs_count expression)
+                        Memory\address\free(signs)
+                        if: empty != 0
+                            Reader\state_code_at_message\refuse(state 34 from + 1U "an operation in a square leaves an operand empty")
                             return: 0
                         holds := length(expression)
                 ended :size_t 0U

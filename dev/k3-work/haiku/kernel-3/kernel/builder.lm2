@@ -298,7 +298,7 @@ Builder:
                 at :@KernelLmx (cast: (@KernelLmx) slots[i])
                 # (a) the extent read first: a non-zero answer is a literal by value (a number, or the number that
                 # the Reader folded: [4], [2 * 3], [2 - 2])
-                if: Builder\arena_square_refusal\refusal(arena at) != 0
+                if: Printer\arena_place\field(arena slots + i) = Printer\field\square && Builder\arena_square_refusal\refusal(arena at) != 0
                     status@ := SquareParts\status\invalid
                     return: -1
                 extent :@byte Builder\arena_square\extent(arena at)
@@ -521,17 +521,57 @@ Builder:
             if: Admission\arena_value\number(arena written) = 0
                 return: 0
             literal :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena written)
-            # a floating number and an exact one (the decimal TYPE) keep the extent for the run, where the
-            # book's rule of the extent decides it (12.1.2)
-            if: literal = 0 || Types\item_to_ref_lmx\numeric(literal) = Types\arena_to_ref_lmx\floating_class(arena) || Types\item_to_ref_lmx\numeric(literal) = Types\arena_to_ref_lmx\decimal(arena)
+            # an exact number is known at construction: a whole nonnegative one is the extent of its value (ARRAY_STORAGE 1.2); the negative and
+            # the noninteger ones are refused before this (arena_square_refusal)
+            if: literal != 0 && Types\item_to_ref_lmx\numeric(literal) = Types\arena_to_ref_lmx\decimal(arena)
+                exact_negative :int 0
+                exact_magnitude :ulonglong 0ULL
+                if: Builder\arena_exact_whole\whole(arena written @exact_negative @exact_magnitude) != 1 || exact_negative != 0
+                    return: 0
+                return: Types\arena_type_negative_magnitude_to_ref_byte\written(arena Types\arena_to_ref_lmx\size(arena) 0 exact_magnitude)
+            # a floating number keeps the extent for the run, where the book's rule of the extent decides it (12.1.2)
+            if: literal = 0 || Types\item_to_ref_lmx\numeric(literal) = Types\arena_to_ref_lmx\floating_class(arena)
                 return: 0
             return: Types\arena_type_record_negate\admitted(arena Types\arena_to_ref_lmx\size(arena) written 0)
+    ---
+    arena_exact_whole:
+        arena :@KernelArena
+        record :@byte
+        negative :@int
+        magnitude :@ulonglong
+        return: int
+        # the value of an exact number (a decimal TYPE: its sign, its coefficient and its exponent, Numbers\arena_record_to_int\exact): 1 where it is a
+        # whole number, with its sign in negative and its magnitude in magnitude (no negative zero); 0 where it is a noninteger; -1 where it is not read
+        # here (no exact number, or more than 64 bits). Nothing is rounded: a negative exponent is taken off the coefficient only where it has zeros
+        whole:
+            exact_negative :int 0
+            coefficient :ulonglong 0ULL
+            exponent :int 0
+            if: Numbers\arena_record_to_int\exact(arena record @exact_negative @coefficient @exponent) = 0
+                return: -1
+            while: exponent < 0 && coefficient != 0ULL && coefficient % 10ULL = 0ULL
+                coefficient := coefficient / 10ULL
+                exponent := exponent + 1
+            if: coefficient != 0ULL && exponent < 0
+                return: 0
+            value :ulonglong coefficient
+            while: exponent > 0
+                if: value > (cast: (ulonglong) -1) / 10ULL
+                    return: -1
+                value := value * 10ULL
+                exponent := exponent - 1
+            magnitude@ := value
+            negative@ := 0
+            if: value != 0ULL
+                negative@ := exact_negative
+            return: 1
     ---
     arena_square_refusal:
         arena :@KernelArena
         square :@KernelLmx
         return: int
-        # 1 where the square is refused as an extent: a folded value that is a negative integer (`[0 - 1]`: the -1 the Reader folds), or a square that
+        # 1 where the square is refused as an extent: a folded exact number that is noninteger or negative, or a negative integer (`[2.5]`, `[-2.5]`,
+        # `[0 - 1]`: the -1 the Reader folds), or a square that
         # holds no name at any depth and folds to no value (`[1 / 0]`, `[(1 / 0) + 2]`, `[-(1 / 0)]`: undefined, never given a value). A word, a call,
         # sys.priority or sizeof is a runtime extent; a floating or a decimal number keeps its extent for the run (12.1.2)
         refusal:
@@ -543,6 +583,15 @@ Builder:
             written :@byte (cast: (@byte) only[0])
             if: Admission\arena_value\number(arena written) != 0
                 literal :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena written)
+                if: literal != 0 && Types\item_to_ref_lmx\numeric(literal) = Types\arena_to_ref_lmx\decimal(arena)
+                    exact_negative :int 0
+                    exact_magnitude :ulonglong 0ULL
+                    exact :int Builder\arena_exact_whole\whole(arena written @exact_negative @exact_magnitude)
+                    if: exact = 0
+                        return: 1
+                    if: exact = 1 && exact_negative != 0
+                        return: 1
+                    return: 0
                 if: literal = 0 || Types\item_to_ref_lmx\numeric(literal) != Types\arena_to_ref_lmx\signed_class(arena)
                     return: 0
                 negative :int 0

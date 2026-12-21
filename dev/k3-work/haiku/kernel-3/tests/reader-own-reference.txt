@@ -918,3 +918,36 @@ REFUSED 6 1:1 unexpected character in field list
 f()
 structure fields=1
   frame head="f" body=structure fields=0
+== decl_type_path_is_cast_shaped 20 204 0
+entry :@Calls\\Host
+structure fields=1
+  frame head="entry" body=structure fields=2
+    atom ":"
+    frame head="\" body=structure fields=2
+      frame head="@" body=structure fields=1
+        atom "Calls"
+      atom "Host"
+== cast_type_path_control 29 273 0
+(cast: (@Calls\\Host) entry)
+structure fields=1
+  structure fields=1
+    frame head="cast" body=structure fields=2
+      structure fields=1
+        frame head="\" body=structure fields=2
+          frame head="@" body=structure fields=1
+            atom "Calls"
+          atom "Host"
+      atom "entry"
+== decl_type_path_with_value_is_cast_shaped 39 337 0
+target :@Callback\\Entry @(probe\\run)
+structure fields=1
+  frame head="target" body=structure fields=3
+    atom ":"
+    frame head="\" body=structure fields=2
+      frame head="@" body=structure fields=1
+        atom "Callback"
+      atom "Entry"
+    frame head="@" body=structure fields=1
+      frame head="\" body=structure fields=2
+        atom "probe"
+        atom "run"

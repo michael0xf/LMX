@@ -397,6 +397,21 @@ Printer:
                 return
             body :@KernelLmx (cast: (@KernelLmx) value)
             inner :size_t (state\column + 4U)
+            # a path is written glued, `Calls\Host`, wherever it stands, and a unary @ over an atom adjoins it, `@Calls` (LMX_grammar 1120); the jobs are pushed last first
+            if: kind = Printer\field\frame && name != 0 && length(name) = 1U && length(body) = 2U && ((cast: (@char) name\storage))@ = '\\'
+                Printer\state_kind_list_column_flags\push(state Printer\job\operand body inner 0)
+                state\jobs[state\count - 1U]\at := 1U
+                Printer\state_text\push(state "\\")
+                Printer\state_kind_list_column_flags\push(state Printer\job\operand body inner 0)
+                state\jobs[state\count - 1U]\at := 0U
+                return
+            if: kind = Printer\field\frame && name != 0 && length(name) = 1U && length(body) = 1U && ((cast: (@char) name\storage))@ = '@'
+                adjoin_cells :@@ (cast: (@@) body\storage)
+                if: Printer\arena_place\field(state\arena adjoin_cells + 0U) = Printer\field\atom
+                    Printer\state_kind_list_column_flags\push(state Printer\job\operand body inner 0)
+                    state\jobs[state\count - 1U]\at := 0U
+                    Printer\state_text\push(state "@")
+                    return
             # an operation (a Frame named by a sign) inside a square stands inline, as the source writes it: `rows() + 1`, its operands in
             # order with the operator between them; a unary one before its operand (`-x`). The jobs are pushed last first
             if: kind = Printer\field\frame && (flags & Printer\flag\inline_operation) != 0 && name != 0 && length(name) != 0U && Text\value\is_sign(((cast: (@char) name\storage))@) != 0 && length(body) != 0U

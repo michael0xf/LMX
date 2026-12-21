@@ -1,6 +1,6 @@
 # Arena candidate generations, 21 December 2026
 
-Candidate `42c8bff32`, snapshot BASE `f20f1280eabf1b8e1464acd68474194c9a53e4e6` with coder overlay. Python bootstrap generation 1 was limited to 1212 MiB by a temporary copy of the standard driver; later steps were already limited to 1212 MiB. Generation 2 and 3 C, native binaries and program texts are byte-for-byte equal. The repeat of generation 1 is still running at this snapshot; the final driver outcome has not yet been observed.
+Candidate `42c8bff32`, snapshot BASE `f20f1280eabf1b8e1464acd68474194c9a53e4e6` with coder overlay. Python bootstrap generation 1 was limited to 1212 MiB by a temporary copy of the standard driver; later steps were already limited to 1212 MiB. Generation 2 and 3 C, native binaries and program texts are byte-for-byte equal. The driver completed with exit 0; generation 1 repeated its product (580.83 seconds, peak 185188 KiB).
 
 ```
 checkout=/tmp/k3-work-terra-coder-fibo-20261221
@@ -21,4 +21,7 @@ verdict=GENERATIONS EQUAL
 generation2_text_sha256=efa4a71209d6198c2cd53549c7bdd56e6c33df547b980aef04c12ff95fe4e8e2
 generation3_text_sha256=efa4a71209d6198c2cd53549c7bdd56e6c33df547b980aef04c12ff95fe4e8e2
 verdict_texts=THE TEXTS OF THE PROGRAM EQUAL
+step: --- generation 1 AGAIN on the sources: exit 0, the greatest resident set 185188 KiB, 580.83 s
+generation1_again_c_sha256=b964119f984aec36dd6054e9f6f216b47dca01678a5d1d0da477ec6648797685
+generation1_again=REPEATS ITS PRODUCT
 ```

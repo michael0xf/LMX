@@ -73,12 +73,15 @@ WalkRandomGen:
             num\write(0U, (cast: (longlong) fam[8]), 0U)
             put\add(0U, ", call ")
             num\write(0U, (cast: (longlong) fam[9]), 0U)
+            put\add(0U, ", calls without assignment ")
+            num\write(0U, (cast: (longlong) fam[10]), 0U)
             put\add(0U, ", literal fallbacks ")
             num\write(0U, (cast: (longlong) fallbacks), 0U)
             put\add(0U, "\n")
             Thread\item\make_current(0)
             if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
                 return: 6
+            hbuf_used := hbuf_used - 1U
             hbuf[hbuf_used] := (cast: (char) 0)
             obuf[obuf_used] := (cast: (char) 0)
             Platform\text\line(hbuf)
@@ -680,6 +683,18 @@ WalkRandomGen:
                 lv[target] := tval
                 fam[8] := fam[8] + 1U
                 return: 0
+        callee:
+            j :size_t
+            return: int
+            emit:
+                put\add(0U, "            W")
+                num\write(0U, (cast: (longlong) j), 0U)
+                put\add(0U, "\\run(")
+                num\write(0U, argsa[j], 2U)
+                put\add(0U, ", ")
+                num\write(0U, argsb[j], 2U)
+                put\add(0U, ", bad)\n")
+                return: 0
         call:
             target :size_t
             typ :size_t
@@ -687,6 +702,8 @@ WalkRandomGen:
             return: int
             build:
                 if: bound\ok(typ, ret[j]) = 0 || (typ = 1U && ret[j] < 0LL)
+                    callee\emit(j)
+                    fam[10] := fam[10] + 1U
                     lit\make(target, typ)
                     return: 0
                 put\add(0U, "            ")
@@ -792,7 +809,13 @@ WalkRandomGen:
                     if: s = callpos
                         call\build(tgt, typ, k - 1U)
                     else:
-                        statement\dispatch(tgt, typ)
+                        if: s = 1U && typ = 0U
+                            cell\build(tgt)
+                        else:
+                            if: s = 1U && typ = 1U
+                                shift\build(tgt)
+                            else:
+                                statement\dispatch(tgt, typ)
                     s := s + 1U
                 put\add(0U, "            if: p != ")
                 num\write(0U, lv[0], typ)

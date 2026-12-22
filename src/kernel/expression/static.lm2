@@ -870,4 +870,311 @@ Static:
             if: value\state != Static\states\known
                 return: 0
             return: Types\arena_type_negative_magnitude_to_ref_byte\written(arena value\type value\negative value\magnitude)
+    ---
+    # THE RULES OF AN OPERATION ON VALUES (LMX_semantics :181: «The builder computes an expression with the same grouper and the same operation rules as the
+    # interpreter»). A sign's row and the records of its operands in, the record of the result out, or no value with the reason. No list, no slot and no walk: the
+    # builder's fold and the interpreter both call this. `right` is 0 for an operation of one operand
+    outcomes:
+        known :int 0
+        undefined :int 1
+        unheld :int 2
+        open :int 3
+    ---
+    arena_sign_left_right_result_to_int:
+        arena :@KernelArena
+        sign :@ExpressionSign
+        @StaticValue: left right result
+        return: int
+        # 0 and the value in result; undefined where C defines none (a division by zero, a shift by a count out of range); unheld where no TYPE holds an open
+        # value; open where these rules do not say (a sign that computes nothing, a wchar_t, a floating number beside one of a TYPE, an operation that floating numbers lack)
+        applied:
+            result\state := Static\states\none
+            result\negative := 0
+            result\magnitude := 0ULL
+            result\type := 0
+            result\floating := 0
+            result\exponent := 0
+            if: sign = 0
+                return: Static\outcomes\open
+            code :int Static\arena_name_to_int\operator(arena sign\name)
+            wide :@KernelLmx Literal\arena_spelled\system(arena "wchar_t")
+            if: code = Static\operators\none || left\type = wide || (right != 0 && right\type = wide)
+                return: Static\outcomes\open
+            if: left\floating != 0 || (right != 0 && right\floating != 0)
+                return: floating()
+            if: right = 0
+                if: left\type = 0
+                    Static\arena_code_operand_result_to_int\exact(arena code left result)
+                else:
+                    result\type := Static\arena_type_to_ref_lmx\promoted(arena left\type)
+                    if: code = Static\operators\negation
+                        result\type := Types\arena_to_ref_lmx\integer(arena)
+                    Static\arena_code_operand_result_to_int\wrapped(arena code left result)
+            else:
+                if: left\type = 0 && right\type = 0
+                    Static\arena_code_left_right_result_to_int\exact(arena code left right result)
+                else:
+                    # an open number beside a typed one is of the first TYPE that holds its value
+                    if: left\type = 0
+                        left\type := Static\arena_value_to_ref_lmx\carrier(arena left)
+                    if: right\type = 0
+                        right\type := Static\arena_value_to_ref_lmx\carrier(arena right)
+                    if: left\type = 0 || right\type = 0
+                        return: Static\outcomes\unheld
+                    # a comparison and a logical sign are an int; a shift is the promoted left side; the others, the usual arithmetic conversions of the two sides
+                    result\type := Types\arena_to_ref_lmx\integer(arena)
+                    if: code = Static\operators\shift_left || code = Static\operators\shift_right
+                        result\type := Static\arena_type_to_ref_lmx\promoted(arena left\type)
+                    if: code = Static\operators\add || code = Static\operators\subtract || code = Static\operators\multiply || code = Static\operators\divide || code = Static\operators\remainder || code = Static\operators\bit_and || code = Static\operators\bit_xor || code = Static\operators\bit_or
+                        result\type := Static\arena_left_right_to_ref_lmx\arithmetic(arena left\type right\type)
+                    Static\arena_code_left_right_result_to_int\wrapped(arena code left right result)
+            if: result\state = Static\states\undefined
+                return: Static\outcomes\undefined
+            if: result\state != Static\states\known
+                return: Static\outcomes\open
+            # an open value that no TYPE holds (a negative one below the least long long) has no record
+            if: result\type = 0 && Static\arena_value_to_ref_lmx\carrier(arena result) = 0
+                return: Static\outcomes\unheld
+            return: Static\outcomes\known
+        # an operand is a floating number (FLOAT-FOLD-1217): every operand must be open, a floating one or an integer with no TYPE. + - * / and the prefix + -
+        # give an open floating number, a comparison and ! && || an open integer, 0 or 1; the rest, and what has no exact value, the rules do not say
+        floating:
+            code :int Static\arena_name_to_int\operator(arena sign\name)
+            result\floating := 0
+            if: left\type != 0 || (right != 0 && right\type != 0)
+                return: Static\outcomes\open
+            Static\value_to_int\decimal(left)
+            if: right = 0
+                if: code = Static\operators\negation
+                    result\magnitude := (cast: (ulonglong) (left\magnitude = 0ULL))
+                    result\state := Static\states\known
+                if: code = Static\operators\add
+                    Memory\destination_source_count\copy(result left sizeof(StaticValue))
+                if: code = Static\operators\subtract && left\magnitude != 0ULL
+                    Memory\destination_source_count\copy(result left sizeof(StaticValue))
+                    result\negative := 1 - left\negative
+            else:
+                Static\value_to_int\decimal(right)
+                Static\code_left_right_result_to_int\real(code left right result)
+            if: result\state != Static\states\known
+                return: Static\outcomes\open
+            return: Static\outcomes\known
+    ---
+    arena_value_to_ref_lmx:
+        arena :@KernelArena
+        value :@StaticValue
+        return: @KernelLmx
+        # the TYPE that holds the value, as its digits give it in C (arena_negative_magnitude_to_ref_lmx holding): the TYPE of the record of an open number; 0 where none does
+        carrier:
+            return: Static\arena_negative_magnitude_to_ref_lmx\holding(arena value\negative value\magnitude)
+    ---
+    value_to_int:
+        value :@StaticValue
+        return: int
+        # an integer that no TYPE has chosen, as a floating number: the same sign and magnitude, an exponent of 0, then the coefficient without its trailing zeros; a number that is floating already stays. 0
+        decimal:
+            if: value\floating != 0
+                return: 0
+            value\floating := 1
+            value\exponent := 0
+            return: normalized()
+        # the coefficient without its trailing zeros, which are the exponent's; zero is coefficient 0 and exponent 0, with no sign. 0
+        normalized:
+            if: value\magnitude = 0ULL
+                value\exponent := 0
+                value\negative := 0
+                return: 0
+            while: value\magnitude % 10ULL = 0ULL
+                value\magnitude := value\magnitude / 10ULL
+                value\exponent := value\exponent + 1
+            return: 0
+    ---
+    magnitude_count_to_int:
+        magnitude :@ulonglong
+        count :int
+        return: int
+        # the magnitude times 10 to the count, in place: 0, or 1 where the product does not fit 64 bits
+        scaled:
+            left :int count
+            while: left > 0
+                if: magnitude@ > (cast: (ulonglong) -1) / 10ULL
+                    return: 1
+                magnitude@ := magnitude@ * 10ULL
+                left := left - 1
+            return: 0
+    ---
+    code_left_right_result_to_int:
+        code :int
+        @StaticValue: left right result
+        return: int
+        # the value of an operation of two floating numbers, exactly: each is a sign, a coefficient and a decimal exponent (an integer was made one by Fold value_to_int decimal). result is a floating number for + - * /,
+        # an open integer, 0 or 1, for a comparison and for && ||. Its state is none where the operation stays (a division by zero, a quotient that is no finite decimal, a coefficient beyond 64 bits, an operation that is
+        # no operation of numbers: % << >> & ^ | ~), known where it has a value
+        real:
+            result\state := Static\states\none
+            result\negative := 0
+            result\magnitude := 0ULL
+            result\exponent := 0
+            result\floating := 1
+            result\type := 0
+            if: code = Static\operators\add || code = Static\operators\subtract
+                return: sum()
+            if: code = Static\operators\multiply
+                return: product()
+            if: code = Static\operators\divide
+                return: quotient()
+            result\floating := 0
+            if: code = Static\operators\logical_and
+                result\magnitude := (cast: (ulonglong) (left\magnitude != 0ULL && right\magnitude != 0ULL))
+                result\state := Static\states\known
+                return: result\state
+            if: code = Static\operators\logical_or
+                result\magnitude := (cast: (ulonglong) (left\magnitude != 0ULL || right\magnitude != 0ULL))
+                result\state := Static\states\known
+                return: result\state
+            if: code = Static\operators\less || code = Static\operators\less_equal || code = Static\operators\greater || code = Static\operators\greater_equal || code = Static\operators\equal || code = Static\operators\not_equal
+                order :int ordered()
+                if: order = 2
+                    return: result\state
+                result\magnitude := (cast: (ulonglong) Static\code_order_to_int\holds(code order))
+                result\state := Static\states\known
+                return: result\state
+            return: result\state
+        # + and -: the number of the smaller exponent keeps its coefficient, the other is scaled to it, and the coefficients are added or taken from one another
+        sum:
+            one :ulonglong left\magnitude
+            other :ulonglong right\magnitude
+            one_negative :int left\negative
+            other_negative :int right\negative
+            if: code = Static\operators\subtract && other != 0ULL
+                other_negative := 1 - other_negative
+            if: one = 0ULL
+                result\magnitude := other
+                result\negative := other_negative
+                result\exponent := right\exponent
+                result\state := Static\states\known
+                return: result\state
+            if: other = 0ULL
+                result\magnitude := one
+                result\negative := one_negative
+                result\exponent := left\exponent
+                result\state := Static\states\known
+                return: result\state
+            exponent :int left\exponent
+            if: right\exponent < exponent
+                exponent := right\exponent
+            if: Static\magnitude_count_to_int\scaled(@one left\exponent - exponent) != 0 || Static\magnitude_count_to_int\scaled(@other right\exponent - exponent) != 0
+                return: result\state
+            if: one_negative = other_negative
+                if: one > (cast: (ulonglong) -1) - other
+                    return: result\state
+                result\magnitude := one + other
+                result\negative := one_negative
+            else:
+                if: one >= other
+                    result\magnitude := one - other
+                    result\negative := one_negative
+                else:
+                    result\magnitude := other - one
+                    result\negative := other_negative
+            result\exponent := exponent
+            Static\value_to_int\normalized(result)
+            result\state := Static\states\known
+            return: result\state
+        # *: the coefficients are multiplied, the exponents added
+        product:
+            if: left\magnitude = 0ULL || right\magnitude = 0ULL
+                result\state := Static\states\known
+                return: result\state
+            if: left\magnitude > (cast: (ulonglong) -1) / right\magnitude
+                return: result\state
+            result\magnitude := left\magnitude * right\magnitude
+            result\negative := (cast: (int) (left\negative != right\negative))
+            result\exponent := left\exponent + right\exponent
+            Static\value_to_int\normalized(result)
+            result\state := Static\states\known
+            return: result\state
+        # /: the quotient of the coefficients, with the common factor gone, is a finite decimal where what is left of the divisor is made of 2 and 5 only; its digits are those of the dividend times 2 and 5 to the
+        # powers that make the divisor a power of 10 (a quotient that is none, such as 1 / 3.0, stays as read)
+        quotient:
+            if: right\magnitude = 0ULL
+                return: result\state
+            if: left\magnitude = 0ULL
+                result\state := Static\states\known
+                return: result\state
+            numerator :ulonglong left\magnitude
+            denominator :ulonglong right\magnitude
+            a :ulonglong numerator
+            b :ulonglong denominator
+            while: b != 0ULL
+                rest :ulonglong a % b
+                a := b
+                b := rest
+            numerator := numerator / a
+            denominator := denominator / a
+            twos :int 0
+            fives :int 0
+            while: denominator % 2ULL = 0ULL
+                denominator := denominator / 2ULL
+                twos := twos + 1
+            while: denominator % 5ULL = 0ULL
+                denominator := denominator / 5ULL
+                fives := fives + 1
+            if: denominator != 1ULL
+                return: result\state
+            powers :int twos
+            if: fives > powers
+                powers := fives
+            made :ulonglong numerator
+            more :int powers - twos
+            while: more > 0
+                if: made > (cast: (ulonglong) -1) / 2ULL
+                    return: result\state
+                made := made * 2ULL
+                more := more - 1
+            more := powers - fives
+            while: more > 0
+                if: made > (cast: (ulonglong) -1) / 5ULL
+                    return: result\state
+                made := made * 5ULL
+                more := more - 1
+            result\magnitude := made
+            result\negative := (cast: (int) (left\negative != right\negative))
+            result\exponent := left\exponent - right\exponent - powers
+            Static\value_to_int\normalized(result)
+            result\state := Static\states\known
+            return: result\state
+        # the order of the two numbers, -1, 0 or 1; 2 where it is not told, because the coefficients scaled to one exponent do not fit 64 bits
+        ordered:
+            if: left\magnitude = 0ULL && right\magnitude = 0ULL
+                return: 0
+            if: left\magnitude = 0ULL
+                if: right\negative != 0
+                    return: 1
+                return: -1
+            if: right\magnitude = 0ULL
+                if: left\negative != 0
+                    return: -1
+                return: 1
+            if: left\negative != right\negative
+                if: left\negative != 0
+                    return: -1
+                return: 1
+            one :ulonglong left\magnitude
+            other :ulonglong right\magnitude
+            exponent :int left\exponent
+            if: right\exponent < exponent
+                exponent := right\exponent
+            if: Static\magnitude_count_to_int\scaled(@one left\exponent - exponent) != 0 || Static\magnitude_count_to_int\scaled(@other right\exponent - exponent) != 0
+                return: 2
+            order :int 0
+            if: one < other
+                order := -1
+            if: one > other
+                order := 1
+            if: left\negative != 0
+                order := 0 - order
+            return: order
+    ---
+
 end: Static

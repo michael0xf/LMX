@@ -103,8 +103,9 @@ the accepted `frame head="(a :: T)"`. `(): p` has the head `()`, `(a b): p` the 
 
 «The complete head is preserved» (`G:345`); the colon form «use the same structural rule regardless of the head
 spelling» (`G:343`). `arr[i]: x` is a Frame whose head is `arr[i]` with the body `x`; `T[5]: args` likewise.
-**D:** in `stack\items[i]: x` the whole path is the head, since «The entire path is attached» (`G:1085`). The index
-keeps its expression inside the head; no cell of the body is taken for it.
+**Corrected by the lead on 22 December, and I agree:** in `stack\items[i]: x` the path is NOT the head. The path is
+one Structure headed `\` (`G:1083`) and the body belongs to its last step, since how a body was written is not kept
+(`G:987`): it is `\` of `stack` and the Frame headed `items[i]` with `x`. `arr[i]: x` stays as written above.
 
 ### V6. A Structure disabled by a glued `#` (10)
 

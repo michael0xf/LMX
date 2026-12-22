@@ -45,8 +45,9 @@ The print of a slice keeps each colon as `atom ":"` (`colon_05_slice`, `colon_08
 **Changed on 22 December by the lead's ruling (READER-FORMS, section 7): in a declaration kept as written the colon
 is a cell of its own and the TYPE is one value after it, a plain word as much as a composite; no atom begins with
 the colon (grammar :150, the colon is a boundary sign).** The forms of e1, e3 and e4 below are set so, and the
-accepted `colon_14_type_T` moves with them: `atom ":"`, then `atom "T"`. In e1 the TYPE `@KernelPages` is the one
-Structure headed `@`, as the accepted `decl_type_path_is_cast_shaped` prints `@Calls`.
+accepted `colon_14_type_T` moves with them: `atom ":"`, then `atom "T"`. In e1 the TYPE `@KernelPages` is the head
+as written, one name, `atom "@KernelPages"` (grammar :345, «in `ptr :@Model @myModel` it is `@Model`»; the lead's
+ruling of 22 December on the oracle: after a colon a head, in a list a value).
 
 ### 04 `x: c ? a : b`
 
@@ -101,8 +102,7 @@ not, is never a head. So `values[-1:1:0]` … give the same atoms»); the number
 structure fields=2
   frame head="pages" body=structure fields=2
     atom ":"
-    frame head="@" body=structure fields=1
-      atom "KernelPages"
+    atom "@KernelPages"
   frame head=":=" body=structure fields=2
     atom "pages"
     frame head="\" body=structure fields=2

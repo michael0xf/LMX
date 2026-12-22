@@ -244,6 +244,18 @@ Operations:
             list\holder := 0
             list\index := 0U
             return: 0
+        # the last operand is taken back and its place waits again, for the index of it that begins (`p@[1]`); 0 where there is none
+        take:
+            if: list\last = 0 || list\waiting != 0
+                return: 0
+            value :@ list\last
+            if: list\holder = 0
+                list\root_count := list\root_count - 1U
+            else:
+                list\waiting := list\holder
+                list\slot := list\index
+            list\last := 0
+            return: value
         # a question mark: the condition is the last operand, and what holds its operands more tightly than a conditional is reduced into it; the conditional is the
         # Structure of three positions, the condition and the two branches, and waits for the first branch. An open conditional (its second branch empty) is closed by its colon
         # alone, which no sign reduces

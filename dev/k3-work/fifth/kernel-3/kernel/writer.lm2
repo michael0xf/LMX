@@ -539,7 +539,8 @@ Writer:
                     if: Printer\arena_wrapper\assigned(arena slot) != 0
                         form\role := Writer\role\assigned
                     else:
-                        if: Writer\state_form_parent_to_int\alone(state parent) != 0
+                        # (`*(` is no call: a sign that heads the one cell of a square is written before its colon)
+                        if: Writer\state_form_parent_to_int\alone(state parent) != 0 || (parent\role = Writer\role\square && length(parent\node) = 1U && Writer\arena_name_to_int\signed(arena Names\arena_slot\lookup(state\page\arena slot)) != 0)
                             form\role := Writer\role\head
                         else:
                             form\role := Writer\role\call
@@ -981,8 +982,10 @@ Writer:
                 Printer\state\run(state\page)
                 return
             if: Writer\arena_name_to_int\plain(state\page\arena name) = 0 && Writer\arena_name_to_int\kept(state\page\arena name) = 0
-                state\page\failed := Writer\failure\name
-                return
+                # a sign heads a Frame before its colon (LMX_grammar :1056), and is written there
+                if: Writer\arena_name_to_int\signed(state\page\arena name) = 0 || state\count = 0U || (state\forms + (state\count - 1U))\role != Writer\role\head
+                    state\page\failed := Writer\failure\name
+                    return
             Printer\state_bytes_count\write(state\page (cast: (@char) name\storage) length(name))
     ---
     state_cell:
@@ -1095,6 +1098,14 @@ Writer:
         return: int
         # whether a name reads back as the same name where a word stands: an exact name in its backticks, or one word by the scanner of the Reader, a dot inside it
         # included
+        # 1 where every byte of the name is a sign of the grammar
+        signed:
+            if: name = 0 || Printer\arena_name\composite(arena name) != 0 || length(name) = 0U
+                return: 0
+            at :size_t 0U
+            while: at < length(name) && Text\value\is_sign((cast: (@char) name\storage)[at]) != 0
+                at := at + 1U
+            return: (cast: (int) (at = length(name)))
         plain:
             if: name = 0
                 return: 0
@@ -1350,7 +1361,8 @@ Writer:
             if: row = 0
                 return: 0
             shape :int Operations\list_node_to_int\usage(list node)
-            if: shape = 1 && (row\uses & Operand\uses\infix) = 0
+            # (a sign that heads a Frame of another count, `*: 1 : 0`, is written as the head it is)
+            if: shape = 1 && ((row\uses & Operand\uses\infix) = 0 || length(node) != 2U)
                 return: 0
             if: shape = 2 && (row\uses & Operand\uses\prefix) = 0
                 return: 0

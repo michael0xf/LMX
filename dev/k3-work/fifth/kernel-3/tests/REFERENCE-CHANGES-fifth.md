@@ -222,3 +222,23 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
 
 - `x :@a[1] 0` made the record of TYPE `@` under no sense of its own; it stays the kept declaration now, its TYPE the Frame as read; over a system word (`@`[int])
   it is the record of that pointer. `builder_pair` 130-134; printer sources three. builder.lm2 only; no record of a reference changes.
+
+## No «form not written yet» beyond three branches (READER-FORMS 12; records t12_*)
+
+- The twelve of section 12 read or refused as ruled. The two glued-@ sources of the generator read: behind a sign an `@` run is a prefix.
+- Beyond section 12, by refusals and readings the Reader already has (**D**, mine, for fable_pc): a quoted text glued behind a closer or a dot 18; a dot that opens a
+  bracket is the atom, glued behind anything else 207; a word behind a dereference or a Mix mark inside a word 18; `(` behind a dereference 18; `(p)@[1]` indexes as
+  `p@[1]`; a comment in a mark that does not close on its line runs to the line's end, an unclosed mark 31 (26 on a dash fence line); a sign with a colon heads a Frame
+  only outside every square. A colon that heads no TYPE (`x :5`, `x :"a"`) is the atom.
+- not-written.lm2 has no row. Three branches still say 99, with sources: `{a} .`, `[](2)(3)(4)`, `x :a(1)(2) 5` / `(f)(1)`. Six own cases.
+
+## Code 99 is out of the Reader (READER-FORMS 12 and 13)
+
+- Section 13 read by one rule, a head is what the EBNF gives: with a group glued it heads a Frame (`a[1](2)`, `(a + b)(1)`, `(f)(1)`, `[](2)(3)(4)`, `#[](3)x: 1`);
+  a call and a suffix result are no heads (`f(x)[0]: y` three fields; `p@: x`, `char@: x` = `var@`, `:`, `x`, f31735e5a turned round). A sign with a colon right
+  after it heads a Frame in a square too; the Writer writes it there before its colon. A computed TYPE takes a quoted text, a group over several lines, a square
+  as a step of a path.
+- **D, mine, for fable_pc:** `f(x)(y)` 18; `x :a(1)(2) 5` 207; `{a} .` 6 (a mark before level dots with nothing behind them).
+- form_gate.lm2: a `var@` of a system TYPE word is row 2 (probe p2_charat fires). builder_pair 90: `f(:int 5)` is three atoms in the call, no longer code 99.
+- **One record not agreed, not rewritten:** own t13_11 expects the head `(a + b)`; the Reader heads the Frame as it does before a colon, `h: (a + b): 1` (G:363,
+  one Frame), which dumps `(+(a b))`.

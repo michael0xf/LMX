@@ -7,10 +7,3 @@ not_written:
     forms:
         columns: message sentence
         rows:
-            ("a hash glued to what follows" "grammar :630 A space after `#` distinguishes a comment from a disabled Structure.; (READER-FORMS V6: a colon after a bracketed disabled head, or a square or a Mix mark behind the hash)")
-            ("a question mark or a colon glued to what is next to it" "grammar :779 A separate colon divides the alternatives.; grammar :497 A nonempty bounded group can also be a complete head before a colon; grammar :501 The opening `[` of an index must immediately follow the expression being indexed.; (READER-FORMS R4, V4, V5)")
-            ("a declaration whose TYPE is not a plain word" "grammar :834 A single declaration and its complete type; (READER-FORMS V10)")
-            ("a declaration whose TYPE is a path that goes on in another form" "grammar :834 A single declaration and its complete type; (READER-FORMS V10)")
-            ("a quoted text glued after a dot" "READER-FORMS R8: docs/spec/OPERATOR_DEPTH.en.md:65 «There are no historical dotted aliases.»")
-            ("a word with an @ or a Mix mark inside it" "grammar :665 A mark inside a word disappears and the two parts join.; (READER-FORMS V9)")
-            ("an @ glued on both sides" "grammar :152 Attached prefix `@x` takes an address; attached postfix `x@` dereferences.; (READER-FORMS R7)")

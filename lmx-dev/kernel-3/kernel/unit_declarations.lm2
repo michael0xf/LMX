@@ -43,22 +43,22 @@ UnitDeclarations:
                     field_name :@KernelLmx WalkText\arena_structure_slot_to_lmx\member(arena record fields + (field - 1U))
                     if: field_name = 0 || LowerOut\text_word_to_int\add(out "    ") != 0 || LowerOut\text_lmx_to_int\add(out field_name) != 0 || LowerOut\text_word_to_int\add(out " :") != 0
                         return: 1
-                    # a field written as the declaration `name :T` is a Structure named by the field (the Builder does not turn it into a record: its TYPE is not a TYPE of the system): its TYPE is the cell after the
-                    # name, written as it was written with the colon taken off
+                    # a field written as the declaration `name :T` is a Structure named by the field (the Builder does not turn it into a record: its TYPE is not a TYPE of the system): its TYPE is the cell after
+                    # its colon, written as the source writes it
                     if: kind = Printer\field\declaration
                         shape :@KernelLmx (cast: (@KernelLmx) fields[field - 1U])
-                        if: length(shape) = 0U
+                        if: length(shape) < 2U
                             return: 2
-                        written :@KernelLmx WalkText\arena_slot_to_lmx\item(arena (cast: (@@) shape\storage))
+                        written :@KernelLmx WalkText\arena_slot_to_lmx\item(arena (cast: (@@) shape\storage) + 1U)
                         if: written = 0
                             return: 1
                         stop :size_t length(written)
                         bytes :@char (cast: (@char) written\storage)
                         while: stop > 0U && (bytes[stop - 1U] = '\n' || bytes[stop - 1U] = ' ')
                             stop := stop - 1U
-                        if: stop < 2U || bytes[0] != ':'
+                        if: stop < 1U
                             return: 2
-                        if: LowerOut\text_bytes_count_to_int\add(out bytes + 1U stop - 1U) != 0
+                        if: LowerOut\text_bytes_count_to_int\add(out bytes stop) != 0
                             return: 1
                         if: LowerOut\text_word_to_int\add(out " 0\n") != 0
                             return: 1

@@ -152,6 +152,20 @@ GraphDump:
                     return: 0
                 return: length(name) != 0U && (cast: (@char) name\storage)[length(name) - 1U] = '['
         ---
+        # whether the field at at of a square is the `]name` atom the former parser (P0) still writes behind a `]`, which stands glued to the field before it; the Reader writes none
+        tail_text:
+            list :@KernelLmx
+            at :size_t
+            return: int
+            terminal:
+                if: at + 1U != length(list)
+                    return: 0
+                cells :@@ (cast: (@@) list\storage)
+                if: Records\value\type_of((cast: (@byte) cells[at])) != Types\arena_to_ref_lmx\name(arena)
+                    return: 0
+                spelled :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                return: spelled != 0 && Records\value\type_of((cast: (@byte) spelled)) = Types\arena_to_ref_lmx\characters(arena) && length(spelled) > 0U && ((cast: (@char) spelled\storage))@ = ']'
+        ---
         name_word:
             name :@KernelLmx
             word :@char
@@ -230,6 +244,15 @@ GraphDump:
                     words\add(name)
                     word\add("\"\n")
                     return: 0
+                if: family = Types\arena_to_ref_lmx\structure(arena) && name != 0 && (cast: (@byte) name) = value
+                    # a glued TYPE as a value: one field, its parts under it
+                    bare :@KernelLmx (cast: (@KernelLmx) value)
+                    indent\add(indent_at@)
+                    word\add("atom parts=")
+                    decimal\add((cast: (ulonglong) counted\fields(bare)))
+                    word\add("\n"),
+                    indent_at@ := indent_at@ + 1U
+                    return: bare
                 if: family = Types\arena_to_ref_lmx\structure(arena)
                     body :@KernelLmx (cast: (@KernelLmx) value)
                     indent\add(indent_at@)
@@ -778,10 +801,9 @@ GraphDump:
                         else:
                             # a square whose terminal ]name stands inside it already
                             # closes itself with it; no structural ] after the fields
-                            end :size_t 0U
-                            if: SquareParts\arena_square_end_to_int\view(arena (cast: (@KernelLmx) parts[i]) @end) != SquareParts\status\present
+                            held :@KernelLmx (cast: (@KernelLmx) parts[i])
+                            if: length(held) = 0U || tail_text\terminal(held length(held) - 1U) = 0
                                 word\add("]")
-                            ---
                         ---
                     i := i + 1U
         ---
@@ -807,7 +829,7 @@ GraphDump:
                     reached[depth - 1U] := i + 1U
                     slots :@@ (cast: (@@) here\storage)
                     # the final ]name atom of a square stands glued to the field before it
-                    if: i != 0U && SquareParts\arena_square_to_ref_slot\terminal(arena (cast: (@KernelLmx) here)) != (cast: (@@) slots + i)
+                    if: i != 0U && tail_text\terminal(here i) = 0
                         word\add(" ")
                     value :@byte (cast: (@byte) slots[i])
                     name :@KernelLmx Names\arena_slot\lookup(arena @slots[i])

@@ -1591,7 +1591,7 @@ Reader:
                     state\at := past
                     return: Reader\state_at_past_to_int\word(state at past)
             # a composite TYPE head (a chain of squares, @ and their groups, then perhaps its base; LMX_grammar 4.2, 5.2, 5.3) that nothing is glued before: the head of a
-            # Frame where a colon follows it, the call of a head where one prefix has one group and no base (`[](name)`), and elsewhere, where it is a TYPE, its parts as fields
+            # Frame where a colon follows it, the call of a head where one prefix has one group and no base (`[](name)`), and elsewhere, where it is a TYPE, one value, the Structure of its parts
             if: (c = '[' || c = '@') && state\open\square != 1 && Reader\text_index_stop_to_int\glued_before(state\text at stop) = 0
                 size_t: squares := 0U, marks := 0U, groups := 0U, base := 0U
                 chain_end :size_t Reader\state_at_stop_squares_marks_groups_base_to_size_t\chain(state at stop @squares @marks @groups @base)
@@ -1607,7 +1607,7 @@ Reader:
                     if: c = '[' && (marks > 0U || base != 0U || (groups > 0U && squares + groups > 2U))
                         typed := 1
                     if: typed != 0
-                        return: Reader\state_at_past_to_int\spread(state at chain_end)
+                        return: Reader\state_at_past_to_int\bare(state at chain_end)
             if: c = '(' || c = '[' || c = '{'
                 return: open()
             if: c = ')' || c = ']' || c = '}'
@@ -2624,9 +2624,9 @@ Reader:
         colon :int
         return: @KernelLmx
         # The Structure of the parts of a TYPE head that the chain from `at` to `past` writes (state_at_stop_squares_marks_groups_base_to_size_t\chain): a Structure of no
-        # parent that holds, where `colon` says that a colon stands before `at`, the atom of that colon (with the run of @ that a square follows, `:@[`) and then a cell for each
+        # parent that holds, where `colon` says that a colon stands before `at`, the atom of that colon and then a cell for each
         # part in order: a Square for `[...]` (a Structure named [ that has the head as its parent and holds what the square holds, a count in digits as a literal record, and
-        # the terminal atom where a name or a run of @ is glued after its ]), the atom of a run of @, a Structure for a group (what it holds, as written), the atom of the base.
+        # the atom of a run of @, a Structure for a group (what it holds, as written), the atom of the base.
         # That is the name that Builder reads as the TYPE of a declaration (`:` and the parts), and the name of a Frame headed by the chain. 0 where it holds no part
         parts:
             text :@char state\text
@@ -2635,10 +2635,6 @@ Reader:
             lead :size_t 0U
             if: colon != 0
                 lead := 1U
-                while: from < past && text[from] = '@'
-                    from := from + 1U
-                if: from = at || from >= past || text[from] != '['
-                    from := at
             cells :size_t lead
             size_t: i := from
             while: i < past
@@ -2694,27 +2690,15 @@ Reader:
         state :@ReadState
         size_t: at past
         return: size_t
-        # the end of the part of a composite head that starts at `at`, 0 where no part does: a [...] with the terminal glued after its ] (a word, a run of @ before it and
-        # all: `]int`, `]@char`, `]@`; a run of @ that a group follows is a part of its own, and so is an exact name after a run), a group, a run of @, a name
+        # the end of the part of a composite head that starts at `at`, 0 where no part does: a [...], a group, a run of @, a name. A square ends at its ]: brackets separate words
+        # (LMX_grammar :148), so what stands glued after it is a part of its own, `]@int` the atoms `@` and `int` (`head ::= { prefix_form } head_base`)
         part_end:
             text :@char state\text
             if: text[at] = '[' || text[at] = '('
                 shut :size_t Reader\state_at_stop_to_size_t\closer(state at past)
                 if: shut >= past
                     return: 0U
-                after :size_t shut + 1U
-                if: text[at] = '(' || after >= past
-                    return: after
-                if: text[after] = '@'
-                    n :size_t 0U
-                    while: after + n < past && text[after + n] = '@'
-                        n := n + 1U
-                    if: after + n < past && text[after + n] = '('
-                        return: after
-                    if: after + n < past && Scan\character\is_word_start_byte(text[after + n]) != 0
-                        return: Reader\state_at_stop_to_size_t\name_end(state after + n past)
-                    return: after + n
-                return: Reader\state_at_stop_to_size_t\name_end(state after past)
+                return: shut + 1U
             if: text[at] = '@'
                 m :size_t 0U
                 while: at + m < past && text[at + m] = '@'
@@ -2731,7 +2715,7 @@ Reader:
         head :@KernelLmx
         square_name :@KernelLmx
         return: @KernelLmx
-        # a Square of a head: the Structure named [ whose parent is the head, holding what the square at `at` holds (read as the square it is) and, after its ], the terminal
+        # a Square of a head: the Structure named [ whose parent is the head, holding what the square at `at` holds (read as the square it is)
         square:
             text :@char state\text
             arena :@KernelArena state\arena
@@ -2772,10 +2756,7 @@ Reader:
                     if: Reader\state_value_to_int\sound(state expression at + 1U) = 0
                         return: 0
                     holds := length(expression)
-            ended :size_t 0U
-            if: shut_at + 1U < past
-                ended := 1U
-            made :@KernelLmx Graph\arena_parent_count\create(arena head holds + ended)
+            made :@KernelLmx Graph\arena_parent_count\create(arena head holds)
             if: made = 0 || Names\arena_address_record\bind(arena made square_name) != 0
                 Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
                 return: 0
@@ -2801,11 +2782,6 @@ Reader:
                     if: Builder\arena_structure_slot\literal(arena made inside) != 0
                         Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
                         return: 0
-            if: ended != 0U
-                terminal :@byte Reader\state_at_past_to_ref_byte\atom(state shut_at past)
-                if: terminal = 0
-                    return: 0
-                inside[holds] := (cast: (@) terminal)
             return: made
         # the path that is the base of a head (`@(N)Lib\T`): one expression, read from its text as a source of its own, its parent the head
         path:
@@ -3151,17 +3127,16 @@ Reader:
             list\opened := group_at
             state\at := group_at + 1U
             return: 0
-        # a TYPE where a value stands: its parts are fields of the list, one by one
-        spread:
+        # a TYPE where a value stands is ONE value: the Structure of its parts, the field's value, named by that very Structure as a word is named by itself (READER-FORMS-20261222
+        # section 7; LMX_grammar :913 «The prefixes and the base form a single head», 4.2 the group «is retained with that prefix»)
+        bare:
             made :@KernelLmx Reader\state_at_past_colon_to_ref_lmx\parts(state at past 0)
             if: made = 0
                 return: 1
-            slots :@@ (cast: (@@) made\storage)
-            size_t: k := 0U
-            while: k < length(made)
-                if: Reader\state_list_value_to_int\append(state state\open (cast: (@byte) slots[k])) != 0
-                    return: 1
-                k := k + 1U
+            if: Names\arena_address_record\bind(state\arena made made) != 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            if: Reader\state_list_value_to_int\append(state state\open (cast: (@byte) made)) != 0
+                return: 1
             state\at := past
             return: 0
         # A word with a ( or a [ glued after it: the head of a call, or of an index (the Structure is named by the word and the [); the bracket is open from here

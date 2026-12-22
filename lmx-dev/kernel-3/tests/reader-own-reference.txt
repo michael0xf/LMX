@@ -1197,48 +1197,53 @@ structure fields=1
     atom ""t""
     MIX structure fields=1
       atom "m"
-== grouped_type_heads 37 290 0
+== grouped_type_heads 37 340 0
 pointer :@(P)Model
 array :[](R)Model
 structure fields=2
-  frame head="pointer" body=structure fields=4
+  frame head="pointer" body=structure fields=2
     atom ":"
-    atom "@"
-    structure fields=1
-      atom "P"
-    atom "Model"
-  frame head="array" body=structure fields=4
+    atom parts=3
+      atom "@"
+      structure fields=1
+        atom "P"
+      atom "Model"
+  frame head="array" body=structure fields=2
     atom ":"
-    Square structure fields=0
-    structure fields=1
-      atom "R"
-    atom "Model"
+    atom parts=3
+      Square structure fields=0
+      structure fields=1
+        atom "R"
+      atom "Model"
 == grouped_type_call 12 122 0
 f: [](name)
 structure fields=1
   frame head="f" body=structure fields=1
     frame head="[]" body=structure fields=1
       atom "name"
-== grouped_type_value 17 148 0
+== grouped_type_value 17 173 0
 return: [](2)int
 structure fields=1
-  frame head="return" body=structure fields=3
-    Square structure fields=0
-    structure fields=1
-      atom "2"
-    atom "int"
-== colon_14_type_T 5 74 0
+  frame head="return" body=structure fields=1
+    atom parts=3
+      Square structure fields=0
+      structure fields=1
+        atom "2"
+      atom "int"
+== colon_14_type_T 5 86 0
 x :T
 structure fields=1
-  frame head="x" body=structure fields=1
-    atom ":T"
-== colon_e11_body_end 12 119 0
+  frame head="x" body=structure fields=2
+    atom ":"
+    atom "T"
+== colon_e11_body_end 12 133 0
 D:
     x :T
 structure fields=1
   frame head="D" body=structure fields=1
-    frame head="x" body=structure fields=1
-      atom ":T"
+    frame head="x" body=structure fields=2
+      atom ":"
+      atom "T"
 == colon_e10_vertical 13 88 0
 x :int
     5
@@ -1254,19 +1259,21 @@ structure fields=1
       atom "c"
       atom "a"
       atom "b"
-== colon_e3_declaration_with_operation 13 149 0
+== colon_e3_declaration_with_operation 13 161 0
 x :int a + b
 structure fields=1
-  frame head="x" body=structure fields=2
-    atom ":int"
+  frame head="x" body=structure fields=3
+    atom ":"
+    atom "int"
     frame head="+" body=structure fields=2
       atom "a"
       atom "b"
-== colon_e4_declaration_with_call 12 134 0
+== colon_e4_declaration_with_call 12 146 0
 x :int f(a)
 structure fields=1
-  frame head="x" body=structure fields=2
-    atom ":int"
+  frame head="x" body=structure fields=3
+    atom ":"
+    atom "int"
     frame head="f" body=structure fields=1
       atom "a"
 == colon_e5_declaration_folded_value 15 88 0
@@ -1290,12 +1297,13 @@ structure fields=1
   frame head="const" body=structure fields=1
     frame head="@char" body=structure fields=1
       atom "text"
-== colon_e1_pointer_declaration_and_path_assignment 42 229 0
+== colon_e1_pointer_declaration_and_path_assignment 42 241 0
 pages :@KernelPages
 pages := arena\\pages
 structure fields=2
-  frame head="pages" body=structure fields=1
-    atom ":@KernelPages"
+  frame head="pages" body=structure fields=2
+    atom ":"
+    atom "@KernelPages"
   frame head=":=" body=structure fields=2
     atom "pages"
     frame head="\" body=structure fields=2

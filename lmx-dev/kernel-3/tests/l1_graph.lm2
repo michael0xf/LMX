@@ -119,24 +119,24 @@ L1GraphCheck:
             @@: first := L1Graph\slot_at\address(root 0U), second := L1Graph\slot_at\address(root 1U), third := L1Graph\slot_at\address(root 2U), fourth := L1Graph\slot_at\address(root 3U), fifth := L1Graph\slot_at\address(root 4U)
             if: L1Graph\declaration_cell\is(arena first) = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\of(arena first) "@Point") = 0 || L1Graph\head_equals\same(arena L1Graph\cell_name\lookup(arena first) "b") = 0
                 return: 43
-            # the cell of `b :@Point 0` holds the head and the value
+            # the cell of `b :@Point 0` holds the colon, the TYPE and the value
             body :@KernelLmx first@
-            if: L1Graph\slots\count(body) != 2U
+            if: L1Graph\slots\count(body) != 3U
                 return: 44
             # a TYPE written with a square keeps its parts: its head is no text
             composite :@KernelLmx L1Graph\declaration_head\of(arena second)
             if: composite = 0 || Records\value\type_of((cast: (@byte) composite)) != Types\arena_to_ref_lmx\structure(arena)
                 return: 45
             declared :@KernelLmx second@
-            if: L1Graph\declaration_cell\is(arena second) = 0 || L1Graph\slots\count(declared) != 1U || L1Graph\head_equals\same(arena L1Graph\declaration_name\lookup(arena second) "m") = 0
+            if: L1Graph\declaration_cell\is(arena second) = 0 || L1Graph\slots\count(declared) != 2U || L1Graph\head_equals\same(arena L1Graph\declaration_name\lookup(arena second) "m") = 0
                 return: 46
             # a value that is an expression is the rest of the cell; a group that is the whole value is the one cell after the head, without a name
             if: L1Graph\declaration_cell\is(arena third) = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\of(arena third) "ulong") = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_name\lookup(arena third) "wide") = 0
                 return: 47
             wide :@KernelLmx third@
-            @@: group_cell := L1Graph\slot_at\address(wide 1U)
+            @@: group_cell := L1Graph\slot_at\address(wide 2U)
             # the group holds one operation of two fields: CORE says the binary sign «wraps what it reached as its left operand» (one-pass reader); the flat stream of P0 is no longer the shape
-            if: L1Graph\slots\count(wide) != 2U || L1Graph\cell_name\lookup(arena group_cell) != 0 || L1Graph\slots\count(group_cell@) != 1U
+            if: L1Graph\slots\count(wide) != 3U || L1Graph\cell_name\lookup(arena group_cell) != 0 || L1Graph\slots\count(group_cell@) != 1U
                 return: 48
             # the fields of a struct: one cell each, the declarations among them
             line :@KernelLmx fourth@

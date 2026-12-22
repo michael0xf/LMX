@@ -150,3 +150,8 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
 
 - A backslash before a line end splices it out of the value; an unspliced line end before the closing quote is refused 19 there (R6), at the end of the text too. Records
   336, 442, 875, 878, 912 read as their references. Own cases: six. not-written.lm2: the quoted-text row is gone.
+
+## A disabled call is written as a call (LMX_grammar 2.7)
+
+- The Writer forced the head form on every Structure whose name begins with `#`, so `N: #f(a), g(b)` was written so that `g(b)` read back inside `#f`. Such a Structure
+  takes now the form any Structure takes in its place. Printer sources: eight.

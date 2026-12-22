@@ -1502,6 +1502,9 @@ Walk:
             # a comment and a blank are no statement: the old Lowerer builds its text from the nodes of the code, and they are none (a Structure that is a comment, formatting never kept)
             if: field = Printer\field\comment || field = Printer\field\skip
                 return: 0
+            # a Mix mark is an ordinary node with the sign of Mix, and base code passes it over like a comment (the author; grammar 2.8.1 keeps the marks among the fields)
+            if: field = Printer\field\mark || field = Printer\field\string_mark || field = Printer\field\disabled_mark
+                return: 0
             if: field != Printer\field\frame || name = 0
                 state\wanted := name
                 if: field = Printer\field\square || field = Printer\field\disabled_square
@@ -3188,7 +3191,7 @@ Walk:
             walked :size_t 0U
             while: outcome = 0 && i < length(holder)
                 # a Mix mark inside a string belongs to the string that stands before it and remains in its text (grammar 2.8.3): base code passes it over, the string is one literal of its whole value
-                if: Printer\arena_place\field(arena actuals + i) = Printer\field\string_mark
+                if: (Printer\arena_place\field(arena actuals + i) = Printer\field\mark || Printer\arena_place\field(arena actuals + i) = Printer\field\string_mark || Printer\arena_place\field(arena actuals + i) = Printer\field\disabled_mark)
                     i := i + 1U
                     continue
                 shown :@WalkType Walk\state_to_ref_type\cell(state)
@@ -4401,7 +4404,7 @@ Walk:
             marks :size_t 0U
             while: outcome = 0 && i < length(invoked)
                 # a Mix mark inside a string belongs to the string that stands before it (grammar 2.8.3): it is no actual
-                if: Printer\arena_place\field(arena actuals + i) = Printer\field\string_mark
+                if: (Printer\arena_place\field(arena actuals + i) = Printer\field\mark || Printer\arena_place\field(arena actuals + i) = Printer\field\string_mark || Printer\arena_place\field(arena actuals + i) = Printer\field\disabled_mark)
                     marks := marks + 1U
                     i := i + 1U
                     continue
@@ -4896,8 +4899,13 @@ Walk:
                     if: LowerOut\text_lmx_to_int\add(text name) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                         return: 2
             at :size_t 0U
+            emitted :size_t 0U
             while: at < length(holder)
-                if: at != 0U
+                # a Mix mark among the operands is passed over (the author: marks are ordinary nodes with the sign of Mix, and base code passes them over; grammar 2.8.1, 2.8.3)
+                if: Printer\arena_place\field(arena operands + at) = Printer\field\mark || Printer\arena_place\field(arena operands + at) = Printer\field\string_mark || Printer\arena_place\field(arena operands + at) = Printer\field\disabled_mark
+                    at := at + 1U
+                    continue
+                if: emitted != 0U
                     if: Walk\lmx_text_to_int\among(name "cast") != 0
                         if: LowerOut\text_char_to_int\put(text ' ') != 0
                             return: 2
@@ -4928,6 +4936,7 @@ Walk:
                             if: LowerOut\text_lmx_to_int\add(text door_word) != 0 || LowerOut\text_char_to_int\put(text ')') != 0
                                 return: 2
                             at := at + 1U
+                            emitted := emitted + 1U
                             continue
                     if: made = 0
                         if: length(wrapped) = 1U
@@ -4950,11 +4959,13 @@ Walk:
                     if: LowerOut\text_char_to_int\put(text ')') != 0
                         return: 2
                     at := at + 1U
+                    emitted := emitted + 1U
                     continue
                 part :int Walk\state_slot_text_to_int\node(state operands + at text)
                 if: part != 0
                     return: part
                 at := at + 1U
+                emitted := emitted + 1U
             if: LowerOut\text_char_to_int\put(text ')') != 0
                 return: 2
             return: 0
@@ -5222,7 +5233,7 @@ Walk:
             k :size_t 0U
             while: k < length(holder)
                 # a Mix mark inside a string stands after the literal as a cell of its own and belongs to that string (grammar 2.8.3): it is no actual
-                if: Printer\arena_place\field(arena actuals + k) = Printer\field\string_mark
+                if: (Printer\arena_place\field(arena actuals + k) = Printer\field\mark || Printer\arena_place\field(arena actuals + k) = Printer\field\string_mark || Printer\arena_place\field(arena actuals + k) = Printer\field\disabled_mark)
                     k := k + 1U
                     continue
                 labelled_actual :int 0

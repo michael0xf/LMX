@@ -1,0 +1,41 @@
+include: "<stddef.h>"
+
+# A probe of the Reader (Fifth): the one source file named by LMX_PROBE_SOURCE (below LMX_KERNEL_TEST_ROOT) is read whole by the one-pass Reader and told:
+# `A` and the Printer's text of the root where it is accepted, `R code line:column message` where it is refused. A measure: its exit is 0, 1 where there is no file.
+FifthProbe:
+    import: @layout
+    return: int
+    run:
+        root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        path :@char Platform\name\environment("LMX_PROBE_SOURCE")
+        if: root = 0 || path = 0
+            return: 1
+        count :size_t 0U
+        source :@char TestFile\root_path_out_count\read(root path @count)
+        if: source = 0
+            return: 1
+        own :@KernelArena Arena\chunk_size\create(4096U)
+        if: own = 0 || Types\arena_to_int\start(own) != 0
+            return: 2
+        document :@P0Document Reader\arena_source_count\read(own source count)
+        if: document = 0
+            return: 2
+        line :@LowerText LowerOut\to_ref_text\new()
+        if: line = 0
+            return: 2
+        if: document\code != 0
+            LowerOut\text_word_to_int\add(line "R ")
+            LowerOut\text_number_to_int\write(line (cast: (size_t) document\code))
+            LowerOut\text_char_to_int\put(line ' ')
+            LowerOut\text_number_to_int\write(line document\line)
+            LowerOut\text_char_to_int\put(line ':')
+            LowerOut\text_number_to_int\write(line document\column)
+            LowerOut\text_char_to_int\put(line ' ')
+            LowerOut\text_word_to_int\add(line document\message)
+            Platform\text\line(line\bytes)
+        else:
+            Platform\text\line("A")
+            shown :@KernelLmx Printer\arena_structure\text(own document\root)
+            if: shown != 0
+                Platform\text\line((cast: (@char) shown\storage))
+        return: 0

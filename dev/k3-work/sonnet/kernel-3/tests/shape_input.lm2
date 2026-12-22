@@ -1,0 +1,13 @@
+# an input typed by a pointer to a data Structure of the source is written: the address of the header, `0` a null pointer of that requirement (html/LMX_semantics :963)
+ShapeInput:
+    import: @layout
+    Shape:
+        a :int 1
+    take:
+        p :@Shape
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        return: take\go(0)

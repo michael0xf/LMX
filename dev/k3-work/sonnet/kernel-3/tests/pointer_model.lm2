@@ -1,0 +1,41 @@
+# a place of requirement `@Model` holds the address of a target of Model's own layout: read, written, passed (html/LMX_semantics :461, :963, :1823)
+PointerModel:
+    import: @layout
+    Model:
+        n :int 3
+        m :int 4
+    get:
+        p :@Model
+        return: int
+        go:
+            return: p\n * 10 + p\m
+    set:
+        p :@Model
+        return: int
+        go:
+            p\n := 7
+            return: p\n
+    return: int
+    run:
+        a :@Model @Model
+        if: a\n != 3
+            return: 1
+        if: get\go(a) != 34
+            return: 2
+        if: set\go(@Model) != 7
+            return: 3
+        if: Model\n != 7
+            return: 4
+        a\m := 9
+        if: Model\m != 9
+            return: 5
+        b :@Model 0
+        if: b != 0
+            return: 6
+        b := a
+        if: b\m != 9
+            return: 7
+        c :@Model (cast: (@Model) a)
+        if: c\n != 7
+            return: 8
+        return: 0

@@ -1,0 +1,43 @@
+acceptance|translation exit 11|DraftAcceptance\run|the name is not declared ParserOutputCheck
+collision_assertions|run exit 0|CollisionAssertions\run|kernel l1_emit_fn: PASS
+deliver_letter|run exit 0|DeliverLetterCheck\run|deliver letter: PASS
+enter_array_probe|run exit 0|EnterArrayProbe\run|EnterArrayProbe: a local Array of the language in R0: PASS
+enter_probe|run exit 0|EnterProbe\run|EnterProbe: a Thread is current in R0 and answers its arena: PASS
+flat_calls|no run line|-|-
+flat_driver|run exit 1|FlatDriver\run|
+flat_unit_probe|run exit 1|FlatUnitProbe\run|
+form_gate|run exit 2|FormGate\run|form gate: LMX_GATE_FILE is not set
+graph_dump|no run line|-|-
+graph_part|no run line|-|-
+graph_part_run|translation exit 11|GraphPartRun\run|the name is not declared GraphBuilt_0
+graph_tool|no run line|-|-
+helper_gates|translation exit 11|HelperGates\run|the name is not declared ParserOutputCheck
+l1_unit_file|run exit 1|L1UnitFile\run|
+list_rows|no run line|-|-
+losses|run exit 0|Losses\run|losses: PASS
+losses_return_element|run exit 0|LossesReturnElement\run|returned element: PASS
+losses_return_expression|translation exit 15|LossesReturnExpression\run|a form is not written yet: return_local_address return
+losses_return_input|translation exit 15|LossesReturnInput\run|a form is not written yet: return_local_address return
+losses_return_local|translation exit 15|LossesReturnLocal\run|a form is not written yet: return_local_address return
+losses_return_local_array|translation exit 11|LossesReturnLocalArray\run|the conversion table has no route from the TYPE of the value to the TYPE of the result buf
+losses_return_no_result|translation exit 11|LossesReturnNoResult\run|return: value in a method whose group describes no result return
+losses_type_groups|translation exit 11|LossesTypeGroups\run|a method that the unit calls is not written in it: l_LossesTypeGroups_ushort_set_930dd2e6e066f079
+not-compared|no run line|-|-
+orphan_carry|translation exit 15|OrphanCarryCheck\run|a form is not written yet: name_type launch
+orphan_print_after_adopt|translation exit 15|OrphanPrintAfterAdoptCheck\run|a form is not written yet: name_type launch
+p6_address_dump|run exit 0|P6AddressDump\run|method
+pair-refused|no run line|-|-
+platform_file|translation exit 15|PlatformFileCheck\run|a form is not written yet: name_type arena
+probe_records|translation exit 11|ProbeRecords\run|the name is not declared ExpressionCheck
+reader_probe|run exit 1|ReaderProbe\run|
+recipe|run exit 0|RecipeCheck\run|kernel recipe: PASS
+reference_text|no run line|-|-
+repair_graph|run exit 0|RepairGraphCheck\run|
+squares|run exit 0|SquaresCheck\run|squares: PASS
+syntax_check|translation exit 15|SyntaxCheck\run|a form is not written yet: call_method run
+terra_arena_page_index|run exit 0|TerraArenaPageIndexCheck\run|
+test_file|no run line|-|-
+text_probe|run exit 2|TextProbe\run|TextProbe: no list at build/probe/cases/list.txt
+thread_methods|run exit 0|ThreadMethodsCheck\run|thread methods: PASS
+tool_entry|run exit 5|ToolEntry\run|tool_entry: no launch record: a value of the environment is missing or memory is short
+walk_shadow|run exit 0|WalkShadow\run|R|lmx-dev/kernel-3/tests/refused_eq.lm2|207|7:19|an expression that the rules of the operations refuse

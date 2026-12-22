@@ -133,6 +133,30 @@ PlacesCheck:
         sum:
             return: v + v
     ---
+    later:
+        value :int
+        return: int
+        read:
+            return: value
+        fill:
+            value := 70011
+            return: read()
+    ---
+    g:
+        i :int 5
+        return: int
+        f:
+            i := i + 1
+            return: f2()
+        f2:
+            return: i * 10
+    ---
+    minus:
+        int: a b
+        return: int
+        sub:
+            return: a - b
+    ---
     Shape:
         int: a b
         return: int
@@ -161,6 +185,20 @@ PlacesCheck:
         chosen :@S @(PlacesCheck\pair\sum)
         if: pair\sum(1, pair\sum(10, 20)) != 31 || pair\sum(5, doubled\sum(1, 2)) != 11 || chosen(1, chosen(10, 20)) != 31
             return: 15
+        # an uninitialized source filled in the active frame (semantics 17.3): the sibling reads the value the frame holds,
+        # and the frame write is not published into the graph
+        if: later\fill() != 70011
+            return: 21
+        if: PlacesCheck\later\value = 70011
+            return: 22
+        # independent calls: while f runs, its sibling reads f's own place of i; after that activation ends, a later call
+        # takes new places from the ordinary sources
+        if: g\f(6) != 70 || g\f2() != 50
+            return: 23
+        # the actual parent of a referenced body: called through a reference, the DATA of minus says which input is which
+        less :@S @(PlacesCheck\minus\sub)
+        if: less(20, 5) != 15
+            return: 24
         # semantics 17.2, the first example: change owns its formal and writes 10 to it; outer keeps 5 with no
         # actual, with 7 and with 0. x is one declaration for both, so the omitted formal is filled from the
         # active frame of the same lexical declaration (semantics 17.3.2, source 2); the graph holds 1.

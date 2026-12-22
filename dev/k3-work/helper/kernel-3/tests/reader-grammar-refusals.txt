@@ -1,0 +1,44 @@
+== zero_byte_in_name 5 8 0
+a\0b
+REFUSED
+== zero_byte_in_backtick_name 7 8 0
+`a\0b`
+REFUSED
+== unclosed_square_at_end 3 8 0
+[a
+REFUSED
+== mix_blank_line_unclosed_wrapper 6 8 0
+{a
+
+b
+REFUSED
+== unclosed_bracket_in_disabled_structure 9 8 0
+#Draft (
+REFUSED
+== spaced_binary_minus_refused 4 8 0
+a-b
+REFUSED
+== double_colon_without_spaces 5 8 0
+a::b
+REFUSED
+== arrow_without_spaces 5 8 0
+a->b
+REFUSED
+== number_is_never_a_head 5 52 0
+1: x
+structure fields=3
+  atom "1"
+  atom ":"
+  atom "x"
+== signed_number_is_never_a_head 6 53 0
+-1: x
+structure fields=3
+  atom "-1"
+  atom ":"
+  atom "x"
+== type_split_head_square 13 8 0
+x :[] @int 5
+REFUSED
+== type_split_head_square_n 15 8 0
+x :[n] @(N)T 5
+REFUSED

@@ -1,0 +1,42 @@
+# The first run on Windows (coder, 22 December 2026, 16:15–16:21; Opus's GO)
+
+The C of the kernel accepted as j94 (`7389201d87ce`, `/tmp/k3-coder-fast-j94/generations/b/3/lmx.c`, read only), compiled in
+WSL by the pinned TinyCC's `x86_64-win32` cross compiler with its own `libtcc1`, run on Windows 11 from a folder under the
+scratchpad. Nothing was installed, nothing built in `build/`. No kernel file is changed by this page.
+
+## Verdict
+
+**As it is, the tool does not start on Windows**, and the two cases do not link. With two patches of mine in scratch copies
+of the C (probes, not fixes) the tool translates a source and both cases pass. So «one text, one behaviour» is not yet so.
+
+| what | as it is | with the probe patches |
+| --- | --- | --- |
+| `lmx.exe` translates the `callback` case | exit 70, not a word | exit 0, 15 s |
+| its C against the Linux tool's | — | 7 lines of 945 KB differ (below); `lmx.lmx` byte for byte |
+| `callback` case (C of the Linux tool) | does not link | exit 0, `kernel callback: PASS` |
+| `executor_mail` case (C of the Linux tool) | does not link | exit 0, `… settings, typed exit, output bytes and receipt PASS` |
+
+## What fails, by name
+
+1. **The start gives up: `long double`.** `Message\chunk_size\open` answers 0 and the start returns silently (70). A type
+   of 8 bytes is asked to hold 10: `Types\…\held` says 10 significant bytes where `LDBL_MANT_DIG` is 64. TinyCC's
+   `include/float.h` chooses that macro **by the processor, not by the system**: on win32 it says 64 while
+   `sizeof(long double)` is 8. (The archive's record of 0.9.28rc stopped at the same `bytes=8 held=10`.)
+   The rule that would hold on both: a value's significant bytes are never more than `sizeof` — the probe patch added
+   `bytes < 10` to that condition.
+2. **The cases do not link: `GetTickCount64`** is not in TinyCC's `kernel32.def`. The tool does not reach it, so its link
+   was clean; the clock of the cases does. (By the sources before 21cfabcd5 also `Fls*`; gone with it.) The probe used a
+   one-name `.def`, which by your rule is no way to fix it: the clock needs another call under `win:` (which calls the
+   list holds is not checked).
+3. **The Windows tool writes different `long double` literals.** Six `long double … = 0.0` without `L`, and
+   `positive >= 1.8446744073709552e+019L` where Linux writes `18446744073709551616.0L`. The second is another number where
+   `long double` has 64 bits of mantissa: **C written on Windows would be wrong on Linux.** The printer of literals
+   decides by the host's `long double`.
+4. **Not a Windows matter, found by its compiler:** `Operations\list_to_int\take` is declared `int` and returns the
+   pointer `list->last`; its caller takes it back as `void *` (C lines 13317, 20647: «cast between pointer and integer of
+   different size»). On any 64-bit platform the upper half is lost; Linux works while the arena stands low. The Linux
+   compiler said nothing.
+
+## Not run
+
+The executor's end, clocks and the file listing: your word was «only if the three stand», and as they are they do not.

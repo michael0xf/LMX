@@ -68,7 +68,7 @@ table of 18 December and reread the heads of the doubtful ones. A plain row has 
 | `source_document` | 1659 | **mixed, see below:** the document of a reading stays; the P0 parse in the same group leaves |
 | `parser` | 122 | **leaves with P0, but for three call sites:** it is the group `P0Support` alone now (122 lines); `reader.lm2` names it twice and `scan.lm2` once |
 | `fields` | 1448 | **leaves with P0:** the field reader of P0; only `source_document.lm2` names it |
-| `parser_service` | 225 | **leaves with P0:** the old parser as a Thread; `executor.lm2` names it on one line |
+| `parser_service` | 225 | **stays; corrected by the lead on 21 December.** «The parser in a Thread of its own (design/stage-2-parser/PARSER-THREAD.md; the author, 8 December)»; R0 starts it (`executor.lm2:129`). It goes onto the Reader: its one call into the P0 parse is `parse_borrowed` (line 103). Here and not in `thread`: that row holds the mechanism of Threads and mail, and this file is the parser's own face to other Threads |
 
 10 files, 9427 lines.
 
@@ -245,7 +245,7 @@ I take the first if its run is green, the second otherwise.
 | File | State | What stays behind |
 | --- | --- | --- |
 | `fields` (1448) | leaves whole | nothing: only `source_document.lm2` names `Fields`, on 16 lines |
-| `parser_service` (225) | leaves whole | `executor.lm2:129` starts it; that line goes with it |
+| `parser_service` (225) | **stays** (my first table had it leaving; the lead's correction) | it is the author's parser in a Thread of its own. Line 103 calls `Parser\arena_source_count\parse_borrowed`, which leaves; the call becomes the Reader's read. Its other call into the file, `document\close`, is one of the seven |
 | `parser` (122) | leaves, but for one method | it is the group `P0Support`. `source_document.lm2` names it on 86 lines and `fields.lm2` on 2. The Reader (`reader.lm2:97`, `:102`) and `scan.lm2:1201` call ONE method of it, `position_in_slice`; that method moves to `text` |
 | `source_document` (1659) | **mixed** | the group `Parser` holds two things. The document of a reading stays: `open`, `close`, the diagnostic, the position, `append`, `field`, the levels (the Reader, the tool, the stub, the translator and `l1_graph` call them). The P0 parse leaves: `parse`, `parse_borrowed`, `parse_begin`, `parse_file`, `parse_append`, `parse_continue`, `read_line` and what only they call, the 16 lines into `Fields` among it. I did not trace it method by method; `unit_reach.py` on the checker's unit, once the checker no longer falls back to P0, gives the exact list |
 
@@ -317,7 +317,9 @@ gives zeroed bytes of its scratch arena, and is closed. About 110 lines with the
 bodies and fields that `fields.lm2` builds through (`body`, `field`, `append`, `word`, `atom`, `comment`, `skip`,
 `close`, `made`, `group`, `composite`, `frame`, `disabled`, `square`, `quote_marks`, `quoted_mark`, `attach`,
 `installed`, `comment_at`, `pointer_source_offset`, `copy_payload_diagnostic`, `grown`). Nineteen of them are called
-from `fields.lm2` or `parser_service.lm2`, which leave in the same step.
+from `fields.lm2`, which leaves in the same step, or from `parser_service.lm2`, which stays and calls one of them,
+`parse_borrowed`; that call goes onto the Reader first. Counting `parser_service.lm2` among the files that stay
+changes nothing in the seven: besides `parse_borrowed` it calls only `document\close`.
 
 **What still holds them: the tests.** 26 files of `tests/` name a method that leaves or one of the groups `Fields`,
 `ParserService`, `P0Support`; 12 more name only the seven.
@@ -340,8 +342,8 @@ methods and the Reader read; `open` writes `source_room`, `incomplete` and `stre
 them, so whether they stay is seen when the Reader's reads of the record are listed (not done by me).
 
 **D, the step that follows from it.** In the commit where the last test leaves P0: `source_document.lm2` keeps the
-seven methods under the group name the lead chose, `Document`; `fields.lm2`, `parser_service.lm2` and `parser.lm2`
-leave, the one method `position_in_slice` moving to `text` first (it is called at `reader.lm2:97`, `:102` and
+seven methods under the group name the lead chose, `Document`; `parser_service.lm2` reads by the Reader; `fields.lm2`
+and `parser.lm2` leave, the one method `position_in_slice` moving to `text` first (it is called at `reader.lm2:97`, `:102` and
 `scan.lm2:1201`); the ten records leave `layout.lm2`. Proof: generations 2 and 3 equal, and the C of generation 2
 differs from the one before only by the lines of the renamed group, since the unit already reaches none of the 77
 (to be confirmed by `unit_reach.py` on that commit, which I did not run).

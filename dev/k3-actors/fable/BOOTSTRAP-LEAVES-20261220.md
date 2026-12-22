@@ -315,3 +315,13 @@ staying test may run them through it: `Deliver\letter\read`, `Deliver\record_to_
 `Thread\arena_parent_count\reserve`, `Thread\item_to_int\lane_ended`, `Thread\parent_child\keep`. A search by path
 cannot say whether they are run. The lead: whoever removes the shells shows it by a run, with a counter in a copy of
 the C of the natives that stay; a method that no native runs gets a test.
+
+## 7. A correction of 21 December: `parser_service.lm2` stays
+
+Sections 2 (step 4, and the paragraph on the 45 files not reached), 5 (decision 9) and 6 count `parser_service.lm2`
+as old road. The lead corrected it on 21 December: the parser in a Thread of its own is the author's design
+(`kernel/parser_service.lm2:3`, «design/stage-2-parser/PARSER-THREAD.md; the author, 8 December»; `executor.lm2:129`,
+R0 starts it for `sys\fromLmx`; the author, 18 December: «парсеров может быть много запущено одновременно»). The
+file stays and goes onto the Reader. The `translation_*` shells and `fields.lm2` left as written. So in table 3 of
+section 6 `Deliver\arena_postman_letter_destination_donor\send` keeps a caller, `parser_service.lm2:88`.
+The trace of what leaves with P0 is in [FILE-TO-COMPONENT](FILE-TO-COMPONENT-20261221.md).

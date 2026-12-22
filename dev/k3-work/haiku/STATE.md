@@ -42,3 +42,15 @@ Scratch: the trees and run folders of mine in the VM are removed; the trees of o
 - Still to do: walk_check (stats, forms, counts), terra_arena_page_index (pages: keys, chunks), printer census, graph_dump encoded (4-byte buffer, decide), pair depth (bounded level).
 - Share when the cases pass; proof with fast_check on those cases only.
 - graph_part way: counted from the longest place, PASS, shared (WIP). Opus's revised rulings: named counters (kernel_lines_check stats, pair census 0-31, running state_a/state_b) are NOT rewritten: false findings, to coder. Ceilings to mend: pair census from 32 and 96 (grow), kernel_lines_check table (96) and texts (48) (counted or grown).
+
+## Form gate: per-finding plan (22 December, after graph_part cc7d6ac0a)
+- graph_dump encoded [4]char: UTF-8 code point is at most 4 bytes (a fixed property of the encoding): FALSE finding, to coder; not edited.
+- running state_a/state_b, kernel_lines_check stats, walk_check stats: named counters = fixed place per named thing: FALSE, to coder; not edited.
+- pair census 0-31 counts: FALSE. pair census from 32 (codes of Reader refusals) and from 96 (codes of written-text refusals): ceiling; the last place holds the others (lines 1276-1278): GROW, one method for both (builder.lm2:35-43 doubling idiom). Needs a record with slots/used/room (not yet done).
+- kernel_lines_check table (96)/texts (48): ceiling; refusals beyond 48 are DROPPED (line 262-264). GROW via a record (admission walk idiom: walk\grown). Not yet done.
+- walk_check forms (32) / counts (32): distinct forms, filled up to stats[15], no growth. GROW via a record. Not yet done.
+- printer census (104): check (likely as pair census).
+- terra_arena_page_index pages keys/chunks (16, mask 15, probe up to 128): the size IS the subject of the test (hash mask, distance). QUESTION to Opus.
+- pair depth (line 799, 814: depth >= 2): the two-level layout of the TYPE description (spec, line 801). QUESTION to Opus: display depth, not storage.
+- squares literal :[4]char, grid :[2][3]int: tests about the form (line 5): STAY (as Opus ruled for places and losses).
+- p0_right_tail pending: check (gate list put it there by file header offset).

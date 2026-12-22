@@ -1,0 +1,376 @@
+include: "<stddef.h>"
+
+# The new reader over every line of the kernel's own sources (the modules of kernel/ and tests/ that the environment names, as the census takes them): each line is read alone,
+# without its indent, in an arena of its own for the file, so that what a line needs of the forms shows apart from the levels. A line that is only a comment or a fence of dashes
+# is passed over. The answer is how many lines the reader reads, and, for each refusal (its code and its words), how many lines it refuses and the first four of them with their
+# place. A line that the reader reads is checked as a tree: each Structure inside another has it as its parent, an operation (a Structure named by a sign of the table) has no
+# empty operand and the number of operands that its sign allows. A line that a bracket carries over to the next lines is refused (the reader does not write that form yet).
+# After the lines of a file, the file is read whole, as the reader will read it: counted as read (and its tree checked), or refused, with the file, its code, its words and its place.
+# Stage 1b: on every graph that is read and sound the pass of Builder is run after the reader, and the graph is printed before it and after it: the pass must change nothing, since the
+# reader does what it does as the lists close, except that it leaves a number as written where the number is an operand (its TYPE is for the operation or the place to give), which the
+# pass types: that is counted apart, and nothing else may change. The graphs on which it changes something else, or on which it fails, are counted, the first four of the lines with their place.
+KernelLinesCheck:
+    import: @layout
+    return: int
+    run:
+        root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        modules :@char Platform\name\environment("LMX_KERNEL_TEST_MODULES")
+        if: root = 0 || modules = 0
+            return: 1
+        table :@size_t (cast: (@size_t) Memory\count_size\allocate(96U sizeof(size_t)))
+        texts :@@char (cast: (@@char) Memory\count_size\allocate(48U sizeof(@)))
+        stats :@size_t (cast: (@size_t) Memory\count_size\allocate(20U sizeof(size_t)))
+        capacity :size_t 48U
+        if: table = 0 || texts = 0 || stats = 0
+            return: 2
+        Memory\destination_value_count\fill(table 0 capacity * 2U * sizeof(size_t))
+        Memory\destination_value_count\fill(stats 0 20U * sizeof(size_t))
+        size_t: at := 0U, files := 0U
+        while: modules[at] != 0
+            end :size_t at
+            while: modules[end] != 0 && modules[end] != ';'
+                end := end + 1U
+            path :@char (cast: (@char) Memory\count_size\allocate(end - at + 1U 1U))
+            if: path = 0
+                return: 2
+            Memory\destination_source_count\copy(path modules + at end - at)
+            path[end - at] := 0
+            size :size_t 0U
+            source :@char TestFile\root_path_out_count\read(root path @size)
+            if: source != 0
+                # the tables grow before a file is read: one refusal makes one row at most per line, so the lines of the file are counted (CORE 0.1: sizes come from counts)
+                lines :size_t 1U
+                scan :size_t 0U
+                while: size > scan
+                    if: source[scan] = (cast: (char) 10)
+                        lines := lines + 1U
+                    scan := scan + 1U
+                if: capacity < stats[2] + lines
+                    wider :size_t 0U
+                    wider := capacity
+                    while: wider < stats[2] + lines
+                        wider := wider * 2U
+                    grown_table :@size_t (cast: (@size_t) Memory\count_size\allocate(wider * 2U, sizeof(size_t)))
+                    grown_texts :@@char (cast: (@@char) Memory\count_size\allocate(wider, sizeof(@)))
+                    if: grown_table = 0 || grown_texts = 0
+                        return: 2
+                    Memory\destination_value_count\fill(grown_table 0 wider * 2U * sizeof(size_t))
+                    row :size_t 0U
+                    while: row < stats[2]
+                        grown_table[row] := table[row]
+                        grown_table[wider + row] := table[capacity + row]
+                        grown_texts[row] := texts[row]
+                        row := row + 1U
+                    Memory\address\free(table)
+                    Memory\address\free(texts)
+                    table := grown_table
+                    texts := grown_texts
+                    capacity := wider
+                if: KernelLinesCheck\source_size_path_table_texts_stats_to_int\file(source size path table texts stats capacity) != 0
+                    return: 3
+                if: KernelLinesCheck\source_size_path_stats_to_int\whole(source size path stats) != 0
+                    return: 3
+                Memory\address\free(source)
+                files := files + 1U
+            Memory\address\free(path)
+            at := end
+            if: modules[at] = ';'
+                at := at + 1U
+        Platform\text_code\line("files" (cast: (int) files))
+        Platform\text_code\line("lines read alone" (cast: (int) stats[0]))
+        Platform\text_code\line("read" (cast: (int) stats[1]))
+        Platform\text_code\line("refused" (cast: (int) (stats[0] - stats[1])))
+        Platform\text_code\line("trees checked, sound" (cast: (int) stats[4]))
+        Platform\text_code\line("trees with a Structure that is not its parent's child" (cast: (int) stats[5]))
+        Platform\text_code\line("trees with an empty operand in an operation" (cast: (int) stats[6]))
+        Platform\text_code\line("trees with an operation of a number of operands its sign does not allow" (cast: (int) stats[7]))
+        Platform\text_code\line("nodes checked" (cast: (int) stats[8]))
+        Platform\text_code\line("files read whole" (cast: (int) stats[9]))
+        Platform\text_code\line("files refused whole" (cast: (int) stats[10]))
+        Platform\text_code\line("files read whole with a tree that is not sound" (cast: (int) stats[11]))
+        Platform\text_code\line("lines on which a pass of Builder after the reader still changes the graph" (cast: (int) stats[12]))
+        Platform\text_code\line("lines on which that pass fails" (cast: (int) stats[13]))
+        Platform\text_code\line("files on which a pass of Builder after the reader still changes the graph" (cast: (int) stats[14]))
+        Platform\text_code\line("files on which that pass fails" (cast: (int) stats[15]))
+        Platform\text_code\line("lines on which the pass of Builder types a number that the reader left as written, and changes nothing else" (cast: (int) stats[16]))
+        Platform\text_code\line("files on which the pass of Builder types a number that the reader left as written, and changes nothing else" (cast: (int) stats[17]))
+        size_t: key := 0U
+        while: key < stats[2]
+            Platform\text_code\line(texts[key] (cast: (int) table[key]))
+            Platform\text_code\line("  lines refused so" (cast: (int) table[capacity + key]))
+            key := key + 1U
+        return: 0
+    ---
+    arena_structure_to_int:
+        arena :@KernelArena
+        root :@KernelLmx
+        return: int
+        # Stage 1b: whether the pass of Builder over the graph that the reader left changes it: 0 where it changes nothing, 1 where the printed graph is not the same after the pass, 2 where the
+        # pass or the printing fails, 3 where the only change is that the pass types a number that the reader left as written (a number is an operand: the reader keeps its digits, and its TYPE
+        # is for the operation or the place to give). The graph is printed twice, as it is and with the marks of the numbers that stay as written, before the pass and after it; the first two
+        # must be the same (the old measure, which must stay 0), and where only the marked ones differ, a number was typed. The graph is the pass's afterwards.
+        pass:
+            before :@char GraphDump\arena_structure\print(arena root)
+            marked :@char GraphDump\arena_structure\print_marked(arena root)
+            if: before = 0 || marked = 0
+                Memory\address\free(before)
+                Memory\address\free(marked)
+                return: 2
+            if: Builder\arena_root\graph(arena root) != 0
+                Memory\address\free(before)
+                Memory\address\free(marked)
+                return: 2
+            after :@char GraphDump\arena_structure\print(arena root)
+            marked_after :@char GraphDump\arena_structure\print_marked(arena root)
+            result :int 1
+            if: after = 0 || marked_after = 0
+                result := 2
+            else:
+                if: Memory\text\measure(before) = Memory\text\measure(after) && Memory\left_right_count\compare(before after Memory\text\measure(before)) = 0
+                    result := 0
+                    if: Memory\text\measure(marked) != Memory\text\measure(marked_after) || Memory\left_right_count\compare(marked marked_after Memory\text\measure(marked)) != 0
+                        result := 3
+            Memory\address\free(before)
+            Memory\address\free(marked)
+            Memory\address\free(after)
+            Memory\address\free(marked_after)
+            return: result
+    ---
+    source_size_path_stats_to_int:
+        source :@char
+        size :size_t
+        path :@char
+        stats :@size_t
+        return: int
+        # one file read whole in an arena of its own: counted as read, its tree checked as the lines' trees are, or refused: the file, the words and the code, the line and the column of
+        # the first eighty files refused
+        whole:
+            own :@KernelArena Arena\chunk_size\create(4096U)
+            if: own = 0 || Types\arena_to_int\start(own) != 0
+                return: 2
+            document :@P0Document Reader\arena_source_count\read(own source size)
+            if: document = 0
+                return: 5
+            if: document\code = 0
+                stats[9] := stats[9] + 1U
+                size_t: sign_count := 0U
+                signs :@ExpressionSign Operations\arena_to_ref_sign\table(own @sign_count)
+                counted :@size_t (cast: (@size_t) Memory\count_size\allocate(12U sizeof(size_t)))
+                if: signs = 0 || counted = 0
+                    return: 2
+                Memory\destination_value_count\fill(counted 0 12U * sizeof(size_t))
+                counted[3] := sign_count
+                kind :int KernelLinesCheck\arena_value_signs_stats_to_int\check(own document\root signs counted)
+                if: kind != 0
+                    stats[11] := stats[11] + 1U
+                    if: stats[11] <= 10U
+                        Platform\text_code\line("whole file, tree violation" kind)
+                        Platform\text\line(path)
+                else:
+                    changed :int KernelLinesCheck\arena_structure_to_int\pass(own document\root)
+                    if: changed = 3
+                        stats[17] := stats[17] + 1U
+                        changed := 0
+                    if: changed != 0
+                        stats[13U + changed] := stats[13U + changed] + 1U
+                        if: stats[13U + changed] <= 4U
+                            Platform\text_code\line("whole file, a pass of Builder changes it or fails" changed)
+                            Platform\text\line(path)
+                Memory\address\free(counted)
+                Memory\address\free(signs)
+            else:
+                stats[10] := stats[10] + 1U
+                if: stats[10] <= 80U
+                    Platform\text_code\line("whole file refused" document\code)
+                    Platform\text\line(path)
+                    Platform\text_code\line(document\message (cast: (int) document\line))
+                    Platform\text_code\line("column" (cast: (int) document\column))
+            Parser\document\close(document)
+            Arena\arena\release(own)
+            return: 0
+    ---
+    source_size_path_table_texts_stats_to_int:
+        source :@char
+        size :size_t
+        path :@char
+        table :@size_t
+        texts :@@char
+        stats :@size_t
+        capacity :size_t
+        return: int
+        # every line of one file
+        file:
+            own :@KernelArena Arena\chunk_size\create(4096U)
+            if: own = 0 || Types\arena_to_int\start(own) != 0
+                return: 2
+            size_t: i := 0U, number := 0U, sign_count := 0U
+            signs :@ExpressionSign Operations\arena_to_ref_sign\table(own @sign_count)
+            if: signs = 0
+                return: 2
+            stats[3] := sign_count
+            while: i < size
+                e :size_t i
+                while: e < size && source[e] != '\n'
+                    e := e + 1U
+                number := number + 1U
+                size_t: from := i, stop := e
+                while: from < stop && (source[from] = ' ' || source[from] = '\t')
+                    from := from + 1U
+                while: stop > from && (source[stop - 1U] = '\r' || source[stop - 1U] = ' ' || source[stop - 1U] = '\t')
+                    stop := stop - 1U
+                counted :int (from < stop)
+                if: counted != 0 && source[from] = '#' && (from + 1U = stop || source[from + 1U] = ' ' || source[from + 1U] = '\t')
+                    counted := 0
+                if: counted != 0 && stop - from >= 3U && source[from] = '-' && source[from + 1U] = '-' && source[from + 2U] = '-'
+                    counted := 0
+                if: counted != 0
+                    stats[0] := stats[0] + 1U
+                    if: KernelLinesCheck\own_source_from_stop_path_number_table_texts_stats_signs_to_int\one(own source from stop path number table texts stats signs capacity) != 0
+                        return: 4
+                i := e + 1U
+            Memory\address\free(signs)
+            Arena\arena\release(own)
+            return: 0
+    ---
+    own_source_from_stop_path_number_table_texts_stats_signs_to_int:
+        own :@KernelArena
+        source :@char
+        size_t: from stop
+        path :@char
+        number :size_t
+        table :@size_t
+        texts :@@char
+        stats :@size_t
+        signs :@ExpressionSign
+        capacity :size_t
+        return: int
+        # one line read alone: counted as read, or under its refusal (the code and the words); the first four of each kind are printed with the file and the line
+        one:
+            document :@P0Document Reader\arena_source_count\read(own source + from stop - from)
+            if: document = 0
+                return: 5
+            if: document\code = 0
+                stats[1] := stats[1] + 1U
+                kind :int KernelLinesCheck\arena_value_signs_stats_to_int\check(own document\root signs stats)
+                if: kind = 0
+                    stats[4] := stats[4] + 1U
+                    changed :int KernelLinesCheck\arena_structure_to_int\pass(own document\root)
+                    if: changed = 3
+                        stats[16] := stats[16] + 1U
+                        changed := 0
+                    if: changed != 0
+                        stats[11U + changed] := stats[11U + changed] + 1U
+                        if: stats[11U + changed] <= 4U
+                            Platform\text_code\line("a pass of Builder changes it or fails" changed)
+                            Platform\text_code\line(path (cast: (int) number))
+                            moved :@char (cast: (@char) Memory\count_size\allocate(stop - from + 1U 1U))
+                            if: moved != 0
+                                Memory\destination_source_count\copy(moved source + from stop - from)
+                                moved[stop - from] := 0
+                                Platform\text\line(moved)
+                                Memory\address\free(moved)
+                else:
+                    stats[4U + kind] := stats[4U + kind] + 1U
+                    if: stats[4U + kind] <= 4U
+                        Platform\text_code\line("tree violation" kind)
+                        Platform\text_code\line(path (cast: (int) number))
+                        seen :@char (cast: (@char) Memory\count_size\allocate(stop - from + 1U 1U))
+                        if: seen != 0
+                            Memory\destination_source_count\copy(seen source + from stop - from)
+                            seen[stop - from] := 0
+                            Platform\text\line(seen)
+                            Memory\address\free(seen)
+                Parser\document\close(document)
+                return: 0
+            key :size_t 0U
+            found :int 0
+            while: key < stats[2] && found = 0
+                if: table[key] = (cast: (size_t) document\code) && Memory\text\measure(texts[key]) = Memory\text\measure(document\message) && Memory\left_right_count\compare(texts[key] document\message Memory\text\measure(document\message)) = 0
+                    found := 1
+                else:
+                    key := key + 1U
+            if: found = 0
+                if: capacity <= stats[2]
+                    Parser\document\close(document)
+                    return: 7
+                size :size_t Memory\text\measure(document\message)
+                copy :@char (cast: (@char) Memory\count_size\allocate(size + 1U 1U))
+                if: copy = 0
+                    return: 6
+                Memory\destination_source_count\copy(copy document\message size)
+                copy[size] := 0
+                table[stats[2]] := (cast: (size_t) document\code)
+                texts[stats[2]] := copy
+                key := stats[2]
+                stats[2] := stats[2] + 1U
+            table[capacity + key] := table[capacity + key] + 1U
+            if: table[capacity + key] <= 4U
+                Platform\text_code\line(document\message document\code)
+                Platform\text_code\line(path (cast: (int) number))
+                shown :@char (cast: (@char) Memory\count_size\allocate(stop - from + 1U 1U))
+                if: shown != 0
+                    Memory\destination_source_count\copy(shown source + from stop - from)
+                    shown[stop - from] := 0
+                    Platform\text\line(shown)
+                    Memory\address\free(shown)
+            Parser\document\close(document)
+            return: 0
+    ---
+    arena_value_signs_stats_to_int:
+        arena :@KernelArena
+        value :@KernelLmx
+        signs :@ExpressionSign
+        stats :@size_t
+        return: int
+        # a tree that the reader wrote, checked: 1 where a Structure inside another has not it as its parent, 2 where an operation (a Structure named by a sign of the table) has an
+        # empty operand, 3 where it has a number of operands its sign does not allow (an infix sign takes two, a prefix-only sign one, a sign with both uses one or two, the
+        # question mark three, the step one or more); 0 where the tree is sound
+        check:
+            stats[8] := stats[8] + 1U
+            slots :@@ (cast: (@@) value\storage)
+            name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) value))
+            row :@ExpressionSign 0
+            size_t: k := 0U, i := 0U
+            while: name != 0 && k < stats[3]
+                if: signs[k]\name = name
+                    row := signs + k
+                k := k + 1U
+            count :size_t length(value)
+            absent :@KernelLmx Types\arena_to_ref_lmx\absent_pointer(arena)
+            structure :@KernelLmx Types\arena_to_ref_lmx\structure(arena)
+            question :@KernelLmx Names\arena_bytes_count\intern(arena "?:" 2U)
+            step :@KernelLmx Names\arena_bytes_count\intern(arena "\\" 1U)
+            at_sign :@KernelLmx Names\arena_bytes_count\intern(arena "@" 1U)
+            if: row != 0
+                allowed :int 0
+                if: name = question
+                    allowed := count = 3U
+                else:
+                    if: name = step
+                        allowed := count >= 1U
+                    else:
+                        infix :int ((row\uses & 1) != 0)
+                        prefix :int ((row\uses & 2) != 0)
+                        suffix :int ((row\uses & 4) != 0)
+                        if: count = 2U && infix != 0
+                            allowed := 1
+                        if: count = 1U && (prefix != 0 || suffix != 0)
+                            allowed := 1
+                        # a Frame headed `@:` (`@: context place`, or alone) is no operation: its fields, none or several, are not operands of the sign
+                        if: name = at_sign && count != 1U
+                            allowed := 1
+                if: allowed = 0
+                    return: 3
+            while: i < count
+                item :@ slots[i]
+                if: row != 0 && Records\value\type_of((cast: (@byte) item)) = absent
+                    return: 2
+                if: Records\value\type_of((cast: (@byte) item)) = structure
+                    child :@KernelLmx (cast: (@KernelLmx) item)
+                    if: child\parent != value
+                        return: 1
+                    result :int KernelLinesCheck\arena_value_signs_stats_to_int\check(arena child signs stats)
+                    if: result != 0
+                        return: result
+                i := i + 1U
+            return: 0

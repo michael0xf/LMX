@@ -1,5 +1,14 @@
 # coder: my folder of the new order (the author, 20 December 2026)
 
+**Coder, 22 December, 08:30: the gate's battery (1d).** `kernel-3/tests/form_gate.lm2`: row 2 sees the trees of the day
+(`int[]: v` and `size_t[3]: v` as a composite head, `p :@ (int @x)` as the colon, the marks and a group); a composite head
+is written `[]` in a finding's path. `tools/lmx_dev/form_gate/samples/refused/row2_type_forms_read.lm2` (the directory
+comes with the removal patch): the same row in forms read today. `form-gate-judged.tsv`: `pair` census and rules,
+`parser_random` family_hits. Battery on 3ea74f6b2: 2 refused with 99 (`char@:`, `row2_type_forms` and `p2_charat`,
+waiting for fifth), 0 wrong. Kernel and tool clean with the judgements. Not judged, real: `p0_right_tail` pending (64,
+«not found» said silently past it; Haiku), `parser_random` code_hits (codes from 128 are not counted: 205, 207; helper)
+and its nodes/sign_of/vals (32), `named_through` `minus\sub` (row 1; Sonnet).
+
 **Coder, 22 December, 07:50: the removal patch of tools/, on main 335d46a37** (the cut is published).
 `patches/removal-service.patch`: apply it with `git apply` on main, with or without the files of
 `dev/k3-work/opus/removal_list.py` already gone (it deletes none of them; what it moves it adds as new files).

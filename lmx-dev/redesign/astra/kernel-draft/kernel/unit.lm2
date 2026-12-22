@@ -1,5 +1,4 @@
 include: "<stddef.h>"
-include: "<stdint.h>"
 
 # The unit of a translation made by the walk of the kernel: the methods that the calls reach from the entries of the unit,
 # each once, written as L1 text into the methods of the unit, with the declarations of the unit beside them. The loop is
@@ -32,13 +31,16 @@ Unit:
         declarations :@LowerText
         methods :@LowerText
         errors :@@KernelLmx
+        reads :@@KernelLmx
         return: int
         write:
             errors@ := 0
+            reads@ := 0
             state :@WalkState Walk\arena_to_ref_state\open(arena)
             if: state = 0
                 return: 2
             state\flat := 1
+            state\holes := 1
             state\unit := methods
             # every group of the tree but the registries, which the declarations print (as the shadow is given LMX_FLAT_GROUPS=*)
             state\groups := "*"
@@ -98,11 +100,27 @@ Unit:
                 # an exit that is not 0 (the lead). The stub of a test is the one exception: it stands in the unit for the method, and the texts are wanted
                 if: state\stub = 0 && length(state\refused) != 0U
                     outcome := 1
+            if: outcome = 0 && main_text != 0 && Unit\state_text_head_to_int\fill(state main_text 0) != 0
+                outcome := 2
             if: outcome = 0 && main_text != 0
                 if: LowerOut\text_bytes_count_to_int\add(methods main_text\bytes main_text\used) != 0
                     outcome := 2
             if: main_text != 0
                 LowerOut\text_to_int\release(main_text)
+            # no hole is left in the unit; the reads of the graph are the Array of the walk's records
+            if: outcome = 0
+                left :size_t 0U
+                while: left < methods\used && methods\bytes[left] != '\001'
+                    left := left + 1U
+                if: left < methods\used
+                    outcome := 2
+            if: outcome = 0
+                listed :@KernelLmx RuntimeRecords\arena_parent_count\create_array(arena 0 state\read_count)
+                if: listed = 0
+                    outcome := 2
+                if: listed != 0 && state\read_count != 0U
+                    Memory\destination_source_count\copy((cast: (@byte) listed\storage) (cast: (@byte) state\reads) state\read_count * sizeof(@))
+                reads@ := listed
             if: outcome = 0 && declarations != 0 && root != 0
                 # the declarations of the unit for the target the kernel was built for (the group Target, kernel/target.lm2), as the shadow's driver and LowerPlan
                 # write them: both writers take as their holder the root that holds the include lines and the registries, here the root of the one text. The include
@@ -485,13 +503,31 @@ Unit:
                 state\group := group
                 outcome :int Unit\state_list_key_to_int\visit(state node made\bytes 0U)
                 if: outcome = 0
+                    state\writing := done
                     outcome := Unit\state_slot_key_to_int\block(state members + member made\bytes)
+                    state\writing := 0U
                 LowerOut\text_to_int\release(made)
                 LowerOut\text_to_int\release(groupkey)
                 if: outcome != 0
                     return: outcome
-            # the pointer to the graph is given to the methods that need it: a hidden formal, the first one (UnitGraph, below)
-            if: Unit\state_sinks_to_int\formals(state gnodes gsinks entry_kind groups r0sink) != 0
+            # the pointer to the graph is given to the methods that need it: the closure over the records, then the holes of each text are filled (the formal is the first one)
+            if: Unit\state_sinks_to_int\needs(state gnodes entry_kind groups) != 0
+                return: 1
+            holed :size_t 0U
+            while: holed < groups
+                if: gsinks[holed] != 0
+                    heading :int 0
+                    if: entry_kind[holed] = 0
+                        member :@KernelLmx (cast: (@KernelLmx) gnodes[holed])
+                        number :size_t 1U
+                        while: number < state\reads_graph_room && heading = 0
+                            if: state\reads_graph[number] != 0 && (cast: (@byte) ((cast: (@KernelLmx) state\reach[number - 1U])\parent)) = (cast: (@byte) member)
+                                heading := 1
+                            number := number + 1U
+                    if: Unit\state_text_head_to_int\fill(state (cast: (@LowerText) gsinks[holed]) heading) != 0
+                        return: 1
+                holed := holed + 1U
+            if: r0sink != 0 && Unit\state_text_head_to_int\fill(state r0sink 0) != 0
                 return: 1
             Memory\address\free(entry_kind)
             # the groups put together by module
@@ -529,183 +565,106 @@ Unit:
             Memory\address\free(gsinks)
             return: 0
     ---
-    # THE POINTER TO THE GRAPH is a local of R0, passed down only where it is needed (dev/k3-actors/fable/GRAPH-POINTER-20261221.md, points 1 and 2; CORE.md:66, :71, :205-208): a group needs it where the
-    # text of one of its methods reads the graph (the local lm0_graph) or calls a method of a group that needs it. One pass over the texts of the groups: it takes the closure, gives the formal
-    # `lm0_graph :@KernelLmx` to the header of each such group (never to an entry, which makes it from its lexical, nor to R0, which declares it) and the actual to each call. The address of a method
-    # that needs it cannot be handed over (it is refused: at a general entry the walk hands over the entry instead). 0 where it is done, 1 where it cannot be
+    # THE POINTER TO THE GRAPH is a local of R0, passed down only where it is needed (dev/k3-actors/fable/GRAPH-POINTER-20261221.md, points 1 and 2; CORE.md:66, :71, :205-208). The facts are the
+    # walk's records, never the text: a method that reads the graph, and the calls (by the numbers of the methods, their places in reach). A group needs the pointer where one of its methods reads or calls
+    # into a group that needs it (the closure over the records), and then every method of it takes it, for its header is the group's. Afterwards reads_graph says for each method number whether it needs
+    # it. 0 where it is done, 1 where memory is short
     state_sinks_to_int:
         state :@WalkState
         gnodes :@@
-        gsinks :@@
         entry_kind :@char
         groups :size_t
-        r0sink :@LowerText
         return: int
-        formals:
-            arena :@KernelArena state\arena
-            slots :size_t 65536U
-            keys :@@ (cast: (@@) Memory\count_size\allocate(slots sizeof(size_t)))
-            owners :@size_t (cast: (@size_t) Memory\count_size\allocate(slots sizeof(size_t)))
+        needs:
+            count :size_t state\reach_count + 1U
+            group_of :@size_t (cast: (@size_t) Memory\count_size\allocate(count sizeof(size_t)))
             need :@char (cast: (@char) Memory\count_size\allocate(groups + 1U 1U))
-            edge_room :size_t 131072U
-            edge_from :@size_t (cast: (@size_t) Memory\count_size\allocate(edge_room sizeof(size_t)))
-            edge_to :@size_t (cast: (@size_t) Memory\count_size\allocate(edge_room sizeof(size_t)))
-            if: keys = 0 || owners = 0 || need = 0 || edge_from = 0 || edge_to = 0
+            needy :@char (cast: (@char) Memory\count_size\allocate(count 1U))
+            if: group_of = 0 || need = 0 || needy = 0
                 return: 1
-            # the C name of every method of the work list, with the group that holds it
-            size_t: at := 0U, g := 0U, h := 0U
-            while: at < state\reach_count
-                method :@KernelLmx (cast: (@KernelLmx) state\reach[at])
-                at := at + 1U
+            size_t: n := 1U, g := 0U
+            while: n < count
+                method :@KernelLmx (cast: (@KernelLmx) state\reach[n - 1U])
                 g := 0U
                 while: g < groups && (entry_kind[g] != 0 || (cast: (@byte) gnodes[g]) != (cast: (@byte) method\parent))
                     g := g + 1U
-                if: g = groups
-                    continue
-                named :@LowerText LowerOut\to_ref_text\new()
-                if: named = 0
-                    return: 1
-                kept :@KernelLmx state\callee
-                state\callee := method
-                written :int Walk\state_slot_text_to_int\named_path(state 0 named)
-                state\callee := kept
-                if: written != 0
-                    return: 1
-                key :@KernelLmx Names\arena_bytes_count\intern(arena named\bytes named\used)
-                LowerOut\text_to_int\release(named)
-                if: key = 0
-                    return: 1
-                h := ((cast: (size_t) (cast: (uintptr_t) key)) >> 4U) & (slots - 1U)
-                while: keys[h] != 0 && (cast: (@byte) keys[h]) != (cast: (@byte) key)
-                    h := (h + 1U) & (slots - 1U)
-                keys[h] := (cast: (@) key)
-                owners[h] := g
-            # the reads of the graph and the calls of each text (the last one, at `groups`, is R0's, which needs no formal)
-            edges :size_t 0U
-            g := 0U
-            while: g <= groups
-                text :@LowerText r0sink
-                if: g < groups
-                    text := (cast: (@LowerText) gsinks[g])
-                size_t: from := 0U, end := 0U
-                while: text != 0 && from < text\used
-                    from := Unit\text_index_to_size_t\word(text from @end)
-                    if: from >= text\used
-                        break
-                    if: end - from = 9U && Memory\left_right_count\compare(text\bytes + from "lm0_graph" 9U) = 0
-                        if: g < groups && entry_kind[g] = 0
-                            need[g] := 1
-                    else:
-                        if: end < text\used && text\bytes[end] = '('
-                            called :@KernelLmx Names\arena_bytes_count\intern(arena text\bytes + from end - from)
-                            h := ((cast: (size_t) (cast: (uintptr_t) called)) >> 4U) & (slots - 1U)
-                            while: keys[h] != 0 && (cast: (@byte) keys[h]) != (cast: (@byte) called)
-                                h := (h + 1U) & (slots - 1U)
-                            if: keys[h] != 0 && g < groups && (edges = 0U || edge_from[edges - 1U] != g || edge_to[edges - 1U] != owners[h])
-                                if: edges >= edge_room
-                                    return: Walk\state_form_to_int\note(state "graph_edges")
-                                edge_from[edges] := g
-                                edge_to[edges] := owners[h]
-                                edges := edges + 1U
-                    from := end
-                g := g + 1U
-            # a group that calls a group that needs the graph needs it
+                group_of[n] := g
+                if: g < groups && n < state\reads_graph_room && state\reads_graph[n] != 0
+                    need[g] := 1
+                n := n + 1U
             changed :int 1
             while: changed != 0
                 changed := 0
                 e :size_t 0U
-                while: e < edges
-                    if: need[edge_to[e]] != 0 && need[edge_from[e]] = 0 && entry_kind[edge_from[e]] = 0
-                        need[edge_from[e]] := 1
+                while: e < state\call_count
+                    size_t: from := group_of[state\call_from[e]], to := group_of[state\call_to[e]]
+                    if: from < groups && to < groups && need[to] != 0 && need[from] = 0
+                        need[from] := 1
                         changed := 1
                     e := e + 1U
-            # the texts with the formal and the actuals
-            g := 0U
-            while: g <= groups
-                old :@LowerText r0sink
-                if: g < groups
-                    old := (cast: (@LowerText) gsinks[g])
-                if: old = 0
-                    g := g + 1U
-                    continue
-                made :@LowerText LowerOut\to_ref_text\new()
-                if: made = 0
-                    return: 1
-                size_t: from := 0U, end := 0U, copied := 0U, breaks := 0U
-                # the formal is the first line of the header, after the line of the module and the line of the group
+            n := 1U
+            while: n < count
+                g := group_of[n]
                 if: g < groups && need[g] != 0
-                    while: copied < old\used && breaks < 2U
-                        if: old\bytes[copied] = '\n'
-                            breaks := breaks + 1U
-                        copied := copied + 1U
-                    if: LowerOut\text_bytes_count_to_int\add(made old\bytes copied) != 0 || LowerOut\text_word_to_int\add(made "        lm0_graph :@KernelLmx\n") != 0
-                        return: 1
-                from := copied
-                while: from < old\used
-                    from := Unit\text_index_to_size_t\word(old from @end)
-                    if: from >= old\used
-                        break
-                    known :@KernelLmx Names\arena_bytes_count\intern(arena old\bytes + from end - from)
-                    h := ((cast: (size_t) (cast: (uintptr_t) known)) >> 4U) & (slots - 1U)
-                    while: keys[h] != 0 && (cast: (@byte) keys[h]) != (cast: (@byte) known)
-                        h := (h + 1U) & (slots - 1U)
-                    if: keys[h] != 0 && need[owners[h]] != 0
-                        if: end >= old\used || old\bytes[end] != '('
-                            return: Walk\state_form_to_int\note(state "graph_address")
-                        if: LowerOut\text_bytes_count_to_int\add(made old\bytes + copied end + 1U - copied) != 0 || LowerOut\text_word_to_int\add(made "lm0_graph") != 0
-                            return: 1
-                        if: end + 1U >= old\used || old\bytes[end + 1U] != ')'
-                            if: LowerOut\text_word_to_int\add(made ", ") != 0
-                                return: 1
-                        copied := end + 1U
-                    from := end
-                if: copied < old\used && LowerOut\text_bytes_count_to_int\add(made old\bytes + copied old\used - copied) != 0
-                    return: 1
-                # the text is written into the sink that the assembly reads
-                old\used := 0U
-                if: LowerOut\text_bytes_count_to_int\add(old made\bytes made\used) != 0
-                    return: 1
-                LowerOut\text_to_int\release(made)
-                g := g + 1U
-            Memory\address\free(keys)
-            Memory\address\free(owners)
+                    needy[n] := 1
+                n := n + 1U
+            Memory\address\free(state\reads_graph)
+            state\reads_graph := needy
+            state\reads_graph_room := count
+            Memory\address\free(group_of)
             Memory\address\free(need)
-            Memory\address\free(edge_from)
-            Memory\address\free(edge_to)
             return: 0
     ---
-    text_index_to_size_t:
+    # the holes of one text filled from the records: a call of a method that needs the pointer gets it first (lm0_graph); an address of such a method cannot be handed over (at a general entry the walk
+    # hands over the entry instead); the hole of a group's header (\001 H \001) gets the formal where head is 1. A mark that is no hole is refused aloud, so that none reaches the C. 0, or 1
+    state_text_head_to_int:
+        state :@WalkState
         text :@LowerText
-        index :size_t
-        end :@size_t
-        return: size_t
-        # the start of the next word of the text from index, outside a quoted literal: a name of letters, digits and _ that does not begin with a digit; end@ is after it. text\used where there is none
-        word:
-            at :size_t index
+        head :int
+        return: int
+        fill:
+            made :@LowerText LowerOut\to_ref_text\new()
+            if: made = 0
+                return: 1
+            size_t: at := 0U, copied := 0U
             while: at < text\used
-                symbol :char text\bytes[at]
-                if: symbol = '"' || symbol = '\''
-                    at := at + 1U
-                    while: at < text\used && text\bytes[at] != symbol
-                        if: text\bytes[at] = '\\'
-                            at := at + 1U
-                        at := at + 1U
+                if: text\bytes[at] != '\001'
                     at := at + 1U
                     continue
-                letter :int (cast: (int) ((symbol >= 'a' && symbol <= 'z') || (symbol >= 'A' && symbol <= 'Z') || symbol = '_'))
-                digit :int (cast: (int) (symbol >= '0' && symbol <= '9'))
-                if: letter = 0 && digit = 0
-                    at := at + 1U
+                if: at > copied && LowerOut\text_bytes_count_to_int\add(made text\bytes + copied at - copied) != 0
+                    return: 1
+                after :size_t at + 1U
+                if: after + 1U < text\used && text\bytes[after] = 'H' && text\bytes[after + 1U] = '\001'
+                    if: head != 0 && LowerOut\text_word_to_int\add(made "        lm0_graph :@KernelLmx\n") != 0
+                        return: 1
+                    at := after + 2U
+                    copied := at
                     continue
-                stop :size_t at
-                while: stop < text\used && ((text\bytes[stop] >= 'a' && text\bytes[stop] <= 'z') || (text\bytes[stop] >= 'A' && text\bytes[stop] <= 'Z') || (text\bytes[stop] >= '0' && text\bytes[stop] <= '9') || text\bytes[stop] = '_')
-                    stop := stop + 1U
-                if: letter != 0
-                    end@ := stop
-                    return: at
-                at := stop
-            end@ := text\used
-            return: text\used
+                number :size_t 0U
+                while: after < text\used && text\bytes[after] >= '0' && text\bytes[after] <= '9'
+                    number := number * 10U + (cast: (size_t) (text\bytes[after] - '0'))
+                    after := after + 1U
+                if: after >= text\used || text\bytes[after] != '\001' || number = 0U || number >= state\reads_graph_room
+                    return: Walk\state_form_to_int\note(state "graph_mark")
+                after := after + 1U
+                if: state\reads_graph[number] != 0
+                    if: after >= text\used || text\bytes[after] != '('
+                        return: Walk\state_form_to_int\note(state "graph_address")
+                    if: LowerOut\text_word_to_int\add(made "(lm0_graph") != 0
+                        return: 1
+                    after := after + 1U
+                    if: after >= text\used || text\bytes[after] != ')'
+                        if: LowerOut\text_word_to_int\add(made ", ") != 0
+                            return: 1
+                at := after
+                copied := after
+            if: copied < text\used && LowerOut\text_bytes_count_to_int\add(made text\bytes + copied text\used - copied) != 0
+                return: 1
+            text\used := 0U
+            if: LowerOut\text_bytes_count_to_int\add(text made\bytes made\used) != 0
+                return: 1
+            LowerOut\text_to_int\release(made)
+            return: 0
     ---
     state_name_to_int:
         state :@WalkState
@@ -897,6 +856,8 @@ Unit:
                 LowerOut\text_count_to_int\spaces(state\unit 4U)
                 Walk\state_group_text_to_int\chain(state holder state\unit)
                 LowerOut\text_word_to_int\add(state\unit ":\n")
+                if: state\holes != 0
+                    LowerOut\text_word_to_int\add(state\unit "\001H\001")
                 if: printed != 0
                     own_answer :int Walk\state_holder_text_to_int\own(state holder state\unit 8U)
                     if: own_answer != 0

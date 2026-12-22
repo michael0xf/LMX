@@ -52,6 +52,10 @@ Walk:
             Operations\list_to_int\release(state\ops)
             Walk\state_to_int\forget_scopes(state)
             Walk\state_to_int\forget_needs(state)
+            Memory\address\free(state\reads_graph)
+            Memory\address\free(state\call_from)
+            Memory\address\free(state\call_to)
+            Memory\address\free(state\reads)
             Memory\address\free(state\entries)
             Memory\address\free(state\reach)
             Memory\address\free(state\reach_table)
@@ -99,6 +103,23 @@ Walk:
             state\need_count := 0U
             state\need_room := 0U
             return: 0
+        # the call of the method in state reached_number by the method whose text is written: 0, or 1 where memory is short
+        calls:
+            if: state\call_count >= state\call_room
+                room :size_t state\call_room * 2U + 256U
+                from_made :@ Walk\address_size_to_ref\wider((cast: (@) state\call_from) state\call_count * sizeof(size_t) room * sizeof(size_t))
+                if: from_made = 0
+                    return: 1
+                state\call_from := (cast: (@size_t) from_made)
+                to_made :@ Walk\address_size_to_ref\wider((cast: (@) state\call_to) state\call_count * sizeof(size_t) room * sizeof(size_t))
+                if: to_made = 0
+                    return: 1
+                state\call_to := (cast: (@size_t) to_made)
+                state\call_room := room
+            state\call_from[state\call_count] := state\writing
+            state\call_to[state\call_count] := state\reached_number
+            state\call_count := state\call_count + 1U
+            return: 0
         # the method in state callee is put on the work list of the unit, once: the unit is the methods that the calls reach from its start, so that no method is written that no call names (flat mode); 0, 1 where
         # memory is short
         reached:
@@ -125,6 +146,7 @@ Walk:
             at :size_t (((cast: (size_t) (cast: (uintptr_t) state\callee)) >> 4U) ^ ((cast: (size_t) (cast: (uintptr_t) state\callee)) >> 17U)) & (state\reach_slots - 1U)
             while: state\reach_table[at] != 0U
                 if: (cast: (@byte) state\reach[state\reach_table[at] - 1U]) = (cast: (@byte) state\callee)
+                    state\reached_number := state\reach_table[at]
                     return: 0
                 at := (at + 1U) & (state\reach_slots - 1U)
             if: state\reach_count = state\reach_room
@@ -140,6 +162,7 @@ Walk:
             state\reach[state\reach_count] := (cast: (@) state\callee)
             state\reach_count := state\reach_count + 1U
             state\reach_table[at] := state\reach_count
+            state\reached_number := state\reach_count
             return: 0
         # whether the name that state wanted is declared where the walk looks for it, level by level from the list the statement stands in up to the method: 0 where it is declared at none; 1 where the nearest
         # level holds one declaration of it, its TYPE in state found and where it stands in state place (1 a local: a cell of a list of the CODE of the method, looked at back from the statement; 2 a place of
@@ -2244,6 +2267,47 @@ Walk:
             Memory\address\free(old)
             return: made
     ---
+    # one read of the graph the walk wrote: the numbers of its fields from the root down, depth of them, kept as an Array of size_t in the walk's arena (the facts that sys.compile answers as `reads`;
+    # a place read twice stands twice), and the method whose text is written is one that reads the graph. 0, or 1 where memory is short
+    state_path_size_to_int:
+        state :@WalkState
+        path :@size_t
+        depth :size_t
+        return: int
+        note:
+            if: state\holes = 0
+                return: 0
+            arena :@KernelArena state\arena
+            references :@KernelLmx Types\arena_to_ref_lmx\pointer_array(arena)
+            reference_fields :@KernelTypeFields (cast: (@KernelTypeFields) references\storage)
+            numbers :@KernelLmx Types\arena_element_axes\intern(arena Types\arena_to_ref_lmx\size(arena) (cast: (@KernelLmx) (reference_fields\axes)@))
+            if: numbers = 0
+                return: 1
+            one :@KernelLmx Arrays\arena_description_parent_count_source\create(arena numbers 0 depth 0)
+            if: one = 0
+                return: 1
+            Memory\destination_source_count\copy((cast: (@byte) one\storage) (cast: (@byte) path) depth * sizeof(size_t))
+            if: state\read_count >= state\read_room
+                room :size_t state\read_room * 2U + 64U
+                made :@ Walk\address_size_to_ref\wider((cast: (@) state\reads) state\read_count * sizeof(size_t) room * sizeof(size_t))
+                if: made = 0
+                    return: 1
+                state\reads := (cast: (@@) made)
+                state\read_room := room
+            state\reads[state\read_count] := (cast: (@) one)
+            state\read_count := state\read_count + 1U
+            if: state\writing = 0U
+                return: 0
+            if: state\writing >= state\reads_graph_room
+                wide :size_t state\writing * 2U + 256U
+                bytes_made :@ Walk\address_size_to_ref\wider((cast: (@) state\reads_graph) state\reads_graph_room wide)
+                if: bytes_made = 0
+                    return: 1
+                state\reads_graph := (cast: (@char) bytes_made)
+                state\reads_graph_room := wide
+            state\reads_graph[state\writing] := 1
+            return: 0
+    ---
     state_owner_to_int:
         state :@WalkState
         owner :@KernelLmx
@@ -2331,10 +2395,12 @@ Walk:
             if: table\edge_count >= table\edge_room
                 room :size_t table\edge_room * 2U + 32U
                 targets :@ Walk\address_size_to_ref\wider((cast: (@) table\targets) table\edge_count * sizeof(size_t) room * sizeof(size_t))
-                nexts :@ Walk\address_size_to_ref\wider((cast: (@) table\nexts) table\edge_count * sizeof(size_t) room * sizeof(size_t))
-                if: targets = 0 || nexts = 0
+                if: targets = 0
                     return: 1
                 table\targets := (cast: (@size_t) targets)
+                nexts :@ Walk\address_size_to_ref\wider((cast: (@) table\nexts) table\edge_count * sizeof(size_t) room * sizeof(size_t))
+                if: nexts = 0
+                    return: 1
                 table\nexts := (cast: (@size_t) nexts)
                 table\edge_room := room
             table\targets[table\edge_count] := target
@@ -2385,21 +2451,34 @@ Walk:
                 room :size_t table\node_room * 2U + 16U
                 old :size_t table\node_count
                 words :size_t table\words
+                # each new address is stored as soon as it is made (the old one is given back by the growth): a failure leaves a whole table, and the room grows at the end
                 nodes :@ Walk\address_size_to_ref\wider((cast: (@) table\nodes) old * sizeof(size_t) room * sizeof(size_t))
-                masks :@ Walk\address_size_to_ref\wider((cast: (@) table\masks) old * words * sizeof(size_t) room * words * sizeof(size_t))
-                closure :@ Walk\address_size_to_ref\wider((cast: (@) table\closure) old * words * sizeof(size_t) room * words * sizeof(size_t))
-                flags :@ Walk\address_size_to_ref\wider((cast: (@) table\flags) old room)
-                first :@ Walk\address_size_to_ref\wider((cast: (@) table\first) old * sizeof(size_t) room * sizeof(size_t))
-                queue :@ Walk\address_size_to_ref\wider((cast: (@) table\queue) old * sizeof(size_t) room * sizeof(size_t))
-                seen :@ Walk\address_size_to_ref\wider((cast: (@) table\seen) old room)
-                if: nodes = 0 || masks = 0 || closure = 0 || flags = 0 || first = 0 || queue = 0 || seen = 0
+                if: nodes = 0
                     return: 1
                 table\nodes := (cast: (@@) nodes)
+                masks :@ Walk\address_size_to_ref\wider((cast: (@) table\masks) old * words * sizeof(size_t) room * words * sizeof(size_t))
+                if: masks = 0
+                    return: 1
                 table\masks := (cast: (@size_t) masks)
+                closure :@ Walk\address_size_to_ref\wider((cast: (@) table\closure) old * words * sizeof(size_t) room * words * sizeof(size_t))
+                if: closure = 0
+                    return: 1
                 table\closure := (cast: (@size_t) closure)
+                flags :@ Walk\address_size_to_ref\wider((cast: (@) table\flags) old room)
+                if: flags = 0
+                    return: 1
                 table\flags := (cast: (@char) flags)
+                first :@ Walk\address_size_to_ref\wider((cast: (@) table\first) old * sizeof(size_t) room * sizeof(size_t))
+                if: first = 0
+                    return: 1
                 table\first := (cast: (@size_t) first)
+                queue :@ Walk\address_size_to_ref\wider((cast: (@) table\queue) old * sizeof(size_t) room * sizeof(size_t))
+                if: queue = 0
+                    return: 1
                 table\queue := (cast: (@size_t) queue)
+                seen :@ Walk\address_size_to_ref\wider((cast: (@) table\seen) old room)
+                if: seen = 0
+                    return: 1
                 table\seen := (cast: (@char) seen)
                 table\node_room := room
             table\node_count := table\node_count + 1U
@@ -5457,6 +5536,15 @@ Walk:
             Memory\address\free(c_name)
             if: added != 0 || Walk\state_to_int\reached(state) != 0
                 return: 2
+            if: state\holes != 0 && state\flat != 0
+                # THE HOLE after the name: the mark, the callee's number, the mark. The assembly of the unit fills it: the pointer to the graph is given to the call where the callee's group needs it
+                if: LowerOut\text_char_to_int\put(text '\001') != 0 || LowerOut\text_number_to_int\write(text state\reached_number) != 0 || LowerOut\text_char_to_int\put(text '\001') != 0
+                    return: 2
+                # THE CALL is recorded for the method whose text this is, state writing: every text the walk writes for a method stays in that method (its condition lines, the values it passes, the
+                # locals at its head), R0 declares the pointer itself and an entry reaches it from its lexical, so none of the two records; an address is recorded as a call, which can only give a
+                # formal too many, and the address of a method that needs it is refused at the assembly
+                if: state\writing != 0U && Walk\state_to_int\calls(state) != 0
+                    return: 2
             return: 0
         # the actuals of the call Frame at slot, in brackets, each an expression, a comma and a space between them; a named actual (a pair `y := value`) is a form not written yet
         emit:
@@ -6111,6 +6199,9 @@ Walk:
                 return: 2
             state\callee := 0
             # each step: the number of the field in the Structure the reads have reached; the first is the one next to the root. The owner and its parents are climbed once for each step
+            path :@size_t (cast: (@size_t) Memory\count_size\allocate(depth sizeof(size_t)))
+            if: path = 0
+                return: 2
             step :size_t 0U
             while: step < depth
                 # the step-th field from the root is the one that stands (depth - 1 - step) levels above the leaf
@@ -6125,6 +6216,7 @@ Walk:
                         child := child\parent
                         climbed := climbed + 1U
                     number := Records\arena_list_child_to_size_t\position(arena child\parent child)
+                path[step] := number
                 if: LowerOut\text_number_to_int\write(text number) != 0 || LowerOut\text_word_to_int\add(text "U, ") != 0
                     return: 2
                 # the place may be missing from the graph: the read says so loudly, with the method and the input it was made for
@@ -6139,6 +6231,10 @@ Walk:
             if: soft != 0 && (LowerOut\text_word_to_int\add(text ", (cast: (@) @lm_d") != 0 || LowerOut\text_number_to_int\write(text declared_serial) != 0 || LowerOut\text_word_to_int\add(text "))") != 0)
                 return: 2
             if: LowerOut\text_word_to_int\add(text "))@") != 0
+                return: 2
+            noted :int Walk\state_path_size_to_int\note(state path depth)
+            Memory\address\free(path)
+            if: noted != 0
                 return: 2
             return: 0
         # the NODE of a Structure of the source in the graph of the program (not its record's value): the nested reads from the graph of the Thread down to it, `read(read(graph(current()), k0), k1)`, the node being
@@ -6170,6 +6266,9 @@ Walk:
             if: LowerOut\text_word_to_int\add(text "lm0_graph, ") != 0
                 return: 2
             state\callee := 0
+            path :@size_t (cast: (@size_t) Memory\count_size\allocate(depth sizeof(size_t)))
+            if: path = 0
+                return: 2
             step :size_t 0U
             while: step < depth
                 up :size_t depth - 1U - step
@@ -6179,6 +6278,7 @@ Walk:
                     child := child\parent
                     climbed := climbed + 1U
                 number :size_t Records\arena_list_child_to_size_t\position(arena child\parent child)
+                path[step] := number
                 if: LowerOut\text_number_to_int\write(text number) != 0 || LowerOut\text_word_to_int\add(text "U, ") != 0
                     return: 2
                 # the place may be missing from the graph: the read says so loudly, with the method and the input it was made for (state bind_callee and want_name)
@@ -6190,6 +6290,10 @@ Walk:
                     if: LowerOut\text_word_to_int\add(text ", ") != 0
                         return: 2
                 step := step + 1U
+            noted :int Walk\state_path_size_to_int\note(state path depth)
+            Memory\address\free(path)
+            if: noted != 0
+                return: 2
             return: 0
         path:
             arena :@KernelArena state\arena

@@ -128,12 +128,6 @@ Message:
                 thread\entered_from := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
                 thread\launch := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
                 thread\callback_packet := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
-                # the program's graph (see layout.lm2, ThreadFields program): the root Thread's, made where no Thread is current (the stub's), is the program's; a Thread made by a Thread has none unless one is
-                # given at its making, and none is given here: «assembling Threads together captures no foreign context» (LMX_semantics.en.md:1714), and between arenas only immutable independents are read
-                program :@KernelLmx graph
-                if: Thread\ref_lmx\current() != 0
-                    program := 0
-                thread\program := RuntimeRecords\arena_value_to_ref_ref\make(arena program)
             if: RuntimeRecords\item\complete(item) = 0
                 return: 0
             (roots\owner)@ := item

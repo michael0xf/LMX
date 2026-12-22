@@ -1,0 +1,16 @@
+include: "<stdio.h>"
+
+# a text literal that holds the byte 1 around digits comes through the assembly intact (the holes of the graph pointer are marked by that byte)
+MarkByteCheck:
+    import: @layout
+    return: int
+    run:
+        text :@char "a12b"
+        if: Memory\text\measure(text) != 6U
+            return: 1
+        if: text[0] != 97 || text[1] != 1 || text[2] != 49 || text[3] != 50 || text[4] != 1 || text[5] != 98
+            return: 2
+        head :@char "H"
+        if: Memory\text\measure(head) != 3U || head[1] != 72
+            return: 3
+        return: 0

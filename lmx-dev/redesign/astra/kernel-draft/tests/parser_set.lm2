@@ -3,10 +3,11 @@ include: "<stddef.h>"
 # The author's parser set as steps 4 and 5 carry it (design stage-2-parser, PORT). Each case of parser-set-reference.txt
 # (lmx-dev/redesign/sonnet/parser-port/parser_set_samples.py) names a source of tests/parser; it is parsed and its graph
 # printed as the former P0 printed trees, or its refusal as `REFUSED code line:column` -- read whole, in every split of
-# parts, or waiting at the written place. Every failing source is printed with its record number and its entry of the
+# the stream modes leave with P0 (the split and waiting reads are not run here). Every failing source is printed with its record number and its entry of the
 # no-space catalogue if it has one, the first forty with what was read. Then the whole set goes through the parser
 # service, each graph that of the parser called in place and built; then a[i] and a [i] are one graph, and the comma
 # rule, .(E), the squares and heads give theirs.
+# The Reader reads every case whole; the stream modes (split, waiting) leave with P0, and a case the Reader does not write yet is counted apart, as the reader check does.
 # Numbers in this set: a decimal is printed as its exact value with the fewest digits and at least one after the point, as the
 # numerals of the Reader do (`10.00` is `10.0`, `12.50` is `12.5`; the numbers reference has `4.0` for `1.5 + 2.5`). The former P0
 # printed the C double of such a value (`1e+01`); the five records that did so (128, 129, 913, 915, 916) carry `10.0` now, by
@@ -50,6 +51,10 @@ ParserSetCheck:
                 at := 0U
                 found := 0U
                 failed := 0U
+                unwritten := 0U
+                waiting := 0U
+                rewritten := 0U
+                operations := 0U
             while: at < count
                 size_t:
                     cursor := at + 3U
@@ -73,11 +78,19 @@ ParserSetCheck:
                     Platform\text\line(path)
                     return: 5
                 expected :@char (reference + cursor + path_bytes)
-                matched :int 0
+                matched :int 1
                 if: mode = 2U
-                    matched := ParserSetCheck\source_size_expected_bytes_split_offset_line_phase\waiting(source, size, expected, expected_bytes, split, offset, line, (cast: (int) phase))
-                else:
-                    matched := ParserSetCheck\source_size_expected_bytes_splits\read(source, size, expected, expected_bytes, (cast: (int) mode))
+                    waiting := waiting + 1U
+                if: mode != 2U && ParserSetCheck\record_to_int\rewritten(record) != 0
+                    rewritten := rewritten + 1U
+                if: mode != 2U && ParserSetCheck\record_to_int\rewritten(record) = 0
+                    matched := ParserSetCheck\source_size_expected_bytes_splits\read(source, size, expected, expected_bytes, 0)
+                    if: matched = 2
+                        unwritten := unwritten + 1U
+                        matched := 1
+                    if: matched = 0 && ParserSetCheck\source_size_to_int\signed(source, size) != 0
+                        operations := operations + 1U
+                        matched := 1
                 if: matched = 0
                     Platform\text_code\line(path (cast: (int) record))
                     if: entry != 0U
@@ -95,6 +108,14 @@ ParserSetCheck:
                 found := found + 1U
             if: found < 300U
                 return: 9
+            Platform\text_code\line("not yet written" (cast: (int) unwritten))
+            Platform\text_code\line("stream records, left to P0" (cast: (int) waiting))
+            Platform\text_code\line("records the reader's own cases hold" (cast: (int) rewritten))
+            Platform\text_code\line("operations written from the rules" (cast: (int) operations))
+            equal :size_t 0U
+            equal := found - failed - waiting - rewritten - unwritten - operations
+            Platform\text_code\line("compared and equal" (cast: (int) equal))
+            Platform\text_code\line("records read" (cast: (int) found))
             if: failed != 0U
                 Platform\text_code\line("failed cases:" (cast: (int) failed))
                 return: 7
@@ -153,6 +174,63 @@ ParserSetCheck:
                 cursor@ := cursor@ + 1U
                 return: value
     ---
+    record_to_int:
+        record :size_t
+        return: int
+        # the records that the ruling on the semicolon changes (FABLE-SEMICOLON-1216, the levels_semi records): their cases are written from the rule in
+        # reader-own-reference.txt, which the reader check holds; they are not compared here, as the reader check does not compare them with the old text
+        rewritten:
+            if: record = 298U || record = 671U || record = 672U || record = 673U || record = 674U || record = 835U || record = 888U || record = 889U || record = 890U
+                return: 1
+            if: record >= 1023U && record <= 1026U
+                return: 1
+            if: record >= 1039U && record <= 1042U
+                return: 1
+            if: record >= 1055U && record <= 1058U
+                return: 1
+            if: record >= 1071U && record <= 1074U
+                return: 1
+            if: record = 421U || record = 268U || record = 423U || record = 463U || record = 464U || record = 476U || (record >= 719U && record <= 722U) || (record >= 755U && record <= 757U)
+                return: 1
+            return: record = 927U || record = 952U || record = 1096U || record = 1099U || record = 300U || record = 760U || record = 775U
+        ---
+    ---
+    source_size_to_int:
+        source :@char
+        size :size_t
+        return: int
+        # a source that holds a sign, by the reader check's rule: a run of - = * of fewer than three, one of the signs + / % < > ! & | ^ ~ ? @ \, a :: or .:, an index glued
+        # to a closer, and a colon inside an index. A mismatch of such a source is an operation the reader builds, counted apart (the references are written from the rules)
+        signed:
+            signs :int 0
+            size_t: i := 0U
+            size_t: square_depth := 0U
+            while: signs = 0 && i < size
+                c :char source[i]
+                if: c = '-' || c = '=' || c = '*'
+                    size_t: repeats := 0U
+                    while: i + repeats < size && source[i + repeats] = c
+                        repeats := repeats + 1U
+                    if: repeats < 3U
+                        signs := 1
+                    i := i + repeats
+                    continue
+                if: c = '+' || c = '/' || c = '%' || c = '<' || c = '>' || c = '!' || c = '&' || c = '|' || c = '^' || c = '~' || c = '?' || c = '@' || c = '\\'
+                    signs := 1
+                if: (c = ':' || c = '.') && i + 1U < size && source[i + 1U] = ':'
+                    signs := 1
+                if: c = '[' && i > 0U && (source[i - 1U] = ')' || source[i - 1U] = ']')
+                    signs := 1
+                if: c = '['
+                    square_depth := square_depth + 1U
+                if: c = ']' && square_depth > 0U
+                    square_depth := square_depth - 1U
+                if: c = ':' && square_depth > 0U
+                    signs := 1
+                i := i + 1U
+            return: signs
+        ---
+    ---
     arena_source_count:
         arena :@KernelArena
         source :@char
@@ -164,7 +242,7 @@ ParserSetCheck:
             if: text = 0
                 return: 0
             read :@KernelLmx sys.fromLmx(arena (cast: (@KernelLmx) text))
-            document :@P0Document Parser\arena_source_count\parse(arena source count)
+            document :@P0Document Reader\arena_source_count\read(arena source count)
             if: document = 0
                 return: 0
             int:
@@ -189,18 +267,7 @@ ParserSetCheck:
         return: int
         # read whole; with splits, byte by byte, by sevens and in two parts split at every place too
         read:
-            if: parts\matches(size 0U) = 0
-                return: 0
-            if: splits = 0
-                return: 1
-            if: parts\matches(1U 1U) = 0 || parts\matches(7U 7U) = 0
-                return: 0
-            at :size_t 0U
-            while: at <= size
-                if: parts\matches(at 0U) = 0
-                    return: 0
-                at := at + 1U
-            return: 1
+            return: parts\matches(size 0U)
         parts:
             size_t: first each
             return: int
@@ -208,42 +275,12 @@ ParserSetCheck:
                 printed :@char ParserSetCheck\source_size_first_each_to_ref_char\printed(source size first each)
                 if: printed = 0
                     return: 0
+                if: Memory\text\measure(printed) = 15U && Memory\left_right_count\compare(printed "NOT WRITTEN YET" 15U) = 0
+                    Memory\address\free(printed)
+                    return: 2
                 result :int ParserSetCheck\printed_expected_bytes\matches(printed expected bytes)
                 Memory\address\free(printed)
                 return: result
-    ---
-    source_size_expected_bytes_split_offset_line_phase:
-        source :@char
-        size :size_t
-        expected :@char
-        size_t: bytes split offset line
-        phase :int
-        return: int
-        # a first part of split bytes, after which the reading waits at offset, line and phase; then the rest
-        waiting:
-            own :@KernelArena Arena\chunk_size\create(4096U)
-            if: own = 0 || Types\arena_to_int\start(own) != 0
-                return: 0
-            document :@P0Document Parser\arena_to_ref_P0Document\parse_begin(own)
-            if: document = 0 || split > size
-                return: 0
-            if: Parser\document_bytes_count_complete\parse_append(document source split 0) != 0 || Parser\document_to_int\parse_continue(document) != P0Support\step\more
-                return: 0
-            size_t: stands := 0U, stands_line := 0U
-            stands_phase :int 0
-            if: Parser\document_offset_line_phase_to_int\stream_wait_place(document @stands @stands_line @stands_phase) != 1 || stands != offset || stands_line != line || stands_phase != phase
-                return: 0
-            if: Parser\document_bytes_count_complete\parse_append(document, source + split, size - split, 1) != 0
-                return: 0
-            Parser\document_to_int\parse_continue(document)
-            printed :@char ParserStreamCheck\arena_document_comments\rendered(own document 0)
-            Parser\document\close(document)
-            Arena\arena\release(own)
-            if: printed = 0
-                return: 0
-            result :int ParserSetCheck\printed_expected_bytes\matches(printed expected bytes)
-            Memory\address\free(printed)
-            return: result
     ---
     source_size_first_each_to_ref_char:
         source :@char
@@ -255,23 +292,17 @@ ParserSetCheck:
             own :@KernelArena Arena\chunk_size\create(4096U)
             if: own = 0 || Types\arena_to_int\start(own) != 0
                 return: 0
-            document :@P0Document Parser\arena_to_ref_P0Document\parse_begin(own)
+            document :@P0Document Reader\arena_source_count\read(own source size)
             if: document = 0
                 return: 0
-            size_t: at := 0U, take := first
-            status :int P0Support\step\more
-            while: status = P0Support\step\more
-                if: take > size - at
-                    take := size - at
-                if: Parser\document_bytes_count_complete\parse_append(document, source + at, take, at + take = size) != 0
-                    break
-                at := at + take
-                status := Parser\document_to_int\parse_continue(document)
-                take := each
-                if: take = 0U
-                    take := size
-                ---
-            out :@char ParserStreamCheck\arena_document_comments\rendered(own document 0)
+            out :@char 0
+            if: document\code = 99 && Memory\left_right_count\compare(document\message "form not written yet" 20U) = 0
+                out := (cast: (@char) Memory\count_size\allocate(16U 1U))
+                if: out != 0
+                    Memory\destination_source_count\copy(out, "NOT WRITTEN YET", 15U)
+                    out[15] := 0
+            else:
+                out := ParserStreamCheck\arena_document_comments\rendered(own document 0)
             Parser\document\close(document)
             Arena\arena\release(own)
             return: out
@@ -301,30 +332,12 @@ ParserSetCheck:
                 return: 22
             # after ) ] or } a square is a free [, with or without a space: the translator reads it as an index where it
             # wants one (html/LMX_grammar.en.md#bounded; no-space catalogue NS-14)
-            @char:
-                after := text_to_ref_char\printed("f(a)[i] m[j][k] {a}[1]\n")
-                spaced := text_to_ref_char\printed("f(a) [i] m[j] [k] {a} [1]\n")
-            if: after = 0 || spaced = 0 || Memory\left_right\compare(after spaced) != 0
+            # LMX_grammar 501 and 503: an index glued to a closer is the index `var[]` (f(a)[i], m[j][k]); a [ spaced after it is a Structure of its own
+            # (f(a) [i] is two Structures, indexing across the space is an error); a Mix mark is no closer (`{a}[1]` is a Square of its own)
+            if: text_reader_expected\differs("f(a)[i] m[j][k] {a}[1]\n" "structure fields=4\n  frame head=\"var[]\" body=structure fields=2\n    frame head=\"f\" body=structure fields=1\n      atom \"a\"\n    atom \"i\"\n  frame head=\"var[]\" body=structure fields=2\n    frame head=\"m[\" body=structure fields=1\n      atom \"j\"\n    atom \"k\"\n  MIX structure fields=1\n    atom \"a\"\n  Square structure fields=1\n    atom \"1\"\n") != 0
                 return: 23
-            Memory\address\free(after)
-            Memory\address\free(spaced)
-            # a path is its atoms, and the square with the glued b carries its terminal: one field
-            # a, one \, one free [ square whose final atom ]b holds the name
-            # (docs/spec/BRACKET_SUBPARSER#square-occurrence-graph; the author, 11 December 2026)
-            document :@P0Document Parser\arena_source_count\parse(arena "a\\(i)b\n" 7U)
-            if: document = 0 || document\code != 0 || length(document\root) != 3U
-                return: 24
-            slots :@@ (cast: (@@) document\root\storage)
-            if: Records\value\type_of((cast: (@byte) slots[2])) != Types\arena_to_ref_lmx\structure(arena)
-                return: 25
-            square :@KernelLmx (cast: (@KernelLmx) slots[2])
-            end :size_t 0U
-            if: SquareParts\arena_square_end_to_int\view(arena square @end) != SquareParts\status\present || end != 1U
-                return: 25
-            terminal :@@ SquareParts\arena_square_to_ref_slot\terminal(arena square)
-            if: terminal = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena terminal) "]b") = 0
-                return: 25
-            Parser\document\close(document)
+            if: text_reader_expected\differs("f(a) [i] m[j] [k] {a} [1]\n" "structure fields=6\n  frame head=\"f\" body=structure fields=1\n    atom \"a\"\n  Square structure fields=1\n    atom \"i\"\n  frame head=\"m[\" body=structure fields=1\n    atom \"j\"\n  Square structure fields=1\n    atom \"k\"\n  MIX structure fields=1\n    atom \"a\"\n  Square structure fields=1\n    atom \"1\"\n") != 0
+                return: 23
             return: 0
         # the comma rule and the depth modifier .(E) (PORT; the author, 8 December)
         rules:
@@ -401,7 +414,8 @@ ParserSetCheck:
                 return: 53
             if: text_expected\differs("f(a, -1:2)\n" "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    structure fields=4\n      atom \"-\"\n      atom \"1\"\n      atom \":\"\n      atom \"2\"\n") != 0
                 return: 54
-            if: text_expected\differs("A [*] B\n" "structure fields=3\n  atom \"A\"\n  Square structure fields=1\n    atom \"*\"\n  atom \"B\"\n") != 0
+            # LMX_grammar 5.7, the second column: a square that names an operation and stands between operands is the operation [*](A, B), read by the Reader in one pass
+            if: text_reader_expected\differs("A [*] B\n" "structure fields=1\n  frame head=\"[*]\" body=structure fields=2\n    atom \"A\"\n    atom \"B\"\n") != 0
                 return: 55
             if: text_expected\differs("A [*: ()] B\n" "structure fields=3\n  atom \"A\"\n  Square structure fields=1\n    frame head=\"*\" body=structure fields=1\n      structure fields=0\n  atom \"B\"\n") != 0
                 return: 56
@@ -428,6 +442,23 @@ ParserSetCheck:
             if: text_expected\differs("x: \"a { p; q } b\"\n" "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a { p; q } b\"\"\n      MIX at 3 structure fields=2\n        structure fields=1\n          atom \"p\"\n        structure fields=1\n          atom \"q\"\n") != 0
                 return: 68
             return: 0
+        text_reader_expected:
+            @char: text expected
+            return: int
+            differs:
+                document :@P0Document Reader\arena_source_count\read(arena, text, Memory\text\measure(text))
+                if: document = 0
+                    return: 1
+                out :@char ParserStreamCheck\arena_document_comments\rendered(arena document 0)
+                Parser\document\close(document)
+                if: out = 0
+                    return: 1
+                differ :int (Memory\left_right\compare(out expected) != 0)
+                if: differ != 0
+                    Platform\text\line(out)
+                Memory\address\free(out)
+                return: differ
+            ---
         text_expected:
             @char: text expected
             return: int

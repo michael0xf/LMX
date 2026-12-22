@@ -79,3 +79,66 @@ Seven of these records were also written by fifth with the Reader's output befor
 
 A run that compares this file with the Reader gives findings of two kinds: the Reader's, or this page's. The three
 choices above are the places where the page is most likely the one to change.
+
+## Portion 2: a path that holds a call (asked by the lead, 22 December)
+
+fifth and helper found that no record of any reference holds a path that ends in a call, and that the dump printed
+the head of such a call as one word (`stackf`), so nobody could have seen what the graph held. The cases are in
+`ORACLE-PATH-CALLS-20261222.txt`, 18 of them, in the format of `tests/reader-own-reference.txt` (new names, the
+source with its backslashes doubled, the tree), built by `oracle/build_path_calls.py`. **From the sentences of
+`html/LMX_grammar.en.md` alone; I did not look at what the Reader builds.**
+
+### The question: the path in the head of the call, or the call in the path
+
+**The call is a slot of the path.** The sentences:
+
+- «`S\field\method(args)` is retained as one LMX Structure headed `\`. Ordinary slots of its `storage` contain
+  pointers. A computation Structure in a slot is evaluated to obtain the pointer for the next transition» (:1083). The
+  written example IS a path that ends in a call, and it is ONE Structure headed `\`: `method(args)` is its last slot.
+- «The whole `(number)field` head is retained, with the number expression and name or call inside» (:1095): a call
+  stands inside a step.
+- The grammar's own `light\(choose(type(pixel)))\white()` (:1111): a computation in the middle slot, a call in the
+  last.
+- «A computation in a path preserves these boundaries and must yield a pointer when its result continues navigation»
+  (:1120): a call may stand in any slot, not only the last.
+- The lead's ruling A of this morning for `a\b: x` rests on the same :1083 with :987, and record 820 has it so.
+
+A Frame whose head is the text of the path (`frame head="S\f"` with `x`) has no sentence. It is the former
+parser's carrier, as the atoms `]q` were: one name made of what the grammar keeps as slots. It also cannot hold
+`S\f(x)\g(y)`, where the call is in the middle.
+
+**What it means for the kernel, said plainly:** every path call of the kernel's sources is read so by the documents,
+and the walk and L1 read the path from the head today (the lead's word; I did not open them for this). So this is
+one change of the graph's shape with every consumer of a call behind it, not a mend of the Reader alone. Whether the
+dump's former print hid a graph that was already right is what fifth's answer will show.
+
+### The cases
+
+| Case | Source | The sentence |
+| --- | --- | --- |
+| path_call_last | `S\f(x)` | «`S\field\method(args)` is retained as one LMX Structure headed `\`. Ordinary slots of its `storage` contain pointers. A computation Structure in a slot is evaluated to obtain the pointer for the next transition» (:1083): the call is the last slot of the path, a Frame of its own |
+| path_call_last_colon | `S\f: x` | the same graph as the line above: «whether a body was written in parentheses, in short form or as a block is a spelling and is not retained» (:987); record 820 of the set has it so for `stack\items[i]: x` |
+| path_call_after_two_steps | `S\f\g(x)` | «`S\field\method(args)` is retained as one LMX Structure headed `\`. Ordinary slots of its `storage` contain pointers. A computation Structure in a slot is evaluated to obtain the pointer for the next transition» (:1083): the call is the last slot of the path, a Frame of its own; the steps before it are plain slots |
+| path_call_after_two_steps_colon | `S\f\g: x` | the same graph as the line above: «whether a body was written in parentheses, in short form or as a block is a spelling and is not retained» (:987) |
+| path_call_then_call | `S\f(x)\g(y)` | «`S\field\method(args)` is retained as one LMX Structure headed `\`. Ordinary slots of its `storage` contain pointers. A computation Structure in a slot is evaluated to obtain the pointer for the next transition» (:1083): the call is the last slot of the path, a Frame of its own; a call in the middle is the «computation Structure in a slot» whose result gives the next transition |
+| path_call_then_call_colon | `S\f(x)\g: y` | the same graph as the line above: «whether a body was written in parentheses, in short form or as a block is a spelling and is not retained» (:987) |
+| path_call_indexed | `S\f(x)[i]` | «`S\field\method(args)` is retained as one LMX Structure headed `\`. Ordinary slots of its `storage` contain pointers. A computation Structure in a slot is evaluated to obtain the pointer for the next transition» (:1083): the call is the last slot of the path, a Frame of its own; an index after a call is the operation `var[]` over the call and the index (the accepted index_on_call), and it stands in the step, as the accepted index_path_step has `s\m[i][j]` |
+| path_call_from_scope | `\f(x)` | «Leading `\` selects lexical scope, as in `\state`» (:1085): the Structure headed `\` with one slot (the accepted backslash_scope_prefix), here the call |
+| path_call_from_scope_colon | `\f: x` | the same graph as the line above: «whether a body was written in parentheses, in short form or as a block is a spelling and is not retained» (:987) |
+| path_call_occurrence | `S\(1)f(x)` | «`S\(number)field`. The whole `(number)field` head is retained, with the number expression and name or call inside» (:1095): one composite step of two parts, the group of the number and the call. D for the place of the call INSIDE the composite; the other reading is a Frame whose head is the composite `(1)f` |
+| path_call_occurrence_colon | `S\(1)f: x` | the same graph as the line above: «whether a body was written in parentheses, in short form or as a block is a spelling and is not retained» (:987) |
+| dotted_name_call | `math.cos(x)` | «One dot between an initial identifier and its first member is accepted for any identifier root» (:1091) and «A dot inside a word remains part of the name» (:150): `math.cos` is one name, so this is an ordinary call and no path |
+| dotted_name_call_colon | `math.cos: x` | the same graph as the line above: «whether a body was written in parentheses, in short form or as a block is a spelling and is not retained» (:987) |
+| dotted_root_path_call | `math.cephes\sqrt(x)` | «Every kernel package separates its first field with one dot and later steps with `\`: `math.cephes\sqrt`» (:1087): the first slot is the dotted name, the last the call |
+| dotted_root_path_call_colon | `math.cephes\sqrt: x` | the same graph as the line above: «whether a body was written in parentheses, in short form or as a block is a spelling and is not retained» (:987) |
+| path_call_empty | `S\f()` | «`S\field\method(args)` is retained as one LMX Structure headed `\`. Ordinary slots of its `storage` contain pointers. A computation Structure in a slot is evaluated to obtain the pointer for the next transition» (:1083): the call is the last slot of the path, a Frame of its own; a call with no argument is the Frame with an empty body (the grammar's own `light\(choose(type(pixel)))\white()`, :1111) |
+| path_call_empty_colon | `S\f:` | the same graph as the line above: «whether a body was written in parentheses, in short form or as a block is a spelling and is not retained» (:987); a short form with nothing after its colon has an empty body |
+| call_then_path_step | `f(x)\g` | «`S\field\method(args)` is retained as one LMX Structure headed `\`. Ordinary slots of its `storage` contain pointers. A computation Structure in a slot is evaluated to obtain the pointer for the next transition» (:1083): the call is the last slot of the path, a Frame of its own: here the FIRST slot is the computation, «A computation in a path … must yield a pointer when its result continues navigation» (:1120) |
+
+### Two shapes that are mine
+
+1. `S\(1)f(x)`: I put the call INSIDE the composite step, parts `(1)` and the Frame `f` with `x`, by «with the number
+   expression and name or call inside». The other reading is a Frame whose head is the composite name `(1)f`. For the
+   lead.
+2. `S\f(x)[i]`: the index stands in the step, `var[]` over the call and `i`, as the accepted `index_path_step` has
+   `s\m[i][j]`; not `var[]` over the whole path.

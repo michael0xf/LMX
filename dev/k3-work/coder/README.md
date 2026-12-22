@@ -1,5 +1,10 @@
 # coder: my folder of the new order (the author, 20 December 2026)
 
+**Coder, 22 December, 02:55: the free part of the P0 cut.** `kernel-3/kernel/source_document.lm2` and `parser.lm2` without
+`parse_file`, `parse_borrowed`, `copy_payload_diagnostic` and `offset_from_line_column` (84 lines; nothing calls them).
+Generations equal, acceptance 67 of 69 (parser_random as on main). The rest of the old parser stands on the four portion
+methods (143 of 156) and waits for the author's answer.
+
 **Coder, 22 December, 02:15: the daily cycle and the removal patch; BASE in the file.**
 - `tools/lmx_dev/daily_wsl.sh`, to be published: one command of WSL (`sh tools/lmx_dev/daily_wsl.sh`): pull, the clean-clone
   check where the seed is laid, the generations, the acceptance, the self-build of the layout of src/; a dated page in

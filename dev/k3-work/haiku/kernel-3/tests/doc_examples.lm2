@@ -3,7 +3,8 @@ include: "<stddef.h>"
 # tests/doc_examples.lm2: every ```lmx block of html/LMX_grammar.en.md and html/LMX_semantics.en.md is one source for the Reader
 # (Reader\arena_source_count\read). The blocks ARE the sources: this test has no line format of its own.
 # Red (exit 1): a refusal (a code other than 0 and 99), and a form not written yet (code 99) whose message tests/not-written.lm2
-# does not list after "form not written yet: ". A page that is not in the tree is said so, and the case exits 0 with no block read.
+# does not list after "form not written yet: ". A page that is not in the tree is said so and no block is read; the case exits 2,
+# the code of a missing file (tests/graph_part.lm2 line 7: 2 a file, a variable or the arena is not there).
 # Each block that is not accepted prints its file and the line of its first text, its state and its message; the counts close the run.
 # The blocks of both pages are counted first, and the state of each block is kept in a table sized from that count.
 DocExamplesCheck:
@@ -25,7 +26,7 @@ DocExamplesCheck:
         if: semantics = 0
             Platform\text\line("doc_examples: html/LMX_semantics.en.md is not in the tree; no block is read")
         if: grammar = 0 || semantics = 0
-            return: 0
+            return: 2
         list_size :size_t 0U
         list_text :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/not-written.lm2" @list_size)
         if: list_text = 0

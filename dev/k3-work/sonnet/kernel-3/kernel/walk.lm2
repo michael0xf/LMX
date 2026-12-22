@@ -3764,6 +3764,17 @@ Walk:
             if: name = 0 || Operations\list_name_to_ref_sign\row(state\ops name) = 0
                 return: Walk\state_form_to_int\note(state "frame_unnamed")
             use :int Operations\list_node_to_int\usage(state\ops holder)
+            # an operation that lacks an operand is a valid graph, and the error belongs to its use (html/LMX_semantics :630-637): the walk compiles the use, so it refuses, by the side that is absent
+            if: use >= 1 && use <= 3
+                operand_cells :@@ (cast: (@@) holder\storage)
+                operand_at :size_t 0U
+                while: operand_at < length(holder)
+                    if: Printer\arena_place\field(arena operand_cells + operand_at) = Printer\field\skip
+                        state\wanted := name
+                        if: operand_at = 0U && (length(holder) > 1U || use = 3)
+                            return: Walk\state_rule_to_int\refuse(state "the operation has no left operand")
+                        return: Walk\state_rule_to_int\refuse(state "the operation has no right operand")
+                    operand_at := operand_at + 1U
             if: use = 1
                 return: infix()
             if: use = 2

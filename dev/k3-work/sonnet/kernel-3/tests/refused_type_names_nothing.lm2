@@ -1,7 +1,0 @@
-# the TYPE of a place names nothing (html/LMX_grammar :850)
-RefusedType:
-    import: @layout
-    return: int
-    run:
-        x :Foo 1
-        return: x

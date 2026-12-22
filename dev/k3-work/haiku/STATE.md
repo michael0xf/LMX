@@ -15,3 +15,30 @@ Scratch: the trees and run folders of mine in the VM are removed; the trees of o
 - Step 1 done: P0-CUT.md (script: ps10/p0cut_list.py in scratch): 87 leaves = 7 stay, 76 leave, 4 portions (parse_begin, parse_append, parse_continue, stream_wait_place); trace says 84 methods and 77 leaves, to reconcile.
 - Next: step 2 (methods nobody calls, in groups of about ten, by fast_check with kernel_lines and reader_check).
 - Step 2, group 1 (10 uncalled leaves: arena_source_count\parse_borrowed and nine more, the first ten of P0-CUT.md with 0 callers) prepared in scratch (hold/source_document_group1.lm2), NOT proven by fast_check (kernel_lines, reader_check), NOT shared. The next context runs that proof before any share; names such as else, advance, state_new still appear in the file and must be checked.
+
+## Form gate findings (task from Opus, 22 December; main 452710f81)
+- Gate run: exit 1; findings in tests.txt (scratch: formgate/tests.txt). 12 files to mend, parser_random is helper's.
+- graph_dump: place encoded (:[4]char, a 4-byte UTF-8 buffer; decide: counted form or keep and name it).
+- graph_part: way (65 size_t entries allocated, 64 passed to select; mend by the count of parts).
+- kernel_lines_check: table, texts, stats (fixed-size tables).
+- losses_return_local_array: buf, pending (may hold the form on purpose: name to Opus and coder, do not edit).
+- pair: census (table), depth (bounded level).
+- places: f (row 1). printer: census. running: state_a, state_b (tables).
+- squares: grid, literal. terra_arena_page_index: pages (keys, chunks). walk_check: stats, forms, counts.
+- Done so far: none edited.
+- graph_part way: GraphPart\arena_numbers_starts_lengths_count (kernel/graph_part.lm2:11) takes deepest; the test allocates 65 and passes 64. Counted form = the depth of the test's graph, computed from it (not yet done).
+- pair census: 128 ints, fixed layout (test lines 40-41: four counts from 23, 32 places from 32, 16 from 96). Not 'never assigned': the layout uses all of it. Mend needs the layout written as a count; not done; name to Opus and coder.
+- kernel_lines_check table(96 size_t), texts(48 char pointers), stats(20 size_t): stats are named counters printed by name (lines 51-60), a fixed layout, not an open table. Question to Opus: is a fixed set of named counters the forbidden form; not mended yet.
+- places f (line 219, f :[2][3]int): HELD ON PURPOSE by the test (length 6 of the complete fixed TYPE against d :[]int length 0, lines 218-220). Not edited; to Opus and coder with that reason.
+- running state_a, state_b (80 size_t each, filled at fixed offsets 0 and 16 for three captured arenas, lines 471-484): same class as pair census (fixed layout); not mended; for Opus's ruling.
+- losses_return_local_array buf :[8]char (line 10): HELD ON PURPOSE (header lines 3-4: a local with its own extent whose element address is returned). Not edited; named to Opus and coder.
+
+## Form gate rulings (Opus, 22 December; CORE 0.1 row 7: sizes come from counts)
+- Fixed named counters (kernel_lines_check stats; pair census 0-31): a Structure with named fields (stats\equal ...), declared in DATA with size_t:, passed by address. No assertion changes.
+- pair census from 32 and from 96: growing tables (a small table of pairs that doubles, one method for both).
+- kernel_lines_check table (96) and texts (48): counted before (lines or cells), else grown.
+- graph_part way: count the depth of the test's own graph (one walk, as kernel/tool.lm2 counts longest), pass that.
+- Stay (tests about the form): places :219 f :[2][3]int; losses_return_local_array buf :[8]char; squares literal :[4]char and grid :[2][3]int (line 5: the extent of a literal is the subject); the same for any test about the form.
+- Still to do: walk_check (stats, forms, counts), terra_arena_page_index (pages: keys, chunks), printer census, graph_dump encoded (4-byte buffer, decide), pair depth (bounded level).
+- Share when the cases pass; proof with fast_check on those cases only.
+- graph_part way: counted from the longest place, PASS, shared (WIP). Opus's revised rulings: named counters (kernel_lines_check stats, pair census 0-31, running state_a/state_b) are NOT rewritten: false findings, to coder. Ceilings to mend: pair census from 32 and 96 (grow), kernel_lines_check table (96) and texts (48) (counted or grown).

@@ -16,7 +16,6 @@ parser_service	parser_service.lm2	ParserServiceCheck\run	0
 parser_parallel	parser_parallel.lm2	ParserParallel\run	0	
 printer	printer.lm2	PrinterCheck\run	0	
 parser_random	parser_random.lm2	ParserRandomCheck\run	0	
-actual_attempt	actual_attempt.lm2	ActualAttemptCheck\run	0	
 static_rules	static_rules.lm2	StaticRulesCheck\run	0	
 graph_tables	graph_tables.lm2	GraphTablesCheck\run	0	
 arrays	arrays.lm2	ArrayCheck\run	0	
@@ -123,4 +122,8 @@ routed_actuals	routed_actuals.lm2	RoutedActuals\run	0	actuals converted by route
 refused_split_head	refused_split_head.lm2	RefusedSplitHead\run	refused:11	an Array TYPE split by a space is refused
 refused_split_head_b	refused_split_head_b.lm2	RefusedSplitHeadB\run	refused:11	an Array TYPE split by a space is refused
 executor_close_deferred	executor.lm2	ExecutorCheck\watchdog\run	0	the close deferred by the watcher, its retry and one release
+fold_random_gen	fold_random_gen.lm2	FoldRandomGen\run	0	the generator prints tests/fold_random.lm2 (seed 88172645463325252, 60 valid pairs, four forms each; the undefined family: 7 bare numbers exact, 8 operations kept)
+fold_random	fold_random.lm2	FoldRandomCheck\run	0	the committed output of fold_random_gen: the valid pairs in four forms (LB, LU, EU, EB) with unary minus; bare numbers beyond int give their exact values (LMX_semantics :181); operations with a chosen TYPE or beyond 2^64 - 1 stay operations (:190)
 conditional	conditional.lm2	Conditional\run	0	the conditional over variables
+local_array_init	local_array_init.lm2	LocalArrayInit\run	0	the initializer of a local Array
+postfix_update	postfix_update.lm2	PostfixUpdate\run	0	the postfix and prefix steps

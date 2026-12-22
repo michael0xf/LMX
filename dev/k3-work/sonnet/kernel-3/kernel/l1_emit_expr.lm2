@@ -220,6 +220,8 @@ L1EmitExpr:
                 word\add("]")
             if: kind = 6 && job\mode = 7
                 word\add("]")
+            if: kind = 6 && job\mode = 10
+                bytes\add((cast: (@char) job\sign\storage) + 3 2U)
             if: kind = 6 && job\closer != 0
                 word\add(")")
             last_kind := 0
@@ -283,7 +285,11 @@ L1EmitExpr:
                 if: length(name) = 4U && L1Text\words\equals\text(chars 4U "var@") != 0
                     word\add("*")
                 else:
-                    bytes\add(chars length(name))
+                    # `++var` and `--var` are written by the two characters of their sign
+                    sign_size :size_t length(name)
+                    if: sign_size = 5U && (L1Text\words\equals\text(chars 5U "++var") != 0 || L1Text\words\equals\text(chars 5U "--var") != 0)
+                        sign_size := 2U
+                    bytes\add(chars sign_size)
                 last_kind := 1
             return: push_operation\body(list := (cast: (@KernelLmx) cell@), sign := name, mode := kind, closer := nested)
     ---
@@ -968,6 +974,9 @@ L1EmitExpr:
             op_kind :int L1Graph\operation_use\use(arena operations cell)
             if: op_kind != 0
                 return: operation_write\write(cell L1Graph\operation_sign\name(arena cell) op_kind)
+            # the postfix update, `var++` and `var--`: the sign stands behind its one operand (mode 10)
+            if: name != 0 && Printer\arena_name\composite(arena name) = 0 && length(name) = 5U && (L1Text\words\equals\text((cast: (@char) name\storage) 5U "var++") != 0 || L1Text\words\equals\text((cast: (@char) name\storage) 5U "var--") != 0) && value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena) && L1Graph\slots\count((cast: (@KernelLmx) value)) = 1U
+                return: operation_write\write(cell name 10)
             # a postfix dereference, p@, is the C prefix *p of its one operand (the postfix form of the L1 spec, L1_spec_en.md:28)
             if: name != 0 && Printer\arena_name\composite(arena name) = 0 && length(name) = 4U && L1Text\words\equals\text((cast: (@char) name\storage) 4U "var@") != 0 && value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)
                 return: operation_write\write(cell name 2)

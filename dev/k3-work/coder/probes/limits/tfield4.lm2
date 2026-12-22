@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+Tfield4:
+    deep :@@@@int
+    return: int
+    run:
+        if: deep != 0
+            return: 1
+        return: 0
+    ---
+end: Tfield4

@@ -1,5 +1,18 @@
 # coder: my folder of the new order (the author, 20 December 2026)
 
+**Coder, 22 December, 04:10: my four limits of row 7 (on 91081b082).** `kernel-3/kernel/`:
+`operations.lm2` the signs table takes the number of its rows, counted first (64 rows were written with no bound);
+`graph_tool.lm2` the chain of the descriptions of a TYPE grows (was 16, then refused);
+`l1_graph.lm2` the marks of a pointer head are a name of their own length (was at most 8), the walk down the frames of
+marks has no count (was 16);
+`tool.lm2` the path of a refused node holds all its ancestors (was 16).
+Probes in `probes/limits/`: `deep_type` by `tests/graph_tool.lm2` (GT_SOURCES): 8 and 15 marks written before and now,
+16, 17, 33 refused before (refusal 3) and written now; `deep_path`: before `in g3\...\g17\run`, now all 19 steps.
+No program I found reaches the two caps of l1_graph, and the signs have no input: no probe for them.
+Generations equal; acceptance 69 of 71 (parser_random); the gate finds nothing in the four files.
+Not mine, found on the way: `probes/limits/tfield4.lm2`, a field `deep :@@@@int` read in a method, is refused «a cast
+TYPE that is not one system TYPE name is not written in this slice» (two marks run).
+
 **Coder, 22 December, 03:35: item 6 (the call cases by both products) and the daily page.**
 `kernel-3/tests/places.lm2`: the three cases of 0.7 named and checked (an uninitialized source filled in the active
 frame, independent calls, the actual parent of a referenced body; exits 21 to 24). Named actuals through a typed

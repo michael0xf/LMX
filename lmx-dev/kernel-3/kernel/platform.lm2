@@ -227,8 +227,16 @@ Platform:
                 ---
             uint64_t:
                 return: uint64_t
+                # milliseconds of a clock that does not step back: the performance counter over its frequency (GetTickCount64 is not
+                # in TinyCC's list of kernel32, and GetTickCount wraps)
                 read:
-                    return: (cast: (uint64_t) c.GetTickCount64())
+                    moment :c.LARGE_INTEGER sys.c\zero(c.LARGE_INTEGER)
+                    rate :c.LARGE_INTEGER sys.c\zero(c.LARGE_INTEGER)
+                    if: c.QueryPerformanceFrequency(@rate) = 0 || c.QueryPerformanceCounter(@moment) = 0
+                        return: 0U
+                    ticks :uint64_t (cast: (uint64_t) moment\QuadPart)
+                    per :uint64_t (cast: (uint64_t) rate\QuadPart)
+                    return: ticks / per * 1000U + ticks % per * 1000U / per
                 ---
             ms:
                 ms :uint

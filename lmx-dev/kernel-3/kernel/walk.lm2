@@ -541,6 +541,19 @@ Walk:
                 return: 0
             return: Admission\arena_into_from_to_int\admitted(arena into from)
     ---
+    state_model_text_to_int:
+        state :@WalkState
+        type :@KernelLmx
+        text :@LowerText
+        return: int
+        # the C spelling of a TYPE read at a place: `@Model` of a data Structure is the header's address, `@KernelLmx`, no typedef declares it; any other TYPE as WalkText writes it
+        spelled:
+            if: Walk\state_model_to_ref_lmx\of_type(state type 0) != 0
+                if: LowerOut\text_word_to_int\add(text "@KernelLmx") != 0
+                    return: 1
+                return: 0
+            return: WalkText\arena_type_text_to_int\spelled(state\arena type text)
+    ---
     state_admission_to_int:
         state :@WalkState
         model :@KernelLmx
@@ -607,6 +620,15 @@ Walk:
                 while: failed = 0 && step != GraphWalk\step\over && step != GraphWalk\step\short
                     if: step = GraphWalk\step\begin && place != 0 && length(place) >= 2U
                         cells :@@ (cast: (@@) place\storage)
+                        member :size_t 0U
+                        while: member < length(place)
+                            if: Printer\arena_place\field(arena cells + member) = Printer\field\record
+                                pointed_by :@KernelLmx Walk\state_model_to_ref_lmx\of_cell(state 0 cells + member)
+                                if: pointed_by != 0
+                                    model_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) pointed_by))
+                                    if: model_name != 0 && Walk\state_names_to_int\pointed_add(state model_name) != 0
+                                        failed := 1
+                            member := member + 1U
                         colon :@KernelLmx Names\arena_slot\lookup(arena cells)
                         if: colon != 0 && Printer\arena_name_word\equals(arena colon ":") != 0
                             word :@KernelLmx Names\arena_slot\lookup(arena cells + 1U)
@@ -1907,7 +1929,7 @@ Walk:
             element_text :@LowerText LowerOut\to_ref_text\new()
             if: element_text = 0
                 return: 2
-            spelled_element :int WalkText\arena_type_text_to_int\spelled(arena element element_text)
+            spelled_element :int Walk\state_model_text_to_int\spelled(state element element_text)
             if: spelled_element != 0
                 LowerOut\text_to_int\release(element_text)
                 if: spelled_element = 1
@@ -2170,6 +2192,13 @@ Walk:
                     return: 0
                 if: WalkText\arena_slot_array_to_int\array(arena slot) != 0
                     return: Walk\state_slot_indent_text_to_int\array_local(state slot indent text)
+                # a record of a pointer to a data Structure holds `0` and is written by the header's address
+                if: Walk\state_model_to_ref_lmx\of_cell(state 0 slot) != 0
+                    LowerOut\text_count_to_int\spaces(text indent)
+                    LowerOut\text_lmx_to_int\add(text name)
+                    if: LowerOut\text_word_to_int\add(text " :@KernelLmx 0\n") != 0
+                        return: 2
+                    return: 0
                 spelled :@KernelLmx WalkText\arena_slot_to_lmx\item(arena slot)
                 if: spelled = 0
                     return: Walk\state_form_to_int\note(state "record_text")
@@ -2277,6 +2306,20 @@ Walk:
                 return: 0
             if: Walk\state_slot_to_int\lacking(state slot) != 0
                 return: 1
+            # a store into a place of requirement `@Model` that a path names, a field of the graph or behind a pointer, is an admission too
+            if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U && Printer\arena_place\field(arena inner) != Printer\field\atom
+                left_shown :@WalkType Walk\state_to_ref_type\cell(state)
+                if: left_shown != 0
+                    left_callee :@KernelLmx state\callee
+                    left_wanted :@KernelLmx state\wanted
+                    left_outcome :int Walk\state_slot_out_to_int\type(state inner left_shown)
+                    state\top := state\top - 1U
+                    state\callee := left_callee
+                    state\wanted := left_wanted
+                    if: left_outcome = 0
+                        left_model :@KernelLmx Walk\state_model_to_ref_lmx\of_type(state left_shown\type 0)
+                        if: left_model != 0 && Walk\state_admission_to_int\admits(state left_model inner + 1U) = 0
+                            return: Walk\state_form_to_int\note(state "a pointer place takes a target of its Model's own layout: this one is not told to be one")
             if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U && Printer\arena_place\field(arena inner) = Printer\field\atom
                 target_name :@KernelLmx Names\arena_slot\lookup(arena inner)
                 state\wanted := target_name
@@ -2609,7 +2652,7 @@ Walk:
             else:
                 if: stars = 0
                     if: made != 0
-                        shown_type := WalkText\arena_type_text_to_int\spelled(arena made text)
+                        shown_type := Walk\state_model_text_to_int\spelled(state made text)
             return: shown_type
     ---
     state_member_to_ref_lmx:
@@ -6304,7 +6347,7 @@ Walk:
                     return: 2
                 if: LowerOut\text_word_to_int\add(text "((cast: (") != 0
                     return: 2
-                held_spelled :int WalkText\arena_type_text_to_int\spelled(arena held_pointer text)
+                held_spelled :int Walk\state_model_text_to_int\spelled(state held_pointer text)
                 if: held_spelled = 1
                     return: 2
                 if: held_spelled != 0
@@ -6672,7 +6715,7 @@ Walk:
                 return: Walk\state_form_to_int\note(state "graph_place_read")
             if: LowerOut\text_word_to_int\add(text "((cast: (@") != 0
                 return: 2
-            typed_text :int WalkText\arena_type_text_to_int\spelled(arena field_type text)
+            typed_text :int Walk\state_model_text_to_int\spelled(state field_type text)
             if: typed_text = 1
                 return: 2
             if: typed_text != 0
@@ -7487,7 +7530,7 @@ Walk:
                 if: LowerOut\text_bytes_count_to_int\add(element_text place_text\bytes place_text\used) != 0
                     written_type := 1
             else:
-                written_type := WalkText\arena_type_text_to_int\spelled(arena place_type element_text)
+                written_type := Walk\state_model_text_to_int\spelled(state place_type element_text)
             if: written_type != 0
                 LowerOut\text_to_int\release(element_text)
                 if: written_type = 1

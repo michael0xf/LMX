@@ -1451,7 +1451,9 @@ Types:
         # the rest of which is padding
         held:
             bytes :size_t Types\item\bytes(item)
-            if: bytes != sizeof(ldouble) || Memory\ldouble_format\digits() != 64
+            # the significant bytes are never more than sizeof: a header may say 64 bits of mantissa for an ldouble of 8 bytes
+            # (TinyCC's float.h chooses them by the processor, and on win32 ldouble is double)
+            if: bytes != sizeof(ldouble) || bytes < 10U || Memory\ldouble_format\digits() != 64
                 return: bytes
             fields :@KernelTypeFields (cast: (@KernelTypeFields) item\storage)
             sized :@KernelLmx item

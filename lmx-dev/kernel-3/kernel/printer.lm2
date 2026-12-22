@@ -730,6 +730,12 @@ Printer:
                         i := i + 1U
                     current := (cast: (@KernelLmx) (fields\target)@)
                     continue
+                # a TYPE that is a Structure of the graph (the record `{@Model 0}`) is written by its name, as its declaration was (LMX_semantics :179, :2830: the text reconstructs the graph)
+                if: fields\family = Types\arena_to_ref_lmx\structure(arena) && fields\target != 0
+                    described_by :@KernelLmx Names\arena_address\lookup(arena (cast: (@) (cast: (@KernelLmx) (fields\target)@)))
+                    if: described_by != 0
+                        Printer\state_bytes_count\write(state (cast: (@char) described_by\storage) length(described_by))
+                        return
                 spelled :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena current)
                 if: spelled = 0
                     state\failed := 1

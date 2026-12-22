@@ -162,7 +162,7 @@ L1GraphCheck:
         arena :@KernelArena
         return: int
         shapes:
-            text :@KernelLmx PrinterCheck\arena_text\made(arena "b :@Point 0\nwide :ulong (total_count + 1U)\nk :int 5\nPoint: a\n")
+            text :@KernelLmx PrinterCheck\arena_text\made(arena "b :@Shape 0\nwide :ulong (total_count + 1U)\nk :int 5\nPoint: a\n")
             if: text = 0
                 return: 60
             root :@KernelLmx sys.fromLmx(arena text)
@@ -172,7 +172,7 @@ L1GraphCheck:
             # one cell: named by the variable, its TYPE the head after the colon
             if: L1Graph\declaration_cell\is(arena cell_b) = 0 || L1Graph\declaration_cell\is(arena cell_wide) = 0
                 return: 62
-            if: L1Graph\head_equals\same(arena L1Graph\declaration_head\of(arena cell_b) "@Point") = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\of(arena cell_wide) "ulong") = 0
+            if: L1Graph\head_equals\same(arena L1Graph\declaration_head\of(arena cell_b) "@Shape") = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\of(arena cell_wide) "ulong") = 0
                 return: 63
             if: L1Graph\head_equals\same(arena L1Graph\declaration_name\lookup(arena cell_b) "b") = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_name\lookup(arena cell_wide) "wide") = 0
                 return: 64

@@ -1,0 +1,103 @@
+include: "<stddef.h>"
+
+# The interpreter, slice 1: each case is the statements of `small: return: int / run: …`, read from a text into a graph of its own, run by the interpreter and compared:
+# the value where it returns one, the words of the rule where it refuses. A source the reader or the builder refuses is a failure of the case. Exit 0, or 1 with the cases said
+InterpreterCheck:
+    import: @layout
+    return: int
+    run:
+        failed :int 0
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 2\n        y :int x + 3\n        if: y < 6\n            return: 1\n        return: 0" 1 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 2\n        y :int x + 3\n        if: y < 4\n            return: 1\n        return: 0" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 7\n        return: (x * x - 1) % 5" 3 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 2147483647\n        y :int x + 1\n        return: y < 0" 1 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 0\n        return: x && (1 / x)" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 3\n        return: x || (1 / 0)" 1 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("a :int 1\n        b :int 2\n        c :int 3\n        d :int 4\n        e :int 5\n        f :int a + b + c + d + e\n        return: -f" -15 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 0\n        return: 1 / x" 0 "an operation with no value")
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1\n        while: x < 3\n            return: x\n        return: 0" 0 "a statement of this form is not interpreted yet")
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: q" 0 "a name that no place of the method has is not interpreted yet")
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1\n        x :int 2\n        return: x" 0 "a second place of one name in one method is not interpreted yet")
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1" 0 "a method that ends without return: is not interpreted yet")
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1\n        return: (20 + ((18 + ((16 + ((14 + ((12 + ((10 + ((8 + ((6 + ((4 + ((2 + (x + 1 * 1)) + 3 * 1)) + 5 * 1)) + 7 * 1)) + 9 * 1)) + 11 * 1)) + 13 * 1)) + 15 * 1)) + 17 * 1)) + 19 * 1))" 211 0)
+        Platform\text_code\line("interpreter check: failed " failed)
+        if: failed != 0
+            return: 1
+        return: 0
+    ---
+    text_value_rule_to_int:
+        statements :@char
+        expected :int
+        rule :@char
+        return: int
+        # 0 where the case gives what is expected, 1 where it does not (said)
+        one:
+            head :@char "small:\n    return: int\n    run:\n        "
+            head_bytes :size_t Memory\text\measure(head)
+            tail_bytes :size_t Memory\text\measure(statements)
+            text :@char (cast: (@char) Memory\count_size\allocate(head_bytes + tail_bytes + 2U, 1U))
+            own :@KernelArena Arena\chunk_size\create(4096U)
+            if: text = 0 || own = 0 || Types\arena_to_int\start(own) != 0
+                return: 1
+            Memory\destination_source_count\copy(text head head_bytes)
+            Memory\destination_source_count\copy(text + head_bytes statements tail_bytes)
+            text[head_bytes + tail_bytes] := '\n'
+            document :@P0Document Reader\arena_source_count\read(own text head_bytes + tail_bytes + 1U)
+            if: document = 0 || document\code != 0 || Builder\arena_root\graph(own document\root) != 0
+                Platform\text\line("the source of a case is refused:")
+                Platform\text\line(statements)
+                return: 1
+            group :@KernelLmx InterpreterCheck\arena_structure_word_to_ref_lmx\named(own document\root "small")
+            method :@KernelLmx 0
+            if: group != 0
+                method := InterpreterCheck\arena_structure_word_to_ref_lmx\named(own group "run")
+            result :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: method = 0 || result = 0
+                Platform\text\line("no small and run in the graph")
+                return: 1
+            said :@char 0
+            flow :int Interpreter\arena_group_method_result_rule_to_int\run(own group method result @said)
+            good :int 0
+            if: rule = 0
+                if: flow = Interpreter\flows\returned
+                    value :longlong (cast: (longlong) result\magnitude)
+                    if: result\negative != 0
+                        value := 0 - value
+                    good := (cast: (int) (value = (cast: (longlong) expected)))
+                    if: good = 0
+                        Platform\text_code\line("another value:" (cast: (int) value))
+                ---
+            else:
+                if: flow = Interpreter\flows\refused && said != 0
+                    size :size_t Memory\text\measure(rule)
+                    if: Memory\text\measure(said) = size && Memory\left_right_count\compare(said rule size) = 0
+                        good := 1
+            if: good = 0
+                Platform\text\line("failed case:")
+                Platform\text\line(statements)
+                if: said != 0
+                    Platform\text\line(said)
+                Platform\text_code\line("flow" flow)
+            Memory\address\free(result)
+            Memory\address\free(text)
+            Document\document\close(document)
+            if: good != 0
+                return: 0
+            return: 1
+    ---
+    arena_structure_word_to_ref_lmx:
+        arena :@KernelArena
+        structure :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        # the Frame of structure whose head is word, 0 where there is none
+        named:
+            cells :@@ (cast: (@@) structure\storage)
+            at :size_t 0U
+            while: at < length(structure)
+                name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                if: name != 0 && Printer\arena_name_word\equals(arena name word) != 0
+                    return: (cast: (@KernelLmx) cells[at])
+                at := at + 1U
+            return: 0
+end: InterpreterCheck

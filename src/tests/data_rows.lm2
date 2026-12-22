@@ -1,0 +1,17 @@
+# a table of rows of literals that nobody calls is data, not code (LMX_grammar, Translation follows calls only)
+DataRows:
+    import: @layout
+    signs:
+        ("+" 3 100 0 130)
+        ("*" 1 110 0 0)
+    words:
+        "a" 1 2
+        "\n" 3 4
+    ---
+    return: int
+    run:
+        table :@KernelLmx @(signs)
+        other :@KernelLmx @(words)
+        if: table = 0 || other = 0
+            return: 1
+        return: 0

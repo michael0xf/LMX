@@ -1,0 +1,15 @@
+# walk_v3_p1_explicit_negative_control.lm2 (helper, 22 December 2026): the expected value is 4 where x holds 3; this file must FAIL
+# with exit 1. It shows that the pass of walk_v3_p1_explicit.lm2 can fail.
+# walk_v3_p1_explicit.lm2 (helper, 22 December 2026): family P1, a field behind an explicit dereference, p@\x. LMX_semantics 1798:
+# address taking binds before dereferencing, which binds before a \ transition, so p@\x is the field x of the Structure that p
+# names. Written today: the run of 22 December 2026 returned 0, that is the value 3 was read. The expected value is x of V3Rec, 3.
+WalkV3P1ExplicitControl:
+    import: @layout
+    return: int
+    V3Rec:
+        x :int 3
+    run:
+        p :@V3Rec @V3Rec
+        if: p@\x != 4
+            return: 1
+        return: 0

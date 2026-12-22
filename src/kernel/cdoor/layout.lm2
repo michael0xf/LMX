@@ -563,6 +563,21 @@ layout:
         # a floating number that no TYPE has chosen, held exactly as a decimal (FLOAT-FOLD-1217): where floating is 1 the value is ± magnitude × 10 to the exponent, the magnitude with no trailing zero; an
         # integer has floating 0. The old path, which does not read them, leaves them as they are
         floating :int, exponent :int
+    # a run of one method by the interpreter (interpreter.lm2): the arena of its Thread, the signs' list, the places of the activation (an ordinary Structure, each slot a
+    # {type value} record named in the table) and how many are filled, the TYPE and the value of the result, and why it was refused
+    InterpreterState:
+        arena :@KernelArena
+        list :@OperationList
+        places :@KernelLmx
+        used :size_t
+        type :@KernelLmx
+        result :@StaticValue
+        rule :@char
+        # the value an expression was just computed to, and the stack of operand values: its Array, its room and its top
+        answer :@StaticValue
+        values :@StaticValue
+        room :size_t
+        top :size_t
     # a sign of the language: its word, its built-in syntactic uses, its priority where it takes two arguments or one
     # before it, whether it binds to the right, the priority an argument of its prefix form must have at least, and the kind it types
     # as (Operations kinds)

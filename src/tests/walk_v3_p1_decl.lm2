@@ -1,0 +1,16 @@
+# walk_v3_p1_decl.lm2 (helper, 22 December 2026): family P1, a pointer declared to the VALUE of a field path:
+# pa :@longlong @V3Rec\y has no parentheses, so @V3Rec\y is the value of y, and a longlong value gives no route to an
+# address (html/LMX_grammar.en.md line 1116: the address of a selected place is written @(S\p)). Expected: refused:11,
+# "no route from longlong to an address", once sonnet's work is in. Today the translator accepts the form and its C does
+# not compile (lmx.c:1947). The earlier note "returned 0" is withdrawn: that was the exit code of the translator, not a pass.
+# The declaration that means the address is walk_v3_p1_decl_paren.lm2.
+WalkV3P1Decl:
+    import: @layout
+    return: int
+    V3Rec:
+        y :longlong 10
+    run:
+        pa :@longlong @V3Rec\y
+        if: pa@ != 10LL
+            return: 1
+        return: 0

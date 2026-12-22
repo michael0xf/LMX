@@ -112,6 +112,18 @@ Names:
                 return: 0
             return: spelling
     ---
+    # the spelling table of an arena, read by the arenas that other arenas read: the table that is there, or 0 where none is made yet;
+    # it is never made here, so a caller that gets 0 searches the rows as before
+    arena_spellings:
+        arena :@KernelArena
+        return: @KernelNameIndex
+        held:
+            if: arena = 0 || arena\root = 0
+                return: 0
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            table :@KernelNameIndex (cast: (@KernelNameIndex) (roots\spellings_index)@)
+            return: table
+    ---
     # The names chain of an arena: its rows, one self-row for each spelling it names. chain_spelling finds the spelling of a text
     # in a chain without changing it; chain_attach keeps one spelling record per text when a chain joins another one.
     chain_spelling:

@@ -10,7 +10,7 @@
 #   it; no script holds a switch. Where a compiler and a library's file are on a machine is no fact of the target.
 # checks: the executed checks of the build; the list of the first closure is empty (docs/spec/CORE.md:268-273).
 recipe:
-    components: arena types records names parser graph expression binding translator l1 cdoor thread
+    components: arena types records names parser graph expression binding translator interpreter l1 cdoor thread
     product: "lmx.c"
     imprint: "imprint.lm2"
     targets:

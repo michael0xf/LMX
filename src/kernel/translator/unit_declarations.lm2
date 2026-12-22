@@ -211,6 +211,23 @@ UnitDeclarations:
         arena :@KernelArena
         cell :@@
         return: int
+        # whether a cell is data: a literal, or a group without a head whose cells are all data
+        is_data:
+            if: cell = 0 || cell@ = 0
+                return: 0
+            kind :int Printer\arena_place\field(arena cell)
+            if: kind = Printer\field\literal || kind = Printer\field\string_mark
+                return: 1
+            if: kind != Printer\field\group || Names\arena_slot\lookup(arena cell) != 0
+                return: 0
+            held :@KernelLmx cell@
+            cells :@@ (cast: (@@) held\storage)
+            at :size_t 0U
+            while: at < length(held)
+                if: UnitDeclarations\arena_slot_to_int\is_data(arena cells + at) = 0
+                    return: 0
+                at := at + 1U
+            return: (cast: (int) (length(held) != 0U))
         is_method:
             if: cell = 0 || cell@ = 0
                 return: 0
@@ -222,6 +239,10 @@ UnitDeclarations:
             at :size_t 0U
             while: at < length(held)
                 name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                # data that nobody calls is no statement: a literal, and a row of literals in brackets (LMX_grammar, «Translation follows calls only»; a table is ordinary LMX)
+                if: UnitDeclarations\arena_slot_to_int\is_data(arena cells + at) != 0
+                    at := at + 1U
+                    continue
                 if: name = 0
                     return: 1
                 if: Walk\lmx_text_to_int\among(name "return if else while break continue") != 0

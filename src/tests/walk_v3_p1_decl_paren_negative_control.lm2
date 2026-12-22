@@ -1,0 +1,12 @@
+# walk_v3_p1_decl_paren_negative_control.lm2 (helper, 22 December 2026): the expected value is 11 where y holds 10, so this
+# file must FAIL with exit 1. It shows that the pass of walk_v3_p1_decl_paren.lm2 can fail.
+WalkV3P1DeclParenControl:
+    import: @layout
+    return: int
+    V3Rec:
+        y :longlong 10
+    run:
+        pa :@longlong @(V3Rec\y)
+        if: pa@ != 11LL
+            return: 1
+        return: 0

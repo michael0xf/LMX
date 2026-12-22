@@ -64,3 +64,5 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
   colon_e11_body_end, colon_e1, colon_e3, colon_e4. Samples of parser_output, the counts of builder_pair and l1_graph, the checks of p0_right_tail moved with the graph.
 - printer-sources.txt gains kept declarations (word, path, composite, with a value) and lone colons in indexes; tests/printer.lm2 overwrote the result of its `cases`
   part with the next one (a failed square source left the exit 0), mended. A name that ends in `[` is an index, never a declared name (builder.lm2 head).
+- parser-set records written after comparing the Reader's reading of every source before and after: 132, 195, 196, 201, 204, 210, 247, 249, 259, 260, 261, 283, 284, 286, 289, 290, 291, 292, 293, 294,
+  928, 929, 931 (glued TYPEs as one value, the colon apart; operations by the Reader's reading). 1093 is main's again.

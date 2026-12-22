@@ -1,12 +1,15 @@
 #!/bin/sh
 # The daily cycle of the kernel on WSL, one command (AFTER-THE-BOOTSTRAP, sections 2 and 5; AGENT_RULES, full builds on WSL):
 #   sh tools/lmx_dev/daily_wsl.sh [<clone; /opt/apps/LMX>] [<results; $HOME/lmx-daily>]
-# git pull --ff-only of the clone; the clean-clone check of the seed (where seed/linux/lmx.c and src/ are laid); the generations; the
-# acceptance by the product; the self-build of the layout of src/. One page of result, dated, with the commit, in a folder of its own
-# under <results> (outside git; the last 7 are kept). Where everything is green it leaves in <results>/ready/ the C of the self-build
-# of src/, the sources laid out as src/ and the commit, for the refresh of seed/linux and src/. It commits nothing.
-# Green: the generations equal; no case of the acceptance fails, is refused or is not built (a known red is said, and is no failure);
-# the self-build of the layout has its fixed point; and the clean-clone check reproduces the seed, where the seed is laid.
+# git pull --ff-only of the clone; the clean-clone check of the seed (where seed/linux/lmx.c and src/ are laid); the generations,
+# from the seed where it is laid; the call cases by product 1 and by product 2, side by side; the acceptance by product 2; the
+# self-build of the layout of src/; the form gate over that layout, its tests too. One page of result, dated, with the commit, in a
+# folder of its own under <results> (outside git; the last 7 are kept). Every run writes its page into
+# <results>/ready/dev/daily/<date>.md, one file a day, to be committed. Where everything is green it leaves in <results>/ready/ the C
+# of the self-build of src/, the sources laid out as src/ and the commit, for the refresh of seed/linux and src/. It commits nothing.
+# Green: the generations equal; every call case passes under both products; no case of the acceptance fails, is refused or is not
+# built (a known red is said, and is no failure); the self-build of the layout has its fixed point; the form gate has no finding;
+# and the clean-clone check reproduces the seed, where the seed is laid.
 # Exit: 0 green; 1 not green (the page says what); 2 the cycle could not run.
 # The whole script is one function called on the last line: the pull may change this file while it runs.
 
@@ -18,6 +21,8 @@ main() {
     ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
     CFLAGS="-DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1"
     export CC LIBS="$ATOMIC" CFLAGS
+    # the cases of the call semantics (CORE.md 0.7): matching generations alone do not show a binding error
+    CALL_CASES="places places_graph places_context running"
     mkdir -p "$RESULTS" || return 2
     mkdir "$RESULTS/lock" 2> /dev/null || { echo "a daily cycle runs already (or left $RESULTS/lock behind)"; return 2; }
     run="$RESULTS/$(date +%Y%m%d-%H%M%S)"
@@ -44,6 +49,9 @@ main() {
 
     mkdir -p "$W/tree" || return 2
     paths="lmx-dev/kernel-3 tools tests"
+    for also in seed/linux/lmx.c seed/linux/lmx.lmx lmx-dev/gate dev/k3-work/helper/probes; do
+        ! git cat-file -e "$commit:$also" 2> /dev/null || paths="$paths $also"
+    done
     git archive "$commit" $paths | tar -x -C "$W/tree" || { say "not run: the sources of the commit are not exported"; return 2; }
     echo "base=$commit" > "$W/tree/.k3-work"
 
@@ -70,8 +78,9 @@ main() {
         red "the generations: exit $code, $(grep -a '^===\|refused\|Refused' "$run/generations.log" | tail -n 1 | cut -c1-160) (generations.log)"
     fi
 
-    # 3. the acceptance by the product
+    # 3. the acceptance: the call cases by product 1, then every case by product 2
     if [ "$code" = 0 ]; then
+        bash "$W/tree/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$W/tree" "$W/gens/a/2/lmx" "$W/calls" --jobs 3 $CALL_CASES > "$run/calls.log" 2>&1
         start=$(date +%s)
         bash "$W/tree/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$W/tree" "$W/gens/b/3/lmx" "$W/acceptance" --jobs 3 > "$run/acceptance.log" 2>&1
         summary=$(grep -a '^=== [0-9]' "$run/acceptance.log" | tail -n 1 | sed 's/^=== //')
@@ -82,6 +91,18 @@ main() {
             grep -a '| \(FAIL\|REFUSED\|TCC\)' "$run/acceptance.log" | cut -c1-200 | while read -r line; do say "    - $line"; done
         fi
         grep -a '| KNOWN RED' "$run/acceptance.log" | cut -c1-160 | while read -r line; do say "    - $line"; done
+        say ""
+        say "| call case | product 1 | product 2 |"
+        say "| --- | --- | --- |"
+        unmet=""
+        for c in $CALL_CASES; do
+            one=$(grep -a -m1 "^$c  *|" "$run/calls.log" | sed 's/^[^|]*| //' | cut -c1-90)
+            two=$(grep -a -m1 "^$c  *|" "$run/acceptance.log" | sed 's/^[^|]*| //' | cut -c1-90)
+            say "| $c | ${one:-no row} | ${two:-no row} |"
+            [ "$one" = PASS ] && [ "$two" = PASS ] || unmet="$unmet $c"
+        done
+        say ""
+        [ -z "$unmet" ] || red "the call cases under both products:$unmet"
     else
         say "- the acceptance: not run, no product"
     fi
@@ -112,9 +133,30 @@ main() {
         ready=0
     fi
 
+    # 5. the form gate over the layout, which is what the refresh makes src/
+    if [ "$code" = 0 ] && [ -d "$W/src/kernel" ]; then
+        if [ -d "$W/clean/src" ]; then
+            say "- src/ of the commit and the layout of its sources: $(diff -rq "$W/clean/src" "$W/src" 2> /dev/null | wc -l) entries differ"
+        fi
+        rm -rf "$W/tree/src" && cp -r "$W/src" "$W/tree/src" || { say "not run: the layout is not placed for the gate"; return 2; }
+        start=$(date +%s)
+        LMX_GATE_TOOL="$W/gens/b/3/lmx" sh "$W/tree/tools/lmx_dev/form_gate_wsl.sh" "$W/tree" "$W/gate" > "$run/gate.log" 2>&1
+        gate=$?
+        counted=$(grep -a '^--- clean ' "$run/gate.log" | tail -n 1 | sed 's/^--- //')
+        if [ $gate = 0 ]; then say "- the form gate over src/: $counted ($(($(date +%s) - start)) s)"
+        else red "the form gate over src/: exit $gate, ${counted:-no summary (gate.log)} ($(($(date +%s) - start)) s)"; fi
+        grep -a '^FINDING\|^REFUSED\|^WRONG\|^CRASH' "$W/gate/findings.txt" 2> /dev/null | cut -c1-160 | while read -r line; do say "    - $line"; done
+        in_tests=$(grep -a '^== ' "$W/gate/tests.txt" 2> /dev/null | sed 's/^== tests\///; s/\.lm2$//' | tr '\n' ' ')
+        [ -z "$in_tests" ] || say "    - tests with findings: $in_tests"
+        cp "$W/gate/table.txt" "$W/gate/findings.txt" "$W/gate/tests.txt" "$run/" 2> /dev/null
+    else
+        say "- the form gate: not run, no layout"
+    fi
+
     say ""
     if [ $green = 1 ] && [ $ready = 1 ]; then
         rm -rf "$RESULTS/ready.new" && mkdir -p "$RESULTS/ready.new" && cp "$W/laid2/lmx.c" "$RESULTS/ready.new/lmx.c" && cp -r "$W/src" "$RESULTS/ready.new/src" && echo "$commit" > "$RESULTS/ready.new/COMMIT" || { say "the ready C is not kept"; return 2; }
+        [ ! -d "$RESULTS/ready/dev" ] || cp -r "$RESULTS/ready/dev" "$RESULTS/ready.new/dev" || return 2
         rm -rf "$RESULTS/ready" && mv "$RESULTS/ready.new" "$RESULTS/ready" || return 2
         say "**GREEN.** For the refresh of seed/linux and src/: $RESULTS/ready/ (lmx.c, src/, COMMIT). Nothing is committed."
     else
@@ -122,6 +164,8 @@ main() {
         if [ -f "$RESULTS/ready/COMMIT" ]; then say "**NOT GREEN.** Nothing is made ready; $RESULTS/ready/ stays of commit $(cat "$RESULTS/ready/COMMIT")."
         else say "**NOT GREEN.** Nothing is made ready."; fi
     fi
+    # the page of the day, to be kept in git
+    mkdir -p "$RESULTS/ready/dev/daily" && cp "$page" "$RESULTS/ready/dev/daily/$(date +%F).md" || return 2
     # the last 7 runs stay
     ls -d "$RESULTS"/2[0-9]*-* 2> /dev/null | LC_ALL=C sort | head -n -7 | while read -r old; do rm -rf "$old"; done
     echo "the page: $page"

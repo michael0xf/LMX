@@ -1,0 +1,223 @@
+include: "<stdio.h>"
+
+PlacesCheck:
+    a:
+        a :int
+        return: int
+        read:
+            return: a
+        fill:
+            a := 1
+            first :int read()
+            read(7)
+            return: first * 10 + read()
+    ---
+    x:
+        x :int 3
+        return: int
+        read:
+            return: x
+        write:
+            return: x
+        check:
+            before :int read()
+            @int: original := @x, nested := ref_int\get()
+            if: original != nested || original = @(PlacesCheck\x\x)
+                return: -1
+            write(9)
+            # Rule 01 §11: write(9) changes its own argument, not the caller's x.
+            if: original@ != 3 || PlacesCheck\x\x != 3
+                return: -2
+            return: before * 100 + read() * 10 + x
+        lexical_check:
+            x := 3
+            edit\set()
+            return: x
+        ---
+        edit:
+            return: int
+            set:
+                x := 7
+                return: x
+        ---
+        ref_int:
+            return: @int
+            get:
+                return: @x
+    ---
+    n:
+        n :int
+        return: int
+        kept:
+            mine :int n
+            if: mine <= 1
+                return: 1
+            product :int kept(mine - 1)
+            return: mine * product
+        shared:
+            if: n <= 1
+                return: 1
+            product :int shared(n - 1)
+            return: product * n
+        check:
+            product :int kept(5)
+            return: product * 10 + n
+    ---
+    pair:
+        int: a b
+        return: int
+        sum:
+            return: a + b
+    ---
+    doubled:
+        int: a b
+        return: int
+        sum:
+            return: PlacesCheck\pair\sum(a, b) * 2
+    ---
+    change_example:
+        x :int 1
+        return: int
+        outer:
+            x := 5
+            change()
+            return: x
+        outer_seven:
+            x := 5
+            change(7)
+            return: x
+        outer_zero:
+            x := 5
+            change(0)
+            return: x
+        change:
+            x := 10
+            return: x
+    ---
+    single_eval:
+        ticks :int 0
+        return: int
+        check:
+            r :int twice\sum(count\tick())
+            if: r != 14
+                return: -1
+            if: ticks != 1
+                return: -2
+            return: r * 10 + ticks
+        ---
+        count:
+            return: int
+            tick:
+                ticks := ticks + 1
+                return: 7
+    ---
+    sibling_tick:
+        ticks :int 0
+        return: int
+        check:
+            r :int twice\sum(tick())
+            if: r != 14
+                return: -1
+            # the sibling of the same group owns its input: its write leaves the caller's counter at 0
+            if: ticks != 0
+                return: -2
+            return: r * 10 + ticks
+        ---
+        tick:
+            ticks := ticks + 1
+            return: 7
+    ---
+    twice:
+        v :int
+        return: int
+        sum:
+            return: v + v
+    ---
+    later:
+        value :int
+        return: int
+        read:
+            return: value
+        fill:
+            value := 70011
+            return: read()
+    ---
+    g:
+        i :int 5
+        return: int
+        f:
+            i := i + 1
+            return: f2()
+        f2:
+            return: i * 10
+    ---
+    minus:
+        int: a b
+        return: int
+        sub:
+            return: a - b
+    ---
+    Shape:
+        int: a b
+        return: int
+    S :: @Shape
+    return: int
+    run:
+        # Rule 01 §11: read(7) changes the callee's argument, leaving the caller's a unchanged.
+        if: a\fill() != 11
+            return: 10
+        # Rule 01 §11: write(9) has its own x; the caller keeps x = 3.
+        if: x\check() != 333
+            return: 11
+        if: PlacesCheck\x\x != 3 || x\read() != 3
+            return: 12
+        # Rule 01 §11: kept(5) owns n; check retains its explicitly supplied n = 1.
+        if: n\check(n := 1) != 1201
+            return: 13
+        # Rule 01 §11: each recursive call owns its n.
+        if: n\shared(5) != 120
+            return: 14
+        # Rule 01 §11: edit\set has no x of its own and writes the lexical owner's x.
+        if: x\lexical_check() != 7
+            return: 16
+        # every actual is evaluated before any place takes it, though a later one reaches the same places: the same method
+        # again, one that calls it, and a typed reference
+        chosen :@S @(PlacesCheck\pair\sum)
+        if: pair\sum(1, pair\sum(10, 20)) != 31 || pair\sum(5, doubled\sum(1, 2)) != 11 || chosen(1, chosen(10, 20)) != 31
+            return: 15
+        # an uninitialized source filled in the active frame (semantics 17.3): the sibling reads the value the frame holds,
+        # and the frame write is not published into the graph
+        if: later\fill() != 70011
+            return: 21
+        if: PlacesCheck\later\value = 70011
+            return: 22
+        # independent calls: while f runs, its sibling reads f's own place of i; after that activation ends, a later call
+        # takes new places from the ordinary sources
+        if: g\f(6) != 70 || g\f2() != 50
+            return: 23
+        # the actual parent of a referenced body: called through a reference, the DATA of minus says which input is which
+        less :@S @(PlacesCheck\minus\sub)
+        if: less(20, 5) != 15
+            return: 24
+        # semantics 17.2, the first example: change owns its formal and writes 10 to it; outer keeps 5 with no
+        # actual, with 7 and with 0. x is one declaration for both, so the omitted formal is filled from the
+        # active frame of the same lexical declaration (semantics 17.3.2, source 2); the graph holds 1.
+        if: change_example\outer() != 5 || change_example\outer_seven() != 5 || change_example\outer_zero() != 5
+            return: 17
+        # semantics 17.3.2, sources 3 and 4: the caller fills the input only under context:; that family lives in
+        # tests/places_context.lm2, because the bootstrap of the first build translates no context: input.
+        # semantics 17.4: a demanded actual runs once; the counting helper stands in a nested group without the
+        # input (the free name writes the lexical owner's place, the second example of 17.2), so the formal read
+        # twice holds 14 and the counter is 1. The same-group sibling variant (sibling_tick) leaves the caller's
+        # counter at 0, by the first example of 17.2.
+        if: single_eval\check() != 141 || sibling_tick\check() != 140
+            return: 19
+        # the base checks, item 3: a written declaration without an initializer constructs the Array with its
+        # descriptor; the dynamic TYPE is empty (length 0), the complete fixed TYPE holds its full length;
+        # the elements are not promised to be zero and none is read here (TYPE_DECLARATION_FORMS 276-277, KI 283-284).
+        d :[]int
+        f :[2][3]int
+        if: length(d) != 0 || length(f) != 6
+            return: 20
+        Platform\text\line("DATA places: PASS")
+        return: 0

@@ -1,5 +1,17 @@
 # coder: my folder of the new order (the author, 20 December 2026)
 
+**Coder, 22 December, 03:35: item 6 (the call cases by both products) and the daily page.**
+`kernel-3/tests/places.lm2`: the three cases of 0.7 named and checked (an uninitialized source filled in the active
+frame, independent calls, the actual parent of a referenced body; exits 21 to 24). Named actuals through a typed
+reference, `less(b := 5, a := 20)`, are refused by the standing tool as «a form is not written yet» (semantics 1073):
+not mine (walk).
+`tools/lmx_dev/daily_wsl.sh`: generation 1 from the seed; the call cases by product 1 and product 2 side by side; the
+form gate over the layout of src/; the page of every run in `<results>/ready/dev/daily/<date>.md`, to be committed
+(about 2 KB). Trial at 57f6ca691 (with the files above laid over the commit): generations equal, C e2d5d9d1f9d3, call
+cases PASS under both, acceptance 67 of 69 (parser_random), gate RED (6 kernel findings, 13 test files, p6 probes).
+`syntax_build_wsl.sh`, `native_syntax.py`, `tool_check_wsl.sh`: a seed of lmx.c alone is a seed (they fell back to the
+standing tool without a word).
+
 **Coder, 22 December, 03:10: the form gate over the whole of src/, and row 6 by the limits.**
 `tools/lmx_dev/form_gate_wsl.sh` reads every `.lm2` of src/ (kernel by components, tool, tests; the flat tree where there
 is no src/); a finding in a test is listed whole in `tests.txt`, apart. `kernel-3/tests/form_gate.lm2` row 6 also finds

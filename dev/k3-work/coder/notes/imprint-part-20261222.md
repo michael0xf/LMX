@@ -43,3 +43,23 @@ translates the sources to the same C byte for byte, and its product does the sam
 
 Not checked yet: that no walk of the kernel over its own arena (collection, the name index) fails on a 0 slot; that a module
 appended after the program file's cells leaves R0's exit value as it is.
+
+## After fable_pc's check and the lead's word (22 December, 01:00)
+
+Accepted and tried: an absent field is the language's skipped position (the Writer needed a mend: it lost them); the tool stays the
+author's, and the part is first made a graph (`kernel/graph_part.lm2`). For the 19 places: 31 cells kept, 1,272 skips.
+
+His two questions, before the circle:
+
+1. **How the first translation names the builder that is not there yet.** By a stand-in of its own: a file of the kernel that holds
+   one module and nothing else, `Imprint: start: arena :@KernelArena; return: @KernelLmx; build: return: 0`. It reads no place and
+   reaches nothing. The stub calls `Imprint\start\build(arena)`; where that answers 0 it reads the text as today, so every program
+   but the kernel is as it was, with no mode in the stub. The recipe's field names this file; the tool, on its second translation,
+   takes in the file's place the class the graph tool wrote under the name `Imprint` (the class has the same head).
+2. **Where the module stands to the root's last expression.** Where the stand-in stands, among the kernel's files: it is replaced in
+   place, so no path moves, the root keeps its length, and the root lines of the program stay last. This takes the place of «appended
+   as the last cell»: nothing is appended.
+
+The condition that the builder reads no place is checked, not assumed: the second `reads` must equal the first, else the tool
+refuses. The commands of `graph_put` are in the unit from the first translation; only the class is new in the second, and its calls
+give every input.

@@ -2207,6 +2207,25 @@ Walk:
                 if: LowerOut\text_bytes_count_to_int\add(text head_chars length(state\want_head)) != 0
                     return: 1
                 return: 0
+            # pointers over a system TYPE are written from the graph, one `@` for each level: the text of the record writes a long run in the counted form, `@(4)int`, which a cast of L1 does not read
+            held_type :@KernelLmx 0
+            if: Printer\arena_place\field(arena state\want_cell) = Printer\field\record
+                held_type := WalkText\arena_slot_to_lmx\recorded(arena state\want_cell)
+            depth :size_t 0U
+            while: held_type != 0 && Walk\arena_type_to_int\pointer(arena held_type) != 0
+                held_type := Walk\arena_type_to_ref_lmx\target(arena held_type)
+                depth := depth + 1U
+            if: depth != 0U && held_type != 0
+                system_word :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena held_type)
+                if: system_word != 0
+                    level :size_t 0U
+                    while: level < depth
+                        if: LowerOut\text_char_to_int\put(text '@') != 0
+                            return: 1
+                        level := level + 1U
+                    if: LowerOut\text_lmx_to_int\add(text system_word) != 0
+                        return: 1
+                    return: 0
             held_item :@KernelLmx WalkText\arena_slot_to_lmx\item(arena state\want_cell)
             if: held_item = 0
                 return: 2
@@ -5168,6 +5187,7 @@ Walk:
             if: through = 0
                 result := Walk\state_group_to_ref_lmx\result(state group)
             # the variable's TYPE is a pointer to a Structure that is a shape (`chosen :@S …`, `S :: @Shape`): the call has the result description of that Structure
+            label_group :@KernelLmx group
             if: through != 0 && state\found != 0
                 shape_type :@KernelLmx state\found
                 while: shape_type != 0 && Walk\arena_type_to_int\pointer(arena shape_type) != 0
@@ -5177,6 +5197,7 @@ Walk:
                     if: shape_fields\family = Types\arena_to_ref_lmx\structure(arena)
                         shape_owner :@KernelLmx (cast: (@KernelLmx) (shape_fields\target)@)
                         result := Walk\state_group_to_ref_lmx\result(state shape_owner)
+                        label_group := shape_owner
             if: through = 0 && state\stepped != 0
                 return: Walk\state_form_to_int\note(state "call_result")
             invoked :@KernelLmx (cast: (@KernelLmx) step@)
@@ -5195,7 +5216,7 @@ Walk:
                 shown :@WalkType Walk\state_to_ref_type\cell(state)
                 target :@@ actuals + i
                 # a named actual gives its value to the input the label names: the value is walked, the label is no expression
-                if: Walk\state_slot_group_to_int\labelled(state target group) != 0
+                if: Walk\state_slot_group_to_int\labelled(state target label_group) != 0
                     pair :@KernelLmx (cast: (@KernelLmx) target@)
                     target := (cast: (@@) pair\storage) + 1U
                 outcome := Walk\state_slot_out_to_int\type(state target shown)
@@ -5787,6 +5808,13 @@ Walk:
                 state\found := 0
                 text_seen :int Walk\state_to_int\find(state)
                 if: state\flat != 0 && (text_seen = 1 || text_seen = 2)
+                    if: text_seen = 1
+                        probe_cells :@@ (cast: (@@) holder\storage)
+                        probe_at :size_t 0U
+                        while: probe_at < length(holder)
+                            if: Printer\arena_place\field(arena probe_cells + probe_at) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena probe_cells + probe_at) ":=") != 0
+                                return: through_call()
+                            probe_at := probe_at + 1U
                     return: plain()
                 state\wanted := name
                 if: state\flat != 0
@@ -5807,6 +5835,98 @@ Walk:
             if: use = 2
                 return: prefix()
             return: suffix()
+        # a call through a typed reference that names an actual: «Through a signature-constrained reference, `a` is the public label of that signature and maps to the candidate's position» (docs/spec semantics :1878).
+        # The inputs are those of the Structure that the TYPE of the variable points to; the actuals take their places by the rule of a direct call (bind_write) and are written in the order of the signature.
+        # Every input must be given: what fills an omitted one through a reference is not written
+        through_call:
+            arena :@KernelArena state\arena
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            actuals :@@ (cast: (@@) holder\storage)
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            shape :@KernelLmx state\found
+            while: shape != 0 && Walk\arena_type_to_int\pointer(arena shape) != 0
+                shape := Walk\arena_type_to_ref_lmx\target(arena shape)
+            if: shape = 0 || (cast: (@KernelTypeFields) shape\storage)\family != Types\arena_to_ref_lmx\structure(arena)
+                state\wanted := name
+                return: Walk\state_form_to_int\note(state "a named actual through a reference with no signature")
+            owner :@KernelLmx (cast: (@KernelLmx) ((cast: (@KernelTypeFields) shape\storage)\target)@)
+            counted :size_t 0U
+            state\want_on := 0
+            Walk\state_container_cell_size_to_int\before(state owner 0 @counted)
+            room :size_t counted + 1U
+            names :@@ (cast: (@@) Memory\count_size\allocate(room sizeof(@)))
+            values :@@ (cast: (@@) Memory\count_size\allocate(room sizeof(@)))
+            outcome :int 0
+            if: names = 0 || values = 0
+                outcome := 2
+            index :size_t 0U
+            while: outcome = 0 && index < counted
+                state\want_name := 0
+                state\want_on := 1
+                state\want_at := index
+                total :size_t 0U
+                Walk\state_container_cell_size_to_int\before(state owner 0 @total)
+                state\want_on := 0
+                names[index] := (cast: (@) state\want_name)
+                values[index] := 0
+                index := index + 1U
+            next :size_t 0U
+            ordered :int 1
+            k :size_t 0U
+            while: outcome = 0 && k < length(holder)
+                if: Printer\arena_place\field(arena actuals + k) = Printer\field\mark || Printer\arena_place\field(arena actuals + k) = Printer\field\string_mark || Printer\arena_place\field(arena actuals + k) = Printer\field\disabled_mark || Printer\arena_place\field(arena actuals + k) = Printer\field\comment
+                    k := k + 1U
+                    continue
+                target :size_t next
+                value_cell :@@ actuals + k
+                named_actual :int 0
+                if: Printer\arena_place\field(arena actuals + k) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena actuals + k) ":=") != 0
+                    pair :@KernelLmx (cast: (@KernelLmx) (actuals + k)@)
+                    if: length(pair) = 2U && Printer\arena_place\field(arena (cast: (@@) pair\storage)) = Printer\field\atom
+                        named_actual := 1
+                        label :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) pair\storage))
+                        value_cell := (cast: (@@) pair\storage) + 1
+                        target := counted
+                        probe :size_t 0U
+                        while: probe < counted
+                            if: (cast: (@KernelLmx) names[probe]) = label
+                                target := probe
+                            probe := probe + 1U
+                        if: target >= counted
+                            state\wanted := label
+                            outcome := Walk\state_rule_to_int\refuse(state "the call names an input the method does not have")
+                        if: target != next
+                            ordered := 0
+                if: outcome = 0 && named_actual = 0
+                    if: ordered = 0
+                        outcome := Walk\state_rule_to_int\refuse(state "an unnamed actual follows a named one of another position")
+                    if: outcome = 0 && target >= counted
+                        outcome := Walk\state_rule_to_int\refuse(state "the call gives more actuals than the method has inputs")
+                if: outcome = 0
+                    if: values[target] != 0
+                        state\wanted := (cast: (@KernelLmx) names[target])
+                        outcome := Walk\state_rule_to_int\refuse(state "the call gives one input twice")
+                    else:
+                        values[target] := (cast: (@) value_cell)
+                        next := target + 1U
+                k := k + 1U
+            if: outcome = 0 && (LowerOut\text_lmx_to_int\add(text name) != 0 || LowerOut\text_char_to_int\put(text '(') != 0)
+                outcome := 2
+            at :size_t 0U
+            while: outcome = 0 && at < counted
+                if: values[at] = 0
+                    state\wanted := (cast: (@KernelLmx) names[at])
+                    outcome := Walk\state_form_to_int\note(state "an input left out of a call through a reference")
+                if: outcome = 0 && at != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
+                    outcome := 2
+                if: outcome = 0
+                    outcome := Walk\state_slot_text_to_int\node(state (cast: (@@) values[at]) text)
+                at := at + 1U
+            if: outcome = 0 && LowerOut\text_char_to_int\put(text ')') != 0
+                outcome := 2
+            Memory\address\free(names)
+            Memory\address\free(values)
+            return: outcome
         # a path `a\b\c`: its first operand, in brackets where it binds less than a path does, then each step as a backslash and its name
         # a call of a method for the flat route (design 13.12): the C function of the method is called directly with the values, written as `Module\group\method(a, b)`; the TYPE walk of the node finds the method
         # (state callee), which is written by its path from the module down, then the actuals as expressions. A call that names its actuals, or leaves one to be filled by the caller's own place, is a form not

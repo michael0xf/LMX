@@ -1,0 +1,70 @@
+# tests/pair-refused.lm2: the refusals of the Reader in the pair test, held by the check of pair (pair.lm2, refused_final).
+# An ordinary LMX source, read by the Reader like any other source; the check walks the graph of its two tables.
+# sources: the sources of tests/pair-sources.txt that the Reader refuses, by their number (the marker count of the file), with the code and the message.
+# A code 99 there waits for the answer of fifth (dev/k3-work/haiku/PAIR-SOURCES-99-20261222.md): it is read or refused by name, then this row changes.
+# kinds: the refusals of tests/pair-corpus.txt by their message, with the code and the count that the run must find, and one sentence for each kind.
+# A kind whose count changes, a message that no kind holds, or a code that differs from the kind is red. Mix refusals are one kind (the writer).
+pair_refused:
+    sources:
+        columns: number code message
+        rows:
+            ("22" "99" "form not written yet: a question mark or a colon glued to what is next to it")
+            ("41" "18" "missing separator")
+            ("42" "18" "missing separator")
+            ("51" "18" "missing separator")
+            ("53" "6" "unexpected character in field list")
+            ("54" "99" "form not written yet: a question mark or a colon glued to what is next to it")
+            ("57" "99" "form not written yet: a question mark or a colon glued to what is next to it")
+            ("61" "207" "an expression that the rules of the operations refuse")
+            ("62" "207" "an expression that the rules of the operations refuse")
+            ("63" "201" "a question mark without its colon")
+            ("71" "18" "missing separator")
+            ("72" "99" "form not written yet: a bracket glued to what is no word")
+            ("73" "18" "missing separator")
+            ("79" "99" "form not written yet: a question mark or a colon glued to what is next to it")
+            ("104" "34" "a depth dot with its group and no operation after it")
+    kinds:
+        columns: message code count sentence
+        rows:
+            ("unterminated multiline quoted text" "4" "6" "A quoted text goes on over a later line and is not closed (code 4).")
+            ("blank line inside an unclosed form (the opening delimiter is at 1:4)" "5" "2" "A blank line stands inside a form that stays open over the next lines until its closing delimiter (LMX_grammar 2.8.1) (code 5).")
+            ("unclosed index bracket form" "5" "3" "An index bracket form stays open to the end of the text and is refused (LMX_grammar 2.8.1) (code 5).")
+            ("unclosed parenthesized form" "5" "15" "A parenthesized form stays open to the end of the text and is refused (LMX_grammar 2.8.1) (code 5).")
+            ("unexpected character in field list" "6" "9" "A field list holds a character that its place does not allow, for example #abc with nothing that makes a Structure of it (code 6).")
+            ("source level has no open parent structure" "8" "1" "A source level stands deeper than any open parent structure, so it has nothing to belong to (grammar 2.6.1) (code 8).")
+            ("bounded form continuation must stay inside the form" "13" "2" "A continuation line of a bounded form must stay inside the form and is not held to the column of the line it opened on (LMX_grammar 2.8.1) (code 13).")
+            ("source level increase must be one step" "13" "3" "A source level increases by more than one step at once, and a line of marks alone stands at the level of the dots of the item it is queued to (code 13).")
+            ("source level jumps too deep" "13" "2" "A line one level deeper than the list on top opens an anonymous Structure, and more than one level deeper is refused (grammar 2.4) (code 13).")
+            ("unindent does not match any outer indentation level" "17" "9" "An unindent lands on a level that no outer block has, so the indentation closes no block (code 17).")
+            ("missing separator" "18" "7" "A form lacks the separator that its place needs (code 18).")
+            ("an unescaped line break before the closing quote" "19" "4" "A line break stands inside a quoted text before its closing quote, and it is not escaped (code 19).")
+            ("unterminated block string literal" "20" "2" "A block string literal is not closed by its fence (LMX_grammar 2.8.3) (code 20).")
+            ("a quoted text of more than 80 quotes" "23" "2" "A quoted text fence of more than 80 quote characters is refused (code 23).")
+            ("block string fence length exceeds 80 characters" "23" "2" "A block string fence longer than 80 characters is refused (LMX_grammar 2.8.3) (code 23).")
+            ("raw comment fence length exceeds 80 characters" "23" "2" "A raw comment fence longer than 80 characters is refused (LMX_grammar 2.8.3) (code 23).")
+            ("unterminated raw comment block" "24" "3" "A raw comment block is not closed by its fence (LMX_grammar 2.8.3) (code 24).")
+            ("dash delimiter fence length exceeds 80 characters" "25" "3" "A dash delimiter fence of more than 80 dashes is refused (LMX_grammar 2.6.1) (code 25).")
+            ("dash delimiter line must contain only the dash fence, whitespace, or a line comment" "26" "4" "A dash delimiter line carries text after its dashes, and only the fence, spaces and a line comment may stand there (LMX_grammar 2.6.1) (code 26).")
+            ("raw comment fence line must contain only the star fence and whitespace" "27" "3" "A raw comment fence line carries text beside its star fence, and only the fence and spaces may stand there (LMX_grammar 2.8.3) (code 27).")
+            ("block string fence line must contain only the equals fence and whitespace" "29" "3" "A block string fence line carries text beside its equals fence, and only the fence and spaces may stand there (LMX_grammar 2.8.3) (code 29).")
+            ("unclosed Mix mark" "31" "3" "A Mix mark stays open to the end of the text and is refused at its opening sign (LMX_grammar 2.8.1) (code 31).")
+            ("unmatched closing brace" "33" "9" "A closing brace has no open brace before it (code 33).")
+            ("unmatched closing bracket" "33" "11" "A closing bracket has no open bracket before it (code 33).")
+            ("unmatched closing parenthesis" "33" "13" "A closing parenthesis has no open parenthesis before it (code 33).")
+            ("a depth dot with its group and no operation after it" "34" "23" "A depth dot with its group stands at the end of an expression with no operation after it, so it modifies nothing (code 34).")
+            ("a mark glued to what is no word" "34" "1" "A Mix mark is glued to something that is not a word, so no form takes it (code 34).")
+            ("form not written yet: a bracket glued to what is no word" "99" "3" "The Reader does not write yet a bracket glued to what is not a word; the parser set reads such a form (code 99).")
+            ("form not written yet: a declaration whose TYPE does not begin with a word" "99" "4" "The Reader does not write yet a declaration whose TYPE does not begin with a word (code 99).")
+            ("form not written yet: a declaration whose TYPE is a path that goes on in another form" "99" "1" "The Reader does not write yet a declaration whose TYPE is a path that goes on in another form (code 99).")
+            ("form not written yet: an @ glued on both sides" "99" "1" "The Reader does not write yet an @ glued on both sides of a word (code 99).")
+            ("a question mark without its colon" "201" "5" "A question mark stands without its colon, so the conditional has no second part (code 201).")
+            ("the first branch of a conditional is absent" "203" "1" "The first branch of a conditional is absent (code 203).")
+            ("the second branch of a conditional is absent" "204" "2" "The second branch of a conditional is absent (code 204).")
+            ("a colon with no question mark before it" "205" "1" "A colon of a conditional stands with no question mark before it in the same expression, so the operation has no first part (code 205).")
+            ("a dot before an operation needs its group: .(depth)op" "207" "14" "A dot in front of an operation must come with its group in the form .(depth)op, and a dot without it is refused (code 207).")
+            ("a dot joins a name and its first member only" "207" "9" "A dot joins a name and its first member only, so a dot glued to any other form is refused by the rules of the operations (code 207).")
+            ("a question mark needs its own colon, both spaced" "207" "5" "A question mark of a conditional needs its own colon with a space on both sides, and a call is no head (LMX_grammar :1006) (code 207).")
+            ("a sign of two operands is separated from both" "207" "10" "A sign of two operands is separated from both of them, so no operation holds them (code 207).")
+            ("an expression that the rules of the operations refuse" "207" "76" "An expression that the rules of the operations refuse: a depth modifier's group waits for the operation or call that follows it, and any other expression that breaks the rules stops here (code 207).")
+            ("no sign is spelled .." "207" "1" "The sign of two dots is spelled nowhere in the rules, so it is refused (code 207).")
+            ("a mark of Mix outside a string: the writer refuses it, passed over" "0" "96" "Mix is a superstructure on the base (the author, 20 December), so the writer refuses a Mix mark outside a string and the source is passed over and counted.")

@@ -53,20 +53,43 @@ Pair:
             rules[rule] := 0
             rule := rule + 1U
         outcome :int 0
-        verdict :int Pair\arena_root_census_rules_path\file(arena root census rules "lmx-dev/kernel-3/tests/pair-sources.txt" capacity)
+        listing_count :size_t 0U
+        listing :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/pair-refused.lm2" @listing_count)
+        if: listing = 0
+            Platform\text\line("Pair: no list of the refused sources under the root")
+            return: 2
+        list_document :@P0Document Reader\arena_source_count\read(arena listing listing_count)
+        if: list_document = 0 || list_document\code != 0
+            Platform\text\line("Pair: the list of the refused sources does not read")
+            return: 2
+        check :@int (cast: (@int) Memory\count_size\allocate(4162U, sizeof(int)))
+        if: check = 0
+            return: 3
+        check_at :size_t 0U
+        while: check_at < 4162U
+            check[check_at] := 0
+            check_at := check_at + 1U
+        verdict :int Pair\arena_root_census_rules_path\file(arena root census rules "lmx-dev/kernel-3/tests/pair-sources.txt" capacity list_document\root check 1)
         if: verdict = 2 || verdict = 3
             return: verdict
         outcome := verdict
-        verdict := Pair\arena_root_census_rules_path\file(arena root census rules "lmx-dev/kernel-3/tests/pair-corpus.txt" capacity)
+        verdict := Pair\arena_root_census_rules_path\file(arena root census rules "lmx-dev/kernel-3/tests/pair-corpus.txt" capacity list_document\root check 0)
         if: verdict = 2 || verdict = 3
             return: verdict
         if: verdict != 0
             outcome := 1
-        verdict := Pair\arena_root_census\kernel(arena root census rules capacity)
+        verdict := Pair\arena_root_census\kernel(arena root census rules capacity list_document\root check)
         if: verdict = 2 || verdict = 3
             return: verdict
         if: verdict != 0
             outcome := 1
+        refused :int Pair\refused_final\verdict(arena list_document\root check)
+        if: refused != 0
+            outcome := 1
+        Platform\text_code\line("Pair refused check: failures" refused)
+        Document\document\close(list_document)
+        Memory\address\free((cast: (@char) check))
+        Memory\address\free(listing)
         Pair\census\say(census capacity)
         if: outcome = 0
             Platform\text\line("kernel pair: PASS")
@@ -82,6 +105,9 @@ Pair:
         # a file of sources in the form of printer-sources.txt, its cases numbered from 1: 0 where every source is written and read back
         # into an equal graph or passed over and counted; 1 otherwise; 2 where there is no such file under the root; 3 where memory is short
         capacity :size_t
+        list_root :@KernelLmx
+        check :@int
+        named :int
         file:
             count :size_t 0U
             sources :@char TestFile\root_path_out_count\read(root path @count)
@@ -114,7 +140,7 @@ Pair:
                         Memory\destination_source_count\copy(source + size sources + at + 3U end - at - 3U)
                         size := size + end - at - 3U
                         at := end + 1U
-                    verdict := Pair\arena_source_number_census_rules\case(arena source size number census rules capacity)
+                    verdict := Pair\arena_source_number_census_rules\case(arena source size number census rules capacity list_root check named)
                     if: verdict = 3
                         Memory\address\free(source)
                         return: 3
@@ -122,6 +148,8 @@ Pair:
                         outcome := 1
                 else:
                     at := Pair\reference_count_at\line_end(sources count at) + 1U
+            if: named = 1
+                check[4160] := number
             Memory\address\free(source)
             return: outcome
     ---
@@ -136,6 +164,8 @@ Pair:
         # over and counted; 1 otherwise, and where the list names no file of the kernel; 2 where there is no such file under the root; 3
         # where memory is short. Without the list the files of the kernel are no cases here, and it is said
         capacity :size_t
+        list_root :@KernelLmx
+        check :@int
         kernel:
             modules :@char Platform\name\environment("LMX_KERNEL_TEST_MODULES")
             Platform\text\line("=== file")
@@ -160,7 +190,7 @@ Pair:
                     Memory\destination_source_count\copy(path modules + at end - at)
                     path[end - at] := 0
                     number := number + 1
-                    verdict := Pair\arena_root_path_number_census_rules\one(arena root path number census rules capacity)
+                    verdict := Pair\arena_root_path_number_census_rules\one(arena root path number census rules capacity list_root check)
                     Memory\address\free(path)
                     if: verdict = 2 || verdict = 3
                         return: verdict
@@ -183,6 +213,8 @@ Pair:
         # one file of the kernel as one source, read whole: what arena_source_number_census_rules\case says; 2 where there is no such file
         # under the root; 3 where memory is short
         capacity :size_t
+        list_root :@KernelLmx
+        check :@int
         one:
             count :size_t 0U
             sources :@char TestFile\root_path_out_count\read(root path @count)
@@ -190,7 +222,7 @@ Pair:
                 Platform\text\line("Pair: no file under the root:")
                 Platform\text\line(path)
                 return: 2
-            verdict :int Pair\arena_source_number_census_rules\case(arena sources count number census rules capacity)
+            verdict :int Pair\arena_source_number_census_rules\case(arena sources count number census rules capacity list_root check 0)
             Memory\address\free(sources)
             return: verdict
     ---
@@ -263,6 +295,184 @@ Pair:
         Memory\address\free(rules)
         return: 0
     ---
+    refused_text:
+        value :size_t
+        expected :@char
+        count :size_t
+        return: int
+        # 1 where the decimal text of value is the count bytes of expected; 0 where it is not; 3 where memory is short
+        equal:
+            head :@LowerText LowerOut\to_ref_text\new()
+            if: head = 0
+                return: 3
+            LowerOut\text_number_to_int\write(head value)
+            result :int 0
+            if: (cast: (size_t) head\used) = count && Memory\left_right_count\compare(head\bytes expected count) = 0
+                result := 1
+            LowerOut\text_to_int\release(head)
+            return: result
+    ---
+    refused_find:
+        arena :@KernelArena
+        list_root :@KernelLmx
+        table :@char
+        columns :size_t
+        value :size_t
+        return: int
+        # the index of the row of a table of the list whose first value is the decimal text of value: -1 where no row has it; -2 where the list does not walk; -3 where memory is short
+        row:
+            head :@LowerText LowerOut\to_ref_text\new()
+            if: head = 0
+                return: -3
+            LowerOut\text_number_to_int\write(head value)
+            found :int ListRows\list_held\find(arena list_root "pair_refused" table columns head\bytes (cast: (size_t) head\used))
+            LowerOut\text_to_int\release(head)
+            return: found
+    ---
+    refused_kind:
+        arena :@KernelArena
+        list_root :@KernelLmx
+        message :@char
+        return: int
+        # the index of the kind of the list that holds the message: -1 where no kind holds it; -2 where the list does not walk
+        row:
+            found :int ListRows\list_held\find(arena list_root "pair_refused" "kinds" 4U message (cast: (size_t) Memory\text\measure(message)))
+            return: found
+    ---
+    refused_report:
+        number :size_t
+        text :@char
+        return: int
+        # one line of the refused check: the number of the source (or of the kind, or 0 for the whole list) and what is wrong with it
+        line:
+            head :@LowerText LowerOut\to_ref_text\new()
+            if: head = 0
+                return: 3
+            LowerOut\text_word_to_int\add(head "Pair refused check: ")
+            LowerOut\text_number_to_int\write(head number)
+            LowerOut\text_word_to_int\add(head " ")
+            LowerOut\text_word_to_int\add(head text)
+            Platform\text_count\line(head\bytes head\used)
+            LowerOut\text_to_int\release(head)
+            return: 0
+    ---
+    refused_record:
+        arena :@KernelArena
+        list_root :@KernelLmx
+        check :@int
+        named :int
+        number :int
+        code :int
+        message :@char
+        return: int
+        # one refusal of the run, counted in check. A source of the named list (named 1) is kept by its number with its code (code + 1, so 0 is not refused). Any other refusal is counted under the kind of the list that holds its message with the same code; a message that no kind holds, or a code that differs from the kind, is counted as unknown (check[4161]), and the check is red
+        add:
+            if: named = 1
+                if: number < 1 || number >= 4096
+                    check[4161] := check[4161] + 1
+                    return: 0
+                check[(cast: (size_t) (64 + number))] := code + 1
+                return: 0
+            at_kind :int Pair\refused_kind\row(arena list_root message)
+            if: at_kind < 0 || at_kind >= 64
+                check[4161] := check[4161] + 1
+                return: 0
+            out :@char (cast: (@char) Memory\count_size\allocate(64U, 1U))
+            if: out = 0
+                return: 3
+            got :int ListRows\list_column\read(arena list_root "pair_refused" "kinds" 4U (cast: (size_t) at_kind) 1U out 64U)
+            same :int 0
+            if: got >= 0
+                same := Pair\refused_text\equal((cast: (size_t) code) out (cast: (size_t) got))
+            Memory\address\free(out)
+            if: same != 1
+                check[4161] := check[4161] + 1
+                return: 0
+            check[(cast: (size_t) at_kind)] := check[(cast: (size_t) at_kind)] + 1
+            return: 0
+    ---
+    refused_final:
+        arena :@KernelArena
+        list_root :@KernelLmx
+        check :@int
+        return: int
+        # the two checks of the list at the end of the run. Every source of pair-sources.txt that the Reader refuses is named by its number with its code, and every named source is refused with that code and no other; the list holds as many sources as the Reader refuses; each kind holds the count that the run found; no refusal is unknown. The number of failures: 0 where the list holds
+        verdict:
+            failures :int 0
+            out :@char (cast: (@char) Memory\count_size\allocate(64U, 1U))
+            if: out = 0
+                return: 3
+            seen :size_t (cast: (size_t) check[4160])
+            refused :size_t 0U
+            number :size_t 1U
+            while: number <= seen
+                stored :int 0
+                stored := check[(cast: (size_t) (64U + number))]
+                row :int Pair\refused_find\row(arena list_root "sources" 3U number)
+                if: row = -2
+                    failures := failures + 1
+                    Pair\refused_report\line(number "the list does not walk")
+                if: stored != 0
+                    refused := refused + 1U
+                if: stored = 0 && row >= 0
+                    failures := failures + 1
+                    Pair\refused_report\line(number "is read by the Reader, yet the list names it")
+                if: stored != 0 && row = -1
+                    failures := failures + 1
+                    Pair\refused_report\line(number "is refused by the Reader, yet the list does not name it")
+                if: stored != 0 && row >= 0
+                    got :int ListRows\list_column\read(arena list_root "pair_refused" "sources" 3U (cast: (size_t) row) 1U out 64U)
+                    same :int 0
+                    if: got >= 0
+                        same := Pair\refused_text\equal((cast: (size_t) (stored - 1)) out (cast: (size_t) got))
+                    if: same != 1
+                        failures := failures + 1
+                        Pair\refused_report\line(number "is refused with a code that the list does not give")
+                number := number + 1U
+            at :size_t 0U
+            rows :size_t 0U
+            more :int 1
+            while: more = 1
+                got_source :int ListRows\list_column\read(arena list_root "pair_refused" "sources" 3U at 1U out 64U)
+                if: got_source >= 0
+                    rows := rows + 1U
+                    at := at + 1U
+                else:
+                    more := 0
+                    if: got_source != -1
+                        failures := failures + 1
+                        Pair\refused_report\line(0U "the sources of the list do not walk")
+            if: rows != refused
+                failures := failures + 1
+                Pair\refused_report\line(0U "the list holds another number of sources than the Reader refuses")
+            kat :size_t 0U
+            kmore :int 1
+            while: kmore = 1
+                got_kind :int ListRows\list_column\read(arena list_root "pair_refused" "kinds" 4U kat 2U out 64U)
+                if: got_kind >= 0
+                    same_kind :int 0
+                    same_kind := Pair\refused_text\equal((cast: (size_t) check[(cast: (size_t) kat)]) out (cast: (size_t) got_kind))
+                    if: same_kind != 1
+                        failures := failures + 1
+                        Pair\refused_report\line(kat "the count of this kind differs from the list")
+                    kat := kat + 1U
+                else:
+                    kmore := 0
+                    if: got_kind != -1
+                        failures := failures + 1
+                        Pair\refused_report\line(kat "the kinds of the list do not walk")
+                if: kat >= 64U && kmore = 1
+                    kmore := 0
+                    failures := failures + 1
+                    Pair\refused_report\line(kat "the list holds more kinds than the check")
+            unknown :size_t 0U
+            unknown := (cast: (size_t) check[4161])
+            if: unknown != 0U
+                failures := failures + 1
+                Pair\refused_report\line(unknown "refusals that no kind of the list holds, or whose code differs")
+            Memory\address\free(out)
+            return: failures
+    ---
     sources_count:
         root :@char
         return: int
@@ -311,6 +521,9 @@ Pair:
         census :@int
         rules :@int
         capacity :size_t
+        list_root :@KernelLmx
+        check :@int
+        named :int
         return: int
         # one source: 0 where it is written and read back into an equal graph, or passed over and counted; 1 where the writer refuses it and the
         # refusal is not known, or its text is not read back into an equal graph; 3 where memory is short. The four counts of the comparer are
@@ -333,11 +546,13 @@ Pair:
                 census[25] := census[25] + 1
                 Platform\path_line_text_detail\report("--- the Reader refuses a source: passed over" first\line first\message "")
                 Pair\arena_int_int_size_size\kind(census (cast: (int) first\code) 32U capacity)
+                Pair\refused_record\add(arena list_root check named number (cast: (int) first\code) first\message)
                 Document\document\close(first)
                 c.fflush(c.NULL)
                 return: 0
             if: Builder\arena_root\graph(arena first\root) != 0
                 Platform\text\line("--- refused by the Builder: passed over")
+                Pair\refused_record\add(arena list_root check named number 0 "refused by the Builder: passed over")
                 Document\document\close(first)
                 return: 0
             Pair\arena_census\count(arena first\root census)
@@ -350,9 +565,11 @@ Pair:
                 if: known = 1
                     census[23] := census[23] + 1
                     Platform\text\line("--- a mark of Mix outside a string: the writer refuses it, passed over")
+                    Pair\refused_record\add(arena list_root check named number 0 "a mark of Mix outside a string: the writer refuses it, passed over")
                 if: known = 2
                     census[24] := census[24] + 1
                     Platform\text\line("--- a name in quotes: the writer refuses it, passed over")
+                    Pair\refused_record\add(arena list_root check named number 0 "a name in quotes: the writer refuses it, passed over")
                 if: known != 0
                     Document\document\close(first)
                     c.fflush(c.NULL)

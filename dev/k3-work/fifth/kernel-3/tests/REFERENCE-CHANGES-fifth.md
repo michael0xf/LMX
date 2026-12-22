@@ -43,3 +43,8 @@ The fixtures of tests/parser/current that wrote `%` before a head write `#` now 
 fields are disabled. The same applies to `#block: a b` and `#(a b)`» and «A disabled Structure keeps the `#` in its name». parser-set records 69, 84-88, 93, 104, 124, 426-428, 437, 445, 446, 449:
 the atom `%` before a head goes, the head gains `#`, the parent has one field less; refusal columns move by the one byte; the marks in 426-428 move by the three bytes before them.
 The lexer hashes of the 14 files are recomputed by the lexer case itself (percent/lexer_hashes.sh). The remainder_percent_* fixtures, where `%` is the remainder operator, stay.
+
+## The dereference after a joined word
+
+- parser-set record 1093 (`a{m}b@`): 2.8.1 «A mark inside a word disappears and the two parts join» and «when word characters touch the mark on both sides», which a and b do; the `@` glued after is the
+  dereference of the word, as in `ab@` (the atom, one suffix operation for each `@`). The former reader parted the word and wrote the `@` as a `\` step.

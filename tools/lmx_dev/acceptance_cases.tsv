@@ -94,8 +94,11 @@ refused_no_left_statement	refused_no_left_statement.lm2	RefusedStatement\run	ref
 shape_local	shape_local.lm2	ShapeLocal\run	refused:15	a local pointing to a source Structure through an alias is not written yet
 pair	pair.lm2	Pair\run	0	the text written by sys\toLmx reads back into an equal graph
 pointer_model	pointer_model.lm2	PointerModel\run	0	a pointer to a data Structure is read, written and passed
-pointer_other	pointer_other.lm2	PointerOther\run	refused:15	a target of another layout is not admitted yet
+pointer_other	pointer_other.lm2	PointerOther\run	refused:15	a target of another layout: not written yet
 disabled_places	disabled_places.lm2	DisabledPlaces\run	0	disabled Structures of every head are skipped
 occurrences	occurrences.lm2	Occurrences\run	0	a repeated field is selected by its occurrence
 refused_repeated_name	refused_repeated_name.lm2	RefusedRepeated\run	refused:11	an unindexed repeated name is refused
 doc_examples	doc_examples.lm2	DocExamplesCheck\run	0	every ```lmx block of html/LMX_grammar.en.md and html/LMX_semantics.en.md through the Reader
+counted_calls	counted_calls.lm2	CountedCalls\run	0	the occurrence chooses the method
+refused_repeated_call	refused_repeated_call.lm2	RefusedRepeatedCall\run	refused:11	an unindexed call of a repeated method is refused
+struct_occurrence	struct_occurrence.lm2	StructOccurrence\run	0	same-named fields by their occurrence

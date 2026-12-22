@@ -1,0 +1,196 @@
+{
+ "seed": 1,
+ "count": 10,
+ "methods": [
+  {
+   "name": "RandMethod01",
+   "text": "p :int (-7)\n        q :int ((x & (-1)) ^ (x != (-9)))\n        r :int 3\n        r := q\n        r := y\n        if: ((p % 7) | (r >= 6))\n            return: ((r ^ 2) + (-6))\n        if: (((-4) && x) + (p >= 9))\n            return: ((r > x) < (p | x))\n        return: ((x | (-1)) & (-7))",
+   "inputs": [
+    [
+     -7,
+     -9
+    ],
+    [
+     5,
+     -9
+    ]
+   ],
+   "values": [
+    0,
+    0
+   ],
+   "control_first_input": false
+  },
+  {
+   "name": "RandMethod02",
+   "text": "p :int (x | x)\n        q :int ((x & y) ^ (x | y))\n        r :int (-5)\n        c1 :int 0\n        c2 :int 0\n        c1 := 0\n        while: c1 < 2\n            c1++\n            c2 := 0\n            while: c2 < 4\n                c2++\n                r := (1 ^ ((-8) > x))\n            q *= y\n        p := (7 || x)\n        r := ((0 | y) ^ (y - x))\n        return: (((-7) + y) ^ (p = y))",
+   "inputs": [
+    [
+     6,
+     -5
+    ],
+    [
+     9,
+     8
+    ]
+   ],
+   "values": [
+    -12,
+    1
+   ],
+   "control_first_input": false
+  },
+  {
+   "name": "RandMethod03",
+   "text": "p :int ((y != x) & (x * y))\n        q :int y\n        r :int (-9)\n        c1 :int 0\n        p := (((-4) / 7) | (q = y))\n        c1 := 0\n        while: c1 < 1\n            c1++\n            q := (5 & r)\n        if: ((p - q) * p)\n            return: (9 * ((-7) | x))\n        return: ((-p) + (1 | y))",
+   "inputs": [
+    [
+     -4,
+     -5
+    ],
+    [
+     -5,
+     1
+    ]
+   ],
+   "values": [
+    -27,
+    -45
+   ],
+   "control_first_input": false
+  },
+  {
+   "name": "RandMethod04",
+   "text": "p :int (x = ((-3) ^ y))\n        q :int (-(8 || y))\n        r :int 8\n        q := q\n        p := y\n        if: (7 ^ (p - 2))\n            q := ((q % 7) - (y ^ 1))\n        r := (y && (2 || y))\n        if: (-2)\n            if: (-7)\n                r := (-7)\n        else:\n            q := ((r - x) * (y | r))\n        if: r\n            return: p\n        return: ((q >= x) > (-x))",
+   "inputs": [
+    [
+     8,
+     0
+    ],
+    [
+     -5,
+     -7
+    ]
+   ],
+   "values": [
+    0,
+    -7
+   ],
+   "control_first_input": false
+  },
+  {
+   "name": "RandMethod05",
+   "text": "p :int ((y + y) | (3 + x))\n        q :int ((0 && 5) >= (9 + y))\n        r :int 1\n        c1 :int 0\n        if: ((4 * 8) <= (x - x))\n            c1 := 0\n            while: c1 < 3\n                c1++\n                r++\n        if: ((-4) < (y = p))\n            return: (-(x | r))\n        r := ((r - (-9)) & ((-2) & (-3)))\n        return: 9",
+   "inputs": [
+    [
+     5,
+     9
+    ],
+    [
+     -5,
+     -1
+    ]
+   ],
+   "values": [
+    -5,
+    5
+   ],
+   "control_first_input": false
+  },
+  {
+   "name": "RandMethod06",
+   "text": "p :int ((x & 0) / 2)\n        q :int y\n        r :int (-6)\n        c1 :int 0\n        r := (-8)\n        if: 1\n            q += (q / 5)\n            p += r\n        if: 9\n            p := 6\n        else:\n            if: ((y + 8) / 2)\n                return: ((y + p) ^ ((-1) & (-3)))\n            c1 := 0\n            while: c1 < 4\n                c1++\n                continue\n                break\n        q := ((4 ^ (-7)) + (x <= y))\n        return: (((-8) + x) + (5 % 2))",
+   "inputs": [
+    [
+     7,
+     -1
+    ],
+    [
+     -7,
+     -1
+    ]
+   ],
+   "values": [
+    0,
+    -14
+   ],
+   "control_first_input": false
+  },
+  {
+   "name": "RandMethod07",
+   "text": "p :int ((-x) / 4)\n        q :int (7 = (9 & x))\n        r :int 5\n        q := ((x % 2) % 4)\n        if: ((y + p) * (p * 3))\n            return: (r < (2 | 2))\n        --q\n        return: ((q + (-8)) / 2)",
+   "inputs": [
+    [
+     8,
+     -1
+    ],
+    [
+     -6,
+     -3
+    ]
+   ],
+   "values": [
+    0,
+    0
+   ],
+   "control_first_input": false
+  },
+  {
+   "name": "RandMethod08",
+   "text": "p :int ((y - y) + (6 >= (-2)))\n        q :int ((x = 3) - (9 | y))\n        r :int 5\n        q := ((8 | q) * (9 && p))\n        q := ((-r) > p)\n        r := x\n        return: ((x && y) * (-p))",
+   "inputs": [
+    [
+     2,
+     -5
+    ],
+    [
+     9,
+     0
+    ]
+   ],
+   "values": [
+    -1,
+    0
+   ],
+   "control_first_input": false
+  },
+  {
+   "name": "RandMethod09",
+   "text": "p :int ((y & 3) = (x / 3))\n        q :int ((x ^ x) / 6)\n        r :int (-3)\n        c1 :int 0\n        r += ((-1) <= x)\n        if: (r % 5)\n            return: (y % 3)\n        if: ((1 = r) = (p % 3))\n            if: ((p <= (-1)) >= 0)\n                return: ((r * (-8)) * (q & (-1)))\n            if: (x ^ r)\n                q += (8 | r)\n                r += (6 != y)\n        c1 := 0\n        while: c1 < 1\n            c1++\n            r := (y | (p >= r))\n            p := ((r ^ q) - (x = (-6)))\n        p := ((2 & r) | (5 < (-5)))\n        r := (-3)\n        return: ((3 % 2) != ((-9) % 6))",
+   "inputs": [
+    [
+     -9,
+     -5
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "values": [
+    -2,
+    2
+   ],
+   "control_first_input": false
+  },
+  {
+   "name": "RandMethod10",
+   "text": "p :int ((y * y) / 2)\n        q :int ((9 = 2) <= (y | (-6)))\n        r :int (-8)\n        c1 :int 0\n        --r\n        r := ((y != 7) & x)\n        p := ((-3) <= (p - 1))\n        c1 := 0\n        while: c1 < 4\n            c1++\n            r *= (x % 6)\n            if: ((r - (-4)) & r)\n                p := x\n                continue\n            else:\n                continue\n                p += (y < q)\n        p := ((-6) <= (-x))\n        return: ((-5) >= (1 | 5))",
+   "inputs": [
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     -4
+    ]
+   ],
+   "values": [
+    0,
+    0
+   ],
+   "control_first_input": true
+  }
+ ]
+}

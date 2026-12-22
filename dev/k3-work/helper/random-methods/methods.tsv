@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_random_s1	interpreter_random_s1.lm2	InterpreterCheck\run	0	seed 1, ten methods: the builder value, the compiled and the interpreted one agree; the last method has its first interpreted expectation one more (a control: exactly one failure)

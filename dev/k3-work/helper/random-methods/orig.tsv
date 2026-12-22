@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_check	interpreter_check.lm2	InterpreterCheck\run	0	the interpreter runs a method of a graph read from a text: a value of each case, and a refusal by its rule

@@ -1,5 +1,9 @@
 # coder: my folder of the new order (the author, 20 December 2026)
 
+**Coder, 22 December, 05:20: row 6 follows a table into its field.** `kernel-3/tests/form_gate.lm2`: a table stored by
+`:=` into a path grows where that path is assigned again in the file. On main 86ca7a8e6 the gate finds nothing in the
+101 files of the kernel; a table kept in a field and never assigned again is still found.
+
 **Coder, 22 December, 04:10: my four limits of row 7 (on 91081b082).** `kernel-3/kernel/`:
 `operations.lm2` the signs table takes the number of its rows, counted first (64 rows were written with no bound);
 `graph_tool.lm2` the chain of the descriptions of a TYPE grows (was 16, then refused);

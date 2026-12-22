@@ -1,0 +1,14 @@
+--- a/tools/lmx_dev/daily_wsl.sh
++++ b/tools/lmx_dev/daily_wsl.sh
+@@ -91,6 +91,11 @@
+             grep -a '| \(FAIL\|REFUSED\|TCC\)' "$run/acceptance.log" | cut -c1-200 | while read -r line; do say "    - $line"; done
+         fi
+         grep -a '| KNOWN RED' "$run/acceptance.log" | cut -c1-160 | while read -r line; do say "    - $line"; done
++        # the cases the translator refuses with exit 15 because the form is not written yet (the table's note says so), named apart from the refusals by rule
++        notwritten=$(tr -d '\r' < "$W/tree/tools/lmx_dev/acceptance_cases.tsv" | awk -F"$(printf '\t')" '$4 == "refused:15" && index($5, "not written yet") { print $1 }')
++        nw=""
++        for c in $notwritten; do grep -a -q "^$c  *| PASS" "$run/acceptance.log" && nw="${nw:+$nw }$c"; done
++        say "- not written yet (exit 15): ${nw:-none}"
+         say ""
+         say "| call case | product 1 | product 2 |"
+         say "| --- | --- | --- |"

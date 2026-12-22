@@ -1,0 +1,12 @@
+# an input whose name is a system TYPE is not written yet: the unit's text cannot tell it from the TYPE (it is told as such, not as a fault of the text)
+# written, run returns 0: the input short takes the positional actual 0 (html/LMX_semantics.en.md:1129); the grammar has no reserved names and semantics sets a name's meaning (html/LMX_grammar.en.md:188)
+WordInput:
+    import: @layout
+    taken:
+        short :int
+        return: int
+        go:
+            return: short
+    return: int
+    run:
+        return: taken\go(0)

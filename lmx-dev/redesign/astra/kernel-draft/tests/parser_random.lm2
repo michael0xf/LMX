@@ -1,3 +1,11 @@
+# parser_random: valid forms this generator does not write yet (printed at every run; the case may be green with them listed):
+#   1. binary signs between two operands, spaced, random (LMX_grammar.en.md:134, 730, 743; 408 for :=)
+#   2. a unary sign adjoined to its operand, -x and !x, as an operand of an expression (LMX_grammar.en.md:730, 417)
+#   3. the conditional a ? b : c (LMX_grammar.en.md:779-781)
+#   4. a path after an atom, a\b, and a backslash spaced from its name (LMX_grammar.en.md:1083, 741)
+#   5. a depth modifier .(d)op (LMX_grammar.en.md:206, 1.(2)+3)
+#   6. an index after a call or a square, f(a)[i] (LMX_grammar.en.md:991-993, 503)
+# Refusals the grammar gives (a glued binary sign, a?b:c, a sign after a short-form closer) are not written outside family 8.
 include: "<stddef.h>"
 # parser_random (author, 8 Dec: a generator of sources, not hand-made cases). Each source is written from the rules of the
 # grammar together with its expected GraphDump text. Seed k is 88172645463325252 + 7919 * k for k from 0 to 15, and each
@@ -60,6 +68,13 @@ ParserRandomCheck:
         ParserRandomCheck\sequence\summary\line(kinds, 10U, "not yet written, code 99 (counted apart; not a mismatch)")
         ParserRandomCheck\sequence\summary\line(kinds, 11U, "a Mix mark outside a string, printer gives no text (counted apart; not a mismatch)")
         ParserRandomCheck\sequence\hit_summary\lines(family_hits, code_hits)
+        Platform\text\line("valid forms this generator does not write yet (the list at the head of parser_random.lm2):")
+        Platform\text\line("  1. binary signs between two operands, spaced, random (LMX_grammar.en.md:134, 730, 743; 408 for :=)")
+        Platform\text\line("  2. a unary sign adjoined to its operand, -x and !x, as an operand of an expression (LMX_grammar.en.md:730, 417)")
+        Platform\text\line("  3. the conditional a ? b : c (LMX_grammar.en.md:779-781)")
+        Platform\text\line("  4. a path after an atom, a\\b, and a backslash spaced from its name (LMX_grammar.en.md:1083, 741)")
+        Platform\text\line("  5. a depth modifier .(d)op (LMX_grammar.en.md:206, 1.(2)+3)")
+        Platform\text\line("  6. an index after a call or a square, f(a)[i] (LMX_grammar.en.md:991-993, 503)")
         total_text :@char ParserRandomCheck\sequence\digits\make(failures)
         Platform\text\line("parser random: 16 seeds of 64 sources, mismatches:")
         Platform\text\line(total_text)
@@ -133,6 +148,11 @@ ParserRandomCheck:
             path_forced := 0U
             depth_next := 0U
             glue_depth := 0U
+            # the units the generator does not write yet, each 1 once its builder is written (the list at the head of this file):
+            # the binary unit (a sign with its two operands as one Structure, LMX_grammar.en.md:134), the depth dot (206), a backslash after an atom (741)
+            binary_unit := 0U
+            depth_unit := 0U
+            path_after_atom_unit := 0U
             prev_word := 0U
             dotted := 0U
         rec :@char 0
@@ -885,6 +905,9 @@ ParserRandomCheck:
             run:
                 # 1.2: a sign is an atom of its own; the signs here are those of the grammar except : . \ , ; ( ) [ ] { } # and the quotes
                 sign :size_t pick\value(14U)
+                # R4 (dev/k3-actors/fable/READER-FORMS-20261222.md): a question mark needs its own colon, both spaced: it is not written outside family 8
+                if: sign = 1U
+                    sign := 2U
                 if: current_family = 5U && pick\value(2U) = 0U
                     sign := 0U
                 if: sign_forced = 1U
@@ -1078,7 +1101,8 @@ ParserRandomCheck:
                         path_forced := 1U
                     # 5.6: a depth modifier is a field of its own; in family 7 it is written in an inline body, glued or spaced
                     depth_next := 0U
-                    if: kind = 6U && current_family = 7U && st_mode[top] = 0U && pick\value(3U) = 0U
+                    # 206: "1.(2)+3": a depth dot needs an operation after its group, which the bodies do not write yet (depth_unit)
+                    if: depth_unit = 1U && kind = 6U && current_family = 7U && st_mode[top] = 0U && pick\value(3U) = 0U
                         depth_next := 1U
                         glue_depth := pick\value(2U)
                     # one family per source: a construct of family f is written only in a source of family f, else its base form
@@ -1103,7 +1127,9 @@ ParserRandomCheck:
                     # 730 (html/LMX_grammar.en.md:730): a binary sign needs a left operand and a right operand in its own expression:
                     # a sign is written only after a field of the same body, with no comma between, and with a field after it
                     sign_ok :size_t 0U
-                    if: st_nocomma[top] = 1U && st_first[top] = 1U && st_left[top] >= 2U
+                    # the binary unit (a sign with its two operands as one Structure headed by the sign, LMX_grammar.en.md:134) is not written
+                    # yet: binary_unit stays 0, because a flat sign would be a mismatch with the Reader
+                    if: binary_unit = 1U && st_nocomma[top] = 1U && st_first[top] = 1U && st_left[top] >= 2U && st_short[top] = 0U
                         sign_ok := 1U
                     # 1.2 and 1.3: a sign may be glued to the sign before it (a sign is an atom of its own): == is two atoms =, =
                     # 730 (html/LMX_grammar.en.md:730): a binary operation has two operands, so a sign needs a field after it in its body
@@ -1244,6 +1270,8 @@ ParserRandomCheck:
                             text_str\add("  ")
                         if: path_space = 2U
                             text_str\add("\t")
+                    if: kind = 17U
+                        glued := 0U
                     if: st_mode[top] = 0U && st_first[top] = 1U && glued = 0U && path_forced = 0U && st_nocomma[top] = 1U
                         space_sep\run()
                     # 2.3: the sign of a body with commas is a comma segment of its own: the comma before it is written here
@@ -1307,11 +1335,9 @@ ParserRandomCheck:
                     dump_str\add("atom \"")
                     dump_slice\add(sign_at, text_used - sign_at)
                     dump_str\add("\"\n")
-                    sign_next := pick\value(2U)
+                    # 741 (html/LMX_grammar.en.md:741): a binary sign is spaced on both sides, so the sign is never glued to the field after it
+                    sign_next := 0U
                     sign_again := 0U
-                    if: sign_forced = 0U && sign_last = 0U && current_family = 5U && pick\value(3U) = 0U
-                        sign_again := 1U
-                        sign_next := 1U
                     return
                 # 2.3 and 6.1: a segment of family 7 that starts with a sign after a comma is one anonymous Structure, whose
                 # header is at this depth and whose two fields, the sign and its name, are one level below
@@ -1324,11 +1350,21 @@ ParserRandomCheck:
                         text_str\add(", ")
                     if: comma_pick = 2U
                         text_str\add(" , ")
-                    # 6.1 (html/LMX_grammar.en.md:1083) and 412: \name is one path step headed by the backslash; a segment of one field stays as it is
-                    dump_indent\add(depth)
-                    dump_str\add("frame head=\"\\\" body=structure fields=1\n")
-                    text_str\add("\\")
+                    # 6.1 (html/LMX_grammar.en.md:1083) and 412: \name without a space is one path step headed by the backslash, a segment of
+                    # one field stays as it is; with a space (6.1: "a glued path has no separator") the backslash is an atom of its own at this
+                    # level, and the name stands beside it, not under it
                     sign_glue :size_t pick\value(2U)
+                    # the field count of the body that holds this segment is written before it: a space here would add a field, so the segment is glued
+                    sign_glue := 0U
+                    path_base :size_t depth + 1U
+                    if: sign_glue = 0U
+                        dump_indent\add(depth)
+                        dump_str\add("frame head=\"\\\" body=structure fields=1\n")
+                    if: sign_glue = 1U
+                        path_base := depth
+                        dump_indent\add(depth)
+                        dump_str\add("atom \"\\\"\n")
+                    text_str\add("\\")
                     if: sign_glue = 1U
                         text_str\add(" ")
                     size_t: name_at := text_used, name_ats := 0U
@@ -1343,10 +1379,10 @@ ParserRandomCheck:
                     # 152: a prefix @ takes its name: one unary Structure headed @ for each @, the name its one operand
                     name_fr :size_t 0U
                     while: name_fr < name_ats
-                        dump_indent\add(depth + 1U + name_fr)
+                        dump_indent\add(path_base + name_fr)
                         dump_str\add("frame head=\"@\" body=structure fields=1\n")
                         name_fr := name_fr + 1U
-                    dump_indent\add(depth + 1U + name_ats)
+                    dump_indent\add(path_base + name_ats)
                     dump_str\add("atom \"")
                     dump_slice\add(name_word, text_used - name_word)
                     dump_str\add("\"\n")
@@ -1424,7 +1460,8 @@ ParserRandomCheck:
                     word_end :size_t text_used
                     width := text_used - start
                     # 6.1: the backslash and the name after this atom are the next two fields of an inline body, glued or spaced
-                    if: current_family = 7U && path_left = 0U && st_mode[top] = 0U && st_left[top] >= 2U && st_nocomma[top] = 1U && pick\value(3U) = 0U
+                    # 6.1 and 741: a backslash after an atom would make the atom its left operand, written flat: path_after_atom_unit stays 0 until its builder writes it
+                    if: path_after_atom_unit = 1U && current_family = 7U && path_left = 0U && st_mode[top] = 0U && st_left[top] >= 2U && st_nocomma[top] = 1U && pick\value(3U) = 0U
                         family_mark\add(7U)
                         path_left := 2U
                         path_at := top

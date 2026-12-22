@@ -209,6 +209,7 @@ Writer:
                 # a field of the root that begins with a dot standing alone would start its line as a level: after an atom or a literal before it, it follows that
                 # field on the same line, after a comma (the Reader reads the fields of one form so); after a head or a comment it keeps its line
                 if: at != 0U
+                    Writer\state_form_at\parted(state form at)
                     if: (Printer\arena_place\field(state\page\arena (cast: (@@) form\node\storage) + (at - 1U)) = Printer\field\atom || Printer\arena_place\field(state\page\arena (cast: (@@) form\node\storage) + (at - 1U)) = Printer\field\literal) && Writer\first_lone_dot\test(state\page\arena (cast: (@@) form\node\storage) + at state\signs) != 0
                         Printer\state_word\write(state\page ",")
                         Printer\state\space(state\page)
@@ -216,6 +217,8 @@ Writer:
                 Printer\state_column\newline(state\page 0U)
                 return
             if: role = Writer\role\head
+                if: at != 0U
+                    Writer\state_form_at\parted(state form at)
                 if: (form\flags & Writer\flag\below) != 0
                     Printer\state_column\newline(state\page form\column + 4U)
                     return
@@ -341,6 +344,16 @@ Writer:
         state :@WriterState
         form :@WriterForm
         at :size_t
+        # the cell at at has nothing on its left: the field before it is ended by a comma, so that the sign does not take it (where that field ends with its own
+        # comma, or is a skip, it is ended already)
+        parted:
+            arena :@KernelArena state\page\arena
+            cells :@@ (cast: (@@) form\node\storage)
+            if: Writer\arena_slot_list_to_int_side\test(arena state\walk\slot state\signs 0U) = 0
+                return
+            if: Printer\arena_place\field(arena cells + (at - 1U)) = Printer\field\skip || Writer\arena_slot_list_to_int_side\test(arena cells + (at - 1U) state\signs 1U) != 0
+                return
+            Printer\state_word\write(state\page ",")
         # a cell of the lines form: its line begins four places right of the form's; a comma ends the line of a cell that is not the last, and stands before the # of a
         # comment, at the end of the line before it
         pause:
@@ -749,7 +762,8 @@ Writer:
                 form\stopped := 0
                 if: use = Writer\use\conditional && at = 1U
                     form\stopped := 1
-                if: own = Writer\use\prefix
+                # an operation with nothing on its left is read as the operand that waits, whatever its sign: a bracket would make a group of it
+                if: own = Writer\use\prefix || Writer\arena_slot_list_to_int_side\test(arena state\walk\slot state\signs 0U) != 0
                     return
                 if: own != 0 && Writer\arena_node_use_row_stopped_to_int\takes(arena state\signs parent\node own Writer\arena_node_list_to_ref_sign\row(arena state\signs state\walk\place) form\stopped) != 0
                     Printer\state_word\write(state\page "(")
@@ -1054,6 +1068,22 @@ Writer:
         # the use of the operation at the place (Writer use)
         operation:
             return: Writer\arena_place_list_to_int\use(arena list (cast: (@KernelLmx) slot@))
+    ---
+    # whether the cell at slot is an operation of two with its left position skipped (headless) or its right one (trailing)
+    arena_slot_list_to_int_side:
+        arena :@KernelArena
+        slot :@@
+        list :@OperationList
+        side :size_t
+        return: int
+        test:
+            if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                return: 0
+            node :@KernelLmx (cast: (@KernelLmx) slot@)
+            if: length(node) != 2U || Writer\arena_place_list_to_int\use(arena list node) != Writer\use\two
+                return: 0
+            cells :@@ (cast: (@@) node\storage)
+            return: (cast: (int) (Printer\arena_place\field(arena cells + side) = Printer\field\skip))
     ---
     # whether the first token of the field at slot is a dot that stands alone (LMX_grammar 433): a line that begins with a dot is read as a level (431), so the root
     # writes such a field after the field before it, after a comma, on the same line; the first field of a binary operation is its left operand, read down the operands

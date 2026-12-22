@@ -1,0 +1,27 @@
+# a place of four and of five levels of pointers read in a method: each level is written (the counted form of a printed TYPE is not what a cast reads)
+DeepPointer:
+    import: @layout
+    four :@@@@int 0
+    five :@@@@@int 0
+    return: int
+    run:
+        if: four != 0
+            return: 1
+        if: five != 0
+            return: 2
+        # each level is written and read back through its pointers: the int at the end of each chain is 7
+        x :int 7
+        p1 :@int @x
+        p2 :@@int @p1
+        p3 :@@@int @p2
+        p4 :@@@@int @p3
+        if: p4@@@@ != 7
+            return: 3
+        q1 :@int @x
+        q2 :@@int @q1
+        q3 :@@@int @q2
+        q4 :@@@@int @q3
+        q5 :@@@@@int @q4
+        if: q5@@@@@ != 7
+            return: 4
+        return: 0

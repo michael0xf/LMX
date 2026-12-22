@@ -539,10 +539,15 @@ Writer:
                     if: Printer\arena_wrapper\assigned(arena slot) != 0
                         form\role := Writer\role\assigned
                     else:
-                        if: Writer\state_form_parent_to_int\alone(state parent) != 0
-                            form\role := Writer\role\head
-                        else:
+                        # (`*(` is no call: a sign that heads the one cell of a square is written before its colon)
+                        # (a head that holds a call or a dereference is read before a ( only: a colon behind it would be an atom, LMX_grammar :1006)
+                        if: Writer\arena_name_to_int\framed(arena Names\arena_slot\lookup(state\page\arena slot)) != 0
                             form\role := Writer\role\call
+                        else:
+                            if: Writer\state_form_parent_to_int\alone(state parent) != 0 || (parent\role = Writer\role\square && length(parent\node) = 1U && Writer\arena_name_to_int\signed(arena Names\arena_slot\lookup(state\page\arena slot)) != 0)
+                                form\role := Writer\role\head
+                            else:
+                                form\role := Writer\role\call
             if: form\role = 0
                 state\page\failed := Writer\failure\kind + kind
                 return
@@ -965,7 +970,7 @@ Writer:
         written:
             if: Printer\arena_name\composite(state\page\arena name) != 0
                 # a composite that holds a matrix operation with arguments is written by the parts, each by the Writer: the Printer knows no arguments
-                if: Writer\arena_list_to_int\argued_within(state\page\arena name) > 0
+                if: Writer\arena_list_to_int\argued_within(state\page\arena name) > 0 || Writer\arena_name_to_int\framed(state\page\arena name) != 0
                     parts :@@ (cast: (@@) name\storage)
                     k :size_t 0U
                     while: k < length(name)
@@ -974,15 +979,31 @@ Writer:
                             word :@KernelLmx Names\arena_slot\lookup(state\page\arena parts + k)
                             Printer\state_bytes_count\write(state\page (cast: (@char) word\storage) length(word))
                         else:
-                            Writer\state_slot_to_int_part\part(state parts + k)
+                            if: kind = Printer\field\frame && Writer\arena_slot_list_to_int\operation(state\page\arena parts + k state\signs) = 0
+                                # a call that is the head of another is written as a call: `f(x)(y)`, its own head by this method, its cells each by itself
+                                called :@KernelLmx (cast: (@KernelLmx) parts[k])
+                                Writer\state_name\written(state Names\arena_slot\lookup(state\page\arena parts + k))
+                                Printer\state_word\write(state\page "(")
+                                held :@@ (cast: (@@) called\storage)
+                                h :size_t 0U
+                                while: h < length(called)
+                                    if: h != 0U
+                                        Printer\state_word\write(state\page ", ")
+                                    Writer\state_slot_to_int_part\part(state held + h)
+                                    h := h + 1U
+                                Printer\state_word\write(state\page ")")
+                            else:
+                                Writer\state_slot_to_int_part\part(state parts + k)
                         k := k + 1U
                     return
                 Printer\state_name_column\written(state\page name state\page\column)
                 Printer\state\run(state\page)
                 return
             if: Writer\arena_name_to_int\plain(state\page\arena name) = 0 && Writer\arena_name_to_int\kept(state\page\arena name) = 0
-                state\page\failed := Writer\failure\name
-                return
+                # a sign heads a Frame before its colon (LMX_grammar :1056), and is written there
+                if: Writer\arena_name_to_int\signed(state\page\arena name) = 0 || state\count = 0U || (state\forms + (state\count - 1U))\role != Writer\role\head
+                    state\page\failed := Writer\failure\name
+                    return
             Printer\state_bytes_count\write(state\page (cast: (@char) name\storage) length(name))
     ---
     state_cell:
@@ -1095,6 +1116,25 @@ Writer:
         return: int
         # whether a name reads back as the same name where a word stands: an exact name in its backticks, or one word by the scanner of the Reader, a dot inside it
         # included
+        # 1 where a head of parts holds a Frame, a call or a dereference that a ( is glued behind
+        framed:
+            if: name = 0 || Printer\arena_name\composite(arena name) = 0
+                return: 0
+            parts :@@ (cast: (@@) name\storage)
+            at :size_t 0U
+            while: at < length(name)
+                if: Printer\arena_place\field(arena parts + at) = Printer\field\frame
+                    return: 1
+                at := at + 1U
+            return: 0
+        # 1 where every byte of the name is a sign of the grammar
+        signed:
+            if: name = 0 || Printer\arena_name\composite(arena name) != 0 || length(name) = 0U
+                return: 0
+            at :size_t 0U
+            while: at < length(name) && Text\value\is_sign((cast: (@char) name\storage)[at]) != 0
+                at := at + 1U
+            return: (cast: (int) (at = length(name)))
         plain:
             if: name = 0
                 return: 0
@@ -1350,7 +1390,8 @@ Writer:
             if: row = 0
                 return: 0
             shape :int Operations\list_node_to_int\usage(list node)
-            if: shape = 1 && (row\uses & Operand\uses\infix) = 0
+            # (a sign that heads a Frame of another count, `*: 1 : 0`, is written as the head it is)
+            if: shape = 1 && ((row\uses & Operand\uses\infix) = 0 || length(node) != 2U)
                 return: 0
             if: shape = 2 && (row\uses & Operand\uses\prefix) = 0
                 return: 0

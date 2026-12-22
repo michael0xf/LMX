@@ -18,6 +18,10 @@ WalkText:
                 return: 0
             cells :@@ (cast: (@@) made\storage)
             cells[0] := slot@
+            # a declaration whose TYPE is kept as Frames `@` is written by its word (builder.lm2 plain)
+            plain_copy :@KernelLmx Builder\arena_slot_to_ref_lmx\plain(arena slot)
+            if: plain_copy != 0
+                cells[0] := (cast: (@) plain_copy)
             if: name != 0
                 Names\arena_slot_record\bind(arena @cells[0] name)
             return: Printer\arena_structure\text(arena made)

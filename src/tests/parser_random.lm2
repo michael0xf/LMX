@@ -1,7 +1,4 @@
-# parser_random: valid forms this generator does not write yet (printed at every run): none; families 1 to 23 write the forms the earlier list named
-# A Mix mark outside a string is counted apart by the boundary of the base writer: the printer of the base writes no Mix, and Mix is a
-# superstructure on the base (the author, 20 December; LMX_blog, «надстройк»). The forms that the Reader answers 99 are counted by the rows of
-# tests/not-written.lm2: a row is counted, a 99 that names no row is red.
+# parser_random: the random check of the parser over families 1 to 23. A code 99 of the Reader is a wrong answer, as every other refusal: the generator names no form it does not write.
 # Refusals the grammar gives (a glued binary sign, a?b:c, a sign after a short-form closer) are not written outside family 8.
 include: "<stddef.h>"
 # parser_random (author, 8 Dec: a generator of sources, not hand-made cases). Each source is written from the rules of the
@@ -20,34 +17,6 @@ ParserRandomCheck:
     import: @layout
     return: int
     run:
-        root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
-        if: root = 0
-            return: 13
-        forms_count :size_t 0U
-        forms :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/not-written.lm2" @forms_count)
-        if: forms = 0
-            return: 14
-        # the list is read once, by the Reader as an ordinary source, and kept open for the whole run: each answer 99 is looked up in its graph
-        list_arena :@KernelArena Arena\chunk_size\create(4096U)
-        if: list_arena = 0 || Types\arena_to_int\start(list_arena) != 0
-            return: 15
-        list_document :@P0Document Reader\arena_source_count\read(list_arena forms forms_count)
-        if: list_document = 0 || list_document\code != 0
-            return: 16
-        list_root :@KernelLmx list_document\root
-        # the rows are the groups of the table's `rows`: the walk counts them until the first row that is not there
-        form_rows :size_t 0U
-        row_text :@char (cast: (@char) Memory\count_size\allocate(512U, 1U))
-        more_rows :int 1
-        while: more_rows = 1
-            got_row :int ListRows\list_walk\row(list_arena list_root "not_written" "forms" 2U form_rows row_text 512U)
-            if: got_row = -2 || got_row = -3
-                return: 17
-            if: got_row = -1
-                more_rows := 0
-            if: got_row >= 0
-                form_rows := form_rows + 1U
-        Memory\address\free(row_text)
         canonical :@KernelArena Message\chunk_size\open(4096U)
         if: canonical = 0
             return: 2
@@ -62,7 +31,6 @@ ParserRandomCheck:
         Thread\item\make_current(thread)
         size_t: failures := 0U, seed_index := 0U
         kinds :@size_t (cast: (@size_t) Memory\count_size\allocate(12U, sizeof(size_t)))
-        form_count :@size_t (cast: (@size_t) Memory\count_size\allocate(form_rows + 1U, sizeof(size_t)))
         zero_at :size_t 0U
         while: zero_at < 12U
             kinds[zero_at] := 0U
@@ -74,18 +42,14 @@ ParserRandomCheck:
         while: zero_hit < 240U
             family_hits[zero_hit] := 0U
             zero_hit := zero_hit + 1U
-        form_zero :size_t 0U
-        while: form_zero < form_rows + 1U
-            form_count[form_zero] := 0U
-            form_zero := form_zero + 1U
         zero_code :size_t 0U
         while: zero_code < 256U
             code_hits[zero_code] := 0U
             zero_code := zero_code + 1U
         while: seed_index < 16U
-            failures := failures + ParserRandomCheck\sequence\run(arena, 88172645463325252ULL + (cast: (ulonglong) seed_index) * 7919ULL, kinds, family_hits, code_hits, list_arena, list_root, form_rows, form_count)
+            failures := failures + ParserRandomCheck\sequence\run(arena, 88172645463325252ULL + (cast: (ulonglong) seed_index) * 7919ULL, kinds, family_hits, code_hits)
             seed_index := seed_index + 1U
-        ParserRandomCheck\sequence\summary\line(kinds, 0U, "refused (every code but 99)")
+        ParserRandomCheck\sequence\summary\line(kinds, 0U, "refused (every code)")
         ParserRandomCheck\sequence\summary\line(kinds, 1U, "graph dump differs")
         ParserRandomCheck\sequence\summary\line(kinds, 2U, "printer gives no text")
         ParserRandomCheck\sequence\summary\line(kinds, 3U, "printed text refused")
@@ -95,11 +59,8 @@ ParserRandomCheck:
         ParserRandomCheck\sequence\summary\line(kinds, 7U, "a construct of another family is in the source")
         ParserRandomCheck\sequence\summary\line(kinds, 8U, "a source the grammar refuses is accepted")
         ParserRandomCheck\sequence\summary\line(kinds, 9U, "refused as expected (family 8; not a mismatch)")
-        ParserRandomCheck\sequence\summary\line(kinds, 10U, "not yet written, code 99 (counted apart; not a mismatch)")
         ParserRandomCheck\sequence\summary\line(kinds, 11U, "a Mix mark outside a string, printer gives no text (counted apart by that boundary: Mix is a superstructure on the base writer, the author, 20 December; not a mismatch)")
         ParserRandomCheck\sequence\hit_summary\lines(family_hits, code_hits)
-        ParserRandomCheck\sequence\form_table\lines(list_arena, list_root, form_rows, form_count)
-        Platform\text\line("valid forms this generator does not write yet: none (families 1 to 23)")
         total_text :@char ParserRandomCheck\sequence\digits\make(failures)
         # the families of the generator: current_family is 1U + case_index % 23U (families 1 to 23)
         Platform\text\line("families of the generator: 23")
@@ -109,9 +70,6 @@ ParserRandomCheck:
         Memory\address\free(kinds)
         Memory\address\free(family_hits)
         Memory\address\free(code_hits)
-        Memory\address\free(form_count)
-        Document\document\close(list_document)
-        Arena\arena\release(list_arena)
         Thread\item\make_current(0)
         if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
             return: 6
@@ -123,10 +81,6 @@ ParserRandomCheck:
         arena :@KernelArena
         seed :ulonglong
         @size_t: kinds family_hits code_hits
-        list_arena :@KernelArena
-        list_root :@KernelLmx
-        form_rows :size_t
-        @size_t: form_count
         return: size_t
         state :ulonglong 0ULL
         text :@char 0
@@ -303,7 +257,7 @@ ParserRandomCheck:
                     if: k_at % 2U = 0U
                         left[made] := 5U + nodes[k_at]
                         right[made] := 0U
-                        sign_of[made] := 99U
+                        sign_of[made] := 250U
                         vals[vals_used] := made
                         vals_used := vals_used + 1U
                         made := made + 1U
@@ -372,7 +326,7 @@ ParserRandomCheck:
                     size_t: at_node := stack_node[stack_used]
                     size_t: at_depth := stack_depth[stack_used]
                     dump_indent\add(at_depth)
-                    if: sign_of[at_node] = 99U
+                    if: sign_of[at_node] = 250U
                         dump_str\add("atom \"")
                         name_table\dump(left[at_node] - 5U)
                         dump_str\add("\"\n")
@@ -3504,23 +3458,8 @@ ParserRandomCheck:
             @char: reason actual
             refusal :@P0Document
             run:
-                # code 99 is "not written yet" (html/LMX_grammar.en.md and reader_check): the Reader does not write that form yet,
-                # so it is counted apart, prints like the others, and is no mismatch
-                not_yet :size_t 0U
-                if: kind = 0U && refusal != 0
-                    if: (cast: (size_t) refusal\code) = 99U
-                        not_yet := 1U
-                        size_t: which_form := list_match\find(list_arena, list_root, form_rows, refusal\message)
-                        form_count[which_form] := form_count[which_form] + 1U
-                        if: which_form = form_rows
-                            not_yet := 0U
-                        if: unclosed_message\is(refusal\message) = 1U
-                            not_yet := 0U
-                if: not_yet = 1U
-                    kinds[10] := kinds[10] + 1U
-                if: not_yet = 0U
-                    failures := failures + 1U
-                    kinds[kind] := kinds[kind] + 1U
+                failures := failures + 1U
+                kinds[kind] := kinds[kind] + 1U
                 # one family per source: at most three examples for each kind and family
                 pair :size_t (kind * 24U + current_family)
                 family_hits[pair] := family_hits[pair] + 1U
@@ -3538,13 +3477,8 @@ ParserRandomCheck:
                     seed_text := digits\make((cast: (size_t) seed))
                     index_text := digits\make(case_index)
                     family_text := digits\make(current_family)
-                # code 99 is printed under its own header: it is named and counted apart, and it is no mismatch (kinds[10], not failures)
-                if: not_yet = 1U
-                    Platform\text\line("parser random not written yet")
-                    Platform\text\line("the parser does not write this form yet (code 99)")
-                if: not_yet = 0U
-                    Platform\text\line("parser random mismatch")
-                    Platform\text\line(reason)
+                Platform\text\line("parser random mismatch")
+                Platform\text\line(reason)
                 Platform\text\line("seed")
                 Platform\text\line(seed_text)
                 Platform\text\line("index")
@@ -3594,52 +3528,6 @@ ParserRandomCheck:
                 Platform\text\line(count_text)
                 Memory\address\free(count_text)
         # the mismatches by kind and by the family of their source, and the refusal codes
-        list_match:
-            walk_arena :@KernelArena
-            walk_root :@KernelLmx
-            walk_rows :size_t
-            message :@char
-            return: size_t
-            find:
-                # the answer «form not written yet: <message>» names a row when the list has a row whose first value is the message: the list is walked
-                # in the graph that the Reader gave it, read once for the run. A message that no row names gives the number of rows: that place counts
-                # the unlisted answers, which are red and named in their block
-                size_t: prefix := 22U, total := Memory\text\measure(message)
-                if: total < prefix
-                    return: walk_rows
-                size_t: body := total - prefix
-                @char: key := message + prefix
-                row :int ListRows\list_held\find(walk_arena walk_root "not_written" "forms" 2U key body)
-                if: row < 0
-                    return: walk_rows
-                return: (cast: (size_t) row)
-        ---
-        form_table:
-            table_arena :@KernelArena
-            table_root :@KernelLmx
-            table_rows :size_t
-            @size_t: table_counts
-            lines:
-                # each row of the list, its first value read from the open document, with the valid sources counted under it; the place after the
-                # last row counts the answers 99 that name no row (red)
-                Platform\text\line("forms of tests/not-written.lm2, each with its valid sources (a 99 that names no row is red, named in its block):")
-                row_text :@char (cast: (@char) Memory\count_size\allocate(512U, 1U))
-                size_t: at := 0U
-                while: at < table_rows
-                    got_text :int ListRows\list_walk\row(table_arena table_root "not_written" "forms" 2U at row_text 512U)
-                    @char: count_text := digits\make(table_counts[at])
-                    Platform\text\line("valid sources:")
-                    Platform\text\line(count_text)
-                    if: got_text >= 0
-                        Platform\text_count\line(row_text (cast: (size_t) got_text))
-                    Memory\address\free(count_text)
-                    at := at + 1U
-                Memory\address\free(row_text)
-                @char: unlisted_text := digits\make(table_counts[table_rows])
-                Platform\text\line("valid sources of a 99 that names no row (red):")
-                Platform\text\line(unlisted_text)
-                Memory\address\free(unlisted_text)
-        ---
         hit_summary:
             @size_t: family_hits code_hits
             lines:
@@ -3858,20 +3746,6 @@ ParserRandomCheck:
                     Memory\destination_source_count\copy(rec + rec_used, bytes, count)
                 rec[rec_used + count] := 0
                 rec_used := rec_used + count + 1U
-        ---
-        unclosed_message:
-            msg :@char
-            return: size_t
-            is:
-                # the generator writes no unclosed quote (both quote characters of every quoted text are written), so the Reader's 99
-                # «a quoted text that does not close on its line» is a valid source refused, a fault, not a form not written yet
-                size_t: n := 0U
-                while: n < 512U && (cast: (size_t) msg[n]) != 0U
-                    n := n + 1U
-                size_t: at := comment_find\find(msg, n, 0U, "does not close on its line", 26U)
-                if: at < n
-                    return: 1U
-                return: 0U
         ---
         comment_find:
             text_bytes :@char

@@ -6416,7 +6416,7 @@ probe:
         a + 0.5 * 2
 list code
   (+ a<int> 1.0<double>)<double>
-== fold_a_known_conditional_is_its_first_arm_with_its_own_type 645 19
+== a_known_conditional_over_names_keeps_both_arms_condition_true 645 48
 Rec:
     m :int 1
     wide :long 2L
@@ -6461,8 +6461,8 @@ probe:
     run:
         1 ? a : r
 list code
-  a<int>
-== fold_a_known_conditional_is_its_second_arm_with_its_own_type 645 22
+  (? 1<int> a<int> r<double>)<double>
+== a_known_conditional_over_names_keeps_both_arms_condition_false 645 48
 Rec:
     m :int 1
     wide :long 2L
@@ -6507,7 +6507,7 @@ probe:
     run:
         0 ? a : r
 list code
-  r<double>
+  (? 0<int> a<int> r<double>)<double>
 == refuse_two_declarations_at_one_level 680 81
 Rec:
     m :int 1

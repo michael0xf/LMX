@@ -222,6 +222,8 @@ Callback:
         return: @
         posix:
             Callback\packet\run((cast: (@KernelLmx) argument))
+            # the last act of the thread: its block of thread-local places is given back
+            Platform\tls_release\run()
             return: 0
         ---
     ---
@@ -231,6 +233,7 @@ Callback:
         return: ulong
         win32:
             Callback\packet\run((cast: (@KernelLmx) argument))
+            Platform\tls_release\run()
             return: 0U
         ---
     ---

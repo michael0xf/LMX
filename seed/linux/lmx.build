@@ -1,0 +1,2 @@
+default.switches=-pthread
+default.libraries=atomic

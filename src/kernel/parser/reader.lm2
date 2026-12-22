@@ -6,7 +6,7 @@ include: "<stddef.h>"
 # gives the level they stand at no shallower than: a comment line stands at its own level, but no shallower than the line after it (a blank line and the end count as 0).
 # FORM (1) of the plan (10.5, R0): the root, the levels of indented lines, words and numbers as atoms, `head:` with its tail and its vertical body, comment lines and the
 # comment that ends a line, blank lines. FORM (2), first part: the brackets ( ) and [ ] of one line, a group, a call, an index, and the comma with its skipped positions.
-# What it does not write yet it REFUSES AS SUCH (code 99, "form not written yet") and never reads wrongly: the gate is `wrong = 0`.
+# What the rules refuse it refuses with its code and place, and it never reads wrongly: the gate is `wrong = 0`.
 # It answers with the document of the old reader (Parser arena_source_count open), so that the tests and the printers of the old reader serve it: `root` is the Structure
 # of the text, or `code`, `line`, `column` and `message` say why it was refused.
 Reader:
@@ -334,6 +334,28 @@ Reader:
             list\closer := ']'
             # it is an index square as a word's is: a colon in it is the separator of a slice, leading or not (`(x)[:3]`)
             list\square := 2
+            list\opened := at + 1U
+            list\mark := 1
+            state\at := at + 2U
+            return: 0
+        # as reopen, the closed item being the head of the call that the glued ( opens: a head of one part, as a group is one
+        called:
+            made :@KernelLmx Reader\state_list_to_ref_lmx\made(state list)
+            if: made = 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            if: list\head != 0 && Names\arena_address_record\bind(state\arena made list\head) != 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            head :@KernelLmx Graph\arena_parent_count\create(state\arena 0 1U)
+            list\ops := Operations\list_to_ref_list\fresh(state\template)
+            if: head = 0 || list\ops = 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            held :@@ (cast: (@@) head\storage)
+            held[0] := (cast: (@) made)
+            sys.changeParent(made head)
+            list\head := head
+            list\kind := Reader\kind\bracket
+            list\closer := ')'
+            list\square := 0
             list\opened := at + 1U
             list\mark := 1
             state\at := at + 2U
@@ -1331,7 +1353,7 @@ Reader:
                     return: (cast: (int) bracket\level)
                 if: indent <= opening
                     if: state\text[first] = bracket\closer
-                        Reader\state_code_at_message\refuse(state 99 first "form not written yet: a closer left of the line its bracket opened on")
+                        Reader\state_code_at_message\refuse(state 13 first "bounded form continuation must stay inside the form")
                         return: -1
                     Reader\state_list_seen_to_int\unfinished(state bracket Reader\shape\item)
                     return: -1
@@ -1361,7 +1383,7 @@ Reader:
                 return: 1
             # what follows the fence may be horizontal whitespace, a comment and separately attached Mix markup (the author's sentence, LMX_grammar 2.6.1: «It can be
             # followed by horizontal whitespace, a `#` comment and separately attached Mix markup»): each mark stands among spaces and closes on this line; the fence
-            # closes as a fence, and item reads the marks after it as their own fields. A mark that goes on over several lines is not written yet (-2)
+            # closes as a fence, and item reads the marks after it as their own fields. A mark that does not close on the line is refused (-2)
             if: text[i] = '{'
                 size_t: k := i
                 while: k < stop
@@ -1387,7 +1409,7 @@ Reader:
             if: fenced = -1
                 return: 1
             if: fenced = -2
-                return: Reader\state_code_at_message\refuse(state 99 first "form not written yet: a Mix mark that goes on over several lines")
+                return: Reader\state_code_at_message\refuse(state 26 first "dash delimiter line must contain only the dash fence, whitespace, or a line comment")
             # leading dots at column zero set the level (grammar 2.4, LMX_grammar lines 431 and 433): `.` is level 1, `. .` is level 2, and the spaces between them do not
             # change it; a line with nothing after its dots, or only a comment, is a marker line (grammar 16)
             size_t: dotted := 0U, dot_from := 0U, dot_to := 0U, queued := 0U
@@ -1401,15 +1423,14 @@ Reader:
                     if: fenced = -1
                         return: 1
                     if: fenced = -2
-                        return: Reader\state_code_at_message\refuse(state 99 first "form not written yet: a Mix mark that goes on over several lines")
+                        return: Reader\state_code_at_message\refuse(state 26 first "dash delimiter line must contain only the dash fence, whitespace, or a line comment")
                     if: first >= stop || Scan\text_end_index_start_to_int\comment_at(state\text stop first) != 0
                         fenced := 1
-            # a run of three or more = or * that begins a line: at column zero a block text (LMX_grammar 1.4.3: «Both fences start at column zero») or a raw comment that does
+            # a run of three or more = or * that begins a line: at column zero (elsewhere it is read by the signs) a block text (LMX_grammar 1.4.3: «Both fences start at column zero») or a raw comment that does
             # not close; a semicolon that begins a line goes on with the line above it
             if: (state\text[first] = '=' || state\text[first] = '*') && first + 2U < stop && state\text[first + 1U] = state\text[first] && state\text[first + 2U] = state\text[first]
                 if: dotted = 0U && indent = 0U
                     return: Reader\state_run_first_to_int\fenced_line(state run first)
-                return: Reader\state_code_at_message\refuse(state 99 first "form not written yet: a run of = or * that begins an indented or dotted line")
             # a line of Mix marks alone is queued to the next ordinary item (grammar 2.8.1: "Marks on separate, unindented lines belong to the next ordinary item. If a blank
             # line or the document end comes first, they remain in the current block."): at column zero under an open list it takes the indent of that next item, and where a
             # blank line or the end comes first it stays at the root, which closes the open lists; an indented one follows its ordinary level. A leading mark with text after
@@ -1445,7 +1466,12 @@ Reader:
                             dot_to := Reader\state_level_dots_end_to_size_t\after(state item_at stop)
                             indent := Reader\state_width_to_size_t\start(state dot_to)
                             if: dot_to >= stop
-                                return: Reader\state_code_at_message\refuse(state 99 item_at "form not written yet: a mark with level dots and no item after them")
+                                state\at := first
+                                if: Reader\state_stop_to_int\elements(state dot_from) != 0
+                                    return: 1
+                                first := dot_to
+                                dot_to := 0U
+                                fenced := 1
                         else:
                             indent := Reader\state_width_to_size_t\start(state item_at)
             # the level of a dotted line is its dots' (LMX_grammar 2.4): the columns of the indentation do not stand for it
@@ -1554,8 +1580,8 @@ Reader:
                 size_t: before := state\at
                 if: Reader\state_at_stop_to_int\element(state state\at limit) != 0
                     return: 1
-                # a quoted text or an exact name, its first byte a quote, a backquote or the L of a wide text, goes on over the lines after this one
-                if: state\code = 0 && state\at > limit && (text[before] = '"' || text[before] = '\'' || text[before] = '`' || text[before] = 'L')
+                # a quoted text or an exact name, its first byte a quote, a backquote or the L of a wide text, or a computed TYPE behind its colon, goes on over the lines after this one
+                if: state\code = 0 && state\at > limit && (text[before] = '"' || text[before] = '\'' || text[before] = '`' || text[before] = 'L' || text[before] = ':')
                     limit := Reader\state_line_end_to_size_t\of(state state\at)
                 # the progress check: an element that returned without advancing the position would read the same text again, forever. Code 98 is a kernel error of the reader
                 # (the position of the element is the position given). Every element of the present forms advances, so no source reaches it now: it is the guard of the loop
@@ -1589,7 +1615,7 @@ Reader:
             text :@char state\text
             past :size_t Scan\text_end_index_start_to_size_t\scan_registry_compact_atom_piece(text stop at)
             if: past <= at
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a sign of no width")
+                return: Reader\state_code_at_message\refuse(state 6 at "unexpected character in field list")
             if: past < stop && text[past] = ':' && (past + 1U >= stop || (text[past + 1U] != ':' && text[past + 1U] != '='))
                 frame :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at past - at)
                 if: frame = 0
@@ -1741,8 +1767,9 @@ Reader:
                 chain_end :size_t Reader\state_at_stop_squares_marks_groups_base_to_size_t\chain(state at stop @squares @marks @groups @base)
                 if: chain_end > at
                     text :@char state\text
+                    # a group behind a head that has its group is the body of the Frame that the whole head heads, `[](2)(3)(4)`
                     if: groups > 0U && chain_end < stop && text[chain_end] = '('
-                        return: Reader\state_code_at_message\refuse(state 99 chain_end "form not written yet: a group after a counted group of a TYPE head")
+                        return: Reader\state_at_past_to_int\grouped_head(state at chain_end)
                     if: chain_end < stop && text[chain_end] = ':' && (chain_end + 1U >= stop || (text[chain_end + 1U] != ':' && text[chain_end + 1U] != '=')) && (squares > 0U || groups > 0U)
                         return: Reader\state_at_past_to_int\headed(state at chain_end)
                     if: c = '[' && squares = 1U && marks = 0U && groups = 1U && base = 0U
@@ -1769,6 +1796,9 @@ Reader:
                 shut_at :size_t Reader\state_at_stop_to_size_t\closer(state at stop)
                 if: shut_at + 1U < stop && state\text[shut_at + 1U] = ':' && (shut_at + 2U >= stop || (state\text[shut_at + 2U] != ':' && state\text[shut_at + 2U] != '='))
                     return: Reader\state_at_past_to_int\headed(state at shut_at + 1U)
+                # «A nonempty bounded group can also be a complete head» (:497): with a group glued behind it, it is that Frame's head, `(a + b)(1)`
+                if: shut_at + 1U < stop && shut_at > at + 1U && state\text[shut_at + 1U] = '('
+                    return: Reader\state_at_past_to_int\grouped_head(state at shut_at + 1U)
             if: c = '(' || c = '[' || c = '{'
                 return: open()
             if: c = ')' || c = ']' || c = '}'
@@ -1793,10 +1823,17 @@ Reader:
             if: at + 1U >= stop
                 return: Reader\state_code_at_message\refuse(state 6 at "unexpected character in field list")
             past :size_t at + 1U
+            # a disabled Mix mark keeps the hash in its name, `#{`: the mark is opened where its { stands
             if: text[past] = '{'
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a hash glued to what follows")
+                state\at := past
+                return: 0
             # the square is the Structure named [ and keeps the hash in its name
             if: text[past] = '['
+                # a disabled composite head, `#[](3)x: 1`
+                size_t: squares := 0U, marks := 0U, groups := 0U, base := 0U
+                chained :size_t Reader\state_at_stop_squares_marks_groups_base_to_size_t\chain(state past stop @squares @marks @groups @base)
+                if: chained > past && groups > 0U && chained < stop && text[chained] = ':' && (chained + 1U >= stop || (text[chained + 1U] != ':' && text[chained + 1U] != '='))
+                    return: Reader\state_at_past_to_int\headed(state at chained)
                 return: Reader\state_at_past_to_int\bracketed(state at past)
             if: text[past] != '(' && text[past] != ':'
                 past := Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text stop at + 1U)
@@ -1833,14 +1870,14 @@ Reader:
             # a Mix mark after a word, which the scanner did not cut into it (`for{mark}`), or a ( after a mark (`a{m}(b)`): the mark stays among the fields (LMX_grammar 2.8.1: «at a word boundary, after a space, before `(`, `[` or `:`, or after `.`, `\` or `@`, the mark remains among the fields»)
             glued_mark :int (text[at] = '{' && Text\value\is_word_byte(before) != 0) || (text[at] = '(' && before = '}')
             # behind a depth group its square operation or call stands glued to the )
-            if: glued_mark = 0 && state\open\ops\depth = 0 && Text\value\is_field_space(before) = 0 && before != ',' && before != ';' && before != '(' && before != '[' && before != '{' && before != '}' && before != ':' && before != '@' && Text\value\is_sign(before) = 0 && ((before != ']' && before != ')') || text[at] != '[')
+            if: glued_mark = 0 && state\open\ops\depth = 0 && Text\value\is_field_space(before) = 0 && before != ',' && before != ';' && before != '(' && before != '[' && before != '{' && before != '}' && before != ':' && before != '@' && before != '#' && Text\value\is_sign(before) = 0 && ((before != ']' && before != ')') || text[at] != '[')
                 # a Mix mark `{` glued to a closing bracket, `){0}`, stands in none of the positions of LMX_grammar 2.8.1 («at a word boundary, after a space, before `(`, `[` or `:`, or after `.`, `\`
                 # or `@`, the mark remains among the fields»; «a mark inside a word disappears»; a closing bracket is none of those): it is malformed, with a code of its own (34), which a string
                 # ignores (2.8.3) and a source outside a string refuses («a grammar error inside Mix outside a string makes the source invalid»). A mark glued to a word is a valid one (the
                 # parser set reads it: levels_mix_word_*) and, like a `(` or a `[` glued to what is no word, stays a form that is not written yet
                 if: text[at] = '{' && (before = ')' || before = '}')
                     return: Reader\state_code_at_message\refuse(state 34 at "a mark glued to what is no word")
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a bracket glued to what is no word")
+                return: Reader\state_code_at_message\refuse(state 18 at "missing separator")
             head :@KernelLmx 0
             closing :char ')'
             # a comment that stands in a Mix mark (`{# )}`, LMX_grammar 19): a # followed by a space, a tab or the end of the line starts a comment, which runs
@@ -1853,10 +1890,11 @@ Reader:
                     comment_close := at + 2U
                     while: comment_close < stop && text[comment_close] != '}'
                         comment_close := comment_close + 1U
-                    if: comment_close >= stop
-                        return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a Mix mark that goes on over several lines")
                     comment_mark := 1
                 head := Names\arena_bytes_count\intern(state\arena "{" 1U)
+                # (the # before it was read by `disabled`, which keeps it in the name)
+                if: at > 0U && text[at - 1U] = '#'
+                    head := Names\arena_bytes_count\intern(state\arena "#{" 2U)
                 closing := '}'
                 if: head = 0
                     return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
@@ -1977,6 +2015,10 @@ Reader:
             # list is reopened as that index, and not closed here (state_list_to_int\reopen)
             if: list\modifier = 0 && (state\text[at] = ')' || state\text[at] = ']') && at + 1U < stop && state\text[at + 1U] = '['
                 return: Reader\state_list_index_to_int\reopen(state list at)
+            # a ( glued to it is the call of that item, whatever the item is (LMX_semantics :2148 «Direct `choose(T)(args)` invokes the selected target»): the list is
+            # reopened as that call, the item its head; only a colon asks for a head (:1006)
+            if: list\square != 1 && list\modifier = 0 && (state\text[at] = ')' || state\text[at] = ']') && at + 1U < stop && state\text[at + 1U] = '('
+                return: Reader\state_list_index_to_int\called(state list at)
             if: state\column_count > list\level
                 state\column_count := list\level
             lead :int (list\closer = '}' && list\tail != 0)
@@ -2075,7 +2117,7 @@ Reader:
             text :@char state\text
             past :size_t Scan\text_end_index_start_to_size_t\scan_registry_compact_atom_piece(text stop at)
             if: past <= at
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a sign of no width")
+                return: Reader\state_code_at_message\refuse(state 6 at "unexpected character in field list")
             size :size_t past - at
             behind :int Reader\text_index_stop_to_int\glued_before(text at stop)
             ahead :int Reader\text_index_stop_to_int\glued_after(text past stop)
@@ -2102,7 +2144,7 @@ Reader:
                 return: Reader\state_ops_to_int\refused(state ops outcome at)
             # a sign or a name with a colon right after it heads a Frame (LMX_grammar :1056), `\: 1`, `+: 1`
             headed_past :size_t (at + size)
-            if: Text\value\is_sign(text[at]) != 0 && text[at] != ':' && text[at] != '?' && headed_past < stop && text[headed_past] = ':' && (headed_past + 1U >= stop || (text[headed_past + 1U] != ':' && text[headed_past + 1U] != '=')) && state\open\square != 1 && Reader\state_at_to_int\field_start(state at) != 0
+            if: Text\value\is_sign(text[at]) != 0 && text[at] != ':' && text[at] != '?' && headed_past < stop && text[headed_past] = ':' && (headed_past + 1U >= stop || (text[headed_past + 1U] != ':' && text[headed_past + 1U] != '=')) && Reader\state_at_to_int\field_start(state at) != 0
                 signed :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at size)
                 if: signed = 0
                     return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
@@ -2119,7 +2161,7 @@ Reader:
                 if: behind != 0 || ahead != 0
                     if: text[at] = '?' || ops\ask_count != 0U
                         return: Reader\state_code_at_message\refuse(state 207 at "a question mark needs its own colon, both spaced")
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a question mark or a colon glued to what is next to it")
+                    return: Reader\state_at_past_to_int\separating(state at at + 1U)
                 if: text[at] = '?'
                     outcome := Operations\list_to_int\question(ops)
                     if: outcome = 0 && Reader\state_ops_at_to_int\asked(state ops at) != 0
@@ -2204,12 +2246,26 @@ Reader:
         # is; the head is the Structure of the colon and that expression, which is evaluated where the TYPE is
         computed:
             text :@char state\text
-            past :size_t Reader\state_at_stop_to_size_t\computed_end(state at + 1U stop)
+            # a group may go on over later lines, as any bounded form does (LMX_grammar :484): its closer is found past the line ends
+            past :size_t at
+            shut :size_t at
+            if: text[at + 1U] = '('
+                shut := Reader\state_at_stop_to_size_t\bounded_end(state at + 1U stop)
+            if: shut >= stop
+                if: shut >= state\end
+                    return: bare()
+                past := shut + 1U
+            else:
+                past := Reader\state_at_stop_to_size_t\computed_end(state at + 1U stop)
             base :size_t at + 1U
             while: base < stop && text[base] = '@'
                 base := base + 1U
-            if: past <= base || (past < stop && (text[past] = '(' || text[past] = '[' || text[past] = ':' || text[past] = '{' || text[past] = '\\' || text[past] = '.' || text[past] = '@'))
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE is not a plain word")
+            if: past <= base
+                return: bare()
+            if: past < stop && text[past] = '\\'
+                return: Reader\state_code_at_message\refuse(state 207 past "an expression that the rules of the operations refuse")
+            if: past < stop && text[past] = ':'
+                return: bare()
             alone :@byte Reader\state_at_past_to_ref_byte\atom(state at at + 1U)
             parts :@KernelLmx Graph\arena_parent_count\create(state\arena 0 2U)
             if: alone = 0 || parts = 0
@@ -2225,7 +2281,18 @@ Reader:
                 return: 1
             cell\declared := 1
             state\at := past
+            if: past > stop
+                size_t: first_line := state\line
+                on :size_t Reader\state_across_to_size_t\lines(state Reader\state_line_end_to_size_t\of(state stop) past)
+                held :@ReadList state\open
+                while: held\kind = Reader\kind\body && held\line = first_line
+                    held\line := state\line
+                    held := held\below
             return: 0
+        # the colon that heads no TYPE here is an atom (LMX_grammar :1006); what follows it is read on
+        bare:
+            state\at := at + 1U
+            return: Reader\state_at_past_to_int\word(state at at + 1U)
         # A colon glued to a word and spaced from the word before it: the single declaration `x :T tail`, as P0 writes it (the pair that Builder settles): the word before it stays
         # among the fields of the list, and the Frame the colon names, headed by the word `:T` as written, follows it with the tail of the line for its body; a comma ends it. T is a
         # plain word, or a run of @ before a plain word or alone (`:@Node`, `:@@byte`, `:@@`); where the word before it is no plain word that stands last by itself, or T is
@@ -2235,9 +2302,9 @@ Reader:
             ops :@OperationList state\open\ops
             last :@byte (cast: (@byte) ops\last)
             if: at = 0U || Text\value\is_horizontal_space(text[at - 1U]) = 0 || last = 0 || ops\waiting != 0 || ops\holder != 0
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration that no single name stands before")
+                return: bare()
             if: Records\value\type_of(last) != Types\arena_to_ref_lmx\name(state\arena)
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration after a value that is no name")
+                return: bare()
             # a TYPE that is a composite head (`:[]@char`, `:[3]int`, `:[](Model)`, `:@(N)int`, `:@[]int`, `:@@`Exact``; LMX_grammar 4.1: «the colon touches the complete type»):
             # the pair of the plain TYPE (the name stays among the fields, the Frame the colon names follows it) whose name is the Structure of the parts, the colon first,
             # which is the TYPE head that Builder reads (`coloned`, `head`, `classify`); what goes on after the chain in another form is not written yet
@@ -2245,8 +2312,10 @@ Reader:
                 size_t: squares := 0U, marks := 0U, groups := 0U, base := 0U
                 runner :size_t Reader\state_at_stop_squares_marks_groups_base_to_size_t\chain(state at + 1U stop @squares @marks @groups @base)
                 if: runner > at + 1U && (squares > 0U || groups > 0U || base = 2U)
-                    if: runner < stop && (text[runner] = '(' || text[runner] = '[' || text[runner] = ':' || text[runner] = '{' || text[runner] = '\\' || text[runner] = '.' || text[runner] = '@')
-                        return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE goes on after its squares in another form")
+                    if: runner < stop && text[runner] = '\\'
+                        return: Reader\state_code_at_message\refuse(state 207 runner "an expression that the rules of the operations refuse")
+                    if: runner < stop && text[runner] = ':'
+                        return: bare()
                     made_parts :@KernelLmx Reader\state_at_past_colon_to_ref_lmx\parts(state at + 1U runner 1)
                     if: made_parts = 0
                         return: 1
@@ -2256,36 +2325,57 @@ Reader:
                     cell\declared := 1
                     state\at := runner
                     return: 0
-            if: at + 1U < stop && text[at + 1U] = '['
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE goes on after its squares in another form")
-            if: Scan\character\is_word_start_byte(text[at + 1U]) = 0
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE does not begin with a word")
+            # a group is a computed TYPE (LMX_grammar :853); what begins no TYPE leaves the colon an atom
+            if: at + 1U < stop && (text[at + 1U] = '(' || text[at + 1U] = '"' || text[at + 1U] = '\'' || text[at + 1U] = '`' || (text[at + 1U] = 'L' && Scan\text_end_index_start_to_int\starts_c_prefixed_quote(text stop at + 1U) != 0))
+                return: computed()
+            if: at + 1U >= stop || Scan\character\is_word_start_byte(text[at + 1U]) = 0
+                return: bare()
             past :size_t Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text stop at + 1U)
             size_t: i := at + 1U
             while: i < past && text[i] = '@'
                 i := i + 1U
             while: i < past && text[i] != '@' && text[i] != '{'
                 i := i + 1U
-            if: i = past && past < stop && (text[past] = '(' || text[past] = '[')
+            # an @ behind the word is its dereference, an expression; a Mix mark ends the word and is read after it
+            if: i < past && text[i] = '@'
                 return: computed()
-            if: i < past || (past < stop && (text[past] = '(' || text[past] = '[' || text[past] = ':' || text[past] = '{'))
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE is not a plain word")
+            past := i
+            if: past < stop && (text[past] = '(' || text[past] = '[')
+                return: computed()
+            if: past < stop && text[past] = ':'
+                return: bare()
             # the TYPE may be a path: `:@Calls\Host`. The old reader names the Frame by the first word of the head and writes the steps as atoms in its body (a `\` atom, then the
             # word atom of each step); only plain words are steps here, and a bracket, a colon, an @, a Mix mark or a dot after the path is not written yet
             limit :size_t past
-            while: limit < stop && text[limit] = '\\' && limit + 1U < stop && Scan\character\is_word_start_byte(text[limit + 1U]) != 0
+            while: limit < stop && text[limit] = '\\' && limit + 1U < stop && (Scan\character\is_word_start_byte(text[limit + 1U]) != 0 || text[limit + 1U] = '[')
+                if: text[limit + 1U] = '['
+                    stepped :size_t Reader\state_at_stop_to_size_t\closer(state limit + 1U stop)
+                    if: stepped >= stop
+                        break
+                    limit := stepped + 1U
+                    continue
                 size_t: step := Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text stop limit + 1U), j := limit + 1U
                 while: j < step && text[j] != '@' && text[j] != '{'
                     j := j + 1U
                 if: j < step
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE is a path with an @ or a Mix mark in a step")
+                    if: text[j] = '@'
+                        return: computed()
+                    limit := j
+                    break
                 limit := step
             if: limit < stop && (text[limit] = '(' || text[limit] = '[')
                 return: computed()
-            if: limit < stop && (text[limit] = ':' || text[limit] = '{' || text[limit] = '\\' || text[limit] = '.' || text[limit] = '@')
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE is a path that goes on in another form")
-            # a path is one expression, as a cast holds its TYPE (`(cast: (@Calls\Host) x)`: the Frame `\` of it)
-            if: limit > past
+            if: limit < stop && text[limit] = '\\'
+                return: Reader\state_code_at_message\refuse(state 207 limit "an expression that the rules of the operations refuse")
+            if: limit < stop && text[limit] = ':'
+                return: bare()
+            if: limit < stop && (text[limit] = '.' || text[limit] = '@')
+                return: computed()
+            # a path, and a word behind marks `@`, are one expression each, `@`[Model], as a cast holds its TYPE (`(cast: (@Calls\Host) x)`); bare `@`, `@@` are atoms
+            marked :size_t at + 1U
+            while: marked < past && text[marked] = '@'
+                marked := marked + 1U
+            if: limit > past || (marked > at + 1U && marked < past)
                 return: computed()
             # the Frame the colon names: its head is the word `:T`, its body what follows on the line
             head :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at past - at)
@@ -2316,11 +2406,14 @@ Reader:
                     return: 1
                 state\at := after + 1U
                 return: 0
+            # behind a sign the run is a prefix, `\@x`; behind an operand it is its dereference, which no word follows without a boundary, and a [ indexes it
             if: behind != 0 && ahead != 0
-                # a word glued behind the postfix has no boundary there
-                if: after < stop && Text\value\is_word_byte(text[after]) != 0 && text[after] != '@' && text[at - 1U] != '@' && Text\value\is_word_byte(text[at - 1U]) != 0
-                    return: Reader\state_code_at_message\refuse(state 18 after "missing separator")
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: an @ glued on both sides")
+                if: Text\value\is_sign(text[at - 1U]) != 0
+                    behind := 0
+                else:
+                    if: after < stop && Text\value\is_word_byte(text[after]) != 0 && text[after] != '@'
+                        return: Reader\state_code_at_message\refuse(state 18 after "missing separator")
+                    return: Reader\state_at_past_to_int\dereferenced(state at after)
             if: behind = 0 && ahead = 0
                 state\at := after
                 return: Reader\state_at_past_to_int\word(state at after)
@@ -2448,9 +2541,9 @@ Reader:
             if: at != 0U
                 before := text[at - 1U]
             if: Text\value\is_field_space(before) = 0 && before != ',' && before != ';' && before != '(' && before != '[' && before != '{' && before != ':' && before != '@' && Text\value\is_sign(before) = 0
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a quoted text glued to what is before it")
+                return: Reader\state_code_at_message\refuse(state 18 at "missing separator")
             if: before = '.'
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a quoted text glued after a dot")
+                return: Reader\state_code_at_message\refuse(state 18 at "missing separator")
             # a quoted text of three or more quotes (LMX_grammar 1.4.2) closes with the same run, and a line break belongs to the text: where it closes on this line it is one
             # atom, whose value is written as a C string (state_quoted_value_to_int); one that goes on over a later line is not written yet
             run :size_t (cast: (size_t) Text\text_byte_count_index\starts_multiline_quote(text state\end at))
@@ -2590,11 +2683,11 @@ Reader:
                         if: Reader\state_at_past_to_int\word(state at at + 1U) != 0
                             return: 1
                         return: 0
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a dot that no word holds")
-                if: text[at] = '%'
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a percent sign")
-                if: text[at] = '#'
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a hash glued to what follows")
+                    # a dot that opens a bracket is the atom as a spaced one is; glued behind anything else it joins no name and no member
+                    if: at > 0U && (text[at - 1U] = '(' || text[at - 1U] = '[' || text[at - 1U] = '{')
+                        state\at := at + 1U
+                        return: Reader\state_at_past_to_int\word(state at at + 1U)
+                    return: Reader\state_code_at_message\refuse(state 207 at "a dot joins a name and its first member only")
                 if: text[at] = 0
                     return: Reader\state_code_at_message\refuse(state 30 at "NUL byte outside raw text and comments")
                 return: Reader\state_code_at_message\refuse(state 6 at "unexpected character in field list")
@@ -2617,17 +2710,13 @@ Reader:
                 if: Text\value\is_word_byte(text[glued]) != 0
                     return: Reader\state_code_at_message\refuse(state 18 glued "missing separator")
             if: past <= at || core <= at || i < core
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a word with an @ or a Mix mark inside it")
+                return: Reader\state_code_at_message\refuse(state 18 i + 1U "missing separator")
             # a word with the dereference glued after it: the atom of the word, then one suffix operation for each @
             if: core < past
-                # what stands before a colon is the head, complete (LMX_grammar :345, :1446 «The parser takes as a head whatever its syntax does not forbid»): `char@: x`
-                if: past < stop && text[past] = ':' && (past + 1U >= stop || (text[past + 1U] != ':' && text[past + 1U] != '=')) && state\open\square != 1
-                    return: Reader\state_at_past_to_int\headed(state at past)
-                if: past < stop && (text[past] = '(' || text[past] = '[' || text[past] = ':')
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a dereference glued before a bracket or a colon")
+                # (the result of a suffix is no head, so a colon behind it is an atom, LMX_grammar :1006: `char@: x`)
                 if: Reader\state_at_past_to_int\word(state at core) != 0
                     return: 1
-                return: Reader\state_at_past_to_int\suffixes(state core past)
+                return: Reader\state_at_past_to_int\dereferenced(state core past)
             if: number = 0
                 went :int Reader\state_at_stop_past_spelled_to_int\operand(state at stop past Names\arena_bytes_count\intern(state\arena text + at past - at))
                 if: went != 2
@@ -2806,6 +2895,8 @@ Reader:
                 indexed :size_t Reader\state_at_stop_to_size_t\indexes(state past stop)
                 if: indexed < stop && text[indexed] = ':' && (indexed + 1U >= stop || (text[indexed + 1U] != ':' && text[indexed + 1U] != '='))
                     return: Reader\state_at_past_to_int\headed(state at indexed)
+                if: indexed < stop && text[indexed] = '('
+                    return: Reader\state_at_past_to_int\grouped_head(state at indexed)
             if: next = '(' || next = '['
                 head :@KernelLmx spelled
                 if: next = '['
@@ -2846,10 +2937,8 @@ Reader:
                 behind := behind + 1U
             if: behind = past
                 return: 0
-            if: behind < stop && (text[behind] = '(' || text[behind] = '[' || text[behind] = ':')
-                return: Reader\state_code_at_message\refuse(state 99 past "form not written yet: a dereference glued before a bracket or a colon")
             state\at := behind
-            return: Reader\state_at_past_to_int\suffixes(state past behind)
+            return: Reader\state_at_past_to_int\dereferenced(state past behind)
     ---
     state_quoted_value_to_int:
         state :@ReadState
@@ -2984,6 +3073,28 @@ Reader:
                     return: j
                 j := shut + 1U
             return: j
+        # the place of the `)` that closes the group at `at` on whatever line, quoted texts and comments passed over; the end where none does
+        bounded_end:
+            text :@char state\text
+            size_t: depth := 0U, j := at
+            while: j < state\end
+                if: text[j] = '"' || text[j] = '\'' || text[j] = '`'
+                    quoted_past :size_t Reader\state_at_stop_to_size_t\quoted_end(state j state\end)
+                    if: quoted_past > j
+                        j := quoted_past
+                        continue
+                if: text[j] = '#' && Scan\text_end_index_start_to_int\comment_at(text state\end j) != 0
+                    while: j < state\end && Text\value\is_line_break(text[j]) = 0
+                        j := j + 1U
+                    continue
+                if: text[j] = '('
+                    depth := depth + 1U
+                if: text[j] = ')'
+                    depth := depth - 1U
+                    if: depth = 0U
+                        return: j
+                j := j + 1U
+            return: state\end
         # the index of the `]` or `)` that closes the bracket at `at`, counting the square, parenthesis and brace pairs inside it, on its line; `stop` where none closes
         closer:
             text :@char state\text
@@ -3038,9 +3149,19 @@ Reader:
             while: from < stop && text[from] = '@'
                 from := from + 1U
             end :size_t Reader\state_at_stop_to_size_t\name_end(state from stop)
-            if: end = from
+            if: from < stop && (text[from] = '"' || text[from] = '\'' || text[from] = '`' || (text[from] = 'L' && Scan\text_end_index_start_to_int\starts_c_prefixed_quote(text stop from) != 0))
+                open :size_t from
+                if: text[from] = 'L'
+                    open := from + 1U
+                end := Reader\state_at_stop_to_size_t\quoted_end(state open stop)
+                if: end <= open
+                    return: at
+            if: end = from && !(from < stop && text[from] = '(')
                 return: at
             while: end < stop
+                if: text[end] = '@'
+                    end := end + 1U
+                    continue
                 if: text[end] = '(' || text[end] = '['
                     shut :size_t Reader\state_at_stop_to_size_t\closer(state end stop)
                     if: shut >= stop
@@ -3049,6 +3170,9 @@ Reader:
                     continue
                 if: text[end] != '\\'
                     break
+                if: end + 1U < stop && text[end + 1U] = '['
+                    end := end + 1U
+                    continue
                 step :size_t Reader\state_at_stop_to_size_t\name_end(state end + 1U stop)
                 if: step = end + 1U
                     break
@@ -3149,6 +3273,9 @@ Reader:
                 base@ := 1U
                 if: text[i] = '`'
                     base@ := 2U
+                # a call or a dereference glued to the base word is one expression with it, `[]int(1)`; a [ there is a head's own index, `a[i][j]:`
+                if: named < stop && (text[named] = '(' || text[named] = '@')
+                    named := Reader\state_at_stop_to_size_t\computed_end(state i stop)
                 i := named
             return: i
     ---
@@ -3264,7 +3391,7 @@ Reader:
                         slots[turn] := (cast: (@) made_group)
                     else:
                         step_at :size_t Reader\state_at_stop_to_size_t\name_end(state i part_past)
-                        if: step_at > i && step_at < part_past && text[step_at] = '\\'
+                        if: step_at > i && step_at < part_past
                             made_path :@KernelLmx Reader\state_at_past_to_ref_lmx\path(state i part_past head)
                             if: made_path = 0
                                 return: 0
@@ -3299,7 +3426,7 @@ Reader:
             # the word of a disabled head keeps its # (LMX_grammar :630)
             lead :size_t 0U
             if: text[at] = '#'
-                if: at + 1U < past && text[at + 1U] = '('
+                if: at + 1U < past && (text[at + 1U] = '(' || text[at + 1U] = '[')
                     return: at + 1U
                 lead := 1U
             if: text[at] = '"' || text[at] = '\'' || text[at] = '`'
@@ -3310,6 +3437,8 @@ Reader:
             named :size_t Reader\state_at_stop_to_size_t\path_end(state at + lead past)
             if: named = at + lead
                 return: 0U
+            if: named < past && (text[named] = '(' || text[named] = '@')
+                named := Reader\state_at_stop_to_size_t\computed_end(state at + lead past)
             return: named
     ---
     state_at_past_to_ref_lmx:
@@ -3396,7 +3525,7 @@ Reader:
                 return: 0
             if: document\code != 0 || document\root = 0 || length(document\root) != 1U
                 Document\document\close(document)
-                Reader\state_code_at_message\refuse(state 99 at "form not written yet: a TYPE path that is no single expression")
+                Reader\state_code_at_message\refuse(state 207 at "an expression that the rules of the operations refuse")
                 return: 0
             path_cells :@@ (cast: (@@) document\root\storage)
             path_made :@KernelLmx (cast: (@KernelLmx) path_cells[0])
@@ -3560,7 +3689,7 @@ Reader:
             size_t: have := 0U, i := at
             while: i < core
                 if: text[i] = '@'
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a word with an @ or a Mix mark inside it")
+                    return: Reader\state_code_at_message\refuse(state 18 i + 1U "missing separator")
                 if: text[i] != '{'
                     buffer[have] := text[i]
                     have := have + 1U
@@ -3568,7 +3697,7 @@ Reader:
                     continue
                 closed :size_t Scan\text_end_index_start_to_size_t\mark_end(text past i)
                 if: closed = 0U
-                    return: Reader\state_code_at_message\refuse(state 99 i "form not written yet: a Mix mark inside a word that does not close")
+                    return: Reader\state_code_at_message\refuse(state 31 i "unclosed Mix mark")
                 size_t: from := i + 1U, count := closed - i - 2U
                 while: count != 0U && Text\value\is_horizontal_space(text[from]) != 0
                     from := from + 1U
@@ -3577,18 +3706,16 @@ Reader:
                 if: document = 0
                     return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
                 code :int document\code
+                column :size_t (cast: (size_t) document\column)
                 Document\document\close(document)
                 if: code = 1
                     return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
                 if: code != 0
-                    return: Reader\state_code_at_message\refuse(state 99 i "form not written yet: a Mix mark inside a word that the reader cannot read")
+                    # (what the mark holds is refused as it would be alone, at its place in the line)
+                    return: Reader\state_code_at_message\refuse(state code from + column - 1U "unmatched closing parenthesis or an unreadable Mix mark")
                 i := closed
             number :int Scan\text_end_index_start_to_int\number_at(buffer have 0U)
-            if: number != 0 && Literal\text_count\literal(buffer have) = 0
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a number with a Mix mark inside it that is no number whole")
             if: core < past
-                if: past < stop && (text[past] = '(' || text[past] = '[' || text[past] = ':')
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a dereference glued before a bracket or a colon")
                 state\text := buffer
                 written :int Reader\state_at_past_to_int\word(state 0U have)
                 state\text := text
@@ -3680,6 +3807,38 @@ Reader:
                     made := made + 1U
             return: Reader\state_value_size_mask_to_int\marks(state value made bad_mask)
         # the @ that stand from `at` to `past`, each a suffix operation (the dereference) on the operand before them
+        # the dereference @ of the operand read last; a [ glued behind it begins its index (`p@[1]`, `(p)@[1]`: the head `var[]`, as of any closed item), and a (
+        # glued there stands at no field boundary
+        dereferenced:
+            state\at := past
+            if: Reader\state_at_past_to_int\suffixes(state at past) != 0
+                return: 1
+            # a ( glued behind it calls what it points to (LMX_semantics :1823 «a callable pointer can be called»), a [ indexes it
+            if: past >= state\end || (state\text[past] != '[' && state\text[past] != '(')
+                return: 0
+            value :@ Operations\list_to_ref_operand\take(state\open\ops)
+            head :@KernelLmx Names\arena_bytes_count\intern(state\arena "var[]" 5U)
+            if: value != 0 && state\text[past] = '('
+                head := Graph\arena_parent_count\create(state\arena 0 1U)
+                if: head != 0
+                    held :@@ (cast: (@@) head\storage)
+                    held[0] := value
+                    sys.changeParent((cast: (@KernelLmx) value) head)
+            if: value = 0 || head = 0
+                return: Reader\state_code_at_message\refuse(state 207 past "an expression that the rules of the operations refuse")
+            list :@ReadList Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\bracket head state\column_count)
+            if: list = 0
+                return: 1
+            list\closer := ')'
+            if: state\text[past] = '['
+                if: Operations\list_item_to_int\value(list\ops value) != 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                list\closer := ']'
+                list\square := 2
+            list\opened := past
+            list\mark := 1
+            state\at := past + 1U
+            return: 0
         suffixes:
             name :@KernelLmx Names\arena_bytes_count\intern(state\arena "@" 1U)
             if: name = 0
@@ -3734,6 +3893,18 @@ Reader:
             list\closer := ')'
             list\opened := group_at
             state\at := group_at + 1U
+            return: 0
+        # the head from `at` with a group glued at `past`: a Frame of the complete head, the group its body (LMX_grammar :345, :497)
+        grouped_head:
+            made :@KernelLmx Reader\state_at_past_colon_to_ref_lmx\parts(state at past 0)
+            if: made = 0
+                return: 1
+            list :@ReadList Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\bracket made state\column_count)
+            if: list = 0
+                return: 1
+            list\closer := ')'
+            list\opened := past
+            state\at := past + 1U
             return: 0
         # a counted step of a path with its call or its colon at `past`: the composite step holds the group and then the Frame of the word (LMX_grammar :1095, the head
         # is retained «with the number expression and name or call inside»). The step takes the operand's place at once and the Frame closes into its second cell, as a

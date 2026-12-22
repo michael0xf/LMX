@@ -116,6 +116,8 @@ Stub:
             Ownership\arena\release(arena)
             if: canonical != 0
                 Ownership\arena\release(canonical)
+            # the first thread passes no thread entry: its block of thread-local places is given back here, after the last read
+            Platform\tls_release\run()
             return: result
         ---
     program_bytes_count:

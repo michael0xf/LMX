@@ -71,6 +71,22 @@ Operations:
                 return: 0
             return: list
     ---
+    list_to_ref_operand:
+        list :@OperationList
+        return: @
+        # the last operand is taken back and its place waits again, for the index of it that begins (`p@[1]`); 0 where there is none
+        take:
+            if: list\last = 0 || list\waiting != 0
+                return: 0
+            value :@ list\last
+            if: list\holder = 0
+                list\root_count := list\root_count - 1U
+            else:
+                list\waiting := list\holder
+                list\slot := list\index
+            list\last := 0
+            return: value
+    ---
     list_to_ref_list:
         template :@OperationList
         return: @OperationList

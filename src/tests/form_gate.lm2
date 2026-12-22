@@ -664,6 +664,13 @@ FormGate:
                 if: Printer\arena_place\field(arena parts) = 0 && base != 0 && FormGate\type_word_to_int\type_is(base) != 0
                     if: Printer\arena_place\field(arena parts + 1U) = 6
                         return: 2
+            # row 2 too: the dereference of a system TYPE word is that TYPE written after its base, `char@`: the Reader makes `var@` of the word, a suffix result
+            # being no head (LMX_grammar :1006), so `char@: x` stands as this Frame, the atom `:` and `x`
+            if: name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\characters(arena) && FormGate\words_count_to_int\matches(name "var@" 4U) != 0
+                if: Records\value\type_of(value) = Types\arena_to_ref_lmx\structure(arena) && length(held_value) = 1U
+                    word :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) held_value\storage))
+                    if: word != 0 && Records\value\type_of((cast: (@byte) word)) = Types\arena_to_ref_lmx\characters(arena) && FormGate\type_word_to_int\type_is(word) != 0
+                        return: 2
             if: name != 0 && kind = 13 && in_path = 0
                 if: FormGate\words_count_to_int\matches(name "fncall" 6U) != 0
                     return: 1

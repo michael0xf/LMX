@@ -257,10 +257,12 @@ L1EmitExprCheck:
             if: written\expect("x: p@ + 1" "(*p) + 1") != 0
                 return: 68
             # a step, an index or a call whose head carries the mark needs the grouping, the same refusals as after the prefix dereference; the callee of C is called as it is, never indexed
-            # the call of a dereferenced callee: the Reader route does not read b@(a) (a call attaches to a word, a group or a call, grammar 1054,
-            # 1120), so there is no tree to write; the check is the refusal of the reader itself
-            if: unread\expect("x: b@(a)") != 0
+            # the call of a dereferenced callee: the Reader reads it (a group glued behind an item is the call of that item, LMX_semantics :2148, :1823; READER-FORMS 14),
+            # and this writer refuses it as it refused the callee with a dereference in its name; a call of a call's result is refused alike
+            if: refused\expect("x: b@(a)" L1EmitExpr\rule\deref_call()) != 0
                 return: 71
+            if: refused\expect("x: f(y)(a)" L1EmitExpr\rule\call_result()) != 0
+                return: 76
             # a leading \ starts from lexical scope (LMX_grammar.en.md:1110): the writer refuses it, and does not write it yet
             if: refused\expect("x: \\p" L1EmitExpr\rule\lexical_scope()) != 0
                 return: 72

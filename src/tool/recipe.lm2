@@ -5,9 +5,16 @@
 # product: the one C unit of the program (the lead's decision of 18 December for the first self-translation).
 # imprint: the file of the stand-in whose place the class takes that builds the part of the kernel's graph its C reads (CORE, the
 #   graph is data: the tool serves the start of the kernel's own binary).
+# targets: per platform branch of `os:` (its name), what a C compiler needs there that the one C text cannot say: the switches
+#   and the libraries, by name. The tool writes every row into lmx.build beside the product, and a script takes its own row from
+#   it; no script holds a switch. Where a compiler and a library's file are on a machine is no fact of the target.
 # checks: the executed checks of the build; the list of the first closure is empty (docs/spec/CORE.md:268-273).
 recipe:
-    components: arena types records names parser graph expression binding translator l1 cdoor interpreter thread
+    components: arena types records names parser graph expression binding translator l1 cdoor thread
     product: "lmx.c"
     imprint: "imprint.lm2"
+    targets:
+        default:
+            switches: "-pthread"
+            libraries: "atomic"
     checks:

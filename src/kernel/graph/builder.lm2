@@ -384,6 +384,48 @@ Builder:
                 return: 0
             return: Builder\arena_head_status_to_ref_lmx\classify(arena head status (cast: (@@) marker) slot)
     ---
+    arena_slot_to_ref_lmx:
+        arena :@KernelArena
+        slot :@@
+        return: @KernelLmx
+        # the word `@…@word` of the value at slot that is one Frame `@` for each mark over a word; 0 for anything else, and where memory is short
+        marked:
+            marks :size_t 0U
+            word :@KernelLmx Builder\arena_slot_depth_to_ref_lmx\pointed(arena slot @marks)
+            if: word = 0 || length(word) = 0U
+                return: 0
+            made :@char (cast: (@char) Memory\count_size\allocate(marks + length(word) 1U))
+            if: made = 0
+                return: 0
+            filled :size_t 0U
+            while: filled < marks
+                made[filled] := '@'
+                filled := filled + 1U
+            Memory\destination_source_count\copy(made + marks word\storage length(word))
+            answer :@KernelLmx Names\arena_bytes_count\intern(arena made marks + length(word))
+            Memory\address\free(made)
+            return: answer
+        # a kept declaration whose TYPE is such a chain, as a copy whose TYPE is the word, for the writers of its text; 0 for any other cell
+        plain:
+            declared :@KernelLmx 0
+            if: Builder\arena_place_declared_to_ref_lmx\head(arena slot @declared) = 0
+                return: 0
+            body :@KernelLmx (cast: (@KernelLmx) slot@)
+            if: length(body) < 2U
+                return: 0
+            cells :@@ (cast: (@@) body\storage)
+            word :@KernelLmx Builder\arena_slot_to_ref_lmx\marked(arena cells + 1U)
+            if: word = 0
+                return: 0
+            copy :@KernelLmx Graph\arena_parent_count\create(arena 0 length(body))
+            value :@byte Records\arena_description\fresh(arena Types\arena_to_ref_lmx\name(arena))
+            if: copy = 0 || value = 0 || Names\arena_address_record\bind(arena value word) != 0
+                return: 0
+            made_cells :@@ (cast: (@@) copy\storage)
+            Memory\destination_source_count\copy(made_cells cells length(body) * sizeof(@))
+            made_cells[1] := value
+            return: copy
+    ---
     arena_slot_depth_to_ref_lmx:
         arena :@KernelArena
         slot :@@
@@ -971,6 +1013,10 @@ Builder:
             written :@KernelLmx Names\arena_slot\lookup(arena @cells[1])
             if: Records\value\type_of((cast: (@byte) cells[1])) = Types\arena_to_ref_lmx\name(arena) || (cast: (@) written) = cells[1]
                 return: written
+            # a TYPE `@Model` is kept as the Frame `@`[Model]; the reader of the head gives it back as the word, with its marks
+            marked_word :@KernelLmx Builder\arena_slot_to_ref_lmx\marked(arena @cells[1])
+            if: marked_word != 0
+                return: marked_word
             one :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
             if: one = 0
                 return: 0

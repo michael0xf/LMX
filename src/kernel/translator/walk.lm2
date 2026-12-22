@@ -610,6 +610,10 @@ Walk:
                         colon :@KernelLmx Names\arena_slot\lookup(arena cells)
                         if: colon != 0 && Printer\arena_name_word\equals(arena colon ":") != 0
                             word :@KernelLmx Names\arena_slot\lookup(arena cells + 1U)
+                            if: Records\value\type_of((cast: (@byte) cells[1])) = Types\arena_to_ref_lmx\structure(arena)
+                                marked_word :@KernelLmx Builder\arena_slot_to_ref_lmx\marked(arena cells + 1U)
+                                if: marked_word != 0
+                                    word := marked_word
                             # a view `:@[]@ @S` may replace the address a slot of S holds: S is state
                             if: word != 0 && length(place) = 3U && Printer\arena_name\composite(arena word) != 0
                                 taken_cell :@@ cells + 2U
@@ -1979,6 +1983,12 @@ Walk:
                 if: scan >= size
                     LowerOut\text_to_int\release(element_text)
                     return: Walk\state_form_to_int\note(state "array_form")
+            # a written list of values for an Array of Structures held by value (`[0 0]`) is not written yet: the storage of such an Array is no array of one system TYPE
+            if: structure_base != 0 && levels = 0U && elements != 0U
+                LowerOut\text_to_int\release(element_text)
+                if: element_cells != 0
+                    Memory\address\free(element_cells)
+                return: Walk\state_form_to_int\note(state "the values of an Array of Structures")
             # the count of the instance: the elements written, or the product of the written extents where there is no initializer and every extent is known
             count :size_t elements
             size_t: product := 0U, unknown := 0U
@@ -2043,6 +2053,20 @@ Walk:
                 LowerOut\text_to_int\release(element_text)
                 return: 2
             state\callee := 0
+            # an initializer of zeros alone is not kept as a list in the record (the values of the instance are its own): the cells that no element writes hold zero each time the declaration is reached
+            if: elements = 0U && count != 0U && structure_base = 0
+                fill_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Memory" "destination_value_count")
+                if: fill_call = 0
+                    LowerOut\text_to_int\release(element_text)
+                    return: Walk\state_form_to_int\note(state "array_library_fill")
+                if: LowerOut\text_count_to_int\spaces(text indent) != 0
+                    LowerOut\text_to_int\release(element_text)
+                    return: 2
+                state\callee := fill_call
+                if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0 || LowerOut\text_lmx_to_int\add(text name) != 0 || LowerOut\text_word_to_int\add(text "\\storage, 0, ") != 0 || LowerOut\text_number_to_int\write(text count) != 0 || LowerOut\text_word_to_int\add(text "U * sizeof(") != 0 || LowerOut\text_bytes_count_to_int\add(text element_text\bytes element_text\used) != 0 || LowerOut\text_word_to_int\add(text "))\n") != 0
+                    LowerOut\text_to_int\release(element_text)
+                    return: 2
+                state\callee := 0
             # a pointer to the dense storage of the element TYPE takes each element in written order
             if: elements != 0U
                 if: LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_word_to_int\add(text "lm_e") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_word_to_int\add(text " :@") != 0 || LowerOut\text_bytes_count_to_int\add(text element_text\bytes element_text\used) != 0 || LowerOut\text_word_to_int\add(text " (cast: (@") != 0 || LowerOut\text_bytes_count_to_int\add(text element_text\bytes element_text\used) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0 || LowerOut\text_lmx_to_int\add(text name) != 0 || LowerOut\text_word_to_int\add(text "\\storage)\n") != 0
@@ -6444,6 +6468,32 @@ Walk:
                 return: 2
             return: 0
         # a named Structure: an operation of two or of one by its use; the conditional is not written by the old Lowerer, the rest are forms that are not written yet
+        # `c ? a : b` (LMX_grammar :779): one operation of three fields, C's `?:`, so that only the chosen branch is evaluated; each operand in brackets of its own
+        chosen:
+            arena :@KernelArena state\arena
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            operands :@@ (cast: (@@) holder\storage)
+            if: length(holder) != 3U
+                return: Walk\state_form_to_int\note(state "a conditional without its two branches")
+            if: LowerOut\text_char_to_int\put(text '(') != 0
+                return: 2
+            at :size_t 0U
+            while: at < 3U
+                if: at = 1U && LowerOut\text_word_to_int\add(text " ? ") != 0
+                    return: 2
+                if: at = 2U && LowerOut\text_word_to_int\add(text " : ") != 0
+                    return: 2
+                if: LowerOut\text_char_to_int\put(text '(') != 0
+                    return: 2
+                part :int Walk\state_slot_text_to_int\node(state operands + at text)
+                if: part != 0
+                    return: part
+                if: LowerOut\text_char_to_int\put(text ')') != 0
+                    return: 2
+                at := at + 1U
+            if: LowerOut\text_char_to_int\put(text ')') != 0
+                return: 2
+            return: 0
         framed:
             arena :@KernelArena state\arena
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
@@ -6490,7 +6540,7 @@ Walk:
                     state\want_name := kept_name
                     return: node_written
             if: use = 4
-                return: Walk\state_form_to_int\note(state "conditional")
+                return: chosen()
             if: use = 5
                 return: path()
             if: use < 1 || use > 3

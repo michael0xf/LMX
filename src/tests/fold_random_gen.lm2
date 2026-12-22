@@ -1,0 +1,877 @@
+# fold_random_gen.lm2 (helper, 22 December 2026): the generator of tests/fold_random.lm2. The program prints the test as text.
+# Its output is committed as tests/fold_random.lm2; the translator reads what is in git, never this generator.
+#
+# Seed 88172645463325252 (xorshift64, the stream of parser_random). 60 valid pairs and 8 undefined sources.
+#
+# Families of the valid pairs. One class is drawn for each pair:
+#   M  int and uint leaves: the mixed integer TYPEs and the C99 conversions between them
+#   L  int, long and longlong leaves
+#   U  int, uint and ulonglong leaves
+#   S  int and longlong leaves
+# long is never mixed with uint or ulonglong: such a mix depends on the width of long (32 or 64 bits by host).
+#
+# Four forms of every pair, from the same tree:
+#   LB  literal leaves, fully bracketed: the builder folds it (LMX_semantics :181)
+#   LU  literal leaves, brackets only where the precedence needs them (LMX_semantics :526-533)
+#   EU  locals, the same minimal brackets
+#   EB  locals, fully bracketed: the generator's own tree, the reference
+# The value (as ulonglong), sizeof and the signedness ((E) * 0 - 1 < 0) must agree in all four forms.
+# A literal leaf carries the suffix of its local's TYPE: none int, U uint, L long, LL longlong, ULL ulonglong (numbers.lm2).
+#
+# No undefined result is generated: a divisor is (x | 1), never 0; a shift has an unsigned left operand and a count from
+# 0 to 7; a signed result is kept within 2^30 by the generator's own bound (leaves are 1 to 13), so no TYPE overflows.
+# Unary minus is written (one of three prefix operators). Not in this version: double (0.1 is an exact decimal, not a
+# double; later halves and quarters only) and mixed TYPEs of long (its width depends on the host).
+#
+# The family of a conditional with locals (?: over locals) is switched by CONDITIONAL_LOCALS in gen\run below.
+# It is 1 in this version: the walk of sonnet's 83b49d989 writes a conditional with locals (walk.lm2 chosen, l1_emit_expr.lm2, l1_graph.lm2).
+# The shared tool writes it once it is built from that tree; until then the check is refused (exit 15: conditional q1).
+#
+# Undefined family, two kinds. EXACT (7): bare numbers beyond int are OPEN (LMX_semantics :181; fold.lm2): an operation of
+# them is computed exactly and the graph holds the value with the first TYPE that holds it; each one must give a single
+# record equal in TYPE and bytes to the value written. KEPT (8): an operation whose result is undefined for a chosen TYPE
+# (a constant under const, or a suffix; LMX_semantics :190), or a value beyond 2^64 - 1 that no TYPE holds (bigint is not
+# written): the graph keeps the operation, checked on the last field: an operation is a record of the structure or meta family
+# (as records.lm2 tells them); a value of any other family (open or typed) is a folded result.
+# The program does not run the kept sources.
+FoldRandomGen:
+    import: @layout
+    return: int
+    run:
+        gen\run(88172645463325252ULL)
+        return: 0
+    gen:
+        seed :ulonglong
+        return: int
+        state :ulonglong 0ULL
+        @char: obuf
+        size_t: obuf_used := 0U, obuf_room := 0U
+        @size_t: nkind nop nleft nright ntype nvalue pool_type pool_value class_len class_list
+        @ulonglong: nbound
+        size_t: ncount := 0U, cur_class := 0U, pair_total := 60U, exact_total := 7U, kept_total := 8U
+        size_t: cond_gate := 1U
+        run:
+            state := seed
+            obuf_room := 65536U
+            obuf := (cast: (@char) Memory\count_size\allocate(65536U, 1U))
+            nkind := (cast: (@size_t) Memory\count_size\allocate(512U, sizeof(size_t)))
+            nop := (cast: (@size_t) Memory\count_size\allocate(512U, sizeof(size_t)))
+            nleft := (cast: (@size_t) Memory\count_size\allocate(512U, sizeof(size_t)))
+            nright := (cast: (@size_t) Memory\count_size\allocate(512U, sizeof(size_t)))
+            ntype := (cast: (@size_t) Memory\count_size\allocate(512U, sizeof(size_t)))
+            nvalue := (cast: (@size_t) Memory\count_size\allocate(512U, sizeof(size_t)))
+            nbound := (cast: (@ulonglong) Memory\count_size\allocate(512U, sizeof(ulonglong)))
+            pool_type := (cast: (@size_t) Memory\count_size\allocate(12U, sizeof(size_t)))
+            pool_value := (cast: (@size_t) Memory\count_size\allocate(12U, sizeof(size_t)))
+            class_len := (cast: (@size_t) Memory\count_size\allocate(4U, sizeof(size_t)))
+            class_list := (cast: (@size_t) Memory\count_size\allocate(48U, sizeof(size_t)))
+            # the pool of locals: name, TYPE (0 int, 1 uint, 2 long, 3 longlong, 4 ulonglong) and value, in put_leaf_name order
+            pool_type[0] := 0U
+            pool_type[1] := 0U
+            pool_type[2] := 0U
+            pool_type[3] := 1U
+            pool_type[4] := 1U
+            pool_type[5] := 1U
+            pool_type[6] := 2U
+            pool_type[7] := 2U
+            pool_type[8] := 3U
+            pool_type[9] := 3U
+            pool_type[10] := 4U
+            pool_type[11] := 4U
+            pool_value[0] := 5U
+            pool_value[1] := 3U
+            pool_value[2] := 7U
+            pool_value[3] := 6U
+            pool_value[4] := 2U
+            pool_value[5] := 9U
+            pool_value[6] := 4U
+            pool_value[7] := 11U
+            pool_value[8] := 13U
+            pool_value[9] := 8U
+            pool_value[10] := 10U
+            pool_value[11] := 12U
+            # the classes: their pool indices, 12 slots for each class
+            class_len[0] := 6U
+            class_len[1] := 7U
+            class_len[2] := 8U
+            class_len[3] := 5U
+            class_list[0] := 0U
+            class_list[1] := 1U
+            class_list[2] := 2U
+            class_list[3] := 3U
+            class_list[4] := 4U
+            class_list[5] := 5U
+            class_list[12] := 0U
+            class_list[13] := 1U
+            class_list[14] := 2U
+            class_list[15] := 6U
+            class_list[16] := 7U
+            class_list[17] := 8U
+            class_list[18] := 9U
+            class_list[24] := 0U
+            class_list[25] := 1U
+            class_list[26] := 2U
+            class_list[27] := 3U
+            class_list[28] := 4U
+            class_list[29] := 5U
+            class_list[30] := 10U
+            class_list[31] := 11U
+            class_list[36] := 0U
+            class_list[37] := 1U
+            class_list[38] := 2U
+            class_list[39] := 8U
+            class_list[40] := 9U
+            emit\add("# tests/fold_random.lm2: generated by tests/fold_random_gen.lm2 (helper, 22 December 2026). Do not edit by hand.")
+            emit\add("# Change the generator, run it through the shared tool, and commit this output: the translator reads only what is in git.")
+            emit2\add("# Seed 88172645463325252 (xorshift64, the stream of parser_random). Valid pairs: ", pair_total, ", four forms each: LB, LU, EU, EB.")
+            emit\add("# Families: classes M (int, uint), L (int, long, longlong), U (int, uint, ulonglong), S (int, longlong); one class per pair.")
+            emit2\add("# CONDITIONAL_LOCALS = ", cond_gate, " (0: the family ?: over locals is not written; 1: written; the shared tool writes it once it is built from sonnet's 83b49d989, until then the check is refused).")
+            emit2\add("# Undefined family: ", exact_total, " bare numbers beyond int, each with its exact value (LMX_semantics :181).")
+            emit2\add("# ", kept_total, " sources stay operations: a chosen TYPE (const or a suffix), or a value beyond 2^64 - 1 (LMX_semantics :190).")
+            emit\add("#")
+            emit\add("FoldRandomCheck:")
+            emit\add("    import: @layout")
+            emit\add("    return: int")
+            emit\add("    run:")
+            @char: setup_text := """        canonical :@KernelArena Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 2
+        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 3
+        thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            return: 4
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 5
+        Thread\item\make_current(thread)"""
+            Platform\text\line(setup_text)
+            size_t: k := 0U
+            while: k < 12U
+                obuf_used := 0U
+                put_text\add("        ")
+                put_leaf_name\add(k)
+                put_text\add(" :")
+                put_type_name\add(pool_type[k])
+                put_text\add(" ")
+                put_number\add((cast: (ulonglong) pool_value[k]))
+                Platform\text\line(obuf)
+                k := k + 1U
+            emit\add("        size_t: differs := 0U")
+            emit\add("        ulonglong: v1 := 0ULL, v2 := 0ULL, v3 := 0ULL, v4 := 0ULL")
+            emit\add("        size_t: w1 := 0U, w2 := 0U, w3 := 0U, w4 := 0U")
+            emit\add("        int: s1 := 0, s2 := 0, s3 := 0, s4 := 0")
+            size_t: pair_no := 0U
+            size_t: tree_root := 0U
+            size_t: tries := 0U
+            while: pair_no < pair_total
+                pair_no := pair_no + 1U
+                cur_class := pick_below\value(4U)
+                tries := 0U
+                ncount := 0U
+                tree_root := build_node\value(3U)
+                while: (nkind[tree_root] = 0U || nkind[tree_root] = 1U) && tries < 20U
+                    ncount := 0U
+                    tree_root := build_node\value(3U)
+                    tries := tries + 1U
+                comment_line\add(pair_no, tree_root)
+                form_lines\add(1U, 1U, 1U, tree_root)
+                form_lines\add(2U, 1U, 0U, tree_root)
+                form_lines\add(3U, 0U, 0U, tree_root)
+                form_lines\add(4U, 0U, 1U, tree_root)
+                call_line\add(pair_no, tree_root)
+            size_t: u_index := 0U
+            while: u_index < exact_total + kept_total
+                put_undefined_line\add(u_index)
+                u_index := u_index + 1U
+            @char: tail_text := """        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 6
+        if: differs = 0U
+            Platform\text\line("fold random: every valid pair gives the same value, width and signedness in its four forms; every bare number gives its exact value; every undefined source stays an operation")
+            return: 0
+        Platform\text_code\line("fold random: pairs and sources that differ", (cast: (int) differs))
+        return: 1
+    pair:
+        number :size_t
+        t1 :@char
+        t2 :@char
+        t3 :@char
+        t4 :@char
+        v1 :ulonglong
+        v2 :ulonglong
+        v3 :ulonglong
+        v4 :ulonglong
+        w1 :size_t
+        w2 :size_t
+        w3 :size_t
+        w4 :size_t
+        s1 :int
+        s2 :int
+        s3 :int
+        s4 :int
+        return: size_t
+        check:
+            if: v1 = v2 && v1 = v3 && v1 = v4 && w1 = w2 && w1 = w3 && w1 = w4 && s1 = s2 && s1 = s3 && s1 = s4
+                return: 0U
+            Platform\text_code\line("fold pair differs, number" (cast: (int) number))
+            Platform\text\line("  source LB:")
+            Platform\text\line(t1)
+            Platform\text\line("  source LU:")
+            Platform\text\line(t2)
+            Platform\text\line("  source EU:")
+            Platform\text\line(t3)
+            Platform\text\line("  source EB:")
+            Platform\text\line(t4)
+            @char: d1 := digits\make(v1, s1)
+            @char: d2 := digits\make(v2, s2)
+            @char: d3 := digits\make(v3, s3)
+            @char: d4 := digits\make(v4, s4)
+            Platform\text\line("  value LB:")
+            Platform\text\line(d1)
+            Platform\text\line("  value LU:")
+            Platform\text\line(d2)
+            Platform\text\line("  value EU:")
+            Platform\text\line(d3)
+            Platform\text\line("  value EB:")
+            Platform\text\line(d4)
+            Platform\text_code\line("  width LB" (cast: (int) w1))
+            Platform\text_code\line("  width LU" (cast: (int) w2))
+            Platform\text_code\line("  width EU" (cast: (int) w3))
+            Platform\text_code\line("  width EB" (cast: (int) w4))
+            Platform\text_code\line("  signed LB" (cast: (int) s1))
+            Platform\text_code\line("  signed LU" (cast: (int) s2))
+            Platform\text_code\line("  signed EU" (cast: (int) s3))
+            Platform\text_code\line("  signed EB" (cast: (int) s4))
+            return: 1U
+    exact:
+        arena :@KernelArena
+        source :@char
+        value :@char
+        return: size_t
+        check:
+            size_t: count_a := Memory\text\measure(source), count_b := Memory\text\measure(value)
+            graph_a :@KernelLmx sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena, source, count_a)))
+            graph_b :@KernelLmx sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena, value, count_b)))
+            if: graph_a = 0 || graph_b = 0
+                Platform\text\line("exact source refused by the Reader: MISMATCH")
+                Platform\text\line(source)
+                return: 1U
+            if: length(graph_a) != 1U || length(graph_b) != 1U
+                Platform\text\line("exact source is not one record: MISMATCH")
+                Platform\text\line(source)
+                return: 1U
+            slots_a :@@ (cast: (@@) graph_a\storage)
+            slots_b :@@ (cast: (@@) graph_b\storage)
+            atom_a :@byte (cast: (@byte) slots_a[0])
+            atom_b :@byte (cast: (@byte) slots_b[0])
+            type_a :@KernelLmx Records\value\type_of(atom_a)
+            type_b :@KernelLmx Records\value\type_of(atom_b)
+            size_t: length_a := Types\item\bytes(type_a), length_b := Types\item\bytes(type_b)
+            if: type_a = type_b && length_a = length_b && length_a != 0U
+                if: Memory\left_right_count\compare((cast: (@char) atom_a), (cast: (@char) atom_b), length_a) = 0
+                    return: 0U
+            Platform\text\line("exact source differs from its written value: MISMATCH")
+            Platform\text\line(source)
+            Platform\text\line(value)
+            return: 1U
+    kept:
+        arena :@KernelArena
+        source :@char
+        return: size_t
+        check:
+            size_t: count := Memory\text\measure(source)
+            graph :@KernelLmx sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena, source, count)))
+            if: graph = 0
+                Platform\text\line("undefined source refused by the Reader: MISMATCH")
+                Platform\text\line(source)
+                return: 1U
+            if: length(graph) = 0U
+                Platform\text\line("undefined source without a record: MISMATCH")
+                Platform\text\line(source)
+                return: 1U
+            slots :@@ (cast: (@@) graph\storage)
+            size_t: last := length(graph) - 1U
+            field :@byte (cast: (@byte) slots[last])
+            field_type :@KernelLmx Records\value\type_of(field)
+            family :@KernelLmx (cast: (@KernelTypeFields) field_type\storage)\family
+            if: family != Types\arena_to_ref_lmx\structure(arena) && family != Types\arena_to_ref_lmx\meta(arena)
+                Platform\text\line("undefined source is a value, not an operation: MISMATCH")
+                Platform\text\line(source)
+                return: 1U
+            return: 0U
+    digits:
+        value :ulonglong
+        negative :int
+        return: @char
+        make:
+            @char: out := (cast: (@char) Memory\count_size\allocate(26U, 1U))
+            ulonglong: rest := value
+            if: negative = 1 && value >= 9223372036854775808ULL
+                rest := 0ULL - value
+            size_t: count := 1U
+            ulonglong: probe := rest / 10ULL
+            while: probe != 0ULL
+                count := count + 1U
+                probe := probe / 10ULL
+            size_t: at := 0U
+            if: negative = 1 && value >= 9223372036854775808ULL
+                out[0] := (cast: (char) 45)
+                at := 1U
+            size_t: k := count
+            ulonglong: rr := rest
+            while: k > 0U
+                k := k - 1U
+                out[at + k] := (cast: (char) (48ULL + rr % 10ULL))
+                rr := rr / 10ULL
+            out[at + count] := (cast: (char) 0)
+            return: out"""
+            Platform\text\line(tail_text)
+            return: 0
+        pick_below:
+            bound :size_t
+            return: size_t
+            value:
+                x :ulonglong state
+                x := x ^ (x << 13U)
+                x := x ^ (x >> 7U)
+                x := x ^ (x << 17U)
+                state := x
+                return: (cast: (size_t) (x % (cast: (ulonglong) bound)))
+        put_text:
+            text :@char
+            add:
+                size_t: count := Memory\text\measure(text)
+                if: count != 0U
+                    Memory\destination_source_count\copy(obuf + obuf_used, text, count)
+                obuf_used := obuf_used + count
+                obuf[obuf_used] := (cast: (char) 0)
+        put_number:
+            v :ulonglong
+            add:
+                size_t: digits_n := 1U
+                ulonglong: probe := v / 10ULL
+                while: probe != 0ULL
+                    digits_n := digits_n + 1U
+                    probe := probe / 10ULL
+                size_t: at := obuf_used
+                obuf_used := obuf_used + digits_n
+                obuf[obuf_used] := (cast: (char) 0)
+                ulonglong: rest := v
+                size_t: k := digits_n
+                while: k > 0U
+                    k := k - 1U
+                    obuf[at + k] := (cast: (char) (48ULL + rest % 10ULL))
+                    rest := rest / 10ULL
+        emit:
+            text :@char
+            add:
+                obuf_used := 0U
+                put_text\add(text)
+                Platform\text\line(obuf)
+        emit2:
+            left :@char
+            value :size_t
+            right :@char
+            add:
+                obuf_used := 0U
+                put_text\add(left)
+                put_number\add((cast: (ulonglong) value))
+                put_text\add(right)
+                Platform\text\line(obuf)
+        put_operator:
+            op :size_t
+            add:
+                if: op = 1U
+                    put_text\add("+")
+                if: op = 2U
+                    put_text\add("-")
+                if: op = 3U
+                    put_text\add("*")
+                if: op = 4U
+                    put_text\add("/")
+                if: op = 5U
+                    put_text\add("%")
+                if: op = 6U
+                    put_text\add("<<")
+                if: op = 7U
+                    put_text\add(">>")
+                if: op = 8U
+                    put_text\add("&")
+                if: op = 9U
+                    put_text\add("|")
+                if: op = 10U
+                    put_text\add("^")
+                if: op = 11U
+                    put_text\add("<")
+                if: op = 12U
+                    put_text\add("<=")
+                if: op = 13U
+                    put_text\add(">")
+                if: op = 14U
+                    put_text\add(">=")
+                if: op = 15U
+                    put_text\add("=")
+                if: op = 16U
+                    put_text\add("!=")
+                if: op = 17U
+                    put_text\add("&&")
+                if: op = 18U
+                    put_text\add("||")
+                if: op = 20U
+                    put_text\add("!")
+                if: op = 19U
+                    put_text\add("-")
+                if: op = 21U
+                    put_text\add("~")
+        put_suffix:
+            t :size_t
+            add:
+                if: t = 1U
+                    put_text\add("U")
+                if: t = 2U
+                    put_text\add("L")
+                if: t = 3U
+                    put_text\add("LL")
+                if: t = 4U
+                    put_text\add("ULL")
+        put_type_name:
+            t :size_t
+            add:
+                if: t = 0U
+                    put_text\add("int")
+                if: t = 1U
+                    put_text\add("uint")
+                if: t = 2U
+                    put_text\add("long")
+                if: t = 3U
+                    put_text\add("longlong")
+                if: t = 4U
+                    put_text\add("ulonglong")
+        put_leaf_name:
+            k :size_t
+            add:
+                if: k = 0U
+                    put_text\add("i1")
+                if: k = 1U
+                    put_text\add("i2")
+                if: k = 2U
+                    put_text\add("i3")
+                if: k = 3U
+                    put_text\add("u1")
+                if: k = 4U
+                    put_text\add("u2")
+                if: k = 5U
+                    put_text\add("u3")
+                if: k = 6U
+                    put_text\add("l1")
+                if: k = 7U
+                    put_text\add("l2")
+                if: k = 8U
+                    put_text\add("q1")
+                if: k = 9U
+                    put_text\add("q2")
+                if: k = 10U
+                    put_text\add("g1")
+                if: k = 11U
+                    put_text\add("g2")
+        put_exact_source:
+            k :size_t
+            add:
+                if: k = 0U
+                    put_text\add("7 << 40")
+                if: k = 1U
+                    put_text\add("2147483647 + 1")
+                if: k = 2U
+                    put_text\add("7 << 31")
+                if: k = 3U
+                    put_text\add("(2147483647 + 1) * 2")
+                if: k = 4U
+                    put_text\add("9223372036854775807 + 1")
+                if: k = 5U
+                    put_text\add("18446744073709551614 + 1")
+                if: k = 6U
+                    put_text\add("4294967295 + 1")
+        put_exact_value:
+            k :size_t
+            add:
+                if: k = 0U
+                    put_text\add("7696581394432")
+                if: k = 1U
+                    put_text\add("2147483648")
+                if: k = 2U
+                    put_text\add("15032385536")
+                if: k = 3U
+                    put_text\add("4294967296")
+                if: k = 4U
+                    put_text\add("9223372036854775808")
+                if: k = 5U
+                    put_text\add("18446744073709551615")
+                if: k = 6U
+                    put_text\add("4294967296")
+        put_kept_source:
+            k :size_t
+            add:
+                if: k = 0U
+                    put_text\add("18446744073709551615 + 1")
+                if: k = 1U
+                    put_text\add("const: a :int 2147483647\\na + 1")
+                if: k = 2U
+                    put_text\add("const: a :int 7\\nconst: s :int 40\\na << s")
+                if: k = 3U
+                    put_text\add("const: a :int 7\\na / (3 - 3)")
+                if: k = 4U
+                    put_text\add("7U >> 33")
+                if: k = 5U
+                    put_text\add("7LL << 64")
+                if: k = 6U
+                    put_text\add("7L << 64")
+                if: k = 7U
+                    put_text\add("7ULL << 64")
+        put_undefined_line:
+            k :size_t
+            add:
+                obuf_used := 0U
+                if: k < 7U
+                    put_text\add("        differs := differs + exact\\check(arena, \"")
+                    put_exact_source\add(k)
+                    put_text\add("\", \"")
+                    put_exact_value\add(k)
+                    put_text\add("\")")
+                if: k >= 7U
+                    put_text\add("        differs := differs + kept\\check(arena, \"")
+                    put_kept_source\add(k - 7U)
+                    put_text\add("\")")
+                Platform\text\line(obuf)
+        put_class:
+            c :size_t
+            add:
+                if: c = 0U
+                    put_text\add("M")
+                if: c = 1U
+                    put_text\add("L")
+                if: c = 2U
+                    put_text\add("U")
+                if: c = 3U
+                    put_text\add("S")
+        type_signed:
+            t :size_t
+            return: size_t
+            value:
+                if: t = 0U || t = 2U || t = 3U
+                    return: 1U
+                return: 0U
+        type_rank:
+            t :size_t
+            return: size_t
+            value:
+                if: t = 2U
+                    return: 2U
+                if: t = 3U || t = 4U
+                    return: 3U
+                return: 1U
+        type_common:
+            a :size_t
+            b :size_t
+            return: size_t
+            value:
+                if: a = b
+                    return: a
+                if: type_signed\value(a) = 1U && type_signed\value(b) = 1U
+                    if: type_rank\value(a) >= type_rank\value(b)
+                        return: a
+                    return: b
+                if: type_signed\value(a) = 0U && type_signed\value(b) = 0U
+                    if: a = 4U || b = 4U
+                        return: 4U
+                    return: 1U
+                size_t: u := a
+                size_t: s := b
+                if: type_signed\value(a) = 1U
+                    u := b
+                    s := a
+                if: type_rank\value(u) >= type_rank\value(s)
+                    return: u
+                return: s
+        prec_of:
+            op :size_t
+            return: size_t
+            value:
+                if: op = 1U || op = 2U
+                    return: 70U
+                if: op = 3U || op = 4U || op = 5U
+                    return: 80U
+                if: op = 6U || op = 7U
+                    return: 60U
+                if: op = 8U
+                    return: 34U
+                if: op = 10U
+                    return: 32U
+                if: op = 9U
+                    return: 30U
+                if: op = 11U || op = 12U || op = 13U || op = 14U
+                    return: 50U
+                if: op = 15U || op = 16U
+                    return: 40U
+                if: op = 17U
+                    return: 20U
+                if: op = 18U
+                    return: 18U
+                if: op = 22U
+                    return: 10U
+                return: 90U
+        build_leaf:
+            return: size_t
+            value:
+                if: ncount >= 512U
+                    return: 0U
+                size_t: len := class_len[cur_class]
+                size_t: j := pick_below\value(len)
+                size_t: k := class_list[cur_class * 12U + j]
+                nkind[ncount] := 0U
+                nvalue[ncount] := k
+                ntype[ncount] := pool_type[k]
+                nbound[ncount] := (cast: (ulonglong) pool_value[k])
+                ncount := ncount + 1U
+                return: ncount - 1U
+        make_const:
+            v :size_t
+            return: size_t
+            value:
+                if: ncount >= 512U
+                    return: 0U
+                nkind[ncount] := 1U
+                nvalue[ncount] := v
+                ntype[ncount] := 0U
+                nbound[ncount] := (cast: (ulonglong) v)
+                ncount := ncount + 1U
+                return: ncount - 1U
+        make_unary:
+            op :size_t
+            child :size_t
+            return: size_t
+            value:
+                if: ncount >= 512U
+                    return: 0U
+                size_t: t := 0U
+                ulonglong: b := 1ULL
+                if: op = 19U
+                    t := ntype[child]
+                    b := 0ULL
+                    if: type_signed\value(t) = 1U
+                        b := nbound[child]
+                if: op = 21U
+                    t := ntype[child]
+                    b := 0ULL
+                    if: type_signed\value(t) = 1U
+                        b := nbound[child] + 1ULL
+                        if: b > 1073741824ULL
+                            return: build_leaf\value()
+                nkind[ncount] := 2U
+                nop[ncount] := op
+                nleft[ncount] := child
+                ntype[ncount] := t
+                nbound[ncount] := b
+                ncount := ncount + 1U
+                return: ncount - 1U
+        make_binary:
+            op :size_t
+            left :size_t
+            right :size_t
+            return: size_t
+            value:
+                if: ncount >= 512U
+                    return: 0U
+                size_t: t := 0U
+                ulonglong: b := 0ULL
+                if: op = 6U || op = 7U
+                    t := ntype[left]
+                if: op = 1U || op = 2U || op = 3U || op = 4U || op = 5U || op = 8U || op = 9U || op = 10U
+                    t := type_common\value(ntype[left], ntype[right])
+                if: op = 11U || op = 12U || op = 13U || op = 14U || op = 15U || op = 16U || op = 17U || op = 18U
+                    t := 0U
+                    b := 1ULL
+                if: type_signed\value(t) = 1U
+                    if: op = 1U || op = 2U
+                        b := nbound[left] + nbound[right]
+                    if: op = 3U
+                        if: nbound[left] != 0ULL && nbound[right] > 1073741824ULL / nbound[left]
+                            return: build_leaf\value()
+                        b := nbound[left] * nbound[right]
+                    if: op = 4U || op = 5U
+                        b := nbound[left]
+                    if: op = 8U || op = 9U || op = 10U
+                        b := 2ULL * nbound[left]
+                        if: nbound[right] > nbound[left]
+                            b := 2ULL * nbound[right]
+                    if: b > 1073741824ULL
+                        return: build_leaf\value()
+                nkind[ncount] := 3U
+                nop[ncount] := op
+                nleft[ncount] := left
+                nright[ncount] := right
+                ntype[ncount] := t
+                nbound[ncount] := b
+                ncount := ncount + 1U
+                return: ncount - 1U
+        make_cond:
+            c :size_t
+            then_part :size_t
+            else_part :size_t
+            return: size_t
+            value:
+                if: ncount >= 512U
+                    return: 0U
+                size_t: t := type_common\value(ntype[then_part], ntype[else_part])
+                ulonglong: b := 0ULL
+                if: type_signed\value(t) = 1U
+                    b := nbound[then_part]
+                    if: nbound[else_part] > b
+                        b := nbound[else_part]
+                nkind[ncount] := 4U
+                nleft[ncount] := c
+                nright[ncount] := then_part
+                nvalue[ncount] := else_part
+                ntype[ncount] := t
+                nbound[ncount] := b
+                ncount := ncount + 1U
+                return: ncount - 1U
+        build_node:
+            depth :size_t
+            return: size_t
+            value:
+                if: depth = 0U || pick_below\value(100U) < 25U
+                    return: build_leaf\value()
+                if: pick_below\value(100U) < 20U
+                    size_t: child := build_node\value(depth - 1U)
+                    if: nkind[child] = 2U
+                        return: child
+                    size_t: uop := 19U + pick_below\value(3U)
+                    return: make_unary\value(uop, child)
+                if: cond_gate = 1U && pick_below\value(10U) = 0U
+                    size_t: c0 := build_node\value(depth - 1U)
+                    size_t: t0 := build_node\value(depth - 1U)
+                    size_t: e0 := build_node\value(depth - 1U)
+                    return: make_cond\value(c0, t0, e0)
+                size_t: op := 1U + pick_below\value(18U)
+                size_t: left := build_node\value(depth - 1U)
+                if: op = 6U || op = 7U
+                    if: type_signed\value(ntype[left]) = 1U
+                        op := 1U
+                size_t: right := 0U
+                if: op = 6U || op = 7U
+                    right := make_const\value(pick_below\value(8U))
+                if: op = 4U || op = 5U
+                    size_t: divisor := build_node\value(depth - 1U)
+                    size_t: one := make_const\value(1U)
+                    right := make_binary\value(9U, divisor, one)
+                if: op != 6U && op != 7U && op != 4U && op != 5U
+                    right := build_node\value(depth - 1U)
+                return: make_binary\value(op, left, right)
+        show_form:
+            node :size_t
+            lit :size_t
+            bracket :size_t
+            level :size_t
+            add:
+                if: nkind[node] = 0U
+                    if: lit = 1U
+                        put_number\add((cast: (ulonglong) pool_value[nvalue[node]]))
+                        put_suffix\add(ntype[node])
+                    if: lit = 0U
+                        put_leaf_name\add(nvalue[node])
+                    return
+                if: nkind[node] = 1U
+                    put_number\add((cast: (ulonglong) nvalue[node]))
+                    return
+                size_t: prec := 0U
+                if: nkind[node] = 2U
+                    prec := 90U
+                if: nkind[node] = 3U
+                    prec := prec_of\value(nop[node])
+                if: nkind[node] = 4U
+                    prec := 10U
+                size_t: wrap := 0U
+                if: bracket = 1U || prec < level
+                    wrap := 1U
+                if: wrap = 1U
+                    put_text\add("(")
+                if: nkind[node] = 2U
+                    put_operator\add(nop[node])
+                    show_form\add(nleft[node], lit, bracket, 90U)
+                if: nkind[node] = 3U
+                    show_form\add(nleft[node], lit, bracket, prec)
+                    put_text\add(" ")
+                    put_operator\add(nop[node])
+                    put_text\add(" ")
+                    show_form\add(nright[node], lit, bracket, prec + 1U)
+                if: nkind[node] = 4U
+                    show_form\add(nleft[node], lit, bracket, 11U)
+                    put_text\add(" ? ")
+                    show_form\add(nright[node], lit, bracket, 0U)
+                    put_text\add(" : ")
+                    show_form\add(nvalue[node], lit, bracket, 10U)
+                if: wrap = 1U
+                    put_text\add(")")
+        form_lines:
+            index :size_t
+            lit :size_t
+            bracket :size_t
+            tree_top :size_t
+            add:
+                obuf_used := 0U
+                put_text\add("        v")
+                put_number\add((cast: (ulonglong) index))
+                put_text\add(" := (cast: (ulonglong) (")
+                show_form\add(tree_top, lit, bracket, 0U)
+                put_text\add("))")
+                Platform\text\line(obuf)
+                obuf_used := 0U
+                put_text\add("        w")
+                put_number\add((cast: (ulonglong) index))
+                put_text\add(" := sizeof(")
+                show_form\add(tree_top, lit, bracket, 0U)
+                put_text\add(")")
+                Platform\text\line(obuf)
+                obuf_used := 0U
+                put_text\add("        s")
+                put_number\add((cast: (ulonglong) index))
+                put_text\add(" := (cast: (int) ((")
+                show_form\add(tree_top, lit, bracket, 0U)
+                put_text\add(") * 0 - 1 < 0))")
+                Platform\text\line(obuf)
+        comment_line:
+            number :size_t
+            tree_top :size_t
+            add:
+                obuf_used := 0U
+                put_text\add("        # pair ")
+                put_number\add((cast: (ulonglong) number))
+                put_text\add(", class ")
+                put_class\add(cur_class)
+                put_text\add(": LB ")
+                show_form\add(tree_top, 1U, 1U, 0U)
+                put_text\add(" | LU ")
+                show_form\add(tree_top, 1U, 0U, 0U)
+                put_text\add(" | EU ")
+                show_form\add(tree_top, 0U, 0U, 0U)
+                put_text\add(" | EB ")
+                show_form\add(tree_top, 0U, 1U, 0U)
+                Platform\text\line(obuf)
+        call_line:
+            number :size_t
+            tree_top :size_t
+            add:
+                obuf_used := 0U
+                put_text\add("        differs := differs + pair\\check(")
+                put_number\add((cast: (ulonglong) number))
+                put_text\add(", \"")
+                show_form\add(tree_top, 1U, 1U, 0U)
+                put_text\add("\", \"")
+                show_form\add(tree_top, 1U, 0U, 0U)
+                put_text\add("\", \"")
+                show_form\add(tree_top, 0U, 0U, 0U)
+                put_text\add("\", \"")
+                show_form\add(tree_top, 0U, 1U, 0U)
+                put_text\add("\", v1, v2, v3, v4, w1, w2, w3, w4, s1, s2, s3, s4)")
+                Platform\text\line(obuf)

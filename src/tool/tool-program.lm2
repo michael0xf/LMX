@@ -52,6 +52,10 @@ Recipe:
                 return: frame
             return: cell@
         ---
+        # the Structure of the optional field `targets`, one row of it per platform branch; 0 where the field is absent
+        targets:
+            return: Recipe\arena_root_name_to_lmx\field(arena Recipe\arena_root_to_lmx\recipe(arena root) "targets")
+        ---
     ---
     # the number of cells of the body of the field `checks`; -1 where the root is no recipe or names no such field, 0 for
     # the empty body the recipe of the first build writes. A group of its own: a group has one return, and this one is an
@@ -122,6 +126,8 @@ include: "<stddef.h>"
 # arena and hands R0 its address. mainArgs is an Array of char Arrays WITHOUT a closing zero (kernel/executor_mail.lm2):
 #   [0] the name of the program; [1] the path of the recipe; [2] the folder that holds the folders of the components;
 #   [3] the file whose root is R0, the tool's own source in a self-translation; [4] the folder the product is written into.
+#
+# Where the recipe has `targets`, lmx.build is written beside the product: the switches and libraries of every platform.
 #
 # WHAT IT RETURNS: 0 the product is written. 2 fewer than five launch values. 3 no memory. 4 the recipe is unreadable. 5 the
 # recipe is refused by the parser. 6 a field of the recipe is absent. 7 the recipe names an executed check: «The first
@@ -550,6 +556,51 @@ Tool:
             root_out@ := root
             return: 0
     ---
+    # the lines of lmx.build: `row.field=values` for every field of every row of `targets`, in the recipe's order, the values of
+    # a field spaced; 0 written, 1 where a row, a field or a value has another shape, or memory is short
+    arena_targets_text_to_int:
+        arena :@KernelArena
+        targets :@KernelLmx
+        out :@LowerText
+        return: int
+        lines:
+            r :size_t 0U
+            while: r < L1Graph\slots\count(targets)
+                row_cell :@@ L1Graph\slot_at\address(targets r)
+                r := r + 1U
+                if: Printer\arena_place\field(arena row_cell) != Printer\field\frame
+                    continue
+                row :@KernelLmx (cast: (@KernelLmx) row_cell@)
+                row_name :@KernelLmx L1Graph\cell_name\lookup(arena row_cell)
+                if: row = 0 || row_name = 0
+                    return: 1
+                f :size_t 0U
+                while: f < L1Graph\slots\count(row)
+                    field_cell :@@ L1Graph\slot_at\address(row f)
+                    f := f + 1U
+                    if: Printer\arena_place\field(arena field_cell) != Printer\field\frame
+                        continue
+                    field :@KernelLmx (cast: (@KernelLmx) field_cell@)
+                    field_name :@KernelLmx L1Graph\cell_name\lookup(arena field_cell)
+                    if: field = 0 || field_name = 0
+                        return: 1
+                    if: LowerOut\text_lmx_to_int\add(out row_name) != 0 || LowerOut\text_word_to_int\add(out ".") != 0 || LowerOut\text_lmx_to_int\add(out field_name) != 0 || LowerOut\text_word_to_int\add(out "=") != 0
+                        return: 1
+                    v :size_t 0U
+                    while: v < L1Graph\slots\count(field)
+                        value_cell :@@ L1Graph\slot_at\address(field v)
+                        value :@KernelLmx (cast: (@KernelLmx) value_cell@)
+                        if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\characters(arena)
+                            return: 1
+                        if: v != 0U && LowerOut\text_word_to_int\add(out " ") != 0
+                            return: 1
+                        if: LowerOut\text_bytes_count_to_int\add(out (cast: (@char) value\storage) length(value)) != 0
+                            return: 1
+                        v := v + 1U
+                    if: LowerOut\text_word_to_int\add(out "\n") != 0
+                        return: 1
+            return: 0
+    ---
     arena_root_made:
         arena :@KernelArena
         root :@KernelLmx
@@ -666,7 +717,7 @@ Tool:
             if: whole = 0 || index = 0
                 result := 3
             # 1. THE RECIPE: read whole, parsed into the arena; its three fields; the check of `checks`
-            @KernelLmx: components := 0, product := 0, imprint := 0
+            @KernelLmx: components := 0, product := 0, imprint := 0, targets := 0
             recipe_text :@char 0
             # the recipe and the sources are read by the ONE method that reads a text for the kernel (L1Graph\arena_bytes_count_refusal\read:
             # the Reader, then the Builder); where the reader refuses a text, the method answers 0 and leaves its document to the caller,
@@ -689,6 +740,7 @@ Tool:
                 components := Recipe\arena_root\components(arena recipe)
                 product := Recipe\arena_root\product(arena recipe)
                 imprint := Recipe\arena_root\imprint(arena recipe)
+                targets := Recipe\arena_root\targets(arena recipe)
                 checks :int Recipe\arena_root_to_int\checks(arena recipe)
                 if: components = 0 || product = 0 || checks < 0
                     result := 6
@@ -752,6 +804,18 @@ Tool:
                 c :@KernelLmx answer\c
                 if: c = 0 || Platform\folder_name_bytes_count\write(product_folder product (cast: (@char) c\storage) length(c)) != 0
                     result := 12
+            # what a C compiler needs beside the C, from the rows of the recipe's `targets`: lmx.build
+            if: result = 0 && targets != 0
+                rows :@LowerText LowerOut\to_ref_text\new()
+                if: rows = 0
+                    result := 3
+                if: result = 0 && Tool\arena_targets_text_to_int\lines(arena targets rows) != 0
+                    Platform\text\line("tool: the recipe: a row of `targets` holds fields, and a field texts")
+                    result := 6
+                if: result = 0 && Platform\folder_name_bytes_count\write(product_folder Names\arena_bytes_count\intern(arena "lmx.build" 9U) rows\bytes rows\used) != 0
+                    result := 12
+                if: rows != 0
+                    LowerOut\text_to_int\release(rows)
             # THE TEXT OF THE PROGRAM beside the C (the author, 20 December: the live graph is saved by toLmx and restored by fromLmx; the program is its graph and its
             # binary): what sys.toLmx answers of the graph that was translated, under the name of the product with the ending changed to `.lmx` (`lmx.c` gives `lmx.lmx`),
             # which is the name the stub reads beside the binary (Stub\program_bytes_count\name: the same rule). A graph that has no spelling is no program: the tool says so

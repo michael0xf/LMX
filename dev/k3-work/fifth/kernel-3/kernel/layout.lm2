@@ -577,6 +577,7 @@ layout:
         room :size_t
         top :size_t
         taken :int
+        margin :size_t
     # one activation: its group, its places (an ordinary Structure, each slot a {type value} record named in the table) and how many are filled, for each the cell that
     # declared it, the TYPE of the result, and the frame of the lexical owner that the call carried
     InterpreterFrame:

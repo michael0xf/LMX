@@ -417,6 +417,38 @@ Walk:
     ---
     # A POINTER TO A DATA STRUCTURE (dev/k3-work/sonnet/POINTER-TO-STRUCTURE.md): a place of requirement `@Model` holds the address of the target's header, `@KernelLmx` in the unit, and the invariant of
     # the place is that the target has Model's own layout: `p\n` is then the Model's index
+    state_path_to_ref_lmx:
+        state :@WalkState
+        slot :@@
+        return: @KernelLmx
+        # the name of the pointer that the first operand of a path reads a field through: `p\x`, `p@\x` and `p[0]\x` read one field (LMX_semantics: the dereference binds before `\`); 0 for any other operand
+        pointer_word:
+            arena :@KernelArena state\arena
+            field :int Printer\arena_place\field(arena slot)
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: name = 0
+                return: 0
+            if: field = Printer\field\atom
+                return: name
+            # `p[0]` is read by the Reader as a Frame or as a square named `p[` (the two that a path step takes)
+            if: field != Printer\field\frame && field != Printer\field\square
+                return: 0
+            body :@KernelLmx (cast: (@KernelLmx) slot@)
+            if: length(body) != 1U
+                return: 0
+            inner :@@ (cast: (@@) body\storage)
+            # the dereference is the operation written after its operand (usage 3), no increment
+            if: Operations\list_node_to_int\usage(state\ops body) = 3
+                if: Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops name) "++ --") != 0 || Printer\arena_place\field(arena inner) != Printer\field\atom
+                    return: 0
+                return: Names\arena_slot\lookup(arena inner)
+            if: length(name) < 2U || ((cast: (@char) name\storage))[length(name) - 1U] != '['
+                return: 0
+            written :@KernelLmx Names\arena_slot\lookup(arena inner)
+            if: written = 0 || Walk\lmx_text_to_int\among(written "0") = 0
+                return: 0
+            return: Names\arena_bytes_count\intern(arena (cast: (@char) name\storage) length(name) - 1U)
+    ---
     state_model_to_ref_lmx:
         state :@WalkState
         type :@KernelLmx
@@ -6769,7 +6801,7 @@ Walk:
             if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                 return: 2
             state\callee := 0
-            if: LowerOut\text_lmx_to_int\add(text Names\arena_slot\lookup(arena operands)) != 0 || LowerOut\text_word_to_int\add(text ", ") != 0 || LowerOut\text_number_to_int\write(text number) != 0 || LowerOut\text_word_to_int\add(text "U, ") != 0
+            if: LowerOut\text_lmx_to_int\add(text Walk\state_path_to_ref_lmx\pointer_word(state operands)) != 0 || LowerOut\text_word_to_int\add(text ", ") != 0 || LowerOut\text_number_to_int\write(text number) != 0 || LowerOut\text_word_to_int\add(text "U, ") != 0
                 return: 2
             kept_callee_of :@KernelLmx state\bind_callee
             kept_name :@KernelLmx state\want_name
@@ -7744,8 +7776,8 @@ Walk:
                     return: 2
                 return: 0
             # a field of the Structure that a pointer of requirement `@Model` holds: the Model's index in the target (POINTER-TO-STRUCTURE.md)
-            if: state\flat != 0 && length(holder) = 2U && Printer\arena_place\field(arena operands) = Printer\field\atom && Printer\arena_place\field(arena operands + 1U) = Printer\field\atom
-                base_name :@KernelLmx Names\arena_slot\lookup(arena operands)
+            if: state\flat != 0 && length(holder) = 2U && Printer\arena_place\field(arena operands + 1U) = Printer\field\atom
+                base_name :@KernelLmx Walk\state_path_to_ref_lmx\pointer_word(state operands)
                 state\wanted := base_name
                 state\found := 0
                 if: base_name != 0 && Walk\state_to_int\find(state) = 1

@@ -156,3 +156,5 @@ refused_return_route	refused_return_route.lm2	RefusedReturnRoute\run	refused:11	
 refused_assign_route	refused_assign_route.lm2	RefusedAssignRoute\run	refused:11	no route from int to a pointer
 refused_initial_route	refused_initial_route.lm2	RefusedInitialRoute\run	refused:11	no route from int to a pointer
 data_rows	data_rows.lm2	DataRows\run	0	rows of literals are data, not statements
+pointer_deref_field	pointer_deref_field.lm2	PointerDerefField\run	0	a field through a dereference
+refused_address_as_value	refused_address_as_value.lm2	RefusedAddressAsValue\run	refused:11	@S\p is the value of p

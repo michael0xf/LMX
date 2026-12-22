@@ -17,8 +17,9 @@ rm -rf "$OUT"
 mkdir -p "$OUT/tree" || exit 2
 git -C "$REPO" archive "$BASE" lmx-dev tests tools | tar -x -C "$OUT/tree" || exit 2
 T="$OUT/tree"
-[ -d "$ME/kernel-3" ] && cp -r "$ME/kernel-3/." "$T/lmx-dev/kernel-3/"
-[ -d "$ME/probe" ] && cp "$ME/probe/"*.lm2 "$T/lmx-dev/kernel-3/tests/"
+# an out folder that ends in -bare holds BASE alone, to compare with
+case "$OUT" in *-bare) ;; *) [ -d "$ME/kernel-3" ] && cp -r "$ME/kernel-3/." "$T/lmx-dev/kernel-3/" ;; esac
+[ -d "$ME/probe" ] && cp "$ME/probe/"* "$T/lmx-dev/kernel-3/tests/"
 MODULES=$(cd "$T" && ls lmx-dev/kernel-3/kernel/*.lm2 lmx-dev/kernel-3/tests/*.lm2 | paste -sd ';' -)
 
 one() {  # one <case>

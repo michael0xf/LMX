@@ -100,7 +100,7 @@ Unit:
                 # an exit that is not 0 (the lead). The stub of a test is the one exception: it stands in the unit for the method, and the texts are wanted
                 if: state\stub = 0 && length(state\refused) != 0U
                     outcome := 1
-            if: outcome = 0 && main_text != 0 && Unit\state_text_head_to_int\fill(state main_text 0) != 0
+            if: outcome = 0 && main_text != 0 && Unit\state_text_head_to_int\fill(state main_text 0 0) != 0
                 outcome := 2
             if: outcome = 0 && main_text != 0
                 if: LowerOut\text_bytes_count_to_int\add(methods main_text\bytes main_text\used) != 0
@@ -424,24 +424,39 @@ Unit:
                 UnitText\unit_text_to_int\lines(r0sink r0made\bytes r0made\used 8U)
                 LowerOut\text_to_int\release(r0made)
             # the groups reached, each with its sink
-            gnodes :@@ (cast: (@@) Memory\count_size\allocate(4096U sizeof(size_t)))
-            gsinks :@@ (cast: (@@) Memory\count_size\allocate(4096U sizeof(size_t)))
+            group_room :size_t 64U
+            gnodes :@@ (cast: (@@) Memory\count_size\allocate(group_room sizeof(size_t)))
+            gsinks :@@ (cast: (@@) Memory\count_size\allocate(group_room sizeof(size_t)))
             if: gnodes = 0 || gsinks = 0
                 return: 1
             groups :size_t 0U
             done :size_t 0U
             entry_at :size_t 0U
-            entry_kind :@char (cast: (@char) Memory\count_size\allocate(4096U 1U))
+            entry_kind :@char (cast: (@char) Memory\count_size\allocate(group_room 1U))
             if: entry_kind = 0
                 return: 1
             # the methods of the work list, and once they are written the entries of the methods whose address is taken where their group has hidden formals, one group each; an entry reads the graph, so
             # that it may put methods on the work list, which are written before the next entry
             while: done < state\reach_count || entry_at < state\entry_count
+                # one more group at most in a turn: the three tables grow with the count (CORE 0.1 row 7)
+                if: groups >= group_room
+                    wider_room :size_t group_room * 2U
+                    nodes_made :@ Walk\address_size_to_ref\wider((cast: (@) gnodes) groups * sizeof(size_t) wider_room * sizeof(size_t))
+                    if: nodes_made = 0
+                        return: 1
+                    gnodes := (cast: (@@) nodes_made)
+                    sinks_made :@ Walk\address_size_to_ref\wider((cast: (@) gsinks) groups * sizeof(size_t) wider_room * sizeof(size_t))
+                    if: sinks_made = 0
+                        return: 1
+                    gsinks := (cast: (@@) sinks_made)
+                    kinds_made :@ Walk\address_size_to_ref\wider((cast: (@) entry_kind) groups wider_room)
+                    if: kinds_made = 0
+                        return: 1
+                    entry_kind := (cast: (@char) kinds_made)
+                    group_room := wider_room
                 if: done >= state\reach_count
                     entry_method :@KernelLmx (cast: (@KernelLmx) state\entries[entry_at])
                     entry_at := entry_at + 1U
-                    if: groups >= 4096U
-                        return: 1
                     entry_sink :@LowerText LowerOut\to_ref_text\new()
                     if: entry_sink = 0
                         return: 1
@@ -467,7 +482,7 @@ Unit:
                 top :@KernelLmx group
                 while: top != 0 && top\parent != 0 && top\parent\parent != 0
                     top := top\parent
-                if: top = 0 || groups >= 4096U
+                if: top = 0
                     return: 1
                 groupkey :@LowerText LowerOut\to_ref_text\new()
                 if: groupkey = 0
@@ -524,10 +539,14 @@ Unit:
                             if: state\reads_graph[number] != 0 && (cast: (@byte) ((cast: (@KernelLmx) state\reach[number - 1U])\parent)) = (cast: (@byte) member)
                                 heading := 1
                             number := number + 1U
-                    if: Unit\state_text_head_to_int\fill(state (cast: (@LowerText) gsinks[holed]) heading) != 0
+                    # the texts that hold the pointer: a group that needs it (its header gets the formal), and an entry, which makes it from its lexical
+                    holding :int heading
+                    if: entry_kind[holed] != 0
+                        holding := 1
+                    if: Unit\state_text_head_to_int\fill(state (cast: (@LowerText) gsinks[holed]) heading holding) != 0
                         return: 1
                 holed := holed + 1U
-            if: r0sink != 0 && Unit\state_text_head_to_int\fill(state r0sink 0) != 0
+            if: r0sink != 0 && Unit\state_text_head_to_int\fill(state r0sink 0 1) != 0
                 return: 1
             Memory\address\free(entry_kind)
             # the groups put together by module
@@ -621,6 +640,7 @@ Unit:
         state :@WalkState
         text :@LowerText
         head :int
+        has :int
         return: int
         fill:
             made :@LowerText LowerOut\to_ref_text\new()
@@ -650,6 +670,9 @@ Unit:
                 if: state\reads_graph[number] != 0
                     if: after >= text\used || text\bytes[after] != '('
                         return: Walk\state_form_to_int\note(state "graph_address")
+                    # a call filled with the pointer in a text that has none was written where no method records it: refused here, not at the C compiler
+                    if: has = 0
+                        return: Walk\state_form_to_int\note(state "graph_hole")
                     if: LowerOut\text_word_to_int\add(made "(lm0_graph") != 0
                         return: 1
                     after := after + 1U
@@ -856,8 +879,8 @@ Unit:
                 LowerOut\text_count_to_int\spaces(state\unit 4U)
                 Walk\state_group_text_to_int\chain(state holder state\unit)
                 LowerOut\text_word_to_int\add(state\unit ":\n")
-                if: state\holes != 0
-                    LowerOut\text_word_to_int\add(state\unit "\001H\001")
+                if: state\holes != 0 && LowerOut\text_word_to_int\add(state\unit "\001H\001") != 0
+                    return: 1
                 if: printed != 0
                     own_answer :int Walk\state_holder_text_to_int\own(state holder state\unit 8U)
                     if: own_answer != 0

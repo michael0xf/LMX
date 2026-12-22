@@ -1,49 +1,76 @@
 include: "<stddef.h>"
+include: "<stdio.h>"
 
-# The syntax check of ONE source file as a native program: the route of check:syntax for lmx-dev/ and src/. It reads the file named
-# by the environment variable LMX_SYNTAX_FILE with the one-pass Reader. A refusal of the Reader is the final answer, with no fallback.
-# A form the Reader does not write yet (its code 99) is read again, as the same text, by P0 (parser.lm2), and that answer is P0's.
-# The first line of the output names the producer: `producer: kernel-3 reader`, or `producer: kernel-3 P0 (the reader does not write
-# this form yet)`. A refusal follows as `line:column: message`. Exit code: 0 accepted, 2 refused, 1 input that cannot be checked.
-# No parser logic is written here.
+# The syntax check of source files as a native program: the route of check:syntax for lmx-dev/ and src/. The launch values after the
+# name of the program are the files, one or many: each is read by the one-pass Reader in an arena of its own that goes back, and is
+# answered by a line `### <its number from 1> <its code>` followed by what the check of it says: `producer: kernel-3 reader`, and
+# for a refused file `line:column: message`. A refusal of the Reader is the final answer, with no fallback, a form the Reader does
+# not write yet among them, but that one is no refusal of the text. The code of a file: 0 accepted, 2 refused, 3 a form the Reader
+# does not write yet (the Reader's code 99), 1 input that cannot be checked. The program ends 0 where
+# every file got its line, 1 where it was given none. No parser logic is written here.
 SyntaxCheck:
+    import: @layout
     return: int
-    run:
-        path :@char Platform\name\environment("LMX_SYNTAX_FILE")
-        if: path = 0
-            Platform\text\line("usage: LMX_SYNTAX_FILE must name one source file")
-            return: 1
-        count :size_t 0U
-        text :@char SyntaxCheck\file_text\read(path @count)
-        if: text = 0
-            Platform\text\line("cannot read the source file")
-            return: 1
-        arena :@KernelArena Arena\chunk_size\create(4096U)
-        if: arena = 0 || Types\arena_to_int\start(arena) != 0
-            Memory\address\free(text)
-            return: 1
-        # the one-pass Reader answers first; code 99 (a form it does not write yet) is read again by P0, and the first line names the producer
-        document :@P0Document Reader\arena_source_count\read(arena text count)
-        if: document = 0
-            Memory\address\free(text)
-            return: 1
-        if: document\code = 99
-            Parser\document\close(document)
-            document := Parser\arena_source_count\parse(arena, text, count)
-            if: document = 0
-                Memory\address\free(text)
+    launched:
+        record :@KernelLmx
+        return: int
+        run:
+            if: record = 0
                 return: 1
-            Platform\text\line("producer: kernel-3 P0 (the reader does not write this form yet)")
-        else:
-            Platform\text\line("producer: kernel-3 reader")
-        if: document\code = 0
-            Parser\document\close(document)
-            Memory\address\free(text)
+            settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) record\storage)
+            arguments :@KernelLmx settings\mainArgs
+            if: arguments = 0 || length(arguments) < 2U
+                Platform\text\line("usage: the files to check are the launch values")
+                return: 1
+            words :@@ (cast: (@@) arguments\storage)
+            at :size_t 1U
+            while: at < length(arguments)
+                word :@KernelLmx (cast: (@KernelLmx) words[at])
+                # a launch value has no closing zero: a copy with one (allocate gives zeroed memory)
+                path :@char (cast: (@char) Memory\count_size\allocate(length(word) + 1U, 1U))
+                if: path = 0
+                    return: 1
+                Memory\destination_source_count\copy(path word\storage length(word))
+                SyntaxCheck\number_path\told(at path)
+                Memory\address\free(path)
+                at := at + 1U
             return: 0
-        SyntaxCheck\refusal\print(arena document)
-        Parser\document\close(document)
-        Memory\address\free(text)
-        return: 2
+        ---
+    number_path:
+        number :size_t
+        path :@char
+        return: int
+        told:
+            count :size_t 0U
+            text :@char SyntaxCheck\file_text\read(path @count)
+            arena :@KernelArena 0
+            document :@P0Document 0
+            code :int 1
+            if: text != 0
+                arena := Arena\chunk_size\create(4096U)
+                if: arena != 0 && Types\arena_to_int\start(arena) = 0
+                    document := Reader\arena_source_count\read(arena text count)
+            if: document != 0
+                code := 0
+                if: document\code != 0
+                    code := 2
+                    if: document\code = 99
+                        code := 3
+            c.printf("### %zu %d\n" number code)
+            if: text = 0
+                Platform\text\line("cannot read the source file")
+            if: document != 0
+                Platform\text\line("producer: kernel-3 reader")
+                if: code != 0
+                    SyntaxCheck\refusal\print(arena document)
+                Parser\document\close(document)
+            if: text != 0
+                Memory\address\free(text)
+            if: arena != 0
+                Arena\arena\release(arena)
+            c.fflush(c.NULL)
+            return: code
+        ---
     file_text:
         @char: path
         out_count :@size_t

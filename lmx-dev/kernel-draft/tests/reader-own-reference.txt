@@ -1197,3 +1197,33 @@ structure fields=1
     atom ""t""
     MIX structure fields=1
       atom "m"
+== grouped_type_heads 37 290 0
+pointer :@(P)Model
+array :[](R)Model
+structure fields=2
+  frame head="pointer" body=structure fields=4
+    atom ":"
+    atom "@"
+    structure fields=1
+      atom "P"
+    atom "Model"
+  frame head="array" body=structure fields=4
+    atom ":"
+    Square structure fields=0
+    structure fields=1
+      atom "R"
+    atom "Model"
+== grouped_type_call 12 122 0
+f: [](name)
+structure fields=1
+  frame head="f" body=structure fields=1
+    frame head="[]" body=structure fields=1
+      atom "name"
+== grouped_type_value 17 148 0
+return: [](2)int
+structure fields=1
+  frame head="return" body=structure fields=3
+    Square structure fields=0
+    structure fields=1
+      atom "2"
+    atom "int"

@@ -329,3 +329,27 @@ No new open item. Four lines the page of the signature needs:
 
 A bracket glued behind a closing quote is valid (Opus's ruling, agreed: `html/LMX_grammar.en.md` :1398-1404,
 :501); :240 refuses a glued word and a glued quote.
+
+## Read ahead on the judged tree aea8493ad (kernel ce995472a; read only, the page is not there yet)
+
+- The bridge is out: no `lmx_callback` and no `sys.c\callback` in `kernel/`, `tests/`, `src/`, the seed or the
+  instruction; `tests/callback.lm2` calls the methods of Callback by their paths.
+- No reference names `REFUSED 99` (the eleven files, in `tests/` and in `src/tests/`).
+- `kernel/parser.lm2` and `tests/p0_colon.lm2` have left. `kernel/source_document.lm2` stays: it is the document
+  the Reader fills (24 uses in `reader.lm2`), no file of the former parser. The reservation of item 3 has nothing
+  left to stand on, once the page shows the generations equal.
+- `tests/doc_examples.lm2` exits 2 where a page is absent; `tools/lmx_dev/form_gate_wsl.sh` is red on a source it
+  cannot read (`unread`) and names a refused sample as proving nothing (`unproved`).
+- `tests/not-written.lm2` has eight rows, each with its sentence.
+
+## Prepared, to send after the judgement: does the compilation of L2 owe the refusal of `take\go("text")` into `x :int`
+
+Yes, as far as it is the choice of a conversion that the translator must make to write the call.
+`html/LMX_semantics.en.md` :229 «To convert a primitive, a method uses a permitted route from its actor's
+conversion table. Without such a route, the conversion is rejected. An argument is converted to the input type
+before the body executes» and :1712 «A statically known incompatibility in a call's data is diagnosed when that
+call is compiled». The row :1429 «Compiled L2 | No subsequent automatic `satisfies` call» and :1434 «Native L2
+checks nothing automatically» speak of the code that runs. The table decides, not a list of refusals: the
+translator asks it for the route from the actual's TYPE to the input's TYPE; where the answer is known when the
+call is compiled and there is none, the call is refused. Nothing more is owed by L2: no `satisfies` of used
+fields, no check of a value.

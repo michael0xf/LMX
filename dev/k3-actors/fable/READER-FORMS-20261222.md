@@ -560,3 +560,21 @@ and before a path step it is the Frame; by the same rule the bare one should end
 
 A quoted text takes no postfix `@` (`G:1116`); after a closing quote `(`, `[` and `:` stand, a glued word, a glued
 quote and a suffix sign are refused (`G:240`).
+
+## 11. The depth modifier before a path, a square or a colon; `\: 1` (22 December, on Opus's question)
+
+**One rule.** The operation of `.(exp)` is the source item glued to the closing `)`: a sign, a call, a square, a
+word or a path. With an item the Structure `.` has its two fields (`G:1606-1609`); with none glued (a space, a
+colon, the end of the line, a closing bracket) it is `REFUSED 34` at the dot, as the nine accepted own records.
+Whether a name or a square is an operation is the semantic analysis's to know (5.7: «At any given point `op` has
+one meaning»). A path as the operation: `docs/spec/OPERATOR_DEPTH.en.md` :13 and `x .(1 + 1)DepthProbe\apply 20`;
+a square: «`A .(0)[*] B` selects scalar cells»; `.(d):` «is not an assignment alias» (:16).
+
+| record | source | answer |
+| --- | --- | --- |
+| 416 | ``x: .(f(2))Lib\`op with (spaces)\` tail`` | valid: `.` of the group and the path, then `tail` |
+| 425 | `x: a .(0)[+ -] b` | valid: `a`, `.` of the group and the Square as built, `b` (no sentence names a square of two signs an operation) |
+| 562 | seven lines | valid; line 6 is `a`, `.` of the group and the path `Lib\op`, `b`; lines 4-5 are not folded (**D**); line 7 continues line 6 by `G:730` (**D**) |
+| 267 | the same with `a .(0): f()` | `REFUSED 34` at that dot |
+| stream 70 | `a..(2) b.. c` | `REFUSED 34` at the dot of `.(2)` |
+| 558 | `\: 1` | the Frame headed `\` with the body `1`: `G:1056` (a sign with a colon right after it heads a Frame), `G:150` (`\` is a sign), EBNF `G:1443`, `G:1446` |

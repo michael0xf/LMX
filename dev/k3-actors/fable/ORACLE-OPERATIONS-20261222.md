@@ -33,33 +33,49 @@ which is higher than the assignment priority of `::`» (:1010), and for the cond
 5. **The conditional is one Structure headed `?:` with three operands** (grammar :779). A question without its
    colon, an absent arm or a surplus colon is refused (`TERNARY_AND_SLICES` :43).
 6. **Numbers that are known are folded** (`docs/spec/CORE.md` :355): `1 + 2` is `3`, `-1` is `-1`.
-7. **Records whose operators stand only inside a square are held back** until line 6 below is answered.
-   A group nested in a square has its ordinary context (`docs/spec/TERNARY_AND_SLICES.en.md` :41), so `x[(a := b)]`
-   holds the assignment as an operation.
+7. **In a square the usual expression rules apply** (grammar :915, «Inside the brackets the usual expression rules
+   apply»): operations are built there with the spacing rule; a colon with no pending question is the separator, an
+   atom; `::` is one atom; a known signed number is one atom. The dump shows the clean graph, so of the table of
+   §5.7 its third column decides. The glued `0=0` and `1:0` of that table are the arguments after `op:` of a matrix
+   operation, that list only. (The lead's answer of 22 December to my question; my first rule here was wrong.)
+8. **A refused line refuses its source.** Where a file mixes valid and refused lines the record is the refusal of
+   the first refused place; the valid forms beside it need records of their own (266, 269).
 
-## Lines for the lead (not guessed)
+## The lead's answers of 22 December to the first seven lines
 
-1. **The conditional's refusals: whose are they?** The sentence says such a text «fail[s] preparation before
-   effects». I wrote them as the Reader's refusals, since the Reader builds the operation; the accepted
-   `string_mark_unfinished_conditional_no_tree` (a mark with `a ?` is ignored as malformed) agrees. If the refusal is
-   a later stage's, the graph is `?:` with skipped positions instead. The place is open in every such record.
-2. **An omitted LEFT side** (`:= a`, `(:= a b)`, `- x`): I wrote a skipped position, by rule 4. For `- x` the other
-   reading is a refusal like the accepted `f(! x)`; but `!` has no binary form and `-` has one.
-3. **`+2` after a space** (`1 +2`): by rule 6 the prefix plus over a known number folds to the number `2`.
-4. **A minus in a square.** The table of §5.7 says the general parser gives `values[-1:1:0]` as the atoms `-`, `1`,
-   …; my sample 09 of P0-COLON-EXPECTED has `[::-1]` as `atom "::"`, `atom "-1"`. One of the two has to give.
-5. Not written, for want of a sentence: 255 `x: c.p->q` (an arrow of C inside a door's path?), 415 `(a b c) : = f()`
-   (the record's name says refused; a spaced colon after a group is an atom by :1006 and `=` then compares it with the
-   call), 807 `x: a == b` («`==` itself is not an LMX operation, and the translator refuses it», semantics :517: the
-   translator, so the parser reads something; what?).
-6. **What does the Reader build inside a square?** The table of §5.7 (grammar :1042-1052) gives the general parser's
-   reading as atoms, glued signs included (`A [/: 0=0] B`: «the atoms `0`, `=`, `0`»; `values[-1:1:0]`: «atoms `-`,
-   `1`, `:`, …»), and leaves the meaning to «Semantic analysis (building the clean graph)». The accepted records of
-   the Reader's own reference fold `-1` in a square (`p0_10_suffix_slice`, `colon_09_slice_double_colon_folded`), so
-   the Reader does more there than that column says. Which is it for `a[i + 1]`, `values[a?b:c]`,
-   `values[alt ? 1]`: atoms, or operations with the spacing rule? Held back for it: 274, 277, 278, 279, 791, 425.
-7. **`a . + b`** (752): a dot standing alone is an atom (grammar :433), so by rule 1 the plus takes the dot as its
-   left operand: `a`, then `+` of `.` and `b`. Right by the rules and odd; not written.
+1. The conditional's refusals are the Reader's (grammar :781; TERNARY :43 gives the matching to the grouper, which
+   the Reader is). The place stays open; helper writes the column in once, by the rule of the other signs.
+2. An omitted left side of a sign that HAS a binary form is the skipped position (`:= a`, `- x`); `! x` stays a
+   refusal.
+3. `1 +2` is `1` and `2`: the prefix plus over a known number is folded, and a computed record is spelled from its
+   value.
+4. and 6. Rule 7 above.
+5. 255 `c.p->q` refused (grammar :762); 807 `a == b` refused at the sign (semantics :517); 415 `(a b c) : = f()` by
+   the rules: the group, then `=` over the atom `:` and the call.
+7. 752 `a . + b` by the rules: `a`, then `+` over `.` and `b`.
+For the dotted abbreviations the code is open as well as the place (`REFUSED ? ?:?`).
+
+## Lines for the lead after portion 3
+
+1. **A line that begins with a binary sign.** The sentence gives the separator of a binary sign as «a line break
+   after which the next line stays at the same level and continues the expression» (grammar :730). I read it on
+   either side of the sign: `f(a)` then a line `+ 3` of the same level is `+` over the call and `3`; `1 + 2` then
+   `+ 3` is `6`; `x := f: a` then `- y` is `x := (f(a) - y)`. Records 946, 948, 950, 1097, 748-750 stand on it.
+2. **A semicolon before a sign** (952 `f: a; + 3`, 1099 `x := f: a; - y`): I wrote that the semicolon ends the
+   expression, so the sign has nothing on its left.
+3. **Not written, with the reason:**
+   - 947, 949, 951: the line that begins with the sign is DEEPER than the line before. It does not «stay at the same
+     level», so it continues nothing; what a deeper line under a line of atoms, a call or a short form is there I
+     cannot say from the sentence (:347 speaks of the children of a colon form).
+   - 385, 433: a depth group over three lines with a square on the deepest, and lines with the dotted level mark
+     beside the depth dot.
+   - 425 `x: a .(0)[+ -] b`: the depth modifier over a square operation with two signs.
+   - 267, 562: seven lines; `a `.operator` b` (an exact name between two words, no operator registered), a depth
+     modifier before a path (`.(probe(j[0]))Lib\op`) and before a colon (`a .(0): f()`).
+   - 273, 280: slices with a colon after `)` and after `]` (`values[f(x):g(y):step(z)]`, `values[a[::2]:6]`). The
+     grammar's own example is `values[lo():hi():step()]` (:1013), three fields; but «A colon right after a name heads
+     a Frame» (:1006) and an indexed head before a colon is a head (:343), so `a[::2]:6` reads two ways.
+   - 1083 `x := 1{m}2`: a Mix mark inside a number, with the Mix slice.
 
 ## The records
 
@@ -122,21 +138,21 @@ which is higher than the assignment priority of `::`» (:1010), and for the cond
 
 | Record | Source | Expected | The sentence |
 | --- | --- | --- | --- |
-| 270 | `return: a ? b` | REFUSED 207 ?:? | a question with no colon. «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open (line 1 for the lead) |
-| 271 | `return: a ? : b` | REFUSED 207 ?:? | an absent first arm. «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open (line 1 for the lead) |
-| 272 | `return: a ? b :` | REFUSED 207 ?:? | an absent second arm. «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open (line 1 for the lead) |
-| 276 | `r: flag ? values[2:6]` | REFUSED 207 ?:? | the colon inside the square belongs to the square (docs/spec/TERNARY_AND_SLICES.en.md :28, «Nested bounded forms … have their own level»), so the question has no partner. «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open (line 1 for the lead) |
-| 341 | `a .+ b` | REFUSED 207 ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the place is open (READER-FORMS R1) |
-| 342 | `a .** b` | REFUSED 207 ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the place is open (READER-FORMS R1) |
-| 343 | `a .**= b` | REFUSED 207 ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the place is open (READER-FORMS R1) |
-| 344 | `a .:: b` | REFUSED 207 ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the place is open (READER-FORMS R1) |
-| 347 | `a .= b` | REFUSED 207 ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the place is open (READER-FORMS R1) |
-| 348 | `a.=(b)` | REFUSED 207 ?:? | «a generic dotted `.=` form is not introduced» (docs/spec/TERNARY_AND_SLICES.en.md :41); «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the place is open (READER-FORMS R1) |
-| 349 | `x: [a b].+` | REFUSED 207 ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the place is open (READER-FORMS R1) |
-| 353 | `x: a.::` | REFUSED 207 ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the place is open (READER-FORMS R1) |
-| 354 | `x: (a b).+` | REFUSED 207 ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the place is open (READER-FORMS R1) |
-| 375 | `x: 1.+2` | REFUSED 207 1:6 | «the first number in `1.+2` is `1.`» (grammar :204); the plus after it is glued on both sides. «`a-b` and `x:=5` are errors» (grammar :741): a binary sign needs a separator on both sides (:730); the place is the sign, as in the accepted sign_* records |
-| 377 | `x: 2.=3` | REFUSED 207 1:6 | the number is `2.` (grammar :204); the sign after it is glued on both sides. «`a-b` and `x:=5` are errors» (grammar :741): a binary sign needs a separator on both sides (:730); the place is the sign, as in the accepted sign_* records |
+| 270 | `return: a ? b` | REFUSED 207 ?:? | a question with no colon. «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open (the lead, 22 December: the refusal is the Reader's) |
+| 271 | `return: a ? : b` | REFUSED 207 ?:? | an absent first arm. «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open (the lead, 22 December: the refusal is the Reader's) |
+| 272 | `return: a ? b :` | REFUSED 207 ?:? | an absent second arm. «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open (the lead, 22 December: the refusal is the Reader's) |
+| 276 | `r: flag ? values[2:6]` | REFUSED 207 ?:? | the colon inside the square belongs to the square (docs/spec/TERNARY_AND_SLICES.en.md :28, «Nested bounded forms … have their own level»), so the question has no partner. «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open (the lead, 22 December: the refusal is the Reader's) |
+| 341 | `a .+ b` | REFUSED ? ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the code and the place are open (READER-FORMS R1) |
+| 342 | `a .** b` | REFUSED ? ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the code and the place are open (READER-FORMS R1) |
+| 343 | `a .**= b` | REFUSED ? ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the code and the place are open (READER-FORMS R1) |
+| 344 | `a .:: b` | REFUSED ? ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the code and the place are open (READER-FORMS R1) |
+| 347 | `a .= b` | REFUSED ? ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the code and the place are open (READER-FORMS R1) |
+| 348 | `a.=(b)` | REFUSED ? ?:? | «a generic dotted `.=` form is not introduced» (docs/spec/TERNARY_AND_SLICES.en.md :41); «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the code and the place are open (READER-FORMS R1) |
+| 349 | `x: [a b].+` | REFUSED ? ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the code and the place are open (READER-FORMS R1) |
+| 353 | `x: a.::` | REFUSED ? ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the code and the place are open (READER-FORMS R1) |
+| 354 | `x: (a b).+` | REFUSED ? ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the code and the place are open (READER-FORMS R1) |
+| 375 | `x: 1.+2` | REFUSED 207 1:6 | «the first number in `1.+2` is `1.`» (grammar :206); the plus after it is glued on both sides. «`a-b` and `x:=5` are errors» (grammar :741): a binary sign needs a separator on both sides (:730); the place is the sign, as in the accepted sign_* records |
+| 377 | `x: 2.=3` | REFUSED 207 1:6 | the number is `2.` (grammar :206); the sign after it is glued on both sides. «`a-b` and `x:=5` are errors» (grammar :741): a binary sign needs a separator on both sides (:730); the place is the sign, as in the accepted sign_* records |
 | 645 | `x: a + b` | graph | a binary operation is a Structure headed by its sign with its two operands (grammar :134, :705) |
 | 646 | `x: a+b` | REFUSED 207 1:5 | «`a-b` and `x:=5` are errors» (grammar :741): a binary sign needs a separator on both sides (:730); the place is the sign, as in the accepted sign_* records |
 | 647 | `x: a+ b` | REFUSED 207 1:5 | «`a-b` and `x:=5` are errors» (grammar :741): a binary sign needs a separator on both sides (:730); the place is the sign, as in the accepted sign_* records (glued on the left; a prefix sign would adjoin its operand, and a space follows) |
@@ -149,16 +165,16 @@ which is higher than the assignment priority of `::`» (:1010), and for the cond
 | 654 | `x: a * b` | graph | a binary operation is a Structure headed by its sign with its two operands (grammar :134, :705) |
 | 655 | `x: a*b` | REFUSED 207 1:5 | «`a-b` and `x:=5` are errors» (grammar :741): a binary sign needs a separator on both sides (:730); the place is the sign, as in the accepted sign_* records |
 | 656 | `x: a *b` | REFUSED 207 1:6 | «`a-b` and `x:=5` are errors» (grammar :741): a binary sign needs a separator on both sides (:730); the place is the sign, as in the accepted sign_* records; the sign has no prefix form (semantics :525), so it is no unary operation either |
-| 751 | `a .+ b` | REFUSED 207 ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the place is open (READER-FORMS R1) |
-| 753 | `a  .+  b` | REFUSED 207 ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the place is open (READER-FORMS R1) |
-| 754 | `a .+b` | REFUSED 207 ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the place is open (READER-FORMS R1) |
+| 751 | `a .+ b` | REFUSED ? ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the code and the place are open (READER-FORMS R1) |
+| 753 | `a  .+  b` | REFUSED ? ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the code and the place are open (READER-FORMS R1) |
+| 754 | `a .+b` | REFUSED ? ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the code and the place are open (READER-FORMS R1) |
 | 788 | `x: a?b:c` | REFUSED 207 1:5 | «A separate colon divides the alternatives» (grammar :779), and the question is a sign between two operands (:730): glued, it is refused at the question mark (READER-FORMS R4) |
-| 789 | `x: a ? b: c` | REFUSED 207 ?:? | «In `flag ? a: b` the form `a: b` is now a Frame headed by `a`. The question mark has no partner, so the conditional expression is incomplete» (grammar :781). «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open (line 1 for the lead) |
+| 789 | `x: a ? b: c` | REFUSED 207 ?:? | «In `flag ? a: b` the form `a: b` is now a Frame headed by `a`. The question mark has no partner, so the conditional expression is incomplete» (grammar :781). «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open (the lead, 22 December: the refusal is the Reader's) |
 | 790 | `x: a ?b :c` | REFUSED 207 1:6 | «A separate colon divides the alternatives» (grammar :779), and the question is a sign between two operands (:730): glued, it is refused at the question mark (READER-FORMS R4) |
 | 792 | `f(a?b:c)` | REFUSED 207 1:4 | «A separate colon divides the alternatives» (grammar :779), and the question is a sign between two operands (:730): glued, it is refused at the question mark (READER-FORMS R4) |
-| 793 | `x: a ? 1 : 2 : 3` | REFUSED 207 ?:? | a surplus colon. «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open (line 1 for the lead) |
-| 794 | `1 +2` | graph | «`1 +2` contains a separate `1` and unary `+2`, not addition» (grammar :741): two fields, the second the prefix operation; the prefix plus over a known number is folded (docs/spec/CORE.md :355), line 3 for the lead |
-| 795 | `- x` | graph | a minus with a space after it adjoins nothing, so it is the binary sign (grammar :730) with its left side omitted: «A missing side in operator notation receives `nil` afresh» (semantics :3524). D, line 2 for the lead |
+| 793 | `x: a ? 1 : 2 : 3` | REFUSED 207 ?:? | a surplus colon. «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open (the lead, 22 December: the refusal is the Reader's) |
+| 794 | `1 +2` | graph | «`1 +2` contains a separate `1` and unary `+2`, not addition» (grammar :741): two fields, the second the prefix operation; the prefix plus over a known number is folded (docs/spec/CORE.md :355) (confirmed by the lead) |
+| 795 | `- x` | graph | a minus with a space after it adjoins nothing, so it is the binary sign (grammar :730) with its left side omitted: «A missing side in operator notation receives `nil` afresh» (semantics :3524). Confirmed by the lead for a sign that has a binary form |
 | 796 | `-x` | graph | a prefix operation adjoins its operand (grammar :730), one operand (the accepted op_prefix_minus) |
 | 797 | `!a` | graph | a prefix operation adjoins its operand (grammar :730) |
 | 798 | `i--` | graph | «`counter++` has head `var++` and one field» (grammar :743): the postfix update takes the name of its form |
@@ -172,3 +188,65 @@ which is higher than the assignment priority of `::`» (:1010), and for the cond
 | 1095 | `n :int 0 ⏎ p@ := m` | graph | as record 926, the same source |
 | 1096 | `n :int 0; p@ := m` | graph | as record 927, the same source |
 | 1098 | `x := f(a) - y` | graph | a binary operation is a Structure headed by its sign with its two operands (grammar :134, :705); the assignment is weaker than the subtraction (semantics :527, :534) and takes it as its right operand |
+
+### Portion 3: 57 records
+
+| Record | Source | Expected | The sentence |
+| --- | --- | --- | --- |
+| 33 | `( ⏎ . 2 + 2 ⏎ ) ⏎ ( ⏎ . f ⏎ ) ⏎ ( ⏎ ) ⏎ return: 0` | graph | three groups and a return; a line of the group's level gives its fields; `2 + 2` is folded (CORE :355) |
+| 53 | `D: ( ⏎     Loop: ⏎         x :int 4 ⏎     until: ⏎         n > 3 ⏎     z :int 3 ⏎ )` | graph | a binary operation is a Structure headed by its sign with its two operands (grammar :134, :705); `until` stays at its written level (grammar :593); the group is the one field of `D` |
+| 255 | `x: c.p->q` | REFUSED 207 1:7 | «Binary `::` and `->` require spaces» (grammar :762) |
+| 266 | `(a b c) .: f() ⏎ (a b c).:f() ⏎ a.:f() ⏎ (a b).:(b a) ⏎ 2.=3` | REFUSED 207 2:8 | line 1 is valid (`.:` spaced, grammar :743, :1146); line 2 glues the sign. «Compound signs `:=`, `**`, `<=`, `&&`, `.:`, `::` and `->` are recognized whole» (grammar :743), and a binary sign glued to its operand is an error (:741); the place is the sign (READER-FORMS R2). A source with a refused line is refused whole; the valid forms beside it need records of their own |
+| 269 | `tight: a?b:c ⏎ spaced: a ? b : c ⏎ leftNested: a ? b ? c : d : e ⏎ rightNested: a ? b : c ? d : e ⏎ bounded: a?(f:x):(g:y) ⏎ compact: a ? f(b ? c : d) : g(e) ⏎ signature: a ? b::T : c ⏎ emptyGroups: a ? () : ()` | REFUSED 207 1:9 | the first line glues the conditional: «A separate colon divides the alternatives» (grammar :779). Refused at the question mark; the seven valid lines after it need records of their own |
+| 274 | `r: values[::2]` | graph | in a square «the usual expression rules apply» (grammar :915; the lead, 22 December: the dump shows the clean graph); in an index «`::` supplies two slice separators» (TERNARY :41) and is one atom (grammar :743, the accepted colon_09_slice_double_colon_folded). The reference has this tree already |
+| 277 | `r: flag ? values[alt ? 1] : values[2]` | REFUSED 207 ?:? | in a square «the usual expression rules apply» (grammar :915; the lead, 22 December: the dump shows the clean graph): the question inside the square has no colon in its own region (TERNARY :28, «Nested bounded forms … have their own level»). «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open |
+| 278 | `r: values[flag ? 1 : : 6]` | REFUSED 207 ?:? | in a square «the usual expression rules apply» (grammar :915; the lead, 22 December: the dump shows the clean graph): the first colon pairs with the question, and the second arm is absent before the next colon. «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open |
+| 279 | `r: values[flag ? 1 :: 2]` | REFUSED 207 ?:? | in a square «the usual expression rules apply» (grammar :915; the lead, 22 December: the dump shows the clean graph): `::` is one sign there, the slice separators, and no single colon is left for the question. D. «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open |
+| 282 | `r: (flag ? 1 ⏎     : 2 ⏎ )` | graph | a bounded form goes on over its lines (the accepted bracket_closes_on_deeper_line: the first deeper line gives fields of the group); the colon on it pairs with the question (grammar :779). D |
+| 295 | `items :[5]T ⏎ r: T[5] ⏎ r: S\(5)name ⏎ T[5]: args ⏎ T[5] := value` | graph | five lines: a declaration kept as written with a glued TYPE as one value (READER-FORMS 7; no `T` is declared); an index; the occurrence selector as one step (grammar :1095, V7); an indexed head before a colon (:343, :345, V5); `:=` over the index and the word |
+| 384 | `x: 1 .(3)+ 2 .(2)+ 3` | graph | «`.(exp)op` is one Structure headed `.` with two fields: the depth expression and the operation» (grammar :1027); the modified sign keeps the row of its sign (semantics :536); not folded where a modifier stands (READER-FORMS V1); additions group from the left (semantics :527) |
+| 387 | `a.: x` | REFUSED 207 1:2 | «Compound signs `:=`, `**`, `<=`, `&&`, `.:`, `::` and `->` are recognized whole» (grammar :743), and a binary sign glued to its operand is an error (:741); the place is the sign (READER-FORMS R2) |
+| 388 | `a.:x` | REFUSED 207 1:2 | «Compound signs `:=`, `**`, `<=`, `&&`, `.:`, `::` and `->` are recognized whole» (grammar :743), and a binary sign glued to its operand is an error (:741); the place is the sign (READER-FORMS R2) |
+| 415 | `(a b c) : = f()` | graph | a colon with a space before it has no head and is an atom (grammar :1006); `=` is the comparison of the atom and the call. The record's name says refused; no sentence does |
+| 418 | `x: a .(1 + ⏎       1)+ b` | graph | «`.(exp)op` is one Structure headed `.` with two fields: the depth expression and the operation» (grammar :1027); the modified sign keeps the row of its sign (semantics :536); not folded where a modifier stands (READER-FORMS V1); the depth expression `1 + 1` goes on over the line (the separator of a binary sign may be «a line break after which the next line stays at the same level and continues the expression» (grammar :730)) and is folded to 2. D |
+| 419 | `x: a .(0)+ b ⏎     c` | graph | «`.(exp)op` is one Structure headed `.` with two fields: the depth expression and the operation» (grammar :1027); the modified sign keeps the row of its sign (semantics :536); not folded where a modifier stands (READER-FORMS V1); the deeper line is a separate Structure field (grammar :347) |
+| 454 | `x: `py.abs`(-7) ⏎ z: py(1)` | graph | an exact name keeps its backticks and heads the call (grammar :175, :741); `-7` is a known number (CORE :355) |
+| 459 | `c.: x 1 ⏎ z: 2` | REFUSED 207 1:2 | «Compound signs `:=`, `**`, `<=`, `&&`, `.:`, `::` and `->` are recognized whole» (grammar :743), and a binary sign glued to its operand is an error (:741); the place is the sign (READER-FORMS R2) |
+| 460 | `py.: x 1 ⏎ z: 2` | REFUSED 207 1:3 | «Compound signs `:=`, `**`, `<=`, `&&`, `.:`, `::` and `->` are recognized whole» (grammar :743), and a binary sign glued to its operand is an error (:741); the place is the sign (READER-FORMS R2) |
+| 466 | `x: c. .abs(-7) ⏎ y: 2` | REFUSED ? ?:? | «One dot between an initial identifier and its first member» (grammar :1091): a dot with a space after it joins nothing, and a dot before a word that no name precedes is no member (READER-FORMS R3). The code and the place are open |
+| 467 | `x: py. .abs(-7) ⏎ y: 2` | REFUSED ? ?:? | «One dot between an initial identifier and its first member» (grammar :1091): a dot with a space after it joins nothing, and a dot before a word that no name precedes is no member (READER-FORMS R3). The code and the place are open |
+| 473 | `x: `py.abs`(-7) ⏎ z: py(1)` | graph | an exact name keeps its backticks and heads the call (grammar :175, :741); `-7` is a known number (CORE :355) |
+| 477 | `py.: x 1 ⏎ z: 2` | REFUSED 207 1:3 | «Compound signs `:=`, `**`, `<=`, `&&`, `.:`, `::` and `->` are recognized whole» (grammar :743), and a binary sign glued to its operand is an error (:741); the place is the sign (READER-FORMS R2) |
+| 480 | `x: py. .abs(-7) ⏎ y: 2` | REFUSED ? ?:? | «One dot between an initial identifier and its first member» (grammar :1091): a dot with a space after it joins nothing, and a dot before a word that no name precedes is no member (READER-FORMS R3). The code and the place are open |
+| 491 | `f :int 0 ⏎ ( a ⏎                                                                                                                                                                                                                                                                                                             .(3)+ 2 ⏎ ) ⏎ return: f` | graph | «`.(exp)op` is one Structure headed `.` with two fields: the depth expression and the operation» (grammar :1027); the modified sign keeps the row of its sign (semantics :536); not folded where a modifier stands (READER-FORMS V1); the deeper line gives fields of the group (the accepted bracket_closes_on_deeper_line) and continues its expression. D |
+| 492 | `f :int 0 ⏎ ( a ⏎                                         .(3)+ 2 ⏎ ) ⏎ return: f` | graph | «`.(exp)op` is one Structure headed `.` with two fields: the depth expression and the operation» (grammar :1027); the modified sign keeps the row of its sign (semantics :536); not folded where a modifier stands (READER-FORMS V1); the deeper line gives fields of the group (the accepted bracket_closes_on_deeper_line) and continues its expression. D |
+| 510 | `f :int 0 ⏎ ( a ⏎                                                                                                                                                                                                                                                                                                             .(3)+ 2 ⏎ ) ⏎ return: f` | graph | «`.(exp)op` is one Structure headed `.` with two fields: the depth expression and the operation» (grammar :1027); the modified sign keeps the row of its sign (semantics :536); not folded where a modifier stands (READER-FORMS V1); the deeper line gives fields of the group (the accepted bracket_closes_on_deeper_line) and continues its expression. D |
+| 511 | `f :int 0 ⏎ ( a ⏎                                         .(3)+ 2 ⏎ ) ⏎ return: f` | graph | «`.(exp)op` is one Structure headed `.` with two fields: the depth expression and the operation» (grammar :1027); the modified sign keeps the row of its sign (semantics :536); not folded where a modifier stands (READER-FORMS V1); the deeper line gives fields of the group (the accepted bracket_closes_on_deeper_line) and continues its expression. D |
+| 582 | `x: 1.(3)+2.(2)+3` | graph | as record 384: «the first number in `1.(2)+3` is `1`» (grammar :206), so behind a depth group the glued sign is the author's own spelling |
+| 583 | `x:  1 .(3)+ 2 .(2)+ 3` | graph | as record 384 |
+| 729 | `a.: x` | REFUSED 207 1:2 | «Compound signs `:=`, `**`, `<=`, `&&`, `.:`, `::` and `->` are recognized whole» (grammar :743), and a binary sign glued to its operand is an error (:741); the place is the sign (READER-FORMS R2) |
+| 730 | `a.:x` | REFUSED 207 1:2 | «Compound signs `:=`, `**`, `<=`, `&&`, `.:`, `::` and `->` are recognized whole» (grammar :743), and a binary sign glued to its operand is an error (:741); the place is the sign (READER-FORMS R2) |
+| 731 | `a.:  x` | REFUSED 207 1:2 | «Compound signs `:=`, `**`, `<=`, `&&`, `.:`, `::` and `->` are recognized whole» (grammar :743), and a binary sign glued to its operand is an error (:741); the place is the sign (READER-FORMS R2) |
+| 732 | `a.: x   ` | REFUSED 207 1:2 | «Compound signs `:=`, `**`, `<=`, `&&`, `.:`, `::` and `->` are recognized whole» (grammar :743), and a binary sign glued to its operand is an error (:741); the place is the sign (READER-FORMS R2) |
+| 740 | `x: ⏎     + a` | graph | an omitted side of a sign that has a binary form is a skipped position (semantics :3524); the line is the first of the body, so nothing stands on the sign's left |
+| 741 | `x: ⏎     +a` | graph | a prefix operation adjoins its operand (grammar :730) |
+| 742 | `x: ⏎   + a` | graph | an omitted side of a sign that has a binary form is a skipped position (semantics :3524); the line is the first of the body, so nothing stands on the sign's left |
+| 743 | `x: ⏎ 	+ a` | graph | an omitted side of a sign that has a binary form is a skipped position (semantics :3524); the line is the first of the body, so nothing stands on the sign's left |
+| 744 | `x: ⏎     a + ⏎     b` | graph | the separator of a binary sign may be «a line break after which the next line stays at the same level and continues the expression» (grammar :730); trailing spaces change nothing |
+| 745 | `x: ⏎     a+ ⏎     b` | REFUSED 207 2:6 | «`a-b` and `x:=5` are errors» (grammar :741): a binary sign needs a separator on both sides (:730); the place is the sign, as in the accepted sign_* records |
+| 746 | `x: ⏎     a +    ⏎     b` | graph | the separator of a binary sign may be «a line break after which the next line stays at the same level and continues the expression» (grammar :730); trailing spaces change nothing |
+| 747 | `x: ⏎   a + ⏎   b` | graph | the separator of a binary sign may be «a line break after which the next line stays at the same level and continues the expression» (grammar :730); trailing spaces change nothing |
+| 748 | `x: ⏎     a ⏎     +` | graph | the separator of a binary sign may be «a line break after which the next line stays at the same level and continues the expression» (grammar :730). D: this holds on either side of the sign, so a line of the same level that begins with a binary sign continues the expression of the line before it; nothing follows the sign, an omitted side of a sign that has a binary form is a skipped position (semantics :3524) |
+| 749 | `x: ⏎     a ⏎     +   ` | graph | the separator of a binary sign may be «a line break after which the next line stays at the same level and continues the expression» (grammar :730). D: this holds on either side of the sign, so a line of the same level that begins with a binary sign continues the expression of the line before it; nothing follows the sign, an omitted side of a sign that has a binary form is a skipped position (semantics :3524) |
+| 750 | `x: ⏎ 	a ⏎ 	+` | graph | the separator of a binary sign may be «a line break after which the next line stays at the same level and continues the expression» (grammar :730). D: this holds on either side of the sign, so a line of the same level that begins with a binary sign continues the expression of the line before it; nothing follows the sign, an omitted side of a sign that has a binary form is a skipped position (semantics :3524) |
+| 752 | `a . + b` | graph | a dot standing alone is an atom (grammar :433); the plus takes one operand on each side (:419) |
+| 791 | `x: values[a?b:c]` | REFUSED 207 1:12 | in a square «the usual expression rules apply» (grammar :915; the lead, 22 December: the dump shows the clean graph), the spacing rule with them: the question mark is glued |
+| 807 | `x: a == b` | REFUSED 207 1:6 | «`==` itself is not an LMX operation, and the translator refuses it» (semantics :517); refused at the sign (the lead, 22 December) |
+| 946 | `1 + 2 ⏎ + 3` | graph | the separator of a binary sign may be «a line break after which the next line stays at the same level and continues the expression» (grammar :730). D: this holds on either side of the sign, so a line of the same level that begins with a binary sign continues the expression of the line before it; `1 + 2 + 3` is known and folded (docs/spec/CORE.md :355) |
+| 948 | `f(a) ⏎ + 3` | graph | the separator of a binary sign may be «a line break after which the next line stays at the same level and continues the expression» (grammar :730). D: this holds on either side of the sign, so a line of the same level that begins with a binary sign continues the expression of the line before it |
+| 950 | `f: a ⏎ + 3` | graph | the separator of a binary sign may be «a line break after which the next line stays at the same level and continues the expression» (grammar :730). D: this holds on either side of the sign, so a line of the same level that begins with a binary sign continues the expression of the line before it; the line break closes the short form, and the Frame `f` is the left operand |
+| 952 | `f: a; + 3` | graph | a semicolon closes the short form and, as a delimiter, ends the expression (semantics :536, «commas and semicolons follow the grammar rules»); the sign after it has nothing on its left. D. an omitted side of a sign that has a binary form is a skipped position (semantics :3524) |
+| 1018 | `x, n :int 0 ⏎ p@ := m` | graph | a comma ends the expression `x` (grammar :412); then the finished declaration, then `:=` over `var@(p)` and `m` |
+| 1097 | `x := f: a ⏎ - y` | graph | the separator of a binary sign may be «a line break after which the next line stays at the same level and continues the expression» (grammar :730). D: this holds on either side of the sign, so a line of the same level that begins with a binary sign continues the expression of the line before it; the subtraction is stronger than the assignment (semantics :527, :534) |
+| 1099 | `x := f: a; - y` | graph | as record 952: the semicolon ends the expression. D |
+| 1100 | `n :int 0 ⏎ p@ := m, ⏎ q := 1` | graph | one trailing separator is allowed (grammar :410); three fields |

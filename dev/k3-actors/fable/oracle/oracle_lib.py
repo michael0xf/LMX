@@ -50,3 +50,4 @@ def col(src, sign, nth=1):
 def record(recs, n, tree):
     hdr, name = recs[n]; t = text(tree).encode("utf-8")
     return f"== {n} {hdr[0]} {len(t)} {' '.join(hdr[2:])}\n".encode() + name + t
+OPENCODE = "REFUSED ? ?:?\n"  # refused by a sentence; neither the code nor the place is fixed by an accepted record

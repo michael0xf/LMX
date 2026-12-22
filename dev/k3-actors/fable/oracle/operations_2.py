@@ -12,9 +12,9 @@ BIN = "a binary operation is a Structure headed by its sign with its two operand
 GLUED = "«`a-b` and `x:=5` are errors» (grammar :741): a binary sign needs a separator on both sides (:730); the place is the sign, as in the accepted sign_* records"
 NOPREFIX = GLUED + "; the sign has no prefix form (semantics :525), so it is no unary operation either"
 PREFIX = "«`1 +2` contains a separate `1` and unary `+2`, not addition» (grammar :741): two fields, the second the prefix operation"
-UNMATCHED = "«Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open (line 1 for the lead)"
+UNMATCHED = "«Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open (the lead, 22 December: the refusal is the Reader's)"
 CONDGLUED = "«A separate colon divides the alternatives» (grammar :779), and the question is a sign between two operands (:730): glued, it is refused at the question mark (READER-FORMS R4)"
-NOABBR = "«There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the place is open (READER-FORMS R1)"
+NOABBR = "«There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the code and the place are open (READER-FORMS R1)"
 DEREF = "«attached postfix `x@` dereferences» (grammar :152), head `var@` (:743); the assignment takes it as its left operand (the accepted op_dereference_assign)"
 N0 = F("int", A("n"), A("0"))
 PM = F(":=", F("var@", A("p")), m)
@@ -36,8 +36,8 @@ put(789, OPEN, "«In `flag ? a: b` the form `a: b` is now a Frame headed by `a`.
 put(790, sign(790, "?"), CONDGLUED)
 put(792, sign(792, "?"), CONDGLUED)
 put(793, OPEN, "a surplus colon. " + UNMATCHED)
-put(794, S(A("1"), A("2")), PREFIX + "; the prefix plus over a known number is folded (docs/spec/CORE.md :355), line 3 for the lead")
-put(795, S(F("-", SKIP, x)), "a minus with a space after it adjoins nothing, so it is the binary sign (grammar :730) with its left side omitted: «A missing side in operator notation receives `nil` afresh» (semantics :3524). D, line 2 for the lead")
+put(794, S(A("1"), A("2")), PREFIX + "; the prefix plus over a known number is folded (docs/spec/CORE.md :355) (confirmed by the lead)")
+put(795, S(F("-", SKIP, x)), "a minus with a space after it adjoins nothing, so it is the binary sign (grammar :730) with its left side omitted: «A missing side in operator notation receives `nil` afresh» (semantics :3524). Confirmed by the lead for a sign that has a binary form")
 put(796, S(F("-", x)), "a prefix operation adjoins its operand (grammar :730), one operand (the accepted op_prefix_minus)")
 put(797, S(F("!", a)), "a prefix operation adjoins its operand (grammar :730)")
 put(798, S(F("var--", i)), "«`counter++` has head `var++` and one field» (grammar :743): the postfix update takes the name of its form")
@@ -55,7 +55,7 @@ put(270, OPEN, "a question with no colon. " + UNMATCHED)
 put(271, OPEN, "an absent first arm. " + UNMATCHED)
 put(272, OPEN, "an absent second arm. " + UNMATCHED)
 put(276, OPEN, "the colon inside the square belongs to the square (docs/spec/TERNARY_AND_SLICES.en.md :28, «Nested bounded forms … have their own level»), so the question has no partner. " + UNMATCHED)
-for n in (341, 342, 343, 344, 347, 349, 353, 354, 751, 753, 754): put(n, OPEN, NOABBR)
-put(348, OPEN, "«a generic dotted `.=` form is not introduced» (docs/spec/TERNARY_AND_SLICES.en.md :41); " + NOABBR)
-put(375, sign(375, "+"), "«the first number in `1.+2` is `1.`» (grammar :204); the plus after it is glued on both sides. " + GLUED)
-put(377, sign(377, "="), "the number is `2.` (grammar :204); the sign after it is glued on both sides. " + GLUED)
+for n in (341, 342, 343, 344, 347, 349, 353, 354, 751, 753, 754): put(n, OPENCODE, NOABBR)
+put(348, OPENCODE, "«a generic dotted `.=` form is not introduced» (docs/spec/TERNARY_AND_SLICES.en.md :41); " + NOABBR)
+put(375, sign(375, "+"), "«the first number in `1.+2` is `1.`» (grammar :206); the plus after it is glued on both sides. " + GLUED)
+put(377, sign(377, "="), "the number is `2.` (grammar :206); the sign after it is glued on both sides. " + GLUED)

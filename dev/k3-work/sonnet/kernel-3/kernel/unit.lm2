@@ -1253,7 +1253,7 @@ Unit:
                     return: 1
                 if: kind = Printer\field\record && Walk\state_slot_to_int\spelled(state members + j) = 0
                     return: 1
-                if: kind = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena members + j) "if else while until return break continue os") != 0
+                if: kind = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena members + j) "if else while until return break continue os :=") != 0
                     return: 1
                 j := j + 1U
             return: 0
@@ -1518,11 +1518,14 @@ Unit:
             if: body_text = 0
                 return: 1
             state\heads := 0
+            state\cell_count := 0U
             outcome :int Walk\state_slot_indent_text_to_int\cells(state slot 4U body_text)
             if: state\heads != 0
                 LowerOut\text_bytes_count_to_int\add(made state\heads\bytes state\heads\used)
                 LowerOut\text_to_int\release(state\heads)
                 state\heads := 0
+            if: outcome = 0 && state\cell_count != 0U && Walk\state_text_to_int_cells\local_cells(state made) != 0
+                return: 1
             LowerOut\text_bytes_count_to_int\add(made body_text\bytes body_text\used)
             LowerOut\text_to_int\release(body_text)
             line :@LowerText LowerOut\to_ref_text\new()

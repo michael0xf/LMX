@@ -213,3 +213,4 @@ terra_arena_page_index	terra_arena_page_index.lm2	TerraArenaPageIndexCheck\run	0
 losses_return_no_result	losses_return_no_result.lm2	LossesReturnNoResult\run	refused:11	return: x in a method whose group declares no result is refused (the refusal is the test)
 refused_structure_array	refused_structure_array.lm2	RefusedStructureArray\run	refused:15	an Array of Structures held by value is not written
 platform_file	platform_file.lm2	PlatformFileCheck\run	0	the file calls of the kernel, with test_file beside
+losses_type_groups	losses_type_groups.lm2	LossesTypeGroups\run	0	a group named by a TYPE word with assignments alone is a group of methods

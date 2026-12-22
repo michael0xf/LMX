@@ -1522,6 +1522,9 @@ Walk:
             i :size_t 0U
             while: i < length(container)
                 here :@@ (slots + i)
+                if: Walk\state_slot_to_int\disabled(state here) != 0
+                    i := i + 1U
+                    continue
                 field :int Printer\arena_place\field(arena here)
                 if: field = Printer\field\record || field = Printer\field\declaration
                     if: here = cell
@@ -1947,6 +1950,8 @@ Walk:
         statement:
             arena :@KernelArena state\arena
             state\statement_cell := slot
+            if: Walk\state_slot_to_int\disabled(state slot) != 0
+                return: 0
             field :int Printer\arena_place\field(arena slot)
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
             if: field = Printer\field\atom
@@ -3695,6 +3700,19 @@ Walk:
                     return: Walk\state_rule_to_int\refuse(state "the operation has no right operand")
                 operand_at := operand_at + 1U
             return: 0
+        # «A disabled Structure keeps the `#` in its name … The translator skips such names» (html/LMX_grammar :632): the one question, by the first byte of the name of the cell, or of the first part of its
+        # head (`#a[i]`), and by the kinds of the disabled squares, groups and marks. 1 where the cell is disabled, 0 otherwise
+        disabled:
+            arena :@KernelArena state\arena
+            field :int Printer\arena_place\field(arena slot)
+            if: field = Printer\field\disabled_group || field = Printer\field\disabled_square || field = Printer\field\disabled_mark
+                return: 1
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            while: name != 0 && Printer\arena_name\composite(arena name) != 0
+                name := Names\arena_slot\lookup(arena (cast: (@@) name\storage))
+            if: name = 0 || length(name) = 0U
+                return: 0
+            return: (cast: (int) (((cast: (@char) name\storage))@ = '#'))
         # whether the cell at slot is callable: a Frame that is no sign, no door, no word of a statement and no block that declares (a head that is a TYPE of the system)
         callable:
             arena :@KernelArena state\arena
@@ -4264,7 +4282,7 @@ Walk:
             walked :size_t 0U
             while: outcome = 0 && i < length(holder)
                 # a Mix mark inside a string belongs to the string that stands before it and remains in its text (grammar 2.8.3): base code passes it over, the string is one literal of its whole value
-                if: (Printer\arena_place\field(arena actuals + i) = Printer\field\mark || Printer\arena_place\field(arena actuals + i) = Printer\field\string_mark || Printer\arena_place\field(arena actuals + i) = Printer\field\disabled_mark || Printer\arena_place\field(arena actuals + i) = Printer\field\comment)
+                if: (Printer\arena_place\field(arena actuals + i) = Printer\field\mark || Printer\arena_place\field(arena actuals + i) = Printer\field\string_mark || Printer\arena_place\field(arena actuals + i) = Printer\field\disabled_mark || Printer\arena_place\field(arena actuals + i) = Printer\field\comment || Walk\state_slot_to_int\disabled(state actuals + i) != 0)
                     i := i + 1U
                     continue
                 shown :@WalkType Walk\state_to_ref_type\cell(state)
@@ -5571,7 +5589,7 @@ Walk:
             marks :size_t 0U
             while: outcome = 0 && i < length(invoked)
                 # a Mix mark inside a string belongs to the string that stands before it (grammar 2.8.3): it is no actual
-                if: (Printer\arena_place\field(arena actuals + i) = Printer\field\mark || Printer\arena_place\field(arena actuals + i) = Printer\field\string_mark || Printer\arena_place\field(arena actuals + i) = Printer\field\disabled_mark || Printer\arena_place\field(arena actuals + i) = Printer\field\comment)
+                if: (Printer\arena_place\field(arena actuals + i) = Printer\field\mark || Printer\arena_place\field(arena actuals + i) = Printer\field\string_mark || Printer\arena_place\field(arena actuals + i) = Printer\field\disabled_mark || Printer\arena_place\field(arena actuals + i) = Printer\field\comment || Walk\state_slot_to_int\disabled(state actuals + i) != 0)
                     marks := marks + 1U
                     i := i + 1U
                     continue
@@ -6080,7 +6098,7 @@ Walk:
             emitted :size_t 0U
             while: at < length(holder)
                 # a Mix mark among the operands is passed over (the author: marks are ordinary nodes with the sign of Mix, and base code passes them over; grammar 2.8.1, 2.8.3)
-                if: Printer\arena_place\field(arena operands + at) = Printer\field\mark || Printer\arena_place\field(arena operands + at) = Printer\field\string_mark || Printer\arena_place\field(arena operands + at) = Printer\field\disabled_mark || Printer\arena_place\field(arena operands + at) = Printer\field\comment
+                if: Printer\arena_place\field(arena operands + at) = Printer\field\mark || Printer\arena_place\field(arena operands + at) = Printer\field\string_mark || Printer\arena_place\field(arena operands + at) = Printer\field\disabled_mark || Printer\arena_place\field(arena operands + at) = Printer\field\comment || Walk\state_slot_to_int\disabled(state operands + at) != 0
                     at := at + 1U
                     continue
                 if: emitted != 0U
@@ -6252,7 +6270,7 @@ Walk:
             ordered :int 1
             k :size_t 0U
             while: outcome = 0 && k < length(holder)
-                if: Printer\arena_place\field(arena actuals + k) = Printer\field\mark || Printer\arena_place\field(arena actuals + k) = Printer\field\string_mark || Printer\arena_place\field(arena actuals + k) = Printer\field\disabled_mark || Printer\arena_place\field(arena actuals + k) = Printer\field\comment
+                if: Printer\arena_place\field(arena actuals + k) = Printer\field\mark || Printer\arena_place\field(arena actuals + k) = Printer\field\string_mark || Printer\arena_place\field(arena actuals + k) = Printer\field\disabled_mark || Printer\arena_place\field(arena actuals + k) = Printer\field\comment || Walk\state_slot_to_int\disabled(state actuals + k) != 0
                     k := k + 1U
                     continue
                 target :size_t next
@@ -6587,7 +6605,7 @@ Walk:
             k :size_t 0U
             while: k < length(holder)
                 # a Mix mark inside a string stands after the literal as a cell of its own and belongs to that string (grammar 2.8.3): it is no actual
-                if: (Printer\arena_place\field(arena actuals + k) = Printer\field\mark || Printer\arena_place\field(arena actuals + k) = Printer\field\string_mark || Printer\arena_place\field(arena actuals + k) = Printer\field\disabled_mark || Printer\arena_place\field(arena actuals + k) = Printer\field\comment)
+                if: (Printer\arena_place\field(arena actuals + k) = Printer\field\mark || Printer\arena_place\field(arena actuals + k) = Printer\field\string_mark || Printer\arena_place\field(arena actuals + k) = Printer\field\disabled_mark || Printer\arena_place\field(arena actuals + k) = Printer\field\comment || Walk\state_slot_to_int\disabled(state actuals + k) != 0)
                     k := k + 1U
                     continue
                 labelled_actual :int 0

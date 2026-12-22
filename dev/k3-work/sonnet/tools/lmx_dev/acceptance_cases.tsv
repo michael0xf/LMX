@@ -94,3 +94,4 @@ refused_no_left_statement	refused_no_left_statement.lm2	RefusedStatement\run	ref
 shape_local	shape_local.lm2	ShapeLocal\run	refused:15	a local pointing to a source Structure through an alias is not written yet
 pointer_model	pointer_model.lm2	PointerModel\run	0	a pointer to a data Structure is read, written and passed
 pointer_other	pointer_other.lm2	PointerOther\run	refused:15	a target of another layout is not admitted yet
+disabled_places	disabled_places.lm2	DisabledPlaces\run	0	disabled Structures of every head are skipped

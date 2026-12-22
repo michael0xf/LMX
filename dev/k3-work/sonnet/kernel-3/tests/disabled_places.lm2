@@ -1,0 +1,22 @@
+# disabled Structures are skipped by the translator: in DATA, in a signature, in CODE and among actuals (html/LMX_grammar :628-634). The heads the Reader takes today are `#name:`
+DisabledPlaces:
+    import: @layout
+    #top: 9
+    add:
+        a :int
+        #c: 9
+        b :int
+        #f: a
+        return: int
+        go:
+            #x: 1
+            return: a + b
+    return: int
+    run:
+        #first: 1
+        #later: return: 7
+        v :int add\go(1, 2, #skipped: 7)
+        #last: v := 5
+        if: v != 3
+            return: 1
+        return: 0

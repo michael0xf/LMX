@@ -309,8 +309,9 @@ Walk:
             return: 0
     ---
     # a `test:` form («`test` checks a condition stated by the program … A stored `test:` form remains data. It runs for the corresponding `satisfies` check or in the build-test phase», LMX_semantics.en.md
-    # 9.1.5): a Frame headed test that hands the checking Structure by its address, where no method named test is visible (that call is a call). The first translator does not execute it, and never skips
-    # it (CORE 0.7: «The first translator refuses a source that needs an executed check»): 1 for such a Frame, 0 for any other cell
+    # 9.1.5): a Frame headed test, where no Structure named test is visible (that Frame is a call). A reference among its own fields hands the checking Structure (`@check`, `@Module\check`; «the checking
+    # method receives an ordinary argument under its contract», so any other field may stand beside it); with none, a form that holds a declaration or a statement is a group of data or a method of that
+    # name, and any other cannot be told and is not passed over. The first translator executes no check and never skips one (CORE 0.7): 1 for a check, 0 for any other cell
     state_cell_check_to_int:
         state :@WalkState
         cell :@@
@@ -327,38 +328,44 @@ Walk:
                 return: 0
             frame_value :@KernelLmx (cast: (@KernelLmx) cell@)
             cells :@@ (cast: (@@) frame_value\storage)
-            # the form is names and references alone (`test: op @checkIncrement`); a method named test has statements in its body and is none
-            referred :int 0
+            worded :int 0
             at :size_t 0U
             while: at < length(frame_value)
-                word :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                if: Walk\state_cell_check_to_int\reference(state cells + at) != 0
+                    return: 1
                 field :int Printer\arena_place\field(arena cells + at)
-                if: word = 0
-                    return: 0
-                if: field = Printer\field\atom
-                    if: Builder\word\ats(word) != 0U
-                        referred := 1
-                    at := at + 1U
-                    continue
-                if: field != Printer\field\frame
-                    return: 0
-                # a reference by a path, `@Module\check`: the path whose first step is the reference; or the prefix @ over one name
-                inner :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
-                if: length(inner) = 0U
-                    return: 0
-                steps :@@ (cast: (@@) inner\storage)
-                first_step :@KernelLmx Names\arena_slot\lookup(arena steps)
-                reference :int 0
-                # `@` over a name or a path (not a block `@T: ...`, whose inner Frame is a TYPE), or a path whose first step is the reference
-                if: Printer\arena_name_word\equals(arena word "@") != 0 && length(inner) = 1U && (Printer\arena_place\field(arena steps) = Printer\field\atom || (first_step != 0 && Printer\arena_name_word\equals(arena first_step "\\") != 0))
-                    reference := 1
-                if: Printer\arena_name_word\equals(arena word "\\") != 0 && first_step != 0 && ((Printer\arena_place\field(arena steps) = Printer\field\atom && Builder\word\ats(first_step) != 0U) || Printer\arena_name_word\equals(arena first_step "@") != 0)
-                    reference := 1
-                if: reference = 0
-                    return: 0
-                referred := 1
+                if: field = Printer\field\declaration || (field = Printer\field\record && Walk\state_slot_to_int\spelled(state cells + at) = 0)
+                    worded := 1
+                if: field = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena cells + at) "if else while until return break continue os :=") != 0
+                    worded := 1
                 at := at + 1U
-            return: referred
+            if: worded != 0
+                return: 0
+            return: 1
+        # 1 where a field is a reference: `@name`, the prefix `@` over a name or a path, or a path whose first step is a reference
+        reference:
+            arena :@KernelArena state\arena
+            word :@KernelLmx Names\arena_slot\lookup(arena cell)
+            if: word = 0
+                return: 0
+            field :int Printer\arena_place\field(arena cell)
+            if: field = Printer\field\atom
+                return: (cast: (int) (Builder\word\ats(word) != 0U))
+            if: field != Printer\field\frame
+                return: 0
+            inner :@KernelLmx (cast: (@KernelLmx) cell@)
+            if: length(inner) = 0U
+                return: 0
+            steps :@@ (cast: (@@) inner\storage)
+            first_step :@KernelLmx Names\arena_slot\lookup(arena steps)
+            if: first_step = 0
+                return: 0
+            # `@` over a name or a path (not a block `@T: ...`, whose inner Frame is a TYPE), or a path whose first step is the reference
+            if: Printer\arena_name_word\equals(arena word "@") != 0 && length(inner) = 1U && (Printer\arena_place\field(arena steps) = Printer\field\atom || Printer\arena_name_word\equals(arena first_step "\\") != 0)
+                return: 1
+            if: Printer\arena_name_word\equals(arena word "\\") != 0 && ((Printer\arena_place\field(arena steps) = Printer\field\atom && Builder\word\ats(first_step) != 0U) || Printer\arena_name_word\equals(arena first_step "@") != 0)
+                return: 1
+            return: 0
     ---
     state_form_to_int:
         state :@WalkState
@@ -508,15 +515,22 @@ Walk:
             if: group != 0 && group\parent != 0 && group\parent\parent = 0
                 return: LowerOut\text_lmx_to_int\add(text Names\arena_address\lookup(arena (cast: (@) group)))
             # the names of the groups from the module down, without the levels of an `os:` and its branches (the unit is built for one target)
-            chained :@@ (cast: (@@) Memory\count_size\allocate(32U sizeof(size_t)))
-            if: chained = 0
-                return: 1
             levels :size_t 0U
             up :@KernelLmx group
             while: up != 0 && up\parent != 0 && up\parent\parent != 0
-                if: Walk\state_node_to_int\os_level(state up) = 0 && levels < 32U
-                    chained[levels] := (cast: (@) up)
+                if: Walk\state_node_to_int\os_level(state up) = 0
                     levels := levels + 1U
+                up := up\parent
+            # as many places as there are names (docs/spec/CORE.md 0.1 row 7)
+            chained :@@ (cast: (@@) Memory\count_size\allocate(levels + 1U sizeof(size_t)))
+            if: chained = 0
+                return: 1
+            filled :size_t 0U
+            up := group
+            while: filled < levels
+                if: Walk\state_node_to_int\os_level(state up) = 0
+                    chained[filled] := (cast: (@) up)
+                    filled := filled + 1U
                 up := up\parent
             while: levels != 0U
                 levels := levels - 1U
@@ -965,11 +979,12 @@ Walk:
         at :size_t
         return: int
         # the names that the cell number at of the container of the index declares, given to the index: its own name where it is a record or a declaration, the members of a block that declares, the cells of a modifier
-        # (read as the cells of the list: a record, a declaration, a nested block or modifier), found with a stack of cells so that no depth is a recursion. 1 where memory is short or the stack is too small
+        # (read as the cells of the list: a record, a declaration, a nested block or modifier), found with a stack of cells, which grows with the count, so that no depth is a recursion. 1 where memory is small
         cell:
             arena :@KernelArena state\arena
             slots :@@ (cast: (@@) index\container\storage)
-            held :@@ (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
+            room :size_t 16U
+            held :@@ (cast: (@@) Memory\count_size\allocate(room sizeof(@)))
             if: held = 0
                 return: 1
             top :size_t 1U
@@ -1000,9 +1015,14 @@ Walk:
                                 return: 1
                             member := member + 1U
                     if: kind = 1
-                        if: top + length(block) > 64U
-                            Memory\address\free(held)
-                            return: 1
+                        if: top + length(block) > room
+                            wider_room :size_t (room + length(block)) * 2U
+                            grown :@ Walk\address_size_to_ref\wider((cast: (@) held) top * sizeof(@) wider_room * sizeof(@))
+                            if: grown = 0
+                                Memory\address\free(held)
+                                return: 1
+                            held := (cast: (@@) grown)
+                            room := wider_room
                         while: member < length(block)
                             held[top] := (cast: (@) (inner + member))
                             top := top + 1U
@@ -2964,14 +2984,17 @@ Walk:
             LowerOut\text_to_int\release(mine)
             LowerOut\text_to_int\release(theirs)
             return: found
-        # the method has an entry from now on: 0, or 1 where it cannot be kept (more than 255, memory short)
+        # the method has an entry from now on: 0, or 1 where memory is short (the table grows with the count)
         keep:
             if: kept() != 0
                 return: 0
-            if: state\entries = 0
-                state\entries := (cast: (@@) Memory\count_size\allocate(256U sizeof(size_t)))
-            if: state\entries = 0 || state\entry_count >= 255U
-                return: 1
+            if: state\entry_count >= state\entry_room
+                entry_room :size_t state\entry_room * 2U + 16U
+                grown :@ Walk\address_size_to_ref\wider((cast: (@) state\entries) state\entry_count * sizeof(size_t) entry_room * sizeof(size_t))
+                if: grown = 0
+                    return: 1
+                state\entries := (cast: (@@) grown)
+                state\entry_room := entry_room
             state\entries[state\entry_count] := (cast: (@) method)
             state\entry_count := state\entry_count + 1U
             return: 0
@@ -6082,15 +6105,16 @@ Walk:
             return: 0
         # whether the body of the method that is called (state bind_callee) names the input called state want_name: «Операция получает те значения, которые действительно требуются её контракту»
         # (html/LMX_semantics.ru.md:558). An input that the body never names is not required by its contract, so the graph is not read for it. 1 where the body names it, or where that cannot be told
-        # (no method, a body deeper than 256 levels, memory short); 0 where no cell of the body is named by it. Every cell of the body is looked at once, every level, with a stack of the walk's own
+        # (no method, memory short); 0 where no cell of the body is named by it. Every cell of the body is looked at once, every level, with a stack of the walk's own
         input_named:
             arena :@KernelArena state\arena
             callee :@KernelLmx state\bind_callee
             wanted :@KernelLmx state\want_name
             if: callee = 0 || wanted = 0 || length(wanted) = 0U
                 return: 1
-            nodes :@@ (cast: (@@) Memory\count_size\allocate(256U sizeof(size_t)))
-            positions :@size_t (cast: (@size_t) Memory\count_size\allocate(256U sizeof(size_t)))
+            room :size_t 16U
+            nodes :@@ (cast: (@@) Memory\count_size\allocate(room sizeof(size_t)))
+            positions :@size_t (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
             if: nodes = 0 || positions = 0
                 Memory\address\free(nodes)
                 Memory\address\free(positions)
@@ -6134,7 +6158,16 @@ Walk:
                         start := start + 1U
                 kind :int Printer\arena_place\field(arena here)
                 if: named = 0 && (kind = Printer\field\frame || kind = Printer\field\group || kind = Printer\field\square || kind = Printer\field\declaration || kind = Printer\field\disabled_group || kind = Printer\field\disabled_square)
-                    if: depth >= 256U
+                    if: depth >= room
+                        deeper :@ Walk\address_size_to_ref\wider((cast: (@) nodes) depth * sizeof(size_t) room * 2U * sizeof(size_t))
+                        if: deeper != 0
+                            nodes := (cast: (@@) deeper)
+                            further :@ Walk\address_size_to_ref\wider((cast: (@) positions) depth * sizeof(size_t) room * 2U * sizeof(size_t))
+                            if: further != 0
+                                positions := (cast: (@size_t) further)
+                                room := room * 2U
+                    # memory short: the input counts as named, as before the stack was made
+                    if: depth >= room
                         named := 1
                     else:
                         nodes[depth] := (cast: (@) here@)

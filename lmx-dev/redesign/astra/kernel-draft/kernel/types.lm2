@@ -723,10 +723,24 @@ Types:
                 return: 0
             # the parts read off the descriptor chain, outermost first: a row of the axes of one Array
             # (each part the axis spelling: its size, or [] for the absent one), a row of k pointers
-            parts :@@ (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
+            # as many places as the chain has parts at most, counted before (docs/spec/CORE.md 0.1 row 7): a row of pointers is one, an Array one for each of its axes
+            room :size_t 1U
+            probe :@KernelLmx type
+            while: probe != 0
+                probe_fields :@KernelTypeFields (cast: (@KernelTypeFields) probe\storage)
+                if: probe_fields\family = Types\arena_to_ref_lmx\pointer(canonical)
+                    room := room + 1U
+                    while: probe != 0 && (cast: (@KernelTypeFields) probe\storage)\family = Types\arena_to_ref_lmx\pointer(canonical)
+                        probe := (cast: (@KernelLmx) ((cast: (@KernelTypeFields) probe\storage)\target)@)
+                    continue
+                if: probe_fields\family != Types\arena_to_ref_lmx\characters(canonical) || (probe_fields\axes)@ = 0
+                    break
+                room := room + length((cast: (@KernelLmx) (probe_fields\axes)@))
+                probe := (cast: (@KernelLmx) (probe_fields\target)@)
+            parts :@@ (cast: (@@) Memory\count_size\allocate(room sizeof(@)))
             if: parts = 0
                 return: 0
-            part_length :@@ (cast: (@@) Memory\count_size\allocate(64U sizeof(size_t)))
+            part_length :@@ (cast: (@@) Memory\count_size\allocate(room sizeof(size_t)))
             if: part_length = 0
                 Memory\address\free(parts)
                 return: 0
@@ -779,10 +793,6 @@ Types:
                     if: failed != 0
                         Memory\address\free((cast: (@) spelled))
                         break
-                    if: count = 64U
-                        Memory\address\free((cast: (@) spelled))
-                        failed := 1
-                        break
                     parts[count] := (cast: (@) spelled)
                     (cast: (@size_t) part_length)[count] := spelled_bytes
                     count := count + 1U
@@ -799,9 +809,6 @@ Types:
                 if: axes = 0
                     break
                 k :size_t length(axes)
-                if: count + k > 64U
-                    failed := 1
-                    break
                 axis_slots :@@ (cast: (@@) axes\storage)
                 ai :size_t 0U
                 while: ai < k

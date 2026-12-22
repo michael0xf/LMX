@@ -1,0 +1,16 @@
+# the checking method receives an ordinary argument: an expression beside the reference does not make the check invisible (CORE 0.7)
+CheckExpression:
+    import: @layout
+    positive:
+        return: int
+        run:
+            return: 1
+    counted:
+        value :int 3
+        test: (value + 1) @CheckExpression\positive
+        return: int
+        take:
+            return: value
+    return: int
+    run:
+        return: counted\take()

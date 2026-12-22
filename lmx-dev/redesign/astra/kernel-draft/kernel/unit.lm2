@@ -890,8 +890,8 @@ Unit:
                     own_answer :int Walk\state_holder_text_to_int\own(state holder state\unit 8U)
                     if: own_answer != 0
                         why :@char "an input of the group has no TYPE text for the header of its functions"
-                        # a refusal of the context input is told by its note (CONTEXT-INPUT-20261221.md, section 5)
-                        if: state\form != 0 && Memory\left_right_count\compare(state\form "context" 7U) = 0
+                        # a refusal of the context input, and of a check that would have to be executed, is told by its note (CONTEXT-INPUT-20261221.md, section 5; CORE 0.7)
+                        if: state\form != 0 && (Memory\left_right_count\compare(state\form "context" 7U) = 0 || Memory\left_right_count\compare(state\form "test (" 6U) = 0)
                             why := state\form
                         Unit\arena_refused_word_node_to_int\note(state\arena Unit\state_to_ref_array\list(state) why state\wanted)
                         return: 1

@@ -89,3 +89,4 @@ stored_no_operand	stored_no_operand.lm2	StoredMissing\run	0	the same operation i
 absent_places	absent_places.lm2	AbsentPlacesCheck\run	0	a left-out input takes nothing from a place with no value
 absent_store	absent_store.lm2	AbsentStore\run	refused:11	a store by path into a place without a value
 absent_step	absent_step.lm2	AbsentStep\run	refused:11	an increment of such a place
+c_words	c_words.lm2	CWords\run	0	names that are words of C99 get C names of the translator's own

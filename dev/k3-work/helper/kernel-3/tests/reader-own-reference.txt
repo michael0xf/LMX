@@ -2596,11 +2596,11 @@ structure fields=1
   frame head="h" body=structure fields=1
     frame head="a[1]" body=structure fields=1
       atom "2"
-== t13_11_h_group_head_before_group 14 124 0
+== t13_11_h_group_head_before_group 14 125 0
 h: (a + b)(1)
 structure fields=1
   frame head="h" body=structure fields=1
-    frame head="(a + b)" body=structure fields=1
+    frame head="(+(a b))" body=structure fields=1
       atom "1"
 == t13_12_h_quoted_text_colon_value 15 153 0
 h: s :"text" 0
@@ -2628,3 +2628,62 @@ structure fields=2
   frame head="var@" body=structure fields=1
     atom "p"
   atom ":"
+== quoted_text_glued_behind_a_call_is_refused 7 33 0
+f()"x"
+REFUSED 18 1:4 missing separator
+== dot_that_opens_a_bracket_is_the_atom 5 73 0
+f(.)
+structure fields=1
+  frame head="f" body=structure fields=1
+    atom "."
+== dot_glued_behind_a_group_is_refused 7 61 0
+x (a).
+REFUSED 207 1:6 a dot joins a name and its first member only
+== word_glued_behind_a_dereference_dot_is_refused 4 33 0
+a@.
+REFUSED 18 1:3 missing separator
+== index_of_a_dereferenced_group 8 165 0
+(p)@[1]
+structure fields=1
+  frame head="var[]" body=structure fields=2
+    frame head="var@" body=structure fields=1
+      structure fields=1
+        atom "p"
+    atom "1"
+== call_glued_behind_a_dereference_is_refused 6 33 0
+p@(1)
+REFUSED 18 1:3 missing separator
+== comment_in_a_mark_that_goes_on_is_read 9 55 0
+a {# c
+}
+structure fields=2
+  atom "a"
+  MIX structure fields=0
+== call_behind_a_call_is_no_head_refused 8 33 0
+f(x)(y)
+REFUSED 18 1:5 missing separator
+== computed_type_that_is_no_expression_refused 13 70 0
+x :a(1)(2) 5
+REFUSED 207 1:4 an expression that the rules of the operations refuse
+== mark_before_level_dots_with_no_item_refused 6 49 0
+{a} .
+REFUSED 6 1:5 unexpected character in field list
+== computed_group_goes_on_over_lines 24 150 0
+f :(a # )
+    , b) 1, c
+structure fields=2
+  frame head="f" body=structure fields=3
+    atom ":"
+    structure fields=2
+      atom "a"
+      atom "b"
+    atom "1"
+  atom "c"
+== dereference_before_a_colon_is_no_head 14 115 0
+char@: name 0
+structure fields=4
+  frame head="var@" body=structure fields=1
+    atom "char"
+  atom ":"
+  atom "name"
+  atom "0"

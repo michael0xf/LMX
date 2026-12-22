@@ -257,7 +257,7 @@ ParserRandomCheck:
                     if: k_at % 2U = 0U
                         left[made] := 5U + nodes[k_at]
                         right[made] := 0U
-                        sign_of[made] := 99U
+                        sign_of[made] := 250U
                         vals[vals_used] := made
                         vals_used := vals_used + 1U
                         made := made + 1U
@@ -326,7 +326,7 @@ ParserRandomCheck:
                     size_t: at_node := stack_node[stack_used]
                     size_t: at_depth := stack_depth[stack_used]
                     dump_indent\add(at_depth)
-                    if: sign_of[at_node] = 99U
+                    if: sign_of[at_node] = 250U
                         dump_str\add("atom \"")
                         name_table\dump(left[at_node] - 5U)
                         dump_str\add("\"\n")

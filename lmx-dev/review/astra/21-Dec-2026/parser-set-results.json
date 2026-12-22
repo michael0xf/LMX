@@ -1,0 +1,971 @@
+{
+  "project": "Lingvamyxa (LMX)",
+  "date": "2026-12-21",
+  "original": "4fbf7431e70ac9fff57e974b826bccaa42d68ca8",
+  "follow_up": "902c87a440f5d2dd414f5b36f17dc9250a4847b8",
+  "reference": "lmx-dev/kernel-3/tests/parser-set-reference.txt",
+  "parser_set": {
+    "records": 1081,
+    "failed": 51,
+    "files": 46,
+    "exit": 7,
+    "subchecks": {
+      "cases": 7,
+      "served": 64,
+      "attachments": 24,
+      "rules": 0
+    }
+  },
+  "reader_check_follow_up": {
+    "records": 1081,
+    "equal": 735,
+    "not_yet_written": 108,
+    "operations_not_compared": 185,
+    "wrong": 0,
+    "rewritten": 45,
+    "waiting": 8
+  },
+  "notes": "All inputs are unchanged between the two snapshots. The original record carries the full expected and P0 text. For the follow-up, omitted unchanged text is inherited from the original. Reader dumps use ParserStreamCheck.rendered. Successful sys.fromLmx results use GraphDump.print. Split checks apply only to P0.",
+  "cases": [
+    {
+      "record": 30,
+      "path": "tests/parser/current/headless_codex_dotted.lmx",
+      "input_sha256": "396acecf3a3f58cde90d6d474db310b2e7b9d19d76c319081584b91becf86b29",
+      "mode": 0,
+      "expected_dump": "structure fields=3\n  frame head=\"int\" body=structure fields=2\n    atom \"f\"\n    atom \"0\"\n  structure fields=4\n    frame head=\"f\" body=structure fields=1\n      atom \"1\"\n    frame head=\"f\" body=structure fields=1\n      atom \"2\"\n    atom \"4\"\n    atom \"f\"\n  frame head=\"return\" body=structure fields=1\n    atom \"f\"\n",
+      "p0_dump": "structure fields=3\n  frame head=\"int\" body=structure fields=2\n    atom \"f\"\n    atom \"0\"\n  structure fields=6\n    frame head=\"f\" body=structure fields=1\n      atom \"1\"\n    frame head=\"f\" body=structure fields=1\n      atom \"2\"\n    atom \"2\"\n    atom \"*\"\n    atom \"2\"\n    atom \"f\"\n  frame head=\"return\" body=structure fields=1\n    atom \"f\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=3\n  frame head=\"int\" body=structure fields=2\n    atom \"f\"\n    atom \"0\"\n  structure fields=4\n    frame head=\"f\" body=structure fields=1\n      atom \"1\"\n    frame head=\"f\" body=structure fields=1\n      atom \"2\"\n    atom \"4\"\n    atom \"f\"\n  frame head=\"return\" body=structure fields=1\n    atom \"f\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 31,
+      "path": "tests/parser/current/headless_codex_fenced.lmx",
+      "input_sha256": "1ac4eee637ecf2fc8379b043eba0168465c3d290f39dce9a03568dce0c7a07f7",
+      "mode": 0,
+      "expected_dump": "structure fields=3\n  frame head=\"int\" body=structure fields=2\n    atom \"f\"\n    atom \"0\"\n  structure fields=4\n    frame head=\"f\" body=structure fields=1\n      atom \"1\"\n    frame head=\"f\" body=structure fields=1\n      atom \"2\"\n    atom \"4\"\n    atom \"f\"\n  frame head=\"return\" body=structure fields=1\n    atom \"f\"\n",
+      "p0_dump": "structure fields=3\n  frame head=\"int\" body=structure fields=2\n    atom \"f\"\n    atom \"0\"\n  structure fields=6\n    frame head=\"f\" body=structure fields=1\n      atom \"1\"\n    frame head=\"f\" body=structure fields=1\n      atom \"2\"\n    atom \"2\"\n    atom \"*\"\n    atom \"2\"\n    atom \"f\"\n  frame head=\"return\" body=structure fields=1\n    atom \"f\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=3\n  frame head=\"int\" body=structure fields=2\n    atom \"f\"\n    atom \"0\"\n  structure fields=4\n    frame head=\"f\" body=structure fields=1\n      atom \"1\"\n    frame head=\"f\" body=structure fields=1\n      atom \"2\"\n    atom \"4\"\n    atom \"f\"\n  frame head=\"return\" body=structure fields=1\n    atom \"f\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 32,
+      "path": "tests/parser/current/headless_forms.lmx",
+      "input_sha256": "e52b899dc77270ed3d410a23650b4925fb742c439251ed7560928c897ecb3da1",
+      "mode": 0,
+      "expected_dump": "structure fields=7\n  atom \"2\"\n  atom \"4\"\n  atom \"f\"\n  structure fields=1\n    atom \"f\"\n  structure fields=1\n    atom \"4\"\n  structure fields=0\n  frame head=\"return\" body=structure fields=1\n    atom \"0\"\n",
+      "p0_dump": "structure fields=9\n  atom \"2\"\n  atom \"2\"\n  atom \"+\"\n  atom \"2\"\n  atom \"f\"\n  structure fields=1\n    atom \"f\"\n  structure fields=3\n    atom \"2\"\n    atom \"+\"\n    atom \"2\"\n  structure fields=0\n  frame head=\"return\" body=structure fields=1\n    atom \"0\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=7\n  atom \"2\"\n  atom \"4\"\n  atom \"f\"\n  structure fields=1\n    atom \"f\"\n  structure fields=1\n    atom \"4\"\n  structure fields=0\n  frame head=\"return\" body=structure fields=1\n    atom \"0\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 106,
+      "path": "tests/parser/current/string_mark_tree.lmx",
+      "input_sha256": "39770fc43573751b723805729ecca91257c0e785a4f3b2e4c627eaf80202b8b2",
+      "mode": 0,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"text{)}text{mix}\"\"\n      MIX at 11 structure fields=1\n        atom \"mix\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"text{)}text{mix}\"\"\n      MIX at 12 structure fields=1\n        atom \"mix\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"text{)}text{mix}\"\"\n      MIX at 11 structure fields=1\n        atom \"mix\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 107,
+      "path": "tests/parser/current/string_mark_empty.lmx",
+      "input_sha256": "3565867731d92cc7d1e9277e7bcc4debf6930227a8e938d02908e9271d60d34d",
+      "mode": 0,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a{}b\"\"\n      MIX at 1 structure fields=0\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a{}b\"\"\n      MIX at 2 structure fields=0\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a{}b\"\"\n      MIX at 1 structure fields=0\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 108,
+      "path": "tests/parser/current/string_mark_two.lmx",
+      "input_sha256": "c00f7172666e8e14eb5c2f6d1f2fb3860e005fdbfbad24bc0b2b2de45d3495ca",
+      "mode": 0,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"{a}{b: c}\"\"\n      MIX at 0 structure fields=1\n        atom \"a\"\n      MIX at 3 structure fields=1\n        frame head=\"b\" body=structure fields=1\n          atom \"c\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"{a}{b: c}\"\"\n      MIX at 1 structure fields=1\n        atom \"a\"\n      MIX at 4 structure fields=1\n        frame head=\"b\" body=structure fields=1\n          atom \"c\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"{a}{b: c}\"\"\n      MIX at 0 structure fields=1\n        atom \"a\"\n      MIX at 3 structure fields=1\n        frame head=\"b\" body=structure fields=1\n          atom \"c\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 109,
+      "path": "tests/parser/current/string_mark_nested.lmx",
+      "input_sha256": "b96787440618bb01c40a04d364a4235b38bd67c04a6c88e8517052c15b35258f",
+      "mode": 0,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"p{a {b} c}q\"\"\n      MIX at 1 structure fields=3\n        atom \"a\"\n        MIX structure fields=1\n          atom \"b\"\n        atom \"c\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"p{a {b} c}q\"\"\n      MIX at 2 structure fields=3\n        atom \"a\"\n        MIX structure fields=1\n          atom \"b\"\n        atom \"c\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"p{a {b} c}q\"\"\n      MIX at 1 structure fields=3\n        atom \"a\"\n        MIX structure fields=1\n          atom \"b\"\n        atom \"c\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 110,
+      "path": "tests/parser/current/string_mark_unclosed_then_closed.lmx",
+      "input_sha256": "59120fbbd6477672cc0be9ca7bb7ef0e31a293cd6f8d2f93c8f0fa7ce30b2236",
+      "mode": 0,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"{ {a}\"\"\n      MIX at 2 structure fields=1\n        atom \"a\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"{ {a}\"\"\n      MIX at 3 structure fields=1\n        atom \"a\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"{ {a}\"\"\n      MIX at 2 structure fields=1\n        atom \"a\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 111,
+      "path": "tests/parser/current/string_mark_error_passed_whole.lmx",
+      "input_sha256": "1f8edcc6c6cfa8afad379329cec360d9c90115ac1b74c0613bd9c09dc3f8abba",
+      "mode": 0,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"{) {ok} } {z}\"\"\n      MIX at 10 structure fields=1\n        atom \"z\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"{) {ok} } {z}\"\"\n      MIX at 11 structure fields=1\n        atom \"z\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"{) {ok} } {z}\"\"\n      MIX at 10 structure fields=1\n        atom \"z\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 112,
+      "path": "tests/parser/current/string_mark_character_number.lmx",
+      "input_sha256": "fa2c364cd149d1567ab27ba250dffd94398d7ad20de1690bd470e02bb2b9c12d",
+      "mode": 0,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"жёлтый{a}\"\"\n      MIX at 6 structure fields=1\n        atom \"a\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"жёлтый{a}\"\"\n      MIX at 7 structure fields=1\n        atom \"a\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"жёлтый{a}\"\"\n      MIX at 6 structure fields=1\n        atom \"a\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 113,
+      "path": "tests/parser/current/string_mark_c_prefix.lmx",
+      "input_sha256": "bcecef6e06b63d03b3186894cdb83bd6ae4a5e5a2090d3abedb765068f3ed775",
+      "mode": 0,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"L\"ab{c}\"\"\n      MIX at 3 structure fields=1\n        atom \"c\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"L\"ab{c}\"\"\n      MIX at 4 structure fields=1\n        atom \"c\"\n",
+      "original": {
+        "reader_code": 99,
+        "reader_matches": false,
+        "sys_fromLmx": "null",
+        "reader_dump": "REFUSED 99 1:4 form not written yet: a word with an @ or a Mix mark inside it\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      },
+      "fifth_2ab8a9407_overlay": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"L\"ab{c}\"\"\n      MIX at 2 structure fields=1\n        atom \"c\"\n",
+        "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"L\"ab{c}\"\"\n      MIX at 2 structure fields=1\n        atom \"c\"\n"
+      }
+    },
+    {
+      "record": 114,
+      "path": "tests/parser/current/string_mark_triple.lmx",
+      "input_sha256": "fafe2eb03491937de2ea97389bafef9d6d7d81618e87b05e0caebc3c5c08185b",
+      "mode": 0,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a{b}\"\"\n      MIX at 1 structure fields=1\n        atom \"b\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a{b}\"\"\n      MIX at 4 structure fields=1\n        atom \"b\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a{b}\"\"\n      MIX at 1 structure fields=1\n        atom \"b\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 115,
+      "path": "tests/parser/current/string_mark_triple_multiline.lmx",
+      "input_sha256": "af81abac7ab83db90c3399344c06db490beb674b594fec5e32549be865bb2987",
+      "mode": 0,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"line\\n{a: b\\n}\"\"\n      MIX at 5 structure fields=1\n        frame head=\"a\" body=structure fields=1\n          atom \"b\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"line\\n{a: b\\n}\"\"\n      MIX at 8 structure fields=1\n        frame head=\"a\" body=structure fields=1\n          atom \"b\"\n",
+      "original": {
+        "reader_code": 99,
+        "reader_matches": false,
+        "sys_fromLmx": "null",
+        "reader_dump": "REFUSED 99 2:1 form not written yet: a mark inside a quoted text over several lines\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 116,
+      "path": "tests/parser/current/string_mark_block.lmx",
+      "input_sha256": "cdd590e7429c88788f95207392264918902084237d413e2649a18f740c473300",
+      "mode": 0,
+      "expected_dump": "structure fields=2\n  frame head=\"doc\" body=structure fields=1\n    atom \"\"alpha {m: 1} beta\\n{) {z}\"\"\n      MIX at 9 structure fields=1\n        frame head=\"m\" body=structure fields=1\n          atom \"1\"\n      MIX at 24 structure fields=1\n        atom \"z\"\n  frame head=\"end\" body=structure fields=1\n    atom \"doc\"\n",
+      "p0_dump": "structure fields=2\n  frame head=\"doc\" body=structure fields=1\n    atom \"\"alpha {m: 1} beta\\n{) {z}\"\"\n      MIX at 10 structure fields=1\n        frame head=\"m\" body=structure fields=1\n          atom \"1\"\n      MIX at 25 structure fields=1\n        atom \"z\"\n  frame head=\"end\" body=structure fields=1\n    atom \"doc\"\n",
+      "original": {
+        "reader_code": 99,
+        "reader_matches": false,
+        "sys_fromLmx": "null",
+        "reader_dump": "REFUSED 99 2:1 form not written yet: a block text or a raw comment\n"
+      },
+      "follow_up": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=2\n  frame head=\"doc\" body=structure fields=1\n    atom \"\"alpha {m: 1} beta\\n{) {z}\"\"\n      MIX at 6 structure fields=1\n        frame head=\"m\" body=structure fields=1\n          atom \"1\"\n      MIX at 21 structure fields=1\n        atom \"z\"\n  frame head=\"end\" body=structure fields=1\n    atom \"doc\"\n",
+        "expected_dump": "structure fields=2\n  frame head=\"doc\" body=structure fields=1\n    atom \"\"alpha {m: 1} beta\\n{) {z}\"\"\n      MIX at 6 structure fields=1\n        frame head=\"m\" body=structure fields=1\n          atom \"1\"\n      MIX at 21 structure fields=1\n        atom \"z\"\n  frame head=\"end\" body=structure fields=1\n    atom \"doc\"\n"
+      },
+      "fifth_2ab8a9407_overlay": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=2\n  frame head=\"doc\" body=structure fields=1\n    atom \"\"alpha {m: 1} beta\\n{) {z}\"\"\n      MIX at 6 structure fields=1\n        frame head=\"m\" body=structure fields=1\n          atom \"1\"\n      MIX at 21 structure fields=1\n        atom \"z\"\n  frame head=\"end\" body=structure fields=1\n    atom \"doc\"\n",
+        "expected_dump": "structure fields=2\n  frame head=\"doc\" body=structure fields=1\n    atom \"\"alpha {m: 1} beta\\n{) {z}\"\"\n      MIX at 6 structure fields=1\n        frame head=\"m\" body=structure fields=1\n          atom \"1\"\n      MIX at 21 structure fields=1\n        atom \"z\"\n  frame head=\"end\" body=structure fields=1\n    atom \"doc\"\n"
+      }
+    },
+    {
+      "record": 119,
+      "path": "tests/parser/current/string_mark_in_mark.lmx",
+      "input_sha256": "2fd259850c0b5051a86ca251b17b1f2e4df7c6e3645474602122ce72edba6110",
+      "mode": 0,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    MIX structure fields=1\n      frame head=\"y\" body=structure fields=1\n        atom \"\"s{m}\"\"\n          MIX at 1 structure fields=1\n            atom \"m\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    MIX structure fields=1\n      frame head=\"y\" body=structure fields=1\n        atom \"\"s{m}\"\"\n          MIX at 2 structure fields=1\n            atom \"m\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    MIX structure fields=1\n      frame head=\"y\" body=structure fields=1\n        atom \"\"s{m}\"\"\n          MIX at 1 structure fields=1\n            atom \"m\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 120,
+      "path": "tests/parser/current/string_mark_in_group.lmx",
+      "input_sha256": "ca7fb13a938b725420f90c0b54ada3bc101361f2281f6f2d61aa1d14487ce271",
+      "mode": 0,
+      "expected_dump": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=2\n      frame head=\"a\" body=structure fields=1\n        atom \"\"s{m}\"\"\n          MIX at 1 structure fields=1\n            atom \"m\"\n      atom \"b\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=2\n      frame head=\"a\" body=structure fields=1\n        atom \"\"s{m}\"\"\n          MIX at 2 structure fields=1\n            atom \"m\"\n      atom \"b\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=2\n      frame head=\"a\" body=structure fields=1\n        atom \"\"s{m}\"\"\n          MIX at 1 structure fields=1\n            atom \"m\"\n      atom \"b\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 123,
+      "path": "tests/parser/current/string_mark_backslash_brace.lmx",
+      "input_sha256": "bd3050cfa91da3c07487cfb089f6681b3bdea811374929b411596d906fe79a5a",
+      "mode": 0,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a\\{b}c\"\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a\\{b}c\"\"\n      MIX at 3 structure fields=1\n        atom \"b\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a\\{b}c\"\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 125,
+      "path": "tests/parser/current/string_mark_non_bmp_character.lmx",
+      "input_sha256": "205ee3f991f331b6429005de93898084a4e9374118f6a38c9c3235ee959f9908",
+      "mode": 0,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"🙂{a}\"\"\n      MIX at 1 structure fields=1\n        atom \"a\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"🙂{a}\"\"\n      MIX at 2 structure fields=1\n        atom \"a\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"🙂{a}\"\"\n      MIX at 1 structure fields=1\n        atom \"a\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 126,
+      "path": "tests/parser/imported/01-old-worked/tests/brace_mark_string_payload.lmx",
+      "input_sha256": "97ff55ebac103dc31384068340efde0dfd92b61e9d89d4f078b5a0b0100d7498",
+      "mode": 0,
+      "expected_dump": "structure fields=2\n  frame head=\"root\" body=structure fields=1\n    frame head=\"text\" body=structure fields=1\n      atom \"\"keep {mark} inside string\"\"\n        MIX at 5 structure fields=1\n          atom \"mark\"\n  frame head=\"end\" body=structure fields=1\n    atom \"root\"\n",
+      "p0_dump": "structure fields=2\n  frame head=\"root\" body=structure fields=1\n    frame head=\"text\" body=structure fields=1\n      atom \"\"keep {mark} inside string\"\"\n        MIX at 6 structure fields=1\n          atom \"mark\"\n  frame head=\"end\" body=structure fields=1\n    atom \"root\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=2\n  frame head=\"root\" body=structure fields=1\n    frame head=\"text\" body=structure fields=1\n      atom \"\"keep {mark} inside string\"\"\n        MIX at 5 structure fields=1\n          atom \"mark\"\n  frame head=\"end\" body=structure fields=1\n    atom \"root\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 127,
+      "path": "tests/parser/imported/02-lingvamyxa/tests/l1/p0_mix_string_boundary.lmx",
+      "input_sha256": "7102bf0e68e5e4d836e02d1bea006de635a8803a6c749bac5578e28aea6d4ef2",
+      "mode": 0,
+      "expected_dump": "structure fields=2\n  frame head=\"root\" body=structure fields=5\n    MIX structure fields=1\n      frame head=\"meta\" body=structure fields=2\n        atom \"\"broken { stays in string\"\"\n        frame head=\"after\" body=structure fields=1\n          atom \"ok\"\n    frame head=\"balanced\" body=structure fields=1\n      atom \"\"keep {mark: nested} exact\"\"\n        MIX at 5 structure fields=1\n          frame head=\"mark\" body=structure fields=1\n            atom \"nested\"\n    frame head=\"quoted_close\" body=structure fields=1\n      atom \"\"keep {text: \\\"}\\\" tail} exact\"\"\n        MIX at 5 structure fields=1\n          frame head=\"text\" body=structure fields=2\n            atom \"\"}\"\"\n            atom \"tail\"\n    frame head=\"unclosed\" body=structure fields=1\n      atom \"\"keep {unclosed exact\"\"\n    frame head=\"after\" body=structure fields=1\n      atom \"survives\"\n  frame head=\"end\" body=structure fields=1\n    atom \"root\"\n",
+      "p0_dump": "structure fields=2\n  frame head=\"root\" body=structure fields=5\n    MIX structure fields=1\n      frame head=\"meta\" body=structure fields=2\n        atom \"\"broken { stays in string\"\"\n        frame head=\"after\" body=structure fields=1\n          atom \"ok\"\n    frame head=\"balanced\" body=structure fields=1\n      atom \"\"keep {mark: nested} exact\"\"\n        MIX at 6 structure fields=1\n          frame head=\"mark\" body=structure fields=1\n            atom \"nested\"\n    frame head=\"quoted_close\" body=structure fields=1\n      atom \"\"keep {text: \\\"}\\\" tail} exact\"\"\n    frame head=\"unclosed\" body=structure fields=1\n      atom \"\"keep {unclosed exact\"\"\n    frame head=\"after\" body=structure fields=1\n      atom \"survives\"\n  frame head=\"end\" body=structure fields=1\n    atom \"root\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=2\n  frame head=\"root\" body=structure fields=5\n    MIX structure fields=1\n      frame head=\"meta\" body=structure fields=2\n        atom \"\"broken { stays in string\"\"\n        frame head=\"after\" body=structure fields=1\n          atom \"ok\"\n    frame head=\"balanced\" body=structure fields=1\n      atom \"\"keep {mark: nested} exact\"\"\n        MIX at 5 structure fields=1\n          frame head=\"mark\" body=structure fields=1\n            atom \"nested\"\n    frame head=\"quoted_close\" body=structure fields=1\n      atom \"\"keep {text: \\\"}\\\" tail} exact\"\"\n        MIX at 5 structure fields=1\n          frame head=\"text\" body=structure fields=2\n            atom \"\"}\"\"\n            atom \"tail\"\n    frame head=\"unclosed\" body=structure fields=1\n      atom \"\"keep {unclosed exact\"\"\n    frame head=\"after\" body=structure fields=1\n      atom \"survives\"\n  frame head=\"end\" body=structure fields=1\n    atom \"root\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 128,
+      "path": "tests/parser/imported/01-old-worked/tests/t0.lmx",
+      "input_sha256": "0b81a3f0f16711e762d846ad5c92c5f73a97aa836adf5156664cba29b49d1f61",
+      "mode": 0,
+      "expected_dump": "structure fields=6\n  MIX structure fields=1\n    frame head=\"style\" body=structure fields=1\n      atom \"system\"\n  frame head=\"dataset\" body=structure fields=2\n    atom \"harvest\"\n    structure fields=1\n      frame head=\"meta\" body=structure fields=11\n        MIX structure fields=1\n          frame head=\"style\" body=structure fields=1\n            atom \"title\"\n        MIX structure fields=1\n          frame head=\"color\" body=structure fields=1\n            atom \"blue\"\n        frame head=\"title\" body=structure fields=1\n          atom \"\"Regional harvest report\"\"\n        MIX structure fields=1\n          frame head=\"style\" body=structure fields=1\n            atom \"date\"\n        frame head=\"season\" body=structure fields=1\n          atom \"2026\"\n        MIX structure fields=1\n          frame head=\"end\" body=structure fields=1\n            atom \"title\"\n        frame head=\"month\" body=structure fields=1\n          atom \"April\"\n        MIX structure fields=1\n          frame head=\"end\" body=structure fields=1\n            atom \"date\"\n        frame head=\"source\" body=structure fields=2\n          frame head=\"organization\" body=structure fields=1\n            atom \"`Field Bureau`\"\n          frame head=\"system\" body=structure fields=1\n            atom \"`manual survey`\"\n        frame head=\"location\" body=structure fields=3\n          MIX structure fields=1\n            frame head=\"color\" body=structure fields=1\n              atom \"green\"\n          frame head=\"country\" body=structure fields=1\n            atom \"Uruguay\"\n          frame head=\"region\" body=structure fields=1\n            atom \"`north field group`\"\n        frame head=\"note\" body=structure fields=2\n          MIX structure fields=1\n            frame head=\"color\" body=structure fields=1\n              atom \"blue\"\n          structure fields=1\n            atom \"\"This part is {color: red} marked {end} document data over ordinary Structures.\"\"\n              MIX at 13 structure fields=1\n                frame head=\"color\" body=structure fields=1\n                  atom \"red\"\n              MIX at 33 structure fields=1\n                atom \"end\"\n  structure fields=1\n    MIX structure fields=1\n      frame head=\"end\" body=structure fields=1\n        atom \"blue\"\n  structure fields=2\n    frame head=\"table\" body=structure fields=2\n      frame head=\"columns\" body=structure fields=5\n        structure fields=1\n          frame head=\"int\" body=structure fields=1\n            atom \"id\"\n        structure fields=1\n          frame head=\"Text\" body=structure fields=1\n            atom \"region\"\n        structure fields=1\n          frame head=\"Text\" body=structure fields=1\n            atom \"crop\"\n        structure fields=1\n          frame head=\"tons\" body=structure fields=1\n            atom \":real\"\n        structure fields=1\n          frame head=\"moisture\" body=structure fields=1\n            atom \":decimal\"\n      frame head=\"rows\" body=structure fields=20\n        atom \"1\"\n        atom \"`north field`\"\n        atom \"wheat\"\n        atom \"12.5\"\n        atom \"0.14\"\n        atom \"2\"\n        atom \"`south field`\"\n        atom \"corn\"\n        atom \"8.75\"\n        atom \"0.19\"\n        atom \"3\"\n        atom \"`east ridge`\"\n        atom \"barley\"\n        atom \"10.0\"\n        atom \"0.16\"\n        atom \"4\"\n        atom \"`river lowland`\"\n        atom \"rice\"\n        atom \"21.3\"\n        atom \"0.22\"\n    MIX structure fields=1\n      frame head=\"end\" body=structure fields=1\n        atom \"green\"\n  frame head=\"end\" body=structure fields=1\n    atom \"harvest\"\n  MIX structure fields=1\n    frame head=\"end\" body=structure fields=1\n      atom \"system\"\n",
+      "p0_dump": "structure fields=6\n  MIX structure fields=1\n    frame head=\"style\" body=structure fields=1\n      atom \"system\"\n  frame head=\"dataset\" body=structure fields=2\n    atom \"harvest\"\n    structure fields=1\n      frame head=\"meta\" body=structure fields=11\n        MIX structure fields=1\n          frame head=\"style\" body=structure fields=1\n            atom \"title\"\n        MIX structure fields=1\n          frame head=\"color\" body=structure fields=1\n            atom \"blue\"\n        frame head=\"title\" body=structure fields=1\n          atom \"\"Regional harvest report\"\"\n        MIX structure fields=1\n          frame head=\"style\" body=structure fields=1\n            atom \"date\"\n        frame head=\"season\" body=structure fields=1\n          atom \"2026\"\n        MIX structure fields=1\n          frame head=\"end\" body=structure fields=1\n            atom \"title\"\n        frame head=\"month\" body=structure fields=1\n          atom \"April\"\n        MIX structure fields=1\n          frame head=\"end\" body=structure fields=1\n            atom \"date\"\n        frame head=\"source\" body=structure fields=2\n          frame head=\"organization\" body=structure fields=1\n            atom \"`Field Bureau`\"\n          frame head=\"system\" body=structure fields=1\n            atom \"`manual survey`\"\n        frame head=\"location\" body=structure fields=3\n          MIX structure fields=1\n            frame head=\"color\" body=structure fields=1\n              atom \"green\"\n          frame head=\"country\" body=structure fields=1\n            atom \"Uruguay\"\n          frame head=\"region\" body=structure fields=1\n            atom \"`north field group`\"\n        frame head=\"note\" body=structure fields=2\n          MIX structure fields=1\n            frame head=\"color\" body=structure fields=1\n              atom \"blue\"\n          structure fields=1\n            atom \"\"This part is {color: red} marked {end} document data over ordinary Structures.\"\"\n              MIX at 14 structure fields=1\n                frame head=\"color\" body=structure fields=1\n                  atom \"red\"\n              MIX at 34 structure fields=1\n                atom \"end\"\n  structure fields=1\n    MIX structure fields=1\n      frame head=\"end\" body=structure fields=1\n        atom \"blue\"\n  structure fields=2\n    frame head=\"table\" body=structure fields=2\n      frame head=\"columns\" body=structure fields=5\n        structure fields=1\n          frame head=\"int\" body=structure fields=1\n            atom \"id\"\n        structure fields=1\n          frame head=\"Text\" body=structure fields=1\n            atom \"region\"\n        structure fields=1\n          frame head=\"Text\" body=structure fields=1\n            atom \"crop\"\n        structure fields=1\n          frame head=\"tons\" body=structure fields=1\n            atom \":real\"\n        structure fields=1\n          frame head=\"moisture\" body=structure fields=1\n            atom \":decimal\"\n      frame head=\"rows\" body=structure fields=20\n        atom \"1\"\n        atom \"`north field`\"\n        atom \"wheat\"\n        atom \"12.5\"\n        atom \"0.14\"\n        atom \"2\"\n        atom \"`south field`\"\n        atom \"corn\"\n        atom \"8.75\"\n        atom \"0.19\"\n        atom \"3\"\n        atom \"`east ridge`\"\n        atom \"barley\"\n        atom \"10.0\"\n        atom \"0.16\"\n        atom \"4\"\n        atom \"`river lowland`\"\n        atom \"rice\"\n        atom \"21.3\"\n        atom \"0.22\"\n    MIX structure fields=1\n      frame head=\"end\" body=structure fields=1\n        atom \"green\"\n  frame head=\"end\" body=structure fields=1\n    atom \"harvest\"\n  MIX structure fields=1\n    frame head=\"end\" body=structure fields=1\n      atom \"system\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=6\n  MIX structure fields=1\n    frame head=\"style\" body=structure fields=1\n      atom \"system\"\n  frame head=\"dataset\" body=structure fields=2\n    atom \"harvest\"\n    structure fields=1\n      frame head=\"meta\" body=structure fields=11\n        MIX structure fields=1\n          frame head=\"style\" body=structure fields=1\n            atom \"title\"\n        MIX structure fields=1\n          frame head=\"color\" body=structure fields=1\n            atom \"blue\"\n        frame head=\"title\" body=structure fields=1\n          atom \"\"Regional harvest report\"\"\n        MIX structure fields=1\n          frame head=\"style\" body=structure fields=1\n            atom \"date\"\n        frame head=\"season\" body=structure fields=1\n          atom \"2026\"\n        MIX structure fields=1\n          frame head=\"end\" body=structure fields=1\n            atom \"title\"\n        frame head=\"month\" body=structure fields=1\n          atom \"April\"\n        MIX structure fields=1\n          frame head=\"end\" body=structure fields=1\n            atom \"date\"\n        frame head=\"source\" body=structure fields=2\n          frame head=\"organization\" body=structure fields=1\n            atom \"`Field Bureau`\"\n          frame head=\"system\" body=structure fields=1\n            atom \"`manual survey`\"\n        frame head=\"location\" body=structure fields=3\n          MIX structure fields=1\n            frame head=\"color\" body=structure fields=1\n              atom \"green\"\n          frame head=\"country\" body=structure fields=1\n            atom \"Uruguay\"\n          frame head=\"region\" body=structure fields=1\n            atom \"`north field group`\"\n        frame head=\"note\" body=structure fields=2\n          MIX structure fields=1\n            frame head=\"color\" body=structure fields=1\n              atom \"blue\"\n          structure fields=1\n            atom \"\"This part is {color: red} marked {end} document data over ordinary Structures.\"\"\n              MIX at 13 structure fields=1\n                frame head=\"color\" body=structure fields=1\n                  atom \"red\"\n              MIX at 33 structure fields=1\n                atom \"end\"\n  structure fields=1\n    MIX structure fields=1\n      frame head=\"end\" body=structure fields=1\n        atom \"blue\"\n  structure fields=2\n    frame head=\"table\" body=structure fields=2\n      frame head=\"columns\" body=structure fields=5\n        structure fields=1\n          frame head=\"int\" body=structure fields=1\n            atom \"id\"\n        structure fields=1\n          frame head=\"Text\" body=structure fields=1\n            atom \"region\"\n        structure fields=1\n          frame head=\"Text\" body=structure fields=1\n            atom \"crop\"\n        structure fields=1\n          frame head=\"tons\" body=structure fields=1\n            atom \":real\"\n        structure fields=1\n          frame head=\"moisture\" body=structure fields=1\n            atom \":decimal\"\n      frame head=\"rows\" body=structure fields=20\n        atom \"1\"\n        atom \"`north field`\"\n        atom \"wheat\"\n        atom \"12.5\"\n        atom \"0.14\"\n        atom \"2\"\n        atom \"`south field`\"\n        atom \"corn\"\n        atom \"8.75\"\n        atom \"0.19\"\n        atom \"3\"\n        atom \"`east ridge`\"\n        atom \"barley\"\n        atom \"10.0\"\n        atom \"0.16\"\n        atom \"4\"\n        atom \"`river lowland`\"\n        atom \"rice\"\n        atom \"21.3\"\n        atom \"0.22\"\n    MIX structure fields=1\n      frame head=\"end\" body=structure fields=1\n        atom \"green\"\n  frame head=\"end\" body=structure fields=1\n    atom \"harvest\"\n  MIX structure fields=1\n    frame head=\"end\" body=structure fields=1\n      atom \"system\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 129,
+      "path": "tests/parser/imported/01-old-worked/tests/test4.lmx",
+      "input_sha256": "617f4752efc101819439e686994965c7e7bb213ae8cfe444be88bf3493efdc80",
+      "mode": 0,
+      "expected_dump": "structure fields=6\n  MIX structure fields=1\n    frame head=\"style\" body=structure fields=1\n      atom \"system\"\n  frame head=\"dataset\" body=structure fields=2\n    atom \"harvest\"\n    structure fields=1\n      frame head=\"meta\" body=structure fields=11\n        MIX structure fields=1\n          frame head=\"style\" body=structure fields=1\n            atom \"title\"\n        MIX structure fields=1\n          atom \"blue\"\n        frame head=\"title\" body=structure fields=1\n          atom \"\"Regional harvest report\"\"\n        MIX structure fields=1\n          frame head=\"style\" body=structure fields=1\n            atom \"date\"\n        frame head=\"season\" body=structure fields=1\n          atom \"2026\"\n        MIX structure fields=1\n          frame head=\"end\" body=structure fields=1\n            atom \"title\"\n        frame head=\"month\" body=structure fields=1\n          atom \"April\"\n        MIX structure fields=1\n          frame head=\"end\" body=structure fields=1\n            atom \"date\"\n        frame head=\"source\" body=structure fields=2\n          frame head=\"organization\" body=structure fields=1\n            atom \"`Field Bureau`\"\n          frame head=\"system\" body=structure fields=1\n            atom \"`manual survey`\"\n        frame head=\"location\" body=structure fields=3\n          MIX structure fields=1\n            atom \"green\"\n          frame head=\"country\" body=structure fields=1\n            atom \"Uruguay\"\n          frame head=\"region\" body=structure fields=1\n            atom \"`north field group`\"\n        frame head=\"note\" body=structure fields=1\n          atom \"\"This part is {red} marked {end} document data over ordinary Structures.\"\"\n            MIX at 13 structure fields=1\n              atom \"red\"\n            MIX at 26 structure fields=1\n              atom \"end\"\n  MIX structure fields=1\n    frame head=\"end\" body=structure fields=1\n      atom \"blue\"\n  structure fields=1\n    frame head=\"table\" body=structure fields=3\n      frame head=\"columns\" body=structure fields=5\n        structure fields=1\n          frame head=\"serial\" body=structure fields=1\n            atom \"id\"\n        structure fields=1\n          frame head=\"Text\" body=structure fields=1\n            atom \"region\"\n        structure fields=1\n          frame head=\"Text\" body=structure fields=1\n            atom \"crop\"\n        structure fields=1\n          frame head=\"tons\" body=structure fields=1\n            atom \":real\"\n        structure fields=1\n          frame head=\"moisture\" body=structure fields=1\n            atom \":decimal\"\n      MIX structure fields=1\n        frame head=\"end\" body=structure fields=1\n          atom \"green\"\n      frame head=\"rows\" body=structure fields=24\n        MIX structure fields=1\n          atom \"gray\"\n        atom \"1\"\n        atom \"\"north field\"\"\n        atom \"wheat\"\n        atom \"12.5\"\n        atom \"0.14\"\n        MIX structure fields=1\n          atom \"cyan\"\n        atom \"2\"\n        atom \"\"south field\"\"\n        atom \"corn\"\n        atom \"8.75\"\n        atom \"0.19\"\n        MIX structure fields=1\n          atom \"gray\"\n        atom \"3\"\n        atom \"\"east ridge\"\"\n        atom \"barley\"\n        atom \"10.0\"\n        atom \"0.16\"\n        MIX structure fields=1\n          atom \"cyan\"\n        atom \"4\"\n        atom \"\"river lowland\"\"\n        atom \"rice\"\n        atom \"21.3\"\n        atom \"0.22\"\n  frame head=\"end\" body=structure fields=1\n    atom \"harvest\"\n  MIX structure fields=1\n    frame head=\"end\" body=structure fields=1\n      atom \"system\"\n",
+      "p0_dump": "structure fields=6\n  MIX structure fields=1\n    frame head=\"style\" body=structure fields=1\n      atom \"system\"\n  frame head=\"dataset\" body=structure fields=2\n    atom \"harvest\"\n    structure fields=1\n      frame head=\"meta\" body=structure fields=11\n        MIX structure fields=1\n          frame head=\"style\" body=structure fields=1\n            atom \"title\"\n        MIX structure fields=1\n          atom \"blue\"\n        frame head=\"title\" body=structure fields=1\n          atom \"\"Regional harvest report\"\"\n        MIX structure fields=1\n          frame head=\"style\" body=structure fields=1\n            atom \"date\"\n        frame head=\"season\" body=structure fields=1\n          atom \"2026\"\n        MIX structure fields=1\n          frame head=\"end\" body=structure fields=1\n            atom \"title\"\n        frame head=\"month\" body=structure fields=1\n          atom \"April\"\n        MIX structure fields=1\n          frame head=\"end\" body=structure fields=1\n            atom \"date\"\n        frame head=\"source\" body=structure fields=2\n          frame head=\"organization\" body=structure fields=1\n            atom \"`Field Bureau`\"\n          frame head=\"system\" body=structure fields=1\n            atom \"`manual survey`\"\n        frame head=\"location\" body=structure fields=3\n          MIX structure fields=1\n            atom \"green\"\n          frame head=\"country\" body=structure fields=1\n            atom \"Uruguay\"\n          frame head=\"region\" body=structure fields=1\n            atom \"`north field group`\"\n        frame head=\"note\" body=structure fields=1\n          atom \"\"This part is {red} marked {end} document data over ordinary Structures.\"\"\n            MIX at 14 structure fields=1\n              atom \"red\"\n            MIX at 27 structure fields=1\n              atom \"end\"\n  MIX structure fields=1\n    frame head=\"end\" body=structure fields=1\n      atom \"blue\"\n  structure fields=1\n    frame head=\"table\" body=structure fields=3\n      frame head=\"columns\" body=structure fields=5\n        structure fields=1\n          frame head=\"serial\" body=structure fields=1\n            atom \"id\"\n        structure fields=1\n          frame head=\"Text\" body=structure fields=1\n            atom \"region\"\n        structure fields=1\n          frame head=\"Text\" body=structure fields=1\n            atom \"crop\"\n        structure fields=1\n          frame head=\"tons\" body=structure fields=1\n            atom \":real\"\n        structure fields=1\n          frame head=\"moisture\" body=structure fields=1\n            atom \":decimal\"\n      MIX structure fields=1\n        frame head=\"end\" body=structure fields=1\n          atom \"green\"\n      frame head=\"rows\" body=structure fields=24\n        MIX structure fields=1\n          atom \"gray\"\n        atom \"1\"\n        atom \"\"north field\"\"\n        atom \"wheat\"\n        atom \"12.5\"\n        atom \"0.14\"\n        MIX structure fields=1\n          atom \"cyan\"\n        atom \"2\"\n        atom \"\"south field\"\"\n        atom \"corn\"\n        atom \"8.75\"\n        atom \"0.19\"\n        MIX structure fields=1\n          atom \"gray\"\n        atom \"3\"\n        atom \"\"east ridge\"\"\n        atom \"barley\"\n        atom \"10.0\"\n        atom \"0.16\"\n        MIX structure fields=1\n          atom \"cyan\"\n        atom \"4\"\n        atom \"\"river lowland\"\"\n        atom \"rice\"\n        atom \"21.3\"\n        atom \"0.22\"\n  frame head=\"end\" body=structure fields=1\n    atom \"harvest\"\n  MIX structure fields=1\n    frame head=\"end\" body=structure fields=1\n      atom \"system\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=6\n  MIX structure fields=1\n    frame head=\"style\" body=structure fields=1\n      atom \"system\"\n  frame head=\"dataset\" body=structure fields=2\n    atom \"harvest\"\n    structure fields=1\n      frame head=\"meta\" body=structure fields=11\n        MIX structure fields=1\n          frame head=\"style\" body=structure fields=1\n            atom \"title\"\n        MIX structure fields=1\n          atom \"blue\"\n        frame head=\"title\" body=structure fields=1\n          atom \"\"Regional harvest report\"\"\n        MIX structure fields=1\n          frame head=\"style\" body=structure fields=1\n            atom \"date\"\n        frame head=\"season\" body=structure fields=1\n          atom \"2026\"\n        MIX structure fields=1\n          frame head=\"end\" body=structure fields=1\n            atom \"title\"\n        frame head=\"month\" body=structure fields=1\n          atom \"April\"\n        MIX structure fields=1\n          frame head=\"end\" body=structure fields=1\n            atom \"date\"\n        frame head=\"source\" body=structure fields=2\n          frame head=\"organization\" body=structure fields=1\n            atom \"`Field Bureau`\"\n          frame head=\"system\" body=structure fields=1\n            atom \"`manual survey`\"\n        frame head=\"location\" body=structure fields=3\n          MIX structure fields=1\n            atom \"green\"\n          frame head=\"country\" body=structure fields=1\n            atom \"Uruguay\"\n          frame head=\"region\" body=structure fields=1\n            atom \"`north field group`\"\n        frame head=\"note\" body=structure fields=1\n          atom \"\"This part is {red} marked {end} document data over ordinary Structures.\"\"\n            MIX at 13 structure fields=1\n              atom \"red\"\n            MIX at 26 structure fields=1\n              atom \"end\"\n  MIX structure fields=1\n    frame head=\"end\" body=structure fields=1\n      atom \"blue\"\n  structure fields=1\n    frame head=\"table\" body=structure fields=3\n      frame head=\"columns\" body=structure fields=5\n        structure fields=1\n          frame head=\"serial\" body=structure fields=1\n            atom \"id\"\n        structure fields=1\n          frame head=\"Text\" body=structure fields=1\n            atom \"region\"\n        structure fields=1\n          frame head=\"Text\" body=structure fields=1\n            atom \"crop\"\n        structure fields=1\n          frame head=\"tons\" body=structure fields=1\n            atom \":real\"\n        structure fields=1\n          frame head=\"moisture\" body=structure fields=1\n            atom \":decimal\"\n      MIX structure fields=1\n        frame head=\"end\" body=structure fields=1\n          atom \"green\"\n      frame head=\"rows\" body=structure fields=24\n        MIX structure fields=1\n          atom \"gray\"\n        atom \"1\"\n        atom \"\"north field\"\"\n        atom \"wheat\"\n        atom \"12.5\"\n        atom \"0.14\"\n        MIX structure fields=1\n          atom \"cyan\"\n        atom \"2\"\n        atom \"\"south field\"\"\n        atom \"corn\"\n        atom \"8.75\"\n        atom \"0.19\"\n        MIX structure fields=1\n          atom \"gray\"\n        atom \"3\"\n        atom \"\"east ridge\"\"\n        atom \"barley\"\n        atom \"10.0\"\n        atom \"0.16\"\n        MIX structure fields=1\n          atom \"cyan\"\n        atom \"4\"\n        atom \"\"river lowland\"\"\n        atom \"rice\"\n        atom \"21.3\"\n        atom \"0.22\"\n  frame head=\"end\" body=structure fields=1\n    atom \"harvest\"\n  MIX structure fields=1\n    frame head=\"end\" body=structure fields=1\n      atom \"system\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 243,
+      "path": "tests/parser/current/t233_g02_address_group.lmx",
+      "input_sha256": "8be9170f927e3fa2237d7926756ee6467cd46935ae8f05bbcfcfe5431e6bddb4",
+      "mode": 0,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=1\n      frame head=\"@\" body=structure fields=1\n        frame head=\"\\\" body=structure fields=2\n          atom \"D\"\n          atom \"field\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=1\n      frame head=\"@\" body=structure fields=3\n        atom \"D\"\n        atom \"\\\"\n        atom \"field\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=1\n      frame head=\"@\" body=structure fields=1\n        frame head=\"\\\" body=structure fields=2\n          atom \"D\"\n          atom \"field\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 244,
+      "path": "tests/parser/current/t233_g03_address_path.lmx",
+      "input_sha256": "2dcea9f0547e667cdbde632a4744d015c01b75fc3c89d5a22d2db7bccd8d9b74",
+      "mode": 0,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"@\" body=structure fields=1\n      frame head=\"\\\" body=structure fields=2\n        atom \"D\"\n        atom \"field\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"@\" body=structure fields=3\n      atom \"D\"\n      atom \"\\\"\n      atom \"field\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"@\" body=structure fields=1\n      frame head=\"\\\" body=structure fields=2\n        atom \"D\"\n        atom \"field\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 283,
+      "path": "tests/parser/current/prefix_type_grouped_heads.lmx",
+      "input_sha256": "be27839baa93bb06ad81e13f705867bdb5134dded481281b23e6dc93f557de82",
+      "mode": 0,
+      "expected_dump": "structure fields=4\n  frame head=\"@(Model)\" body=structure fields=1\n    atom \"ptr\"\n  frame head=\"[](Model)\" body=structure fields=1\n    atom \"items\"\n  frame head=\"@\" body=structure fields=1\n    atom \"name\"\n  frame head=\"[]\" body=structure fields=1\n    atom \"name\"\n",
+      "p0_dump": "structure fields=4\n  frame head=\"ptr\" body=structure fields=3\n    atom \":\"\n    atom \"@\"\n    atom \"Model\"\n  frame head=\"items\" body=structure fields=3\n    atom \":\"\n    Square structure fields=0\n    atom \"Model\"\n  frame head=\"@\" body=structure fields=1\n    atom \"name\"\n  frame head=\"[]\" body=structure fields=1\n    atom \"name\"\n",
+      "original": {
+        "reader_code": 99,
+        "reader_matches": false,
+        "sys_fromLmx": "null",
+        "reader_dump": "REFUSED 99 1:5 form not written yet: a declaration whose TYPE is not a plain word\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 288,
+      "path": "tests/parser/current/prefix_type_literal_count_named.lmx",
+      "input_sha256": "1c4c28bcb14b6a9a965be26cc83e31b429a82ef7970951c1326c3d64054cba82",
+      "mode": 0,
+      "expected_dump": "structure fields=2\n  frame head=\"@@int\" body=structure fields=1\n    atom \"ptr\"\n  frame head=\"[][]int\" body=structure fields=1\n    atom \"matrix\"\n",
+      "p0_dump": "structure fields=2\n  frame head=\"@@int\" body=structure fields=1\n    atom \"ptr\"\n  frame head=\"[](2)int\" body=structure fields=1\n    atom \"matrix\"\n",
+      "original": {
+        "reader_code": 99,
+        "reader_matches": false,
+        "sys_fromLmx": "null",
+        "reader_dump": "REFUSED 99 1:5 form not written yet: a declaration whose TYPE is not a plain word\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 293,
+      "path": "tests/parser/current/prefix_type_reference_arrays.lmx",
+      "input_sha256": "880703aad52210c0edcdbd43ecade610220173c96de79d67afa9c574c1b59f87",
+      "mode": 0,
+      "expected_dump": "structure fields=9\n  frame head=\"u\" body=structure fields=1\n    Square structure fields=1\n      atom \"]@\"\n  frame head=\"s\" body=structure fields=1\n    Square structure fields=2\n      atom \"5\"\n      atom \"]@\"\n  frame head=\"n\" body=structure fields=4\n    Square structure fields=0\n    structure fields=1\n      atom \"2\"\n    atom \"@\"\n    structure fields=1\n      atom \"3\"\n  frame head=\"r\" body=structure fields=2\n    Square structure fields=0\n    Square structure fields=1\n      atom \"]@@@\"\n  frame head=\"[]@\" body=structure fields=1\n    atom \"voidarray\"\n  frame head=\"[5]@\" body=structure fields=1\n    atom \"voidarray\"\n  frame head=\"[][]@@@\" body=structure fields=1\n    atom \"arr\"\n  frame head=\"[][]@@@\" body=structure fields=1\n    atom \"alias\"\n  frame head=\"p\" body=structure fields=1\n    frame head=\"@\" body=structure fields=1\n      atom \"name\"\n",
+      "p0_dump": "structure fields=9\n  frame head=\"u\" body=structure fields=1\n    Square structure fields=1\n      atom \"]@\"\n  frame head=\"s\" body=structure fields=1\n    Square structure fields=2\n      atom \"5\"\n      atom \"]@\"\n  frame head=\"n\" body=structure fields=4\n    Square structure fields=0\n    structure fields=1\n      atom \"2\"\n    atom \"@\"\n    structure fields=1\n      atom \"3\"\n  frame head=\"r\" body=structure fields=2\n    Square structure fields=0\n    Square structure fields=1\n      atom \"]@@@\"\n  frame head=\"[]@\" body=structure fields=1\n    atom \"voidarray\"\n  frame head=\"[5]@\" body=structure fields=1\n    atom \"voidarray\"\n  frame head=\"[](2)@(3)\" body=structure fields=1\n    atom \"arr\"\n  frame head=\"[][]@@@\" body=structure fields=1\n    atom \"alias\"\n  frame head=\"p\" body=structure fields=1\n    frame head=\"@\" body=structure fields=1\n      atom \"name\"\n",
+      "original": {
+        "reader_code": 99,
+        "reader_matches": false,
+        "sys_fromLmx": "null",
+        "reader_dump": "REFUSED 99 3:5 form not written yet: a bracket glued to what is no word\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 390,
+      "path": "tests/parser/current/depth_kept_mix_in_string.lmx",
+      "input_sha256": "86b86a909fa4cf692617bb5adc7a7f84d0698431ff15fa952ce3b966e5a6775a",
+      "mode": 0,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {b} c\"\"\n      MIX at 2 structure fields=1\n        atom \"b\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {b} c\"\"\n      MIX at 3 structure fields=1\n        atom \"b\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {b} c\"\"\n      MIX at 2 structure fields=1\n        atom \"b\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 392,
+      "path": "tests/parser/current/depth_mix_in_string_dotted_kept.lmx",
+      "input_sha256": "8e60ca7fc8ea3527a4ba222abd96412f91928ce08b460238ec3b0e0153c246b9",
+      "mode": 0,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {b.c} d\"\"\n      MIX at 2 structure fields=1\n        atom \"b.c\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {b.c} d\"\"\n      MIX at 3 structure fields=1\n        atom \"b.c\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {b.c} d\"\"\n      MIX at 2 structure fields=1\n        atom \"b.c\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 393,
+      "path": "tests/parser/current/depth_mix_in_string_neighbors_kept.lmx",
+      "input_sha256": "549212d4c6973bd97c99835ddf73870754f6baea266babcab3631448e6584aee",
+      "mode": 0,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {left} {b.c} {right} d\"\"\n      MIX at 2 structure fields=1\n        atom \"left\"\n      MIX at 9 structure fields=1\n        atom \"b.c\"\n      MIX at 15 structure fields=1\n        atom \"right\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {left} {b.c} {right} d\"\"\n      MIX at 3 structure fields=1\n        atom \"left\"\n      MIX at 10 structure fields=1\n        atom \"b.c\"\n      MIX at 16 structure fields=1\n        atom \"right\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {left} {b.c} {right} d\"\"\n      MIX at 2 structure fields=1\n        atom \"left\"\n      MIX at 9 structure fields=1\n        atom \"b.c\"\n      MIX at 15 structure fields=1\n        atom \"right\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 420,
+      "path": "tests/parser/current/depth_line_quiet_call_control.lmx",
+      "input_sha256": "0abce3a816a0e9832e6e729b408ac254459a354593aed072f04d904e58aa0162",
+      "mode": 0,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {f(a ] b)} {ok}\"\"\n      MIX at 13 structure fields=1\n        atom \"ok\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {f(a ] b)} {ok}\"\"\n      MIX at 14 structure fields=1\n        atom \"ok\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {f(a ] b)} {ok}\"\"\n      MIX at 13 structure fields=1\n        atom \"ok\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 421,
+      "path": "tests/parser/current/depth_line_quiet_depth_mark.lmx",
+      "input_sha256": "8ad73ae55dc98ba3ca17ffe7d3b55d13fc887491aa6402644b4d028d7ee293c3",
+      "mode": 0,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {.(2)} {ok}\"\"\n      MIX at 2 structure fields=1\n        frame head=\".\" body=structure fields=1\n          atom \"2\"\n      MIX at 9 structure fields=1\n        atom \"ok\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {.(2)} {ok}\"\"\n      MIX at 3 structure fields=1\n        frame head=\".\" body=structure fields=1\n          atom \"2\"\n      MIX at 10 structure fields=1\n        atom \"ok\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": false,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {.(2)} {ok}\"\"\n      MIX at 9 structure fields=1\n        atom \"ok\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 426,
+      "path": "tests/parser/current/parts_constructs.lmx",
+      "input_sha256": "4acacfa8286b05022b8daede4284850b8845258c493e243b56ee1709d243c951",
+      "mode": 1,
+      "expected_dump": "structure fields=9\n  frame head=\"top\" body=structure fields=4\n    frame head=\"call\" body=structure fields=1\n      frame head=\"f\" body=structure fields=2\n        atom \"a\"\n        atom \"b\"\n    frame head=\"square\" body=structure fields=1\n      Square structure fields=2\n        atom \"x\"\n        atom \"y\"\n    MIX structure fields=1\n      frame head=\"m\" body=structure fields=1\n        atom \"1\"\n    frame head=\"item\" body=structure fields=1\n      atom \"`a.b`\"\n  frame head=\"doc\" body=structure fields=1\n    atom \"\"alpha {m: 1} beta\\n{) {z}\"\"\n      MIX at 9 structure fields=1\n        frame head=\"m\" body=structure fields=1\n          atom \"1\"\n      MIX at 24 structure fields=1\n        atom \"z\"\n  frame head=\"end\" body=structure fields=1\n    atom \"doc\"\n  frame head=\"a\" body=structure fields=1\n    atom \"1\"\n  frame head=\"b\" body=structure fields=1\n    atom \"\"q{d}e\"\"\n      MIX at 1 structure fields=1\n        atom \"d\"\n  frame head=\"after\" body=structure fields=1\n    atom \"2\"\n  atom \"%\"\n  frame head=\"x\" body=structure fields=2\n    frame head=\"f\" body=structure fields=2\n      atom \"a\"\n      Square structure fields=1\n        atom \"b\"\n    structure fields=2\n      atom \"%\"\n      frame head=\"y\" body=structure fields=1\n        atom \"1\"\n  frame head=\"z\" body=structure fields=1\n    atom \"1\"\n",
+      "p0_dump": "structure fields=9\n  frame head=\"top\" body=structure fields=4\n    frame head=\"call\" body=structure fields=1\n      frame head=\"f\" body=structure fields=2\n        atom \"a\"\n        atom \"b\"\n    frame head=\"square\" body=structure fields=1\n      Square structure fields=2\n        atom \"x\"\n        atom \"y\"\n    MIX structure fields=1\n      frame head=\"m\" body=structure fields=1\n        atom \"1\"\n    frame head=\"item\" body=structure fields=1\n      atom \"`a.b`\"\n  frame head=\"doc\" body=structure fields=1\n    atom \"\"alpha {m: 1} beta\\n{) {z}\"\"\n      MIX at 10 structure fields=1\n        frame head=\"m\" body=structure fields=1\n          atom \"1\"\n      MIX at 25 structure fields=1\n        atom \"z\"\n  frame head=\"end\" body=structure fields=1\n    atom \"doc\"\n  frame head=\"a\" body=structure fields=1\n    atom \"1\"\n  frame head=\"b\" body=structure fields=1\n    atom \"\"q{d}e\"\"\n      MIX at 2 structure fields=1\n        atom \"d\"\n  frame head=\"after\" body=structure fields=1\n    atom \"2\"\n  atom \"%\"\n  frame head=\"x\" body=structure fields=2\n    frame head=\"f\" body=structure fields=2\n      atom \"a\"\n      Square structure fields=1\n        atom \"b\"\n    structure fields=2\n      atom \"%\"\n      frame head=\"y\" body=structure fields=1\n        atom \"1\"\n  frame head=\"z\" body=structure fields=1\n    atom \"1\"\n",
+      "original": {
+        "reader_code": 99,
+        "reader_matches": false,
+        "sys_fromLmx": "null",
+        "reader_dump": "REFUSED 99 9:1 form not written yet: a block text or a raw comment\n"
+      },
+      "p0_partition_comparisons": 210,
+      "p0_partition_differences": 0,
+      "follow_up": {
+        "reader_code": 207,
+        "reader_matches": false,
+        "sys_fromLmx": "null",
+        "reader_dump": "REFUSED 207 24:5 an expression that the rules of the operations refuse\n"
+      },
+      "disabled_form_control": {
+        "input_change": "% x: → #x: and % y: → #y: (lines 23-24 only)",
+        "reader_code": 0,
+        "reader_dump": "structure fields=8\n  frame head=\"top\" body=structure fields=4\n    frame head=\"call\" body=structure fields=1\n      frame head=\"f\" body=structure fields=2\n        atom \"a\"\n        atom \"b\"\n    frame head=\"square\" body=structure fields=1\n      Square structure fields=2\n        atom \"x\"\n        atom \"y\"\n    MIX structure fields=1\n      frame head=\"m\" body=structure fields=1\n        atom \"1\"\n    frame head=\"item\" body=structure fields=1\n      atom \"`a.b`\"\n  frame head=\"doc\" body=structure fields=1\n    atom \"\"alpha {m: 1} beta\\n{) {z}\"\"\n      MIX at 6 structure fields=1\n        frame head=\"m\" body=structure fields=1\n          atom \"1\"\n      MIX at 21 structure fields=1\n        atom \"z\"\n  frame head=\"end\" body=structure fields=1\n    atom \"doc\"\n  frame head=\"a\" body=structure fields=1\n    atom \"1\"\n  frame head=\"b\" body=structure fields=1\n    atom \"\"q{d}e\"\"\n      MIX at 1 structure fields=1\n        atom \"d\"\n  frame head=\"after\" body=structure fields=1\n    atom \"2\"\n  frame head=\"#x\" body=structure fields=2\n    frame head=\"f\" body=structure fields=2\n      atom \"a\"\n      Square structure fields=1\n        atom \"b\"\n    structure fields=1\n      frame head=\"#y\" body=structure fields=1\n        atom \"1\"\n  frame head=\"z\" body=structure fields=1\n    atom \"1\"\n"
+      }
+    },
+    {
+      "record": 427,
+      "path": "tests/parser/current/parts_constructs.lmx",
+      "input_sha256": "4acacfa8286b05022b8daede4284850b8845258c493e243b56ee1709d243c951",
+      "mode": 1,
+      "expected_dump": "structure fields=9\n  frame head=\"top\" body=structure fields=4\n    frame head=\"call\" body=structure fields=1\n      frame head=\"f\" body=structure fields=2\n        atom \"a\"\n        atom \"b\"\n    frame head=\"square\" body=structure fields=1\n      Square structure fields=2\n        atom \"x\"\n        atom \"y\"\n    MIX structure fields=1\n      frame head=\"m\" body=structure fields=1\n        atom \"1\"\n    frame head=\"item\" body=structure fields=1\n      atom \"`a.b`\"\n  frame head=\"doc\" body=structure fields=1\n    atom \"\"alpha {m: 1} beta\\n{) {z}\"\"\n      MIX at 9 structure fields=1\n        frame head=\"m\" body=structure fields=1\n          atom \"1\"\n      MIX at 24 structure fields=1\n        atom \"z\"\n  frame head=\"end\" body=structure fields=1\n    atom \"doc\"\n  frame head=\"a\" body=structure fields=1\n    atom \"1\"\n  frame head=\"b\" body=structure fields=1\n    atom \"\"q{d}e\"\"\n      MIX at 1 structure fields=1\n        atom \"d\"\n  frame head=\"after\" body=structure fields=1\n    atom \"2\"\n  atom \"%\"\n  frame head=\"x\" body=structure fields=2\n    frame head=\"f\" body=structure fields=2\n      atom \"a\"\n      Square structure fields=1\n        atom \"b\"\n    structure fields=2\n      atom \"%\"\n      frame head=\"y\" body=structure fields=1\n        atom \"1\"\n  frame head=\"z\" body=structure fields=1\n    atom \"1\"\n",
+      "p0_dump": "structure fields=9\n  frame head=\"top\" body=structure fields=4\n    frame head=\"call\" body=structure fields=1\n      frame head=\"f\" body=structure fields=2\n        atom \"a\"\n        atom \"b\"\n    frame head=\"square\" body=structure fields=1\n      Square structure fields=2\n        atom \"x\"\n        atom \"y\"\n    MIX structure fields=1\n      frame head=\"m\" body=structure fields=1\n        atom \"1\"\n    frame head=\"item\" body=structure fields=1\n      atom \"`a.b`\"\n  frame head=\"doc\" body=structure fields=1\n    atom \"\"alpha {m: 1} beta\\n{) {z}\"\"\n      MIX at 10 structure fields=1\n        frame head=\"m\" body=structure fields=1\n          atom \"1\"\n      MIX at 25 structure fields=1\n        atom \"z\"\n  frame head=\"end\" body=structure fields=1\n    atom \"doc\"\n  frame head=\"a\" body=structure fields=1\n    atom \"1\"\n  frame head=\"b\" body=structure fields=1\n    atom \"\"q{d}e\"\"\n      MIX at 2 structure fields=1\n        atom \"d\"\n  frame head=\"after\" body=structure fields=1\n    atom \"2\"\n  atom \"%\"\n  frame head=\"x\" body=structure fields=2\n    frame head=\"f\" body=structure fields=2\n      atom \"a\"\n      Square structure fields=1\n        atom \"b\"\n    structure fields=2\n      atom \"%\"\n      frame head=\"y\" body=structure fields=1\n        atom \"1\"\n  frame head=\"z\" body=structure fields=1\n    atom \"1\"\n",
+      "original": {
+        "reader_code": 99,
+        "reader_matches": false,
+        "sys_fromLmx": "null",
+        "reader_dump": "REFUSED 99 9:1 form not written yet: a block text or a raw comment\n"
+      },
+      "p0_partition_comparisons": 210,
+      "p0_partition_differences": 0,
+      "follow_up": {
+        "reader_code": 207,
+        "reader_matches": false,
+        "sys_fromLmx": "null",
+        "reader_dump": "REFUSED 207 24:5 an expression that the rules of the operations refuse\n"
+      },
+      "disabled_form_control": {
+        "input_change": "% x: → #x: and % y: → #y: (lines 23-24 only)",
+        "reader_code": 0,
+        "reader_dump": "structure fields=8\n  frame head=\"top\" body=structure fields=4\n    frame head=\"call\" body=structure fields=1\n      frame head=\"f\" body=structure fields=2\n        atom \"a\"\n        atom \"b\"\n    frame head=\"square\" body=structure fields=1\n      Square structure fields=2\n        atom \"x\"\n        atom \"y\"\n    MIX structure fields=1\n      frame head=\"m\" body=structure fields=1\n        atom \"1\"\n    frame head=\"item\" body=structure fields=1\n      atom \"`a.b`\"\n  frame head=\"doc\" body=structure fields=1\n    atom \"\"alpha {m: 1} beta\\n{) {z}\"\"\n      MIX at 6 structure fields=1\n        frame head=\"m\" body=structure fields=1\n          atom \"1\"\n      MIX at 21 structure fields=1\n        atom \"z\"\n  frame head=\"end\" body=structure fields=1\n    atom \"doc\"\n  frame head=\"a\" body=structure fields=1\n    atom \"1\"\n  frame head=\"b\" body=structure fields=1\n    atom \"\"q{d}e\"\"\n      MIX at 1 structure fields=1\n        atom \"d\"\n  frame head=\"after\" body=structure fields=1\n    atom \"2\"\n  frame head=\"#x\" body=structure fields=2\n    frame head=\"f\" body=structure fields=2\n      atom \"a\"\n      Square structure fields=1\n        atom \"b\"\n    structure fields=1\n      frame head=\"#y\" body=structure fields=1\n        atom \"1\"\n  frame head=\"z\" body=structure fields=1\n    atom \"1\"\n"
+      }
+    },
+    {
+      "record": 428,
+      "path": "tests/parser/current/parts_constructs.lmx",
+      "input_sha256": "4acacfa8286b05022b8daede4284850b8845258c493e243b56ee1709d243c951",
+      "mode": 1,
+      "expected_dump": "structure fields=9\n  frame head=\"top\" body=structure fields=4\n    frame head=\"call\" body=structure fields=1\n      frame head=\"f\" body=structure fields=2\n        atom \"a\"\n        atom \"b\"\n    frame head=\"square\" body=structure fields=1\n      Square structure fields=2\n        atom \"x\"\n        atom \"y\"\n    MIX structure fields=1\n      frame head=\"m\" body=structure fields=1\n        atom \"1\"\n    frame head=\"item\" body=structure fields=1\n      atom \"`a.b`\"\n  frame head=\"doc\" body=structure fields=1\n    atom \"\"alpha {m: 1} beta\\n{) {z}\"\"\n      MIX at 9 structure fields=1\n        frame head=\"m\" body=structure fields=1\n          atom \"1\"\n      MIX at 24 structure fields=1\n        atom \"z\"\n  frame head=\"end\" body=structure fields=1\n    atom \"doc\"\n  frame head=\"a\" body=structure fields=1\n    atom \"1\"\n  frame head=\"b\" body=structure fields=1\n    atom \"\"q{d}e\"\"\n      MIX at 1 structure fields=1\n        atom \"d\"\n  frame head=\"after\" body=structure fields=1\n    atom \"2\"\n  atom \"%\"\n  frame head=\"x\" body=structure fields=2\n    frame head=\"f\" body=structure fields=2\n      atom \"a\"\n      Square structure fields=1\n        atom \"b\"\n    structure fields=2\n      atom \"%\"\n      frame head=\"y\" body=structure fields=1\n        atom \"1\"\n  frame head=\"z\" body=structure fields=1\n    atom \"1\"\n",
+      "p0_dump": "structure fields=9\n  frame head=\"top\" body=structure fields=4\n    frame head=\"call\" body=structure fields=1\n      frame head=\"f\" body=structure fields=2\n        atom \"a\"\n        atom \"b\"\n    frame head=\"square\" body=structure fields=1\n      Square structure fields=2\n        atom \"x\"\n        atom \"y\"\n    MIX structure fields=1\n      frame head=\"m\" body=structure fields=1\n        atom \"1\"\n    frame head=\"item\" body=structure fields=1\n      atom \"`a.b`\"\n  frame head=\"doc\" body=structure fields=1\n    atom \"\"alpha {m: 1} beta\\n{) {z}\"\"\n      MIX at 10 structure fields=1\n        frame head=\"m\" body=structure fields=1\n          atom \"1\"\n      MIX at 25 structure fields=1\n        atom \"z\"\n  frame head=\"end\" body=structure fields=1\n    atom \"doc\"\n  frame head=\"a\" body=structure fields=1\n    atom \"1\"\n  frame head=\"b\" body=structure fields=1\n    atom \"\"q{d}e\"\"\n      MIX at 2 structure fields=1\n        atom \"d\"\n  frame head=\"after\" body=structure fields=1\n    atom \"2\"\n  atom \"%\"\n  frame head=\"x\" body=structure fields=2\n    frame head=\"f\" body=structure fields=2\n      atom \"a\"\n      Square structure fields=1\n        atom \"b\"\n    structure fields=2\n      atom \"%\"\n      frame head=\"y\" body=structure fields=1\n        atom \"1\"\n  frame head=\"z\" body=structure fields=1\n    atom \"1\"\n",
+      "original": {
+        "reader_code": 99,
+        "reader_matches": false,
+        "sys_fromLmx": "null",
+        "reader_dump": "REFUSED 99 9:1 form not written yet: a block text or a raw comment\n"
+      },
+      "p0_partition_comparisons": 210,
+      "p0_partition_differences": 0,
+      "follow_up": {
+        "reader_code": 207,
+        "reader_matches": false,
+        "sys_fromLmx": "null",
+        "reader_dump": "REFUSED 207 24:5 an expression that the rules of the operations refuse\n"
+      },
+      "disabled_form_control": {
+        "input_change": "% x: → #x: and % y: → #y: (lines 23-24 only)",
+        "reader_code": 0,
+        "reader_dump": "structure fields=8\n  frame head=\"top\" body=structure fields=4\n    frame head=\"call\" body=structure fields=1\n      frame head=\"f\" body=structure fields=2\n        atom \"a\"\n        atom \"b\"\n    frame head=\"square\" body=structure fields=1\n      Square structure fields=2\n        atom \"x\"\n        atom \"y\"\n    MIX structure fields=1\n      frame head=\"m\" body=structure fields=1\n        atom \"1\"\n    frame head=\"item\" body=structure fields=1\n      atom \"`a.b`\"\n  frame head=\"doc\" body=structure fields=1\n    atom \"\"alpha {m: 1} beta\\n{) {z}\"\"\n      MIX at 6 structure fields=1\n        frame head=\"m\" body=structure fields=1\n          atom \"1\"\n      MIX at 21 structure fields=1\n        atom \"z\"\n  frame head=\"end\" body=structure fields=1\n    atom \"doc\"\n  frame head=\"a\" body=structure fields=1\n    atom \"1\"\n  frame head=\"b\" body=structure fields=1\n    atom \"\"q{d}e\"\"\n      MIX at 1 structure fields=1\n        atom \"d\"\n  frame head=\"after\" body=structure fields=1\n    atom \"2\"\n  frame head=\"#x\" body=structure fields=2\n    frame head=\"f\" body=structure fields=2\n      atom \"a\"\n      Square structure fields=1\n        atom \"b\"\n    structure fields=1\n      frame head=\"#y\" body=structure fields=1\n        atom \"1\"\n  frame head=\"z\" body=structure fields=1\n    atom \"1\"\n"
+      }
+    },
+    {
+      "record": 429,
+      "path": "tests/parser/current/parts_tokens.lmx",
+      "input_sha256": "2919e8cb28356bc45a9065fb13d83955378088f369b7a4b00eb974c0bcaeacd6",
+      "mode": 1,
+      "expected_dump": "structure fields=10\n  frame head=\"x\" body=structure fields=1\n    atom \"`a.b`\"\n  frame head=\"y\" body=structure fields=1\n    atom \"\"M🙂{a}\"\"\n      MIX at 2 structure fields=1\n        atom \"a\"\n  frame head=\"c\" body=structure fields=1\n    atom \"\"a\\\"b{d}e\"\"\n      MIX at 3 structure fields=1\n        atom \"d\"\n  frame head=\"d\" body=structure fields=1\n    atom \"`a``b`\"\n  frame head=\"e\" body=structure fields=1\n    atom \"'q'\"\n  frame head=\"f\" body=structure fields=1\n    atom \"L\"g\"\"\n  frame head=\"g\" body=structure fields=1\n    atom \"\"py ( ) [ ] string\"\"\n  frame head=\"long\" body=structure fields=1\n    atom \"\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa(z)\"\"\n  frame head=\"name\" body=structure fields=1\n    atom \"`aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb`\"\n  frame head=\"h\" body=structure fields=1\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+      "p0_dump": "structure fields=10\n  frame head=\"x\" body=structure fields=1\n    atom \"`a.b`\"\n  frame head=\"y\" body=structure fields=1\n    atom \"\"M🙂{a}\"\"\n      MIX at 3 structure fields=1\n        atom \"a\"\n  frame head=\"c\" body=structure fields=1\n    atom \"\"a\\\"b{d}e\"\"\n      MIX at 5 structure fields=1\n        atom \"d\"\n  frame head=\"d\" body=structure fields=1\n    atom \"`a``b`\"\n  frame head=\"e\" body=structure fields=1\n    atom \"'q'\"\n  frame head=\"f\" body=structure fields=1\n    atom \"L\"g\"\"\n  frame head=\"g\" body=structure fields=1\n    atom \"\"py ( ) [ ] string\"\"\n  frame head=\"longText\" body=structure fields=1\n    atom \"\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa(z)\"\"\n  frame head=\"name\" body=structure fields=1\n    atom \"`aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb`\"\n  frame head=\"h\" body=structure fields=1\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": false,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=10\n  frame head=\"x\" body=structure fields=1\n    atom \"`a.b`\"\n  frame head=\"y\" body=structure fields=1\n    atom \"\"M🙂{a}\"\"\n      MIX at 2 structure fields=1\n        atom \"a\"\n  frame head=\"c\" body=structure fields=1\n    atom \"\"a\\\"b{d}e\"\"\n      MIX at 3 structure fields=1\n        atom \"d\"\n  frame head=\"d\" body=structure fields=1\n    atom \"`a``b`\"\n  frame head=\"e\" body=structure fields=1\n    atom \"'q'\"\n  frame head=\"f\" body=structure fields=1\n    atom \"L\"g\"\"\n  frame head=\"g\" body=structure fields=1\n    atom \"\"py ( ) [ ] string\"\"\n  frame head=\"longText\" body=structure fields=1\n    atom \"\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa(z)\"\"\n  frame head=\"name\" body=structure fields=1\n    atom \"`aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb`\"\n  frame head=\"h\" body=structure fields=1\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n"
+      },
+      "p0_partition_comparisons": 459,
+      "p0_partition_differences": 0,
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 430,
+      "path": "tests/parser/current/parts_tokens.lmx",
+      "input_sha256": "2919e8cb28356bc45a9065fb13d83955378088f369b7a4b00eb974c0bcaeacd6",
+      "mode": 1,
+      "expected_dump": "structure fields=10\n  frame head=\"x\" body=structure fields=1\n    atom \"`a.b`\"\n  frame head=\"y\" body=structure fields=1\n    atom \"\"M🙂{a}\"\"\n      MIX at 2 structure fields=1\n        atom \"a\"\n  frame head=\"c\" body=structure fields=1\n    atom \"\"a\\\"b{d}e\"\"\n      MIX at 3 structure fields=1\n        atom \"d\"\n  frame head=\"d\" body=structure fields=1\n    atom \"`a``b`\"\n  frame head=\"e\" body=structure fields=1\n    atom \"'q'\"\n  frame head=\"f\" body=structure fields=1\n    atom \"L\"g\"\"\n  frame head=\"g\" body=structure fields=1\n    atom \"\"py ( ) [ ] string\"\"\n  frame head=\"long\" body=structure fields=1\n    atom \"\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa(z)\"\"\n  frame head=\"name\" body=structure fields=1\n    atom \"`aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb`\"\n  frame head=\"h\" body=structure fields=1\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+      "p0_dump": "structure fields=10\n  frame head=\"x\" body=structure fields=1\n    atom \"`a.b`\"\n  frame head=\"y\" body=structure fields=1\n    atom \"\"M🙂{a}\"\"\n      MIX at 3 structure fields=1\n        atom \"a\"\n  frame head=\"c\" body=structure fields=1\n    atom \"\"a\\\"b{d}e\"\"\n      MIX at 5 structure fields=1\n        atom \"d\"\n  frame head=\"d\" body=structure fields=1\n    atom \"`a``b`\"\n  frame head=\"e\" body=structure fields=1\n    atom \"'q'\"\n  frame head=\"f\" body=structure fields=1\n    atom \"L\"g\"\"\n  frame head=\"g\" body=structure fields=1\n    atom \"\"py ( ) [ ] string\"\"\n  frame head=\"longText\" body=structure fields=1\n    atom \"\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa(z)\"\"\n  frame head=\"name\" body=structure fields=1\n    atom \"`aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb`\"\n  frame head=\"h\" body=structure fields=1\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": false,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=10\n  frame head=\"x\" body=structure fields=1\n    atom \"`a.b`\"\n  frame head=\"y\" body=structure fields=1\n    atom \"\"M🙂{a}\"\"\n      MIX at 2 structure fields=1\n        atom \"a\"\n  frame head=\"c\" body=structure fields=1\n    atom \"\"a\\\"b{d}e\"\"\n      MIX at 3 structure fields=1\n        atom \"d\"\n  frame head=\"d\" body=structure fields=1\n    atom \"`a``b`\"\n  frame head=\"e\" body=structure fields=1\n    atom \"'q'\"\n  frame head=\"f\" body=structure fields=1\n    atom \"L\"g\"\"\n  frame head=\"g\" body=structure fields=1\n    atom \"\"py ( ) [ ] string\"\"\n  frame head=\"longText\" body=structure fields=1\n    atom \"\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa(z)\"\"\n  frame head=\"name\" body=structure fields=1\n    atom \"`aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb`\"\n  frame head=\"h\" body=structure fields=1\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n"
+      },
+      "p0_partition_comparisons": 459,
+      "p0_partition_differences": 0,
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 529,
+      "path": "tests/parser/current/mix_marks_chars.lmx",
+      "input_sha256": "88af9c00d0b949ba886ad46939fcc39a2c0226cf9d8d68342bb7387ddddebe8e",
+      "mode": 0,
+      "expected_dump": "structure fields=3\n  frame head=\"x\" body=structure fields=1\n    atom \"\"é{a: 1}\"\"\n      MIX at 1 structure fields=1\n        frame head=\"a\" body=structure fields=1\n          atom \"1\"\n  frame head=\"y\" body=structure fields=1\n    atom \"\"\\\"{b}\"\"\n      MIX at 1 structure fields=1\n        atom \"b\"\n  frame head=\"z\" body=structure fields=1\n    atom \"\"ab{c}de\"\"\n      MIX at 2 structure fields=1\n        atom \"c\"\n",
+      "p0_dump": "structure fields=3\n  frame head=\"x\" body=structure fields=1\n    atom \"\"é{a: 1}\"\"\n      MIX at 2 structure fields=1\n        frame head=\"a\" body=structure fields=1\n          atom \"1\"\n  frame head=\"y\" body=structure fields=1\n    atom \"\"\\\"{b}\"\"\n      MIX at 3 structure fields=1\n        atom \"b\"\n  frame head=\"z\" body=structure fields=1\n    atom \"\"ab{c}de\"\"\n      MIX at 3 structure fields=1\n        atom \"c\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=3\n  frame head=\"x\" body=structure fields=1\n    atom \"\"é{a: 1}\"\"\n      MIX at 1 structure fields=1\n        frame head=\"a\" body=structure fields=1\n          atom \"1\"\n  frame head=\"y\" body=structure fields=1\n    atom \"\"\\\"{b}\"\"\n      MIX at 1 structure fields=1\n        atom \"b\"\n  frame head=\"z\" body=structure fields=1\n    atom \"\"ab{c}de\"\"\n      MIX at 2 structure fields=1\n        atom \"c\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 530,
+      "path": "tests/parser/current/mix_marks_chars.lmx",
+      "input_sha256": "88af9c00d0b949ba886ad46939fcc39a2c0226cf9d8d68342bb7387ddddebe8e",
+      "mode": 0,
+      "expected_dump": "structure fields=3\n  frame head=\"x\" body=structure fields=1\n    atom \"\"é{a: 1}\"\"\n      MIX at 1 structure fields=1\n        frame head=\"a\" body=structure fields=1\n          atom \"1\"\n  frame head=\"y\" body=structure fields=1\n    atom \"\"\\\"{b}\"\"\n      MIX at 1 structure fields=1\n        atom \"b\"\n  frame head=\"z\" body=structure fields=1\n    atom \"\"ab{c}de\"\"\n      MIX at 2 structure fields=1\n        atom \"c\"\n",
+      "p0_dump": "structure fields=3\n  frame head=\"x\" body=structure fields=1\n    atom \"\"é{a: 1}\"\"\n      MIX at 2 structure fields=1\n        frame head=\"a\" body=structure fields=1\n          atom \"1\"\n  frame head=\"y\" body=structure fields=1\n    atom \"\"\\\"{b}\"\"\n      MIX at 3 structure fields=1\n        atom \"b\"\n  frame head=\"z\" body=structure fields=1\n    atom \"\"ab{c}de\"\"\n      MIX at 3 structure fields=1\n        atom \"c\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=3\n  frame head=\"x\" body=structure fields=1\n    atom \"\"é{a: 1}\"\"\n      MIX at 1 structure fields=1\n        frame head=\"a\" body=structure fields=1\n          atom \"1\"\n  frame head=\"y\" body=structure fields=1\n    atom \"\"\\\"{b}\"\"\n      MIX at 1 structure fields=1\n        atom \"b\"\n  frame head=\"z\" body=structure fields=1\n    atom \"\"ab{c}de\"\"\n      MIX at 2 structure fields=1\n        atom \"c\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 531,
+      "path": "tests/parser/current/mix_marks_chars.lmx",
+      "input_sha256": "88af9c00d0b949ba886ad46939fcc39a2c0226cf9d8d68342bb7387ddddebe8e",
+      "mode": 0,
+      "expected_dump": "structure fields=3\n  frame head=\"x\" body=structure fields=1\n    atom \"\"é{a: 1}\"\"\n      MIX at 1 structure fields=1\n        frame head=\"a\" body=structure fields=1\n          atom \"1\"\n  frame head=\"y\" body=structure fields=1\n    atom \"\"\\\"{b}\"\"\n      MIX at 1 structure fields=1\n        atom \"b\"\n  frame head=\"z\" body=structure fields=1\n    atom \"\"ab{c}de\"\"\n      MIX at 2 structure fields=1\n        atom \"c\"\n",
+      "p0_dump": "structure fields=3\n  frame head=\"x\" body=structure fields=1\n    atom \"\"é{a: 1}\"\"\n      MIX at 2 structure fields=1\n        frame head=\"a\" body=structure fields=1\n          atom \"1\"\n  frame head=\"y\" body=structure fields=1\n    atom \"\"\\\"{b}\"\"\n      MIX at 3 structure fields=1\n        atom \"b\"\n  frame head=\"z\" body=structure fields=1\n    atom \"\"ab{c}de\"\"\n      MIX at 3 structure fields=1\n        atom \"c\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=3\n  frame head=\"x\" body=structure fields=1\n    atom \"\"é{a: 1}\"\"\n      MIX at 1 structure fields=1\n        frame head=\"a\" body=structure fields=1\n          atom \"1\"\n  frame head=\"y\" body=structure fields=1\n    atom \"\"\\\"{b}\"\"\n      MIX at 1 structure fields=1\n        atom \"b\"\n  frame head=\"z\" body=structure fields=1\n    atom \"\"ab{c}de\"\"\n      MIX at 2 structure fields=1\n        atom \"c\"\n"
+      },
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 774,
+      "path": "tests/parser/current/spacing5_sq_6.lmx",
+      "input_sha256": "5e4e37c0a25d989ae5b02e40a0b63d49f820f43ccd0e54d9fbf285c9c6cff217",
+      "mode": 0,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"\\\"\n    Square structure fields=2\n      atom \"i\"\n      atom \"]b\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"a\"\n    atom \"\\\"\n    structure fields=1\n      atom \"i\"\n    atom \"b\"\n",
+      "original": {
+        "reader_code": 99,
+        "reader_matches": false,
+        "sys_fromLmx": "null",
+        "reader_dump": "REFUSED 99 1:9 form not written yet: a word glued after a closing bracket\n"
+      },
+      "catalogue": 48,
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 974,
+      "path": "tests/parser/current/levels_mix_string_mark_comment.lmx",
+      "input_sha256": "0135adf6c6946d78b5bc8a50f6e8cd236fb8b92d41e6dcf98ec607458d945427",
+      "mode": 1,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"text {# a comment inside the string} more\"\"\n      MIX at 5 structure fields=0\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"text {# a comment inside the string} more\"\"\n      MIX at 6 structure fields=0\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"text {# a comment inside the string} more\"\"\n      MIX at 5 structure fields=0\n"
+      },
+      "p0_partition_comparisons": 50,
+      "p0_partition_differences": 0,
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 975,
+      "path": "tests/parser/current/levels_mix_string_mark_plain.lmx",
+      "input_sha256": "cb6b56bfc75b55ee4264aedfdecb0befbc3e16721d2ee5d39aff1a586fdccc09",
+      "mode": 1,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"keep {mark} inside string\"\"\n      MIX at 5 structure fields=1\n        atom \"mark\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"keep {mark} inside string\"\"\n      MIX at 6 structure fields=1\n        atom \"mark\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"keep {mark} inside string\"\"\n      MIX at 5 structure fields=1\n        atom \"mark\"\n"
+      },
+      "p0_partition_comparisons": 34,
+      "p0_partition_differences": 0,
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 976,
+      "path": "tests/parser/current/levels_mix_string_mark_head.lmx",
+      "input_sha256": "19990725233cfeff5ee424ae551fc8bda365291ccb2bdbacfb50056080ef2f8c",
+      "mode": 1,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"keep {color: red} inside\"\"\n      MIX at 5 structure fields=1\n        frame head=\"color\" body=structure fields=1\n          atom \"red\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"keep {color: red} inside\"\"\n      MIX at 6 structure fields=1\n        frame head=\"color\" body=structure fields=1\n          atom \"red\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"keep {color: red} inside\"\"\n      MIX at 5 structure fields=1\n        frame head=\"color\" body=structure fields=1\n          atom \"red\"\n"
+      },
+      "p0_partition_comparisons": 33,
+      "p0_partition_differences": 0,
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 977,
+      "path": "tests/parser/current/levels_mix_string_mark_end.lmx",
+      "input_sha256": "ac1ac539ffff29f1e1b63621f40f6e7a93210708bd430ddbc7b325117372f1c2",
+      "mode": 1,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {end: red} b\"\"\n      MIX at 2 structure fields=1\n        frame head=\"end\" body=structure fields=1\n          atom \"red\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {end: red} b\"\"\n      MIX at 3 structure fields=1\n        frame head=\"end\" body=structure fields=1\n          atom \"red\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {end: red} b\"\"\n      MIX at 2 structure fields=1\n        frame head=\"end\" body=structure fields=1\n          atom \"red\"\n"
+      },
+      "p0_partition_comparisons": 23,
+      "p0_partition_differences": 0,
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 978,
+      "path": "tests/parser/current/levels_mix_string_mark_two.lmx",
+      "input_sha256": "41847e8dce67caa594c17e197592ba74989ab07dae480012b6818c1eeed11e76",
+      "mode": 1,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {m} b {n} c\"\"\n      MIX at 2 structure fields=1\n        atom \"m\"\n      MIX at 8 structure fields=1\n        atom \"n\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {m} b {n} c\"\"\n      MIX at 3 structure fields=1\n        atom \"m\"\n      MIX at 9 structure fields=1\n        atom \"n\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {m} b {n} c\"\"\n      MIX at 2 structure fields=1\n        atom \"m\"\n      MIX at 8 structure fields=1\n        atom \"n\"\n"
+      },
+      "p0_partition_comparisons": 22,
+      "p0_partition_differences": 0,
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 979,
+      "path": "tests/parser/current/levels_mix_string_mark_nested.lmx",
+      "input_sha256": "4a5c1a096e040fa3e3bf5669e6cd2bfee126a166949b147f87a8292deb5b1303",
+      "mode": 1,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {outer {inner} more} b\"\"\n      MIX at 2 structure fields=3\n        atom \"outer\"\n        MIX structure fields=1\n          atom \"inner\"\n        atom \"more\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {outer {inner} more} b\"\"\n      MIX at 3 structure fields=3\n        atom \"outer\"\n        MIX structure fields=1\n          atom \"inner\"\n        atom \"more\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {outer {inner} more} b\"\"\n      MIX at 2 structure fields=3\n        atom \"outer\"\n        MIX structure fields=1\n          atom \"inner\"\n        atom \"more\"\n"
+      },
+      "p0_partition_comparisons": 33,
+      "p0_partition_differences": 0,
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 980,
+      "path": "tests/parser/current/levels_mix_string_broken_close.lmx",
+      "input_sha256": "dcdaa570fe4882b417882e539b3a35e813027889e759f8692e34810848ca346a",
+      "mode": 1,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {broken mix}} b\"\"\n      MIX at 2 structure fields=2\n        atom \"broken\"\n        atom \"mix\"\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {broken mix}} b\"\"\n      MIX at 3 structure fields=2\n        atom \"broken\"\n        atom \"mix\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {broken mix}} b\"\"\n      MIX at 2 structure fields=2\n        atom \"broken\"\n        atom \"mix\"\n"
+      },
+      "p0_partition_comparisons": 26,
+      "p0_partition_differences": 0,
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 983,
+      "path": "tests/parser/current/levels_mix_string_author.lmx",
+      "input_sha256": "f9f31a971e370654fbf7dc2dcd20e4e3c36e1961f53287b1a09f0a7d77479852",
+      "mode": 1,
+      "expected_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"это {# mix внутри строки } а тут {битый MIX который падает {)} до кавычки}} \"\"\n      MIX at 4 structure fields=0\n",
+      "p0_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"это {# mix внутри строки } а тут {битый MIX который падает {)} до кавычки}} \"\"\n      MIX at 5 structure fields=0\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"это {# mix внутри строки } а тут {битый MIX который падает {)} до кавычки}} \"\"\n      MIX at 4 structure fields=0\n"
+      },
+      "p0_partition_comparisons": 131,
+      "p0_partition_differences": 0,
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 1017,
+      "path": "tests/parser/current/levels_colon_compact_then_sign.lmx",
+      "input_sha256": "ef51b239760562f8a8d0fb8e0a48743e047e8a533e9995d71dd00fbada6468bd",
+      "mode": 1,
+      "expected_dump": "structure fields=2\n  frame head=\"int\" body=structure fields=2\n    atom \"n\"\n    atom \"0\"\n  frame head=\":=\" body=structure fields=2\n    frame head=\"var@\" body=structure fields=1\n      atom \"p\"\n    atom \"m\"\n",
+      "p0_dump": "structure fields=4\n  frame head=\"int\" body=structure fields=2\n    atom \"n\"\n    atom \"0\"\n  atom \"p@\"\n  atom \":=\"\n  atom \"m\"\n",
+      "original": {
+        "reader_code": 0,
+        "reader_matches": true,
+        "sys_fromLmx": "same_dump_as_reader",
+        "reader_dump": "structure fields=2\n  frame head=\"int\" body=structure fields=2\n    atom \"n\"\n    atom \"0\"\n  frame head=\":=\" body=structure fields=2\n    frame head=\"var@\" body=structure fields=1\n      atom \"p\"\n    atom \"m\"\n"
+      },
+      "p0_partition_comparisons": 20,
+      "p0_partition_differences": 0,
+      "follow_up": {
+        "same_as_original": true
+      }
+    },
+    {
+      "record": 1093,
+      "path": "tests/parser/current/levels_mix_word_mark_before_step.lmx",
+      "input_sha256": "be0aeea3793a36354ae9fe30378cc62d4539c1759c43ad1f5155efc8d7ec9b07",
+      "mode": 1,
+      "expected_dump": "structure fields=4\n  atom \"a\"\n  MIX structure fields=1\n    atom \"m\"\n  atom \"\\\"\n  atom \"b\"\n",
+      "p0_dump": "structure fields=1\n  atom \"ab@\"\n",
+      "original": {
+        "reader_code": 99,
+        "reader_matches": false,
+        "sys_fromLmx": "null",
+        "reader_dump": "REFUSED 99 1:1 form not written yet: a word with an @ or a Mix mark inside it\n"
+      },
+      "p0_partition_comparisons": 10,
+      "p0_partition_differences": 0,
+      "follow_up": {
+        "same_as_original": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+--- a/tools/lmx_dev/daily_wsl.sh
++++ b/tools/lmx_dev/daily_wsl.sh
+@@ -153,6 +153,16 @@
+         say "- the form gate: not run, no layout"
+     fi
+ 
++    # 6. the examples of the site: every lmx block of html/**/*.en.md through the native checker of the cycle, in one start;
++    # one line for the site, and the refused blocks by file and line (report only: a refusal does not make the day red)
++    examples="$W/examples.txt"
++    python3 "$CLONE/tools/lmx_dev/site_examples.py" --clone "$CLONE" --binary /opt/apps/lmx-syntax/syntax_check_kernel3 \
++        --pin "$CLONE/build/lmx_dev/syntax_check_kernel3.pin.json" > "$examples" 2>&1
++    examples_code=$?
++    say "- $(head -n 1 "$examples")"
++    tail -n +2 "$examples" | while read -r line; do say "    - $line"; done
++    [ "$examples_code" = 0 ] || say "    - the examples step exits $examples_code (its line above says why)"
++
+     say ""
+     if [ $green = 1 ] && [ $ready = 1 ]; then
+         rm -rf "$RESULTS/ready.new" && mkdir -p "$RESULTS/ready.new" && cp "$W/laid2/lmx.c" "$RESULTS/ready.new/lmx.c" && cp -r "$W/src" "$RESULTS/ready.new/src" && echo "$commit" > "$RESULTS/ready.new/COMMIT" || { say "the ready C is not kept"; return 2; }

@@ -1,0 +1,1 @@
+doc_examples	doc_examples.lm2	DocExamplesCheck\run	0	every ```lmx block of html/LMX_grammar.en.md and html/LMX_semantics.en.md through the Reader: red for a refusal and for a not written yet form that tests/not-written.lm2 does not list; exit 0 where a page is not in the tree

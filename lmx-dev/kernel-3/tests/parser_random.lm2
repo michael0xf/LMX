@@ -1679,25 +1679,28 @@ ParserRandomCheck:
                 if: style != 1U
                     word\run(1U)
         ---
-        # 1.3 and NS-46: a point directly before a digit starts a number. .5 is 0.5, .25 is 0.25 and .5e3 is 500, which the
-        # dump writes as 5e+02 (the %g form of the value)
+        # 1.3 and NS-46: a point directly before a digit starts a number. .5, .25 and .5e3 are named by their spelling as
+        # written (html/LMX_semantics.en.md:199), so the dump writes each one as it is written
         dotnumber:
             run:
                 spelled :size_t pick\value(3U)
                 num_end := 0U
                 if: spelled = 0U
                     text_str\add(".5")
-                    dump_str\add("0.5")
+                    dump_str\add(".5")
                 if: spelled = 1U
                     text_str\add(".25")
-                    dump_str\add("0.25")
+                    dump_str\add(".25")
                 if: spelled = 2U
                     text_str\add(".5e3")
-                    dump_str\add("5e+02")
+                    dump_str\add(".5e3")
         ---
         numspell:
             vertical :size_t
             run:
+                # 1.3 and :199: a free numeral is named by its spelling as written, so its dump is its text: the start of the text and of the dump
+                num_text_at :size_t text_used
+                num_dump_at :size_t dump_used
                 # 1.3 and graph_dump.lm2: a number is a typed record, and the dump prints it in the printer's form (literal:
                 # the suffix of its TYPE, value_radix; floating_type). TYPE by the C99 model: an integer without a suffix is int
                 # when it fits; u is uint, UL ulong, ll longlong, ULL ulonglong; a floating constant is double without a suffix,
@@ -1908,6 +1911,9 @@ ParserRandomCheck:
                         text_byte\add((cast: (char) (48U + wide_value)))
                         wide_digit := wide_digit + 1U
                     dump_slice\add(wide_at, text_used - wide_at)
+                # 1.3 and :199: the dump of a free numeral is its spelling as written; the canonical digits written above are dropped
+                dump_used := num_dump_at
+                dump_slice\add(num_text_at, text_used - num_text_at)
         ---
         # the digits of a value in a radix, lowercase, without leading zeros (graph_dump.lm2, value_radix; zero is one digit)
         radix_text:

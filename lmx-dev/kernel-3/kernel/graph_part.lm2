@@ -68,6 +68,11 @@ GraphPart:
                         # a longer path goes on through a cell that is no Structure: the places and the graph are not of one unit
                         if: reach = 2
                             return: 0
+                        # THE PART IS CLOSED: a cell that points at another is not carried, the target may stand outside the part and the
+                        # copy would hold it whole or the address of this build. A null pointer points at nothing
+                        if: GraphPart\arena_cell_to_int\closed(arena child) = 0
+                            Platform\text\line("the part of a graph: a place holds a pointer, or a record that may point, whose target is not in the part")
+                            return: 0
                         if: Types\item\bytes(kind) = 0U
                             into[index] := Records\arena_description\fresh(arena kind)
                         else:
@@ -79,6 +84,28 @@ GraphPart:
                         return: 0
                 index := index + 1U
             return: made
+    ---
+    arena_cell_to_int:
+        arena :@KernelArena
+        cell :@byte
+        return: int
+        # 1 where a cell that is no Structure points at nothing: a record of no bytes, a number, an Array of numbers, a null pointer
+        closed:
+            type :@KernelLmx Records\value\type_of(cell)
+            if: Types\item\bytes(type) = 0U
+                return: 1
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            if: fields\family = Types\arena_to_ref_lmx\pointer(arena)
+                if: (cast: (@@) cell)@ = 0
+                    return: 1
+                return: 0
+            if: fields\family = Types\arena_to_ref_lmx\characters(arena)
+                element :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+                element_fields :@KernelTypeFields (cast: (@KernelTypeFields) element\storage)
+                fields := element_fields
+            if: GraphTool\kind\command(GraphTool\arena_item\kind(arena fields\family)) >= 0
+                return: 1
+            return: 0
     ---
     numbers_starts_lengths_count_depth:
         numbers :@size_t

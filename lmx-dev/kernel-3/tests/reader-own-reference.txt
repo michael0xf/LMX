@@ -1246,3 +1246,83 @@ structure fields=1
   frame head="int" body=structure fields=2
     atom "x"
     atom "5"
+== colon_04_ternary_in_field 13 149 0
+x: c ? a : b
+structure fields=1
+  frame head="x" body=structure fields=1
+    frame head="?:" body=structure fields=3
+      atom "c"
+      atom "a"
+      atom "b"
+== colon_e3_declaration_with_operation 13 149 0
+x :int a + b
+structure fields=1
+  frame head="x" body=structure fields=2
+    atom ":int"
+    frame head="+" body=structure fields=2
+      atom "a"
+      atom "b"
+== colon_e4_declaration_with_call 12 134 0
+x :int f(a)
+structure fields=1
+  frame head="x" body=structure fields=2
+    atom ":int"
+    frame head="f" body=structure fields=1
+      atom "a"
+== colon_e5_declaration_folded_value 15 88 0
+x :int (2 * 3)
+structure fields=1
+  frame head="int" body=structure fields=2
+    atom "x"
+    atom "6"
+== colon_e13_semicolon_declarations 33 171 0
+static :int 1; expression :int 2
+structure fields=2
+  frame head="int" body=structure fields=2
+    atom "static"
+    atom "1"
+  frame head="int" body=structure fields=2
+    atom "expression"
+    atom "2"
+== colon_e14_const_pointer_declaration 19 129 0
+const: text :@char
+structure fields=1
+  frame head="const" body=structure fields=1
+    frame head="@char" body=structure fields=1
+      atom "text"
+== colon_e1_pointer_declaration_and_path_assignment 42 229 0
+pages :@KernelPages
+pages := arena\\pages
+structure fields=2
+  frame head="pages" body=structure fields=1
+    atom ":@KernelPages"
+  frame head=":=" body=structure fields=2
+    atom "pages"
+    frame head="\" body=structure fields=2
+      atom "arena"
+      atom "pages"
+== colon_e2_backslash_at_line_start 18 201 0
+n :int 0
+\\p := m
+structure fields=2
+  frame head="int" body=structure fields=2
+    atom "n"
+    atom "0"
+  frame head=":=" body=structure fields=2
+    frame head="\" body=structure fields=1
+      atom "p"
+    atom "m"
+== colon_e8_square_of_declarations 33 252 0
+D: [
+    x :int 4
+    y :int 2
+]
+structure fields=1
+  frame head="D" body=structure fields=1
+    Square structure fields=2
+      frame head="int" body=structure fields=2
+        atom "x"
+        atom "4"
+      frame head="int" body=structure fields=2
+        atom "y"
+        atom "2"

@@ -695,7 +695,7 @@ probe:
 list code
   (+ a<int> -0.5<double>)<double>
 text lm_s\formal_0 + -0.5
-== floating_exponent 643 49
+== floating_exponent 643 46
 Rec:
     m :int 1
     wide :long 2L
@@ -740,7 +740,7 @@ probe:
     run:
         r * 1e3
 list code
-  (* r<double> 1000.0<double>)<double>
+  (* r<double> 1e3<double>)<double>
 == name_nested_declaration_shadows_the_outer 680 35
 Rec:
     m :int 1

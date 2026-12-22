@@ -386,7 +386,9 @@ Post:
             slot :@PostInboxSlotFields (cast: (@PostInboxSlotFields) row\storage)
             donor :@KernelArena (cast: (@KernelArena) (slot\source_arena)@)
             if: donor != 0
-                if: arena = 0 || Ownership\destination_source_to_int\attach(arena donor) != 0
+                # the letter is held by the slot of the box and by no root of the donor: it is handed over, and what it reaches is walked with the donor's roots
+                letter_given :@ (slot\target)@
+                if: arena = 0 || Ownership\destination_source_handed_count_to_int\attach(arena donor @letter_given 1U) != 0
                     box_to_int\leave(box)
                     return: 0
                 Ownership\arena\release(donor),
@@ -587,7 +589,8 @@ Post:
             slot :@PostInboxSlotFields (cast: (@PostInboxSlotFields) row\storage)
             donor :@KernelArena (cast: (@KernelArena) (slot\source_arena)@)
             if: donor != 0
-                if: arena = 0 || Ownership\destination_source_to_int\attach(arena donor) != 0
+                letter_given :@ (slot\target)@
+                if: arena = 0 || Ownership\destination_source_handed_count_to_int\attach(arena donor @letter_given 1U) != 0
                     return: 0
                 Ownership\arena\release(donor),
                 (slot\source_arena)@ := 0

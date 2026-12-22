@@ -1983,6 +1983,12 @@ Walk:
                 if: scan >= size
                     LowerOut\text_to_int\release(element_text)
                     return: Walk\state_form_to_int\note(state "array_form")
+            # a written list of values for an Array of Structures held by value (`[0 0]`) is not written yet: the storage of such an Array is no array of one system TYPE
+            if: structure_base != 0 && levels = 0U && elements != 0U
+                LowerOut\text_to_int\release(element_text)
+                if: element_cells != 0
+                    Memory\address\free(element_cells)
+                return: Walk\state_form_to_int\note(state "the values of an Array of Structures")
             # the count of the instance: the elements written, or the product of the written extents where there is no initializer and every extent is known
             count :size_t elements
             size_t: product := 0U, unknown := 0U

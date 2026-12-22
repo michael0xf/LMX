@@ -127,3 +127,4 @@ fold_random	fold_random.lm2	FoldRandomCheck\run	0	the committed output of fold_r
 conditional	conditional.lm2	Conditional\run	0	the conditional over variables
 local_array_init	local_array_init.lm2	LocalArrayInit\run	0	the initializer of a local Array
 postfix_update	postfix_update.lm2	PostfixUpdate\run	0	the postfix and prefix steps
+refused_structure_zeros	refused_structure_zeros.lm2	RefusedStructureZeros\run	refused:15	numbers for an Array of Structures are not written

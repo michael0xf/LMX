@@ -113,6 +113,14 @@ read one of the 19 places, how many have their address taken, and at which TYPE.
 `Calls\Host`, nothing is refused that passes today; `tests/places.lm2:161` (`chosen :@S @(PlacesCheck\pair\sum)`) is
 the first to look at.
 
+**The number (Coder, 21 December, kernel 0df7b4c24, from the generated C).** The tool's own unit takes the address
+of no function. In the acceptance programs (61 of 62; `parser_output` is refused by the tool) five functions whose
+address is taken read a graph place, themselves or through what they call, and all five stand at the kernel's
+general entries: four of `running` at `Calls\Body`, one of `parser_service` at `Calls\Host`. None stands at another
+TYPE and none is a callback of C. `tests/places.lm2:161`, `sum`, has no hidden place and reads nothing. Calls
+through pointers were not followed by the count. So the rule of the table above refuses nothing that passes today,
+and the reference through the native table is not part of this slice.
+
 ## 4. The change, file by file
 
 | File | Change |

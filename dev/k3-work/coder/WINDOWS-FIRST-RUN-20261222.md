@@ -62,6 +62,15 @@ the prefix form, is printed `= 0` where a union or a struct needs `{0}`; on Linu
 the generations nor the acceptance saw it. A probe copy with `= {0}` in those two lines (not a fix) compiles and runs:
 `kernel callback: PASS`.
 
+## The third run (18:43–18:44), from `seed/linux/lmx.c` of ce32a6b18 (`902ad04dabe7`), no patch
+
+| what | result |
+| --- | --- |
+| `lmx.exe` | links with no warning; translates `callback`: exit 0, 13 s |
+| its C | **byte for byte the Linux tool's** (and `lmx.lmx` too): the seven long double lines are gone, 2^64 is `18446744073709551616.0L` |
+| `executor_mail` case | exit 0, PASS |
+| `callback` case | does not compile, the same `= 0` of the zeroed union: the mend (my folder, ccc303c64) is not in this seed |
+
 ## Not run
 
 The executor's end, clocks and the file listing: your word was «only if the three stand», and as they are they do not.

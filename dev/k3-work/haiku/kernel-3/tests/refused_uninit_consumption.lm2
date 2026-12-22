@@ -1,0 +1,12 @@
+# "If no admitted value exists, consuming `uninit:T` where T is required is rejected by ordinary type checking; an additional `required` mark is unnecessary." (html/LMX_semantics.en.md:3727); expected refused:11 by the sentence
+RefusedUninit:
+    import: @layout
+    return: int
+    take:
+        x :int
+        return: int
+        go:
+            return: x
+    run:
+        u :int
+        return: take\go(u)

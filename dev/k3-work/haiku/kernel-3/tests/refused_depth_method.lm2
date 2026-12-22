@@ -1,0 +1,9 @@
+# "A method without a `depth` input rejects this call." (html/LMX_semantics.en.md:670); expected refused:11 by the sentence
+RefusedDepth:
+    import: @layout
+    return: int
+    myFunc:
+        int: a b
+        return: int
+    run:
+        return: 1 + .(2) myFunc(1 2)

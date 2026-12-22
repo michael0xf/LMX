@@ -1,0 +1,11 @@
+# "Without such a route, the conversion is rejected." (html/LMX_semantics.en.md:229); expected refused:11 by the sentence
+RefusedRoute:
+    import: @layout
+    return: int
+    take:
+        x :int
+        return: int
+        go:
+            return: x
+    run:
+        return: take\go("text")

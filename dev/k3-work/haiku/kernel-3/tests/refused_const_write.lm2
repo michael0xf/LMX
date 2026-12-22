@@ -1,0 +1,8 @@
+# "The types of operands, reading a local place that has no value yet, access, and writing to a constant by name are checked by compiled L3 once, when the code is compiled." (html/LMX_semantics.en.md:1438); expected refused:11 by the sentence
+RefusedConstWrite:
+    import: @layout
+    return: int
+    run:
+        const: c :int 1
+        c := 5
+        return: c

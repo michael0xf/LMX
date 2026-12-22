@@ -1,0 +1,8 @@
+# "It does not apply execution-binding `const` merely because a const method occurs on the written path: `D\const\value := 8` can update an initialized int graph value, while bare `value := 8` is refused for a const frame binding." (html/LMX_semantics.en.md:2284); expected refused:11 by the sentence
+RefusedConstFrame:
+    import: @layout
+    return: int
+    run:
+        const: value :int 1
+        value := 8
+        return: value

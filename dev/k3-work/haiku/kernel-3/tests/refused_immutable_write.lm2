@@ -1,0 +1,8 @@
+# "Compiled L3 rejects it once, when the code is compiled." (html/LMX_semantics.en.md:1581); expected refused:11 by the sentence
+RefusedImmutable:
+    import: @layout
+    return: int
+    run:
+        immutable: x :int 1
+        x := 5
+        return: x

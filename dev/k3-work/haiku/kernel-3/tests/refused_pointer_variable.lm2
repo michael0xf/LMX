@@ -1,0 +1,10 @@
+# "Rejected because a pointer to the variable `T` is required" (html/LMX_semantics.en.md:2057); expected refused:11 by the sentence
+RefusedPointerVariable:
+    import: @layout
+    return: int
+    T :int 1
+    ColoredPoint:
+        n :int 2
+    run:
+        p :@T @ColoredPoint
+        return: 0

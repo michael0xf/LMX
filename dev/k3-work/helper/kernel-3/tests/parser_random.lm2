@@ -81,6 +81,8 @@ ParserRandomCheck:
         Platform\text\line("  5. a depth modifier .(d)op (LMX_grammar.en.md:206, 1.(2)+3)")
         Platform\text\line("  6. an index after a call or a square, f(a)[i] (LMX_grammar.en.md:991-993, 503)")
         total_text :@char ParserRandomCheck\sequence\digits\make(failures)
+        # the families of the generator: current_family is 1U + case_index % 17U (families 1 to 17)
+        Platform\text\line("families of the generator: 17")
         Platform\text\line("parser random: 16 seeds of 84 sources, mismatches:")
         Platform\text\line(total_text)
         Memory\address\free(total_text)

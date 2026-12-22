@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
 """gen_methods.py (helper, 22 December 2026): random methods in the forms fifth's interpreter takes, one seed, each result
-compared by three values: the builder's (computed here by construction, from the same syntax tree that prints the code), the
-compiled (the method as an LMX group, run by the translated program) and the interpreted (the same text through
-InterpreterCheck\\text_value_rule_to_int\\one of fifth's check). A control: the interpreted expectation of the last method is
-changed by one for its first input set; that case must fail once, and nothing else may.
+compared by three values: the builder's (computed here by construction, from the same syntax tree that prints the code),
+the compiled (the method as an LMX group, run by the translated program) and the interpreted (the same text through the
+text helper of fifth's check). A control: the interpreted expectation of the last method is changed by one for its first
+input set; that case must fail once, and nothing else may.
 
-Forms (fifth, 22 December: calls by name and path, while, else, := and the compound forms, x++ and --x, if:, break, continue,
-return, integer places and operations). Not generated yet: calls (they need the whole-program form), recursion, `!`.
-Division and remainder only by a positive literal; no shifts; every value stays within 2^30 (a method that would leave it is
-drawn again), so C and the interpreter agree on every value that is computed.
+The check module of the file is InterpreterRandomCheck for seed 1 and InterpreterRandomCheckN for seed N. The acceptance puts
+into a case every file of tests/ that defines a module the case names, so the module of this file must be its own: two root
+groups of the name InterpreterCheck make the walk refuse the file (Opus, 22 December: frame_nogroup InterpreterCheck).
+
+Forms (fifth, 22 December): integer places and operations, := and the compound forms, x++ and --x, if:, else:, while:, break,
+continue, return. Not generated yet: calls (they need the whole-program form), recursion, `!`. Division and remainder only by
+a positive literal; no shifts; every value stays within 2^30 (a method that would leave it is drawn again), so C and the
+interpreter agree on every value that is computed.
 
 usage: gen_methods.py CHECK_FILE SEED COUNT OUT_TEST OUT_JSON
-  CHECK_FILE  fifth's tests/interpreter_check.lm2 (its run: cases are replaced; its helpers stay)
-  OUT_TEST    the test file to write (LMX, the same program as CHECK_FILE plus the groups RandMethodNN)
+  CHECK_FILE  fifth's tests/interpreter_check.lm2 (its run: cases are replaced; its helpers stay; its module is renamed)
+  OUT_TEST    the test file to write (LMX: the method groups, then the check module with its run)
   OUT_JSON    the syntax trees' values, the texts and the expectations
 """
 import json
@@ -22,6 +26,7 @@ import sys
 LIMIT = 1 << 30
 ARITH_OPS = ['+', '-', '*', '&', '|', '^']
 TEST_OPS = ['<', '<=', '>', '>=', '=', '!=', '&&', '||']
+CHECK_MODULE_OF_FIFTH = 'InterpreterCheck'
 
 
 class Overflow(Exception):
@@ -53,6 +58,7 @@ def trunc_div(x, y):
 
 
 def ev(e, env):
+    """the value of an expression, with C's int results (no overflow: a method that would overflow is redrawn)"""
     k = e[0]
     if k == 'lit':
         return e[1]
@@ -234,6 +240,11 @@ def method_lines(method):
     return lines
 
 
+def text_of(method):
+    """the statements as one() takes them: the first line without its eight spaces, the others with theirs"""
+    return '\n'.join(method_lines(method))[8:]
+
+
 def evaluate(method, xv, yv):
     env = {'x': xv, 'y': yv}
     for name, e in method['inits']:
@@ -257,26 +268,21 @@ def draw_method(rng):
     return {'inits': inits, 'body': body, 'counters': ['c%d' % i for i in range(1, st['loops'] + 1)]}
 
 
-def text_of(method):
-    """the statements as one() takes them: the first line without its eight spaces, the others with theirs"""
-    return '\n'.join(method_lines(method))[8:]
-
-
 def lmx_string(s):
     return '"' + s.replace('\n', '\\n') + '"'
 
 
-def case_lines(name, index, text, exp, inputs, control):
-    """the run: lines of one method: the interpreted case and the compiled case"""
+def case_lines(module, name, text, exp, inputs, control):
+    """the run: lines of one method: the interpreted case through the text helper, and the compiled case"""
     out = []
     xv, yv = inputs
     inputs_text = '    x :int %d\n    y :int %d\n' % (xv, yv)
     if control:
-        out.append('        control := control + InterpreterCheck\\text_value_rule_to_int\\one(%s, %d, 0, %s, 0, 0)'
-                   % (lmx_string(text), exp + 1, lmx_string(inputs_text)))
+        out.append('        control := control + %s\\text_value_rule_to_int\\one(%s, %d, 0, %s, 0, 0)'
+                   % (module, lmx_string(text), exp + 1, lmx_string(inputs_text)))
     else:
-        out.append('        failed := failed + InterpreterCheck\\text_value_rule_to_int\\one(%s, %d, 0, %s, 0, 0)'
-                   % (lmx_string(text), exp, lmx_string(inputs_text)))
+        out.append('        failed := failed + %s\\text_value_rule_to_int\\one(%s, %d, 0, %s, 0, 0)'
+                   % (module, lmx_string(text), exp, lmx_string(inputs_text)))
     out.append('        if: %s\\run(%d, %d) != %d' % (name, xv, yv, exp))
     out.append('            failed := failed + 1')
     return out
@@ -288,7 +294,9 @@ def group_lines(name, method):
     return lines
 
 
-def compose(check_lines, run_cases, groups):
+def compose(module, check_lines, run_cases, groups):
+    """fifth's check with its run: cases replaced; the method groups go BEFORE the check module (the order has no meaning
+    here: the check takes its interpreter from the kernel)"""
     out = []
     state = 'before'
     for line in check_lines:
@@ -311,10 +319,8 @@ def compose(check_lines, run_cases, groups):
             continue
         out.append(line)
     if state != 'after':
-        raise SystemExit('the run: method of InterpreterCheck was not found or not closed')
-    # the method groups go BEFORE InterpreterCheck: after its closing `end: InterpreterCheck` the translator refuses the
-    # file (frame_nogroup InterpreterCheck, exit 15, 22 December); the order of top-level groups has no meaning here
-    head = out.index('InterpreterCheck:')
+        raise SystemExit('the run: method of the check was not found or not closed')
+    head = out.index(module + ':')
     grouped = []
     for g in groups:
         grouped.extend(g)
@@ -323,7 +329,10 @@ def compose(check_lines, run_cases, groups):
 
 
 def main():
-    check_path, seed, count, out_test, out_json = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5]
+    check_path, seed, count, out_test, out_json = (sys.argv[1], int(sys.argv[2]), int(sys.argv[3]),
+                                                   sys.argv[4], sys.argv[5])
+    module = 'InterpreterRandomCheck' if seed == 1 else 'InterpreterRandomCheck%d' % seed
+    prefix = 'RandS%dMethod' % seed
     rng = random.Random(seed)
     methods = []
     while len(methods) < count:
@@ -338,27 +347,26 @@ def main():
     groups = []
     records = []
     for k, item in enumerate(methods, 1):
-        name = 'RandMethod%02d' % k
+        name = prefix + '%02d' % k
         m = item['method']
         text = text_of(m)
         groups.append(group_lines(name, m))
         control = (k == count)
         for s, ((xv, yv), exp) in enumerate(zip(item['inputs'], item['values'])):
-            if control and s == 0:
-                run_cases.extend(case_lines(name, k, text, exp, (xv, yv), True))
-            else:
-                run_cases.extend(case_lines(name, k, text, exp, (xv, yv), False))
+            run_cases.extend(case_lines(module, name, text, exp, (xv, yv), control and s == 0))
         records.append({'name': name, 'text': text, 'inputs': item['inputs'], 'values': item['values'],
                         'control_first_input': control})
     run_cases.append('        if: control != 1')
     run_cases.append('            failed := failed + 1')
-    check_lines = open(check_path, encoding='utf-8').read().splitlines()
-    test = compose(check_lines, run_cases, groups)
+    check_lines = [line.replace(CHECK_MODULE_OF_FIFTH, module)
+                   for line in open(check_path, encoding='utf-8').read().splitlines()]
+    test = compose(module, check_lines, run_cases, groups)
     with open(out_test, 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(test) + '\n')
     with open(out_json, 'w', encoding='utf-8') as f:
-        json.dump({'seed': seed, 'count': count, 'methods': records}, f, ensure_ascii=False, indent=1)
-    print('written: %s (%d methods, seed %d); %s' % (out_test, count, seed, out_json))
+        json.dump({'seed': seed, 'module': module, 'count': count, 'methods': records}, f, ensure_ascii=False,
+                  indent=1)
+    print('written: %s (module %s, %d methods, seed %d); %s' % (out_test, module, count, seed, out_json))
 
 
 if __name__ == '__main__':

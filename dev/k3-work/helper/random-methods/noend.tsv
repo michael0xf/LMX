@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_random_s1_noend	interpreter_random_s1_noend.lm2	InterpreterCheck\run	0	the same test without the end: line at column 0 (diagnosis of frame_nogroup)

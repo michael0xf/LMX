@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_min_s1	interpreter_min_s1.lm2	InterpreterMinCheck\run	0	the shortest forms behind an operation with no value (RandS1Method06): every case gives the builder value

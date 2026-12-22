@@ -454,4 +454,3 @@ InterpreterCheck:
                     return: (cast: (@KernelLmx) cells[at])
                 at := at + 1U
             return: 0
-end: InterpreterCheck

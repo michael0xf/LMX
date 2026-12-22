@@ -1,0 +1,206 @@
+# The single declaration `name :TYPE value` in the Builder (work_plan, kernel 3, queue item 1, slice b). P0 reads it as the field of the name and
+# the Frame the colon names; Builder.settle reads the two as one pair, THE reader Builder\arena_structure_index_declared_to_ref_lmx\head, and the pair
+# becomes the record {TYPE value} under the declared name: the slot of the Frame is gone. A number the parser left as written is read from its digits
+# for the TYPE of its place (queue item 1, step 1), so that `x :ldouble 0.1` holds the ldouble nearest 0.1 and no double stands between the digits and
+# the place. What the TYPE does not admit stays a tree, its literals typed as the walk would have typed them.
+BuilderPairCheck:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 1
+        # an integer, and the slot it takes in its Structure
+        root :@KernelLmx BuilderPairCheck\arena_source\built(arena "x :int 5\n")
+        if: root = 0 || length(root) != 1U || BuilderPairCheck\arena_root_index_word_type\is(arena root 0U "x" "int") = 0
+            return: 10
+        slots :@@ (cast: (@@) root\storage)
+        if: (cast: (@int) slots[0])@ != 5
+            return: 11
+        # one place, three precisions: the digits are read for the TYPE of the place
+        root := BuilderPairCheck\arena_source\built(arena "x :float 0.1\n")
+        if: root = 0 || length(root) != 1U || BuilderPairCheck\arena_root_index_word_type\is(arena root 0U "x" "float") = 0
+            return: 20
+        slots := (cast: (@@) root\storage)
+        if: (cast: (@float) slots[0])@ != 0.1f
+            return: 21
+        root := BuilderPairCheck\arena_source\built(arena "x :double 0.1\n")
+        if: root = 0 || length(root) != 1U || BuilderPairCheck\arena_root_index_word_type\is(arena root 0U "x" "double") = 0
+            return: 22
+        slots := (cast: (@@) root\storage)
+        if: (cast: (@double) slots[0])@ != 0.1
+            return: 23
+        root := BuilderPairCheck\arena_source\built(arena "x :ldouble 0.1\n")
+        if: root = 0 || length(root) != 1U || BuilderPairCheck\arena_root_index_word_type\is(arena root 0U "x" "ldouble") = 0
+            return: 24
+        slots := (cast: (@@) root\storage)
+        narrow :double 0.1
+        widened :ldouble (cast: (ldouble) narrow)
+        if: (cast: (@ldouble) slots[0])@ != 0.1L || (widened != 0.1L && (cast: (@ldouble) slots[0])@ = widened)
+            return: 25
+        # the sign
+        root := BuilderPairCheck\arena_source\built(arena "x :ldouble -0.1\ny :int -5\n")
+        if: root = 0 || length(root) != 2U || BuilderPairCheck\arena_root_index_word_type\is(arena root 0U "x" "ldouble") = 0 || BuilderPairCheck\arena_root_index_word_type\is(arena root 1U "y" "int") = 0
+            return: 30
+        slots := (cast: (@@) root\storage)
+        if: (cast: (@ldouble) slots[0])@ != -0.1L || (cast: (@int) slots[1])@ != -5
+            return: 31
+        # no value, a character, a pointer
+        root := BuilderPairCheck\arena_source\built(arena "x :int\nc :char 'a'\np :@int 0\n")
+        if: root = 0
+            return: 40
+        if: length(root) != 3U
+            Platform\text_code\line("slots of the three declarations:" (cast: (int) length(root)))
+            return: 42
+        # without a value the record is the absent one of the TYPE, under the declared name
+        slots := (cast: (@@) root\storage)
+        if: Names\arena_slot\lookup(arena @slots[0]) != Names\arena_bytes_count\intern(arena "x" 1U) || Records\value\type_of((cast: (@byte) slots[0])) != Types\arena_item\absent(arena Literal\arena_spelled\system(arena "int"))
+            return: 43
+        if: BuilderPairCheck\arena_root_index_word_type\is(arena root 1U "c" "char") = 0
+            return: 44
+        slots := (cast: (@@) root\storage)
+        if: (cast: (@char) slots[1])@ != 'a' || Names\arena_slot\lookup(arena @slots[2]) != Names\arena_bytes_count\intern(arena "p" 1U)
+            return: 41
+        # a computed TYPE that begins with `@` (LMX_grammar :745, :850, :1116): a pointer to what is no system word stays the kept declaration, its TYPE the Frame as
+        # read, and is never the TYPE `@` itself; over a system word it is the record of that pointer
+        root := BuilderPairCheck\arena_source\built(arena "x :@a[1] 0\n")
+        if: root = 0 || length(root) != 1U
+            return: 130
+        slots := (cast: (@@) root\storage)
+        computed_declared :@KernelLmx 0
+        computed_head :@KernelLmx Builder\arena_structure_index_declared_to_ref_lmx\head(arena root 0U @computed_declared)
+        if: computed_head = 0 || computed_declared != Names\arena_bytes_count\intern(arena "x" 1U) || length((cast: (@KernelLmx) slots[0])) != 3U
+            return: 131
+        root := BuilderPairCheck\arena_source\built(arena "x :@S\\M 0\n")
+        if: root = 0 || length(root) != 1U || Builder\arena_structure_index_declared_to_ref_lmx\head(arena root 0U @computed_declared) = 0
+            return: 132
+        root := BuilderPairCheck\arena_source\built(arena "x :@int 5\n")
+        if: root = 0 || length(root) != 1U
+            return: 133
+        slots := (cast: (@@) root\storage)
+        pointer_int :@KernelLmx Builder\arena_type_count\pointers(arena Literal\arena_spelled\system(arena "int") 1U 0)
+        if: Names\arena_slot\lookup(arena @slots[0]) != Names\arena_bytes_count\intern(arena "x" 1U) || Records\value\type_of((cast: (@byte) slots[0])) != pointer_int
+            return: 134
+        # LMX_semantics :209: written integers keep low bits at their declared place.
+        root := BuilderPairCheck\arena_source\built(arena "s :short 32768\nc :char 300\ni :int 0x80000000\nu :uint -1\n")
+        if: root = 0 || length(root) != 4U
+            return: 120
+        slots := (cast: (@@) root\storage)
+        if: BuilderPairCheck\arena_root_index_word_type\is(arena root 0U "s" "short") = 0 || (cast: (@short) slots[0])@ != -32768 || BuilderPairCheck\arena_root_index_word_type\is(arena root 1U "c" "char") = 0 || (cast: (@char) slots[1])@ != 44 || BuilderPairCheck\arena_root_index_word_type\is(arena root 2U "i" "int") = 0 || (cast: (@int) slots[2])@ != -2147483648 || BuilderPairCheck\arena_root_index_word_type\is(arena root 3U "u" "uint") = 0 || (cast: (@uint) slots[3])@ != (cast: (uint) -1)
+            return: 121
+        # An Array element is also a written integer place and keeps the low bits.
+        root := BuilderPairCheck\arena_source\built(arena "a :[]uchar [300]\n")
+        if: root = 0 || length(root) != 1U || Names\arena_slot\lookup(arena (cast: (@@) root\storage)) != Names\arena_bytes_count\intern(arena "a" 1U)
+            return: 124
+        slots := (cast: (@@) root\storage)
+        array :@KernelLmx (cast: (@KernelLmx) slots[0])
+        array_type :@KernelLmx Records\value\type_of((cast: (@byte) slots[0]))
+        if: length(array) != 1U || Arrays\arena_description\dense(arena array_type) != Literal\arena_spelled\system(arena "uchar")
+            return: 125
+        array_values :@uchar (cast: (@uchar) array\storage)
+        if: array_values[0] != 44U
+            return: 126
+        # an Array: its elements are the values of the square
+        root := BuilderPairCheck\arena_source\built(arena "y :[2]int [1 -2]\n")
+        if: root = 0 || length(root) != 1U || Names\arena_slot\lookup(arena (cast: (@@) root\storage)) != Names\arena_bytes_count\intern(arena "y" 1U)
+            return: 50
+        slots := (cast: (@@) root\storage)
+        elements :@KernelLmx (cast: (@KernelLmx) slots[0])
+        if: length(elements) != 2U || (cast: (@int) elements\storage)[0] != 1 || (cast: (@int) elements\storage)[1] != -2
+            return: 51
+        # two unwritten axes: the record keeps the declared TYPE and the six elements in order
+        root := BuilderPairCheck\arena_source\built(arena "rows :[][]int [1 2; 3 4; 5 6]\n")
+        if: root = 0 || length(root) != 1U || Names\arena_slot\lookup(arena (cast: (@@) root\storage)) != Names\arena_bytes_count\intern(arena "rows" 4U)
+            return: 52
+        slots := (cast: (@@) root\storage)
+        elements := (cast: (@KernelLmx) slots[0])
+        if: length(elements) != 6U || (cast: (@int) elements\storage)[0] != 1 || (cast: (@int) elements\storage)[5] != 6
+            return: 53
+        # the declarations of a block, and a comma between two of them
+        root := BuilderPairCheck\arena_source\built(arena "D:\n    x :int 4\n    y :float 2\nok :int 0, invalid :int 1\n")
+        if: root = 0 || length(root) != 3U
+            return: 60
+        slots := (cast: (@@) root\storage)
+        block :@KernelLmx (cast: (@KernelLmx) slots[0])
+        if: length(block) != 2U || BuilderPairCheck\arena_root_index_word_type\is(arena block 0U "x" "int") = 0 || BuilderPairCheck\arena_root_index_word_type\is(arena block 1U "y" "float") = 0
+            return: 61
+        if: BuilderPairCheck\arena_root_index_word_type\is(arena root 1U "ok" "int") = 0 || BuilderPairCheck\arena_root_index_word_type\is(arena root 2U "invalid" "int") = 0
+            return: 62
+        # the source of the parser service check: LMX_grammar 5.7 (the second column): `A [*] B` is one operation, so four slots: x, the operation, r, y
+        root := BuilderPairCheck\arena_source\built(arena "x :int 5\nA [*] B\nr: f(a, b)\ny :[2]int [1 -2]\n")
+        if: root = 0 || length(root) != 4U
+            return: 70
+        slots := (cast: (@@) root\storage)
+        if: Names\arena_slot\lookup(arena @slots[0]) != Names\arena_bytes_count\intern(arena "x" 1U) || Names\arena_slot\lookup(arena @slots[2]) != Names\arena_bytes_count\intern(arena "r" 1U) || Names\arena_slot\lookup(arena @slots[3]) != Names\arena_bytes_count\intern(arena "y" 1U)
+            return: 71
+        # a TYPE the Builder does not know, a value that is an expression, a value the TYPE does not take: the tree stays, as ONE cell: a Structure named by the
+        # declared name, whose cells are the colon, the TYPE as one value and then what was written; the number in it is typed
+        root := BuilderPairCheck\arena_source\built(arena "m :Model 5\n")
+        if: root = 0 || length(root) != 1U
+            return: 80
+        slots := (cast: (@@) root\storage)
+        kept :@KernelLmx (cast: (@KernelLmx) slots[0])
+        if: Names\arena_slot\lookup(arena @slots[0]) != Names\arena_bytes_count\intern(arena "m" 1U) || length(kept) != 3U
+            return: 81
+        cells :@@ (cast: (@@) kept\storage)
+        if: Names\arena_slot\lookup(arena @cells[0]) != Names\arena_bytes_count\intern(arena ":" 1U) || Names\arena_slot\lookup(arena @cells[1]) != Names\arena_bytes_count\intern(arena "Model" 5U) || Admission\arena_value\number(arena (cast: (@byte) cells[2])) = 0
+            return: 82
+        # THE reader of that cell: the declared name from the table, the TYPE head without the colon
+        declared :@KernelLmx 0
+        head :@KernelLmx Builder\arena_structure_index_declared_to_ref_lmx\head(arena root 0U @declared)
+        if: head != Names\arena_bytes_count\intern(arena "Model" 5U) || declared != Names\arena_bytes_count\intern(arena "m" 1U)
+            return: 83
+        # the declared value is ONE expression (LMX_grammar 4.1 and 3.2): `a + b` is one operation, so the cell of the declaration holds the name and the value, as the string cell below
+        root := BuilderPairCheck\arena_source\built(arena "x :int a + b\n")
+        if: root = 0 || length(root) != 1U || length((cast: (@KernelLmx) (cast: (@@) root\storage)[0])) != 3U
+            return: 84
+        root := BuilderPairCheck\arena_source\built(arena "x :int \"ab\"\n")
+        if: root = 0 || length(root) != 1U || length((cast: (@KernelLmx) (cast: (@@) root\storage)[0])) != 3U
+            return: 85
+        # a user TYPE without a value is one cell as well, and its head is a Structure of parts where a square writes it
+        root := BuilderPairCheck\arena_source\built(arena "p :@Point\nq :[2]Point\n")
+        if: root = 0 || length(root) != 2U || length((cast: (@KernelLmx) (cast: (@@) root\storage)[0])) != 2U
+            return: 86
+        head := Builder\arena_structure_index_declared_to_ref_lmx\head(arena root 0U @declared)
+        if: head != Names\arena_bytes_count\intern(arena "@Point" 6U) || declared != Names\arena_bytes_count\intern(arena "p" 1U)
+            return: 87
+        head := Builder\arena_structure_index_declared_to_ref_lmx\head(arena root 1U @declared)
+        if: head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena) || declared != Names\arena_bytes_count\intern(arena "q" 1U)
+            return: 88
+        # a Frame that is written y: int 5 is no declaration: its first cell is no head with a colon
+        root := BuilderPairCheck\arena_source\built(arena "y: int 5\n")
+        if: root = 0 || length(root) != 1U || Builder\arena_structure_index_declared_to_ref_lmx\head(arena root 0U @declared) != 0
+            return: 89
+        # no declared name before the Frame, or a colon that is an atom at the start of its region: no pair
+        # not written yet (LMX_grammar 4.1): a declaration that no single name stands before, in a call; the Reader refuses it with code 99,
+        # which the reader check and parser_set count apart as not written yet, so the check names that refusal
+        pending :@P0Document Reader\arena_source_count\read(arena "f(:int 5)\n" 10U)
+        if: pending = 0 || pending\code != 99
+            return: 90
+        Document\document\close(pending)
+        Arena\arena\release(arena)
+        return: 0
+    arena_source:
+        arena :@KernelArena
+        source :@char
+        return: @KernelLmx
+        # the root of the graph the parser read and the builder settled; 0 where either refuses
+        built:
+            document :@P0Document Reader\arena_source_count\read(arena source Memory\text\measure(source))
+            if: document = 0 || document\code != 0
+                return: 0
+            if: Builder\arena_root\graph(arena document\root) != 0
+                return: 0
+            return: document\root
+    arena_root_index_word_type:
+        arena :@KernelArena
+        root :@KernelLmx
+        index :size_t
+        @char: word type
+        return: int
+        # 1 where the slot is named word and holds a record of the system TYPE type
+        is:
+            slots :@@ (cast: (@@) root\storage)
+            if: index >= length(root) || Names\arena_slot\lookup(arena @slots[index]) != Names\arena_bytes_count\intern(arena word Memory\text\measure(word))
+                return: 0
+            return: Records\value\type_of((cast: (@byte) slots[index])) = Literal\arena_spelled\system(arena type)

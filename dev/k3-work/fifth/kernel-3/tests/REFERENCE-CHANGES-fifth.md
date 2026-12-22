@@ -217,3 +217,8 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
 - `\: 1`, `+: 1`: a sign with a colon right after it heads a Frame (:1056). `x: x@y` 18 (the word behind the postfix has no boundary); `a\@b` 207, as `a\ b`.
 - The pair of equal shape, `[-(1 / 0)]int` (the TYPE extent) and `[+(1:0)]A`: both read as the composite atom [Square[`-`|`+` of …], word]; the meaning of a square is the
   graph builder's (LMX_grammar, «decided by the semantic analysis»). For fable_pc, as Opus asked.
+
+## A Frame `@` in the place of a TYPE's base is no TYPE `@` (LMX_grammar :745, :850, :1116)
+
+- `x :@a[1] 0` made the record of TYPE `@` under no sense of its own; it stays the kept declaration now, its TYPE the Frame as read; over a system word (`@`[int])
+  it is the record of that pointer. `builder_pair` 130-134; printer sources three. builder.lm2 only; no record of a reference changes.

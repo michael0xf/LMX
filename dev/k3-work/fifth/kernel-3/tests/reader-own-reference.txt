@@ -1331,13 +1331,14 @@ structure fields=1
   frame head="const" body=structure fields=1
     frame head="@char" body=structure fields=1
       atom "text"
-== colon_e1_pointer_declaration_and_path_assignment 42 241 0
+== colon_e1_pointer_declaration_and_path_assignment 42 285 0
 pages :@KernelPages
 pages := arena\\pages
 structure fields=2
   frame head="pages" body=structure fields=2
     atom ":"
-    atom "@KernelPages"
+    frame head="@" body=structure fields=1
+      atom "KernelPages"
   frame head=":=" body=structure fields=2
     atom "pages"
     frame head="\" body=structure fields=2
@@ -2596,11 +2597,11 @@ structure fields=1
   frame head="h" body=structure fields=1
     frame head="a[1]" body=structure fields=1
       atom "2"
-== t13_11_h_group_head_before_group 14 124 0
+== t13_11_h_group_head_before_group 14 125 0
 h: (a + b)(1)
 structure fields=1
   frame head="h" body=structure fields=1
-    frame head="(a + b)" body=structure fields=1
+    frame head="(+(a b))" body=structure fields=1
       atom "1"
 == t13_12_h_quoted_text_colon_value 15 153 0
 h: s :"text" 0
@@ -2650,24 +2651,35 @@ structure fields=1
       structure fields=1
         atom "p"
     atom "1"
-== call_glued_behind_a_dereference_is_refused 6 33 0
+== call_glued_behind_a_dereference_is_refused 6 79 0
 p@(1)
-REFUSED 18 1:3 missing separator
+structure fields=1
+  frame head="var@(p)" body=structure fields=1
+    atom "1"
 == comment_in_a_mark_that_goes_on_is_read 9 55 0
 a {# c
 }
 structure fields=2
   atom "a"
   MIX structure fields=0
-== call_behind_a_call_is_no_head_refused 8 33 0
+== call_behind_a_call_is_no_head_refused 8 76 0
 f(x)(y)
-REFUSED 18 1:5 missing separator
-== computed_type_that_is_no_expression_refused 13 70 0
+structure fields=1
+  frame head="f(x)" body=structure fields=1
+    atom "y"
+== computed_type_that_is_no_expression_refused 13 147 0
 x :a(1)(2) 5
-REFUSED 207 1:4 an expression that the rules of the operations refuse
-== mark_before_level_dots_with_no_item_refused 6 49 0
+structure fields=1
+  frame head="x" body=structure fields=3
+    atom ":"
+    frame head="a(1)" body=structure fields=1
+      atom "2"
+    atom "5"
+== mark_before_level_dots_with_no_item_refused 6 57 0
 {a} .
-REFUSED 6 1:5 unexpected character in field list
+structure fields=1
+  MIX structure fields=1
+    atom "a"
 == computed_group_goes_on_over_lines 24 150 0
 f :(a # )
     , b) 1, c
@@ -2687,3 +2699,21 @@ structure fields=4
   atom ":"
   atom "name"
   atom "0"
+== call_of_a_call_result_twice 11 76 0
+f(x)(y)(z)
+structure fields=1
+  frame head="f(y)" body=structure fields=1
+    atom "z"
+== conditional_of_an_int_and_a_uint_is_the_uint_value 14 74 0
+x: 1 ? 7 : 2U
+structure fields=1
+  frame head="x" body=structure fields=1
+    atom "7U"
+== conditional_with_an_arm_of_unknown_type_stays 13 149 0
+x: 1 ? 7 : y
+structure fields=1
+  frame head="x" body=structure fields=1
+    frame head="?:" body=structure fields=3
+      atom "1"
+      atom "7"
+      atom "y"

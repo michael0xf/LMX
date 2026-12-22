@@ -338,6 +338,28 @@ Reader:
             list\mark := 1
             state\at := at + 2U
             return: 0
+        # as reopen, the closed item being the head of the call that the glued ( opens: a head of one part, as a group is one
+        called:
+            made :@KernelLmx Reader\state_list_to_ref_lmx\made(state list)
+            if: made = 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            if: list\head != 0 && Names\arena_address_record\bind(state\arena made list\head) != 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            head :@KernelLmx Graph\arena_parent_count\create(state\arena 0 1U)
+            list\ops := Operations\list_to_ref_list\fresh(state\template)
+            if: head = 0 || list\ops = 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            held :@@ (cast: (@@) head\storage)
+            held[0] := (cast: (@) made)
+            sys.changeParent(made head)
+            list\head := head
+            list\kind := Reader\kind\bracket
+            list\closer := ')'
+            list\square := 0
+            list\opened := at + 1U
+            list\mark := 1
+            state\at := at + 2U
+            return: 0
     ---
     state_expression_end_to_int:
         state :@ReadState
@@ -1444,7 +1466,12 @@ Reader:
                             dot_to := Reader\state_level_dots_end_to_size_t\after(state item_at stop)
                             indent := Reader\state_width_to_size_t\start(state dot_to)
                             if: dot_to >= stop
-                                return: Reader\state_code_at_message\refuse(state 6 item_at "unexpected character in field list")
+                                state\at := first
+                                if: Reader\state_stop_to_int\elements(state dot_from) != 0
+                                    return: 1
+                                first := dot_to
+                                dot_to := 0U
+                                fenced := 1
                         else:
                             indent := Reader\state_width_to_size_t\start(state item_at)
             # the level of a dotted line is its dots' (LMX_grammar 2.4): the columns of the indentation do not stand for it
@@ -1988,6 +2015,10 @@ Reader:
             # list is reopened as that index, and not closed here (state_list_to_int\reopen)
             if: list\modifier = 0 && (state\text[at] = ')' || state\text[at] = ']') && at + 1U < stop && state\text[at + 1U] = '['
                 return: Reader\state_list_index_to_int\reopen(state list at)
+            # a ( glued to it is the call of that item, whatever the item is (LMX_semantics :2148 «Direct `choose(T)(args)` invokes the selected target»): the list is
+            # reopened as that call, the item its head; only a colon asks for a head (:1006)
+            if: list\square != 1 && list\modifier = 0 && (state\text[at] = ')' || state\text[at] = ']') && at + 1U < stop && state\text[at + 1U] = '('
+                return: Reader\state_list_index_to_int\called(state list at)
             if: state\column_count > list\level
                 state\column_count := list\level
             lead :int (list\closer = '}' && list\tail != 0)
@@ -2340,8 +2371,11 @@ Reader:
                 return: bare()
             if: limit < stop && (text[limit] = '.' || text[limit] = '@')
                 return: computed()
-            # a path is one expression, as a cast holds its TYPE (`(cast: (@Calls\Host) x)`: the Frame `\` of it)
-            if: limit > past
+            # a path, and a word behind marks `@`, are one expression each, `@`[Model], as a cast holds its TYPE (`(cast: (@Calls\Host) x)`); bare `@`, `@@` are atoms
+            marked :size_t at + 1U
+            while: marked < past && text[marked] = '@'
+                marked := marked + 1U
+            if: limit > past || (marked > at + 1U && marked < past)
                 return: computed()
             # the Frame the colon names: its head is the word `:T`, its body what follows on the line
             head :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at past - at)
@@ -3777,23 +3811,30 @@ Reader:
         # glued there stands at no field boundary
         dereferenced:
             state\at := past
-            if: past < state\end && state\text[past] = '('
-                return: Reader\state_code_at_message\refuse(state 18 past "missing separator")
             if: Reader\state_at_past_to_int\suffixes(state at past) != 0
                 return: 1
-            if: past >= state\end || state\text[past] != '['
+            # a ( glued behind it calls what it points to (LMX_semantics :1823 «a callable pointer can be called»), a [ indexes it
+            if: past >= state\end || (state\text[past] != '[' && state\text[past] != '(')
                 return: 0
             value :@ Operations\list_to_int\take(state\open\ops)
             head :@KernelLmx Names\arena_bytes_count\intern(state\arena "var[]" 5U)
+            if: value != 0 && state\text[past] = '('
+                head := Graph\arena_parent_count\create(state\arena 0 1U)
+                if: head != 0
+                    held :@@ (cast: (@@) head\storage)
+                    held[0] := value
+                    sys.changeParent((cast: (@KernelLmx) value) head)
             if: value = 0 || head = 0
                 return: Reader\state_code_at_message\refuse(state 207 past "an expression that the rules of the operations refuse")
             list :@ReadList Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\bracket head state\column_count)
             if: list = 0
                 return: 1
-            if: Operations\list_item_to_int\value(list\ops value) != 0
-                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
-            list\closer := ']'
-            list\square := 2
+            list\closer := ')'
+            if: state\text[past] = '['
+                if: Operations\list_item_to_int\value(list\ops value) != 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                list\closer := ']'
+                list\square := 2
             list\opened := past
             list\mark := 1
             state\at := past + 1U

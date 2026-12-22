@@ -242,3 +242,17 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
 - form_gate.lm2: a `var@` of a system TYPE word is row 2 (probe p2_charat fires). builder_pair 90: `f(:int 5)` is three atoms in the call, no longer code 99.
 - **One record not agreed, not rewritten:** own t13_11 expects the head `(a + b)`; the Reader heads the Frame as it does before a colon, `h: (a + b): 1` (G:363,
   one Frame), which dumps `(+(a b))`.
+
+## Section 14: a group glued behind an item is the call of that item
+
+- `f(x)(y)` = the Frame headed by the call `f(x)`; `x :a(1)(2) 5` by it; `p@(1)`, `(p)@(1)` the call of what the dereference gives (LMX_semantics :2148, :1823). Only a
+  colon asks for a head: `f(x)[0]: y`, `p@: x` as before. `{a} .` has no code: the mark stays in the current block, the dot is the marker it is alone (:527, :669).
+- The Writer writes a call that heads another as a call (`x[1](2)(3)`), and never in the colon form. Four own records of 14:5x turn from refusals into these readings
+  (their names still say «refused»: helper renames if wanted); one more case, `f(x)(y)(z)`.
+
+## The TYPE of a folded conditional is that of both arms (LMX_semantics :181, :533; Opus, after fold_random pair 7)
+
+- fold.lm2 `chosen`: known condition, both arms with a TYPE (a known number, or an operation over known numbers with no value): two open numbers give the selected
+  one as before (floating where the other is); else the selected value in the common TYPE by the usual arithmetic conversions; an arm with no value stands for the
+  conditional only where both are open. An arm of unknown TYPE (a name, a call) keeps the conditional. Own graph cases: two. No record of a reference changes.
+- l1_emit_expr refuses a callee that is a call or a dereference (`b@(a)`: section 7l grouping; `f(y)(a)`: a rule of its own); it wrote `x(a)` for them.

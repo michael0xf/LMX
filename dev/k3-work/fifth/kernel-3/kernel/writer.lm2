@@ -540,10 +540,14 @@ Writer:
                         form\role := Writer\role\assigned
                     else:
                         # (`*(` is no call: a sign that heads the one cell of a square is written before its colon)
-                        if: Writer\state_form_parent_to_int\alone(state parent) != 0 || (parent\role = Writer\role\square && length(parent\node) = 1U && Writer\arena_name_to_int\signed(arena Names\arena_slot\lookup(state\page\arena slot)) != 0)
-                            form\role := Writer\role\head
-                        else:
+                        # (a head that holds a call or a dereference is read before a ( only: a colon behind it would be an atom, LMX_grammar :1006)
+                        if: Writer\arena_name_to_int\framed(arena Names\arena_slot\lookup(state\page\arena slot)) != 0
                             form\role := Writer\role\call
+                        else:
+                            if: Writer\state_form_parent_to_int\alone(state parent) != 0 || (parent\role = Writer\role\square && length(parent\node) = 1U && Writer\arena_name_to_int\signed(arena Names\arena_slot\lookup(state\page\arena slot)) != 0)
+                                form\role := Writer\role\head
+                            else:
+                                form\role := Writer\role\call
             if: form\role = 0
                 state\page\failed := Writer\failure\kind + kind
                 return
@@ -966,7 +970,7 @@ Writer:
         written:
             if: Printer\arena_name\composite(state\page\arena name) != 0
                 # a composite that holds a matrix operation with arguments is written by the parts, each by the Writer: the Printer knows no arguments
-                if: Writer\arena_list_to_int\argued_within(state\page\arena name) > 0
+                if: Writer\arena_list_to_int\argued_within(state\page\arena name) > 0 || Writer\arena_name_to_int\framed(state\page\arena name) != 0
                     parts :@@ (cast: (@@) name\storage)
                     k :size_t 0U
                     while: k < length(name)
@@ -975,7 +979,21 @@ Writer:
                             word :@KernelLmx Names\arena_slot\lookup(state\page\arena parts + k)
                             Printer\state_bytes_count\write(state\page (cast: (@char) word\storage) length(word))
                         else:
-                            Writer\state_slot_to_int_part\part(state parts + k)
+                            if: kind = Printer\field\frame && Writer\arena_slot_list_to_int\operation(state\page\arena parts + k state\signs) = 0
+                                # a call that is the head of another is written as a call: `f(x)(y)`, its own head by this method, its cells each by itself
+                                called :@KernelLmx (cast: (@KernelLmx) parts[k])
+                                Writer\state_name\written(state Names\arena_slot\lookup(state\page\arena parts + k))
+                                Printer\state_word\write(state\page "(")
+                                held :@@ (cast: (@@) called\storage)
+                                h :size_t 0U
+                                while: h < length(called)
+                                    if: h != 0U
+                                        Printer\state_word\write(state\page ", ")
+                                    Writer\state_slot_to_int_part\part(state held + h)
+                                    h := h + 1U
+                                Printer\state_word\write(state\page ")")
+                            else:
+                                Writer\state_slot_to_int_part\part(state parts + k)
                         k := k + 1U
                     return
                 Printer\state_name_column\written(state\page name state\page\column)
@@ -1098,6 +1116,17 @@ Writer:
         return: int
         # whether a name reads back as the same name where a word stands: an exact name in its backticks, or one word by the scanner of the Reader, a dot inside it
         # included
+        # 1 where a head of parts holds a Frame, a call or a dereference that a ( is glued behind
+        framed:
+            if: name = 0 || Printer\arena_name\composite(arena name) = 0
+                return: 0
+            parts :@@ (cast: (@@) name\storage)
+            at :size_t 0U
+            while: at < length(name)
+                if: Printer\arena_place\field(arena parts + at) = Printer\field\frame
+                    return: 1
+                at := at + 1U
+            return: 0
         # 1 where every byte of the name is a sign of the grammar
         signed:
             if: name = 0 || Printer\arena_name\composite(arena name) != 0 || length(name) = 0U

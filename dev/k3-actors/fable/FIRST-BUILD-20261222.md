@@ -270,3 +270,26 @@ its own fields (`walk.lm2:311-315`). Two of the five were in the commit of the p
 
 `kernel/parser.lm2` and `kernel/source_document.lm2` still stand; `parse_begin` lives only in the second. They are
 no part of the product's one parse, and they leave with the author's answer.
+
+## Before the third judgement: the bridge of the callback carrier
+
+Read on 79051d2d2 (src/ and seed/ from 509982b7b); nothing run.
+
+The door words `c.lmx_callback_*` stand in `kernel/platform.lm2` (:214, :217, :257, :258, :261, :324, :325, :331),
+`kernel/thread.lm2` (:670) and `tests/callback.lm2` (:184, :191, :233, :238). No C function of these names is in
+the product: `seed/linux/lmx.c` holds the words only as two string literals (:29197, :34294). The walk answers for
+them by other nodes (`kernel/walk.lm2` :5148-5152 `carrier`, :6007-6011 `routine`). No document has the words.
+
+- **Item 5: open on `tests/callback.lm2`.** The door `c.name(args)` names the C name; this name does not exist,
+  and the test passes only because the translator rewrites it. The expected result is not derived from a rule of
+  the documents. The four lines become the paths of the methods of Callback.
+- **Item 3: the reservation extends.** The letter of the fourth condition holds. Nine nodes of the kernel's graph
+  name a C function the program does not have. It lifts when the kernel lines are LMX calls, the two branches of
+  the walk are gone and generations 2 and 3 are equal again.
+- **Item 1: not touched** (D, mine: a compare of a spelling is not a row of name codes of the ban list).
+
+With it leave `sys.c\callback(entry payload)` (three kernel lines; the walk finds its arena by the spelled name
+`arena`, `walk.lm2` :5126), the line of L2_L3_CODING_INSTRUCTION 0.9 that lists the form, and the comment at
+`walk.lm2` :5122.
+
+The page I judge is the one of the tree after the removal.

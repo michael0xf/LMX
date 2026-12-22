@@ -30,10 +30,17 @@ STREAM = {
 }
 OWN = {
  "bracket_with_a_word_glued_after_it_is_not_written_yet": (S(C(S(N(1)), x)), "`(1)x` is the occurrence form of a name: «A frame reference, path step, call target or named actual uses `(i)name` when more than one declaration of that name is applicable» (html/LMX_semantics.en.md :849); «The whole `(number)field` head is retained» (grammar :1095). One composite name of two parts (READER-FORMS 7)"),
- "square_with_a_word_glued_after_it_is_not_written_yet": (OPENCODE, "between two fields stands a space, a comma, or a boundary «inside attached unary, call, type and path forms» (grammar :1398-1404, the EBNF's field_boundary); a word glued after the closing bracket of an index is none of those. Refused; no accepted record fixes the code or the place (the glued word is at 1:5)"),
+ "square_with_a_word_glued_after_it_is_not_written_yet": (REF(6, 1, 5), "between two fields stands a space, a comma, or a boundary «inside attached unary, call, type and path forms» (grammar :1398-1404, the EBNF's field_boundary); a word glued after the closing bracket of an index is none of those. The place is the glued word, 1:5, the character that begins no field where it stands. D for the code: 6, «unexpected character in field list», the code of the accepted disabled_without_colon_refused for the same kind of fault; no sentence names a code"),
  "path_with_a_group_and_a_word_glued_after_it_is_not_written_yet": (S(F("\\", A("S"), C(S(N(1)), A("int")), x)), "«A repeated name is selected by a zero-based occurrence: `S\\(number)field`» (grammar :1095): a path of three steps, the second one composite step (READER-FORMS V7)"),
+ "disabled_group_with_a_colon_is_not_written_yet": (S(F("#(a b)", A("c"))), "«In `#Draft:` the whole Structure and its nested fields are disabled. The same applies to `#block: a b` and `#(a b)`» (grammar :630); «A disabled Structure keeps the `#` in its name» (:632). The Structure after the hash is `(a b): c`, whose complete head is the group (:497), so the name is `#(a b)` and the body holds `c`"),
 }
-def build(ref, table, out):
+# new own cases: no record has these sources
+NEW_OWN = [
+ ("disabled_group", "#(a b)\n", S(F("#", A("a"), A("b"))), "a disabled Structure with no name of its own is named «just `#`» (grammar :632): the group's cells under that name (tests/graph_dump.lm2 :201 prints it as a named Structure)"),
+ ("disabled_call_then_colon", "#f(a): x\n", S(F("#f", A("a")), A(":"), A("x")), "the Structure after the hash is the call `f(a)`, named `#f` (grammar :632). A call is no head, so the colon after its bracket «with no head on its left» is an atom (:1006), and `x` the next field. D: no sentence makes a call a head before a colon"),
+ ("disabled_square", "#[a]\n", S(F("#[", A("a"))), "a square is the Structure named `[` (grammar 5.1), and disabled it keeps the hash in its name, `#[` (:632). D for the dump's line: I print it as a named Structure, as `a[` is printed; if the dump has a word of its own for a disabled square, that is the dump's"),
+]
+def build(ref, table, out, new=()):
     data = io.open(ref, "rb").read()
     ms = list(re.finditer(rb'(?m)^== (\S+) (\d+) (\d+) (\d+)\n', data)); done = []; rows = []
     for mm in ms:
@@ -44,9 +51,12 @@ def build(ref, table, out):
         done.append(f"== {title} {nb} {len(t)} {mm.group(4).decode()}\n".encode() + src + t)
         rows.append((title, src.decode("utf-8", "replace"), tree, why))
     assert len(done) == len(table), (len(done), len(table))
+    for name, src, tree, why in new:
+        s = src.replace("\\", "\\\\").encode("utf-8"); tt = text(tree).encode("utf-8")
+        done.append(f"== {name} {len(s)} {len(tt)} 0\n".encode() + s + tt); rows.append((name, src, tree, why))
     io.open(out, "wb").write(b"".join(done)); return rows
 r1 = build("lmx-dev/kernel-3/tests/parser-stream-reference.txt", STREAM, "dev/k3-actors/fable/ORACLE-STREAM-20261222.txt")
-r2 = build("lmx-dev/kernel-3/tests/reader-own-reference.txt", OWN, "dev/k3-actors/fable/ORACLE-OWN-20261222.txt")
+r2 = build("lmx-dev/kernel-3/tests/reader-own-reference.txt", OWN, "dev/k3-actors/fable/ORACLE-OWN-20261222.txt", NEW_OWN)
 md = ["# The oracle for the stream cases and three own cases (fable_pc, 22 December 2026)", "",
       "Asked by helper on Opus's word: the 14 cases of `tests/parser-stream-reference.txt` that were «not compared» on main",
       "ba073d43e, and the three cases of `tests/reader-own-reference.txt` whose expected text was `REFUSED 99`. The files",

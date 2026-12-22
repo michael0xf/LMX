@@ -57,3 +57,29 @@
 - Не читал полностью: 2.5 (482–507) — только строку 484; 5.5 (991–1003) — индекс; 6.2 (1122–1135) — двоеточия и объявления; 5.3 (926–948) — частично. Для них «нет предложения» означает «по поиску», а не по полному чтению.
 - Кратчайшие источники найдены по тексту ветки; ни один не прогнан. Прогоны — helper, по cases.
 - Счёт: 28 различных текстов в fifth reader (37 строк); Опус назвал 27. Расхождение на один текст не сопоставлено.
+
+## 4. Пометки по проверке помощника (ядро `9eee5bcd9`, общий инструмент)
+
+Источник ответов: `dev/k3-work/helper/READER-SOURCES-TABLE-20261222.md` (33 источника, `reader_check`). Пометка по строке: «reached: 99» — источник доходит до сообщения «form not written yet»; «read/refused elsewhere» — источник читается или отказывает другим кодом, сообщение 99 по нему не возникает. Строки без ответа помощника не помечены: для них нужен другой источник.
+
+| № | сообщение (кратко) | пометка | основание (ответ помощника) |
+|---|---|---|---|
+| 4 | a mark with level dots and no item | read/refused elsewhere | `{..` даёт отказ 207, не 99 |
+| 6 | a group after a counted group of a TYPE head | read/refused elsewhere | `[](2)(3)` читается |
+| 7 | a hash glued to what follows | read/refused elsewhere | `#abc` даёт отказ 6, не 99 |
+| 9 | a question mark or a colon glued | read/refused elsewhere | `a?b` даёт отказ 207, не 99 |
+| 12 | a declaration whose TYPE goes on after its squares | read/refused elsewhere | `x :[][3]int 5` читается |
+| 14 | a declaration whose TYPE is not a plain word | read/refused elsewhere | `y :f(2) 5` читается |
+| 15 | a declaration whose TYPE is a path with @ | reached: 99 | `x :S\p@ 5`: книга читает (G1116), Reader отвечает 99 |
+| 16 | a declaration whose TYPE path goes on in another form | read/refused elsewhere | `x :S\p[1] 5` читается |
+| 17 | a declaration whose TYPE path is no single expression | reached: 99 | `x :S\ p 5`: книга отказывает (G1085), Reader отвечает 99 |
+| 19 | a quoted text glued to what is before it | read/refused elsewhere | `a"b"` даёт отказ 18, не 99 |
+| 20 | a quoted text glued after a dot | read/refused elsewhere | `a."b"` даёт отказ 18, не 99 |
+| 21 | a dot that no word holds | read/refused elsewhere | `a.` читается |
+| 22 | a percent sign | read/refused elsewhere | `1 % 2` даёт атом `1` (свёртка константы; `1 * 2` даёт 2), хвост не теряется, 99 нет |
+| 24 | a dereference glued before a bracket or a colon | reached: 99 (для `p@[1]`); read (для `p@:`) | `p@[1]`: книга читает, Reader отвечает 99; `p@:` читается |
+| 25 | a TYPE path that is no single expression (метод `path:`) | reached: 99 | то же, что строка 17 |
+| 26 | a Mix mark inside a word that does not close | reached: 99 (другое сообщение) | `fo{# c`: книга отказывает (G618), Reader отвечает 99 другим текстом |
+| 27 | a Mix mark inside a word the reader cannot read | reached: 99 (другое сообщение) | `fo{)}r`: книга отказывает (G499), Reader отвечает 99 другим текстом |
+
+Не помечены (ответов помощника нет): 1, 2, 3, 5, 8, 10, 11, 13, 18, 23, 28. Строки 4, 7, 9, 19–22 отказом не доходят до 99: для них нужен другой источник, который достигает своего сообщения (помощник предложен на следующем шаге Опуса). Расхождения с книгой по строкам 15, 17, 24, 25, 26, 27 — для автора и для fifth, это не ошибка этой страницы.

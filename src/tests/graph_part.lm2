@@ -65,8 +65,7 @@ GraphPartCheck:
             numbers :@size_t (cast: (@size_t) Memory\count_size\allocate(length_of + 1U sizeof(size_t)))
             starts :@size_t (cast: (@size_t) Memory\count_size\allocate(length_of + 1U sizeof(size_t)))
             lengths :@size_t (cast: (@size_t) Memory\count_size\allocate(length_of + 1U sizeof(size_t)))
-            way :@size_t (cast: (@size_t) Memory\count_size\allocate(65U sizeof(size_t)))
-            if: numbers = 0 || starts = 0 || lengths = 0 || way = 0
+            if: numbers = 0 || starts = 0 || lengths = 0
                 return: 0
             total :size_t 0U
             place_count :size_t 0U
@@ -89,7 +88,17 @@ GraphPartCheck:
                 at := at + 1U
             Platform\text_code\line("places" (cast: (int) place_count))
             # 3. the part
-            part :@KernelLmx GraphPart\arena_numbers_starts_lengths_count\select(arena numbers starts lengths place_count root way 64U)
+            # the depth of the test's graph: the longest of its places, counted before the way is allocated (CORE 0.1: depths have no fixed limit)
+            deepest :size_t 0U
+            size_t: depth_at := 0U
+            while: depth_at < place_count
+                if: lengths[depth_at] > deepest
+                    deepest := lengths[depth_at]
+                depth_at := depth_at + 1U
+            way :@size_t (cast: (@size_t) Memory\count_size\allocate(deepest + 1U sizeof(size_t)))
+            if: way = 0
+                return: 0
+            part :@KernelLmx GraphPart\arena_numbers_starts_lengths_count\select(arena numbers starts lengths place_count root way deepest)
             if: part = 0
                 Platform\text\line("GraphPartCheck: the part is not made")
                 return: 0

@@ -83,7 +83,7 @@ ParserServiceCheck:
                 equal := one != 0 && other != 0 && Memory\left_right\compare(one other) = 0
                 Memory\address\free(one)
                 Memory\address\free(other)
-            Parser\document\close(document)
+            Document\document\close(document)
             return: equal
         # 0 from sys\fromLmx, and a reply that names the refusal where the parser called in place finds it
         refused:
@@ -97,5 +97,5 @@ ParserServiceCheck:
             slots :@@ (cast: (@@) reply\storage)
             if: ((cast: (@int) slots[ParserService\reply_fields\code]))@ != document\code || ((cast: (@size_t) slots[ParserService\reply_fields\line]))@ != document\line || ((cast: (@size_t) slots[ParserService\reply_fields\column]))@ != document\column
                 Platform\code\exit(32)
-            Parser\document\close(document)
+            Document\document\close(document)
             return: 0

@@ -258,3 +258,39 @@
 =+     
 == a:
 =+     . . sub(reset)
+== (Model): p
+== (a b): p
+== (): p
+== f((a): b)
+== ((a)): c
+== (a := b): x
+== (a + 1): x
+== arr[i]: x
+== int[]: values
+== a[i][j]: x
+== stack\items[i]: x
+== f(arr[i]: x, y)
+== k := v[i]: w
+== f(c[1]: a, d[2]: b)
+== x[a + 1]: y
+== f(x[a ? 1 : 2]: b)
+== w[f(x)]: 2
+== #(a b)
+== f(a, #(b c))
+== #a[i] y
+== #f(a) y
+== #: a
+== #block: a b
+== x, #(y), z
+== #a[i]: 1
+== f(#a[i]: 1, b)
+== x: a\(i)b
+== r: S\(5)name
+== a\(i)b: y
+== a\(i)b(c, d)
+== a\(i)b(c)\d
+== S\(i + 1)f
+== a\(i)b := 1
+== S\(1)f(x)
+== S\(1)f: x
+== f(S\(1)g(a, b), c)

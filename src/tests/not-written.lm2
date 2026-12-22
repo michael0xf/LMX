@@ -1,0 +1,22 @@
+# tests/not-written.lm2: the forms the Reader does not write yet (it answers code 99). CORE 0.7: a 99 whose form is not listed here is red.
+# An ordinary LMX source, read by the Reader like any other source; the check walks the graph of its table. Each row is one group `(…)`: one field of `rows`.
+# Each row is one form: its message, exactly as the Reader prints it after "form not written yet: ", and its sentence, which says why the
+# form is valid: the author's sentence of html/LMX_grammar.en.md where the grammar has one (its line number), then the label of the form in
+# dev/k3-actors/fable/READER-FORMS-20261222.md. The check prints the records under each form.
+not_written:
+    forms:
+        columns: message sentence
+        rows:
+            ("a hash glued to what follows" "grammar :630 A space after `#` distinguishes a comment from a disabled Structure.; (READER-FORMS V6: a colon after a bracketed disabled head, or a square or a Mix mark behind the hash)")
+            ("a question mark or a colon glued to what is next to it" "grammar :779 A separate colon divides the alternatives.; grammar :497 A nonempty bounded group can also be a complete head before a colon; grammar :501 The opening `[` of an index must immediately follow the expression being indexed.; (READER-FORMS R4, V4, V5)")
+            ("a word glued after a closing bracket" "grammar :1095 A repeated name is selected by a zero-based occurrence; (READER-FORMS R5: a word after a closing bracket is read only as the occurrence selector of a path step)")
+            ("a quoted text that does not close on its line" "grammar :233 An unescaped physical newline before the closing quote is an error; (READER-FORMS R6, V8)")
+            ("a depth dot before what is no operation or call" "grammar :206 The pair `.(` begins a depth modifier; (READER-FORMS V1, R1)")
+            ("a declaration whose TYPE is not a plain word" "grammar :834 A single declaration and its complete type; (READER-FORMS V10)")
+            ("a declaration whose TYPE is a path that goes on in another form" "grammar :834 A single declaration and its complete type; (READER-FORMS V10)")
+            ("a quoted text glued after a dot" "READER-FORMS R8: there are no historical dotted aliases (docs D:65); no sentence of the grammar was found")
+            ("a word with an @ or a Mix mark inside it" "grammar :665 A mark inside a word disappears and the two parts join.; (READER-FORMS V9)")
+            ("an @ glued on both sides" "grammar :152 Attached prefix `@x` takes an address; attached postfix `x@` dereferences.; (READER-FORMS R7)")
+            ("an exact name that does not close on its line" "grammar :186 The closing backtick is required.; grammar :166 Spaces, operation signs and line breaks inside the backticks belong to the name.; (READER-FORMS R9, V11)")
+            ("a byte that no form reads" "READER-FORMS: no form reads the byte; no sentence of the grammar was found")
+            ("an index after a counted step of a path" "grammar :1095 A repeated name is selected by a zero-based occurrence; (READER-FORMS V7: an index behind the occurrence selector of a path step)")

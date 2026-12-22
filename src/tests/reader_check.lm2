@@ -3,13 +3,10 @@ include: "<stddef.h>"
 # The new reader against the references of the old one (dev/k3-frames/sonnet/ONE-PASS-DESIGN-1216.md, 10.5). Each case of parser-set-reference.txt and of
 # parser-stream-reference.txt is read WHOLE by Reader, built and printed as the old one is (ParserStreamCheck rendered: the clean graph, with the comments where the case asks
 # for them, or `REFUSED code line:column message`). A form the reader does not write yet answers code 99 and is counted; a record it reads as the reference says (a tree
-# exactly, a refusal by its code and place) is counted equal; any other is wrong, printed, and the gate is `wrong = 0` in both files. The cases that wait at a place of a
-# source read in parts (mode 2 of the set) are not read: the text is read whole. The output layer (parser-output-reference.txt) is the calls the old parser makes, not a
-# reading of text: the new reader has none, and what it writes is checked through the same printer.
+# exactly, a refusal by its code and place) is counted equal; any other is wrong, printed, and the gate is `wrong = 0` in both files.
 # A free numeral is named by its spelling (html/LMX_semantics.en.md:199), so the eight records of parser-set-reference.txt that held the canonical digits
 # (128, 129, 801, 802, 804, 805, 806, 917: `0.5`, `10.0`, `21.3`, `12.5`, `500.0`) now hold `.5`, `10.00`, `21.30`, `12.50`, `.5e3` as the sources write them.
-# tests/not-compared.txt (beside the references) lists the records that are not compared: `set record path` for parser-set-reference.txt and
-# `stream ordinal title` for parser-stream-reference.txt. A record of the list that differs is told as not compared (3); one that reads as its reference says
+# tests/not-compared.lm2 (beside the references) lists the records that are not compared: an LMX source whose `set` and `stream` tables the check walks. A record of the list that differs is told as not compared (3); one that reads as its reference says
 # is told as leaving the list (4) and counted equal; every other difference is wrong, whatever signs its source holds.
 ReaderCheck:
     import: @layout
@@ -24,21 +21,30 @@ ReaderCheck:
         if: arena = 0 || Types\arena_to_int\start(arena) != 0
             return: 2
         listing_count :size_t 0U
-        listing :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/not-compared.txt" @listing_count)
+        listing :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/not-compared.lm2" @listing_count)
         if: listing = 0
             return: 10
+        forms_count :size_t 0U
+        forms :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/not-written.lm2" @forms_count)
+        if: forms = 0
+            return: 13
+        hits :@size_t (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+        hit_at :size_t 0U
+        while: hit_at < 64U
+            hits[hit_at] := 0U
+            hit_at := hit_at + 1U
         count :size_t 0U
         reference :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/parser-set-reference.txt" @count)
         if: reference = 0
             return: 3
         # the three files are all read, whatever one of them says: what is wrong in each shows in the one run
-        result :int arena_root_reference_count\cases(arena root reference count listing listing_count)
+        result :int arena_root_reference_count\cases(arena root reference count listing listing_count forms forms_count hits)
         Memory\address\free(reference)
         count := 0U
         reference := TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/parser-stream-reference.txt" @count)
         if: reference = 0
             return: 6
-        if: ReaderCheck\arena_reference_count_least_title\cases(arena reference count 80U listing listing_count "stream") != 0
+        if: ReaderCheck\arena_reference_count_least_title\cases(arena reference count 80U listing listing_count forms forms_count hits "stream") != 0
             result := 7
         Memory\address\free(reference)
         count := 0U
@@ -46,16 +52,17 @@ ReaderCheck:
         if: reference = 0
             return: 8
         Platform\text_code\line("bytes of reader-own-reference.txt" (cast: (int) count))
-        if: ReaderCheck\arena_reference_count_least_title\cases(arena reference count 5U listing listing_count "own") != 0
+        if: ReaderCheck\arena_reference_count_least_title\cases(arena reference count 5U listing listing_count forms forms_count hits "own") != 0
             result := 7
         Memory\address\free(reference)
         count := 0U
         reference := TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/reader-numbers-reference.txt" @count)
         if: reference = 0
             return: 9
-        if: ReaderCheck\arena_reference_count_least_title\cases(arena reference count 5U listing listing_count "own numbers") != 0
+        if: ReaderCheck\arena_reference_count_least_title\cases(arena reference count 5U listing listing_count forms forms_count hits "own numbers") != 0
             result := 7
         Memory\address\free(reference)
+        ReaderCheck\not_written_forms\print(forms forms_count hits)
         Memory\address\free(listing)
         return: result
     arena_root_reference_count:
@@ -64,6 +71,9 @@ ReaderCheck:
         count :size_t
         listing :@char
         listing_count :size_t
+        forms :@char
+        forms_count :size_t
+        hits :@size_t
         return: int
         # each case: `== record path-bytes expected-bytes mode split offset line phase catalogue`, then the path and the expected text
         cases:
@@ -100,8 +110,8 @@ ReaderCheck:
                     return: 5
                 expected :@char (reference + cursor + path_bytes)
                 # every record is read whole, the mode of the case aside: the Reader reads a source whole, and a split case (mode 2) has the graph of the whole source (22 December)
-                answer :int ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size 0 0 expected expected_bytes (wrong < 400U || operations < 6U))
-                listed :int ReaderCheck\on_list\scan(listing listing_count "set" record path path_bytes)
+                answer :int ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size 0 0 expected expected_bytes (wrong < 400U || operations < 6U) forms forms_count)
+                listed :int ReaderCheck\list_key\of_number(listing listing_count "not_compared" "set" record)
                 answer := ReaderCheck\verdict\decide(answer listed)
                 if: answer = 0
                     if: ReaderCheck\refused_text\is(expected expected_bytes) = 1
@@ -116,9 +126,15 @@ ReaderCheck:
                         refused := refused + 1U
                     else:
                         equal := equal + 1U
-                if: answer = 1
+                if: answer >= 100
                     unwritten := unwritten + 1U
+                    form_k :size_t (cast: (size_t) (answer - 100))
+                    hits[form_k] := hits[form_k] + 1U
                     Platform\text_code\line("  not yet written, record" (cast: (int) record))
+                    ReaderCheck\form_text\print(forms forms_count (cast: (size_t) (answer - 100)))
+                if: answer = 6
+                    wrong := wrong + 1U
+                    Platform\text_code\line("  a form the list does not name, record" (cast: (int) record))
                 if: answer = 3
                     operations := operations + 1U
                     Platform\text_code\line("not compared, set record" (cast: (int) record))
@@ -164,6 +180,9 @@ ReaderCheck:
         least :size_t
         listing :@char
         listing_count :size_t
+        forms :@char
+        forms_count :size_t
+        hits :@size_t
         const: title :@char
         return: int
         # each case of a file in the stream format: `== name source-bytes tree-bytes comments`, then the source (escaped) and the expected text; the new reader reads each source
@@ -198,9 +217,17 @@ ReaderCheck:
                     return: 4
                 size :size_t from_bytes_to\unescaped(reference + next, source_bytes, source)
                 source[size] := 0
-                answer :int ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size (cast: (int) comments) exactness reference + next + source_bytes tree_bytes (wrong < 400U || operations < 6U))
-                name_bytes :size_t (space - (at + 3U))
-                listed :int ReaderCheck\on_list\scan(listing listing_count title found reference + at + 3U name_bytes)
+                answer :int 2
+                if: ReaderCheck\escape_known\valid(reference + next source_bytes) = 0
+                    reference[space] := 0
+                    Platform\text\line("a backslash with no known escape in the reference, case:")
+                    Platform\text\line(reference + at + 3U)
+                    reference[space] := ' '
+                if: ReaderCheck\escape_known\valid(reference + next source_bytes) != 0
+                    answer := ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size (cast: (int) comments) exactness reference + next + source_bytes tree_bytes (wrong < 400U || operations < 6U) forms forms_count)
+                listed :int 0
+                if: exactness = 1
+                    listed := ReaderCheck\list_key\of_number(listing listing_count "not_compared" "stream" found)
                 answer := ReaderCheck\verdict\decide(answer listed)
                 if: answer = 0
                     if: ReaderCheck\refused_text\is(reference + next + source_bytes tree_bytes) = 1
@@ -217,8 +244,21 @@ ReaderCheck:
                         refused := refused + 1U
                     else:
                         equal := equal + 1U
-                if: answer = 1
+                if: answer >= 100
                     unwritten := unwritten + 1U
+                    form_k :size_t (cast: (size_t) (answer - 100))
+                    hits[form_k] := hits[form_k] + 1U
+                    reference[space] := 0
+                    Platform\text_code\line("  not yet written, stream record" (cast: (int) found))
+                    ReaderCheck\form_text\print(forms forms_count (cast: (size_t) (answer - 100)))
+                    Platform\text\line(reference + at + 3U)
+                    reference[space] := ' '
+                if: answer = 6
+                    wrong := wrong + 1U
+                    reference[space] := 0
+                    Platform\text_code\line("  a form the list does not name, stream record" (cast: (int) found))
+                    Platform\text\line(reference + at + 3U)
+                    reference[space] := ' '
                 if: answer = 3
                     operations := operations + 1U
                     reference[space] := 0
@@ -288,38 +328,332 @@ ReaderCheck:
                     i := i + 1U
                 return: made
     ---
-    on_list:
-        listing :@char
-        count :size_t
-        kind :@char
-        wanted :size_t
-        entry_name :@char
+    escape_known:
+        from :@char
         bytes :size_t
         return: int
-        # whether tests/not-compared.txt holds the record: 1 when a line `kind number name` has the number and the name, 2 when it has the number
-        # with another name (the list is wrong there), 0 when the record is not on the list
-        scan:
-            kind_bytes :size_t Memory\text\measure(kind)
-            found :int 0
-            line :size_t 0U
-            while: line < count && found = 0
-                line_end :size_t line
-                while: line_end < count && listing[line_end] != '\n'
-                    line_end := line_end + 1U
-                if: line + kind_bytes < count && listing[line + kind_bytes] = ' ' && Memory\left_right_count\compare(listing + line kind kind_bytes) = 0
-                    digit :size_t line + kind_bytes + 1U
-                    value :size_t 0U
-                    while: digit < line_end && listing[digit] >= '0' && listing[digit] <= '9'
-                        value := value * 10U + (cast: (size_t) (listing[digit] - '0'))
-                        digit := digit + 1U
-                    if: value = wanted && digit < line_end && listing[digit] = ' '
-                        size_t: name_at := digit + 1U
-                        if: line_end - name_at = bytes && Memory\left_right_count\compare(listing + name_at entry_name bytes) = 0
-                            found := 1
-                        else:
-                            found := 2
-                line := line_end + 1U
-            return: found
+        # 1 when every backslash of a source of a reference (escaped: \\, \r, \0, \s, \t) is followed by one of these escapes; 0 otherwise:
+        # the reference is wrong there, and the case is told red with its name (a dropped byte would read another source)
+        valid:
+            i :size_t 0U
+            while: i < bytes
+                if: from[i] = '\\'
+                    if: i + 1U >= bytes
+                        return: 0
+                    here :char from[i + 1U]
+                    if: here != '\\' && here != 'r' && here != '0' && here != 's' && here != 't'
+                        return: 0
+                    i := i + 2U
+                else:
+                    i := i + 1U
+            return: 1
+    ---
+    not_written:
+        forms :@char
+        count :size_t
+        message :@char
+        return: int
+        # the answer of a form the Reader does not write yet (code 99): 100 plus the row of tests/not-written.lm2 that holds the form (the Reader's
+        # text after "form not written yet: "); 6 when the list does not name it or does not read: red
+        answer:
+            key_count :size_t Memory\text\measure(message) - 22U
+            row :int ReaderCheck\list_find\row(forms count "not_written" "forms" 2U message + 22U key_count)
+            if: row >= 0
+                return: 100 + row
+            return: 6
+    ---
+    form_text:
+        forms :@char
+        count :size_t
+        row :size_t
+        return: int
+        # prints the form of a row of tests/not-written.lm2: the line under each record that waits for it
+        print:
+            buffer :@char (cast: (@char) Memory\count_size\allocate(512U, 1U))
+            if: buffer = 0
+                return: 1
+            got :int ReaderCheck\list_cell\read(forms count "not_written" "forms" 2U row buffer 512U)
+            if: got >= 0
+                Platform\text_count\line(buffer (cast: (size_t) got))
+            Memory\address\free(buffer)
+            return: 0
+    ---
+    not_written_forms:
+        forms :@char
+        count :size_t
+        hits :@size_t
+        return: int
+        # one line per form of tests/not-written.lm2, in the list's order, with the records answered under it
+        print:
+            buffer :@char (cast: (@char) Memory\count_size\allocate(512U, 1U))
+            if: buffer = 0
+                return: 1
+            row :size_t 0U
+            more :int 1
+            while: more = 1
+                got :int ReaderCheck\list_cell\read(forms count "not_written" "forms" 2U row buffer 512U)
+                if: got = -1
+                    more := 0
+                if: got = -2 || got = -3
+                    Platform\text_code\line("the list of forms does not read, or has another shape" (cast: (int) got))
+                    more := 0
+                if: got >= 0
+                    Platform\text_count\line(buffer (cast: (size_t) got))
+                    Platform\text_code\line("  records answered under it" (cast: (int) hits[row]))
+                    row := row + 1U
+            Memory\address\free(buffer)
+            return: 0
+    ---
+    list_key:
+        listing :@char
+        count :size_t
+        section :@char
+        table :@char
+        record_number :size_t
+        return: int
+        # whether a row of the table has the record's number as its text: 1 when one has it, 0 when none has, 2 when the list does not read or has another shape
+        of_number:
+            key :@char (cast: (@char) Memory\count_size\allocate(32U, 1U))
+            if: key = 0
+                return: 2
+            key_count :int ReaderCheck\list_number\write(record_number key 32U)
+            if: key_count = 0
+                Memory\address\free(key)
+                return: 2
+            row :int ReaderCheck\list_find\row(listing count section table 3U key (cast: (size_t) key_count))
+            Memory\address\free(key)
+            if: row = -2
+                return: 2
+            if: row = -1
+                return: 0
+            return: 1
+    ---
+    list_find:
+        text :@char
+        count :size_t
+        section :@char
+        table :@char
+        columns :size_t
+        key :@char
+        key_count :size_t
+        return: int
+        # the row of the table whose first value is the key: its index; -1 when no row has it; -2 when the list does not read or has another shape
+        row:
+            buffer :@char (cast: (@char) Memory\count_size\allocate(512U, 1U))
+            if: buffer = 0
+                return: -2
+            result :int -1
+            more :int 1
+            index :size_t 0U
+            while: more = 1
+                got :int ReaderCheck\list_cell\read(text count section table columns index buffer 512U)
+                if: got = -2 || got = -3
+                    result := -2
+                    more := 0
+                if: got = -1
+                    more := 0
+                if: got >= 0 && got = (cast: (int) key_count)
+                    if: Memory\left_right_count\compare(buffer key key_count) = 0
+                        result := (cast: (int) index)
+                        more := 0
+                index := index + 1U
+            Memory\address\free(buffer)
+            return: result
+    ---
+    list_cell:
+        text :@char
+        count :size_t
+        section :@char
+        table :@char
+        columns :size_t
+        index :size_t
+        out :@char
+        capacity :size_t
+        return: int
+        # the first value of row `index` of the table in the section of the list text, read by the Reader like any source and walked: copied into out
+        # (capacity bytes); its count; -1 when the list has no such row; -2 when the list does not read; -3 when the value does not fit
+        read:
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                return: -2
+            document :@P0Document Reader\arena_source_count\read(arena text count)
+            result :int -2
+            if: document = 0
+                Platform\text_code\line("list reader gives no document" 0)
+            if: document != 0
+                if: document\code != 0
+                    Platform\text_code\line("list reader refuses, code" (cast: (int) document\code))
+                    if: document\message != 0
+                        Platform\text\line(document\message)
+                if: document\code = 0
+                    result := ReaderCheck\list_walk\row(arena document\root section table columns index out capacity)
+                Document\document\close(document)
+            Arena\arena\release(arena)
+            return: result
+    ---
+    list_walk:
+        arena :@KernelArena
+        root :@KernelLmx
+        section :@char
+        table :@char
+        columns :size_t
+        index :size_t
+        out :@char
+        capacity :size_t
+        return: int
+        # the root holds the section (a named Structure), the section the table, and the table `columns` and `rows`: the values of rows are
+        # the slots of rows in order, `columns` to a row
+        row:
+            if: arena = 0 || root = 0
+                Platform\text_code\line("list walk stops at stage" 1)
+                return: -2
+            at_section :int ReaderCheck\list_named\index(arena root section)
+            if: at_section < 0
+                Platform\text_code\line("list walk stops at stage" 2)
+                return: -2
+            section_slots :@@ (cast: (@@) root\storage)
+            section_slot :@@ (section_slots + (cast: (size_t) at_section))
+            section_held :@KernelLmx (cast: (@KernelLmx) section_slot@)
+            at_table :int ReaderCheck\list_named\index(arena section_held table)
+            if: at_table < 0
+                Platform\text_code\line("list walk stops at stage" 3)
+                return: -2
+            table_slots :@@ (cast: (@@) section_held\storage)
+            table_slot :@@ (table_slots + (cast: (size_t) at_table))
+            table_held :@KernelLmx (cast: (@KernelLmx) table_slot@)
+            at_columns :int ReaderCheck\list_named\index(arena table_held "columns")
+            at_rows :int ReaderCheck\list_named\index(arena table_held "rows")
+            if: at_columns < 0 || at_rows < 0
+                Platform\text_code\line("list walk stops at stage" 4)
+                return: -2
+            column_slots :@@ (cast: (@@) table_held\storage)
+            columns_slot :@@ (column_slots + (cast: (size_t) at_columns))
+            columns_held :@KernelLmx (cast: (@KernelLmx) columns_slot@)
+            if: length(columns_held) != columns
+                Platform\text_code\line("list walk stops at stage" 5)
+                return: -2
+            if: columns = 0U
+                Platform\text_code\line("list walk stops at stage" 6)
+                return: -2
+            rows_slots :@@ (cast: (@@) table_held\storage)
+            rows_slot :@@ (rows_slots + (cast: (size_t) at_rows))
+            rows_kind :int ReaderCheck\list_value\kind(arena rows_slot)
+            if: rows_kind = 3
+                return: -1
+            if: rows_kind != 2
+                Platform\text_code\line("list walk stops at stage" 7)
+                return: -2
+            rows_held :@KernelLmx (cast: (@KernelLmx) rows_slot@)
+            total :size_t length(rows_held)
+            if: index >= total
+                return: -1
+            row_slots :@@ (cast: (@@) rows_held\storage)
+            row_slot :@@ (row_slots + (cast: (size_t) index))
+            if: ReaderCheck\list_value\kind(arena row_slot) != 2
+                Platform\text_code\line("list walk stops at stage" 8)
+                return: -2
+            row_held :@KernelLmx (cast: (@KernelLmx) row_slot@)
+            if: length(row_held) != columns
+                Platform\text_code\line("list walk stops at stage" 9)
+                return: -2
+            value_slots :@@ (cast: (@@) row_held\storage)
+            copied :int ReaderCheck\list_value\copy(arena value_slots out capacity)
+            if: copied = -3
+                return: -3
+            if: copied < 0
+                Platform\text_code\line("list walk stops at stage" 10)
+                return: -2
+            return: copied
+    ---
+    list_named:
+        arena :@KernelArena
+        held :@KernelLmx
+        word :@char
+        return: int
+        # the index of the first slot of the Structure held whose name is the word; -1 when none has it
+        index:
+            if: held = 0
+                return: -1
+            slots :@@ (cast: (@@) held\storage)
+            total :size_t length(held)
+            k :size_t 0U
+            while: k < total
+                slot :@@ (slots + k)
+                name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: ReaderCheck\list_word\same(name word Memory\text\measure(word)) != 0
+                    return: (cast: (int) k)
+                k := k + 1U
+            return: -1
+    ---
+    list_word:
+        name :@KernelLmx
+        word :@char
+        bytes :size_t
+        return: int
+        # whether the name is the word, letter for letter
+        same:
+            if: name = 0 || length(name) != bytes
+                return: 0
+            letters :@char (cast: (@char) name\storage)
+            if: Memory\left_right_count\compare(letters word bytes) = 0
+                return: 1
+            return: 0
+    ---
+    list_value:
+        arena :@KernelArena
+        slot :@@
+        out :@char
+        capacity :size_t
+        return: int
+        # the characters of the value of a slot, copied into out: their count; -1 when the value is not characters; -3 when it does not fit
+        copy:
+            value :@byte (cast: (@byte) slot@)
+            type :@KernelLmx Records\value\type_of(value)
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            if: fields\family != Types\arena_to_ref_lmx\characters(arena)
+                return: -1
+            array :@KernelLmx (cast: (@KernelLmx) value)
+            bytes :size_t length(array)
+            if: bytes > capacity
+                return: -3
+            text :@char (cast: (@char) array\storage)
+            Memory\destination_source_count\copy(out text bytes)
+            return: (cast: (int) bytes)
+        # what the value of a slot is: 1 characters, 2 a Structure (a group, a body, a table), 3 absent (an empty body), 0 other
+        kind:
+            value :@byte (cast: (@byte) slot@)
+            type :@KernelLmx Records\value\type_of(value)
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            if: fields\family = Types\arena_to_ref_lmx\characters(arena)
+                return: 1
+            if: fields\family = Types\arena_to_ref_lmx\structure(arena)
+                return: 2
+            if: fields\family = Types\arena_to_ref_lmx\absent_size(arena)
+                return: 3
+            return: 0
+    ---
+    list_number:
+        value :size_t
+        out :@char
+        capacity :size_t
+        return: int
+        # the decimal text of value, written into out (capacity bytes, no NUL): its count; 0 when out is too small
+        write:
+            digits :size_t 1U
+            rest :size_t value / 10U
+            while: rest > 0U
+                digits := digits + 1U
+                rest := rest / 10U
+            if: digits > capacity
+                return: 0
+            rest := value
+            at :size_t digits
+            while: at > 0U
+                at := at - 1U
+                digit :int (cast: (int) (rest % 10U))
+                out[at] := (cast: (char) (48 + digit))
+                rest := rest / 10U
+            return: (cast: (int) digits)
     ---
     refused_text:
         expected :@char
@@ -354,6 +688,8 @@ ReaderCheck:
         expected :@char
         bytes :size_t
         show :int
+        forms :@char
+        forms_count :size_t
         return: int
         # one source read whole by the new reader, in an arena of its own so that none searches the names the others left (`exact`: the printed text is the expected text to the byte,
         # as the stream file has it, where the parser-set file has a refusal by its code and place): 0 where it reads as the reference says, 1 where
@@ -367,11 +703,13 @@ ReaderCheck:
                 Arena\arena\release(own)
                 return: 2
             if: document\code = 99
-                # the cause of every record that waits is told, one line each: the table of what to write next
+                # the cause of every record that waits is told, one line each: the table of what to write next. The answer is taken
+                # before the document is closed: its message lives in the arena that the close releases
                 Platform\text_code\line(document\message 99)
-                Parser\document\close(document)
+                not_written_answer :int ReaderCheck\not_written\answer(forms forms_count document\message)
+                Document\document\close(document)
                 Arena\arena\release(own)
-                return: 1
+                return: not_written_answer
             printed :@char 0
             # where the environment says LMX_READER_BUILDER (any value), the graph is printed as the reader left it, with no pass of Builder after it (stage 1b: the reader writes the records);
             # a case that asks for the marks (comments 2) is always printed so, the marks telling a number that stays as written
@@ -387,6 +725,15 @@ ReaderCheck:
             matched :int 0
             if: printed != 0 && exact != 0
                 matched := Memory\text\measure(printed) = bytes && Memory\left_right_count\compare(printed expected bytes) = 0
+                # a refusal is compared by its code and place, as the parser-set file has it: the line end of the expectation is not part of the place,
+                # and the Reader's message after the place is not compared
+                if: matched = 0 && ReaderCheck\refused_text\is(expected bytes) = 1
+                    refused_place :size_t bytes
+                    if: bytes > 0U && expected[bytes - 1U] = '\n'
+                        refused_place := bytes - 1U
+                    if: Memory\text\measure(printed) > refused_place && printed[refused_place] = ' '
+                        if: Memory\left_right_count\compare(printed expected refused_place) = 0
+                            matched := 1
             if: printed != 0 && exact = 0
                 matched := ParserSetCheck\printed_expected_bytes\matches(printed expected bytes)
             if: matched = 0 && show != 0
@@ -402,7 +749,7 @@ ReaderCheck:
                     Platform\text\line(printed)
             if: printed != 0
                 Memory\address\free(printed)
-            Parser\document\close(document)
+            Document\document\close(document)
             Arena\arena\release(own)
             if: matched != 0
                 return: 0

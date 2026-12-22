@@ -1,5 +1,5 @@
 # parser_random: valid forms this generator does not write yet (printed at every run; the case may be green with them listed):
-#   1. binary signs between two operands, spaced, random (LMX_grammar.en.md:134, 730, 743; 408 for :=)
+#   1. binary signs of the table, spaced, written by family 14 (names only), power `**` included; not yet: `:=`, `.:`, `::` and unary signs as operands (LMX_grammar.en.md:134, 730, 743; 408 for :=)
 #   2. a unary sign adjoined to its operand, -x and !x, as an operand of an expression (LMX_grammar.en.md:730, 417)
 #   3. the conditional a ? b : c (LMX_grammar.en.md:779-781)
 #   4. a path after an atom, a\b, and a backslash spaced from its name (LMX_grammar.en.md:1083, 741)
@@ -43,13 +43,13 @@ ParserRandomCheck:
             zero_at := zero_at + 1U
         @size_t:
             family_hits := (cast: (@size_t) Memory\count_size\allocate(160U, sizeof(size_t)))
-            code_hits := (cast: (@size_t) Memory\count_size\allocate(128U, sizeof(size_t)))
+            code_hits := (cast: (@size_t) Memory\count_size\allocate(256U, sizeof(size_t)))
         zero_hit :size_t 0U
         while: zero_hit < 160U
             family_hits[zero_hit] := 0U
             zero_hit := zero_hit + 1U
         zero_code :size_t 0U
-        while: zero_code < 128U
+        while: zero_code < 256U
             code_hits[zero_code] := 0U
             zero_code := zero_code + 1U
         while: seed_index < 16U
@@ -69,14 +69,14 @@ ParserRandomCheck:
         ParserRandomCheck\sequence\summary\line(kinds, 11U, "a Mix mark outside a string, printer gives no text (counted apart; not a mismatch)")
         ParserRandomCheck\sequence\hit_summary\lines(family_hits, code_hits)
         Platform\text\line("valid forms this generator does not write yet (the list at the head of parser_random.lm2):")
-        Platform\text\line("  1. binary signs between two operands, spaced, random (LMX_grammar.en.md:134, 730, 743; 408 for :=)")
+        Platform\text\line("  1. binary signs of the table, spaced, written by family 14 (names only), power `**` included; not yet: `:=`, `.:`, `::` and unary signs as operands (LMX_grammar.en.md:134, 730, 743; 408 for :=)")
         Platform\text\line("  2. a unary sign adjoined to its operand, -x and !x, as an operand of an expression (LMX_grammar.en.md:730, 417)")
         Platform\text\line("  3. the conditional a ? b : c (LMX_grammar.en.md:779-781)")
         Platform\text\line("  4. a path after an atom, a\\b, and a backslash spaced from its name (LMX_grammar.en.md:1083, 741)")
         Platform\text\line("  5. a depth modifier .(d)op (LMX_grammar.en.md:206, 1.(2)+3)")
         Platform\text\line("  6. an index after a call or a square, f(a)[i] (LMX_grammar.en.md:991-993, 503)")
         total_text :@char ParserRandomCheck\sequence\digits\make(failures)
-        Platform\text\line("parser random: 16 seeds of 64 sources, mismatches:")
+        Platform\text\line("parser random: 16 seeds of 84 sources, mismatches:")
         Platform\text\line(total_text)
         Memory\address\free(total_text)
         Memory\address\free(kinds)
@@ -180,11 +180,11 @@ ParserRandomCheck:
             st_nocomma := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             st_short := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             # one slot for each family 0..13: the families are numbered 1..13 and the other-family gate reads every slot
-            family_used := (cast: (@size_t) Memory\count_size\allocate(14U, sizeof(size_t)))
+            family_used := (cast: (@size_t) Memory\count_size\allocate(15U, sizeof(size_t)))
             pending_skip := 0U
             case_index := 0U
             failures := 0U
-            while: case_index < 64U
+            while: case_index < 84U
                 source_generation\one_source()
                 check\run()
                 case_index := case_index + 1U
@@ -235,6 +235,266 @@ ParserRandomCheck:
                 if: which_family = 10U && pick\value(2U) = 0U
                     dashes := 80U
                 repeat_byte\run(dashes, 45U)
+        ---
+        # family 14 (html/LMX_semantics.en.md :519-534, the table of families and association, and :541-543 for power): a random expression of the
+        # documented binary signs, each separated from both operands by a space (LMX_grammar.en.md :730). The expected tree is built here from the
+        # table by shunting-yard (never by the kernel's Operations), and the dump is printed in preorder with an explicit stack (no recursion).
+        binary_forms:
+            which :size_t
+            run:
+                family_mark\add(14U)
+                count :size_t (2U + which)
+                tokens :size_t (count * 2U - 1U)
+                # the token list: operands (name indices 0..4) at even places, signs (sign indices 0..17) at odd places
+                places :size_t 2U * count
+                nodes :@size_t (cast: (@size_t) Memory\count_size\allocate(places, sizeof(size_t)))
+                left :@size_t (cast: (@size_t) Memory\count_size\allocate(places, sizeof(size_t)))
+                right :@size_t (cast: (@size_t) Memory\count_size\allocate(places, sizeof(size_t)))
+                sign_of :@size_t (cast: (@size_t) Memory\count_size\allocate(places, sizeof(size_t)))
+                vals :@size_t (cast: (@size_t) Memory\count_size\allocate(places, sizeof(size_t)))
+                ops :@size_t (cast: (@size_t) Memory\count_size\allocate(places, sizeof(size_t)))
+                k_at :size_t 0U
+                while: k_at < tokens
+                    if: k_at % 2U = 0U
+                        nodes[k_at] := pick\value(5U)
+                    else:
+                        nodes[k_at] := pick\value(19U)
+                    k_at := k_at + 1U
+                # shunting-yard: the values of the operands as leaves, the signs by level and association of the table
+                made :size_t 0U
+                vals_used :size_t 0U
+                ops_used :size_t 0U
+                k_at := 0U
+                while: k_at < tokens
+                    if: k_at % 2U = 0U
+                        left[made] := 5U + nodes[k_at]
+                        right[made] := 0U
+                        sign_of[made] := 99U
+                        vals[vals_used] := made
+                        vals_used := vals_used + 1U
+                        made := made + 1U
+                    else:
+                        size_t: o := nodes[k_at]
+                        size_t: go := 1U
+                        while: go = 1U
+                            go := 0U
+                            if: ops_used > 0U
+                                size_t: top_sign := ops[ops_used - 1U]
+                                top_level :int sign_level\of(top_sign)
+                                new_level :int sign_level\of(o)
+                                if: top_level > new_level
+                                    go := 1U
+                                if: top_level = new_level
+                                    if: sign_right\of(o) = 0U
+                                        go := 1U
+                            if: go = 1U
+                                ops_used := ops_used - 1U
+                                vals_used := vals_used - 1U
+                                size_t: rhs := vals[vals_used]
+                                vals_used := vals_used - 1U
+                                size_t: lhs := vals[vals_used]
+                                left[made] := lhs
+                                right[made] := rhs
+                                sign_of[made] := ops[ops_used]
+                                vals[vals_used] := made
+                                vals_used := vals_used + 1U
+                                made := made + 1U
+                        ops[ops_used] := o
+                        ops_used := ops_used + 1U
+                    k_at := k_at + 1U
+                while: ops_used > 0U
+                    ops_used := ops_used - 1U
+                    vals_used := vals_used - 1U
+                    size_t: rhs2 := vals[vals_used]
+                    vals_used := vals_used - 1U
+                    size_t: lhs2 := vals[vals_used]
+                    left[made] := lhs2
+                    right[made] := rhs2
+                    sign_of[made] := ops[ops_used]
+                    vals[vals_used] := made
+                    vals_used := vals_used + 1U
+                    made := made + 1U
+                root :size_t vals[0U]
+                # the source: the same tokens written with the spaces of the grammar
+                k_at := 0U
+                while: k_at < tokens
+                    if: k_at % 2U = 0U
+                        name_table\text(nodes[k_at])
+                    else:
+                        text_str\add(" ")
+                        sign_table\text(nodes[k_at])
+                        text_str\add(" ")
+                    k_at := k_at + 1U
+                ending\run()
+                # the expected dump: the top Structure, then the tree in preorder; each node's line is indented by its depth
+                dump_str\add("structure fields=1\n")
+                stack_used :size_t 1U
+                stack_node :@size_t (cast: (@size_t) Memory\count_size\allocate(places, sizeof(size_t)))
+                stack_depth :@size_t (cast: (@size_t) Memory\count_size\allocate(places, sizeof(size_t)))
+                stack_node[0U] := root
+                stack_depth[0U] := 1U
+                while: stack_used > 0U
+                    stack_used := stack_used - 1U
+                    size_t: at_node := stack_node[stack_used]
+                    size_t: at_depth := stack_depth[stack_used]
+                    dump_indent\add(at_depth)
+                    if: sign_of[at_node] = 99U
+                        dump_str\add("atom \"")
+                        name_table\dump(left[at_node] - 5U)
+                        dump_str\add("\"\n")
+                    else:
+                        dump_str\add("frame head=\"")
+                        sign_table\dump(sign_of[at_node])
+                        dump_str\add("\" body=structure fields=2\n")
+                        stack_node[stack_used] := right[at_node]
+                        stack_depth[stack_used] := at_depth + 1U
+                        stack_used := stack_used + 1U
+                        stack_node[stack_used] := left[at_node]
+                        stack_depth[stack_used] := at_depth + 1U
+                        stack_used := stack_used + 1U
+        ---
+        # the signs of the table by number (the order of the tokens of binary_forms): the level, higher binds tighter, from html/LMX_semantics.en.md
+        # :519-534 (multiplicative, additive, shift, relational, equality, bitwise & then ^ then |, logical && then ||); right: no sign is right-associative yet
+        sign_level:
+            k :size_t
+            return: int
+            of:
+                if: k = 0U || k = 1U
+                    return: 8
+                if: k = 2U || k = 3U || k = 4U
+                    return: 9
+                if: k = 5U || k = 6U
+                    return: 7
+                if: k = 7U || k = 8U || k = 9U || k = 10U
+                    return: 6
+                if: k = 11U || k = 12U
+                    return: 5
+                if: k = 13U
+                    return: 4
+                if: k = 14U
+                    return: 3
+                if: k = 15U
+                    return: 2
+                if: k = 16U
+                    return: 1
+                if: k = 18U
+                    return: 10
+                return: 0
+        ---
+        sign_right:
+            k :size_t
+            return: int
+            of:
+                if: k = 18U
+                    return: 1
+                return: 0
+        ---
+        sign_table:
+            k :size_t
+            text:
+                if: k = 0U
+                    text_str\add("+")
+                if: k = 1U
+                    text_str\add("-")
+                if: k = 2U
+                    text_str\add("*")
+                if: k = 3U
+                    text_str\add("/")
+                if: k = 4U
+                    text_str\add("%")
+                if: k = 5U
+                    text_str\add("<<")
+                if: k = 6U
+                    text_str\add(">>")
+                if: k = 7U
+                    text_str\add("<")
+                if: k = 8U
+                    text_str\add("<=")
+                if: k = 9U
+                    text_str\add(">")
+                if: k = 10U
+                    text_str\add(">=")
+                if: k = 11U
+                    text_str\add("=")
+                if: k = 12U
+                    text_str\add("!=")
+                if: k = 13U
+                    text_str\add("&")
+                if: k = 14U
+                    text_str\add("^")
+                if: k = 15U
+                    text_str\add("|")
+                if: k = 16U
+                    text_str\add("&&")
+                if: k = 17U
+                    text_str\add("||")
+                if: k = 18U
+                    text_str\add("**")
+            dump:
+                if: k = 0U
+                    dump_str\add("+")
+                if: k = 1U
+                    dump_str\add("-")
+                if: k = 2U
+                    dump_str\add("*")
+                if: k = 3U
+                    dump_str\add("/")
+                if: k = 4U
+                    dump_str\add("%")
+                if: k = 5U
+                    dump_str\add("<<")
+                if: k = 6U
+                    dump_str\add(">>")
+                if: k = 7U
+                    dump_str\add("<")
+                if: k = 8U
+                    dump_str\add("<=")
+                if: k = 9U
+                    dump_str\add(">")
+                if: k = 10U
+                    dump_str\add(">=")
+                if: k = 11U
+                    dump_str\add("=")
+                if: k = 12U
+                    dump_str\add("!=")
+                if: k = 13U
+                    dump_str\add("&")
+                if: k = 14U
+                    dump_str\add("^")
+                if: k = 15U
+                    dump_str\add("|")
+                if: k = 16U
+                    dump_str\add("&&")
+                if: k = 17U
+                    dump_str\add("||")
+                if: k = 18U
+                    dump_str\add("**")
+        ---
+        # the five names of the operands (a to e), as text and as the atom of the dump
+        name_table:
+            k :size_t
+            text:
+                if: k = 0U
+                    text_str\add("a")
+                if: k = 1U
+                    text_str\add("b")
+                if: k = 2U
+                    text_str\add("c")
+                if: k = 3U
+                    text_str\add("d")
+                if: k = 4U
+                    text_str\add("e")
+            dump:
+                if: k = 0U
+                    dump_str\add("a")
+                if: k = 1U
+                    dump_str\add("b")
+                if: k = 2U
+                    dump_str\add("c")
+                if: k = 3U
+                    dump_str\add("d")
+                if: k = 4U
+                    dump_str\add("e")
         ---
         source_form:
             which :size_t
@@ -949,7 +1209,7 @@ ParserRandomCheck:
                 text_used := 0U
                 dump_used := 0U
                 st_top := 0U
-                current_family := 1U + case_index % 13U
+                current_family := 1U + case_index % 14U
                 expect_refused := 0U
                 after_group := 0U
                 wrapped := 0U
@@ -963,7 +1223,7 @@ ParserRandomCheck:
                 depth_next := 0U
                 prev_word := 0U
                 fam_clear :size_t 0U
-                while: fam_clear < 14U
+                while: fam_clear < 15U
                     family_used[fam_clear] := 0U
                     fam_clear := fam_clear + 1U
                 popped := 0U
@@ -983,6 +1243,9 @@ ParserRandomCheck:
                     return: text_used
                 if: current_family = 13U
                     trailer_forms\run(pick\value(13U))
+                    return: text_used
+                if: current_family = 14U
+                    binary_forms\run(pick\value(3U))
                     return: text_used
                 if: current_family = 9U
                     source_form\run(pick\value(6U))
@@ -2609,15 +2872,16 @@ ParserRandomCheck:
                     kinds[9] := kinds[9] + 1U
                     if: expected_refusal != 0
                         expected_code :size_t (cast: (size_t) expected_refusal\code)
-                        if: expected_code < 128U
-                            code_hits[expected_code] := code_hits[expected_code] + 1U
-                        Parser\document\close(expected_refusal)
+                        if: expected_code > 255U
+                            expected_code := 255U
+                        code_hits[expected_code] := code_hits[expected_code] + 1U
+                        Document\document\close(expected_refusal)
                     return
                 graph :@KernelLmx sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena, text, text_used)))
                 if: graph = 0
                     refusal :@P0Document Reader\arena_source_count\read(arena, text, text_used)
                     report\run(0U, "the parser refuses a generated source", "", refusal)
-                    Parser\document\close(refusal)
+                    Document\document\close(refusal)
                     return
                 actual :@char GraphDump\arena_structure\print(arena, graph)
                 if: Memory\left_right\compare(dump, actual) != 0
@@ -2672,7 +2936,7 @@ ParserRandomCheck:
                     printed_copy :@char slice_copy\make(printed_text, 0U, printed_count)
                     report\run(3U, "the printed text is refused", printed_copy, printed_refusal)
                     Memory\address\free(printed_copy)
-                    Parser\document\close(printed_refusal)
+                    Document\document\close(printed_refusal)
                     return
                 round :@char GraphDump\arena_structure\print(arena, again)
                 if: Memory\left_right\compare(dump, round) != 0
@@ -2759,8 +3023,9 @@ ParserRandomCheck:
                 family_hits[pair] := family_hits[pair] + 1U
                 if: kind = 0U && refusal != 0
                     code_seen :size_t (cast: (size_t) refusal\code)
-                    if: code_seen < 128U
-                        code_hits[code_seen] := code_hits[code_seen] + 1U
+                    if: code_seen > 255U
+                        code_seen := 255U
+                    code_hits[code_seen] := code_hits[code_seen] + 1U
                 # printer gaps are split by cause from every example (diagnostic): the other kinds keep three per family
                 if: family_hits[pair] > 3U && kind != 2U
                     return
@@ -2846,7 +3111,7 @@ ParserRandomCheck:
                         fam := fam + 1U
                     kind := kind + 1U
                 code :size_t 0U
-                while: code < 128U
+                while: code < 256U
                     code_count :size_t code_hits[code]
                     if: code_count != 0U
                         @char: code_text := digits\make(code), code_n := digits\make(code_count)

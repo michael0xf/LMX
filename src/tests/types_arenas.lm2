@@ -97,7 +97,7 @@ TypesArenas:
             if: document = 0 || document\code != 0
                 return: 101
             graph :@KernelLmx document\root
-            Parser\document\close(document)
+            Document\document\close(document)
             if: TypesArenas\arena_canonical_graph_to_int\kept(reading canonical graph) != 0
                 return: 102
             copied :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(reading receiving graph 0)
@@ -294,7 +294,7 @@ TypesArenas:
             if: document = 0 || document\code != 0
                 return: 141
             graph :@KernelLmx document\root
-            Parser\document\close(document)
+            Document\document\close(document)
             before :@char GraphDump\arena_structure\print(source graph)
             copied :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(source into graph 0)
             if: before = 0 || copied = 0

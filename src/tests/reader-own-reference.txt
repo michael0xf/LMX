@@ -646,15 +646,26 @@ REFUSED 207 1:2 an expression that the rules of the operations refuse
 == backslash_doubled_refused 9 70 0
 x: \\\\y
 REFUSED 207 1:5 an expression that the rules of the operations refuse
-== bracket_with_a_word_glued_after_it_is_not_written_yet 5 74 0
+== bracket_with_a_word_glued_after_it_is_not_written_yet 5 85 0
 (1)x
-REFUSED 99 1:3 form not written yet: a word glued after a closing bracket
-== square_with_a_word_glued_after_it_is_not_written_yet 6 74 0
+structure fields=1
+  atom parts=2
+    structure fields=1
+      atom "1"
+    atom "x"
+== square_with_a_word_glued_after_it_is_not_written_yet 6 14 0
 a[1]b
-REFUSED 99 1:3 form not written yet: a word glued after a closing bracket
-== path_with_a_group_and_a_word_glued_after_it_is_not_written_yet 13 74 0
+REFUSED ? ?:?
+== path_with_a_group_and_a_word_glued_after_it_is_not_written_yet 13 162 0
 S\\(1)int\\x
-REFUSED 99 1:3 form not written yet: a word glued after a closing bracket
+structure fields=1
+  frame head="\" body=structure fields=3
+    atom "S"
+    atom parts=2
+      structure fields=1
+        atom "1"
+      atom "int"
+    atom "x"
 == string_mark_glued_to_what_is_no_word_is_malformed_and_ignored 16 84 0
 x: "p{(1){0}}q"
 structure fields=1
@@ -881,15 +892,15 @@ structure fields=1
       frame head="m[" body=structure fields=1
         atom "i"
       atom "j"
-== index_then_path_step 9 161 0
-(x)[0]\y
+== index_then_path_step 10 177 0
+(x)[0]\\y
 structure fields=1
-  frame head="var[]" body=structure fields=4
-    frame head="f" body=structure fields=1
-      atom "a"
-    atom "1"
-    atom ":"
-    atom "2"
+  frame head="\" body=structure fields=2
+    frame head="var[]" body=structure fields=2
+      structure fields=1
+        atom "x"
+      atom "0"
+    atom "y"
 == index_under_address_call 9 184 0
 @f(a)[i]
 structure fields=1
@@ -1502,3 +1513,330 @@ structure fields=1
 == colon_of_a_conditional_is_not_glued 9 65 0
 a ? 1: 2
 REFUSED 207 1:6 a question mark needs its own colon, both spaced
+== paren_closer_returns_to_its_openers_level_at_the_root 19 113 0
+y: (
+    a
+    b
+)
+structure fields=1
+  frame head="y" body=structure fields=1
+    structure fields=2
+      atom "a"
+      atom "b"
+== paren_closer_returns_to_its_openers_level_one_level_deep 44 175 0
+x:
+    y: (
+        a
+        b
+    )
+    z
+structure fields=1
+  frame head="x" body=structure fields=2
+    frame head="y" body=structure fields=1
+      structure fields=2
+        atom "a"
+        atom "b"
+    atom "z"
+== square_closer_returns_to_its_openers_level_at_the_root 19 120 0
+y: [
+    a
+    b
+]
+structure fields=1
+  frame head="y" body=structure fields=1
+    Square structure fields=2
+      atom "a"
+      atom "b"
+== square_closer_returns_to_its_openers_level_one_level_deep 44 182 0
+x:
+    y: [
+        a
+        b
+    ]
+    z
+structure fields=1
+  frame head="x" body=structure fields=2
+    frame head="y" body=structure fields=1
+      Square structure fields=2
+        atom "a"
+        atom "b"
+    atom "z"
+== mark_closer_returns_to_its_openers_level_at_the_root 19 146 0
+y: {
+    a
+    b
+}
+structure fields=1
+  frame head="y" body=structure fields=1
+    MIX structure fields=1
+      structure fields=2
+        atom "a"
+        atom "b"
+== mark_closer_returns_to_its_openers_level_one_level_deep 44 210 0
+x:
+    y: {
+        a
+        b
+    }
+    z
+structure fields=1
+  frame head="x" body=structure fields=2
+    frame head="y" body=structure fields=1
+      MIX structure fields=1
+        structure fields=2
+          atom "a"
+          atom "b"
+    atom "z"
+== sign_line_after_a_declaration_continues_its_value 13 161 0
+x :int 1
++ a
+structure fields=1
+  frame head="x" body=structure fields=3
+    atom ":"
+    atom "int"
+    frame head="+" body=structure fields=2
+      atom "1"
+      atom "a"
+== assign_line_after_a_declaration_without_body_continues 21 231 0
+y
+x :int f(1)
+:= a
+z
+structure fields=3
+  atom "y"
+  frame head="x" body=structure fields=3
+    atom ":"
+    atom "int"
+    frame head=":=" body=structure fields=2
+      frame head="f" body=structure fields=1
+        atom "1"
+      atom "a"
+  atom "z"
+== glued_sign_line_after_a_declaration_is_a_new_field 12 142 0
+x :int 1
+-a
+structure fields=2
+  frame head="int" body=structure fields=2
+    atom "x"
+    atom "1"
+  frame head="-" body=structure fields=1
+    atom "a"
+== group_before_a_colon_is_the_complete_head 9 77 0
+(a b): p
+structure fields=1
+  frame head="(a b)" body=structure fields=1
+    atom "p"
+== group_before_a_colon_inside_a_call 10 120 0
+f((a): b)
+structure fields=1
+  frame head="f" body=structure fields=1
+    frame head="(a)" body=structure fields=1
+      atom "b"
+== group_before_a_colon_in_a_square_is_no_head 10 125 0
+x[(a): b]
+structure fields=1
+  frame head="x[" body=structure fields=3
+    structure fields=1
+      atom "a"
+    atom ":"
+    atom "b"
+== indexed_head_before_a_colon 11 79 0
+a[i][j]: x
+structure fields=1
+  frame head="a[i][j]" body=structure fields=1
+    atom "x"
+== empty_index_heads_before_a_colon 14 82 0
+int[]: values
+structure fields=1
+  frame head="int[]" body=structure fields=1
+    atom "values"
+== indexed_head_in_a_square_is_no_head 15 150 0
+x[items[i]: y]
+structure fields=1
+  frame head="x[" body=structure fields=3
+    frame head="items[" body=structure fields=1
+      atom "i"
+    atom ":"
+    atom "y"
+== path_call_last 8 131 0
+S\\f(x)
+structure fields=1
+  frame head="\" body=structure fields=2
+    atom "S"
+    frame head="f" body=structure fields=1
+      atom "x"
+== path_call_last_colon 8 131 0
+S\\f: x
+structure fields=1
+  frame head="\" body=structure fields=2
+    atom "S"
+    frame head="f" body=structure fields=1
+      atom "x"
+== path_call_after_two_steps 11 144 0
+S\\f\\g(x)
+structure fields=1
+  frame head="\" body=structure fields=3
+    atom "S"
+    atom "f"
+    frame head="g" body=structure fields=1
+      atom "x"
+== path_call_after_two_steps_colon 11 144 0
+S\\f\\g: x
+structure fields=1
+  frame head="\" body=structure fields=3
+    atom "S"
+    atom "f"
+    frame head="g" body=structure fields=1
+      atom "x"
+== path_call_then_call 14 189 0
+S\\f(x)\\g(y)
+structure fields=1
+  frame head="\" body=structure fields=3
+    atom "S"
+    frame head="f" body=structure fields=1
+      atom "x"
+    frame head="g" body=structure fields=1
+      atom "y"
+== path_call_then_call_colon 14 189 0
+S\\f(x)\\g: y
+structure fields=1
+  frame head="\" body=structure fields=3
+    atom "S"
+    frame head="f" body=structure fields=1
+      atom "x"
+    frame head="g" body=structure fields=1
+      atom "y"
+== path_call_indexed 11 197 0
+S\\f(x)[i]
+structure fields=1
+  frame head="\" body=structure fields=2
+    atom "S"
+    frame head="var[]" body=structure fields=2
+      frame head="f" body=structure fields=1
+        atom "x"
+      atom "i"
+== path_call_from_scope 7 118 0
+\\f(x)
+structure fields=1
+  frame head="\" body=structure fields=1
+    frame head="f" body=structure fields=1
+      atom "x"
+== path_call_from_scope_colon 7 118 0
+\\f: x
+structure fields=1
+  frame head="\" body=structure fields=1
+    frame head="f" body=structure fields=1
+      atom "x"
+== path_call_occurrence 11 194 0
+S\\(1)f(x)
+structure fields=1
+  frame head="\" body=structure fields=2
+    atom "S"
+    atom parts=2
+      structure fields=1
+        atom "1"
+      frame head="f" body=structure fields=1
+        atom "x"
+== path_call_occurrence_colon 11 194 0
+S\\(1)f: x
+structure fields=1
+  frame head="\" body=structure fields=2
+    atom "S"
+    atom parts=2
+      structure fields=1
+        atom "1"
+      frame head="f" body=structure fields=1
+        atom "x"
+== dotted_name_call 12 80 0
+math.cos(x)
+structure fields=1
+  frame head="math.cos" body=structure fields=1
+    atom "x"
+== dotted_name_call_colon 12 80 0
+math.cos: x
+structure fields=1
+  frame head="math.cos" body=structure fields=1
+    atom "x"
+== dotted_root_path_call 21 144 0
+math.cephes\\sqrt(x)
+structure fields=1
+  frame head="\" body=structure fields=2
+    atom "math.cephes"
+    frame head="sqrt" body=structure fields=1
+      atom "x"
+== dotted_root_path_call_colon 21 144 0
+math.cephes\\sqrt: x
+structure fields=1
+  frame head="\" body=structure fields=2
+    atom "math.cephes"
+    frame head="sqrt" body=structure fields=1
+      atom "x"
+== path_call_empty 7 116 0
+S\\f()
+structure fields=1
+  frame head="\" body=structure fields=2
+    atom "S"
+    frame head="f" body=structure fields=0
+== path_call_empty_colon 6 116 0
+S\\f:
+structure fields=1
+  frame head="\" body=structure fields=2
+    atom "S"
+    frame head="f" body=structure fields=0
+== call_then_path_step 8 131 0
+f(x)\\g
+structure fields=1
+  frame head="\" body=structure fields=2
+    frame head="f" body=structure fields=1
+      atom "x"
+    atom "g"
+== disabled_structure_named_by_the_hash_alone 7 86 0
+#: a b
+structure fields=1
+  frame head="#" body=structure fields=2
+    atom "a"
+    atom "b"
+== disabled_structure_headed_by_a_call 8 85 0
+#f(a) y
+structure fields=2
+  frame head="#f" body=structure fields=1
+    atom "a"
+  atom "y"
+== disabled_group_with_a_colon_is_not_written_yet 10 66 0
+#(a b): c
+REFUSED 99 1:1 form not written yet: a hash glued to what follows
+== counted_step_is_one_composite_step 11 194 0
+a\\(i)b: y
+structure fields=1
+  frame head="\" body=structure fields=2
+    atom "a"
+    atom parts=2
+      structure fields=1
+        atom "i"
+      frame head="b" body=structure fields=1
+        atom "y"
+== counted_step_call_in_the_middle_of_a_path 14 207 0
+a\\(i)b(c)\\d
+structure fields=1
+  frame head="\" body=structure fields=3
+    atom "a"
+    atom parts=2
+      structure fields=1
+        atom "i"
+      frame head="b" body=structure fields=1
+        atom "c"
+    atom "d"
+== counted_step_with_an_expression_for_its_number 12 215 0
+S\\(i + 1)f
+structure fields=1
+  frame head="\" body=structure fields=2
+    atom "S"
+    atom parts=2
+      structure fields=1
+        frame head="+" body=structure fields=2
+          atom "i"
+          atom "1"
+      atom "f"
+== index_after_a_counted_step_is_not_written_yet 11 77 0
+a\\(i)b[0]
+REFUSED 99 1:7 form not written yet: an index after a counted step of a path

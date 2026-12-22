@@ -77,7 +77,7 @@ L1Graph:
             refusal :@P0Document 0
             graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena bytes count @refusal)
             if: graph = 0 && refusal != 0
-                Parser\document\close(refusal)
+                Document\document\close(refusal)
             return: graph
     ---
     arena_bytes_count_refusal:
@@ -105,7 +105,7 @@ L1Graph:
                 refusal@ := document
                 return: 0
             graph :@KernelLmx document\root
-            Parser\document\close(document)
+            Document\document\close(document)
             if: graph = 0 || Builder\arena_root\graph(arena graph) != 0
                 return: 0
             return: graph

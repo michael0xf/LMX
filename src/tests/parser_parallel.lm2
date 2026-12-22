@@ -61,7 +61,7 @@ ParserParallel:
             out :@char 0
             if: document\code = 0
                 out := GraphDump\arena_structure\print(arena document\root)
-            Parser\document\close(document)
+            Document\document\close(document)
             return: out
     ---
     # the text read in `donor` and in `serial` gives the same graph

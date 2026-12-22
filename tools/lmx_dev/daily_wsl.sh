@@ -33,7 +33,8 @@ check_lines() {
     fi
     out="$1/parser_random/run.out"
     if [ -f "$out" ]; then
-        echo "- parser_random: $(grep -a -m1 -A1 '^parser random: ' "$out" | paste -sd' ' | sed 's/^parser random: //')"
+        families=$(grep -a -m1 '^families of the generator: ' "$out" | sed 's/^families of the generator: //')
+        echo "- parser_random: ${families:+$families families, }$(grep -a -m1 -A1 '^parser random: ' "$out" | paste -sd' ' | sed 's/^parser random: //')"
         echo "    - $(awk '/^refused \(every code but 99\)$/ { on = 1 } /^kind$/ { on = 0 } on' "$out" | paste -d' ' - - | paste -sd'|' | sed 's/|/; /g')"
         forms=$(grep -a '^form not written yet: ' "$out" | sed 's/^form not written yet: //' | LC_ALL=C sort | uniq -c | sed 's/^ *\([0-9]*\) \(.*\)$/\1 "\2"/' | paste -sd'|' | sed 's/|/; /g')
         echo "    - the forms behind its 99s, counted in its printed examples: ${forms:-none}"

@@ -128,3 +128,4 @@ returned_cell	returned_cell.lm2	ReturnedCellCheck\run	0	the collector keeps a ce
 returned_local	returned_local.lm2	ReturnedLocalCheck\check\run	0	a local returned by address, by alias, an input and through a call keeps its value
 losses_return_local	losses_return_local.lm2	LossesReturnLocal\run	0	a returned address of a local place has its cell
 losses_return_input	losses_return_input.lm2	LossesReturnInput\run	0	a returned address of an input has its cell
+stack_left	stack_left.lm2	StackLeftCheck\check\run	0	the stack of the current thread left, less where the call stands deeper

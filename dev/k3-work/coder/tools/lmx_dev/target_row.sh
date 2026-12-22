@@ -4,7 +4,7 @@
 lmx_target() {
     if [ ! -f "$1" ]; then
         # a seed or a product written before the tool wrote lmx.build
-        CFLAGS=-pthread
+        CFLAGS="-pthread -D_GNU_SOURCE"
         LIBS=${2:--latomic}
         return 0
     fi

@@ -1,8 +1,9 @@
 # Returned local storage (plan item 1): a half page for fable_pc and Opus (coder, 22 December 2026)
 
 The rule: `html/LMX_semantics.en.md:1882-1896` and the author's words of 20 December (`LMX_blog/2026-12-20-returned-local-storage.md`).
-Today: `return: @x` is refused (`return_local_address`, walk.lm2 `frame_address`). **By reading (not run): the refusal sees only
+Today: `return: @x` is refused (`return_local_address`, walk.lm2 `frame_address`). **The refusal sees only
 a `@` written in the `return:` itself; `p :@int @x` then `return: p` is translated and returns a dead address.**
+Shown by a run (18:52, the tool of the seed ce32a6b18): `int x = 5; int * p = &x; return p;`, not a word said.
 
 **1. Which locals stand in the arena.** A local or an input `x` of a method, when the method's result can carry an address
 (a pointer, a `@Model`, an Array reference) and the method takes `@x` anywhere; a local Array of a method whose result is an

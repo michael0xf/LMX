@@ -337,3 +337,37 @@ section 13 is of a primitive (:125) and of a pointer; an Array place always has 
 author's measure gives: «Interpreted L2 and L3 check no more than the JVM does» (:1434), and a JVM array has no
 unwritten element, only zeros. So neither the walk nor the interpreter has anything to tell apart here, and no
 mark for the whole instance is made.
+
+## 15. The numeral stays in the graph beside the place; the translator takes nothing from its own machine's widths
+
+Found by Coder's first Windows run (`dev/k3-work/coder/WINDOWS-FIRST-RUN-20261222.md`, point 3) and his probe: for
+`a :ldouble 0.1` the emitter receives the translating machine's long double, named `a`; `h :ldouble 0x1.8p+2` is
+printed `6.0L`; the Windows tool writes `1.8446744073709552e+019L` for `18446744073709551616.0L`.
+
+**The decision (D).** The reception of a numeral into a typed place does not replace the numeral's record. The
+declaration keeps its value field as the Reader built it (the atom named by its spelling, with the numeral's own
+record); the destination's value record of `html/LMX_semantics.en.md` :197 is made from it where the place is made:
+by the C compiler for a native local, by the builder on the running machine for a place of the running graph. Three
+consumers need it: the C text compiled on the target (introduction :27), the imprint's commands, and toLmx (:199,
+«`7` and `0x7` remain different names»). The sentence: :193 «While an expression awaits selection of a numeric
+representation, its numeral remains a typed spelling in the graph».
+
+The emitter prints the spelling with the suffix of the place's TYPE, or the numeral as written with a cast where its
+own suffix differs (`e :ldouble 0.1f` is `(long double)0.1f`, :172). The TYPE is told by the TYPE, not by `sizeof`.
+A bare numeral beside a `ldouble` or `float` operand is printed right today (Coder's check).
+
+**The wider line.** `ldouble` is the first TYPE whose representation is the target's; `long` and `ulong` are the
+same. Wherever the tool computes at such a width a value that reaches the C or the imprint, the text depends on
+where it was written: the typed fold («by the widths of the target», `fold.lm2`), `Types … held`, a `sizeof` the
+tool evaluates itself. One reader is to list those places before the Windows text is called one text.
+
+**Owed elsewhere:** toLmx prints a value the program computed through the host's `printf` (`printer.lm2`,
+`numbers.lm2`); digits by integer arithmetic, read back to the same bits, belong to the Writer's line.
+
+## 16. The table of the signs and the start of a binary (fifth's cycle, 22 December)
+
+Every binary that holds the Reader starts by commands that build the part of the graph its C reads before any text
+can be read, the table of the signs in it; then the stub's fromLmx reads the text with that table and the graph it
+builds replaces what the commands built, while the process has one thread. The author's sequence:
+`LMX_blog/2026-12-20-kernel-graph-built-by-commands.md` :6. **D**: the imprint is a property of the product, not an
+option of a recipe.

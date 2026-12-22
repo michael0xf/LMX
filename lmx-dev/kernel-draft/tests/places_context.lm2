@@ -15,6 +15,20 @@ PlacesContextCheck:
             x :int 5
             seen :int context_callee_default\work()
             return: seen * 10 + x
+        # an explicit actual takes priority over the caller's place (CONTEXT-INPUT-20261221.md, case 2)
+        run_explicit:
+            x :int 5
+            seen :int context_callee\work(x := 3)
+            return: seen * 10 + x
+        # the caller's long is converted at reception (case 3)
+        run_converted:
+            x :long 5L
+            seen :int context_callee\work()
+            return: seen * 10 + (cast: (int) x)
+        # a caller with no x leaves the callee's own value (case 6)
+        run_absent:
+            seen :int context_callee_default\work()
+            return: seen
     ---
     context_callee:
         context: x :int
@@ -38,5 +52,7 @@ PlacesContextCheck:
         # caller's x stays 5 in both (55 and 75).
         if: context_call\run() != 55 || context_call\run_own_default() != 75
             return: 18
+        if: context_call\run_explicit() != 35 || context_call\run_converted() != 55 || context_call\run_absent() != 7
+            return: 19
         Platform\text\line("DATA places context: PASS")
         return: 0

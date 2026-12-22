@@ -1101,6 +1101,7 @@ Walk:
                         state\want_name := Names\arena_slot\lookup(arena here)
                         state\want_required := state\mod_required
                         state\want_const := state\mod_const
+                        state\want_context := state\mod_context
                         state\want_head := 0
                     size[0] := size[0] + 1U
                 if: field = Printer\field\frame
@@ -1117,13 +1118,17 @@ Walk:
                     if: head != 0 && levels = 0U && Modifiers\arena_name_to_int\modifier(arena head) != 0
                         outer_required :int state\mod_required
                         outer_const :int state\mod_const
+                        outer_context :int state\mod_context
                         if: Printer\arena_name_word\equals(arena head "required") != 0
                             state\mod_required := 1
                         if: Printer\arena_name_word\equals(arena head "const") != 0
                             state\mod_const := 1
+                        if: Printer\arena_name_word\equals(arena head "context") != 0
+                            state\mod_context := 1
                         met :int Walk\state_container_cell_size_to_int\before(state block cell size)
                         state\mod_required := outer_required
                         state\mod_const := outer_const
+                        state\mod_context := outer_context
                         if: met != 0
                             return: 1
                     if: head != 0 && (levels != 0U || Modifiers\arena_name_to_int\modifier(arena head) = 0)
@@ -1146,6 +1151,7 @@ Walk:
                                         state\want_name := Walk\state_member_to_ref_lmx\declared(state inner + at)
                                         state\want_required := state\mod_required
                                         state\want_const := state\mod_const
+                                        state\want_context := state\mod_context
                                         state\want_head := head
                                         state\want_levels := levels
                                     size[0] := size[0] + 1U
@@ -1205,6 +1211,8 @@ Walk:
                         first_byte :char ((cast: (@char) last_name\storage))[0]
                         if: first_byte = '\\' || (first_byte >= 'a' && first_byte <= 'z') || (first_byte >= 'A' && first_byte <= 'Z') || first_byte = '_'
                             state\ret_word := 1
+                if: Printer\arena_place\field(arena inner + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena inner + at) "context") != 0
+                    return: Walk\state_form_to_int\note(state "context_chain")
                 outcome :int Walk\state_slot_indent_text_to_int\statement(state inner + at indent text)
                 state\ret_word := 0
                 if: outcome != 0
@@ -2045,6 +2053,22 @@ Walk:
             return: answer
         own:
             arena :@KernelArena state\arena
+            # «A name alone after `context` is insufficient» (LMX_semantics.en.md:2134): a `context:` block of the group that holds an atom is refused
+            owned :@@ (cast: (@@) holder\storage)
+            block_at :size_t 0U
+            while: block_at < length(holder)
+                head :@KernelLmx Names\arena_slot\lookup(arena owned + block_at)
+                if: Printer\arena_place\field(arena owned + block_at) = Printer\field\frame && head != 0 && Printer\arena_name_word\equals(arena head "context") != 0
+                    named :@KernelLmx (cast: (@KernelLmx) (owned + block_at)@)
+                    inner :@@ (cast: (@@) named\storage)
+                    atom_at :size_t 0U
+                    while: atom_at < length(named)
+                        if: Printer\arena_place\field(arena inner + atom_at) = Printer\field\atom
+                            state\wanted := Names\arena_slot\lookup(arena inner + atom_at)
+                            Walk\state_form_to_int\note(state "context_untyped")
+                            return: 1
+                        atom_at := atom_at + 1U
+                block_at := block_at + 1U
             index :size_t 0U
             while: index < (cast: (size_t) -1)
                 state\want_name := 0
@@ -2308,6 +2332,101 @@ Walk:
             state\reads_graph[state\writing] := 1
             return: 0
     ---
+    state_cell_to_int:
+        state :@WalkState
+        cell :@@
+        return: int
+        # whether the input declared at cell has no value of its own: 1, 0 where it has one, -1 where it has no TYPE either (a name alone after `context`: «A name alone after `context` is insufficient»,
+        # LMX_semantics.en.md:2134)
+        valueless:
+            arena :@KernelArena state\arena
+            field :int Printer\arena_place\field(arena cell)
+            if: field = Printer\field\record
+                source_text :@KernelLmx WalkText\arena_slot_to_lmx\item(arena cell)
+                if: source_text = 0
+                    return: 0
+                return: (cast: (int) (WalkText\arena_text_to_size_t\value_start(source_text) >= length(source_text)))
+            if: field = Printer\field\atom
+                return: -1
+            return: 0
+    ---
+    state_cell_size_name_to_int:
+        state :@WalkState
+        group :@KernelLmx
+        at :size_t
+        name :@KernelLmx
+        text :@LowerText
+        return: int
+        # THE FOURTH SOURCE, step 1: the caller's place of the same name, looked up from the call by the ordinary search (its formals, its locals reached before the call, the places of its owners), written
+        # as the actual `x := x` would be; R0 is the start of a chain, so where it has no such name the input stays in the fifth source; a caller that has none may get it from its own caller, which is
+        # step 2 and refused. A pointer is not admitted for a value, nor a value for a pointer (:2237). 0 written; the note of the refusal otherwise; 2 where memory is short
+        context_source:
+            arena :@KernelArena state\arena
+            state\wanted := name
+            seen :int Walk\state_to_int\find(state)
+            if: seen = 3
+                return: Walk\state_form_to_int\note(state "refused B5")
+            if: seen = 0
+                if: state\r0 != 0 && state\method\parent = 0
+                    if: LowerOut\text_char_to_int\put(text '0') != 0
+                        return: 2
+                    return: 0
+                return: Walk\state_form_to_int\note(state "context_chain")
+            if: seen != 1 || state\found = 0
+                return: Walk\state_form_to_int\note(state "context_type")
+            caller_depth :size_t L1Graph\type_pointer_depth\steps(arena state\found)
+            # the requirement of the receiving declaration: the pointers of its written TYPE
+            state\want_name := 0
+            state\want_on := 1
+            state\want_at := at
+            counted :size_t 0U
+            Walk\state_container_cell_size_to_int\before(state group 0 @counted)
+            state\want_on := 0
+            required_text :@LowerText LowerOut\to_ref_text\new()
+            if: required_text = 0
+                return: 2
+            typed :int Walk\state_text_to_int\wanted_type(state required_text)
+            required_depth :size_t 0U
+            while: typed = 0 && required_depth < required_text\used && required_text\bytes[required_depth] = '@'
+                required_depth := required_depth + 1U
+            LowerOut\text_to_int\release(required_text)
+            if: typed != 0 || required_depth != caller_depth
+                return: Walk\state_form_to_int\note(state "context_type")
+            state\wanted := name
+            return: Walk\state_slot_text_to_int\named(state 0 text)
+    ---
+    state_holder_cell_to_ref_lmx:
+        state :@WalkState
+        holder :@KernelLmx
+        cell :@@
+        return: @KernelLmx
+        # the Structure whose cells hold the cell: holder, or a modifier block of it, or a modifier block of that one; holder where it is none of them
+        container:
+            arena :@KernelArena state\arena
+            wanted :size_t (cast: (size_t) (cast: (uintptr_t) cell))
+            level :size_t 0U
+            found :@KernelLmx holder
+            outer :@KernelLmx holder
+            while: level < 3U && outer != 0
+                slots :@@ (cast: (@@) outer\storage)
+                start :size_t (cast: (size_t) (cast: (uintptr_t) slots))
+                if: wanted >= start && wanted < start + length(outer) * sizeof(@)
+                    return: outer
+                next :@KernelLmx 0
+                at :size_t 0U
+                while: at < length(outer) && next = 0
+                    head :@KernelLmx Names\arena_slot\lookup(arena slots + at)
+                    if: Printer\arena_place\field(arena slots + at) = Printer\field\frame && head != 0 && Modifiers\arena_name_to_int\modifier(arena head) != 0
+                        inner :@KernelLmx (cast: (@KernelLmx) (slots + at)@)
+                        inner_start :size_t (cast: (size_t) (cast: (uintptr_t) inner\storage))
+                        if: wanted >= inner_start && wanted < inner_start + length(inner) * sizeof(@)
+                            return: inner
+                        next := inner
+                    at := at + 1U
+                outer := next
+                level := level + 1U
+            return: found
+    ---
     state_owner_to_int:
         state :@WalkState
         owner :@KernelLmx
@@ -2341,6 +2460,7 @@ Walk:
                 kept_cell :@@ state\want_cell
                 kept_required :int state\want_required
                 kept_const :int state\want_const
+                kept_context :int state\want_context
                 kept_head :@KernelLmx state\want_head
                 kept_levels :size_t state\want_levels
                 kept_at :size_t state\want_at
@@ -2352,6 +2472,7 @@ Walk:
                 state\want_cell := kept_cell
                 state\want_required := kept_required
                 state\want_const := kept_const
+                state\want_context := kept_context
                 state\want_head := kept_head
                 state\want_levels := kept_levels
                 state\want_at := kept_at
@@ -2846,6 +2967,10 @@ Walk:
                 if: state\want_name = 0
                     break
                 if: Walk\state_shadow_to_int\between(state holder up state\want_name) = 0 && Walk\state_owner_to_int\needed(state up holder state\want_name) != 0
+                    if: state\want_context != 0
+                        state\wanted := state\want_name
+                        Walk\state_form_to_int\note(state "context_outer_place")
+                        return: 1
                     LowerOut\text_count_to_int\spaces(text indent)
                     if: LowerOut\text_word_to_int\add(text "lm_") != 0 || LowerOut\text_lmx_to_int\add(text state\want_name) != 0 || LowerOut\text_word_to_int\add(text " :@") != 0
                         return: 2
@@ -3722,10 +3847,30 @@ Walk:
                         owner_above := owner_above\parent
                     # a method whose group has hidden formals is reached by address through an entry with the public signature of the group: the entry makes those places itself, fills them by the one fill
                     # and calls the method (Walk state_entry_text_to_int)
+                    # a context does not pass through an address at a TYPE that is no general entry (CONTEXT-INPUT-20261221.md, section 4)
+                    taken :size_t 0U
+                    contextual :int 0
+                    while: contextual = 0 && taken < (cast: (size_t) -1)
+                        state\want_name := 0
+                        state\want_on := 1
+                        state\want_at := taken
+                        counted_inputs :size_t 0U
+                        Walk\state_container_cell_size_to_int\before(state named_method\parent 0 @counted_inputs)
+                        state\want_on := 0
+                        if: state\want_name = 0
+                            break
+                        contextual := state\want_context
+                        taken := taken + 1U
                     general :int Walk\state_entry_to_int\shaped(state named_method)
+                    if: contextual != 0
+                        hidden_places := 1
+                        general := 0
                     refused_here :int 0
                     if: general = 0 && hidden_places != 0
-                        outcome := Walk\state_form_to_int\note(state "method_ref_hidden")
+                        if: contextual != 0
+                            outcome := Walk\state_form_to_int\note(state "context_address")
+                        if: contextual = 0
+                            outcome := Walk\state_form_to_int\note(state "method_ref_hidden")
                         refused_here := 1
                     if: general != 0 && Walk\state_entry_to_int\keep(state named_method) != 0
                         outcome := Walk\state_form_to_int\note(state "method_entry")
@@ -5583,7 +5728,7 @@ Walk:
                 state\want_on := 0
                 names[index] := state\want_name
                 cells[index] := state\want_cell
-                needed[index] := state\want_required
+                needed[index] := state\want_required + 2 * state\want_context
                 index := index + 1U
             # the buffers of the call that is being written are in the state while its actuals are written; a call among the actuals puts its own and gives these back
             kept_names :@@ state\bind_names
@@ -5698,7 +5843,7 @@ Walk:
                     at := at + 1U
                     continue
                 # a `required` input that no actual supplies: «For a direct call the translator refuses a call that does not supply a `required` input» (html LMX_semantics 1171)
-                if: values[at] = 0 && needed[at] != 0
+                if: values[at] = 0 && (needed[at] & 1) != 0
                     state\wanted := formal_name
                     return: Walk\state_form_to_int\note(state "required_input")
                 if: values[at] != 0
@@ -5715,11 +5860,22 @@ Walk:
                         while: declared_in != 0 && declared_in != group && declared_in\parent != 0 && Modifiers\arena_name_to_int\modifier(arena Names\arena_address\lookup(arena (cast: (@) declared_in))) != 0
                             declared_in := declared_in\parent
                         active := (cast: (int) (declared_in = group))
+                    # an input under `context:` with no value of its own has no third source: no place of the graph holds it («`uninit:T` remains», LMX_semantics.en.md:2169); the fourth is the caller's place of the
+                    # same name (CONTEXT-INPUT-20261221.md, step 1)
+                    from_context :int 0
+                    if: active = 0 && (needed[at] & 2) != 0
+                        from_context := Walk\state_cell_to_int\valueless(state formal_cell)
+                        if: from_context < 0
+                            return: Walk\state_form_to_int\note(state "context_untyped")
                     if: active != 0
                         filled :int named()
                         if: filled != 0
                             return: filled
-                    else:
+                    if: active = 0 && from_context != 0
+                        looked :int Walk\state_cell_size_name_to_int\context_source(state group at formal_name text)
+                        if: looked != 0
+                            return: looked
+                    if: active = 0 && from_context = 0
                         state\want_cell := formal_cell
                         # an input that the call leaves out and that is a place of the graph with a value reads that place at the call (the author, 21 December: the graph is the memory of the program; a group of
                         # literal places only is its constants, which stay the literals): the declared value is only what the graph was built with
@@ -5815,6 +5971,8 @@ Walk:
             cell :@@ state\want_cell
             if: state\want_const != 0 || Printer\arena_place\field(arena cell) != Printer\field\record
                 return: -1
+            # the read's path starts at the Structure whose cells hold the declaration: a modifier block (`context:`, `dynamic:`) of the group is a Structure of its own
+            state\path_owner := Walk\state_holder_cell_to_ref_lmx\container(state group cell)
             # an input that the body of the callee never names is not required by its contract: no read is made for it, its declared value stands
             if: input_named() = 0
                 return: -1

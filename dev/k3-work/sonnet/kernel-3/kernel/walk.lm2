@@ -6448,6 +6448,32 @@ Walk:
                 return: 2
             return: 0
         # a named Structure: an operation of two or of one by its use; the conditional is not written by the old Lowerer, the rest are forms that are not written yet
+        # `c ? a : b` (LMX_grammar :779): one operation of three fields, C's `?:`, so that only the chosen branch is evaluated; each operand in brackets of its own
+        chosen:
+            arena :@KernelArena state\arena
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            operands :@@ (cast: (@@) holder\storage)
+            if: length(holder) != 3U
+                return: Walk\state_form_to_int\note(state "a conditional without its two branches")
+            if: LowerOut\text_char_to_int\put(text '(') != 0
+                return: 2
+            at :size_t 0U
+            while: at < 3U
+                if: at = 1U && LowerOut\text_word_to_int\add(text " ? ") != 0
+                    return: 2
+                if: at = 2U && LowerOut\text_word_to_int\add(text " : ") != 0
+                    return: 2
+                if: LowerOut\text_char_to_int\put(text '(') != 0
+                    return: 2
+                part :int Walk\state_slot_text_to_int\node(state operands + at text)
+                if: part != 0
+                    return: part
+                if: LowerOut\text_char_to_int\put(text ')') != 0
+                    return: 2
+                at := at + 1U
+            if: LowerOut\text_char_to_int\put(text ')') != 0
+                return: 2
+            return: 0
         framed:
             arena :@KernelArena state\arena
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
@@ -6494,7 +6520,7 @@ Walk:
                     state\want_name := kept_name
                     return: node_written
             if: use = 4
-                return: Walk\state_form_to_int\note(state "conditional")
+                return: chosen()
             if: use = 5
                 return: path()
             if: use < 1 || use > 3

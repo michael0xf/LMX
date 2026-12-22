@@ -1,9 +1,0 @@
-# tests/not-written.lm2: the forms the Reader does not write yet (it answers code 99). CORE 0.7: a 99 whose form is not listed here is red.
-# An ordinary LMX source, read by the Reader like any other source; the check walks the graph of its table. Each row is one group `(…)`: one field of `rows`.
-# Each row is one form: its message, exactly as the Reader prints it after "form not written yet: ", and its sentence, which says why the
-# form is valid: the author's sentence of html/LMX_grammar.en.md where the grammar has one (its line number), then the label of the form in
-# dev/k3-actors/fable/READER-FORMS-20261222.md. The check prints the records under each form.
-not_written:
-    forms:
-        columns: message sentence
-        rows:

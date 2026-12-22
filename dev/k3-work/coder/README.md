@@ -1,5 +1,15 @@
 # coder: my folder of the new order (the author, 20 December 2026)
 
+**Coder, 22 December, 01:00: the imprint's trial passes; the Writer mended; BASE `e401ddf7b`.**
+- `kernel-3/kernel/writer.lm2`: `sys.toLmx` lost skipped positions on a line-by-line form (the root, the cells below a head);
+  between two cells N skips are N+1 commas. Cases added to `tests/pair-sources.txt`; the pair test failed on them before and
+  passes after. Generations equal. To be published.
+- `kernel-3/kernel/graph_part.lm2` (new, no caller yet): the part a set of places needs, made a graph of its own — positions
+  kept, skipped positions elsewhere. `tests/graph_part.lm2` and `graph_part_run.lm2` (two programs, not in the table): for the
+  19 places of `notes/imprint-places-d8c3f37eb.txt` the part has a root of 681 cells and 1,272 skips, its text of 5,317 bytes
+  reads back into itself, the unchanged graph tool writes a class of 71 KB, and the graph that class builds is alike to the part.
+- `tools/lmx_dev/case_closure.py`: a module name with `_` (`GraphBuilt_0`) was not found.
+
 **Coder, 22 December, 00:10: static and translate on the kernel's tool; BASE `5f63afbc8`.** To be published together, all under
 `tools/lmx_dev/`: `tool_checks.py`, `tool_check_wsl.sh`, `prepare_case.sh`, `case_closure.py` (new), `runner.py`, `server.py`,
 `new_sources.py` (the status text), `incidents.py` («refused» is a rejected source), `acceptance_by_tool_wsl.sh` (the one

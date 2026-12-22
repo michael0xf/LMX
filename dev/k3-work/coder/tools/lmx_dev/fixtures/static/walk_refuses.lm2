@@ -1,6 +1,0 @@
-include: "<stddef.h>"
-FixtureLocal:
-    return: @int
-    run:
-        x :int 1
-        return: @x

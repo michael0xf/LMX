@@ -1,0 +1,4 @@
+FixtureReader:
+    return: int
+    run:
+        return: (0

@@ -1,0 +1,5 @@
+include: "<stddef.h>"
+FixtureOk:
+    return: int
+    run:
+        return: 0

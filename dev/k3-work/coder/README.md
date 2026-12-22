@@ -1,5 +1,12 @@
 # coder: my folder of the new order (the author, 20 December 2026)
 
+**Coder, 22 December, 00:10: static and translate on the kernel's tool; BASE `5f63afbc8`.** To be published together, all under
+`tools/lmx_dev/`: `tool_checks.py`, `tool_check_wsl.sh`, `prepare_case.sh`, `case_closure.py` (new), `runner.py`, `server.py`,
+`new_sources.py` (the status text), `incidents.py` («refused» is a rejected source), `acceptance_by_tool_wsl.sh` (the one
+preparation; the same folders for all 62 cases), `README.md`, `USAGE.md`, `tests/test_tool_checks.py`,
+`tests/test_new_sources.py`, `fixtures/static/`. Apart from that: `generations_wsl.sh` (git.exe skipped where there is no
+.git, and bounded). After publishing, reconnect the service.
+
 **Coder, 21 December, 23:25: the syntax checker is translated by the tool; BASE `9391968b8`.** `kernel-3/tests/syntax_check.lm2`
 reads the files that are its launch values, one or many, each in an arena of its own, and has `import: @layout` (the tool
 needs it) and no fall-back to P0. `tools/lmx_dev/`: `native_syntax.py` (the pin: binary and text, the inputs the whole

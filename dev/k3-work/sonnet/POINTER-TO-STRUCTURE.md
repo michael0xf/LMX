@@ -33,9 +33,22 @@ the target (`slots[n] := …`) does not move a retained address, as :1412 says.
 returned, and the addresses stored beside it, or (b) «not written yet» in native L2 until the interpreter's map exists?
 I would take (b).
 
-## First step, as soon as we agree
+## Agreed with fable_pc (22 December)
 
-The target is `Model` itself or a copy of it: every used field stands at the Model's index, the translator knows it at
-each admission, and no address has to be kept beside the pointer (`p\n` is the Model's index in the target's storage).
-An admission whose target is another layout, or cannot be told at translation, stays «not written yet» (15) until the
-hidden addresses are written. `slots[n] := @record` comes after.
+- The correspondence is the ADDRESSES of the fields, found once at the admission, held by the receiving place; no side
+  table, no walk at an access.
+- WHICH fields: those the consumer uses, and for a formal that is handed on also those the callees use (a least fixed
+  point over recursion). The set is known when the walk of a method and of its callees is done; it is computed in its
+  own step before the hidden addresses are written, never as a second pass inside the walk. It comes with the general
+  step, not with the first.
+- A pointer whose target cannot be told at translation: (b), «not written yet» in native L2.
+
+## First step: an invariant of the PLACE
+
+«A place of requirement `@Model` holds a target of Model's own layout.» It is kept at every admission the translator
+compiles: an initial value, an assignment, an actual, a `return:` of a result described `@Model`, a store into a graph
+place declared `:@Model`. Admitted: `@Model` itself, a copy of it, a value read from any place of the same requirement.
+Anything else is «not written yet» (15) at that admission; so is a place of another model (later: admitted where the
+other's used fields stand at the same indices). `(cast: (@Model) x)` of an untyped address is the program's own
+assertion, as in C. So `p\n` is the Model's index everywhere. `p\n := v` where Model's `n` has no value is refused at
+translation. `slots[n] := @record` after that.

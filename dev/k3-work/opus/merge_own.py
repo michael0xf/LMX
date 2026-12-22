@@ -1,10 +1,10 @@
 """merge_own.py OUT BASE OURS THEIRS [BASE THEIRS ...] : the reader's own reference merged by record.
-Each argument is REV:PATH of git. OURS is taken whole; of every pair (BASE, THEIRS) the records that THEIRS adds or changes
+Each argument is REV:PATH of git, or a file. OURS is taken whole; of every pair (BASE, THEIRS) the records that THEIRS adds or changes
 against BASE are laid over it, a new one after the record that stands before it in THEIRS. A record both changed is an error."""
 import os, re, subprocess, sys
 HEAD = re.compile(rb"== (\S+) (\d+) (\d+) \d+\n")
 def read(name):
-    data = subprocess.run(["git", "show", name], capture_output=True, check=True).stdout
+    data = open(name, "rb").read() if os.path.isfile(name) else subprocess.run(["git", "show", name], capture_output=True, check=True).stdout
     out, at, lead = [], 0, None
     while True:
         m = HEAD.search(data, at)

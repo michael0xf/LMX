@@ -1,5 +1,12 @@
 # coder: my folder of the new order (the author, 20 December 2026)
 
+**Coder, 21 December, 22:30: the graph tool is published (8f9430cbc), its files have left this folder; BASE `eba1d11c1`.**
+In the folder now: `seed/` (the proof that the seed reproduces itself, and the list of what still names the bootstrap;
+passed on 60a8f5b6d with the seed's two hashes), `tools/lmx_dev/generations_wsl.sh` (the generations from the seed's
+tool; passed on the same seed; the lead publishes it), the notes. Running: the measure of which part of its graph the
+kernel binary reads. Next: the form gate and the syntax checker translated by the tool (the P0 fall-back of the checker
+out in the same step), the daily cycle (AFTER-THE-BOOTSTRAP, sections 2 and 5).
+
 **Coder, 21 December, 21:10: the fresh arena is green; BASE moved to `892e0d5de`.** The copy of the kernel's graph was refused
 in an arena of its own because of the comparer, not of the builder: `GraphTool\arena_pairs_left_right\target` asked
 `family(arena left)` (the family the TYPE `left` describes) where it meant whether `left` is a TYPE (the family of

@@ -261,3 +261,10 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
   `…_with_an_arm_that_is_not_known_stays`, `…_with_an_operation_arm_over_a_name_stays` (they replace `…_drops_the_arm_that_is_a_call`, `…_takes_the_integer`,
   `…_takes_an_arm_that_is_not_known`, `…_takes_an_arm_that_is_an_operation`); walk-own `a_known_conditional_over_names_keeps_both_arms_condition_true|false`
   (they replace `…_is_its_first|second_arm_with_its_own_type`).
+
+## The build runs a `test:` (interpreter step 2; fable_pc by the sentences; Opus)
+
+- tests/test_in_data.lm2 is mended, expected `3` (was `refused:15`): a reference is called as any call and does not choose `run` for the Structure it names
+  (LMX_semantics :926); the candidate is an ordinary argument under the check's contract (:1462; the source of the place, 3); a wrong arity is rejected before the
+  check runs (:2644). So the check names its method and declares its input: `test: value @CheckRefused\positive\run`, `positive: x :int`, `return: x > 0`.
+- new: refused_test_zero (`refused:16`, :1443 «A required `test` returning 0 stops the build»), refused_test_no_input (`refused:17`: the old spelling, pinned).

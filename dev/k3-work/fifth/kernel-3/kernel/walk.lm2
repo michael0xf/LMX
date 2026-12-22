@@ -61,6 +61,7 @@ Walk:
             Memory\address\free(state\call_from)
             Memory\address\free(state\call_to)
             Memory\address\free(state\reads)
+            Memory\address\free(state\tests)
             Memory\address\free(state\entries)
             Memory\address\free(state\pointed_names)
             Memory\address\free(state\reach)
@@ -366,6 +367,128 @@ Walk:
                 return: 1
             if: Printer\arena_name_word\equals(arena word "\\") != 0 && ((Printer\arena_place\field(arena steps) = Printer\field\atom && Builder\word\ats(first_step) != 0U) || Printer\arena_name_word\equals(arena first_step "@") != 0)
                 return: 1
+            return: 0
+    ---
+    # A CHECK LISTED FOR THE BUILD: the Frame `test` at cell in the DATA of holder. Its one reference is the checking method, called as any call; every other field is the
+    # name of a place of holder whose declared source is the argument (the candidate of the call that is compiled). 0 listed, or listed before; 1 where a part of the form
+    # is not written yet; 2 where memory is short
+    state_holder_cell_to_int:
+        state :@WalkState
+        holder :@KernelLmx
+        cell :@@
+        return: int
+        listed:
+            arena :@KernelArena state\arena
+            check :@KernelLmx (cast: (@KernelLmx) cell@)
+            at :size_t 0U
+            while: at < state\test_count
+                before :@@ (cast: (@@) (cast: (@KernelLmx) state\tests[at])\storage)
+                if: (cast: (@KernelLmx) before[0]) = check
+                    return: 0
+                at := at + 1U
+            fields :@@ (cast: (@@) check\storage)
+            method :@KernelLmx 0
+            arguments :@KernelLmx Graph\arena_parent_count\create(arena 0 length(check))
+            if: arguments = 0
+                return: 2
+            given :@@ (cast: (@@) arguments\storage)
+            count :size_t 0U
+            at := 0U
+            while: at < length(check)
+                if: Walk\state_cell_check_to_int\reference(state fields + at) != 0
+                    if: method != 0
+                        return: 1
+                    method := Walk\state_slot_to_ref_lmx\checking(state fields + at)
+                    if: method = 0
+                        return: 1
+                else:
+                    named :@KernelLmx Names\arena_slot\lookup(arena fields + at)
+                    candidate :@byte Walk\state_structure_name_to_ref_byte\ready(state holder named)
+                    if: candidate = 0
+                        return: 1
+                    given[count] := candidate
+                    count := count + 1U
+                at := at + 1U
+            if: method = 0 || method\parent = 0
+                return: 1
+            exact :@KernelLmx 0
+            if: count != 0U
+                exact := Graph\arena_parent_count\create(arena 0 count)
+                if: exact = 0
+                    return: 2
+                slots :@@ (cast: (@@) exact\storage)
+                at := 0U
+                while: at < count
+                    slots[at] := given[at]
+                    at := at + 1U
+            item :@KernelLmx Graph\arena_parent_count\create(arena 0 4U)
+            if: item = 0
+                return: 2
+            parts :@@ (cast: (@@) item\storage)
+            parts[0] := check
+            parts[1] := method\parent
+            parts[2] := method
+            parts[3] := exact
+            if: state\test_count >= state\test_room
+                room :size_t state\test_room * 2U + 8U
+                made :@ Walk\address_size_to_ref\wider((cast: (@) state\tests) state\test_count * sizeof(size_t) room * sizeof(size_t))
+                if: made = 0
+                    return: 2
+                state\tests := (cast: (@@) made)
+                state\test_room := room
+            state\tests[state\test_count] := (cast: (@) item)
+            state\test_count := state\test_count + 1U
+            return: 0
+    ---
+    # the Structure that a reference of a check names: `@name`, `@` over a name, or a path whose first step is that reference and each next step a field of the Structure found
+    state_slot_to_ref_lmx:
+        state :@WalkState
+        slot :@@
+        return: @KernelLmx
+        checking:
+            arena :@KernelArena state\arena
+            word :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                if: word = 0 || length(word) < 2U
+                    return: 0
+                return: Walk\state_name_to_ref_lmx\structure(state Names\arena_bytes_count\intern(arena, (cast: (@char) word\storage) + 1U, length(word) - 1U))
+            body :@KernelLmx (cast: (@KernelLmx) slot@)
+            steps :@@ (cast: (@@) body\storage)
+            if: Printer\arena_name_word\equals(arena word "@") != 0 && length(body) = 1U
+                return: Walk\state_name_to_ref_lmx\structure(state Names\arena_slot\lookup(arena steps))
+            if: Printer\arena_name_word\equals(arena word "\\") = 0 || length(body) < 2U
+                return: 0
+            here :@KernelLmx Walk\state_slot_to_ref_lmx\checking(state steps)
+            at :size_t 1U
+            while: here != 0 && at < length(body)
+                step :@KernelLmx Names\arena_slot\lookup(arena steps + at)
+                cells :@@ (cast: (@@) here\storage)
+                found :@KernelLmx 0
+                i :size_t 0U
+                while: found = 0 && i < length(here)
+                    if: Names\arena_slot\lookup(arena cells + i) = step && Records\value\type_of((cast: (@byte) cells[i])) = Types\arena_to_ref_lmx\structure(arena)
+                        found := (cast: (@KernelLmx) cells[i])
+                    i := i + 1U
+                here := found
+                at := at + 1U
+            return: here
+    ---
+    # the declared source of the place name of a Structure where it is a ready value, 0 where there is none or it is no value
+    state_structure_name_to_ref_byte:
+        state :@WalkState
+        structure :@KernelLmx
+        name :@KernelLmx
+        return: @byte
+        ready:
+            arena :@KernelArena state\arena
+            cells :@@ (cast: (@@) structure\storage)
+            at :size_t 0U
+            while: name != 0 && at < length(structure)
+                if: Printer\arena_place\field(arena cells + at) = Printer\field\record && Names\arena_slot\lookup(arena cells + at) = name
+                    held :@byte (cast: (@byte) cells[at])
+                    if: Types\item\bytes(Records\value\type_of(held)) != 0U
+                        return: held
+                at := at + 1U
             return: 0
     ---
     state_type_to_int:
@@ -2843,8 +2966,12 @@ Walk:
             while: check_at < length(holder)
                 if: Walk\state_cell_check_to_int\form(state checked_cells + check_at) != 0
                     state\wanted := 0
-                    Walk\state_form_to_int\note(state "test (a check that the build-test phase would execute)")
-                    return: 1
+                    listing :int 1
+                    if: state\tests_wanted != 0
+                        listing := Walk\state_holder_cell_to_int\listed(state holder checked_cells + check_at)
+                    if: listing != 0
+                        Walk\state_form_to_int\note(state "test (a check that the build-test phase would execute)")
+                        return: 1
                 check_at := check_at + 1U
             # «A name alone after `context` is insufficient» (LMX_semantics.en.md:2134): a `context:` block of the group that holds an atom is refused
             owned :@@ (cast: (@@) holder\storage)

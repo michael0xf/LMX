@@ -3,7 +3,7 @@ include: "<stddef.h>"
 # THE INTERPRETER, slice 1 (dev/k3-work/fifth/INTERPRETER-SLICE1-20261222.md; LMX_semantics :1443, the `test` phase starts in the interpreter). One walk of a method's CODE.
 # The activation is an ordinary Structure of places: each slot a {type value} record that the table names, in the arena of the interpreter's Thread. What a cell is, is told
 # by Builder (the translator's walk asks the same); an operation by the sign's row, its value by Static. The graph is read and never written.
-# WRITTEN: an integer place declared with a value, the operations of one and of two operands on integers, `if:` without `else:`, `return:`. Every other form is refused by
+# WRITTEN: integer inputs (an argument in order, else the declared source; a surplus argument is refused, :2644), an integer place declared with a value, the operations of one and of two operands on integers, `if:` without `else:`, `return:`. Every other form is refused by
 # its name, never passed over. No check stands but those of the operation on its own operands and a place or a TYPE that is not there (:1436-1437).
 Interpreter:
     import: @layout
@@ -252,31 +252,76 @@ Interpreter:
                 at := at + 1U
             return: Interpreter\flows\next
     ---
-    # the TYPE of the result that the group of the method describes, `return: int`; a group with inputs is not interpreted yet
+    # THE DATA OF THE GROUP OF THE METHOD: its declarations are the inputs, in their order, and `return: int` describes the result. An input takes the argument of its
+    # position, else its declared source in the graph; a surplus argument is refused before anything runs (:2644 «A wrong arity is rejected before the target runs»)
     state_group_to_int:
         state :@InterpreterState
         group :@KernelLmx
         return: int
         described:
+            arena :@KernelArena state\arena
             cells :@@ (cast: (@@) group\storage)
+            taken :size_t 0U
+            given :size_t 0U
+            if: state\arguments != 0
+                given := length(state\arguments)
             at :size_t 0U
             while: at < length(group)
                 what :int Builder\list_place_to_int\cell(state\list cells + at)
                 if: what = Builder\cells\declaration
-                    return: Interpreter\state_rule_to_int\refuse(state "a method with inputs is not interpreted yet")
+                    flow :int Interpreter\state_slot_position_to_int\filled(state cells + at, taken)
+                    if: flow != Interpreter\flows\next
+                        return: flow
+                    taken := taken + 1U
                 if: what = Builder\cells\word_return
                     holder :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
                     if: length(holder) = 1U
-                        state\type := Types\arena_spelling\system(state\arena Names\arena_slot\lookup(state\arena (cast: (@@) holder\storage)))
+                        state\type := Types\arena_spelling\system(arena Names\arena_slot\lookup(arena (cast: (@@) holder\storage)))
                 at := at + 1U
-            if: state\type = 0 || Static\arena_type_to_int\scalar(state\arena state\type) = 0
+            if: given > taken
+                return: Interpreter\state_rule_to_int\refuse(state "more arguments than the method has inputs")
+            if: state\type = 0 || Static\arena_type_to_int\scalar(arena state\type) = 0
                 return: Interpreter\state_rule_to_int\refuse(state "a method whose group describes no integer result is not interpreted yet")
             return: Interpreter\flows\next
     ---
-    # THE ENTRY: the method `method` of the group `group` run without formals; its value in result, its refusal in rule
-    arena_group_method_result_rule_to_int:
+    # the place of the input at position, declared by the cell at slot
+    state_slot_position_to_int:
+        state :@InterpreterState
+        slot :@@
+        position :size_t
+        return: int
+        filled:
+            arena :@KernelArena state\arena
+            if: Printer\arena_place\field(arena slot) = Printer\field\declaration
+                return: Interpreter\state_rule_to_int\refuse(state "an input whose source is computed is not interpreted yet")
+            source :@byte (cast: (@byte) slot@)
+            type :@KernelLmx Records\value\type_of(source)
+            type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            # an input declared without a value holds the absence of one: its TYPE is the one that is absent
+            if: type_fields\family = Types\arena_to_ref_lmx\absent_size(arena)
+                type := (cast: (@KernelLmx) (type_fields\target)@)
+                source := 0
+            if: state\arguments != 0 && position < length(state\arguments)
+                given :@@ (cast: (@@) state\arguments\storage)
+                source := (cast: (@byte) given[position])
+            if: source = 0
+                return: Interpreter\state_rule_to_int\refuse(state "an input with no value is not interpreted yet")
+            answer :@StaticValue state\answer
+            answer\floating := 0
+            answer\exponent := 0
+            Static\arena_record_result_to_int\literal(arena source answer)
+            if: answer\state != Static\states\known || answer\floating != 0
+                return: Interpreter\state_rule_to_int\refuse(state "an input that is no integer is not interpreted yet")
+            record :@byte Interpreter\state_type_value_to_ref_byte\record(state type answer)
+            if: record = 0
+                return: Interpreter\state_rule_to_int\refuse(state "a place of this TYPE is not interpreted yet")
+            return: Interpreter\state_name_record_to_int\declare(state Names\arena_slot\lookup(arena slot) record)
+    ---
+    # THE ENTRY: the method `method` of the group `group` run with the arguments (a Structure of value records in their order, 0 where there is none); its value in
+    # result, its refusal in rule
+    arena_group_method_arguments_result_rule_to_int:
         arena :@KernelArena
-        @KernelLmx: group method
+        @KernelLmx: group method arguments
         result :@StaticValue
         rule :@@char
         return: int
@@ -288,6 +333,7 @@ Interpreter:
             count :size_t 0U
             signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @count)
             state\arena := arena
+            state\arguments := arguments
             state\result := result
             state\places := Graph\arena_parent_count\create(arena 0 4U)
             state\used := 0U
@@ -316,4 +362,170 @@ Interpreter:
             Memory\address\free(state)
             return: flow
         ---
+    ---
+    # THE CHECKS OF A BUILD, in a Thread of their own (the author, 18 December: «интерпретатор это сам отдельный L3 Thread»; LMX_semantics :1443, :1466): arena holds the
+    # program's graph and becomes the Thread's; the list is sent to it and one reply awaited, the first check that did not return 1. The Thread a program is started on is
+    # bare (kernel/stub.lm2: a launch cell, no mail, no children), so the asking is done by a Thread of the caller's own arena, current for the exchange. The wait and the
+    # interpreter's turn have no limit of their own: the build's is the outer one. 0 all passed, 16 one returned 0, 17 one could not be run (its rule told), 3 no memory or
+    # no reply
+    arena_tests_to_int:
+        arena :@KernelArena
+        tests :@KernelLmx
+        return: int
+        checked:
+            previous :@KernelLmx Thread\ref_lmx\current()
+            outer :@KernelArena Thread\item_to_ref_KernelArena\arena(previous)
+            if: outer = 0
+                return: 3
+            home :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(outer), outer\chunk_size)
+            if: home = 0
+                return: 3
+            asker :@KernelLmx Thread\arena_graph_limit\create(home, Graph\arena_parent_count\create(home 0 0U), (cast: (ulong) -1))
+            graph :@KernelLmx Graph\arena_parent_count\create(arena 0 0U)
+            if: asker = 0 || graph = 0
+                return: 3
+            service :@KernelLmx Thread\arena_graph_limit\create(arena, graph, (cast: (ulong) -1))
+            if: service = 0
+                return: 3
+            if: Calls\arena_graph_body\put(arena graph @(Interpreter\arena_lexical_result\serve)) != 0 || Thread\arena_parent_child\add(home asker service) != Thread\status\ok
+                return: 3
+            schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(service)
+            if: Schedule\item_now\wait(schedule Clock\ulong\now()) != 0 || RunningLane\arena_schedule\start(arena schedule) != 0
+                return: 3
+            Thread\item\make_current(asker)
+            code :int Interpreter\arena_asker_service_tests_to_int\asked(home asker service tests)
+            # the interpreter's lane is stopped and joined before the arenas it stands in can go
+            now :ulong Clock\ulong\now()
+            if: Thread\item_now_deadline\request(service now (cast: (size_t) now)) != Thread\status\ok
+                code := 3
+            else:
+                while: RunningLane\schedule\ended(schedule) = 0
+                    Platform\ms\milliseconds(1U)
+                if: RunningLane\schedule\reap(schedule) != Manager\status\ok
+                    code := 3
+            Thread\item\make_current(previous)
+            return: code
+    ---
+    arena_asker_service_tests_to_int:
+        arena :@KernelArena
+        @KernelLmx: asker service tests
+        return: int
+        # the request to the interpreter and its verdict, told where it is not 0
+        asked:
+            fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(asker)
+            if: fields = 0
+                return: 3
+            (fields\requests)@ += 1U
+            number :size_t (fields\requests)@
+            donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+            if: donor = 0
+                return: 3
+            request :@KernelLmx Graph\arena_parent_count\create(donor 0 2U)
+            numbered :@byte Records\arena_description_source\write(donor, Types\arena_to_ref_lmx\size(donor), @number)
+            letter :@KernelLmx 0
+            if: request != 0 && numbered != 0
+                slots :@@ (cast: (@@) request\storage)
+                slots[0] := numbered
+                slots[1] := tests
+                letter := Deliver\arena_destination_payload\create(donor asker request)
+            if: letter = 0 || ThreadMail\arena_item_target_donor_queue\accept(Thread\item_to_ref_KernelArena\arena(service), service, letter, donor, Post\lane\inbox) != Post\status\ok
+                Ownership\arena\release(donor)
+                return: 3
+            reply :@KernelLmx ParserService\arena_asker_service_number\awaited(arena asker service number)
+            if: reply = 0 || length(reply) != 5U
+                Platform\text\line("tool: the checks of the build gave no reply")
+                return: 3
+            answered :@@ (cast: (@@) reply\storage)
+            code :int (cast: (@int) answered[2])@
+            if: code != 0
+                rule :@KernelLmx (cast: (@KernelLmx) answered[3])
+                name :@KernelLmx (cast: (@KernelLmx) answered[4])
+                line :@LowerText LowerOut\to_ref_text\new()
+                if: line != 0
+                    LowerOut\text_word_to_int\add(line "tool: the check of the build ")
+                    LowerOut\text_lmx_to_int\add(line name)
+                    if: code = 16
+                        LowerOut\text_word_to_int\add(line " returned 0: the build stops")
+                    else:
+                        LowerOut\text_word_to_int\add(line " did not run: ")
+                        LowerOut\text_lmx_to_int\add(line rule)
+                    Platform\text_count\line(line\bytes line\used)
+                    LowerOut\text_to_int\release(line)
+            return: code
+    ---
+    # a turn of the interpreter: every request in its mailbox gets its reply
+    arena_lexical_result:
+        arena :@KernelArena
+        lexical :@KernelLmx
+        result :@int
+        return: int
+        serve:
+            service :@KernelLmx Thread\ref_lmx\current()
+            while: 1
+                letter :@KernelLmx ThreadMail\item_queue_to_ref_lmx\take(service Post\lane\inbox)
+                if: letter = 0
+                    break
+                Interpreter\arena_service_letter\answer(arena service letter)
+            result@ := 0
+            return: 0
+        ---
+    arena_service_letter:
+        arena :@KernelArena
+        @KernelLmx: service letter
+        return: int
+        # the checks of a request run in their order; the reply is {service, number, code, rule, name} of the first that did not return 1, or code 0
+        answer:
+            asker :@KernelLmx Deliver\letter\read(letter)
+            if: asker = 0
+                return: 1
+            message :@MessageFields Message\item_to_ref_MessageFields\fields(letter)
+            @KernelLmx:
+                envelope := (cast: (@KernelLmx) (message\graph)@)
+                request := (cast: (@KernelLmx) Records\owner_index_to_ref\read(envelope Deliver\envelope_fields\payload))
+            asked :@@ (cast: (@@) request\storage)
+            tests :@KernelLmx (cast: (@KernelLmx) asked[1])
+            items :@@ (cast: (@@) tests\storage)
+            code :int 0
+            rule :@char ""
+            name :@KernelLmx 0
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 1
+            at :size_t 0U
+            while: code = 0 && at < length(tests)
+                item :@KernelLmx (cast: (@KernelLmx) items[at])
+                parts :@@ (cast: (@@) item\storage)
+                said :@char 0
+                flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena (cast: (@KernelLmx) parts[1]) (cast: (@KernelLmx) parts[2]) (cast: (@KernelLmx) parts[3]) value @said)
+                if: flow != Interpreter\flows\returned
+                    code := 17
+                    if: said != 0
+                        rule := said
+                else:
+                    if: value\magnitude = 0ULL
+                        code := 16
+                if: code != 0
+                    name := Names\arena_address\lookup(arena (cast: (@) parts[1]))
+                at := at + 1U
+            Memory\address\free(value)
+            donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+            if: donor = 0
+                return: 1
+            reply :@KernelLmx Graph\arena_parent_count\create(donor 0 5U)
+            answered :@KernelLmx 0
+            if: reply != 0
+                slots :@@ (cast: (@@) reply\storage)
+                slots[0] := Records\arena_description_source\write(donor, Types\arena_to_ref_lmx\thread_pointer(donor), @service)
+                slots[2] := Records\arena_description_source\write(donor, Types\arena_to_ref_lmx\integer(donor), @code)
+                slots[3] := Literal\arena_bytes_count\text(donor rule Memory\text\measure(rule))
+                if: name != 0 && length(name) != 0U
+                    slots[4] := Literal\arena_bytes_count\text(donor (cast: (@char) name\storage) length(name))
+                else:
+                    slots[4] := Literal\arena_bytes_count\text(donor "?" 1U)
+                slots[1] := Records\arena_description_source\write(donor, Types\arena_to_ref_lmx\size(donor), (cast: (@size_t) asked[0]))
+                answered := Deliver\arena_destination_payload\create(donor asker reply)
+            if: answered = 0 || Deliver\arena_postman_letter_destination_donor\send(arena service answered asker donor) != Deliver\status\ok
+                Ownership\arena\release(donor)
+                return: 1
+            return: 0
 end: Interpreter

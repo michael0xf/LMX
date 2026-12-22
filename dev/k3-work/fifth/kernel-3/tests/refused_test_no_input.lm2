@@ -1,0 +1,16 @@
+# a check that names a Structure with no input cannot take the candidate: a wrong arity is rejected before the target runs (LMX_semantics :926, :2644)
+TestNoInput:
+    import: @layout
+    positive:
+        return: int
+        run:
+            return: 1
+    counted:
+        value :int 3
+        test: value @TestNoInput\positive
+        return: int
+        take:
+            return: value
+    return: int
+    run:
+        return: counted\take()

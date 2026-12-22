@@ -1362,6 +1362,9 @@ L1EmitExpr:
             # an argument that starts with @ is a pointer TYPE, of the size and alignment of a pointer either way (L1 semantics is ours)
             if: (cast: (int) ((cast: (@byte) child_name\storage)[0])) = 64
                 return: 1
+            # a C struct tag that the platform gives is a TYPE, written with `struct` (`sizeof(c.timespec)`)
+            if: length(child_name) > 2U && ((cast: (@char) child_name\storage))[0] = 'c' && ((cast: (@char) child_name\storage))[1] = '.' && L1Text\struct_tag\is((cast: (@char) child_name\storage) + 2U length(child_name) - 2U) != 0
+                return: 1
             return: 0
         ---
         write:

@@ -1356,7 +1356,7 @@ Walk:
             head :@KernelLmx Names\arena_slot\lookup(arena above)
             if: head = 0
                 return: 0
-            if: levels = 0U && Builder\word\ats(head) = 0U && Walk\lmx_text_to_int\among(head "const context required immutable independent uninit") = 0 && Walk\lmx_text_to_int\among(head "void bool char schar uchar short ushort int uint long ulong longlong ulonglong float double ldouble size_t ptrdiff_t intptr_t uintptr_t wchar_t int8_t uint8_t int16_t uint16_t int32_t uint32_t int64_t uint64_t byte sbyte ssize_t lmx") = 0 && Printer\arena_name\composite(arena head) = 0 && Walk\state_door_to_ref_lmx\layout(state head) = 0
+            if: levels = 0U && Builder\word\ats(head) = 0U && Walk\lmx_text_to_int\among(head "const context required immutable independent uninit") = 0 && Walk\lmx_text_to_int\among(head "void bool char schar uchar short ushort int uint long ulong longlong ulonglong float double ldouble size_t ptrdiff_t intptr_t uintptr_t wchar_t int8_t uint8_t int16_t uint16_t int32_t uint32_t int64_t uint64_t byte sbyte ssize_t lmx") = 0 && Printer\arena_name\composite(arena head) = 0 && Walk\state_door_to_ref_lmx\layout(state head) = 0 && Walk\state_block_to_int\assigned(state head block) = 0
                 return: 0
             if: Printer\arena_place\field(arena above) != Printer\field\frame
                 return: 0
@@ -1669,7 +1669,7 @@ Walk:
                 return: 0
             # the head of a Frame that is none of the words that make it hold declarations (a modifier, a TYPE of the system, a run of @ over a word, a head of parts) holds none: told by the word, with no
             # classification of it and no reading of the body (the closed set of the system TYPEs is the 33 spellings of Types system; the modifiers those of Binding arena_name_to_int modifier)
-            if: levels = 0U && Builder\word\ats(head) = 0U && Walk\lmx_text_to_int\among(head "const context required immutable independent uninit") = 0 && Walk\lmx_text_to_int\among(head "void bool char schar uchar short ushort int uint long ulong longlong ulonglong float double ldouble size_t ptrdiff_t intptr_t uintptr_t wchar_t int8_t uint8_t int16_t uint16_t int32_t uint32_t int64_t uint64_t byte sbyte ssize_t lmx") = 0 && Printer\arena_name\composite(arena head) = 0 && Walk\state_door_to_ref_lmx\layout(state head) = 0
+            if: levels = 0U && Builder\word\ats(head) = 0U && Walk\lmx_text_to_int\among(head "const context required immutable independent uninit") = 0 && Walk\lmx_text_to_int\among(head "void bool char schar uchar short ushort int uint long ulong longlong ulonglong float double ldouble size_t ptrdiff_t intptr_t uintptr_t wchar_t int8_t uint8_t int16_t uint16_t int32_t uint32_t int64_t uint64_t byte sbyte ssize_t lmx") = 0 && Printer\arena_name\composite(arena head) = 0 && Walk\state_door_to_ref_lmx\layout(state head) = 0 && Walk\state_block_to_int\assigned(state head block) = 0
                 return: 0
             if: Printer\arena_place\field(arena above) != Printer\field\frame
                 return: 0
@@ -1705,7 +1705,7 @@ Walk:
             known :int 1
             if: type = 0 || status != 0
                 # a head that is a TYPE of C (a door path `c.timespec:`) declares its names though the walk knows no TYPE for it: the names are found, the TYPE is not told
-                if: levels = 0U && Walk\state_door_to_ref_lmx\layout(state head) = 0
+                if: levels = 0U && Walk\state_door_to_ref_lmx\layout(state head) = 0 && Walk\state_block_to_int\assigned(state head block) = 0
                     return: 0
                 known := 2
                 state\kept_door := 1
@@ -2377,7 +2377,7 @@ Walk:
                 if: LowerOut\text_word_to_int\add(text ",\n") != 0
                     return: 2
                 return: 0
-            if: CDoor\arena_name_to_int\door(arena name) != 0 && Walk\state_door_to_ref_lmx\layout(state name) = 0
+            if: CDoor\arena_name_to_int\door(arena name) != 0 && Walk\state_door_to_ref_lmx\layout(state name) = 0 && Walk\state_block_to_int\assigned(state name body) = 0
                 LowerOut\text_count_to_int\spaces(text indent)
                 called :int Walk\state_slot_indent_text_to_int\expression(state slot indent text)
                 if: called != 0
@@ -2427,7 +2427,7 @@ Walk:
                 head := Names\arena_slot\lookup(arena above)
             status :int 0
             type :@KernelLmx Walk\state_view_to_ref_lmx\classify(state head @status 0 0 Walk\state_head_to_ref_lmx\base(state head))
-            if: levels = 0U && (type = 0 || status != 0) && Walk\state_door_to_ref_lmx\layout(state head) = 0
+            if: levels = 0U && (type = 0 || status != 0) && Walk\state_door_to_ref_lmx\layout(state head) = 0 && Walk\state_block_to_int\assigned(state head block) = 0
                 return: 3
             members :@@ (cast: (@@) block\storage)
             at :size_t 0U
@@ -5565,6 +5565,25 @@ Walk:
                 holder := holder\parent
             state\wanted := saved
             return: 0
+    ---
+    state_block_to_int:
+        state :@WalkState
+        head :@KernelLmx
+        block :@KernelLmx
+        return: int
+        # whether a block headed by a word of C declares by its values: a function of C takes no named actuals, so a door whose block
+        # holds `name := value` alone declares those names (`c.T: m := value`); any other door block is a call of that function
+        assigned:
+            arena :@KernelArena state\arena
+            if: CDoor\arena_name_to_int\door(arena head) = 0 || length(block) = 0U
+                return: 0
+            members :@@ (cast: (@@) block\storage)
+            member :size_t 0U
+            while: member < length(block)
+                if: Printer\arena_place\field(arena members + member) != Printer\field\frame || Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena members + member) ":=") = 0
+                    return: 0
+                member := member + 1U
+            return: 1
     ---
     state_door_to_ref_lmx:
         state :@WalkState

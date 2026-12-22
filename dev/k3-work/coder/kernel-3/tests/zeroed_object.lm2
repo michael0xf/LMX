@@ -22,8 +22,11 @@ ZeroedObjectCheck:
             c.timespec: u := sys.c\zero(c.timespec)
             n := n + ZeroedObjectCheck\Limits\seven
             a :c.pthread_mutex_t sys.c\zero(c.pthread_mutex_t)
-            wrong :int c.memcmp(@t @z sizeof(t)) != 0
-            wrong := wrong + (cast: (int) (c.memcmp(@u @z sizeof(u)) != 0))
+            n := n + ZeroedObjectCheck\Limits\seven
+            c.pthread_mutex_t: b := sys.c\zero(c.pthread_mutex_t)
+            wrong :int c.memcmp(@t @z sizeof(c.timespec)) != 0
+            wrong := wrong + (cast: (int) (c.memcmp(@u @z sizeof(c.timespec)) != 0))
             wrong := wrong + (cast: (int) (c.memcmp(@a @z sizeof(c.pthread_mutex_t)) != 0))
-            return: wrong + n - 21
+            wrong := wrong + (cast: (int) (c.memcmp(@b @z sizeof(c.pthread_mutex_t)) != 0))
+            return: wrong + n - 28
 ---

@@ -373,6 +373,9 @@ Writer:
                 return: 0
             if: Printer\arena_place\field(arena parts) = Printer\field\group
                 return: 1
+            # the disabled group head `#(a b): c`, the hash and the group
+            if: length(name) = 2U && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena parts) "#") != 0
+                return: 1
             return: (cast: (int) (length(name) > 1U && Printer\arena_place\field(arena parts) = Printer\field\atom && Printer\arena_place\field(arena parts + (length(name) - 1U)) = Printer\field\square))
     ---
     state_form_at:
@@ -491,6 +494,9 @@ Writer:
                 if: parent\role = Writer\role\declaration && at > Writer\arena_list_to_size_t\valued(arena parent\node) && length((cast: (@KernelLmx) slot@)) > 0U
                     form\flags := form\flags | Writer\flag\unbracketed
             if: kind = Printer\field\square
+                form\role := Writer\role\square
+            # the disabled square `#[a]` (LMX_grammar 2.7)
+            if: kind = Printer\field\disabled_square
                 form\role := Writer\role\square
             if: kind = Printer\field\declaration
                 form\role := Writer\role\declaration

@@ -159,3 +159,13 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
 ## A bracket inside a quoted text closes nothing
 
 - The search for a bracket's closer did not know quoted texts, so `["]a{" b]` took the `]` of the text for the square's end and refused the inner piece (19). Own cases: six.
+
+## The forms of fable_pc's ORACLE-OWN (LMX_grammar :630-632, :1006, :1398-1404; LMX_semantics :849)
+
+- `(number)name` is the occurrence form of a name wherever a name is, one composite of two parts; a word glued after a call's or an index's closing bracket is refused 6
+  (`a[1]b`, `f()g`). A colon glued behind a call is an atom (`f(a): x`). `#(a b): c` heads `#(a b)`, `#f(a): x` is three fields, `#[a]` heads `#[`.
+- Own cases taken from ORACLE-OWN-20261222.txt. One of ours changed with the rule: `x: "p{(1)x}q"` holds a mark now, the form inside it being written.
+
+## A disabled Structure inside a square (LMX_grammar 2.7)
+
+- `#x:`, `#f(a)`, `#a[i]`, `#(a b)` read inside square brackets as outside (a colon glued to a word heads a Frame there too); found by helper's random family.

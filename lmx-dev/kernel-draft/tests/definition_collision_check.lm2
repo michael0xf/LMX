@@ -57,7 +57,7 @@ DefinitionCollisionCheck:
         prototype_collision :int
         return: int
         check:
-            parsed :@P0Document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+            parsed :@P0Document Reader\arena_source_count\read(arena source Memory\text\measure(source))
             if: parsed = 0
                 Platform\text\line("parser: could not create document")
                 return: 12

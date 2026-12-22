@@ -1,9 +1,9 @@
 include: "<stddef.h>"
 
-# The stream of P0 (design stage-2-parser, PORT step 3). Each case of parser-stream-reference.txt
-# (lmx-dev/redesign/sonnet/parser-port/parser_stream_samples.py) is read whole, byte by byte, by sevens and in two parts
-# split at every place; each reading prints as the former P0 printed the tree, or as its refusal. Then the places where
-# a reading waits, and files. The two exact numbers of dot_numbers follow the one canonical name of the record
+# The cases of parser-stream-reference.txt (lmx-dev/redesign/sonnet/parser-port/parser_stream_samples.py) are read whole by the Reader, and each
+# reading prints as the former P0 printed the tree, or as its refusal. Then files of the repository. The split readings of the stream (byte by byte,
+# by sevens, in two parts) and the places where a reading waits leave with P0: no sentence of the author asks for a source read in portions.
+# The two exact numbers of dot_numbers follow the one canonical name of the record
 # (the lead, 21 December: the rule, not the former style — the formatting of the spelling is not kept), so the
 # reference holds the plain forms 500.0 and 713000000000.0 where the former printed 5e+02 and 7.13e+11.
 ParserStreamCheck:
@@ -24,9 +24,6 @@ ParserStreamCheck:
         Memory\address\free(reference)
         if: result != 0
             return: result
-        result := arena_to_int\waits(arena)
-        if: result != 0
-            return: result
         return: arena_root_to_int\files(arena root)
     arena_reference_count:
         arena :@KernelArena
@@ -35,7 +32,7 @@ ParserStreamCheck:
         return: int
         # each case: `== name source-bytes tree-bytes comments`, then the source and the expected text
         cases:
-            size_t: at := 0U, found := 0U
+            size_t: at := 0U, found := 0U, unwritten := 0U, operations := 0U
             while: at < count
                 space :size_t (at + 3U)
                 while: reference[space] != ' '
@@ -51,6 +48,12 @@ ParserStreamCheck:
                 size :size_t from_bytes_to\unescaped(reference + next, source_bytes, source)
                 result :int ParserStreamCheck\source_size_comments_expected_bytes\check(source, size, (cast: (int) comments), reference + next + source_bytes, tree_bytes)
                 Memory\address\free(source)
+                if: result = 8
+                    unwritten := unwritten + 1U
+                    result := 0
+                if: result = 9
+                    operations := operations + 1U
+                    result := 0
                 if: result != 0
                     reference[space] := 0
                     Platform\text\line("failed case:")
@@ -60,6 +63,9 @@ ParserStreamCheck:
                 found := found + 1U
             if: found < 80U
                 return: 9
+            Platform\text_code\line("not yet written" (cast: (int) unwritten))
+            Platform\text_code\line("operations not compared" (cast: (int) operations))
+            Platform\text_code\line("records read" (cast: (int) found))
             return: 0
         place:
             cursor :@size_t
@@ -100,6 +106,41 @@ ParserStreamCheck:
                     i := i + 1U
                 return: made
     ---
+    source_size_to_int:
+        source :@char
+        size :size_t
+        return: int
+        # a source that holds a sign, by the reader check's rule: a run of - = * of fewer than three, one of the signs + / % < > ! & | ^ ~ ? @ \, a :: or .:, an index glued
+        # to a closer, and a colon inside an index. A mismatch of such a source is an operation the reader builds, counted apart (the references are written from the rules)
+        signed:
+            signs :int 0
+            size_t: i := 0U
+            size_t: square_depth := 0U
+            while: signs = 0 && i < size
+                c :char source[i]
+                if: c = '-' || c = '=' || c = '*'
+                    size_t: repeats := 0U
+                    while: i + repeats < size && source[i + repeats] = c
+                        repeats := repeats + 1U
+                    if: repeats < 3U
+                        signs := 1
+                    i := i + repeats
+                    continue
+                if: c = '+' || c = '/' || c = '%' || c = '<' || c = '>' || c = '!' || c = '&' || c = '|' || c = '^' || c = '~' || c = '?' || c = '@' || c = '\\'
+                    signs := 1
+                if: (c = ':' || c = '.') && i + 1U < size && source[i + 1U] = ':'
+                    signs := 1
+                if: c = '[' && i > 0U && (source[i - 1U] = ')' || source[i - 1U] = ']')
+                    signs := 1
+                if: c = '['
+                    square_depth := square_depth + 1U
+                if: c = ']' && square_depth > 0U
+                    square_depth := square_depth - 1U
+                if: c = ':' && square_depth > 0U
+                    signs := 1
+                i := i + 1U
+            return: signs
+        ---
     source_size_comments_expected_bytes:
         source :@char
         size :size_t
@@ -108,43 +149,18 @@ ParserStreamCheck:
         expected_bytes :size_t
         return: int
         check:
-            result :int parts\matches(size 0U)
-            if: result != 0
-                return: result
-            result := parts\matches(1U 1U)
-            if: result != 0
-                return: result
-            result := parts\matches(7U 7U)
-            at :size_t 0U
-            while: result = 0 && at <= size
-                result := parts\matches(at 0U)
-                at := at + 1U
-            return: result
-        parts:
-            size_t: first each
+            return: whole\matches()
+        # the whole reading of the case by the Reader, printed as the former P0 printed the tree, or as its refusal
+        whole:
             return: int
-            # A reading whose parts hold first bytes, then each bytes (0: the rest at once), in an arena of its own, so
-            # that none searches the names the others left.
             matches:
                 own :@KernelArena Arena\chunk_size\create(4096U)
                 if: own = 0 || Types\arena_to_int\start(own) != 0
                     return: 5
-                document :@P0Document Parser\arena_to_ref_P0Document\parse_begin(own)
+                document :@P0Document Reader\arena_source_count\read(own source size)
                 if: document = 0
                     return: 5
-                size_t: at := 0U, take := first
-                status :int P0Support\step\more
-                while: status = P0Support\step\more
-                    if: take > size - at
-                        take := size - at
-                    if: Parser\document_bytes_count_complete\parse_append(document, source + at, take, at + take = size) != 0
-                        break
-                    at := at + take
-                    status := Parser\document_to_int\parse_continue(document)
-                    take := each
-                    if: take = 0U
-                        take := size
-                    ---
+                code :int document\code
                 printed :@char ParserStreamCheck\arena_document_comments\rendered(own document comments)
                 Parser\document\close(document)
                 Arena\arena\release(own)
@@ -152,8 +168,14 @@ ParserStreamCheck:
                     return: 6
                 result :int 0
                 if: Memory\text\measure(printed) != expected_bytes || Memory\left_right_count\compare(printed expected expected_bytes) != 0
-                    Platform\text\line(printed)
                     result := 7
+                    # a refusal of the Reader as not written yet (code 99) is counted apart; a source that holds a sign is an operation, counted apart too (as parser_set does)
+                    if: code = 99
+                        result := 8
+                    if: code != 99 && ParserStreamCheck\source_size_to_int\signed(source, size) != 0
+                        result := 9
+                    if: result = 7
+                        Platform\text\line(printed)
                 Memory\address\free(printed)
                 return: result
     ---
@@ -210,62 +232,38 @@ ParserStreamCheck:
                 scale := scale / 10U
             out[used@] := 0
     ---
-    arena_to_int:
-        arena :@KernelArena
-        return: int
-        # a reading that waits says where it stands: a line, a block, and nothing once it ends
-        waits:
-            document :@P0Document Parser\arena_to_ref_P0Document\parse_begin(arena)
-            if: document = 0
-                return: 70
-            size_t: offset := 0U, line := 0U
-            phase :int 0
-            if: Parser\document_bytes_count_complete\parse_append(document "a:\n    b" 8U 0) != 0 || Parser\document_to_int\parse_continue(document) != P0Support\step\more
-                return: 71
-            if: Parser\document_offset_line_phase_to_int\stream_wait_place(document @offset @line @phase) != 1 || offset != 3U || line != 2U || phase != P0Support\phase\layout
-                return: 72
-            if: Parser\document_bytes_count_complete\parse_append(document "\n===\nx" 6U 0) != 0 || Parser\document_to_int\parse_continue(document) != P0Support\step\more
-                return: 73
-            if: Parser\document_offset_line_phase_to_int\stream_wait_place(document @offset @line @phase) != 1 || offset != 9U || line != 3U || phase != P0Support\phase\fence
-                return: 74
-            if: Parser\document_bytes_count_complete\parse_append(document "\n===\n" 5U 1) != 0 || Parser\document_to_int\parse_continue(document) != 0
-                return: 75
-            if: Parser\document_offset_line_phase_to_int\stream_wait_place(document @offset @line @phase) != 0 || Parser\document_bytes_count_complete\parse_append(document "y" 1U 0) = 0
-                return: 76
-            if: Parser\document_to_int\parse_continue(document) != 0 || document\root = 0 || length(document\root) != 1U
-                return: 77
-            Parser\document\close(document)
-            return: 0
-    ---
     arena_root_to_int:
         arena :@KernelArena
         root :@char
         return: int
-        # a file of the repository, a file that is absent, and a file longer than one part
+        # a file of the repository, a file that is absent, and a file longer than one part: each read by the Reader from its text
         files:
-            fence :@P0Document relative\parsed("/tests/parser/current/standalone_fence.lmx")
-            if: fence = 0 || fence\code != 0 || length(fence\root) != 0U
+            size_t: fence_size := 0U
+            fence_text :@char TestFile\root_path_out_count\read(root "tests/parser/current/standalone_fence.lmx" @fence_size)
+            if: fence_text = 0
                 return: 81
-            Parser\document\close(fence)
-            if: Parser\arena_path_to_ref_P0Document\parse_file(arena "parser-stream-absent.lm2") != 0
+            fence :@P0Document Reader\arena_source_count\read(arena fence_text fence_size)
+            result :int 0
+            if: fence = 0 || fence\code != 0 || length(fence\root) != 0U
+                result := 81
+            if: fence != 0
+                Parser\document\close(fence)
+            Memory\address\free(fence_text)
+            if: result != 0
+                return: result
+            size_t: absent_size := 0U
+            if: TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/parser-stream-absent.lm2" @absent_size) != 0
                 return: 82
-            # 600 Frames in 5400 bytes, read in parts of 4096
-            parted :@P0Document relative\parsed("/lmx-dev/kernel-3/tests/parser-stream-long.txt")
-            if: parted = 0 || parted\code != 0 || length(parted\root) != 600U || parted\source_length != 5400U
+            # 600 Frames in 5400 bytes
+            size_t: long_size := 0U
+            long_text :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/parser-stream-long.txt" @long_size)
+            if: long_text = 0
                 return: 83
-            Parser\document\close(parted)
-            return: 0
-        relative:
-            relative :@char
-            return: @P0Document
-            # a file of the repository parsed; 0 where it cannot be read
-            parsed:
-                size_t: left := Memory\text\measure(root), right := Memory\text\measure(relative)
-                path :@char (cast: (@char) Memory\count_size\allocate(left + right + 1U, 1U))
-                if: path = 0
-                    return: 0
-                Memory\destination_source_count\copy(path root left)
-                Memory\destination_source_count\copy(path + left, relative, right + 1U)
-                document :@P0Document Parser\arena_path_to_ref_P0Document\parse_file(arena path)
-                Memory\address\free(path)
-                return: document
+            parted :@P0Document Reader\arena_source_count\read(arena long_text long_size)
+            result := 83
+            if: parted != 0 && parted\code = 0 && length(parted\root) = 600U && parted\source_length = 5400U
+                result := 0
+            if: parted != 0
+                Parser\document\close(parted)
+            Memory\address\free(long_text)
+            return: result

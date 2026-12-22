@@ -261,3 +261,36 @@ after the cell `:` for a composite and for a path (`decl_type_path_is_cast_shape
 word is fused with its colon, `atom ":T"` (`colon_14_type_T`, and my forms for e1, e3 and e4). «One form at any
 place» asks the same for the word: `atom ":"`, then `atom "T"`. If you take it, those records move too; if not, the
 word is the one exception and should be said to be one.
+
+## 8. Atoms and heads of the two references that are no word (asked by the lead; a script, 22 December)
+
+The script read every `atom "…"` and every `frame head="…"` of `tests/reader-own-reference.txt` (389 atoms, 219
+heads) and `tests/parser-set-reference.txt` (3,456 atoms, 2,169 heads) and set aside what is no word by `G:148` (the
+separators) and `G:150` (the boundary signs), no number, no quoted text, no exact name.
+
+**Decided already.** The colon fused with its TYPE: 5 atoms of the own reference (`:T`, `:int`, `:@KernelPages`) and
+26 of the set (`:int` 13, `:real` 3, `:@int` 3, `:decimal` 2, `:@a` 2, `:lmx`, `:@@int`, `:c.FILE`, `:c`). The nine
+`]…` atoms of the set.
+
+**New, all in the set, none in the own reference:**
+
+| The atoms | Count | Why no word | What the grammar gives |
+| --- | ---: | --- | --- |
+| `@value`, `@x`, `@y`, `@@y`, `@cell`, `@@pp`, `@p`, `@int`, `@@x`, `@b` | 16 | the address sign fused with its word | «Attached prefix `@x` takes an address … Both are unary Structures» (`G:152`): `frame head="@"` over the word, once for each `@` (the accepted `op_address`) |
+| `p@` (11), `1@` | 12 | the dereference fused | the same sentence: `frame head="var@"` (the accepted `op_dereference`) |
+| `py.` (8), `c.` (4), `a.` (3) | 15 | a word that ends with a dot | they come from `c.: x`, `c. .abs(-7)`, `a.:x`: refusals R2 and R3 above, so the records leave as graphs |
+| `x@y` | 1 | an `@` inside a word | refusal R7 |
+| `@@` | 1 | a run of `@` alone | a head of prefixes with no base (`G:939`): one composite value by section 7, not an atom of two signs |
+| the signs standing as atoms: `+` 76, `:=` 59, `?` 33, `.` 32, `::` 19, `.:` 13, `-` 13, `=` 9, `&&` 4, `*` 4, `--` 3, `%` 2, `>`, `->`, `**`, `**=`, `!` | 271 | an operator as a field among its operands | «Unary and binary operations are Structures headed by their operator» (`G:134`). These are the flat rows of the former parser, the content of the 185 records «not compared»; the oracle turns them into Frames |
+
+Three signs are rightly atoms where they stand alone, and need a look record by record, not a rule: `:` (68: a
+slice separator, or after a number, `G:1006`), `\` (45: the scope standing alone, `G:1085`; a step of a path
+written flat is not) and `@` (20: «A standalone `@` is the type `@`», `G:730`).
+
+**Heads.** Fused with the address sign in the set: `@arr[`, `@[`, `@for` (3 heads): `@encoded[i]` is the address of
+the indexed item (`G:745`), `frame head="@"` over the index, as the accepted `index_word_under_address`. Heads that
+are a composite TYPE (`@[]int`, `@@int`, `@(2)int`, `[](2)int`, `[]@`, `(Model)` and 20 more) and heads that are a
+quoted key (10) are heads the grammar gives. The own reference has none to mend.
+
+So after the two slices in hand, the kinds left are three: the address and the dereference fused with a word (28
+atoms, 3 heads), and the flat operators (271), which the oracle already owns. I found no fourth kind.

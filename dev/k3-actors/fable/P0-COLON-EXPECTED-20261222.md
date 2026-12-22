@@ -19,7 +19,7 @@ receives its canonical name: `2 + 2` is named `4`» (`S:688`).
 **R2. The two prints of a single declaration.** Finished: `frame head="TYPE"` with the name and the value
 (`colon_11_int`); with no value the name alone, «Without an initial value the record has an `uninit:T` TypeRef and
 zero value bytes» (`S:696`; the middle field of `declaration_closed_by_semicolon`). Not finished: the Structure
-named by the declared name, holding the TYPE as written and the expression (`colon_14_type_T`,
+named by the declared name, holding the cell `:`, the TYPE as one value and the expression (`colon_14_type_T`,
 `decl_type_path_with_value_is_cast_shaped`); it is named by the name and not by the TYPE because «A single
 declaration introduces no intermediate field named after the type» (`G:846`).
 
@@ -41,6 +41,12 @@ number, after another colon or at the start of the region, is an atom. A number,
 The print of a slice keeps each colon as `atom ":"` (`colon_05_slice`, `colon_08_slice_open`).
 
 ## 2. The samples
+
+**Changed on 22 December by the lead's ruling (READER-FORMS, section 7): in a declaration kept as written the colon
+is a cell of its own and the TYPE is one value after it, a plain word as much as a composite; no atom begins with
+the colon (grammar :150, the colon is a boundary sign).** The forms of e1, e3 and e4 below are set so, and the
+accepted `colon_14_type_T` moves with them: `atom ":"`, then `atom "T"`. In e1 the TYPE `@KernelPages` is the one
+Structure headed `@`, as the accepted `decl_type_path_is_cast_shaped` prints `@Calls`.
 
 ### 04 `x: c ? a : b`
 
@@ -93,8 +99,10 @@ not, is never a head. So `values[-1:1:0]` … give the same atoms»); the number
 
 ```text
 structure fields=2
-  frame head="pages" body=structure fields=1
-    atom ":@KernelPages"
+  frame head="pages" body=structure fields=2
+    atom ":"
+    frame head="@" body=structure fields=1
+      atom "KernelPages"
   frame head=":=" body=structure fields=2
     atom "pages"
     frame head="\" body=structure fields=2
@@ -131,15 +139,16 @@ is no path step of the line above. Reader: not seen.
 
 ```text
 structure fields=1
-  frame head="x" body=structure fields=2
-    atom ":int"
+  frame head="x" body=structure fields=3
+    atom ":"
+    atom "int"
     frame head="+" body=structure fields=2
       atom "a"
       atom "b"
 ```
 
 The value is one expression, `a + b` (R3); it has variables, so it «remains code» and the declaration is not
-finished (R1, R2). **Reader: agrees** (Haiku, 6476a2b89: «frame head="x" with the atoms ":int" and the operation»).
+finished (R1, R2). **Reader: agrees in the shape** (Haiku, 6476a2b89: «frame head="x" with the atoms ":int" and the operation»); the fused `:int` goes with the ruling above.
 The form Haiku wrote by hand, `frame head="int"` with the name and the operation, is the one to drop: a record
 holds a value, and an operation is none. Nothing here is fifth's.
 
@@ -147,8 +156,9 @@ holds a value, and an operation is none. Nothing here is fifth's.
 
 ```text
 structure fields=1
-  frame head="x" body=structure fields=2
-    atom ":int"
+  frame head="x" body=structure fields=3
+    atom ":"
+    atom "int"
     frame head="f" body=structure fields=1
       atom "a"
 ```

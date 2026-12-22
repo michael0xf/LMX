@@ -24,6 +24,18 @@ L1Text:
             name:
                 return: Text\words\among(bytes, count, reserved_text\words())
         ---
+        # ONE spelling for the C name of an identifier that is a reserved word of C99: the names of C inside a unit are the translator's choice, so the source's name (`register`, `signed`) prevents nothing
+        # (html/LMX_grammar :146); every writer of an identifier puts this before the name, and it is empty for any other
+        spelled_prefix:
+            bytes :@char
+            count :size_t
+            return: @char
+            of:
+                # a name of the source that begins as the spelling does takes it too, so that no two names meet: `register` is lmw_register, `lmw_register` is lmw_lmw_register (the translator's own names begin with lm_, lm0_ and l_)
+                if: L1Text\words\reserved\name(bytes count) != 0 || (count >= 4U && Memory\left_right_count\compare(bytes "lmw_" 4U) = 0)
+                    return: "lmw_"
+                return: ""
+        ---
         reserved_text:
             return: @char
             words:
@@ -296,18 +308,21 @@ L1Text:
             add:
                 return: bytes\add(word Memory\text\measure(word))
         ---
-        # the identifier as written: a name in backquotes is written without them; a reserved name is refused
+        # the identifier as written: a name in backquotes is written without them; a word of C99 takes its C spelling, one that is a system TYPE is refused
         ident:
             name :@char
             size :size_t
             return: int
             write:
-                if: L1Text\words\reserved\name(name size) != 0
+                if: L1Text\words\reserved\name(name size) != 0 && L1Text\ctype\of(name size) != 0
                     return: 1
                 size_t: start := 0U, n := size
                 if: n >= 2U && name[0] = '`' && name[n - 1U] = '`'
                     start := 1U
                     n := n - 2U
+                prefix :@char L1Text\words\spelled_prefix\of(name size)
+                if: bytes\add(prefix Memory\text\measure(prefix)) != 0
+                    return: 1
                 return: bytes\add(name + start n)
         ---
         # a C99 string literal body of the value: quote, question mark and backslash are escaped, LF and CR are written

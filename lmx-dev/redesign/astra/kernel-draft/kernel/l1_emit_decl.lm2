@@ -142,18 +142,22 @@ L1EmitDecl:
         add:
             return: bytes\add(word Memory\text\measure(word))
     ---
-    # an identifier as written: a name in backquotes is written without them; a reserved C99 word is refused
+    # an identifier as written: a name in backquotes is written without them; a reserved C99 word takes its C spelling
     ident_put:
         name :@char
         size :size_t
         return: int
         write:
-            if: L1Text\words\reserved\name(name size) != 0
+            # a word that C reserves and L1 reads as a system TYPE (`int`, `short`) cannot be told from the TYPE: refused
+            if: L1Text\words\reserved\name(name size) != 0 && L1Text\ctype\of(name size) != 0
                 return: refusal\refuse(rule\reserved(), 0)
             size_t: start := 0U, n := size
             if: n >= 2U && name[0] = '`' && name[n - 1U] = '`'
                 start := 1U
                 n := n - 2U
+            prefix :@char L1Text\words\spelled_prefix\of(name size)
+            if: bytes\add(prefix Memory\text\measure(prefix)) != 0
+                return: 1
             return: bytes\add(name + start n)
     ---
     # a type word as spelt: a system TYPE by its C spelling (uchar is unsigned char), any other word as it is

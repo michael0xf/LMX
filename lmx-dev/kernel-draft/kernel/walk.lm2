@@ -4827,10 +4827,9 @@ Walk:
             arena :@KernelArena state\arena
             if: label = 0 || length(label) = 0U
                 return: 0
-            status :int 0
-            if: Builder\arena_head_status_to_ref_lmx\classify(arena label @status 0 0 0) != 0 && status = 0
-                return: 1
-            if: L1Text\words\reserved\name((cast: (@char) label\storage) length(label)) != 0
+            # a name that L1 reads as a system TYPE where an expression stands (`short`, `uint`, `size_t`) cannot be told from the TYPE by its writer; any other word of C99 takes its C spelling (L1Text
+            # words spelled_prefix), and a word of the closed set that C does not know (`real`) is an ordinary name
+            if: L1Text\ctype\of((cast: (@char) label\storage) length(label)) != 0
                 return: 1
             return: 0
     ---

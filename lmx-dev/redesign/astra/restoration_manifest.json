@@ -1857,7 +1857,7 @@
       "target": "lmx-dev/kernel-3/kernel/l1_emit_decl.lm2",
       "sourceSha256": "868d717f9d104609240f471fe58143ccd66bdeb95e90b3e4a4fed3549738a79a",
       "action": "copied_for_migration",
-      "activeSha256": "a17a819aa4bbd30c915274f62d231360ea879d241ddb4511ba5dc9424141046f",
+      "activeSha256": "0d7031413ce295aac9015e9df7fb4d5620b7a8b361b6b9031647b40910bf9227",
       "activeDiffersFromArchive": true
     },
     {
@@ -1865,7 +1865,7 @@
       "target": "lmx-dev/kernel-3/kernel/l1_emit_expr.lm2",
       "sourceSha256": "3cabef02bfa06f062f6ab012a4d707229e4d85b05e521e91e0253a8d8172d4d3",
       "action": "copied_for_migration",
-      "activeSha256": "7a5bfb589d6fd037601045fd823324952061bc57d6c6eb971523739ecb54846e",
+      "activeSha256": "b8d48229b90f7bf858a0b453806ba8e16dbec356fe735e178e3ac0effa6cb31b",
       "activeDiffersFromArchive": true
     },
     {
@@ -1945,7 +1945,7 @@
       "target": "lmx-dev/kernel-3/kernel/l1_text.lm2",
       "sourceSha256": "fb5561c5b12c2d93e9f7ff348d901552243c8f5722857ce391fdf51b67d0b7f0",
       "action": "copied_for_migration",
-      "activeSha256": "797e49fb95442bd2420c107b2d9491e4911a4ead29d2d350112850e65daac17b",
+      "activeSha256": "e96192963c992b1e81c90bb86e725efa3b0fd81340396df3559837dd85f66945",
       "activeDiffersFromArchive": true
     },
     {
@@ -3009,7 +3009,7 @@
       "target": "lmx-dev/kernel-draft/kernel/l1_emit_decl.lm2",
       "sourceSha256": "e6579e452c2d9a11c4d9d7ca1ebbc7e465a956afb6fdfe46f99aeeed2fa89f90",
       "action": "copied_for_migration",
-      "activeSha256": "a17a819aa4bbd30c915274f62d231360ea879d241ddb4511ba5dc9424141046f",
+      "activeSha256": "0d7031413ce295aac9015e9df7fb4d5620b7a8b361b6b9031647b40910bf9227",
       "activeDiffersFromArchive": true
     },
     {
@@ -3017,7 +3017,7 @@
       "target": "lmx-dev/kernel-draft/kernel/l1_emit_expr.lm2",
       "sourceSha256": "67bf46c1437710598a888ceafae0a7d0d0326662bb192c98f48f94a07d5b2dbb",
       "action": "copied_for_migration",
-      "activeSha256": "7a5bfb589d6fd037601045fd823324952061bc57d6c6eb971523739ecb54846e",
+      "activeSha256": "b8d48229b90f7bf858a0b453806ba8e16dbec356fe735e178e3ac0effa6cb31b",
       "activeDiffersFromArchive": true
     },
     {
@@ -3097,7 +3097,7 @@
       "target": "lmx-dev/kernel-draft/kernel/l1_text.lm2",
       "sourceSha256": "399b1f5d3b259989aa7682589a9a5515304062b9cca5ecad9ebde9f0aac20573",
       "action": "copied_for_migration",
-      "activeSha256": "797e49fb95442bd2420c107b2d9491e4911a4ead29d2d350112850e65daac17b",
+      "activeSha256": "e96192963c992b1e81c90bb86e725efa3b0fd81340396df3559837dd85f66945",
       "activeDiffersFromArchive": true
     },
     {
@@ -4265,7 +4265,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/l1_emit_decl.lm2",
       "sourceSha256": "a7717020f77cd027d3062364e8fb910635b871d90d1485a738c93b3d17e7a856",
       "action": "copied_for_migration",
-      "activeSha256": "a17a819aa4bbd30c915274f62d231360ea879d241ddb4511ba5dc9424141046f",
+      "activeSha256": "0d7031413ce295aac9015e9df7fb4d5620b7a8b361b6b9031647b40910bf9227",
       "activeDiffersFromArchive": true
     },
     {
@@ -4273,7 +4273,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/l1_emit_expr.lm2",
       "sourceSha256": "ae1f1d61328d8ca530b07afe70f7a374e66fb21fccf43841e630acd70604bb86",
       "action": "copied_for_migration",
-      "activeSha256": "7a5bfb589d6fd037601045fd823324952061bc57d6c6eb971523739ecb54846e",
+      "activeSha256": "b8d48229b90f7bf858a0b453806ba8e16dbec356fe735e178e3ac0effa6cb31b",
       "activeDiffersFromArchive": true
     },
     {
@@ -4353,7 +4353,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/l1_text.lm2",
       "sourceSha256": "fb5561c5b12c2d93e9f7ff348d901552243c8f5722857ce391fdf51b67d0b7f0",
       "action": "copied_for_migration",
-      "activeSha256": "797e49fb95442bd2420c107b2d9491e4911a4ead29d2d350112850e65daac17b",
+      "activeSha256": "e96192963c992b1e81c90bb86e725efa3b0fd81340396df3559837dd85f66945",
       "activeDiffersFromArchive": true
     },
     {

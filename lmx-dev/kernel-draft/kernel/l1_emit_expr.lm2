@@ -374,8 +374,11 @@ L1EmitExpr:
             if: spelled != 0
                 word\add(spelled)
             else:
-                if: L1Text\words\reserved\name(word_text word_size) != 0
+                # a foreign name `c.x` is the adapter's and is written as it is or not at all; a name of the source takes its C spelling
+                if: word_text != chars && L1Text\words\reserved\name(word_text word_size) != 0
                     return: refusal\refuse(rule\reserved(), 0)
+                prefix :@char L1Text\words\spelled_prefix\of(word_text word_size)
+                bytes\add(prefix Memory\text\measure(prefix))
                 bytes\add(word_text word_size)
             if: L1Text\words\equals\text(word_text word_size "sys") != 0
                 sys_name := 1

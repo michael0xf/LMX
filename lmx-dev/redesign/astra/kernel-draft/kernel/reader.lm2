@@ -1202,6 +1202,11 @@ Reader:
         # The lists above the line's level close. A Frame that had fields on its line takes the later lines in one anonymous Structure.
         reach:
             while: state\open\level > level
+                # a line at the declaration's own level that begins with a sign of two operands continues the line above (LMX_grammar :424, :730): it goes on in the
+                # value of the single declaration, as the same text on one line does
+                if: state\open\kind = Reader\kind\body && state\open\declared != 0 && state\open\level = level + 1U && Reader\state_at_to_int\continuing(state first) != 0
+                    state\open\line := state\line
+                    return: 0
                 if: Reader\state_list_to_int\close(state state\open) != 0
                     return: 1
             top :@ReadList state\open
@@ -2376,6 +2381,19 @@ Reader:
         return: int
         # 1 where what follows the group of the depth dot at `at` is an operation: a sign, a square operation or a call; 1 also where the group goes on past its
         # line, whose reader sees what follows
+        continuing:
+            # 1 where the line's first token at `at` is a sign of two operands spaced from what follows it, or the `?` or `:` of a conditional that waits
+            text :@char state\text
+            past :size_t Scan\text_end_index_start_to_size_t\scan_registry_compact_atom_piece(text state\end at)
+            if: past <= at || past >= state\end || Text\value\is_horizontal_space(text[past]) = 0
+                return: 0
+            if: past = at + 1U && (text[at] = '?' || text[at] = ':')
+                return: (cast: (int) (state\open\ops\ask_count != 0U))
+            name :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at past - at)
+            if: name = 0
+                return: 0
+            row :@ExpressionSign Operations\list_name_to_ref_sign\row(state\open\ops name)
+            return: (cast: (int) (row != 0 && (row\uses & Operand\uses\infix) != 0))
         after_colon:
             # 1 where the nearest byte before `at`, spaces apart, is a colon
             k :size_t at

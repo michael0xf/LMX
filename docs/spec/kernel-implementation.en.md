@@ -1104,6 +1104,9 @@ only after the tests pass compiles, links and registers successful variants in t
 tables. The run-time path of the SLJIT module is described below. The check phase can execute
 checkers and their candidate calls through ordinary receiving contracts, without launching S's
 application entry or scanning all nested DATA for tests. Failure installs no new entry.
+`sys.compile` answers `l1`, `errors`, `c` and `reads`: `reads` is an Array with one entry for each read of a graph
+place that the translator wrote (an input the call leaves out, a place of an owner), each entry an Array of `size_t`: the
+numbers of the fields on the path, first the number of the field of the root; a place read twice stands twice.
 `sys.translate([@S])` uses the same one-Array formal and returns L1 text and diagnostics, not LMX
 or installed native; it and `sys.check`/`sys.checkL3` do not execute application code or `test`.
 Reuse common working builder components for the requested operation; no second infrastructure is

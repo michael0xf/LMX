@@ -88,6 +88,7 @@ Translator:
             if: phase = 1
                 with_c :@SysCompileFields (cast: (@SysCompileFields) made\storage)
                 with_c\c := 0
+                with_c\reads := 0
             if: length(held) != 0U
                 if: phase = 1
                     # the diagnostics of the next phase beside those of the walk
@@ -332,10 +333,15 @@ Translator:
             errors :@KernelLmx 0
             # THE SEAM with the walk: the arena, the Array of the entries and the two texts in; 0 the two texts are written,
             # 1 the unit is refused and `errors` holds its diagnostics, anything else the walk could not work (no memory)
-            walked :int Unit\arena_entries_declarations_methods_errors_to_int\write(arena entries declarations methods @errors)
+            reads :@KernelLmx 0
+            walked :int Unit\arena_entries_declarations_methods_errors_to_int\write(arena entries declarations methods @errors @reads)
             answer :@KernelLmx 0
             if: walked = 0 || walked = 1
                 answer := Translator\arena_phase_errors_declarations_methods_to_ref_lmx\answer(arena phase errors declarations methods)
+            # `reads` of compile: an Array with one entry for each read of the graph in the translated text, each an Array of the numbers of its fields from the root down
+            if: answer != 0 && phase = 1
+                with_reads :@SysCompileFields (cast: (@SysCompileFields) answer\storage)
+                with_reads\reads := reads
             LowerOut\text_to_int\release(declarations)
             LowerOut\text_to_int\release(methods)
             return: answer

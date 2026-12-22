@@ -122,3 +122,4 @@ refused_static_incompatible	refused_static_incompatible.lm2	RefusedStatic\run	re
 routed_actuals	routed_actuals.lm2	RoutedActuals\run	0	actuals converted by routes
 refused_split_head	refused_split_head.lm2	RefusedSplitHead\run	refused:11	an Array TYPE split by a space is refused
 refused_split_head_b	refused_split_head_b.lm2	RefusedSplitHeadB\run	refused:11	an Array TYPE split by a space is refused
+executor_close_deferred	executor.lm2	ExecutorCheck\watchdog\run	0	the close deferred by the watcher, its retry and one release

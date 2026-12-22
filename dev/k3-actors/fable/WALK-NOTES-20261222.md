@@ -323,3 +323,17 @@ applies (the automatically assigned type is converted by the one who brings the 
 the conversion table: :229 («Without such a route, the conversion is rejected»), :1712 («A statically known
 incompatibility in a call's data is diagnosed when that call is compiled»). :1429 and :1434 speak of the code that
 runs. Nothing more is owed by L2.
+
+## 13a. An Array declared with no value has no absence record (22 December, on sonnet's finding)
+
+`a :[4]int` and `a :[4]int [0 0 0 0]` are the same zero-filled instance in the graph, and that is what the
+documents give. `html/LMX_semantics.en.md` :1506: «If no permitted source supplies a value, a primitive input
+remains uninitialized. An Array already has a constructed descriptor.» :1847: «a materialized Array has its own
+descriptor in `value`, not an `uninit:Array` payload.» :1901: a dense Array's elements «occupy one contiguous
+block», values of T with no record each, so an element cannot carry an absence either. The absence record of
+section 13 is of a primitive (:125) and of a pointer; an Array place always has its value, the descriptor.
+
+**D**: the elements nobody wrote are zero. No sentence promises the zeros in so many words; they are what the
+author's measure gives: «Interpreted L2 and L3 check no more than the JVM does» (:1434), and a JVM array has no
+unwritten element, only zeros. So neither the walk nor the interpreter has anything to tell apart here, and no
+mark for the whole instance is made.

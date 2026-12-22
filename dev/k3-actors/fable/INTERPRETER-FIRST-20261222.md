@@ -40,7 +40,8 @@ L2 and L3 check no more than the JVM does; this is the maximum» (`S:` 1434), at
    interpreter would be the second model the contract forbids.
 2. **A record for every place.** The interpreter reads `{type value}` records, so every place of the graph it
    meets has its record or its absence record (WALK-NOTES section 13) when the build ends; `link :@Model 0` is the
-   known gap (section 14).
+   known gap (section 14). An Array is no gap: declared with no value it has its descriptor and zero elements, and
+   no absence record exists for it (WALK-NOTES section 13a; `S:` 1506, 1847).
 3. **The frame as an ordinary Structure.** «Methods share a DATA declaration, and calls own separate formal places»
    (`docs/spec/CORE.md` 0.5, ours); «a call never writes the graph» (the author, 15 December). **D**: an interpreted
    call makes, in the arena of the interpreter's Thread, a Structure whose fields are the call's places with their

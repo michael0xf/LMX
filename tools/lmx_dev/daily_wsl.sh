@@ -153,6 +153,45 @@ main() {
         say "- the form gate: not run, no layout"
     fi
 
+    # 6. the examples of the site: the cycle builds its own native checker from its own tree (tools/lmx_dev/syntax_build_wsl.sh,
+    # with the pinned TinyCC and libatomic, the request the service writes), then every lmx block of html/**/*.en.md through that
+    # checker in one start: one line for the site, and the refused blocks by file and line. Report only: a refusal does not make
+    # the day red, and a checker that cannot be built is said on the page.
+    syn="$W/syntax"
+    if [ "$code" != 0 ] || [ ! -x "$W/gens/b/3/lmx" ]; then
+        say "- examples of the site: not run (no generations to build the checker with)"
+    elif [ ! -f "$CLONE/tools/lmx_dev/site_examples.py" ]; then
+        say "- examples of the site: not run (no tools/lmx_dev/site_examples.py in the clone)"
+    else
+        mkdir -p "$syn/request" || return 2
+        {
+            echo "request_id=daily-$(date +%Y%m%d%H%M%S)"
+            echo "sources=$W/tree/lmx-dev/kernel-3"
+            echo "seed="
+            echo "tool=$W/gens/b/3/lmx"
+            echo "binary=$syn/syntax_check_kernel3"
+            echo "tcc=$TCCR/bin/tcc"
+            echo "tcc_sha256=fb07d3c3d5d2ee7fbc5821dbe870c7651aea8f41dc38c089c5dcbb266f62ba89"
+            echo "tcc_libdir=$TCCR/lib/x86_64-linux-gnu/tcc"
+            echo "libatomic=$ATOMIC"
+            echo "libatomic_sha256=d4a3c900a38ad280bb34003fbf8326fff53229d4bc4fc368bd48783b74680a36"
+            echo "cflags=$CFLAGS"
+            echo "ldflags=-pthread"
+        } > "$syn/request/request.env"
+        if sh "$W/tree/tools/lmx_dev/syntax_build_wsl.sh" "$syn/request" > "$run/syntax-build.log" 2>&1; then
+            sbin="$syn/syntax_check_kernel3"
+            sha=$(sha256sum < "$sbin" | cut -d' ' -f1)
+            examples="$W/examples.txt"
+            python3 "$CLONE/tools/lmx_dev/site_examples.py" --clone "$CLONE" --binary "$sbin" --expect-sha256 "$sha" > "$examples" 2>&1
+            examples_code=$?
+            say "- $(head -n 1 "$examples")"
+            tail -n +2 "$examples" | while read -r line; do say "    - $line"; done
+            [ "$examples_code" = 0 ] || say "    - the examples step exits $examples_code (its line above says why)"
+        else
+            say "- examples of the site: not run (the checker build failed: $(grep -a -v '^$' "$run/syntax-build.log" | tail -n 1 | cut -c1-160); syntax-build.log)"
+        fi
+    fi
+
     say ""
     if [ $green = 1 ] && [ $ready = 1 ]; then
         rm -rf "$RESULTS/ready.new" && mkdir -p "$RESULTS/ready.new" && cp "$W/laid2/lmx.c" "$RESULTS/ready.new/lmx.c" && cp -r "$W/src" "$RESULTS/ready.new/src" && echo "$commit" > "$RESULTS/ready.new/COMMIT" || { say "the ready C is not kept"; return 2; }

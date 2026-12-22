@@ -568,17 +568,24 @@ layout:
     InterpreterState:
         arena :@KernelArena
         list :@OperationList
-        places :@KernelLmx
-        used :size_t
-        arguments :@KernelLmx
-        type :@KernelLmx
+        frame :@InterpreterFrame
         result :@StaticValue
         rule :@char
-        # the value an expression was just computed to, and the stack of operand values: its Array, its room and its top
+        # the value an expression was just computed to, the stack of operand and argument values (its Array, its room and its top), and whether the last `if:` was taken
         answer :@StaticValue
         values :@StaticValue
         room :size_t
         top :size_t
+        taken :int
+    # one activation: its group, its places (an ordinary Structure, each slot a {type value} record named in the table) and how many are filled, for each the cell that
+    # declared it, the TYPE of the result, and the frame of the lexical owner that the call carried
+    InterpreterFrame:
+        group :@KernelLmx
+        places :@KernelLmx
+        used :size_t
+        declarers :@@
+        type :@KernelLmx
+        parent :@InterpreterFrame
     # a sign of the language: its word, its built-in syntactic uses, its priority where it takes two arguments or one
     # before it, whether it binds to the right, the priority an argument of its prefix form must have at least, and the kind it types
     # as (Operations kinds)

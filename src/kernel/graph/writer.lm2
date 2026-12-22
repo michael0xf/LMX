@@ -165,6 +165,15 @@ Writer:
                     passed := state\forms + (state\count - 1U)
                     passed\written := passed\written + 1U
                     continue
+                # a glued TYPE as a value is written by its name, side by side as the Reader reads it: the walk does not go into it
+                if: step = GraphWalk\step\begin && state\walk\kind = Printer\field\composite
+                    GraphWalk\walk\skip(state\walk)
+                    Writer\state\leaf(state)
+                    continue
+                # the Structure headed `.` of a depth modifier is no form of its own: its operation or call is written where it stands, its depth with it
+                if: step = GraphWalk\step\begin && state\walk\kind = Printer\field\depth && length(state\walk\place) = 2U
+                    Writer\state\lift(state)
+                    continue
                 if: step = GraphWalk\step\begin
                     Writer\state\begin(state)
                 else:
@@ -172,6 +181,25 @@ Writer:
                         Writer\state\leaf(state)
                     else:
                         Writer\state\end(state)
+        # the walk leaves the Structure of a depth modifier and goes into its operation, which begins with the depth
+        lift:
+            arena :@KernelArena state\page\arena
+            walk :@GraphWalkState state\walk
+            wrapper :@KernelLmx walk\place
+            cells :@@ (cast: (@@) wrapper\storage)
+            GraphWalk\walk\skip(walk)
+            inner :@KernelLmx (cast: (@KernelLmx) cells[1])
+            walk\slot := cells + 1U
+            walk\place := inner
+            walk\name := Names\arena_slot\lookup(arena walk\slot)
+            walk\kind := Printer\arena_place\field(arena walk\slot)
+            walk\value := (cast: (@byte) inner)
+            walk\type := Records\value\type_of(walk\value)
+            if: walk\kind != Printer\field\frame || walk\type != walk\structure || GraphWalk\walk_count_structure\push(walk 16U inner) = 0
+                state\page\failed := Writer\failure\kind
+                return
+            state\pending := cells
+            Writer\state\begin(state)
         # what stands before a cell of the open form: a new line, a space, a comma or the sign of an operation
         before:
             form :@WriterForm state\forms + (state\count - 1U)
@@ -181,6 +209,7 @@ Writer:
                 # a field of the root that begins with a dot standing alone would start its line as a level: after an atom or a literal before it, it follows that
                 # field on the same line, after a comma (the Reader reads the fields of one form so); after a head or a comment it keeps its line
                 if: at != 0U
+                    Writer\state_form_at\parted(state form at)
                     if: (Printer\arena_place\field(state\page\arena (cast: (@@) form\node\storage) + (at - 1U)) = Printer\field\atom || Printer\arena_place\field(state\page\arena (cast: (@@) form\node\storage) + (at - 1U)) = Printer\field\literal) && Writer\first_lone_dot\test(state\page\arena (cast: (@@) form\node\storage) + at state\signs) != 0
                         Printer\state_word\write(state\page ",")
                         Printer\state\space(state\page)
@@ -188,6 +217,8 @@ Writer:
                 Printer\state_column\newline(state\page 0U)
                 return
             if: role = Writer\role\head
+                if: at != 0U
+                    Writer\state_form_at\parted(state form at)
                 if: (form\flags & Writer\flag\below) != 0
                     Printer\state_column\newline(state\page form\column + 4U)
                     return
@@ -205,7 +236,8 @@ Writer:
                     if: at > Writer\arena_list_to_size_t\valued(state\page\arena form\node)
                         Printer\state_column\newline(state\page form\column + 4U)
                         return
-                if: at != 0U && (form\flags & Writer\flag\glued) = 0 && (role != Writer\role\declaration || Writer\state_to_int\mark(state) = 0)
+                # the TYPE of a kept declaration is written glued after its colon
+                if: at != 0U && (form\flags & Writer\flag\glued) = 0 && (role != Writer\role\declaration || (at != 1U && Writer\state_to_int\mark(state) = 0))
                     Printer\state\space(state\page)
                 return
             if: role = Writer\role\operation
@@ -236,6 +268,12 @@ Writer:
                     return
                 if: form\use = Writer\use\two && at = 1U
                     sign :@KernelLmx Names\arena_slot\lookup(state\page\arena form\slot)
+                    if: form\depth != 0
+                        Printer\state\space(state\page)
+                        Writer\state_slot\depth(state form\depth)
+                        Printer\state_bytes_count\write(state\page (cast: (@char) sign\storage) length(sign))
+                        Printer\state\space(state\page)
+                        return
                     # the path \ is written glued, `Calls\Host`, wherever it stands; the other binary signs stand between spaces
                     path :int length(sign) = 1U && ((cast: (@char) sign\storage))@ = '\\'
                     if: path = 0
@@ -247,8 +285,6 @@ Writer:
             # a call, a group, a square
             if: (form\flags & Writer\flag\lines) != 0
                 Writer\state_form_at\pause(state form at)
-                return
-            if: Writer\state_form_at_to_int\terminal(state form at) != 0
                 return
             if: at != 0U
                 Printer\state_word\write(state\page ",")
@@ -282,9 +318,7 @@ Writer:
             if: form\role = Writer\role\call || (form\role = Writer\role\group && (form\flags & Writer\flag\unbracketed) = 0)
                 Printer\state_word\write(state\page ")")
             if: form\role = Writer\role\square
-                end :size_t 0U
-                if: SquareParts\arena_square_end_to_int\view(state\page\arena form\node @end) != SquareParts\status\present
-                    Printer\state_word\write(state\page "]")
+                Printer\state_word\write(state\page "]")
             if: (form\flags & Writer\flag\index) != 0
                 Printer\state_word\write(state\page "]")
             if: form\role = Writer\role\operation && form\use = Writer\use\suffix && (form\flags & Writer\flag\index) = 0
@@ -310,6 +344,16 @@ Writer:
         state :@WriterState
         form :@WriterForm
         at :size_t
+        # the cell at at has nothing on its left: the field before it is ended by a comma, so that the sign does not take it (where that field ends with its own
+        # comma, or is a skip, it is ended already)
+        parted:
+            arena :@KernelArena state\page\arena
+            cells :@@ (cast: (@@) form\node\storage)
+            if: Writer\arena_slot_list_to_int_side\test(arena state\walk\slot state\signs 0U) = 0
+                return
+            if: Printer\arena_place\field(arena cells + (at - 1U)) = Printer\field\skip || Writer\arena_slot_list_to_int_side\test(arena cells + (at - 1U) state\signs 1U) != 0
+                return
+            Printer\state_word\write(state\page ",")
         # a cell of the lines form: its line begins four places right of the form's; a comma ends the line of a cell that is not the last, and stands before the # of a
         # comment, at the end of the line before it
         pause:
@@ -320,8 +364,6 @@ Writer:
             last :size_t length(node) - 1U
             while: last != 0U && Printer\arena_place\field(state\page\arena cells + last) = Printer\field\string_mark
                 last := last - 1U
-            if: Writer\state_form_at_to_int\terminal(state form at) != 0
-                last := at
             if: kind = Printer\field\comment
                 if: at != 0U && state\page\broken = 0 && form\comma != 2
                     Printer\state_word\write(state\page ",")
@@ -338,19 +380,31 @@ Writer:
             if: at < last && Printer\arena_place\field(state\page\arena cells + (at + 1U)) != Printer\field\comment
                 form\comma := 1
     ---
-    state_form_at_to_int:
+    ---
+    state_slot:
         state :@WriterState
-        form :@WriterForm
-        at :size_t
-        return: int
-        # whether the cell at at is the terminal of the square, which stands glued after its ]
-        terminal:
-            if: form\role != Writer\role\square
-                return: 0
-            end :size_t 0U
-            if: SquareParts\arena_square_end_to_int\view(state\page\arena form\node @end) != SquareParts\status\present
-                return: 0
-            return: at = end
+        slot :@@
+        # `.(…)`: the dot and the group of a depth, written by the writer of the group itself
+        depth:
+            arena :@KernelArena state\page\arena
+            holder :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+            if: holder = 0
+                state\page\failed := Writer\failure\memory
+                return
+            held :@@ (cast: (@@) holder\storage)
+            held[0] := slot@
+            written :@KernelLmx 0
+            failing :@KernelLmx 0
+            failed :int Writer\arena_structure_to_int\refusal(arena holder @written @failing)
+            if: failed != 0 || written = 0
+                state\page\failed := Writer\failure\kind
+                return
+            bytes :@char (cast: (@char) written\storage)
+            count :size_t length(written)
+            while: count > 0U && (bytes[count - 1U] = '\n' || bytes[count - 1U] = ' ')
+                count := count - 1U
+            Printer\state_word\write(state\page ".")
+            Printer\state_bytes_count\write(state\page bytes count)
     ---
     state_form:
         state :@WriterState
@@ -386,6 +440,8 @@ Writer:
             form\column := state\page\column
             form\written := 0U
             form\flags := 0
+            form\depth := state\pending
+            state\pending := 0
             form\outer := parent\outer
             form\stopped := parent\stopped
             form\comma := 0
@@ -430,6 +486,9 @@ Writer:
             if: form\role = 0
                 state\page\failed := Writer\failure\kind + kind
                 return
+            # a call with a depth is written as a call: its short forms take no depth dot
+            if: form\depth != 0 && (form\role = Writer\role\head || form\role = Writer\role\assigned)
+                form\role := Writer\role\call
             if: form\role != Writer\role\operation
                 # the form has brackets of its own or a line of its own: its tree stays in them, and no sign of it climbs to the operation that waits for the form
                 form\outer := 0
@@ -454,6 +513,8 @@ Writer:
             if: role = Writer\role\group && (form\flags & Writer\flag\unbracketed) = 0
                 Printer\state_word\write(state\page "(")
             if: role = Writer\role\call
+                if: form\depth != 0
+                    Writer\state_slot\depth(state form\depth)
                 Writer\state_name\written(state name)
                 if: state\page\failed != 0
                     return
@@ -500,6 +561,11 @@ Writer:
                     form\flags := Writer\flag\opened
                 return
             if: role = Writer\role\operation
+                if: form\depth != 0 && form\use = Writer\use\prefix
+                    Writer\state_slot\depth(state form\depth)
+                if: form\depth != 0 && form\use != Writer\use\prefix && form\use != Writer\use\two
+                    state\page\failed := Writer\failure\kind
+                    return
                 if: form\use = Writer\use\prefix && Printer\arena_name_word\equals(arena name "@") != 0
                     Printer\state_bytes_count\write(state\page (cast: (@char) name\storage) length(name))
                 if: form\use = Writer\use\prefix && Printer\arena_name_word\equals(arena name "@") = 0
@@ -509,10 +575,6 @@ Writer:
             if: role = Writer\role\square
                 if: Printer\arena_name\composite(arena name) != 0
                     state\page\failed := Writer\failure\name
-                    return
-                end :size_t 0U
-                if: SquareParts\arena_square_end_to_int\view(arena form\node @end) > SquareParts\status\present
-                    state\page\failed := Writer\failure\square
                     return
                 Printer\state_bytes_count\write(state\page (cast: (@char) name\storage) length(name) - 1U)
                 Printer\state_word\write(state\page "[")
@@ -536,14 +598,10 @@ Writer:
             if: role = Writer\role\operation || role = Writer\role\assigned
                 return: 0
             return: form\written = length(form\node)
-        # whether the cell the form is writing now is its last, the terminal of a square apart
+        # whether the cell the form is writing now is its last
         last:
             if: form\written = length(form\node)
                 return: 1
-            if: form\role = Writer\role\square && form\written + 1U = length(form\node)
-                end :size_t 0U
-                if: SquareParts\arena_square_end_to_int\view(state\page\arena form\node @end) = SquareParts\status\present
-                    return: 1
             return: 0
         # whether the mark the walk is on belongs to a string that is written: the nearest cell before it, marks and comments apart, is that literal, or the expression that holds it (a mark takes no
         # part in the fields, so the Reader puts it after the expression the string stands in: `x := "a{b}"` reads as the pair and then the mark {1); the literal then has a { where the mark says
@@ -704,7 +762,8 @@ Writer:
                 form\stopped := 0
                 if: use = Writer\use\conditional && at = 1U
                     form\stopped := 1
-                if: own = Writer\use\prefix
+                # an operation with nothing on its left is read as the operand that waits, whatever its sign: a bracket would make a group of it
+                if: own = Writer\use\prefix || Writer\arena_slot_list_to_int_side\test(arena state\walk\slot state\signs 0U) != 0
                     return
                 if: own != 0 && Writer\arena_node_use_row_stopped_to_int\takes(arena state\signs parent\node own Writer\arena_node_list_to_ref_sign\row(arena state\signs state\walk\place) form\stopped) != 0
                     Printer\state_word\write(state\page "(")
@@ -754,9 +813,6 @@ Writer:
             form :@WriterForm state\forms + (state\count - 1U)
             kind :int state\walk\kind
             if: kind = Printer\field\atom
-                if: Writer\state_form_at_to_int\terminal(state form form\written - 1U) != 0
-                    Printer\state_bytes_count\write(state\page (cast: (@char) state\walk\name\storage) length(state\walk\name))
-                    return
                 if: form\role = Writer\role\declaration
                     if: (form\flags & Writer\flag\glued) != 0
                         # the step of a TYPE path, glued after its \
@@ -776,6 +832,9 @@ Writer:
                         Printer\state_word\write(state\page "\\")
                         form\flags := form\flags | Writer\flag\glued
                         return
+                Writer\state_name\written(state state\walk\name)
+                return
+            if: kind = Printer\field\composite
                 Writer\state_name\written(state state\walk\name)
                 return
             if: kind = Printer\field\literal
@@ -978,8 +1037,8 @@ Writer:
         # the cells from the first one that can stand on the line of their head one after another: atoms, literals, calls, operations, groups and squares, with no
         # comment under them
         valued:
-            # the place of the value of a declaration in its body: the cell after its TYPE and after the `\` steps of a TYPE path
-            at :size_t 1U
+            # the place of the value of a declaration in its body: the cell after its colon and its TYPE, and after the `\` steps of a TYPE path
+            at :size_t 2U
             cells :@@ (cast: (@@) list\storage)
             while: at + 1U < length(list) && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "\\") != 0
                 at := at + 2U
@@ -989,10 +1048,10 @@ Writer:
             at :size_t 0U
             while: at < length(list)
                 kind :int Printer\arena_place\field(arena cells + at)
-                if: kind = Printer\field\atom || kind = Printer\field\literal || kind = Printer\field\skip
+                if: kind = Printer\field\atom || kind = Printer\field\literal || kind = Printer\field\skip || kind = Printer\field\composite
                     at := at + 1U
                     continue
-                if: kind != Printer\field\group && kind != Printer\field\square && kind != Printer\field\frame
+                if: kind != Printer\field\group && kind != Printer\field\square && kind != Printer\field\frame && kind != Printer\field\depth
                     return: at
                 if: kind = Printer\field\frame && Printer\arena_wrapper\assigned(arena cells + at) != 0
                     return: at
@@ -1009,6 +1068,22 @@ Writer:
         # the use of the operation at the place (Writer use)
         operation:
             return: Writer\arena_place_list_to_int\use(arena list (cast: (@KernelLmx) slot@))
+    ---
+    # whether the cell at slot is an operation of two with its left position skipped (headless) or its right one (trailing)
+    arena_slot_list_to_int_side:
+        arena :@KernelArena
+        slot :@@
+        list :@OperationList
+        side :size_t
+        return: int
+        test:
+            if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                return: 0
+            node :@KernelLmx (cast: (@KernelLmx) slot@)
+            if: length(node) != 2U || Writer\arena_place_list_to_int\use(arena list node) != Writer\use\two
+                return: 0
+            cells :@@ (cast: (@@) node\storage)
+            return: (cast: (int) (Printer\arena_place\field(arena cells + side) = Printer\field\skip))
     ---
     # whether the first token of the field at slot is a dot that stands alone (LMX_grammar 433): a line that begins with a dot is read as a level (431), so the root
     # writes such a field after the field before it, after a comma, on the same line; the first field of a binary operation is its left operand, read down the operands

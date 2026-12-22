@@ -54,6 +54,7 @@ Operations:
             list\structure := Types\arena_to_ref_lmx\structure(arena)
             list\question := Names\arena_bytes_count\intern(arena "?:" 2U)
             list\step := Names\arena_bytes_count\intern(arena "\\" 1U)
+            list\dot := Names\arena_bytes_count\intern(arena "." 1U)
             list\increment := Names\arena_bytes_count\intern(arena "++" 2U)
             list\decrement := Names\arena_bytes_count\intern(arena "--" 2U)
             list\address := Names\arena_bytes_count\intern(arena "@" 1U)
@@ -88,6 +89,12 @@ Operations:
             list\index := 0U
             list\waiting := 0
             list\slot := 0U
+            list\depth := 0
+            list\wrapped := 0
+            list\asks := 0
+            list\ask_count := 0U
+            list\ask_room := 0U
+            list\part := 0U
             return: list
     ---
     arena_to_ref_sign:
@@ -97,10 +104,26 @@ Operations:
         # the table of the signs of the language, for the reader that has no walk of Binding to ask: the words, uses, priorities, directions and thresholds of the rows of
         # Expression binding_to_ref_walk make (the kind, which only the typing of Expression reads, stays 0); the count is given back; 0 where memory is short
         table:
-            signs :@ExpressionSign (cast: (@ExpressionSign) Memory\count_size\allocate(64U sizeof(ExpressionSign)))
+            # the rows are counted first (with no table), then written into a table of exactly that number
+            count@ := 0U
+            if: Operations\arena_signs_count_to_int\all(arena 0 count) != 0
+                return: 0
+            signs :@ExpressionSign (cast: (@ExpressionSign) Memory\count_size\allocate(count@ sizeof(ExpressionSign)))
             if: signs = 0
                 return: 0
             count@ := 0U
+            if: Operations\arena_signs_count_to_int\all(arena signs count) != 0
+                Memory\address\free(signs)
+                return: 0
+            return: signs
+    ---
+    arena_signs_count_to_int:
+        arena :@KernelArena
+        signs :@ExpressionSign
+        count :@size_t
+        return: int
+        # every row of the language, into signs, or counted only where signs is 0: 0, or 1 where memory is short
+        all:
             refused :int 0
             refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count ":= .: += -= *= /= %= <<= >>= &= |= ^= **= ::" Operand\uses\infix 10 1 0)
             refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "?:" Operand\uses\infix 15 1 0)
@@ -127,10 +150,7 @@ Operations:
             refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "[*] [/] [%]" Operand\uses\infix 110 0 0)
             refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "[+] [-]" Operand\uses\infix | Operand\uses\prefix 100 0 130)
             refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "[**]" Operand\uses\infix 131 1 0)
-            if: refused != 0
-                Memory\address\free(signs)
-                return: 0
-            return: signs
+            return: refused != 0
     ---
     arena_signs_count_text_uses_priority_rightward_threshold_to_int:
         arena :@KernelArena
@@ -150,15 +170,16 @@ Operations:
                 name :@KernelLmx Names\arena_bytes_count\intern(arena text + at end - at)
                 if: name = 0
                     return: 1
-                row :@ExpressionSign (signs + count@)
-                row\name := name
-                row\uses := uses
-                if: Operand\arena_name_to_int\suffix(arena name) != 0
-                    row\uses := row\uses | Operand\uses\suffix
-                row\priority := priority
-                row\rightward := rightward
-                row\threshold := threshold
-                row\kind := 0
+                if: signs != 0
+                    row :@ExpressionSign (signs + count@)
+                    row\name := name
+                    row\uses := uses
+                    if: Operand\arena_name_to_int\suffix(arena name) != 0
+                        row\uses := row\uses | Operand\uses\suffix
+                    row\priority := priority
+                    row\rightward := rightward
+                    row\threshold := threshold
+                    row\kind := 0
                 count@ := count@ + 1U
                 at := end
                 if: text[at] = ' '
@@ -199,6 +220,8 @@ Operations:
         # the list ends: an operation that waits for its operand is E4 for the second arm of a conditional, E1 for its first (no colon came), E7 for any other; the
         # expression that was read ends otherwise, and its question mark that no colon closed is E1
         close:
+            if: list\depth != 0
+                return: 7
             if: list\waiting != 0
                 if: Operations\list_node_to_int\usage(list list\waiting) = 4
                     if: list\slot = 2U
@@ -240,6 +263,10 @@ Operations:
         # none above: E5 (in a square it separates the parts of a slice, which a square reads for itself); the first branch empty: E3; an operation inside the first branch
         # that waits for its operand: E7
         colon:
+            # a colon where the arm after the colon of a conditional is still empty: that arm is absent
+            if: list\waiting != 0
+                if: Operations\list_node_to_int\usage(list list\waiting) = 4 && list\slot = 2U && Operations\list_node_index_to_int\empty(list list\waiting 2U) != 0
+                    return: 4
             above :@KernelLmx list\waiting
             if: above = 0
                 if: list\last = 0
@@ -259,6 +286,16 @@ Operations:
             list\last := 0
             list\waiting := above
             list\slot := 2U
+            return: 0
+        # 1 where the place the reading stands at is inside a conditional
+        conditional:
+            above :@KernelLmx list\waiting
+            if: above = 0
+                above := list\holder
+            while: above != 0
+                if: Operations\list_node_to_int\usage(list above) = 4
+                    return: 1
+                above := above\parent
             return: 0
         # the step of a path goes on the path the last operand is: the path grows by a position, in a Structure of its own that takes its place, and the empty
         # operand waits at the new position. Paths are short, and the one it replaces is left to the arena
@@ -394,6 +431,29 @@ Operations:
             return: 0
         # the node takes the place of the last operand, which becomes its first operand, and it is the last operand now. A Structure that hung from the same holder as the
         # last operand, which only an operation made here does (an operand that stands in another list has another parent), hangs from the node
+        modified:
+            # the operation just made after a depth dot becomes the second field of the Structure headed `.`, its depth the first, and that Structure takes
+            # its place (LMX_grammar 5.6)
+            if: list\depth = 0
+                return: 0
+            made :@KernelLmx Operations\list_name_count_to_ref_lmx\make(list list\dot 2U)
+            if: made = 0
+                return: -1
+            cells :@@ (cast: (@@) made\storage)
+            group :@KernelLmx list\depth
+            cells[0] := (cast: (@) group)
+            cells[1] := (cast: (@) node)
+            group\parent := made
+            outer :@KernelLmx node\parent
+            if: outer = 0
+                list\roots[list\index] := (cast: (@) made)
+            else:
+                above :@@ (cast: (@@) outer\storage)
+                above[list\index] := (cast: (@) made)
+            made\parent := outer
+            node\parent := made
+            list\depth := 0
+            return: 0
         wrap:
             held :@ list\last
             outer :@KernelLmx list\holder
@@ -410,6 +470,17 @@ Operations:
                 if: inner\parent = outer
                     inner\parent := node
             list\last := (cast: (@) node)
+            return: 0
+    ---
+    list_group_to_int:
+        list :@OperationList
+        group :@KernelLmx
+        return: int
+        # the group of a depth modifier waits for the operation or the call that follows it; 0, or 7 where one waits already
+        modifier:
+            if: list\depth != 0
+                return: 7
+            list\depth := group
             return: 0
     ---
     list_node_to_size_t:
@@ -454,6 +525,10 @@ Operations:
                     pop := held > priority || (held = priority && rightward = 0 && Operations\list_node_to_int\binary(list outer) != 0)
                 if: pop = 0
                     break
+                # the operation of a depth modifier is climbed as itself, and the Structure headed `.` that holds it goes with it
+                above :@KernelLmx outer\parent
+                if: above != 0 && length(above) = 2U && Names\arena_address\lookup(list\arena (cast: (@) above)) = list\dot
+                    outer := above
                 list\index := Operations\list_node_to_size_t\position(list outer)
                 list\holder := outer\parent
                 list\last := (cast: (@) outer)
@@ -508,7 +583,26 @@ Operations:
                 outcome :int Operations\list_to_int\unfinished(list)
                 if: outcome != 0
                     return: outcome
+            if: list\depth != 0
+                return: deep()
             return: place()
+        # a call after a depth dot: the Structure headed `.` stands where the call would, and holds the depth and then the call, whose place wrapped names
+        deep:
+            made :@KernelLmx Operations\list_name_count_to_ref_lmx\make(list list\dot 2U)
+            if: made = 0
+                return: -1
+            cells :@@ (cast: (@@) made\storage)
+            group :@KernelLmx list\depth
+            cells[0] := (cast: (@) group)
+            cells[1] := item
+            group\parent := made
+            list\depth := 0
+            outer :@KernelLmx list\waiting
+            if: Operations\list_item_to_int\place(list (cast: (@) made)) != 0
+                return: -1
+            made\parent := outer
+            list\wrapped := made
+            return: 0
     ---
     list_name_to_int:
         list :@OperationList
@@ -533,7 +627,28 @@ Operations:
             list\last := 0
             list\waiting := made
             list\slot := Operations\list_node_to_size_t\operand(list made)
-            return: 0
+            return: Operations\list_node_to_int\modified(list made)
+        # a sign of two operands with nothing on its left, spaced from what follows: the operation with its left position skipped, waiting for the right one
+        # (LMX_semantics :630-637: an operation that lacks an operand is a valid graph, the error belongs to the numeric use)
+        lone:
+            row :@ExpressionSign Operations\list_name_to_ref_sign\row(list name)
+            if: row = 0 || (row\uses & Operand\uses\infix) = 0
+                return: 7
+            if: list\waiting = 0 && list\last != 0
+                outcome :int Operations\list_to_int\unfinished(list)
+                if: outcome != 0
+                    return: outcome
+            made :@KernelLmx Operations\list_name_count_to_ref_lmx\make(list name 2U)
+            if: made = 0
+                return: -1
+            outer :@KernelLmx list\waiting
+            if: Operations\list_item_to_int\place(list (cast: (@) made)) != 0
+                return: -1
+            made\parent := outer
+            list\last := 0
+            list\waiting := made
+            list\slot := 1U
+            return: Operations\list_node_to_int\modified(list made)
         # a sign between two operands: the last operand is what it reached by the climb, and it waits for the right one. The step of a path goes on the path
         infix:
             if: list\last = 0 || list\waiting != 0
@@ -552,7 +667,7 @@ Operations:
             list\last := 0
             list\waiting := made
             list\slot := 1U
-            return: 0
+            return: Operations\list_node_to_int\modified(list made)
         # a sign after its operand: it wraps the last operand that the climb reached, and is the last operand itself
         suffix:
             if: list\last = 0 || list\waiting != 0

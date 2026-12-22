@@ -456,7 +456,7 @@ Tool:
                 at := at + 1U
         ---
     # the place of a node of the tree: `in` and its path from the root of the file, each ancestor named by the table of names from the
-    # module to the node (at most sixteen levels; `?` where a name is not found); the root itself is the code of the root, R0. 0, or 1
+    # module to the node (`?` where a name is not found); the root itself is the code of the root, R0. 0, or 1
     # where memory is short
     arena_node_text_to_int:
         arena :@KernelArena
@@ -464,12 +464,17 @@ Tool:
         text :@LowerText
         return: int
         path:
-            chain :@@ (cast: (@@) Memory\count_size\allocate(16U sizeof(@)))
+            deep :size_t 0U
+            here :@KernelLmx node
+            while: here != 0 && here\parent != 0
+                deep := deep + 1U
+                here := here\parent
+            chain :@@ (cast: (@@) Memory\count_size\allocate(deep + 1U sizeof(@)))
             if: chain = 0
                 return: 1
             count :size_t 0U
-            here :@KernelLmx node
-            while: here != 0 && here\parent != 0 && count < 16U
+            here := node
+            while: here != 0 && here\parent != 0
                 chain[count] := (cast: (@) here)
                 count := count + 1U
                 here := here\parent

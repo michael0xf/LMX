@@ -1,8 +1,8 @@
 include: "<stddef.h>"
 
 # TYPE-head regression: read the sources with the Reader (its declaration form), then run Builder on the same graph.
-# Source graph is held unchanged while SquareParts' physical slots are read.
-# Carried in slice S2 as the labels 0-4 and the SquareParts statuses; the
+# Source graph is held unchanged while the slots of its squares are read.
+# Carried in slice S2 as the labels 0-4 and the squares' counts; the
 # composite TYPE forms (labels 5-8, the spaced variants, nested_pointer) and the
 # named occurrence square return with S3/S4.
 P0SquareTerminalCheck:
@@ -102,12 +102,12 @@ P0SquareTerminalCheck:
                 return: 0
             declared :@KernelLmx 0
             head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena @slots[0] @declared)
-            if: head = 0 || length(head) != 2U || head\storage = 0
+            if: head = 0 || length(head) != 3U || head\storage = 0
                 return: 11
             parts :@@ (cast: (@@) head\storage)
-            # the squares are the cells 1 and 2 of the parts Structure of the declaration, its first cell the colon
+            # the squares are the cells 1 and 2 of the parts Structure of the declaration, its first cell the colon, the base `int` its last
             owner :@KernelLmx parent((cast: (@KernelLmx) parts[0]))
-            if: owner = 0 || length(owner) != 3U || owner\storage = 0
+            if: owner = 0 || length(owner) != 4U || owner\storage = 0
                 return: 13
             owner_slots :@@ (cast: (@@) owner\storage)
             if: P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @owner_slots[0] ":") = 0
@@ -145,14 +145,10 @@ P0SquareTerminalCheck:
                 callee :@KernelLmx (cast: (@KernelLmx) operands[1])
                 if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @operands[1]) "size") = 0 || length(callee) != 0U
                     return: 28
-                if: SquareParts\arena_square_to_ref_slot\terminal(arena square) != 0
-                    return: 29
             else:
-                # [m]int: the cell m, then the terminal ]int as the last cell of the square
-                if: length(square) != 2U || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @slots[0] "m") = 0 || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @slots[1] "]int") = 0
+                # [m]int: the cell m and nothing after it, `int` being a part of the head
+                if: length(square) != 1U || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @slots[0] "m") = 0
                     return: 31
-                if: SquareParts\arena_square_to_ref_slot\terminal(arena square) != slots + 1U
-                    return: 32
             return: 0
     ---
     arena_graph_mode_old_head_value_to_int:
@@ -257,32 +253,18 @@ P0SquareTerminalCheck:
             @KernelLmx:
                 empty := Graph\arena_parent_count\create(arena 0 0U)
                 ordinary := Graph\arena_parent_count\create(arena 0 1U)
-                sentinel := Names\arena_bytes_count\intern(arena "sentinel" 8U)
             atom :@byte Records\arena_description\fresh(arena Types\arena_to_ref_lmx\name(arena))
-            if: empty = 0 || ordinary = 0 || sentinel = 0 || atom = 0
+            if: empty = 0 || ordinary = 0 || atom = 0
                 return: 43
             @@:
                 one := (cast: (@@) ordinary\storage)
             one[0] := atom
-            if: Names\arena_slot_bytes_count\bind(arena @one[0] "i" 1U) != 0
-                return: 44
-            @KernelLmx:
-                ordinary_raw := Names\arena_slot\lookup(arena @one[0])
-            end :size_t 88U
-            output :@KernelLmx sentinel
-            if: SquareParts\arena_square_end_to_int\view(arena empty @end) != SquareParts\status\absent || end != 0U || SquareParts\arena_square_output_to_int\base(arena empty @output) != 1 || output != 0
+            # a square holds what stands between its brackets: its count is its length, 0 for what is no Structure
+            if: SquareParts\arena_square_to_size_t\index_count(arena empty) != 0U || SquareParts\arena_square_to_size_t\index_count(arena ordinary) != 1U || SquareParts\arena_square_to_size_t\index_count(arena 0) != 0U
                 return: 45
-            # For a nonempty square without a tail, absent still returns the
-            # full physical end, not zero; it is a successful prefix view.
-            end := 88U,
-            output := sentinel
-            if: SquareParts\arena_square_end_to_int\view(arena ordinary @end) != SquareParts\status\absent || end != 1U || SquareParts\arena_square_output_to_int\base(arena ordinary @output) != 1 || output != 0
-                return: 46
             if: length(empty) != 0U || length(ordinary) != 1U || ordinary\storage != (cast: (@) one) || parent(empty) != 0 || parent(ordinary) != 0
                 return: 52
-            if: one[0] != atom || Names\arena_slot\lookup(arena @one[0]) != ordinary_raw
-                return: 53
-            # the square with a tail is the Reader's: its source is read, not built by hand (a NAME `]field` is no name)
+            # the head of `v :[n]int` is the Reader's: the square of n, then the base
             result :int P0SquareTerminalCheck\arena_status_reader_to_int\present(arena)
             if: result != 0
                 return: result
@@ -314,25 +296,15 @@ P0SquareTerminalCheck:
                 return: 61
             declared :@KernelLmx 0
             head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena @root_slots[0] @declared)
-            if: head = 0 || length(head) != 1U || head\storage = 0
+            if: head = 0 || length(head) != 2U || head\storage = 0
                 Parser\document\close(document)
                 return: 62
             head_parts :@@ (cast: (@@) head\storage)
             square :@KernelLmx (cast: (@KernelLmx) head_parts[0])
             square_slots :@@ (cast: (@@) square\storage)
             result :int 0
-            end :size_t 88U
-            output :@KernelLmx 0
-            if: SquareParts\arena_square_end_to_int\view(arena square @end) != SquareParts\status\present || end != 1U || SquareParts\arena_square_output_to_int\base(arena square @output) != 0 || output = 0 || Printer\arena_name_word\equals(arena output "int") = 0
+            if: SquareParts\arena_square_to_size_t\index_count(arena square) != 1U || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @square_slots[0] "n") = 0 || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @head_parts[1] "int") = 0
                 result := 48
-            if: result = 0 && (SquareParts\arena_square_end_to_int\view(arena 0 @end) != SquareParts\status\invalid || end != 0U || SquareParts\arena_square_output_to_int\base(arena 0 @output) != SquareParts\status\invalid || output != 0)
-                result := 49
-            if: result = 0 && (SquareParts\arena_square_end_to_int\view(0 square @end) != SquareParts\status\invalid || end != 0U || SquareParts\arena_square_output_to_int\base(0 square @output) != SquareParts\status\invalid || output != 0)
-                result := 50
-            if: result = 0 && (SquareParts\arena_square_end_to_int\view(arena square 0) != SquareParts\status\invalid || SquareParts\arena_square_output_to_int\base(arena square 0) != SquareParts\status\invalid)
-                result := 51
-            if: result = 0 && (length(square) != 2U || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @square_slots[0] "n") = 0 || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @square_slots[1] "]int") = 0)
-                result := 52
             Parser\document\close(document)
             return: result
     ---

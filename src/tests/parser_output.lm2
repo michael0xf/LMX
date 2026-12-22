@@ -54,7 +54,7 @@ ParserOutputCheck:
             return: depth_graph()
         # each sample is read by the Reader, and its graph, printed by GraphDump, is compared with the structure the grammar gives: 2.8.1 (each {...} after a word
         # is a Mix mark, a separate document), 6.1 (the scope \ is a value of its own), 5.5 (the square brackets of an expression are a square). A sample the
-        # operations refuse is checked for its refusal (heads: 34, `>` waits for its right operand when its bracket closes; the mark after `>` stays among the fields, LMX_grammar 2.8.1); trees is accepted, and its graph is checked, the marks standing as the grammar places them. literals and records (Luna's slice)
+        # operations refuse would be checked for its refusal; none is now, for an operation that lacks an operand keeps the position empty (heads: `>` has no right operand; the mark after `>` stays among the fields, LMX_grammar 2.8.1); trees is accepted, and its graph is checked, the marks standing as the grammar places them. literals and records (Luna's slice)
         # and depth (a Mix mark beside an operation, 15.12: the placement is open) keep their P0 sections until their owners decide
         samples:
             @char:
@@ -99,9 +99,8 @@ ParserOutputCheck:
                 return: 14
             if: sample_graph\matches(arena "trees" trees trees_expected) = 0
                 return: 15
-            # the operations' own rule, by its message «an operation waits for its second operand when its bracket or line closes» (code 34; the mark rule uses
-            # the same number for `){` and `}{` only, not for a sign): `>` has no right operand, and the same with the mark after it passed over
-            if: sample_refused\matches(arena "heads" heads 34) = 0
+            # `>` has no right operand before the closing bracket: the graph is valid, the position skipped (LMX_semantics :630-637), and the mark after it passed over
+            if: sample_graph\matches(arena "heads" heads "structure fields=2\n  atom \"D\"\n  MIX structure fields=4\n    frame head=\"<\" body=structure fields=2\n      frame head=\"@\" body=structure fields=1\n        atom \"Model\"\n      Square structure fields=1\n        frame head=\"+\" body=structure fields=2\n          atom \"n\"\n          atom \"1\"\n    MIX structure fields=1\n      atom \"m\"\n    frame head=\">\" body=structure fields=2\n      atom \"int\"\n      PositionalSkip atom \"\"\n    MIX structure fields=1\n      atom \"a\"\n") = 0
                 return: 16
             if: sample_graph\matches(arena "paths" paths paths_expected) = 0
                 return: 18
@@ -202,16 +201,9 @@ ParserOutputCheck:
             return: 0
         names:
             sample :@char "D{ a b < [ 2 ] x > f{ a } < @ [ 2 ] q >{ } }"
-            reading :@P0Document Reader\arena_source_count\read(arena sample Memory\text\measure(sample))
-            if: reading = 0
-                return: 40
-            # the refusal: line 1, column 44, the brace that closes `D{`. The `>` after `q` has no right operand before its mark and the bracket
-            # closes (LMX_grammar 730: a binary operation is separated from both operands); the Reader refuses there with 34 ("an operation waits for
-            # its second operand when its bracket or line closes"). Columns count from 1
-            if: reading\code != 34 || reading\line != 1U || reading\column != 44U
-                Parser\document\close(reading)
+            # the `>` after `q` has no right operand before its mark and the closing bracket: the position is skipped and the graph is valid (LMX_semantics :630-637)
+            if: sample_graph\matches(arena "names" sample "structure fields=2\n  atom \"D\"\n  MIX structure fields=7\n    atom \"a\"\n    frame head=\"<\" body=structure fields=2\n      atom \"b\"\n      Square structure fields=1\n        atom \"2\"\n    frame head=\"<\" body=structure fields=2\n      frame head=\">\" body=structure fields=2\n        atom \"x\"\n        atom \"f\"\n      atom \"@\"\n    MIX structure fields=1\n      atom \"a\"\n    Square structure fields=1\n      atom \"2\"\n    frame head=\">\" body=structure fields=2\n      atom \"q\"\n      PositionalSkip atom \"\"\n    MIX structure fields=0\n") = 0
                 return: 41
-            Parser\document\close(reading)
             return: 0
         # P0 keeps glued pointer words as one canonical name per slot; the
         # spaced form is separate, and a square remains a composite head. A single
@@ -222,14 +214,14 @@ ParserOutputCheck:
             # no intermediate field named after its type. The semantics (docs/spec, «Finished declaration») names the two states: a finished declaration is
             # a record {type value} under its name, and one kept as written is a Structure with its head and its tail. Neither is changed by this check:
             # the expectation is the graph the Reader gives for the four declarations (4.1, the same one field each)
-            if: sample_graph\matches(arena "glued heads" "a :@Model\nb :@Model\np :@@int\nq :@@int\n" "structure fields=4\n  frame head=\"a\" body=structure fields=1\n    atom \":@Model\"\n  frame head=\"b\" body=structure fields=1\n    atom \":@Model\"\n  frame head=\"@@int\" body=structure fields=1\n    atom \"p\"\n  frame head=\"@@int\" body=structure fields=1\n    atom \"q\"\n") = 0
+            if: sample_graph\matches(arena "glued heads" "a :@Model\nb :@Model\np :@@int\nq :@@int\n" "structure fields=4\n  frame head=\"a\" body=structure fields=2\n    atom \":\"\n    atom \"@Model\"\n  frame head=\"b\" body=structure fields=2\n    atom \":\"\n    atom \"@Model\"\n  frame head=\"@@int\" body=structure fields=1\n    atom \"p\"\n  frame head=\"@@int\" body=structure fields=1\n    atom \"q\"\n") = 0
                 return: 81
             # a spaced sign opens no declaration: `@ x` is two fields, the sign and the name
             if: sample_graph\matches(arena "spaced" "@ x\n" "structure fields=2\n  atom \"@\"\n  atom \"x\"\n") = 0
                 return: 86
-            # the head with a square, `:@[2]q`, is a composite head: a Structure of its parts, whose square holds an expression, so the square keeps
-            # what is glued behind it as its last atom, `]q` (LMX_grammar 5.2-5.3; as parser-set-reference records 210, 239 and 284)
-            if: sample_graph\matches(arena "square head" "r :@[2]q\n" "structure fields=1\n  frame head=\"r\" body=structure fields=2\n    atom \":@\"\n    Square structure fields=2\n      atom \"2\"\n      atom \"]q\"\n") = 0
+            # the head with a square, `:@[2]q`, is a composite head: after the colon ONE value, the Structure of the `@`, the square of 2 and the base `q` (LMX_grammar, `head ::= { prefix_form } head_base`;
+            # :148, brackets separate words)
+            if: sample_graph\matches(arena "square head" "r :@[2]q\n" "structure fields=1\n  frame head=\"r\" body=structure fields=2\n    atom \":\"\n    atom parts=3\n      atom \"@\"\n      Square structure fields=1\n        atom \"2\"\n      atom \"q\"\n") = 0
                 return: 89
             return: 0
         # when a declaration of a system TYPE is its record, and when it stays a tree

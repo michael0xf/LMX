@@ -8,6 +8,9 @@ include: "<stddef.h>"
 # reading of text: the new reader has none, and what it writes is checked through the same printer.
 # A free numeral is named by its spelling (html/LMX_semantics.en.md:199), so the eight records of parser-set-reference.txt that held the canonical digits
 # (128, 129, 801, 802, 804, 805, 806, 917: `0.5`, `10.0`, `21.3`, `12.5`, `500.0`) now hold `.5`, `10.00`, `21.30`, `12.50`, `.5e3` as the sources write them.
+# tests/not-compared.txt (beside the references) lists the records that are not compared: `set record path` for parser-set-reference.txt and
+# `stream ordinal title` for parser-stream-reference.txt. A record of the list that differs is told as not compared (3); one that reads as its reference says
+# is told as leaving the list (4) and counted equal; every other difference is wrong, whatever signs its source holds.
 ReaderCheck:
     import: @layout
     return: int
@@ -20,18 +23,22 @@ ReaderCheck:
         arena :@KernelArena Arena\chunk_size\create(4096U)
         if: arena = 0 || Types\arena_to_int\start(arena) != 0
             return: 2
+        listing_count :size_t 0U
+        listing :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/not-compared.txt" @listing_count)
+        if: listing = 0
+            return: 10
         count :size_t 0U
         reference :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/parser-set-reference.txt" @count)
         if: reference = 0
             return: 3
         # the three files are all read, whatever one of them says: what is wrong in each shows in the one run
-        result :int arena_root_reference_count\cases(arena root reference count)
+        result :int arena_root_reference_count\cases(arena root reference count listing listing_count)
         Memory\address\free(reference)
         count := 0U
         reference := TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/parser-stream-reference.txt" @count)
         if: reference = 0
             return: 6
-        if: ReaderCheck\arena_reference_count_least_title\cases(arena reference count 80U "stream") != 0
+        if: ReaderCheck\arena_reference_count_least_title\cases(arena reference count 80U listing listing_count "stream") != 0
             result := 7
         Memory\address\free(reference)
         count := 0U
@@ -39,21 +46,24 @@ ReaderCheck:
         if: reference = 0
             return: 8
         Platform\text_code\line("bytes of reader-own-reference.txt" (cast: (int) count))
-        if: ReaderCheck\arena_reference_count_least_title\cases(arena reference count 5U "own") != 0
+        if: ReaderCheck\arena_reference_count_least_title\cases(arena reference count 5U listing listing_count "own") != 0
             result := 7
         Memory\address\free(reference)
         count := 0U
         reference := TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/reader-numbers-reference.txt" @count)
         if: reference = 0
             return: 9
-        if: ReaderCheck\arena_reference_count_least_title\cases(arena reference count 5U "own numbers") != 0
+        if: ReaderCheck\arena_reference_count_least_title\cases(arena reference count 5U listing listing_count "own numbers") != 0
             result := 7
         Memory\address\free(reference)
+        Memory\address\free(listing)
         return: result
     arena_root_reference_count:
         arena :@KernelArena
         @char: root reference
         count :size_t
+        listing :@char
+        listing_count :size_t
         return: int
         # each case: `== record path-bytes expected-bytes mode split offset line phase catalogue`, then the path and the expected text
         cases:
@@ -61,8 +71,10 @@ ReaderCheck:
                 at := 0U
                 found := 0U
                 equal := 0U
+                refused := 0U
                 unwritten := 0U
                 operations := 0U
+                left := 0U
                 wrong := 0U
             while: at < count
                 size_t:
@@ -87,18 +99,33 @@ ReaderCheck:
                     Platform\text\line(path)
                     return: 5
                 expected :@char (reference + cursor + path_bytes)
-                if: mode != 2U && ReaderCheck\record_to_int\rewritten(record) = 0
-                    answer :int ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size 0 0 expected expected_bytes (wrong < 400U || operations < 6U))
-                    if: answer = 0
+                # every record is read whole, the mode of the case aside: the Reader reads a source whole, and a split case (mode 2) has the graph of the whole source (22 December)
+                answer :int ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size 0 0 expected expected_bytes (wrong < 400U || operations < 6U))
+                listed :int ReaderCheck\on_list\scan(listing listing_count "set" record path path_bytes)
+                answer := ReaderCheck\verdict\decide(answer listed)
+                if: answer = 0
+                    if: ReaderCheck\refused_text\is(expected expected_bytes) = 1
+                        refused := refused + 1U
+                    else:
                         equal := equal + 1U
-                    if: answer = 1
-                        unwritten := unwritten + 1U
-                        Platform\text_code\line("  not yet written, record" (cast: (int) record))
-                    if: answer = 3
-                        operations := operations + 1U
-                    if: answer = 2
-                        Platform\text_code\line(path (cast: (int) record))
-                        wrong := wrong + 1U
+                if: answer = 4
+                    left := left + 1U
+                    Platform\text_code\line("leaves the list, set record" (cast: (int) record))
+                    Platform\text\line(path)
+                    if: ReaderCheck\refused_text\is(expected expected_bytes) = 1
+                        refused := refused + 1U
+                    else:
+                        equal := equal + 1U
+                if: answer = 1
+                    unwritten := unwritten + 1U
+                    Platform\text_code\line("  not yet written, record" (cast: (int) record))
+                if: answer = 3
+                    operations := operations + 1U
+                    Platform\text_code\line("not compared, set record" (cast: (int) record))
+                    Platform\text\line(path)
+                if: answer = 2
+                    Platform\text_code\line(path (cast: (int) record))
+                    wrong := wrong + 1U
                 Memory\address\free(source)
                 Memory\address\free(path)
                 at := cursor + path_bytes + expected_bytes
@@ -107,7 +134,13 @@ ReaderCheck:
             Platform\text_code\line("equal" (cast: (int) equal))
             Platform\text_code\line("not yet written" (cast: (int) unwritten))
             Platform\text_code\line("operations, not compared" (cast: (int) operations))
+            Platform\text_code\line("leaves the list" (cast: (int) left))
+            Platform\text_code\line("refused as expected" (cast: (int) refused))
             Platform\text_code\line("wrong" (cast: (int) wrong))
+            # every record got one verdict: equal, refused as expected, not written yet, not compared or wrong (a skipped record would break the sum)
+            if: equal + refused + unwritten + operations + wrong != found
+                Platform\text_code\line("the verdicts do not add up to the records" (cast: (int) found))
+                return: 11
             if: found < 300U
                 return: 9
             if: wrong != 0U
@@ -129,6 +162,8 @@ ReaderCheck:
         reference :@char
         count :size_t
         least :size_t
+        listing :@char
+        listing_count :size_t
         const: title :@char
         return: int
         # each case of a file in the stream format: `== name source-bytes tree-bytes comments`, then the source (escaped) and the expected text; the new reader reads each source
@@ -138,8 +173,10 @@ ReaderCheck:
                 at := 0U
                 found := 0U
                 equal := 0U
+                refused := 0U
                 unwritten := 0U
                 operations := 0U
+                left := 0U
                 wrong := 0U
             # the file of the cases written from the rules (own) is strict: a source with a sign that is read otherwise is wrong there, where the stream is the old reader's
             exactness :int 1
@@ -162,12 +199,32 @@ ReaderCheck:
                 size :size_t from_bytes_to\unescaped(reference + next, source_bytes, source)
                 source[size] := 0
                 answer :int ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size (cast: (int) comments) exactness reference + next + source_bytes tree_bytes (wrong < 400U || operations < 6U))
+                name_bytes :size_t (space - (at + 3U))
+                listed :int ReaderCheck\on_list\scan(listing listing_count title found reference + at + 3U name_bytes)
+                answer := ReaderCheck\verdict\decide(answer listed)
                 if: answer = 0
-                    equal := equal + 1U
+                    if: ReaderCheck\refused_text\is(reference + next + source_bytes tree_bytes) = 1
+                        refused := refused + 1U
+                    else:
+                        equal := equal + 1U
+                if: answer = 4
+                    left := left + 1U
+                    reference[space] := 0
+                    Platform\text_code\line("leaves the list, stream record" (cast: (int) found))
+                    Platform\text\line(reference + at + 3U)
+                    reference[space] := ' '
+                    if: ReaderCheck\refused_text\is(reference + next + source_bytes tree_bytes) = 1
+                        refused := refused + 1U
+                    else:
+                        equal := equal + 1U
                 if: answer = 1
                     unwritten := unwritten + 1U
                 if: answer = 3
                     operations := operations + 1U
+                    reference[space] := 0
+                    Platform\text_code\line("not compared, stream record" (cast: (int) found))
+                    Platform\text\line(reference + at + 3U)
+                    reference[space] := ' '
                 if: answer = 2
                     reference[space] := 0
                     Platform\text\line(reference + at + 3U)
@@ -181,7 +238,13 @@ ReaderCheck:
             Platform\text_code\line("equal" (cast: (int) equal))
             Platform\text_code\line("not yet written" (cast: (int) unwritten))
             Platform\text_code\line("operations, not compared" (cast: (int) operations))
+            Platform\text_code\line("leaves the list" (cast: (int) left))
+            Platform\text_code\line("refused as expected" (cast: (int) refused))
             Platform\text_code\line("wrong" (cast: (int) wrong))
+            # every record got one verdict: equal, refused as expected, not written yet, not compared or wrong (a skipped record would break the sum)
+            if: equal + refused + unwritten + operations + wrong != found
+                Platform\text_code\line("the verdicts do not add up to the records" (cast: (int) found))
+                return: 11
             if: found < least
                 return: 9
             if: wrong != 0U
@@ -225,29 +288,63 @@ ReaderCheck:
                     i := i + 1U
                 return: made
     ---
-    record_to_int:
-        record :size_t
+    on_list:
+        listing :@char
+        count :size_t
+        kind :@char
+        wanted :size_t
+        entry_name :@char
+        bytes :size_t
         return: int
-        # the records of the parser-set file that the ruling on the semicolon changes (FABLE-SEMICOLON-1216: the wrapper around what follows a short form its own semicolon closed
-        # goes): not compared with the old text. Nine of them have no sign and are written from the rule in reader-own-reference.txt; four have one (operations). Sixteen more are
-        # changed by FABLE-SEMICOLON-LINE-1216 (the levels_semi records 1023 to 1026, 1039 to 1042, 1055 to 1058 and 1071 to 1074: `; ;` and `;; c` on the line below a short form keep
-        # a skipped position, as the old reader itself does on one line): their cases are written from the rule in reader-own-reference.txt.
-        rewritten:
-            if: record = 298U || record = 671U || record = 672U || record = 673U || record = 674U || record = 835U || record = 888U || record = 889U || record = 890U
+        # whether tests/not-compared.txt holds the record: 1 when a line `kind number name` has the number and the name, 2 when it has the number
+        # with another name (the list is wrong there), 0 when the record is not on the list
+        scan:
+            kind_bytes :size_t Memory\text\measure(kind)
+            found :int 0
+            line :size_t 0U
+            while: line < count && found = 0
+                line_end :size_t line
+                while: line_end < count && listing[line_end] != '\n'
+                    line_end := line_end + 1U
+                if: line + kind_bytes < count && listing[line + kind_bytes] = ' ' && Memory\left_right_count\compare(listing + line kind kind_bytes) = 0
+                    digit :size_t line + kind_bytes + 1U
+                    value :size_t 0U
+                    while: digit < line_end && listing[digit] >= '0' && listing[digit] <= '9'
+                        value := value * 10U + (cast: (size_t) (listing[digit] - '0'))
+                        digit := digit + 1U
+                    if: value = wanted && digit < line_end && listing[digit] = ' '
+                        size_t: name_at := digit + 1U
+                        if: line_end - name_at = bytes && Memory\left_right_count\compare(listing + name_at entry_name bytes) = 0
+                            found := 1
+                        else:
+                            found := 2
+                line := line_end + 1U
+            return: found
+    ---
+    refused_text:
+        expected :@char
+        bytes :size_t
+        return: int
+        # an expectation that is a refusal by its code and place (`REFUSED code line:column`, the parser-set reference): counted apart from the equal cases
+        is:
+            if: bytes >= 7U && Memory\left_right_count\compare(expected "REFUSED" 7U) = 0
                 return: 1
-            if: record >= 1023U && record <= 1026U
-                return: 1
-            if: record >= 1039U && record <= 1042U
-                return: 1
-            if: record >= 1055U && record <= 1058U
-                return: 1
-            if: record >= 1071U && record <= 1074U
-                return: 1
-            # the two records of the backslash glued to what is before it only (`a\ b`, `x: a\ [i] b`): E7 by FABLE-BACKSLASH-1217, written as own cases
-            # the thirteen records of a depth dot with its group and NOTHING after it (421 `x: "a {.(2)} {ok}"`, 268, 423, 463, 464, 476, 719 to 722, 755 to 757): the old reader read the group as the body of a Frame headed `.`; LMX_grammar 3 (:1027, :1603) says that is no depth modifier, so it is malformed (the code 34) and 2.8.3 ignores it inside a string (opus, 18 December). Written from the rule in reader-own-reference.txt
-            if: record = 421U || record = 268U || record = 423U || record = 463U || record = 464U || record = 476U || (record >= 719U && record <= 722U) || (record >= 755U && record <= 757U)
-                return: 1
-            return: record = 927U || record = 952U || record = 1096U || record = 1099U || record = 300U || record = 760U || record = 775U
+            return: 0
+    ---
+    verdict:
+        answer :int
+        listed :int
+        return: int
+        # the answer of a reading against the list: a record of the list that differs is not compared (3); a record of the list that reads as its reference
+        # says leaves the list (4); a list that names another case, and every other difference, is wrong (2)
+        decide:
+            if: listed = 2
+                return: 2
+            if: listed = 1 && answer = 2
+                return: 3
+            if: listed = 1 && answer = 0
+                return: 4
+            return: answer
     ---
     source_size_comments_exact_expected_bytes_show:
         source :@char
@@ -260,8 +357,7 @@ ReaderCheck:
         return: int
         # one source read whole by the new reader, in an arena of its own so that none searches the names the others left (`exact`: the printed text is the expected text to the byte,
         # as the stream file has it, where the parser-set file has a refusal by its code and place): 0 where it reads as the reference says, 1 where
-        # it answers that the form is not written yet, 3 where it reads otherwise and the source holds a sign (the old reader printed a sign as an atom, the new one builds the
-        # operation: those references are written from the rules), 2 otherwise (what it read is printed where `show` asks)
+        # it answers that the form is not written yet, 2 otherwise (what it read is printed where `show` asks); the caller tells a record of the list from a wrong one
         read:
             own :@KernelArena Arena\chunk_size\create(4096U)
             if: own = 0 || Types\arena_to_int\start(own) != 0
@@ -293,34 +389,6 @@ ReaderCheck:
                 matched := Memory\text\measure(printed) = bytes && Memory\left_right_count\compare(printed expected bytes) = 0
             if: printed != 0 && exact = 0
                 matched := ParserSetCheck\printed_expected_bytes\matches(printed expected bytes)
-            signs :int 0
-            size_t: i := 0U
-            size_t: square_depth := 0U
-            while: matched = 0 && i < size
-                c :char source[i]
-                if: c = '-' || c = '=' || c = '*'
-                    size_t: repeats := 0U
-                    while: i + repeats < size && source[i + repeats] = c
-                        repeats := repeats + 1U
-                    if: repeats < 3U
-                        signs := 1
-                    i := i + repeats
-                    continue
-                if: c = '+' || c = '/' || c = '%' || c = '<' || c = '>' || c = '!' || c = '&' || c = '|' || c = '^' || c = '~' || c = '?' || c = '@' || c = '\\'
-                    signs := 1
-                if: (c = ':' || c = '.') && i + 1U < size && source[i + 1U] = ':'
-                    signs := 1
-                # an index glued to a closer (`(x)[0]`, `a[i][j]`) is an operation of the reader (var[] of grammar 2.5 :503): read otherwise than the old reference
-                if: c = '[' && i > 0U && (source[i - 1U] = ')' || source[i - 1U] = ']')
-                    signs := 1
-                if: c = '['
-                    square_depth := square_depth + 1U
-                if: c = ']' && square_depth > 0U
-                    square_depth := square_depth - 1U
-                # a colon inside an index square is the separator of a slice, which the reader builds as an operation (grammar 5.5.1)
-                if: c = ':' && square_depth > 0U
-                    signs := 1
-                i := i + 1U
             if: matched = 0 && show != 0
                 Platform\text\line("expected:")
                 copy :@char (cast: (@char) Memory\count_size\allocate(bytes + 1U, 1U))
@@ -338,6 +406,4 @@ ReaderCheck:
             Arena\arena\release(own)
             if: matched != 0
                 return: 0
-            if: signs != 0 && exact != 2
-                return: 3
             return: 2

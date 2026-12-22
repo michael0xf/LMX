@@ -709,9 +709,15 @@ structure fields=1
     atom ""a {.(2)} {ok}""
       MIX at 9 structure fields=1
         atom "ok"
-== depth_dot_with_a_group_and_an_operation_is_not_written_yet 10 83 0
+== depth_dot_with_a_group_and_an_operation 10 171 0
 a .(0)+ b
-REFUSED 99 1:3 form not written yet: a depth dot with an operation after its group
+structure fields=1
+  frame head="." body=structure fields=2
+    structure fields=1
+      atom "0"
+    frame head="+" body=structure fields=2
+      atom "a"
+      atom "b"
 == sign_both_glued_is_malformed 4 70 0
 1+2
 REFUSED 207 1:2 an expression that the rules of the operations refuse
@@ -875,9 +881,15 @@ structure fields=1
       frame head="m[" body=structure fields=1
         atom "i"
       atom "j"
-== index_then_path_step 9 82 0
+== index_then_path_step 9 161 0
 (x)[0]\y
-REFUSED 99 1:1 form not written yet: the reader writes this form in a later batch
+structure fields=1
+  frame head="var[]" body=structure fields=4
+    frame head="f" body=structure fields=1
+      atom "a"
+    atom "1"
+    atom ":"
+    atom "2"
 == index_under_address_call 9 184 0
 @f(a)[i]
 structure fields=1
@@ -886,9 +898,15 @@ structure fields=1
       frame head="f" body=structure fields=1
         atom "a"
       atom "i"
-== slice_of_call 10 82 0
+== slice_of_call 10 161 0
 f(a)[1:2]
-REFUSED 99 1:1 form not written yet: the reader writes this form in a later batch
+structure fields=1
+  frame head="var[]" body=structure fields=4
+    frame head="f" body=structure fields=1
+      atom "a"
+    atom "1"
+    atom ":"
+    atom "2"
 == question_is_one_operation 15 176 0
 y: a ? (b) : c
 structure fields=1
@@ -1197,48 +1215,53 @@ structure fields=1
     atom ""t""
     MIX structure fields=1
       atom "m"
-== grouped_type_heads 37 290 0
+== grouped_type_heads 37 340 0
 pointer :@(P)Model
 array :[](R)Model
 structure fields=2
-  frame head="pointer" body=structure fields=4
+  frame head="pointer" body=structure fields=2
     atom ":"
-    atom "@"
-    structure fields=1
-      atom "P"
-    atom "Model"
-  frame head="array" body=structure fields=4
+    atom parts=3
+      atom "@"
+      structure fields=1
+        atom "P"
+      atom "Model"
+  frame head="array" body=structure fields=2
     atom ":"
-    Square structure fields=0
-    structure fields=1
-      atom "R"
-    atom "Model"
+    atom parts=3
+      Square structure fields=0
+      structure fields=1
+        atom "R"
+      atom "Model"
 == grouped_type_call 12 122 0
 f: [](name)
 structure fields=1
   frame head="f" body=structure fields=1
     frame head="[]" body=structure fields=1
       atom "name"
-== grouped_type_value 17 148 0
+== grouped_type_value 17 173 0
 return: [](2)int
 structure fields=1
-  frame head="return" body=structure fields=3
-    Square structure fields=0
-    structure fields=1
-      atom "2"
-    atom "int"
-== colon_14_type_T 5 74 0
+  frame head="return" body=structure fields=1
+    atom parts=3
+      Square structure fields=0
+      structure fields=1
+        atom "2"
+      atom "int"
+== colon_14_type_T 5 86 0
 x :T
 structure fields=1
-  frame head="x" body=structure fields=1
-    atom ":T"
-== colon_e11_body_end 12 119 0
+  frame head="x" body=structure fields=2
+    atom ":"
+    atom "T"
+== colon_e11_body_end 12 133 0
 D:
     x :T
 structure fields=1
   frame head="D" body=structure fields=1
-    frame head="x" body=structure fields=1
-      atom ":T"
+    frame head="x" body=structure fields=2
+      atom ":"
+      atom "T"
 == colon_e10_vertical 13 88 0
 x :int
     5
@@ -1254,19 +1277,21 @@ structure fields=1
       atom "c"
       atom "a"
       atom "b"
-== colon_e3_declaration_with_operation 13 149 0
+== colon_e3_declaration_with_operation 13 161 0
 x :int a + b
 structure fields=1
-  frame head="x" body=structure fields=2
-    atom ":int"
+  frame head="x" body=structure fields=3
+    atom ":"
+    atom "int"
     frame head="+" body=structure fields=2
       atom "a"
       atom "b"
-== colon_e4_declaration_with_call 12 134 0
+== colon_e4_declaration_with_call 12 146 0
 x :int f(a)
 structure fields=1
-  frame head="x" body=structure fields=2
-    atom ":int"
+  frame head="x" body=structure fields=3
+    atom ":"
+    atom "int"
     frame head="f" body=structure fields=1
       atom "a"
 == colon_e5_declaration_folded_value 15 88 0
@@ -1290,12 +1315,13 @@ structure fields=1
   frame head="const" body=structure fields=1
     frame head="@char" body=structure fields=1
       atom "text"
-== colon_e1_pointer_declaration_and_path_assignment 42 229 0
+== colon_e1_pointer_declaration_and_path_assignment 42 241 0
 pages :@KernelPages
 pages := arena\\pages
 structure fields=2
-  frame head="pages" body=structure fields=1
-    atom ":@KernelPages"
+  frame head="pages" body=structure fields=2
+    atom ":"
+    atom "@KernelPages"
   frame head=":=" body=structure fields=2
     atom "pages"
     frame head="\" body=structure fields=2
@@ -1372,3 +1398,107 @@ structure fields=1
     Square structure fields=2
       atom "::"
       atom "-1"
+== dot_colon_spaced_is_one_sign 15 172 0
+(a b c) .: f()
+structure fields=1
+  frame head=".:" body=structure fields=2
+    structure fields=3
+      atom "a"
+      atom "b"
+      atom "c"
+    frame head="f" body=structure fields=0
+== dot_after_indentation_is_an_atom 17 99 0
+y:
+    a
+    . b
+structure fields=1
+  frame head="y" body=structure fields=3
+    atom "a"
+    atom "."
+    atom "b"
+== dot_before_an_operation_needs_its_group 7 70 0
+a .+ b
+REFUSED 207 1:3 a dot before an operation needs its group: .(depth)op
+== dot_colon_glued_is_refused 5 62 0
+a.:x
+REFUSED 207 1:2 a sign of two operands is separated from both
+== dot_joins_a_name_and_its_first_member_only 8 61 0
+x: a .b
+REFUSED 207 1:6 a dot joins a name and its first member only
+== dot_twice_is_no_sign 10 38 0
+x: a .. b
+REFUSED 207 1:6 no sign is spelled ..
+== slice_colon_after_a_closed_group 8 128 0
+(x)[:3]
+structure fields=1
+  frame head="var[]" body=structure fields=3
+    structure fields=1
+      atom "x"
+    atom ":"
+    atom "3"
+== slice_colons_after_a_call 9 134 0
+f()[::2]
+structure fields=1
+  frame head="var[]" body=structure fields=3
+    frame head="f" body=structure fields=0
+    atom "::"
+    atom "2"
+== conditional_without_colon_points_at_the_question 12 50 0
+x: a ? b: c
+REFUSED 201 1:6 a question mark without its colon
+== conditional_second_branch_absent_points_at_the_colon 15 62 0
+x: a ? b : : c
+REFUSED 204 1:10 the second branch of a conditional is absent
+== question_glued_needs_its_own_colon 9 65 0
+x: a?b:c
+REFUSED 207 1:5 a question mark needs its own colon, both spaced
+== absent_left_operand_is_skipped 9 141 0
+(:= a b)
+structure fields=1
+  structure fields=2
+    frame head=":=" body=structure fields=2
+      PositionalSkip atom ""
+      atom "a"
+    atom "b"
+== absent_right_operand_is_skipped 15 147 0
+x:
+    a
+    +
+structure fields=1
+  frame head="x" body=structure fields=1
+    frame head="+" body=structure fields=2
+      atom "a"
+      PositionalSkip atom ""
+== slice_square_with_a_colon_and_no_question 8 86 0
+[x : y]
+structure fields=1
+  Square structure fields=3
+    atom "x"
+    atom ":"
+    atom "y"
+== colon_after_a_number_is_an_atom 11 113 0
+f(a, -1:2)
+structure fields=1
+  frame head="f" body=structure fields=4
+    atom "a"
+    atom "-1"
+    atom ":"
+    atom "2"
+== spaced_colon_with_no_question_is_an_atom 6 52 0
+x : y
+structure fields=3
+  atom "x"
+  atom ":"
+  atom "y"
+== two_dots_after_indentation_are_two_atoms 22 150 0
+a:
+    . . sub(reset)
+structure fields=1
+  frame head="a" body=structure fields=3
+    atom "."
+    atom "."
+    frame head="sub" body=structure fields=1
+      atom "reset"
+== colon_of_a_conditional_is_not_glued 9 65 0
+a ? 1: 2
+REFUSED 207 1:6 a question mark needs its own colon, both spaced

@@ -151,9 +151,9 @@ WalkText:
                 if: kind = Printer\field\comment || kind = Printer\field\skip
                     continue
                 if: kind = Printer\field\declaration
-                    # a place declared with a TYPE and a value (`answer :@Host @(P\lexical\answer)`): the Structure named by the place holds the head and then the value
+                    # a place declared with a TYPE and a value (`answer :@Host @(P\lexical\answer)`): the Structure named by the place holds the colon, the TYPE and then the value
                     written_body :@KernelLmx (cast: (@KernelLmx) (fields + (i - 1U))@)
-                    if: length(written_body) < 2U
+                    if: length(written_body) < 3U
                         return: 0
                     records := records + 1U
                     continue

@@ -16,7 +16,6 @@ Printer:
         # the line is taken: the next field of its list starts a line of its own
         closed :int 4
         # The final ]field atom of a square, after its index has printed.
-        square_terminal :int 5
         # one field of a list (its at), written with the flags of its list
         operand :int 6
         # the name of an operator, written as it stands (its list is the name)
@@ -24,8 +23,6 @@ Printer:
     flag:
         # the first field of the list stands after a space, as after the : of a short form
         led :int 1
-        # The final terminal NAME is emitted separately after the index.
-        square_index :int 2
         # an operation inside a square stands inline, as the source writes it (`rows() + 1`), not as a short form; the bit goes
         # down to the operands and to the groups and calls inside them, and no further
         inline_operation :int 4
@@ -47,6 +44,8 @@ Printer:
         frame :int 13
         # a single declaration the Builder left as ONE cell: the shared reader says it (Builder\arena_place_declared_to_ref_lmx); it is no call
         declaration :int 14
+        # a glued TYPE standing as a value: the Structure of its parts, named by that very Structure (a bare word is named by itself the same way)
+        composite :int 15
     ---
     arena_structure:
         arena :@KernelArena
@@ -118,24 +117,6 @@ Printer:
                     state\count := state\count - 1U
                     state\closed := 1
                     continue
-                if: job\kind = Printer\job\square_terminal
-                    square :@KernelLmx job\list
-                    column :size_t job\column
-                    state\count := state\count - 1U
-                    terminal :@@ SquareParts\arena_square_to_ref_slot\terminal(state\arena square)
-                    if: terminal = 0
-                        state\failed := 1
-                    else:
-                        Printer\state_name_column\written(state Names\arena_slot\lookup(state\arena terminal) column)
-                    continue
-                if: job\kind = Printer\job\inline && (job\flags & Printer\flag\square_index) != 0
-                    end :size_t 0U
-                    if: SquareParts\arena_square_end_to_int\view(state\arena job\list @end) != SquareParts\status\present
-                        state\failed := 1
-                        continue
-                    if: job\at >= end
-                        state\count := state\count - 1U
-                        continue
                 if: job\kind = Printer\job\operator_name
                     sign_name :@KernelLmx job\list
                     sign_column :size_t job\column
@@ -379,7 +360,7 @@ Printer:
             kind :int Printer\arena_place\field(arena place)
             name :@KernelLmx Names\arena_slot\lookup(arena place)
             value :@byte (cast: (@byte) slots[at])
-            if: kind = Printer\field\atom
+            if: kind = Printer\field\atom || kind = Printer\field\composite
                 Printer\state_name_column\written(state name column)
                 return
             if: kind = Printer\field\literal
@@ -454,19 +435,37 @@ Printer:
                 return
             # a square is written by its name, which ends with its [
             if: kind = Printer\field\square || kind = Printer\field\disabled_square
-                end :size_t 0U
-                view :int SquareParts\arena_square_end_to_int\view(arena body @end)
-                if: view = SquareParts\status\invalid
-                    state\failed := 1
-                    return
-                if: view = SquareParts\status\present
-                    Printer\state_kind_list_column_flags\push(state Printer\job\square_terminal body inner 0)
-                    Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner Printer\flag\square_index + Printer\flag\inline_operation)
-                else:
-                    Printer\state_text\push(state "]")
-                    # a square without its terminal (a square of a head, before the last one) is inline as well: its operations stand inline
-                    Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner Printer\flag\inline_operation)
+                Printer\state_text\push(state "]")
+                # a square is inline: its operations stand inline
+                Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner Printer\flag\inline_operation)
                 Printer\state_name_column\written(state name column)
+                return
+            # the depth modifier, `.`[depth group, operation or call]: `a .(d)+ b`, `.(d)- a`, `.(d)f(x)` (LMX_grammar 5.6). The jobs are pushed last first
+            if: kind = Printer\field\depth && length(body) = 2U
+                both :@@ (cast: (@@) body\storage)
+                modified :@KernelLmx (cast: (@KernelLmx) both[1])
+                sign :@KernelLmx Names\arena_slot\lookup(state\arena both + 1U)
+                operation :int (sign != 0 && Printer\arena_name\composite(state\arena sign) = 0 && length(sign) != 0U && Scan\character\is_word_start_byte(((cast: (@char) sign\storage))@) = 0)
+                if: operation = 0
+                    Printer\state_kind_list_column_flags\push(state Printer\job\operand body inner flags)
+                    state\jobs[state\count - 1U]\at := 1U
+                    Printer\state_kind_list_column_flags\push(state Printer\job\operand body inner 0)
+                    state\jobs[state\count - 1U]\at := 0U
+                    Printer\state_word\write(state ".")
+                    return
+                last :size_t length(modified) - 1U
+                Printer\state_kind_list_column_flags\push(state Printer\job\operand modified inner flags | Printer\flag\inline_operation)
+                state\jobs[state\count - 1U]\at := last
+                if: last != 0U
+                    Printer\state_text\push(state " ")
+                Printer\state_kind_list_column_flags\push(state Printer\job\operator_name sign inner 0)
+                Printer\state_kind_list_column_flags\push(state Printer\job\operand body inner 0)
+                state\jobs[state\count - 1U]\at := 0U
+                Printer\state_text\push(state ".")
+                if: last != 0U
+                    Printer\state_text\push(state " ")
+                    Printer\state_kind_list_column_flags\push(state Printer\job\operand modified inner flags | Printer\flag\inline_operation)
+                    state\jobs[state\count - 1U]\at := 0U
                 return
             @char: opening := "(", closing := ")"
             if: kind = Printer\field\mark || kind = Printer\field\disabled_mark
@@ -635,8 +634,8 @@ Printer:
         place :@@
         column :size_t
         closing :int
-        # a single declaration the Builder left as ONE cell (the reader is Builder\arena_place_declared_to_ref_lmx): the declared name, the head with its
-        # colon, then what the source wrote after it, as one short form. closing says what ends it: 0 nothing, 1 a ; (a field follows on its line), 2 the line
+        # a single declaration the Builder left as ONE cell (the reader is Builder\arena_place_declared_to_ref_lmx): the declared name, the colon with its
+        # TYPE glued, then what the source wrote after it, as one short form. closing says what ends it: 0 nothing, 1 a ; (a field follows on its line), 2 the line
         declaration:
             arena :@KernelArena state\arena
             body :@KernelLmx (cast: (@KernelLmx) place@)
@@ -645,13 +644,15 @@ Printer:
                 Printer\state_text\push(state ";")
             if: closing = 2
                 Printer\state_kind_list_column_flags\push(state Printer\job\closed 0 0U 0)
-            if: length(body) > 1U
+            # the TYPE is written as the field it is, glued after the colon; the cells after it each after a space
+            if: length(body) > 2U
                 Printer\state_kind_list_column_flags\push(state Printer\job\inline body column Printer\flag\led)
                 if: state\failed = 0
-                    state\jobs[state\count - 1U]\at := 1U
+                    state\jobs[state\count - 1U]\at := 2U
             Printer\state_name_column\written(state Names\arena_slot\lookup(arena place) column)
             Printer\state\space(state)
             Printer\state_name_column\written(state Names\arena_slot\lookup(arena cells) column)
+            Printer\state_list_at_column_flags\field(state body 1U column 0)
     ---
     arena_type_address:
         arena :@KernelArena
@@ -1271,6 +1272,8 @@ Printer:
                 return: Printer\field\record
             if: name = 0
                 return: Printer\field\group
+            if: (cast: (@byte) name) = value
+                return: Printer\field\composite
             # a Structure named by the variable it declares, whose first cell is the head of its TYPE, is a declaration and no call, whatever its name is
             if: Builder\arena_place_declared_to_ref_lmx\head(arena place 0) != 0
                 return: Printer\field\declaration

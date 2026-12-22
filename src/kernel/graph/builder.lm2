@@ -155,24 +155,13 @@ Builder:
             baseless :int 0
             # A head that ends in a counted depth has no base of its own: [](2)@(3)
             # is [][]@@@ by value, and the walk starts from the bare pointer. In
-            # the common square form the base is the ]word terminal of
-            # the final square, not another physical field of the head.
+            # the common square form the base is the word, the last part of the head.
             if: Printer\arena_place\field(arena @slots[i]) = Printer\field\group
                 baseless := 1
                 i := length(head)
             else:
-                if: Builder\arena_slot_to_size_t\type_square(arena @slots[i]) != 0U
-                    tail :@KernelLmx 0
-                    tail_status :int SquareParts\arena_square_output_to_int\base(arena, (cast: (@KernelLmx) slots[i]), @tail)
-                    if: tail_status = SquareParts\status\invalid || tail_status = SquareParts\status\allocation
-                        status@ := tail_status
-                        return: 0
-                    if: tail_status = 0
-                        made := Builder\arena_word\base(arena tail)
-                        if: made = 0 && structure != 0
-                            made := structure
-                        i := length(head)
-                else:
+                # a head that ends in a square has no base
+                if: Builder\arena_slot_to_size_t\type_square(arena @slots[i]) = 0U
                     made := Builder\arena_word\base(arena Names\arena_slot\lookup(arena @slots[i]))
                     if: made = 0 && structure != 0
                         made := structure
@@ -231,10 +220,6 @@ Builder:
                 # pointer operation outside its own Array, then continue left.
                 square_kind :size_t Builder\arena_slot_to_size_t\type_square(arena @slots[i - 1U])
                 if: square_kind > 1U
-                    square_end :size_t 0U
-                    if: SquareParts\arena_square_end_to_int\view(arena, (cast: (@KernelLmx) slots[i - 1U]), @square_end) = SquareParts\status\invalid
-                        status@ := SquareParts\status\invalid
-                        return: 0
                     # a square refused as an extent (a negative integer, or an operator over written numbers: `1 / 0`) gives no TYPE
                     if: Builder\arena_square_refusal\refusal(arena, (cast: (@KernelLmx) slots[i - 1U])) != 0
                         status@ := SquareParts\status\invalid
@@ -255,13 +240,6 @@ Builder:
                     first := first - 1U
                 if: first = i
                     return: 0
-                check :size_t first
-                while: check < i
-                    square_end :size_t 0U
-                    if: SquareParts\arena_square_end_to_int\view(arena, (cast: (@KernelLmx) slots[check]), @square_end) = SquareParts\status\invalid
-                        status@ := SquareParts\status\invalid
-                        return: 0
-                    check := check + 1U
                 refused_at :size_t first
                 while: refused_at < i
                     if: Builder\arena_square_refusal\refusal(arena, (cast: (@KernelLmx) slots[refused_at])) != 0
@@ -289,8 +267,7 @@ Builder:
             # counters pass walks only composite heads (Structures of squares)
             if: head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena)
                 return: 0
-            # every slot of the head is a square; the base is the terminal of the last square,
-            # read by the plain walk after this pass (the lead's data-flow facts of 12 December)
+            # the squares and the groups of the head, in order; the atoms among them, `@` and the base, hold nothing and are passed over
             parts :size_t length(head)
             slots :@@ (cast: (@@) head\storage)
             i :size_t 0U
@@ -614,10 +591,7 @@ Builder:
         # operands, read as a group's are, and sys.priority is a name. The fields of the square, and of each group or body it opens, are read from a stack
         # of lists, so that no depth of the expression overflows
         walk:
-            end :size_t 0U
-            view :int SquareParts\arena_square_end_to_int\view(arena square @end)
-            if: view = SquareParts\status\invalid
-                return: 0
+            end :size_t SquareParts\arena_square_to_size_t\index_count(arena square)
             room :size_t 8U
             lists :@@ (cast: (@@) Memory\count_size\allocate(room sizeof(@)))
             nexts :@size_t (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
@@ -871,31 +845,6 @@ Builder:
                 at := at + 1U
             return: 1
     ---
-    # whether the cell is the Structure of the parts `:` and then pointer marks only (`@`, `@@`): the TYPE of an untyped pointer written after a
-    # name (`name :@`, `name :@@`), which L1Graph pointer_head reads as the complete TYPE. Its parts have no name of their own, so the reader
-    # takes the Structure as the head it is (arena_place_declared_to_ref_lmx)
-    arena_pointer_colon_to_int:
-        arena :@KernelArena
-        cell :@KernelLmx
-        return: int
-        marks:
-            if: cell = 0 || length(cell) < 2U || Records\value\type_of((cast: (@byte) cell)) != Types\arena_to_ref_lmx\structure(arena)
-                return: 0
-            parts :@@ (cast: (@@) cell\storage)
-            colon :@KernelLmx Names\arena_slot\lookup(arena parts)
-            if: colon = 0 || length(colon) != 1U
-                return: 0
-            colon_bytes :@char (cast: (@char) colon\storage)
-            if: colon_bytes[0] != ':'
-                return: 0
-            at :size_t 1U
-            while: at < length(cell)
-                word :@KernelLmx Names\arena_slot\lookup(arena parts + at)
-                if: Builder\arena_pointer_marks_to_int\only(arena word) = 0
-                    return: 0
-                at := at + 1U
-            return: 1
-    ---
     arena_name_to_ref_lmx:
         arena :@KernelArena
         name :@KernelLmx
@@ -956,11 +905,11 @@ Builder:
         declared :@@KernelLmx
         return: @KernelLmx
         # THE reader of a single declaration `name :T value` the Builder did not settle, for every pass that reads it after the Builder. It is ONE cell: a
-        # Structure named by the declared name (the table, by its address), whose body is the cell of the head `:T` (a name atom, or the Structure of the
-        # parts with the colon first) and then what was written after the head. The declared name comes from the table, never from an atom beside the value.
-        # It gives the TYPE head, the colon taken off: a word (`int`, `@Model`), or the Structure of the parts after the colon; the declared name through
-        # declared; the tail is the body from its second cell. 0 where the cell at place is no such Structure (a record of a system TYPE is read as a record).
-        # Where declared is 0 it only says whether the cell is such a declaration: the result is then no head, and a head of parts is not copied.
+        # Structure named by the declared name (the table, by its address), whose cells are the colon `:`, the TYPE as ONE value (a word, a composite
+        # named by itself, or the one Frame or square it is) and then what was written after the head. The declared name comes from the table, never from
+        # an atom beside the value. It gives the TYPE head: the word, the composite, or for a TYPE of one Structure the Structure of that one part; the
+        # declared name through declared; the tail is the cells from the third. 0 where the cell at place is no such Structure (a record of a system TYPE
+        # is read as a record). Where declared is 0 it only says whether the cell is such a declaration: the result is then no head.
         head:
             if: Records\value\type_of((cast: (@byte) place@)) != Types\arena_to_ref_lmx\structure(arena)
                 return: 0
@@ -970,24 +919,30 @@ Builder:
             first :char ((cast: (@char) name\storage))@
             if: first != '`' && Scan\character\is_word_start_byte(first) = 0
                 return: 0
+            # `values[:hi]` is an item's index, not the word: a declared name is a word
+            if: ((cast: (@char) name\storage))[length(name) - 1U] = '['
+                return: 0
             body :@KernelLmx (cast: (@KernelLmx) place@)
-            if: length(body) = 0U
+            if: length(body) < 2U
                 return: 0
             cells :@@ (cast: (@@) body\storage)
-            if: Records\value\type_of((cast: (@byte) cells[0])) != Types\arena_to_ref_lmx\name(arena) && Records\value\type_of((cast: (@byte) cells[0])) != Types\arena_to_ref_lmx\structure(arena)
+            if: Records\value\type_of((cast: (@byte) cells[0])) != Types\arena_to_ref_lmx\name(arena)
                 return: 0
-            written :@KernelLmx Names\arena_slot\lookup(arena @cells[0])
-            # a pointer-only TYPE after the colon has no name for its head: the Structure of its parts is the head written (the contract above)
-            if: written = 0 && Builder\arena_pointer_colon_to_int\marks(arena cells[0]) != 0
-                written := cells[0]
-            if: written = 0 || length(written) < 2U
-                return: 0
-            if: Builder\arena_name_to_int\coloned(arena written) = 0
+            colon :@KernelLmx Names\arena_slot\lookup(arena @cells[0])
+            if: colon = 0 || Records\value\type_of((cast: (@byte) colon)) != Types\arena_to_ref_lmx\characters(arena) || length(colon) != 1U || ((cast: (@char) colon\storage))@ != ':'
                 return: 0
             if: declared = 0
-                return: written
+                return: colon
             declared@ := name
-            return: Builder\arena_name_to_ref_lmx\head(arena written)
+            written :@KernelLmx Names\arena_slot\lookup(arena @cells[1])
+            if: Records\value\type_of((cast: (@byte) cells[1])) = Types\arena_to_ref_lmx\name(arena) || (cast: (@) written) = cells[1]
+                return: written
+            one :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+            if: one = 0
+                return: 0
+            held :@@ (cast: (@@) one\storage)
+            held[0] := cells[1]
+            return: one
     ---
     arena_structure_index_declared_to_ref_lmx:
         arena :@KernelArena
@@ -1037,17 +992,34 @@ Builder:
                 if: head = 0
                     return: 2
                 # a declaration the TYPE does not admit is ONE cell as well: a Structure named by the declared name (the table, by its address), whose
-                # body is the cell of the head `:T` and then what the Frame held. The pair exists in the output of P0 only.
-                made :@KernelLmx Graph\arena_parent_count\create(arena structure length(frame) + 1U)
+                # cells are the colon, the TYPE as one value and then what the Frame held. The pair exists in the output of P0 only.
+                made :@KernelLmx Graph\arena_parent_count\create(arena structure length(frame) + 2U)
                 mark :@byte Records\arena_description\fresh(arena Types\arena_to_ref_lmx\name(arena))
-                if: made = 0 || mark = 0 || Names\arena_address_record\bind(arena mark Names\arena_slot\lookup(arena @slots[index])) != 0 || Names\arena_address_record\bind(arena made declared) != 0
+                if: made = 0 || mark = 0 || Names\arena_address_record\bind(arena mark Names\arena_bytes_count\intern(arena ":" 1U)) != 0 || Names\arena_address_record\bind(arena made declared) != 0
                     status@ := 1
                     return: 3
                 fields :@@ (cast: (@@) made\storage)
                 fields[0] := mark
+                # the TYPE: a word as its atom, a TYPE of one Structure (a path) as that Structure, a composite as the value named by itself
+                if: Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena)
+                    word :@byte Records\arena_description\fresh(arena Types\arena_to_ref_lmx\name(arena))
+                    if: word = 0 || Names\arena_address_record\bind(arena word head) != 0
+                        status@ := 1
+                        return: 3
+                    fields[1] := word
+                else:
+                    if: length(head) = 1U
+                        fields[1] := ((cast: (@@) head\storage))@
+                    else:
+                        if: Names\arena_address_record\bind(arena head head) != 0
+                            status@ := 1
+                            return: 3
+                        fields[1] := head
+                    if: Records\value\type_of((cast: (@byte) fields[1])) = Types\arena_to_ref_lmx\structure(arena)
+                        sys.changeParent((cast: (@KernelLmx) fields[1]) made)
                 at := 0U
                 while: at < length(frame)
-                    fields[at + 1U] := inner[at]
+                    fields[at + 2U] := inner[at]
                     if: Records\value\type_of((cast: (@byte) inner[at])) = Types\arena_to_ref_lmx\structure(arena)
                         sys.changeParent((cast: (@KernelLmx) inner[at]) made)
                     at := at + 1U

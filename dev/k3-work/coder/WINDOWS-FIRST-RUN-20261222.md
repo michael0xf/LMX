@@ -1,4 +1,4 @@
-# The first run on Windows (coder, 22 December 2026, 16:15–16:21; Opus's GO)
+# The first run on Windows (coder, 22 December 2026, 16:15–16:19, under four of the ten minutes; Opus's GO)
 
 The C of the kernel accepted as j94 (`7389201d87ce`, `/tmp/k3-coder-fast-j94/generations/b/3/lmx.c`, read only), compiled in
 WSL by the pinned TinyCC's `x86_64-win32` cross compiler with its own `libtcc1`, run on Windows 11 from a folder under the

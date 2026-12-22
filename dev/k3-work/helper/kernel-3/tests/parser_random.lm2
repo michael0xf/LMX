@@ -1411,8 +1411,10 @@ ParserRandomCheck:
                         st_skip[top] := 0U
                         st_left[top] := st_left[top] - 1U
                         continue
-                    # 2.3: repeated commas keep a skipped position: the position is absent and is written PositionalSkip
-                    if: st_skip[top] = 1U && st_first[top] = 1U && st_mode[top] = 0U && st_nocomma[top] = 0U
+                    # 2.3: repeated commas keep a skipped position: the position is absent and is written PositionalSkip.
+                    # A comma after a short head belongs to the head's body (`head: arg0, arg1` gives two fields, :378): the skip waits
+                    # for a field of this Structure that is not a short head's body, so st_short must be clear here.
+                    if: st_skip[top] = 1U && st_first[top] = 1U && st_mode[top] = 0U && st_nocomma[top] = 0U && st_short[top] = 0U
                         family_mark\add(6U)
                         text_str\add(",,")
                         dump_indent\add(st_depth[top])
@@ -2807,7 +2809,8 @@ ParserRandomCheck:
                     size_t: plain := 1U + pick\value(3U), k := 0U
                     while: k < plain
                         code :size_t codepoint\draw(0U, 1U)
-                        while: code = mark
+                        # html/LMX_grammar.en.md:1157: a lone CR is ignored by the Reader, so the quotes around it would merge: it is not written here
+                        while: code = mark || code = 13U
                             code := codepoint\draw(0U, 1U)
                         # 1.4.2: the raw text may contain the character with code 0; canon writes it in the dump as \0
                         if: k = 0U && pick\value(3U) = 0U
@@ -3129,6 +3132,8 @@ ParserRandomCheck:
                 if: kind = 0U && refusal != 0
                     if: (cast: (size_t) refusal\code) = 99U
                         not_yet := 1U
+                        if: unclosed_message\is(refusal\message) = 1U
+                            not_yet := 0U
                 if: not_yet = 1U
                     kinds[10] := kinds[10] + 1U
                 if: not_yet = 0U
@@ -3151,8 +3156,13 @@ ParserRandomCheck:
                     seed_text := digits\make((cast: (size_t) seed))
                     index_text := digits\make(case_index)
                     family_text := digits\make(current_family)
-                Platform\text\line("parser random mismatch")
-                Platform\text\line(reason)
+                # code 99 is printed under its own header: it is named and counted apart, and it is no mismatch (kinds[10], not failures)
+                if: not_yet = 1U
+                    Platform\text\line("parser random not written yet")
+                    Platform\text\line("the parser does not write this form yet (code 99)")
+                if: not_yet = 0U
+                    Platform\text\line("parser random mismatch")
+                    Platform\text\line(reason)
                 Platform\text\line("seed")
                 Platform\text\line(seed_text)
                 Platform\text\line("index")
@@ -3420,6 +3430,20 @@ ParserRandomCheck:
                     Memory\destination_source_count\copy(rec + rec_used, bytes, count)
                 rec[rec_used + count] := 0
                 rec_used := rec_used + count + 1U
+        ---
+        unclosed_message:
+            msg :@char
+            return: size_t
+            is:
+                # the generator writes no unclosed quote (both quote characters of every quoted text are written), so the Reader's 99
+                # «a quoted text that does not close on its line» is a valid source refused, a fault, not a form not written yet
+                size_t: n := 0U
+                while: n < 512U && (cast: (size_t) msg[n]) != 0U
+                    n := n + 1U
+                size_t: at := comment_find\find(msg, n, 0U, "does not close on its line", 26U)
+                if: at < n
+                    return: 1U
+                return: 0U
         ---
         comment_find:
             text_bytes :@char

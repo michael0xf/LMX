@@ -1,0 +1,117 @@
+# numbers_pairs: a bare number and a computation of the same value, both read by the Reader, are compared as records: the TYPE,
+# the length (the size of the TYPE's value) and the bytes of the value. Where a pair differs nothing is decided here: the table
+# prints both TYPEs, and the author's sentence decides (html/LMX_semantics.en.md:179 and :199, «How the builder computes»;
+# work_plan.md: «Прочитанное 2 и посчитанное 2 — одна запись, {typeDecimal value}»).
+NumbersPairsCheck:
+    import: @layout
+    return: int
+    run:
+        canonical :@KernelArena Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 2
+        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 3
+        thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            return: 4
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 5
+        Thread\item\make_current(thread)
+        pair\check(arena "4" "2 + 2")
+        pair\check(arena "-3" "1 - 4")
+        pair\check(arena "6" "2 * 3")
+        pair\check(arena "18446744073709551616" "18446744073709551615 + 1")
+        pair\check(arena "0.5" "1.0 / 2")
+        pair\check(arena "0" "1 - 1")
+        pair\check(arena "0x10" "16")
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 6
+        Platform\text\line("numbers pairs: end of the table (nothing is decided here)")
+        return: 0
+    digits:
+        value :size_t
+        return: @char
+        make:
+            out :@char (cast: (@char) Memory\count_size\allocate(24U, 1U))
+            size_t: rest := value, count := 0U
+            if: rest = 0U
+                out[0] := (cast: (char) 48)
+                count := 1U
+            while: rest != 0U
+                out[count] := (cast: (char) (48U + rest % 10U))
+                rest := rest / 10U
+                count := count + 1U
+            size_t: low := 0U, high := count - 1U
+            while: low < high
+                swap :char out[low]
+                out[low] := out[high]
+                out[high] := swap
+                low := low + 1U
+                high := high - 1U
+            out[count] := 0
+            return: out
+    show_type:
+        arena :@KernelArena
+        t :@KernelLmx
+        show:
+            size_t: is_decimal := 0U, is_hex := 0U
+            if: t = Types\arena_to_ref_lmx\decimal(arena)
+                is_decimal := 1U
+            if: t = Types\arena_to_ref_lmx\hex(arena)
+                is_hex := 1U
+            if: is_decimal = 1U
+                Platform\text\line("  TYPE decimal (the family typeDecimal)")
+            if: is_hex = 1U
+                Platform\text\line("  TYPE hex (the family typeHex)")
+            if: is_decimal = 0U && is_hex = 0U
+                Platform\text\line("  TYPE other (neither decimal nor hex)")
+    ---
+    pair:
+        arena :@KernelArena
+        left :@char
+        right :@char
+        check:
+            size_t: left_count := Memory\text\measure(left), right_count := Memory\text\measure(right)
+            Platform\text\line("pair")
+            Platform\text\line(left)
+            Platform\text\line(right)
+            graph_a :@KernelLmx sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena, left, left_count)))
+            graph_b :@KernelLmx sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena, right, right_count)))
+            if: graph_a = 0 || graph_b = 0
+                Platform\text\line("  a source the Reader refuses")
+                return
+            if: length(graph_a) != 1U || length(graph_b) != 1U
+                Platform\text\line("  a source that is not one atom")
+                return
+            slots_a :@@ (cast: (@@) graph_a\storage)
+            slots_b :@@ (cast: (@@) graph_b\storage)
+            atom_a :@byte (cast: (@byte) slots_a[0])
+            atom_b :@byte (cast: (@byte) slots_b[0])
+            if: atom_a = 0 || atom_b = 0
+                Platform\text\line("  a field without a record")
+                return
+            type_a :@KernelLmx Records\value\type_of(atom_a)
+            type_b :@KernelLmx Records\value\type_of(atom_b)
+            size_t: length_a := Types\item\bytes(type_a), length_b := Types\item\bytes(type_b)
+            Platform\text\line("  the first record")
+            show_type\show(arena type_a)
+            @char: length_text := digits\make(length_a)
+            Platform\text\line("  length")
+            Platform\text\line(length_text)
+            Platform\text\line("  the second record")
+            show_type\show(arena type_b)
+            length_text := digits\make(length_b)
+            Platform\text\line("  length")
+            Platform\text\line(length_text)
+            size_t: bytes_same := 0U
+            if: length_a = length_b && length_a != 0U
+                if: Memory\left_right_count\compare((cast: (@char) atom_a), (cast: (@char) atom_b), length_a) = 0
+                    bytes_same := 1U
+            if: length_a = 0U && length_b = 0U
+                Platform\text\line("  length 0: the value is not in the record's bytes (a carrier of its own)")
+            if: type_a = type_b && length_a = length_b && bytes_same = 1U
+                Platform\text\line("  one record: the same TYPE, length and bytes of the value")
+            if: type_a != type_b || length_a != length_b || (bytes_same = 0U && length_a != 0U)
+                Platform\text\line("  two records: the TYPE, the length or the bytes differ (not decided here)")

@@ -37,6 +37,9 @@ ParserRandomCheck:
         Thread\item\make_current(thread)
         size_t: failures := 0U, seed_index := 0U
         kinds :@size_t (cast: (@size_t) Memory\count_size\allocate(12U, sizeof(size_t)))
+        form_names :@char (cast: (@char) Memory\count_size\allocate(10240U, 1U))
+        form_len :@size_t (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+        form_count :@size_t (cast: (@size_t) Memory\count_size\allocate(65U, sizeof(size_t)))
         zero_at :size_t 0U
         while: zero_at < 12U
             kinds[zero_at] := 0U
@@ -48,12 +51,13 @@ ParserRandomCheck:
         while: zero_hit < 180U
             family_hits[zero_hit] := 0U
             zero_hit := zero_hit + 1U
+        form_count[64] := 0U
         zero_code :size_t 0U
         while: zero_code < 256U
             code_hits[zero_code] := 0U
             zero_code := zero_code + 1U
         while: seed_index < 16U
-            failures := failures + ParserRandomCheck\sequence\run(arena, 88172645463325252ULL + (cast: (ulonglong) seed_index) * 7919ULL, kinds, family_hits, code_hits)
+            failures := failures + ParserRandomCheck\sequence\run(arena, 88172645463325252ULL + (cast: (ulonglong) seed_index) * 7919ULL, kinds, family_hits, code_hits, form_names, form_len, form_count)
             seed_index := seed_index + 1U
         ParserRandomCheck\sequence\summary\line(kinds, 0U, "refused (every code but 99)")
         ParserRandomCheck\sequence\summary\line(kinds, 1U, "graph dump differs")
@@ -68,6 +72,7 @@ ParserRandomCheck:
         ParserRandomCheck\sequence\summary\line(kinds, 10U, "not yet written, code 99 (counted apart; not a mismatch)")
         ParserRandomCheck\sequence\summary\line(kinds, 11U, "a Mix mark outside a string, printer gives no text (counted apart; not a mismatch)")
         ParserRandomCheck\sequence\hit_summary\lines(family_hits, code_hits)
+        ParserRandomCheck\sequence\form_table\lines(form_names, form_len, form_count)
         Platform\text\line("valid forms this generator does not write yet (the list at the head of parser_random.lm2):")
         Platform\text\line("  1. binary signs of the table, spaced, written by family 14 (names only), power `**` included; not yet: `:=`, `.:`, `::` and unary signs as operands (LMX_grammar.en.md:134, 730, 743; 408 for :=)")
         Platform\text\line("  2. a unary sign adjoined to its operand, -x and !x, as an operand of an expression (LMX_grammar.en.md:730, 417)")
@@ -82,6 +87,9 @@ ParserRandomCheck:
         Memory\address\free(kinds)
         Memory\address\free(family_hits)
         Memory\address\free(code_hits)
+        Memory\address\free(form_names)
+        Memory\address\free(form_len)
+        Memory\address\free(form_count)
         Thread\item\make_current(0)
         if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
             return: 6
@@ -93,6 +101,8 @@ ParserRandomCheck:
         arena :@KernelArena
         seed :ulonglong
         @size_t: kinds family_hits code_hits
+        form_names :@char
+        @size_t: form_len form_count
         return: size_t
         state :ulonglong 0ULL
         text :@char 0
@@ -180,7 +190,7 @@ ParserRandomCheck:
             st_nocomma := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             st_short := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             # one slot for each family 0..13: the families are numbered 1..13 and the other-family gate reads every slot
-            family_used := (cast: (@size_t) Memory\count_size\allocate(17U, sizeof(size_t)))
+            family_used := (cast: (@size_t) Memory\count_size\allocate(18U, sizeof(size_t)))
             pending_skip := 0U
             case_index := 0U
             failures := 0U
@@ -461,6 +471,76 @@ ParserRandomCheck:
                     name_table\dump(child_at)
                     dump_str\add("\"\n")
                     m := m + 1U
+                text_str\add("\n")
+        ---
+        # family 17 (html/LMX_grammar.en.md :630 and :632): a disabled group among the fields of a short Frame. `#(` disables the Structure after the hash;
+        # a disabled Structure keeps the hash in its name, `#` for a group with no name of its own, and its fields keep their order. The expected tree is
+        # the Frame x over its fields in order, the disabled group as a Frame headed `#` over its fields; written here, never by the Reader.
+        disabled_fields:
+            run:
+                family_mark\add(17U)
+                pre :size_t pick\value(3U)
+                inner :size_t 1U + pick\value(3U)
+                post :size_t pick\value(3U)
+                text_str\add("x: ")
+                dump_str\add("structure fields=1\n")
+                dump_indent\add(1U)
+                dump_str\add("frame head=\"x\" body=structure fields=")
+                total :size_t pre + 1U + post
+                if: total = 1U
+                    dump_str\add("1\n")
+                if: total = 2U
+                    dump_str\add("2\n")
+                if: total = 3U
+                    dump_str\add("3\n")
+                if: total = 4U
+                    dump_str\add("4\n")
+                if: total = 5U
+                    dump_str\add("5\n")
+                k :size_t 0U
+                while: k < pre
+                    pre_name :size_t pick\value(5U)
+                    if: k > 0U
+                        text_str\add(" ")
+                    name_table\text(pre_name)
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"")
+                    name_table\dump(pre_name)
+                    dump_str\add("\"\n")
+                    k := k + 1U
+                if: pre > 0U
+                    text_str\add(" ")
+                text_str\add("#(")
+                dump_indent\add(2U)
+                dump_str\add("frame head=\"#\" body=structure fields=")
+                if: inner = 1U
+                    dump_str\add("1\n")
+                if: inner = 2U
+                    dump_str\add("2\n")
+                if: inner = 3U
+                    dump_str\add("3\n")
+                m :size_t 0U
+                while: m < inner
+                    in_name :size_t pick\value(5U)
+                    if: m > 0U
+                        text_str\add(" ")
+                    name_table\text(in_name)
+                    dump_indent\add(3U)
+                    dump_str\add("atom \"")
+                    name_table\dump(in_name)
+                    dump_str\add("\"\n")
+                    m := m + 1U
+                text_str\add(")")
+                q :size_t 0U
+                while: q < post
+                    post_name :size_t pick\value(5U)
+                    text_str\add(" ")
+                    name_table\text(post_name)
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"")
+                    name_table\dump(post_name)
+                    dump_str\add("\"\n")
+                    q := q + 1U
                 text_str\add("\n")
         ---
         # the signs of the table by number (the order of the tokens of binary_forms): the level, higher binds tighter, from html/LMX_semantics.en.md
@@ -1319,7 +1399,7 @@ ParserRandomCheck:
                 text_used := 0U
                 dump_used := 0U
                 st_top := 0U
-                current_family := 1U + case_index % 16U
+                current_family := 1U + case_index % 17U
                 expect_refused := 0U
                 after_group := 0U
                 wrapped := 0U
@@ -1333,7 +1413,7 @@ ParserRandomCheck:
                 depth_next := 0U
                 prev_word := 0U
                 fam_clear :size_t 0U
-                while: fam_clear < 17U
+                while: fam_clear < 18U
                     family_used[fam_clear] := 0U
                     fam_clear := fam_clear + 1U
                 popped := 0U
@@ -1362,6 +1442,9 @@ ParserRandomCheck:
                     return: text_used
                 if: current_family = 16U
                     short_continuation\run()
+                    return: text_used
+                if: current_family = 17U
+                    disabled_fields\run()
                     return: text_used
                 if: current_family = 9U
                     source_form\run(pick\value(6U))
@@ -3132,6 +3215,7 @@ ParserRandomCheck:
                 if: kind = 0U && refusal != 0
                     if: (cast: (size_t) refusal\code) = 99U
                         not_yet := 1U
+                        form_add\add(refusal\message)
                         if: unclosed_message\is(refusal\message) = 1U
                             not_yet := 0U
                 if: not_yet = 1U
@@ -3212,13 +3296,51 @@ ParserRandomCheck:
                 Platform\text\line(count_text)
                 Memory\address\free(count_text)
         # the mismatches by kind and by the family of their source, and the refusal codes
+        form_add:
+            msg :@char
+            add:
+                # every answer 99 is counted under its message: form_names holds one message of 160 bytes for each form, form_len its length,
+                # form_count its number of valid sources, and form_count[64] the number of forms (names longer than 159 bytes are cut)
+                size_t: n := 0U
+                while: n < 159U && (cast: (size_t) msg[n]) != 0U
+                    n := n + 1U
+                size_t: at := 0U, total := form_count[64]
+                while: at < total
+                    if: form_len[at] = n
+                        if: Memory\left_right_count\compare(form_names + at * 160U, msg, n) = 0
+                            form_count[at] := form_count[at] + 1U
+                            return
+                    at := at + 1U
+                if: total >= 64U
+                    return
+                if: n != 0U
+                    Memory\destination_source_count\copy(form_names + total * 160U, msg, n)
+                form_names[total * 160U + n] := 0
+                form_len[total] := n
+                form_count[total] := 1U
+                form_count[64] := total + 1U
+        ---
+        form_table:
+            names :@char
+            @size_t: nlen ncount
+            lines:
+                Platform\text\line("forms answered 99, each with its valid sources (checked against tests/not-written.lm2 by the script):")
+                size_t: at := 0U, total := ncount[64]
+                while: at < total
+                    @char: count_text := digits\make(ncount[at])
+                    Platform\text\line("valid sources:")
+                    Platform\text\line(count_text)
+                    Platform\text\line(names + at * 160U)
+                    Memory\address\free(count_text)
+                    at := at + 1U
+        ---
         hit_summary:
             @size_t: family_hits code_hits
             lines:
                 kind :size_t 0U
                 while: kind < 10U
                     fam :size_t 1U
-                    while: fam < 17U
+                    while: fam < 18U
                         count_hit :size_t family_hits[kind * 17U + fam]
                         if: count_hit != 0U
                             @char:

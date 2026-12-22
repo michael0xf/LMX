@@ -28,9 +28,9 @@ ReaderCheck:
         forms :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/not-written.lm2" @forms_count)
         if: forms = 0
             return: 13
-        hits :@size_t (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+        hits :@size_t (cast: (@size_t) Memory\count_size\allocate(forms_count + 1U, sizeof(size_t)))
         hit_at :size_t 0U
-        while: hit_at < 64U
+        while: hit_at < forms_count + 1U
             hits[hit_at] := 0U
             hit_at := hit_at + 1U
         count :size_t 0U
@@ -113,6 +113,10 @@ ReaderCheck:
                 answer :int ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size 0 0 expected expected_bytes (wrong < 400U || operations < 6U) forms forms_count)
                 listed :int ReaderCheck\list_key\of_number(listing listing_count "not_compared" "set" record)
                 answer := ReaderCheck\verdict\decide(answer listed)
+                # a reference never names code 99 as its expectation (99 is the Reader's answer of a form it does not write yet)
+                if: ReaderCheck\names_99\is(expected expected_bytes) = 1
+                    answer := 2
+                    Platform\text\line("a set reference names code 99 as its expectation")
                 if: answer = 0
                     if: ReaderCheck\refused_text\is(expected expected_bytes) = 1
                         refused := refused + 1U
@@ -229,6 +233,10 @@ ReaderCheck:
                 if: exactness = 1
                     listed := ReaderCheck\list_key\of_number(listing listing_count "not_compared" "stream" found)
                 answer := ReaderCheck\verdict\decide(answer listed)
+                # a reference never names code 99 as its expectation (99 is the Reader's answer of a form it does not write yet)
+                if: ReaderCheck\names_99\is(reference + next + source_bytes tree_bytes) = 1
+                    answer := 2
+                    Platform\text\line("a stream or own reference names code 99 as its expectation")
                 if: answer = 0
                     if: ReaderCheck\refused_text\is(reference + next + source_bytes tree_bytes) = 1
                         refused := refused + 1U
@@ -662,6 +670,18 @@ ReaderCheck:
         # an expectation that is a refusal by its code and place (`REFUSED code line:column`, the parser-set reference): counted apart from the equal cases
         is:
             if: bytes >= 7U && Memory\left_right_count\compare(expected "REFUSED" 7U) = 0
+                return: 1
+            return: 0
+    ---
+    names_99:
+        expected :@char
+        bytes :size_t
+        return: int
+        # an expectation that is the refusal with code 99 (`REFUSED 99`, with or without its place): 99 is no expectation (CORE 0.7)
+        is:
+            if: bytes >= 11U && Memory\left_right_count\compare(expected "REFUSED 99 " 11U) = 0
+                return: 1
+            if: bytes = 10U && Memory\left_right_count\compare(expected "REFUSED 99" 10U) = 0
                 return: 1
             return: 0
     ---

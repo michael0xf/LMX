@@ -27,7 +27,7 @@ ProcessDeadline:
             if: handle = 0
                 return: 0
             entry :@Entry @(payload\watch)
-            callback :@ sys.c\callback(entry item)
+            callback :@ Callback\carrier\make(arena entry item)
             if: callback = 0
                 Memory\address\free(handle)
                 return: 0

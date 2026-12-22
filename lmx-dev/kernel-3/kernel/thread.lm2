@@ -641,7 +641,7 @@ Thread:
                 return: 1
             context\item := item
             target :@Enter @(payload\run)
-            context\packet := sys.c\callback(target context)
+            context\packet := Callback\carrier\make(arena target context)
             arena\context := context
             return: 0
         # the Thread gives its activation context back: refused while the packet has not run, otherwise the packet is
@@ -667,7 +667,7 @@ Thread:
         activation :@KernelContext
         return: int
         enter:
-            return: c.lmx_callback_call(activation\packet)
+            return: Callback\packet\run((cast: (@KernelLmx) activation\packet))
         ---
     payload:
         payload :@

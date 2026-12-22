@@ -2490,15 +2490,6 @@ Walk:
             word :@KernelLmx Names\arena_bytes_count\intern(arena bytes + at text\used - at)
             if: word = 0
                 return: 0
-            # THE BRIDGE of the callback carrier (see the sentence over state_label_to_ref_lmx): the packet of the C runtime of the bootstrap, `@c.LmxCallback`, is the packet of the carrier, `@KernelLmx`, on the
-            # translator's route; the table of names leaves with the bootstrap
-            if: word = Names\arena_bytes_count\intern(arena "c.LmxCallback" 13U)
-                text\used := started
-                while: ats > 0U
-                    if: LowerOut\text_char_to_int\put(text '@') != 0
-                        return: 1
-                    ats := ats - 1U
-                return: LowerOut\text_word_to_int\add(text "KernelLmx")
             # a name in another module (`@Calls\Host`): the module is the place the alias is looked up from, the alias alone is the word of the typedef
             alias_origin :@KernelLmx 0
             alias_word :@KernelLmx word
@@ -4246,10 +4237,7 @@ Walk:
             sys_method :@KernelLmx 0
             if: label != 0 && Walk\lmx_system_to_int\is(label) != 0
                 sys_method := Walk\state_sys_to_ref_lmx\method(state label)
-            carrier_group :@KernelLmx 0
-            if: sys_method = 0
-                carrier_group := Walk\state_label_to_ref_lmx\carrier(state label)
-            if: sys_method = 0 && carrier_group = 0 && label != 0 && (CDoor\arena_name_to_int\door(arena label) != 0 || Walk\lmx_system_to_int\is(label) != 0)
+            if: sys_method = 0 && label != 0 && (CDoor\arena_name_to_int\door(arena label) != 0 || Walk\lmx_system_to_int\is(label) != 0)
                 return: foreign()
             if: label != 0 && Walk\lmx_text_to_int\among(label "cast") != 0
                 return: converted()
@@ -4259,8 +4247,6 @@ Walk:
             state\container := state\group
             if: sys_method != 0
                 state\container := sys_method\parent
-            if: carrier_group != 0
-                state\container := carrier_group
             state\pathtype := 0
             outcome :int Walk\state_step_to_int\advance(state slot)
             if: outcome = 0
@@ -4484,29 +4470,6 @@ Walk:
                 out\sort := Operations\sorts\value
                 out\type := 0
                 state\rule := "sys.c\\zero(c.T) is a zeroed object of the TYPE of C that it names (L2 specification, section 21)"
-                return: 0
-            # the operator `sys.c\callback(entry payload)`: the packet of a carrier of the platform, made by the method make of the group carrier of Callback (P2-CALLBACK-CARRIER, section 8); its actuals are walked
-            if: length(holder) = 2U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands) "sys.c") != 0 && Printer\arena_place\field(arena operands + 1U) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands + 1U) "callback") != 0
-                made :@KernelLmx Walk\state_name_to_ref_lmx\path(state Names\arena_bytes_count\intern(arena "Callback\\carrier\\make" 21U))
-                if: made = 0
-                    return: Walk\state_form_to_int\note(state "callback_target")
-                call_holder :@KernelLmx (cast: (@KernelLmx) (operands + 1U)@)
-                call_actuals :@@ (cast: (@@) call_holder\storage)
-                if: Walk\state_size_to_int\grown(state length(call_holder)) != 0
-                    return: Walk\state_form_to_int\note(state "depth")
-                call_outcome :int 0
-                call_at :size_t 0U
-                while: call_outcome = 0 && call_at < length(call_holder)
-                    call_shown :@WalkType Walk\state_to_ref_type\cell(state)
-                    call_outcome := Walk\state_slot_out_to_int\type(state call_actuals + call_at call_shown)
-                    call_at := call_at + 1U
-                state\top := state\top - call_at
-                if: call_outcome != 0
-                    return: call_outcome
-                state\callee := made
-                out\sort := Operations\sorts\value
-                out\type := Walk\state_head_to_ref_lmx\pointed(state Names\arena_bytes_count\intern(arena "@KernelLmx" 10U))
-                state\rule := "sys.c\\callback(entry payload) is a call of Callback carrier make (P2-CALLBACK-CARRIER, section 8): a packet, a pointer to a Structure of the source"
                 return: 0
             base :@WalkType Walk\state_to_ref_type\cell(state)
             outcome :int Walk\state_slot_out_to_int\start(state operands base)
@@ -5227,12 +5190,6 @@ Walk:
                 at := at + 1U
             return: 0
     ---
-    # THE BRIDGE OF THE CALLBACK CARRIER, until the Python bootstrap leaves: while generation 1 is the bootstrap, the kernel keeps `sys.c\callback(entry payload)`, `c.lmx_callback_arm|disarm|done|release|call` and `c.lmx_callback_posix`
-    # (the bootstrap gives them its own C runtime), and the walk maps them for the translator's route to the methods of the module Callback: the groups `state_label_to_ref_lmx` and the branches of `call`, `framed`, `path`, `named` that
-    # name `callback` and `routine`. This table of names leaves in the same commit as the bootstrap, when the kernel lines become the LMX calls (Callback carrier make, Callback packet run, arm, disarm, done, retire; the thread routine
-    # Callback thread_entry posix) and the mapping goes (the lead, 21 December). THE ARENA OF A PACKET (P2-CALLBACK-CARRIER, section 4: `maker\make(arena entry payload)`, the arena is an input; row 10: the packet is
-    # freed before the context of its arena): `sys.c\callback(entry payload)` is the call Callback carrier make(arena entry payload), the arena being the input named `arena` of the method that holds the call, the arena
-    # that the payload was just made in (thread.lm2 open_context, running_work.lm2, process_deadline.lm2); a call site that has no input named `arena` is refused with that name (callback_arena), never guessed (the lead, 21 December).
     state_label_to_int:
         state :@WalkState
         label :@KernelLmx
@@ -5248,38 +5205,6 @@ Walk:
             if: L1Text\ctype\of((cast: (@char) label\storage) length(label)) != 0
                 return: 1
             return: 0
-    ---
-    state_label_to_ref_lmx:
-        state :@WalkState
-        label :@KernelLmx
-        return: @KernelLmx
-        # the door words of the native callback of the platform that a program calls (`c.lmx_callback_arm(packet)`, `disarm`, `done`, `release`, `call`) are the methods of the group `packet` of the module Callback
-        # (kernel/callback.lm2, P2-CALLBACK-CARRIER section 8): the group is the place the step is looked up in, and the name of the method is kept in state sys_name for the step; 0 where the label is none of them
-        carrier:
-            arena :@KernelArena state\arena
-            if: label = 0 || length(label) <= 15U || Memory\left_right_count\compare((cast: (@char) label\storage) "c.lmx_callback_" 15U) != 0
-                return: 0
-            tail :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) label\storage) + 15U length(label) - 15U)
-            if: tail = 0
-                return: 0
-            method :@KernelLmx 0
-            if: Printer\arena_name_word\equals(arena tail "arm") != 0
-                method := Names\arena_bytes_count\intern(arena "arm" 3U)
-            if: Printer\arena_name_word\equals(arena tail "disarm") != 0
-                method := Names\arena_bytes_count\intern(arena "disarm" 6U)
-            if: Printer\arena_name_word\equals(arena tail "done") != 0
-                method := Names\arena_bytes_count\intern(arena "done" 4U)
-            if: Printer\arena_name_word\equals(arena tail "release") != 0
-                method := Names\arena_bytes_count\intern(arena "retire" 6U)
-            if: Printer\arena_name_word\equals(arena tail "call") != 0
-                method := Names\arena_bytes_count\intern(arena "run" 3U)
-            if: method = 0
-                return: 0
-            group :@KernelLmx Walk\state_name_to_ref_lmx\path(state Names\arena_bytes_count\intern(arena "Callback\\packet" 15U))
-            if: group = 0
-                return: 0
-            state\sys_name := method
-            return: group
     ---
     state_text_text_to_ref_lmx:
         state :@WalkState
@@ -6091,9 +6016,6 @@ Walk:
                 return: Walk\state_rule_to_int\refuse(state "the name is declared more than once at this level; write (i)name")
             # a word that no declaration has is the name of a TYPE, of a Structure or of a door, or the word after a step: «it is written as it stands» (the old Lowerer, lower.lm2 operand)
             if: seen = 0
-                routine :int routine()
-                if: routine != 3
-                    return: routine
                 if: LowerOut\text_lmx_to_int\add(text state\wanted) != 0
                     return: 2
                 return: 0
@@ -6124,20 +6046,6 @@ Walk:
             if: LowerOut\text_lmx_to_int\add(text state\wanted) != 0
                 return: 2
             return: 0
-        # the OS thread routine of the platform, `c.lmx_callback_posix`, is the function that the method thread_entry posix of Callback is (the thread of the platform runs the packet by it): written by the C name of
-        # that method, which the unit then holds; 3 where the word is not it
-        routine:
-            arena :@KernelArena state\arena
-            if: state\flat = 0 || state\wanted = 0 || Printer\arena_name_word\equals(arena state\wanted "c.lmx_callback_posix") = 0
-                return: 3
-            target :@KernelLmx Walk\state_name_to_ref_lmx\path(state Names\arena_bytes_count\intern(arena "Callback\\thread_entry\\posix" 27U))
-            if: target = 0
-                return: Walk\state_form_to_int\note(state "callback_target")
-            saved :@KernelLmx state\callee
-            state\callee := target
-            outcome :int named_path()
-            state\callee := saved
-            return: outcome
         # a place of the DATA of a group, written as a step of the frame of that group: `lm_s\formal_<i>` where the group is the one that holds the method, `lm_x<d>\formal_<i>` where it is one of the groups that hold
         # it, d the number of the steps from the group of the method up to it (1 the group that holds it); i is the position of the declaration among the variables the DATA declares. The old Lowerer numbers the
         # owners of the unit in the order it first meets them (lm_x<N>, N a counter of the whole unit); that numbering is a log beside the graph (CORE section 8, one-pass-reader), which the walk keeps no
@@ -6385,10 +6293,6 @@ Walk:
             if: name != 0 && Operations\list_name_to_ref_sign\row(state\ops name) = 0
                 # a Frame that is no call of a method: a cast, sizeof, the length or the parent of a Structure, a door of C; any other head is a call of a method, which is not written yet
                 if: state\flat != 0 && Walk\lmx_system_to_int\is(name) != 0 && Walk\state_sys_to_ref_lmx\method(state name) != 0
-                    state\sys_name := 0
-                    state\wanted := name
-                    return: called()
-                if: state\flat != 0 && Walk\state_label_to_ref_lmx\carrier(state name) != 0
                     state\sys_name := 0
                     state\wanted := name
                     return: called()
@@ -6800,16 +6704,6 @@ Walk:
                 values[index] := 0
                 index := index + 1U
             next :size_t 0U
-            # THE BRIDGE of the carrier (see the sentence over state_label_to_ref_lmx): the first input of Callback carrier make, the arena, is the input named arena of the site; the actuals fill the others
-            bridge :int 0
-            # (a call of the method written in the kernel names all three inputs: the bridge is the operator's two actuals)
-            if: length(holder) = 2U && saved = Walk\state_name_to_ref_lmx\path(state Names\arena_bytes_count\intern(arena "Callback\\carrier\\make" 21U))
-                bridge := 1
-                next := 1U
-                state\wanted := Names\arena_bytes_count\intern(arena "arena" 5U)
-                state\found := 0
-                if: Walk\state_to_int\find(state) != 1
-                    return: Walk\state_form_to_int\note(state "callback_arena")
             ordered :int 1
             k :size_t 0U
             while: k < length(holder)
@@ -6859,11 +6753,6 @@ Walk:
                     return: Walk\state_form_to_int\note(state "autofill_formal")
                 if: at != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
                     return: 2
-                if: bridge != 0 && at = 0U
-                    if: LowerOut\text_word_to_int\add(text "arena") != 0
-                        return: 2
-                    at := at + 1U
-                    continue
                 # a `required` input that no actual supplies: «For a direct call the translator refuses a call that does not supply a `required` input» (html LMX_semantics 1171)
                 if: values[at] = 0 && (needed[at] & 1) != 0
                     state\wanted := formal_name
@@ -7523,9 +7412,6 @@ Walk:
             folded :int constant()
             if: folded != 0
                 return: (cast: (int) (folded = 2))
-            # `sys.c\callback(entry payload)` is a call of the method make of Callback carrier: written as every call of a method of the unit
-            if: state\flat != 0 && length(holder) = 2U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands) "sys.c") != 0 && Printer\arena_place\field(arena operands + 1U) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands + 1U) "callback") != 0
-                return: Walk\state_slot_text_to_int\called(state slot text)
             # the operator of the language `sys.c\zero(c.T)` (a zeroed object of C): the cell sys.c, a step, the call zero; L1 spells it `sys\c\zero(c.T)` (L1 section 17, the table of the operators of the machine)
             if: length(holder) = 2U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands) "sys.c") != 0 && Printer\arena_place\field(arena operands + 1U) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands + 1U) "zero") != 0
                 zero_holder :@KernelLmx (cast: (@KernelLmx) (operands + 1U)@)

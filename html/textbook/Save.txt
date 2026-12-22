@@ -1,0 +1,7 @@
+on start {
+    before = read(tank);
+    pulse(valve, 60s);
+}
+on closed {
+    log(before - read(tank));
+}

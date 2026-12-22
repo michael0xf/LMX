@@ -180,7 +180,7 @@ ParserRandomCheck:
             st_nocomma := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             st_short := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             # one slot for each family 0..13: the families are numbered 1..13 and the other-family gate reads every slot
-            family_used := (cast: (@size_t) Memory\count_size\allocate(15U, sizeof(size_t)))
+            family_used := (cast: (@size_t) Memory\count_size\allocate(16U, sizeof(size_t)))
             pending_skip := 0U
             case_index := 0U
             failures := 0U
@@ -352,6 +352,61 @@ ParserRandomCheck:
                         stack_node[stack_used] := left[at_node]
                         stack_depth[stack_used] := at_depth + 1U
                         stack_used := stack_used + 1U
+        ---
+        # family 15 (the paths with calls of ORACLE-PATH-CALLS, and html/LMX_grammar.en.md :1083): a path of 2 or 3 steps glued with the path
+        # step, each later step a name or a call of a name with 0 to 2 argument names. The first step is a name. The expected tree is `\` over its
+        # steps (a name is an atom, a call a Frame headed by its name over its arguments), written here, never by the Reader.
+        path_calls:
+            run:
+                family_mark\add(15U)
+                steps :size_t 2U + pick\value(2U)
+                dump_str\add("structure fields=1\n")
+                dump_indent\add(1U)
+                if: steps = 2U
+                    dump_str\add("frame head=\"\\\" body=structure fields=2\n")
+                if: steps = 3U
+                    dump_str\add("frame head=\"\\\" body=structure fields=3\n")
+                k :size_t 0U
+                while: k < steps
+                    if: k > 0U
+                        text_str\add("\\")
+                    kind :size_t 0U
+                    if: k > 0U
+                        kind := pick\value(2U)
+                    name_at :size_t pick\value(5U)
+                    if: kind = 0U
+                        name_table\text(name_at)
+                        dump_indent\add(2U)
+                        dump_str\add("atom \"")
+                        name_table\dump(name_at)
+                        dump_str\add("\"\n")
+                    if: kind = 1U
+                        args :size_t pick\value(3U)
+                        name_table\text(name_at)
+                        text_str\add("(")
+                        dump_indent\add(2U)
+                        dump_str\add("frame head=\"")
+                        name_table\dump(name_at)
+                        dump_str\add("\" body=structure fields=")
+                        if: args = 0U
+                            dump_str\add("0\n")
+                        if: args = 1U
+                            dump_str\add("1\n")
+                        if: args = 2U
+                            dump_str\add("2\n")
+                        a :size_t 0U
+                        while: a < args
+                            arg_name :size_t pick\value(5U)
+                            if: a > 0U
+                                text_str\add(" ")
+                            name_table\text(arg_name)
+                            dump_indent\add(3U)
+                            dump_str\add("atom \"")
+                            name_table\dump(arg_name)
+                            dump_str\add("\"\n")
+                            a := a + 1U
+                        text_str\add(")")
+                    k := k + 1U
         ---
         # the signs of the table by number (the order of the tokens of binary_forms): the level, higher binds tighter, from html/LMX_semantics.en.md
         # :519-534 (multiplicative, additive, shift, relational, equality, bitwise & then ^ then |, logical && then ||); right: no sign is right-associative yet
@@ -1209,7 +1264,7 @@ ParserRandomCheck:
                 text_used := 0U
                 dump_used := 0U
                 st_top := 0U
-                current_family := 1U + case_index % 14U
+                current_family := 1U + case_index % 15U
                 expect_refused := 0U
                 after_group := 0U
                 wrapped := 0U
@@ -1223,7 +1278,7 @@ ParserRandomCheck:
                 depth_next := 0U
                 prev_word := 0U
                 fam_clear :size_t 0U
-                while: fam_clear < 15U
+                while: fam_clear < 16U
                     family_used[fam_clear] := 0U
                     fam_clear := fam_clear + 1U
                 popped := 0U
@@ -1246,6 +1301,9 @@ ParserRandomCheck:
                     return: text_used
                 if: current_family = 14U
                     binary_forms\run(pick\value(3U))
+                    return: text_used
+                if: current_family = 15U
+                    path_calls\run()
                     return: text_used
                 if: current_family = 9U
                     source_form\run(pick\value(6U))

@@ -892,15 +892,15 @@ structure fields=1
       frame head="m[" body=structure fields=1
         atom "i"
       atom "j"
-== index_then_path_step 9 161 0
-(x)[0]\y
+== index_then_path_step 10 177 0
+(x)[0]\\y
 structure fields=1
-  frame head="var[]" body=structure fields=4
-    frame head="f" body=structure fields=1
-      atom "a"
-    atom "1"
-    atom ":"
-    atom "2"
+  frame head="\" body=structure fields=2
+    frame head="var[]" body=structure fields=2
+      structure fields=1
+        atom "x"
+      atom "0"
+    atom "y"
 == index_under_address_call 9 184 0
 @f(a)[i]
 structure fields=1
@@ -1658,135 +1658,18 @@ structure fields=1
       atom "i"
     atom ":"
     atom "y"
-== path_call_last 8 131 0
-S\\f(x)
+== disabled_structure_named_by_the_hash_alone 7 86 0
+#: a b
 structure fields=1
-  frame head="\" body=structure fields=2
-    atom "S"
-    frame head="f" body=structure fields=1
-      atom "x"
-== path_call_last_colon 8 131 0
-S\\f: x
-structure fields=1
-  frame head="\" body=structure fields=2
-    atom "S"
-    frame head="f" body=structure fields=1
-      atom "x"
-== path_call_after_two_steps 11 144 0
-S\\f\\g(x)
-structure fields=1
-  frame head="\" body=structure fields=3
-    atom "S"
-    atom "f"
-    frame head="g" body=structure fields=1
-      atom "x"
-== path_call_after_two_steps_colon 11 144 0
-S\\f\\g: x
-structure fields=1
-  frame head="\" body=structure fields=3
-    atom "S"
-    atom "f"
-    frame head="g" body=structure fields=1
-      atom "x"
-== path_call_then_call 14 189 0
-S\\f(x)\\g(y)
-structure fields=1
-  frame head="\" body=structure fields=3
-    atom "S"
-    frame head="f" body=structure fields=1
-      atom "x"
-    frame head="g" body=structure fields=1
-      atom "y"
-== path_call_then_call_colon 14 189 0
-S\\f(x)\\g: y
-structure fields=1
-  frame head="\" body=structure fields=3
-    atom "S"
-    frame head="f" body=structure fields=1
-      atom "x"
-    frame head="g" body=structure fields=1
-      atom "y"
-== path_call_indexed 11 197 0
-S\\f(x)[i]
-structure fields=1
-  frame head="\" body=structure fields=2
-    atom "S"
-    frame head="var[]" body=structure fields=2
-      frame head="f" body=structure fields=1
-        atom "x"
-      atom "i"
-== path_call_from_scope 7 118 0
-\\f(x)
-structure fields=1
-  frame head="\" body=structure fields=1
-    frame head="f" body=structure fields=1
-      atom "x"
-== path_call_from_scope_colon 7 118 0
-\\f: x
-structure fields=1
-  frame head="\" body=structure fields=1
-    frame head="f" body=structure fields=1
-      atom "x"
-== path_call_occurrence 11 194 0
-S\\(1)f(x)
-structure fields=1
-  frame head="\" body=structure fields=2
-    atom "S"
-    atom parts=2
-      structure fields=1
-        atom "1"
-      frame head="f" body=structure fields=1
-        atom "x"
-== path_call_occurrence_colon 11 194 0
-S\\(1)f: x
-structure fields=1
-  frame head="\" body=structure fields=2
-    atom "S"
-    atom parts=2
-      structure fields=1
-        atom "1"
-      frame head="f" body=structure fields=1
-        atom "x"
-== dotted_name_call 12 80 0
-math.cos(x)
-structure fields=1
-  frame head="math.cos" body=structure fields=1
-    atom "x"
-== dotted_name_call_colon 12 80 0
-math.cos: x
-structure fields=1
-  frame head="math.cos" body=structure fields=1
-    atom "x"
-== dotted_root_path_call 21 144 0
-math.cephes\\sqrt(x)
-structure fields=1
-  frame head="\" body=structure fields=2
-    atom "math.cephes"
-    frame head="sqrt" body=structure fields=1
-      atom "x"
-== dotted_root_path_call_colon 21 144 0
-math.cephes\\sqrt: x
-structure fields=1
-  frame head="\" body=structure fields=2
-    atom "math.cephes"
-    frame head="sqrt" body=structure fields=1
-      atom "x"
-== path_call_empty 7 116 0
-S\\f()
-structure fields=1
-  frame head="\" body=structure fields=2
-    atom "S"
-    frame head="f" body=structure fields=0
-== path_call_empty_colon 6 116 0
-S\\f:
-structure fields=1
-  frame head="\" body=structure fields=2
-    atom "S"
-    frame head="f" body=structure fields=0
-== call_then_path_step 8 131 0
-f(x)\\g
-structure fields=1
-  frame head="\" body=structure fields=2
-    frame head="f" body=structure fields=1
-      atom "x"
-    atom "g"
+  frame head="#" body=structure fields=2
+    atom "a"
+    atom "b"
+== disabled_structure_headed_by_a_call 8 85 0
+#f(a) y
+structure fields=2
+  frame head="#f" body=structure fields=1
+    atom "a"
+  atom "y"
+== disabled_group_with_a_colon_is_not_written_yet 10 66 0
+#(a b): c
+REFUSED 99 1:1 form not written yet: a hash glued to what follows

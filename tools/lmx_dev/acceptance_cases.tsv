@@ -27,6 +27,8 @@ array_snapshot	array_snapshot.lm2	ArraySnapshotCheck\run	0
 array_snapshot_reason	array_snapshot_reason.lm2	ArraySnapshotReasonCheck\run	0	
 array_snapshot_oom	array_snapshot_oom.lm2	ArraySnapshotOOMCheck\run	0	
 places	places.lm2	PlacesCheck\run	0	
+places_context	places_context.lm2	PlacesContextCheck\run	known:134	an input filled from the caller's context is not written yet: the callee's graph place is read, and it does not exist (dev/k3-actors/fable/CONTEXT-INPUT-20261221.md)
+places_graph	places_graph.lm2	PlacesGraphCheck\run	0	
 mail	mail.lm2	MailCheck\run	0	
 memory	memory.lm2	MemoryCheck\run	0	
 ownership	ownership.lm2	OwnershipCheck\run	0	

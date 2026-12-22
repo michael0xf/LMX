@@ -1098,6 +1098,7 @@ Walk:
                         return: 1
                     if: state\want_on != 0 && size[0] = state\want_at
                         state\want_cell := here
+                        state\want_holder := container
                         state\want_name := Names\arena_slot\lookup(arena here)
                         state\want_required := state\mod_required
                         state\want_const := state\mod_const
@@ -1148,6 +1149,7 @@ Walk:
                                         return: 1
                                     if: state\want_on != 0 && size[0] = state\want_at
                                         state\want_cell := inner + at
+                                        state\want_holder := block
                                         state\want_name := Walk\state_member_to_ref_lmx\declared(state inner + at)
                                         state\want_required := state\mod_required
                                         state\want_const := state\mod_const
@@ -2395,38 +2397,6 @@ Walk:
             state\wanted := name
             return: Walk\state_slot_text_to_int\named(state 0 text)
     ---
-    state_holder_cell_to_ref_lmx:
-        state :@WalkState
-        holder :@KernelLmx
-        cell :@@
-        return: @KernelLmx
-        # the Structure whose cells hold the cell: holder, or a modifier block of it, or a modifier block of that one; holder where it is none of them
-        container:
-            arena :@KernelArena state\arena
-            wanted :size_t (cast: (size_t) (cast: (uintptr_t) cell))
-            level :size_t 0U
-            found :@KernelLmx holder
-            outer :@KernelLmx holder
-            while: level < 3U && outer != 0
-                slots :@@ (cast: (@@) outer\storage)
-                start :size_t (cast: (size_t) (cast: (uintptr_t) slots))
-                if: wanted >= start && wanted < start + length(outer) * sizeof(@)
-                    return: outer
-                next :@KernelLmx 0
-                at :size_t 0U
-                while: at < length(outer) && next = 0
-                    head :@KernelLmx Names\arena_slot\lookup(arena slots + at)
-                    if: Printer\arena_place\field(arena slots + at) = Printer\field\frame && head != 0 && Modifiers\arena_name_to_int\modifier(arena head) != 0
-                        inner :@KernelLmx (cast: (@KernelLmx) (slots + at)@)
-                        inner_start :size_t (cast: (size_t) (cast: (uintptr_t) inner\storage))
-                        if: wanted >= inner_start && wanted < inner_start + length(inner) * sizeof(@)
-                            return: inner
-                        next := inner
-                    at := at + 1U
-                outer := next
-                level := level + 1U
-            return: found
-    ---
     state_owner_to_int:
         state :@WalkState
         owner :@KernelLmx
@@ -2461,6 +2431,7 @@ Walk:
                 kept_required :int state\want_required
                 kept_const :int state\want_const
                 kept_context :int state\want_context
+                kept_holder :@KernelLmx state\want_holder
                 kept_head :@KernelLmx state\want_head
                 kept_levels :size_t state\want_levels
                 kept_at :size_t state\want_at
@@ -2473,6 +2444,7 @@ Walk:
                 state\want_required := kept_required
                 state\want_const := kept_const
                 state\want_context := kept_context
+                state\want_holder := kept_holder
                 state\want_head := kept_head
                 state\want_levels := kept_levels
                 state\want_at := kept_at
@@ -5876,6 +5848,12 @@ Walk:
                         if: looked != 0
                             return: looked
                     if: active = 0 && from_context = 0
+                        state\want_name := 0
+                        state\want_on := 1
+                        state\want_at := at
+                        stood :size_t 0U
+                        Walk\state_container_cell_size_to_int\before(state group 0 @stood)
+                        state\want_on := 0
                         state\want_cell := formal_cell
                         # an input that the call leaves out and that is a place of the graph with a value reads that place at the call (the author, 21 December: the graph is the memory of the program; a group of
                         # literal places only is its constants, which stay the literals): the declared value is only what the graph was built with
@@ -5971,8 +5949,9 @@ Walk:
             cell :@@ state\want_cell
             if: state\want_const != 0 || Printer\arena_place\field(arena cell) != Printer\field\record
                 return: -1
-            # the read's path starts at the Structure whose cells hold the declaration: a modifier block (`context:`, `dynamic:`) of the group is a Structure of its own
-            state\path_owner := Walk\state_holder_cell_to_ref_lmx\container(state group cell)
+            # the read's path starts at the Structure whose cells hold the declaration (the collector said it, state want_holder): a modifier block of the group (`context:`, `dynamic:`, one in another)
+            # is a Structure of its own
+            state\path_owner := state\want_holder
             # an input that the body of the callee never names is not required by its contract: no read is made for it, its declared value stands
             if: input_named() = 0
                 return: -1
@@ -6165,6 +6144,7 @@ Walk:
                         state\heads_serial := state\heads_serial + 1U
                         held_serial :size_t state\heads_serial
                         held_cell :@@ state\want_cell
+                        held_holder :@KernelLmx state\want_holder
                         line_text :@LowerText LowerOut\to_ref_text\new()
                         value_text :@LowerText LowerOut\to_ref_text\new()
                         if: line_text = 0 || value_text = 0
@@ -6174,6 +6154,7 @@ Walk:
                             return: 2
                         LowerOut\text_to_int\release(held_text)
                         state\want_cell := held_cell
+                        state\want_holder := held_holder
                         # the one fill of a place with no active owner: its own graph place, else its ready number (the sentence over bind_write); the callee may need the place only through what it calls, so
                         # its own names do not decide the read (bind_callee is none for it)
                         # (the read of the graph names its own callees in state callee, which holds the method called here: kept and given back)

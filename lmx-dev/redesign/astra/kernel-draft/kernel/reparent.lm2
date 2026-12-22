@@ -368,11 +368,30 @@ Reparent:
                         return: status\invalid
                     state :@ReparentFields (cast: (@ReparentFields) context\storage)
                     destination :@KernelArena (cast: (@KernelArena) (state\home)@)
-                    if: Ownership\destination_source_to_int\attach(destination arena) != 0
-                        return: status\invalid
                     edges :@KernelLmx (cast: (@KernelLmx) (state\edges)@)
                     changes :@@ (cast: (@@) edges\storage)
+                    # what the adoption hands over: the copies of the branches and the values the edges will hold; no root of the new arena holds them
+                    branches :@KernelLmx (cast: (@KernelLmx) (state\branches)@)
+                    selected :@@ (cast: (@@) branches\storage)
+                    total :size_t length(branches) + length(edges)
+                    handed :@@ (cast: (@@) Arena\arena_count_alignment\allocate((cast: (@KernelArena) (state\scratch)@) (total + 1U) * sizeof(@) sys.alignof(@)))
+                    if: handed = 0
+                        return: status\invalid
                     index :size_t 0U
+                    while: index < length(branches)
+                        chosen :@KernelLmx (cast: (@KernelLmx) selected[index])
+                        branch_fields :@ReparentBranchFields (cast: (@ReparentBranchFields) chosen\storage)
+                        handed[index] := (cast: (@) GraphTransfer\context_source\find(transfer, (cast: (@byte) (branch_fields\branch)@)))
+                        index += 1U
+                    index := 0U
+                    while: index < length(edges)
+                        moved_row :@KernelLmx (cast: (@KernelLmx) changes[index])
+                        moved_edge :@ReparentEdgeFields (cast: (@ReparentEdgeFields) moved_row\storage)
+                        handed[length(branches) + index] := (moved_edge\after)@
+                        index += 1U
+                    if: Ownership\destination_source_handed_count_to_int\attach(destination arena handed total) != 0
+                        return: status\invalid
+                    index := 0U
                     while: index < length(edges)
                         row :@KernelLmx (cast: (@KernelLmx) changes[index])
                         edge :@ReparentEdgeFields (cast: (@ReparentEdgeFields) row\storage)

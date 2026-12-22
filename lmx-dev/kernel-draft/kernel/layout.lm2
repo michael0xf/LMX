@@ -330,6 +330,16 @@ layout:
         slots :@@
         mask :size_t
     # a table of an index of the names relation: open addressing, slots a power of two (mask is slots - 1) and at most half of them held
+    # what an attach relocates (TYPES-OF-AN-ARENA-20261222 section 6): the descriptions of the source that the destination has already and the ones it has, the number of the pairs,
+    # and the addresses of the words of the source that hold one of the former
+    KernelRelocation:
+        from :@@
+        into :@@
+        pairs :size_t
+        words :@KernelSet
+        # the descriptions that keep their rows because a sealed record names them; sealed is 1 while such a record is read, again 1 where one more was kept
+        kept :@KernelSet
+        sealed :int, again :int
     KernelNameIndex:
         slots :@@
         count :size_t, mask :size_t
@@ -430,6 +440,8 @@ layout:
     CollectionFields:
         arena :@@, scratch :@@, queue :@@, visited :@@, chunks :@@
         cursor :@size_t, budget :@size_t
+        # 1 where the walk enters the sealed chunks as well: the walk of an attach, whose sealed records travel with the rest
+        eternal :@int
     RunningWorkFields:
         entry :@@, argument :@@, thread :@@, callback :@@
         finished :@int, started :@int, status :@int
@@ -902,6 +914,8 @@ layout:
         want_const :int, mod_const :int
         # whether the input found by want_at stands under `context:` (want_context), and while a modifier block is being read, whether it is the one (mod_context)
         want_context :int, mod_context :int
+        # the Structure whose cells hold the input found by want_at (the group, a modifier block or a block of a TYPE): where its graph path starts
+        want_holder :@KernelLmx
         # 1 where the declaration whose TYPE the walk could not tell is declared by a TYPE of C (a door: its TYPE is the adapter's), 0 where the TYPE word is none that the walk knows: kept_door is the answer of kept, unknown_door the one that find gives with its answer 2
         kept_door :int, unknown_door :int
         bind_required :@int

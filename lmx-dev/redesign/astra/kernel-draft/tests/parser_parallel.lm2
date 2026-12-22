@@ -55,7 +55,7 @@ ParserParallel:
         text :@char
         return: @char
         printed:
-            document :@P0Document Parser\arena_source_count\parse(arena text Memory\text\measure(text))
+            document :@P0Document Reader\arena_source_count\read(arena text Memory\text\measure(text))
             if: document = 0
                 return: 0
             out :@char 0

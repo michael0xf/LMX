@@ -46,6 +46,31 @@ PlacesContextCheck:
             x := 9
             return: before
     ---
+    # the path of a left-out input's read starts at the block that holds it: a second modifier block, a block after another, a block in a block
+    block_callee:
+        context: a :int 1
+        context: x :int
+        return: int
+        work:
+            return: a * 10 + x
+    second_callee:
+        context: a :int 1
+        context: b :int 2
+        return: int
+        work:
+            return: a * 10 + b
+    nested_callee:
+        context:
+            context: c :int 3
+        return: int
+        work:
+            return: c
+    block_call:
+        return: int
+        run:
+            x :int 5
+            return: block_callee\work() * 10000 + second_callee\work() * 100 + nested_callee\work()
+    ---
     return: int
     run:
         # the caller fills the input only under context:, and the callee's own default takes priority; the
@@ -54,5 +79,7 @@ PlacesContextCheck:
             return: 18
         if: context_call\run_explicit() != 35 || context_call\run_converted() != 55 || context_call\run_absent() != 7
             return: 19
+        if: block_call\run() != 151203
+            return: 20
         Platform\text\line("DATA places context: PASS")
         return: 0

@@ -90,10 +90,10 @@ Records:
                 return: 0
             if: length(item) != sizeof(KernelTypeFields) / sizeof(@) || item\storage = 0
                 return: 0
-            if: (cast: (uintptr_t) item\storage) % sys.alignof(@) != 0U || Arena\arena_address_count\owns(canonical, (cast: (@byte) item\storage), sizeof(KernelTypeFields)) = 0
+            if: (cast: (uintptr_t) item\storage) % sys.alignof(@) != 0U || (Arena\arena_address_count\owns(canonical, (cast: (@byte) item\storage), sizeof(KernelTypeFields)) = 0 && Arena\arena_address_count\owns(arena, (cast: (@byte) item\storage), sizeof(KernelTypeFields)) = 0)
                 return: 0
             fields :@KernelTypeFields (cast: (@KernelTypeFields) item\storage)
-            if: Arena\arena_address_count\owns(canonical, (cast: (@byte) fields\bytes), sizeof(size_t)) = 0 || Arena\arena_address_count\owns(canonical, (cast: (@byte) fields\alignment), sizeof(size_t)) = 0
+            if: (Arena\arena_address_count\owns(canonical, (cast: (@byte) fields\bytes), sizeof(size_t)) = 0 && Arena\arena_address_count\owns(arena, (cast: (@byte) fields\bytes), sizeof(size_t)) = 0) || (Arena\arena_address_count\owns(canonical, (cast: (@byte) fields\alignment), sizeof(size_t)) = 0 && Arena\arena_address_count\owns(arena, (cast: (@byte) fields\alignment), sizeof(size_t)) = 0)
                 return: 0
             if: (cast: (uintptr_t) fields\bytes) % sys.alignof(size_t) != 0U || (cast: (uintptr_t) fields\alignment) % sys.alignof(size_t) != 0U
                 return: 0
@@ -194,6 +194,19 @@ Records:
                 c.fputs(" of the method " c.stderr)
                 Platform\text\abort(method)
             fields :@@ (cast: (@@) owner\storage)
+            # a skipped position holds no value: a read that meets one ends aloud and answers no bytes (a graph that is the part of a
+            # graph holds a skip wherever nothing reads). A declared place that holds no value yet is a record of no bytes too, of a
+            # TYPE of its own: the skip is told by its TYPE, that of the arena of the Thread
+            cell :@byte (cast: (@byte) fields[index])
+            if: cell != 0 && Types\item\bytes(Records\value\type_of(cell)) = 0U
+                thread :@KernelLmx Thread\ref_lmx\current()
+                if: thread != 0
+                    arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+                    if: arena != 0 && Records\value\type_of(cell) = Types\arena_to_ref_lmx\absent_pointer(arena)
+                        c.fputs("the graph holds a skipped position where a value is read, for the input " c.stderr)
+                        c.fputs(input c.stderr)
+                        c.fputs(" of the method " c.stderr)
+                        Platform\text\abort(method)
             return: fields[index]
         ---
     # the read of a place for an input that a call leaves out: nothing where the Thread has no program graph (the input then has its declared value: «Without an active owner ordinary declaration sources

@@ -421,7 +421,13 @@ WalkCheck:
                 # a group is written by its spelling, as the typing reference writes it: `(a + b)<int>`; the line end of the printer is not part of it
                 # a literal that has no name (a character constant, `'a'`) is written by its spelling too
                 if: Printer\arena_place\field(arena slot) = Printer\field\group || (Printer\arena_place\field(arena slot) = Printer\field\literal && Names\arena_slot\lookup(arena slot) = 0)
-                    spelling :@KernelLmx WalkText\arena_slot_to_lmx\item(arena slot)
+                    # as toLmx writes it, where an operation is written plainly (kernel/writer.lm2): `(a + b)`, not the form of the Printer `(+: a b)`, which reads as the same graph
+                    spelled_one :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+                    spelling :@KernelLmx 0
+                    if: spelled_one != 0
+                        spelled_cells :@@ (cast: (@@) spelled_one\storage)
+                        spelled_cells[0] := slot@
+                        spelling := Writer\arena_structure\text(arena spelled_one)
                     if: spelling != 0
                         used := ReferenceText\written_at_lmx\copy(written used spelling)
                         if: used > 0U && written[used - 1U] = '\n'

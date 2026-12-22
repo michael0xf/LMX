@@ -211,17 +211,20 @@ GraphTransfer:
             return: @KernelLmx
             # a name is a canonical string: canonical shares it as it is. A name that canonical does not own is not copied
             # with its Array and its parent (the parent is the table of names of its arena): its spelling is interned in the
-            # destination, and the caller binds the new slot to that spelling
+            # destination, and the caller binds the new slot to that spelling. A composite name (`[3]int`, `@Calls\Host`) is
+            # a Structure of its parts and is copied as one, once in a session, its TYPEs and the names of its words with it
             carry:
                 fields :@TransferFields (cast: (@TransferFields) context\storage)
                 @KernelArena:
                     source := (cast: (@KernelArena) (fields\source)@)
                     destination := (cast: (@KernelArena) (fields\destination)@)
                     canonical := Types\arena_to_ref_KernelArena\canonical(source)
-                if: Records\value\type_of((cast: (@byte) named)) != Types\arena_to_ref_lmx\characters(source)
-                    return: 0
                 if: Arena\arena_address\owns_value(canonical, (cast: (@byte) named)) != 0
                     return: named
+                if: Records\value\type_of((cast: (@byte) named)) = Types\arena_to_ref_lmx\structure(source)
+                    return: (cast: (@KernelLmx) GraphTransfer\context_value\copy(context (cast: (@byte) named)))
+                if: Records\value\type_of((cast: (@byte) named)) != Types\arena_to_ref_lmx\characters(source)
+                    return: 0
                 return: Names\arena_bytes_count\intern(destination, (cast: (@char) named\storage), length(named))
             ---
         context_target:

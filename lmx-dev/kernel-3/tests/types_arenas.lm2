@@ -83,6 +83,8 @@ TypesArenas:
                 code := TypesArenas\arena_to_int\refers_to_itself(canonical)
             if: code = 0
                 code := TypesArenas\arena_to_int\sealed(canonical)
+            if: code = 0
+                code := TypesArenas\arena_to_int\composite_names(canonical)
             return: code
         # 10: after a read with its settle and after a copy, every TypeRef a walk of the graph visits is prepared or lies in that arena
         read_and_copied:
@@ -266,6 +268,43 @@ TypesArenas:
                 return: 8
             if: Ownership\arena\release(accepting) != 0
                 return: 8
+            return: 0
+        # 14: graphs whose heads are composite names, copied, the source released, print the same
+        composite_names:
+            code :int TypesArenas\arena_text_to_int\carried(canonical "[3]int: v\n")
+            if: code = 0
+                code := TypesArenas\arena_text_to_int\carried(canonical "[n]@(m)T: w\n")
+            if: code = 0
+                code := TypesArenas\arena_text_to_int\carried(canonical "x :@Calls\\Host\ny :[3]int\nz: @(2 + a)T\n")
+            return: code
+    ---
+    arena_text_to_int:
+        canonical :@KernelArena
+        text :@char
+        return: int
+        carried:
+            source :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+            into :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+            if: source = 0 || into = 0
+                return: 100
+            document :@P0Document Reader\arena_source_count\read(source text Memory\text\measure(text))
+            if: document = 0 || document\code != 0
+                return: 141
+            graph :@KernelLmx document\root
+            Parser\document\close(document)
+            before :@char GraphDump\arena_structure\print(source graph)
+            copied :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(source into graph 0)
+            if: before = 0 || copied = 0
+                return: 142
+            if: Ownership\arena\release(source) != 0
+                return: 143
+            after :@char GraphDump\arena_structure\print(into copied)
+            if: after = 0 || Memory\text\measure(before) != Memory\text\measure(after) || Memory\left_right_count\compare(before after Memory\text\measure(before)) != 0
+                return: 144
+            Memory\address\free(before)
+            Memory\address\free(after)
+            if: Ownership\arena\release(into) != 0
+                return: 145
             return: 0
     ---
     chunk_to_ulonglong:

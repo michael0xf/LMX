@@ -252,7 +252,7 @@ L1Graph:
                 return: L1Graph\pointer_head\of(arena head)
             return: L1Graph\cell_name\lookup(arena cell)
     ---
-    # a head of parts that is only leading @ signs is a complete TYPE, the untyped pointer (`@` is void *, `@@` is void **, and so on for any count of marks; the depth cap below is the writer's limit): the group after it is the
+    # a head of parts that is only leading @ signs is a complete TYPE, the untyped pointer (`@` is void *, `@@` is void **, and so on for any count of marks): the group after it is the
     # VALUE, because a count group `@(P)T` needs its base word T after it. Any other head is given back as it is, and the writers refuse it.
     pointer_head:
         arena :@KernelArena
@@ -277,13 +277,21 @@ L1Graph:
                 if: ended = 0
                     levels := levels + length(word)
                     at := at + 1U
-            if: levels = 0U || levels > 8U
+            if: levels = 0U
                 return: head
-            if: at = length(head)
-                return: Names\arena_bytes_count\intern(arena, "@@@@@@@@", levels)
-            if: at + 1U = length(head) && Printer\arena_place\field(arena @parts[at]) = Printer\field\group
-                return: Names\arena_bytes_count\intern(arena, "@@@@@@@@", levels)
-            return: head
+            if: at != length(head) && (at + 1U != length(head) || Printer\arena_place\field(arena @parts[at]) != Printer\field\group)
+                return: head
+            # the name of the run of marks, as many as the head holds
+            marked :@char (cast: (@char) Memory\count_size\allocate(levels 1U))
+            if: marked = 0
+                return: head
+            k :size_t 0U
+            while: k < levels
+                marked[k] := '@'
+                k := k + 1U
+            whole :@KernelLmx Names\arena_bytes_count\intern(arena marked levels)
+            Memory\address\free(marked)
+            return: whole
     ---
     # 1 where the cell is a single declaration of ONE cell of the clean graph: the Structure named by the variable it declares, whose first cell is the
     # head of its TYPE, `:T`, and the cells after it what it is given (the shared reader of the Builder says so); 0 for any other cell
@@ -399,10 +407,8 @@ L1Graph:
         read:
             size_t: depth := 0U
             current :@@ cell
-            while: depth < 16U
-                if: current = 0
-                    steps@ := depth
-                    return: 0
+            # every turn goes into the value of a cell of marks, down the tree
+            while: current != 0
                 name :@KernelLmx L1Graph\cell_name\lookup(arena current)
                 if: name = 0
                     steps@ := depth
@@ -441,9 +447,7 @@ L1Graph:
                 return: 0
             size_t: depth := 0U
             current :@@ cell
-            while: depth < 16U
-                if: current = 0
-                    return: 0
+            while: current != 0
                 name :@KernelLmx L1Graph\cell_name\lookup(arena current)
                 if: name = 0
                     return: 0

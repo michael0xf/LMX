@@ -97,10 +97,26 @@ Operations:
         # the table of the signs of the language, for the reader that has no walk of Binding to ask: the words, uses, priorities, directions and thresholds of the rows of
         # Expression binding_to_ref_walk make (the kind, which only the typing of Expression reads, stays 0); the count is given back; 0 where memory is short
         table:
-            signs :@ExpressionSign (cast: (@ExpressionSign) Memory\count_size\allocate(64U sizeof(ExpressionSign)))
+            # the rows are counted first (with no table), then written into a table of exactly that number
+            count@ := 0U
+            if: Operations\arena_signs_count_to_int\all(arena 0 count) != 0
+                return: 0
+            signs :@ExpressionSign (cast: (@ExpressionSign) Memory\count_size\allocate(count@ sizeof(ExpressionSign)))
             if: signs = 0
                 return: 0
             count@ := 0U
+            if: Operations\arena_signs_count_to_int\all(arena signs count) != 0
+                Memory\address\free(signs)
+                return: 0
+            return: signs
+    ---
+    arena_signs_count_to_int:
+        arena :@KernelArena
+        signs :@ExpressionSign
+        count :@size_t
+        return: int
+        # every row of the language, into signs, or counted only where signs is 0: 0, or 1 where memory is short
+        all:
             refused :int 0
             refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count ":= .: += -= *= /= %= <<= >>= &= |= ^= **= ::" Operand\uses\infix 10 1 0)
             refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "?:" Operand\uses\infix 15 1 0)
@@ -127,10 +143,7 @@ Operations:
             refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "[*] [/] [%]" Operand\uses\infix 110 0 0)
             refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "[+] [-]" Operand\uses\infix | Operand\uses\prefix 100 0 130)
             refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "[**]" Operand\uses\infix 131 1 0)
-            if: refused != 0
-                Memory\address\free(signs)
-                return: 0
-            return: signs
+            return: refused != 0
     ---
     arena_signs_count_text_uses_priority_rightward_threshold_to_int:
         arena :@KernelArena
@@ -150,15 +163,16 @@ Operations:
                 name :@KernelLmx Names\arena_bytes_count\intern(arena text + at end - at)
                 if: name = 0
                     return: 1
-                row :@ExpressionSign (signs + count@)
-                row\name := name
-                row\uses := uses
-                if: Operand\arena_name_to_int\suffix(arena name) != 0
-                    row\uses := row\uses | Operand\uses\suffix
-                row\priority := priority
-                row\rightward := rightward
-                row\threshold := threshold
-                row\kind := 0
+                if: signs != 0
+                    row :@ExpressionSign (signs + count@)
+                    row\name := name
+                    row\uses := uses
+                    if: Operand\arena_name_to_int\suffix(arena name) != 0
+                        row\uses := row\uses | Operand\uses\suffix
+                    row\priority := priority
+                    row\rightward := rightward
+                    row\threshold := threshold
+                    row\kind := 0
                 count@ := count@ + 1U
                 at := end
                 if: text[at] = ' '

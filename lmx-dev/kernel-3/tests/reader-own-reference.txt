@@ -655,7 +655,7 @@ structure fields=1
     atom "x"
 == square_with_a_word_glued_after_it_is_not_written_yet 6 14 0
 a[1]b
-REFUSED ? ?:?
+REFUSED 6 1:5
 == path_with_a_group_and_a_word_glued_after_it_is_not_written_yet 13 162 0
 S\\(1)int\\x
 structure fields=1
@@ -1802,9 +1802,11 @@ structure fields=2
   frame head="#f" body=structure fields=1
     atom "a"
   atom "y"
-== disabled_group_with_a_colon_is_not_written_yet 10 66 0
+== disabled_group_with_a_colon_is_not_written_yet 10 78 0
 #(a b): c
-REFUSED 99 1:1 form not written yet: a hash glued to what follows
+structure fields=1
+  frame head="#(a b)" body=structure fields=1
+    atom "c"
 == counted_step_is_one_composite_step 11 194 0
 a\\(i)b: y
 structure fields=1
@@ -1840,3 +1842,153 @@ structure fields=1
 == index_after_a_counted_step_is_not_written_yet 11 77 0
 a\\(i)b[0]
 REFUSED 99 1:7 form not written yet: an index after a counted step of a path
+== multiline_with_code_zero_is_written_as_it_is 16 91 0
+x: """a\0b""" y
+structure fields=1
+  frame head="x" body=structure fields=2
+    atom ""a\0b""
+    atom "y"
+== multiline_over_lines_with_code_zero_at_its_ends 22 136 0
+x: """\0a
+b\0"""
+y: 1
+structure fields=2
+  frame head="x" body=structure fields=1
+    atom ""\0a\nb\0""
+  frame head="y" body=structure fields=1
+    atom "1"
+== multiline_of_a_carriage_return_alone_is_six_quotes 12 49 0
+x: """\r"""
+REFUSED 4 1:4 unterminated multiline quoted text
+== exact_name_heads_a_path 10 135 0
+x: `a`\\b
+structure fields=1
+  frame head="x" body=structure fields=1
+    frame head="\" body=structure fields=2
+      atom "`a`"
+      atom "b"
+== exact_name_in_the_middle_of_a_path 17 166 0
+S\\`a b`\\c := 2
+structure fields=1
+  frame head=":=" body=structure fields=2
+    frame head="\" body=structure fields=3
+      atom "S"
+      atom "`a b`"
+      atom "c"
+    atom "2"
+== exact_name_under_the_address_sign_before_a_step 29 248 0
+throws: copy(@`[*]`\\throws)
+structure fields=1
+  frame head="throws" body=structure fields=1
+    frame head="copy" body=structure fields=1
+      frame head="\" body=structure fields=2
+        frame head="@" body=structure fields=1
+          atom "`[*]`"
+        atom "throws"
+== exact_name_step_with_an_index 15 197 0
+n\\`x`[0] := 1
+structure fields=1
+  frame head=":=" body=structure fields=2
+    frame head="\" body=structure fields=2
+      atom "n"
+      frame head="`x`[" body=structure fields=1
+        atom "0"
+    atom "1"
+== exact_name_with_the_dereference_after_it 8 123 0
+x: `a`@
+structure fields=1
+  frame head="x" body=structure fields=1
+    frame head="var@" body=structure fields=1
+      atom "`a`"
+== disabled_group 7 86 0
+#(a b)
+structure fields=1
+  frame head="#" body=structure fields=2
+    atom "a"
+    atom "b"
+== disabled_call_then_colon 9 96 0
+#f(a): x
+structure fields=3
+  frame head="#f" body=structure fields=1
+    atom "a"
+  atom ":"
+  atom "x"
+== disabled_square 5 74 0
+#[a]
+structure fields=1
+  frame head="#[" body=structure fields=1
+    atom "a"
+== quoted_text_glued_to_a_colon_is_not_written_yet 10 14 0
+"""u""":x
+REFUSED ? ?:?
+== spliced_line_end_keeps_the_next_lines_spaces 15 91 0
+y: "a\\
+  b" c
+structure fields=1
+  frame head="y" body=structure fields=2
+    atom ""a  b""
+    atom "c"
+== quoted_text_spliced_twice_and_the_line_goes_on 20 101 0
+f("a\\
+b\\
+c", d)
+e
+structure fields=2
+  frame head="f" body=structure fields=2
+    atom ""abc""
+    atom "d"
+  atom "e"
+== character_constant_with_a_spliced_line_end 12 88 0
+c: 'a\\
+' d
+structure fields=1
+  frame head="c" body=structure fields=2
+    atom "'a'"
+    atom "d"
+== unspliced_line_end_in_a_quoted_text_is_refused 11 64 0
+x: "ab
+cd"
+REFUSED 19 1:7 an unescaped line break before the closing quote
+== escaped_quote_does_not_close_before_the_line_end 11 64 0
+x: "a\\"
+b
+REFUSED 19 1:8 an unescaped line break before the closing quote
+== quoted_text_left_open_at_the_end_of_the_text 6 64 0
+x: "abREFUSED 19 1:7 an unescaped line break before the closing quote
+== brace_in_a_quoted_text_in_a_square_opens_no_mark 10 77 0
+["]a{" b]
+structure fields=1
+  Square structure fields=2
+    atom ""]a{""
+    atom "b"
+== brace_text_and_more_in_a_square 21 152 0
+[w: K 'h'; "]a{"  b]
+structure fields=1
+  Square structure fields=3
+    frame head="w" body=structure fields=2
+      atom "K"
+      atom "'h'"
+    atom ""]a{""
+    atom "b"
+== brace_in_a_quoted_text_before_a_word 9 45 0
+"a{b"  c
+structure fields=2
+  atom ""a{b""
+  atom "c"
+== two_quoted_braces_are_two_texts 8 45 0
+"{" "}"
+structure fields=2
+  atom ""{""
+  atom ""}""
+== authors_braces_and_mix_in_a_quoted_text 22 144 0
+x: "text{)}text{mix}"
+structure fields=1
+  frame head="x" body=structure fields=1
+    atom ""text{)}text{mix}""
+      MIX at 11 structure fields=1
+        atom "mix"
+== closing_bracket_in_a_quoted_index 10 78 0
+x["]"]: y
+structure fields=1
+  frame head="x["]"]" body=structure fields=1
+    atom "y"

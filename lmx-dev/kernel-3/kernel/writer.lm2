@@ -498,29 +498,25 @@ Writer:
             if: kind = Printer\field\disabled_group
                 form\role := Writer\role\call
             if: kind = Printer\field\frame
-                if: Writer\arena_name_to_int\disabled(arena name) != 0
-                    # a disabled Structure is a head, on a line of its own: the Reader reads no # glued to a bracket
-                    form\role := Writer\role\head
+                form\use := Writer\arena_slot_list_to_int\operation(arena slot state\signs)
+                # a unary @ over one atom adjoins it, a TYPE path is `@Calls\Host` (LMX_grammar 1120): where the table gives no use, the @ is a prefix
+                # the name of a composite head is a Structure of its parts, whose bytes are addresses and no spelling: a name is compared as the word it is
+                if: form\use = 0 && length(form\node) = 1U && Printer\arena_name_word\equals(arena name "@") != 0
+                    cells_of :@@ (cast: (@@) form\node\storage)
+                    if: Printer\arena_place\field(arena cells_of + 0U) = Printer\field\atom
+                        form\use := Writer\use\prefix
+                if: form\use != 0
+                    form\role := Writer\role\operation
+                    if: Writer\arena_name_to_int\index(arena name) != 0
+                        form\flags := form\flags | Writer\flag\index
                 else:
-                    form\use := Writer\arena_slot_list_to_int\operation(arena slot state\signs)
-                    # a unary @ over one atom adjoins it, a TYPE path is `@Calls\Host` (LMX_grammar 1120): where the table gives no use, the @ is a prefix
-                    # the name of a composite head is a Structure of its parts, whose bytes are addresses and no spelling: a name is compared as the word it is
-                    if: form\use = 0 && length(form\node) = 1U && Printer\arena_name_word\equals(arena name "@") != 0
-                        cells_of :@@ (cast: (@@) form\node\storage)
-                        if: Printer\arena_place\field(arena cells_of + 0U) = Printer\field\atom
-                            form\use := Writer\use\prefix
-                    if: form\use != 0
-                        form\role := Writer\role\operation
-                        if: Writer\arena_name_to_int\index(arena name) != 0
-                            form\flags := form\flags | Writer\flag\index
+                    if: Printer\arena_wrapper\assigned(arena slot) != 0
+                        form\role := Writer\role\assigned
                     else:
-                        if: Printer\arena_wrapper\assigned(arena slot) != 0
-                            form\role := Writer\role\assigned
+                        if: Writer\state_form_parent_to_int\alone(state parent) != 0
+                            form\role := Writer\role\head
                         else:
-                            if: Writer\state_form_parent_to_int\alone(state parent) != 0
-                                form\role := Writer\role\head
-                            else:
-                                form\role := Writer\role\call
+                            form\role := Writer\role\call
             if: form\role = 0
                 state\page\failed := Writer\failure\kind + kind
                 return
@@ -788,10 +784,6 @@ Writer:
             if: kind = Printer\field\skip && at + 1U != length(parent\node)
                 # only an operand that waits and gets nothing is written: the comma after the sign
                 state\page\failed := Writer\failure\skip
-                return
-            if: kind = Printer\field\frame && Writer\arena_name_to_int\disabled(arena state\walk\name) != 0
-                # a disabled Structure stands on a line of its own, as an operand of no operation
-                state\page\failed := Writer\failure\shape
                 return
             own :int 0
             if: kind = Printer\field\frame

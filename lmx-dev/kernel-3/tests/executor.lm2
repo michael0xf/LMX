@@ -404,7 +404,8 @@ ExecutorCheck:
         if: close_result_6 != 0
             Platform\code\exit(140)
         ---
-    # Link this entry with the Linux watchdog_join fixture to inject one join refusal.
+    # the close deferred by the watcher's OS thread, the retry, one release. A close that completes at once leaves nothing to check
+    # here: 2, the deferred close is not there
     watchdog:
         return: int
         run:
@@ -418,16 +419,13 @@ ExecutorCheck:
             parent :@KernelLmx (cast: (@KernelLmx) (fields\parent)@)
             arena :@KernelArena (cast: (@KernelArena) (fields\arena)@)
             before :size_t Clock\size_t\now()
-            # the first close ends with the disarm deferred (1) while the watcher's OS thread has not finished, or completed (0): both
-            # are right; a completed close has released the arenas, so nothing after it is read
+            # the first close ends with the disarm deferred (1) while the watcher's OS thread has not finished
             first_close :int Executor\item_to_int\close(launch)
-            if: first_close = 0
-                return: 0
             if: first_close != 1
                 return: 2
             if: (fields\state)@ != Executor\state\awaiting_watchdog || (fields\close_outcome)@ != 0
                 return: 3
-            # the stages ran once, before the refused join: the counters of the stop and of the keep are one each
+            # the stages ran once: the counters of the stop and of the keep are one each
             if: (fields\stops)@ != 1 || (fields\keeps)@ != 1
                 return: 14
             roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)

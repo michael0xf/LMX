@@ -162,7 +162,17 @@ Builder:
             else:
                 # a head that ends in a square has no base
                 if: Builder\arena_slot_to_size_t\type_square(arena @slots[i]) = 0U
-                    made := Builder\arena_word\base(arena Names\arena_slot\lookup(arena @slots[i]))
+                    # a Frame in the place of the base is a computed TYPE (LMX_grammar :850): a Frame `@` over a word is a pointer to what the word names (:745,
+                    # :1116: only the atom `@` is the TYPE `@`); over anything else, as any other Frame, it names no base here
+                    if: Printer\arena_place\field(arena slots + i) = Printer\field\frame
+                        depth :size_t 0U
+                        word :@KernelLmx Builder\arena_slot_depth_to_ref_lmx\pointed(arena slots + i @depth)
+                        if: word != 0
+                            made := Builder\arena_word\base(arena word)
+                        if: made != 0
+                            made := Builder\arena_type_count\pointers(arena made depth 0)
+                    else:
+                        made := Builder\arena_word\base(arena Names\arena_slot\lookup(arena @slots[i]))
                     if: made = 0 && structure != 0
                         made := structure
             while: i > 0U && (made != 0 || baseless != 0)
@@ -273,6 +283,11 @@ Builder:
             i :size_t 0U
             while: i < parts
                 at :@KernelLmx (cast: (@KernelLmx) slots[i])
+                # a pointer to a word, `@`[int], holds no count
+                marks :size_t 0U
+                if: Printer\arena_place\field(arena slots + i) = Printer\field\frame && Builder\arena_slot_depth_to_ref_lmx\pointed(arena slots + i @marks) != 0
+                    i := i + 1U
+                    continue
                 # (a) the extent read first: a non-zero answer is a literal by value (a number, or the number that
                 # the Reader folded: [4], [2 * 3], [2 - 2])
                 if: Printer\arena_place\field(arena slots + i) = Printer\field\square && Builder\arena_square_refusal\refusal(arena at) != 0
@@ -368,6 +383,25 @@ Builder:
                 status@ := SquareParts\status\allocation
                 return: 0
             return: Builder\arena_head_status_to_ref_lmx\classify(arena head status (cast: (@@) marker) slot)
+    ---
+    arena_slot_depth_to_ref_lmx:
+        arena :@KernelArena
+        slot :@@
+        depth :@size_t
+        return: @KernelLmx
+        # the word under the Frames `@` at slot, with their number through depth; 0 where the slot is no such chain over a word
+        pointed:
+            depth@ := 0U
+            at :@@ slot
+            while: Printer\arena_place\field(arena at) = Printer\field\frame
+                body :@KernelLmx (cast: (@KernelLmx) at@)
+                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena at) "@") = 0 || length(body) != 1U
+                    return: 0
+                depth@ := depth@ + 1U
+                at := (cast: (@@) body\storage)
+            if: depth@ = 0U || Printer\arena_place\field(arena at) != Printer\field\atom
+                return: 0
+            return: Names\arena_slot\lookup(arena at)
     ---
     arena_slot_to_size_t:
         arena :@KernelArena

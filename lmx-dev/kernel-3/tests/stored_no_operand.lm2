@@ -7,5 +7,12 @@ StoredMissing:
         take:
             return: a +
     return: int
+    known:
+        return: int
+        give:
+            return: 4
     run:
+        # the body above is stored data that nothing calls; the reached method gives a value, and the case looks at it
+        if: StoredMissing\known\give() != 4
+            return: 1
         return: 0

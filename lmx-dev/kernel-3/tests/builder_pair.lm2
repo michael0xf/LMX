@@ -61,6 +61,26 @@ BuilderPairCheck:
         slots := (cast: (@@) root\storage)
         if: (cast: (@char) slots[1])@ != 'a' || Names\arena_slot\lookup(arena @slots[2]) != Names\arena_bytes_count\intern(arena "p" 1U)
             return: 41
+        # a computed TYPE that begins with `@` (LMX_grammar :745, :850, :1116): a pointer to what is no system word stays the kept declaration, its TYPE the Frame as
+        # read, and is never the TYPE `@` itself; over a system word it is the record of that pointer
+        root := BuilderPairCheck\arena_source\built(arena "x :@a[1] 0\n")
+        if: root = 0 || length(root) != 1U
+            return: 130
+        slots := (cast: (@@) root\storage)
+        computed_declared :@KernelLmx 0
+        computed_head :@KernelLmx Builder\arena_structure_index_declared_to_ref_lmx\head(arena root 0U @computed_declared)
+        if: computed_head = 0 || computed_declared != Names\arena_bytes_count\intern(arena "x" 1U) || length((cast: (@KernelLmx) slots[0])) != 3U
+            return: 131
+        root := BuilderPairCheck\arena_source\built(arena "x :@S\\M 0\n")
+        if: root = 0 || length(root) != 1U || Builder\arena_structure_index_declared_to_ref_lmx\head(arena root 0U @computed_declared) = 0
+            return: 132
+        root := BuilderPairCheck\arena_source\built(arena "x :@int 5\n")
+        if: root = 0 || length(root) != 1U
+            return: 133
+        slots := (cast: (@@) root\storage)
+        pointer_int :@KernelLmx Builder\arena_type_count\pointers(arena Literal\arena_spelled\system(arena "int") 1U 0)
+        if: Names\arena_slot\lookup(arena @slots[0]) != Names\arena_bytes_count\intern(arena "x" 1U) || Records\value\type_of((cast: (@byte) slots[0])) != pointer_int
+            return: 134
         # LMX_semantics :209: written integers keep low bits at their declared place.
         root := BuilderPairCheck\arena_source\built(arena "s :short 32768\nc :char 300\ni :int 0x80000000\nu :uint -1\n")
         if: root = 0 || length(root) != 4U

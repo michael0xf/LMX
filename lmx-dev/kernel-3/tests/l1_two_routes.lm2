@@ -359,9 +359,19 @@ L1TwoRoutes:
                 return: 0
             held_a :@KernelLmx a@
             held_b :@KernelLmx b@
-            if: length(held_a) = length(held_b)
-                return: 0
-            return: 1
+            if: length(held_a) != length(held_b)
+                return: 1
+            # equal counts: the texts decide, cell by cell, through the names of the cells compared byte by byte
+            sa :@@ (cast: (@@) held_a\storage)
+            sb :@@ (cast: (@@) held_b\storage)
+            k :size_t 0U
+            while: k < length(held_a)
+                na :@KernelLmx Names\arena_slot\lookup(arena sa + k)
+                nb :@KernelLmx Names\arena_slot\lookup(arena sb + k)
+                if: na = 0 || nb = 0 || L1TwoRoutes\arena_lmx_lmx_to_int\equal(arena na nb) = 0
+                    return: 1
+                k := k + 1U
+            return: 0
     ---
     # whether a name is a colon and then @ signs alone: the head of the TYPE of a bare pointer as the one Reader writes it
     arena_lmx_to_int:

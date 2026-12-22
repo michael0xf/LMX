@@ -1,0 +1,26 @@
+# `S\(number)field` selects the zero-based occurrence among the same-named fields of the owner (LMX_grammar :1095)
+Occurrences:
+    import: @layout
+    S:
+        x :int 10
+        x :int 20
+        T:
+            n :int 5
+        T:
+            n :int 6
+        noop:
+            return: int
+            take:
+                return: 0
+    return: int
+    run:
+        if: S\(0)x != 10
+            return: 1
+        if: S\(1)x != 20
+            return: 2
+        S\(1)x := 30
+        if: S\(1)x != 30 || S\(0)x != 10
+            return: 3
+        if: S\(1)T\n != 6 || S\(0)T\n != 5
+            return: 4
+        return: 0

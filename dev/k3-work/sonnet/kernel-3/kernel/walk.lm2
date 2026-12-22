@@ -1961,6 +1961,7 @@ Walk:
                     if: LowerOut\text_char_to_int\put(text '\n') != 0
                         return: 2
                     return: 0
+                state\wanted := name
                 return: Walk\state_form_to_int\note(state "statement_word")
             if: field = Printer\field\record
                 # a text of the root that is held as an Array of characters (the comments of a file) is no statement of the code of the root

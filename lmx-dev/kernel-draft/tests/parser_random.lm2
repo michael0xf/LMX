@@ -602,7 +602,7 @@ ParserRandomCheck:
                     dump_str\add("atom \":=\"\n")
                     dump_indent\add(1U)
                     dump_str\add("atom \"base\"\n")
-                    text_str\add("x := 1\nradix@ := base\n")
+                    text_str\add("x := 1\n\\radix := base\n")
                 if: which = 2U
                     dump_str\add("structure fields=5\n")
                     dump_indent\add(1U)
@@ -2221,13 +2221,13 @@ ParserRandomCheck:
                             text_str\add("\\\\")
                         if: code = 9U
                             text_used := at_r
-                            text_str\add("t@")
+                            text_str\add("\\t")
                         if: code = 10U
                             text_used := at_r
-                            text_str\add("n@")
+                            text_str\add("\\n")
                         if: code = 13U
                             text_used := at_r
-                            text_str\add("r@")
+                            text_str\add("\\r")
                     index := index + 1U
                 text_str\add("\"")
         ---
@@ -2253,7 +2253,7 @@ ParserRandomCheck:
                     escape_value := o1 * 64U + o2 * 8U + o3
                 if: form = 1U
                     size_t: x1 := pick\value(8U), x2 := pick\value(16U)
-                    text_str\add("x@")
+                    text_str\add("\\x")
                     text_byte\add((cast: (char) (48U + x1)))
                     if: x2 < 10U
                         text_byte\add((cast: (char) (48U + x2)))
@@ -2266,30 +2266,30 @@ ParserRandomCheck:
                 if: form = 2U
                     which_u :size_t pick\value(3U)
                     if: which_u = 0U
-                        text_str\add("u00E9@")
+                        text_str\add("\\u00E9")
                         escape_value := 233U
                     if: which_u = 1U
-                        text_str\add("u03bb@")
+                        text_str\add("\\u03bb")
                         escape_value := 955U
                     if: which_u = 2U
-                        text_str\add("u20AC@")
+                        text_str\add("\\u20AC")
                         escape_value := 8364U
                 if: form = 3U
-                    text_str\add("U0001F600@")
+                    text_str\add("\\U0001F600")
                     escape_value := 128512U
                 if: form = 4U
                     simple :size_t pick\value(6U)
                     if: simple = 0U
-                        text_str\add("a@")
+                        text_str\add("\\a")
                         escape_value := 7U
                     if: simple = 1U
-                        text_str\add("b@")
+                        text_str\add("\\b")
                         escape_value := 8U
                     if: simple = 2U
-                        text_str\add("f@")
+                        text_str\add("\\f")
                         escape_value := 12U
                     if: simple = 3U
-                        text_str\add("v@")
+                        text_str\add("\\v")
                         escape_value := 11U
                     if: simple = 4U
                         text_str\add("\\?")
@@ -2524,7 +2524,7 @@ ParserRandomCheck:
                     if: refused_graph != 0
                         report\run(8U, "a source the grammar refuses is accepted", "", 0)
                         return
-                    expected_refusal :@P0Document Parser\arena_source_count\parse(arena, text, text_used)
+                    expected_refusal :@P0Document Reader\arena_source_count\read(arena, text, text_used)
                     kinds[9] := kinds[9] + 1U
                     if: expected_refusal != 0
                         expected_code :size_t (cast: (size_t) expected_refusal\code)
@@ -2534,12 +2534,20 @@ ParserRandomCheck:
                     return
                 graph :@KernelLmx sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena, text, text_used)))
                 if: graph = 0
-                    refusal :@P0Document Parser\arena_source_count\parse(arena, text, text_used)
+                    refusal :@P0Document Reader\arena_source_count\read(arena, text, text_used)
                     report\run(0U, "the parser refuses a generated source", "", refusal)
                     Parser\document\close(refusal)
                     return
                 actual :@char GraphDump\arena_structure\print(arena, graph)
                 if: Memory\left_right\compare(dump, actual) != 0
+                    # diagnostic: one block per graph-dump mismatch, in the reader check's form (expected: / read:)
+                    Platform\text\line("@@MISMATCH")
+                    Platform\text_code\line("family" (cast: (int) current_family))
+                    Platform\text\line("expected:")
+                    Platform\text\line(dump)
+                    Platform\text\line("read:")
+                    Platform\text\line(actual)
+                    Platform\text\line("@@END")
                     report\run(1U, "the graph dump differs", actual, 0)
                     Memory\address\free(actual)
                     return
@@ -2565,7 +2573,7 @@ ParserRandomCheck:
                     rec_at := rec_at + needle_count + 1U
                 again :@KernelLmx sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena, (cast: (@char) printed\storage), length(printed))))
                 if: again = 0
-                    printed_refusal :@P0Document Parser\arena_source_count\parse(arena, (cast: (@char) printed\storage), length(printed))
+                    printed_refusal :@P0Document Reader\arena_source_count\read(arena, (cast: (@char) printed\storage), length(printed))
                     printed_copy :@char slice_copy\make(printed_text, 0U, printed_count)
                     report\run(3U, "the printed text is refused", printed_copy, printed_refusal)
                     Memory\address\free(printed_copy)

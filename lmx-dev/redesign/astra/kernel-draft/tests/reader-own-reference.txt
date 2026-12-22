@@ -1227,3 +1227,8 @@ structure fields=1
     structure fields=1
       atom "2"
     atom "int"
+== colon_14_type_T 5 74 0
+x :T
+structure fields=1
+  frame head="x" body=structure fields=1
+    atom ":T"

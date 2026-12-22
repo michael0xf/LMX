@@ -213,13 +213,13 @@ db81bf05 f57fcd35 tests/parser/current/depth_short_plus_refused.lmx
 75f8863f 465e3e0f tests/parser/current/depth_short_power_assign_refused.lmx
 7a5e2272 27f959c5 tests/parser/current/depth_short_power_refused.lmx
 1ec2c20d 9fb4a385 tests/parser/current/depth_short_square_group_refused.lmx
-d7405e70 7f77193a tests/parser/current/disabled_balanced_forms.lmx
-e58302a2 a1a8d7e9 tests/parser/current/disabled_lost_brace.lmx
-22dbe8c2 a1a8d7e9 tests/parser/current/disabled_lost_bracket.lmx
-53e6a62d 1d67e3ff tests/parser/current/disabled_lost_bracket_in_call.lmx
-7c52a79e d80da339 tests/parser/current/disabled_lost_paren.lmx
-51703408 a552ed4f tests/parser/current/disabled_lost_paren_in_bracket_form.lmx
-6df41924 534eb0e8 tests/parser/current/disabled_mark_comment.lmx
+2e2d1f8e 97f855f1 tests/parser/current/disabled_balanced_forms.lmx
+46b55f54 7e7d7826 tests/parser/current/disabled_lost_brace.lmx
+8688ae74 7e7d7826 tests/parser/current/disabled_lost_bracket.lmx
+933da407 a4fcef48 tests/parser/current/disabled_lost_bracket_in_call.lmx
+b51b47c8 8a3ce9b6 tests/parser/current/disabled_lost_paren.lmx
+eda48fde eef61db4 tests/parser/current/disabled_lost_paren_in_bracket_form.lmx
+a50d194a 51380723 tests/parser/current/disabled_mark_comment.lmx
 147bcc10 71abe54f tests/parser/current/dot_five_after_indent.lmx
 70b28020 d43d78e2 tests/parser/current/dot_five_exponent.lmx
 5b9848ac 69775d8b tests/parser/current/dot_five_level_one.lmx
@@ -296,7 +296,7 @@ aff7c30a 2cb1b00a tests/parser/current/group_bracket_two_level_drop_refused.lmx
 a40d6021 74af1e6c tests/parser/current/group_closing_on_content_line.lmx
 a2d170c2 b508662a tests/parser/current/group_comment_lines.lmx
 363e7be8 b6d52a2a tests/parser/current/group_deeper_line_is_structure.lmx
-2703dbfd 8309fccb tests/parser/current/group_disabled_item.lmx
+47648d19 9284d100 tests/parser/current/group_disabled_item.lmx
 1a53eab6 65cdd836 tests/parser/current/group_dot_after_indent_is_atom.lmx
 c3f48d74 142bd076 tests/parser/current/group_expect_after_closed_frame.lmx
 68ee9e1e 496dffe7 tests/parser/current/group_in_mark.lmx
@@ -625,8 +625,8 @@ bbb67967 920f5279 tests/parser/current/parenthesis_fence_closes_empty_block.lmx
 eb0c5538 50c8b1f7 tests/parser/current/parenthesis_fence_opens_structure.lmx
 f1fa4964 5adf47e8 tests/parser/current/parenthesis_fence_trailing_text_refused.lmx
 c440cb72 b4b66977 tests/parser/current/parenthesis_until_closes_loop.lmx
-e2346cef c0a91e0b tests/parser/current/parts_constructs.lmx
-8a133947 3d819119 tests/parser/current/parts_disabled_long.lmx
+08bbe991 2e87411b tests/parser/current/parts_constructs.lmx
+77cb3215 ac98a6cc tests/parser/current/parts_disabled_long.lmx
 89694f49 c94d0d4d tests/parser/current/parts_dotted_prefix.lmx
 811c9dc5 811c9dc5 tests/parser/current/parts_empty.lmx
 dcf153ce ea41ccd4 tests/parser/current/parts_marks_multiline.lmx
@@ -635,7 +635,7 @@ dcf153ce ea41ccd4 tests/parser/current/parts_marks_multiline.lmx
 ad24cfdf a8545da1 tests/parser/current/parts_split_dotted_prefix.lmx
 983a46a2 2a7fd243 tests/parser/current/parts_tokens.lmx
 d89d7b23 42ad0a5d tests/parser/current/parts_unclosed_paren.lmx
-f7134397 566cfe07 tests/parser/current/parts_unterminated_disabled.lmx
+f5535981 6ee5e2d7 tests/parser/current/parts_unterminated_disabled.lmx
 6722f79c 5316ac42 tests/parser/current/parts_unterminated_fence.lmx
 340cdec4 1053f122 tests/parser/current/path_head_bare_return_is_item.lmx
 122cf72c efa8c2c8 tests/parser/current/path_head_value_return_is_item.lmx
@@ -957,7 +957,7 @@ f7d483d5 70e55531 tests/parser/current/string_mark_backslash_brace.lmx
 9b46c05d c6b9af09 tests/parser/current/string_mark_c_prefix.lmx
 74fcb527 bcbfe28e tests/parser/current/string_mark_character_number.lmx
 054b66ee 13d0f8c2 tests/parser/current/string_mark_comment.lmx
-7c66341c b22d0855 tests/parser/current/string_mark_disabled_item.lmx
+39980be2 0b93f442 tests/parser/current/string_mark_disabled_item.lmx
 d259a94a 3e45d150 tests/parser/current/string_mark_empty.lmx
 73693a4e 848e3320 tests/parser/current/string_mark_error_passed_whole.lmx
 b043fcb5 ef302e08 tests/parser/current/string_mark_in_group.lmx
@@ -1089,7 +1089,7 @@ b9042f35 91e0b76e tests/parser/current/t236_c11_cast_const_c_type.lmx
 2f3613ff 706799fa tests/parser/current/t236_d03_empty_base.lmx
 4852f5bc dff2311a tests/parser/current/t236_d04_primitive_head.lmx
 9ab69689 aa72b920 tests/parser/current/t236_d05_address_prefix.lmx
-40640bfc 8c8fea8a tests/parser/current/t236_d06_inactive_array.lmx
+28c12d98 d89f6dda tests/parser/current/t236_d06_inactive_array.lmx
 12b41dd6 ec561459 tests/parser/current/t236_d07_mix_mark.lmx
 16642841 b7f59ddd tests/parser/current/t236_d08_assign_head.lmx
 c718893b b65360a3 tests/parser/current/t236_d09_compact_head.lmx
@@ -1129,7 +1129,7 @@ f4eab566 6bffb531 tests/parser/current/t236_q08_c_head_whole.lmx
 a3bc27fe 9496dd86 tests/parser/current/t237_a09_flags_compact.lmx
 0572ecef c416ed1f tests/parser/current/t237_a10_flags_lowered_place.lmx
 09ea6403 1646427c tests/parser/current/t237_a11_flags_lowered_sizeof_bare.lmx
-603c9e33 4bea1559 tests/parser/current/t237_a13_flags_inactive.lmx
+78ec182a 6f98b0f6 tests/parser/current/t237_a13_flags_inactive.lmx
 1f3d4c5e 6ff96b5f tests/parser/current/t237_a14_flags_mark.lmx
 795f1a98 89176362 tests/parser/current/value_return_after_blank_is_item.lmx
 c5b12554 6d2402a5 tests/parser/current/value_return_after_end_inside_named.lmx

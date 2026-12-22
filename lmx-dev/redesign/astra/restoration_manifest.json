@@ -2513,7 +2513,7 @@
       "target": "lmx-dev/kernel-3/tests/lexer-reference.txt",
       "sourceSha256": "6fb4d860edd660ce6c0589b1d149999a33b865ae1ebc7ecfa3bd45da8b7a8a90",
       "action": "copied_for_migration",
-      "activeSha256": "092709d42b703cbbf1bde4788987054bdeea3883dd58ed9a213aa82a604e7d2f",
+      "activeSha256": "435f86396cdf74acb84f4da77c8f71c9780e3a38ae8e6bb9c864296685045faf",
       "activeDiffersFromArchive": false
     },
     {
@@ -2593,7 +2593,7 @@
       "target": "lmx-dev/kernel-3/tests/parser-set-reference.txt",
       "sourceSha256": "61e103cfeb76105a9758c19e49e74c7cccc5b84a140fc3119de03ea8512eff32",
       "action": "copied_for_migration",
-      "activeSha256": "aff126f5ea252fcb3684eee19c3cc7a4db9d9e3750db2760dd0b4c220ca79c24",
+      "activeSha256": "5aa130fccb540a79eb9e034df31a7f681f749b790dc5cc0df3b10686ebd532b3",
       "activeDiffersFromArchive": true
     },
     {
@@ -2633,7 +2633,7 @@
       "target": "lmx-dev/kernel-3/tests/parser_random.lm2",
       "sourceSha256": "a83ca4395e6dab5dc8ae12f1eb315b0a123899eead197988e0dbdecaf82df40a",
       "action": "copied_for_migration",
-      "activeSha256": "63b637962c96ee046fe44fbe62494990f8f6770260ba9983629228cb2b1785c0",
+      "activeSha256": "877a3a7645f112f8ef7aac4f31678a396f0f8168197deae306928b49059986af",
       "activeDiffersFromArchive": true
     },
     {
@@ -3665,7 +3665,7 @@
       "target": "lmx-dev/kernel-draft/tests/lexer-reference.txt",
       "sourceSha256": "657e869e00ac8d84b99e17992b49c578b4dd2d8991e617de06b5262e51f9f480",
       "action": "copied_for_migration",
-      "activeSha256": "092709d42b703cbbf1bde4788987054bdeea3883dd58ed9a213aa82a604e7d2f",
+      "activeSha256": "435f86396cdf74acb84f4da77c8f71c9780e3a38ae8e6bb9c864296685045faf",
       "activeDiffersFromArchive": true
     },
     {
@@ -3745,7 +3745,7 @@
       "target": "lmx-dev/kernel-draft/tests/parser-set-reference.txt",
       "sourceSha256": "61e103cfeb76105a9758c19e49e74c7cccc5b84a140fc3119de03ea8512eff32",
       "action": "copied_for_migration",
-      "activeSha256": "aff126f5ea252fcb3684eee19c3cc7a4db9d9e3750db2760dd0b4c220ca79c24",
+      "activeSha256": "5aa130fccb540a79eb9e034df31a7f681f749b790dc5cc0df3b10686ebd532b3",
       "activeDiffersFromArchive": true
     },
     {
@@ -3793,7 +3793,7 @@
       "target": "lmx-dev/kernel-draft/tests/parser_random.lm2",
       "sourceSha256": "432027be4be28395cc9c395e1abb422fbee44c1d1d59898afcdb657bdf8fdd28",
       "action": "copied_for_migration",
-      "activeSha256": "63b637962c96ee046fe44fbe62494990f8f6770260ba9983629228cb2b1785c0",
+      "activeSha256": "877a3a7645f112f8ef7aac4f31678a396f0f8168197deae306928b49059986af",
       "activeDiffersFromArchive": true
     },
     {
@@ -4921,7 +4921,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/lexer-reference.txt",
       "sourceSha256": "6fb4d860edd660ce6c0589b1d149999a33b865ae1ebc7ecfa3bd45da8b7a8a90",
       "action": "copied_for_migration",
-      "activeSha256": "092709d42b703cbbf1bde4788987054bdeea3883dd58ed9a213aa82a604e7d2f",
+      "activeSha256": "435f86396cdf74acb84f4da77c8f71c9780e3a38ae8e6bb9c864296685045faf",
       "activeDiffersFromArchive": false
     },
     {
@@ -5001,7 +5001,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/parser-set-reference.txt",
       "sourceSha256": "61e103cfeb76105a9758c19e49e74c7cccc5b84a140fc3119de03ea8512eff32",
       "action": "copied_for_migration",
-      "activeSha256": "aff126f5ea252fcb3684eee19c3cc7a4db9d9e3750db2760dd0b4c220ca79c24",
+      "activeSha256": "5aa130fccb540a79eb9e034df31a7f681f749b790dc5cc0df3b10686ebd532b3",
       "activeDiffersFromArchive": true
     },
     {
@@ -5049,7 +5049,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/parser_random.lm2",
       "sourceSha256": "a83ca4395e6dab5dc8ae12f1eb315b0a123899eead197988e0dbdecaf82df40a",
       "action": "copied_for_migration",
-      "activeSha256": "63b637962c96ee046fe44fbe62494990f8f6770260ba9983629228cb2b1785c0",
+      "activeSha256": "877a3a7645f112f8ef7aac4f31678a396f0f8168197deae306928b49059986af",
       "activeDiffersFromArchive": true
     },
     {

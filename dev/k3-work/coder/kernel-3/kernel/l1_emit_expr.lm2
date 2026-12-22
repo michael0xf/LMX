@@ -379,6 +379,11 @@ L1EmitExpr:
                     if: tls_place\write(word_text word_size) != 0
                         return: 1
                     return: operand_done\mark(was_deref)
+            # a name that stands in a cell of the arena (`lm_cells:`) is read, written and addressed through it
+            if: operations\cells != 0 && L1EmitExpr\arena_list_chars_count_to_int\celled(arena operations\cells chars n) != 0
+                if: word\add("(*lm_rc_") != 0 || bytes\add(chars n) != 0 || word\add(")") != 0
+                    return: 1
+                return: operand_done\mark(was_deref)
             spelled :@char L1Text\ctype\of(word_text word_size)
             if: spelled != 0
                 word\add(spelled)
@@ -420,7 +425,26 @@ L1EmitExpr:
                         return: refusal\refuse(rule\call_place(), name)
                     return: tls_place\write(symbol count)
                 return: bytes\add(symbol count)
+            # a name that stands in a cell of the arena (`lm_cells:`) is read and written through it
+            if: operations\cells != 0 && L1EmitExpr\arena_list_chars_count_to_int\celled(arena operations\cells chars n) != 0
+                return: word\add("(*lm_rc_") != 0 || bytes\add(chars n) != 0 || word\add(")") != 0
             return: bytes\add(chars n)
+    ---
+    arena_list_chars_count_to_int:
+        arena :@KernelArena
+        list :@KernelLmx
+        chars :@char
+        count :size_t
+        return: int
+        # whether a name stands among those of the list
+        celled:
+            at :size_t 0U
+            while: at < L1Graph\slots\count(list)
+                name :@KernelLmx L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(list at))
+                if: name != 0 && length(name) = count && Memory\left_right_count\compare((cast: (@char) name\storage) chars count) = 0
+                    return: 1
+                at := at + 1U
+            return: 0
     ---
     # a text or a character constant as a C literal of the same bytes (L1_spec section 22): a value of the characters type is a
     # text, of its Array of bytes; a value of the quoted type is a character constant, of its one char (its value 1)

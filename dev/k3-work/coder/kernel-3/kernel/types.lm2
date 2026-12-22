@@ -639,6 +639,13 @@ Types:
             canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
             if: canonical = 0
                 return: 0
+            # the spelling table of the canonical arena, made at its start and read here without a write, holds the spelling of each of
+            # its names, the names of the system TYPEs among them: a spelling it does not hold names no system TYPE, so the 33 names are
+            # not searched for it. Where the arena has no table of spellings yet, the search below decides: no table and no such text
+            # are two different answers
+            spellings :@KernelNameIndex Names\arena_spellings\held(canonical)
+            if: spellings != 0 && Names\name_index_text\find(spellings spelled count) = 0
+                return: 0
             roots :@KernelRootFields (cast: (@KernelRootFields) canonical\root\storage)
             types :@KernelLmx roots\types
             if: types = 0
@@ -1090,13 +1097,22 @@ Types:
             short_value :ushort (cast: (ushort) bits)
             int_value :uint (cast: (uint) bits)
             if: width = sizeof(uchar)
-                return: Records\arena_description_source\write(arena type @byte_value)
+                return: (cast: (@byte) Types\arena_type_byte_to_ref_lmx\record(arena type byte_value))
             if: width = sizeof(ushort)
                 return: Records\arena_description_source\write(arena type @short_value)
             if: width = sizeof(uint)
                 return: Records\arena_description_source\write(arena type @int_value)
             return: Records\arena_description_source\write(arena type @bits)
     ---
+    arena_type_byte_to_ref_lmx:
+        arena :@KernelArena
+        type :@KernelLmx
+        value :uchar
+        return: @KernelLmx
+        # `@value` stands here, where the result is of another TYPE (returned local storage): the record needs no cell
+        record:
+            return: (cast: (@KernelLmx) Records\arena_description_source\write(arena type @value))
+        ---
     arena_type_record_negate:
         arena :@KernelArena
         type :@KernelLmx

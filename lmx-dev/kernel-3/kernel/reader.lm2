@@ -1942,8 +1942,9 @@ Reader:
                     outcome := Operations\list_to_int\colon(ops)
                     if: outcome = 0
                         Reader\state_ops_at_to_int\parted(state ops at)
-                    # in a free square a colon that closes no question mark is the separator, an atom (LMX_grammar 5.2)
-                    if: outcome = 5 && state\open\kind = Reader\kind\bracket && state\open\closer = ']'
+                    # a colon that closes no question mark heads nothing and is the separator, an atom (LMX_grammar :1006, 5.2); after a conditional it is one too many
+                    # (TERNARY_AND_SLICES :43)
+                    if: outcome = 5 && Operations\list_to_int\conditional(ops) = 0
                         state\at := past
                         return: Reader\state_at_past_to_int\word(state at past)
             else:
@@ -1954,7 +1955,8 @@ Reader:
                     use := 2
                 # infix needs a left operand (grammar 3.2): after an opening bracket, a separator, a colon or at the start there is none
                 if: behind = 0 && ahead = 0
-                    if: Reader\text_index_stop_to_int\left_operand(text at stop) != 0 && ops\last != 0 && ops\waiting = 0
+                    # (a colon that heads nothing is an operand itself: it is the last one read, where the text alone would take it for an opener)
+                    if: (Reader\text_index_stop_to_int\left_operand(text at stop) != 0 || Reader\state_at_to_int\after_colon(state at) != 0) && ops\last != 0 && ops\waiting = 0
                         use := 3
                     else:
                         # with nothing on its left it is the operation with that position skipped, where something follows it on its line
@@ -2304,7 +2306,7 @@ Reader:
                     while: before > 0U && Text\value\is_horizontal_space(text[before - 1U]) != 0
                         before := before - 1U
                     # (LMX_grammar :433: a dot after indentation spaces is an ordinary `.` atom; the dots that set levels stand at the start of their line)
-                    if: before < at && (before = 0U || text[before - 1U] != '.') && (at + 1U >= stop || Text\value\is_line_break(text[at + 1U]) != 0 || Text\value\is_field_space(text[at + 1U]) != 0 || text[at + 1U] = '{' || text[at + 1U] = ',' || text[at + 1U] = ';' || text[at + 1U] = ')' || text[at + 1U] = ']' || text[at + 1U] = '}')
+                    if: before < at && (at + 1U >= stop || Text\value\is_line_break(text[at + 1U]) != 0 || Text\value\is_field_space(text[at + 1U]) != 0 || text[at + 1U] = '{' || text[at + 1U] = ',' || text[at + 1U] = ';' || text[at + 1U] = ')' || text[at + 1U] = ']' || text[at + 1U] = '}')
                         state\at := at + 1U
                         if: Reader\state_at_past_to_int\word(state at at + 1U) != 0
                             return: 1
@@ -2340,7 +2342,7 @@ Reader:
             if: past < stop && text[past] = ':' && (past + 1U >= stop || (text[past + 1U] != ':' && text[past + 1U] != '='))
                 if: number != 0
                     if: state\open\square = 0
-                        return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a number that heads a Frame")
+                        return: Reader\state_at_past_to_int\unheaded(state at past)
                     # in a square a number is never a head: its colon is a separator, an atom (grammar 5.5.1)
                     state\at := past
                     return: Reader\state_at_past_to_int\word(state at past)
@@ -2366,6 +2368,12 @@ Reader:
         return: int
         # 1 where what follows the group of the depth dot at `at` is an operation: a sign, a square operation or a call; 1 also where the group goes on past its
         # line, whose reader sees what follows
+        after_colon:
+            # 1 where the nearest byte before `at`, spaces apart, is a colon
+            k :size_t at
+            while: k > 0U && Text\value\is_horizontal_space(state\text[k - 1U]) != 0
+                k := k - 1U
+            return: (cast: (int) (k > 0U && state\text[k - 1U] = ':'))
         followed:
             # 1 where a field stands on the line after `at`: not the line's end, a closer, a separator or a comment
             text :@char state\text
@@ -3171,7 +3179,12 @@ Reader:
                 return: outcome
             if: state\open\square = 0 && past < stop && text[past] = ':' && (past + 1U >= stop || (text[past + 1U] != ':' && text[past + 1U] != '='))
                 if: number != 0
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a number that heads a Frame")
+                    state\text := buffer
+                    number_made :int Reader\state_at_past_to_int\word(state 0U have)
+                    state\text := text
+                    if: number_made != 0
+                        return: number_made
+                    return: Reader\state_at_past_to_int\separating(state past past + 1U)
                 head :@KernelLmx Names\arena_bytes_count\intern(state\arena buffer have)
                 if: head = 0
                     return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
@@ -3333,6 +3346,20 @@ Reader:
             list\opened := past
             state\at := past + 1U
             return: 0
+        # a number is never a head (LMX_grammar :1006): the number is a field and the colon after it is the next one
+        unheaded:
+            made :int Reader\state_at_past_to_int\word(state at past)
+            if: made != 0
+                return: made
+            return: Reader\state_at_past_to_int\separating(state past past + 1U)
+        # the colon from at to past, an atom; where a question mark waits it is the conditional's and may not be glued
+        separating:
+            if: state\open\ops\ask_count != 0U
+                return: Reader\state_code_at_message\refuse(state 207 at "a question mark needs its own colon, both spaced")
+            made :int Reader\state_at_past_to_int\word(state at past)
+            if: made = 0
+                state\at := past
+            return: made
         # One written word, as a field of the list on top: its record, given to the list. A number stays as written, a record of literal_spelling that holds its digits, wherever it is an operand:
         # its TYPE is the operation's or the place's to give, so that a precision that only the operation can choose is not lost (01-LMX-rules 3, "a number in an expression and the ready field";
         # 03 numeric operand). A single declaration `x :T value` that its TYPE admits is settled into the record of its value as its list closes. What needs no operation is typed as it is read: a

@@ -287,6 +287,16 @@ Operations:
             list\waiting := above
             list\slot := 2U
             return: 0
+        # 1 where the place the reading stands at is inside a conditional
+        conditional:
+            above :@KernelLmx list\waiting
+            if: above = 0
+                above := list\holder
+            while: above != 0
+                if: Operations\list_node_to_int\usage(list above) = 4
+                    return: 1
+                above := above\parent
+            return: 0
         # the step of a path goes on the path the last operand is: the path grows by a position, in a Structure of its own that takes its place, and the empty
         # operand waits at the new position. Paths are short, and the one it replaces is left to the arena
         extend:

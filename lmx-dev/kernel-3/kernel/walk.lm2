@@ -3341,6 +3341,34 @@ Walk:
                 return: 2
             state\found := type
             return: 1
+        # why the node has no TYPE: 1 a sign writes or takes the address of what is no place (a number, or `@x` on the left of an assignment), anywhere in the node; 2 the node is a sign of one operand over a
+        # word; 0 anything else
+        untyped:
+            arena :@KernelArena state\arena
+            if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                return: 0
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: name = 0 || length(holder) = 0U || Operations\list_name_to_ref_sign\row(state\ops name) = 0
+                return: 0
+            operands :@@ (cast: (@@) holder\storage)
+            use :int Operations\list_node_to_int\usage(state\ops holder)
+            writes :int (cast: (int) (Walk\lmx_text_to_int\among(name "++ -- var++ var-- ++var --var := += -= *= /= %= &= |= ^= <<= >>=") != 0 || (use = 2 && Walk\lmx_text_to_int\among(name "@") != 0)))
+            if: writes != 0
+                # a word that begins as a number is one, whatever the cell it stands in
+                kind :int Printer\arena_place\field(arena operands)
+                if: kind = Printer\field\literal || Walk\state_slot_to_int\spelled(state operands) != 0
+                    return: 1
+                if: kind = Printer\field\frame && length(holder) > 1U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands) "@") != 0
+                    return: 1
+            at :size_t 0U
+            while: at < length(holder)
+                if: Walk\state_slot_to_int\untyped(state operands + at) = 1
+                    return: 1
+                at := at + 1U
+            if: use = 2 && length(holder) = 1U && Printer\arena_place\field(arena operands) = Printer\field\atom && writes = 0
+                return: 2
+            return: 0
         # whether the cell at slot is callable: a Frame that is no sign, no door, no word of a statement and no block that declares (a head that is a TYPE of the system)
         callable:
             arena :@KernelArena state\arena
@@ -6977,7 +7005,7 @@ Walk:
                 at := at + 1U
             return: 0
         # whether the node can be written at all: the TYPE walk must give it a TYPE, which an operation whose operands C does not allow has not, nor has an operation over an operand that has none (its
-        # text is refused: `no TYPE by the rules`); 0 where it has one; 1 where it has none or holds a form that is not written yet, which state form says
+        # text is not written, and why is told below); 0 where it has one; 1 where it has none or holds a form that is not written yet, which state form says
         typed:
             cell :@WalkType Walk\state_to_ref_type\cell(state)
             if: cell = 0
@@ -7002,8 +7030,15 @@ Walk:
                 # an expression that names a door of C, or holds one, has the TYPE the adapter gives it, which the walk does not hold (the old Lowerer writes it as it stands, by the name of the door): written, with no TYPE
                 if: state\flat != 0 && (Walk\state_slot_text_to_int\door_inside(state slot text) != 0 || (Printer\arena_place\field(state\arena slot) = Printer\field\frame && Walk\lmx_system_to_int\is(Names\arena_slot\lookup(state\arena slot)) != 0))
                     return: 0
+                # three causes with their own rules: a sign that writes or takes the address of what is no place is a refusal (html/LMX_grammar :1132, a number is no place); a sign of one operand whose TYPE it has no
+                # meaning for, and operands that only two TYPEs keep apart (the other primitive is received through the conversion table, docs/spec semantics :501), are not written yet
+                cause :int Walk\state_slot_to_int\untyped(state slot)
                 state\wanted := Names\arena_slot\lookup(state\arena slot)
-                return: Walk\state_form_to_int\note(state "refused: no TYPE by the rules")
+                if: cause = 1
+                    return: Walk\state_rule_to_int\refuse(state "the name selects no place: a number or an address is no place")
+                if: cause = 2
+                    return: Walk\state_form_to_int\note(state "a sign with no meaning for the TYPE of its operand")
+                return: Walk\state_form_to_int\note(state "an operation whose operands only a conversion joins")
             return: 0
         # an operation of two: the left operand, the sign between two spaces, the right operand, each in brackets where it binds less than the operation does, or as much and on the side that the
         # direction of the sign does not allow

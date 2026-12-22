@@ -1,0 +1,229 @@
+# immutable marks, mode canonical: dry run (nothing written)
+# folder: C:/Nyasha_Planet/LMX/lmx-dev/kernel-3/kernel
+# script: immutable_mark.py sha256 54d2022535e9dba7f2372b918733eaa9a6cedeb7af9f65790e93c04dbd9881da
+
+## mark (99)
+admission.lm2: group Admission, lines 8-683 (no end line)
+arena.lm2: group Arena, lines 5-507 (no end line)
+array_commit.lm2: group ArrayCommit, lines 5-79 (no end line)
+array_snapshot.lm2: group ArraySnapshot, lines 5-98 (no end line)
+arrays.lm2: group Arrays, lines 3-384 (no end line)
+atomic_doors.lm2: group prototype, lines 7-23 (no end line)
+builder.lm2: group Builder, lines 8-1292
+callback.lm2: group Callback, lines 5-239 (no end line)
+calls.lm2: group Calls, lines 1-84 (no end line)
+cdoor.lm2: group CDoor, lines 2-20 (no end line)
+cdoor_records.lm2: group CDoorRecords, lines 8-22 (no end line)
+checkpoint.lm2: group Checkpoint, lines 3-77 (no end line)
+child.lm2: group Child, lines 1-211 (no end line)
+clock.lm2: group Clock, lines 1-57 (no end line)
+collection.lm2: group Collection, lines 5-699 (no end line)
+conversion_index.lm2: group ConversionIndex, lines 4-177 (no end line)
+conversion_table.lm2: group ConversionTable, lines 12-215 (no end line)
+deliver.lm2: group Deliver, lines 1-253 (no end line)
+execution_roots.lm2: group ExecutionRoots, lines 1-46 (no end line)
+executor.lm2: group Executor, lines 1-432 (no end line)
+executor_mail.lm2: group ExecutorMail, lines 5-291 (no end line)
+fold.lm2: group Fold, lines 32-566
+frame_types.lm2: group FrameTypes, lines 8-58 (no end line)
+graph.lm2: group Graph, lines 3-140 (no end line)
+graph_part.lm2: group GraphPart, lines 9-136
+graph_put.lm2: group GraphPut, lines 20-1150 (no end line)
+graph_tool.lm2: group GraphTool, lines 14-2464 (no end line); texts not touched: quote lines 1157-1167
+graph_transfer.lm2: group GraphTransfer, lines 3-505 (no end line)
+graph_walk.lm2: group GraphWalk, lines 6-170 (no end line)
+imprint.lm2: group Imprint, lines 1-11 (no end line)
+interpreter.lm2: group Interpreter, lines 10-864
+l1_cname.lm2: group L1CName, lines 5-128 (no end line)
+l1_emit_decl.lm2: group L1EmitDecl, lines 13-797 (no end line)
+l1_emit_expr.lm2: group L1EmitExpr, lines 14-1531 (no end line); texts not touched: quote lines 487-1531
+l1_emit_fn.lm2: group L1EmitFn, lines 8-716 (no end line)
+l1_emit_header.lm2: group L1EmitHeader, lines 10-398 (no end line)
+l1_emit_stmt.lm2: group L1EmitStmt, lines 9-1007 (no end line)
+l1_graph.lm2: group L1Graph, lines 8-601 (no end line)
+l1_headers.lm2: group L1Headers, lines 7-978 (no end line)
+l1_path.lm2: group L1Path, lines 6-89 (no end line)
+l1_platform.lm2: group L1Platform, lines 17-128 (no end line)
+l1_receivers.lm2: group L1Receivers, lines 10-340 (no end line)
+l1_state.lm2: group L1State, lines 6-326 (no end line)
+l1_text.lm2: group L1Text, lines 6-381 (no end line)
+l1_unit.lm2: group L1Unit, lines 8-100 (no end line)
+layout.lm2: group layout, lines 4-861
+literal.lm2: group Literal, lines 12-797 (no end line); texts not touched: quote lines 209-452; quote lines 514-681
+lower_text.lm2: group LowerOut, lines 7-164 (no end line)
+manager.lm2: group Manager, lines 1-179 (no end line)
+memory.lm2: group Memory, lines 11-520 (no end line)
+message.lm2: group Message, lines 1-171 (no end line)
+modifiers.lm2: group Modifiers, lines 5-77 (no end line)
+names.lm2: group Names, lines 11-615 (no end line)
+numbers.lm2: group Numbers, lines 31-1126
+operand.lm2: group Operand, lines 3-85 (no end line)
+operations.lm2: group Operations, lines 17-742 (no end line)
+orphan.lm2: group Orphan, lines 1-226 (no end line)
+ownership.lm2: group Ownership, lines 1-408 (no end line)
+parser_service.lm2: group ParserService, lines 7-225 (no end line)
+platform.lm2: group Platform, lines 15-477 (no end line)
+post.lm2: group Post, lines 4-793 (no end line)
+printer.lm2: group Printer, lines 9-1388 (no end line); texts not touched: quote lines 1052-1067; quote lines 1072-1388
+process_deadline.lm2: group ProcessDeadline, lines 3-98 (no end line)
+reader.lm2: group Reader, lines 12-4028 (no end line); texts not touched: quote lines 971-972; quote lines 1434-1435; quote lines 1584-1640; quote lines 1696-1809; quote lines 2329-2491; quote lines 2607-2889; quote lines 2892-3000; quote lines 3004-3028; quote lines 3081-3107; quote lines 3152-3293; quote lines 3432-3759; quote lines 3760-4028
+recipe.lm2: group Recipe, lines 16-99 (no end line)
+record_words.lm2: group RecordWords, lines 6-34 (no end line)
+records.lm2: group Records, lines 4-305 (no end line)
+reparent.lm2: group Reparent, lines 3-501 (no end line)
+retention.lm2: group Retention, lines 4-282 (no end line)
+running_lane.lm2: group RunningLane, lines 1-73 (no end line)
+running_work.lm2: group RunningWork, lines 1-124 (no end line)
+runtime_records.lm2: group RuntimeRecords, lines 3-77 (no end line)
+scan.lm2: group Scan, lines 8-414 (no end line); texts not touched: quote lines 187-191; quote lines 250-332
+schedule.lm2: group Schedule, lines 1-68 (no end line)
+service.lm2: group Service, lines 4-322 (no end line)
+settle.lm2: group Settle, lines 1-206 (no end line)
+source_document.lm2: group Document, lines 5-130
+square_parts.lm2: group SquareParts, lines 5-25
+static.lm2: group Static, lines 16-1180; blank line before end: at line 1179 dropped
+stub.lm2: group Stub, lines 15-181
+syntax_graph.lm2: group SyntaxGraph, lines 3-89 (no end line)
+sys.lm2: group sys, lines 6-41 (no end line)
+tables.lm2: group Tables, lines 1-137 (no end line)
+target.lm2: group Target, lines 7-20 (no end line)
+text.lm2: group Text, lines 7-95 (no end line); texts not touched: quote lines 69-95
+thread.lm2: group Thread, lines 1-836 (no end line)
+thread_mail.lm2: group ThreadMail, lines 1-146 (no end line)
+thread_tls.lm2: group tls, lines 1-2 (no end line)
+tool.lm2: group Tool, lines 38-750 (no end line)
+translator.lm2: group Translator, lines 21-395 (no end line)
+turn.lm2: group Turn, lines 1-71 (no end line)
+types.lm2: group Types, lines 5-1677 (no end line)
+unit.lm2: group Unit, lines 16-1680 (no end line)
+unit_check.lm2: group UnitCheck, lines 7-145 (no end line); texts not touched: quote lines 30-76
+unit_declarations.lm2: group UnitDeclarations, lines 5-258 (no end line)
+unit_text.lm2: group UnitText, lines 8-53 (no end line)
+walk.lm2: group Walk, lines 9-8447; texts not touched: quote lines 2331-2468; quote lines 3111-3123
+walk_text.lm2: group WalkText, lines 6-340 (no end line)
+writer.lm2: group Writer, lines 9-1535 (no end line); texts not touched: quote lines 749-1148
+
+## already (0)
+
+## refused (0)
+
+## skipped (0)
+
+## wrapped groups (file, name, lines, end line present)
+admission.lm2 Admission 8-683 no-end
+arena.lm2 Arena 5-507 no-end
+array_commit.lm2 ArrayCommit 5-79 no-end
+array_snapshot.lm2 ArraySnapshot 5-98 no-end
+arrays.lm2 Arrays 3-384 no-end
+atomic_doors.lm2 prototype 7-23 no-end
+builder.lm2 Builder 8-1292 end
+callback.lm2 Callback 5-239 no-end
+calls.lm2 Calls 1-84 no-end
+cdoor.lm2 CDoor 2-20 no-end
+cdoor_records.lm2 CDoorRecords 8-22 no-end
+checkpoint.lm2 Checkpoint 3-77 no-end
+child.lm2 Child 1-211 no-end
+clock.lm2 Clock 1-57 no-end
+collection.lm2 Collection 5-699 no-end
+conversion_index.lm2 ConversionIndex 4-177 no-end
+conversion_table.lm2 ConversionTable 12-215 no-end
+deliver.lm2 Deliver 1-253 no-end
+execution_roots.lm2 ExecutionRoots 1-46 no-end
+executor.lm2 Executor 1-432 no-end
+executor_mail.lm2 ExecutorMail 5-291 no-end
+fold.lm2 Fold 32-566 end
+frame_types.lm2 FrameTypes 8-58 no-end
+graph.lm2 Graph 3-140 no-end
+graph_part.lm2 GraphPart 9-136 end
+graph_put.lm2 GraphPut 20-1150 no-end
+graph_tool.lm2 GraphTool 14-2464 no-end
+graph_transfer.lm2 GraphTransfer 3-505 no-end
+graph_walk.lm2 GraphWalk 6-170 no-end
+imprint.lm2 Imprint 1-11 no-end
+interpreter.lm2 Interpreter 10-864 end
+l1_cname.lm2 L1CName 5-128 no-end
+l1_emit_decl.lm2 L1EmitDecl 13-797 no-end
+l1_emit_expr.lm2 L1EmitExpr 14-1531 no-end
+l1_emit_fn.lm2 L1EmitFn 8-716 no-end
+l1_emit_header.lm2 L1EmitHeader 10-398 no-end
+l1_emit_stmt.lm2 L1EmitStmt 9-1007 no-end
+l1_graph.lm2 L1Graph 8-601 no-end
+l1_headers.lm2 L1Headers 7-978 no-end
+l1_path.lm2 L1Path 6-89 no-end
+l1_platform.lm2 L1Platform 17-128 no-end
+l1_receivers.lm2 L1Receivers 10-340 no-end
+l1_state.lm2 L1State 6-326 no-end
+l1_text.lm2 L1Text 6-381 no-end
+l1_unit.lm2 L1Unit 8-100 no-end
+layout.lm2 layout 4-861 end
+literal.lm2 Literal 12-797 no-end
+lower_text.lm2 LowerOut 7-164 no-end
+manager.lm2 Manager 1-179 no-end
+memory.lm2 Memory 11-520 no-end
+message.lm2 Message 1-171 no-end
+modifiers.lm2 Modifiers 5-77 no-end
+names.lm2 Names 11-615 no-end
+numbers.lm2 Numbers 31-1126 end
+operand.lm2 Operand 3-85 no-end
+operations.lm2 Operations 17-742 no-end
+orphan.lm2 Orphan 1-226 no-end
+ownership.lm2 Ownership 1-408 no-end
+parser_service.lm2 ParserService 7-225 no-end
+platform.lm2 Platform 15-477 no-end
+post.lm2 Post 4-793 no-end
+printer.lm2 Printer 9-1388 no-end
+process_deadline.lm2 ProcessDeadline 3-98 no-end
+reader.lm2 Reader 12-4028 no-end
+recipe.lm2 Recipe 16-99 no-end
+record_words.lm2 RecordWords 6-34 no-end
+records.lm2 Records 4-305 no-end
+reparent.lm2 Reparent 3-501 no-end
+retention.lm2 Retention 4-282 no-end
+running_lane.lm2 RunningLane 1-73 no-end
+running_work.lm2 RunningWork 1-124 no-end
+runtime_records.lm2 RuntimeRecords 3-77 no-end
+scan.lm2 Scan 8-414 no-end
+schedule.lm2 Schedule 1-68 no-end
+service.lm2 Service 4-322 no-end
+settle.lm2 Settle 1-206 no-end
+source_document.lm2 Document 5-130 end
+square_parts.lm2 SquareParts 5-25 end
+static.lm2 Static 16-1180 end
+stub.lm2 Stub 15-181 end
+syntax_graph.lm2 SyntaxGraph 3-89 no-end
+sys.lm2 sys 6-41 no-end
+tables.lm2 Tables 1-137 no-end
+target.lm2 Target 7-20 no-end
+text.lm2 Text 7-95 no-end
+thread.lm2 Thread 1-836 no-end
+thread_mail.lm2 ThreadMail 1-146 no-end
+thread_tls.lm2 tls 1-2 no-end
+tool.lm2 Tool 38-750 no-end
+translator.lm2 Translator 21-395 no-end
+turn.lm2 Turn 1-71 no-end
+types.lm2 Types 5-1677 no-end
+unit.lm2 Unit 16-1680 no-end
+unit_check.lm2 UnitCheck 7-145 no-end
+unit_declarations.lm2 UnitDeclarations 5-258 no-end
+unit_text.lm2 UnitText 8-53 no-end
+walk.lm2 Walk 9-8447 end
+walk_text.lm2 WalkText 6-340 no-end
+writer.lm2 Writer 9-1535 no-end
+
+## heads left unwrapped (file, line, head)
+l1_platform.lm2 10 os:
+layout.lm2 862 sys.c\layout:
+platform.lm2 4 os:
+thread_tls.lm2 3 sys.c\tls:
+
+## files with texts over several lines (not touched inside): 10
+graph_tool.lm2
+l1_emit_expr.lm2
+literal.lm2
+printer.lm2
+reader.lm2
+scan.lm2
+text.lm2
+unit_check.lm2
+walk.lm2
+writer.lm2

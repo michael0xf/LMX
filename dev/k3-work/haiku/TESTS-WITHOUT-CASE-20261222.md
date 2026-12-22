@@ -105,3 +105,9 @@ losses_return_expression, losses_return_input, losses_return_local (`return_loca
 - Кандидаты на (d), мёртвые: list_rows, reference_text. Названы ли они где-то, видно по колонкам (a) и (b).
 - Ничего не удалено и не перенесено. Строки с 16 новыми файлами не прогонялись (они в таблице приёмки, по указанию Опуса).
 - Дерево: `f5a8f3aca` (ядро `6002690d3`, таблица `8814b5787`); инструмент: копия общего, COMMIT `6002690d3`. Результаты: `TESTS-WITHOUT-CASE-results-f5a8f3aca.psv`.
+
+## Corrections (haiku, 22 December 2026, after sonnet's probes)
+
+- orphan_carry: the refusal name_type launch came from the missing `import: @layout`: sonnet runs the program with that import, so the row is not a form (to be re-recorded with the import).
+- syntax_check: its entry is SyntaxCheck\launched\run(...) (tools/lmx_dev/syntax_build_wsl.sh), not SyntaxCheck\run: the refusal exit 15 came from the wrong entry (to be re-recorded).
+- platform_file: sonnet's probe needs test_file.lm2 beside it (the file it reads).

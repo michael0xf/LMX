@@ -1,24 +1,28 @@
-# dev/k3-work/haiku/immutable/immutable_mark.py (haiku, 22 December 2026): the mark `immutable:` of step (ii) of the walk notes
-# (html/LMX_semantics :945-951; the block form, html/LMX_grammar :458). For each module of a kernel folder:
-#   a line `immutable:` at level 0 before the root group, and from the root group to its `end: <Name>` line (or to the last
-#   line of the module, when it has no end line) every line four spaces deeper, comments inside it too. What stands before
-#   the group (include:, heads of comments, blank lines) stays as it is.
-# Conditions (opus): 1) running it again on a converted file changes nothing; 2) it works on any folder that holds kernel
-# files (each agent's own dev/k3-work/<name>/kernel-3/kernel); 3) a line inside a text that goes over several lines is not
-# touched (the texts are reported by file and line); a blank line inside a module closes all levels (html/LMX_grammar :598),
-# so such a module is refused and named; 4) the files with other root heads are listed and left alone.
-#
-#   python -I -B immutable_mark.py <kernel folder> [--apply] [--report <file>]
-# Without --apply nothing is written: the report says what would change. The check of a change is the graph of each file
-# read before and after: they differ by the one node `immutable` only (to be run on the day, not here).
+# dev/k3-work/haiku/immutable/immutable_mark.py (haiku, 22 December 2026; revised the same day after the conditions of opus and sonnet)
+# The mark `immutable:` of step (ii) of the walk notes (html/LMX_semantics :945-951; the block form, html/LMX_grammar :458).
+# For each module of a folder of kernel files:
+#   - a root group is a line at column 0 `Name:` (letters, digits, `_`, `.` and `\` in the name), except the heads os:,
+#     sys.c\layout:, sys.c\tls: (they stay unwrapped); the fences (---), include: and end: lines are not groups;
+#   - the block is the group line through its `end: Name` line (inclusive) or, without an end line, through the last indented
+#     line before the next column-0 item (a fence, a head, a group, an include) or the end of the file; column-0 comments after the
+#     last indented line stand between modules and stay outside;
+#   - a line `immutable:` at column 0 stands above the group; every line of the block gets four spaces more, comments inside
+#     it too; lines inside a multi-line text (a block string `===`, a raw comment `***`, a quote left open) are not touched;
+#   - a blank line inside the block closes all levels (html/LMX_grammar :598): it is refused, except the blank line directly
+#     before the `end: Name` line, which is dropped (opus, 22 December: nothing below it is lost);
+#   - a module that already carries the mark is left alone (running it again changes nothing).
+# Modes (opus): `--mode canonical <folder>` runs on the canonical kernel folder and writes only with --apply;
+#               `--mode agent <folder>` runs on an agent's own folder (dev/k3-work/<name>/kernel-3/kernel) and refuses any other path.
+# Without --apply nothing is written. The report lists the wrapped groups and the heads left, for comparing with another run.
+import hashlib
 import io
 import os
 import re
 import sys
 
-ROOT = re.compile(r'^([A-Z][A-Za-z0-9_]*):\s*$')        # a module's root group: a CamelCase head, alone on its line
-OTHER_HEADS = ('prototype:', 'include:', 'end:')           # not a root group
-FENCE = re.compile(r'^\s*(={3,}|\*{3,})\s*$')            # a block string (=) or a raw comment (*) fence on its own line
+HEADS = ('os', 'sys.c\\layout', 'sys.c\\tls')
+ROOT_NAME = re.compile(r'^([A-Za-z_][A-Za-z0-9_.\\]*):\s*$')
+FENCE = re.compile(r'^\s*(={3,}|\*{3,})\s*$')
 MARK = 'immutable:'
 
 
@@ -37,43 +41,50 @@ def quote_open(line):
     return n % 2 == 1
 
 
+def is_item(line):
+    """a line at column 0 that is an item of the root (not blank, not a comment)"""
+    return bool(line) and not line[0].isspace() and not line.startswith('#')
+
+
 def analyse(path):
-    raw = io.open(path, encoding='utf-8', errors='replace', newline='').read()
-    lines = raw.split('\n')
-    res = {'file': os.path.basename(path), 'status': '', 'detail': '', 'changed': None, 'texts': [], 'lines': lines}
-    if MARK in lines:  # the mark is there: the root group is already four spaces deeper; nothing is changed again
+    lines = io.open(path, encoding='utf-8', errors='replace', newline='').read().split('\n')
+    res = {'file': os.path.basename(path), 'status': '', 'detail': '', 'texts': [], 'new': None, 'wrapped': None, 'heads': []}
+    if MARK in lines:
         res['status'] = 'already'
         res['detail'] = 'the mark is there (no change)'
-        res['changed'] = False
         return res
-    roots = []
+    res['heads'] = [(i + 1, l.rstrip()) for i, l in enumerate(lines)
+                    if ROOT_NAME.match(l) and ROOT_NAME.match(l).group(1) in HEADS]
+    groups = []
     for i, l in enumerate(lines):
-        m = ROOT.match(l)
-        if m:
-            roots.append((i, m.group(1)))
-        elif re.match(r'^[a-z_][A-Za-z_0-9]*:', l) and not l.startswith(OTHER_HEADS) and not l[:1].isspace():
-            roots.append((i, l.split(':')[0] + '(lowercase)'))
-    if not roots:
+        m = ROOT_NAME.match(l)
+        if m and m.group(1) not in HEADS:
+            groups.append((i, m.group(1)))
+    if not groups:
         res['status'] = 'skipped'
-        res['detail'] = 'no root group (no CamelCase head at level 0)'
+        res['detail'] = 'no root group'
         return res
-    if len(roots) > 1 or roots[0][1].endswith('(lowercase)'):
-        res['status'] = 'skipped'
-        res['detail'] = 'other root head(s): ' + ', '.join(r[1] for r in roots)
+    if len(groups) > 1:
+        res['status'] = 'refused'
+        res['detail'] = 'more than one root group: ' + ', '.join(g[1] for g in groups)
         return res
-    start, name = roots[0]
-    if lines[start - 1:start] and lines[start - 1].strip() == MARK:
-        res['status'] = 'already'
-        res['detail'] = 'the mark is there (no change)'
-        res['changed'] = False
-        return res
+    start, name = groups[0]
     end = None
+    term = len(lines)
     for j in range(start + 1, len(lines)):
-        if lines[j] == 'end: ' + name or lines[j].rstrip() == 'end: ' + name:
+        if lines[j].rstrip() == 'end: ' + name:
             end = j
             break
-    last = end if end is not None else max(k for k, l in enumerate(lines) if l.strip())
-    # the texts that go over several lines: fences (= block string, * raw comment) and quotes left open
+        if is_item(lines[j]):
+            term = j
+            break
+    if end is not None:
+        last = end
+    else:
+        last = start
+        for k in range(start + 1, term):
+            if lines[k].strip() and lines[k][0].isspace():
+                last = k
     text = [False] * len(lines)
     k = start + 1
     while k <= last:
@@ -97,13 +108,13 @@ def analyse(path):
             k = close + 1
             continue
         k += 1
-    blank_idx = [j for j in range(start + 1, last) if lines[j].strip() == '' and not text[j]]
-    # a blank line standing directly before the `end:` of its module is dropped (opus, 22 December): nothing below it is lost
-    dropped = [j for j in blank_idx if end is not None and j == end - 1]
-    blanks = [j + 1 for j in blank_idx if j not in dropped]
-    if blanks:
+    blank = [j for j in range(start + 1, last + 1) if lines[j].strip() == '' and not text[j]]
+    dropped = [j for j in blank if end is not None and j == end - 1]
+    refused = [j + 1 for j in blank if j not in dropped]
+    if refused:
         res['status'] = 'refused'
-        res['detail'] = 'a blank line inside the module at line(s) %s closes all levels (html/LMX_grammar :598)' % ', '.join(str(b) for b in blanks[:10])
+        res['detail'] = 'a blank line inside the block at line(s) %s closes all levels (html/LMX_grammar :598)' % (
+            ', '.join(str(b) for b in refused[:10]))
         return res
     out = lines[:start] + [MARK]
     for j in range(start, last + 1):
@@ -116,23 +127,41 @@ def analyse(path):
             out.append('    ' + l)
     out += lines[last + 1:]
     res['new'] = out
+    res['wrapped'] = (name, start + 1, last + 1, end is not None)
     res['status'] = 'mark'
-    res['detail'] = 'group %s, lines %d-%d%s%s' % (name, start + 1, last + 1, '' if end is not None else ' (no end line: to the last line)',
+    res['detail'] = 'group %s, lines %d-%d%s%s' % (name, start + 1, last + 1,
+                                                  '' if end is not None else ' (no end line)',
                                                   ('; blank line before end: at line %d dropped' % (dropped[0] + 1)) if dropped else '')
-    res['changed'] = True
     return res
+
+
+def check_mode(mode, folder):
+    p = folder.replace('\\', '/').rstrip('/')
+    if mode == 'agent':
+        if '/dev/k3-work/' not in p or not p.endswith('kernel-3/kernel'):
+            return 'agent mode takes only dev/k3-work/<name>/kernel-3/kernel'
+    elif mode == 'canonical':
+        if not p.endswith('lmx-dev/kernel-3/kernel'):
+            return 'canonical mode takes only lmx-dev/kernel-3/kernel'
+    else:
+        return 'mode is canonical or agent'
+    return None
 
 
 def main():
     args = sys.argv[1:]
-    if not args:
+    if len(args) < 3 or args[0] != '--mode':
         print(__doc__)
         return 2
-    folder = args[0]
+    mode, folder = args[1], args[2]
     apply = '--apply' in args
-    report = None
-    if '--report' in args:
-        report = args[args.index('--report') + 1]
+    report = args[args.index('--report') + 1] if '--report' in args else None
+    problem = check_mode(mode, folder)
+    if problem:
+        print('refused: ' + problem)
+        return 2
+    with io.open(__file__, 'rb') as fh:
+        digest = hashlib.sha256(fh.read()).hexdigest()
     files = sorted(f for f in os.listdir(folder) if f.endswith('.lm2'))
     rows = []
     for f in files:
@@ -143,18 +172,30 @@ def main():
     counts = {}
     for r in rows:
         counts[r['status']] = counts.get(r['status'], 0) + 1
-    lines = ['# immutable marks: %s, %s' % ('APPLIED' if apply else 'dry run (nothing written)', folder), '']
+    out = ['# immutable marks, mode %s: %s' % (mode, 'APPLIED' if apply else 'dry run (nothing written)'),
+           '# folder: %s' % folder, '# script: %s sha256 %s' % (os.path.basename(__file__), digest), '']
     for k in ('mark', 'already', 'refused', 'skipped'):
-        lines.append('## %s (%d)' % (k, counts.get(k, 0)))
+        out.append('## %s (%d)' % (k, counts.get(k, 0)))
         for r in rows:
             if r['status'] == k:
                 extra = ('; texts not touched: ' + '; '.join(r['texts'])) if r['texts'] else ''
-                lines.append('%s: %s%s' % (r['file'], r['detail'], extra))
-        lines.append('')
+                out.append('%s: %s%s' % (r['file'], r['detail'], extra))
+        out.append('')
+    out.append('## wrapped groups (file, name, lines, end line present)')
+    for r in rows:
+        if r['wrapped']:
+            n, a, b, e = r['wrapped']
+            out.append('%s %s %d-%d %s' % (r['file'], n, a, b, 'end' if e else 'no-end'))
+    out.append('')
+    out.append('## heads left unwrapped (file, line, head)')
+    for r in rows:
+        for ln, text in r['heads']:
+            out.append('%s %d %s' % (r['file'], ln, text))
+    out.append('')
     text_files = [r['file'] for r in rows if r['texts']]
-    lines.append('## files with texts over several lines (not touched inside): %d' % len(text_files))
-    lines += text_files
-    txt = '\n'.join(lines) + '\n'
+    out.append('## files with texts over several lines (not touched inside): %d' % len(text_files))
+    out += text_files
+    txt = '\n'.join(out) + '\n'
     print(txt)
     if report:
         io.open(report, 'w', encoding='utf-8', newline='\n').write(txt)

@@ -58,3 +58,10 @@ A cell whose address stands in a place of TYPE `@int` survives a collection and 
 reaches are freed. The sweep frees whole blocks only, so a dead cell beside a live one stays. `collect` does nothing on a
 canonical arena and answers 0: `tests/array_commit.lm2` collects on such an arena, so its check of survival proves nothing.
 
+
+## For the day `@@S` is written (Opus, 22 December, evening)
+
+**A pointer place leaves only by a result of its own TYPE**, not by an untyped `@`. Tried with the wider rule: `Memory\cell_acquire`
+(`loaded :@ 0; __atomic_load(… @loaded …); return: loaded`, result `@`) got a cell on every atomic load, the self-translation
+went from 81 s to 109 s, and the address never left. Today no program can take the address of a place `a :@S` (the admission
+check refuses `@a`), so nothing of this is in the walk.

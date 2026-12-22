@@ -120,3 +120,35 @@ through the signatures. It was not chosen.
 
 Helper's commits (a) `6abbe8b68` and (a2) `4978fbbf9` are local in the worktree `helper-6a` and unpublished. The lead
 parked the seven sites and the guards. The first half (the counters out, `ff4552c4a`) is accepted apart from this.
+
+## 21 December: the pointer to the graph as a local of R0 (asked by the lead after Astra's review)
+
+Astra's review of 21 December (`lmx-dev/review/astra/21-Dec-2026/README.md`) showed that the product reads every
+graph place through `Thread\item_to_ref_lmx\program(Thread\ref_lmx\current())`, so the fifth condition of the
+final check is not met by the letter: «The pointer to the graph is a local variable of the root method R0»
+(`docs/spec/CORE.md:71`; `:66`, `:300-301`). The lead put the slice before the removal of the bootstrap
+(`CORE.md` 0.7, item 3). My design, sent to him the same evening; **D** throughout.
+
+1. **R0 holds the local; its entry gives it.** «Internal Thread launch parameters and the native method's local
+   graph pointer are runtime concerns» (`kernel-implementation.en.md:940-942`).
+2. **It goes down as one hidden argument, only to the methods that need it** (the `needed` computation of B2: a
+   body that reads, stores or addresses a graph place, leaves out an input filled from one, or calls a method that
+   needs it). «The node is not a parameter of every variant: a known native-to-native call is a direct C call with
+   the actual values and the hidden place arguments its contract needs» (`CORE.md:205-208`). The paths stay constant
+   numbers from the root; only the root's text changes. This replaces the decision of 20 December above, «every
+   translated method takes the Thread as one hidden context parameter», for the reading of places.
+3. **`ThreadFields\program`, its reader and its inheritance at `message.lm2:131-136` leave.**
+4. **A call that is not a known direct call enters by the general entry,** which the kernel has: `Calls\Body`
+   `(arena, lexical, result)`, called as `body(arena parent(graph) result)` (`kernel/calls.lm2:54`), and
+   `Calls\Host`. `lexical` is `parent(C)`, the reference of `LMX_semantics.en.md:450`. An address taken at one of
+   these two TYPEs reaches an owner place from `lexical` by `parent` steps; a step that is 0 means no owner, and the
+   place takes the declared value (`en:1608`). An address taken at another TYPE gets no reference: a method that
+   needs one stays refused. I did not accept «an address entry takes the declared value» as the whole rule: the
+   number equals the graph place only while nobody wrote the place by path, which is the allowance the author
+   refused on 20 December.
+5. **Proof:** generations equal; in the C, R0 holds the local and no place read goes through the current Thread;
+   `places`, `places_graph`, `running`; Astra's control with one binary and a changed text; one new case, a body
+   bound into a graph that holds its owner reads the published value.
+
+Not read by me: `kernel/callback.lm2`. Not counted: which methods that read a place have their address taken, and
+at which TYPE (asked of Coder through the lead).

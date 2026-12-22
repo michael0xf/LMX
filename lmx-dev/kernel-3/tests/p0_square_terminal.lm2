@@ -74,7 +74,7 @@ P0SquareTerminalCheck:
             else:
                 Platform\text\line(label)
                 Platform\text_code\line("reader refusal" (cast: (int) document\code))
-            Parser\document\close(document)
+            Document\document\close(document)
             return: result
     ---
     arena_graph_mode_to_int:
@@ -287,17 +287,17 @@ P0SquareTerminalCheck:
             if: document = 0
                 return: 3
             if: document\code != 0 || document\root = 0
-                Parser\document\close(document)
+                Document\document\close(document)
                 return: 60
             root :@KernelLmx document\root
             root_slots :@@ (cast: (@@) root\storage)
             if: length(root) != 1U || Printer\arena_place\field(arena @root_slots[0]) != Printer\field\declaration
-                Parser\document\close(document)
+                Document\document\close(document)
                 return: 61
             declared :@KernelLmx 0
             head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena @root_slots[0] @declared)
             if: head = 0 || length(head) != 2U || head\storage = 0
-                Parser\document\close(document)
+                Document\document\close(document)
                 return: 62
             head_parts :@@ (cast: (@@) head\storage)
             square :@KernelLmx (cast: (@KernelLmx) head_parts[0])
@@ -305,7 +305,7 @@ P0SquareTerminalCheck:
             result :int 0
             if: SquareParts\arena_square_to_size_t\index_count(arena square) != 1U || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @square_slots[0] "n") = 0 || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @head_parts[1] "int") = 0
                 result := 48
-            Parser\document\close(document)
+            Document\document\close(document)
             return: result
     ---
     arena_status_refusal_to_int:
@@ -320,5 +320,5 @@ P0SquareTerminalCheck:
             result :int 0
             if: document\code = 0 || note = 0 || note[0] = 0
                 result := 63
-            Parser\document\close(document)
+            Document\document\close(document)
             return: result

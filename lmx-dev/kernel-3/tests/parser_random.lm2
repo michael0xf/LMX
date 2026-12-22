@@ -2865,13 +2865,13 @@ ParserRandomCheck:
                         expected_code :size_t (cast: (size_t) expected_refusal\code)
                         if: expected_code < 128U
                             code_hits[expected_code] := code_hits[expected_code] + 1U
-                        Parser\document\close(expected_refusal)
+                        Document\document\close(expected_refusal)
                     return
                 graph :@KernelLmx sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena, text, text_used)))
                 if: graph = 0
                     refusal :@P0Document Reader\arena_source_count\read(arena, text, text_used)
                     report\run(0U, "the parser refuses a generated source", "", refusal)
-                    Parser\document\close(refusal)
+                    Document\document\close(refusal)
                     return
                 actual :@char GraphDump\arena_structure\print(arena, graph)
                 if: Memory\left_right\compare(dump, actual) != 0
@@ -2926,7 +2926,7 @@ ParserRandomCheck:
                     printed_copy :@char slice_copy\make(printed_text, 0U, printed_count)
                     report\run(3U, "the printed text is refused", printed_copy, printed_refusal)
                     Memory\address\free(printed_copy)
-                    Parser\document\close(printed_refusal)
+                    Document\document\close(printed_refusal)
                     return
                 round :@char GraphDump\arena_structure\print(arena, again)
                 if: Memory\left_right\compare(dump, round) != 0

@@ -7,10 +7,8 @@ names	names.lm2	NamesCheck\run	0
 conversions	conversion_table.lm2	ConversionCheck\run	0	
 lexer	lexer.lm2	LexerCheck\run	0	
 literal_typed	literal_typed.lm2	LiteralTypedCheck\run	0	
-parser_output	parser_output.lm2	ParserOutputCheck\run	0	
 p0_right_tail	p0_right_tail.lm2	P0RightTailCheck\run	0	
 p0_square_terminal	p0_square_terminal.lm2	P0SquareTerminalCheck\run	0	
-p0_colon	p0_colon.lm2	P0ColonCheck\run	0	
 builder_pair	builder_pair.lm2	BuilderPairCheck\run	0	
 parser_stream	parser_stream.lm2	ParserStreamCheck\run	0	
 parser_set	parser_set.lm2	ParserSetCheck\run	0	
@@ -90,3 +88,6 @@ absent_places	absent_places.lm2	AbsentPlacesCheck\run	0	a left-out input takes n
 absent_store	absent_store.lm2	AbsentStore\run	refused:11	a store by path into a place without a value
 absent_step	absent_step.lm2	AbsentStep\run	refused:11	an increment of such a place
 c_words	c_words.lm2	CWords\run	0	names that are words of C99 get C names of the translator's own
+type_word_input	type_word_input.lm2	WordInput\run	refused:15	an input named as a system TYPE is not written yet
+shape_input	shape_input.lm2	ShapeInput\run	refused:15	a pointer to a source Structure in a header is not written yet
+refused_no_left_statement	refused_no_left_statement.lm2	RefusedStatement\run	refused:11	a statement without its left operand is refused

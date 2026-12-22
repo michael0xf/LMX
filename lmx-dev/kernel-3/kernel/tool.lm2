@@ -448,7 +448,7 @@ Tool:
                     Memory\address\free(where)
                 else:
                     Platform\path_line_text_detail\report(sources_folder refused\line refused\message "")
-                Parser\document\close(refused)
+                Document\document\close(refused)
                 return: 9
             root_out@ := root
             return: 0
@@ -586,7 +586,7 @@ Tool:
                     result := 3
             if: result = 0 && recipe_refusal != 0
                 Platform\path_line_text_detail\report(recipe_path recipe_refusal\line recipe_refusal\message "")
-                Parser\document\close(recipe_refusal)
+                Document\document\close(recipe_refusal)
                 result := 5
             if: result = 0
                 components := Recipe\arena_root\components(arena recipe)

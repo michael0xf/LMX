@@ -787,7 +787,7 @@ that blank line adds no boundary and is redundant.
 | 9 | A blank line with an open inner `(` or `[` | An error at the full boundary; the delimiter is not supplied and the blank line is not skipped. |
 | 10 | Two blocks inside a Mix separated by a blank line, with a correct closing `}` | The first local block is closed; the second stays in the same Mix document; the outer form is not closed. |
 | 11 | The last correct block ends with EOF, with a final LF and without it | Both variants are admissible and give the same tree. |
-| 12 | LF with and without an ignored CR; different portions of the input in streaming reading | The tree is the same; the event does not depend on the buffer boundaries. |
+| 12 | LF with and without an ignored CR | The tree is the same. |
 | 13 | Parse → output of the source → reparse | The structure of the tree is kept; formatting inserts no blank lines that break a block. |
 | 14 | A deferred line with only Mix, then a blank line and a new declaration | The binding is completed before the full boundary and does not pass to the next declaration. |
 | 15 | An empty `f:`, then a blank line and a new root declaration | `f` has an empty body equivalent to `f()`; the new declaration does not get into it. |

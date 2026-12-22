@@ -108,7 +108,7 @@ ParserService:
                 count := ParserService\reply_fields\refused_count
             payload :@KernelLmx Graph\arena_parent_count\create(arena 0 count)
             if: payload = 0
-                Parser\document\close(document)
+                Document\document\close(document)
                 return: 0
             slots :@@ (cast: (@@) payload\storage)
             slots[ParserService\reply_fields\parser] := Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\thread_pointer(arena), @service)
@@ -123,7 +123,7 @@ ParserService:
                 slots[ParserService\reply_fields\line] := Records\arena_description_source\write(arena size @line)
                 slots[ParserService\reply_fields\column] := Records\arena_description_source\write(arena size @column)
                 slots[ParserService\reply_fields\message] := Literal\arena_bytes_count\text(arena, document\message, Memory\text\measure(document\message))
-            Parser\document\close(document)
+            Document\document\close(document)
             i :size_t 0U
             while: i < count
                 if: slots[i] = 0

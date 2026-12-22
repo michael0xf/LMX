@@ -96,160 +96,16 @@ layout:
         key :@@
         capacity :@size_t
         next :@@
-    # a parse of P0 into arena: its source, its first diagnostic, the scratch arena of its open bodies, the root when the
-    # source is read, and the state of a stream whose source still arrives
+    # the document of a reading into arena: its source, its first diagnostic, the scratch arena of its open bodies and the root
+    # when the source is read
     P0Document:
         arena :@KernelArena, scratch :@KernelArena
         source :@char
-        source_length :size_t, source_room :size_t
-        incomplete :int, code :int
+        source_length :size_t
+        code :int
         line :size_t, column :size_t
         message :@char
         root :@KernelLmx
-        stream :@P0Stream
-    # a field of an open body: the value of the slot to be and its name (a canonical string, the Structure of the parts
-    # of a composite name, or 0); how it was written, which only the parse reads
-    P0Field:
-        value :@byte
-        name :@KernelLmx
-        flags :int
-    P0Body:
-        fields :@P0Field
-        count :size_t, capacity :size_t
-        # the wrap of a Frame that had a tail on its line (P0Level): the body that will hold its Structure and the slot of that
-        # body kept for it, so that a separator at the start of its first line marks the field before the slot, as in the one
-        # list the later lines are written in
-        outer :@P0Body
-        outer_slot :size_t
-    # a piece of source a reader reads: its bytes, and the line and column of its first one
-    P0Slice:
-        text :@char
-        count :size_t, line :size_t, column :size_t
-    # A context of the field reader: what it reads (kind) and how the one under it takes it (then); the slice, where it
-    # stands and where it ends; the body its fields or the parts of its run go to
-    P0Context:
-        kind :int, then :int
-        slice :@P0Slice
-        at :size_t, end :size_t
-        body :@P0Body
-        # a Frame's head; the form's start in the slice under it; a run's colon or parenthesis, a bounded one's closer
-        head :@KernelLmx
-        start :size_t, mark :size_t
-        expect_field :int, headless :int, closed :int, returned :int
-        # the prefix chain of a run, and just past the ) of a .(E) in a list
-        prefix_end :size_t
-        prefix_chain :int, after_count :int, implicit :int
-        depth_end :size_t
-        # a [...] of a run glued after a word, which belongs to it, and a part of a run that is a prefix of the next one
-        suffix :int, prefixing :int
-        # the Structure a % precedes, which takes the % into its name
-        disabled :int
-        # the colon that leads the head of a single declaration (`name :T`): a run reads it as its first piece, and the
-        # body of the Frame it makes is one expression, which a comma ends as a ; does
-        leading :int
-        # how many fields the body held when the context began: a leading colon needs a field of its own region before it
-        first :size_t
-    # an open level of a stream: its body, the head of a Frame (0 for an anonymous Structure), and the slot of the owner
-    # body that takes its Structure when it closes (no owner: the root, or no level at all); hard once an item of the next
-    # line has joined it; a Frame that had a tail on its line (tail) takes its later lines as one Structure (wrap)
-    P0Level:
-        body :@P0Body
-        head :@KernelLmx
-        owner :@P0Body
-        slot :size_t
-        hard :int, tail :int
-        wrap :@P0Body
-        wrap_slot :size_t
-    # a comment or a Mix mark waiting for the next item, with the level of its line and the name its field takes
-    P0Comment:
-        record :@byte
-        level :size_t
-        name :@KernelLmx
-    # an open ( or [ of a layout line with the indent of the line it stands on
-    P0Delimiter:
-        indent :size_t, dots :size_t
-        sign :char
-    # where the scan of a layout line stands, kept while its bytes arrive
-    P0Layout:
-        scan_index :size_t, depth :size_t
-        region :int, token :int, token_prefixed :int, token_stage :int
-        token_quote :char, fence_char :char
-        mark_depth :size_t, mark_open :size_t, token_start :size_t, token_line :size_t, fence_count :size_t
-        prefix_done :int
-        prefix_from :size_t, prefix_offset :size_t, prefix_indent :size_t, prefix_dots :size_t
-        prefix_stage :int
-        line_indent :size_t, line_dots :size_t
-        delimiters :@P0Delimiter
-        delimiter_room :size_t
-        # the diagnostic code of a refused line: 1 no memory, 23 a quote series past 80
-        refusal :int
-    # where the scan of a *** or === block stands
-    P0Fence:
-        kind :int, stage :int
-        line_start :size_t, line :size_t, fence_count :size_t, scan_start :size_t, scan_index :size_t, scan_line :size_t
-        refusal :int
-    # a string whose marks are being read: the slice that holds the atom, the content still to scan there, the
-    # characters of the atom counted up to counted, the body of the atom, the { of the content that find no } and how
-    # many of them are passed
-    P0Quoted:
-        slice :@P0Slice
-        next :size_t, stop :size_t, counted :size_t, chars :size_t
-        body :@P0Body
-        open :@size_t
-        open_count :size_t, open_room :size_t, passed :size_t
-    # the stream of a document between its steps
-    P0Stream:
-        offset :size_t, line :size_t
-        phase :int
-        need_offset :size_t
-        has_last_level :int
-        last_level :size_t
-        # a --- or a dotted line waiting for the level of the next line, and the comments written before it
-        pending :int
-        pending_level :size_t, pending_line :size_t, pending_column :size_t, pending_comments :size_t
-        columns :@size_t
-        column_count :size_t, column_room :size_t
-        levels :@P0Level
-        level_count :size_t, level_room :size_t
-        comments :@P0Comment
-        comment_count :size_t, comment_room :size_t
-        layout :@P0Layout
-        fence :@P0Fence
-        # the contexts of the field reader, each made once, and the Frames an item leaves open for the lines below it
-        contexts :@@P0Context
-        context_count :size_t, context_room :size_t
-        opened :@P0Level
-        opened_count :size_t, opened_room :size_t
-        # the comment that ends the item being read, placed after its fields
-        commented :int
-        comment_from :size_t, comment_to :size_t
-        # the canonical names the reader compares by their address
-        square :@KernelLmx, hash :@KernelLmx, modifier :@KernelLmx, brace :@KernelLmx
-        # the string whose marks are read after it, and whether this stream reads one: it fails with no diagnostic
-        quoted :@P0Quoted
-        quoting :int, of_string :int
-        # a stream read inside another: the outer one, the bytes [start, limit) of the source, and the column of start
-        under :@P0Stream
-        start :size_t, limit :size_t, start_column :size_t
-        # what it reads (Parser\form): the source, a bracket group or a Mix document
-        form :int
-        # of a bracket group: the kind of its fields, the prefix of the line of its bracket, and whether a line has given
-        # the column of its level 0
-        item_kind :int
-        group_indent :size_t, group_dots :size_t
-        based :int
-        # the form an item or a line leaves to be read in a stream of its own
-        nested :@P0Context
-        # the layout line being read, and its marks still to read before its event
-        line_start :size_t, line_end :size_t, line_number :size_t, line_column :size_t, marks_at :size_t, marks_end :size_t, marks_level :size_t
-        waiting :int, event_kind :int
-        event_level :size_t, event_offset :size_t, event_count :size_t, event_column :size_t
-        # the last line has been read
-        at_end :int
-        # the item whose fields are being read, and the place on the context stack of the Structure a # disables, 0 none
-        item_level :size_t
-        item_body :@P0Body
-        disable :size_t
     # the one-pass reader (kernel/reader.lm2, dev/k3-frames/sonnet/ONE-PASS-DESIGN-1216.md, section 10): the whole text and where the pass stands in it, the list on
     # top of the stack of open lists, the columns that made the levels (a deeper indent makes one level whatever its width; a bracket's levels begin after its own),
     # and the refusal, kept as a code, the place it was found at and its words (the line and the column are counted from the place once, when it is reported)

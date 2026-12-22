@@ -3,9 +3,7 @@ include: "<stddef.h>"
 # The new reader against the references of the old one (dev/k3-frames/sonnet/ONE-PASS-DESIGN-1216.md, 10.5). Each case of parser-set-reference.txt and of
 # parser-stream-reference.txt is read WHOLE by Reader, built and printed as the old one is (ParserStreamCheck rendered: the clean graph, with the comments where the case asks
 # for them, or `REFUSED code line:column message`). A form the reader does not write yet answers code 99 and is counted; a record it reads as the reference says (a tree
-# exactly, a refusal by its code and place) is counted equal; any other is wrong, printed, and the gate is `wrong = 0` in both files. The cases that wait at a place of a
-# source read in parts (mode 2 of the set) are not read: the text is read whole. The output layer (parser-output-reference.txt) is the calls the old parser makes, not a
-# reading of text: the new reader has none, and what it writes is checked through the same printer.
+# exactly, a refusal by its code and place) is counted equal; any other is wrong, printed, and the gate is `wrong = 0` in both files.
 # A free numeral is named by its spelling (html/LMX_semantics.en.md:199), so the eight records of parser-set-reference.txt that held the canonical digits
 # (128, 129, 801, 802, 804, 805, 806, 917: `0.5`, `10.0`, `21.3`, `12.5`, `500.0`) now hold `.5`, `10.00`, `21.30`, `12.50`, `.5e3` as the sources write them.
 # tests/not-compared.txt (beside the references) lists the records that are not compared: `set record path` for parser-set-reference.txt and
@@ -369,7 +367,7 @@ ReaderCheck:
             if: document\code = 99
                 # the cause of every record that waits is told, one line each: the table of what to write next
                 Platform\text_code\line(document\message 99)
-                Parser\document\close(document)
+                Document\document\close(document)
                 Arena\arena\release(own)
                 return: 1
             printed :@char 0
@@ -402,7 +400,7 @@ ReaderCheck:
                     Platform\text\line(printed)
             if: printed != 0
                 Memory\address\free(printed)
-            Parser\document\close(document)
+            Document\document\close(document)
             Arena\arena\release(own)
             if: matched != 0
                 return: 0

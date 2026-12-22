@@ -225,3 +225,86 @@ site cannot tell them today. Each needs one more test before the `refuse`:
 Section 5 keeps: `refused B5`, the four `actual_*`, `required_input`, `return_no_result`, `context_untyped`,
 `context_type`. It loses `path_index_integer` and `array_index_type`, and `name_type` and `path_index_held` hold
 only by the halves named here. `name` has its extra look in main already (`Walk\state_word_to_int\undeclared`).
+
+## 13. A reading of a place that was declared with no value (asked by the lead for Sonnet, 22 December)
+
+The case: a group declares `one :@int`, nothing writes it, a method reads it and the kernel hands out a word that is
+not null; with `one :@int 0` it reads 0. `H:` is `html/LMX_semantics.en.md`.
+
+**What the graph holds.** Neither the declaration kept as `:` and the TYPE, nor a record with storage:
+
+> An uninitialized primitive is represented by a record of a distinct absence type. For example, `x :int` retains the
+> `int` requirement, but its graph record contains only a TypeRef to the canonical description of an absent `int`
+> value and **zero value bytes**. It contains neither an unspecified integer nor a reserved cell for a future `int`.
+> Initialized `0`, initialized null pointer `0`, and uninitialized absence are three different cases. (`H:125`)
+
+So `one :@int` is a record whose TypeRef is the description of an absent `@int`, with no value cell. «An uninitialized
+primitive leaf has no value cell to receive such a write» (`H:3165`).
+
+**What the reading is.** A fault of TYPE, the consumption of `uninit:T` where T is asked:
+
+- «Its new place retains the distinct `uninit:int` type; ordinary int admission rejects consumption» (`H:3644`).
+- «The type check on use detects an uninitialized `uninit:T` value» (`H:3698`).
+- «If no admitted value exists, consuming `uninit:T` where T is required is rejected by ordinary type checking …
+  Checks and diagnostics follow the common L2/L3 rules» (`H:3727`).
+- Zero is not promised: «the runtime does not invent a type or an initial zero» (`H:3522`); «Without a source
+  `uninit:T` remains» (`docs/spec/LMX_semantics.en.md` :2169).
+
+**Whose it is**, by the table «When checks run» (`H:` 9.1.4) and the limit under it:
+
+| Who | What the documents give it |
+| --- | --- |
+| The interpreter | «Check when an operation is reached»; «reading a local place that has no value yet … The interpreter checks them when it reaches the operation» (`H:1438`). The reading is refused there, at the operation |
+| The translator | «Check the affected calls and their data»; «checks known requirements before emitting code» (`H:1448`). It refuses the reading where it KNOWS that no source exists: a local of CODE declared with no value and read before any write on the way to the reading. That is the JVM's own check of a local, so it is inside the author's limit |
+| Native L2 while running | nobody's: «Native L2 checks nothing automatically» (`H:1435`). A place of the frame that no source filled is read as it stands, as an automatic variable of C is |
+
+**What the translator may NOT do:** refuse the CALL that leaves such an input out. «An uninitialized optional input
+lies on an unread branch: the adapter neither reads its absent value bytes nor rejects the input early» (`H:2745`),
+and «Source-graph `uninit:T` does not prove that the active frame place has no value» (`H:3727`). For a place of
+DATA the translator cannot see at the reading whether a call filled it, so there it has nothing to refuse.
+
+**The fault Sonnet saw is a third thing, and it is the kernel's.** Sonnet's fact, told after the first lines of
+this section: for a place with no value the cell of the group holds the kept DECLARATION, the Structure of `:` and
+the TYPE; the native read (`records.lm2`, `owner_index_input_to_ref`: `fields[index]`) takes that Structure for the
+storage of a value and hands out its first member, the parent address. So one kind of cell is read as another, for
+every TYPE of place.
+
+By `H:125` that cell is wrong in the clean graph. Two things are mixed there:
+
+1. **A declaration whose TYPE is known has a record, value or no value.** With no value it is the absence record:
+   the TypeRef of «the canonical description of an absent `int` value» and zero value bytes. The kernel has that
+   family already (`types.lm2`: `absent_size`, the description built at :146 and :270 and used for unset extents).
+   `one :@int` is finished when the clean graph is built: a record of absent `@int`, no Structure.
+2. **A declaration stays as written, `:` and the TYPE, only where its TYPE is not known yet when the graph is
+   built** (a variable that holds a TYPE, a computed TYPE): «A computed-type place must obtain its actual type through
+   the ordinary declaration rules before typed use; the runtime does not invent a type» (`H:3522`). Such a cell is
+   a Structure and no storage of anything; a typed reading of it is refused by the translator, which sees the kind of
+   the cell when it compiles (the walk's notes `graph_place_none` and `graph_place_type` of section 12 are this).
+
+**How the read tells a value from none. D, mine.** By the record itself, which begins with its type. The fill of an
+input that a call leaves out reads its place of the graph at every call (the author, 20 December). Source 3 of the
+order is «A ready initial value or retained computation description», source 5 «The ordinary unresolved or
+uninitialized state» (`H:3518`, `H:3520`). Where the record at the place is an absence, source 3 does not exist, and
+there are zero value bytes: a fill that reads «the value» would read what stands after the record. So the fill asks
+the record first: its TypeRef is the absence description → no source, the place of the frame stays as it was; else
+the value is read. This is no automatic check and raises nothing: it is the reading of a `{type value}` record. One
+comparison of two addresses, on the path where the input was left out and the read is «soft» already.
+
+**Why at run time and not only at compilation.** The translator does see, when it compiles, that the cell is an
+absence. But the place may be published into before the call, and «compilation has no relation to publication in
+the graph» (the author, 20 December): the record at the slot is then another one («Physical indexed replacement … 
+changes a reference in storage», `H:3165`). What the compiled code may rely on from compilation is the place and its
+TYPE; whether a value stands there now is read at the call.
+
+**Then in native L2** nothing more happens, and that is right by the limit: the frame's place that no source filled
+is read as it stands, an automatic variable of C. What must never happen is what happens today: a cell of another
+kind taken for storage.
+
+**For Sonnet, in the order of worth:**
+1. the Builder finishes a declaration with a known TYPE and no value as the absence record of that TYPE, for every
+   TYPE of place, and the fill of a left-out input asks the record before it reads (a case: a group with `one :@int`
+   and a neighbour place after it, a method that returns `one`; the same with a value published into the place
+   before the call; the same for `n :int` and for a pointer to a Structure);
+2. the walk's refusal «the place is read before it has a value» for a local of CODE where the walk sees it in one
+   pass (declared with no value, read with no write between), with these words; a place of DATA is never refused so;
+3. nothing in native L2 at run time.

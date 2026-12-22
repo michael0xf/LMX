@@ -1019,3 +1019,155 @@ tests/parser/current/levels_hand_short_sign_deeper.lmxstructure fields=1
       frame head="+" body=structure fields=2
         PositionalSkip atom ""
         atom "3"
+== 496 42 187 2 12 5 2 1 0
+tests/parser/current/resume_empty_line.lmxstructure fields=2
+  frame head="z" body=structure fields=1
+    atom "0"
+  frame head="x" body=structure fields=1
+    frame head="f" body=structure fields=2
+      atom "a"
+      atom "b"
+== 497 42 187 2 13 5 2 1 0
+tests/parser/current/resume_empty_line.lmxstructure fields=2
+  frame head="z" body=structure fields=1
+    atom "0"
+  frame head="x" body=structure fields=1
+    frame head="f" body=structure fields=2
+      atom "a"
+      atom "b"
+== 498 42 187 2 16 5 2 1 0
+tests/parser/current/resume_empty_line.lmxstructure fields=2
+  frame head="z" body=structure fields=1
+    atom "0"
+  frame head="x" body=structure fields=1
+    frame head="f" body=structure fields=2
+      atom "a"
+      atom "b"
+== 499 38 305 2 17 5 2 1 0
+tests/parser/current/resume_nested.lmxstructure fields=3
+  frame head="z" body=structure fields=1
+    atom "0"
+  frame head="x" body=structure fields=1
+    frame head="f" body=structure fields=2
+      atom "a"
+      frame head="g" body=structure fields=2
+        atom "b"
+        atom "c"
+  frame head="y" body=structure fields=1
+    atom "1"
+== 500 38 305 2 22 5 2 1 0
+tests/parser/current/resume_nested.lmxstructure fields=3
+  frame head="z" body=structure fields=1
+    atom "0"
+  frame head="x" body=structure fields=1
+    frame head="f" body=structure fields=2
+      atom "a"
+      frame head="g" body=structure fields=2
+        atom "b"
+        atom "c"
+  frame head="y" body=structure fields=1
+    atom "1"
+== 501 38 305 2 26 5 2 1 0
+tests/parser/current/resume_nested.lmxstructure fields=3
+  frame head="z" body=structure fields=1
+    atom "0"
+  frame head="x" body=structure fields=1
+    frame head="f" body=structure fields=2
+      atom "a"
+      frame head="g" body=structure fields=2
+        atom "b"
+        atom "c"
+  frame head="y" body=structure fields=1
+    atom "1"
+== 502 38 305 2 37 5 2 1 0
+tests/parser/current/resume_nested.lmxstructure fields=3
+  frame head="z" body=structure fields=1
+    atom "0"
+  frame head="x" body=structure fields=1
+    frame head="f" body=structure fields=2
+      atom "a"
+      frame head="g" body=structure fields=2
+        atom "b"
+        atom "c"
+  frame head="y" body=structure fields=1
+    atom "1"
+== 503 38 305 2 39 5 2 1 0
+tests/parser/current/resume_nested.lmxstructure fields=3
+  frame head="z" body=structure fields=1
+    atom "0"
+  frame head="x" body=structure fields=1
+    frame head="f" body=structure fields=2
+      atom "a"
+      frame head="g" body=structure fields=2
+        atom "b"
+        atom "c"
+  frame head="y" body=structure fields=1
+    atom "1"
+== 721 46 15 0 0 0 0 0 0
+tests/parser/current/spacing3_dotcompact_3.lmxREFUSED 34 1:4
+== 722 46 15 0 0 0 0 0 0
+tests/parser/current/spacing3_dotcompact_4.lmxREFUSED 34 1:4
+== 1024 45 140 1 0 0 0 0 0
+tests/parser/current/levels_semi_a1f966ed.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=2
+      atom "a"
+      atom "b"
+    PositionalSkip atom ""
+== 1026 45 205 1 0 0 0 0 0
+tests/parser/current/levels_semi_062920d1.lmxstructure fields=1
+  frame head="f" body=structure fields=3
+    structure fields=2
+      atom "a"
+      atom "b"
+    PositionalSkip atom ""
+    structure fields=1
+      structure fields=1
+        atom "c"
+== 1040 45 125 1 0 0 0 0 0
+tests/parser/current/levels_semi_510b687e.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=1
+      atom "a"
+    PositionalSkip atom ""
+== 1042 45 190 1 0 0 0 0 0
+tests/parser/current/levels_semi_d3169f04.lmxstructure fields=1
+  frame head="f" body=structure fields=3
+    structure fields=1
+      atom "a"
+    PositionalSkip atom ""
+    structure fields=1
+      structure fields=1
+        atom "c"
+== 1056 45 172 1 0 0 0 0 0
+tests/parser/current/levels_semi_1266e939.lmxstructure fields=1
+  frame head="g" body=structure fields=2
+    structure fields=1
+      frame head="f" body=structure fields=1
+        atom "a"
+    PositionalSkip atom ""
+== 1058 45 237 1 0 0 0 0 0
+tests/parser/current/levels_semi_0df493fc.lmxstructure fields=1
+  frame head="g" body=structure fields=3
+    structure fields=1
+      frame head="f" body=structure fields=1
+        atom "a"
+    PositionalSkip atom ""
+    structure fields=1
+      structure fields=1
+        atom "c"
+== 1072 45 125 1 0 0 0 0 0
+tests/parser/current/levels_semi_a3119245.lmxstructure fields=1
+  frame head="x" body=structure fields=2
+    structure fields=1
+      atom "5"
+    PositionalSkip atom ""
+== 1073 45 190 1 0 0 0 0 0
+tests/parser/current/levels_semi_66f43934.lmxstructure fields=1
+  frame head="x" body=structure fields=3
+    structure fields=1
+      atom "5"
+    PositionalSkip atom ""
+    structure fields=1
+      structure fields=1
+        atom "c"

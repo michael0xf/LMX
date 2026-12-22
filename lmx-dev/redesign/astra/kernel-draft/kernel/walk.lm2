@@ -52,6 +52,7 @@ Walk:
             Operations\list_to_int\release(state\ops)
             Walk\state_to_int\forget_scopes(state)
             Walk\state_to_int\forget_needs(state)
+            Memory\address\free(state\entries)
             Memory\address\free(state\reach)
             Memory\address\free(state\reach_table)
             Memory\address\free(state\signs)
@@ -2447,6 +2448,132 @@ Walk:
             table\flags[node_at] := (table\flags[node_at]) | 2
             return: 0
     ---
+    # THE ENTRY OF A METHOD WITH HIDDEN FORMALS (fable_pc, 21 December: «lexical lookup can select a place in an active outer lexical owner … Without an active owner ordinary declaration sources and binding rules apply»,
+    # html/LMX_semantics.en.md:1608, with :1604). A method reached by address has no active owner: the address is that of an entry with the public signature of its group, which makes each hidden place itself,
+    # fills it by the one fill (hidden: its own graph place, else its ready number) and calls the method with the addresses
+    state_entry_to_int:
+        state :@WalkState
+        method :@KernelLmx
+        return: int
+        # whether the method has an entry: 1, or 0
+        kept:
+            at :size_t 0U
+            while: at < state\entry_count
+                if: (cast: (@byte) state\entries[at]) = (cast: (@byte) method)
+                    return: 1
+                at := at + 1U
+            return: 0
+        # the method has an entry from now on: 0, or 1 where it cannot be kept (more than 255, memory short)
+        keep:
+            if: kept() != 0
+                return: 0
+            if: state\entries = 0
+                state\entries := (cast: (@@) Memory\count_size\allocate(256U sizeof(size_t)))
+            if: state\entries = 0 || state\entry_count >= 255U
+                return: 1
+            state\entries[state\entry_count] := (cast: (@) method)
+            state\entry_count := state\entry_count + 1U
+            return: 0
+    ---
+    state_entry_text_to_int:
+        state :@WalkState
+        method :@KernelLmx
+        text :@LowerText
+        return: int
+        # the C name of the entry: that of the method in the group `<chain>_lm_entry` of its module; 0 written, 2 where memory is short
+        name:
+            arena :@KernelArena state\arena
+            scratch :@LowerText LowerOut\to_ref_text\new()
+            if: scratch = 0
+                return: 2
+            module :@KernelLmx method\parent
+            while: module != 0 && module\parent != 0 && module\parent\parent != 0
+                module := module\parent
+            if: module = 0 || LowerOut\text_lmx_to_int\add(scratch Names\arena_address\lookup(arena (cast: (@) module))) != 0 || LowerOut\text_char_to_int\put(scratch '\\') != 0
+                LowerOut\text_to_int\release(scratch)
+                return: 2
+            if: Walk\state_group_text_to_int\chain(state method\parent scratch) != 0 || LowerOut\text_word_to_int\add(scratch "_lm_entry\\") != 0 || LowerOut\text_lmx_to_int\add(scratch Names\arena_address\lookup(arena (cast: (@) method))) != 0
+                LowerOut\text_to_int\release(scratch)
+                return: 2
+            c_name :@char L1CName\name(path := scratch\bytes, path_count := scratch\used)
+            LowerOut\text_to_int\release(scratch)
+            if: c_name = 0
+                return: 2
+            added :int LowerOut\text_word_to_int\add(text c_name)
+            Memory\address\free(c_name)
+            if: added != 0
+                return: 2
+            return: 0
+        # the entry's group in the unit: its header (the inputs of the group of the method, no hidden formal) and its one method: the hidden places made at its head, then the call of the method with every
+        # input and the addresses of the places; 0 written, 1 where a refusal was made, 2 where memory is short
+        block:
+            arena :@KernelArena state\arena
+            group :@KernelLmx method\parent
+            # a sink of the unit begins with the line of its module, which the assembly writes once for all the groups of the module
+            module :@KernelLmx group
+            while: module != 0 && module\parent != 0 && module\parent\parent != 0
+                module := module\parent
+            if: module = 0 || LowerOut\text_lmx_to_int\add(text Names\arena_address\lookup(arena (cast: (@) module))) != 0 || LowerOut\text_word_to_int\add(text ":\n") != 0
+                return: 2
+            LowerOut\text_count_to_int\spaces(text 4U)
+            if: Walk\state_group_text_to_int\chain(state group text) != 0 || LowerOut\text_word_to_int\add(text "_lm_entry:\n") != 0
+                return: 2
+            headed :int Walk\state_holder_text_to_int\own(state group text 8U)
+            if: headed != 0
+                return: headed
+            call :@LowerText LowerOut\to_ref_text\new()
+            made :@LowerText LowerOut\to_ref_text\new()
+            if: call = 0 || made = 0
+                return: 2
+            returns :int Walk\state_group_to_int\declares_result(state group)
+            LowerOut\text_count_to_int\spaces(call 4U)
+            if: returns != 0 && LowerOut\text_word_to_int\add(call "return: ") != 0
+                return: 2
+            state\callee := method
+            if: Walk\state_slot_text_to_int\named_path(state 0 call) != 0 || LowerOut\text_char_to_int\put(call '(') != 0
+                return: 2
+            # the inputs of the group, by their names, in the order of their declaration
+            count :size_t 0U
+            while: count < (cast: (size_t) -1)
+                state\want_name := 0
+                state\want_on := 1
+                state\want_at := count
+                total :size_t 0U
+                Walk\state_container_cell_size_to_int\before(state group 0 @total)
+                state\want_on := 0
+                if: state\want_name = 0
+                    break
+                if: count != 0U && LowerOut\text_word_to_int\add(call ", ") != 0
+                    return: 2
+                if: LowerOut\text_lmx_to_int\add(call state\want_name) != 0
+                    return: 2
+                count := count + 1U
+            # the hidden places, as a caller with no active owner passes them (the caller of the hidden actuals is none: every owner is foreign)
+            state\callee := method
+            state\group := 0
+            state\method := method
+            state\list := method
+            state\want_at := count
+            state\heads := 0
+            outcome :int Walk\state_slot_text_to_int\hidden(state 0 call)
+            state\want_at := 0U
+            state\callee := 0
+            if: outcome != 0
+                return: outcome
+            LowerOut\text_lmx_to_int\add(made Names\arena_address\lookup(arena (cast: (@) method)))
+            LowerOut\text_word_to_int\add(made ":\n")
+            if: state\heads != 0
+                LowerOut\text_bytes_count_to_int\add(made state\heads\bytes state\heads\used)
+                LowerOut\text_to_int\release(state\heads)
+                state\heads := 0
+            LowerOut\text_bytes_count_to_int\add(made call\bytes call\used)
+            if: LowerOut\text_word_to_int\add(made ")\n") != 0
+                return: 2
+            UnitText\unit_text_to_int\lines(text made\bytes made\used 8U)
+            LowerOut\text_to_int\release(call)
+            LowerOut\text_to_int\release(made)
+            return: 0
+    ---
     state_holder_up_text_to_int:
         state :@WalkState
         holder :@KernelLmx
@@ -3321,7 +3448,7 @@ Walk:
             current :@KernelLmx state\pathtype
             if: outcome = 0 && state\container != 0
                 # a path that names a method and does not call it is a reference to it, written as the address of its C function (the TYPE of the reference is no TYPE of the walk's); a method whose owners above its group hold
-                # places has hidden formals, which a TYPE of its own does not know: such an address is refused with its own note
+                # places it needs has hidden formals, which a TYPE of its own does not know: its address is that of its entry
                 named_method :@KernelLmx state\container
                 if: state\flat != 0 && Walk\state_slot_to_int\callable(state (cast: (@@) @named_method)) != 0
                     owner_above :@KernelLmx named_method\parent\parent
@@ -3342,8 +3469,10 @@ Walk:
                                 hidden_places := 1
                             probe_index := probe_index + 1U
                         owner_above := owner_above\parent
-                    if: hidden_places != 0
-                        outcome := Walk\state_form_to_int\note(state "method_ref_hidden")
+                    # a method whose group has hidden formals is reached by address through an entry with the public signature of the group: the entry makes those places itself, fills them by the one fill
+                    # and calls the method (Walk state_entry_text_to_int)
+                    if: hidden_places != 0 && Walk\state_entry_to_int\keep(state named_method) != 0
+                        outcome := Walk\state_form_to_int\note(state "method_entry")
                     else:
                         state\method_ref := named_method
                         state\method_ref_seen := 1
@@ -5595,7 +5724,20 @@ Walk:
                             return: 2
                         LowerOut\text_to_int\release(held_text)
                         state\want_cell := held_cell
-                        held_value :int Walk\state_slot_text_to_int\initial(state := state, slot := 0, text := state\heads)
+                        # the one fill of a place with no active owner: its own graph place, else its ready number (the sentence over bind_write); the callee may need the place only through what it calls, so
+                        # its own names do not decide the read (bind_callee is none for it)
+                        # (the read of the graph names its own callees in state callee, which holds the method called here: kept and given back)
+                        kept_callee :@KernelLmx state\bind_callee
+                        kept_called :@KernelLmx state\callee
+                        state\bind_callee := 0
+                        state\path_owner := above
+                        held_value :int Walk\state_slot_text_to_int\graph_input(state := state, slot := 0, text := state\heads)
+                        state\bind_callee := kept_callee
+                        state\callee := kept_called
+                        state\path_owner := 0
+                        if: held_value = -1
+                            state\want_cell := held_cell
+                            held_value := Walk\state_slot_text_to_int\initial(state := state, slot := 0, text := state\heads)
                         if: held_value != 0
                             return: held_value
                         if: LowerOut\text_char_to_int\put(state\heads '\n') != 0
@@ -5888,7 +6030,14 @@ Walk:
                 if: graph_outcome = 0 && state\method_ref != 0
                     state\callee := state\method_ref
                     state\method_ref := 0
-                    named_ref :int Walk\state_slot_text_to_int\named_path(state 0 text)
+                    named_ref :int 0
+                    if: Walk\state_entry_to_int\kept(state state\callee) != 0
+                        # the method itself is on the work list too (the entry calls it)
+                        if: Walk\state_to_int\reached(state) != 0
+                            return: 2
+                        named_ref := Walk\state_entry_text_to_int\name(state state\callee text)
+                    else:
+                        named_ref := Walk\state_slot_text_to_int\named_path(state 0 text)
                     state\callee := 0
                     return: named_ref
                 if: graph_outcome = 0 && state\path_cell != 0

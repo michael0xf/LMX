@@ -833,6 +833,9 @@ layout:
         # the tables of the places that the groups need, one for each owner asked about (Walk state_owner_to_int needed)
         needs :@NeedTable
         need_count :size_t
+        # the methods whose address is taken while their group has hidden formals: the unit writes for each an entry with the public signature of the group (Walk state_entry_text_to_int)
+        entries :@@
+        entry_count :size_t
         # the last step with an index that the TYPE walk of a path walked: 1 where its element is a record by value (the next step then needs the address of it), and the member it indexed
         byvalue :int
         byvalue_name :@KernelLmx

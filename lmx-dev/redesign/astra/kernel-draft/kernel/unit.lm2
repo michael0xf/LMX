@@ -403,7 +403,28 @@ Unit:
                 return: 1
             groups :size_t 0U
             done :size_t 0U
-            while: done < state\reach_count
+            entry_at :size_t 0U
+            # the methods of the work list, and once they are written the entries of the methods whose address is taken where their group has hidden formals, one group each; an entry reads the graph, so
+            # that it may put methods on the work list, which are written before the next entry
+            while: done < state\reach_count || entry_at < state\entry_count
+                if: done >= state\reach_count
+                    entry_method :@KernelLmx (cast: (@KernelLmx) state\entries[entry_at])
+                    entry_at := entry_at + 1U
+                    if: groups >= 4096U
+                        return: 1
+                    entry_sink :@LowerText LowerOut\to_ref_text\new()
+                    if: entry_sink = 0
+                        return: 1
+                    entry_outcome :int Walk\state_entry_text_to_int\block(state entry_method entry_sink)
+                    if: entry_outcome != 0
+                        if: entry_outcome = 2
+                            return: 1
+                        Unit\arena_refused_word_node_to_int\note(state\arena @(state\refused) "the entry of a method whose address is taken is not written" state\wanted)
+                        return: 1
+                    gnodes[groups] := (cast: (@) entry_method)
+                    gsinks[groups] := (cast: (@) entry_sink)
+                    groups := groups + 1U
+                    continue
                 node :@KernelLmx (cast: (@KernelLmx) state\reach[done])
                 done := done + 1U
                 group :@KernelLmx node\parent

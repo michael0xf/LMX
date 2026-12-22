@@ -716,7 +716,7 @@ tests/parser/current/string_mark_character_number.lmxstructure fields=1
 tests/parser/current/string_mark_c_prefix.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom "L"ab{c}""
-      MIX at 3 structure fields=1
+      MIX at 2 structure fields=1
         atom "c"
 == 114 43 129 0 0 0 0 0 0
 tests/parser/current/string_mark_triple.lmxstructure fields=1

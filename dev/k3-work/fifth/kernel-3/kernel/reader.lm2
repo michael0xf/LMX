@@ -2471,6 +2471,9 @@ Reader:
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a word with an @ or a Mix mark inside it")
             # a word with the dereference glued after it: the atom of the word, then one suffix operation for each @
             if: core < past
+                # what stands before a colon is the head, complete (LMX_grammar :345, :1446 «The parser takes as a head whatever its syntax does not forbid»): `char@: x`
+                if: past < stop && text[past] = ':' && (past + 1U >= stop || (text[past + 1U] != ':' && text[past + 1U] != '=')) && state\open\square != 1
+                    return: Reader\state_at_past_to_int\headed(state at past)
                 if: past < stop && (text[past] = '(' || text[past] = '[' || text[past] = ':')
                     return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a dereference glued before a bracket or a colon")
                 if: Reader\state_at_past_to_int\word(state at core) != 0

@@ -181,3 +181,8 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
 ## A quoted text takes no suffix sign (LMX_grammar :1116)
 
 - `"abc"@`, `"abc"++` are refused 18 at the sign (the lead took the suffix ruling back). Record 256 is the refusal again. Own cases: three.
+
+## A word with its suffix before a colon is the head (LMX_grammar :345, :1446)
+
+- `char@: x` heads `char@` as `@char` does; the Writer writes it with the colon. `p@ := 1` and `char@ x` stay the operations. Own cases: two. A quoted text takes no
+  suffix at all (:1116).

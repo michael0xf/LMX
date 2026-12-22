@@ -373,6 +373,9 @@ Writer:
                 return: 0
             if: Printer\arena_place\field(arena parts) = Printer\field\group
                 return: 1
+            # a word with its suffix before a colon, `char@: x`
+            if: length(name) > 1U && Printer\arena_place\field(arena parts) = Printer\field\atom && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena parts) "@") = 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena parts + (length(name) - 1U)) "@") != 0
+                return: 1
             # the disabled group head `#(a b): c`, the hash and the group
             if: length(name) = 2U && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena parts) "#") != 0
                 return: 1

@@ -2068,3 +2068,15 @@ REFUSED 18 1:6 missing separator
 == raw_quoted_text_takes_no_suffix_grammar_1116 12 34 0
 x: """a"""@
 REFUSED 18 1:11 missing separator
+== word_with_a_suffix_before_a_colon_is_the_head 14 93 0
+char@: name 0
+structure fields=1
+  frame head="char@" body=structure fields=2
+    atom "name"
+    atom "0"
+== word_with_two_suffixes_before_a_colon_is_the_head 10 120 0
+f(a@@: x)
+structure fields=1
+  frame head="f" body=structure fields=1
+    frame head="a@@" body=structure fields=1
+      atom "x"

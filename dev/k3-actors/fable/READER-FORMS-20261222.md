@@ -201,3 +201,63 @@ each with its own expectation; else a refusal hides the valid forms beside it.
 2. `x: a .. b`, and the record «a byte that no form reads»: no sentence found, and one source not looked up.
 3. R3, R5, R7 and R8 are refusals by derivation. If a sentence gives one of those texts a meaning, it moves to
    section 2.
+
+## 7. A glued TYPE is one value in every place (the lead's rule, checked; 22 December)
+
+fifth found that with the parts of a head spread among the fields, `[k]field` and `[k] field` give one graph. The
+lead's rule: a glued TYPE is ONE value wherever it stands: the head before a colon, a field of a list, an actual,
+the field after the `:` of a declaration kept as written. **The rule is right, and it corrects my own form** for
+`r :@[2]q` (I wrote `:`, `@`, the Square and `q` in one row) and the accepted `grouped_type_heads`.
+
+**The sentences.** «The prefixes and the base form a single head. Write them **with no spaces between them** …
+Spaces in `[] @int` and `[n] @(N)T` split the head» (`G:913`). «A composite form can omit the base. For example,
+`[](3)`, `[]@`, `[5]@` and `[](2)@(3)` are already complete heads» (`G:939`). «The graph retains the complete written
+head `[n]@(m)T` and both expression Structures» (`G:951`). «A computed type remains one Structure in its source form»
+(`docs/spec/LMX_semantics.en.md:3011`). And the author, 1 December: one form of a TYPE at any place, no rules per
+slot.
+
+**1. How it is told from a written group `([3] int)`, with no mark of spelling.** By what the kernel has already.
+A field is a value and a name (`layout.lm2:109-113`: the name is «a canonical string, the Structure of the parts of
+a composite name, or 0»), and `Printer\arena_place\field` tells the kinds by them (`printer.lm2:1256-1278`): a value
+that is a name record is an atom; a Structure with no name is a group; a Structure with a name is a Frame.
+**D.** A bare word is a field whose value is its own name. A glued TYPE standing alone is the same thing with a
+composite name: the field's value is the composite Structure, and the slot is named by that very Structure. So:
+
+| The field | Its value | Its name |
+| --- | --- | --- |
+| `int` | the name record | itself |
+| `[3]int` | the composite Structure of the parts | itself |
+| `([3] int)` | a Structure of two fields | none |
+| `[3]int: x` or `[3]int(x)` | the body | the composite Structure |
+
+One more row in `field`: a Structure whose name is itself is a bare composite. Nothing is kept of the spelling; it
+is the difference between `f` and `(f)`, which the graph holds anyway. `[k] field` stays two fields, a Square and
+an atom.
+
+**2. How the dump prints it.** Not as its parts in the row of its neighbours, which is what made the two graphs
+one. One line of its own, and the parts under it:
+
+```text
+atom parts=2
+  Square structure fields=1
+    atom "3"
+  atom "int"
+```
+
+A group stays `structure fields=2`. A Frame headed by a composite keeps the print it has (`frame head="(a :: T)"`).
+So `r :@[2]q`, kept as written, is `frame head="r"` of two cells: `atom ":"`, then `atom parts=3` holding
+`atom "@"`, the Square with `2`, and `atom "q"`.
+
+**3. What moves.** One branch of the Reader does the spreading: «and elsewhere, where it is a TYPE, its parts as
+fields» (`reader.lm2:1593-1594`), with the declaration's twin at `:1988`. Every record that passes it moves, and a
+probe at that branch counts them; by name I know `grouped_type_heads` and its two neighbours in the Reader's own
+reference, the sample of `parser_output`, the nine records with a `]…` atom, record 293 (`return: [](2)int`, three
+fields that are one) and the `prefix_type_*` records 283, 288, 290, 295. The consumers that read the parts in a
+row: the Builder's reading of a declaration's head, `SquareParts`, the Printer and the Writer, and
+`context_named\carry`, which copies a composite as one already (`graph_transfer.lm2:214-215`).
+
+**One thing the rule brings with it, for the lead.** In a declaration kept as written the TYPE is then one value
+after the cell `:` for a composite and for a path (`decl_type_path_is_cast_shaped` has it so today), while a plain
+word is fused with its colon, `atom ":T"` (`colon_14_type_T`, and my forms for e1, e3 and e4). «One form at any
+place» asks the same for the word: `atom ":"`, then `atom "T"`. If you take it, those records move too; if not, the
+word is the one exception and should be said to be one.

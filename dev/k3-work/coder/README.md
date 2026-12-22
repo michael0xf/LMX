@@ -1,5 +1,17 @@
 # coder: my folder of the new order (the author, 20 December 2026)
 
+**Coder, 22 December, 09:30: the window out; `p0_right_tail` stays, mended.**
+`patches/window-out.patch` (`git apply`; 25 files): `permit`, `close-window`, `configure-w3`, `closures.py`,
+`diagnostics.py`, the runner's legacy route and `windows-source-check.config.json` leave with their tests and fixtures;
+`sandbox-build` runs on built-in defaults (lock `build/lmx_dev/sandbox-build.lock.d`, runs under `build/lmx_dev/runs`,
+start at 900 MiB free, stop under 600). The passages of `AGENTS.md`, `AGENT_RULES.md` (the author's sentence of
+6 December stays word for word), `CORE.md`, the service's `README.md` and `USAGE.md`, the sandbox instruction; the
+manifest entry of `CORE.md` (it was stale on main already: 92495 against 92387). 13 of 13 test files of the service
+pass; one application build through `sandbox-build` passed; `check_docs` passes. The MCP server says `stale` after
+it: its tool descriptions changed.
+`kernel-3/tests/p0_right_tail.lm2`: it stays — it alone holds the exact shape of the composite `[k]field` against
+`[k] field` and `field[k]`, and the edit of a graph in place printed again; its two stacks of 64 are now recursion.
+
 **Coder, 22 December, 08:30: the gate's battery (1d).** `kernel-3/tests/form_gate.lm2`: row 2 sees the trees of the day
 (`int[]: v` and `size_t[3]: v` as a composite head, `p :@ (int @x)` as the colon, the marks and a group); a composite head
 is written `[]` in a finding's path. `tools/lmx_dev/form_gate/samples/refused/row2_type_forms_read.lm2` (the directory

@@ -1629,3 +1629,21 @@ structure fields=1
       atom "a"
     atom ":"
     atom "b"
+== indexed_head_before_a_colon 11 79 0
+a[i][j]: x
+structure fields=1
+  frame head="a[i][j]" body=structure fields=1
+    atom "x"
+== empty_index_heads_before_a_colon 14 82 0
+int[]: values
+structure fields=1
+  frame head="int[]" body=structure fields=1
+    atom "values"
+== indexed_head_in_a_square_is_no_head 15 150 0
+x[items[i]: y]
+structure fields=1
+  frame head="x[" body=structure fields=3
+    frame head="items[" body=structure fields=1
+      atom "i"
+    atom ":"
+    atom "y"

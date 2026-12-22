@@ -127,3 +127,9 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
 
 - The list of the printer check is an LMX file read by the Reader and its graph walked (`known:` - a Structure per kind: form, sentence, sources), tests/printer-known.txt
   is to be deleted from lmx-dev.
+
+## V5: an indexed head before a colon (LMX_grammar :343-345)
+
+- A word with its square brackets and `:` glued behind it heads a Frame, outside square brackets and not where a `?` waits: `arr[i]: x`, `T[5]: args`, `int[]: values`,
+  `a[i][j]: x`; on a path the body belongs to the last step (:987, :1083). Records 772, 819 read as their references; record 820 moved to the oracle's tree (`\` of
+  `stack` and the Frame `items[i]`). The Writer writes such a head with its colon. Named in printer-known.lmx: a conditional inside such an index (a second `back:`).

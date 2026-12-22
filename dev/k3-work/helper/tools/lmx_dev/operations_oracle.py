@@ -57,10 +57,11 @@ UNARY = {
 # operand: LMX_grammar 3.2 `1 +2` is a separate 1 and a unary +2), or 'glued' (an error: LMX_grammar 3.2 `a-b`)
 SIGN_KIND = {}
 SEPS = set()
+FOLDS = 0
 
 ATOM = re.compile(r'^(\s*)atom "(.*)"$')
 FRAME = re.compile(r'^(\s*)frame head="(.*)" body=structure fields=(\d+)$')
-STRUCT = re.compile(r'^(\s*)(Square |MIX )?structure fields=(\d+)$')
+STRUCT = re.compile(r'^(\s*)((?:MIX at \d+ |MIX |Square )?)structure fields=(\d+)$')
 NUMBER = re.compile(r'^-?[0-9]+$')
 IDENT = re.compile(r'^([A-Za-z_][A-Za-z_0-9]*|-?[0-9.]+|`.*`|".*"|\'.*\')$')
 
@@ -90,7 +91,7 @@ def parse_dump(lines, i):
         m = STRUCT.match(line)
         if not m:
             return Node('other', line.strip()), i + 1
-        node, count = Node('struct', tag=m.group(2)), int(m.group(3))
+        node, count = Node('struct', tag=(m.group(2) or None)), int(m.group(3))
     j = i + 1
     for _ in range(count):
         child, j = parse_dump(lines, j)
@@ -124,6 +125,19 @@ def is_sign(node):
     return node.kind == 'atom' and node.text in SIGNS
 
 
+def is_operation_atom(text):
+    """An atom that makes its record an operation for the oracle: a sign of the table, or any atom that is no word, no
+    number and no quoted text (a pointer glued to a name, a head with a colon, a sign of a later step)."""
+    if text in SIGNS:
+        return True
+    if NUMBER_LIKE.match(text) or re.match(r'^[A-Za-z_][A-Za-z_0-9]*$', text) or re.match(r'^(`.*`|".*"|\'.*\')$', text):
+        return False
+    return True
+
+
+NUMBER_LIKE = re.compile(r'^-?[0-9][0-9.]*(e[+-]?[0-9]+)?$')
+
+
 def is_binary(node):
     return node.kind == 'atom' and node.text in BINARY and getattr(node, 'hint', 'binary') == 'binary'
 
@@ -150,10 +164,7 @@ def operand(tokens, i):
     if i >= len(tokens):
         raise Unsupported('a sign without its right operand (an incomplete expression in the flat dump)')
     t = tokens[i]
-    if t.kind == 'struct' and t.tag is None and len(t.children) == 1 and t.children[0].kind == 'atom':
-        t = t.children[0]  # an operand group that holds one atom is its value (EXPRESSION_GROUPING.md:157-167, section 9)
-    elif t.kind == 'struct' and t.tag is None and len(t.children) == 1:
-        raise Unsupported('a one-element group that holds an operation, as an operand: kept or unwrapped by the Reader (no sentence yet)')
+    # a written group stays a Structure, whatever it holds (html/LMX_grammar.en.md:352); only a computed operation takes its value
     if t.kind == 'atom' and is_glued_unary(t.text):
         return glued_pointer(t.text), i + 1
     if t.kind == 'atom' and t.text in UNARY and getattr(t, 'hint', '') == 'prefix' or t.kind == 'atom' and t.text == '!':
@@ -164,16 +175,20 @@ def operand(tokens, i):
 
 
 def glued_pointer(text):
-    """`@x` is the prefix `@` on x; `x@` is the postfix `@` on x, the head `var@` (read of parser-set records 242, 926, 1100)."""
-    if text.startswith('@'):
-        name = text.lstrip('@')
-        node = Node('atom', name)
-        for _ in range(len(text) - len(name)):
-            node = Node('frame', '@', children=[node])
-        return node
-    if text.endswith('@'):
-        return Node('frame', 'var@', children=[Node('atom', text.rstrip('@'))])
-    raise Unsupported('a pointer sign glued to a name, %r' % text)
+    """`@x` is the prefix `@` on x; `x@` is the postfix `@` on x, the head `var@`; `@x@` is `(@x)@` (LMX_grammar 3.2)."""
+    if re.search(r'[\[\]()]', text):
+        raise Unsupported('a pointer sign glued to a closing bracket, %r: the postfix applies to the whole square (LMX_grammar 5.5)' % text)
+    prefix = len(text) - len(text.lstrip('@'))
+    postfix = len(text) - len(text.rstrip('@'))
+    name = text.strip('@')
+    if not name:
+        raise Unsupported('a pointer sign without a name, %r' % text)
+    node = Node('atom', name)
+    for _ in range(prefix):
+        node = Node('frame', '@', children=[node])
+    for _ in range(postfix):
+        node = Node('frame', 'var@', children=[node])
+    return node
 
 
 def prefix(tokens, i):
@@ -193,10 +208,22 @@ def fold(op, a, b):
     return {'+': a + b, '-': a - b, '*': a * b}[op]
 
 
+def known_number(node):
+    """The numeral of a known operand: a numeral, or a written group that holds one (a group disappears with a computed operation)."""
+    if node.kind == 'struct' and node.tag is None and len(node.children) == 1:
+        node = node.children[0]
+    if node.kind == 'atom' and NUMBER.match(node.text):
+        return node.text
+    return None
+
+
 def make_binary(op, left, right):
-    if left.kind == 'atom' and right.kind == 'atom' and NUMBER.match(left.text) and NUMBER.match(right.text):
+    global FOLDS
+    a, b = known_number(left), known_number(right)
+    if a is not None and b is not None:
         if op in ('+', '-', '*'):
-            return Node('atom', str(fold(op, int(left.text), int(right.text))))
+            FOLDS += 1
+            return Node('atom', str(fold(op, int(a), int(b))))
         raise Unsupported('a known operation %r on numbers is not in step 1' % op)
     node = Node('frame', op)
     node.children = [left, right]
@@ -251,11 +278,11 @@ def process(node, root=False):
     # a pointer sign glued to its name is the unary or postfix operation it spells (step 2): `@y`, `p@`
     node.children = [glued_pointer(c.text) if c.kind == 'atom' and is_glued_unary(c.text) else c for c in node.children]
     node.children = [process(c) if c.kind in ('struct', 'frame') else c for c in node.children]
-    if node.kind == 'frame' and node.text.endswith('[') and any(is_sign(c) for c in node.children):
-        raise Unsupported('an index square with a sign: whether the names denote an index, a slice or an operation decides (LMX_grammar 5.5)')
+    if node.kind == 'frame' and node.text.endswith('[') and (any(is_sign(c) for c in node.children) or node.children):
+        raise Unsupported('an index square: whether the names denote an index, a slice or an operation decides (LMX_grammar 5.5)')
     if any(is_sign(c) for c in node.children):
         # a square group bounds its own region and the usual rules apply inside it (LMX_grammar 5.1); a MIX group is not judged
-        if node.tag == 'MIX ':
+        if (node.tag or '').startswith('MIX'):
             raise Unsupported('a sign inside a MIX group: not in steps 1-3')
         for c in node.children:
             if is_sign(c) and c.text not in BINARY and c.text not in UNARY and c.text not in ('?', ':'):
@@ -415,6 +442,20 @@ def refusal_is_right(code, line, col, words, source):
     return (line, col) in places
 
 
+def same_line(a, b):
+    """Equal lines, or two atoms whose numerals have the same value: a free numeral is named by its spelling (html/LMX_semantics.en.md:199)."""
+    if a == b:
+        return True
+    ma, mb = ATOM.match(a), ATOM.match(b)
+    if not (ma and mb and ma.group(1) == mb.group(1)):
+        return False
+    try:
+        from decimal import Decimal, InvalidOperation
+        return Decimal(ma.group(2)) == Decimal(mb.group(2))
+    except (InvalidOperation, ValueError):
+        return False
+
+
 def judge(expected, read, source=None, refusal=None):
     """('agree' | 'differ' | 'cannot judge' | 'refusal right' | 'refused by the Reader', reason, the grouped tree or None)."""
     global SEPS
@@ -431,6 +472,8 @@ def judge(expected, read, source=None, refusal=None):
                 return 'refusal right', 'a glued or deeper-line binary sign, LMX_grammar 3.2:730; the words and the place agree', None
         return 'refused by the Reader', read[0], None
     tree, _ = parse_dump(expected, 0)
+    if any(n.kind == 'struct' and (n.tag or '').startswith('MIX') for n in preorder(tree)):
+        return 'cannot judge', 'a MIX group (a mixed text, not in steps 1-3)', None
     atoms = [n for n in preorder(tree) if n.kind == 'atom' and n.text in ('+', '-')]
     if atoms:
         if source is None:
@@ -457,7 +500,7 @@ def judge(expected, read, source=None, refusal=None):
         return 'cannot judge', str(why), None
     out = []
     render(grouped, 0, out)
-    if out == read:
+    if len(out) == len(read) and all(same_line(a, b) for a, b in zip(out, read)):
         return 'agree', '', out
     return 'differ', 'the grouped tree and the read tree differ', out
 
@@ -510,8 +553,8 @@ def read_random(path):
         reason = block[0] if block else ''
         values, cur = {}, None
         for l in block[1:]:
-            if l in labels:
-                cur = l
+            if l.rstrip(':') in labels and (l in labels or l.endswith(':')):
+                cur = l.rstrip(':')
                 values.setdefault(cur, [])
             elif cur is not None:
                 values[cur].append(l)
@@ -554,7 +597,7 @@ def main(argv):
     differ_list = []
     for key, r in items:
         expected = r['expected']
-        if not any(ATOM.match(l) and is_sign(Node('atom', ATOM.match(l).group(2))) for l in expected):
+        if not any(ATOM.match(l) and is_operation_atom(ATOM.match(l).group(2)) for l in expected):
             continue
         if r['reason'].startswith('no diagnostic record'):
             sums['cannot judge'] += 1

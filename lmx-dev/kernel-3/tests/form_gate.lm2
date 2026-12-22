@@ -32,7 +32,8 @@ include: "<stddef.h>"
 #      at run and passes — and the spelling :[limit] is refused by the reader as not written yet, so no
 #      named extent reaches the tree today. Also: a table made with a number of entries of 16 or more (a call of allocate
 #      whose first actual is that number and whose second a sizeof) that the file never assigns again, so that it cannot
-#      grow (a table stored into a field by := grows where that path is assigned again in the file); and a comparison of a depth, a level, a rank or a nesting with a number of 2 or more (a name that holds one of
+#      grow (a table stored into a field by := grows where that path is assigned again in the file); an extent written as a number in the square of a TYPE (the TYPE of a
+#      declaration, or a head that is a TYPE); and a comparison of a depth, a level, a rank or a nesting with a number of 2 or more (a name that holds one of
 #      these words). A buffer of bytes (allocate of 1U) is no table
 FormGate:
     import: @layout
@@ -215,9 +216,21 @@ FormGate:
                 kind :int Printer\arena_place\field(arena slot)
                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
                 value :@byte (cast: (@byte) slot@)
+                # a head that is a TYPE stands where the name of a Frame does: a Structure whose first cell is a square
+                if: kind = 13 && name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\structure(arena) && length(name) != 0U
+                    if: Printer\arena_place\field(arena (cast: (@@) name\storage)) = 6 && FormGate\arena_lmx_int_to_int\extent(arena name 0) != 0
+                        found := found + 1
+                        Platform\text_code\line("row" 6)
+                        Platform\text\line("an extent written as a number in a TYPE")
                 if: kind != 3 && FormGate\byte_to_int\value_kind(arena value) = 1
                     held :@KernelLmx (cast: (@KernelLmx) slot@)
                     below :@@ target
+                    if: kind = 15 && FormGate\arena_lmx_int_to_int\extent(arena held 0) != 0
+                        found := found + 1
+                        Platform\text_code\line("row" 6)
+                        if: target != 0
+                            FormGate\arena_slot_to_int\said(arena target)
+                        Platform\text\line("an extent written as a number in a TYPE")
                     needed :int times
                     if: kind = 14 && name != 0
                         below := slot
@@ -271,6 +284,30 @@ FormGate:
                     found := found + FormGate\arena_root_target_to_int\assigned(arena held target)
                 k := k + 1U
             return: found
+    ---
+    arena_lmx_int_to_int:
+        arena :@KernelArena
+        body :@KernelLmx
+        square :int
+        return: int
+        # 1 where a square at or below body holds a number; square says that body is the content of a square
+        extent:
+            slots :@@ (cast: (@@) body\storage)
+            k :size_t 0U
+            while: k < length(body)
+                slot :@@ (slots + k)
+                kind :int Printer\arena_place\field(arena slot)
+                if: square != 0 && FormGate\arena_slot_to_int\number(arena slot) >= 0
+                    return: 1
+                if: kind != 3 && FormGate\byte_to_int\value_kind(arena (cast: (@byte) slot@)) = 1
+                    held :@KernelLmx (cast: (@KernelLmx) slot@)
+                    inside :int 0
+                    if: kind = 6
+                        inside := 1
+                    if: FormGate\arena_lmx_int_to_int\extent(arena held inside) != 0
+                        return: 1
+                k := k + 1U
+            return: 0
     ---
     arena_root_body_slot_to_int:
         arena :@KernelArena

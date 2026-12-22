@@ -87,3 +87,49 @@ For the dotted abbreviations the code is open as well as the place (`REFUSED ? ?
 - 273, 280: the general rule of a head before a colon holds in a square for an indexed head, a group and an exact
   name; a call is no head. Written in portion 4.
 - 267, 385, 425, 433, 562, 1083 stay out: they wait for forms not written.
+
+## After helper's first table (22 December)
+
+Of the 198 records of the two oracle files 116 agreed with the Reader letter for letter, 22 were equal already, 34
+wait for forms not written, 26 differed (`dev/k3-work/helper/ORACLE-TABLE-20261222.md`). The lead's decisions, and
+what the file holds now:
+
+- **The conditional's refusals** carry the Reader's own codes for the four cases (201 a question with no colon, 203
+  an absent first arm, 204 an absent second arm, 205 a surplus colon) at the sign that lacks its part: the question
+  mark, the colon without an arm, the surplus colon. 270-272, 276-279, 789, 793 are set so. In 278 the absent arm is
+  the second, at the first colon after the question (mine: the lead said «an absent arm is refused»).
+- **A colon after a closing bracket in a square is an atom** (grammar :1010 is the rule, :1006 the one exception,
+  a name). The lead withdrew his ruling; 273 is set so.
+- **245** of ORACLE-PATHS: `@(…)` is the head `@` with its body, no group kept (:987). Set so there.
+- **415** is not decided and stays on the list.
+
+### The omitted side: the sentence I found against the lead's decision 1
+
+The lead decided the fourteen records with an omitted side are refusals: semantics :609 gives `nil` to an omitted
+side «in an admitted registered form», that is to the side a prefix or suffix FORM does not have, and :3524 repeats
+it. That reading of :609 is right and my use of :3524 was too wide. **But the author's text has the very case**
+(`html/LMX_semantics.en.md` :630-637):
+
+> In a separate graph fragment, S1 may store an incomplete expression:
+> `S1: 3 +`
+> `S2: 5`
+> The graph itself is valid. When evaluating `1 + 2 + S1 S2 + 4`, the expression on the left requires a numeric
+> value from S1, but its internal `+` has no right operand. The error belongs to that numeric use.
+
+So a binary sign whose right operand is missing gives a VALID graph, and the error is the use's, not the Reader's.
+The grammar says the same of when the contract is asked: «A graph can be edited, but an operation consumed as an
+expression must satisfy its operand contract» (`html/LMX_grammar.en.md` :725): consumed, not read.
+
+- By the sentence itself: 748-750 (`a`, then `+` with nothing after it), 402, 409 (`a :=`), and the two accepted
+  records of the Reader's own reference, `blank_after_waiting_sign` and `marker_after_waiting_sign`, which are RIGHT.
+- **D, mine:** the same holds for a missing LEFT operand (398, 399, 740, 742, 743, 795, 947, 949, 951, 952, 1099).
+  The sentence speaks of the right one only; nothing sets the left apart.
+- What the sentence does not say is how the graph shows the missing operand. The accepted records have the skipped
+  position, and I kept it.
+
+**The lead's answer, the same day: his decision 1 is withdrawn.** `S1: 3 +` is a valid graph and the error belongs
+to the use. A missing LEFT operand is the same: the sentence gives the reason, :725 asks the contract of an
+operation consumed, and `html/LMX_grammar.en.md` :146 lets the builder refuse «only what prevents it from grouping
+expressions»; a sign spaced on both sides, or first in its region, groups well with one side absent. The fourteen
+graphs stand, with `PositionalSkip atom ""` for the absent side, and the two accepted records too. What stays
+refused is what the spacing forbids: `f(! x)` (no two-sided form), `a <b>` (glued). 278 is `204 1:20`.

@@ -334,14 +334,14 @@ tests/parser/current/spacing_group_assign_1.lmxstructure fields=1
     frame head="f" body=structure fields=0
 == 596 47 16 0 0 0 0 0 3
 tests/parser/current/spacing_group_assign_2.lmxREFUSED 207 1:9
-== 270 50 16 0 0 0 0 0 0
-tests/parser/current/conditional_missing_colon.lmxREFUSED 207 ?:?
-== 271 49 16 0 0 0 0 0 0
-tests/parser/current/conditional_missing_then.lmxREFUSED 207 ?:?
-== 272 49 16 0 0 0 0 0 0
-tests/parser/current/conditional_missing_else.lmxREFUSED 207 ?:?
+== 270 50 17 0 0 0 0 0 0
+tests/parser/current/conditional_missing_colon.lmxREFUSED 201 1:11
+== 271 49 17 0 0 0 0 0 0
+tests/parser/current/conditional_missing_then.lmxREFUSED 203 1:13
+== 272 49 17 0 0 0 0 0 0
+tests/parser/current/conditional_missing_else.lmxREFUSED 204 1:15
 == 276 61 16 0 0 0 0 0 0
-tests/parser/current/slice_cannot_close_outer_conditional.lmxREFUSED 207 ?:?
+tests/parser/current/slice_cannot_close_outer_conditional.lmxREFUSED 201 1:9
 == 341 49 14 0 0 0 0 0 0
 tests/parser/current/depth_short_plus_refused.lmxREFUSED ? ?:?
 == 342 50 14 0 0 0 0 0 0
@@ -417,13 +417,13 @@ tests/parser/current/spacing4_dotsign_4.lmxREFUSED ? ?:?
 == 788 40 16 0 0 0 0 0 37
 tests/parser/current/spacing5_cond_1.lmxREFUSED 207 1:5
 == 789 40 16 0 0 0 0 0 37
-tests/parser/current/spacing5_cond_2.lmxREFUSED 207 ?:?
+tests/parser/current/spacing5_cond_2.lmxREFUSED 201 1:6
 == 790 40 16 0 0 0 0 0 37
 tests/parser/current/spacing5_cond_3.lmxREFUSED 207 1:6
 == 792 40 16 0 0 0 0 0 0
 tests/parser/current/spacing5_cond_5.lmxREFUSED 207 1:4
-== 793 40 16 0 0 0 0 0 0
-tests/parser/current/spacing5_cond_6.lmxREFUSED 207 ?:?
+== 793 40 17 0 0 0 0 0 0
+tests/parser/current/spacing5_cond_6.lmxREFUSED 205 1:14
 == 794 40 41 0 0 0 0 0 0
 tests/parser/current/spacing5_sign_1.lmxstructure fields=2
   atom "1"
@@ -551,12 +551,12 @@ tests/parser/current/slice_omissions_spans.lmxstructure fields=1
     frame head="values[" body=structure fields=2
       atom "::"
       atom "2"
-== 277 61 16 0 0 0 0 0 0
-tests/parser/current/slice_cannot_close_inner_conditional.lmxREFUSED 207 ?:?
-== 278 61 16 0 0 0 0 0 0
-tests/parser/current/slice_cannot_supply_conditional_else.lmxREFUSED 207 ?:?
-== 279 72 16 0 0 0 0 0 0
-tests/parser/current/slice_double_separator_cannot_close_conditional.lmxREFUSED 207 ?:?
+== 277 61 17 0 0 0 0 0 0
+tests/parser/current/slice_cannot_close_inner_conditional.lmxREFUSED 201 1:22
+== 278 61 17 0 0 0 0 0 0
+tests/parser/current/slice_cannot_supply_conditional_else.lmxREFUSED 204 1:20
+== 279 72 17 0 0 0 0 0 0
+tests/parser/current/slice_double_separator_cannot_close_conditional.lmxREFUSED 201 1:16
 == 282 52 183 0 0 0 0 0 0
 tests/parser/current/conditional_multiline_group.lmxstructure fields=1
   frame head="r" body=structure fields=1
@@ -888,7 +888,7 @@ tests/parser/current/levels_colon_comma_decl_line.lmxstructure fields=3
   frame head=":=" body=structure fields=2
     atom "q"
     atom "1"
-== 273 37 2455 0 0 0 0 0 0
+== 273 37 2652 0 0 0 0 0 0
 tests/parser/current/slice_fields.lmxstructure fields=13
   frame head="omitted" body=structure fields=1
     frame head="values[" body=structure fields=2
@@ -902,9 +902,10 @@ tests/parser/current/slice_fields.lmxstructure fields=13
       atom ":"
       atom "-1"
   frame head="emptyGroups" body=structure fields=1
-    frame head="values[" body=structure fields=1
-      frame head="()" body=structure fields=1
-        structure fields=0
+    frame head="values[" body=structure fields=3
+      structure fields=0
+      atom ":"
+      structure fields=0
   frame head="bound" body=structure fields=1
     frame head="values[" body=structure fields=3
       frame head="?:" body=structure fields=3
@@ -914,9 +915,14 @@ tests/parser/current/slice_fields.lmxstructure fields=13
       atom ":"
       atom "6"
   frame head="grouped" body=structure fields=1
-    frame head="values[" body=structure fields=1
-      frame head="(flag ? 1 : 2)" body=structure fields=1
-        atom "6"
+    frame head="values[" body=structure fields=3
+      structure fields=1
+        frame head="?:" body=structure fields=3
+          atom "flag"
+          atom "1"
+          atom "2"
+      atom ":"
+      atom "6"
   frame head="stop" body=structure fields=1
     frame head="values[" body=structure fields=3
       atom "1"
@@ -926,12 +932,19 @@ tests/parser/current/slice_fields.lmxstructure fields=13
         atom "5"
         atom "6"
   frame head="nested" body=structure fields=1
-    frame head="values[" body=structure fields=1
-      frame head="a[:: 2]" body=structure fields=1
-        atom "6"
+    frame head="values[" body=structure fields=3
+      frame head="a[" body=structure fields=2
+        atom "::"
+        atom "2"
+      atom ":"
+      atom "6"
   frame head="signature" body=structure fields=1
-    frame head="values[" body=structure fields=1
-      frame head="(a :: T)" body=structure fields=0
+    frame head="values[" body=structure fields=2
+      structure fields=1
+        frame head="::" body=structure fields=2
+          atom "a"
+          atom "T"
+      atom ":"
   frame head="outer" body=structure fields=1
     frame head="?:" body=structure fields=3
       atom "flag"

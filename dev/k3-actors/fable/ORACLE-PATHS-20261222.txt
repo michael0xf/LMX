@@ -101,14 +101,13 @@ tests/parser/current/t233_f15_after_number.lmxstructure fields=1
   frame head="x" body=structure fields=1
     frame head="var@" body=structure fields=1
       atom "1"
-== 245 49 217 0 0 0 0 0 0
+== 245 49 186 0 0 0 0 0 0
 tests/parser/current/t233_g04_address_compact.lmxstructure fields=1
   frame head="x" body=structure fields=1
     frame head="@" body=structure fields=1
-      structure fields=1
-        frame head="\" body=structure fields=2
-          atom "D"
-          atom "field"
+      frame head="\" body=structure fields=2
+        atom "D"
+        atom "field"
 == 258 49 208 0 0 0 0 0 0
 tests/parser/current/t236_g09_path_index_base.lmxstructure fields=1
   frame head="p" body=structure fields=3

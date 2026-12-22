@@ -18,18 +18,18 @@ COND = lambda q, l, r: F("?:", A(q), l, r)
 put(273, S(
     F("omitted", V(A("::"), N(2))),
     F("negative", V(N(5), COLON, N(1), COLON, N(-1))),
-    F("emptyGroups", V(F("()", S()))),
+    F("emptyGroups", V(S(), COLON, S())),
     F("bound", V(COND("flag", N(1), N(2)), COLON, N(6))),
-    F("grouped", V(F("(flag ? 1 : 2)", N(6)))),
+    F("grouped", V(S(COND("flag", N(1), N(2))), COLON, N(6))),
     F("stop", V(N(1), COLON, COND("flag", N(5), N(6)))),
-    F("nested", V(F("a[:: 2]", N(6)))),
-    F("signature", V(F("(a :: T)"))),
+    F("nested", V(F("a[", A("::"), N(2)), COLON, N(6))),
+    F("signature", V(S(F("::", a, A("T"))), COLON)),
     F("outer", COND("flag", V(N(1), COLON, N(3)), V(N(2), COLON, N(6)))),
     F("calls", V(F("f", x), COLON, F("g", A("y")), COLON, F("step", A("z")))),
     F("protected", V(F("`a::b`", A('"c:d"')))),
     F("index", V(N(-1))),
     F("zeroStep", V(A("::"), N(0)))),
-    "thirteen lines. In a square the usual expression rules apply (grammar :915). «A colon right after a name heads a Frame; a colon with no head on its left, after a number, after another colon or at the start of the region, is an atom» (:1006), and the general rule of a head holds «regardless of the head spelling» (:343): a group before a colon is the complete head (:497: `():()`, `(flag ? 1 : 2):6`, `(a :: T):`), an indexed head too (`a[::2]:6`), an exact name too; a call is no head, so the colon after its `)` is an atom. The conditional is one Structure and its colon is paired first (:1022). A composite head is printed by its text as the reference prints it today (`a[:: 2]`)")
+    "thirteen lines. In a square the usual expression rules apply (grammar :915). «In a slice, one or two colons separate start, stop and step» (:1010) is the rule there, with one exception: «A colon right after a name heads a Frame; a colon with no head on its left, after a number, after another colon or at the start of the region, is an atom» (:1006). So after a closing bracket the colon is an atom (`():()`, `(flag ? 1 : 2):6`, `a[::2]:6`, `(a :: T):`, `f(x):g(y)`), and after an exact name it heads a Frame. The conditional is one Structure and its colon is paired first (:1022). The lead's ruling of 22 December, which withdrew his first one that I had written here")
 put(280, S(
     F("omitted", V(N(1), COLON)),
     F("split", V(N(1), COLON, N(2))),

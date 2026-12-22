@@ -5,14 +5,14 @@ from oracle_lib import *
 recs = reference()
 E = {}; WHY = {}
 def put(n, tree, why): E[n] = tree; WHY[n] = why
-def sign(n, s, nth=1):
-    l, c = col(source(recs, n), s, nth); return REF(207, l, c)
+def sign(n, s, nth=1, code=207):
+    l, c = col(source(recs, n), s, nth); return REF(code, l, c)
 a, b, c, x, y, m = (A(t) for t in "abcxym")
 N = lambda t: A(str(t))
 BIN = "a binary operation is a Structure headed by its sign with its two operands (grammar :134, :705)"
 GLUED = "«`a-b` and `x:=5` are errors» (grammar :741): a binary sign needs a separator on both sides (:730); the place is the sign, as in the accepted sign_* records"
 SQUARE = "in a square «the usual expression rules apply» (grammar :915; the lead, 22 December: the dump shows the clean graph)"
-UNMATCHED = "«Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open"
+UNMATCHED = "«Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the Reader's code of the case, at the sign that lacks its part (the lead, 22 December)"
 OMIT = "an omitted side of a sign that has a binary form is a skipped position (semantics :3524)"
 LINE = "the separator of a binary sign may be «a line break after which the next line stays at the same level and continues the expression» (grammar :730)"
 LINESTART = LINE + ". D: this holds on either side of the sign, so a line of the same level that begins with a binary sign continues the expression of the line before it"
@@ -25,9 +25,9 @@ PM = F(":=", F("var@", A("p")), m)
 
 # squares
 put(274, S(F("r", F("values[", A("::"), N(2)))), SQUARE + "; in an index «`::` supplies two slice separators» (TERNARY :41) and is one atom (grammar :743, the accepted colon_09_slice_double_colon_folded). The reference has this tree already")
-put(277, OPEN, SQUARE + ": the question inside the square has no colon in its own region (TERNARY :28, «Nested bounded forms … have their own level»). " + UNMATCHED)
-put(278, OPEN, SQUARE + ": the first colon pairs with the question, and the second arm is absent before the next colon. " + UNMATCHED)
-put(279, OPEN, SQUARE + ": `::` is one sign there, the slice separators, and no single colon is left for the question. D. " + UNMATCHED)
+put(277, sign(277, "?", 2, 201), SQUARE + ": the question inside the square has no colon in its own region (TERNARY :28, «Nested bounded forms … have their own level»). " + UNMATCHED)
+put(278, sign(278, ":", 2, 204), SQUARE + ": the first colon pairs with the question, and the second arm is absent before the next colon. " + UNMATCHED)
+put(279, sign(279, "?", 1, 201), SQUARE + ": `::` is one sign there, the slice separators, and no single colon is left for the question. D. " + UNMATCHED)
 put(791, sign(791, "?"), SQUARE + ", the spacing rule with them: the question mark is glued")
 # the lines decided by the lead
 put(255, sign(255, "->"), "«Binary `::` and `->` require spaces» (grammar :762)")

@@ -88,6 +88,52 @@ For the dotted abbreviations the code is open as well as the place (`REFUSED ? ?
   name; a call is no head. Written in portion 4.
 - 267, 385, 425, 433, 562, 1083 stay out: they wait for forms not written.
 
+## After helper's first table (22 December)
+
+Of the 198 records of the two oracle files 116 agreed with the Reader letter for letter, 22 were equal already, 34
+wait for forms not written, 26 differed (`dev/k3-work/helper/ORACLE-TABLE-20261222.md`). The lead's decisions, and
+what the file holds now:
+
+- **The conditional's refusals** carry the Reader's own codes for the four cases (201 a question with no colon, 203
+  an absent first arm, 204 an absent second arm, 205 a surplus colon) at the sign that lacks its part: the question
+  mark, the colon without an arm, the surplus colon. 270-272, 276-279, 789, 793 are set so. In 278 the absent arm is
+  the second, at the first colon after the question (mine: the lead said «an absent arm is refused»).
+- **A colon after a closing bracket in a square is an atom** (grammar :1010 is the rule, :1006 the one exception,
+  a name). The lead withdrew his ruling; 273 is set so.
+- **245** of ORACLE-PATHS: `@(…)` is the head `@` with its body, no group kept (:987). Set so there.
+- **415** is not decided and stays on the list.
+
+### The omitted side: the sentence I found against the lead's decision 1
+
+The lead decided the fourteen records with an omitted side are refusals: semantics :609 gives `nil` to an omitted
+side «in an admitted registered form», that is to the side a prefix or suffix FORM does not have, and :3524 repeats
+it. That reading of :609 is right and my use of :3524 was too wide. **But the author's text has the very case**
+(`html/LMX_semantics.en.md` :630-637):
+
+> In a separate graph fragment, S1 may store an incomplete expression:
+> `S1: 3 +`
+> `S2: 5`
+> The graph itself is valid. When evaluating `1 + 2 + S1 S2 + 4`, the expression on the left requires a numeric
+> value from S1, but its internal `+` has no right operand. The error belongs to that numeric use.
+
+So a binary sign whose right operand is missing gives a VALID graph, and the error is the use's, not the Reader's.
+The grammar says the same of when the contract is asked: «A graph can be edited, but an operation consumed as an
+expression must satisfy its operand contract» (`html/LMX_grammar.en.md` :725): consumed, not read.
+
+- By the sentence itself: 748-750 (`a`, then `+` with nothing after it), 402, 409 (`a :=`), and the two accepted
+  records of the Reader's own reference, `blank_after_waiting_sign` and `marker_after_waiting_sign`, which are RIGHT.
+- **D, mine:** the same holds for a missing LEFT operand (398, 399, 740, 742, 743, 795, 947, 949, 951, 952, 1099).
+  The sentence speaks of the right one only; nothing sets the left apart.
+- What the sentence does not say is how the graph shows the missing operand. The accepted records have the skipped
+  position, and I kept it.
+
+**The lead's answer, the same day: his decision 1 is withdrawn.** `S1: 3 +` is a valid graph and the error belongs
+to the use. A missing LEFT operand is the same: the sentence gives the reason, :725 asks the contract of an
+operation consumed, and `html/LMX_grammar.en.md` :146 lets the builder refuse «only what prevents it from grouping
+expressions»; a sign spaced on both sides, or first in its region, groups well with one side absent. The fourteen
+graphs stand, with `PositionalSkip atom ""` for the absent side, and the two accepted records too. What stays
+refused is what the spacing forbids: `f(! x)` (no two-sided form), `a <b>` (glued). 278 is `204 1:20`.
+
 ## The records
 
 ### Portion 1: 50 records
@@ -149,10 +195,10 @@ For the dotted abbreviations the code is open as well as the place (`REFUSED ? ?
 
 | Record | Source | Expected | The sentence |
 | --- | --- | --- | --- |
-| 270 | `return: a ? b` | REFUSED 207 ?:? | a question with no colon. «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open (the lead, 22 December: the refusal is the Reader's) |
-| 271 | `return: a ? : b` | REFUSED 207 ?:? | an absent first arm. «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open (the lead, 22 December: the refusal is the Reader's) |
-| 272 | `return: a ? b :` | REFUSED 207 ?:? | an absent second arm. «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open (the lead, 22 December: the refusal is the Reader's) |
-| 276 | `r: flag ? values[2:6]` | REFUSED 207 ?:? | the colon inside the square belongs to the square (docs/spec/TERNARY_AND_SLICES.en.md :28, «Nested bounded forms … have their own level»), so the question has no partner. «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open (the lead, 22 December: the refusal is the Reader's) |
+| 270 | `return: a ? b` | REFUSED 201 1:11 | a question with no colon. «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43). The codes are the Reader's own for the four cases (201 a question with no colon, 203 an absent first arm, 204 an absent second arm, 205 a surplus colon); the place is the sign that lacks its part (the lead, 22 December) |
+| 271 | `return: a ? : b` | REFUSED 203 1:13 | an absent first arm. «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43). The codes are the Reader's own for the four cases (201 a question with no colon, 203 an absent first arm, 204 an absent second arm, 205 a surplus colon); the place is the sign that lacks its part (the lead, 22 December) |
+| 272 | `return: a ? b :` | REFUSED 204 1:15 | an absent second arm. «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43). The codes are the Reader's own for the four cases (201 a question with no colon, 203 an absent first arm, 204 an absent second arm, 205 a surplus colon); the place is the sign that lacks its part (the lead, 22 December) |
+| 276 | `r: flag ? values[2:6]` | REFUSED 201 1:9 | the colon inside the square belongs to the square (docs/spec/TERNARY_AND_SLICES.en.md :28, «Nested bounded forms … have their own level»), so the question has no partner. «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43). The codes are the Reader's own for the four cases (201 a question with no colon, 203 an absent first arm, 204 an absent second arm, 205 a surplus colon); the place is the sign that lacks its part (the lead, 22 December) |
 | 341 | `a .+ b` | REFUSED ? ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the code and the place are open (READER-FORMS R1) |
 | 342 | `a .** b` | REFUSED ? ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the code and the place are open (READER-FORMS R1) |
 | 343 | `a .**= b` | REFUSED ? ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the code and the place are open (READER-FORMS R1) |
@@ -180,10 +226,10 @@ For the dotted abbreviations the code is open as well as the place (`REFUSED ? ?
 | 753 | `a  .+  b` | REFUSED ? ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the code and the place are open (READER-FORMS R1) |
 | 754 | `a .+b` | REFUSED ? ?:? | «There are no general `.op`, `..op` or `...op` abbreviations» (docs/spec/OPERATOR_DEPTH.en.md :19); the code and the place are open (READER-FORMS R1) |
 | 788 | `x: a?b:c` | REFUSED 207 1:5 | «A separate colon divides the alternatives» (grammar :779), and the question is a sign between two operands (:730): glued, it is refused at the question mark (READER-FORMS R4) |
-| 789 | `x: a ? b: c` | REFUSED 207 ?:? | «In `flag ? a: b` the form `a: b` is now a Frame headed by `a`. The question mark has no partner, so the conditional expression is incomplete» (grammar :781). «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open (the lead, 22 December: the refusal is the Reader's) |
+| 789 | `x: a ? b: c` | REFUSED 201 1:6 | «In `flag ? a: b` the form `a: b` is now a Frame headed by `a`. The question mark has no partner, so the conditional expression is incomplete» (grammar :781). «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43). The codes are the Reader's own for the four cases (201 a question with no colon, 203 an absent first arm, 204 an absent second arm, 205 a surplus colon); the place is the sign that lacks its part (the lead, 22 December) |
 | 790 | `x: a ?b :c` | REFUSED 207 1:6 | «A separate colon divides the alternatives» (grammar :779), and the question is a sign between two operands (:730): glued, it is refused at the question mark (READER-FORMS R4) |
 | 792 | `f(a?b:c)` | REFUSED 207 1:4 | «A separate colon divides the alternatives» (grammar :779), and the question is a sign between two operands (:730): glued, it is refused at the question mark (READER-FORMS R4) |
-| 793 | `x: a ? 1 : 2 : 3` | REFUSED 207 ?:? | a surplus colon. «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open (the lead, 22 December: the refusal is the Reader's) |
+| 793 | `x: a ? 1 : 2 : 3` | REFUSED 205 1:14 | a surplus colon. «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43). The codes are the Reader's own for the four cases (201 a question with no colon, 203 an absent first arm, 204 an absent second arm, 205 a surplus colon); the place is the sign that lacks its part (the lead, 22 December) |
 | 794 | `1 +2` | graph | «`1 +2` contains a separate `1` and unary `+2`, not addition» (grammar :741): two fields, the second the prefix operation; the prefix plus over a known number is folded (docs/spec/CORE.md :355) (confirmed by the lead) |
 | 795 | `- x` | graph | a minus with a space after it adjoins nothing, so it is the binary sign (grammar :730) with its left side omitted: «A missing side in operator notation receives `nil` afresh» (semantics :3524). Confirmed by the lead for a sign that has a binary form |
 | 796 | `-x` | graph | a prefix operation adjoins its operand (grammar :730), one operand (the accepted op_prefix_minus) |
@@ -210,9 +256,9 @@ For the dotted abbreviations the code is open as well as the place (`REFUSED ? ?
 | 266 | `(a b c) .: f() ⏎ (a b c).:f() ⏎ a.:f() ⏎ (a b).:(b a) ⏎ 2.=3` | REFUSED 207 2:8 | line 1 is valid (`.:` spaced, grammar :743, :1146); line 2 glues the sign. «Compound signs `:=`, `**`, `<=`, `&&`, `.:`, `::` and `->` are recognized whole» (grammar :743), and a binary sign glued to its operand is an error (:741); the place is the sign (READER-FORMS R2). A source with a refused line is refused whole; the valid forms beside it need records of their own |
 | 269 | `tight: a?b:c ⏎ spaced: a ? b : c ⏎ leftNested: a ? b ? c : d : e ⏎ rightNested: a ? b : c ? d : e ⏎ bounded: a?(f:x):(g:y) ⏎ compact: a ? f(b ? c : d) : g(e) ⏎ signature: a ? b::T : c ⏎ emptyGroups: a ? () : ()` | REFUSED 207 1:9 | the first line glues the conditional: «A separate colon divides the alternatives» (grammar :779). Refused at the question mark; the seven valid lines after it need records of their own |
 | 274 | `r: values[::2]` | graph | in a square «the usual expression rules apply» (grammar :915; the lead, 22 December: the dump shows the clean graph); in an index «`::` supplies two slice separators» (TERNARY :41) and is one atom (grammar :743, the accepted colon_09_slice_double_colon_folded). The reference has this tree already |
-| 277 | `r: flag ? values[alt ? 1] : values[2]` | REFUSED 207 ?:? | in a square «the usual expression rules apply» (grammar :915; the lead, 22 December: the dump shows the clean graph): the question inside the square has no colon in its own region (TERNARY :28, «Nested bounded forms … have their own level»). «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open |
-| 278 | `r: values[flag ? 1 : : 6]` | REFUSED 207 ?:? | in a square «the usual expression rules apply» (grammar :915; the lead, 22 December: the dump shows the clean graph): the first colon pairs with the question, and the second arm is absent before the next colon. «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open |
-| 279 | `r: values[flag ? 1 :: 2]` | REFUSED 207 ?:? | in a square «the usual expression rules apply» (grammar :915; the lead, 22 December: the dump shows the clean graph): `::` is one sign there, the slice separators, and no single colon is left for the question. D. «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the place is open |
+| 277 | `r: flag ? values[alt ? 1] : values[2]` | REFUSED 201 1:22 | in a square «the usual expression rules apply» (grammar :915; the lead, 22 December: the dump shows the clean graph): the question inside the square has no colon in its own region (TERNARY :28, «Nested bounded forms … have their own level»). «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the Reader's code of the case, at the sign that lacks its part (the lead, 22 December) |
+| 278 | `r: values[flag ? 1 : : 6]` | REFUSED 204 1:20 | in a square «the usual expression rules apply» (grammar :915; the lead, 22 December: the dump shows the clean graph): the first colon pairs with the question, and the second arm is absent before the next colon. «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the Reader's code of the case, at the sign that lacks its part (the lead, 22 December) |
+| 279 | `r: values[flag ? 1 :: 2]` | REFUSED 201 1:16 | in a square «the usual expression rules apply» (grammar :915; the lead, 22 December: the dump shows the clean graph): `::` is one sign there, the slice separators, and no single colon is left for the question. D. «Unmatched questions, absent arms and surplus delimiters fail preparation before effects» (docs/spec/TERNARY_AND_SLICES.en.md :43); the Reader's code of the case, at the sign that lacks its part (the lead, 22 December) |
 | 282 | `r: (flag ? 1 ⏎     : 2 ⏎ )` | graph | a bounded form goes on over its lines (the accepted bracket_closes_on_deeper_line: the first deeper line gives fields of the group); the colon on it pairs with the question (grammar :779). D |
 | 295 | `items :[5]T ⏎ r: T[5] ⏎ r: S\(5)name ⏎ T[5]: args ⏎ T[5] := value` | graph | five lines: a declaration kept as written with a glued TYPE as one value (READER-FORMS 7; no `T` is declared); an index; the occurrence selector as one step (grammar :1095, V7); an indexed head before a colon (:343, :345, V5); `:=` over the index and the word |
 | 384 | `x: 1 .(3)+ 2 .(2)+ 3` | graph | «`.(exp)op` is one Structure headed `.` with two fields: the depth expression and the operation» (grammar :1027); the modified sign keeps the row of its sign (semantics :536); not folded where a modifier stands (READER-FORMS V1); additions group from the left (semantics :527) |
@@ -266,7 +312,7 @@ For the dotted abbreviations the code is open as well as the place (`REFUSED ? ?
 
 | Record | Source | Expected | The sentence |
 | --- | --- | --- | --- |
-| 273 | `omitted: values[::2] ⏎ negative: values[5:1:-1] ⏎ emptyGroups: values[():()] ⏎ bound: values[flag ? 1 : 2:6] ⏎ grouped: values[(flag ? 1 : 2):6] ⏎ stop: values[1:flag ? 5 : 6] ⏎ nested: values[a[::2]:6] ⏎ signature: values[(a :: T):] ⏎ outer: flag ? values[1:3] : values[2:6] ⏎ calls: values[f(x):g(y):step(z)] ⏎ protected: values[`a::b`:"c:d"] ⏎ index: values[-1] ⏎ zeroStep: values[::0]` | graph | thirteen lines. In a square the usual expression rules apply (grammar :915). «A colon right after a name heads a Frame; a colon with no head on its left, after a number, after another colon or at the start of the region, is an atom» (:1006), and the general rule of a head holds «regardless of the head spelling» (:343): a group before a colon is the complete head (:497: `():()`, `(flag ? 1 : 2):6`, `(a :: T):`), an indexed head too (`a[::2]:6`), an exact name too; a call is no head, so the colon after its `)` is an atom. The conditional is one Structure and its colon is paired first (:1022). A composite head is printed by its text as the reference prints it today (`a[:: 2]`) |
+| 273 | `omitted: values[::2] ⏎ negative: values[5:1:-1] ⏎ emptyGroups: values[():()] ⏎ bound: values[flag ? 1 : 2:6] ⏎ grouped: values[(flag ? 1 : 2):6] ⏎ stop: values[1:flag ? 5 : 6] ⏎ nested: values[a[::2]:6] ⏎ signature: values[(a :: T):] ⏎ outer: flag ? values[1:3] : values[2:6] ⏎ calls: values[f(x):g(y):step(z)] ⏎ protected: values[`a::b`:"c:d"] ⏎ index: values[-1] ⏎ zeroStep: values[::0]` | graph | thirteen lines. In a square the usual expression rules apply (grammar :915). «In a slice, one or two colons separate start, stop and step» (:1010) is the rule there, with one exception: «A colon right after a name heads a Frame; a colon with no head on its left, after a number, after another colon or at the start of the region, is an atom» (:1006). So after a closing bracket the colon is an atom (`():()`, `(flag ? 1 : 2):6`, `a[::2]:6`, `(a :: T):`, `f(x):g(y)`), and after an exact name it heads a Frame. The conditional is one Structure and its colon is paired first (:1022). The lead's ruling of 22 December, which withdrew his first one that I had written here |
 | 280 | `omitted: values[1: ⏎ ] ⏎ split: values[ ⏎     1: ⏎     2 ⏎ ] ⏎ conditional: values[ ⏎     flag ? 1 ⏎     : 2 : 6 ⏎ ]` | graph | a square goes on over its lines (grammar :424, «Fields in a vertical body continue across lines»); a colon after a number is an atom (:1006); the line that begins with the colon continues the conditional of the line before it (:730), and the second colon is the separator |
 | 947 | `1 + 2 ⏎     + 3` | graph | `1 + 2` is known and folded (docs/spec/CORE.md :355). a deeper line stays at no same level, so it continues nothing (grammar :730); it is the Structure that every deeper line opens: «the Structure opened by a deeper line starts with that line's first field» (:388; :540, `a` followed by an anonymous Structure). In it the sign has nothing on its left (semantics :3524) |
 | 949 | `f(a) ⏎     + 3` | graph | a deeper line stays at no same level, so it continues nothing (grammar :730); it is the Structure that every deeper line opens: «the Structure opened by a deeper line starts with that line's first field» (:388; :540, `a` followed by an anonymous Structure). In it the sign has nothing on its left (semantics :3524) |

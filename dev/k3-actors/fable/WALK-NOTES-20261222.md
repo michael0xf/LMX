@@ -152,7 +152,6 @@ I read the code around each. The question at every site: can a text the document
 
 | Note (line) | The words | The sentence | Smallest source |
 | --- | --- | --- | --- |
-| `local_is_a_word` (1830, 1874) | `the name of a place is a word of C or of the TYPEs and cannot be compiled` | «A name restriction applies concretely: only to a Structure compiled along the call tree, and only where the name actually prevents its compilation» (`G:146`) | a method whose CODE is `short :int 1` then `return: short` |
 | `declaration_form`, more than one value (1867) | `a single declaration has one value` | `single_declaration ::= name … ":" type_head [ … expression ]` (`G:1467-1468`) | `x :int`, then two deeper lines `5` and `6`. One line cannot reach it: the value ends where the next begins |
 | `call_callable`, the scalar half (5032) | `the name is no method and no place that holds one` | «call syntax requires a callable target» (`H:452`) | a group with `n :int 1` and a method that writes `n(2)` |
 | `path_index_held`, the scalar half (5111) | `the item indexed is a scalar` | a Structure and an Array are indexed (`S:165-167`); a scalar record has no elements. **D** | a group with `n :int 1`, a method that returns `Rec\n[0]` |
@@ -171,6 +170,11 @@ site cannot tell them today. Each needs one more test before the `refuse`:
   is declared nowhere (the walk's `undeclared`, as for `name`) → the refusal.
 
 ### Withdrawn: no refusal
+
+- **`local_is_a_word` (1830, 1874), corrected by the lead and I agree.** I had it as a refusal by `G:146`. The
+  sentence refuses a name «only where the name actually prevents its compilation», and `short :int 1` prevents
+  nothing: the C name of a place is the translator's to choose, as it is for `цена`. So it is a note, and the mend is
+  the spelling of the C name, not a refusal. That settles `real` and `decimal` too.
 
 - **`path_index_integer` (5105).** I listed it as refused in section 5. It is not. An index of a known TYPE that is
   no integer is another primitive description, and such a value is received «only through a conversion in this
@@ -215,12 +219,7 @@ site cannot tell them today. Each needs one more test before the `refuse`:
 ### Not decided by the code or the documents
 
 - **`alias_cycle` (4841).** A text reaches it: two signatures that name each other. I found no sentence that gives a
-  cycle of signatures a meaning and none that refuses it. **D:** a refusal, «a signature names itself through its
-  aliases», since no description is ever reached; the lead confirms or finds the sentence.
-- **`local_is_a_word` for a word of the TYPEs that is no word of C** (`real`, `decimal`). The sentence refuses a
-  name «only where the name actually prevents its compilation». A C reserved word does; whether a place named `real`
-  does I could not tell from the code.
-
+  cycle of signatures a meaning and none that refuses it. By the lead's word it stays a note until a sentence is found.
 ### What it changes above
 
 Section 5 keeps: `refused B5`, the four `actual_*`, `required_input`, `return_no_result`, `context_untyped`,

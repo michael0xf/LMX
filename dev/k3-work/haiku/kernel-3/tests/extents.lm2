@@ -1,0 +1,216 @@
+include: "<stddef.h>"
+
+# The extents of Array TYPES that a head writes as an expression of records, on the new road: the source is read by the one Reader and made into the clean graph by the Builder (L1Graph\arena_bytes_count\read),
+# the head of the last typed block of the case (`[2 * 2][3]int: sm`) is classified by the Builder (Builder\arena_head_status_to_ref_lmx\classify) and the TYPE it gives is written as `[4][3]int`: each extent a
+# number, the element with its @. These are the 17 cases of static-reference.txt (the s8 family: «the static integers of expressions», P4-EXPRESSIONS section 8) and the case of typing-reference.txt
+# (extent_of_an_overflowing_sum) that the old road read with Binding, Expression, Typing and Static and the Builder folded for; extents-reference.txt holds them, sources and expected answers unchanged: the
+# answer compared is the TYPE between < and > of the first line that names the declared place, the rest of the old print (the lists of the nodes and their TYPEs) is the old Typing's.
+# The fold is the Reader's: «When their operands are known and the result is defined, it computes that result during construction» (html LMX_semantics 179). A case is RED while the Reader refuses its
+# source or the Builder gives another TYPE, and the line says why; the run then returns 3 (lines 50–52). On 22 December the acceptance passes all 25 cases of this file
+# (exit 0): each case is read through L1Graph\arena_bytes_count_refusal (line 69), and a run that passes prints only the PASS line (line 53). No case is skipped:
+# the reference holds no comment line for the loop to skip (lines 26–30), and each entry is compared (lines 45–47).
+ExtentsCheck:
+    import: @layout
+    return: int
+    run:
+        root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        if: root = 0
+            return: 1
+        count :size_t 0U
+        reference :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/extents-reference.txt" @count)
+        if: reference = 0
+            return: 2
+        size_t: at := 0U, found := 0U, red := 0U
+        while: at < count
+            # == name source-bytes expected-bytes
+            if: reference[at] = '#'
+                while: at < count && reference[at] != '\n'
+                    at := at + 1U
+                at := at + 1U
+                continue
+            name :@char reference + at + 3U
+            size_t: space := at + 3U, source_bytes := 0U, expected_bytes := 0U
+            while: reference[space] != ' '
+                space := space + 1U
+            reference[space] := 0
+            space := space + 1U
+            while: reference[space] != ' '
+                source_bytes := source_bytes * 10U + (cast: (size_t) (reference[space] - '0'))
+                space := space + 1U
+            space := space + 1U
+            while: reference[space] != '\n'
+                expected_bytes := expected_bytes * 10U + (cast: (size_t) (reference[space] - '0'))
+                space := space + 1U
+            space := space + 1U
+            if: ExtentsCheck\name_source_expected\answers(name, reference + space, source_bytes, reference + space + source_bytes, expected_bytes) != 0
+                red := red + 1U
+            found := found + 1U
+            at := space + source_bytes + expected_bytes
+        Memory\address\free(reference)
+        if: red != 0U
+            Platform\text_code\line("red extent cases:" (cast: (int) red))
+            return: 3
+        Platform\text\line("extents: PASS")
+        return: 0
+    ---
+    name_source_expected:
+        name :@char
+        source :@char
+        source_bytes :size_t
+        expected :@char
+        expected_bytes :size_t
+        return: int
+        # 0 where the TYPE of the declared place is the one the reference expects; 1 where it is not, with the line that says why (and the case's name) on the output
+        answers:
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                return: 1
+            refusal :@P0Document 0
+            tree :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena source source_bytes @refusal)
+            outcome :int 1
+            if: tree = 0
+                Platform\text\line(name)
+                Platform\text\line("  red: the Reader refuses the source of the case:")
+                if: refusal != 0 && refusal\message != 0
+                    Platform\text_code\line(refusal\message (cast: (int) refusal\line))
+            else:
+                block :@@ ExtentsCheck\arena_tree\declared(arena tree)
+                if: block = 0
+                    Platform\text\line(name)
+                    Platform\text\line("  red: no typed block of squares stands in the probe of the case")
+                else:
+                    written :@LowerText LowerOut\to_ref_text\new()
+                    status :int 0
+                    type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena Names\arena_slot\lookup(arena block) @status 0 0)
+                    # a case that expects a refusal (`refused…` first): the Builder's status for the head is the refusal, E18 (an extent that is never given a value: `[1 / 0]`) or E20 (a negative one: `[0 - 1]`)
+                    wants_refusal :int (cast: (int) (expected_bytes >= 7U && Memory\left_right_count\compare(expected "refused" 7U) = 0))
+                    # a case whose extent is an expression known at runtime (LMX_semantics 12.1.2: a call, a variable or a user operator) has no static
+                    # TYPE: the Builder keeps the expression in its Structure, and the expected text says `<runtime>` (moved by 12.1.2)
+                    wants_runtime :int ExtentsCheck\expected_bytes_text\runtime(expected expected_bytes written)
+                    if: written = 0
+                        Platform\text\line("  red: memory is short")
+                    else:
+                        if: wants_refusal != 0
+                            if: status != 0
+                                outcome := 0
+                            else:
+                                Platform\text\line(name)
+                                Platform\text\line("  red: the Builder gives a TYPE to a head that must be refused")
+                        else:
+                         if: status != 0
+                            Platform\text\line(name)
+                            Platform\text\line("  red: the Builder refuses the head of the declared place")
+                         else:
+                            if: type = 0
+                                if: wants_runtime != 0
+                                    outcome := 0
+                                else:
+                                    Platform\text\line(name)
+                                    Platform\text\line("  red: the head is no TYPE of an Array that the Builder knows (an extent it left as written)")
+                            else:
+                                if: ExtentsCheck\arena_type_text\render(arena type written) != 0
+                                    Platform\text\line(name)
+                                    Platform\text\line("  red: an extent of the TYPE is no number")
+                                else:
+                                    if: ExtentsCheck\expected_bytes_text\same(expected expected_bytes written) != 0
+                                        outcome := 0
+                                    else:
+                                        Platform\text\line(name)
+                                        Platform\text\line("  red: the Builder gives another TYPE:")
+                                        Platform\text\line(written\bytes)
+                        LowerOut\text_to_int\release(written)
+            Arena\arena\release(arena)
+            return: outcome
+    ---
+    arena_tree:
+        arena :@KernelArena
+        tree :@KernelLmx
+        return: @@
+        # the cell of the last typed block whose head is a Structure of squares (a Frame of the name `<composite>`): in the code of the probe where it holds one, else in the DATA of the probe
+        declared:
+            found :@@ 0
+            members :@@ (cast: (@@) tree\storage)
+            at :size_t 0U
+            while: at < length(tree)
+                if: Printer\arena_place\field(arena members + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena members + at) "probe") != 0
+                    probe :@KernelLmx (cast: (@KernelLmx) (members + at)@)
+                    cells :@@ (cast: (@@) probe\storage)
+                    inner :size_t 0U
+                    while: inner < length(probe)
+                        if: Printer\arena_place\field(arena cells + inner) = Printer\field\frame
+                            head :@KernelLmx Names\arena_slot\lookup(arena cells + inner)
+                            if: head != 0 && Printer\arena_name\composite(arena head) != 0
+                                found := cells + inner
+                            if: head != 0 && Printer\arena_name_word\equals(arena head "run") != 0
+                                code :@KernelLmx (cast: (@KernelLmx) (cells + inner)@)
+                                code_cells :@@ (cast: (@@) code\storage)
+                                step :size_t 0U
+                                while: step < length(code)
+                                    code_head :@KernelLmx Names\arena_slot\lookup(arena code_cells + step)
+                                    if: Printer\arena_place\field(arena code_cells + step) = Printer\field\frame && code_head != 0 && Printer\arena_name\composite(arena code_head) != 0
+                                        found := code_cells + step
+                                    step := step + 1U
+                        inner := inner + 1U
+                at := at + 1U
+            return: found
+    ---
+    arena_type_text:
+        arena :@KernelArena
+        type :@KernelLmx
+        out :@LowerText
+        return: int
+        # the TYPE of an Array as the reference writes it: `[4][3]int`, each axis its number between brackets (`[]` where the extent is unwritten), then the element with its @; 0 written, 1 where an extent is
+        # no number or memory is short
+        render:
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            if: fields\family != Types\arena_to_ref_lmx\characters(arena) || fields\target = 0
+                return: 1
+            shape :@KernelLmx (cast: (@KernelLmx) (fields\axes)@)
+            if: shape = 0
+                return: 1
+            axis :size_t 0U
+            while: axis < length(shape)
+                extent :@byte (cast: (@byte) Records\owner_index_to_ref\read(shape axis))
+                if: LowerOut\text_char_to_int\put(out '[') != 0
+                    return: 1
+                if: Records\value\type_of(extent) = Types\arena_to_ref_lmx\size(arena)
+                    if: LowerOut\text_number_to_int\write(out ((cast: (@size_t) extent))@) != 0
+                        return: 1
+                else:
+                    if: Records\value\type_of(extent) != Types\arena_to_ref_lmx\absent_size(arena)
+                        return: 1
+                if: LowerOut\text_char_to_int\put(out ']') != 0
+                    return: 1
+                axis := axis + 1U
+            element :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+            if: WalkText\arena_type_text_to_int\spelled(arena element out) != 0
+                return: 1
+            return: 0
+    ---
+    expected_bytes_text:
+        expected :@char
+        bytes :size_t
+        written :@LowerText
+        return: int
+        # whether the TYPE between < and > of the first `<[` of the expected text is the text written: the places of the old print of the nodes (the lists below the first line) are not compared
+        same:
+            at :size_t 0U
+            while: at + 1U < bytes && !(expected[at] = '<' && expected[at + 1U] = '[')
+                at := at + 1U
+            if: at + 1U >= bytes
+                return: 0
+            at := at + 1U
+            stop :size_t at
+            while: stop < bytes && expected[stop] != '>'
+                stop := stop + 1U
+            return: (cast: (int) (stop - at = written\used && Memory\left_right_count\compare(expected + at written\bytes written\used) = 0))
+        # whether the expected text says `<runtime>`: an extent that is an expression known at runtime has no static TYPE (LMX_semantics 12.1.2)
+        runtime:
+            at :size_t 0U
+            while: at + 8U < bytes
+                if: expected[at] = '<' && Memory\left_right_count\compare(expected + at + 1U "runtime>" 8U) = 0
+                    return: 1
+                at := at + 1U
+            return: 0
+    ---
+---

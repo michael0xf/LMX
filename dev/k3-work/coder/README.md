@@ -1,5 +1,15 @@
 # coder: my folder of the new order (the author, 20 December 2026)
 
+**Coder, 22 December, 03:10: the form gate over the whole of src/, and row 6 by the limits.**
+`tools/lmx_dev/form_gate_wsl.sh` reads every `.lm2` of src/ (kernel by components, tool, tests; the flat tree where there
+is no src/); a finding in a test is listed whole in `tests.txt`, apart. `kernel-3/tests/form_gate.lm2` row 6 also finds
+a table of 16 or more entries that the file never assigns again, and a depth, level, rank or nesting compared with a
+number. `form_gate_wsl.sh` and `generations_wsl.sh` took a seed of lmx.c alone for no seed: mended.
+On src/ of 89d182fdc: kernel rows 6 in operations (signs), graph_tool (chain), l1_graph (levels, depth), walk (cells,
+chained, levels, held, state\entries, nodes, depth), types (parts, part_length), tool-program (chain); 13 test files.
+The probes p6_one1 and p6_shaped come out clean, with the former gate too: the Reader's tree carries the shaped type
+where the gate does not look.
+
 **Coder, 22 December, 02:55: the free part of the P0 cut.** `kernel-3/kernel/source_document.lm2` and `parser.lm2` without
 `parse_file`, `parse_borrowed`, `copy_payload_diagnostic` and `offset_from_line_column` (84 lines; nothing calls them).
 Generations equal, acceptance 67 of 69 (parser_random as on main). The rest of the old parser stands on the four portion

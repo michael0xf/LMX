@@ -1,0 +1,37 @@
+diff --git a/tools/lmx_dev/daily_wsl.sh b/tools/lmx_dev/daily_wsl.sh
+index 9339f79..1b365ec 100644
+--- a/tools/lmx_dev/daily_wsl.sh
++++ b/tools/lmx_dev/daily_wsl.sh
+@@ -213,6 +213,32 @@ main() {
+         say "- the acceptance: not run, no product"
+     fi
+ 
++    # 5a. the win32 branches, which Linux never compiles: the C of the self-build of the layout and of the cases that reach an
++    # `os:` branch, compiled and linked by the cross compiler of the pinned TinyCC, not run; a warning or an error is red
++    W32=/home/mtk/.local/opt/lmx-tcc-win32
++    if [ ! -x "$W32/x86_64-win32-tcc" ] || [ ! -d "$W32/rt" ]; then
++        say "- the win32 branches: not checked (no cross compiler at $W32)"
++    else
++        bad=
++        checked=0
++        start=$(date +%s)
++        for name in layout callback executor_mail held_bytes deadline_expiry; do
++            if [ "$name" = layout ]; then src="$W/laid2/lmx.c"; else src="$W/acceptance/$name/product/lmx.c"; fi
++            [ -f "$src" ] || continue
++            checked=$((checked + 1))
++            if ! "$W32/x86_64-win32-tcc" -B"$W32/rt" -I"$W32/include-tcc" -I"$W32/rt/include" -I"$W32/rt/include/winapi" -L"$W32/rt" -L"$W32/rt/lib" \
++                -o "$run/win32.exe" "$src" > "$run/win32-$name.log" 2>&1 || [ -s "$run/win32-$name.log" ]; then
++                bad="$bad $name"
++            fi
++            rm -f "$run/win32.exe"
++        done
++        if [ -z "$bad" ] && [ "$checked" != 0 ]; then
++            say "- the win32 branches: $checked programs compiled and linked, not a word ($(($(date +%s) - start)) s)"
++        else
++            red "the win32 branches: of $checked programs these do not link or say something:${bad:- none was there} (win32-*.log)"
++        fi
++    fi
++
+     # 6. the examples of the site: the cycle builds its own native checker from its own tree (tools/lmx_dev/syntax_build_wsl.sh,
+     # with the pinned TinyCC and libatomic, the request the service writes), then every lmx block of html/**/*.en.md through that
+     # checker in one start: one line for the site, and the refused blocks by file and line. Report only: a refusal does not make

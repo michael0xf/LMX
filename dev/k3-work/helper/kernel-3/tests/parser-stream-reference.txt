@@ -591,17 +591,9 @@ structure fields=4
     atom ".5"
   frame head="c" body=structure fields=1
     atom "5"
-== dot_words 25 184 0
+== dot_words 25 16 0
 [TK..e, []] a..(2) b.. c
-structure fields=5
-  Square structure fields=2
-    atom "TK..e"
-    Square structure fields=0
-  atom "a."
-  frame head="." body=structure fields=1
-    atom "2"
-  atom "b.."
-  atom "c"
+REFUSED 34 1:15
 == number_spellings 29 111 0
 x 08 0x 1e 1e+x 1.2.foo 1..5
 structure fields=7
@@ -999,17 +991,17 @@ structure fields=2
   frame head="Published" body=structure fields=1
     frame head="title" body=structure fields=1
       atom ""First edition""
-== off_after_atom 21 169 0
+== off_after_atom 21 203 0
 #Draft: 1
 x #(y + 1)
 structure fields=3
   frame head="#Draft" body=structure fields=1
     atom "1"
   atom "x"
-  frame head="#" body=structure fields=3
-    atom "y"
-    atom "+"
-    atom "1"
+  frame head="#" body=structure fields=1
+    frame head="+" body=structure fields=2
+      atom "y"
+      atom "1"
 == off_composite 9 77 0
 #a[i]: 1
 structure fields=1

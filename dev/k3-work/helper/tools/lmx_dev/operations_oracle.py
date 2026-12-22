@@ -598,19 +598,28 @@ def read_random(path):
 
 
 def read_random_pairs(path):
-    """The per-record pairs of parser_random's output: `@@MISMATCH`, `family N`, then `expected:` and `read:` dumps. Each pair
-    takes the source of the nearest `source` group before it: a block's header holds one source for its pairs."""
+    """The per-record pairs of parser_random's output: `@@MISMATCH`, `family N`, `expected:` and `read:` dumps. The generator
+    prints a pair and the block of the same source (`source` and `expected dump`): a pair takes the source of the nearest
+    block before it whose expected dump is the same text, and no source when no block holds that dump."""
     lines = open(path, encoding='utf-8', errors='replace').read().split('\n')
-    stops = {'seed', 'expected dump', 'actual dump', 'expected:', 'read:', '@@MISMATCH', 'parser random mismatch', 'index'}
-    sources = []
+    stops = {'seed', 'expected dump', 'actual dump', 'expected:', 'read:', '@@MISMATCH', 'parser random mismatch', 'index',
+             'refusal code', 'refusal line', 'refusal column', 'refusal message', 'family of the source'}
+    blocks = []
     for s, l in enumerate(lines):
-        if l == 'source':
-            text = []
-            for x in lines[s + 1:]:
-                if x in stops:
-                    break
-                text.append(x)
-            sources.append((s, '\n'.join(text).rstrip('\n')))
+        if l == 'expected dump':
+            e = s + 1
+            stop_at = next((k for k in range(e, len(lines)) if lines[k] in stops or lines[k] == 'actual dump'), len(lines))
+            dump = dump_prefix(lines[e:stop_at])
+            src_start = next((k for k in range(s - 1, -1, -1) if lines[k] == 'source'), None)
+            source = None
+            if src_start is not None:
+                text = []
+                for x in lines[src_start + 1:s]:
+                    if x in ('seed', 'index', 'family of the source', 'expected dump', 'parser random mismatch'):
+                        break
+                    text.append(x)
+                source = '\n'.join(text).rstrip('\n')
+            blocks.append((s, dump, source))
     starts = [k for k, l in enumerate(lines) if l == '@@MISMATCH']
     pairs = []
     for idx, s in enumerate(starts):
@@ -623,10 +632,11 @@ def read_random_pairs(path):
             r = block.index('read:')
             expected = dump_prefix(block[e + 1:r])
             read = dump_prefix(block[r + 1:])
-        # the source of a pair is the `source` group inside its own block (the newer output of parser_random); the nearest
-        # block before it is not the pair's source (the families of the pairs and of the blocks do not match)
-        own = [text for pos, text in sources if (starts[idx - 1] if idx else 0) < pos < s]
-        source = own[-1] if own and family and ('family %s' % family) in '\n'.join(lines[:s]) and own else None
+        source = None
+        for pos, dump, text in reversed(blocks):
+            if pos < s and dump == expected and text is not None:
+                source = text
+                break
         pairs.append({'key': '%s#%d' % (family, idx), 'expected': expected, 'read': read,
                       'source': source, 'refusal': None, 'reason': ''})
     return pairs

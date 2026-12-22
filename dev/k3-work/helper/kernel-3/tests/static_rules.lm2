@@ -1,10 +1,10 @@
 include: "<stddef.h>"
 
-# The rules of Static for integers that carry their TYPE (design/stage-3-translator/P4-EXPRESSIONS.md, section 8): the operations of C on a side that has a TYPE of its own are made in the TYPE
-# that the usual arithmetic conversions give, and every conversion and every result keeps the low bits (LMX_semantics 2.6); what is not defined (a shift by the width of the promoted left side)
-# is undefined. The cases are the nodes of tests/static-reference.txt (the old StaticCheck, which read that file through Binding, Expression and Typing) that have an operand of a TYPE
-# of its own, a suffixed number or a number of a TYPE, taken with the values and the TYPEs the reference gives them, unchanged: Static is called on them directly. A number written with
-# no suffix is OPEN (OPEN-NUMBER-1217: no TYPE until one takes it). Pure-open cases are in fold-reference; mixed cases below check an open operand beside a typed one.
+# The operations of C on typed operands are made in the TYPE that the usual arithmetic conversions give; an undefined operation (a shift by the width of the promoted left side)
+# is undefined. A number without a suffix is OPEN (OPEN-NUMBER-1217: it has no TYPE until one takes it). In a mixed operation the open side takes the typed operand's TYPE;
+# LMX_semantics :209 applies the built-in integer conversion, which keeps low bits, then the operation follows C's rules in the resulting TYPE. Pure-open cases are in fold-reference;
+# mixed cases below check each open-side class, including unsigned arithmetic wrap.
+# The typed-only cases are the nodes of tests/static-reference.txt that already have an operand TYPE (a suffixed number or a number of a TYPE); Static is called on them directly.
 StaticRulesCheck:
     import: @layout
     return: int
@@ -89,33 +89,34 @@ StaticRulesCheck:
             # a conditional: the arm that the condition chooses, in the TYPE of the result
             failed := failed + StaticRulesCheck\arena_name_condition_result_to_int\conditional(arena "conditional_unsigned_arm" "int" 0 1ULL "int" 0 2ULL "uint" 0 3ULL "uint" known 0 2ULL)
             failed := failed + StaticRulesCheck\arena_name_condition_result_to_int\conditional(arena "conditional_changed_arm_keeps_the_low_bits" "int" 0 1ULL "int" 1 1ULL "uint" 0 1ULL "uint" known 0 4294967295ULL)
-            # OPEN-NUMBER-1217 and types.conversion_table: conversions into a typed place check the destination range; no low bits are kept by a conversion
+            # LMX_semantics :209: built-in integer casts keep low bits; these explicit cast cases preserve their existing results.
             failed := failed + StaticRulesCheck\arena_name_type_state_negative_magnitude_result_to_int\cast(arena "cast_in_range" "uchar" known 0 200ULL known 0 200ULL)
-            # These two expected values are recomputed: the old reference kept low bits, while the checked conversion refuses the value
-            failed := failed + StaticRulesCheck\arena_name_type_state_negative_magnitude_result_to_int\cast(arena "cast_out_of_range_keeps_the_low_bits" "uchar" known 0 300ULL none 0 0ULL)
-            failed := failed + StaticRulesCheck\arena_name_type_state_negative_magnitude_result_to_int\cast(arena "cast_negative_into_unsigned_keeps_the_low_bits" "uint" known 1 1ULL none 0 0ULL)
+            failed := failed + StaticRulesCheck\arena_name_type_state_negative_magnitude_result_to_int\cast(arena "cast_out_of_range_keeps_the_low_bits" "uchar" known 0 300ULL known 0 44ULL)
+            failed := failed + StaticRulesCheck\arena_name_type_state_negative_magnitude_result_to_int\cast(arena "cast_negative_into_unsigned_keeps_the_low_bits" "uint" known 1 1ULL known 0 4294967295ULL)
             failed := failed + StaticRulesCheck\arena_name_type_state_negative_magnitude_result_to_int\cast(arena "cast_negative_into_signed" "short" known 1 1ULL known 1 1ULL)
             failed := failed + StaticRulesCheck\arena_name_type_state_negative_magnitude_result_to_int\cast(arena "cast_to_floating_is_none" "double" known 0 1ULL none 0 0ULL)
             failed := failed + StaticRulesCheck\arena_name_type_state_negative_magnitude_result_to_int\cast(arena "cast_of_an_undefined_is_undefined" "int" undefined 0 0ULL undefined 0 0ULL)
-            failed := failed + StaticRulesCheck\arena_name_code_typed_open_result_to_int\open_side(arena "const_word_in_an_expression" Static\operators\multiply "int" 0 6ULL 0 2ULL known 0 12ULL)
-            failed := failed + StaticRulesCheck\arena_name_code_typed_open_result_to_int\open_side(arena "const_word_unsigned_keeps_the_low_bits" Static\operators\subtract "uint" 0 7ULL 0 8ULL known 0 4294967295ULL)
-            # Each mixed case has one open side. It takes the adjacent TYPE through a range-checked conversion; the operation then follows C's rules in its result TYPE.
+            # OPEN-NUMBER-1217 and LMX_semantics :209: the open operand takes the typed operand's TYPE by built-in integer conversion before C multiplication.
+            failed := failed + StaticRulesCheck\arena_name_code_one_open_result_to_int\binary(arena "const_word_in_an_expression_open_recomputed" Static\operators\multiply "int" 0 6ULL 0 0 2ULL "int" known 0 12ULL)
+            # The open 8 takes uint by the built-in conversion; subtraction then wraps by C's unsigned arithmetic rule.
+            failed := failed + StaticRulesCheck\arena_name_code_one_open_result_to_int\binary(arena "const_word_unsigned_subtraction_wraps_open_recomputed" Static\operators\subtract "uint" 0 7ULL 0 0 8ULL "uint" known 0 4294967295ULL)
+            # OPEN-NUMBER-1217 / LMX_semantics :209: each mixed case has one open side. It takes the adjacent TYPE by built-in conversion, keeping low bits; the operation then follows C's rules in its result TYPE.
             failed := failed + StaticRulesCheck\arena_name_code_one_open_result_to_int\binary(arena "add_unsigned_open_recomputed" Static\operators\add 0 0 1ULL "uint" 0 2ULL "uint" known 0 3ULL)
             failed := failed + StaticRulesCheck\arena_name_code_one_open_result_to_int\binary(arena "add_unsigned_wider_open_recomputed" Static\operators\add 0 0 1ULL "ulonglong" 0 2ULL "ulonglong" known 0 3ULL)
             failed := failed + StaticRulesCheck\arena_name_code_one_open_result_to_int\binary(arena "add_character_promoted_open_recomputed" Static\operators\add "char" 0 97ULL 0 0 1ULL "int" known 0 98ULL)
             failed := failed + StaticRulesCheck\arena_name_code_one_open_result_to_int\binary(arena "unsigned_below_zero_open_recomputed" Static\operators\subtract "uint" 0 0ULL 0 0 1ULL "uint" known 0 4294967295ULL)
             failed := failed + StaticRulesCheck\arena_name_code_one_open_result_to_int\binary(arena "unsigned_longlong_overflow_open_recomputed" Static\operators\add "ulonglong" 0 18446744073709551615ULL 0 0 1ULL "ulonglong" known 0 0ULL)
             failed := failed + StaticRulesCheck\arena_name_code_one_open_result_to_int\binary(arena "bit_or_unsigned_open_recomputed" Static\operators\bit_or 0 0 1ULL "uint" 0 2ULL "uint" known 0 3ULL)
-            failed := failed + StaticRulesCheck\arena_name_code_one_open_result_to_int\binary(arena "bit_or_changed_operand_keeps_the_low_bits_open_recomputed" Static\operators\bit_or 0 1 1ULL "uint" 0 0ULL "uint" none 0 0ULL)
+            failed := failed + StaticRulesCheck\arena_name_code_one_open_result_to_int\binary(arena "bit_or_changed_operand_keeps_the_low_bits_open_recomputed" Static\operators\bit_or 0 1 1ULL "uint" 0 0ULL "uint" known 0 4294967295ULL)
             failed := failed + StaticRulesCheck\arena_name_code_one_open_result_to_int\binary(arena "shift_left_unsigned_open_recomputed" Static\operators\shift_left "uint" 0 1ULL 0 0 31ULL "uint" known 0 2147483648ULL)
             failed := failed + StaticRulesCheck\arena_name_code_one_open_result_to_int\binary(arena "shift_left_unsigned_by_the_width_open_recomputed" Static\operators\shift_left "uint" 0 1ULL 0 0 32ULL "uint" undefined 0 0ULL)
             failed := failed + StaticRulesCheck\arena_name_code_one_open_result_to_int\binary(arena "shift_left_longlong_open_recomputed" Static\operators\shift_left "longlong" 0 1ULL 0 0 40ULL "longlong" known 0 1099511627776ULL)
             failed := failed + StaticRulesCheck\arena_name_code_one_open_result_to_int\binary(arena "shift_promotes_the_left_open_recomputed" Static\operators\shift_left "char" 0 97ULL 0 0 1ULL "int" known 0 194ULL)
             failed := failed + StaticRulesCheck\arena_name_code_one_open_result_to_int\binary(arena "compare_unsigned_open_recomputed" Static\operators\less 0 0 1ULL "uint" 0 2ULL 0 known 0 1ULL)
-            failed := failed + StaticRulesCheck\arena_name_code_one_open_result_to_int\binary(arena "compare_negative_with_unsigned_open_recomputed" Static\operators\less 0 1 1ULL "uint" 0 0ULL 0 none 0 0ULL)
+            failed := failed + StaticRulesCheck\arena_name_code_one_open_result_to_int\binary(arena "compare_negative_with_unsigned_open_recomputed" Static\operators\less 0 1 1ULL "uint" 0 0ULL 0 known 0 0ULL)
             failed := failed + StaticRulesCheck\arena_name_code_one_open_result_to_int\binary(arena "compare_wider_open_recomputed" Static\operators\equal "longlong" 0 1ULL 0 0 1ULL 0 known 0 1ULL)
             failed := failed + StaticRulesCheck\arena_name_condition_open_result_to_int\conditional(arena "conditional_unsigned_arm_open_recomputed" 0 0 1ULL 0 0 2ULL "uint" 0 3ULL "uint" known 0 2ULL)
-            failed := failed + StaticRulesCheck\arena_name_condition_open_result_to_int\conditional(arena "conditional_changed_arm_keeps_the_low_bits_open_recomputed" 0 0 1ULL 0 1 1ULL "uint" 0 1ULL "uint" none 0 0ULL)
+            failed := failed + StaticRulesCheck\arena_name_condition_open_result_to_int\conditional(arena "conditional_changed_arm_keeps_the_low_bits_open_recomputed" 0 0 1ULL 0 1 1ULL "uint" 0 1ULL "uint" known 0 4294967295ULL)
             return: failed
     ---
     arena_name_code_left_right_result_to_int:
@@ -218,7 +219,7 @@ StaticRulesCheck:
             made\type := 0
             return: made
     ---
-    # a cast of an open static integer: the TYPE named takes it through the checked conversion table; the case is named when the answer is not the one recomputed
+    # a cast of an open static integer: LMX_semantics :209 keeps low bits for built-in integer conversion; the case is named when the answer differs
     arena_name_type_state_negative_magnitude_result_to_int:
         arena :@KernelArena
         name :@char
@@ -242,33 +243,6 @@ StaticRulesCheck:
             Memory\address\free(result)
             return: same
     ---
-    # an operation whose left side carries a TYPE and whose right side is a bare number: the open side takes the typed side's TYPE through the checked conversion table; the operation then follows C's rules
-    arena_name_code_typed_open_result_to_int:
-        arena :@KernelArena
-        name :@char
-        code :int
-        left_type :@char
-        left_negative :int
-        left_magnitude :ulonglong
-        open_negative :int
-        open_magnitude :ulonglong
-        result_state :int
-        result_negative :int
-        result_magnitude :ulonglong
-        return: int
-        open_side:
-            left :@StaticValue StaticRulesCheck\arena_type_negative_magnitude_to_ref_value\make(arena left_type left_negative left_magnitude)
-            right :@StaticValue StaticRulesCheck\arena_state_negative_magnitude_to_ref_value\make(arena Static\states\known open_negative open_magnitude)
-            result :@StaticValue StaticRulesCheck\arena_type_negative_magnitude_to_ref_value\make(arena "int" 0 0ULL)
-            if: left = 0 || right = 0 || result = 0
-                return: 1
-            Static\arena_code_left_right_result_to_int\binary(arena code left right result)
-            same :int StaticRulesCheck\arena_name_result_state_negative_magnitude_to_int\same(arena name result result_state result_negative result_magnitude)
-            Memory\address\free(left)
-            Memory\address\free(right)
-            Memory\address\free(result)
-            return: same
-    ---
     # Build a StaticValue whose type is absent for an open number and present for a typed record.
     arena_type_or_open_negative_magnitude_to_ref_value:
         arena :@KernelArena
@@ -281,7 +255,7 @@ StaticRulesCheck:
                 return: StaticRulesCheck\arena_state_negative_magnitude_to_ref_value\make(arena Static\states\known negative magnitude)
             return: StaticRulesCheck\arena_type_negative_magnitude_to_ref_value\make(arena type negative magnitude)
     ---
-    # OPEN-NUMBER-1217 / types.conversion_table: the open side takes the adjacent TYPE only when its value fits; the operation then follows C's rules.
+    # OPEN-NUMBER-1217 / LMX_semantics :209: the open side takes the adjacent TYPE by built-in conversion; the operation then follows C's rules.
     arena_name_code_one_open_result_to_int:
         arena :@KernelArena
         name :@char

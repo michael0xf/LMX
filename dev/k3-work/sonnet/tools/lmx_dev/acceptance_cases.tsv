@@ -110,3 +110,5 @@ pointer_field_initial	pointer_field_initial.lm2	PointerFieldInitial\run	refused:
 computed_field	computed_field.lm2	ComputedField\run	refused:15	a computed field of the graph is not read as a value
 folded_field	folded_field.lm2	FoldedField\run	0	an expression of literals is folded in the graph
 pointer_field_zero	pointer_field_zero.lm2	PointerFieldZero\run	refused:15	a graph place :@Model holds no value yet
+view_slots	view_slots.lm2	ViewSlots\run	0	a view of slots replaces an address
+view_refused	view_refused.lm2	ViewRefused\run	refused:15	a view of a number is not written

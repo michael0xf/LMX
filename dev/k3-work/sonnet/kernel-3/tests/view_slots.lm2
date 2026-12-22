@@ -1,0 +1,26 @@
+# `slots :@[]@ @S` is a view of the slots of S: `slots[n] := address` replaces the address a slot holds, and the field's name reads the record now there (LMX_semantics :2276-2282)
+ViewSlots:
+    import: @layout
+    S:
+        a :int 1
+        b :int 2
+    return: int
+    run:
+        if: S\a != 1
+            return: 1
+        slots :@[]@ @S
+        slots[0] := @(S\b)
+        if: S\a != 2
+            return: 2
+        S\b := 9
+        if: S\a != 9
+            return: 3
+        x :int 4
+        y :int 5
+        list :[]@ [@x @y]
+        seen :@[]@ @list
+        seen[0] := @y
+        first :@int list[0]
+        if: first@ != 5
+            return: 4
+        return: 0

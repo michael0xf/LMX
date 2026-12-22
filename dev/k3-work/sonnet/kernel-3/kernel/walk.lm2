@@ -400,7 +400,7 @@ Walk:
             if: head = 0
                 return: 0
             status :int 0
-            type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0 Walk\state_head_to_ref_lmx\base(state head))
+            type :@KernelLmx Walk\state_view_to_ref_lmx\classify(state head @status 0 0 Walk\state_head_to_ref_lmx\base(state head))
             if: status != 0
                 return: 0
             if: type = 0
@@ -444,7 +444,7 @@ Walk:
             if: head = 0
                 return: 0
             status :int 0
-            read :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0 Walk\state_head_to_ref_lmx\base(state head))
+            read :@KernelLmx Walk\state_view_to_ref_lmx\classify(state head @status 0 0 Walk\state_head_to_ref_lmx\base(state head))
             if: status != 0
                 return: 0
             if: read = 0
@@ -476,6 +476,27 @@ Walk:
             if: above != 0 && Printer\arena_name_word\equals(arena above "layout") != 0
                 return: 0
             return: found
+    ---
+    state_view_to_ref_lmx:
+        state :@WalkState
+        head :@KernelLmx
+        status :@int
+        marker :@@
+        template :@@
+        structure :@KernelLmx
+        return: @KernelLmx
+        # the Builder's TYPE of a head, but `@[]T`, a pointer to an open Array, is `[]T`: both are the address of the Array's record, and a Structure's header is the `[]@` record of its slots, so that a view
+        # of S is `@S` and `slots[n] := …` replaces the address a slot holds (LMX_semantics :2276-2282)
+        classify:
+            arena :@KernelArena state\arena
+            read :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head status marker template structure)
+            if: read != 0 && Walk\arena_type_to_int\pointer(arena read) != 0
+                target :@KernelLmx Walk\arena_type_to_ref_lmx\target(arena read)
+                if: target != 0
+                    fields :@KernelTypeFields (cast: (@KernelTypeFields) target\storage)
+                    if: fields\family = Types\arena_to_ref_lmx\characters(arena)
+                        return: target
+            return: read
     ---
     state_admission_to_int:
         state :@WalkState
@@ -546,6 +567,16 @@ Walk:
                         colon :@KernelLmx Names\arena_slot\lookup(arena cells)
                         if: colon != 0 && Printer\arena_name_word\equals(arena colon ":") != 0
                             word :@KernelLmx Names\arena_slot\lookup(arena cells + 1U)
+                            # a view `:@[]@ @S` may replace the address a slot of S holds: S is state
+                            if: word != 0 && length(place) = 3U && Printer\arena_name\composite(arena word) != 0
+                                taken_cell :@@ cells + 2U
+                                taken_sign :@KernelLmx Names\arena_slot\lookup(arena taken_cell)
+                                if: Printer\arena_place\field(arena taken_cell) = Printer\field\frame && taken_sign != 0 && Printer\arena_name_word\equals(arena taken_sign "@") != 0
+                                    taken_holder :@KernelLmx (cast: (@KernelLmx) taken_cell@)
+                                    if: length(taken_holder) = 1U
+                                        taken_word :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) taken_holder\storage))
+                                        if: taken_word != 0 && Walk\state_names_to_int\pointed_add(state taken_word) != 0
+                                            failed := 1
                             # the words themselves are kept: no name is made while the graph is walked
                             if: word != 0 && Builder\word\ats(word) != 0U && Builder\word\ats(word) < length(word)
                                 if: Walk\state_names_to_int\pointed_add(state word) != 0
@@ -651,7 +682,7 @@ Walk:
             if: Walk\state_name_to_ref_lmx\structure(state word) != 0 || state\named != 0
                 return: 0
             status :int 0
-            if: Builder\arena_head_status_to_ref_lmx\classify(arena word @status 0 0 Walk\state_head_to_ref_lmx\base(state word)) != 0 || status != 0
+            if: Walk\state_view_to_ref_lmx\classify(state word @status 0 0 Walk\state_head_to_ref_lmx\base(state word)) != 0 || status != 0
                 return: 0
             # no declaration of the word anywhere in the graph, not only where the search looks (a place of a `dynamic:` block is declared and read by no rule of the walk yet)
             if: Walk\state_word_to_int\declared_anywhere(state word) != 0
@@ -677,7 +708,7 @@ Walk:
                 if: step = GraphWalk\step\begin && node != 0
                     typed :int 0
                     status :int 0
-                    if: node_head != 0 && length(node_head) != 0U && Builder\arena_head_status_to_ref_lmx\classify(arena node_head @status 0 0 Walk\state_head_to_ref_lmx\base(state node_head)) != 0
+                    if: node_head != 0 && length(node_head) != 0U && Walk\state_view_to_ref_lmx\classify(state node_head @status 0 0 Walk\state_head_to_ref_lmx\base(state node_head)) != 0
                         typed := 1
                     cells :@@ (cast: (@@) node\storage)
                     at :size_t 0U
@@ -1576,7 +1607,7 @@ Walk:
             if: matches = 0 && limit = (cast: (size_t) -1)
                 return: 0
             status :int 0
-            type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0 Walk\state_head_to_ref_lmx\base(state head))
+            type :@KernelLmx Walk\state_view_to_ref_lmx\classify(state head @status 0 0 Walk\state_head_to_ref_lmx\base(state head))
             if: type = 0 && status = 0
                 if: levels != 0U
                     type := Walk\state_head_to_ref_lmx\structure(state head)
@@ -1670,7 +1701,7 @@ Walk:
                             return: 1
                     if: head != 0 && (levels != 0U || Modifiers\arena_name_to_int\modifier(arena head) = 0)
                         status :int 0
-                        type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0 Walk\state_head_to_ref_lmx\base(state head))
+                        type :@KernelLmx Walk\state_view_to_ref_lmx\classify(state head @status 0 0 Walk\state_head_to_ref_lmx\base(state head))
                         if: type = 0 && status = 0
                             if: levels != 0U
                                 type := Walk\state_head_to_ref_lmx\structure(state head)
@@ -2022,7 +2053,7 @@ Walk:
             if: length(block) = 0U
                 return: Walk\state_form_to_int\note(state "square")
             status :int 0
-            kind :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena Names\arena_slot\lookup(arena slot) @status 0 0)
+            kind :@KernelLmx Walk\state_view_to_ref_lmx\classify(state Names\arena_slot\lookup(arena slot) @status 0 0 0)
             if: kind = 0 || status != 0
                 return: Walk\state_form_to_int\note(state "square")
             children :@@ (cast: (@@) block\storage)
@@ -2251,7 +2282,7 @@ Walk:
                 block := (cast: (@KernelLmx) above@)
                 head := Names\arena_slot\lookup(arena above)
             status :int 0
-            type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0 Walk\state_head_to_ref_lmx\base(state head))
+            type :@KernelLmx Walk\state_view_to_ref_lmx\classify(state head @status 0 0 Walk\state_head_to_ref_lmx\base(state head))
             if: levels = 0U && (type = 0 || status != 0) && Walk\state_door_to_ref_lmx\layout(state head) = 0
                 return: 3
             members :@@ (cast: (@@) block\storage)
@@ -2288,6 +2319,56 @@ Walk:
                 at := at + 1U
             state\index := state\index - 1U
             return: 0
+        # a view, `slots :@[]@ @S` of a Structure or `p :@[]@ @a` of an Array: the address of the record, `@KernelLmx`; anything else is not written yet
+        view:
+            arena :@KernelArena state\arena
+            declared :@KernelLmx 0
+            head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena slot @declared)
+            body :@KernelLmx (cast: (@KernelLmx) slot@)
+            if: head = 0 || declared = 0 || length(body) != 3U
+                return: Walk\state_form_to_int\note(state "a view without the Structure or Array it is of")
+            taken :@@ (cast: (@@) body\storage) + 2U
+            sign :@KernelLmx Names\arena_slot\lookup(arena taken)
+            if: Printer\arena_place\field(arena taken) != Printer\field\frame || sign = 0 || Printer\arena_name_word\equals(arena sign "@") = 0
+                return: Walk\state_form_to_int\note(state "a view is taken of a Structure or an Array")
+            under :@KernelLmx (cast: (@KernelLmx) taken@)
+            if: length(under) != 1U || Printer\arena_place\field(arena (cast: (@@) under\storage)) != Printer\field\atom
+                return: Walk\state_form_to_int\note(state "a view is taken of a Structure or an Array")
+            word :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) under\storage))
+            LowerOut\text_count_to_int\spaces(text indent)
+            LowerOut\text_lmx_to_int\add(text declared)
+            if: LowerOut\text_word_to_int\add(text " :@KernelLmx ") != 0
+                return: 2
+            state\wanted := word
+            state\found := 0
+            seen :int Walk\state_to_int\find(state)
+            if: seen != 0
+                holder_type :@KernelLmx state\found
+                if: holder_type = 0
+                    return: Walk\state_form_to_int\note(state "a view is taken of a Structure or an Array")
+                holder_fields :@KernelTypeFields (cast: (@KernelTypeFields) holder_type\storage)
+                if: holder_fields\family != Types\arena_to_ref_lmx\characters(arena)
+                    return: Walk\state_form_to_int\note(state "a view is taken of a Structure or an Array")
+                LowerOut\text_lmx_to_int\add(text word)
+            else:
+                state\wanted := word
+                state\named := 0
+                viewed :@KernelLmx Walk\state_name_to_ref_lmx\structure(state word)
+                if: viewed = 0 || state\named != 1 || viewed\parent = 0
+                    return: Walk\state_form_to_int\note(state "a view is taken of a Structure or an Array")
+                kept_callee_of :@KernelLmx state\bind_callee
+                kept_name :@KernelLmx state\want_name
+                state\bind_callee := state\method
+                state\want_name := Names\arena_address\lookup(arena (cast: (@) viewed))
+                state\path_owner := viewed
+                node_written :int Walk\state_slot_text_to_int\graph_node(state 0 text)
+                state\bind_callee := kept_callee_of
+                state\want_name := kept_name
+                if: node_written != 0
+                    return: node_written
+            if: LowerOut\text_char_to_int\put(text '\n') != 0
+                return: 2
+            return: 0
         # a local with a value that is no literal, `name :TYPE value`: the Structure named by the variable it declares, whose cells are the colon, the TYPE and, where there is one, the
         # value (Builder arena_place_declared_to_ref_lmx head gives the head and the name); the head is written as the old Lowerer writes it, by the word that L1Graph pointer_head gives it, the value
         # after one space; a head that is no such word is a form that is not written yet
@@ -2323,6 +2404,7 @@ Walk:
                 state\wanted := declared_name
                 return: Walk\state_form_to_int\note(state "a pointer place takes a target of its Model's own layout: this one is not told to be one")
             structure_node :@KernelLmx Walk\state_head_to_ref_lmx\base(state head)
+            # the Builder's own TYPE here: a view `@[]@` is no literal Array, it takes an address (declaration, view)
             array_type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head @array_status 0 0 structure_node)
             if: array_type != 0 && array_status = 0
                 array_fields :@KernelTypeFields (cast: (@KernelTypeFields) array_type\storage)
@@ -2345,6 +2427,11 @@ Walk:
                 # an Array whose element is a pointer to a Structure of the source (`primary :[]@KernelLmx [roots\meta …]`): the TYPE of the Array holds the TYPE node of that Structure, which a program
                 # has only as a read of its graph (the start that builds the graph in C): not written yet, said by its own name
                 if: Printer\arena_name\composite(arena head) != 0
+                    view_status :int 0
+                    written_as :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head @view_status 0 0 0)
+                    reduced_to :@KernelLmx Walk\state_view_to_ref_lmx\classify(state head @view_status 0 0 0)
+                    if: reduced_to != 0 && reduced_to != written_as
+                        return: Walk\state_slot_indent_text_to_int\view(state slot indent text)
                     # a path TYPE (`action :@Calls\Host entry`): the head is the Structure of one part, the Frame `\`(`@`(Calls), Host) that a cast holds for the same TYPE (reader.lm2 makes the colon and the Frame, the
                     # Builder takes the colon off); the Frame is written as a cast writes it, the one @ of an alias of a signature being the alias itself
                     written_at :size_t text\used
@@ -3759,7 +3846,7 @@ Walk:
             if: head = 0
                 return: 2
             status :int 0
-            type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0 Walk\state_head_to_ref_lmx\base(state head))
+            type :@KernelLmx Walk\state_view_to_ref_lmx\classify(state head @status 0 0 Walk\state_head_to_ref_lmx\base(state head))
             if: type = 0 && status = 0
                 type := Walk\state_head_to_ref_lmx\pointed(state head)
             # a TYPE path (`action :@Calls\Host entry`): the head is the Structure of one part, the Frame `\`(`@`(Calls), Host), whose TYPE is read as a cast's is (the Structure looked up from the module it names)
@@ -3849,7 +3936,7 @@ Walk:
             if: Walk\lmx_text_to_int\among(name "return const required dynamic immutable independent uninit import") != 0 || Walk\lmx_text_to_int\among(name "if else while until break continue os default") != 0
                 return: 0
             status :int 0
-            if: Builder\arena_head_status_to_ref_lmx\classify(arena name @status 0 0) != 0 || CDoor\arena_name_to_int\door(arena name) != 0
+            if: Walk\state_view_to_ref_lmx\classify(state name @status 0 0 0) != 0 || CDoor\arena_name_to_int\door(arena name) != 0
                 return: 0
             # «A callable is an ordinary Structure selected for execution» (semantics): whatever its body holds, a body of calls alone included (Memory\address\free)
             return: 1
@@ -4842,7 +4929,7 @@ Walk:
             if: label = 0
                 return: 0
             status :int 0
-            if: Builder\arena_head_status_to_ref_lmx\classify(arena label @status 0 0 Walk\state_head_to_ref_lmx\base(state label)) = 0 || status != 0
+            if: Walk\state_view_to_ref_lmx\classify(state label @status 0 0 Walk\state_head_to_ref_lmx\base(state label)) = 0 || status != 0
                 return: 0
             cells :@@ (cast: (@@) frame\storage)
             at :size_t 0U
@@ -5882,7 +5969,7 @@ Walk:
                 return: 0
             word :@KernelLmx Names\arena_slot\lookup(arena described)
             status :int 0
-            type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena word @status 0 0)
+            type :@KernelLmx Walk\state_view_to_ref_lmx\classify(state word @status 0 0 0)
             if: type = 0 && status = 0
                 state\origin := origin
                 if: module_origin != 0

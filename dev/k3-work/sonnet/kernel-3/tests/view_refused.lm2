@@ -1,0 +1,8 @@
+# a view of what is neither a Structure nor an Array is not written
+ViewRefused:
+    import: @layout
+    return: int
+    run:
+        x :int 4
+        p :@[]@ @x
+        return: 0

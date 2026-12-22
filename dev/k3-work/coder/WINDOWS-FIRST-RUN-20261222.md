@@ -48,6 +48,20 @@ of the C (probes, not fixes) the tool translates a source and both cases pass. S
 - Owed to the Writer's line: `toLmx` prints a computed floating value through the host's `printf` (msvcrt's exponent has
   three digits), so a saved graph would differ by platform.
 
+## The second run (17:09–17:11), from `seed/linux/lmx.c` of d01827c1a (`abf5d2d9c778`), no probe patch
+
+| what | result |
+| --- | --- |
+| `lmx.exe` | links with no warning, starts, translates the `callback` case: exit 0, 12 s; `lmx.lmx` byte for byte the Linux tool's |
+| its C | the 7 known lines differ, nothing else (the printer that removes them, 775dfcb81, is not in this seed) |
+| `executor_mail` case | exit 0, `… settings, typed exit, output bytes and receipt PASS` |
+| `callback` case | **does not compile**: `LARGE_INTEGER moment = 0;` (and `rate`), a union zeroed by `0` |
+
+The `callback` fault is mine (fix 2) and shows a fault of the writer: `moment :c.LARGE_INTEGER sys.c\zero(c.LARGE_INTEGER)`,
+the prefix form, is printed `= 0` where a union or a struct needs `{0}`; on Linux that branch is not compiled, so neither
+the generations nor the acceptance saw it. A probe copy with `= {0}` in those two lines (not a fix) compiles and runs:
+`kernel callback: PASS`.
+
 ## Not run
 
 The executor's end, clocks and the file listing: your word was «only if the three stand», and as they are they do not.

@@ -3816,7 +3816,7 @@ Reader:
             # a ( glued behind it calls what it points to (LMX_semantics :1823 «a callable pointer can be called»), a [ indexes it
             if: past >= state\end || (state\text[past] != '[' && state\text[past] != '(')
                 return: 0
-            value :@ Operations\list_to_int\take(state\open\ops)
+            value :@ Operations\list_to_ref_operand\take(state\open\ops)
             head :@KernelLmx Names\arena_bytes_count\intern(state\arena "var[]" 5U)
             if: value != 0 && state\text[past] = '('
                 head := Graph\arena_parent_count\create(state\arena 0 1U)

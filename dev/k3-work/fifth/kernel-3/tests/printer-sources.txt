@@ -177,6 +177,21 @@
 =+ [n]int: v62
 =+ [n]int: v63
 == QZ.@
+== a :@Model
+== entry :@Calls\Host
+== x :int a + b
+== x :[3]Point
+== q :[2][](1)@T v
+== pointer :@(P)Model
+== y :@Host @(P\lexical\answer)
+== [3]int
+=+ f([](2)int, [k]field, x)
+== f(: x)
+== f(:, x)
+== g(x, :y)
+== values[:hi]
+== a[b[:2]:3]
+== S\name[:hi]
 == a .(2)+ b
 == a .(level())+ b
 == .(depth())method(a b)
@@ -194,3 +209,6 @@
 == a * (b .(1)+ c)
 == f(.(1)g(x), a .(2)+ b)
 == x :int a .(1)+ b
+== (a b c) .: f()
+== (a b) .: (b a)
+== a .: b .: c

@@ -73,3 +73,11 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
 - parser-set records 383, 384, 385, 417, 418, 419, 491, 492, 510, 511, 582, 583 written; own case depth_dot_with_a_group_and_an_operation.
 - Left «not written yet»: a user operator by path (`a .(x)Lib\op b`, `.(f(2))Lib\`op\``: the Reader makes no operation of a word), so records 267, 416, 562 stay; a square with arguments
   (`a .(0)[+ -] b`); `a .(0): f()`; `a .(1) b` (no operation). printer-sources.txt holds the written forms.
+
+## V2, V3 and the dot refusals R1-R3, R8 (READER-FORMS-20261222)
+
+- `.:` spaced is one sign; a dot after indentation spaces is an atom. Refused 207 by their rules: a dot before an operation with no group (R1), a sign of two operands
+  glued (R2), a dot that joins no name and first member (R3), `..`, an exact name glued after a dot (R8). No text answers «a dot that no word holds» in the parser set any more.
+- parser-set records 266, 341-349, 353-356, 360, 362, 363, 374, 387, 388, 433, 459, 460, 466, 467, 477, 480, 729-732, 751, 753, 754 written (266 is refused at its second line:
+  its valid `.:` form is the own case dot_colon_spaced_is_one_sign). Own cases: six `dot_…`.
+- kernel/printer.lm2 writes the `.`[group, operation or call] form (`a .(2)+ b`, `.(d)f(x)`); read back equal.

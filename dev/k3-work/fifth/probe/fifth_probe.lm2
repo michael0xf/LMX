@@ -45,8 +45,12 @@ FifthProbe:
             Platform\text\line("")
             Platform\text\line(path)
             if: document\code != 0
-                Platform\text\line("REFUSED")
-                Platform\text\line(document\message)
+                line :@LowerText LowerOut\to_ref_text\new()
+                if: line = 0 || LowerOut\text_word_to_int\add(line "REFUSED ") != 0 || LowerOut\text_number_to_int\write(line (cast: (size_t) document\code)) != 0 || LowerOut\text_char_to_int\put(line ' ') != 0
+                    return: 2
+                if: LowerOut\text_number_to_int\write(line document\line) != 0 || LowerOut\text_char_to_int\put(line ':') != 0 || LowerOut\text_number_to_int\write(line document\column) != 0
+                    return: 2
+                Platform\text_count\line(line\bytes line\used)
             else:
                 if: Builder\arena_root\graph(own document\root) != 0
                     Platform\text\line("Builder refused")

@@ -25,7 +25,7 @@
 | refused_pointer_variable | 0 | - | 995563f5706efd9be37f6594ad7ee0c8fe87248f7f0eae72fedf00eb7e856c66 | принято: принято: кода 0, переводчик выдал C (долг обхода) |
 | refused_const_frame | 0 | - | 336a1577e74e03e237715b67b66af78ba2a3223d6c220a067152d71e44bb8b53 | принято: принято: кода 0, переводчик выдал C (долг обхода) |
 | refused_sys_translate_error | 9 | test/refused_sys_translate_error.lm2:6: unmatched closing parenthesis | — | другой отказ: другой отказ: код 9 читателя на `a)`; программа не вызывает sys.translate, предложение не проверено (случай слабый) |
-| refused_conversion_route | 0 | - | c23c759d0dc9f51ef268cf833310660c977bdb7b9d9060194b2eba6ccd59d770 | принято: принято: кода 0, переводчик выдал C (долг обхода) |
+| refused_conversion_route | 0 | - | c23c759d0dc9f51ef268cf833310660c977bdb7b9d9060194b2eba6ccd59d770 | принято: принято: кода 0, переводчик выдал C (долг обхода) Снят как дубликат refused_static_incompatible (решение fable_pc, 22 декабря). |
 | refused_nul_key | 11 | the sys operations are not written in this slice (section 7l); at the name \ | — | код 11, другая причина или два сообщения: код 11, но причина другая: форма sys.* программы не записана (7l); не доказательство |
 | refused_depth_method | 15 | a form is not written yet: operand_field 1, in RefusedDepth\run | — | не записано (15): не записано (15): форма 1 + .(2) f(...) (operand_field), не доказательство |
 | refused_candidate_required | 15 | a form is not written yet: call_method required, in RefusedCandidate\Cand | — | не записано (15): не записано (15): вызов с required (call_method), не доказательство |
@@ -67,7 +67,7 @@
 | refused_const_frame | принято (0) | L3 (:2284, :1438) | не долг Sonnet; программа остаётся |
 | refused_uninit_consumption | принято (0) | L3 (:1438) | не долг Sonnet; программа остаётся (`u :int`, а не `uninit:T`) |
 | refused_missing_input | принято (0) | L2 (:2483 о some/ok/err/done) | программа должна стать `some()` или одной из четырёх форм (15.1.2); ждёт их записи; сейчас не переписана |
-| refused_static_incompatible и refused_conversion_route | принято (0); одна программа `take\go("text")` | спорно: fable_pc (:1712, :229) | один случай; без изменений до ответа fable_pc |
+| refused_static_incompatible (refused_conversion_route снят) | принято (0); одна программа `take\go("text")` | L2: решение fable_pc (:229, :1712) | остаётся с refused:11 и долгом Sonnet; refused_conversion_route удалён как дубликат |
 | refused_pointer_variable | переписана по :2051–2057 (`point :Point`, `T :lmx type(point)`, `p :@T @ColoredPoint`) | L2 (:1428) | не прогонялась; ждёт цикла; форма `point :Point` в тестах не встречалась |
 | refused_eq | переписана в заголовке: ожидание refused:9 | L2 (:517: читатель отказывает кодом 9) | не прогонялась; ждёт цикла |
 | refused_excess_argument | переписана по :1182–1188 (`take\go(x :int producer())`, у `go` нет входов) | L2 (:1428, прямой вызов) | не прогонялась; ждёт цикла |

@@ -1,6 +1,6 @@
 # immutable marks: dry run (nothing written), C:/Nyasha_Planet/LMX/lmx-dev/kernel-3/kernel
 
-## mark (91)
+## mark (92)
 admission.lm2: group Admission, lines 8-683 (no end line: to the last line)
 arena.lm2: group Arena, lines 5-507 (no end line: to the last line)
 array_commit.lm2: group ArrayCommit, lines 5-79 (no end line: to the last line)
@@ -74,6 +74,7 @@ service.lm2: group Service, lines 4-322 (no end line: to the last line)
 settle.lm2: group Settle, lines 1-206 (no end line: to the last line)
 source_document.lm2: group Document, lines 5-130
 square_parts.lm2: group SquareParts, lines 5-25
+static.lm2: group Static, lines 16-1180; blank line before end: at line 1179 dropped
 stub.lm2: group Stub, lines 15-181
 syntax_graph.lm2: group SyntaxGraph, lines 3-89 (no end line: to the last line)
 tables.lm2: group Tables, lines 1-137 (no end line: to the last line)
@@ -95,8 +96,7 @@ writer.lm2: group Writer, lines 9-1535 (no end line: to the last line); texts no
 
 ## already (0)
 
-## refused (1)
-static.lm2: a blank line inside the module at line(s) 1179 closes all levels (html/LMX_grammar :598)
+## refused (0)
 
 ## skipped (6)
 atomic_doors.lm2: no root group (no CamelCase head at level 0)

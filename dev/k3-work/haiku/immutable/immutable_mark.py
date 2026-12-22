@@ -97,13 +97,18 @@ def analyse(path):
             k = close + 1
             continue
         k += 1
-    blanks = [j + 1 for j in range(start + 1, last) if lines[j].strip() == '' and not text[j]]
+    blank_idx = [j for j in range(start + 1, last) if lines[j].strip() == '' and not text[j]]
+    # a blank line standing directly before the `end:` of its module is dropped (opus, 22 December): nothing below it is lost
+    dropped = [j for j in blank_idx if end is not None and j == end - 1]
+    blanks = [j + 1 for j in blank_idx if j not in dropped]
     if blanks:
         res['status'] = 'refused'
         res['detail'] = 'a blank line inside the module at line(s) %s closes all levels (html/LMX_grammar :598)' % ', '.join(str(b) for b in blanks[:10])
         return res
     out = lines[:start] + [MARK]
     for j in range(start, last + 1):
+        if j in dropped:
+            continue
         l = lines[j]
         if text[j] or l.strip() == '':
             out.append(l)
@@ -112,7 +117,8 @@ def analyse(path):
     out += lines[last + 1:]
     res['new'] = out
     res['status'] = 'mark'
-    res['detail'] = 'group %s, lines %d-%d%s' % (name, start + 1, last + 1, '' if end is not None else ' (no end line: to the last line)')
+    res['detail'] = 'group %s, lines %d-%d%s%s' % (name, start + 1, last + 1, '' if end is not None else ' (no end line: to the last line)',
+                                                  ('; blank line before end: at line %d dropped' % (dropped[0] + 1)) if dropped else '')
     res['changed'] = True
     return res
 

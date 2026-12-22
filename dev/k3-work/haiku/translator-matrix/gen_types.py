@@ -130,8 +130,8 @@ def printed(v, t):
 
 
 def lit(v, t):
-    """a literal of the TYPE t in LMX: a cast of the decimal value"""
-    return '(%s) %s' % (t, repr(v) if TYPES[t][2] == 'f' else str(v))
+    """a literal of the TYPE t in LMX: a conversion written as cast: (opus, 22 December): (cast: (char) 6), not (char) 6"""
+    return '(cast: (%s) %s)' % (t, repr(v) if TYPES[t][2] == 'f' else str(v))
 
 
 def program(key, col, t1, v1, t2, v2, op, body_return):
@@ -181,7 +181,7 @@ HARD = [
      'the type of a shift is the promoted left operand (uint): 1U << 31 = 2147483648U; then << 1 wraps to 0'),
     ('5. int / uint, negative left side', ['a :int -7', 'b :uint 2U', 'return: a / b'], 2147483644,
      'the common TYPE is uint: -7 becomes 4294967289U; 4294967289U / 2U = 2147483644 (truncation toward zero)'),
-    ('6. (uchar) 200 + (uchar) 100 into a uchar', ['u :uchar (uchar) 200 + (uchar) 100', 'return: u'], 44,
+    ('6. (uchar) 200 + (uchar) 100 into a uchar', ['u :uchar (cast: (uchar) 200) + (cast: (uchar) 100)', 'return: u'], 44,
      'both promote to int: 300; the conversion into uchar keeps 300 mod 256 = 44'),
     ('7. 3000000000U into an int', ['i :int 3000000000U', 'return: i'], -1294967296,
      'the conversion of uint 3000000000 into int keeps the low 32 bits read as signed: 3000000000 - 4294967296 = -1294967296'),

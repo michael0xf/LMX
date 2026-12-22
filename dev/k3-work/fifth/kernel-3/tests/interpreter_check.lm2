@@ -43,6 +43,16 @@ InterpreterCheck:
         failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    g :int 40\n    return: int\n    two:\n        return: g + 2\n    run:\n        g := 5\n        return: two() * 10 + g\n" 75 0)
         failed := failed + InterpreterCheck\text_expected_rule_to_int\program("g:\n    a :int 1\n    return: int\n    f:\n        return: a\nmain:\n    return: int\n    run:\n        return: g\\f(1 2)\n" 0 "more arguments than the method has inputs")
         failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        return: nothing(1)\n" 0 "a call of what is not one method of the program is not interpreted yet")
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (-7) & (-1)" -7 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (-7) & 0" 0 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (-7) & 12" 8 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: 12 | (-7)" -3 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (-7) ^ 5" -4 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (-7) ^ (-5)" 2 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: ~(-7)" 6 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (-7) >> 1" -4 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (-7) << 2" -28 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int -7\n        return: x & (-1)" -7 0 "" 0 0)
         Platform\text_code\line("interpreter check: failed " failed)
         if: failed != 0
             return: 1

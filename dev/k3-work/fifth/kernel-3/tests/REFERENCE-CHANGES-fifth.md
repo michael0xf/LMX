@@ -269,3 +269,9 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
   check runs (:2644). So the check names its method and declares its input: `test: value @CheckRefused\positive\run`, `positive: x :int`, `return: x > 0`.
 - new: refused_test_zero (`refused:16`, :1443 «A required `test` returning 0 stops the build»), refused_test_no_input (`refused:17`: the old spelling, pinned).
 - new: refused_test_of_requirement (`refused:15`): an admission into a `@Model` that holds a `test:` (:1466) is told as not written; it was passed over.
+
+## `& | ^` of numbers without a TYPE, with a negative one (helper's random methods; Opus)
+
+- The result is the bits of the two's complement (LMX_semantics :2312 «the result keeps the low bits», as C and the JVM): the builder folds it and the interpreter
+  computes it. Two records stated the old reading «stays an operation», renamed: reader-numbers `…_negative_open_number_stays` → `…_is_of_its_bits` (`255`),
+  fold-reference `static_open_bit_and_negative_is_none_recomputed` → `…_is_of_its_bits_recomputed` (`255<decimal int>`).

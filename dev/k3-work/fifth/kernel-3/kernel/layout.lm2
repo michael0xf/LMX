@@ -667,6 +667,16 @@ layout:
     # the state of a walk over the graph the one-pass reader wrote: the table of the signs and the names of the operations (which only say the use and the priority of a head), the list
     # the statement being walked stands in and its position in it, the group that holds the method (its DATA is seen whole), the name being looked for and the TYPE found for it, a stack
     # of cells for the TYPEs of the operands of the operation being walked (no TYPE is kept in a table), and the first form the walk does not write yet, 0 where none was met
+    # the cell as it is asked (the record of step 1 of WALK-ONE-QUESTION): one method of graph fills it, and the frame of the visit
+    # that asks it holds it; kind is the numbers of Printer\field (the kind of the cell, as printer.lm2 classified it until now)
+    CellAsked:
+        place :@@
+        value :@byte
+        name :@KernelLmx
+        type :@KernelLmx
+        family :@KernelLmx
+        kind :int
+        head :@KernelLmx
     WalkState:
         arena :@KernelArena
         ops :@OperationList

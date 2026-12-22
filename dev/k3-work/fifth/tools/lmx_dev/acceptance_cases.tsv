@@ -69,7 +69,6 @@ extents	extents.lm2	ExtentsCheck\run	0
 graph_part	graph_part_cases.lm2	GraphPartCases\run	0	
 skip_read	skip_read.lm2	SkipRead\run	abort	a read of a skipped position ends aloud
 types_arenas	types_arenas.lm2	TypesArenas\run	0	
-test_in_data	test_in_data.lm2	CheckRefused\run	3	a check in DATA is run by the build and passes; the program answers its value
 test_uncalled	test_uncalled.lm2	CheckStored\run	0	a test: in a method nothing calls is stored data
 test_expression	test_expression.lm2	CheckExpression\run	refused:15	a test: with an expression beside its reference is still refused
 test_unreadable	test_unreadable.lm2	CheckUnreadable\run	refused:15	a test Frame that cannot be told from a check is said aloud
@@ -185,6 +184,34 @@ refused_same_fields_return	refused_same_fields_return.lm2	RefusedSameFieldsRetur
 refused_same_fields_initial	refused_same_fields_initial.lm2	RefusedSameFieldsInitial\run	refused:15	an address of equal fields is admitted by fields, not written yet
 holder_field	holder_field.lm2	HolderField\run	0	a graph field of a Structure without methods is written and read
 signed_numbers	signed_numbers.lm2	SignedNumbersCheck\check\run	0	unary minus over floating values and floating numbers written with a minus
+modified_name	modified_name.lm2	ModifiedName\run	0	a name passes over a modifier
+refused_step_over_modifier	refused_step_over_modifier.lm2	RefusedStepOverModifier\run	refused:11	a step of a path is a physical field
+step_names_modifier	step_names_modifier.lm2	StepNamesModifier\run	0	the path names the modifier
+modified_row_name	modified_row_name.lm2	ModifiedRowName\run	refused:11	the author's table of lookups through a modifier
+modified_row_path	modified_row_path.lm2	ModifiedRowPath\run	refused:11	the author's table of lookups through a modifier
+modified_row_named	modified_row_named.lm2	ModifiedRowNamed\run	refused:11	the author's table of lookups through a modifier
+modified_row_direct	modified_row_direct.lm2	ModifiedRowDirect\run	0	the author's table of lookups through a modifier
+immutable_read	immutable_read.lm2	ImmutableRead\run	0	a place under immutable
+refused_immutable_store	refused_immutable_store.lm2	RefusedImmutableStore\run	refused:11	a place under immutable
+refused_immutable_step	refused_immutable_step.lm2	RefusedImmutableStep\run	refused:11	a place under immutable
+refused_immutable_address	refused_immutable_address.lm2	RefusedImmutableAddress\run	refused:11	a place under immutable
 refused_test_zero	refused_test_zero.lm2	TestZero\run	refused:16	a check that returns 0 stops the build and is named
 refused_test_no_input	refused_test_no_input.lm2	TestNoInput\run	refused:17	a check with no input cannot take the candidate
+returned_cell	returned_cell.lm2	ReturnedCellCheck\run	0	the collector keeps a cell reached through a place of @int and drops an unreached one
+test_in_data	test_in_data.lm2	CheckRefused\run	3	a check in DATA is run by the build and passes; the program answers its value
+collision_assertions	collision_assertions.lm2	CollisionAssertions\run	0	a definition collision is checked; PASS on f5a8f3aca (haiku, 22 Dec)
+deliver_letter	deliver_letter.lm2	DeliverLetterCheck\run	0	the letter of Deliver; PASS on f5a8f3aca (haiku, 22 Dec)
+enter_array_probe	enter_array_probe.lm2	EnterArrayProbe\run	0	a local Array of the language in the Thread of R0; PASS (coder probe)
+enter_probe	enter_probe.lm2	EnterProbe\run	0	the Thread current in R0 answers its arena; PASS (coder probe)
+losses_return_element	losses_return_element.lm2	LossesReturnElement\run	0	the address of an element of heap storage through a pointer; PASS
+losses	losses.lm2	Losses\run	0	what the source writes is written out or refused with a note, nothing third; PASS
+recipe	recipe.lm2	RecipeCheck\run	0	the fields of a recipe; PASS
+squares	squares.lm2	SquaresCheck\run	0	the extent of an Array TYPE that a head writes; PASS
+thread_methods	thread_methods.lm2	ThreadMethodsCheck\run	0	methods of Thread that the translation shells call; PASS
+repair_graph	repair_graph.lm2	RepairGraphCheck\run	0	contract assertions of the new constructors; a wrong literal gives exit 2 (haiku probe, 22 Dec)
+terra_arena_page_index	terra_arena_page_index.lm2	TerraArenaPageIndexCheck\run	0	page-index control; a wrong literal gives exit 2 (haiku probe, 22 Dec)
+losses_return_no_result	losses_return_no_result.lm2	LossesReturnNoResult\run	refused:11	return: x in a method whose group declares no result is refused (the refusal is the test)
 refused_test_of_requirement	refused_test_of_requirement.lm2	TestOfRequirement\run	refused:15	a test of a requirement is not executed yet and is said at the admission
+interpreter_random_s1	interpreter_random_s1.lm2	InterpreterRandomCheck\run	0	helper: random methods by both roads, seed 1, with its control
+interpreter_random_s2	interpreter_random_s2.lm2	InterpreterRandomCheck2\run	0	helper: random methods by both roads, seed 2, with its control
+interpreter_random_s3	interpreter_random_s3.lm2	InterpreterRandomCheck3\run	0	helper: random methods by both roads, seed 3, with its control

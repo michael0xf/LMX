@@ -2974,8 +2974,12 @@ Reader:
             buffer :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch past - at + 2U 1U))
             if: buffer = 0
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            # the run of @ glued after the last part is the dereference of the joined word (`a{m}b@` is read as `ab@`)
+            core :size_t past
+            while: core > at && text[core - 1U] = '@'
+                core := core - 1U
             size_t: have := 0U, i := at
-            while: i < past
+            while: i < core
                 if: text[i] = '@'
                     return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a word with an @ or a Mix mark inside it")
                 if: text[i] != '{'
@@ -3003,6 +3007,15 @@ Reader:
             number :int Scan\text_end_index_start_to_int\number_at(buffer have 0U)
             if: number != 0 && Literal\text_count\literal(buffer have) = 0
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a number with a Mix mark inside it that is no number whole")
+            if: core < past
+                if: past < stop && (text[past] = '(' || text[past] = '[' || text[past] = ':')
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a dereference glued before a bracket or a colon")
+                state\text := buffer
+                written :int Reader\state_at_past_to_int\word(state 0U have)
+                state\text := text
+                if: written != 0
+                    return: 1
+                return: Reader\state_at_past_to_int\suffixes(state core past)
             if: past < stop && number = 0 && (text[past] = '(' || text[past] = '[')
                 buffer[have] := text[past]
                 state\text := buffer

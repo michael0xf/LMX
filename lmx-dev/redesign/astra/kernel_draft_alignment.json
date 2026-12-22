@@ -318,7 +318,7 @@
       "target": "lmx-dev/kernel-draft/kernel/parser.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/parser.lm2",
       "previousActiveSha256": "9d01417cc3271060b0ef0b799a91c7c0cdb613136a84b8a9c38a32a3b7d41006",
-      "sha256": "9ff8b7bc9ff8df25d7ea5c9585599d46ff14424f77869e674a75c74658f999ef"
+      "sha256": "55cf06ba7e294ca06f7644e4b7a4aecf36f1cf76dc578856246539ace96428cd"
     },
     {
       "target": "lmx-dev/kernel-draft/kernel/parser_service.lm2",
@@ -887,7 +887,7 @@
       "target": "lmx-dev/kernel-draft/tests/parser-set-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/parser-set-reference.txt",
       "previousActiveSha256": "61e103cfeb76105a9758c19e49e74c7cccc5b84a140fc3119de03ea8512eff32",
-      "sha256": "5aa130fccb540a79eb9e034df31a7f681f749b790dc5cc0df3b10686ebd532b3"
+      "sha256": "92b25d118dfb0ae2da7745bf969b8754e3b8fae2b1e0ee7f89aa74181e1ea8d9"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/parser-set-skips.tsv",
@@ -1337,7 +1337,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/parser.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/parser.lm2",
       "previousActiveSha256": "cbc2e1fad22bb0e3c42445ce103dff6245d651a769f867c047b15e9f005fc341",
-      "sha256": "9ff8b7bc9ff8df25d7ea5c9585599d46ff14424f77869e674a75c74658f999ef"
+      "sha256": "55cf06ba7e294ca06f7644e4b7a4aecf36f1cf76dc578856246539ace96428cd"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/parser_service.lm2",
@@ -1906,7 +1906,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/parser-set-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/parser-set-reference.txt",
       "previousActiveSha256": "61e103cfeb76105a9758c19e49e74c7cccc5b84a140fc3119de03ea8512eff32",
-      "sha256": "5aa130fccb540a79eb9e034df31a7f681f749b790dc5cc0df3b10686ebd532b3"
+      "sha256": "92b25d118dfb0ae2da7745bf969b8754e3b8fae2b1e0ee7f89aa74181e1ea8d9"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/parser-set-skips.tsv",

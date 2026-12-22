@@ -921,20 +921,14 @@ Printer:
                     number := (cast: (ldouble) (cast: (@double) place)@)
                 ---
             if: hex != 0
-                Memory\buffer_count_precision_value\hexadecimal(state\digits 96U 0 number)
+                Numbers\buffer_value_to_int\hexadecimal(state\digits number)
             else:
-                int: precision := 1, exact := 0
-                while: exact = 0 && precision <= 36
-                    Memory\buffer_count_precision_value\digits(state\digits 96U precision number)
-                    if: single != 0
-                        exact := Memory\text_end_to_float\parse(state\digits 0) = (cast: (float) number)
-                    else:
-                        if: longer != 0
-                            exact := Memory\text_end_to_ldouble\parse(state\digits 0) = number
-                        else:
-                            exact := Memory\text_end_to_double\parse(state\digits 0) = (cast: (double) number)
-                        ---
-                    precision := precision + 1
+                bits :int 53
+                if: single != 0
+                    bits := 24
+                if: longer != 0
+                    bits := 64
+                Numbers\buffer_count_bits_value_to_int\shortest(state\digits 96U bits number)
                 ---
             # a floating value keeps a point or an exponent, by which it stays floating when read again
             i :size_t 0U

@@ -121,3 +121,4 @@ os_branch_signature	os_branch_signature.lm2	OsBranchSignature\check\main	refused
 os_branch_other	os_branch_other.lm2	OsBranchOther\check\main	refused:15	a branch of os: that is neither win nor default is not passed over
 float_midpoint	float_midpoint.lm2	FloatMidpointCheck\all\run	0	a float is rounded once: the middle of two floats is decided by the exact spelling
 held_bytes	held_bytes.lm2	HeldBytesCheck\all\run	0	the significant bytes of a value are never more than its size
+float_printer	float_printer.lm2	FloatPrinterCheck\all\run	0	the integer printer gives the digits of printf that read back, on Linux

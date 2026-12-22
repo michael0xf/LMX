@@ -554,6 +554,70 @@ L1EmitExpr:
     # back in its own TYPE (as the printer of toLmx writes a floating value: 1, 2, 3 significant digits on, until the C reading of the text is the value, which 17 do
     # for a double, 9 for a float and 21 for a long double), the point the digits lack (an integer constant would divide as an integer), and the suffix of its C TYPE
     # (f, none, L). 1 when the form is refused or the memory is out
+    exact_number:
+        value :@KernelLmx
+        return: int
+        # an exact decimal (a negated bare number that meets no declared TYPE, `if: d = -6.5`) written as a constant of C: its
+        # sign, its digits and, where it has a fraction, its point
+        write:
+            negative :int 0
+            coefficient :ulonglong 0ULL
+            exponent :int 0
+            if: Numbers\arena_record_to_int\exact(arena (cast: (@byte) value) @negative @coefficient @exponent) != 1 || exponent > 19 || exponent < -40
+                return: refusal\refuse(rule\literal(), 0)
+            buffer :@char (cast: (@char) Memory\count_size\allocate(96U 1U))
+            if: buffer = 0
+                return: refusal\refuse(rule\memory(), 0)
+            figures :@char (cast: (@char) Memory\count_size\allocate(32U 1U))
+            if: figures = 0
+                Memory\address\free(buffer)
+                return: refusal\refuse(rule\memory(), 0)
+            count :int 0
+            rest :ulonglong coefficient
+            while: count = 0 || rest != 0ULL
+                figures[count] := (cast: (char) (48 + (cast: (int) (rest % 10ULL))))
+                rest := rest / 10ULL
+                count := count + 1
+            # the digits that stand before the point; none or fewer than none where the number is below one
+            whole :int count + exponent
+            out :size_t 0U
+            if: negative != 0
+                buffer[out] := '-'
+                out := out + 1U
+            if: whole <= 0
+                buffer[out] := '0'
+                buffer[out + 1U] := '.'
+                out := out + 2U
+                zeros :int whole
+                while: zeros < 0
+                    buffer[out] := '0'
+                    out := out + 1U
+                    zeros := zeros + 1
+            at :int count - 1
+            while: at >= 0
+                if: whole > 0 && count - 1 - at = whole
+                    buffer[out] := '.'
+                    out := out + 1U
+                buffer[out] := figures[at]
+                out := out + 1U
+                at := at - 1
+            tail :int 0
+            while: tail < exponent
+                buffer[out] := '0'
+                out := out + 1U
+                tail := tail + 1
+            # only a fractional value stays an exact decimal (a whole one is an integer record), so a constant without a fraction
+            # still has its point: `-4.0` divides as `4.0` does
+            if: exponent >= 0
+                buffer[out] := '.'
+                buffer[out + 1U] := '0'
+                out := out + 2U
+            buffer[out] := 0
+            failed :int word\add(buffer)
+            Memory\address\free(figures)
+            Memory\address\free(buffer)
+            return: failed
+    ---
     floating_number:
         value :@KernelLmx
         return: int
@@ -674,6 +738,8 @@ L1EmitExpr:
             if: target = 0
                 return: refusal\refuse(rule\literal(), 0)
             # a decimal number of a floating TYPE is written as its value with the digits that read it back, a point, and the suffix of its C TYPE (H8)
+            if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\decimal(arena)
+                return: exact_number\write(value)
             if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\floating_class(arena)
                 return: floating_number\write(value)
             if: Types\item\bytes(target) < sizeof(int)

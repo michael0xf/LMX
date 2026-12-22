@@ -1,0 +1,26 @@
+include: "<stddef.h>"
+
+# The contents of a square and the status of a reading of a TYPE head's squares. A square holds what stands between its brackets and nothing else: what is written after its ] is
+# a part of the head of its own (LMX_grammar, `head ::= { prefix_form } head_base`; :148, brackets separate words).
+SquareParts:
+    import: @layout
+    status:
+        absent :int 0
+        present :int 1
+        invalid :int 2
+        allocation :int 3
+    ---
+    arena_square_to_size_t:
+        arena :@KernelArena
+        square :@KernelLmx
+        return: size_t
+        # the number of the fields of a square; 0 where it is no Structure (an atom part of a head, as `@`)
+        index_count:
+            if: arena = 0 || square = 0 || Records\value\type_of((cast: (@byte) square)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0U
+            if: square\storage = 0
+                return: 0U
+            return: length(square)
+    ---
+end: SquareParts
+include: "<string.h>"

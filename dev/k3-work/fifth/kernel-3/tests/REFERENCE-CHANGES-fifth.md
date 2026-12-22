@@ -48,3 +48,19 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
 
 - parser-set record 1093 (`a{m}b@`): 2.8.1 «A mark inside a word disappears and the two parts join» and «when word characters touch the mark on both sides», which a and b do; the `@` glued after is the
   dereference of the word, as in `ab@` (the atom, one suffix operation for each `@`). The former reader parted the word and wrote the `@` as a `\` step.
+
+## The terminal `]name` leaves the graph
+
+- A square of a head ends at its `]`; what is written after it is a part of the head of its own (LMX_grammar, `head ::= { prefix_form } head_base`; :148 brackets separate words; :913 the prefixes and
+  the base form one head). `:@[2]q` is `:`, `@`, the Square of 2, `q`. parser-set records 210, 239, 284, 293 moved (774 and 295 are not read by the Reader yet and stay); the sample of parser_output moved;
+  tests/p0_square_terminal checks the parts and the counts of squares.
+
+## A glued TYPE is one value; the colon of a kept declaration stands alone
+
+- A glued TYPE is ONE value wherever it stands: the value is the Structure of its parts, named by that very Structure (READER-FORMS-20261222 section 7). The dump writes it
+  `atom parts=N`, the parts under it. `[k]field` is one value, `[k] field` two.
+- A declaration kept as written is the cells `:`, the TYPE as ONE value, then what was written: there is no word `:T` (LMX_grammar :150).
+- parser-set records 128, 129, 200, 250, 382, 917 moved (besides 210, 239, 284, 293 above). Own records moved: grouped_type_heads, grouped_type_value, colon_14_type_T,
+  colon_e11_body_end, colon_e1, colon_e3, colon_e4. Samples of parser_output, the counts of builder_pair and l1_graph, the checks of p0_right_tail moved with the graph.
+- printer-sources.txt gains kept declarations (word, path, composite, with a value) and lone colons in indexes; tests/printer.lm2 overwrote the result of its `cases`
+  part with the next one (a failed square source left the exit 0), mended. A name that ends in `[` is an index, never a declared name (builder.lm2 head).

@@ -332,6 +332,8 @@ Reader:
             list\head := head
             list\kind := Reader\kind\bracket
             list\closer := ']'
+            # it is an index square as a word's is: a colon in it is the separator of a slice, leading or not (`(x)[:3]`)
+            list\square := 2
             list\opened := at + 1U
             list\mark := 1
             state\at := at + 2U
@@ -2287,13 +2289,13 @@ Reader:
                         return: Reader\state_code_at_message\refuse(state 207 at "a dot joins a name and its first member only")
                     if: at + 1U < stop && text[at + 1U] != '#' && Text\value\is_sign(text[at + 1U]) != 0
                         return: Reader\state_code_at_message\refuse(state 207 at "a dot before an operation needs its group: .(depth)op")
-                    # a dot standing alone, with a space before it and a space, a mark or the end after it, is the atom `.` (grammar 433); a mark after it stays among the fields (2.8.1)
+                    # a dot standing alone, with a space before it and a space, a mark, a separator, a closer or the end after it, is the atom `.` (grammar 433); a mark after it stays among the fields (2.8.1)
                     # a dot with no space before it on its line, or after another dot, is a level dot (431)
                     size_t: before := at
                     while: before > 0U && Text\value\is_horizontal_space(text[before - 1U]) != 0
                         before := before - 1U
                     # (LMX_grammar :433: a dot after indentation spaces is an ordinary `.` atom; the dots that set levels stand at the start of their line)
-                    if: before < at && (before = 0U || text[before - 1U] != '.') && (at + 1U >= stop || Text\value\is_line_break(text[at + 1U]) != 0 || Text\value\is_field_space(text[at + 1U]) != 0 || text[at + 1U] = '{')
+                    if: before < at && (before = 0U || text[before - 1U] != '.') && (at + 1U >= stop || Text\value\is_line_break(text[at + 1U]) != 0 || Text\value\is_field_space(text[at + 1U]) != 0 || text[at + 1U] = '{' || text[at + 1U] = ',' || text[at + 1U] = ';' || text[at + 1U] = ')' || text[at + 1U] = ']' || text[at + 1U] = '}')
                         state\at := at + 1U
                         if: Reader\state_at_past_to_int\word(state at at + 1U) != 0
                             return: 1

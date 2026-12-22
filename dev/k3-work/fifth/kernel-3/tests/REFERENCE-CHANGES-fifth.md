@@ -81,3 +81,9 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
 - parser-set records 266, 341-349, 353-356, 360, 362, 363, 374, 387, 388, 433, 459, 460, 466, 467, 477, 480, 729-732, 751, 753, 754 written (266 is refused at its second line:
   its valid `.:` form is the own case dot_colon_spaced_is_one_sign). Own cases: six `dot_…`.
 - kernel/printer.lm2 writes the `.`[group, operation or call] form (`a .(2)+ b`, `.(d)f(x)`); read back equal.
+
+## The leading colon of a slice
+
+- Most of it was done by d1ae9480f. Left: a reopened index (`(x)[:3]`, `f()[::2]`, after a closer) did not take the mark of an index square. Own cases
+  slice_colon_after_a_closed_group, slice_colons_after_a_call; index_then_path_step and slice_of_call pinned «a later batch» and read now. No parser-set record moved.
+- V3 mended: a lone dot before a comma, a `;` or a closer is an atom too (`(a, ., f(2))`, which the Writer writes, was refused back by V2: the printer check only counts such texts).

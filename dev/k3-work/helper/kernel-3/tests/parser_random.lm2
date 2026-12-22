@@ -42,10 +42,10 @@ ParserRandomCheck:
             kinds[zero_at] := 0U
             zero_at := zero_at + 1U
         @size_t:
-            family_hits := (cast: (@size_t) Memory\count_size\allocate(160U, sizeof(size_t)))
+            family_hits := (cast: (@size_t) Memory\count_size\allocate(180U, sizeof(size_t)))
             code_hits := (cast: (@size_t) Memory\count_size\allocate(256U, sizeof(size_t)))
         zero_hit :size_t 0U
-        while: zero_hit < 160U
+        while: zero_hit < 180U
             family_hits[zero_hit] := 0U
             zero_hit := zero_hit + 1U
         zero_code :size_t 0U
@@ -180,7 +180,7 @@ ParserRandomCheck:
             st_nocomma := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             st_short := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             # one slot for each family 0..13: the families are numbered 1..13 and the other-family gate reads every slot
-            family_used := (cast: (@size_t) Memory\count_size\allocate(16U, sizeof(size_t)))
+            family_used := (cast: (@size_t) Memory\count_size\allocate(17U, sizeof(size_t)))
             pending_skip := 0U
             case_index := 0U
             failures := 0U
@@ -407,6 +407,61 @@ ParserRandomCheck:
                             a := a + 1U
                         text_str\add(")")
                     k := k + 1U
+        ---
+        # family 16 (html/LMX_grammar.en.md :347): a short Frame, `f: a b`, and vertical children one level deeper under it. The children are a separate
+        # Structure field of the enclosing Structure, not merged into the inline tail. The expected tree is written here from that sentence.
+        short_continuation:
+            run:
+                family_mark\add(16U)
+                tail_count :size_t 1U + pick\value(3U)
+                child_count :size_t 1U + pick\value(3U)
+                head_at :size_t pick\value(5U)
+                name_table\text(head_at)
+                text_str\add(": ")
+                dump_str\add("structure fields=1\n")
+                dump_indent\add(1U)
+                dump_str\add("frame head=\"")
+                name_table\dump(head_at)
+                dump_str\add("\" body=structure fields=")
+                if: tail_count = 1U
+                    dump_str\add("2\n")
+                if: tail_count = 2U
+                    dump_str\add("3\n")
+                if: tail_count = 3U
+                    dump_str\add("4\n")
+                k :size_t 0U
+                while: k < tail_count
+                    item_at :size_t pick\value(5U)
+                    if: k > 0U
+                        text_str\add(" ")
+                    name_table\text(item_at)
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"")
+                    name_table\dump(item_at)
+                    dump_str\add("\"\n")
+                    k := k + 1U
+                text_str\add("\n")
+                repeat_byte\run(4U, 32U)
+                dump_indent\add(2U)
+                dump_str\add("structure fields=")
+                if: child_count = 1U
+                    dump_str\add("1\n")
+                if: child_count = 2U
+                    dump_str\add("2\n")
+                if: child_count = 3U
+                    dump_str\add("3\n")
+                m :size_t 0U
+                while: m < child_count
+                    child_at :size_t pick\value(5U)
+                    if: m > 0U
+                        text_str\add(" ")
+                    name_table\text(child_at)
+                    dump_indent\add(3U)
+                    dump_str\add("atom \"")
+                    name_table\dump(child_at)
+                    dump_str\add("\"\n")
+                    m := m + 1U
+                text_str\add("\n")
         ---
         # the signs of the table by number (the order of the tokens of binary_forms): the level, higher binds tighter, from html/LMX_semantics.en.md
         # :519-534 (multiplicative, additive, shift, relational, equality, bitwise & then ^ then |, logical && then ||); right: no sign is right-associative yet
@@ -1264,7 +1319,7 @@ ParserRandomCheck:
                 text_used := 0U
                 dump_used := 0U
                 st_top := 0U
-                current_family := 1U + case_index % 15U
+                current_family := 1U + case_index % 16U
                 expect_refused := 0U
                 after_group := 0U
                 wrapped := 0U
@@ -1278,7 +1333,7 @@ ParserRandomCheck:
                 depth_next := 0U
                 prev_word := 0U
                 fam_clear :size_t 0U
-                while: fam_clear < 16U
+                while: fam_clear < 17U
                     family_used[fam_clear] := 0U
                     fam_clear := fam_clear + 1U
                 popped := 0U
@@ -1304,6 +1359,9 @@ ParserRandomCheck:
                     return: text_used
                 if: current_family = 15U
                     path_calls\run()
+                    return: text_used
+                if: current_family = 16U
+                    short_continuation\run()
                     return: text_used
                 if: current_family = 9U
                     source_form\run(pick\value(6U))
@@ -3077,7 +3135,7 @@ ParserRandomCheck:
                     failures := failures + 1U
                     kinds[kind] := kinds[kind] + 1U
                 # one family per source: at most three examples for each kind and family
-                pair :size_t (kind * 16U + current_family)
+                pair :size_t (kind * 17U + current_family)
                 family_hits[pair] := family_hits[pair] + 1U
                 if: kind = 0U && refusal != 0
                     code_seen :size_t (cast: (size_t) refusal\code)
@@ -3150,8 +3208,8 @@ ParserRandomCheck:
                 kind :size_t 0U
                 while: kind < 10U
                     fam :size_t 1U
-                    while: fam < 14U
-                        count_hit :size_t family_hits[kind * 16U + fam]
+                    while: fam < 17U
+                        count_hit :size_t family_hits[kind * 17U + fam]
                         if: count_hit != 0U
                             @char:
                                 kind_text := digits\make(kind)

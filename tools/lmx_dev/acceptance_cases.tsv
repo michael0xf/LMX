@@ -81,3 +81,5 @@ refused_return_values	refused_return_values.lm2	RefusedReturn\run	refused:11	ret
 refused_call_scalar	refused_call_scalar.lm2	RefusedCall\run	refused:11	a call of a scalar is refused
 refused_index_scalar	refused_index_scalar.lm2	RefusedIndex\run	refused:11	an index of a scalar is refused
 refused_type_names_nothing	refused_type_names_nothing.lm2	RefusedType\run	refused:11	a TYPE that nothing declares is refused
+named_through	named_through.lm2	NamedThrough\run	0	named actuals through a typed reference take the signature's positions
+deep_pointer	deep_pointer.lm2	DeepPointer\run	0	places of four and five pointer levels are read

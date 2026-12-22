@@ -138,8 +138,7 @@ FoldRandomGen:
             return: 4
         if: ParserService\arena_thread\start(arena thread) != 0
             return: 5
-        Thread\item\make_current(thread)
-"""
+        Thread\item\make_current(thread)"""
             Platform\text\line(setup_text)
             size_t: k := 0U
             while: k < 12U
@@ -254,8 +253,12 @@ FoldRandomGen:
                 Platform\text\line("undefined source refused by the Reader: MISMATCH")
                 Platform\text\line(source)
                 return: 1U
-            if: length(graph) = 1U
-                Platform\text\line("undefined source folded into one atom: MISMATCH")
+            slots :@@ (cast: (@@) graph\storage)
+            field :@byte (cast: (@byte) slots[0])
+            field_type :@KernelLmx Records\value\type_of(field)
+            family :@KernelLmx (cast: (@KernelTypeFields) field_type\storage)\family
+            if: family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena)
+                Platform\text\line("undefined source folded into a value: MISMATCH")
                 Platform\text\line(source)
                 return: 1U
             return: 0U
@@ -284,8 +287,7 @@ FoldRandomGen:
                 out[at + k] := (cast: (char) (48ULL + rr % 10ULL))
                 rr := rr / 10ULL
             out[at + count] := (cast: (char) 0)
-            return: out
-"""
+            return: out"""
             Platform\text\line(tail_text)
             return: 0
         pick_below:
@@ -729,21 +731,21 @@ FoldRandomGen:
                 put_text\add("        v")
                 put_number\add((cast: (ulonglong) index))
                 put_text\add(" := (cast: (ulonglong) (")
-                show_form\value(tree_top, lit, bracket, 0U)
+                show_form\add(tree_top, lit, bracket, 0U)
                 put_text\add("))")
                 Platform\text\line(obuf)
                 obuf_used := 0U
                 put_text\add("        w")
                 put_number\add((cast: (ulonglong) index))
                 put_text\add(" := sizeof(")
-                show_form\value(tree_top, lit, bracket, 0U)
+                show_form\add(tree_top, lit, bracket, 0U)
                 put_text\add(")")
                 Platform\text\line(obuf)
                 obuf_used := 0U
                 put_text\add("        s")
                 put_number\add((cast: (ulonglong) index))
                 put_text\add(" := (cast: (int) ((")
-                show_form\value(tree_top, lit, bracket, 0U)
+                show_form\add(tree_top, lit, bracket, 0U)
                 put_text\add(") * 0 - 1 < 0))")
                 Platform\text\line(obuf)
         comment_line:
@@ -756,13 +758,13 @@ FoldRandomGen:
                 put_text\add(", class ")
                 put_class\add(cur_class)
                 put_text\add(": LB ")
-                show_form\value(tree_top, 1U, 1U, 0U)
+                show_form\add(tree_top, 1U, 1U, 0U)
                 put_text\add(" | LU ")
-                show_form\value(tree_top, 1U, 0U, 0U)
+                show_form\add(tree_top, 1U, 0U, 0U)
                 put_text\add(" | EU ")
-                show_form\value(tree_top, 0U, 0U, 0U)
+                show_form\add(tree_top, 0U, 0U, 0U)
                 put_text\add(" | EB ")
-                show_form\value(tree_top, 0U, 1U, 0U)
+                show_form\add(tree_top, 0U, 1U, 0U)
                 Platform\text\line(obuf)
         call_line:
             number :size_t
@@ -772,12 +774,12 @@ FoldRandomGen:
                 put_text\add("        differs := differs + pair\\check(")
                 put_number\add((cast: (ulonglong) number))
                 put_text\add(", \"")
-                show_form\value(tree_top, 1U, 1U, 0U)
+                show_form\add(tree_top, 1U, 1U, 0U)
                 put_text\add("\", \"")
-                show_form\value(tree_top, 1U, 0U, 0U)
+                show_form\add(tree_top, 1U, 0U, 0U)
                 put_text\add("\", \"")
-                show_form\value(tree_top, 0U, 0U, 0U)
+                show_form\add(tree_top, 0U, 0U, 0U)
                 put_text\add("\", \"")
-                show_form\value(tree_top, 0U, 1U, 0U)
+                show_form\add(tree_top, 0U, 1U, 0U)
                 put_text\add("\", v1, v2, v3, v4, w1, w2, w3, w4, s1, s2, s3, s4)")
                 Platform\text\line(obuf)

@@ -2577,16 +2577,15 @@ structure fields=1
       atom ":"
       structure fields=0
       atom "1"
-== t13_09_h_group_after_colon_holds_declaration_and_plus 24 326 0
+== t13_09_h_group_after_colon_holds_declaration_and_plus 24 307 0
 h: f :(a :int, b) a + b
 structure fields=1
   frame head="h" body=structure fields=1
     frame head="f" body=structure fields=3
       atom ":"
       structure fields=2
-        frame head="a" body=structure fields=2
-          atom ":"
-          atom "int"
+        frame head="int" body=structure fields=1
+          atom "a"
         atom "b"
       frame head="+" body=structure fields=2
         atom "a"

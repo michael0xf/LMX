@@ -2,11 +2,12 @@
 # The daily cycle of the kernel on WSL, one command (AFTER-THE-BOOTSTRAP, sections 2 and 5; AGENT_RULES, full builds on WSL):
 #   sh tools/lmx_dev/daily_wsl.sh [<clone; /opt/apps/LMX>] [<results; $HOME/lmx-daily>]
 # git pull --ff-only of the clone; the clean-clone check of the seed (where seed/linux/lmx.c and src/ are laid); the generations,
-# from the seed where it is laid; the call cases by product 1 and by product 2, side by side; the acceptance by product 2; the
-# self-build of the layout of src/; the form gate over that layout, its tests too. One page of result, dated, with the commit, in a
-# folder of its own under <results> (outside git; the last 7 are kept). Every run writes its page into
-# <results>/ready/dev/daily/<date>.md, one file a day, to be committed. Where everything is green it leaves in <results>/ready/ the C
-# of the self-build of src/, the sources laid out as src/ and the commit, for the refresh of seed/linux and src/. It commits nothing.
+# from the seed where it is laid; the self-build of the layout of src/; the form gate over that layout, its tests too (before the
+# acceptance, so that a red gate is seen early); the call cases by product 1 and by product 2, side by side; the acceptance by
+# product 2. One page of result, dated, with the commit, in a folder of its own under <results> (outside git; the last 7 are
+# kept). Every run writes its page into <results>/ready/dev/daily/<date>.md, one file a day, to be committed. Where everything is
+# green it leaves in <results>/ready/ the C of the self-build of src/, the sources laid out as src/ and the commit, for the refresh
+# of seed/linux and src/. It commits nothing.
 # Green: the generations equal; every call case passes under both products; no case of the acceptance fails, is refused or is not
 # built (a known red is said, and is no failure); the self-build of the layout has its fixed point; the form gate has no finding;
 # and the clean-clone check reproduces the seed, where the seed is laid.
@@ -118,7 +119,62 @@ main() {
         red "the generations: exit $code, $(grep -a '^===\|refused\|Refused' "$run/generations.log" | tail -n 1 | cut -c1-160) (generations.log)"
     fi
 
-    # 3. the acceptance: the call cases by product 1, then every case by product 2
+    # 3. the self-build of the layout of src/: what the refresh of seed/linux and src/ takes
+    if [ "$code" = 0 ]; then
+        ready=1
+        if ! sh "$W/tree/tools/layout_src.sh" "$W/tree/lmx-dev/kernel-3" "$W/src" > "$run/layout.log" 2>&1; then
+            red "the layout of src/: $(head -n 3 "$run/layout.log" | tr '\n' ' ' | cut -c1-200) (layout.log)"; ready=0
+        else
+            tool="$W/gens/b/3/lmx"
+            for i in 1 2; do
+                mkdir -p "$W/laid$i"
+                if ! ( cd "$W/laid$i" && ulimit -v $((1212 * 1024)) && exec timeout 1800 "$tool" "$W/src/tool/recipe.lm2" "$W/src/kernel" "$W/src/tool/tool-program.lm2" "$W/laid$i" ) > "$run/laid$i.log" 2>&1; then
+                    red "the self-build of the layout: product $i is not written (laid$i.log)"; ready=0; break
+                fi
+                if [ $i = 1 ]; then
+                    $CC $CFLAGS -o "$W/laid1/lmx" "$W/laid1/lmx.c" "$ATOMIC" -pthread > "$run/laid1.cc.log" 2>&1 || { red "the self-build of the layout: product 1 is not compiled"; ready=0; break; }
+                    tool="$W/laid1/lmx"
+                fi
+            done
+            if [ $ready = 1 ]; then
+                if cmp -s "$W/laid1/lmx.c" "$W/laid2/lmx.c"; then say "- the self-build of the layout of src/ has its fixed point; its C sha256 $(sha256sum < "$W/laid2/lmx.c" | cut -c1-16)"
+                    # the flat tree and the layout give two C texts of one kernel: the page says by what they differ, and
+                    # holds it to that: with every number written alike, the two have the same lines in another order
+                    if ! cmp -s "$W/gens/b/3/lmx.c" "$W/laid2/lmx.c"; then
+                        lines=$(diff "$W/gens/b/3/lmx.c" "$W/laid2/lmx.c" | grep -c '^<')
+                        flat=$(sed 's/[0-9][0-9]*/N/g' "$W/gens/b/3/lmx.c" | LC_ALL=C sort | sha256sum)
+                        laid=$(sed 's/[0-9][0-9]*/N/g' "$W/laid2/lmx.c" | LC_ALL=C sort | sha256sum)
+                        if [ "$flat" = "$laid" ]; then say "- the C of the flat tree and of the layout differ in $lines lines by the order of the files: includes, typedefs, slot numbers of the root"
+                        else red "the C of the flat tree and of the layout differ in $lines lines, and not by the order of the files alone"; fi
+                    fi
+                else red "the self-build of the layout: its two products differ"; ready=0; fi
+            fi
+        fi
+    else
+        ready=0
+    fi
+
+    # 4. the form gate over the layout, which is what the refresh makes src/
+    if [ "$code" = 0 ] && [ -d "$W/src/kernel" ]; then
+        if [ -d "$W/clean/src" ]; then
+            say "- src/ of the commit and the layout of its sources: $(diff -rq "$W/clean/src" "$W/src" 2> /dev/null | grep -v -x "Only in $W/clean/src: README.md" | wc -l) entries differ (README.md, which the layout does not write, apart)"
+        fi
+        rm -rf "$W/tree/src" && cp -r "$W/src" "$W/tree/src" || { say "not run: the layout is not placed for the gate"; return 2; }
+        start=$(date +%s)
+        LMX_GATE_TOOL="$W/gens/b/3/lmx" sh "$W/tree/tools/lmx_dev/form_gate_wsl.sh" "$W/tree" "$W/gate" > "$run/gate.log" 2>&1
+        gate=$?
+        counted=$(grep -a '^--- clean ' "$run/gate.log" | tail -n 1 | sed 's/^--- //')
+        if [ $gate = 0 ]; then say "- the form gate over src/: $counted ($(($(date +%s) - start)) s)"
+        else red "the form gate over src/: exit $gate, ${counted:-no summary (gate.log)} ($(($(date +%s) - start)) s)"; fi
+        grep -a '^FINDING\|^UNREAD\|^UNPROVED\|^WRONG\|^CRASH' "$W/gate/findings.txt" 2> /dev/null | cut -c1-160 | while read -r line; do say "    - $line"; done
+        in_tests=$(grep -a '^== ' "$W/gate/tests.txt" 2> /dev/null | sed 's/^== tests\///; s/\.lm2$//' | tr '\n' ' ')
+        [ -z "$in_tests" ] || say "    - tests with findings: $in_tests"
+        cp "$W/gate/table.txt" "$W/gate/findings.txt" "$W/gate/tests.txt" "$run/" 2> /dev/null
+    else
+        say "- the form gate: not run, no layout"
+    fi
+
+    # 5. the acceptance: the call cases by product 1, then every case by product 2
     if [ "$code" = 0 ]; then
         bash "$W/tree/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$W/tree" "$W/gens/a/2/lmx" "$W/calls" --jobs 3 $CALL_CASES > "$run/calls.log" 2>&1
         start=$(date +%s)
@@ -157,61 +213,6 @@ main() {
         [ -z "$unmet" ] || red "the call cases under both products:$unmet"
     else
         say "- the acceptance: not run, no product"
-    fi
-
-    # 4. the self-build of the layout of src/: what the refresh of seed/linux and src/ takes
-    if [ "$code" = 0 ]; then
-        ready=1
-        if ! sh "$W/tree/tools/layout_src.sh" "$W/tree/lmx-dev/kernel-3" "$W/src" > "$run/layout.log" 2>&1; then
-            red "the layout of src/: $(head -n 3 "$run/layout.log" | tr '\n' ' ' | cut -c1-200) (layout.log)"; ready=0
-        else
-            tool="$W/gens/b/3/lmx"
-            for i in 1 2; do
-                mkdir -p "$W/laid$i"
-                if ! ( cd "$W/laid$i" && ulimit -v $((1212 * 1024)) && exec timeout 1800 "$tool" "$W/src/tool/recipe.lm2" "$W/src/kernel" "$W/src/tool/tool-program.lm2" "$W/laid$i" ) > "$run/laid$i.log" 2>&1; then
-                    red "the self-build of the layout: product $i is not written (laid$i.log)"; ready=0; break
-                fi
-                if [ $i = 1 ]; then
-                    $CC $CFLAGS -o "$W/laid1/lmx" "$W/laid1/lmx.c" "$ATOMIC" -pthread > "$run/laid1.cc.log" 2>&1 || { red "the self-build of the layout: product 1 is not compiled"; ready=0; break; }
-                    tool="$W/laid1/lmx"
-                fi
-            done
-            if [ $ready = 1 ]; then
-                if cmp -s "$W/laid1/lmx.c" "$W/laid2/lmx.c"; then say "- the self-build of the layout of src/ has its fixed point; its C sha256 $(sha256sum < "$W/laid2/lmx.c" | cut -c1-16)"
-                    # the flat tree and the layout give two C texts of one kernel: the page says by what they differ, and
-                    # holds it to that: with every number written alike, the two have the same lines in another order
-                    if ! cmp -s "$W/gens/b/3/lmx.c" "$W/laid2/lmx.c"; then
-                        lines=$(diff "$W/gens/b/3/lmx.c" "$W/laid2/lmx.c" | grep -c '^<')
-                        flat=$(sed 's/[0-9][0-9]*/N/g' "$W/gens/b/3/lmx.c" | LC_ALL=C sort | sha256sum)
-                        laid=$(sed 's/[0-9][0-9]*/N/g' "$W/laid2/lmx.c" | LC_ALL=C sort | sha256sum)
-                        if [ "$flat" = "$laid" ]; then say "- the C of the flat tree and of the layout differ in $lines lines by the order of the files: includes, typedefs, slot numbers of the root"
-                        else red "the C of the flat tree and of the layout differ in $lines lines, and not by the order of the files alone"; fi
-                    fi
-                else red "the self-build of the layout: its two products differ"; ready=0; fi
-            fi
-        fi
-    else
-        ready=0
-    fi
-
-    # 5. the form gate over the layout, which is what the refresh makes src/
-    if [ "$code" = 0 ] && [ -d "$W/src/kernel" ]; then
-        if [ -d "$W/clean/src" ]; then
-            say "- src/ of the commit and the layout of its sources: $(diff -rq "$W/clean/src" "$W/src" 2> /dev/null | grep -v -x "Only in $W/clean/src: README.md" | wc -l) entries differ (README.md, which the layout does not write, apart)"
-        fi
-        rm -rf "$W/tree/src" && cp -r "$W/src" "$W/tree/src" || { say "not run: the layout is not placed for the gate"; return 2; }
-        start=$(date +%s)
-        LMX_GATE_TOOL="$W/gens/b/3/lmx" sh "$W/tree/tools/lmx_dev/form_gate_wsl.sh" "$W/tree" "$W/gate" > "$run/gate.log" 2>&1
-        gate=$?
-        counted=$(grep -a '^--- clean ' "$run/gate.log" | tail -n 1 | sed 's/^--- //')
-        if [ $gate = 0 ]; then say "- the form gate over src/: $counted ($(($(date +%s) - start)) s)"
-        else red "the form gate over src/: exit $gate, ${counted:-no summary (gate.log)} ($(($(date +%s) - start)) s)"; fi
-        grep -a '^FINDING\|^UNREAD\|^UNPROVED\|^WRONG\|^CRASH' "$W/gate/findings.txt" 2> /dev/null | cut -c1-160 | while read -r line; do say "    - $line"; done
-        in_tests=$(grep -a '^== ' "$W/gate/tests.txt" 2> /dev/null | sed 's/^== tests\///; s/\.lm2$//' | tr '\n' ' ')
-        [ -z "$in_tests" ] || say "    - tests with findings: $in_tests"
-        cp "$W/gate/table.txt" "$W/gate/findings.txt" "$W/gate/tests.txt" "$run/" 2> /dev/null
-    else
-        say "- the form gate: not run, no layout"
     fi
 
     # 6. the examples of the site: the cycle builds its own native checker from its own tree (tools/lmx_dev/syntax_build_wsl.sh,

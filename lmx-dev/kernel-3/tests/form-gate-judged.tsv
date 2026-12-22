@@ -9,3 +9,6 @@ tests/kernel_lines_check.lm2	stats	one place for each counter the test names and
 tests/terra_arena_page_index.lm2	pages keys	the sixteen slots are the index the test lays by hand to look at probing: no data of the test needs more (haiku)
 tests/terra_arena_page_index.lm2	pages chunks	the same index, its other half (haiku)
 tests/pair.lm2	depth	two levels are the form of the TYPE description under test (haiku)
+tests/pair.lm2	census	a counter for each thing the test names (the cell kinds of the walk, its numbered counts, two tables of codes with an overflow place): no index leaves the 128 places
+tests/pair.lm2	rules	one counter for each of the four rules folded() answers, 0 to 3
+tests/parser_random.lm2	family_hits	ten kinds by sixteen families, two fixed enumerations

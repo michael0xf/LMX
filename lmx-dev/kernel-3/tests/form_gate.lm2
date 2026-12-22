@@ -577,6 +577,10 @@ FormGate:
                     kind :int Printer\arena_place\field(arena slot)
                     if: kind != 3
                         name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                        # a composite head is a Structure and no word: a finding's path writes it []
+                        shown :@KernelLmx name
+                        if: name != 0 && Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
+                            shown := Names\arena_bytes_count\intern(arena "[]" 2U)
                         value :@byte (cast: (@byte) slot@)
                         held_value :@KernelLmx (cast: (@KernelLmx) slot@)
                         vcode :int FormGate\byte_to_int\value_kind(arena value)
@@ -586,7 +590,7 @@ FormGate:
                         if: row != 0
                             findings := findings + 1
                             # the path is the chain: chain[0..depth], the current path of visited names
-                            FormGate\row_names_size_name_to_int\said(row chain (depth + 1U) name)
+                            FormGate\row_names_size_name_to_int\said(row chain (depth + 1U) shown)
                         if: vcode = 1
                             pushed :@KernelLmx held_value
                             child_in_path :int in_path
@@ -623,7 +627,7 @@ FormGate:
                                 capacity := 2U * capacity
                             nodes[held] := (cast: (@) pushed)
                             levels[held] := (cast: (@) (depth + 1U))
-                            names[held] := (cast: (@) name)
+                            names[held] := (cast: (@) shown)
                             paths[held] := (cast: (@) child_in_path)
                             held := held + 1U
                     k := k + 1U
@@ -652,6 +656,14 @@ FormGate:
             held_value :@KernelLmx (cast: (@KernelLmx) slot@)
             if: kind = 3
                 return: 0
+            # row 2: a head that is a TYPE constructor written after its base, `int[]: v`, `size_t[3]: v`: a word of the system
+            # types and then a square
+            if: kind = 13 && name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\structure(arena) && length(name) >= 2U
+                parts :@@ (cast: (@@) name\storage)
+                base :@KernelLmx Names\arena_slot\lookup(arena parts)
+                if: Printer\arena_place\field(arena parts) = 0 && base != 0 && FormGate\type_word_to_int\type_is(base) != 0
+                    if: Printer\arena_place\field(arena parts + 1U) = 6
+                        return: 2
             if: name != 0 && kind = 13 && in_path = 0
                 if: FormGate\words_count_to_int\matches(name "fncall" 6U) != 0
                     return: 1
@@ -690,6 +702,16 @@ FormGate:
                         # word of the system types, with or without @ (a separate type word between
                         # the name and the value). One-cell groups are expressions: (bytes + 1),
                         # (cast: (@) slot) and the like pass
+                        # the value of a pointer declared with a separate type word, `p :@ (int @x)`: the cells are the colon, the
+                        # marks and then a group whose first cell is that word
+                        if: inner_total >= 3U && FormGate\words_count_to_int\matches(type_word ":" 1U) != 0
+                            marks :@KernelLmx Names\arena_slot\lookup(arena inner + 1U)
+                            if: marks != 0 && FormGate\words_to_int\all_marks(marks) != 0 && Printer\arena_place\field(arena (inner + 2U)) = 5
+                                given :@KernelLmx (cast: (@KernelLmx) (inner + 2U)@)
+                                if: length(given) >= 2U
+                                    given_first :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) given\storage))
+                                    if: given_first != 0 && FormGate\type_word_to_int\type_is(given_first) != 0
+                                        return: 2
                         if: FormGate\words_count_to_int\matches(type_word ":@" 2U) != 0 && inner_total > 1U
                             second_kind :int Printer\arena_place\field(arena (inner + 1U))
                             if: second_kind = 5
@@ -910,6 +932,17 @@ FormGate:
         name :@KernelLmx
         return: int
         # whether the name's letters are the one-letter path mark \
+        all_marks:
+            if: name = 0 || length(name) = 0U
+                return: 0
+            signs :@char (cast: (@char) name\storage)
+            i :size_t 0U
+            while: i < length(name)
+                if: signs[i] != '@'
+                    return: 0
+                i := i + 1U
+            return: 1
+        ---
         comparison:
             if: name = 0 || length(name) = 0U || length(name) > 2U
                 return: 0

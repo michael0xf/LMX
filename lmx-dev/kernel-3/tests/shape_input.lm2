@@ -1,4 +1,4 @@
-# an input typed by a pointer to a data Structure of the source has no C TYPE in the unit: told as not written, never left to the C compiler
+# an input typed by a pointer to a data Structure of the source is written: the address of the header, `0` a null pointer of that requirement (html/LMX_semantics :963)
 ShapeInput:
     import: @layout
     Shape:

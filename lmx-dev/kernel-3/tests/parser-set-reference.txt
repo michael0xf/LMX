@@ -2578,28 +2578,30 @@ tests/parser/current/prefix_type_literal_count_lowering.lmxstructure fields=3
       atom "int"
     frame head="@" body=structure fields=1
       atom "p"
-== 295 52 501 0 0 0 0 0 0
-tests/parser/current/prefix_type_and_index_roles.lmxstructure fields=7
+== 295 52 620 0 0 0 0 0 0
+tests/parser/current/prefix_type_and_index_roles.lmxstructure fields=5
   frame head="items" body=structure fields=2
     atom ":"
-    Square structure fields=2
-      atom "5"
-      atom "]T"
+    atom parts=2
+      Square structure fields=1
+        atom "5"
+      atom "T"
   frame head="r" body=structure fields=1
     frame head="T[" body=structure fields=1
       atom "5"
-  frame head="r" body=structure fields=4
-    atom "S"
-    atom "\"
-    structure fields=1
-      atom "5"
-    atom "name"
+  frame head="r" body=structure fields=1
+    frame head="\" body=structure fields=2
+      atom "S"
+      atom parts=2
+        structure fields=1
+          atom "5"
+        atom "name"
   frame head="T[5]" body=structure fields=1
     atom "args"
-  frame head="T[" body=structure fields=1
-    atom "5"
-  atom ":="
-  atom "value"
+  frame head=":=" body=structure fields=2
+    frame head="T[" body=structure fields=1
+      atom "5"
+    atom "value"
 == 296 53 342 0 0 0 0 0 0
 tests/parser/current/semicolon_anonymous_segments.lmxstructure fields=2
   structure fields=3
@@ -5838,14 +5840,15 @@ tests/parser/current/spacing5_sq_5.lmxstructure fields=1
       frame head="a[" body=structure fields=1
         atom "i"
       atom "b"
-== 774 38 147 0 0 0 0 0 48
+== 774 38 200 0 0 0 0 0 48
 tests/parser/current/spacing5_sq_6.lmxstructure fields=1
-  frame head="x" body=structure fields=3
-    atom "a"
-    atom "\"
-    Square structure fields=2
-      atom "i"
-      atom "]b"
+  frame head="x" body=structure fields=1
+    frame head="\" body=structure fields=2
+      atom "a"
+      atom parts=2
+        structure fields=1
+          atom "i"
+        atom "b"
 == 775 38 16 0 0 0 0 0 48
 tests/parser/current/spacing5_sq_7.lmxREFUSED 207 1:5
 == 776 38 86 0 0 0 0 0 0

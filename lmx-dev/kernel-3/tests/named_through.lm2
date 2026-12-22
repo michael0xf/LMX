@@ -4,7 +4,7 @@ NamedThrough:
     minus:
         int: a b
         return: int
-        sub:
+        take:
             return: a - b
     Shape:
         int: a b
@@ -12,7 +12,7 @@ NamedThrough:
     S :: @Shape
     return: int
     run:
-        less :@S @(NamedThrough\minus\sub)
+        less :@S @(NamedThrough\minus\take)
         if: less(b := 5, a := 20) != 15
             return: 1
         if: less(20, b := 5) != 15

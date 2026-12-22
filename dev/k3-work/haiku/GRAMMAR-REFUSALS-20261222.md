@@ -24,6 +24,7 @@
 | A06 | 233 | An unescaped physical newline before the closing quote is an error. | `"a⏎"` | R:unspliced_line_end_in_a_quoted_text_is_refused `x: "ab⏎cd"` → REFUSED 19 1:7 an unescaped line break before th |
 | A07 | 240 | A closing ordinary quote must be followed by a field boundary. | `"abc"@` | S:256 `x: "abc"@` → REFUSED 18 1:9 |
 | A08 | 308 | A closing fence is required; fences do not nest. | `===⏎abc` | T:refused_block_open `===⏎text` → REFUSED 20 1:1 unterminated block string literal |
+| A08a | 431 | A dedent returns to one of the established levels. | `a:⏎    b⏎  c` | T:refused_dedent `a:⏎    b⏎  c` → REFUSED 17 3:3 unindent does not match any outer indentation level (предложение говорит, куда может вернуться отступ; иной уровень отказывается кодом 17) |
 | A09 | 455 | \| Increase by more than one \| Invalid jump \| | `a⏎. . b` | R:level_increase_one_step_431 `a⏎. . b` → REFUSED 13 2:5 source level increase must be one |
 | A10 | 461 | The next indentation is relative to that level, so extra colons do not allow a nesting level to be skipped. | `a:⏎. . . b` | T:refused_increase `a:⏎. . . b` → REFUSED 13 2:7 source level increase must be one |
 | A11 | 484 | A matching `)` or `]` closes its own region and any short forms open inside it; a different closing device cannot supply a missing bracket. | `(a]` | S:331 `y: x[(a]` → REFUSED 5 1:5 (код 5: незакрытая форма) |
@@ -54,7 +55,7 @@
 | A36 | 1116 | A quoted text takes no postfix `@`, because a closing ordinary quote must be followed by a field boundary. | `"abc"@` | S:256 `x: "abc"@` → REFUSED 18 1:9 |
 | A37 | 1166 | Open brackets, quotes, and paired text or comment fences must still be closed. | `(a` | R:quoted_text_left_open_at_the_end_of_the_text `x: "ab` → REFUSED 19 1:7 an unescaped line break before th (для кавычек; для скобок в конце нет) |
 
-Итого в A: 37 строк; держит отказ 22; none 15.
+Итого в A: 38 строк; держит отказ 23; none 15.
 
 ## B. Смысл: переводчик и граф (не читатель)
 
@@ -89,7 +90,6 @@
 ## Не включено (граничные случаи)
 
 - Строка 134: «it is not itself one expression» — описание, не отказ.
-- Строка 431: «A dedent returns to one of the established levels.» — ограничение без слова об ошибке; держит `T:refused_dedent` (`a:⏎    b⏎  c` → REFUSED 17 3:3). Решает Опус, включать ли.
 - Строка 694: «is ignored as a mark without invalidating the string» — правило, что строка остаётся верной.
 - Строка 700: «keeps the ordinary error rules above» — отсылка к правилам выше, своего источника нет (см. A19, A24).
 - Строки 779, 1035, 1074, 1091: описания смысла и разрешения (`permits`, `is allowed`).

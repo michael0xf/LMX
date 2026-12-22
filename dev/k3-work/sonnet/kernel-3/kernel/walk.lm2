@@ -740,6 +740,109 @@ Walk:
                 return: 1
             return: 0
     ---
+    state_holder_name_to_size_t:
+        state :@WalkState
+        holder :@KernelLmx
+        name :@KernelLmx
+        wanted :size_t
+        node :@KernelLmx
+        frames :int
+        found :@@KernelLmx
+        found_at :@size_t
+        return: size_t
+        # The members of holder that bear the name, counted in the order of their declaration (those under its modifiers among them; a disabled one is none): «Count all same-named fields of the owner
+        # before testing type or callability» (LMX_grammar :1095). `frames` 1: only the Structures are counted (a block that only declares is none); 2: only the records and declarations. With node the answer is the number of the member
+        # whose cell holds it (0 where none does); else the count stops at the member number `wanted`, whose holder and place are then given
+        occurrence:
+            arena :@KernelArena state\arena
+            count :size_t 0U
+            if: holder = 0
+                return: 0U
+            cells :@@ (cast: (@@) holder\storage)
+            at :size_t 0U
+            while: at < length(holder)
+                here :@@ cells + at
+                if: Walk\state_slot_to_int\disabled(state here) != 0
+                    at := at + 1U
+                    continue
+                named :@KernelLmx Names\arena_slot\lookup(arena here)
+                owner :@KernelLmx holder
+                owner_at :size_t at
+                inner_at :size_t 0U
+                inner_length :size_t 1U
+                modifier :int 0
+                if: named != 0 && Printer\arena_place\field(arena here) = Printer\field\frame && Modifiers\arena_name_to_int\modifier(arena named) != 0
+                    owner := (cast: (@KernelLmx) here@)
+                    modifier := 1
+                    inner_length := length(owner)
+                while: inner_at < inner_length
+                    cell :@@ here
+                    if: modifier != 0
+                        cell := (cast: (@@) owner\storage) + inner_at
+                        owner_at := inner_at
+                    called :@KernelLmx Names\arena_slot\lookup(arena cell)
+                    if: called != 0 && (cast: (@byte) called) = (cast: (@byte) name)
+                        counted :int 1
+                        if: frames = 2
+                            kind :int Printer\arena_place\field(arena cell)
+                            counted := (cast: (int) (kind = Printer\field\record || kind = Printer\field\declaration))
+                        if: frames = 1
+                            counted := 0
+                            if: Printer\arena_place\field(arena cell) = Printer\field\frame
+                                counted := (cast: (int) (Walk\state_frame_to_int\declaring(state (cast: (@KernelLmx) cell@)) = 0))
+                        if: counted != 0
+                            if: node != 0 && (cast: (@byte) cell@) = (cast: (@byte) node)
+                                return: count
+                            if: node = 0 && count = wanted && found != 0
+                                found[0] := owner
+                                found_at[0] := owner_at
+                                return: count
+                            count := count + 1U
+                    inner_at := inner_at + 1U
+                at := at + 1U
+            if: node != 0
+                return: 0U
+            return: count
+    ---
+    state_node_text_to_int:
+        state :@WalkState
+        node :@KernelLmx
+        text :@LowerText
+        return: int
+        # the name of a method or a group as the unit writes it: its own name, and before it `lmw_<number>_` for a later one among the same-named Structures of its owner, so that two of them are two
+        # names in C (a name of the source that begins `lmw_` is spelled with that prefix twice, l1_text words); 0, 1 where memory is short
+        written:
+            arena :@KernelArena state\arena
+            name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) node))
+            owner :@KernelLmx node\parent
+            while: owner != 0 && owner\parent != 0 && Modifiers\arena_name_to_int\modifier(arena Names\arena_address\lookup(arena (cast: (@) owner))) != 0
+                owner := owner\parent
+            number :size_t 0U
+            if: name != 0 && owner != 0
+                number := Walk\state_holder_name_to_size_t\occurrence(state owner name 0U node 1 0 0)
+            if: number != 0U
+                if: LowerOut\text_word_to_int\add(text "lmw_") != 0 || LowerOut\text_number_to_int\write(text number) != 0 || LowerOut\text_char_to_int\put(text '_') != 0
+                    return: 1
+            return: LowerOut\text_lmx_to_int\add(text name)
+    ---
+    state_slot_part_to_ref_ref:
+        state :@WalkState
+        slot :@@
+        return: @@
+        # the call a step of a path is: the Frame itself, or the Frame a counted step `(number)name(actuals)` holds behind its number; 0 where the step is no call
+        call_part:
+            arena :@KernelArena state\arena
+            field :int Printer\arena_place\field(arena slot)
+            if: field = Printer\field\frame
+                return: slot
+            if: field = Printer\field\composite
+                composite :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: composite != 0 && length(composite) = 2U
+                    parts :@@ (cast: (@@) composite\storage)
+                    if: Printer\arena_place\field(arena parts + 1U) = Printer\field\frame
+                        return: parts + 1U
+            return: 0
+    ---
     state_group_text_to_int:
         state :@WalkState
         group :@KernelLmx
@@ -772,7 +875,7 @@ Walk:
                 up := up\parent
             while: levels != 0U
                 levels := levels - 1U
-                if: LowerOut\text_lmx_to_int\add(text Names\arena_address\lookup(arena chained[levels])) != 0
+                if: Walk\state_node_text_to_int\written(state (cast: (@KernelLmx) chained[levels]) text) != 0
                     Memory\address\free(chained)
                     return: 1
                 if: levels != 0U && LowerOut\text_char_to_int\put(text '_') != 0
@@ -2572,6 +2675,11 @@ Walk:
                     state\wanted := state\want_name
                     Walk\state_form_to_int\note(state "local_is_a_word")
                     return: 1
+                # two places of one name would be two parameters of one name in C: the choice of one by `(i)name` among the inputs of a method is not written yet
+                if: Walk\state_holder_name_to_size_t\occurrence(state holder state\want_name (cast: (size_t) -1) 0 2 0 0) > 1U
+                    state\wanted := state\want_name
+                    Walk\state_form_to_int\note(state "two inputs of one name")
+                    return: 1
                 # a pointer to a Structure of the source that holds data has no C TYPE in the unit (no typedef declares it): told as not written, never given to the C compiler
                 state\origin := holder
                 header_model :@KernelLmx 0
@@ -3319,7 +3427,7 @@ Walk:
             if: module = 0 || LowerOut\text_lmx_to_int\add(scratch Names\arena_address\lookup(arena (cast: (@) module))) != 0 || LowerOut\text_char_to_int\put(scratch '\\') != 0
                 LowerOut\text_to_int\release(scratch)
                 return: 2
-            if: Walk\state_group_text_to_int\chain(state method\parent scratch) != 0 || LowerOut\text_word_to_int\add(scratch "_lm_entry\\") != 0 || LowerOut\text_lmx_to_int\add(scratch Names\arena_address\lookup(arena (cast: (@) method))) != 0
+            if: Walk\state_group_text_to_int\chain(state method\parent scratch) != 0 || LowerOut\text_word_to_int\add(scratch "_lm_entry\\") != 0 || Walk\state_node_text_to_int\written(state method scratch) != 0
                 LowerOut\text_to_int\release(scratch)
                 return: 2
             c_name :@char L1CName\name(path := scratch\bytes, path_count := scratch\used)
@@ -3387,7 +3495,7 @@ Walk:
             state\callee := 0
             if: outcome != 0
                 return: outcome
-            LowerOut\text_lmx_to_int\add(made Names\arena_address\lookup(arena (cast: (@) method)))
+            Walk\state_node_text_to_int\written(state method made)
             LowerOut\text_word_to_int\add(made ":\n")
             # THE POINTER TO THE GRAPH of an entry is reached from its `lexical`, the input of the TYPE @KernelLmx: the top of its chain of parents
             signature_text :@LowerText LowerOut\to_ref_text\new()
@@ -5457,87 +5565,70 @@ Walk:
         state :@WalkState
         step :@@
         return: int
-        # `S\(number)field` selects the zero-based occurrence among all same-named fields of the owner, those under its modifiers among them, «before testing type or callability» (LMX_grammar :1095). The number
-        # is a literal: a computed one is not written yet. A record or a declaration gives the step its TYPE and its place, a Structure becomes the place the path has reached
+        # the number of the counted step `(number)name`: -1 where it is not a literal
+        counted_number:
+            arena :@KernelArena state\arena
+            composite :@KernelLmx Names\arena_slot\lookup(arena step)
+            parts :@@ (cast: (@@) composite\storage)
+            if: Printer\arena_place\field(arena parts) != Printer\field\group
+                return: -1
+            numbered :@KernelLmx (cast: (@KernelLmx) parts@)
+            if: length(numbered) != 1U
+                return: -1
+            digits :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) numbered\storage))
+            if: digits = 0 || length(digits) = 0U
+                return: -1
+            number :int 0
+            at :size_t 0U
+            while: at < length(digits)
+                digit :char ((cast: (@char) digits\storage))[at]
+                if: digit < '0' || digit > '9' || number > 1000000
+                    return: -1
+                number := number * 10 + (cast: (int) (digit - '0'))
+                at := at + 1U
+            return: number
+        # `S\(number)field` selects the zero-based occurrence among all same-named fields of the owner (LMX_grammar :1095). The number is a literal: a computed one is not written yet. A record or a
+        # declaration gives the step its TYPE and its place, a Structure becomes the place the path has reached
         counted:
             arena :@KernelArena state\arena
             composite :@KernelLmx Names\arena_slot\lookup(arena step)
             if: composite = 0 || length(composite) != 2U || state\container = 0
                 return: Walk\state_form_to_int\note(state "a counted step of a value")
+            number :int counted_number()
+            if: number < 0
+                return: Walk\state_form_to_int\note(state "a counted step with a computed number")
             parts :@@ (cast: (@@) composite\storage)
-            if: Printer\arena_place\field(arena parts) != Printer\field\group
-                return: Walk\state_form_to_int\note(state "a counted step with a computed number")
-            numbered :@KernelLmx (cast: (@KernelLmx) parts@)
-            if: length(numbered) != 1U
-                return: Walk\state_form_to_int\note(state "a counted step with a computed number")
-            digits :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) numbered\storage))
             member :@KernelLmx Names\arena_slot\lookup(arena parts + 1U)
-            if: digits = 0 || length(digits) = 0U || member = 0 || Printer\arena_name\composite(arena member) != 0
+            if: member = 0 || Printer\arena_name\composite(arena member) != 0
                 return: Walk\state_form_to_int\note(state "a counted step with a computed number")
-            wanted_at :size_t 0U
-            digit_at :size_t 0U
-            while: digit_at < length(digits)
-                digit :char ((cast: (@char) digits\storage))[digit_at]
-                if: digit < '0' || digit > '9'
-                    return: Walk\state_form_to_int\note(state "a counted step with a computed number")
-                wanted_at := wanted_at * 10U + (cast: (size_t) (digit - '0'))
-                digit_at := digit_at + 1U
             state\wanted := member
-            owner :@KernelLmx state\container
-            cells :@@ (cast: (@@) owner\storage)
-            at :size_t 0U
-            while: at < length(owner)
-                here :@@ cells + at
-                if: Walk\state_slot_to_int\disabled(state here) != 0
-                    at := at + 1U
-                    continue
-                named :@KernelLmx Names\arena_slot\lookup(arena here)
-                holder :@KernelLmx owner
-                holder_at :size_t at
-                inner_at :size_t 0U
-                inner_length :size_t 1U
-                modifier :int 0
-                if: named != 0 && Printer\arena_place\field(arena here) = Printer\field\frame && Modifiers\arena_name_to_int\modifier(arena named) != 0
-                    holder := (cast: (@KernelLmx) here@)
-                    modifier := 1
-                    inner_length := length(holder)
-                # a modifier block holds fields of the owner: each of them is counted in its turn
-                while: inner_at < inner_length
-                    cell :@@ here
-                    if: modifier != 0
-                        cell := (cast: (@@) holder\storage) + inner_at
-                        holder_at := inner_at
-                    called :@KernelLmx Names\arena_slot\lookup(arena cell)
-                    if: called != 0 && (cast: (@byte) called) = (cast: (@byte) member)
-                        if: wanted_at = 0U
-                            kind :int Printer\arena_place\field(arena cell)
-                            if: kind = Printer\field\record || kind = Printer\field\declaration
-                                state\hits := 0
-                                state\unknown := 0
-                                state\level := 2
-                                state\block := 0
-                                state\found := 0
-                                state\first := 0
-                                Walk\state_container_cell_to_int\visit(state holder holder_at)
-                                if: state\hits != 1 || state\unknown != 0 || state\first = 0
-                                    return: Walk\state_form_to_int\note(state "path_level")
-                                state\pathtype := state\first
-                                state\steptype := state\first
-                                state\path_cell := state\first_cell
-                                state\path_owner := state\first_owner
-                                state\container := 0
-                                return: 0
-                            if: Records\value\type_of((cast: (@byte) cell@)) != Types\arena_to_ref_lmx\structure(arena)
-                                return: Walk\state_form_to_int\note(state "path_level")
-                            state\container := (cast: (@KernelLmx) cell@)
-                            return: 0
-                        wanted_at := wanted_at - 1U
-                    inner_at := inner_at + 1U
-                at := at + 1U
-            return: Walk\state_rule_to_int\refuse(state "the occurrence selects no field of that name")
-        # one step of a path, from the place the path has reached (state container: a Structure that the path named, a module or a group, or state pathtype: the TYPE of a value): a name selects the one Structure of
-        # that name in a Structure, or the member of that name in the Structure a pointer or a value points to; a call `name(actuals)` is a method of the group that the path has reached, whose TYPE is
-        # the result description of the group (state_group_to_ref_lmx result), and whose actuals are walked. The place after the step and the TYPE of the step (state steptype) are left in the state; 0, or 1
+            holder :@KernelLmx 0
+            holder_at :size_t 0U
+            Walk\state_holder_name_to_size_t\occurrence(state state\container member (cast: (size_t) number) 0 0 @holder @holder_at)
+            if: holder = 0
+                return: Walk\state_rule_to_int\refuse(state "the occurrence selects no field of that name")
+            cell :@@ (cast: (@@) holder\storage) + holder_at
+            kind :int Printer\arena_place\field(arena cell)
+            if: kind = Printer\field\record || kind = Printer\field\declaration
+                state\hits := 0
+                state\unknown := 0
+                state\level := 2
+                state\block := 0
+                state\found := 0
+                state\first := 0
+                Walk\state_container_cell_to_int\visit(state holder holder_at)
+                if: state\hits != 1 || state\unknown != 0 || state\first = 0
+                    return: Walk\state_form_to_int\note(state "path_level")
+                state\pathtype := state\first
+                state\steptype := state\first
+                state\path_cell := state\first_cell
+                state\path_owner := state\first_owner
+                state\container := 0
+                return: 0
+            if: Records\value\type_of((cast: (@byte) cell@)) != Types\arena_to_ref_lmx\structure(arena)
+                return: Walk\state_form_to_int\note(state "path_level")
+            state\container := (cast: (@KernelLmx) cell@)
+            return: 0
         # where the step is a form not written yet, which state form says
         advance:
             arena :@KernelArena state\arena
@@ -5553,12 +5644,33 @@ Walk:
             if: name = 0
                 return: Walk\state_form_to_int\note(state "path_noname")
             field :int Printer\arena_place\field(arena step)
-            # `S\(1)x`: one composite step, the group with the number and the name (LMX_grammar :1095)
+            # `S\(1)x`: one composite step, the group with the number and the name (LMX_grammar :1095); the name may be a call, `S\(1)f(x)`, whose method the number chooses
+            chosen :@KernelLmx 0
             if: field = Printer\field\composite
-                return: counted()
+                composite :@KernelLmx name
+                parts :@@ (cast: (@@) composite\storage)
+                if: length(composite) != 2U || state\container = 0 || Printer\arena_place\field(arena parts + 1U) != Printer\field\frame
+                    return: counted()
+                number :int counted_number()
+                if: number < 0
+                    return: Walk\state_form_to_int\note(state "a counted step with a computed number")
+                name := Names\arena_slot\lookup(arena parts + 1U)
+                if: name = 0 || Printer\arena_name\composite(arena name) != 0
+                    return: Walk\state_form_to_int\note(state "a counted step with a computed number")
+                state\wanted := name
+                picked :@KernelLmx 0
+                picked_at :size_t 0U
+                Walk\state_holder_name_to_size_t\occurrence(state state\container name (cast: (size_t) number) 0 0 @picked @picked_at)
+                if: picked = 0
+                    return: Walk\state_rule_to_int\refuse(state "the occurrence selects no field of that name")
+                picked_cell :@@ (cast: (@@) picked\storage) + picked_at
+                if: Printer\arena_place\field(arena picked_cell) != Printer\field\frame || Walk\state_slot_to_int\callable(state picked_cell) = 0
+                    return: Walk\state_rule_to_int\refuse(state "the name is no method and no place that holds one")
+                chosen := (cast: (@KernelLmx) picked_cell@)
+                step := parts + 1U
+                field := Printer\field\frame
             if: field = Printer\field\frame && Printer\arena_name\composite(arena name) != 0
                 return: Walk\state_form_to_int\note(state "a counted step that is called")
-            # the name of the step that is not written yet is told by the shadow (state wanted)
             state\wanted := name
             if: field = Printer\field\atom
                 if: state\container != 0
@@ -5581,9 +5693,11 @@ Walk:
                                 state\container := 0
                                 Walk\state_name_place_to_int\row(state name 5)
                                 return: 0
-                        if: state\named > 1 || state\hits > 1
+                        if: state\hits > 1
                             return: Walk\state_rule_to_int\refuse(state "the name is declared more than once at this level; write (i)name")
                         return: Walk\state_form_to_int\note(state "path_level")
+                    if: Walk\state_holder_name_to_size_t\occurrence(state state\container name (cast: (size_t) -1) 0 1 0 0) > 1U
+                        return: Walk\state_rule_to_int\refuse(state "the name is declared more than once at this level; write (i)name")
                     state\container := inner
                     return: 0
                 state\pathtype := Walk\state_type_slot_to_ref_lmx\step(state state\pathtype step)
@@ -5610,7 +5724,11 @@ Walk:
                 return: Walk\state_form_to_int\note(state "path_other")
             group :@KernelLmx state\container
             state\wanted := name
-            callee :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(state group name)
+            callee :@KernelLmx chosen
+            if: chosen = 0
+                callee := Walk\state_holder_name_to_ref_lmx\level(state group name)
+            else:
+                state\named := 1
             # a call by the bare name of a method that the group of the method does not hold: «a direct reference atom can resolve backward and upward through the visible lexical tree» (semantics, #reference-atoms),
             # so the groups above it are asked in turn, up to the module (the cells of the root are no level of a name)
             if: state\named = 0 && group = state\group
@@ -5634,6 +5752,8 @@ Walk:
                     through := 1
                 else:
                     return: Walk\state_form_to_int\note(state "call_method")
+            if: through = 0 && chosen = 0 && Walk\state_holder_name_to_size_t\occurrence(state group name (cast: (size_t) -1) 0 1 0 0) > 1U
+                return: Walk\state_rule_to_int\refuse(state "the name is declared more than once at this level; write (i)name")
             held :@KernelLmx callee
             if: through = 0 && Walk\state_slot_to_int\callable(state (cast: (@@) @held)) = 0
                 # «call syntax requires a callable target» (html/LMX_semantics :452): an atom or a record of a scalar TYPE holds no method; a pointer (`:2473`) and any other cell is not written yet
@@ -6478,6 +6598,9 @@ Walk:
                 frame := steps + (length(holder) - 1U)
                 if: after != 0U
                     frame := steps + after
+                part :@@ Walk\state_slot_part_to_ref_ref\call_part(state frame)
+                if: part != 0
+                    frame := part
             cell :@WalkType Walk\state_to_ref_type\cell(state)
             if: cell = 0
                 return: Walk\state_form_to_int\note(state "depth")
@@ -6569,7 +6692,7 @@ Walk:
             if: module = 0 || LowerOut\text_lmx_to_int\add(scratch Names\arena_address\lookup(arena (cast: (@) module))) != 0 || LowerOut\text_char_to_int\put(scratch '\\') != 0
                 LowerOut\text_to_int\release(scratch)
                 return: 2
-            if: Walk\state_group_text_to_int\chain(state state\callee\parent scratch) != 0 || LowerOut\text_char_to_int\put(scratch '\\') != 0 || LowerOut\text_lmx_to_int\add(scratch Names\arena_address\lookup(arena (cast: (@) state\callee))) != 0
+            if: Walk\state_group_text_to_int\chain(state state\callee\parent scratch) != 0 || LowerOut\text_char_to_int\put(scratch '\\') != 0 || Walk\state_node_text_to_int\written(state state\callee scratch) != 0
                 LowerOut\text_to_int\release(scratch)
                 return: 2
             c_name :@char L1CName\name(path := scratch\bytes, path_count := scratch\used)
@@ -7430,14 +7553,14 @@ Walk:
                     if: pointed_model != 0
                         state\path_owner := pointed_model
                         return: pointed_field()
-            if: state\flat != 0 && Printer\arena_place\field(arena operands + (length(holder) - 1U)) = Printer\field\frame
+            if: state\flat != 0 && Walk\state_slot_part_to_ref_ref\call_part(state operands + (length(holder) - 1U)) != 0
                 return: Walk\state_slot_text_to_int\called(state slot text)
             # a call that is followed by steps, `Types\arena_to_ref_lmx\characters(arena)\storage`: the last Frame of the path is the call, the steps after it are those of its result
             if: state\flat != 0
                 last_call :size_t length(holder)
                 look :size_t 1U
                 while: look < length(holder)
-                    if: Printer\arena_place\field(arena operands + look) = Printer\field\frame
+                    if: Walk\state_slot_part_to_ref_ref\call_part(state operands + look) != 0
                         last_call := look
                     look := look + 1U
                 tail_ok :int (cast: (int) (last_call < length(holder)))

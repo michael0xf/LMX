@@ -1,0 +1,57 @@
+# the same-named occurrence of fields: each occurrence reads its own value, a write changes that one only, the address of the selected place is the address of that field (LMX_grammar :1095)
+StructOccurrence:
+    import: @layout
+    D:
+        field :int 10
+        a :int 100
+        field :int 20
+        field :int 30
+        b :int 200
+        field :int 40
+        field :int 50
+        field :int 60
+        # a method group makes D state: a Structure with no method is a constant of the text
+        noop:
+            return: int
+            take:
+                return: 0
+    return: int
+    run:
+        # every occurrence reads its own value
+        if: D\(0)field != 10
+            return: 11
+        if: D\(1)field != 20
+            return: 12
+        if: D\(2)field != 30
+            return: 13
+        if: D\(3)field != 40
+            return: 14
+        if: D\(4)field != 50
+            return: 15
+        if: D\(5)field != 60
+            return: 16
+        if: D\a != 100 || D\b != 200
+            return: 17
+        # a write through the selected place changes the sixth occurrence only
+        D\(5)field := 77
+        if: D\(5)field != 77
+            return: 18
+        if: D\(4)field != 50
+            return: 19
+        # the address of the selected place is the address of that field: a write through it is read back by the
+        # selected place and by no neighbour
+        place :@int 0
+        place := @(D\(5)field)
+        place[0] := 88
+        if: D\(5)field != 88
+            return: 20
+        if: D\(4)field != 50
+            return: 21
+        if: @(D\(4)field) = @(D\(5)field)
+            return: 22
+        # the neighbours keep their values
+        if: D\(0)field != 10 || D\(1)field != 20 || D\(2)field != 30 || D\(3)field != 40
+            return: 23
+        if: D\a != 100 || D\b != 200
+            return: 24
+        return: 0

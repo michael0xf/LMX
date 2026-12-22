@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# Where a TYPE description lives (dev/k3-actors/fable/TYPES-OF-AN-ARENA-20261222.md, cases 2 to 5, and a description kept through a collection). The exit code is the number of the
+# Where a TYPE description lives (dev/k3-actors/fable/TYPES-OF-AN-ARENA-20261222.md, cases 2 to 8, and 9: a description kept through a collection). The exit code is the number of the
 # case that fails; 100 where there is no memory. Run with LMX_POISON_FREED set, a description that is read after its arena is released reads as 0xAA.
 TypesArenas:
     import: @layout
@@ -47,19 +47,142 @@ TypesArenas:
             return: 5
         if: TypesArenas\arena_type_wide_to_int\two(third type wide) = 0
             return: 5
-        # 6: a collection of the arena keeps the descriptions that a live record holds and those of its rows
+        # 9: a collection of the arena keeps the descriptions that a live record holds and those of its rows
         token :@KernelLmx ExecutionRoots\arena_value\retain(third (cast: (@byte) copied))
         if: token = 0
-            return: 6
+            return: 9
         if: Collection\arena_thread\collect(third 0) != 0
-            return: 6
+            return: 9
         if: Records\value\type_of((cast: (@byte) cells[0])) != type || TypesArenas\arena_type_wide_to_int\two(third type wide) = 0
-            return: 6
+            return: 9
         if: Types\arena_item\pointer(third Types\arena_item\pointer(third wide)) != type
-            return: 6
-        if: ExecutionRoots\arena_token\release(third token) != 0 || Ownership\arena\release(third) != 0 || Ownership\arena\release(second) != 0 || Ownership\arena\release(canonical) != 0
+            return: 9
+        if: ExecutionRoots\arena_token\release(third token) != 0 || Ownership\arena\release(third) != 0 || Ownership\arena\release(second) != 0
+            return: 9
+        # 6 to 8: the attach
+        attached :int TypesArenas\arena_to_int\attached(canonical)
+        if: attached != 0
+            return: attached
+        if: Ownership\arena\release(canonical) != 0
             return: 7
         return: 0
+    ---
+    arena_to_int:
+        canonical :@KernelArena
+        return: int
+        attached:
+            code :int TypesArenas\arena_to_int\joins(canonical)
+            if: code = 0
+                code := TypesArenas\arena_to_int\merges(canonical)
+            if: code = 0
+                code := TypesArenas\arena_to_int\structure_row(canonical)
+            return: code
+        # 6: the accepting arena has no @@long: no record changes, and a later intern there answers the incoming row
+        joins:
+            accepting :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+            incoming :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+            if: accepting = 0 || incoming = 0
+                return: 100
+            wide :@KernelLmx Literal\arena_spelled\system(incoming "long")
+            deep :@KernelLmx Types\arena_item\pointer(incoming Types\arena_item\pointer(incoming wide))
+            nothing :@ 0
+            value :@byte Records\arena_description_source\write(incoming deep @nothing)
+            graph :@KernelLmx Graph\arena_parent_count\create(incoming 0 1U)
+            if: deep = 0 || value = 0 || graph = 0
+                return: 6
+            slots :@@ (cast: (@@) graph\storage)
+            slots[0] := (cast: (@) value)
+            given :@ (cast: (@) graph)
+            if: Ownership\destination_source_handed_count_to_int\attach(accepting incoming @given 1U) != 0 || Ownership\arena\release(incoming) != 0
+                return: 6
+            if: slots[0] != (cast: (@) value) || Records\value\type_of(value) != deep || TypesArenas\arena_to_size_t\rows(accepting) != 2U
+                return: 6
+            if: Types\arena_item\pointer(accepting Types\arena_item\pointer(accepting wide)) != deep
+                return: 6
+            if: Ownership\arena\release(accepting) != 0
+                return: 6
+            return: 0
+        # 7: the accepting arena has @@long and @char, the incoming has its own of the same: after it one row of each, and every incoming reference is the accepted address
+        merges:
+            accepting :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+            incoming :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+            if: accepting = 0 || incoming = 0
+                return: 100
+            wide :@KernelLmx Literal\arena_spelled\system(incoming "long")
+            letter :@KernelLmx Literal\arena_spelled\system(incoming "char")
+            held_deep :@KernelLmx Types\arena_item\pointer(accepting Types\arena_item\pointer(accepting wide))
+            held_letter :@KernelLmx Types\arena_item\pointer(accepting letter)
+            deep :@KernelLmx Types\arena_item\pointer(incoming Types\arena_item\pointer(incoming wide))
+            pointed :@KernelLmx Types\arena_item\pointer(incoming letter)
+            if: held_deep = 0 || held_letter = 0 || deep = 0 || pointed = 0 || deep = held_deep
+                return: 7
+            rows :size_t TypesArenas\arena_to_size_t\rows(accepting)
+            nothing :@ 0
+            value :@byte Records\arena_description_source\write(incoming deep @nothing)
+            other :@byte Records\arena_description_source\write(incoming pointed @nothing)
+            graph :@KernelLmx Graph\arena_parent_count\create(incoming 0 3U)
+            if: value = 0 || other = 0 || graph = 0
+                return: 7
+            slots :@@ (cast: (@@) graph\storage)
+            slots[0] := (cast: (@) value)
+            slots[1] := (cast: (@) other)
+            # a :T cell of the graph: a slot that holds the address of a description
+            slots[2] := (cast: (@) deep)
+            given :@ (cast: (@) graph)
+            if: Ownership\destination_source_handed_count_to_int\attach(accepting incoming @given 1U) != 0 || Ownership\arena\release(incoming) != 0
+                return: 7
+            if: slots[0] != (cast: (@) value) || Records\value\type_of(value) != held_deep || Records\value\type_of(other) != held_letter || slots[2] != (cast: (@) held_deep)
+                return: 7
+            if: TypesArenas\arena_to_size_t\rows(accepting) != rows
+                return: 7
+            if: Ownership\arena\release(accepting) != 0
+                return: 7
+            return: 0
+        # 8: @D over a Structure D of the incoming arena: the row joins, D keeps its address, and no pair is possible
+        structure_row:
+            accepting :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+            incoming :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+            if: accepting = 0 || incoming = 0
+                return: 100
+            described :@KernelLmx Graph\arena_parent_count\create(incoming 0 0U)
+            element :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(incoming Types\arena_to_ref_lmx\structure(incoming) sizeof(KernelLmx) sys.alignof(KernelLmx) described 0 0 0 0)
+            pointed :@KernelLmx Types\arena_item\pointer(incoming element)
+            if: described = 0 || element = 0 || pointed = 0
+                return: 8
+            address :@ (cast: (@) described)
+            value :@byte Records\arena_description_source\write(incoming pointed @address)
+            graph :@KernelLmx Graph\arena_parent_count\create(incoming 0 2U)
+            if: value = 0 || graph = 0
+                return: 8
+            slots :@@ (cast: (@@) graph\storage)
+            slots[0] := (cast: (@) value)
+            slots[1] := (cast: (@) described)
+            sys.changeParent(described graph)
+            given :@ (cast: (@) graph)
+            if: Ownership\destination_source_handed_count_to_int\attach(accepting incoming @given 1U) != 0 || Ownership\arena\release(incoming) != 0
+                return: 8
+            if: slots[1] != (cast: (@) described) || Records\value\type_of(value) != pointed || TypesArenas\arena_to_size_t\rows(accepting) != 2U
+                return: 8
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) element\storage)
+            if: (cast: (@KernelLmx) (fields\target)@) != described
+                return: 8
+            if: Ownership\arena\release(accepting) != 0
+                return: 8
+            return: 0
+    ---
+    arena_to_size_t:
+        arena :@KernelArena
+        return: size_t
+        # the rows of the descriptions that arena made itself
+        rows:
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            row :@KernelLmx (cast: (@KernelLmx) (roots\type_rows)@)
+            count :size_t 0U
+            while: row != 0
+                count := count + 1U
+                link :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
+                row := (cast: (@KernelLmx) (link\next)@)
+            return: count
     ---
     arena_type_wide_to_int:
         arena :@KernelArena

@@ -24,12 +24,17 @@ Collection:
                 if: queue = 0 || visited = 0 || chunks = 0
                     return: 0
                 budget :size_t 1U
-                chunk :@KernelChunk arena\first
-                while: chunk != 0
-                    if: budget > (cast: (size_t) -1) - chunk\used / sizeof(KernelLmx)
-                        return: 0
-                    budget := budget + chunk\used / sizeof(KernelLmx)
-                    chunk := chunk\next
+                pass :int 0
+                while: pass < 2
+                    chunk :@KernelChunk arena\first
+                    if: pass = 1
+                        chunk := arena\eternal_first
+                    while: chunk != 0
+                        if: budget > (cast: (size_t) -1) - chunk\used / sizeof(KernelLmx)
+                            return: 0
+                        budget := budget + chunk\used / sizeof(KernelLmx)
+                        chunk := chunk\next
+                    pass := pass + 1
                 fields\arena := RuntimeRecords\arena_value_to_ref_ref\make(scratch arena)
                 fields\scratch := RuntimeRecords\arena_value_to_ref_ref\make(scratch scratch)
                 fields\queue := RuntimeRecords\arena_value_to_ref_ref\make(scratch queue)
@@ -37,6 +42,7 @@ Collection:
                 fields\chunks := RuntimeRecords\arena_value_to_ref_ref\make(scratch chunks)
                 fields\cursor := RuntimeRecords\arena_value_to_ref_size_t\make(scratch 0U)
                 fields\budget := RuntimeRecords\arena_value_to_ref_size_t\make(scratch budget)
+                fields\eternal := RuntimeRecords\arena_value_to_ref_int\make(scratch 0)
                 if: RuntimeRecords\item\complete(state) = 0
                     return: 0
                 return: state
@@ -256,7 +262,8 @@ Collection:
                         ---
                     ---
                 return: 0
-            finish:
+            # the queue drained and the rows of the arena walked until nothing is added
+            grow:
                 context :@CollectionFields (cast: (@CollectionFields) state\storage)
                 arena :@KernelArena (cast: (@KernelArena) (context\arena)@)
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
@@ -271,6 +278,16 @@ Collection:
                     if: state_head_to_int\named(state roots\names) != 0 || state_head_to_int\associations(state roots\native) != 0 || state_head_to_int\reserves(state roots\reserves) != 0
                         return: 1
                     growing := (cast: (int) (chunks\count != before || (context\cursor)@ < queue\count))
+                return: 0
+            finish:
+                context :@CollectionFields (cast: (@CollectionFields) state\storage)
+                arena :@KernelArena (cast: (@KernelArena) (context\arena)@)
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                @KernelSet:
+                    chunks := (cast: (@KernelSet) (context\chunks)@)
+                    queue := (cast: (@KernelSet) (context\queue)@)
+                if: Collection\arena_thread\state\grow(state) != 0
+                    return: 1
                 # the rows that no live key holds leave the relation, and their chunks the arena: the tables over them are made again when next used
                 Names\arena_to_int\forget(arena)
                 state_head\associations(state roots\names)
@@ -323,6 +340,31 @@ Collection:
                 result := Collection\arena_thread\state\finish(state)
             return: result
         ---
+    arena_handed_count_scratch:
+        arena :@KernelArena
+        handed :@@
+        count :size_t
+        scratch :@KernelArena
+        return: @KernelLmx
+        # the walk of a collection with nothing swept, over the roots of arena and the handed values, the sealed chunks among them: the state, whose visited set names every record
+        # that they reach; 0 where the walk fails
+        reach:
+            state :@KernelLmx Collection\arena_thread\scratch_arena\create(scratch arena)
+            if: state = 0
+                return: 0
+            context :@CollectionFields (cast: (@CollectionFields) state\storage)
+            (context\eternal)@ := 1
+            if: Collection\arena_thread\state_thread\mark(state 0) != 0
+                return: 0
+            at :size_t 0U
+            while: at < count
+                if: Collection\state_value_ref_to_int\push(state (cast: (@) handed[at])) != 0
+                    return: 0
+                at := at + 1U
+            if: Collection\arena_thread\state\grow(state) != 0
+                return: 0
+            return: state
+    ---
     # the collection's scratch of an arena: one for the arena's life, rewound for each collection
     arena_canonical:
         @KernelArena: arena canonical
@@ -428,7 +470,7 @@ Collection:
             # a chunk of the collected arena's mutable chain whose used bytes hold [address, address + count)
             fields :@CollectionFields (cast: (@CollectionFields) state\storage)
             chunk :@KernelChunk Arena\arena_address_count_to_ref_KernelChunk\probe((cast: (@KernelArena) (fields\arena)@), address, count)
-            if: chunk = 0 || chunk\sealed != 0
+            if: chunk = 0 || (chunk\sealed != 0 && (fields\eternal)@ = 0)
                 return: 0
             offset :size_t (cast: (size_t) ((cast: (uintptr_t) address) - (cast: (uintptr_t) chunk\bytes)))
             if: offset > chunk\used || count > chunk\used - offset

@@ -1561,6 +1561,18 @@ Types:
                     return: link\value
                 row := (cast: (@KernelLmx) (link\next)@)
             return: 0
+        # the row of arena's OWN rows for this key, or 0: the prepared rows are not asked (an attach asks the accepting arena what it made itself)
+        made_here:
+            if: arena = 0 || arena\root = 0 || template != 0 || requirements != 0 || rank != 0
+                return: 0
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            row :@KernelLmx (cast: (@KernelLmx) (roots\type_rows)@)
+            while: row != 0
+                link :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
+                if: item_to_int\matches(link\value) != 0
+                    return: link\value
+                row := (cast: (@KernelLmx) (link\next)@)
+            return: 0
         intern:
             if: arena = 0 || arena\ready = 0
                 return: 0

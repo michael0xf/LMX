@@ -308,6 +308,58 @@ Walk:
                 state\room := wider
             return: 0
     ---
+    # a `test:` form («`test` checks a condition stated by the program … A stored `test:` form remains data. It runs for the corresponding `satisfies` check or in the build-test phase», LMX_semantics.en.md
+    # 9.1.5): a Frame headed test that hands the checking Structure by its address, where no method named test is visible (that call is a call). The first translator does not execute it, and never skips
+    # it (CORE 0.7: «The first translator refuses a source that needs an executed check»): 1 for such a Frame, 0 for any other cell
+    state_cell_check_to_int:
+        state :@WalkState
+        cell :@@
+        return: int
+        form:
+            arena :@KernelArena state\arena
+            if: Printer\arena_place\field(arena cell) != Printer\field\frame
+                return: 0
+            head :@KernelLmx Names\arena_slot\lookup(arena cell)
+            if: head = 0 || Printer\arena_name_word\equals(arena head "test") = 0
+                return: 0
+            state\named := 0
+            if: Walk\state_name_to_ref_lmx\structure(state head) != 0
+                return: 0
+            frame_value :@KernelLmx (cast: (@KernelLmx) cell@)
+            cells :@@ (cast: (@@) frame_value\storage)
+            # the form is names and references alone (`test: op @checkIncrement`); a method named test has statements in its body and is none
+            referred :int 0
+            at :size_t 0U
+            while: at < length(frame_value)
+                word :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                field :int Printer\arena_place\field(arena cells + at)
+                if: word = 0
+                    return: 0
+                if: field = Printer\field\atom
+                    if: Builder\word\ats(word) != 0U
+                        referred := 1
+                    at := at + 1U
+                    continue
+                if: field != Printer\field\frame
+                    return: 0
+                # a reference by a path, `@Module\check`: the path whose first step is the reference; or the prefix @ over one name
+                inner :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+                if: length(inner) = 0U
+                    return: 0
+                steps :@@ (cast: (@@) inner\storage)
+                first_step :@KernelLmx Names\arena_slot\lookup(arena steps)
+                reference :int 0
+                # `@` over a name or a path (not a block `@T: ...`, whose inner Frame is a TYPE), or a path whose first step is the reference
+                if: Printer\arena_name_word\equals(arena word "@") != 0 && length(inner) = 1U && (Printer\arena_place\field(arena steps) = Printer\field\atom || (first_step != 0 && Printer\arena_name_word\equals(arena first_step "\\") != 0))
+                    reference := 1
+                if: Printer\arena_name_word\equals(arena word "\\") != 0 && first_step != 0 && ((Printer\arena_place\field(arena steps) = Printer\field\atom && Builder\word\ats(first_step) != 0U) || Printer\arena_name_word\equals(arena first_step "@") != 0)
+                    reference := 1
+                if: reference = 0
+                    return: 0
+                referred := 1
+                at := at + 1U
+            return: referred
+    ---
     state_form_to_int:
         state :@WalkState
         form :@char
@@ -1335,6 +1387,9 @@ Walk:
                             state\ret_word := 1
                 if: Printer\arena_place\field(arena inner + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena inner + at) "context") != 0
                     return: Walk\state_form_to_int\note(state "context_chain")
+                if: Walk\state_cell_check_to_int\form(state inner + at) != 0
+                    state\wanted := 0
+                    return: Walk\state_form_to_int\note(state "test (a check that the build-test phase would execute)")
                 outcome :int Walk\state_slot_indent_text_to_int\statement(state inner + at indent text)
                 state\ret_word := 0
                 if: outcome != 0
@@ -2175,6 +2230,14 @@ Walk:
             return: answer
         own:
             arena :@KernelArena state\arena
+            checked_cells :@@ (cast: (@@) holder\storage)
+            check_at :size_t 0U
+            while: check_at < length(holder)
+                if: Walk\state_cell_check_to_int\form(state checked_cells + check_at) != 0
+                    state\wanted := 0
+                    Walk\state_form_to_int\note(state "test (a check that the build-test phase would execute)")
+                    return: 1
+                check_at := check_at + 1U
             # «A name alone after `context` is insufficient» (LMX_semantics.en.md:2134): a `context:` block of the group that holds an atom is refused
             owned :@@ (cast: (@@) holder\storage)
             block_at :size_t 0U

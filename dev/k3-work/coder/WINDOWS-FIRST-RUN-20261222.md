@@ -37,6 +37,17 @@ of the C (probes, not fixes) the tool translates a source and both cases pass. S
    different size»). On any 64-bit platform the upper half is lost; Linux works while the arena stands low. The Linux
    compiler said nothing.
 
+## Point 3 after fable_pc's word (same day)
+
+- The numeral does not reach the emitter from a declaration: the value is already converted by the translating machine and
+  the record's name is the local's (`e :ldouble 0.1f` comes out as `0.100000001490116119385L`, `g :float 16777217.0` as
+  `16777216.0f`, `h :ldouble 0x1.8p+2` as `6.0L`). fable_pc's shape: the reception into a typed place does not replace
+  the numeral's record; that is the Builder's, to be given out by Opus. The emitter's part comes after it.
+- A bare numeral in an expression takes the width of its neighbour, as it must: beside `ldouble` `0.1L`, beside `float`
+  `0.1f`.
+- Owed to the Writer's line: `toLmx` prints a computed floating value through the host's `printf` (msvcrt's exponent has
+  three digits), so a saved graph would differ by platform.
+
 ## Not run
 
 The executor's end, clocks and the file listing: your word was «only if the three stand», and as they are they do not.

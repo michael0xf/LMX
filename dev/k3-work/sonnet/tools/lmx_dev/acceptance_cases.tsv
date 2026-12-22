@@ -123,6 +123,35 @@ refused_split_head_b	refused_split_head_b.lm2	RefusedSplitHeadB\run	refused:11	a
 executor_close_deferred	executor.lm2	ExecutorCheck\watchdog\run	0	the close deferred by the watcher, its retry and one release
 fold_random_gen	fold_random_gen.lm2	FoldRandomGen\run	0	the generator prints tests/fold_random.lm2 (seed 88172645463325252, 60 valid pairs, four forms each; the undefined family: 7 bare numbers exact, 8 operations kept)
 fold_random	fold_random.lm2	FoldRandomCheck\run	0	the committed output of fold_random_gen: the valid pairs in four forms (LB, LU, EU, EB) with unary minus; bare numbers beyond int give their exact values (LMX_semantics :181); operations with a chosen TYPE or beyond 2^64 - 1 stay operations (:190)
+float_midpoint	float_midpoint.lm2	FloatMidpointCheck\all\run	0	a float is rounded once: the middle of two floats is decided by the exact spelling
+conditional	conditional.lm2	Conditional\run	0	the conditional over variables
+local_array_init	local_array_init.lm2	LocalArrayInit\run	0	the initializer of a local Array
+postfix_update	postfix_update.lm2	PostfixUpdate\run	0	the postfix and prefix steps
+refused_structure_zeros	refused_structure_zeros.lm2	RefusedStructureZeros\run	refused:15	numbers for an Array of Structures are not written
+walk_random_gen	walk_random_gen.lm2	WalkRandomGen\run1	0	the generator of the three full walk tests (seeds 1 to 3, run1 to run3; run4 to run6 are the compatible variants)
+walk_random_s1	walk_random_s1.lm2	WalkRandomCheck1\run	0	full seed 1: nested calls, pointers, nested loops, two-branch returns, longlong with uint, cells through a place, conditional, x++; needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
+walk_random_s2	walk_random_s2.lm2	WalkRandomCheck2\run	0	full seed 2; needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
+walk_random_s3	walk_random_s3.lm2	WalkRandomCheck3\run	0	full seed 3; needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
+walk_random_c1	walk_random_c1.lm2	WalkRandomCheck11\run	0	compatible seed 1 (the same families without conditional and x++): every result and final place is its builder value
+walk_random_c2	walk_random_c2.lm2	WalkRandomCheck12\run	0	compatible seed 2 (as c1)
+walk_random_c3	walk_random_c3.lm2	WalkRandomCheck13\run	0	compatible seed 3 (as c1)
+walk_random_s1_negative_control	walk_random_s1_negative_control.lm2	WalkRandomCheck1\run	1	control: one expected place of W3 changed by one; must FAIL and print W3 differs; needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
+walk_random_s2_negative_control	walk_random_s2_negative_control.lm2	WalkRandomCheck2\run	1	control: one expected place of W3 changed by one; must FAIL and print W3 differs; needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
+walk_random_s3_negative_control	walk_random_s3_negative_control.lm2	WalkRandomCheck3\run	1	control: one expected place of W3 changed by one; must FAIL and print W3 differs; needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
+walk_random_c1_negative_control	walk_random_c1_negative_control.lm2	WalkRandomCheck11\run	1	control: one expected place of W3 changed by one; must FAIL and print W3 differs
+walk_random_c2_negative_control	walk_random_c2_negative_control.lm2	WalkRandomCheck12\run	1	control: one expected place of W3 changed by one; must FAIL and print W3 differs
+walk_random_c3_negative_control	walk_random_c3_negative_control.lm2	WalkRandomCheck13\run	1	control: one expected place of W3 changed by one; must FAIL and print W3 differs
+walk_random_s1_branch_control	walk_random_s1_branch_control.lm2	WalkRandomCheck1\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1); needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
+walk_random_s2_branch_control	walk_random_s2_branch_control.lm2	WalkRandomCheck2\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1); needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
+walk_random_s3_branch_control	walk_random_s3_branch_control.lm2	WalkRandomCheck3\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1); needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
+walk_random_c1_branch_control	walk_random_c1_branch_control.lm2	WalkRandomCheck11\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1)
+walk_random_c2_branch_control	walk_random_c2_branch_control.lm2	WalkRandomCheck12\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1)
+walk_random_c3_branch_control	walk_random_c3_branch_control.lm2	WalkRandomCheck13\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1)
 pointer_field	pointer_field.lm2	PointerField\run	0	a graph field :@Model 0 holds its record
 pointer_field_other	pointer_field_other.lm2	PointerFieldOther\run	refused:15	a store of another layout is not written
 pointer_field_zero	pointer_field_zero.lm2	PointerFieldZero\run	0	a graph field :@Model 0 is read as a null pointer
+held_bytes	held_bytes.lm2	HeldBytesCheck\all\run	0	the significant bytes of a value are never more than its size
+routed_places	routed_places.lm2	RoutedPlaces\run	0	routes at return, assignment and initial value
+refused_return_route	refused_return_route.lm2	RefusedReturnRoute\run	refused:11	no route from int to a pointer
+refused_assign_route	refused_assign_route.lm2	RefusedAssignRoute\run	refused:11	no route from int to a pointer
+refused_initial_route	refused_initial_route.lm2	RefusedInitialRoute\run	refused:11	no route from int to a pointer

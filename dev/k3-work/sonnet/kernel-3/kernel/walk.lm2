@@ -518,6 +518,17 @@ Walk:
                     into := Walk\state_view_to_ref_lmx\classify(state head @status 0 0 Walk\state_head_to_ref_lmx\base(state head))
                     if: status != 0
                         into := 0
+            return: Walk\state_route_into_to_int\routed_into(state into value)
+    ---
+    state_route_into_to_int:
+        state :@WalkState
+        into :@KernelLmx
+        value :@@
+        return: int
+        # «the result is converted separately to the receiving place's type … Without such a route, the conversion is rejected» (LMX_semantics :229): 1 where the table has a route from the TYPE of the
+        # value into `into`, or where one of the two is not known here; 0 otherwise. Asked for an actual, a `return:`, an assignment and an initial value
+        routed_into:
+            arena :@KernelArena state\arena
             if: into = 0
                 return: 1
             shown :@WalkType Walk\state_to_ref_type\cell(state)
@@ -532,13 +543,22 @@ Walk:
             from :@KernelLmx shown\type
             if: outcome != 0 || from = 0
                 return: 1
-            # a number as written has no TYPE of its own yet: the place that receives it gives it one (OPEN-NUMBER-1217; contextual literal conversion), no route is asked
-            if: Types\item_to_ref_lmx\numeric(into) != 0 && (shown\open != 0 || shown\bare != 0)
+            # a number as written has no TYPE of its own yet: the place that receives it gives it one (OPEN-NUMBER-1217; contextual literal conversion; beside a pointer it is an address candidate)
+            written_number :int (cast: (int) (shown\open != 0 || shown\bare != 0 || shown\integer != 0))
+            wanted :@KernelTypeFields (cast: (@KernelTypeFields) into\storage)
+            if: written_number != 0 && (Types\item_to_ref_lmx\numeric(into) != 0 || wanted\family = Types\arena_to_ref_lmx\pointer(arena))
                 return: 1
             # an Array has no row into a number: the rows of an address are those of a pointer (conversion_table.lm2)
             given :@KernelTypeFields (cast: (@KernelTypeFields) from\storage)
             if: Types\item_to_ref_lmx\numeric(into) != 0 && given\family = Types\arena_to_ref_lmx\characters(arena)
                 return: 0
+            # a number into a pointer is what the table says it is: its rows into an address are the only ones (`size_t` into `@`)
+            if: wanted\family = Types\arena_to_ref_lmx\pointer(arena) && Types\item_to_ref_lmx\numeric(from) != 0
+                bare_pointer :@KernelLmx Types\arena_to_ref_lmx\pointer(arena)
+                if: ConversionTable\admits\allowed(arena from bare_pointer) != 0
+                    return: 1
+                sized :@KernelLmx Literal\arena_spelled\system(arena "size_t")
+                return: (cast: (int) (Admission\arena_left_right_to_int\same(arena from sized) != 0 && ConversionTable\admits\allowed(arena sized bare_pointer) != 0))
             return: Admission\arena_into_from_to_int\admitted(arena into from)
     ---
     state_model_text_to_int:
@@ -2266,6 +2286,8 @@ Walk:
                     returned_model :@KernelLmx Walk\state_model_to_ref_lmx\of_type(state described 0)
                     if: returned_model != 0 && Walk\state_admission_to_int\admits(state returned_model inner) = 0
                         return: Walk\state_form_to_int\note(state "a pointer place takes a target of its Model's own layout: this one is not told to be one")
+                    if: described != 0 && Walk\state_route_into_to_int\routed_into(state described inner) = 0
+                        return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the value to the TYPE of the result")
                 state\ret_done := 1
                 LowerOut\text_count_to_int\spaces(text indent)
                 LowerOut\text_word_to_int\add(text "return")
@@ -2306,6 +2328,18 @@ Walk:
                 return: 0
             if: Walk\state_slot_to_int\lacking(state slot) != 0
                 return: 1
+            # the value of an assignment is converted to the TYPE of the place
+            if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U
+                place_shown :@WalkType Walk\state_to_ref_type\cell(state)
+                if: place_shown != 0
+                    place_callee :@KernelLmx state\callee
+                    place_wanted :@KernelLmx state\wanted
+                    place_outcome :int Walk\state_slot_out_to_int\type(state inner place_shown)
+                    state\top := state\top - 1U
+                    state\callee := place_callee
+                    state\wanted := place_wanted
+                    if: place_outcome = 0 && Walk\state_route_into_to_int\routed_into(state place_shown\type inner + 1U) = 0
+                        return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the value to the TYPE of the place")
             # a store into a place of requirement `@Model` that a path names, a field of the graph or behind a pointer, is an admission too
             if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U && Printer\arena_place\field(arena inner) != Printer\field\atom
                 left_shown :@WalkType Walk\state_to_ref_type\cell(state)
@@ -2513,6 +2547,15 @@ Walk:
             if: local_model != 0 && body_cells = 3U && Walk\state_admission_to_int\admits(state local_model inner + 2U) = 0
                 state\wanted := declared_name
                 return: Walk\state_form_to_int\note(state "a pointer place takes a target of its Model's own layout: this one is not told to be one")
+            # the initial value is converted to the declared TYPE; an Array takes its elements one by one (array_local)
+            if: body_cells = 3U
+                declared_status :int 0
+                declared_into :@KernelLmx Walk\state_view_to_ref_lmx\classify(state head @declared_status 0 0 Walk\state_head_to_ref_lmx\base(state head))
+                if: declared_status = 0 && declared_into != 0
+                    declared_fields :@KernelTypeFields (cast: (@KernelTypeFields) declared_into\storage)
+                    if: declared_fields\family != Types\arena_to_ref_lmx\characters(arena) && Walk\state_route_into_to_int\routed_into(state declared_into inner + 2U) = 0
+                        state\wanted := declared_name
+                        return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the initial value to the declared TYPE")
             structure_node :@KernelLmx Walk\state_head_to_ref_lmx\base(state head)
             # the Builder's own TYPE here: a view `@[]@` is no literal Array, it takes an address (declaration, view)
             array_type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head @array_status 0 0 structure_node)

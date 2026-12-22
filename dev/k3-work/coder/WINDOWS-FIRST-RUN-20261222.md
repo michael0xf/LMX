@@ -85,3 +85,8 @@ the generations nor the acceptance saw it. A probe copy with `= {0}` in those tw
 mend is in my folder, ccc303c64). `tests/platform_file.lm2`, which is no case of the acceptance, the tool does not
 translate even on Linux (`name_type arena`): not a Windows matter. No program linked with a missing function or a warning,
 and none needed `-pthread` or `atomic` there.
+
+## The last line of item 6 (19:09, the seed of f5a8f3aca, `9f8184013d27`, no patch)
+
+`executor`, `executor_close_deferred`, `running`, `callback`: they link and pass on Windows (exit 0). With the runs above, every
+case of item 6 passes there on C that was written on Linux, and `lmx.exe` writes the same C back.

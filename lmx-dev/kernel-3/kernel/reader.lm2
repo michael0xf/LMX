@@ -2284,42 +2284,9 @@ Reader:
                 return: computed()
             if: limit < stop && (text[limit] = ':' || text[limit] = '{' || text[limit] = '\\' || text[limit] = '.' || text[limit] = '@')
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE is a path that goes on in another form")
+            # a path is one expression, as a cast holds its TYPE (`(cast: (@Calls\Host) x)`: the Frame `\` of it)
             if: limit > past
-                # a TYPE path is ONE expression, as a cast holds its TYPE (`(cast: (@Calls\Host) x)`: the Frame `\` of it): the Frame of the declaration is
-                # headed by that Structure, read from the text of the path as a source of its own; no step is an atom of the body
-                size_t: tail := limit - at - 1U
-                typed :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch tail + 2U 1U))
-                if: typed = 0
-                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
-                Memory\destination_source_count\copy(typed, text + at + 1U, tail)
-                typed_document :@P0Document Reader\arena_source_count\read(state\arena typed tail)
-                if: typed_document = 0
-                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
-                if: typed_document\code != 0 || typed_document\root = 0 || length(typed_document\root) != 1U
-                    Document\document\close(typed_document)
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE path is no single expression")
-                typed_cells :@@ (cast: (@@) typed_document\root\storage)
-                path_expression :@KernelLmx (cast: (@KernelLmx) typed_cells[0])
-                Document\document\close(typed_document)
-                if: path_expression = 0
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE path is no single expression")
-                # the TYPE head is the Structure of the parts with the colon first, as a square TYPE's is (the colon, then the Structure the path reads as); the path
-                # expression is its second cell, the Frame `\` that a cast holds for the same TYPE
-                alone :@byte Reader\state_at_past_to_ref_byte\atom(state at at + 1U)
-                parts :@KernelLmx Graph\arena_parent_count\create(state\arena 0 2U)
-                if: alone = 0 || parts = 0
-                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
-                path_slots :@@ (cast: (@@) parts\storage)
-                path_slots[0] := (cast: (@) alone)
-                path_slots[1] := (cast: (@) path_expression)
-                if: Records\value\type_of((cast: (@byte) path_expression)) = Types\arena_to_ref_lmx\structure(state\arena)
-                    sys.changeParent(path_expression parts)
-                path_cell :@ReadList Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\body parts state\open\level + 1U)
-                if: path_cell = 0
-                    return: 1
-                path_cell\declared := 1
-                state\at := limit
-                return: 0
+                return: computed()
             # the Frame the colon names: its head is the word `:T`, its body what follows on the line
             head :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at past - at)
             if: head = 0

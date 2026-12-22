@@ -498,6 +498,49 @@ Walk:
                         return: target
             return: read
     ---
+    state_route_to_int:
+        state :@WalkState
+        formal :@@
+        value :@@
+        return: int
+        # whether the conversion table has a route from the TYPE of the actual at value to the TYPE of the input declared at formal («To convert a primitive, a method uses a permitted route from its actor's
+        # conversion table. Without such a route, the conversion is rejected», LMX_semantics :229): 1 where it has one, or where one of the two TYPEs is not known here; 0 otherwise
+        routed:
+            arena :@KernelArena state\arena
+            into :@KernelLmx 0
+            if: Printer\arena_place\field(arena formal) = Printer\field\record
+                into := WalkText\arena_slot_to_lmx\recorded(arena formal)
+            else:
+                declared :@KernelLmx 0
+                head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena formal @declared)
+                if: head != 0
+                    status :int 0
+                    into := Walk\state_view_to_ref_lmx\classify(state head @status 0 0 Walk\state_head_to_ref_lmx\base(state head))
+                    if: status != 0
+                        into := 0
+            if: into = 0
+                return: 1
+            shown :@WalkType Walk\state_to_ref_type\cell(state)
+            if: shown = 0
+                return: 1
+            kept_callee :@KernelLmx state\callee
+            kept_wanted :@KernelLmx state\wanted
+            outcome :int Walk\state_slot_out_to_int\type(state value shown)
+            state\top := state\top - 1U
+            state\callee := kept_callee
+            state\wanted := kept_wanted
+            from :@KernelLmx shown\type
+            if: outcome != 0 || from = 0
+                return: 1
+            # a number as written has no TYPE of its own yet: the place that receives it gives it one (OPEN-NUMBER-1217; contextual literal conversion), no route is asked
+            if: Types\item_to_ref_lmx\numeric(into) != 0 && (shown\open != 0 || shown\bare != 0)
+                return: 1
+            # an Array has no row into a number: the rows of an address are those of a pointer (conversion_table.lm2)
+            given :@KernelTypeFields (cast: (@KernelTypeFields) from\storage)
+            if: Types\item_to_ref_lmx\numeric(into) != 0 && given\family = Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            return: Admission\arena_into_from_to_int\admitted(arena into from)
+    ---
     state_admission_to_int:
         state :@WalkState
         model :@KernelLmx
@@ -2427,6 +2470,11 @@ Walk:
                 # an Array whose element is a pointer to a Structure of the source (`primary :[]@KernelLmx [roots\meta …]`): the TYPE of the Array holds the TYPE node of that Structure, which a program
                 # has only as a read of its graph (the start that builds the graph in C): not written yet, said by its own name
                 if: Printer\arena_name\composite(arena head) != 0
+                    # «Spaces in `[] @int` and `[n] @(N)T` split the head, so these forms are errors in a type description» (LMX_grammar :913): a TYPE that ends in a square names no element
+                    ending :@@ (cast: (@@) head\storage) + (length(head) - 1U)
+                    if: Builder\arena_slot_to_size_t\type_square(arena ending) != 0U
+                        state\wanted := declared_name
+                        return: Walk\state_rule_to_int\refuse(state "an Array TYPE names its element; a space after the square splits the head")
                     view_status :int 0
                     written_as :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head @view_status 0 0 0)
                     reduced_to :@KernelLmx Walk\state_view_to_ref_lmx\classify(state head @view_status 0 0 0)
@@ -6885,6 +6933,9 @@ Walk:
                     if: formal_model != 0 && Walk\state_admission_to_int\admits(state formal_model (cast: (@@) values[at])) = 0
                         state\wanted := formal_name
                         return: Walk\state_form_to_int\note(state "a pointer place takes a target of its Model's own layout: this one is not told to be one")
+                    if: Walk\state_route_to_int\routed(state formal_cell (cast: (@@) values[at])) = 0
+                        state\wanted := formal_name
+                        return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the actual to the TYPE of the input")
                     named_part :int Walk\state_slot_text_to_int\node(state values[at] text)
                     if: named_part != 0
                         return: named_part

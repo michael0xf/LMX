@@ -11,31 +11,47 @@ FifthProbe:
         if: root = 0 || path = 0
             return: 1
         count :size_t 0U
-        source :@char TestFile\root_path_out_count\read(root path @count)
-        if: source = 0
+        list :@char TestFile\root_path_out_count\read(root path @count)
+        if: list = 0
             return: 1
-        own :@KernelArena Arena\chunk_size\create(4096U)
-        if: own = 0 || Types\arena_to_int\start(own) != 0
-            return: 2
-        document :@P0Document Reader\arena_source_count\read(own source count)
-        if: document = 0
-            return: 2
-        line :@LowerText LowerOut\to_ref_text\new()
-        if: line = 0
-            return: 2
-        if: document\code != 0
-            LowerOut\text_word_to_int\add(line "R ")
-            LowerOut\text_number_to_int\write(line (cast: (size_t) document\code))
-            LowerOut\text_char_to_int\put(line ' ')
-            LowerOut\text_number_to_int\write(line document\line)
-            LowerOut\text_char_to_int\put(line ':')
-            LowerOut\text_number_to_int\write(line document\column)
-            LowerOut\text_char_to_int\put(line ' ')
-            LowerOut\text_word_to_int\add(line document\message)
-            Platform\text\line(line\bytes)
-        else:
-            Platform\text\line("A")
-            shown :@KernelLmx Printer\arena_structure\text(own document\root)
-            if: shown != 0
-                Platform\text\line((cast: (@char) shown\storage))
+        at :size_t 0U
+        while: at < count
+            stop :size_t at
+            while: stop < count && list[stop] != '\n'
+                stop := stop + 1U
+            if: stop > at
+                list[stop] := 0
+                if: FifthProbe\root_path_to_int\one(root list + at) != 0
+                    return: 2
+            at := stop + 1U
         return: 0
+    ---
+    root_path_to_int:
+        root :@char
+        path :@char
+        return: int
+        # one source of the list: its path, then the clean graph as the references print it (the parser's, then Builder's), or the refusal
+        one:
+            count :size_t 0U
+            source :@char TestFile\root_path_out_count\read(root path @count)
+            if: source = 0
+                return: 1
+            own :@KernelArena Arena\chunk_size\create(4096U)
+            if: own = 0 || Types\arena_to_int\start(own) != 0
+                return: 1
+            document :@P0Document Reader\arena_source_count\read(own source count)
+            if: document = 0
+                return: 1
+            Platform\text\line("")
+            Platform\text\line(path)
+            if: document\code != 0
+                Platform\text\line("REFUSED")
+                Platform\text\line(document\message)
+            else:
+                if: Builder\arena_root\graph(own document\root) != 0
+                    Platform\text\line("Builder refused")
+                    return: 0
+                dump :@char GraphDump\arena_structure\print(own document\root)
+                if: dump != 0
+                    Platform\text\line(dump)
+            return: 0

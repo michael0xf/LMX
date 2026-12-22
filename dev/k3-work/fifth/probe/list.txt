@@ -1,0 +1,11 @@
+tests/parser/current/prefix_type_grouped_heads.lmx
+tests/parser/current/prefix_type_exact_heads.lmx
+tests/parser/current/prefix_type_array_axes.lmx
+tests/parser/current/prefix_type_literal_count_heads.lmx
+tests/parser/current/prefix_type_literal_count_named.lmx
+tests/parser/current/prefix_type_counted_group_base.lmx
+tests/parser/current/prefix_type_count_operand_scope.lmx
+tests/parser/current/prefix_type_literal_count_operands.lmx
+tests/parser/current/prefix_type_reference_arrays.lmx
+tests/parser/current/prefix_type_literal_count_lowering.lmx
+tests/parser/current/prefix_type_and_index_roles.lmx

@@ -1,0 +1,26 @@
+ptr :@(Model)
+items :[](Model)
+@(name)
+[](name)
+p :@@`Exact Model`
+cells :[5]`Exact Model`
+refs :[]@`Exact Model`
+return: @`Exact Model`
+refArray :@[]int
+@(2)int:
+[](2)int: matrix
+p :@(N)int
+[](N)(Model): a
+return: @(probe(values[0]))int
+return: [](2)int
+u([]@)
+s([5]@)
+n([](2)@(3))
+r([][]@@@)
+voidarray :[]@
+[](2)@(3): arr
+p(@(name))
+pp :@(2)int @p
+items :[5]T
+r: T[5]
+T[5]: args

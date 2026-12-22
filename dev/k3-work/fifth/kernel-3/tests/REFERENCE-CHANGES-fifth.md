@@ -21,3 +21,18 @@ Twelve cases added, the expected trees written from the rules before the run:
   line or the document end comes first, they remain in the current block».
 - `raw_in_block`, `raw_in_block_kept`: 2.7 «A pure column-zero line of N asterisks ... opens a raw file comment», «A comment line stands at its own level, but no
   shallower than the line after it» (the Reader's rule for comment lines), and the word of M asterisks, M > N, that loses one.
+
+## The composite TYPE heads (the prefix chain)
+
+parser-set records moved to the Reader's trees, each difference by its sentence of html/LMX_grammar.en.md:
+- 283 (`ptr :@(Model)`, `items :[](Model)`): 4.1 «the colon touches the complete type»; 5.3 «A composite form can omit the base» -- a declaration whose TYPE is the
+  group (a count), not a head `@(Model)` over `ptr`.
+- 284 (`return: @`Exact Model``), 294 (`@value`, `@p` after a declaration): 3 (:152) «Attached prefix `@x` takes an address ... unary Structures».
+- 288 (`[](2)int: matrix`), 293 (`[](2)@(3): arr`): 5.3 «The graph retains the complete written head»; 7.2.1 «The tree keeps field order, nesting, heads»: the head
+  is as written, the former reader lowered the counts into `[][]int` and `[][]@@@`.
+- 291 (`return: @S[0]`): :745 «Attached calls and indices bind before prefix `@`».
+
+Not moved, refused: 290's `q :@(N)(Model)` -- 4.2 «An attached round group can follow an `@` or `[]` prefix»: the second group follows no prefix; 5.3 gives no
+group as a base.
+
+reader-own: `grouped_type_heads` (4.2's own examples), `grouped_type_call` (`[](name)`, one prefix, one group, no base: the call of the head `[]`), `grouped_type_value`.

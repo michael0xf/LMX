@@ -1,0 +1,158 @@
+include: "<stddef.h>"
+
+# tests/doc_examples.lm2: every ```lmx block of html/LMX_grammar.en.md and html/LMX_semantics.en.md is one source for the Reader
+# (Reader\arena_source_count\read). The blocks ARE the sources: this test has no line format of its own.
+# Red (exit 1): every refusal, code 99 included: a form the Reader does not write yet is a red block, as any other (no list of forms is read).
+# A page that is not in the tree is said so and no block is read; the case exits 2,
+# the code of a missing file (tests/graph_part.lm2 line 7: 2 a file, a variable or the arena is not there).
+# Each block that is not accepted prints its file and the line of its first text, its state and its message; the counts close the run.
+# The blocks of both pages are counted first, and the state of each block is kept in a table sized from that count.
+DocExamplesCheck:
+    import: @layout
+    return: int
+    run:
+        root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        if: root = 0
+            return: 1
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 2
+        grammar_size :size_t 0U
+        grammar :@char TestFile\root_path_out_count\read(root "html/LMX_grammar.en.md" @grammar_size)
+        semantics_size :size_t 0U
+        semantics :@char TestFile\root_path_out_count\read(root "html/LMX_semantics.en.md" @semantics_size)
+        if: grammar = 0
+            Platform\text\line("doc_examples: html/LMX_grammar.en.md is not in the tree; no block is read")
+        if: semantics = 0
+            Platform\text\line("doc_examples: html/LMX_semantics.en.md is not in the tree; no block is read")
+        if: grammar = 0 || semantics = 0
+            return: 2
+        grammar_blocks :size_t DocExamplesCheck\page_count\count(grammar grammar_size)
+        semantics_blocks :size_t DocExamplesCheck\page_count\count(semantics semantics_size)
+        total :size_t 0U
+        total := grammar_blocks + semantics_blocks
+        status_bytes :size_t 0U
+        status_bytes := (total + 1U) * sizeof(size_t)
+        status :@size_t (cast: (@size_t) Memory\count_size\allocate(total + 1U, sizeof(size_t)))
+        if: status = 0
+            return: 4
+        Memory\destination_value_count\fill(status 0 status_bytes)
+        grammar_walk :int DocExamplesCheck\page_walk\walk(arena "html/LMX_grammar.en.md" grammar grammar_size 0U grammar_blocks status)
+        if: grammar_walk != 0
+            return: 5
+        semantics_walk :int DocExamplesCheck\page_walk\walk(arena "html/LMX_semantics.en.md" semantics semantics_size grammar_blocks semantics_blocks status)
+        if: semantics_walk != 0
+            return: 5
+        accepted :size_t 0U
+        refused :size_t 0U
+        slot :size_t 0U
+        while: slot < total
+            if: status[slot] = 0U
+                accepted := accepted + 1U
+            if: status[slot] = 3U
+                refused := refused + 1U
+            slot := slot + 1U
+        Platform\text_code\line("doc_examples: blocks of html/LMX_grammar.en.md" (cast: (int) grammar_blocks))
+        Platform\text_code\line("doc_examples: blocks of html/LMX_semantics.en.md" (cast: (int) semantics_blocks))
+        Platform\text_code\line("doc_examples: accepted" (cast: (int) accepted))
+        Platform\text_code\line("doc_examples: refused (red)" (cast: (int) refused))
+        if: refused > 0U
+            return: 1
+        return: 0
+    page_count:
+        text :@char
+        size :size_t
+        return: size_t
+        # the ```lmx blocks of one page: a line that is exactly ```lmx opens one (a CR before the LF is ignored); the next line that starts with ``` closes it
+        count:
+            at :size_t 0U
+            inside :int 0
+            found :size_t 0U
+            while: at < size
+                line_end :size_t at
+                while: line_end < size && text[line_end] != (cast: (char) 10)
+                    line_end := line_end + 1U
+                content_end :size_t line_end
+                if: content_end > at && text[content_end - 1U] = (cast: (char) 13)
+                    content_end := content_end - 1U
+                if: inside = 1 && (content_end - at) >= 3U && Memory\left_right_count\compare(text + at "```" 3U) = 0
+                    inside := 0
+                    found := found + 1U
+                else:
+                    if: inside = 0 && (content_end - at) = 6U && Memory\left_right_count\compare(text + at "```lmx" 6U) = 0
+                        inside := 1
+                at := line_end + 1U
+            return: found
+    page_walk:
+        arena :@KernelArena
+        page_label :@char
+        text :@char
+        size :size_t
+        base :size_t
+        expected :size_t
+        status :@size_t
+        return: int
+        # every block of the page is read as one source, in order: the state of block base + n is set (0 accepted; 3 refused, red, code 99 included),
+        # and each block that is not accepted is printed with its file and line
+        walk:
+            at :size_t 0U
+            line_no :size_t 1U
+            inside :int 0
+            block_start :size_t 0U
+            block_line :size_t 0U
+            found :size_t 0U
+            while: at < size
+                line_end :size_t at
+                while: line_end < size && text[line_end] != (cast: (char) 10)
+                    line_end := line_end + 1U
+                content_end :size_t line_end
+                if: content_end > at && text[content_end - 1U] = (cast: (char) 13)
+                    content_end := content_end - 1U
+                if: inside = 1 && (content_end - at) >= 3U && Memory\left_right_count\compare(text + at "```" 3U) = 0
+                    inside := 0
+                    piece :@char text
+                    piece := text + block_start
+                    piece_length :size_t 0U
+                    piece_length := at - block_start
+                    slot :size_t 0U
+                    slot := base + found
+                    if: DocExamplesCheck\example_check\check(arena page_label piece piece_length block_line status slot) != 0
+                        return: 2
+                    found := found + 1U
+                else:
+                    if: inside = 0 && (content_end - at) = 6U && Memory\left_right_count\compare(text + at "```lmx" 6U) = 0
+                        inside := 1
+                        block_start := line_end + 1U
+                        block_line := line_no + 1U
+                at := line_end + 1U
+                line_no := line_no + 1U
+            if: found != expected
+                return: 1
+            return: 0
+    example_check:
+        arena :@KernelArena
+        page_label :@char
+        piece :@char
+        piece_length :size_t
+        block_line :size_t
+        status :@size_t
+        slot :size_t
+        return: int
+        # the block is read as one source; its state goes to status[slot]: 0 accepted, 3 refused (red; a code 99 of the Reader is a refusal here).
+        # The number printed after the file is the line of the block's first text.
+        check:
+            document :@P0Document Reader\arena_source_count\read(arena piece piece_length)
+            if: document = 0
+                return: 4
+            if: document\code = 0
+                status[slot] := 0U
+            if: document\code != 0
+                status[slot] := 3U
+                refusal_message :@char
+                refusal_message := document\message
+                Platform\text_code\line(page_label (cast: (int) block_line))
+                Platform\text_code\line("  refused (red), code" (cast: (int) document\code))
+                Platform\text_code\line("  at line of the block" (cast: (int) document\line))
+                Platform\text\line(refusal_message)
+            Document\document\close(document)
+            return: 0

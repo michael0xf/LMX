@@ -1,5 +1,16 @@
 # coder: my folder of the new order (the author, 20 December 2026)
 
+**Coder, 21 December, 21:10: the fresh arena is green; BASE moved to `892e0d5de`.** The copy of the kernel's graph was refused
+in an arena of its own because of the comparer, not of the builder: `GraphTool\arena_pairs_left_right\target` asked
+`family(arena left)` (the family the TYPE `left` describes) where it meant whether `left` is a TYPE (the family of
+`type_of(left)`), so a pointer TYPE as a target was paired and compared by its bytes, which are addresses of its arena.
+Shown on the two records (BASE bbd960e8a, generation 2, the class 12,700,596 bytes, pair 1194): each lies wholly in its
+own arena and is what its own interner gives for that family, size, alignment and target. The last byte compare of
+`record` took every TYPE not handled before; it takes numbers only now, a TYPE is compared as a TYPE, another TYPE is
+refused (why 7). Native test `GraphToolTypes\check` (`kernel-3/tests/graph_tool_types.lm2`): red on the old comparer
+(exit 1), green on the new (exit 0). The kernel's graph on the new comparer: `alike` in its arena and in an arena of its
+own, `graph tool: PASS`. Not yet run on the new BASE.
+
 **Terra, 21 December (handover):** BASE rebased from `64e056f5c47786eee03dad9eb9b5d0e495e40692` to `bbd960e8a5d1b88a19b467b0dbbd1bf728e17bf1`. `kernel/layout.lm2` was merged three-way without conflicts; the only difference from the new main layout is the existing four GraphTool records. No build or runtime check has yet been run on the rebased overlay. Detailed handover: `from_terra.md` in this folder; the earlier 237.17 s translation and fresh-arena failure refer to the old BASE.
 
 

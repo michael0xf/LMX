@@ -54,3 +54,10 @@ Scratch: the trees and run folders of mine in the VM are removed; the trees of o
 - pair depth (line 799, 814: depth >= 2): the two-level layout of the TYPE description (spec, line 801). QUESTION to Opus: display depth, not storage.
 - squares literal :[4]char, grid :[2][3]int: tests about the form (line 5): STAY (as Opus ruled for places and losses).
 - p0_right_tail pending: check (gate list put it there by file header offset).
+
+## Form gate state (22 December, after walk_check c7303a639)
+- Shared: graph_part cc7d6ac0a; kernel_lines_check 0e940dd63 (proof on 4a6f34: PASS); walk_check c7303a639 (proof on 4a6f34: PASS).
+- False or held, named to coder (not edited): graph_dump encoded; running state_a/state_b; kernel_lines stats; walk_check stats; terra pages keys/chunks; pair depth 814; places f; losses buf; squares literal and grid.
+- pair census: rewritten (CensusTable record with counts and two PairTable records, growing; one method for both), held in scratch hold/pair_census_record_unproven.lm2, NOT shared: pair.lm2 has no acceptance case (fast_check cannot prove it). Printer calls Pair's kind method with its own census (census code 8U 32U; census code 72U 16U): one share with pair.
+- printer census: not started (blocked on Opus's answer: which case proves pair; may printer use the same record).
+- parser_random: helper's; p0_right_tail: skipped (Opus: it leaves with coder's cut).

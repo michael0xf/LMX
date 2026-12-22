@@ -2461,7 +2461,9 @@ Reader:
         # The end of the composite TYPE head that starts at `at` with a `[` or an `@` (LMX_grammar 5.2: «The prefixes and the base form a single head. Write them with no
         # spaces between them»; 4.2: «An attached round group can follow an `@` or `[]` prefix»; 5.3: «A composite form can omit the base»): a run of `[...]` and of `@`, each
         # with the group that may follow it, then the base where one is glued (a word, or an exact name). Given out: how many squares, runs of @ and groups it holds, and
-        # the base (0 none, 1 a word, 2 an exact name). An @ run between a prefix and a [ (a pointer to an Array) is not written yet: the chain is none. `at` where none stands
+        # the base (0 none, 1 a word, 2 an exact name, 3 a group). The base may be a complete group too (LMX_grammar, the EBNF: `head ::= { prefix_form } head_base` and
+        # `head_base ::= … | square_form | bounded_structure`): the group right after a prefix is that prefix's, a second one is the base, `@(N)(Model)`. An @ run between
+        # a prefix and a [ (a pointer to an Array) is not written yet: the chain is none. `at` where none stands
         chain:
             text :@char state\text
             squares@ := 0U
@@ -2504,6 +2506,12 @@ Reader:
                 break
             if: previous = 0
                 return: at
+            # the group that is the base: the group before it is the prefix's
+            if: previous = 3 && i < stop && text[i] = '('
+                base_shut :size_t Reader\state_at_stop_to_size_t\closer(state i stop)
+                if: base_shut < stop
+                    base@ := 3U
+                    return: base_shut + 1U
             named :size_t Reader\state_at_stop_to_size_t\path_end(state i stop)
             if: named > i
                 base@ := 1U
@@ -2529,29 +2537,16 @@ Reader:
                     return: literal
             if: Literal\text_count\literal(text count) != 0
                 if: Scan\text_end_index_start_to_int\number_at(text count 0U) != 0
-                    # a bare numeral the exact form of which the one constructor holds is its record at once,
-                    # bound to its canonical name (one name, not two: a read `2` and a computed `2` are the
-                    # same record with the same name, and formatting is not kept — the author, 7 Dec; so
-                    # `0.50` is `0.5` and `1e2` is `100`). The exact form holds nothing that is rounded: a
-                    # numeral it refuses keeps the spelling as written, a record of literal_spelling with its
-                    # digits (03 numeric operand), and so does a numeral with a suffix
+                    # a bare numeral the exact form of which the one constructor holds is its record at once, named by its
+                    # spelling as it is written: the name of a free numeric atom is its full spelling, with radix and suffix
+                    # (html/LMX_semantics.en.md:199), so `0.50` stays `0.50` and `1e2` stays `1e2`; a computed result takes
+                    # its canonical name instead (`2 + 2` is `4`, the fold). The exact form holds nothing that is rounded: a
+                    # numeral it refuses keeps the spelling as written, a record of literal_spelling with its digits (03
+                    # numeric operand), and so does a numeral with a suffix
                     made :@byte Numbers\arena_text_count_to_ref_byte\automatic(state\arena text count)
                     if: made != 0
-                        place :@char (cast: (@char) Memory\count_size\allocate(96U 1U))
-                        if: place = 0
-                            Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
-                            return: 0
-                        named :int Numbers\arena_record_buffer_count_to_int\name(state\arena made place 96U)
-                        if: named = 0
-                            Memory\address\free(place)
-                            Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
-                            return: 0
-                        word :@KernelLmx Names\arena_bytes_count\intern(state\arena place (cast: (size_t) named))
-                        Memory\address\free(place)
-                        if: word = 0
-                            Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
-                            return: 0
-                        if: Names\arena_address_record\bind(state\arena made word) != 0
+                        word :@KernelLmx Names\arena_bytes_count\intern(state\arena text count)
+                        if: word = 0 || Names\arena_address_record\bind(state\arena made word) != 0
                             Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
                             return: 0
                         return: made

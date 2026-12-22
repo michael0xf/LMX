@@ -32,7 +32,14 @@ parser-set records moved to the Reader's trees, each difference by its sentence 
   is as written, the former reader lowered the counts into `[][]int` and `[][]@@@`.
 - 291 (`return: @S[0]`): :745 «Attached calls and indices bind before prefix `@`».
 
-Not moved, refused: 290's `q :@(N)(Model)` -- 4.2 «An attached round group can follow an `@` or `[]` prefix»: the second group follows no prefix; 5.3 gives no
-group as a base.
+- 290 (`q :@(N)(Model)`, `[](N)(Model): a`): the EBNF, `head ::= { prefix_form } head_base`, `head_base ::= ... | square_form | bounded_structure`, `attached_at_prefix ::= "@" bounded_structure`
+  (:1438-1456): the group right after `@` is that prefix's count, the second group is the base, a complete group; 4.2 speaks of the first group only.
 
 reader-own: `grouped_type_heads` (4.2's own examples), `grouped_type_call` (`[](name)`, one prefix, one group, no base: the call of the head `[]`), `grouped_type_value`.
+
+## The disabled prefix `#` (the `%` at line start is no form)
+
+The fixtures of tests/parser/current that wrote `%` before a head write `#` now (fixtures.patch in dev/k3-work/fifth/percent), by 2.7 (:630-634): «In `#Draft:` the whole Structure and its nested
+fields are disabled. The same applies to `#block: a b` and `#(a b)`» and «A disabled Structure keeps the `#` in its name». parser-set records 69, 84-88, 93, 104, 124, 426-428, 437, 445, 446, 449:
+the atom `%` before a head goes, the head gains `#`, the parent has one field less; refusal columns move by the one byte; the marks in 426-428 move by the three bytes before them.
+The lexer hashes of the 14 files are recomputed by the lexer case itself (percent/lexer_hashes.sh). The remainder_percent_* fixtures, where `%` is the remainder operator, stay.

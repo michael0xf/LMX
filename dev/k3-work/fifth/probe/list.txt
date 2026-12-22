@@ -1,3 +1,4 @@
+tests/parser/current/prefix_type_counted_group_base.lmx
 tests/parser/current/group_disabled_item.lmx
 tests/parser/current/disabled_lost_paren.lmx
 tests/parser/current/disabled_lost_bracket.lmx
@@ -8,5 +9,9 @@ tests/parser/current/disabled_mark_comment.lmx
 tests/parser/current/disabled_lost_brace.lmx
 tests/parser/current/string_mark_disabled_item.lmx
 tests/parser/current/parts_constructs.lmx
+tests/parser/current/parts_constructs.lmx
+tests/parser/current/parts_constructs.lmx
 tests/parser/current/parts_disabled_long.lmx
 tests/parser/current/parts_unterminated_disabled.lmx
+tests/parser/current/parts_unterminated_disabled.lmx
+tests/parser/current/parts_disabled_long.lmx

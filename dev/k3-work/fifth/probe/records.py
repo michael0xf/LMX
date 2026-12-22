@@ -1,9 +1,10 @@
 """Records of parser-set-reference.txt: `list N..` writes the paths of the records N to a file; `diff FILE N..` compares the probe's dumps in FILE with the reference."""
 import io
+import os
 import sys
 import difflib
 
-REF = 'lmx-dev/kernel-3/tests/parser-set-reference.txt'
+REF = os.environ.get('LMX_REF', 'lmx-dev/kernel-3/tests/parser-set-reference.txt')
 
 
 def records():

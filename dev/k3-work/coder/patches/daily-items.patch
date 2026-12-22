@@ -1,0 +1,169 @@
+diff --git a/tools/lmx_dev/daily_wsl.sh b/tools/lmx_dev/daily_wsl.sh
+index fa49103..71848c6 100644
+--- a/tools/lmx_dev/daily_wsl.sh
++++ b/tools/lmx_dev/daily_wsl.sh
+@@ -13,6 +13,41 @@
+ # Exit: 0 green; 1 not green (the page says what); 2 the cycle could not run.
+ # The whole script is one function called on the last line: the pull may change this file while it runs.
+ 
++# what the three checks of the acceptance say at their end, from their own output: the Reader's check by its four sets and the
++# forms it does not write yet, the random check by its counts and the forms behind its 99s, the examples of the books
++check_lines() {
++    out="$1/reader_check/run.out"
++    if [ -f "$out" ]; then
++        awk '/^records [0-9]+$/ { name = "set"; total = $2 }
++             /^(stream|own|own numbers)$/ { name = $0 }
++             /^cases [0-9]+$/ { total = $2 }
++             /^equal [0-9]+$/ { equal = $2 }
++             /^not yet written [0-9]+$/ { unwritten = $4 }
++             /^operations, not compared [0-9]+$/ { apart = $4 }
++             /^refused as expected [0-9]+$/ { refused = $4 }
++             /^wrong [0-9]+$/ { printf "- reader_check, %s: %s cases, %s equal, %s refused as expected, %s not written yet, %s not compared, %s wrong\n", name, total, equal, refused, unwritten, apart, $2 }' "$out"
++        forms=$(awk '/^  records answered under it [0-9]+$/ { if ($5 > 0) printf "%s%s \"%s\"", sep, $5, prev; if ($5 > 0) sep = "; " } { prev = $0 }' "$out")
++        echo "- reader_check, not written yet by form: ${forms:-none}"
++    else
++        echo "- reader_check: no output"
++    fi
++    out="$1/parser_random/run.out"
++    if [ -f "$out" ]; then
++        echo "- parser_random: $(grep -a -m1 -A1 '^parser random: ' "$out" | paste -sd' ' | sed 's/^parser random: //')"
++        echo "    - $(awk '/^refused \(every code but 99\)$/ { on = 1 } /^kind$/ { on = 0 } on' "$out" | paste -d' ' - - | paste -sd'|' | sed 's/|/; /g')"
++        forms=$(grep -a '^form not written yet: ' "$out" | sed 's/^form not written yet: //' | LC_ALL=C sort | uniq -c | sed 's/^ *\([0-9]*\) \(.*\)$/\1 "\2"/' | paste -sd'|' | sed 's/|/; /g')
++        echo "    - the forms behind its 99s, counted in its printed examples: ${forms:-none}"
++    else
++        echo "- parser_random: no output"
++    fi
++    out="$1/doc_examples/run.out"
++    if [ -f "$out" ]; then
++        echo "- $(grep -a '^doc_examples: ' "$out" | sed 's/^doc_examples: //' | paste -sd'|' | sed 's/|/; /g; s/^/doc_examples: /')"
++    else
++        echo "- doc_examples: no output"
++    fi
++}
++
+ main() {
+     CLONE=${1:-/opt/apps/LMX}
+     RESULTS=${2:-$HOME/lmx-daily}
+@@ -49,7 +84,7 @@ main() {
+ 
+     mkdir -p "$W/tree" || return 2
+     paths="lmx-dev/kernel-3 tools tests"
+-    for also in seed/linux/lmx.c seed/linux/lmx.lmx dev/k3-work/helper/probes; do
++    for also in seed/linux/lmx.c seed/linux/lmx.lmx dev/k3-work/helper/probes html/LMX_grammar.en.md html/LMX_semantics.en.md; do
+         ! git cat-file -e "$commit:$also" 2> /dev/null || paths="$paths $also"
+     done
+     git archive "$commit" $paths | tar -x -C "$W/tree" || { say "not run: the sources of the commit are not exported"; return 2; }
+@@ -96,6 +131,12 @@ main() {
+         nw=""
+         for c in $notwritten; do grep -a -q "^$c  *| PASS" "$run/acceptance.log" && nw="${nw:+$nw }$c"; done
+         say "- not written yet (exit 15): ${nw:-none}"
++        awk -F'\t' '$2 ~ /^N\/A/ { print $1 }' "$W/acceptance/results.tsv" 2> /dev/null | while read -r c; do
++            say "- not applicable: $c, $(tr -d '\r' < "$W/tree/tools/lmx_dev/acceptance_cases.tsv" | awk -F'\t' -v c="$c" '$1 == c { sub(/ \(.*/, "", $5); sub(/;.*/, "", $5); print $5 }')"
++        done
++        check_lines "$W/acceptance" > "$run/checks.txt"
++        while IFS= read -r line; do say "$line"; done < "$run/checks.txt"
++        if grep -q 'is not in the tree\|: no output' "$run/checks.txt"; then red "a check of the acceptance read nothing or left no output (the lines above)"; fi
+         say ""
+         say "| call case | product 1 | product 2 |"
+         say "| --- | --- | --- |"
+@@ -131,6 +172,15 @@ main() {
+             done
+             if [ $ready = 1 ]; then
+                 if cmp -s "$W/laid1/lmx.c" "$W/laid2/lmx.c"; then say "- the self-build of the layout of src/ has its fixed point; its C sha256 $(sha256sum < "$W/laid2/lmx.c" | cut -c1-16)"
++                    # the flat tree and the layout give two C texts of one kernel: the page says by what they differ, and
++                    # holds it to that: with every number written alike, the two have the same lines in another order
++                    if ! cmp -s "$W/gens/b/3/lmx.c" "$W/laid2/lmx.c"; then
++                        lines=$(diff "$W/gens/b/3/lmx.c" "$W/laid2/lmx.c" | grep -c '^<')
++                        flat=$(sed 's/[0-9][0-9]*/N/g' "$W/gens/b/3/lmx.c" | LC_ALL=C sort | sha256sum)
++                        laid=$(sed 's/[0-9][0-9]*/N/g' "$W/laid2/lmx.c" | LC_ALL=C sort | sha256sum)
++                        if [ "$flat" = "$laid" ]; then say "- the C of the flat tree and of the layout differ in $lines lines by the order of the files: includes, typedefs, slot numbers of the root"
++                        else red "the C of the flat tree and of the layout differ in $lines lines, and not by the order of the files alone"; fi
++                    fi
+                 else red "the self-build of the layout: its two products differ"; ready=0; fi
+             fi
+         fi
+@@ -141,7 +191,7 @@ main() {
+     # 5. the form gate over the layout, which is what the refresh makes src/
+     if [ "$code" = 0 ] && [ -d "$W/src/kernel" ]; then
+         if [ -d "$W/clean/src" ]; then
+-            say "- src/ of the commit and the layout of its sources: $(diff -rq "$W/clean/src" "$W/src" 2> /dev/null | wc -l) entries differ"
++            say "- src/ of the commit and the layout of its sources: $(diff -rq "$W/clean/src" "$W/src" 2> /dev/null | grep -v -x "Only in $W/clean/src: README.md" | wc -l) entries differ (README.md, which the layout does not write, apart)"
+         fi
+         rm -rf "$W/tree/src" && cp -r "$W/src" "$W/tree/src" || { say "not run: the layout is not placed for the gate"; return 2; }
+         start=$(date +%s)
+@@ -150,7 +200,7 @@ main() {
+         counted=$(grep -a '^--- clean ' "$run/gate.log" | tail -n 1 | sed 's/^--- //')
+         if [ $gate = 0 ]; then say "- the form gate over src/: $counted ($(($(date +%s) - start)) s)"
+         else red "the form gate over src/: exit $gate, ${counted:-no summary (gate.log)} ($(($(date +%s) - start)) s)"; fi
+-        grep -a '^FINDING\|^REFUSED\|^WRONG\|^CRASH' "$W/gate/findings.txt" 2> /dev/null | cut -c1-160 | while read -r line; do say "    - $line"; done
++        grep -a '^FINDING\|^UNREAD\|^UNPROVED\|^WRONG\|^CRASH' "$W/gate/findings.txt" 2> /dev/null | cut -c1-160 | while read -r line; do say "    - $line"; done
+         in_tests=$(grep -a '^== ' "$W/gate/tests.txt" 2> /dev/null | sed 's/^== tests\///; s/\.lm2$//' | tr '\n' ' ')
+         [ -z "$in_tests" ] || say "    - tests with findings: $in_tests"
+         cp "$W/gate/table.txt" "$W/gate/findings.txt" "$W/gate/tests.txt" "$run/" 2> /dev/null
+diff --git a/tools/lmx_dev/form_gate_wsl.sh b/tools/lmx_dev/form_gate_wsl.sh
+index 8b96643..3046f85 100644
+--- a/tools/lmx_dev/form_gate_wsl.sh
++++ b/tools/lmx_dev/form_gate_wsl.sh
+@@ -9,10 +9,10 @@
+ # tools/lmx_dev/form_gate/.
+ #   wsl.exe -d Ubuntu --exec sh /mnt/c/<checkout>/tools/lmx_dev/form_gate_wsl.sh /mnt/c/<checkout> [<out folder>]
+ # Usage (in the VM): sh tools/lmx_dev/form_gate_wsl.sh <the checkout> [<out folder: build/form_gate>]
+-# Exit: 0 CLEAN (no finding anywhere); 1 FINDINGS (the table names them); 2 a step did not end as it
+-# should (a translation or a build failed, or a run crashed). The reader's own refusals are reported
+-# apart (rc=2 rows in the table): the reader of the day refuses forms that are not written yet, that is
+-# not a row of 0.8. The gate source is lmx-dev/kernel-3/tests/form_gate.lm2; while the lead has not
++# Exit: 0 CLEAN (no finding anywhere, every file of the sources read); 1 FINDINGS, or a file of the kernel, the tool or the
++# tests that the Reader refuses (the table names them); 2 a step did not end as it should (a translation or a build failed,
++# or a run crashed). A refused sample of the battery is named and is no failure of the sources: it proves nothing of its row.
++# The gate source is lmx-dev/kernel-3/tests/form_gate.lm2; while the lead has not
+ # promoted it there, the script takes it from dev/k3-work/helper/kernel-3/tests/form_gate.lm2.
+ # Every step is bounded in time and in address space and is measured, as in generations_wsl.sh; the
+ # command refuses to start with less than 900 MiB available.
+@@ -100,10 +100,12 @@ TESTS="$OUT/tests.txt"
+ : > "$FINDINGS"
+ : > "$TESTS"
+ : > "$OUT/judged.txt"
+-clean=0; refused=0; findings=0; crashed=0; wrong=0; in_tests=0; test_files=0
++clean=0; refused=0; findings=0; crashed=0; wrong=0; in_tests=0; test_files=0; unread=0; unproved=0; battery=0
+ # run_one <file> <tag> <fire|clean>: the battery's refused samples and p* probes must FIRE their row
+ # (a clean answer there is a wrong answer of the gate); the kernel's sources and the accepted forms
+-# must be CLEAN (a finding there is the verdict of the run). A reader refusal is reported apart
++# must be CLEAN (a finding there is the verdict of the run). A file of the kernel, the tool or the tests that the Reader refuses is
++# red: of a file it has not read the gate cannot say that it holds no form. A sample of the battery that is refused proves
++# nothing of its row; it is named and is no failure of the sources
+ # 0 where every finding of the last run is a row 6 that the judgements name
+ judged() {
+     awk -F'\t' -v tag="$1" '
+@@ -124,7 +126,11 @@ run_one() {
+     first=$(grep -v '^$' "$OUT/last.out" | head -2 | tr '\n' ' ')
+     if [ "$rc" = 2 ]; then
+         refused=$((refused + 1)); printf '%s rc=2 %s\n' "$tag" "$first" >> "$TABLE"
+-        printf 'REFUSED %s %s\n' "$tag" "$first" >> "$FINDINGS"
++        if [ "$battery" = 0 ]; then
++            unread=$((unread + 1)); printf 'UNREAD %s %s\n' "$tag" "$first" >> "$FINDINGS"
++        else
++            unproved=$((unproved + 1)); printf 'UNPROVED %s: the Reader refuses the sample, it proves nothing of its row; %s\n' "$tag" "$first" >> "$FINDINGS"
++        fi
+         return
+     fi
+     # a finding in a test is listed whole, apart from the kernel's
+@@ -187,6 +193,7 @@ else
+     done
+ fi
+ # the battery: the samples of the rows, the accepted near forms, the per-line probes where they stand
++battery=1
+ for f in "$CHECKOUT"/tools/lmx_dev/form_gate/samples/refused/*.lm2 "$CHECKOUT"/tools/lmx_dev/form_gate/samples/accepted/*.lm2 \
+          "$CHECKOUT"/dev/k3-work/helper/probes/fg_probes/*.lm2; do
+     [ -f "$f" ] || continue
+@@ -208,8 +215,8 @@ for f in "$CHECKOUT"/tools/lmx_dev/form_gate/samples/refused/*.lm2 "$CHECKOUT"/t
+ done
+ 
+ cat "$TABLE"
+-echo "--- clean $clean, refused $refused, findings $findings, wrong $wrong, crashed $crashed; of $test_files test files, $in_tests with findings (tests.txt)"
+-echo "clean=$clean refused=$refused findings=$findings wrong=$wrong crashed=$crashed test_files=$test_files tests_with_findings=$in_tests" >> "$OUT/verdict.txt"
++echo "--- clean $clean, not read $unread, samples that prove nothing $unproved, findings $findings, wrong $wrong, crashed $crashed; of $test_files test files, $in_tests with findings (tests.txt)"
++echo "clean=$clean refused=$refused unread=$unread unproved=$unproved findings=$findings wrong=$wrong crashed=$crashed test_files=$test_files tests_with_findings=$in_tests" >> "$OUT/verdict.txt"
+ if [ "$crashed" != 0 ]; then exit 2; fi
+-if [ "$wrong" != 0 ] || [ "$in_tests" != 0 ]; then exit 1; fi
++if [ "$wrong" != 0 ] || [ "$in_tests" != 0 ] || [ "$unread" != 0 ]; then exit 1; fi
+ exit 0

@@ -275,3 +275,70 @@ declaration record of a pointer TYPE. Reader: not seen.
 
 For the lead: two derivations decide four samples. R3's **D** decides e7 (and stands behind e12 already); the
 reading of `::` in a square decides 09.
+
+## 4. Three open causes of the random sources (helper's RANDOM-CLASSES.md), asked by the lead
+
+Paper only, as above. `G` line numbers are those of `html/LMX_grammar.en.md`.
+
+### Cause 5, «a deeper line is a group of its own» (8 pairs, family 9): the generator is wrong
+
+The source of the family is written with a line ending chosen at random for each line: LF, a lone CR, or CR LF
+(`parser_random.lm2:199-208`). The grammar: «A line ends with LF; CR is ignored» (`G:1157`). A lone CR ends no line.
+**D.** Where the line `n:` ends with a lone CR, the source is `n:` and `    b` on ONE line, a short form with the
+inline tail `b`, and `    c` is a deeper line after it. Then: «When vertical children follow an inline tail, entering
+and leaving their level creates a separate Structure field. Those fields are not merged into the inline tail»
+(`G:347`). That is the graph the Reader gives:
+
+```text
+frame head="n" body=structure fields=2
+  atom "b"
+  structure fields=1
+    atom "c"
+```
+
+The Reader is right; the generator's comment «7.1: LF, CR and CRLF line endings are retained as written» is not
+the sentence. To confirm without me: in each of the 8 pairs the byte after `n:` is 0x0D with no 0x0A after it. The
+mend is the generator's: only LF and CR LF end a line; a lone CR may stay in the sources as a byte that is ignored,
+with the expectation written for the lines it joins. Where all the endings are LF or CR LF, the body is the two
+fields `b` and `c` (`G:453`: «K → K | Continue with a sibling»), and a pair that differs there would be fifth's.
+
+### Cause 4, an index suffix after a call (`e()[…]`): the generator is wrong; the head's name follows the pattern
+
+«The same rule applies after `)` and `]`. In `f(a)[i]` the index selects an element of the call result» (`G:503`).
+So the call and the square are one operation, not two fields; the Reader is right, and the shape is the accepted
+`index_on_call`:
+
+```text
+frame head="var[]" body=structure fields=1+n     the indexed expression, then the n fields of the square
+```
+
+The name `var[]`: no sentence gives it. **D.** It follows the pattern of `G:743`: «A sign that has a prefix and a
+postfix form with one operand takes the name of its form as the head: `++var`, `var++`, `--var` and `var--` … and
+`var@` for the postfix dereference». An index after an expression that is no plain name is a postfix form of that
+kind; after a plain name the head is the name with its bracket, `arr[` (`G:501`). A name that follows from a rule
+is ours; the documents should still say it. Proposed for `docs/spec/LMX_grammar`, both editions, after the sentence
+on `var@`: «An index suffix after an expression that is not a plain name has the head `var[]`: the indexed
+expression is its first field, the fields of the square follow.»
+
+### Cause 7, `matrix :[]`: the Reader is right in content
+
+Helper's doubt was that the space before the colon makes it an atom. The single form is exactly this spelling: «In
+a single declaration `:TYPE` adjoins the type and is separated from the name and value» (`G:1134`), and the grammar
+names the very case: «just as `value :[]` has a symbolic head» (`G:497`). So it declares `matrix` with the head `[]`.
+**D, the print.** No sentence makes `[]` alone a complete TYPE (it names no element), so the declaration is not a
+record and stays as written, its head printed as its parts, the way the accepted `grouped_type_heads` prints
+`array :[](R)Model`:
+
+```text
+frame head="matrix" body=structure fields=2
+  atom ":"
+  Square structure fields=0
+```
+
+The generator's `frame head="[]"` with the name alone is the print of a finished record, which this is not.
+
+### Cause 6, `value :int, other :int` (to confirm): confirmed, the Reader is right
+
+Two declarations, each `frame head="int"` with its name alone: the comma ends the first (`G:412`; the EBNF,
+`single_declaration ::= name … ":" type_head [ … expression ]`, `G:1467-1468`). A TYPE shared by several names is
+the group form: «In `int: a b c := 1` all three names have type `int`» (`G:848`).

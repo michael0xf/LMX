@@ -572,6 +572,43 @@ Reader:
             behind :int Reader\text_index_stop_to_int\glued_before(state\text list\opened stop)
             ahead :int Reader\text_index_stop_to_int\glued_after(state\text at + 1U stop)
             ops :@OperationList below\ops
+            # with arguments, the operation takes behind its operands `args := (cells)` and then each setting
+            if: list\args != 0
+                cells :@KernelLmx list\cells
+                settings :@KernelLmx 0
+                if: list\args = 1
+                    cells := Reader\state_list_to_ref_lmx\made(state list)
+                else:
+                    settings := Reader\state_list_to_ref_lmx\made(state list)
+                    if: settings = 0
+                        return: 1
+                if: cells = 0
+                    return: 1
+                text :@char state\text
+                state\text := "args"
+                word :@byte Reader\state_at_past_to_ref_byte\value(state 0U 4U)
+                state\text := text
+                count :size_t 1U
+                if: settings != 0
+                    count := 1U + length(settings)
+                assign :@KernelLmx Names\arena_bytes_count\intern(state\arena ":=" 2U)
+                frame :@KernelLmx Operations\list_name_count_to_ref_lmx\make(ops assign 2U)
+                taken :@KernelLmx Graph\arena_parent_count\create(state\arena 0 count)
+                if: word = 0 || assign = 0 || frame = 0 || taken = 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                pair :@@ (cast: (@@) frame\storage)
+                pair[0] := (cast: (@) word)
+                pair[1] := (cast: (@) cells)
+                cells\parent := frame
+                into :@@ (cast: (@@) taken\storage)
+                into[0] := (cast: (@) frame)
+                if: settings != 0
+                    from :@@ (cast: (@@) settings\storage)
+                    k :size_t 0U
+                    while: k < length(settings)
+                        into[1U + k] := from[k]
+                        k := k + 1U
+                ops\appended := taken
             # behind a depth group, whatever is glued, it is the operation of the modifier: of two where an operand stands before the dot, of one where none does
             if: ops\depth != 0
                 behind := 0
@@ -1568,7 +1605,8 @@ Reader:
         # follows the type»): spaced from a complete value, a word that is no operator of the table, a literal, a group, a square or an @, with no operator waiting
         another_value:
             list :@ReadList state\open
-            if: list\kind != Reader\kind\body || list\declared = 0 || list\line != state\line || at = 0U || list\ops\last = 0 || list\ops\waiting != 0 || list\ops\holder != 0
+            # (the value may be an operation, `x :int 1 + a 5`: complete where no sign of it waits)
+            if: list\kind != Reader\kind\body || list\declared = 0 || list\line != state\line || at = 0U || list\ops\last = 0 || list\ops\waiting != 0
                 return: 0
             if: Text\value\is_horizontal_space(state\text[at - 1U]) = 0
                 return: 0
@@ -1600,8 +1638,71 @@ Reader:
             if: state\text[begin] = '-' && begin + 1U < end
                 begin := begin + 1U
             return: (cast: (int) (begin < end && Text\value\is_decimal_digit(state\text[begin]) != 0))
+        # 1 where the [ at `at` opens a matrix operation with arguments written `[op: args]`, 2 where `[op(args)]`, 0 otherwise (LMX_grammar 5.7): the sign is one of the
+        # table, and the square stands where a sign does (a left operand before it or, for the colon form, the operand glued behind it); elsewhere it is what it was
+        argued:
+            text :@char state\text
+            if: at + 2U >= stop || text[at] != '[' || Text\value\is_sign(text[at + 1U]) = 0 || text[at + 1U] = '.'
+                return: 0
+            sign_end :size_t Scan\text_end_index_start_to_size_t\scan_registry_compact_atom_piece(text stop at + 1U)
+            if: sign_end <= at + 1U || sign_end >= stop
+                return: 0
+            form :int 0
+            if: text[sign_end] = ':' && (sign_end + 1U >= stop || (text[sign_end + 1U] != ':' && text[sign_end + 1U] != '='))
+                form := 1
+            if: text[sign_end] = '('
+                form := 2
+            if: form = 0
+                return: 0
+            size_t: width := sign_end - at + 1U
+            spelled :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch width 1U))
+            if: spelled = 0
+                return: 0
+            spelled[0] := '['
+            Memory\destination_source_count\copy(spelled + 1U text + at + 1U width - 2U)
+            spelled[width - 1U] := ']'
+            key :@KernelLmx Names\arena_bytes_count\intern(state\arena spelled width)
+            if: key = 0 || Operations\list_name_to_ref_sign\row(state\open\ops key) = 0
+                return: 0
+            shut_at :size_t Reader\state_at_stop_to_size_t\closer(state at stop)
+            if: shut_at >= stop
+                return: 0
+            behind :int Reader\text_index_stop_to_int\glued_before(text at stop)
+            ahead :int Reader\text_index_stop_to_int\glued_after(text shut_at + 1U stop)
+            ops :@OperationList state\open\ops
+            # behind a depth group it is the operation of the modifier
+            if: ops\depth != 0
+                return: form
+            if: behind = 0 && ahead = 0 && ops\last != 0 && ops\waiting = 0
+                return: form
+            if: form = 1 && behind = 0 && ahead != 0
+                return: form
+            return: 0
         # what stands at the position: a bracket, a closer, a separator, or a piece
         element:
+            # the ) of `[op(args)]` ends the list of arguments, which its ] then closes
+            if: state\open\skip != 0U && at = state\open\skip
+                state\at := at + 1U
+                return: 0
+            if: state\open\args != 0
+                first :char state\text[at]
+                # the `;` ends the arguments; what follows is read as any field, a setting an ordinary named actual
+                if: first = ';' && state\open\args = 1
+                    state\open\cells := Reader\state_list_to_ref_lmx\made(state state\open)
+                    if: state\open\cells = 0
+                        return: 1
+                    # (made has released the list's operations)
+                    state\open\ops := Operations\list_to_ref_list\fresh(state\template)
+                    if: state\open\ops = 0
+                        return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                    state\open\args := 2
+                    state\at := at + 1U
+                    return: 0
+                # inside the list every sign is a cell and nothing is grouped (the sign of a link describes coordinates, TENSOR_EXPRESSIONS)
+                if: state\open\args = 1 && Text\value\is_sign(first) != 0 && first != '.' && first != '\\' && !(first = '-' && at + 1U < stop && Text\value\is_decimal_digit(state\text[at + 1U]) != 0)
+                    cell_end :size_t Scan\text_end_index_start_to_size_t\scan_registry_compact_atom_piece(state\text stop at)
+                    state\at := cell_end
+                    return: Reader\state_at_past_to_int\word(state at cell_end)
             # a single declaration has one value: a new value where one stands ends it, and begins the next field of the list the declaration stands in
             while: another_value() != 0
                 if: Reader\state_list_to_int\close(state state\open) != 0
@@ -1620,7 +1721,8 @@ Reader:
                     return: Reader\state_at_past_to_int\word(state at past)
             # a composite TYPE head (a chain of squares, @ and their groups, then perhaps its base; LMX_grammar 4.2, 5.2, 5.3) that nothing is glued before: the head of a
             # Frame where a colon follows it, the call of a head where one prefix has one group and no base (`[](name)`), and elsewhere, where it is a TYPE, one value, the Structure of its parts
-            if: (c = '[' || c = '@') && state\open\square != 1 && Reader\text_index_stop_to_int\glued_before(state\text at stop) = 0
+            # (a matrix operation with its arguments, `[+: 1:]A`, is no TYPE)
+            if: (c = '[' || c = '@') && state\open\square != 1 && Reader\text_index_stop_to_int\glued_before(state\text at stop) = 0 && argued() = 0
                 size_t: squares := 0U, marks := 0U, groups := 0U, base := 0U
                 chain_end :size_t Reader\state_at_stop_squares_marks_groups_base_to_size_t\chain(state at stop @squares @marks @groups @base)
                 if: chain_end > at
@@ -1752,10 +1854,12 @@ Reader:
             # a square operation: a [ that a sign of the table of matrix operations follows (`[*]`, `[+: 1:]`, `[-]`), the sign ending at the closer, at a glued (, or at a glued colon
             # that is no `::` or `:=`; the square takes the key of the table for it (`[*]`) as its head
             square :int 0
+            # (asked here, where the list that would take the operation is still on top)
+            form :int argued()
             if: text[at] = '[' && at + 1U < stop && Text\value\is_sign(text[at + 1U]) != 0 && text[at + 1U] != '.'
                 sign_end :size_t Scan\text_end_index_start_to_size_t\scan_registry_compact_atom_piece(text stop at + 1U)
                 # only the bare `[op]` is written: the forms with arguments (`[op: args]`, `[op(args)]`) are not written yet, so they keep their refusal (LMX_grammar 5.7)
-                if: sign_end > at + 1U && sign_end < stop && text[sign_end] = ']'
+                if: sign_end > at + 1U && sign_end < stop && (text[sign_end] = ']' || form != 0)
                     size_t: width := sign_end - at + 1U
                     spelled :@char (cast: (@char) Memory\count_size\allocate(width 1U))
                     if: spelled = 0
@@ -1793,6 +1897,14 @@ Reader:
             list\closer := closing
             list\opened := at
             list\square := square
+            # the list of arguments begins behind the sign: its `:`, or the ( whose ) is passed over when it is reached
+            begin :size_t (at + 1U)
+            if: square = 1 && closing = ']' && form != 0
+                list\args := 1
+                signs_end :size_t Scan\text_end_index_start_to_size_t\scan_registry_compact_atom_piece(text stop at + 1U)
+                if: text[signs_end] = '('
+                    list\skip := Reader\state_at_stop_to_size_t\closer(state signs_end stop)
+                begin := signs_end + 1U
             if: closing = '}'
                 list\outer_columns := state\columns
                 list\outer_count := state\column_count
@@ -1815,7 +1927,7 @@ Reader:
                 k := k - 1U
             if: closing = '}' && (k = 0U || Text\value\is_line_break(text[k - 1U]) != 0)
                 list\tail := 1
-            state\at := at + 1U
+            state\at := begin
             return: 0
         # A ) or a ] or a }: the short forms open on this line close with it, then the bracket it closes, which must be the one on top; a closer that matches none is refused 33
         # at its place (the old reader's code, in a head position, in a list and at the end of an item alike). A ] that ends a Square while a ( stands open inside it leaves the Square
@@ -2556,12 +2668,12 @@ Reader:
                 k := k + 1U
             if: k >= stop || Text\value\is_line_break(text[k]) != 0
                 return: 0
-            # of the squares only a bare `[op]` is an operation
+            # of the squares a matrix operation is one, bare or with its arguments
             if: text[k] = '['
                 if: k + 1U >= stop || Text\value\is_sign(text[k + 1U]) = 0
                     return: 0
                 closed :size_t Scan\text_end_index_start_to_size_t\scan_registry_compact_atom_piece(text stop k + 1U)
-                return: (cast: (int) (closed < stop && text[closed] = ']'))
+                return: (cast: (int) (closed < stop && (text[closed] = ']' || text[closed] = ':' || text[closed] = '(')))
             if: Scan\character\is_word_start_byte(text[k]) != 0
                 while: k < stop && (Text\value\is_word_byte(text[k]) != 0 || text[k] = '.')
                     k := k + 1U
@@ -2696,7 +2808,7 @@ Reader:
                 state\at := past + 1U
                 return: 0
             # in an operation square nothing heads a Frame: the operand and the colon are atoms
-            if: next = ':' && (past + 1U >= stop || (text[past + 1U] != ':' && text[past + 1U] != '=')) && state\open\square != 1
+            if: next = ':' && (past + 1U >= stop || (text[past + 1U] != ':' && text[past + 1U] != '=')) && (state\open\square != 1 || state\open\args = 1)
                 parent :int state\open\square
                 if: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\body spelled state\open\level + 1U) = 0
                     return: 1

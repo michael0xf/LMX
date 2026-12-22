@@ -167,6 +167,11 @@ Writer:
                     passed := state\forms + (state\count - 1U)
                     passed\written := passed\written + 1U
                     continue
+                # a matrix operation with arguments is written in the order of its source, the list between the operands, and the walk does not go into it
+                if: step = GraphWalk\step\begin && state\walk\kind = Printer\field\frame && Writer\arena_node_name_to_int\argued(state\page\arena state\walk\place state\walk\name) != 0
+                    GraphWalk\walk\skip(state\walk)
+                    Writer\state\leaf(state)
+                    continue
                 # a glued TYPE as a value is written by its name, side by side as the Reader reads it: the walk does not go into it
                 if: step = GraphWalk\step\begin && state\walk\kind = Printer\field\composite
                     GraphWalk\walk\skip(state\walk)
@@ -197,6 +202,11 @@ Writer:
             walk\kind := Printer\arena_place\field(arena walk\slot)
             walk\value := (cast: (@byte) inner)
             walk\type := Records\value\type_of(walk\value)
+            # a matrix operation with arguments under a depth is written whole, the depth before its square
+            if: walk\kind = Printer\field\frame && Writer\arena_node_name_to_int\argued(arena inner walk\name) != 0
+                state\pending := cells
+                Writer\state\leaf(state)
+                return
             if: walk\kind != Printer\field\frame || walk\type != walk\structure || GraphWalk\walk_count_structure\push(walk 16U inner) = 0
                 state\page\failed := Writer\failure\kind
                 return
@@ -839,12 +849,127 @@ Writer:
                 form\outer := 0
                 form\stopped := 0
     ---
+    arena_node_name_to_int:
+        arena :@KernelArena
+        node :@KernelLmx
+        name :@KernelLmx
+        return: int
+        # where the arguments stand in the Structure of a square operation, headed `[op]`: its second cell of a binary one, its first of a prefix one; 0 where it has none
+        argued:
+            if: node = 0 || name = 0 || Printer\arena_name\composite(arena name) != 0 || length(name) < 3U || (cast: (@char) name\storage)[0] != '['
+                return: 0
+            cells :@@ (cast: (@@) node\storage)
+            at :size_t 1U
+            while: at <= 2U && at < length(node)
+                if: Printer\arena_place\field(arena cells + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) ":=") != 0
+                    pair :@KernelLmx (cast: (@KernelLmx) cells[at])
+                    held :@@ (cast: (@@) pair\storage)
+                    if: length(pair) = 2U && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena held) "args") != 0
+                        return: (cast: (int) at)
+                at := at + 1U
+            return: 0
+    ---
+    state_node_name:
+        state :@WriterState
+        node :@KernelLmx
+        name :@KernelLmx
+        return: int
+        # `A [op: cells; settings] B`, the prefix form `[op: cells]A`; where brackets were written the graph has a group, so none is added
+        matrix:
+            arena :@KernelArena state\page\arena
+            at :size_t (cast: (size_t) Writer\arena_node_name_to_int\argued(arena node name))
+            cells :@@ (cast: (@@) node\storage)
+            pair :@KernelLmx (cast: (@KernelLmx) cells[at])
+            held :@@ (cast: (@@) pair\storage)
+            listed :@KernelLmx (cast: (@KernelLmx) held[1])
+            if: at = 2U
+                Writer\state_slot_to_int_part\part(state cells + 0U)
+                Printer\state\space(state\page)
+            if: state\pending != 0
+                Writer\state_slot\depth(state state\pending)
+                state\pending := 0
+            Printer\state_bytes_count\write(state\page (cast: (@char) name\storage) length(name) - 1U)
+            Printer\state_word\write(state\page ":")
+            inner :@@ (cast: (@@) listed\storage)
+            k :size_t 0U
+            while: k < length(listed)
+                Printer\state\space(state\page)
+                Writer\state_slot_to_int_part\part(state inner + k)
+                k := k + 1U
+            k := at + 1U
+            while: k < length(node)
+                Printer\state_word\write(state\page ";")
+                Printer\state\space(state\page)
+                Writer\state_slot_to_int_part\part(state cells + k)
+                k := k + 1U
+            Printer\state_word\write(state\page "]")
+            if: at = 2U
+                Printer\state\space(state\page)
+                Writer\state_slot_to_int_part\part(state cells + 1U)
+            else:
+                Writer\state_slot_to_int_part\part(state cells + 0U)
+            return: 0
+    ---
+    state_slot_to_int_part:
+        state :@WriterState
+        slot :@@
+        return: int
+        # one part, written by the walk of a group that holds it alone, the brackets of that group left out
+        part:
+            # a sign atom of the list (`->`, `=`, `:`) is a cell that no word writes: as it stands
+            if: Printer\arena_place\field(state\page\arena slot) = Printer\field\atom
+                word :@KernelLmx Names\arena_slot\lookup(state\page\arena slot)
+                signs_only :size_t 0U
+                if: word != 0
+                    while: signs_only < length(word) && Text\value\is_sign((cast: (@char) word\storage)[signs_only]) != 0
+                        signs_only := signs_only + 1U
+                if: word != 0 && signs_only != 0U && signs_only = length(word)
+                    Printer\state_bytes_count\write(state\page (cast: (@char) word\storage) length(word))
+                    return: 0
+            one :@KernelLmx Graph\arena_parent_count\create(state\page\arena 0 1U)
+            root :@KernelLmx Graph\arena_parent_count\create(state\page\arena 0 1U)
+            if: one = 0 || root = 0
+                state\page\failed := Writer\failure\memory
+                return: 1
+            into :@@ (cast: (@@) one\storage)
+            into[0] := slot@
+            top :@@ (cast: (@@) root\storage)
+            top[0] := (cast: (@) one)
+            text :@KernelLmx 0
+            place :@KernelLmx 0
+            failed :int Writer\arena_list\write(state\page\arena root state\signs @text @place)
+            if: failed != 0 || text = 0
+                state\page\failed := failed
+                return: 1
+            bytes :@char (cast: (@char) text\storage)
+            count :size_t length(text)
+            while: count != 0U && bytes[count - 1U] = '\n'
+                count := count - 1U
+            if: count >= 2U && bytes[0] = '(' && bytes[count - 1U] = ')'
+                bytes := bytes + 1U
+                count := count - 2U
+            Printer\state_bytes_count\write(state\page bytes count)
+            return: 0
+    ---
     state_name:
         state :@WriterState
         name :@KernelLmx
         # the name of a cell as the Reader reads it back: a composite one by its parts side by side, by the job of parts of the printer on the page of the writer
         written:
             if: Printer\arena_name\composite(state\page\arena name) != 0
+                # a composite that holds a matrix operation with arguments is written by the parts, each by the Writer: the Printer knows no arguments
+                if: Writer\arena_list_to_int\argued_within(state\page\arena name) > 0
+                    parts :@@ (cast: (@@) name\storage)
+                    k :size_t 0U
+                    while: k < length(name)
+                        kind :int Printer\arena_place\field(state\page\arena parts + k)
+                        if: kind = Printer\field\atom || kind = Printer\field\literal
+                            word :@KernelLmx Names\arena_slot\lookup(state\page\arena parts + k)
+                            Printer\state_bytes_count\write(state\page (cast: (@char) word\storage) length(word))
+                        else:
+                            Writer\state_slot_to_int_part\part(state parts + k)
+                        k := k + 1U
+                    return
                 Printer\state_name_column\written(state\page name state\page\column)
                 Printer\state\run(state\page)
                 return
@@ -885,6 +1010,9 @@ Writer:
                 return
             if: kind = Printer\field\composite
                 Writer\state_name\written(state state\walk\name)
+                return
+            if: kind = Printer\field\frame && Writer\arena_node_name_to_int\argued(arena state\walk\place state\walk\name) != 0
+                Writer\state_node_name\matrix(state state\walk\place state\walk\name)
                 return
             if: kind = Printer\field\literal
                 if: Writer\arena_name_to_int\numeral(arena state\walk\name) != 0
@@ -1068,6 +1196,22 @@ Writer:
                 if: step = GraphWalk\step\begin && walk\kind = Printer\field\string_mark
                     # the tree of a mark inside a string is no comment of the form
                     GraphWalk\walk\skip(walk)
+                step := GraphWalk\walk_to_int\step(walk)
+            if: step = GraphWalk\step\short
+                answer := -1
+            GraphWalk\walk\close(walk)
+            return: answer
+        # 1 where a matrix operation with arguments stands in a Structure or under it; -1 where memory is short
+        argued_within:
+            walk :@GraphWalkState GraphWalk\arena_structure\open(arena list)
+            if: walk = 0
+                return: -1
+            answer :int 0
+            step :int GraphWalk\walk_to_int\step(walk)
+            while: step != GraphWalk\step\over && step != GraphWalk\step\short
+                if: step = GraphWalk\step\begin && walk\kind = Printer\field\frame && Writer\arena_node_name_to_int\argued(arena walk\place walk\name) != 0
+                    answer := 1
+                    break
                 step := GraphWalk\walk_to_int\step(walk)
             if: step = GraphWalk\step\short
                 answer := -1

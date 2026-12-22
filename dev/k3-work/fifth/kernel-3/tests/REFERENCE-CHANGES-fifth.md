@@ -186,3 +186,16 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
 
 - `char@: x` heads `char@` as `@char` does; the Writer writes it with the colon. `p@ := 1` and `char@ x` stay the operations. Own cases: two. A quoted text takes no
   suffix at all (:1116).
+
+## V13: a matrix operation with arguments (READER-FORMS 9; LMX_grammar 5.7)
+
+- `A [op: cells; settings] B`, `[op: cells]A`, `[op(cells)]`: the operation `[op]` of its operands, then `args := (cells as written)`, then the settings. Inside the list
+  every sign is a cell and nothing is grouped. It is an operation where the square stands as a sign: a left operand before it, or (the colon form) the operand glued
+  behind it, or behind a depth group; `[-(1 / 0)]int` stays a TYPE and `[-(a)]` alone a square. Named forms `[lo(1:0)]` are the graph builder's, not the Reader's.
+- The Writer writes it in the source's order, and a composite head that holds one by the parts. printer-known.lmx: the `[+: …]` entry left. Own cases: twelve.
+- The `(…)` form as a prefix, `[op(1:0)]A`, is not an operation here (it is the TYPE extent's shape).
+
+## A single declaration has one value, an operation too (LMX_grammar :834-836, EBNF :1467-1468)
+
+- `x :int 1 + a 5` kept `5` inside the declaration: a new value ended it only where the value was no operation. `x`, its one value, then the next field now; `x :[] @int 5`
+  (helper's case) with it. Own cases: three.

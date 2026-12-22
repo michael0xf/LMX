@@ -1,27 +1,22 @@
 # tests/pair-refused.lm2: the refusals of the Reader in the pair test, held by the check of pair (pair.lm2, refused_final).
 # An ordinary LMX source, read by the Reader like any other source; the check walks the graph of its two tables.
 # sources: the sources of tests/pair-sources.txt that the Reader refuses, by their number (the marker count of the file), with the code and the message.
-# A code 99 there waits for the answer of fifth (dev/k3-work/haiku/PAIR-SOURCES-99-20261222.md): it is read or refused by name, then this row changes.
+# The forms of the code 99 (fifth, section 13 of READER-FORMS, on main 2b150b712) are written and read: the rows that the Reader refused with 99 leave the list.
 # kinds: the refusals of tests/pair-corpus.txt by their message, with the code and the count that the run must find, and one sentence for each kind.
 # A kind whose count changes, a message that no kind holds, or a code that differs from the kind is red. Mix refusals are one kind (the writer).
 pair_refused:
     sources:
         columns: number code message
         rows:
-            ("22" "99" "form not written yet: a question mark or a colon glued to what is next to it")
             ("41" "18" "missing separator")
             ("42" "18" "missing separator")
             ("51" "18" "missing separator")
             ("53" "6" "unexpected character in field list")
-            ("54" "99" "form not written yet: a question mark or a colon glued to what is next to it")
-            ("57" "99" "form not written yet: a question mark or a colon glued to what is next to it")
             ("61" "207" "an expression that the rules of the operations refuse")
             ("62" "207" "an expression that the rules of the operations refuse")
             ("63" "201" "a question mark without its colon")
             ("71" "18" "missing separator")
-            ("72" "99" "form not written yet: a bracket glued to what is no word")
             ("73" "18" "missing separator")
-            ("79" "99" "form not written yet: a question mark or a colon glued to what is next to it")
             ("104" "34" "a depth dot with its group and no operation after it")
     kinds:
         columns: message code count sentence
@@ -53,10 +48,6 @@ pair_refused:
             ("unmatched closing parenthesis" "33" "13" "A closing parenthesis has no open parenthesis before it (code 33).")
             ("a depth dot with its group and no operation after it" "34" "23" "A depth dot with its group stands at the end of an expression with no operation after it, so it modifies nothing (code 34).")
             ("a mark glued to what is no word" "34" "1" "A Mix mark is glued to something that is not a word, so no form takes it (code 34).")
-            ("form not written yet: a bracket glued to what is no word" "99" "3" "The Reader does not write yet a bracket glued to what is not a word; the parser set reads such a form (code 99).")
-            ("form not written yet: a declaration whose TYPE does not begin with a word" "99" "4" "The Reader does not write yet a declaration whose TYPE does not begin with a word (code 99).")
-            ("form not written yet: a declaration whose TYPE is a path that goes on in another form" "99" "1" "The Reader does not write yet a declaration whose TYPE is a path that goes on in another form (code 99).")
-            ("form not written yet: an @ glued on both sides" "99" "1" "The Reader does not write yet an @ glued on both sides of a word (code 99).")
             ("a question mark without its colon" "201" "5" "A question mark stands without its colon, so the conditional has no second part (code 201).")
             ("the first branch of a conditional is absent" "203" "1" "The first branch of a conditional is absent (code 203).")
             ("the second branch of a conditional is absent" "204" "2" "The second branch of a conditional is absent (code 204).")

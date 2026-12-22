@@ -1072,7 +1072,7 @@ probe:
         @@int: deeper := pp, deeper + a
 list code
   (+ deeper<@@int> a<int>)<@@int>
-== name_block_in_the_own_list_and_a_name_of_the_data_are_ambiguous 654 27
+== name_block_in_the_own_list_and_a_name_of_the_data_are_ambiguous 654 81
 Rec:
     m :int 1
     wide :long 2L
@@ -1117,8 +1117,8 @@ probe:
     run:
         int: n := 5, n + 1
 list code
-  nyw refused B5
-== name_block_in_the_own_list_and_a_declaration_of_the_list_are_ambiguous 671 27
+  nyw the name is declared more than once at this level; write (i)name
+== name_block_in_the_own_list_and_a_declaration_of_the_list_are_ambiguous 671 81
 Rec:
     m :int 1
     wide :long 2L
@@ -1164,8 +1164,8 @@ probe:
         v :int 1
         int: v := 5, v + 1
 list code
-  nyw refused B5
-== name_block_of_an_unknown_structure_in_the_own_list_and_a_name_of_the_data_are_ambiguous 655 27
+  nyw the name is declared more than once at this level; write (i)name
+== name_block_of_an_unknown_structure_in_the_own_list_and_a_name_of_the_data_are_ambiguous 655 81
 Rec:
     m :int 1
     wide :long 2L
@@ -1210,7 +1210,7 @@ probe:
     run:
         @Rec: n := q, n + 1
 list code
-  nyw refused B5
+  nyw the name is declared more than once at this level; write (i)name
 == name_block_of_a_user_structure_pointer_in_a_nested_list_shadows_and_is_known 673 37
 Rec:
     m :int 1
@@ -1258,7 +1258,7 @@ probe:
             @Rec: n := q, n + 1
 list code
   (+ n<@Rec> 1<int>)<@Rec>
-== name_block_in_a_nested_list_and_a_declaration_of_that_list_are_ambiguous 693 27
+== name_block_in_a_nested_list_and_a_declaration_of_that_list_are_ambiguous 693 81
 Rec:
     m :int 1
     wide :long 2L
@@ -1305,7 +1305,7 @@ probe:
             v :int 1
             int: v := 5, v + 1
 list code
-  nyw refused B5
+  nyw the name is declared more than once at this level; write (i)name
 == assignment_of_a_floating_number_to_a_float_place_is_read_as_a_float 644 72
 Rec:
     m :int 1
@@ -5990,7 +5990,7 @@ probe:
 list code
   (\ q<@Rec> m<int>)<int>
 text lm_s\formal_19\m
-== name_that_two_imports_expose_is_ambiguous 694 27
+== name_that_two_imports_expose_is_ambiguous 694 81
 Lay:
     Rec:
         m :int 1
@@ -6039,7 +6039,7 @@ probe:
     run:
         q\m
 list code
-  nyw refused B5
+  nyw the name is declared more than once at this level; write (i)name
 == structure_of_the_method_level_shadows_the_root_one 665 58
 Rec:
     m :int 1
@@ -6508,7 +6508,7 @@ probe:
         0 ? a : r
 list code
   r<double>
-== refuse_two_declarations_at_one_level 680 27
+== refuse_two_declarations_at_one_level 680 81
 Rec:
     m :int 1
     wide :long 2L
@@ -6555,8 +6555,8 @@ probe:
         v :double 2.5
         v + 1
 list code
-  nyw refused B5
-== refuse_data_and_code_declarations_of_one_level 658 27
+  nyw the name is declared more than once at this level; write (i)name
+== refuse_data_and_code_declarations_of_one_level 658 81
 Rec:
     m :int 1
     wide :long 2L
@@ -6602,7 +6602,7 @@ probe:
         n :int 5
         n + 1
 list code
-  nyw refused B5
+  nyw the name is declared more than once at this level; write (i)name
 == array_plus_number_is_not_written_yet 643 22
 Rec:
     m :int 1

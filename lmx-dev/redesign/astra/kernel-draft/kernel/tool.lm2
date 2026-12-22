@@ -425,9 +425,15 @@ Tool:
             if: made = 0
                 return: 10
             answer :@SysCompileFields (cast: (@SysCompileFields) made\storage)
-            if: length(answer\errors) != 0U
+            pending :int (cast: (int) (answer\unwritten != 0 && length(answer\unwritten) != 0U))
+            if: length(answer\errors) != 0U || pending != 0
+                # 11 where a rule refuses the text, 15 where only forms that this kernel does not translate yet stand in it
                 Tool\arena_errors\report(arena answer\errors)
-                return: 11
+                if: pending != 0
+                    Tool\arena_errors\report(arena answer\unwritten)
+                if: length(answer\errors) != 0U
+                    return: 11
+                return: 15
             made_out@ := made
             return: 0
     ---

@@ -1326,3 +1326,42 @@ structure fields=1
       frame head="int" body=structure fields=2
         atom "y"
         atom "2"
+== p0_e7_two_on_a_line 18 157 0
+x :int 5 y :int 6
+structure fields=2
+  frame head="int" body=structure fields=2
+    atom "x"
+    atom "5"
+  frame head="int" body=structure fields=2
+    atom "y"
+    atom "6"
+== p0_e6_no_value_then_one 16 144 0
+x :int
+y :int 6
+structure fields=2
+  frame head="int" body=structure fields=1
+    atom "x"
+  frame head="int" body=structure fields=2
+    atom "y"
+    atom "6"
+== p0_10_suffix_slice 15 140 0
+x: values[-1:]
+structure fields=1
+  frame head="x" body=structure fields=1
+    frame head="values[" body=structure fields=2
+      atom "-1"
+      atom ":"
+== p0_06_colon_number 8 120 0
+x: [:3]
+structure fields=1
+  frame head="x" body=structure fields=1
+    Square structure fields=2
+      atom ":"
+      atom "3"
+== p0_07_colon_name 8 120 0
+x: [:n]
+structure fields=1
+  frame head="x" body=structure fields=1
+    Square structure fields=2
+      atom ":"
+      atom "n"

@@ -89,6 +89,7 @@ Translator:
                 with_c :@SysCompileFields (cast: (@SysCompileFields) made\storage)
                 with_c\c := 0
                 with_c\reads := 0
+                with_c\unwritten := 0
             if: length(held) != 0U
                 if: phase = 1
                     # the diagnostics of the next phase beside those of the walk
@@ -308,6 +309,25 @@ Translator:
             fields\errors := errors
             return: made
     ---
+    # the diagnostics of two Arrays in one, the first's first; 0 where memory is short
+    arena_array_array_to_ref_lmx:
+        arena :@KernelArena
+        first :@KernelLmx
+        second :@KernelLmx
+        return: @KernelLmx
+        joined:
+            head :size_t 0U
+            if: first != 0
+                head := length(first)
+            made :@KernelLmx RuntimeRecords\arena_parent_count\create_array(arena 0 head + length(second))
+            if: made = 0
+                return: 0
+            slots :@@ (cast: (@@) made\storage)
+            if: head != 0U
+                Memory\destination_source_count\copy((cast: (@byte) slots) (cast: (@byte) first\storage) head * sizeof(@))
+            Memory\destination_source_count\copy((cast: (@byte) (slots + head)) (cast: (@byte) second\storage) length(second) * sizeof(@))
+            return: made
+    ---
     # the two operators of sys: the texts of the unit of the entries, then the answer of the phase. 0 where the thread has no
     # arena, no operand was given or memory is short
     arena_entries_to_ref_lmx:
@@ -334,10 +354,29 @@ Translator:
             # THE SEAM with the walk: the arena, the Array of the entries and the two texts in; 0 the two texts are written,
             # 1 the unit is refused and `errors` holds its diagnostics, anything else the walk could not work (no memory)
             reads :@KernelLmx 0
-            walked :int Unit\arena_entries_declarations_methods_errors_to_int\write(arena entries declarations methods @errors @reads)
+            unwritten :@KernelLmx 0
+            walked :int Unit\arena_entries_declarations_methods_errors_to_int\write(arena entries declarations methods @errors @unwritten @reads)
             answer :@KernelLmx 0
             if: walked = 0 || walked = 1
-                answer := Translator\arena_phase_errors_declarations_methods_to_ref_lmx\answer(arena phase errors declarations methods)
+                pending :int (cast: (int) (unwritten != 0 && length(unwritten) != 0U))
+                if: phase = 0 && pending != 0
+                    # translate answers one Array of diagnostics: the forms not written stand in it after the refusals
+                    errors := Translator\arena_array_array_to_ref_lmx\joined(arena errors unwritten)
+                    if: errors = 0
+                        return: 0
+                if: phase = 1 && pending != 0 && (errors = 0 || length(errors) = 0U)
+                    # only forms not written yet: no next phase, no `l1` and no `c`
+                    answer := RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(SysCompileFields) / sizeof(@))
+                    if: answer != 0
+                        empty_fields :@SysCompileFields (cast: (@SysCompileFields) answer\storage)
+                        empty_fields\errors := RuntimeRecords\arena_parent_count\create_array(arena answer 0U)
+                        empty_fields\l1 := 0
+                        empty_fields\c := 0
+                else:
+                    answer := Translator\arena_phase_errors_declarations_methods_to_ref_lmx\answer(arena phase errors declarations methods)
+                if: answer != 0 && phase = 1
+                    with_unwritten :@SysCompileFields (cast: (@SysCompileFields) answer\storage)
+                    with_unwritten\unwritten := unwritten
             # `reads` of compile: an Array with one entry for each read of the graph in the translated text, each an Array of the numbers of its fields from the root down
             if: answer != 0 && phase = 1
                 with_reads :@SysCompileFields (cast: (@SysCompileFields) answer\storage)

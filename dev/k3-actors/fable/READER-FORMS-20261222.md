@@ -620,8 +620,10 @@ All fourteen are readings by the common road; none is a refusal. One rule is use
 **What is a head.** A head is what the EBNF's `head` gives (`G:1438-1446`, `G:1461-1463`): its prefixes, a base
 (a name, an exact name, a quoted text, a sign, a square, a bounded group) and the squares glued to it. A head with
 a group glued, or with a colon right after it, is a Frame, and the complete head is retained (`G:345`, `G:497`).
-A call and the result of a suffix are no heads: a colon after them has «no head on its left» and is an atom
-(`G:1006`).
+A call and the result of a suffix are no heads BEFORE A COLON: a colon after them has «no head on its left» and is
+an atom (`G:1006`). **Corrected the same day:** a GROUP glued behind an item is the call of that item whatever the
+item is, a call among them: the author's text has it, `html/LMX_semantics.en.md` :2148 «Direct `choose(T)(args)`
+invokes the selected target». So `f(x)(y)` is the Frame headed by the call `f(x)` with `y`, and no refusal.
 
 | # | source | reading | the sentence |
 | --- | --- | --- | --- |
@@ -646,3 +648,17 @@ is to correct.
 **Left for after the Reader is closed (Opus's question).** One TYPE behind the colon has two shapes today: `int`[y, 6]
 for a plain word (the Frame of the TYPE, `G:345`) and `y`[`:`, TYPE, 6] for every other TYPE. With the bare `@Word`
 of section 10 it is one question: is it one form in two shapes, and does any consumer need the difference.
+
+## 14. Three codes fifth chose without a sentence, and the head of `(a + b)(1)` (22 December, on Opus's question)
+
+| source | fifth's answer | by the sentences |
+| --- | --- | --- |
+| `f(x)(y)` | `REFUSED 18` | a reading: the Frame headed by the call `f(x)`, body `y`. `html/LMX_semantics.en.md` :2148 «Direct `choose(T)(args)` invokes the selected target where its selection context is already established»; :1823 «a callable pointer can be called». My «a call is no head» of section 13 was too wide and is narrowed there to the colon |
+| `x :a(1)(2) 5` | `REFUSED 207` | a reading: `x` of `:`, that same Frame headed by `a(1)` with `2`, and `5`: a computed TYPE on the common road, as `y :f(2) 5` |
+| `{a} .` | `REFUSED 6` | no branch for the mark: the line is a level marker with a leading mark, and it is read as `.` alone on that line is read, the mark staying in the current block. `G:527` «A line containing only level dots … marks its own level K … Otherwise it separates or closes a section», `G:669` «in dotted notation the dots still determine the level», `G:671` «If a blank line or the document end comes first, they remain in the current block». If a level marker with no parent is refused there, it is that refusal (code 8 of the stream's `refused_delimiter`) at the dot, not 6 |
+
+The head of `(a + b)(1)` printed as `(+(a b))`: right. The group is retained as the head (`G:497`) and its inside
+is built by the common parser like every region; my record's `(a + b)` was a guess of the dump's line. The record
+takes the Reader's print.
+
+By the corrected rule a group glued behind a dereference (`p@(1)`) is a call of what `p` points to, not 18 (**D**).

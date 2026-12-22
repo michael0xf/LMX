@@ -122,6 +122,11 @@ Operations:
             refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "@" Operand\uses\prefix 155 0 160)
             refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "\\" Operand\uses\infix | Operand\uses\prefix 150 0 140)
             refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "++ --" Operand\uses\prefix 150 0 140)
+            # the matrix operator `[op]` is the operator op of the common namespace (docs/spec/TENSOR_EXPRESSIONS.md 5.0: «Матричный оператор — обычный оператор LMX»),
+            # so its row is the row of op: `[*]`, `[/]`, `[%]` as `*`; `[+]` and `[-]` as `+ -` (prefix `[-]A`); `[**]` as `**` (LMX_grammar 5.7)
+            refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "[*] [/] [%]" Operand\uses\infix 110 0 0)
+            refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "[+] [-]" Operand\uses\infix | Operand\uses\prefix 100 0 130)
+            refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "[**]" Operand\uses\infix 131 1 0)
             if: refused != 0
                 Memory\address\free(signs)
                 return: 0

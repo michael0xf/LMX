@@ -320,14 +320,16 @@ ParserOutputCheck:
             return: 0
         names:
             sample :@char "D{ a b < [ 2 ] x > f{ a } < @ [ 2 ] q >{ } }"
-            document :@P0Document Reader\arena_source_count\read(arena sample Memory\text\measure(sample))
-            if: document = 0
+            reading :@P0Document Reader\arena_source_count\read(arena sample Memory\text\measure(sample))
+            if: reading = 0
                 return: 40
-            # the place of the refusal: line 1, column 39, the `>` after `q` (columns count from 1)
-            if: document\code != 207 || document\line != 1U || document\column != 39U
-                Parser\document\close(document)
+            # the refusal: line 1, column 44, the brace that closes `D{`. The `>` after `q` has no right operand before its mark and the bracket
+            # closes (LMX_grammar 730: a binary operation is separated from both operands); the Reader refuses there with 34 ("an operation waits for
+            # its second operand when its bracket or line closes"). Columns count from 1
+            if: reading\code != 34 || reading\line != 1U || reading\column != 44U
+                Parser\document\close(reading)
                 return: 41
-            Parser\document\close(document)
+            Parser\document\close(reading)
             return: 0
         # P0 keeps glued pointer words as one canonical name per slot; the
         # spaced form is separate, and a square remains a composite head. A single

@@ -735,10 +735,10 @@ tests/parser/current/string_mark_triple_multiline.lmxstructure fields=1
 tests/parser/current/string_mark_block.lmxstructure fields=2
   frame head="doc" body=structure fields=1
     atom ""alpha {m: 1} beta\n{) {z}""
-      MIX at 9 structure fields=1
+      MIX at 6 structure fields=1
         frame head="m" body=structure fields=1
           atom "1"
-      MIX at 24 structure fields=1
+      MIX at 21 structure fields=1
         atom "z"
   frame head="end" body=structure fields=1
     atom "doc"

@@ -1,0 +1,77 @@
+include: "<stddef.h>"
+
+# coder: the comparer of the tool on TYPEs of two arenas, GraphToolTypes\check. A TYPE is compared as a TYPE wherever it stands, the
+# target of a pointer TYPE or a cell, never by its bytes, which are addresses of its own arena. 0 where the four answers are as said.
+GraphToolTypes:
+    import: @layout
+    return: int
+    check:
+        one :@KernelArena Arena\chunk_size\create(4096U)
+        two :@KernelArena Arena\chunk_size\create(4096U)
+        if: one = 0 || two = 0
+            return: 2
+        if: Types\arena_to_int\start(one) != 0 || Types\arena_to_int\start(two) != 0
+            return: 2
+        # in each arena a pointer TYPE to int, one to char, a pointer TYPE to each, and a null pointer of that
+        near_int :@KernelLmx GraphToolTypes\arena_lmx\pointer(one Types\arena_to_ref_lmx\integer(one))
+        far_int :@KernelLmx GraphToolTypes\arena_lmx\pointer(two Types\arena_to_ref_lmx\integer(two))
+        far_char :@KernelLmx GraphToolTypes\arena_lmx\pointer(two Types\arena_to_ref_lmx\character(two))
+        if: near_int = 0 || far_int = 0 || far_char = 0
+            return: 3
+        near_int_deep :@KernelLmx GraphToolTypes\arena_lmx\pointer(one near_int)
+        far_int_deep :@KernelLmx GraphToolTypes\arena_lmx\pointer(two far_int)
+        far_char_deep :@KernelLmx GraphToolTypes\arena_lmx\pointer(two far_char)
+        if: near_int_deep = 0 || far_int_deep = 0 || far_char_deep = 0
+            return: 3
+        near :@KernelLmx GraphToolTypes\arena_lmx\empty(one near_int_deep)
+        same :@KernelLmx GraphToolTypes\arena_lmx\empty(two far_int_deep)
+        other :@KernelLmx GraphToolTypes\arena_lmx\empty(two far_char_deep)
+        if: near = 0 || same = 0 || other = 0
+            return: 3
+        failed :int 0
+        said :int GraphToolTypes\arena_arena_left_right\alike(one two near same)
+        Platform\text_code\line("a null int@@@ of each arena: alike is 1" said)
+        if: said != 1
+            failed := 1
+        said := GraphToolTypes\arena_arena_left_right\alike(one two near other)
+        Platform\text_code\line("a null int@@@ and a null char@@@: alike is 0" said)
+        if: said != 0
+            failed := 1
+        said := GraphToolTypes\arena_arena_left_right\alike(one two near_int far_int)
+        Platform\text_code\line("the TYPE int@ of each arena, itself compared: alike is 1" said)
+        if: said != 1
+            failed := 1
+        said := GraphToolTypes\arena_arena_left_right\alike(one two near_int far_char)
+        Platform\text_code\line("the TYPE int@ and the TYPE char@: alike is 0" said)
+        if: said != 0
+            failed := 1
+        if: failed = 0
+            Platform\text\line("graph tool types: PASS")
+        c.fflush(c.NULL)
+        return: failed
+    ---
+    arena_lmx:
+        arena :@KernelArena
+        item :@KernelLmx
+        return: @KernelLmx
+        # the pointer TYPE to item, interned by the arena
+        pointer:
+            return: Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\pointer(arena) sizeof(@) sys.alignof(@) item 0 0 0 0)
+        # a null pointer of the TYPE item
+        empty:
+            held :@ 0
+            return: (cast: (@KernelLmx) Records\arena_description_source\write(arena item @held))
+    ---
+    arena_arena_left_right:
+        arena :@KernelArena
+        other :@KernelArena
+        left :@KernelLmx
+        right :@KernelLmx
+        return: int
+        alike:
+            stopped :size_t 0U
+            why :int 0
+            first :@ 0
+            second :@ 0
+            return: GraphTool\arena_left_arena_right\alike(arena other left right @stopped @why @first @second)
+    ---

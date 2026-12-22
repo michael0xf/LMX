@@ -1064,3 +1064,136 @@ x: """a""b"""
 structure fields=1
   frame head="x" body=structure fields=1
     atom ""a\"\"b""
+== block_in_bracket 15 75 0
+f(
+===
+t
+===
+)
+structure fields=1
+  frame head="f" body=structure fields=1
+    atom ""t""
+== block_after_marker_lines 24 90 0
+a
+---
+    x
+===
+t
+===
+y
+structure fields=3
+  atom "a"
+  structure fields=2
+    atom "x"
+    atom ""t""
+  atom "y"
+== block_innermost_head 32 146 0
+x:
+    y:
+        z
+===
+t
+===
+w
+structure fields=2
+  frame head="x" body=structure fields=1
+    frame head="y" body=structure fields=2
+      atom "z"
+      atom ""t""
+  atom "w"
+== block_no_head 18 77 0
+a
+    b
+===
+t
+===
+structure fields=3
+  atom "a"
+  structure fields=1
+    atom "b"
+  atom ""t""
+== block_after_blank 20 86 0
+x:
+    a
+
+===
+t
+===
+structure fields=2
+  frame head="x" body=structure fields=1
+    atom "a"
+  atom ""t""
+== block_word_rule 20 41 0
+===
+x====y ====
+===
+structure fields=1
+  atom ""x====y ===""
+== block_crlf 20 35 0
+===\r
+a\r
+b\r
+===\r
+structure fields=1
+  atom ""a\nb""
+== block_marks_before 17 117 0
+x:
+{m}
+===
+t
+===
+structure fields=1
+  frame head="x" body=structure fields=2
+    MIX structure fields=1
+      atom "m"
+    atom ""t""
+== block_marks_after 17 117 0
+x:
+===
+t
+===
+{m}
+structure fields=1
+  frame head="x" body=structure fields=2
+    atom ""t""
+    MIX structure fields=1
+      atom "m"
+== raw_in_block 28 86 0
+x:
+    a
+***
+c
+
+d
+***
+    b
+structure fields=1
+  frame head="x" body=structure fields=2
+    atom "a"
+    atom "b"
+== raw_in_block_kept 30 106 1
+x:
+    a
+***
+**** c
+***
+    b
+structure fields=1
+  frame head="x" body=structure fields=3
+    atom "a"
+    comment "*** c"
+    atom "b"
+== raw_after_block_marks 27 117 0
+x:
+===
+t
+===
+***
+c
+***
+{m}
+structure fields=1
+  frame head="x" body=structure fields=2
+    atom ""t""
+    MIX structure fields=1
+      atom "m"

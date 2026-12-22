@@ -1,0 +1,119 @@
+# immutable marks: dry run (nothing written), C:/Nyasha_Planet/LMX/lmx-dev/kernel-3/kernel
+
+## mark (91)
+admission.lm2: group Admission, lines 8-683 (no end line: to the last line)
+arena.lm2: group Arena, lines 5-507 (no end line: to the last line)
+array_commit.lm2: group ArrayCommit, lines 5-79 (no end line: to the last line)
+array_snapshot.lm2: group ArraySnapshot, lines 5-98 (no end line: to the last line)
+arrays.lm2: group Arrays, lines 3-384 (no end line: to the last line)
+builder.lm2: group Builder, lines 8-1220
+callback.lm2: group Callback, lines 5-239 (no end line: to the last line)
+calls.lm2: group Calls, lines 1-84 (no end line: to the last line)
+cdoor.lm2: group CDoor, lines 2-20 (no end line: to the last line)
+cdoor_records.lm2: group CDoorRecords, lines 8-22 (no end line: to the last line)
+checkpoint.lm2: group Checkpoint, lines 3-77 (no end line: to the last line)
+child.lm2: group Child, lines 1-211 (no end line: to the last line)
+clock.lm2: group Clock, lines 1-57 (no end line: to the last line)
+collection.lm2: group Collection, lines 5-699 (no end line: to the last line)
+conversion_index.lm2: group ConversionIndex, lines 4-177 (no end line: to the last line)
+conversion_table.lm2: group ConversionTable, lines 12-215 (no end line: to the last line)
+deliver.lm2: group Deliver, lines 1-253 (no end line: to the last line)
+execution_roots.lm2: group ExecutionRoots, lines 1-46 (no end line: to the last line)
+executor.lm2: group Executor, lines 1-432 (no end line: to the last line)
+executor_mail.lm2: group ExecutorMail, lines 5-291 (no end line: to the last line)
+fold.lm2: group Fold, lines 32-566
+frame_types.lm2: group FrameTypes, lines 8-58 (no end line: to the last line)
+graph.lm2: group Graph, lines 3-70 (no end line: to the last line)
+graph_part.lm2: group GraphPart, lines 9-136
+graph_put.lm2: group GraphPut, lines 20-1150 (no end line: to the last line)
+graph_tool.lm2: group GraphTool, lines 14-2464 (no end line: to the last line); texts not touched: quote lines 1157-1167
+graph_transfer.lm2: group GraphTransfer, lines 3-505 (no end line: to the last line)
+graph_walk.lm2: group GraphWalk, lines 6-170 (no end line: to the last line)
+imprint.lm2: group Imprint, lines 1-11 (no end line: to the last line)
+l1_cname.lm2: group L1CName, lines 5-129 (no end line: to the last line)
+l1_emit_decl.lm2: group L1EmitDecl, lines 13-797 (no end line: to the last line)
+l1_emit_expr.lm2: group L1EmitExpr, lines 14-1486 (no end line: to the last line); texts not touched: quote lines 487-1486
+l1_emit_fn.lm2: group L1EmitFn, lines 8-717 (no end line: to the last line)
+l1_emit_header.lm2: group L1EmitHeader, lines 10-398 (no end line: to the last line)
+l1_emit_stmt.lm2: group L1EmitStmt, lines 9-1008 (no end line: to the last line)
+l1_graph.lm2: group L1Graph, lines 8-601 (no end line: to the last line)
+l1_headers.lm2: group L1Headers, lines 7-978 (no end line: to the last line)
+l1_path.lm2: group L1Path, lines 6-90 (no end line: to the last line)
+l1_receivers.lm2: group L1Receivers, lines 10-340 (no end line: to the last line)
+l1_state.lm2: group L1State, lines 6-326 (no end line: to the last line)
+l1_text.lm2: group L1Text, lines 6-381 (no end line: to the last line)
+l1_unit.lm2: group L1Unit, lines 8-101 (no end line: to the last line)
+literal.lm2: group Literal, lines 12-797 (no end line: to the last line); texts not touched: quote lines 209-452; quote lines 514-681
+lower_text.lm2: group LowerOut, lines 7-164 (no end line: to the last line)
+manager.lm2: group Manager, lines 1-179 (no end line: to the last line)
+memory.lm2: group Memory, lines 11-520 (no end line: to the last line)
+message.lm2: group Message, lines 1-171 (no end line: to the last line)
+modifiers.lm2: group Modifiers, lines 5-77 (no end line: to the last line)
+names.lm2: group Names, lines 11-603 (no end line: to the last line)
+numbers.lm2: group Numbers, lines 31-1118
+operand.lm2: group Operand, lines 3-85 (no end line: to the last line)
+operations.lm2: group Operations, lines 17-742 (no end line: to the last line)
+orphan.lm2: group Orphan, lines 1-226 (no end line: to the last line)
+ownership.lm2: group Ownership, lines 1-408 (no end line: to the last line)
+parser_service.lm2: group ParserService, lines 7-225 (no end line: to the last line)
+post.lm2: group Post, lines 4-793 (no end line: to the last line)
+printer.lm2: group Printer, lines 9-1431 (no end line: to the last line); texts not touched: quote lines 1052-1067; quote lines 1072-1431
+process_deadline.lm2: group ProcessDeadline, lines 3-98 (no end line: to the last line)
+reader.lm2: group Reader, lines 12-4028 (no end line: to the last line); texts not touched: quote lines 971-972; quote lines 1434-1435; quote lines 1584-1640; quote lines 1696-1809; quote lines 2329-2491; quote lines 2607-2889; quote lines 2892-3000; quote lines 3004-3028; quote lines 3081-3107; quote lines 3152-3293; quote lines 3432-3759; quote lines 3760-4028
+recipe.lm2: group Recipe, lines 16-100 (no end line: to the last line)
+record_words.lm2: group RecordWords, lines 6-34 (no end line: to the last line)
+records.lm2: group Records, lines 4-305 (no end line: to the last line)
+reparent.lm2: group Reparent, lines 3-501 (no end line: to the last line)
+retention.lm2: group Retention, lines 4-282 (no end line: to the last line)
+running_lane.lm2: group RunningLane, lines 1-73 (no end line: to the last line)
+running_work.lm2: group RunningWork, lines 1-124 (no end line: to the last line)
+runtime_records.lm2: group RuntimeRecords, lines 3-77 (no end line: to the last line)
+scan.lm2: group Scan, lines 8-414 (no end line: to the last line); texts not touched: quote lines 187-191; quote lines 250-332
+schedule.lm2: group Schedule, lines 1-68 (no end line: to the last line)
+service.lm2: group Service, lines 4-322 (no end line: to the last line)
+settle.lm2: group Settle, lines 1-206 (no end line: to the last line)
+source_document.lm2: group Document, lines 5-130
+square_parts.lm2: group SquareParts, lines 5-25
+stub.lm2: group Stub, lines 15-181
+syntax_graph.lm2: group SyntaxGraph, lines 3-89 (no end line: to the last line)
+tables.lm2: group Tables, lines 1-137 (no end line: to the last line)
+target.lm2: group Target, lines 7-20 (no end line: to the last line)
+text.lm2: group Text, lines 7-95 (no end line: to the last line); texts not touched: quote lines 69-95
+thread.lm2: group Thread, lines 1-836 (no end line: to the last line)
+thread_mail.lm2: group ThreadMail, lines 1-146 (no end line: to the last line)
+tool.lm2: group Tool, lines 38-744 (no end line: to the last line)
+translator.lm2: group Translator, lines 21-388 (no end line: to the last line)
+turn.lm2: group Turn, lines 1-71 (no end line: to the last line)
+types.lm2: group Types, lines 5-1670 (no end line: to the last line)
+unit.lm2: group Unit, lines 16-1668 (no end line: to the last line)
+unit_check.lm2: group UnitCheck, lines 7-146 (no end line: to the last line); texts not touched: quote lines 30-76
+unit_declarations.lm2: group UnitDeclarations, lines 5-237 (no end line: to the last line)
+unit_text.lm2: group UnitText, lines 8-54 (no end line: to the last line)
+walk.lm2: group Walk, lines 9-8004; texts not touched: quote lines 2010-2139; quote lines 2778-2790
+walk_text.lm2: group WalkText, lines 6-341 (no end line: to the last line)
+writer.lm2: group Writer, lines 9-1535 (no end line: to the last line); texts not touched: quote lines 749-1148
+
+## already (0)
+
+## refused (1)
+static.lm2: a blank line inside the module at line(s) 1179 closes all levels (html/LMX_grammar :598)
+
+## skipped (6)
+atomic_doors.lm2: no root group (no CamelCase head at level 0)
+l1_platform.lm2: other root head(s): os(lowercase), L1Platform
+layout.lm2: other root head(s): layout(lowercase)
+platform.lm2: other root head(s): os(lowercase), Platform
+sys.lm2: other root head(s): sys(lowercase)
+thread_tls.lm2: other root head(s): tls(lowercase)
+
+## files with texts over several lines (not touched inside): 10
+graph_tool.lm2
+l1_emit_expr.lm2
+literal.lm2
+printer.lm2
+reader.lm2
+scan.lm2
+text.lm2
+unit_check.lm2
+walk.lm2
+writer.lm2

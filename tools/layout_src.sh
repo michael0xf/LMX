@@ -14,7 +14,7 @@ OUT=${2:-}
 [ -e "$OUT" ] && { echo "the out folder is there already: $OUT" >&2; exit 2; }
 
 # the components in the order of the recipe line, each with its files
-COMPONENTS="arena types records names parser graph expression binding translator l1 cdoor interpreter thread"
+COMPONENTS="arena types records names parser graph expression binding translator l1 cdoor thread"
 files_of() {
     case "$1" in
         arena) echo "arena checkpoint ownership tables memory" ;;
@@ -28,7 +28,6 @@ files_of() {
         translator) echo "walk walk_text translator unit unit_check unit_declarations unit_text calls lower_text target sys" ;;
         l1) echo "l1_cname l1_emit_decl l1_emit_expr l1_emit_fn l1_emit_header l1_emit_stmt l1_headers l1_path l1_platform l1_state l1_text l1_unit" ;;
         cdoor) echo "cdoor cdoor_records atomic_doors l1_receivers layout thread_tls callback platform" ;;
-        interpreter) echo "actual_attempt" ;;
         thread) echo "message thread thread_mail post deliver schedule turn executor executor_mail manager running_lane running_work service settle orphan child reparent process_deadline stub execution_roots retention collection graph_transfer clock" ;;
     esac
 }

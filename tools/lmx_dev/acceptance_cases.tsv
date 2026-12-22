@@ -199,3 +199,15 @@ refused_test_zero	refused_test_zero.lm2	TestZero\run	refused:16	a check that ret
 refused_test_no_input	refused_test_no_input.lm2	TestNoInput\run	refused:17	a check with no input cannot take the candidate
 returned_cell	returned_cell.lm2	ReturnedCellCheck\run	0	the collector keeps a cell reached through a place of @int and drops an unreached one
 test_in_data	test_in_data.lm2	CheckRefused\run	3	a check in DATA is run by the build and passes; the program answers its value
+collision_assertions	collision_assertions.lm2	CollisionAssertions\run	0	a definition collision is checked; PASS on f5a8f3aca (haiku, 22 Dec)
+deliver_letter	deliver_letter.lm2	DeliverLetterCheck\run	0	the letter of Deliver; PASS on f5a8f3aca (haiku, 22 Dec)
+enter_array_probe	enter_array_probe.lm2	EnterArrayProbe\run	0	a local Array of the language in the Thread of R0; PASS (coder probe)
+enter_probe	enter_probe.lm2	EnterProbe\run	0	the Thread current in R0 answers its arena; PASS (coder probe)
+losses_return_element	losses_return_element.lm2	LossesReturnElement\run	0	the address of an element of heap storage through a pointer; PASS
+losses	losses.lm2	Losses\run	0	what the source writes is written out or refused with a note, nothing third; PASS
+recipe	recipe.lm2	RecipeCheck\run	0	the fields of a recipe; PASS
+squares	squares.lm2	SquaresCheck\run	0	the extent of an Array TYPE that a head writes; PASS
+thread_methods	thread_methods.lm2	ThreadMethodsCheck\run	0	methods of Thread that the translation shells call; PASS
+repair_graph	repair_graph.lm2	RepairGraphCheck\run	0	contract assertions of the new constructors; a wrong literal gives exit 2 (haiku probe, 22 Dec)
+terra_arena_page_index	terra_arena_page_index.lm2	TerraArenaPageIndexCheck\run	0	page-index control; a wrong literal gives exit 2 (haiku probe, 22 Dec)
+losses_return_no_result	losses_return_no_result.lm2	LossesReturnNoResult\run	refused:11	return: x in a method whose group declares no result is refused (the refusal is the test)

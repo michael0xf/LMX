@@ -1,5 +1,5 @@
-# a `test:` in the DATA of a method that is called: the first translator does not execute it and refuses it aloud (CORE 0.7)
-CheckRefused:
+# the checking method receives an ordinary argument: an expression beside the reference does not make the check invisible (CORE 0.7)
+CheckExpression:
     import: @layout
     positive:
         return: int
@@ -7,7 +7,7 @@ CheckRefused:
             return: 1
     counted:
         value :int 3
-        test: value @CheckRefused\positive
+        test: (value + 1) @CheckExpression\positive
         return: int
         take:
             return: value

@@ -73,3 +73,6 @@ skip_read	skip_read.lm2	SkipRead\run	134	a read of a skipped position ends aloud
 types_arenas	types_arenas.lm2	TypesArenas\run	0	
 test_in_data	test_in_data.lm2	CheckRefused\run	refused:15	a test: in the DATA of a called method is refused (CORE 0.7)
 test_uncalled	test_uncalled.lm2	CheckStored\run	0	a test: in a method nothing calls is stored data
+test_expression	test_expression.lm2	CheckExpression\run	refused:15	a test: with an expression beside its reference is still refused
+test_unreadable	test_unreadable.lm2	CheckUnreadable\run	refused:15	a test Frame that cannot be told from a check is said aloud
+test_data_group	test_data_group.lm2	CheckData\run	0	a group of data named test translates

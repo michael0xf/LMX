@@ -566,42 +566,31 @@ L1EmitExpr:
                 target := (cast: (@KernelLmx) (fields\target)@)
             width :size_t Types\item\bytes(target)
             number :ldouble (cast: (ldouble) 0)
-            limit :int 21
             suffix :@char ""
-            if: width = sizeof(float)
-                single :@float (cast: (@float) value)
-                number := (cast: (ldouble) single@)
-                limit := 9
-                suffix := "f"
+            # the TYPE tells which floating TYPE it is, not its size: ldouble is double on some machines. The digits read back
+            # at the widest mantissa of the TYPE that the kernel knows, whatever the machine that writes
+            bits :int 53
+            if: target = Literal\arena_spelled\system(arena "ldouble")
+                longest :@ldouble (cast: (@ldouble) value)
+                number := longest@
+                suffix := "L"
+                bits := 64
             else:
-                if: width = sizeof(double)
+                if: width = sizeof(float)
+                    single :@float (cast: (@float) value)
+                    number := (cast: (ldouble) single@)
+                    suffix := "f"
+                    bits := 24
+                else:
                     twice :@double (cast: (@double) value)
                     number := (cast: (ldouble) twice@)
-                    limit := 17
-                else:
-                    longest :@ldouble (cast: (@ldouble) value)
-                    number := longest@
-                    suffix := "L"
             buffer :@char (cast: (@char) Memory\count_size\allocate(64U 1U))
             if: buffer = 0
                 return: refusal\refuse(rule\memory(), 0)
-            int:
-                precision := 1
-                exact := 0
-                written := 0
-            while: exact = 0 && precision <= limit
-                written := Memory\buffer_count_precision_value\digits(buffer 63U precision number)
-                if: written < 0 || written >= 63
-                    Memory\address\free(buffer)
-                    return: refusal\refuse(rule\literal(), 0)
-                if: width = sizeof(float)
-                    exact := Memory\text_end_to_float\parse(buffer 0) = (cast: (float) number)
-                else:
-                    if: width = sizeof(double)
-                        exact := Memory\text_end_to_double\parse(buffer 0) = (cast: (double) number)
-                    else:
-                        exact := Memory\text_end_to_ldouble\parse(buffer 0) = number
-                precision := precision + 1
+            written :int Numbers\buffer_count_bits_value_to_int\shortest(buffer 63U bits number)
+            if: written <= 0 || written >= 63
+                Memory\address\free(buffer)
+                return: refusal\refuse(rule\literal(), 0)
             # a point or an exponent marks a floating constant; digits of an integer value get a point
             marked :int 0
             at :size_t 0U

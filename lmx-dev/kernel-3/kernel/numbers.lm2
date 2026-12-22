@@ -648,20 +648,434 @@ Numbers:
         count :size_t
         value :ldouble
         return: int
-        # the fewest digits that read back as the machine value, the rule the printer writes its floating
-        # records by (Printer\state_place_type_hex\floating): the digits of the value at one digit of
-        # precision after another while the parse back does not give it. The length written, or 0 where
-        # nothing read back or the buffer does not hold it
+        # the fewest digits that read back as the machine value of ldouble, the rule the printer writes its floating records by
+        # (Printer\state_place_type_hex\floating). The length written, or 0 where the buffer does not hold it
         machine:
-            precision :int 1
-            while: precision <= 36
-                made :int Memory\buffer_count_precision_value\digits(buffer count precision value)
-                if: made <= 0 || (cast: (size_t) made) >= count
-                    return: 0
-                if: Memory\text_end_to_ldouble\parse(buffer 0) = value
-                    return: made
-                precision := precision + 1
+            return: Numbers\buffer_count_bits_value_to_int\shortest(buffer count 64 value)
+    ---
+    # THE DIGITS OF A FLOATING VALUE, by integer arithmetic alone: no printf and no parse of the machine that writes, so one value is
+    # written the same on every machine (fable_pc, 22 December 2026). A number is taken apart into sign, mantissa and power of
+    # two; the exact decimal of the value and of the two middles to its neighbours are whole numbers in limbs of nine digits.
+    limbs_count_factor_to_size_t:
+        limbs :@uint
+        count :size_t
+        factor :ulonglong
+        return: size_t
+        # limbs times factor (at most 2^31); the new count
+        multiply:
+            carry :ulonglong 0ULL
+            i :size_t 0U
+            while: i < count
+                product :ulonglong (cast: (ulonglong) limbs[i]) * factor + carry
+                limbs[i] := (cast: (uint) (product % 1000000000ULL))
+                carry := product / 1000000000ULL
+                i := i + 1U
+            length :size_t count
+            while: carry != 0ULL
+                limbs[length] := (cast: (uint) (carry % 1000000000ULL))
+                carry := carry / 1000000000ULL
+                length := length + 1U
+            return: length
+    ---
+    limbs_count_value_to_size_t:
+        limbs :@uint
+        count :size_t
+        value :ulonglong
+        return: size_t
+        # the limbs of value; the count
+        take:
+            length :size_t 0U
+            rest :ulonglong value
+            while: rest != 0ULL
+                limbs[length] := (cast: (uint) (rest % 1000000000ULL))
+                rest := rest / 1000000000ULL
+                length := length + 1U
+            return: length
+        # limbs plus value (below 1000000000); the new count
+        add:
+            carry :ulonglong value
+            i :size_t 0U
+            while: carry != 0ULL && i < count
+                sum :ulonglong (cast: (ulonglong) limbs[i]) + carry
+                limbs[i] := (cast: (uint) (sum % 1000000000ULL))
+                carry := sum / 1000000000ULL
+                i := i + 1U
+            length :size_t count
+            if: carry != 0ULL
+                limbs[length] := (cast: (uint) carry)
+                length := length + 1U
+            return: length
+        # limbs minus value (value at most limbs, below 1000000000); the new count
+        subtract:
+            borrow :ulonglong value
+            i :size_t 0U
+            while: borrow != 0ULL && i < count
+                held :ulonglong (cast: (ulonglong) limbs[i])
+                if: held >= borrow
+                    limbs[i] := (cast: (uint) (held - borrow))
+                    borrow := 0ULL
+                else:
+                    limbs[i] := (cast: (uint) (held + 1000000000ULL - borrow))
+                    borrow := 1ULL
+                i := i + 1U
+            length :size_t count
+            while: length != 0U && limbs[length - 1U] = 0U
+                length := length - 1U
+            return: length
+    ---
+    limbs_count_text_to_size_t:
+        limbs :@uint
+        count :size_t
+        text :@char
+        return: size_t
+        # the decimal digits of the whole number, the highest first; their count
+        written:
+            length :size_t 0U
+            i :size_t count
+            while: i != 0U
+                i := i - 1U
+                part :ulonglong (cast: (ulonglong) limbs[i])
+                unit :ulonglong 100000000ULL
+                while: unit != 0ULL
+                    digit :ulonglong (part / unit) % 10ULL
+                    if: length != 0U || digit != 0ULL
+                        text[length] := (cast: (char) (48 + (cast: (int) digit)))
+                        length := length + 1U
+                    unit := unit / 10ULL
+            return: length
+    ---
+    text_length_text_length_to_int:
+        left :@char
+        left_length :size_t
+        right :@char
+        right_length :size_t
+        return: int
+        # -1, 0 or 1 as the whole number of left digits is below, at or above that of right (no leading zeros)
+        compare:
+            if: left_length != right_length
+                if: left_length < right_length
+                    return: -1
+                return: 1
+            i :size_t 0U
+            while: i < left_length
+                if: left[i] != right[i]
+                    if: left[i] < right[i]
+                        return: -1
+                    return: 1
+                i := i + 1U
             return: 0
+    ---
+    value_mantissa_power_to_int:
+        value :ldouble
+        mantissa :@ulonglong
+        power :@int
+        return: int
+        # value = sign * mantissa * 2^power: 0 written and positive, 1 written and negative, 2 an infinity, 3 no number
+        taken:
+            held :ldouble value
+            bytes :@uchar (cast: (@uchar) @held)
+            low :ulonglong 0ULL
+            i :size_t 8U
+            while: i != 0U
+                i := i - 1U
+                low := (low << 8U) | (cast: (ulonglong) bytes[i])
+            if: sizeof(ldouble) > 8U
+                # the x87 extended format: 64 bits of mantissa with its first bit, 15 bits of exponent and the sign
+                top :int (cast: (int) bytes[8]) + 256 * (cast: (int) bytes[9])
+                field :int top & 32767
+                sign :int top >> 15
+                if: field = 32767
+                    if: low << 1U != 0ULL
+                        return: 3
+                    mantissa@ := 0ULL
+                    return: 2 + 2 * sign
+                if: field = 0
+                    field := 1
+                mantissa@ := low
+                power@ := field - 16446
+                return: sign
+            # ldouble is double
+            field_double :int (cast: (int) ((low >> 52U) & 2047ULL))
+            sign_double :int (cast: (int) (low >> 63U))
+            fraction :ulonglong low & 4503599627370495ULL
+            if: field_double = 2047
+                if: fraction != 0ULL
+                    return: 3
+                return: 2 + 2 * sign_double
+            if: field_double = 0
+                mantissa@ := fraction
+                power@ := -1074
+                return: sign_double
+            mantissa@ := fraction | 4503599627370496ULL
+            power@ := field_double - 1075
+            return: sign_double
+    ---
+    buffer_count_bits_value_to_int:
+        buffer :@char
+        count :size_t
+        bits :int
+        value :ldouble
+        return: int
+        # the fewest digits that read back as value at a mantissa of `bits` bits (24, 53 or 64), in the form of C's %g at that
+        # number of digits; the length written, or 0 where the buffer does not hold it or memory is out
+        shortest:
+            mantissa :ulonglong 0ULL
+            power :int 0
+            kind :int Numbers\value_mantissa_power_to_int\taken(value @mantissa @power)
+            if: count < 48U
+                return: 0
+            if: kind = 3
+                buffer[0] := 'n'
+                buffer[1] := 'a'
+                buffer[2] := 'n'
+                buffer[3] := 0
+                return: 3
+            out :size_t 0U
+            if: (kind & 1) != 0 || kind = 4
+                buffer[0] := '-'
+                out := 1U
+            if: kind = 2 || kind = 4
+                buffer[out] := 'i'
+                buffer[out + 1U] := 'n'
+                buffer[out + 2U] := 'f'
+                buffer[out + 3U] := 0
+                return: (cast: (int) out) + 3
+            if: mantissa = 0ULL
+                buffer[out] := '0'
+                buffer[out + 1U] := 0
+                return: (cast: (int) out) + 1
+            lowest :int -16445
+            if: bits = 24
+                lowest := -149
+            if: bits = 53
+                lowest := -1074
+            # the mantissa at its width: the step to the neighbour is then one unit of the last place
+            first :ulonglong 1ULL << (cast: (uint) (bits - 1))
+            # a subnormal value comes normalized from the wider format: its power goes back up to the lowest of the width first
+            while: (power < lowest || (mantissa >> (cast: (uint) (bits - 1))) > 1ULL) && (mantissa & 1ULL) = 0ULL
+                mantissa := mantissa >> 1U
+                power := power + 1
+            while: mantissa < first && power > lowest
+                mantissa := mantissa << 1U
+                power := power - 1
+            even :int ((mantissa & 1ULL) = 0ULL)
+            # below a power of two the neighbour is half as far
+            near_below :int (mantissa = first && power > lowest)
+            @uint: whole := (cast: (@uint) Memory\count_size\allocate(1400U sizeof(uint))), below := (cast: (@uint) Memory\count_size\allocate(1400U sizeof(uint))), above := (cast: (@uint) Memory\count_size\allocate(1400U sizeof(uint)))
+            @char: digits := (cast: (@char) Memory\count_size\allocate(12600U 1U)), low_digits := (cast: (@char) Memory\count_size\allocate(12600U 1U)), high_digits := (cast: (@char) Memory\count_size\allocate(12600U 1U)), round := (cast: (@char) Memory\count_size\allocate(12600U 1U))
+            answer :int 0
+            if: whole != 0 && below != 0 && above != 0 && digits != 0 && low_digits != 0 && high_digits != 0 && round != 0
+                size_t: whole_count := Numbers\limbs_count_value_to_size_t\take(whole 0U mantissa), below_count := 0U, above_count := 0U
+                whole_count := Numbers\limbs_count_factor_to_size_t\multiply(whole whole_count 4ULL)
+                below_count := Numbers\limbs_count_value_to_size_t\take(below 0U mantissa)
+                below_count := Numbers\limbs_count_factor_to_size_t\multiply(below below_count 4ULL)
+                if: near_below != 0
+                    below_count := Numbers\limbs_count_value_to_size_t\subtract(below below_count 1ULL)
+                else:
+                    below_count := Numbers\limbs_count_value_to_size_t\subtract(below below_count 2ULL)
+                above_count := Numbers\limbs_count_value_to_size_t\take(above 0U mantissa)
+                above_count := Numbers\limbs_count_factor_to_size_t\multiply(above above_count 4ULL)
+                above_count := Numbers\limbs_count_value_to_size_t\add(above above_count 2ULL)
+                # to whole numbers of one decimal exponent
+                binary :int power - 2
+                scale :int 0
+                ulonglong: factor := 536870912ULL, one := 2ULL
+                step :int 29
+                turns :int binary
+                if: binary < 0
+                    factor := 1220703125ULL
+                    one := 5ULL
+                    step := 13
+                    turns := 0 - binary
+                    scale := binary
+                while: turns > 0
+                    by :ulonglong factor
+                    if: turns < step
+                        by := 1ULL
+                        k :int 0
+                        while: k < turns
+                            by := by * one
+                            k := k + 1
+                    whole_count := Numbers\limbs_count_factor_to_size_t\multiply(whole whole_count by)
+                    below_count := Numbers\limbs_count_factor_to_size_t\multiply(below below_count by)
+                    above_count := Numbers\limbs_count_factor_to_size_t\multiply(above above_count by)
+                    turns := turns - step
+                length :size_t Numbers\limbs_count_text_to_size_t\written(whole whole_count digits)
+                low_length :size_t Numbers\limbs_count_text_to_size_t\written(below below_count low_digits)
+                high_length :size_t Numbers\limbs_count_text_to_size_t\written(above above_count high_digits)
+                places :int 1
+                while: places <= 40 && answer = 0
+                    size_t: kept := (cast: (size_t) places), full := length, i := 0U
+                    if: kept > length
+                        kept := length
+                    Memory\destination_source_count\copy(round digits kept)
+                    # to even where the rest is a half
+                    up :int 0
+                    if: kept < length
+                        next :int (cast: (int) digits[kept]) - 48
+                        if: next > 5
+                            up := 1
+                        if: next = 5
+                            tail :size_t kept + 1U
+                            while: tail < length && digits[tail] = '0'
+                                tail := tail + 1U
+                            if: tail < length || (((cast: (int) digits[kept - 1U]) - 48) & 1) != 0
+                                up := 1
+                    lead :int (cast: (int) length) + scale - 1
+                    if: up != 0
+                        i := kept
+                        while: i != 0U && round[i - 1U] = '9'
+                            round[i - 1U] := '0'
+                            i := i - 1U
+                        if: i = 0U
+                            round[0] := '1'
+                            lead := lead + 1
+                            full := length + 1U
+                        else:
+                            round[i - 1U] := (cast: (char) ((cast: (int) round[i - 1U]) + 1))
+                    i := kept
+                    while: i < full
+                        round[i] := '0'
+                        i := i + 1U
+                    lower :int Numbers\text_length_text_length_to_int\compare(round full low_digits low_length)
+                    upper :int Numbers\text_length_text_length_to_int\compare(round full high_digits high_length)
+                    if: (lower > 0 || (lower = 0 && even != 0)) && (upper < 0 || (upper = 0 && even != 0))
+                        answer := Numbers\buffer_count_digits_to_int\general(buffer out round kept places lead)
+                    places := places + 1
+            Memory\address\free(whole)
+            Memory\address\free(below)
+            Memory\address\free(above)
+            Memory\address\free(digits)
+            Memory\address\free(low_digits)
+            Memory\address\free(high_digits)
+            Memory\address\free(round)
+            return: answer
+    ---
+    buffer_count_digits_to_int:
+        buffer :@char
+        count :size_t
+        digits :@char
+        length :size_t
+        places :int
+        lead :int
+        return: int
+        # C's %g of the digits, whose first stands at 10^lead, at `places` significant digits, after the count bytes already
+        # written; trailing zeros are left out. The length of the whole
+        general:
+            size_t: out := count, kept := length
+            while: kept > 1U && digits[kept - 1U] = '0'
+                kept := kept - 1U
+            i :size_t 0U
+            if: lead < -4 || lead >= places
+                buffer[out] := digits[0]
+                out := out + 1U
+                if: kept > 1U
+                    buffer[out] := '.'
+                    out := out + 1U
+                    i := 1U
+                    while: i < kept
+                        buffer[out] := digits[i]
+                        out := out + 1U
+                        i := i + 1U
+                buffer[out] := 'e'
+                out := out + 1U
+                exponent :int lead
+                buffer[out] := '+'
+                if: exponent < 0
+                    buffer[out] := '-'
+                    exponent := 0 - exponent
+                out := out + 1U
+                unit :int 10
+                while: exponent / unit >= 10
+                    unit := unit * 10
+                while: unit != 0
+                    buffer[out] := (cast: (char) (48 + (exponent / unit) % 10))
+                    out := out + 1U
+                    unit := unit / 10
+            else:
+                if: lead >= 0
+                    while: i <= (cast: (size_t) lead)
+                        if: i < kept
+                            buffer[out] := digits[i]
+                        else:
+                            buffer[out] := '0'
+                        out := out + 1U
+                        i := i + 1U
+                    if: i < kept
+                        buffer[out] := '.'
+                        out := out + 1U
+                        while: i < kept
+                            buffer[out] := digits[i]
+                            out := out + 1U
+                            i := i + 1U
+                else:
+                    buffer[out] := '0'
+                    buffer[out + 1U] := '.'
+                    out := out + 2U
+                    zeros :int lead + 1
+                    while: zeros < 0
+                        buffer[out] := '0'
+                        out := out + 1U
+                        zeros := zeros + 1
+                    while: i < kept
+                        buffer[out] := digits[i]
+                        out := out + 1U
+                        i := i + 1U
+            buffer[out] := 0
+            return: (cast: (int) out)
+    ---
+    buffer_value_to_int:
+        buffer :@char
+        value :ldouble
+        return: int
+        # the hexadecimal form of value as C's %La writes it for the x87 format: the four highest bits of 64, a point, the rest
+        # without trailing zeros, and the power of two of the first digit's last bit; at least 40 bytes of buffer
+        hexadecimal:
+            mantissa :ulonglong 0ULL
+            power :int 0
+            kind :int Numbers\value_mantissa_power_to_int\taken(value @mantissa @power)
+            if: kind >= 2
+                return: Numbers\buffer_count_bits_value_to_int\shortest(buffer 64U 64 value)
+            out :size_t 0U
+            if: kind = 1
+                buffer[0] := '-'
+                out := 1U
+            buffer[out] := '0'
+            buffer[out + 1U] := 'x'
+            out := out + 2U
+            exponent :int 0
+            if: mantissa != 0ULL
+                while: (mantissa >> 63U) = 0ULL && power > -16445
+                    mantissa := mantissa << 1U
+                    power := power - 1
+                exponent := power + 60
+            @char: hex := "0123456789abcdef"
+            buffer[out] := hex[(cast: (size_t) (mantissa >> 60U))]
+            out := out + 1U
+            rest :ulonglong mantissa << 4U
+            if: rest != 0ULL
+                buffer[out] := '.'
+                out := out + 1U
+                while: rest != 0ULL
+                    buffer[out] := hex[(cast: (size_t) (rest >> 60U))]
+                    out := out + 1U
+                    rest := rest << 4U
+            buffer[out] := 'p'
+            out := out + 1U
+            buffer[out] := '+'
+            if: exponent < 0
+                buffer[out] := '-'
+                exponent := 0 - exponent
+            out := out + 1U
+            unit :int 1
+            while: exponent / unit >= 10
+                unit := unit * 10
+            while: unit != 0
+                buffer[out] := (cast: (char) (48 + (exponent / unit) % 10))
+                out := out + 1U
+                unit := unit / 10
+            buffer[out] := 0
+            return: (cast: (int) out)
     ---
     arena_type_negative_coefficient_exponent_to_int:
         arena :@KernelArena

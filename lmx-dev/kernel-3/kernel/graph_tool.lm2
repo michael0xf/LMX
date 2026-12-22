@@ -979,10 +979,16 @@ GraphTool:
                 return: 1
             if: LowerOut\text_number_to_int\write(text (cast: (size_t) index)) != 0
                 return: 1
+            # the bytes past the significant ones are padding of no value (6 of the 16 of the x87 ldouble): they are written as
+            # zeros, so the imprint does not depend on what the memory held
+            meant :size_t Types\arena_item_to_size_t\held(state\arena Records\value\type_of((cast: (@byte) state\at)))
             i :size_t 0U
             while: i < count
                 # every byte is one actual of its own
-                if: LowerOut\text_word_to_int\add(text "U ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) ((cast: (@uchar) state\at) + i)@)) != 0
+                byte_at :size_t 0U
+                if: i < meant
+                    byte_at := (cast: (size_t) ((cast: (@uchar) state\at) + i)@)
+                if: LowerOut\text_word_to_int\add(text "U ") != 0 || LowerOut\text_number_to_int\write(text byte_at) != 0
                     return: 1
                 i := i + 1U
             if: LowerOut\text_word_to_int\add(text "U ") != 0 || GraphTool\state_text_name\written(state text state\named) != 0

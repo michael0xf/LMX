@@ -1355,7 +1355,7 @@ Unit:
             made :@LowerText LowerOut\to_ref_text\new()
             if: made = 0
                 return: 1
-            LowerOut\text_lmx_to_int\add(made Names\arena_slot\lookup(arena slot))
+            Walk\state_node_text_to_int\written(state (cast: (@KernelLmx) slot@) made)
             LowerOut\text_word_to_int\add(made ":\n")
             state\form := 0
             state\ruled := 0
@@ -1423,7 +1423,7 @@ Unit:
             if: outcome != 0 && outcome != 2 && state\unit != 0 && state\stub != 0 && Unit\key_to_int\selected(state key) != 0
                 stub_indent :size_t 8U
                 LowerOut\text_count_to_int\spaces(state\unit stub_indent)
-                LowerOut\text_lmx_to_int\add(state\unit Names\arena_slot\lookup(arena slot))
+                Walk\state_node_text_to_int\written(state (cast: (@KernelLmx) slot@) state\unit)
                 LowerOut\text_word_to_int\add(state\unit ":\n")
                 LowerOut\text_count_to_int\spaces(state\unit stub_indent + 4U)
                 LowerOut\text_word_to_int\add(state\unit "c.fputs(\"waiting: ")

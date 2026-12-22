@@ -1636,11 +1636,12 @@ Reader:
                         typed := 1
                     if: typed != 0
                         return: Reader\state_at_past_to_int\bare(state at chain_end)
-            # a counted step of a path, `S\(number)field` (LMX_grammar :1095 «The whole `(number)field` head is retained»): one composite name, the group and the word, then
-            # perhaps its call or its colon
-            if: c = '(' && at >= 2U && state\text[at - 1U] = '\\' && Text\value\is_field_space(state\text[at - 2U]) = 0
+            # the occurrence form of a name, `(number)field` (LMX_semantics :849), a step of a path too (LMX_grammar :1095 «The whole `(number)field` head is retained»): one
+            # composite name, the group and the word, then perhaps its call or its colon
+            if: c = '(' && ((at >= 2U && state\text[at - 1U] = '\\' && Text\value\is_field_space(state\text[at - 2U]) = 0) || Reader\state_at_to_int\field_start(state at) != 0)
                 counted_shut :size_t Reader\state_at_stop_to_size_t\closer(state at stop)
-                if: counted_shut + 1U < stop && Scan\character\is_word_start_byte(state\text[counted_shut + 1U]) != 0
+                # (`(p)@` is the dereference of a group: the byte @ begins no word here)
+                if: counted_shut + 1U < stop && state\text[counted_shut + 1U] != '@' && Scan\character\is_word_start_byte(state\text[counted_shut + 1U]) != 0
                     counted :size_t Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(state\text stop counted_shut + 1U)
                     if: counted < stop && state\text[counted] = '['
                         return: Reader\state_code_at_message\refuse(state 99 counted "form not written yet: an index after a counted step of a path")
@@ -1663,8 +1664,8 @@ Reader:
             # a wide string or character (L"...", L'...') is a quoted text as the unprefixed one is (LMX_grammar 1.4.1: «follow C99, including `L"..."`, `L'...'`»)
             if: c = '"' || c = '\'' || c = '`' || (c = 'L' && Scan\text_end_index_start_to_int\starts_c_prefixed_quote(state\text stop at) != 0)
                 return: quoted()
-            # a disabled Structure (grammar 2.7): a hash glued to a word that a colon follows is the head of a Frame, named with its hash
-            if: c = '#' && state\open\square = 0
+            # a disabled Structure (grammar 2.7), in a square too (there a colon glued to a word heads a Frame as well); not at the sign place of a square operation
+            if: c = '#' && state\open\square != 1
                 return: disabled()
             if: c = '@'
                 return: address()
@@ -1678,16 +1679,20 @@ Reader:
             if: at + 1U >= stop
                 return: Reader\state_code_at_message\refuse(state 6 at "unexpected character in field list")
             past :size_t at + 1U
-            if: text[past] = '[' || text[past] = '{'
+            if: text[past] = '{'
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a hash glued to what follows")
+            # the square is the Structure named [ and keeps the hash in its name
+            if: text[past] = '['
+                return: Reader\state_at_past_to_int\bracketed(state at past)
             if: text[past] != '(' && text[past] != ':'
                 past := Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text stop at + 1U)
                 if: past <= at + 1U || past >= stop
                     return: Reader\state_code_at_message\refuse(state 6 at "unexpected character in field list")
             if: text[past] = '('
                 shut :size_t Reader\state_at_stop_to_size_t\closer(state past stop)
-                if: shut + 1U < stop && text[shut + 1U] = ':'
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a hash glued to what follows")
+                # `#(a b): c`: the group is the complete head (:497) and the hash goes into its name; a call with a colon behind it is the call, and the colon an atom
+                if: past = at + 1U && shut + 1U < stop && text[shut + 1U] = ':'
+                    return: Reader\state_at_past_to_int\headed(state at shut + 1U)
                 return: Reader\state_at_past_to_int\bracketed(state at past)
             if: text[past] = '['
                 indexed :size_t Reader\state_at_stop_to_size_t\indexes(state past stop)
@@ -1839,11 +1844,11 @@ Reader:
                 if: state\text[at] = '}'
                     return: Reader\state_code_at_message\refuse(state 33 at "unmatched closing brace")
                 return: Reader\state_code_at_message\refuse(state 33 at "unmatched closing bracket")
-            # a word glued after a ) or a ] (`(1)x`, `S\(1)int\x`, `[n]int: z`) is read as another field of the list by the old reader: the form is not written yet, and the new reader refuses it as such
-            # instead of reading it wrongly
+            # a word glued after a ) or a ] stands at no field boundary (LMX_grammar, the EBNF's field_boundary): `a[1]b`, `f()g`. (The occurrence form `(number)name` is
+            # read where its group opens)
             # (the byte @ is a word byte of the scanner but no word: `(p)@` is the dereference of a group, a suffix sign)
             if: list\square != 1 && list\modifier = 0 && (state\text[at] = ')' || state\text[at] = ']') && at + 1U < stop && state\text[at + 1U] != '@' && Text\value\is_word_byte(state\text[at + 1U]) != 0
-                return: Reader\state_code_at_message\refuse(state 99 at + 1U "form not written yet: a word glued after a closing bracket")
+                return: Reader\state_code_at_message\refuse(state 6 at + 1U "unexpected character in field list")
             # a [ glued to the closer that closes this list: the item that the closer completes is complete, and the [ begins its index (grammar 2.5 :503, :745), so the
             # list is reopened as that index, and not closed here (state_list_to_int\reopen)
             if: list\modifier = 0 && (state\text[at] = ')' || state\text[at] = ']') && at + 1U < stop && state\text[at + 1U] = '['
@@ -1971,6 +1976,9 @@ Reader:
                 if: outcome < 0
                     return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
                 return: Reader\state_ops_to_int\refused(state ops outcome at)
+            # a call is no head: the colon glued behind its bracket has no head on its left and is an atom (LMX_grammar :1006)
+            if: size = 1U && text[at] = ':' && behind != 0 && ahead = 0 && ops\ask_count = 0U && at > 0U && text[at - 1U] = ')'
+                return: Reader\state_at_past_to_int\separating(state at at + 1U)
             if: size = 1U && (text[at] = '?' || text[at] = ':')
                 if: behind != 0 || ahead != 0
                     if: text[at] = '?' || ops\ask_count != 0U
@@ -3077,6 +3085,8 @@ Reader:
             # the word of a disabled head keeps its # (LMX_grammar :630)
             lead :size_t 0U
             if: text[at] = '#'
+                if: at + 1U < past && text[at + 1U] = '('
+                    return: at + 1U
                 lead := 1U
             named :size_t Reader\state_at_stop_to_size_t\path_end(state at + lead past)
             if: named = at + lead

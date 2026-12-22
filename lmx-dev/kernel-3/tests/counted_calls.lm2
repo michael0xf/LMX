@@ -1,0 +1,31 @@
+# `S\(number)f(x)`: the occurrence chooses the method as it chooses a field (LMX_grammar :1095)
+CountedCalls:
+    import: @layout
+    plain:
+        return: int
+        m:
+            return: 1
+        m:
+            return: 2
+    given:
+        a :int
+        return: int
+        m:
+            return: a
+        m:
+            return: a + 1
+    return: int
+    run:
+        if: plain\(0)m() != 1
+            return: 1
+        if: plain\(1)m() != 2
+            return: 2
+        if: given\(1)m(5) != 6
+            return: 3
+        if: given\(0)m(5) != 5
+            return: 4
+        v :int given\(1)m(10) + plain\(1)m()
+        if: v != 13
+            return: 5
+        plain\(1)m()
+        return: 0

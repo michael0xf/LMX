@@ -2841,11 +2841,8 @@ tests/parser/current/call_line_comment_after_call.lmxstructure fields=1
 tests/parser/current/call_line_unclosed_refused.lmxREFUSED 5 1:5
 == 307 65 14 0 0 0 0 0 0
 tests/parser/current/call_line_comment_swallows_close_refused.lmxREFUSED 5 1:5
-== 308 51 116 0 0 0 0 0 0
-tests/parser/current/call_line_empty_then_token.lmxstructure fields=1
-  frame head="y" body=structure fields=2
-    frame head="f" body=structure fields=0
-    atom "g"
+== 308 51 14 0 0 0 0 0 0
+tests/parser/current/call_line_empty_then_token.lmxREFUSED 6 1:7
 == 309 43 160 0 0 0 0 0 0
 tests/parser/current/call_line_in_group.lmxstructure fields=1
   frame head="y" body=structure fields=1

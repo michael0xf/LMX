@@ -6,9 +6,9 @@ include: "<stddef.h>"
 # (extent_of_an_overflowing_sum) that the old road read with Binding, Expression, Typing and Static and the Builder folded for; extents-reference.txt holds them, sources and expected answers unchanged: the
 # answer compared is the TYPE between < and > of the first line that names the declared place, the rest of the old print (the lists of the nodes and their TYPEs) is the old Typing's.
 # The fold is the Reader's: «When their operands are known and the result is defined, it computes that result during construction» (html LMX_semantics 179). A case is RED while the Reader refuses its
-# source or the Builder gives another TYPE, and the line says why. Today (21 December) ALL of them are red by the first reason: the Reader refuses the head form itself, `[2 * 2][3]int: sm` («a word glued
-# after a closing bracket») and `[2 * 2]@int: sa2` («an @ glued on both sides»); they wait for that form of the Reader, and no case shows the fold running yet. A LOCAL `x :[2 * 2]int` is refused too
-# (reader.lm2:1308, a blank inside a square); this file does not use it.
+# source or the Builder gives another TYPE, and the line says why; the run then returns 3 (lines 50–52). On 22 December the acceptance passes all 25 cases of this file
+# (exit 0): each case is read through L1Graph\arena_bytes_count_refusal (line 69), and a run that passes prints only the PASS line (line 53). No case is skipped:
+# the reference holds no comment line for the loop to skip (lines 26–30), and each entry is compared (lines 45–47).
 ExtentsCheck:
     import: @layout
     return: int

@@ -1,4 +1,5 @@
 # a local that points to a data Structure through an alias has no C TYPE in the unit: told as not written, never left to the C compiler
+# written, run returns 0: n = 5 of ShapeLocal\G\g is read through the pointer a, which keeps its target's type (html/LMX_semantics.en.md:1823)
 ShapeLocal:
     import: @layout
     Shape:

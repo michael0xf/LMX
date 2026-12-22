@@ -33,6 +33,7 @@ Unit:
         errors :@@KernelLmx
         unwritten :@@KernelLmx
         reads :@@KernelLmx
+        tests :@@KernelLmx
         return: int
         write:
             errors@ := 0
@@ -43,6 +44,11 @@ Unit:
                 return: 2
             state\flat := 1
             state\holes := 1
+            # the asker that gives no place for the checks has the walk refuse them: it can execute none
+            state\tests_wanted := 0
+            if: tests != 0
+                tests@ := 0
+                state\tests_wanted := 1
             state\unit := methods
             # every group of the tree but the registries, which the declarations print (as the shadow is given LMX_FLAT_GROUPS=*)
             state\groups := "*"
@@ -124,6 +130,13 @@ Unit:
                 if: listed != 0 && state\read_count != 0U
                     Memory\destination_source_count\copy((cast: (@byte) listed\storage) (cast: (@byte) state\reads) state\read_count * sizeof(@))
                 reads@ := listed
+            if: outcome = 0 && tests != 0 && state\test_count != 0U
+                checks :@KernelLmx RuntimeRecords\arena_parent_count\create_array(arena 0 state\test_count)
+                if: checks = 0
+                    outcome := 2
+                else:
+                    Memory\destination_source_count\copy((cast: (@byte) checks\storage) (cast: (@byte) state\tests) state\test_count * sizeof(@))
+                    tests@ := checks
             if: outcome = 0 && declarations != 0 && root != 0
                 # the declarations of the unit for the target the kernel was built for (the group Target, kernel/target.lm2), as the shadow's driver and LowerPlan
                 # write them: both writers take as their holder the root that holds the include lines and the registries, here the root of the one text. The include

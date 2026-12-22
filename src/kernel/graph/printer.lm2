@@ -1255,52 +1255,9 @@ Printer:
         return: int
         # what the field of a slot is
         field:
-            value :@byte (cast: (@byte) place@)
-            @KernelLmx: name := Names\arena_slot\lookup(arena place), type := Records\value\type_of(value)
-            if: type = Types\arena_to_ref_lmx\name(arena)
-                return: Printer\field\atom
-            family :@KernelLmx Types\value_to_ref_lmx\family(value)
-            if: family != Types\arena_to_ref_lmx\structure(arena)
-                if: type = Types\arena_to_ref_lmx\literal_spelling(arena) || Admission\arena_value\number(arena value) != 0
-                    return: Printer\field\literal
-                if: name = 0
-                    if: family = Types\arena_to_ref_lmx\absent_size(arena)
-                        return: Printer\field\skip
-                    return: Printer\field\literal
-                if: family = Types\arena_to_ref_lmx\characters(arena) && Printer\arena_name_word\equals(arena name "#") != 0
-                    return: Printer\field\comment
-                return: Printer\field\record
-            if: name = 0
-                return: Printer\field\group
-            if: (cast: (@byte) name) = value
-                return: Printer\field\composite
-            # a Structure named by the variable it declares, whose first cell is the head of its TYPE, is a declaration and no call, whatever its name is
-            if: Builder\arena_place_declared_to_ref_lmx\head(arena place 0) != 0
-                return: Printer\field\declaration
-            if: Printer\arena_name\composite(arena name) != 0
-                return: Printer\field\frame
-            bytes :@char (cast: (@char) name\storage)
-            count :size_t length(name)
-            if: count = 0U
-                return: Printer\field\frame
-            # a [...], a free one named [ or one glued after a word named by it
-            if: bytes[count - 1U] = '['
-                if: count = 2U && bytes[0] = '#'
-                    return: Printer\field\disabled_square
-                return: Printer\field\square
-            if: bytes[0] = '{'
-                if: count = 1U
-                    return: Printer\field\mark
-                return: Printer\field\string_mark
-            if: bytes[0] = '#'
-                if: count = 1U
-                    return: Printer\field\disabled_group
-                if: count = 2U && bytes[1] = '{'
-                    return: Printer\field\disabled_mark
-                ---
-            if: count = 1U && bytes[0] = '.'
-                return: Printer\field\depth
-            return: Printer\field\frame
+            asked :c.CellAsked sys.c\zero(c.CellAsked)
+            Graph\cell_asked\fill(arena place @asked)
+            return: asked\kind
         # an operator, which keeps its neighbours on its line: a sign atom
         operator:
             if: field() != Printer\field\atom

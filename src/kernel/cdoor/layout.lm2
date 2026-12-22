@@ -341,7 +341,7 @@ layout:
     SysTranslateFields:
         l1 :@KernelLmx, errors :@KernelLmx
     SysCompileFields:
-        l1 :@KernelLmx, errors :@KernelLmx, c :@KernelLmx, reads :@KernelLmx, unwritten :@KernelLmx
+        l1 :@KernelLmx, errors :@KernelLmx, c :@KernelLmx, reads :@KernelLmx, unwritten :@KernelLmx, tests :@KernelLmx
     ExecutorSettingsFields:
         mainArgs :@KernelLmx, environment :@KernelLmx
     ExecutorEnvironmentFields:
@@ -568,16 +568,24 @@ layout:
     InterpreterState:
         arena :@KernelArena
         list :@OperationList
-        places :@KernelLmx
-        used :size_t
-        type :@KernelLmx
+        frame :@InterpreterFrame
         result :@StaticValue
         rule :@char
-        # the value an expression was just computed to, and the stack of operand values: its Array, its room and its top
+        # the value an expression was just computed to, the stack of operand and argument values (its Array, its room and its top), and whether the last `if:` was taken
         answer :@StaticValue
         values :@StaticValue
         room :size_t
         top :size_t
+        taken :int
+    # one activation: its group, its places (an ordinary Structure, each slot a {type value} record named in the table) and how many are filled, for each the cell that
+    # declared it, the TYPE of the result, and the frame of the lexical owner that the call carried
+    InterpreterFrame:
+        group :@KernelLmx
+        places :@KernelLmx
+        used :size_t
+        declarers :@@
+        type :@KernelLmx
+        parent :@InterpreterFrame
     # a sign of the language: its word, its built-in syntactic uses, its priority where it takes two arguments or one
     # before it, whether it binds to the right, the priority an argument of its prefix form must have at least, and the kind it types
     # as (Operations kinds)
@@ -659,6 +667,16 @@ layout:
     # the state of a walk over the graph the one-pass reader wrote: the table of the signs and the names of the operations (which only say the use and the priority of a head), the list
     # the statement being walked stands in and its position in it, the group that holds the method (its DATA is seen whole), the name being looked for and the TYPE found for it, a stack
     # of cells for the TYPEs of the operands of the operation being walked (no TYPE is kept in a table), and the first form the walk does not write yet, 0 where none was met
+    # the cell as it is asked (the record of step 1 of WALK-ONE-QUESTION): one method of graph fills it, and the frame of the visit
+    # that asks it holds it; kind is the numbers of Printer\field (the kind of the cell, as printer.lm2 classified it until now)
+    CellAsked:
+        place :@@
+        value :@byte
+        name :@KernelLmx
+        type :@KernelLmx
+        family :@KernelLmx
+        kind :int
+        head :@KernelLmx
     WalkState:
         arena :@KernelArena
         ops :@OperationList
@@ -716,6 +734,10 @@ layout:
         reads_graph :@char, reads_graph_room :size_t
         call_from :@size_t, call_to :@size_t, call_count :size_t, call_room :size_t
         reads :@@, read_count :size_t, read_room :size_t
+        # THE CHECKS OF THE BUILD (LMX_semantics :1428): where the asker wants them, each `test:` met in the DATA of a method that is written is listed instead of refused,
+        # once, in the order met: a Structure of the check, its group, its method and its arguments
+        tests_wanted :int
+        tests :@@, test_count :size_t, test_room :size_t
         # 1 where the form kept is a rule's refusal (Walk state_rule_to_int refuse), whose diagnostic goes to `errors`; a note («not written yet») goes to `unwritten` (WALK-NOTES-20261222.md)
         ruled :int
         unwritten :@KernelLmx

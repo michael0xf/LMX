@@ -1,0 +1,12 @@
+# the author's table (LMX_semantics :945-951), row: without const Inner is a direct child of D and D\Call() obtains 7
+ModifiedRowDirect:
+    import: @layout
+    D:
+        return: int
+        Inner(return: 7)
+        Call(return: Inner())
+    ---
+    return: int
+    run:
+        v :int D\Call()
+        return: v - 7

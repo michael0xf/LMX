@@ -90,6 +90,7 @@ Translator:
                 with_c\c := 0
                 with_c\reads := 0
                 with_c\unwritten := 0
+                with_c\tests := 0
             if: length(held) != 0U
                 if: phase = 1
                     # the diagnostics of the next phase beside those of the walk
@@ -355,7 +356,12 @@ Translator:
             # 1 the unit is refused and `errors` holds its diagnostics, anything else the walk could not work (no memory)
             reads :@KernelLmx 0
             unwritten :@KernelLmx 0
-            walked :int Unit\arena_entries_declarations_methods_errors_to_int\write(arena entries declarations methods @errors @unwritten @reads)
+            tests :@KernelLmx 0
+            # the checks of the build are listed for compile, whose asker runs them after the C is made; translate alone executes none and so refuses a source that needs one
+            asked :@@KernelLmx 0
+            if: phase = 1
+                asked := @tests
+            walked :int Unit\arena_entries_declarations_methods_errors_to_int\write(arena entries declarations methods @errors @unwritten @reads asked)
             answer :@KernelLmx 0
             if: walked = 0 || walked = 1
                 pending :int (cast: (int) (unwritten != 0 && length(unwritten) != 0U))
@@ -372,6 +378,7 @@ Translator:
                         empty_fields\errors := RuntimeRecords\arena_parent_count\create_array(arena answer 0U)
                         empty_fields\l1 := 0
                         empty_fields\c := 0
+                        empty_fields\tests := 0
                 else:
                     answer := Translator\arena_phase_errors_declarations_methods_to_ref_lmx\answer(arena phase errors declarations methods)
                 if: answer != 0 && phase = 1
@@ -381,6 +388,7 @@ Translator:
             if: answer != 0 && phase = 1
                 with_reads :@SysCompileFields (cast: (@SysCompileFields) answer\storage)
                 with_reads\reads := reads
+                with_reads\tests := tests
             LowerOut\text_to_int\release(declarations)
             LowerOut\text_to_int\release(methods)
             return: answer

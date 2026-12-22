@@ -183,7 +183,10 @@ Tool:
                 product_folder := word\text((cast: (@KernelLmx) words[4]))
             result :int 3
             if: recipe_path != 0 && sources_folder != 0 && program_path != 0 && product_folder != 0
-                result := arena_recipe_sources_program_product\translate(arena recipe_path sources_folder program_path product_folder)
+                # the program is read and translated in an arena of its own: after the product is written, its checks take that arena to the interpreter's Thread
+                own :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+                if: own != 0
+                    result := arena_recipe_sources_program_product\translate(own recipe_path sources_folder program_path product_folder)
             Memory\address\free(recipe_path)
             Memory\address\free(sources_folder)
             Memory\address\free(program_path)
@@ -831,6 +834,10 @@ Tool:
                     result := 13
                 if: result = 0 && Platform\folder_name_bytes_count\write(product_folder named (cast: (@char) text\storage) length(text)) != 0
                     result := 13
+            # THE BUILD'S CHECKS, after everything of the product is written (a check may write the graph): the program's arena goes to the interpreter's Thread, and the
+            # tool touches nothing of it any more
+            if: result = 0 && answer\tests != 0
+                result := Interpreter\arena_tests_to_int\checked(arena answer\tests)
             # the tool says its exit code itself once: the place of a refused text was printed above, by the step that found it
             if: result != 0
                 Platform\text_code\line("tool: exit", result)

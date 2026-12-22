@@ -29,16 +29,7 @@ def category(payload: dict) -> str | None:
     status, result, execution = (payload.get(key) for key in ("status", "result", "execution"))
     if status == "indexError":
         return "serverError"
-    if payload.get("compilerWindow") == "closed":
-        reason = payload.get("reason", "") or ""
-        # A clean clone intentionally has no former compiler configuration. The
-        # separately reported source-only route remains usable there.
-        expected = ("Compiler window is closed.", "Compiler permit expired", "Configure accepted producers first:")
-        if reason and not reason.startswith(expected):
-            return "serverError"
-    if status == "invalidRequest" or payload.get("message") in (
-            "file must be an existing file inside the project",
-            "This accepted producer does not support that file extension"):
+    if status == "invalidRequest" or payload.get("message") == "file must be an existing file inside the project":
         return "requestError"
     if result in ("rejected", "refused"):  # a source the producer refused: the parser and the tool answer «refused»
         return "sourceRejected"

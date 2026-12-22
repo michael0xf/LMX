@@ -40,7 +40,7 @@ async def verify(root: Path, rules: list[str]) -> dict:
             assert reply["text"] == body, (name, "text differs")
             assert reply["sectionHash"] == hashlib.sha256(body.encode()).hexdigest(), (name, "hash differs")
     return {"transport": "MCP stdio", "server": "Python", "rulesVerified": len(chosen),
-            "compilerWindow": status["compilerWindow"], "sourceChecks": status["sourceChecks"],
+            "sourceChecks": status["sourceChecks"],
             "historicalEntriesExplicitlyIncluded": True, "programsExecuted": False}
 
 

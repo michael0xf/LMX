@@ -25,22 +25,27 @@ def selected(root: Path, file: str | None, closure: str) -> bool:
     return any(source.is_relative_to(root / part) for part in ("src", "lmx-dev"))
 
 
+def options(runner) -> dict:
+    """The settings of the service: the built-in defaults, and over them what its optional file names."""
+    built_in = {"lock": str(runner.root / "build/lmx_dev/machine.lock.d"),
+                "runs": str(runner.root / "build/lmx_dev/runs"), "busy_markers": [],
+                "memory_start_mb": 0, "memory_floor_mb": 0, "slots": {}}
+    return dict(built_in, **runner.load()) if runner.config.exists() else built_in
+
+
 def settings(runner) -> dict:
-    if runner.config.exists():
-        config = runner.load()
-        options = config.get("sourceChecks", {})
-        if not isinstance(options, dict):
-            raise ValueError("sourceChecks must be an object")
-        if options.get("enabled", True) is not True:
-            from .runner import Unavailable
-            raise Unavailable("Source checks are disabled in the service configuration")
-        keep = options.get("keepRuns", 3)
-        if keep is not None and (type(keep) is not int or keep < 1):
-            raise ValueError("sourceChecks.keepRuns must be a positive integer or null (unlimited)")
-        return dict(config, _keep_runs=keep)
-    return {"lock": str(runner.root / "build/lmx_dev/machine.lock.d"),
-            "runs": str(runner.root / "build/lmx_dev/runs"), "busy_markers": [],
-            "memory_start_mb": 0, "memory_floor_mb": 0, "_keep_runs": 3, "slots": {}}
+    """The settings of a source check."""
+    config = options(runner)
+    checks = config.get("sourceChecks", {})
+    if not isinstance(checks, dict):
+        raise ValueError("sourceChecks must be an object")
+    if checks.get("enabled", True) is not True:
+        from .runner import Unavailable
+        raise Unavailable("Source checks are disabled in the service configuration")
+    keep = checks.get("keepRuns", 3)
+    if keep is not None and (type(keep) is not int or keep < 1):
+        raise ValueError("sourceChecks.keepRuns must be a positive integer or null (unlimited)")
+    return dict(config, _keep_runs=keep)
 
 
 # How many of the newest run folders have their receipt read for the expected peak of a work.
@@ -181,7 +186,7 @@ def status(runner) -> dict:
               "producer": "the kernel's own tool in WSL: compiled from " + ("seed/linux/lmx.c" if seed.is_file()
                                                                            else native_syntax.TOOL + " (the checkout has no seed)"),
               "configured": (runner.root / tool_checks.SCRIPT).is_file(),
-              "legacyPermitRequired": False, "executesProgram": False,
+              "executesProgram": False,
               "phases": dict({"syntax": "native kernel-3 checker"}, **tool_checks.PHASES),
               # the native kernel-3 checker answers check:syntax of every .lm2, .lm3 and .lmx source of the repository while
               # its pin is fresh (native_syntax.py); the JavaScript parser of lmx-dev/js-parser is the highlighter of the site

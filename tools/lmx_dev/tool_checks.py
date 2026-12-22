@@ -115,8 +115,7 @@ def run(runner, operation: str, file: str, cancel, entry: str, keep_runs: int | 
                           log=str(run_dir / "output.log"), entry=entry, slot=slot.number, workKey=key,
                           sourceFiles=[str(source)], argv=argv, cwd=str(root),
                           inputSnapshot=str(run_dir / "inputs-before.json"),
-                          closure={"name": NAME, "role": "kernel", "selection": "automatic",
-                                   "permit": "source-only route; legacy compiler permit unchanged"})
+                          closure={"name": NAME, "role": "kernel", "selection": "automatic"})
             write_json(run_dir / "receipt.json", dict(result, execution="running", result="indeterminate"))
             started = time.monotonic()
             observer = slot.observer()

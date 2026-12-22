@@ -64,6 +64,6 @@ Read and follow [the mandatory guide for all models](READ.ME), then [current wor
 
 **What is in git.** Every authored project file is in Git. The tracked C snapshot that starts a self-build is `seed/linux/lmx.c`. The MCP interpreter lives in `.venv/lmx-dev/`. [Seed](seed/README.md) · [Build outputs](AGENT_RULES.md#build2-and-seed)
 
-Use [LMX development services](tools/lmx_dev/USAGE.md) for rule lookup and coordinated checks. The [shared agent rules](AGENT_RULES.md) and personal startup instructions govern current assignments and routing. `lmx-dev` manages the main compiler window, its permit and the shared lock. Report an unavailable phase or closed service window as unavailable for that operation. Author-authorized official producers for another agreed closure (such as W4) use the shared lock while the W3 service permit stays closed.
+Use [LMX development services](tools/lmx_dev/USAGE.md) for rule lookup and coordinated checks. The [shared agent rules](AGENT_RULES.md) and personal startup instructions govern current assignments and routing. Its source checks take the slots of the machine. Report an unavailable phase as unavailable for that operation.
 
 **Parallel application builds and LMX ports.** Follow the [agent instructions and worked example](dev/APPLICATION_SCRIPT_SANDBOX.md). Independent application builds share the second slot via `lmx-dev sandbox-build` with the common LMX configuration, a pinned toolchain and private outputs.

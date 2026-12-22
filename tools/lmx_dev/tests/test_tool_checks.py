@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from tools.lmx_dev import incidents, slots, tool_checks
+from tools.lmx_dev import incidents, sandbox, slots, tool_checks
 from tools.lmx_dev.runner import Runner, machine_lock, write_json
 from tools.lmx_dev.sandbox import run as sandbox_run
 from tools.lmx_dev.tests.test_native_syntax import write
@@ -97,7 +97,7 @@ class ToolCase(unittest.TestCase):
         other = self.runner.run("check:static", "lmx-dev/kernel-3/tests/notes.txt", entry="Sample\\run")
         self.assertEqual((other["execution"], other["result"]), ("unavailable", "notRun"), other)
         write(self.root, "config.json", json.dumps({"version": 1, "lock": str(self.root / "machine.lock.d"), "runs": str(self.root / "runs"),
-                                                    "operations": {}, "sourceChecks": {"enabled": False}}))
+                                                    "sourceChecks": {"enabled": False}}))
         disabled = Runner(self.root, self.root / "config.json").run("check:static", "lmx-dev/kernel-3/tests/sample.lm2", entry="Sample\\run")
         self.assertEqual((disabled["execution"], disabled["result"]), ("unavailable", "notRun"), disabled)
         self.assertEqual(self.calls, [])
@@ -126,19 +126,30 @@ class ToolCase(unittest.TestCase):
 
 
 class SandboxBesideTheChecks(unittest.TestCase):
-    def test_sandbox_uses_second_slot_even_when_core_closed_or_busy(self):
+    def test_an_application_build_runs_with_no_settings_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            runner = Runner(root, root / "no-config.json")
+            with mock.patch.object(sandbox, "available_memory_mb", lambda: sandbox.START_MB):
+                answer = sandbox_run(runner, root, [sys.executable, "-c", "print('application')"])
+            self.assertEqual((answer["execution"], answer["result"]), ("completed", "passed"), answer)
+            self.assertEqual(Path(answer["lock"]), root.resolve() / "build/lmx_dev/sandbox-build.lock.d")
+            self.assertTrue(Path(answer["receipt"]).is_relative_to(root.resolve() / "build/lmx_dev/runs/sandbox-builds"))
+            with mock.patch.object(sandbox, "available_memory_mb", lambda: sandbox.START_MB - 1):
+                self.assertEqual(sandbox_run(runner, root, [sys.executable, "-c", "pass"])["result"], "notRun")
+
+    def test_sandbox_uses_its_own_slot_while_the_core_lock_is_held(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             config = root / "config.json"
             core = root / "machine.lock.d"
-            write_json(config, {"version": 1, "lock": str(core), "runs": str(root / "runs"), "operations": {}})
+            write_json(config, {"version": 1, "lock": str(core), "runs": str(root / "runs")})
             runner = Runner(root, config)
             with machine_lock(core, []):
                 answer = sandbox_run(runner, root, [sys.executable, "-c", "print('application')"])
                 self.assertEqual((answer["execution"], answer["result"]), ("completed", "passed"), answer)
             with machine_lock(core.with_name("sandbox-build.lock.d"), []):
                 self.assertEqual(sandbox_run(runner, root, [sys.executable, "-c", "pass"])["result"], "notRun")
-            self.assertFalse((root / "permit.json").exists())
 
 
 if __name__ == "__main__":

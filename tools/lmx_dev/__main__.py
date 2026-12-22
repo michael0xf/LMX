@@ -2,39 +2,10 @@ import argparse
 import asyncio
 import json
 import sys
-import time
 from pathlib import Path
 
-from .closures import DEFAULT_CLOSURE, select
-from .runner import Runner, public_result, sha, write_json
+from .runner import Runner, public_result
 from .spec import SpecIndex
-
-
-def grant(runner: Runner, seconds: int, reason: str, closures: list[str]) -> dict:
-    """Lead only, CLI only: the window is never opened by MCP.
-
-    The permit names the closures it admits and, for each registered one, the hash of its effective configuration.
-    With names it admits exactly those (the accepted bundle only when it is named: ``--closure accepted``).
-    Without names it admits the accepted bundle only and keeps the former shape.
-    """
-    data = runner.load()
-    if Path(data["lock"]).exists() or any(Path(p).exists() for p in data.get("busy_markers", [])):
-        raise ValueError("The shared pipeline is busy")
-    admitted, hashes = [], {}
-    for name in dict.fromkeys(closures):
-        effective = select(data, name)
-        admitted.append(name)
-        if name != DEFAULT_CLOSURE:
-            hashes[name] = effective["effectiveHash"]
-    # A scoped permit carries no configHash: a runner older than closures then reads no binding at all and keeps
-    # the window closed, instead of running the accepted producer under a permit granted for a candidate.
-    permit = {"expires": time.time() + seconds, "reason": reason}
-    if closures:
-        permit.update(scopedConfigHash=sha(runner.config), closures=admitted, effectiveHashes=hashes)
-    else:
-        permit["configHash"] = sha(runner.config)
-    write_json(Path(data["permit"]), permit)
-    return permit
 
 
 def main() -> int:
@@ -45,7 +16,6 @@ def main() -> int:
     sub.add_parser("serve")
     sub.add_parser("status")
     sub.add_parser("mcp-config", help="Print a portable client configuration for this checkout and Python")
-    sub.add_parser("configure-w3")
     spec = sub.add_parser("spec")
     spec.add_argument("topic")
     spec.add_argument("--max-chars", type=int, default=2600)
@@ -54,15 +24,8 @@ def main() -> int:
     check.add_argument("file")
     check.add_argument("--phase", choices=["syntax", "static", "translate"], default="syntax")
     check.add_argument("--closure", default="",
-                       help="Producer name; sources under src/ and lmx-dev/ are checked by the kernel's own tool")
+                       help="kernel-tool, to check a source outside src/ and lmx-dev/ by the kernel's own tool")
     check.add_argument("--entry", default="", help="The method the root calls, for a file that has no root code")
-    permit = sub.add_parser("permit", help="Lead only: admit compiler jobs after releasing the shared pipeline")
-    permit.add_argument("--seconds", required=True, type=int)
-    permit.add_argument("--reason", required=True)
-    permit.add_argument("--closure", action="append", default=[],
-                        help="Admit exactly the closures named here (repeatable; the accepted bundle is `accepted`); "
-                             "without the flag the permit admits the accepted bundle only")
-    sub.add_parser("close-window")
     sub.add_parser("rebuild-syntax", help="Build the native kernel-3 syntax checker by the kernel's own tool and write its pin "
                    "(the service does this itself where the pin is stale)")
     sandbox = sub.add_parser("sandbox-build", help="Independent application build in the shared second slot")
@@ -108,11 +71,6 @@ def main() -> int:
                        "args": ["-B", str(root / "tools/lmx_dev/entry.py"), "--root", str(root), "serve"]}}}
         elif args.command == "spec":
             result = index.search(args.topic, args.max_chars, args.include_history)
-        elif args.command == "configure-w3":
-            from .configure import accepted_w3
-            if config.exists():
-                raise ValueError("Configuration already exists; review/edit it instead of overwriting producer pins")
-            result = accepted_w3(root, config)
         elif args.command == "status":
             from .server import create_server
             result = asyncio.run(create_server(runner).call_tool("service_status", {})).structured_content
@@ -139,16 +97,9 @@ def main() -> int:
                                                args.limit, args.timeout_ms, args.tree_root)
             else:
                 result = graph.graph_diff(args.revA, args.revB, args.files, args.offset, args.limit)
-        elif args.command == "permit":
-            if not 1 <= args.seconds <= 86400 or not args.reason.strip():
-                raise ValueError("Permit requires a reason and 1..86400 seconds")
-            result = grant(runner, args.seconds, args.reason, args.closure)
         elif args.command == "rebuild-syntax":
             from .native_syntax import rebuild
             result = rebuild(runner.root)
-        elif args.command == "close-window":
-            Path(runner.load()["permit"]).unlink(missing_ok=True)
-            result = {"compilerWindow": "closed", "note": "Running jobs keep their lock until completion/cancellation."}
         elif args.command == "sandbox-build":
             from .sandbox import run as sandbox_run
             result = sandbox_run(runner, args.cwd, args.argv)

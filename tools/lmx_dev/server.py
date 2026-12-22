@@ -1,4 +1,4 @@
-"""MCP facade for rule lookup, source checks and legacy jobs.
+"""MCP facade for rule lookup and source checks.
 
 The shell keeps the tool declarations, the middleware and the start snapshot. Every tool body runs in a fresh
 worker process (worker.py) on the code of the current checkout, so implementation changes need no reconnect.
@@ -107,14 +107,10 @@ def create_server(runner) -> FastMCP:
         and a program file of one root line `entry()`, or the file itself when it has root code and no entry is
         given. Exit 0 passed (translate keeps the C); 9 refused by the parser with places; 11 notTranslated,
         with the note's name and place (a rule's refusal or a form not written yet, the note does not say
-        which: neither passed nor refused); anything else notRun with the tool's line. No entry is guessed, and a pass is not full semantic or runtime admission. This source-only route shares the machine
-        lock and leaves the legacy permit unchanged.
+        which: neither passed nor refused); anything else notRun with the tool's line. No entry is guessed, and a pass is not full semantic or runtime admission.
 
-        Other files keep the configured legacy route: syntax=P0, static=hosted CHECK where declared,
-        translate=L1. Legacy static is not the normative sys\\check and has no library or machine context.
-        A nonempty closure selects a registered legacy bundle by NAME,
-        never an executable or command. Legacy checks require their existing permit and pins. This tool
-        never opens a compiler window. Every started check has a fresh log and receipt.
+        A source outside src/ and lmx-dev/ has no static and no translate unless closure="kernel-tool" names the tool
+        for it; no other name is a producer. Every started check has a fresh log and receipt.
         """
         return await run("check:" + phase, file, closure, entry)
 
@@ -180,7 +176,7 @@ def create_server(runner) -> FastMCP:
 
         server.tools gives hashes of descriptions and actual parameter names declared by this process.
         A stale server must be reconnected; restart the client session if it retains its old command
-        or tool schema. This status never opens a compiler window or executes a program.
+        or tool schema. This status executes no program.
         """
         result = await worker("status", {})
         result["server"] = state.status(await declared_tools(mcp))

@@ -121,11 +121,10 @@ seed/                   the tracked C snapshot that starts a self-build on a cle
 - The former trees (`selfbuild/`, the overlay layers under `dev/`, `l1src/`, `l2src/`, `lm1/`) were removed on
   22 December 2026, after generations 2 and 3 became equal and the seed was restored on a clean tree; git history
   keeps them.
-- The service `lmx-dev` (`tools/lmx_dev`: the MCP server for rule lookup, the compiler window and coordinated
+- The service `lmx-dev` (`tools/lmx_dev`: the MCP server for rule lookup and coordinated
   checks) uses its Python implementation. `check:syntax` is answered by the kernel's native parser;
   `check:static` and `check:translate` by the kernel's own tool built from `seed/linux`. None executes
-  LMX. Native compilation and execution have separate evidence. The former producers retain their permit
-  and lock rules; the former LMX service is archived in `tools/lmx_dev/previous-lmx-implementation/`.
+  LMX. Native compilation and execution have separate evidence. The former LMX service is archived in `tools/lmx_dev/previous-lmx-implementation/`.
   The working directory `lmx-dev/` is a different thing with the same name.
 
 <a id="components"></a>

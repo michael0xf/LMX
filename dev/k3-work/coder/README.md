@@ -1,5 +1,17 @@
 # coder: my folder of the new order (the author, 20 December 2026)
 
+**Coder, 22 December, 02:10: fable_pc's two cases, the depth without a limit, the seed's check; BASE in the file.** To be published:
+- `kernel-3/kernel/records.lm2` (a read of a place by number that meets a skipped position ends aloud), `graph_part.lm2` (a
+  cell that may point outside the part is refused), `tool.lm2` (the walk of the part takes the longest path, no 64);
+  `tests/graph_part_cases.lm2`, `skip_read.lm2` and their two rows in `tools/lmx_dev/acceptance_cases.tsv`; exit 14 in
+  `tests/test_tool_checks.py` (the service answers notRun already). Of the 19 places: 11 numbers, 8 null pointers, none
+  pointing; two of them are declared places with no value (records of no bytes, no skips).
+- `tools/build_from_seed.sh` (lmx.c alone, two rounds, the same C; replaces the former line's script of that name),
+  `seed/README.md` (fable_pc's text), `tools/lmx_dev/acceptance_by_tool_wsl.sh` (runs on a checkout that has only `src/`).
+  Tried: a clean tree of seed/linux/lmx.c, src/, tools/, tests/ reproduces its C twice; the acceptance by that binary on it
+  62 of 66, as on the flat tree.
+Proof of this share: generations equal; acceptance 65 of 68 (parser_random as on main, 1 known red, 1 n/a).
+
 **Coder, 22 December, 01:40: THE IMPRINT'S CIRCLE IS CLOSED; BASE `dcaf41686`.** To be published together:
 `kernel-3/kernel/{tool,stub,recipe}.lm2`, `imprint.lm2` and `graph_part.lm2` (new), `kernel-3/recipe.lm2` (field `imprint`),
 `tests/graph_part{,_run}.lm2`, `tools/layout_src.sh` (both new files in `graph`), `tools/lmx_dev/case_closure.py`.

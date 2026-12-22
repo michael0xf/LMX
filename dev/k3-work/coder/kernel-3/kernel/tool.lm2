@@ -468,15 +468,19 @@ Tool:
             entries :@@ (cast: (@@) reads\storage)
             places :size_t length(reads)
             total :size_t 0U
+            # the longest path: the depth of the walk that makes the part has no other limit (CORE 0.1: depths have no fixed limit)
+            longest :size_t 0U
             at :size_t 0U
             while: at < places
                 entry :@KernelLmx (cast: (@KernelLmx) entries[at])
                 total := total + length(entry)
+                if: length(entry) > longest
+                    longest := length(entry)
                 at := at + 1U
             numbers :@size_t (cast: (@size_t) Memory\count_size\allocate(total + 1U sizeof(size_t)))
             starts :@size_t (cast: (@size_t) Memory\count_size\allocate(places + 1U sizeof(size_t)))
             lengths :@size_t (cast: (@size_t) Memory\count_size\allocate(places + 1U sizeof(size_t)))
-            way :@size_t (cast: (@size_t) Memory\count_size\allocate(65U sizeof(size_t)))
+            way :@size_t (cast: (@size_t) Memory\count_size\allocate(longest + 1U sizeof(size_t)))
             made :@KernelLmx 0
             if: numbers != 0 && starts != 0 && lengths != 0 && way != 0
                 used :size_t 0U
@@ -488,7 +492,7 @@ Tool:
                     Memory\destination_source_count\copy((cast: (@byte) (numbers + used)) (cast: (@byte) listed\storage) length(listed) * sizeof(size_t))
                     used := used + length(listed)
                     at := at + 1U
-                made := GraphPart\arena_numbers_starts_lengths_count\select(arena numbers starts lengths places root way 64U)
+                made := GraphPart\arena_numbers_starts_lengths_count\select(arena numbers starts lengths places root way longest)
             Memory\address\free(numbers)
             Memory\address\free(starts)
             Memory\address\free(lengths)

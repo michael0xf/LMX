@@ -1,0 +1,41 @@
+include: "<stddef.h>"
+
+# The part of a graph (kernel/graph_part.lm2), two cases that run by themselves. The graph is read from a small text into the arena of
+# the Thread; the place `p` holds a pointer. A null pointer points at nothing and is carried; a pointer that points at a cell of the
+# graph is refused, for its target is not in the part. A number is carried, and the other fields are skipped positions.
+# 0 both hold; 1 a case fails; 2 no arena or the text is not read.
+GraphPartCases:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        if: arena = 0
+            return: 2
+        refusal :@P0Document 0
+        root :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena "p :@int 0\nx :int 1\n" 19U @refusal)
+        if: root = 0 || length(root) != 2U
+            return: 2
+        numbers :@size_t (cast: (@size_t) Memory\count_size\allocate(2U sizeof(size_t)))
+        starts :@size_t (cast: (@size_t) Memory\count_size\allocate(2U sizeof(size_t)))
+        lengths :@size_t (cast: (@size_t) Memory\count_size\allocate(2U sizeof(size_t)))
+        way :@size_t (cast: (@size_t) Memory\count_size\allocate(2U sizeof(size_t)))
+        if: numbers = 0 || starts = 0 || lengths = 0 || way = 0
+            return: 2
+        # the place of p alone
+        lengths[0] := 1U
+        part :@KernelLmx GraphPart\arena_numbers_starts_lengths_count\select(arena numbers starts lengths 1U root way 1U)
+        if: part = 0 || length(part) != 2U
+            Platform\text\line("GraphPartCases: the part of a null pointer is not made")
+            return: 1
+        cells :@@ (cast: (@@) part\storage)
+        if: Records\value\type_of((cast: (@byte) cells[1])) != Types\arena_to_ref_lmx\absent_pointer(arena)
+            Platform\text\line("GraphPartCases: the field nothing reads is no skipped position")
+            return: 1
+        # the same place once p points at x
+        old_cells :@@ (cast: (@@) root\storage)
+        (cast: (@@) old_cells[0])@ := old_cells[1]
+        if: GraphPart\arena_numbers_starts_lengths_count\select(arena numbers starts lengths 1U root way 1U) != 0
+            Platform\text\line("GraphPartCases: a pointer to a cell outside the part is carried")
+            return: 1
+        return: 0
+end: GraphPartCases

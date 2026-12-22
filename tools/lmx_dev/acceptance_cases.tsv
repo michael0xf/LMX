@@ -56,3 +56,12 @@ l1_receivers	l1_receivers.lm2	L1ReceiversCheck\run	0
 l1_emit_fn	l1_emit_fn.lm2	L1EmitFnCheck\run	0	
 l1_platform	l1_platform.lm2	L1PlatformCheck\run	0	
 l1_unit	l1_unit.lm2	L1UnitCheck\run	0	
+# the gates of the Reader, the fold and the walk, until 21 December translated by the bootstrap alone
+reader_check	reader_check.lm2	ReaderCheck\run	0	the Reader's graphs against the references; its last line `wrong N`
+kernel_lines	kernel_lines_check.lm2	KernelLinesCheck\run	0	every source of the kernel and the tests is read, none refused
+fold	fold.lm2	FoldCheck\run	0	
+l1_two_routes	l1_two_routes.lm2	L1TwoRoutes\run	0	
+definition_collision_check	definition_collision_check.lm2	DefinitionCollisionCheck\run	0	
+graph_tool_types	graph_tool_types.lm2	GraphToolTypes\check	0	
+walk_check	walk_check.lm2	WalkCheck\run	5	5 is not the rule's answer: two old differences accepted on 21 December (two imports expose one name; two declarations at one level)
+extents	extents.lm2	ExtentsCheck\run	3	3 is not the rule's answer: the cases of a folded extent wait for the Reader's block heads with squares

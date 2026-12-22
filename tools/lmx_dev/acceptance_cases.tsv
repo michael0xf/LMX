@@ -1,6 +1,6 @@
 # case	test file	entry	expected exit	note
 # The cases of the acceptance by the tool (dev/k3-actors/fable/BOOTSTRAP-LEAVES-20261220.md, proof 5): the 72 programs of lmx-dev/bootstrap/check_kernel_draft.py CASES, one line each.
-# expected exit: the exit the native has (0 where nothing else); 134 is SIGABRT as the shell reports it; n/a: the case cannot run under TinyCC (the driver says so and counts it apart).
+# expected exit: the exit the native has (0 where nothing else); abort: the native ends by abort (the driver knows its platform's number); n/a: the case cannot run under TinyCC (the driver says so and counts it apart).
 base	base.lm2	DraftChecks\run	0	
 physical	physical.lm2	PhysicalCheck\run	0	
 names	names.lm2	NamesCheck\run	0	
@@ -42,9 +42,10 @@ forms	forms.lm2	FormsCheck\run	0
 thread	thread.lm2	ThreadCheck\run	0	
 running	running.lm2	RunningCheck\run	0	
 executor	executor.lm2	ExecutorCheck\R0	0	
-executor_watchdog	executor.lm2	ExecutorCheck\watchdog\run	n/a	needs GNU ld (--wrap); under TinyCC the case is not applicable
+watchdog_past	watchdog.lm2	WatchdogCheck\past\run	abort	SIGABRT: a deadline already past, never disarmed, aborts the process
+watchdog_deferred	watchdog.lm2	WatchdogCheck\deferred\run	0	a disarm before the watcher has left is deferred; the retry releases once
 executor_mail	executor_mail.lm2	ExecutorMailCheck\run	0	
-deadline_expiry	running.lm2	RunningCheck\expired	134	SIGABRT: the close deadline aborts the process
+deadline_expiry	running.lm2	RunningCheck\expired	abort	SIGABRT: the close deadline aborts the process
 c_call_one_actual	c_call_one_actual.lm2	CDoorProbe\run	7	the probe returns 7 (one C door call)
 l1_graph	l1_graph.lm2	L1GraphCheck\run	0	
 l1_text	l1_text.lm2	L1TextCheck\run	0	
@@ -67,7 +68,7 @@ graph_tool_types	graph_tool_types.lm2	GraphToolTypes\check	0
 walk_check	walk_check.lm2	WalkCheck\run	0	
 extents	extents.lm2	ExtentsCheck\run	0	
 graph_part	graph_part_cases.lm2	GraphPartCases\run	0	
-skip_read	skip_read.lm2	SkipRead\run	134	a read of a skipped position ends aloud
+skip_read	skip_read.lm2	SkipRead\run	abort	a read of a skipped position ends aloud
 types_arenas	types_arenas.lm2	TypesArenas\run	0	
 test_in_data	test_in_data.lm2	CheckRefused\run	refused:15	a test: in the DATA of a called method is refused (CORE 0.7)
 test_uncalled	test_uncalled.lm2	CheckStored\run	0	a test: in a method nothing calls is stored data
@@ -114,9 +115,10 @@ pointer_field_zero	pointer_field_zero.lm2	PointerFieldZero\run	refused:15	a grap
 refused_eq	refused_eq.lm2	RefusedEq\run	refused:9	a == is not an LMX operation: the Reader refuses it (html/LMX_semantics.en.md:517); refused on 0b4387cf2
 view_slots	view_slots.lm2	ViewSlots\run	0	a view of slots replaces an address
 view_refused	view_refused.lm2	ViewRefused\run	refused:15	a view of a number is not written
+os_branch_absent	os_branch_absent.lm2	OsBranchAbsent\check\main	refused:15	a called method under os: that the other branch lacks is not written yet
+os_branch_signature	os_branch_signature.lm2	OsBranchSignature\check\main	refused:15	branches of os: that declare different signatures are not written yet
+os_branch_other	os_branch_other.lm2	OsBranchOther\check\main	refused:15	a branch of os: that is neither win nor default is not passed over
 refused_static_incompatible	refused_static_incompatible.lm2	RefusedStatic\run	refused:11	an actual no route converts is refused
 routed_actuals	routed_actuals.lm2	RoutedActuals\run	0	actuals converted by routes
 refused_split_head	refused_split_head.lm2	RefusedSplitHead\run	refused:11	an Array TYPE split by a space is refused
 refused_split_head_b	refused_split_head_b.lm2	RefusedSplitHeadB\run	refused:11	an Array TYPE split by a space is refused
-os_branch_absent	os_branch_absent.lm2	OsBranchAbsent\check\main	refused:15	a called method under os: that the other branch lacks is not written yet
-os_branch_signature	os_branch_signature.lm2	OsBranchSignature\check\main	refused:15	branches of os: that declare different signatures are not written yet

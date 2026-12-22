@@ -2183,6 +2183,75 @@ Reader:
             if: text[after] = '(' || text[after] = '['
                 return: Reader\state_at_past_to_int\bracketed(state at after)
             return: Reader\state_at_past_to_int\prefixes(state at after)
+        # A quoted text of the C form that does not close on its line. A backslash immediately before a line end splices that end out of the value (LMX_grammar :233), so the
+        # text is spliced first and then scanned as one token, as C does; a line end that nothing splices before the closing quote is an error
+        continued:
+            text :@char state\text
+            open :size_t at
+            if: text[at] = 'L'
+                open := at + 1U
+            limit :size_t (open + 1U)
+            while: limit < state\end
+                width :size_t Text\source_byte_count_index\line_break_width_at(text state\end limit)
+                if: width = 0U
+                    limit := limit + 1U
+                    continue
+                if: text[limit - 1U] != '\\'
+                    break
+                limit := limit + width
+            whole :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch limit - at + 1U 1U))
+            if: whole = 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            size_t: n := 0U, i := at, token := 0U, after := 0U
+            while: i < limit
+                if: text[i] = 0
+                    return: Reader\state_code_at_message\refuse(state 30 i "NUL byte outside raw text and comments")
+                if: text[i] = '\\' && i + 1U < limit
+                    spliced :size_t Text\source_byte_count_index\line_break_width_at(text state\end i + 1U)
+                    if: spliced != 0U
+                        i := i + 1U + spliced
+                        continue
+                whole[n] := text[i]
+                n := n + 1U
+                i := i + 1U
+            whole[n] := 0
+            token := Scan\text_end_index_quote_index\scan_c_quoted_token(whole n open - at)
+            if: token <= open - at + 1U
+                return: Reader\state_code_at_message\refuse(state 19 limit "an unescaped line break before the closing quote")
+            # where the closing quote stands in the source: behind as many bytes as the token holds, the splices passed over
+            n := 0U
+            i := at
+            while: n < token
+                if: text[i] = '\\' && i + 1U < limit
+                    passed :size_t Text\source_byte_count_index\line_break_width_at(text state\end i + 1U)
+                    if: passed != 0U
+                        i := i + 1U + passed
+                        continue
+                n := n + 1U
+                i := i + 1U
+            after := i
+            size_t: closing_stop := stop
+            if: after > stop
+                size_t: first_line := state\line
+                closing_stop := Reader\state_across_to_size_t\lines(state Reader\state_line_end_to_size_t\of(state stop) after)
+                held :@ReadList state\open
+                while: held\kind = Reader\kind\body && held\line = first_line
+                    held\line := state\line
+                    held := held\below
+            if: after < closing_stop && Text\value\is_word_byte(text[after]) != 0
+                return: Reader\state_code_at_message\refuse(state 18 after "missing separator")
+            if: after < closing_stop && Text\value\is_field_space(text[after]) = 0 && text[after] != ',' && text[after] != ';' && text[after] != ')' && text[after] != ']' && text[after] != '}'
+                return: Reader\state_code_at_message\refuse(state 99 after "form not written yet: a quoted text glued to what follows it")
+            end :size_t state\end
+            state\text := whole
+            state\end := token
+            made :int Reader\state_at_past_to_int\word(state 0U token)
+            if: made = 0 && whole[open - at] = '"'
+                made := Reader\state_at_past_to_int\marks(state 0U token)
+            state\text := text
+            state\end := end
+            state\at := after
+            return: made
         # A quoted text on the line: a string or a character of the C form, or an exact name between backquotes: one atom, spelled as written with its quotes. Where it does not
         # close on the line (a block of lines), holds a mark ({) in a string, stands glued to what is before it, or is followed by what makes it a head or a part of a run, it
         # is not written yet.
@@ -2248,7 +2317,7 @@ Reader:
             else:
                 past := Scan\text_end_index_quote_index\scan_c_quoted_token(text stop open)
                 if: past <= open + 1U
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a quoted text that does not close on its line")
+                    return: continued()
             i :size_t open + 1U
             while: i < past
                 if: text[i] = 0

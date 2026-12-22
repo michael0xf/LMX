@@ -1708,3 +1708,37 @@ structure fields=1
 == index_after_a_counted_step_is_not_written_yet 11 77 0
 a\\(i)b[0]
 REFUSED 99 1:7 form not written yet: an index after a counted step of a path
+== spliced_line_end_keeps_the_next_lines_spaces 15 91 0
+y: "a\\
+  b" c
+structure fields=1
+  frame head="y" body=structure fields=2
+    atom ""a  b""
+    atom "c"
+== quoted_text_spliced_twice_and_the_line_goes_on 20 101 0
+f("a\\
+b\\
+c", d)
+e
+structure fields=2
+  frame head="f" body=structure fields=2
+    atom ""abc""
+    atom "d"
+  atom "e"
+== character_constant_with_a_spliced_line_end 12 88 0
+c: 'a\\
+' d
+structure fields=1
+  frame head="c" body=structure fields=2
+    atom "'a'"
+    atom "d"
+== unspliced_line_end_in_a_quoted_text_is_refused 11 64 0
+x: "ab
+cd"
+REFUSED 19 1:7 an unescaped line break before the closing quote
+== escaped_quote_does_not_close_before_the_line_end 11 64 0
+x: "a\\"
+b
+REFUSED 19 1:8 an unescaped line break before the closing quote
+== quoted_text_left_open_at_the_end_of_the_text 6 64 0
+x: "abREFUSED 19 1:7 an unescaped line break before the closing quote

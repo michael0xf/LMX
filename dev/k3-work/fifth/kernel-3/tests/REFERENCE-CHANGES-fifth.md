@@ -145,3 +145,8 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
 
 - `S\(number)field` is one composite step, the group and the word, with its call or its colon held inside it (ORACLE-PATH-CALLS; record 774 moved to the oracle's tree). An index behind such a step is
   not written yet. Own cases: four.
+
+## V8: a spliced line end in a quoted text (LMX_grammar :233)
+
+- A backslash before a line end splices it out of the value; an unspliced line end before the closing quote is refused 19 there (R6), at the end of the text too. Records
+  336, 442, 875, 878, 912 read as their references. Own cases: six. not-written.lm2: the quoted-text row is gone.

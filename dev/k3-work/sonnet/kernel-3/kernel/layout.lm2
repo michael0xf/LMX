@@ -391,9 +391,6 @@ layout:
         launch :@@
         # the synchronous callback packet kept visible to the collector by this Thread
         callback_packet :@@
-        # THE PROGRAM'S GRAPH, whatever Thread is current: «Граф — опубликованное состояние программы. Запись в него видна всем следующим чтениям … Незаполненный вход вызова читает своё место графа» (the author, 20 December, LMX_blog/2026-12-20-graph-is-built-before-native-code.md:36). The Thread that Stub start makes holds its own graph as the program's; any Thread made while a Thread is current takes the program's graph of that one, whatever graph it is
-        # made over, so a Thread of a test or of a child holds no graph of its own where the places of the program are read
-        program :@@
     ScheduleFields:
         owner :@@, arena :@@
         started :@ulong, limit :@ulong
@@ -471,7 +468,7 @@ layout:
     SysTranslateFields:
         l1 :@KernelLmx, errors :@KernelLmx
     SysCompileFields:
-        l1 :@KernelLmx, errors :@KernelLmx, c :@KernelLmx
+        l1 :@KernelLmx, errors :@KernelLmx, c :@KernelLmx, reads :@KernelLmx
     ExecutorSettingsFields:
         mainArgs :@KernelLmx, environment :@KernelLmx
     ExecutorEnvironmentFields:
@@ -835,6 +832,14 @@ layout:
         scopes :@ScopeIndex
         scope_age :size_t
         # the tables of the places that the groups need, one for each owner asked about (Walk state_owner_to_int needed)
+        # THE POINTER TO THE GRAPH (dev/k3-actors/fable/GRAPH-POINTER-20261221.md): the facts, recorded as the walk writes them, every array growing with its count (CORE 0.1 row 7). holes is 1 while a
+        # unit is written: a call then carries a hole for its callee's number, which the assembly fills; writing is the number of the method whose text is written, its place in reach from 1 (0 for R0 and an
+        # entry); reads_graph a byte for each method number; call_from and call_to the calls; reads the graph reads, for each an Array of the numbers of its fields from the root down
+        holes :int
+        writing :size_t, reached_number :size_t
+        reads_graph :@char, reads_graph_room :size_t
+        call_from :@size_t, call_to :@size_t, call_count :size_t, call_room :size_t
+        reads :@@, read_count :size_t, read_room :size_t
         needs :@NeedTable
         need_count :size_t, need_room :size_t
         # the methods whose address is taken while their group has hidden formals: the unit writes for each an entry with the public signature of the group (Walk state_entry_text_to_int)

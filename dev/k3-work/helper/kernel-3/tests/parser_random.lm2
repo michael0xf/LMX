@@ -2,10 +2,7 @@
 # A Mix mark outside a string is counted apart by the boundary of the base writer: the printer of the base writes no Mix, and Mix is a
 # superstructure on the base (the author, 20 December; LMX_blog, «надстройк»). The forms that the Reader answers 99 are counted by the rows of
 # tests/not-written.lm2: a row is counted, a 99 that names no row is red.
-#   1. binary signs of the table, spaced, written by family 14 (names only), power `**` included; not yet: `:=`, `.:`, `::` and unary signs as operands (LMX_grammar.en.md:134, 730, 743; 408 for :=)
-#   2. a unary sign adjoined to its operand, -x and !x, as an operand of an expression (LMX_grammar.en.md:730, 417)
-#   3. the conditional a ? b : c (LMX_grammar.en.md:779-781)
-#   4. a path after an atom, a\b, and a backslash spaced from its name (LMX_grammar.en.md:1083, 741)
+#   4. a path after an atom, a\b, and a backslash spaced from its name (LMX_grammar.en.md:1083, 741); family 21 writes the spaced form
 #   5. a depth modifier .(d)op (LMX_grammar.en.md:206, 1.(2)+3)
 #   6. an index after a call or a square, f(a)[i] (LMX_grammar.en.md:991-993, 503)
 # Refusals the grammar gives (a glued binary sign, a?b:c, a sign after a short-form closer) are not written outside family 8.
@@ -74,10 +71,10 @@ ParserRandomCheck:
             kinds[zero_at] := 0U
             zero_at := zero_at + 1U
         @size_t:
-            family_hits := (cast: (@size_t) Memory\count_size\allocate(180U, sizeof(size_t)))
+            family_hits := (cast: (@size_t) Memory\count_size\allocate(240U, sizeof(size_t)))
             code_hits := (cast: (@size_t) Memory\count_size\allocate(256U, sizeof(size_t)))
         zero_hit :size_t 0U
-        while: zero_hit < 180U
+        while: zero_hit < 240U
             family_hits[zero_hit] := 0U
             zero_hit := zero_hit + 1U
         form_zero :size_t 0U
@@ -106,15 +103,12 @@ ParserRandomCheck:
         ParserRandomCheck\sequence\hit_summary\lines(family_hits, code_hits)
         ParserRandomCheck\sequence\form_table\lines(list_arena, list_root, form_rows, form_count)
         Platform\text\line("valid forms this generator does not write yet (the list at the head of parser_random.lm2):")
-        Platform\text\line("  1. binary signs of the table, spaced, written by family 14 (names only), power `**` included; not yet: `:=`, `.:`, `::` and unary signs as operands (LMX_grammar.en.md:134, 730, 743; 408 for :=)")
-        Platform\text\line("  2. a unary sign adjoined to its operand, -x and !x, as an operand of an expression (LMX_grammar.en.md:730, 417)")
-        Platform\text\line("  3. the conditional a ? b : c (LMX_grammar.en.md:779-781)")
-        Platform\text\line("  4. a path after an atom, a\\b, and a backslash spaced from its name (LMX_grammar.en.md:1083, 741)")
+        Platform\text\line("  4. a path after an atom, a\\b, and a backslash spaced from its name (LMX_grammar.en.md:1083, 741); family 21 writes the spaced form")
         Platform\text\line("  5. a depth modifier .(d)op (LMX_grammar.en.md:206, 1.(2)+3)")
         Platform\text\line("  6. an index after a call or a square, f(a)[i] (LMX_grammar.en.md:991-993, 503)")
         total_text :@char ParserRandomCheck\sequence\digits\make(failures)
-        # the families of the generator: current_family is 1U + case_index % 17U (families 1 to 17)
-        Platform\text\line("families of the generator: 17")
+        # the families of the generator: current_family is 1U + case_index % 21U (families 1 to 21)
+        Platform\text\line("families of the generator: 21")
         Platform\text\line("parser random: 16 seeds of 84 sources, mismatches:")
         Platform\text\line(total_text)
         Memory\address\free(total_text)
@@ -226,7 +220,7 @@ ParserRandomCheck:
             st_nocomma := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             st_short := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             # one slot for each family 0..13: the families are numbered 1..13 and the other-family gate reads every slot
-            family_used := (cast: (@size_t) Memory\count_size\allocate(18U, sizeof(size_t)))
+            family_used := (cast: (@size_t) Memory\count_size\allocate(23U, sizeof(size_t)))
             pending_skip := 0U
             case_index := 0U
             failures := 0U
@@ -1428,6 +1422,126 @@ ParserRandomCheck:
                 if: sign = 13U
                     text_str\add("~")
         ---
+        # family 18 (html/LMX_grammar.en.md :775-786): the conditional `cond ? first : second`, spaced. The graph has one Structure with three operands,
+        # the condition and the two branches, headed by the operation `?:` (docs/spec/LMX_grammar.en.md :1290: the signs `?` and `:` belong to one operation): «In the graph it is one Structure with three operands» (html/LMX_grammar.en.md :775-786).
+        conditional_form:
+            run:
+                family_mark\add(18U)
+                cond_at :size_t pick\value(5U)
+                first_at :size_t pick\value(5U)
+                second_at :size_t pick\value(5U)
+                name_table\text(cond_at)
+                text_str\add(" ? ")
+                name_table\text(first_at)
+                text_str\add(" : ")
+                name_table\text(second_at)
+                text_str\add("\n")
+                dump_str\add("structure fields=1\n")
+                dump_indent\add(1U)
+                dump_str\add("frame head=\"?:\" body=structure fields=3\n")
+                dump_indent\add(2U)
+                dump_str\add("atom \"")
+                name_table\dump(cond_at)
+                dump_str\add("\"\n")
+                dump_indent\add(2U)
+                dump_str\add("atom \"")
+                name_table\dump(first_at)
+                dump_str\add("\"\n")
+                dump_indent\add(2U)
+                dump_str\add("atom \"")
+                name_table\dump(second_at)
+                dump_str\add("\"\n")
+        ---
+        # family 19 (html/LMX_grammar.en.md :417 and :730): a unary sign adjoined to its operand, `-x` or `!x`, as the second operand of a binary sign
+        # spaced (`a + -b`). The unary operation is a Structure headed by its sign with one operand (:130), and it is an operand of the binary Structure.
+        unary_operand:
+            run:
+                family_mark\add(19U)
+                left_at :size_t pick\value(5U)
+                right_at :size_t pick\value(5U)
+                unary_at :size_t pick\value(2U)
+                name_table\text(left_at)
+                text_str\add(" + ")
+                if: unary_at = 0U
+                    text_str\add("-")
+                if: unary_at = 1U
+                    text_str\add("!")
+                name_table\text(right_at)
+                text_str\add("\n")
+                dump_str\add("structure fields=1\n")
+                dump_indent\add(1U)
+                dump_str\add("frame head=\"+\" body=structure fields=2\n")
+                dump_indent\add(2U)
+                dump_str\add("atom \"")
+                name_table\dump(left_at)
+                dump_str\add("\"\n")
+                dump_indent\add(2U)
+                if: unary_at = 0U
+                    dump_str\add("frame head=\"-\" body=structure fields=1\n")
+                if: unary_at = 1U
+                    dump_str\add("frame head=\"!\" body=structure fields=1\n")
+                dump_indent\add(3U)
+                dump_str\add("atom \"")
+                name_table\dump(right_at)
+                dump_str\add("\"\n")
+        ---
+        # family 20 (html/LMX_grammar.en.md :743): the compound signs `:=`, `.:` and `::` are recognized whole, spaced here as `a := b`: one Structure headed
+        # by the sign, with its two operands (the operation head retains its name and its body retains one or two operands).
+        compound_sign:
+            run:
+                family_mark\add(20U)
+                left_at :size_t pick\value(5U)
+                right_at :size_t pick\value(5U)
+                which_sign :size_t pick\value(3U)
+                name_table\text(left_at)
+                if: which_sign = 0U
+                    text_str\add(" := ")
+                if: which_sign = 1U
+                    text_str\add(" .: ")
+                if: which_sign = 2U
+                    text_str\add(" :: ")
+                name_table\text(right_at)
+                text_str\add("\n")
+                dump_str\add("structure fields=1\n")
+                dump_indent\add(1U)
+                if: which_sign = 0U
+                    dump_str\add("frame head=\":=\" body=structure fields=2\n")
+                if: which_sign = 1U
+                    dump_str\add("frame head=\".:\" body=structure fields=2\n")
+                if: which_sign = 2U
+                    dump_str\add("frame head=\"::\" body=structure fields=2\n")
+                dump_indent\add(2U)
+                dump_str\add("atom \"")
+                name_table\dump(left_at)
+                dump_str\add("\"\n")
+                dump_indent\add(2U)
+                dump_str\add("atom \"")
+                name_table\dump(right_at)
+                dump_str\add("\"\n")
+        ---
+        # family 21 (html/LMX_grammar.en.md, 6.1): a backslash spaced from its name, `a \ b`, is three values, the middle one being the scope, written as
+        # an atom `\` («So `a \ b` is three values, the middle one being the scope»). The glued step `a\b` is written by family 15; this family writes the spaced form.
+        spaced_scope:
+            run:
+                family_mark\add(21U)
+                first_at :size_t pick\value(5U)
+                second_at :size_t pick\value(5U)
+                name_table\text(first_at)
+                text_str\add(" \\ ")
+                name_table\text(second_at)
+                text_str\add("\n")
+                dump_str\add("structure fields=3\n")
+                dump_indent\add(1U)
+                dump_str\add("atom \"")
+                name_table\dump(first_at)
+                dump_str\add("\"\n")
+                dump_indent\add(1U)
+                dump_str\add("atom \"\\\"\n")
+                dump_indent\add(1U)
+                dump_str\add("atom \"")
+                name_table\dump(second_at)
+                dump_str\add("\"\n")
+        ---
         # Rule 01 section 11: no fields here; helpers write the active sequence frame.
         source_generation:
             return: size_t
@@ -1435,7 +1549,7 @@ ParserRandomCheck:
                 text_used := 0U
                 dump_used := 0U
                 st_top := 0U
-                current_family := 1U + case_index % 17U
+                current_family := 1U + case_index % 21U
                 expect_refused := 0U
                 after_group := 0U
                 wrapped := 0U
@@ -1449,7 +1563,7 @@ ParserRandomCheck:
                 depth_next := 0U
                 prev_word := 0U
                 fam_clear :size_t 0U
-                while: fam_clear < 18U
+                while: fam_clear < 23U
                     family_used[fam_clear] := 0U
                     fam_clear := fam_clear + 1U
                 popped := 0U
@@ -1481,6 +1595,18 @@ ParserRandomCheck:
                     return: text_used
                 if: current_family = 17U
                     disabled_fields\run()
+                    return: text_used
+                if: current_family = 18U
+                    conditional_form\run()
+                    return: text_used
+                if: current_family = 19U
+                    unary_operand\run()
+                    return: text_used
+                if: current_family = 20U
+                    compound_sign\run()
+                    return: text_used
+                if: current_family = 21U
+                    spaced_scope\run()
                     return: text_used
                 if: current_family = 9U
                     source_form\run(pick\value(6U))
@@ -3263,7 +3389,7 @@ ParserRandomCheck:
                     failures := failures + 1U
                     kinds[kind] := kinds[kind] + 1U
                 # one family per source: at most three examples for each kind and family
-                pair :size_t (kind * 17U + current_family)
+                pair :size_t (kind * 23U + current_family)
                 family_hits[pair] := family_hits[pair] + 1U
                 if: kind = 0U && refusal != 0
                     code_seen :size_t (cast: (size_t) refusal\code)
@@ -3387,8 +3513,8 @@ ParserRandomCheck:
                 kind :size_t 0U
                 while: kind < 10U
                     fam :size_t 1U
-                    while: fam < 18U
-                        count_hit :size_t family_hits[kind * 17U + fam]
+                    while: fam < 23U
+                        count_hit :size_t family_hits[kind * 23U + fam]
                         if: count_hit != 0U
                             @char:
                                 kind_text := digits\make(kind)

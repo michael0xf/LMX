@@ -1365,3 +1365,10 @@ structure fields=1
     Square structure fields=2
       atom ":"
       atom "n"
+== colon_09_slice_double_colon_folded 10 122 0
+x: [::-1]
+structure fields=1
+  frame head="x" body=structure fields=1
+    Square structure fields=2
+      atom "::"
+      atom "-1"

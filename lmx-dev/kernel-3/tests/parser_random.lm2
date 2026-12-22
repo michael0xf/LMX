@@ -28,9 +28,9 @@ ParserRandomCheck:
             return: 5
         Thread\item\make_current(thread)
         size_t: failures := 0U, seed_index := 0U
-        kinds :@size_t (cast: (@size_t) Memory\count_size\allocate(10U, sizeof(size_t)))
+        kinds :@size_t (cast: (@size_t) Memory\count_size\allocate(12U, sizeof(size_t)))
         zero_at :size_t 0U
-        while: zero_at < 10U
+        while: zero_at < 12U
             kinds[zero_at] := 0U
             zero_at := zero_at + 1U
         @size_t:
@@ -47,7 +47,7 @@ ParserRandomCheck:
         while: seed_index < 16U
             failures := failures + ParserRandomCheck\sequence\run(arena, 88172645463325252ULL + (cast: (ulonglong) seed_index) * 7919ULL, kinds, family_hits, code_hits)
             seed_index := seed_index + 1U
-        ParserRandomCheck\sequence\summary\line(kinds, 0U, "refused")
+        ParserRandomCheck\sequence\summary\line(kinds, 0U, "refused (every code but 99)")
         ParserRandomCheck\sequence\summary\line(kinds, 1U, "graph dump differs")
         ParserRandomCheck\sequence\summary\line(kinds, 2U, "printer gives no text")
         ParserRandomCheck\sequence\summary\line(kinds, 3U, "printed text refused")
@@ -57,6 +57,8 @@ ParserRandomCheck:
         ParserRandomCheck\sequence\summary\line(kinds, 7U, "a construct of another family is in the source")
         ParserRandomCheck\sequence\summary\line(kinds, 8U, "a source the grammar refuses is accepted")
         ParserRandomCheck\sequence\summary\line(kinds, 9U, "refused as expected (family 8; not a mismatch)")
+        ParserRandomCheck\sequence\summary\line(kinds, 10U, "not yet written, code 99 (counted apart; not a mismatch)")
+        ParserRandomCheck\sequence\summary\line(kinds, 11U, "a Mix mark outside a string, printer gives no text (counted apart; not a mismatch)")
         ParserRandomCheck\sequence\hit_summary\lines(family_hits, code_hits)
         total_text :@char ParserRandomCheck\sequence\digits\make(failures)
         Platform\text\line("parser random: 16 seeds of 64 sources, mismatches:")
@@ -623,19 +625,14 @@ ParserRandomCheck:
                     dump_indent\add(1U)
                     dump_str\add("atom \"z\"\n")
                     text_str\add("[1 2]\n[1 2] - 3\nz\n")
+                # 1006 (html/LMX_grammar.en.md:1006): "A number, signed or not, is never a head": -2 is one atom, the one field of f
                 if: which = 3U
-                    dump_str\add("structure fields=3\n")
+                    dump_str\add("structure fields=1\n")
                     dump_indent\add(1U)
-                    dump_str\add("frame head=\"f\" body=structure fields=2\n")
+                    dump_str\add("frame head=\"f\" body=structure fields=1\n")
                     dump_indent\add(2U)
-                    dump_str\add("atom \"-\"\n")
-                    dump_indent\add(2U)
-                    dump_str\add("atom \"2\"\n")
-                    dump_indent\add(1U)
-                    dump_str\add("atom \"+\"\n")
-                    dump_indent\add(1U)
-                    dump_str\add("atom \"3\"\n")
-                    text_str\add("f: - 2\n+ 3\n")
+                    dump_str\add("atom \"-2\"\n")
+                    text_str\add("f: -2\n")
                 # 2.4.6: a dot after indentation before an item is the ordinary atom .; Point's body holds the atom and the Frame int
                 if: which = 4U
                     text_str\add("Point:\n    . x :int 4\n")
@@ -853,8 +850,9 @@ ParserRandomCheck:
                         text_str\add("Name :: description\n")
                         dump_str\add("structure fields=1\n  frame head=\"::\" body=structure fields=2\n    atom \"Name\"\n    atom \"description\"\n")
                     if: pos = 1U
-                        text_str\add("Name::description\n")
-                        dump_str\add("structure fields=3\n  atom \"Name\"\n  atom \"::\"\n  atom \"description\"\n")
+                        # 743, 730: a spaced :: is one operation of its two operands; glued, Name::description is an error (741), so it is not written here
+                        text_str\add("Key :: value\n")
+                        dump_str\add("structure fields=1\n  frame head=\"::\" body=structure fields=2\n    atom \"Key\"\n    atom \"value\"\n")
                 # 7.2.1.3, 7.2.1.4, 7.2.1.5: int: value 5 is a terminal primitive field, printed as the Frame of its type; int: value other is a Frame with two fields
                 if: which = 10U
                     if: pos = 0U
@@ -1102,18 +1100,17 @@ ParserRandomCheck:
                     # before it and to the field after it
                     # 2.3: a sign is a comma segment of its own only in a list that holds a comma: a body with commas gets the comma on both
                     # sides of the sign (the separator and after_group below), so that body needs another field; family 6 writes skipped positions
+                    # 730 (html/LMX_grammar.en.md:730): a binary sign needs a left operand and a right operand in its own expression:
+                    # a sign is written only after a field of the same body, with no comma between, and with a field after it
                     sign_ok :size_t 0U
-                    if: st_nocomma[top] = 1U
-                        sign_ok := 1U
-                    if: st_nocomma[top] = 0U && current_family != 6U && st_short[top] = 0U && st_first[top] = 1U
-                        sign_ok := 1U
-                    if: st_nocomma[top] = 0U && current_family != 6U && st_short[top] = 0U && st_left[top] >= 2U
+                    if: st_nocomma[top] = 1U && st_first[top] = 1U && st_left[top] >= 2U
                         sign_ok := 1U
                     # 1.2 and 1.3: a sign may be glued to the sign before it (a sign is an atom of its own): == is two atoms =, =
-                    if: kind = 0U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U && (sign_next = 0U || pick\value(2U) = 0U) && sign_ok = 1U && (pick\value(14U) = 0U || (current_family = 5U && pick\value(4U) = 0U))
+                    # 730 (html/LMX_grammar.en.md:730): a binary operation has two operands, so a sign needs a field after it in its body
+                    if: kind = 0U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U && st_left[top] >= 2U && (sign_next = 0U || pick\value(2U) = 0U) && sign_ok = 1U && (pick\value(14U) = 0U || (current_family = 5U && pick\value(4U) = 0U))
                         kind := 17U
                     # 1.2 and family 5: == is two atoms = glued together; after a = that asks for it, the glued next field is a =
-                    if: sign_again = 1U && sign_next = 1U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U
+                    if: sign_again = 1U && sign_next = 1U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U && st_left[top] >= 2U
                         kind := 17U
                         sign_forced := 1U
                         sign_again := 0U
@@ -2609,6 +2606,12 @@ ParserRandomCheck:
                 Memory\address\free(actual)
                 printed :@KernelLmx sys.toLmx(arena graph)
                 if: printed = 0
+                    # html/LMX_grammar.en.md, 2.8 (the Mix document): a Mix mark outside a string is a superstructure of the language, not
+                    # the base writer's (the author, 20 December); counted apart with its number, as tests/printer.lm2 counts it
+                    size_t: mix_at := comment_find\find(dump, dump_used, 0U, "MIX structure", 13U)
+                    if: mix_at < dump_used
+                        kinds[11] := kinds[11] + 1U
+                        return
                     report\run(2U, "the printer gives no text", "", 0)
                     return
                 # 2.7: comments remain in the retained graph for source printing: each comment body is printed, in order
@@ -2703,8 +2706,17 @@ ParserRandomCheck:
             @char: reason actual
             refusal :@P0Document
             run:
-                failures := failures + 1U
-                kinds[kind] := kinds[kind] + 1U
+                # code 99 is "not written yet" (html/LMX_grammar.en.md and reader_check): the Reader does not write that form yet,
+                # so it is counted apart, prints like the others, and is no mismatch
+                not_yet :size_t 0U
+                if: kind = 0U && refusal != 0
+                    if: (cast: (size_t) refusal\code) = 99U
+                        not_yet := 1U
+                if: not_yet = 1U
+                    kinds[10] := kinds[10] + 1U
+                if: not_yet = 0U
+                    failures := failures + 1U
+                    kinds[kind] := kinds[kind] + 1U
                 # one family per source: at most three examples for each kind and family
                 pair :size_t (kind * 16U + current_family)
                 family_hits[pair] := family_hits[pair] + 1U
@@ -2712,7 +2724,10 @@ ParserRandomCheck:
                     code_seen :size_t (cast: (size_t) refusal\code)
                     if: code_seen < 128U
                         code_hits[code_seen] := code_hits[code_seen] + 1U
-                if: family_hits[pair] > 3U
+                # printer gaps are split by cause from every example (diagnostic): the other kinds keep three per family
+                if: family_hits[pair] > 3U && kind != 2U
+                    return
+                if: family_hits[pair] > 40U
                     return
                 @char:
                     seed_text := digits\make((cast: (size_t) seed))

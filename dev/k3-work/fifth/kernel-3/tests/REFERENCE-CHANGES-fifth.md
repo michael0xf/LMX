@@ -92,3 +92,12 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
 
 - tests/printer-known.txt names every source whose graph the writer refuses (89 sources with a mark of Mix outside a string) and every one whose written text the Reader
   refuses (`A [+: 1:0; reduce := min] B`), each kind with its form and sentence. Red (exit 15) for a refusal not named and for a named one that no longer happens.
+
+## The absent operand and the conditional's refusals (LMX_semantics :630-637; TERNARY_AND_SLICES :43)
+
+- An operation of two operands that lacks one is a valid graph, the side skipped: the right one at a closer or a line's end, the left one where a sign spaced on both
+  sides has nothing on its left and something follows. The 34 «an operation waits for its second operand» is gone (the check of an extent in a square is another 34 and stays).
+- The Writer: a left-less operation is first in its region (a comma ends the field before it) and takes no bracket where it waits as an operand.
+- A conditional's refusal stands at the sign that lacks its part and says which; a second colon where an arm is empty is that arm absent; a `?` or a `:` of a conditional
+  glued to a word is 207 «a question mark needs its own colon, both spaced». In a free square a colon with no `?` is the separator atom.
+- 26 parser-set records written, all equal to the oracle letter for letter. 415 stays (not decided). parser_output: the two samples that pinned the 34 are graphs now.

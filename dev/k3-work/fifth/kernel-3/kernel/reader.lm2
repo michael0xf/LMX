@@ -328,7 +328,7 @@ Reader:
             if: outcome < 0
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
             if: outcome != 0
-                return: Reader\state_code_at_message\refuse(state 200 + outcome at "an expression that the rules of the operations refuse")
+                return: Reader\state_ops_to_int\refused(state list\ops outcome at)
             list\head := head
             list\kind := Reader\kind\bracket
             list\closer := ']'
@@ -352,7 +352,7 @@ Reader:
             if: outcome < 0
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
             if: outcome != 0
-                return: Reader\state_code_at_message\refuse(state 200 + outcome at "an expression that the rules of the operations refuse")
+                return: Reader\state_ops_to_int\refused(state list\ops outcome at)
             return: 0
     ---
     state_list_event_to_int:
@@ -590,7 +590,7 @@ Reader:
             if: outcome < 0
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
             if: outcome != 0
-                return: Reader\state_code_at_message\refuse(state 200 + outcome list\opened "an expression that the rules of the operations refuse")
+                return: Reader\state_ops_to_int\refused(state list\ops outcome list\opened)
             below\mark := 1
             return: 0
     ---
@@ -706,16 +706,10 @@ Reader:
         made:
             arena :@KernelArena state\arena
             ops :@OperationList list\ops
-            # the rule of a binary sign (two operands): an operation that waits for its operand when its bracket or line closes is refused, with this note, except
-            # the absent operand of `:=` (L1 7l); a question mark that no colon closed keeps the refusal of the operations (usage 4)
-            if: ops\waiting != 0
-                waiting_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) ops\waiting))
-                if: Operations\list_node_to_int\usage(ops ops\waiting) != 4 && (waiting_name = 0 || Printer\arena_name_word\equals(arena waiting_name ":=") = 0)
-                    Reader\state_code_at_message\refuse(state 34 state\at "an operation waits for its second operand when its bracket or line closes")
-                    return: 0
+            # an operation that lacks an operand when its bracket or line closes keeps the empty position (LMX_semantics :630-637); what a conditional lacks is refused by close
             outcome :int Operations\list_to_int\close(ops)
             if: outcome != 0
-                Reader\state_code_at_message\refuse(state 200 + outcome state\at "an expression that the rules of the operations refuse")
+                Reader\state_ops_to_int\refused(state ops outcome state\at)
                 return: 0
             # the fold (kernel/fold.lm2; CORE 2.1: the graph builder folds every subexpression whose operands are known and whose built-in operations give a defined result): each operation of the
             # roots whose operands are integers that are known is the finished record of its value, from the leaves, before the roots are parted by their semicolons
@@ -826,7 +820,7 @@ Reader:
             if: outcome < 0
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
             if: outcome != 0
-                return: Reader\state_code_at_message\refuse(state 200 + outcome state\at "an expression that the rules of the operations refuse")
+                return: Reader\state_ops_to_int\refused(state list\ops outcome state\at)
             list\mark := 1
             return: 0
     ---
@@ -1925,6 +1919,7 @@ Reader:
                     return: Reader\state_at_past_to_int\word(state at past)
                 outcome := Operations\list_to_int\colon(ops)
                 if: outcome = 0
+                    Reader\state_ops_at_to_int\parted(state ops at)
                     state\open\mark := 1
                     state\at := past
                     return: 0
@@ -1933,17 +1928,24 @@ Reader:
                     return: Reader\state_at_past_to_int\word(state at past)
                 if: outcome < 0
                     return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
-                return: Reader\state_code_at_message\refuse(state 200 + outcome at "an expression that the rules of the operations refuse")
+                return: Reader\state_ops_to_int\refused(state ops outcome at)
             if: size = 1U && (text[at] = '?' || text[at] = ':')
                 if: behind != 0 || ahead != 0
+                    if: text[at] = '?' || ops\ask_count != 0U
+                        return: Reader\state_code_at_message\refuse(state 207 at "a question mark needs its own colon, both spaced")
                     return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a question mark or a colon glued to what is next to it")
                 if: text[at] = '?'
                     outcome := Operations\list_to_int\question(ops)
+                    if: outcome = 0 && Reader\state_ops_at_to_int\asked(state ops at) != 0
+                        return: 1
                 else:
                     outcome := Operations\list_to_int\colon(ops)
-                    # in a Square a colon that closes no question mark parts a slice: not written yet
+                    if: outcome = 0
+                        Reader\state_ops_at_to_int\parted(state ops at)
+                    # in a free square a colon that closes no question mark is the separator, an atom (LMX_grammar 5.2)
                     if: outcome = 5 && state\open\kind = Reader\kind\bracket && state\open\closer = ']'
-                        return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a slice colon")
+                        state\at := past
+                        return: Reader\state_at_past_to_int\word(state at past)
             else:
                 use :int 0
                 if: behind = 0 && ahead != 0
@@ -1951,8 +1953,13 @@ Reader:
                 if: behind != 0 && ahead = 0
                     use := 2
                 # infix needs a left operand (grammar 3.2): after an opening bracket, a separator, a colon or at the start there is none
-                if: behind = 0 && ahead = 0 && Reader\text_index_stop_to_int\left_operand(text at stop) != 0
-                    use := 3
+                if: behind = 0 && ahead = 0
+                    if: Reader\text_index_stop_to_int\left_operand(text at stop) != 0 && ops\last != 0 && ops\waiting = 0
+                        use := 3
+                    else:
+                        # with nothing on its left it is the operation with that position skipped, where something follows it on its line
+                        if: Reader\state_at_to_int\followed(state past) != 0
+                            use := 4
                 if: text[at] = '\\'
                     # a backslash directly after a backslash is an empty step, which no path holds: refused at this backslash (the own record
                     # backslash_doubled_refused, 1:5, source `x: \\\\y`); the waiting-sign rule below must not make it a prefix step
@@ -1993,10 +2000,12 @@ Reader:
                     outcome := Operations\list_name_to_int\suffix(ops name)
                 if: use = 3
                     outcome := Operations\list_name_to_int\infix(ops name)
+                if: use = 4
+                    outcome := Operations\list_name_to_int\lone(ops name)
             if: outcome < 0
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
             if: outcome != 0
-                return: Reader\state_code_at_message\refuse(state 200 + outcome at "an expression that the rules of the operations refuse")
+                return: Reader\state_ops_to_int\refused(state ops outcome at)
             state\open\mark := 1
             state\at := past
             return: 0
@@ -2357,6 +2366,15 @@ Reader:
         return: int
         # 1 where what follows the group of the depth dot at `at` is an operation: a sign, a square operation or a call; 1 also where the group goes on past its
         # line, whose reader sees what follows
+        followed:
+            # 1 where a field stands on the line after `at`: not the line's end, a closer, a separator or a comment
+            text :@char state\text
+            k :size_t at
+            while: k < state\end && Text\value\is_horizontal_space(text[k]) != 0
+                k := k + 1U
+            if: k >= state\end || Text\value\is_line_break(text[k]) != 0
+                return: 0
+            return: (cast: (int) (text[k] != ')' && text[k] != ']' && text[k] != '}' && text[k] != ',' && text[k] != ';' && text[k] != '#'))
         modified:
             text :@char state\text
             stop :size_t state\end
@@ -2388,6 +2406,58 @@ Reader:
                     k := k + 1U
                 return: (cast: (int) (k < stop && text[k] = '('))
             return: (cast: (int) (Text\value\is_sign(text[k]) != 0 && text[k] != '.' && text[k] != ':' && text[k] != '?' && text[k] != '\\'))
+    ---
+    state_ops_at_to_int:
+        state :@ReadState
+        ops :@OperationList
+        at :size_t
+        return: int
+        # a question mark that waits is noted where it stands; 0, or 1 where the reading is refused for memory
+        asked:
+            if: ops\ask_count = ops\ask_room
+                wider :size_t 2U * ops\ask_room + 8U
+                grown :@size_t (cast: (@size_t) Arena\arena_count_alignment\allocate(state\scratch wider * sizeof(size_t) sys.alignof(size_t)))
+                if: grown = 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                if: ops\ask_count != 0U
+                    Memory\destination_source_count\copy(grown ops\asks ops\ask_count * sizeof(size_t))
+                ops\asks := grown
+                ops\ask_room := wider
+            ops\asks[ops\ask_count] := at
+            ops\ask_count := ops\ask_count + 1U
+            return: 0
+        # its colon came: the question mark waits no more, and the colon is noted
+        parted:
+            if: ops\ask_count != 0U
+                ops\ask_count := ops\ask_count - 1U
+            ops\part := at
+            return: 0
+    ---
+    state_ops_to_int:
+        state :@ReadState
+        ops :@OperationList
+        outcome :int
+        at :size_t
+        return: int
+        # an expression the rules of the operations refuse, the code 200 and the outcome: at the sign that lacks its part, in words that say which
+        refused:
+            where :size_t at
+            words :@char "an expression that the rules of the operations refuse"
+            if: outcome = 1
+                words := "a question mark without its colon"
+                if: ops != 0 && ops\ask_count != 0U
+                    where := ops\asks[ops\ask_count - 1U]
+            if: outcome = 2
+                words := "a question mark with no condition before it"
+            if: outcome = 3
+                words := "the first branch of a conditional is absent"
+            if: outcome = 4
+                words := "the second branch of a conditional is absent"
+                if: ops != 0 && ops\part != 0U
+                    where := ops\part
+            if: outcome = 5
+                words := "a colon with no question mark before it"
+            return: Reader\state_code_at_message\refuse(state 200 + outcome where words)
     ---
     state_line_end_to_size_t:
         state :@ReadState
@@ -3182,7 +3252,7 @@ Reader:
             if: outcome < 0
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
             if: outcome != 0
-                return: Reader\state_code_at_message\refuse(state 200 + outcome at "an expression that the rules of the operations refuse")
+                return: Reader\state_ops_to_int\refused(state state\open\ops outcome at)
             state\open\mark := 1
             state\at := past
             return: 0
@@ -3199,7 +3269,7 @@ Reader:
             if: outcome < 0
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
             if: outcome != 0
-                return: Reader\state_code_at_message\refuse(state 200 + outcome at "an expression that the rules of the operations refuse")
+                return: Reader\state_ops_to_int\refused(state state\open\ops outcome at)
             state\open\mark := 1
             state\at := past
             return: 0

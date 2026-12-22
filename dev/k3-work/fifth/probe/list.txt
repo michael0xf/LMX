@@ -1,8 +1,1 @@
 lmx-dev/kernel-3/tests/c1.lmx
-lmx-dev/kernel-3/tests/c2.lmx
-lmx-dev/kernel-3/tests/c3.lmx
-lmx-dev/kernel-3/tests/c4.lmx
-lmx-dev/kernel-3/tests/c5.lmx
-lmx-dev/kernel-3/tests/c6.lmx
-lmx-dev/kernel-3/tests/c7.lmx
-lmx-dev/kernel-3/tests/c8.lmx

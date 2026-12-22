@@ -83,7 +83,10 @@ export PREPARE
 export TCC=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/bin/tcc
 export TCC_LIBDIR=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc
 export ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
-export CFLAGS="-DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1"
+# the switches and libraries: the lmx.build beside the tool, of the product that built it
+. "$HERE/target_row.sh"
+lmx_target "$(dirname "$TOOL")/lmx.build" "$ATOMIC"
+export CFLAGS LIBS
 
 # one case: arguments name file entry expected
 cat > "$OUT/one.sh" <<'SH'
@@ -114,7 +117,7 @@ if [ "$told" != 0 ] || [ ! -f "$folder/product/lmx.c" ]; then
     result "REFUSED the tool's exit $told: $said"
     exit 0
 fi
-( ulimit -v $((1212 * 1024)) && exec timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$folder/product/lmx" "$folder/product/lmx.c" "$ATOMIC" -pthread > "$folder/compile.out" 2>&1 )
+( ulimit -v $((1212 * 1024)) && exec timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$folder/product/lmx" "$folder/product/lmx.c" $LIBS > "$folder/compile.out" 2>&1 )
 if [ "$?" != 0 ]; then
     result "TCC $(grep -m1 -v '^[[:space:]]*$' "$folder/compile.out" | cut -c1-200)"
     exit 0

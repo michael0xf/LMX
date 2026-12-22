@@ -1,0 +1,176 @@
+diff --git a/tests/parser/current/disabled_balanced_forms.lmx b/tests/parser/current/disabled_balanced_forms.lmx
+index 1dfff0b63..295295ed0 100644
+--- a/tests/parser/current/disabled_balanced_forms.lmx
++++ b/tests/parser/current/disabled_balanced_forms.lmx
+@@ -1 +1 @@
+-% x: f(a, [b, (c)]) [d]
++#x: f(a, [b, (c)]) [d]
+diff --git a/tests/parser/current/disabled_lost_brace.lmx b/tests/parser/current/disabled_lost_brace.lmx
+index 4f9d5aaeb..2bd7b4d3c 100644
+--- a/tests/parser/current/disabled_lost_brace.lmx
++++ b/tests/parser/current/disabled_lost_brace.lmx
+@@ -1 +1 @@
+-% x: a } b
++#x: a } b
+diff --git a/tests/parser/current/disabled_lost_bracket.lmx b/tests/parser/current/disabled_lost_bracket.lmx
+index aaa4d9dae..79d337dbc 100644
+--- a/tests/parser/current/disabled_lost_bracket.lmx
++++ b/tests/parser/current/disabled_lost_bracket.lmx
+@@ -1 +1 @@
+-% x: a ] b
++#x: a ] b
+diff --git a/tests/parser/current/disabled_lost_bracket_in_call.lmx b/tests/parser/current/disabled_lost_bracket_in_call.lmx
+index 6f617b29b..984179850 100644
+--- a/tests/parser/current/disabled_lost_bracket_in_call.lmx
++++ b/tests/parser/current/disabled_lost_bracket_in_call.lmx
+@@ -1 +1 @@
+-% x: f(a ] b)
++#x: f(a ] b)
+diff --git a/tests/parser/current/disabled_lost_paren.lmx b/tests/parser/current/disabled_lost_paren.lmx
+index 618fc25c6..466cd8368 100644
+--- a/tests/parser/current/disabled_lost_paren.lmx
++++ b/tests/parser/current/disabled_lost_paren.lmx
+@@ -1 +1 @@
+-% x: a ) b
++#x: a ) b
+diff --git a/tests/parser/current/disabled_lost_paren_in_bracket_form.lmx b/tests/parser/current/disabled_lost_paren_in_bracket_form.lmx
+index 741551e54..4a7a44183 100644
+--- a/tests/parser/current/disabled_lost_paren_in_bracket_form.lmx
++++ b/tests/parser/current/disabled_lost_paren_in_bracket_form.lmx
+@@ -1 +1 @@
+-% x: [a ) b]
++#x: [a ) b]
+diff --git a/tests/parser/current/disabled_mark_comment.lmx b/tests/parser/current/disabled_mark_comment.lmx
+index a49ad160b..5c481b74a 100644
+--- a/tests/parser/current/disabled_mark_comment.lmx
++++ b/tests/parser/current/disabled_mark_comment.lmx
+@@ -1 +1 @@
+-% x: a {# c} b # tail
++#x: a {# c} b # tail
+diff --git a/tests/parser/current/group_disabled_item.lmx b/tests/parser/current/group_disabled_item.lmx
+index e2c597a8e..a3f87f94d 100644
+--- a/tests/parser/current/group_disabled_item.lmx
++++ b/tests/parser/current/group_disabled_item.lmx
+@@ -1,6 +1,6 @@
+ D: (
+     a
+-    % b:
++    #b:
+         c
+     d
+ )
+diff --git a/tests/parser/current/parts_constructs.lmx b/tests/parser/current/parts_constructs.lmx
+index 7cf59f6dd..eb4a9bf5c 100644
+--- a/tests/parser/current/parts_constructs.lmx
++++ b/tests/parser/current/parts_constructs.lmx
+@@ -20,6 +20,6 @@ more
+ b: "q{d}e"
+ ---
+ after: 2
+-% x: f(a, [b])
+-    % y: 1
++#x: f(a, [b])
++    #y: 1
+ z: 1
+diff --git a/tests/parser/current/parts_disabled_long.lmx b/tests/parser/current/parts_disabled_long.lmx
+index 05aeec063..4156cc2b1 100644
+--- a/tests/parser/current/parts_disabled_long.lmx
++++ b/tests/parser/current/parts_disabled_long.lmx
+@@ -1,32 +1,32 @@
+-% x: f(a, [b])
+-    % y01: 1
+-    % y02: 2
+-    % y03: 3
+-    % y04: 4
+-    % y05: 5
+-    % y06: 6
+-    % y07: 7
+-    % y08: 8
+-    % y09: 9
+-    % y10: 10
+-    % y11: 11
+-    % y12: 12
+-    % y13: 13
+-    % y14: 14
+-    % y15: 15
+-    % y16: 16
+-    % y17: 17
+-    % y18: 18
+-    % y19: 19
+-    % y20: 20
+-    % y21: 21
+-    % y22: 22
+-    % y23: 23
+-    % y24: 24
+-    % y25: 25
+-    % y26: 26
+-    % y27: 27
+-    % y28: 28
+-    % y29: 29
+-    % y30: 30
++#x: f(a, [b])
++    #y01: 1
++    #y02: 2
++    #y03: 3
++    #y04: 4
++    #y05: 5
++    #y06: 6
++    #y07: 7
++    #y08: 8
++    #y09: 9
++    #y10: 10
++    #y11: 11
++    #y12: 12
++    #y13: 13
++    #y14: 14
++    #y15: 15
++    #y16: 16
++    #y17: 17
++    #y18: 18
++    #y19: 19
++    #y20: 20
++    #y21: 21
++    #y22: 22
++    #y23: 23
++    #y24: 24
++    #y25: 25
++    #y26: 26
++    #y27: 27
++    #y28: 28
++    #y29: 29
++    #y30: 30
+ z: 1
+diff --git a/tests/parser/current/parts_unterminated_disabled.lmx b/tests/parser/current/parts_unterminated_disabled.lmx
+index e13d9154b..8c5dcc246 100644
+--- a/tests/parser/current/parts_unterminated_disabled.lmx
++++ b/tests/parser/current/parts_unterminated_disabled.lmx
+@@ -1,3 +1,3 @@
+ a: 1
+-% x: f(a, [b])
+-    % y: 1
++#x: f(a, [b])
++    #y: 1
+diff --git a/tests/parser/current/string_mark_disabled_item.lmx b/tests/parser/current/string_mark_disabled_item.lmx
+index 84496de6e..5893275e3 100644
+--- a/tests/parser/current/string_mark_disabled_item.lmx
++++ b/tests/parser/current/string_mark_disabled_item.lmx
+@@ -1 +1 @@
+-% x: "a{)}b"
++#x: "a{)}b"
+diff --git a/tests/parser/current/t236_d06_inactive_array.lmx b/tests/parser/current/t236_d06_inactive_array.lmx
+index 4e472f4f2..6e65753ec 100644
+--- a/tests/parser/current/t236_d06_inactive_array.lmx
++++ b/tests/parser/current/t236_d06_inactive_array.lmx
+@@ -1,3 +1,3 @@
+-% v :[]int
+-% @int: q p
++#(v :[]int)
++#(@int: q p)
+ z :int 1
+diff --git a/tests/parser/current/t237_a13_flags_inactive.lmx b/tests/parser/current/t237_a13_flags_inactive.lmx
+index ded5ecdce..ea53194e0 100644
+--- a/tests/parser/current/t237_a13_flags_inactive.lmx
++++ b/tests/parser/current/t237_a13_flags_inactive.lmx
+@@ -1 +1 @@
+-% x :@int
++#(x :@int)

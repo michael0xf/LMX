@@ -17,6 +17,8 @@ git -C "$REPO" archive "$BASE" lmx-dev tests tools | tar -x -C "$OUT/tree" || ex
 T="$OUT/tree"
 case "$OUT" in *-bare) ;; *) [ -d "$ME/kernel-3" ] && cp -r "$ME/kernel-3/." "$T/lmx-dev/kernel-3/" ;; esac
 [ -d "$ME/probe" ] && cp "$ME/probe/"* "$T/lmx-dev/kernel-3/tests/"
+# the fixtures that are being changed (outside this folder) go into the tree too
+case "$OUT" in *-bare) ;; *) cp -r "$REPO/tests/parser/current/." "$T/tests/parser/current/" ;; esac
 
 TABLE="$OUT/cases.tsv"
 : > "$TABLE"

@@ -91,6 +91,10 @@ Operations:
             list\slot := 0U
             list\depth := 0
             list\wrapped := 0
+            list\asks := 0
+            list\ask_count := 0U
+            list\ask_room := 0U
+            list\part := 0U
             return: list
     ---
     arena_to_ref_sign:
@@ -259,6 +263,10 @@ Operations:
         # none above: E5 (in a square it separates the parts of a slice, which a square reads for itself); the first branch empty: E3; an operation inside the first branch
         # that waits for its operand: E7
         colon:
+            # a colon where the arm after the colon of a conditional is still empty: that arm is absent
+            if: list\waiting != 0
+                if: Operations\list_node_to_int\usage(list list\waiting) = 4 && list\slot = 2U && Operations\list_node_index_to_int\empty(list list\waiting 2U) != 0
+                    return: 4
             above :@KernelLmx list\waiting
             if: above = 0
                 if: list\last = 0
@@ -609,6 +617,27 @@ Operations:
             list\last := 0
             list\waiting := made
             list\slot := Operations\list_node_to_size_t\operand(list made)
+            return: Operations\list_node_to_int\modified(list made)
+        # a sign of two operands with nothing on its left, spaced from what follows: the operation with its left position skipped, waiting for the right one
+        # (LMX_semantics :630-637: an operation that lacks an operand is a valid graph, the error belongs to the numeric use)
+        lone:
+            row :@ExpressionSign Operations\list_name_to_ref_sign\row(list name)
+            if: row = 0 || (row\uses & Operand\uses\infix) = 0
+                return: 7
+            if: list\waiting = 0 && list\last != 0
+                outcome :int Operations\list_to_int\unfinished(list)
+                if: outcome != 0
+                    return: outcome
+            made :@KernelLmx Operations\list_name_count_to_ref_lmx\make(list name 2U)
+            if: made = 0
+                return: -1
+            outer :@KernelLmx list\waiting
+            if: Operations\list_item_to_int\place(list (cast: (@) made)) != 0
+                return: -1
+            made\parent := outer
+            list\last := 0
+            list\waiting := made
+            list\slot := 1U
             return: Operations\list_node_to_int\modified(list made)
         # a sign between two operands: the last operand is what it reached by the climb, and it waits for the right one. The step of a path goes on the path
         infix:

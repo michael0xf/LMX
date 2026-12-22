@@ -101,3 +101,8 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
 - A conditional's refusal stands at the sign that lacks its part and says which; a second colon where an arm is empty is that arm absent; a `?` or a `:` of a conditional
   glued to a word is 207 «a question mark needs its own colon, both spaced». In a free square a colon with no `?` is the separator atom.
 - 26 parser-set records written, all equal to the oracle letter for letter. 415 stays (not decided). parser_output: the two samples that pinned the 34 are graphs now.
+
+## A colon that heads nothing is an atom (LMX_grammar :1006); V12
+
+- `x : y`, `1: x`, `f(a, -1:2)`, `: a` are fields with the atom `:`; after a conditional a colon is one too many (205); a `:` glued where a `?` waits is 207. A second dot
+  after indentation is an atom too (`. . sub(reset)`, gate row1). Record 415 written, equal to the oracle. Own cases: four.

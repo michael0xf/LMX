@@ -3412,15 +3412,15 @@ tests/parser/current/assign_kept_index_group_assign.lmxstructure fields=1
   frame head="x[" body=structure fields=1
     frame head="(a := b)" body=structure fields=1
       atom "c"
-== 415 57 142 0 0 0 0 0 3
-tests/parser/current/assign_colon_space_equal_refused.lmxstructure fields=4
+== 415 57 176 0 0 0 0 0 3
+tests/parser/current/assign_colon_space_equal_refused.lmxstructure fields=2
   structure fields=3
     atom "a"
     atom "b"
     atom "c"
-  atom ":"
-  atom "="
-  frame head="f" body=structure fields=0
+  frame head="=" body=structure fields=2
+    atom ":"
+    frame head="f" body=structure fields=0
 == 416 53 240 0 0 0 0 0 0
 tests/parser/current/depth_line_exact_with_spaces.lmxstructure fields=1
   frame head="x" body=structure fields=5

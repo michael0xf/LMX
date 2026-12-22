@@ -109,7 +109,7 @@ mkdir -p "$A/1" "$A/2" "$B/3" "$B/4" || exit 2
 if [ -n "$FROM" ]; then
     [ -x "$FROM" ] && [ -f "$FROM.lmx" ] || refuse "no tool at $FROM (a binary with $FROM.lmx beside it)"
     cp "$FROM" "$A/1/lmx" && cp "$FROM.lmx" "$A/1/lmx.lmx" || exit 2
-    echo "--- generation 1: the tool that stands, $FROM (sha256 $(sha "$A/1/lmx"))"
+    echo "--- generation 1: the tool that stands, $FROM (sha256 $(sha "$A/1/lmx"))$([ -f "$(dirname "$FROM")/COMMIT" ] && echo ", the kernel of main $(cat "$(dirname "$FROM")/COMMIT")"); a tree older than that kernel may lack a method its C calls"
     echo "generation1=$FROM $(sha "$A/1/lmx")" >> "$OUT/verdict.txt"
 elif [ "${LMX_GENERATIONS_BOOTSTRAP:-0}" = 1 ]; then
     ( cd "$CHECKOUT" && bounded 2048 1800 "$A/1/translate.time" "$PYTHON" -B lmx-dev/bootstrap/bootstrap.py lmx-dev/kernel-3/kernel \

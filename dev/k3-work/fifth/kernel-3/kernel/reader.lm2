@@ -1538,7 +1538,8 @@ Reader:
                 return: shut()
             if: c = ',' || c = ';'
                 return: separator()
-            if: c = '"' || c = '\'' || c = '`'
+            # a wide string or character (L"...", L'...') is a quoted text as the unprefixed one is (LMX_grammar 1.4.1: «follow C99, including `L"..."`, `L'...'`»)
+            if: c = '"' || c = '\'' || c = '`' || (c = 'L' && Scan\text_end_index_start_to_int\starts_c_prefixed_quote(state\text stop at) != 0)
                 return: quoted()
             # a disabled Structure (grammar 2.7): a hash glued to a word that a colon follows is the head of a Frame, named with its hash
             if: c = '#' && state\open\square = 0
@@ -2039,7 +2040,11 @@ Reader:
         # is not written yet.
         quoted:
             text :@char state\text
-            quote :char text[at]
+            # where the quote stands: after the L of a wide literal
+            open :size_t at
+            if: text[at] = 'L'
+                open := at + 1U
+            quote :char text[open]
             before :char 32
             if: at != 0U
                 before := text[at - 1U]
@@ -2084,7 +2089,7 @@ Reader:
                 if: after > stop
                     return: 0
                 return: Reader\state_at_past_to_int\marks(state at after)
-            past :size_t at + 1U
+            past :size_t open + 1U
             if: quote = '`'
                 # the name closes at the first backtick that is not doubled: a doubled internal backtick is two characters of the name (LMX_grammar 2.x, Exact names:
                 # «A doubled internal backtick also retains both characters»), so `a``b` is one name
@@ -2101,10 +2106,10 @@ Reader:
                     return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: an exact name that does not close on its line")
                 past := exact_close + 1U
             else:
-                past := Scan\text_end_index_quote_index\scan_c_quoted_token(text stop at)
-                if: past <= at + 1U
+                past := Scan\text_end_index_quote_index\scan_c_quoted_token(text stop open)
+                if: past <= open + 1U
                     return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a quoted text that does not close on its line")
-            i :size_t at + 1U
+            i :size_t open + 1U
             while: i < past
                 if: text[i] = 0
                     return: Reader\state_code_at_message\refuse(state 30 i "NUL byte outside raw text and comments")
@@ -2836,7 +2841,8 @@ Reader:
                     continue
                 if: code = -2
                     continue
-                if: universal != 0
+                # a unit of a wide literal is one character of its value whatever its number (2.8.3: «Their positions are counted in characters»)
+                if: universal != 0 || (text[at] = 'L' && code >= 128 && code <= 1114111)
                     made := made + Literal\buffer_code\utf8(value + made, code)
                 else:
                     value[made] := (cast: (char) code)

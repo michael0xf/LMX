@@ -6,6 +6,9 @@
   fence; html/LMX_grammar.en.md 2.8.3: «Mix marks inside a string belong to that string and remain in its text. Their positions are counted in characters» — of the
   string's value, which the fences are no part of (1.4.3: «The fence lines are excluded from the value»). Record 127 moved the same way (7546ccb3a).
 
+- Record 113 (`tests/parser/current/string_mark_c_prefix.lmx`, `x: L"ab{c}"`): the mark stands at 2, not at 3: the former reader counted from after the `L`; 2.8.3 counts the characters of the
+  string's value, `ab{c}`.
+
 ## reader-own-reference.txt
 
 Twelve cases added, the expected trees written from the rules before the run:

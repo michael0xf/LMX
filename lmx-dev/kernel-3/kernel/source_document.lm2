@@ -49,24 +49,6 @@ Parser:
                 return: 0
             Parser\document_to_int\parse_continue(document)
             return: document
-        # Read exactly source_count bytes. The caller retains the source until close;
-        # the completed graph and its spellings belong to arena, not to scratch or source.
-        parse_borrowed:
-            if: source = 0 && source_count != 0U
-                return: 0
-            input :@char (cast: (@char) source)
-            if: input = 0
-                # No input byte is read for the empty range.
-                input := ""
-            document :@P0Document Parser\arena_source_count\open(arena input source_count)
-            if: document = 0
-                return: 0
-            document\stream := Parser\document_to_ref_P0Stream\state_new(document)
-            if: document\stream = 0
-                Parser\document\close(document)
-                return: 0
-            Parser\document_to_int\parse_continue(document)
-            return: document
     ---
     document:
         document :@P0Document
@@ -247,18 +229,6 @@ Parser:
             made :@P0Field (body\fields + (body\count - 1U))
             made\flags := Fields\flag\inactive
             return: 0
-    ---
-    document_payload_document_payload_offset:
-        @P0Document: document payload_document
-        payload_offset :size_t
-        # the diagnostic of a payload parsed apart, at its place in the outer source
-        copy_payload_diagnostic:
-            if: document = 0 || payload_document = 0 || payload_document\code = 0
-                return
-            document\code := payload_document\code
-            Memory\destination_source_count\copy(document\message, payload_document\message, Memory\text\measure(payload_document\message) + 1U)
-            local :size_t P0Support\text_byte_count_line_column\offset_from_line_column(payload_document\source, payload_document\source_length, payload_document\line, payload_document\column)
-            P0Support\text_byte_count_index_base_line_base_column_out_line_out_column\position_in_slice(document\source, document\source_length, payload_offset + local, 1U, 1U, @(document\line), @(document\column))
     ---
     document_to_ref_P0Body:
         document :@P0Document
@@ -529,32 +499,6 @@ Parser:
             document\source_room := 1U
             document\incomplete := 1
             document\stream := stream
-            return: document
-    ---
-    arena_path_to_ref_P0Document:
-        arena :@KernelArena
-        path :@char
-        return: @P0Document
-        # a file read in parts; 0 where it cannot be opened or memory is missing
-        parse_file:
-            file :@ Platform\path_mode\open(path "rb")
-            if: file = 0
-                return: 0
-            document :@P0Document
-            document := Parser\arena_to_ref_P0Document\parse_begin(arena)
-            part :@char 0
-            if: document != 0
-                part := (cast: (@char) Parser\document_bytes_alignment\zeroed(document 4096U 1U))
-            status :int P0Support\step\more
-            while: part != 0 && status = P0Support\step\more
-                got :size_t Platform\stream_bytes_count\read(file part 4096U)
-                if: Parser\document_bytes_count_complete\parse_append(document, part, got, got = 0U) != 0
-                    break
-                status := Parser\document_to_int\parse_continue(document)
-            Platform\stream\close(file)
-            if: status = P0Support\step\more
-                Parser\document\close(document)
-                return: 0
             return: document
     ---
     document_offset_line_phase_to_int:

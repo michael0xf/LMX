@@ -501,7 +501,8 @@ GraphTool:
             met :int GraphTool\table_address\find(state\held type)
             if: met >= 0
                 return: met + 100
-            chain :@@ (cast: (@@) Memory\count_size\allocate(16U sizeof(@)))
+            room :size_t 4U
+            chain :@@ (cast: (@@) Memory\count_size\allocate(room sizeof(@)))
             if: chain = 0
                 state\refused := GraphTool\refusal\memory
                 state\refused_at := (cast: (@KernelLmx) state\at)
@@ -511,9 +512,16 @@ GraphTool:
             failed :int 0
             # the descriptions to number, the outermost first, up to where one is numbered already, is a system TYPE, or is no description
             while: over != 0 && failed = 0
-                if: count = 16U
-                    failed := GraphTool\refusal\type
-                else:
+                if: count = room
+                    wider :@@ (cast: (@@) Memory\count_size\allocate(2U * room sizeof(@)))
+                    if: wider = 0
+                        failed := GraphTool\refusal\memory
+                    else:
+                        Memory\destination_source_count\copy(wider chain count * sizeof(@))
+                        Memory\address\free(chain)
+                        chain := wider
+                        room := 2U * room
+                if: failed = 0
                     chain[count] := over
                     count := count + 1U
                     fields :@KernelTypeFields (cast: (@KernelTypeFields) over\storage)

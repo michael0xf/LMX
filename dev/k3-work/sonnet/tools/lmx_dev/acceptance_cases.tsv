@@ -69,7 +69,6 @@ extents	extents.lm2	ExtentsCheck\run	0
 graph_part	graph_part_cases.lm2	GraphPartCases\run	0	
 skip_read	skip_read.lm2	SkipRead\run	abort	a read of a skipped position ends aloud
 types_arenas	types_arenas.lm2	TypesArenas\run	0	
-test_in_data	test_in_data.lm2	CheckRefused\run	refused:15	a test: in the DATA of a called method is refused (CORE 0.7)
 test_uncalled	test_uncalled.lm2	CheckStored\run	0	a test: in a method nothing calls is stored data
 test_expression	test_expression.lm2	CheckExpression\run	refused:15	a test: with an expression beside its reference is still refused
 test_unreadable	test_unreadable.lm2	CheckUnreadable\run	refused:15	a test Frame that cannot be told from a check is said aloud
@@ -148,7 +147,7 @@ walk_random_c1_branch_control	walk_random_c1_branch_control.lm2	WalkRandomCheck1
 walk_random_c2_branch_control	walk_random_c2_branch_control.lm2	WalkRandomCheck12\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1)
 walk_random_c3_branch_control	walk_random_c3_branch_control.lm2	WalkRandomCheck13\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1)
 pointer_field	pointer_field.lm2	PointerField\run	0	a graph field :@Model 0 holds its record
-pointer_field_other	pointer_field_other.lm2	PointerFieldOther\run	refused:11	a store of a Structure with other fields has no conversion
+pointer_field_other	pointer_field_other.lm2	PointerFieldOther\run	refused:11	an address of a Structure with other fields has no way into a place `:@Model`
 pointer_field_zero	pointer_field_zero.lm2	PointerFieldZero\run	0	a graph field :@Model 0 is read as a null pointer
 held_bytes	held_bytes.lm2	HeldBytesCheck\all\run	0	the significant bytes of a value are never more than its size
 float_printer	float_printer.lm2	FloatPrinterCheck\all\run	0	the integer printer gives the digits of printf that read back, on Linux
@@ -169,13 +168,22 @@ routed_places	routed_places.lm2	RoutedPlaces\run	0	routes at return, assignment 
 refused_return_route	refused_return_route.lm2	RefusedReturnRoute\run	refused:11	no route from int to a pointer
 refused_assign_route	refused_assign_route.lm2	RefusedAssignRoute\run	refused:11	no route from int to a pointer
 refused_initial_route	refused_initial_route.lm2	RefusedInitialRoute\run	refused:11	no route from int to a pointer
+zeroed_object	zeroed_object.lm2	ZeroedObjectCheck\check\run	0	sys.c\zero gives a zeroed struct and union after a constant was read
 data_rows	data_rows.lm2	DataRows\run	0	rows of literals are data, not statements
 pointer_deref_field	pointer_deref_field.lm2	PointerDerefField\run	0	a field through a dereference
 refused_address_as_value	refused_address_as_value.lm2	RefusedAddressAsValue\run	refused:11	@S\p is the value of p
+interpreter_check	interpreter_check.lm2	InterpreterCheck\run	0	the interpreter runs a method of a graph read from a text: a value of each case, and a refusal by its rule
+walk_v3_p1_explicit	walk_v3_p1_explicit.lm2	WalkV3P1Explicit\run	0	family P1, p@\x: a field through a dereference, read and stored
+walk_v3_p1_explicit_negative_control	walk_v3_p1_explicit_negative_control.lm2	WalkV3P1ExplicitControl\run	1	control of walk_v3_p1_explicit: must fail
+walk_v3_p1_decl	walk_v3_p1_decl.lm2	WalkV3P1Decl\run	refused:11	family P1, pointer declared to the VALUE of a field path (no parentheses: `@V3Rec\y`); html/LMX_grammar.en.md line 1116 gives the address of a place as `@(S\p)`; expected refused:11, no route from longlong to an address; today the translator accepts the form and its C does not compile (lmx.c:1947): the refusal is the aim once sonnet's work is in
+walk_v3_p1_decl_negative_control	walk_v3_p1_decl_negative_control.lm2	WalkV3P1DeclControl\run	refused:11	control of walk_v3_p1_decl: the same refused declaration, so the same refusal (a refusal runs no program); the control of the passing form is walk_v3_p1_decl_paren_negative_control
+walk_v3_p1_decl_paren	walk_v3_p1_decl_paren.lm2	WalkV3P1DeclParen\run	refused:15	the address of a field of a group of literals: not written yet (constant_written), 0 when the constant route leaves
+walk_v3_p1_decl_paren_negative_control	walk_v3_p1_decl_paren_negative_control.lm2	WalkV3P1DeclParenControl\run	refused:15	control of walk_v3_p1_decl_paren: 1 when the constant route leaves
 refused_same_fields_field	refused_same_fields_field.lm2	RefusedSameFieldsField\run	refused:15	an address of equal fields is admitted by fields, not written yet
 refused_same_fields_return	refused_same_fields_return.lm2	RefusedSameFieldsReturn\run	refused:15	an address of equal fields is admitted by fields, not written yet
 refused_same_fields_initial	refused_same_fields_initial.lm2	RefusedSameFieldsInitial\run	refused:15	an address of equal fields is admitted by fields, not written yet
 holder_field	holder_field.lm2	HolderField\run	0	a graph field of a Structure without methods is written and read
+signed_numbers	signed_numbers.lm2	SignedNumbersCheck\check\run	0	unary minus over floating values and floating numbers written with a minus
 modified_name	modified_name.lm2	ModifiedName\run	0	a name passes over a modifier
 refused_step_over_modifier	refused_step_over_modifier.lm2	RefusedStepOverModifier\run	refused:11	a step of a path is a physical field
 step_names_modifier	step_names_modifier.lm2	StepNamesModifier\run	0	the path names the modifier
@@ -187,3 +195,20 @@ immutable_read	immutable_read.lm2	ImmutableRead\run	0	a place under immutable
 refused_immutable_store	refused_immutable_store.lm2	RefusedImmutableStore\run	refused:11	a place under immutable
 refused_immutable_step	refused_immutable_step.lm2	RefusedImmutableStep\run	refused:11	a place under immutable
 refused_immutable_address	refused_immutable_address.lm2	RefusedImmutableAddress\run	refused:11	a place under immutable
+refused_test_zero	refused_test_zero.lm2	TestZero\run	refused:16	a check that returns 0 stops the build and is named
+refused_test_no_input	refused_test_no_input.lm2	TestNoInput\run	refused:17	a check with no input cannot take the candidate
+returned_cell	returned_cell.lm2	ReturnedCellCheck\run	0	the collector keeps a cell reached through a place of @int and drops an unreached one
+test_in_data	test_in_data.lm2	CheckRefused\run	3	a check in DATA is run by the build and passes; the program answers its value
+collision_assertions	collision_assertions.lm2	CollisionAssertions\run	0	a definition collision is checked; PASS on f5a8f3aca (haiku, 22 Dec)
+deliver_letter	deliver_letter.lm2	DeliverLetterCheck\run	0	the letter of Deliver; PASS on f5a8f3aca (haiku, 22 Dec)
+enter_array_probe	enter_array_probe.lm2	EnterArrayProbe\run	0	a local Array of the language in the Thread of R0; PASS (coder probe)
+enter_probe	enter_probe.lm2	EnterProbe\run	0	the Thread current in R0 answers its arena; PASS (coder probe)
+losses_return_element	losses_return_element.lm2	LossesReturnElement\run	0	the address of an element of heap storage through a pointer; PASS
+losses	losses.lm2	Losses\run	0	what the source writes is written out or refused with a note, nothing third; PASS
+recipe	recipe.lm2	RecipeCheck\run	0	the fields of a recipe; PASS
+squares	squares.lm2	SquaresCheck\run	0	the extent of an Array TYPE that a head writes; PASS
+thread_methods	thread_methods.lm2	ThreadMethodsCheck\run	0	methods of Thread that the translation shells call; PASS
+repair_graph	repair_graph.lm2	RepairGraphCheck\run	0	contract assertions of the new constructors; a wrong literal gives exit 2 (haiku probe, 22 Dec)
+terra_arena_page_index	terra_arena_page_index.lm2	TerraArenaPageIndexCheck\run	0	page-index control; a wrong literal gives exit 2 (haiku probe, 22 Dec)
+losses_return_no_result	losses_return_no_result.lm2	LossesReturnNoResult\run	refused:11	return: x in a method whose group declares no result is refused (the refusal is the test)
+losses_return_local_array	losses_return_local_array.lm2	LossesReturnLocalArray\run	0	a local Array is returned by its header's address

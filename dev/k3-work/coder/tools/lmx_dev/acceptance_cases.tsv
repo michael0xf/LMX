@@ -44,6 +44,7 @@ running	running.lm2	RunningCheck\run	0
 executor	executor.lm2	ExecutorCheck\R0	0	
 watchdog_past	watchdog.lm2	WatchdogCheck\past\run	abort	SIGABRT: a deadline already past, never disarmed, aborts the process
 watchdog_deferred	watchdog.lm2	WatchdogCheck\deferred\run	0	a disarm before the watcher has left is deferred; the retry releases once
+executor_close_deferred	executor.lm2	ExecutorCheck\watchdog\run	0	the close deferred by the watcher, its retry and one release
 executor_mail	executor_mail.lm2	ExecutorMailCheck\run	0	
 deadline_expiry	running.lm2	RunningCheck\expired	abort	SIGABRT: the close deadline aborts the process
 c_call_one_actual	c_call_one_actual.lm2	CDoorProbe\run	7	the probe returns 7 (one C door call)

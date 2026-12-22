@@ -1,5 +1,15 @@
 # coder: my folder of the new order (the author, 20 December 2026)
 
+**Coder, 22 December, 05:45: the full cut of the former parser, HELD: not to publish before the author answers
+`LMX_blog/q/current/source-in-portions-20261222.md`.** `patches/p0-full-cut.patch` (its head says the same), made by
+`patches/p0-full-cut.py` with `p0-full-cut-table.json` on main 86ca7a8e6; both apply to 4dc1ea7e1. 8 methods of P0 stay
+as the group `Document` in `source_document.lm2`; `fields.lm2`, `parser.lm2`, 57 methods of `scan.lm2`, 11 records of
+`layout.lm2`, `p0_colon` and `parser_output` with their references leave; `parser_set` reads by the Reader; row 12 of
+the grammar's checks (both editions) loses the portions. Generations equal; acceptance 70 of 72, `parser_random` alone.
+**Before the author's «1» is merged:** 18 forms that the former parser reads and the Reader does not read alike leave
+`parser_set` with it: `patches/p0-full-cut-forms-the-reader-lacks.md` (for the Reader).
+`parser_random` calls nothing of the former parser but `Parser\document\close`.
+
 **Coder, 22 December, 05:40: row 6 sees the shaped TYPE (on the TYPE as one field).** `kernel-3/tests/form_gate.lm2`
 (with the field rule of 05:20): an extent written as a number in the square of a TYPE, in a declaration or in a head that
 is a TYPE. `p6_one1` and `p6_shaped` fire; 101 files of the kernel clean.

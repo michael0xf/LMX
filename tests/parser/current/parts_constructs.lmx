@@ -20,6 +20,6 @@ more
 b: "q{d}e"
 ---
 after: 2
-% x: f(a, [b])
-    % y: 1
+#x: f(a, [b])
+    #y: 1
 z: 1

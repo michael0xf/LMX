@@ -1,0 +1,29 @@
+include: "<stddef.h>"
+include: "<pthread.h>"
+include: "<string.h>"
+include: "<time.h>"
+
+# `sys.c\zero(c.T)` gives a zeroed object of the TYPE of C in both spellings of a declaration, for a struct and for a union,
+# whatever the method read before it: each declaration stands right after a constant of another Structure, whose value the
+# walk once printed in its place. Returns 0 where every byte is zero and the constants are read.
+ZeroedObjectCheck:
+    import: @layout
+    return: int
+    Limits:
+        seven :int 7
+    check:
+        return: int
+        run:
+            z :c.pthread_mutex_t sys.c\zero(c.pthread_mutex_t)
+            c.memset(@z 0 sizeof(c.pthread_mutex_t))
+            n :int ZeroedObjectCheck\Limits\seven
+            t :c.timespec sys.c\zero(c.timespec)
+            n := n + ZeroedObjectCheck\Limits\seven
+            c.timespec: u := sys.c\zero(c.timespec)
+            n := n + ZeroedObjectCheck\Limits\seven
+            a :c.pthread_mutex_t sys.c\zero(c.pthread_mutex_t)
+            wrong :int c.memcmp(@t @z sizeof(t)) != 0
+            wrong := wrong + (cast: (int) (c.memcmp(@u @z sizeof(u)) != 0))
+            wrong := wrong + (cast: (int) (c.memcmp(@a @z sizeof(c.pthread_mutex_t)) != 0))
+            return: wrong + n - 21
+---

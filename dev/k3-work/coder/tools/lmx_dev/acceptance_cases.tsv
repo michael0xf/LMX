@@ -122,3 +122,4 @@ os_branch_other	os_branch_other.lm2	OsBranchOther\check\main	refused:15	a branch
 float_midpoint	float_midpoint.lm2	FloatMidpointCheck\all\run	0	a float is rounded once: the middle of two floats is decided by the exact spelling
 held_bytes	held_bytes.lm2	HeldBytesCheck\all\run	0	the significant bytes of a value are never more than its size
 float_printer	float_printer.lm2	FloatPrinterCheck\all\run	0	the integer printer gives the digits of printf that read back, on Linux
+zeroed_object	zeroed_object.lm2	ZeroedObjectCheck\check\run	0	sys.c\zero gives a zeroed struct and union after a constant was read

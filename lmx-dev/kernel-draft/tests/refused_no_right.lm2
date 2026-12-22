@@ -1,0 +1,8 @@
+# an operation that lacks its right operand is refused where it is compiled (html/LMX_grammar :725)
+RefusedRight:
+    import: @layout
+    return: int
+    run:
+        a :int 1
+        x :int a +
+        return: x

@@ -56,6 +56,7 @@ UNARY = {
 # the kind of each sign in the source, set by judge(): 'binary' (spaced on both sides), 'prefix' (spaced before, adjoined to its
 # operand: LMX_grammar 3.2 `1 +2` is a separate 1 and a unary +2), or 'glued' (an error: LMX_grammar 3.2 `a-b`)
 SIGN_KIND = {}
+SEPS = set()
 
 ATOM = re.compile(r'^(\s*)atom "(.*)"$')
 FRAME = re.compile(r'^(\s*)frame head="(.*)" body=structure fields=(\d+)$')
@@ -150,7 +151,9 @@ def operand(tokens, i):
         raise Unsupported('a sign without its right operand (an incomplete expression in the flat dump)')
     t = tokens[i]
     if t.kind == 'struct' and t.tag is None and len(t.children) == 1 and t.children[0].kind == 'atom':
-        t = t.children[0]  # an operand group that holds one atom is its atom (EXPRESSION_GROUPING.md:157-167); a group holding a frame stays
+        t = t.children[0]  # an operand group that holds one atom is its value (EXPRESSION_GROUPING.md:157-167, section 9)
+    elif t.kind == 'struct' and t.tag is None and len(t.children) == 1:
+        raise Unsupported('a one-element group that holds an operation, as an operand: kept or unwrapped by the Reader (no sentence yet)')
     if t.kind == 'atom' and is_glued_unary(t.text):
         return glued_pointer(t.text), i + 1
     if t.kind == 'atom' and t.text in UNARY and getattr(t, 'hint', '') == 'prefix' or t.kind == 'atom' and t.text == '!':
@@ -218,7 +221,7 @@ def group_values(tokens):
     return values
 
 
-def process(node):
+def process(node, root=False):
     """Group the flat fields of every structure and frame; the groups inside are grouped first."""
     if node.kind in ('atom', 'other'):
         return node
@@ -232,11 +235,18 @@ def process(node):
             if is_sign(c) and c.text not in BINARY and c.text not in UNARY:
                 raise Unsupported('the sign %r is not in step 1 or 2' % c.text)
         node.children = group_values(node.children)
-    if node.kind == 'frame':
-        # a one-element group in the body of a frame is unwrapped in some records (arguments) and kept in others (an index
-        # `x[...]`, a block on a continuation line, segments split by `;`): the flat dump does not tell which, so it is not judged
+    if (root or node.kind == 'frame') and node.tag is None:
+        # html/LMX_grammar.en.md:412: a comma ends the expression; a segment whose fields group into one field is that field
+        # (no anonymous Structure). html/LMX_grammar.en.md:400-404: a semicolon segment is an anonymous Structure in `(1; 2)`
+        # and `f(1; 2)` whatever its fields: it stays a group
         if any(c.kind == 'struct' and c.tag is None and len(c.children) == 1 for c in node.children):
-            raise Unsupported('a one-element group in the body of a frame: unwrapped or kept by the layout (sentence needed)')
+            if SEPS == {'comma'}:
+                node.children = [c.children[0] if c.kind == 'struct' and c.tag is None and len(c.children) == 1 else c
+                                 for c in node.children]
+            elif SEPS in (set(), {'semicolon'}):
+                pass
+            else:
+                raise Unsupported('the separators of the source mix a comma and a semicolon: positions needed')
     return node
 
 
@@ -348,9 +358,51 @@ def sign_kinds(source):
     return kinds
 
 
-def judge(expected, read, source=None):
-    """('agree' | 'differ' | 'cannot judge' | 'refused by the Reader', reason, the grouped tree in the dump's form)."""
+def separators(source):
+    """Which separators the source holds, outside quoted text and backticked names."""
+    stripped = re.sub(r'"[^"]*"|\'[^\']*\'|`[^`]*`', '', source or '')
+    found = set()
+    if ',' in stripped:
+        found.add('comma')
+    if ';' in stripped:
+        found.add('semicolon')
+    return found
+
+
+def refusal_is_right(code, line, col, words, source):
+    """A refusal is right when a grammar sentence makes the text an error (LMX_grammar 3.2:730: a binary sign glued to its
+    operand, or a binary sign that opens a deeper line), the code is not 99 (not written yet), the words name the operations,
+    and the refusal stands at the sign. The place is 1-based line and column."""
+    if code == 99 or 'operations' not in words or source is None:
+        return False
+    lines = source.split('\n')
+    places = set()
+    for m in re.finditer(r'[+\-*/%<>=&|!:]+', source):
+        if m.group(0) in BINARY and sign_kind(source, m) == 'glued':
+            places.add((source.count('\n', 0, m.start()) + 1, m.start() - source.rfind('\n', 0, m.start())))
+    for row, text in enumerate(lines, start=1):
+        for m in re.finditer(r'[+\-*/%<>=&|!:]+', text):
+            if m.group(0) in BINARY and text[:m.start()].strip() == '' and row > 1:
+                prev = next((l for l in reversed(lines[:row - 1]) if l.strip()), '')
+                if len(text) - len(text.lstrip()) > len(prev) - len(prev.lstrip()):
+                    places.add((row, m.start() + 1))
+    return (line, col) in places
+
+
+def judge(expected, read, source=None, refusal=None):
+    """('agree' | 'differ' | 'cannot judge' | 'refusal right' | 'refused by the Reader', reason, the grouped tree or None)."""
+    global SEPS
+    if refusal is not None:
+        code, line, col, words = refusal
+        if refusal_is_right(code, line, col, words, source):
+            return 'refusal right', 'a glued or deeper-line binary sign, LMX_grammar 3.2:730; the words and the place agree', None
+        return 'refused by the Reader', 'REFUSED %d %d:%d %s' % (code, line, col, words), None
     if read and read[0].startswith('REFUSED'):
+        m = re.match(r'REFUSED (\d+) (\d+):(\d+) (.*)', read[0])
+        if m:
+            code, line, col, words = int(m.group(1)), int(m.group(2)), int(m.group(3)), m.group(4)
+            if refusal_is_right(code, line, col, words, source):
+                return 'refusal right', 'a glued or deeper-line binary sign, LMX_grammar 3.2:730; the words and the place agree', None
         return 'refused by the Reader', read[0], None
     tree, _ = parse_dump(expected, 0)
     atoms = [n for n in preorder(tree) if n.kind == 'atom' and n.text in ('+', '-')]
@@ -368,16 +420,11 @@ def judge(expected, read, source=None):
                 node.hint = kind
         if any(getattr(a, 'hint', '') == 'glued' for a in atoms):
             return 'differ', 'the Reader reads a sign glued to its operand, an error by LMX_grammar 3.2 (x:=5, a-b)', None
+    SEPS = separators(source)
     try:
-        grouped = process(tree)
+        grouped = process(tree, root=True)
     except Unsupported as why:
         return 'cannot judge', str(why), None
-    # a statement line whose one value is a named assignment with a name on the left is that assignment (the read of parser-set
-    # record 1100); a group on the left (a group assignment, record 397) keeps its wrapper, and a group holding an atom keeps it (record 33)
-    # OBSERVED in the reads, not yet a sentence: it holds for records with several statement lines (1100), not for a single one (406)
-    grouped.children = [c.children[0] if len(grouped.children) > 1 and c.kind == 'struct' and c.tag is None and len(c.children) == 1
-                        and c.children[0].kind == 'frame' and c.children[0].text == ':=' and c.children[0].children[0].kind != 'struct'
-                        else c for c in grouped.children]
     out = []
     render(grouped, 0, out)
     if out == read:
@@ -398,57 +445,111 @@ def reference_paths(path):
     return paths
 
 
+DUMP_LINE = re.compile(r'^(\s*)(structure fields=|Square structure fields=|MIX structure fields=|frame head=|atom |PositionalSkip|REFUSED)')
+
+
+def dump_prefix(lines):
+    """The lines of a dump: they stop at the first line that is not a node of a dump (the summary lines follow a dump)."""
+    out = []
+    for l in lines:
+        if l == '':
+            if out:
+                break
+            continue
+        if not DUMP_LINE.match(l):
+            break
+        out.append(l)
+    return out
+
+
+def read_random(path):
+    """The blocks of parser_random's output: `parser random mismatch`, then labelled lines (source, expected dump,
+    actual dump, or the refusal's code, line, column and message)."""
+    lines = open(path, encoding='utf-8', errors='replace').read().split('\n')
+    starts = [k for k, l in enumerate(lines) if l == 'parser random mismatch']
+    labels = ('source', 'seed', 'index', 'family of the source', 'expected dump', 'actual dump',
+              'refusal code', 'refusal line', 'refusal column', 'refusal message')
+    recs = []
+    for idx, s in enumerate(starts):
+        end = starts[idx + 1] if idx + 1 < len(starts) else len(lines)
+        block = []
+        for l in lines[s + 1:end]:
+            if l.startswith('parser random:'):
+                break
+            block.append(l)
+        reason = block[0] if block else ''
+        values, cur = {}, None
+        for l in block[1:]:
+            if l in labels:
+                cur = l
+                values.setdefault(cur, [])
+            elif cur is not None:
+                values[cur].append(l)
+        expected = dump_prefix(values.get('expected dump', []))
+        actual = dump_prefix(values.get('actual dump', []))
+        source = '\n'.join(values.get('source', []))
+        refusal = None
+        if 'refusal code' in values:
+            def first(key):
+                return next((x for x in values.get(key, []) if x != ''), '')
+            refusal = (int(first('refusal code') or 0), int(first('refusal line') or 0),
+                       int(first('refusal column') or 0), first('refusal message'))
+        recs.append({'key': idx, 'reason': reason, 'source': source, 'expected': expected,
+                     'read': actual, 'refusal': refusal})
+    return recs
+
+
 def main(argv):
     run_out = argv[1]
     differ_show = int(argv[argv.index('--differ') + 1]) if '--differ' in argv else 0
     reference = argv[argv.index('--reference') + 1] if '--reference' in argv else None
     root = argv[argv.index('--root') + 1] if '--root' in argv else '.'
     paths = reference_paths(reference) if reference else {}
-    recs = read_records(run_out)
+    text = open(run_out, encoding='utf-8', errors='replace').read()
+    items = []
+    if 'parser random mismatch' in text:
+        items = [(r['key'], r) for r in read_random(run_out)]
+    else:
+        for n, (expected, read) in sorted(read_records(run_out).items()):
+            source = None
+            if paths.get(n):
+                try:
+                    source = open(root + '/' + paths[n], encoding='utf-8', errors='replace').read()
+                except OSError:
+                    source = None
+            items.append((n, {'source': source, 'expected': expected, 'read': read, 'refusal': None,
+                              'reason': ''}))
     sums = collections.Counter()
     reasons = collections.Counter()
-    refusals = collections.Counter()
-    differ_list, unjudged, groupable, consistent = [], [], [], []
-    for n in sorted(recs):
-        expected, read = recs[n]
+    differ_list = []
+    for key, r in items:
+        expected = r['expected']
         if not any(ATOM.match(l) and is_sign(Node('atom', ATOM.match(l).group(2))) for l in expected):
             continue
-        source = None
-        if paths.get(n):
-            try:
-                source = open(root + '/' + paths[n], encoding='utf-8', errors='replace').read()
-            except OSError:
-                source = None
-        verdict, why, out = judge(expected, read, source)
-        sums[verdict] += 1
+        if r['reason'].startswith('no diagnostic record'):
+            sums['cannot judge'] += 1
+            reasons['no record of the parser for this source'] += 1
+            continue
+        verdict, why, out = judge(expected, r['read'], r['source'], r['refusal'])
         if verdict == 'refused by the Reader':
-            refusals[why.split(' ')[1]] += 1
-            if glued_binary(expected, source):
-                consistent.append(n)
-            else:
-                try:
-                    process(parse_dump(expected, 0)[0])
-                    groupable.append((n, why, paths.get(n)))
-                except Unsupported:
-                    pass
-        elif verdict == 'cannot judge':
-            reasons[why.split(' (')[0][:70]] += 1
-            unjudged.append((n, why))
-        elif verdict == 'differ':
-            differ_list.append((n, why, out, read))
-    total = sum(sums.values())
-    print('operation records judged: %d' % total)
-    print('agree: %d   differ: %d   refused by the Reader: %d   cannot judge: %d' % (sums['agree'], sums['differ'], sums['refused by the Reader'], sums['cannot judge']))
+            sums['cannot judge'] += 1
+            sums['refused'] += 1
+            reasons['refusal not right: ' + why.split(' ', 1)[0] + ' by its words, place or code (see the sentence)'] += 1
+            continue
+        if verdict == 'cannot judge':
+            sums['cannot judge'] += 1
+            reasons[why[:90]] += 1
+            continue
+        sums[verdict] += 1
+        if verdict == 'differ':
+            differ_list.append((key, why, out, r['read']))
+    print('operation records judged: %d' % (sums['agree'] + sums['differ'] + sums['refusal right'] + sums['cannot judge']))
+    print('agree: %d   refusal right: %d   differ: %d   cannot judge: %d' % (
+        sums['agree'], sums['refusal right'], sums['differ'], sums['cannot judge']))
     for reason, count in reasons.most_common():
         print('  cannot judge, %d: %s' % (count, reason))
-    for code, count in refusals.most_common():
-        print('  refused by the Reader, %d: code %s' % (count, code))
-    print('refused with a glued binary sign in the source (an error, LMX_grammar 3.2): %d' % len(consistent))
-    print('refused, but the flat dump is a step 1 shape the oracle groups: %d' % len(groupable))
-    for n, why, path in groupable[:int(argv[argv.index('--refusals') + 1]) if '--refusals' in argv else 0]:
-        print('   record %d %s: %s' % (n, path, why[:80]))
-    for n, why, out, read in differ_list[:differ_show]:
-        print('--- differ, record %d: %s' % (n, why))
+    for key, why, out, read in differ_list[:differ_show]:
+        print('--- differ, record %s: %s' % (key, why))
         if out is not None:
             print('oracle:')
             print('\n'.join(out))
@@ -458,3 +559,5 @@ def main(argv):
 
 if __name__ == '__main__':
     main(sys.argv)
+
+

@@ -18,13 +18,15 @@ ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
 W=$(mktemp -d /tmp/lmx-tool-check.XXXXXX) || exit 2
 trap 'rm -rf "$W"' EXIT
 seed="$CHECKOUT/seed/linux/lmx.c"
-if [ -f "$seed" ] && [ -f "$CHECKOUT/seed/linux/lmx.lmx" ]; then
-    key=$(cat "$seed" "$CHECKOUT/seed/linux/lmx.lmx" | sha256sum | cut -c1-16)
+text="$CHECKOUT/seed/linux/lmx.lmx"; [ -f "$text" ] || text=""
+if [ -f "$seed" ]; then
+    key=$(cat "$seed" ${text:+"$text"} | sha256sum | cut -c1-16)
     cache=/tmp/lmx-seed-tool-$key
     if [ ! -x "$cache/lmx" ]; then
         mkdir -p "$cache" || exit 2
         "$TCCR/bin/tcc" -B"$TCCR/lib/x86_64-linux-gnu/tcc" -DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1 -o "$W/lmx" "$seed" "$ATOMIC" -pthread || { echo "the seed does not compile"; exit 3; }
-        cp "$CHECKOUT/seed/linux/lmx.lmx" "$cache/lmx.lmx" && mv "$W/lmx" "$cache/lmx" || exit 2
+        [ -z "$text" ] || cp "$text" "$cache/lmx.lmx" || exit 2
+        mv "$W/lmx" "$cache/lmx" || exit 2
     fi
     TOOL=$cache/lmx
 else

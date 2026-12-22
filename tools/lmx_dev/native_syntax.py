@@ -89,9 +89,9 @@ def _sha(path: Path) -> str:
 
 
 def seed_of(root: Path) -> Path | None:
-    """The checkout's seed (the C of generation 2 and the text of the kernel's graph), where it is there."""
+    """The checkout's seed (the C of the tool, with the text of its graph where the tool still reads one), where it is there."""
     seed = root / SEED_DIR
-    return seed if (seed / "lmx.c").is_file() and (seed / "lmx.lmx").is_file() else None
+    return seed if (seed / "lmx.c").is_file() else None
 
 
 def translator_hash(root: Path) -> str:
@@ -100,7 +100,8 @@ def translator_hash(root: Path) -> str:
     seed = seed_of(root)
     if seed is None:
         return "k3-tool"
-    return hashlib.sha256((_sha(seed / "lmx.c") + _sha(seed / "lmx.lmx")).encode("ascii")).hexdigest()
+    text = seed / "lmx.lmx"
+    return hashlib.sha256((_sha(seed / "lmx.c") + (_sha(text) if text.is_file() else "")).encode("ascii")).hexdigest()
 
 
 def input_paths(root: Path) -> list[str]:

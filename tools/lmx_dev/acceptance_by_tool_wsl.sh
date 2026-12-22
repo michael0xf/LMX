@@ -102,6 +102,12 @@ else
     ( cd "$folder" && ulimit -v $((1212 * 1024)) && exec timeout 900 "$TOOL" "$folder/sources/recipe.lm2" "$folder/sources" "$folder/sources/program.lm2" "$folder/product" > "$folder/tool.out" 2> "$folder/tool.err" )
 fi
 told=$?
+# refused:N - the source is one the translator must refuse with its exit N (15: a form this kernel does not translate, such as a check it would have to execute)
+case "$expected" in
+    refused:*)
+        if [ "$told" = "${expected#refused:}" ]; then result "PASS"; else result "FAIL the tool's exit $told, expected a refusal ${expected#refused:}"; fi
+        exit 0 ;;
+esac
 if [ "$told" != 0 ] || [ ! -f "$folder/product/lmx.c" ]; then
     said=$(cat "$folder/tool.out" "$folder/tool.err" 2> /dev/null | grep -v '^[[:space:]]*$' | head -n 1 | cut -c1-200)
     [ -n "$said" ] || said="the tool said nothing and wrote no C"

@@ -37,11 +37,12 @@ printf 'recipe:\n    components: kernel test\n    product: "lmx.c"\n    checks:\
 printf 'SyntaxCheck\\launched\\run(Thread\\item_to_ref_lmx\\launch(Thread\\ref_lmx\\current()))\n' > "$W/sources/program.lm2"
 if [ -n "$SEED" ]; then
     compile "$SEED/lmx.c" "$W/tool"
-    cp "$SEED/lmx.lmx" "$W/tool.lmx"
+    # a tool with its imprint reads no text: a seed may be lmx.c alone
+    [ ! -f "$SEED/lmx.lmx" ] || cp "$SEED/lmx.lmx" "$W/tool.lmx"
     TOOL="$W/tool"
 fi
-if [ ! -x "$TOOL" ] || [ ! -f "$TOOL.lmx" ]; then
-    echo "no tool at $TOOL (a binary with its text $TOOL.lmx beside it)" >&2
+if [ ! -x "$TOOL" ]; then
+    echo "no tool at $TOOL" >&2
     exit 4
 fi
 if ! ( cd "$W" && ulimit -v $((1212 * 1024)) && exec timeout 600 "$TOOL" "$W/sources/recipe.lm2" "$W/sources" "$W/sources/program.lm2" "$W/product" ) > "$W/tool.out" 2>&1 \

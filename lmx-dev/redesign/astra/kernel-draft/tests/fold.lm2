@@ -89,7 +89,7 @@ FoldCheck:
                 if: same = 0
                     Platform\text\line(written)
             Memory\address\free(written)
-            Parser\document\close(document)
+            Document\document\close(document)
             Arena\arena\release(own)
             return: same
     ---

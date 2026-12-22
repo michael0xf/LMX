@@ -72,7 +72,7 @@ TextProbe:
                     verdict :int TextProbe\arena_root\compact(arena document\root)
                 else:
                     Platform\text\line("TextProbe: the Builder refused the tree")
-            Parser\document\close(document)
+            Document\document\close(document)
             c.fflush(c.NULL)
             return: 0
     ---

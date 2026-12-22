@@ -185,7 +185,7 @@ KernelLinesCheck:
                     Platform\text\line(path)
                     Platform\text_code\line(document\message (cast: (int) document\line))
                     Platform\text_code\line("column" (cast: (int) document\column))
-            Parser\document\close(document)
+            Document\document\close(document)
             Arena\arena\release(own)
             return: 0
     ---
@@ -280,7 +280,7 @@ KernelLinesCheck:
                             seen[stop - from] := 0
                             Platform\text\line(seen)
                             Memory\address\free(seen)
-                Parser\document\close(document)
+                Document\document\close(document)
                 return: 0
             key :size_t 0U
             found :int 0
@@ -291,7 +291,7 @@ KernelLinesCheck:
                     key := key + 1U
             if: found = 0
                 if: capacity <= stats[2]
-                    Parser\document\close(document)
+                    Document\document\close(document)
                     return: 7
                 size :size_t Memory\text\measure(document\message)
                 copy :@char (cast: (@char) Memory\count_size\allocate(size + 1U 1U))
@@ -313,7 +313,7 @@ KernelLinesCheck:
                     shown[stop - from] := 0
                     Platform\text\line(shown)
                     Memory\address\free(shown)
-            Parser\document\close(document)
+            Document\document\close(document)
             return: 0
     ---
     arena_value_signs_stats_to_int:

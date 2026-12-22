@@ -369,7 +369,7 @@ PrinterCheck:
             if: result = 0 && PrinterCheck\text_count_other_count_label\missing(listed\bytes listed\used refused\bytes refused\used "named in printer-known.lmx and not refused:") != 0
                 result := 15
             if: document != 0
-                Parser\document\close(document)
+                Document\document\close(document)
             Arena\arena\release(own)
             LowerOut\text_to_int\release(listed)
             Memory\address\free(file)
@@ -570,7 +570,7 @@ PrinterCheck:
             root :@KernelLmx 0
             if: first\code = 0
                 root := first\root
-            Parser\document\close(first)
+            Document\document\close(first)
             if: root = 0
                 return: 0
             if: Builder\arena_root\graph(arena root) != 0
@@ -628,9 +628,9 @@ PrinterCheck:
                 if: Pair\arena_int_int_size_size\kind(census code 8U 32U) != 0
                     Platform\text_code\line("  the Reader refuses a source, code" code)
                     Platform\path_line_text_detail\report(label line message "")
-                Parser\document\close(first)
+                Document\document\close(first)
                 return: 2
-            Parser\document\close(first)
+            Document\document\close(first)
             if: Builder\arena_root\graph(arena graph) != 0
                 Platform\text\line(label)
                 Platform\text\line("refused by the Builder")
@@ -674,9 +674,9 @@ PrinterCheck:
                     Platform\path_line_text_detail\report(label line message "")
                     Platform\text\line("the source:")
                     Platform\text_count\line(source count)
-                Parser\document\close(second)
+                Document\document\close(second)
                 return: 4
-            Parser\document\close(second)
+            Document\document\close(second)
             if: again = 0 || Builder\arena_root\graph(arena again) != 0
                 Platform\text\line(label)
                 Platform\text\line("the written text is refused by the Builder")

@@ -63,7 +63,7 @@ SyntaxCheck:
                 Platform\text\line("producer: kernel-3 reader")
                 if: code != 0
                     SyntaxCheck\refusal\print(arena document)
-                Parser\document\close(document)
+                Document\document\close(document)
             if: text != 0
                 Memory\address\free(text)
             if: arena != 0

@@ -40,7 +40,7 @@ ProbeRecords:
                 if: document != 0
                     Platform\text\line(document\message)
                 if: document != 0
-                    Parser\document\close(document)
+                    Document\document\close(document)
                 Arena\arena\release(arena)
                 at := at + 1U
                 continue
@@ -154,7 +154,7 @@ ProbeRecords:
                     Platform\text\line(written)
                     Memory\address\free(written)
             Walk\state_to_int\release(state)
-            Parser\document\close(document)
+            Document\document\close(document)
             Arena\arena\release(arena)
             at := at + 1U
         # the nine rows of the printer gate's probe: the field the printer's classifier gives each
@@ -190,7 +190,7 @@ ProbeRecords:
                 if: document != 0
                     Platform\text\line(document\message)
                 if: document != 0
-                    Parser\document\close(document)
+                    Document\document\close(document)
                 Arena\arena\release(arena)
                 at := at + 1U
                 continue
@@ -198,7 +198,7 @@ ProbeRecords:
             printed := Printer\arena_structure\text(arena document\root)
             if: printed = 0
                 Platform\text\line("printer wrote nothing")
-                Parser\document\close(document)
+                Document\document\close(document)
                 Arena\arena\release(arena)
                 at := at + 1U
                 continue
@@ -213,8 +213,8 @@ ProbeRecords:
             else:
                 Platform\text\line("back reads")
             if: back != 0
-                Parser\document\close(back)
-            Parser\document\close(document)
+                Document\document\close(back)
+            Document\document\close(document)
             Arena\arena\release(arena)
             at := at + 1U
         return: 0

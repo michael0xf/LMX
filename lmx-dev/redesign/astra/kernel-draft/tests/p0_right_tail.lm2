@@ -47,7 +47,7 @@ P0RightTailCheck:
             if: mode = 5
                 if: first\code = 207
                     result := 0
-                Parser\document\close(first)
+                Document\document\close(first)
                 return: result
             if: first\code = 0 && first\root != 0
                 result := P0RightTailCheck\arena_graph_mode\shape(arena first\root mode)
@@ -56,7 +56,7 @@ P0RightTailCheck:
             if: result != 0
                 Platform\text\line(source)
                 Platform\text_code\line("right-tail graph failure" result)
-            Parser\document\close(first)
+            Document\document\close(first)
             return: result
     ---
     arena_graph_mode:
@@ -231,7 +231,7 @@ P0RightTailCheck:
             equal :int 0
             if: second\code = 0 && second\root != 0
                 equal := PrinterCheck\arena_left_right\equal(arena graph second\root)
-            Parser\document\close(second)
+            Document\document\close(second)
             if: equal = 0
                 return: 32
             return: 0
@@ -259,5 +259,5 @@ P0RightTailCheck:
                 if: replacement != 0 && tail != 0 && Names\arena_slot_record\rename(arena @parts[0] replacement) = 0 && Names\arena_slot_record\rename(arena @both[1] tail) = 0
                     if: fields[0] = (cast: (@) glued) && both[0] = (cast: (@) square) && parts[0] = (cast: (@) old_index) && both[1] = (cast: (@) old_tail) && parent(glued) = root && parent(square) = glued
                         result := P0RightTailCheck\arena_graph\roundtrip(arena root)
-            Parser\document\close(document)
+            Document\document\close(document)
             return: result

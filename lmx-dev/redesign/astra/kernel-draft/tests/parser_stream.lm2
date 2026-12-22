@@ -1,9 +1,7 @@
 include: "<stddef.h>"
 
 # The cases of parser-stream-reference.txt (lmx-dev/redesign/sonnet/parser-port/parser_stream_samples.py) are read whole by the Reader, and each
-# reading prints as the former P0 printed the tree, or as its refusal. Then files of the repository. The split readings of the stream (byte by byte,
-# by sevens, in two parts) and the places where a reading waits are not run here: the Reader reads a source whole (docs/spec/LMX_grammar names a
-# reading in portions in row 12 of its checks: the author is asked). The numbers of dot_numbers keep the name they are written with: the name of a
+# reading prints as the former P0 printed the tree, or as its refusal. Then files of the repository. The numbers of dot_numbers keep the name they are written with: the name of a
 # free numeric atom is its full spelling (html/LMX_semantics.en.md:199), so the reference holds .5, .5e3 and .713e12 as the source writes them.
 ParserStreamCheck:
     import: @layout
@@ -161,7 +159,7 @@ ParserStreamCheck:
                     return: 5
                 code :int document\code
                 printed :@char ParserStreamCheck\arena_document_comments\rendered(own document comments)
-                Parser\document\close(document)
+                Document\document\close(document)
                 Arena\arena\release(own)
                 if: printed = 0
                     return: 6
@@ -235,7 +233,7 @@ ParserStreamCheck:
         arena :@KernelArena
         root :@char
         return: int
-        # a file of the repository, a file that is absent, and a file longer than one part: each read by the Reader from its text
+        # a file of the repository, a file that is absent, and a long file: each read by the Reader from its text
         files:
             size_t: fence_size := 0U
             fence_text :@char TestFile\root_path_out_count\read(root "tests/parser/current/standalone_fence.lmx" @fence_size)
@@ -246,7 +244,7 @@ ParserStreamCheck:
             if: fence = 0 || fence\code != 0 || length(fence\root) != 0U
                 result := 81
             if: fence != 0
-                Parser\document\close(fence)
+                Document\document\close(fence)
             Memory\address\free(fence_text)
             if: result != 0
                 return: result
@@ -263,6 +261,6 @@ ParserStreamCheck:
             if: parted != 0 && parted\code = 0 && length(parted\root) = 600U && parted\source_length = 5400U
                 result := 0
             if: parted != 0
-                Parser\document\close(parted)
+                Document\document\close(parted)
             Memory\address\free(long_text)
             return: result

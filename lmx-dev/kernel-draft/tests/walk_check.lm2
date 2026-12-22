@@ -153,7 +153,7 @@ WalkCheck:
                     Platform\text\line("the reader refuses:")
                     Platform\text\line(name)
                     Platform\text_code\line(document\message (cast: (int) document\code))
-                Parser\document\close(document)
+                Document\document\close(document)
                 Arena\arena\release(own)
                 return: 0
             probe :@KernelLmx WalkCheck\arena_lmx_text_to_ref_lmx\named(own document\root "probe")
@@ -162,7 +162,7 @@ WalkCheck:
                 method := WalkCheck\arena_lmx_text_to_ref_lmx\named(own probe "run")
             if: method = 0 || length(method) = 0U || (stats[14] = 0U && length(method) != 1U)
                 stats[3] := stats[3] + 1U
-                Parser\document\close(document)
+                Document\document\close(document)
                 Arena\arena\release(own)
                 return: 0
             state :@WalkState Walk\arena_to_ref_state\open(own)
@@ -228,7 +228,7 @@ WalkCheck:
                                 Platform\text\line(state\rule)
             Memory\address\free(written)
             Walk\state_to_int\release(state)
-            Parser\document\close(document)
+            Document\document\close(document)
             Arena\arena\release(own)
             return: 0
     ---

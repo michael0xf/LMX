@@ -69,7 +69,7 @@ ReaderProbe:
                         shown_at := shown_at + 1U
             Platform\text\line(line\bytes)
             LowerOut\text_to_int\release(line)
-            Parser\document\close(document)
+            Document\document\close(document)
             Arena\arena\release(own)
             return: 0
     ---

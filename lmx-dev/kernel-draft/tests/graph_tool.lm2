@@ -133,11 +133,11 @@ GraphToolCheck:
             if: first\code != 0
                 Platform\text_code\line("--- the Reader refuses the source, code" (cast: (int) first\code))
                 Platform\text\line(first\message)
-                Parser\document\close(first)
+                Document\document\close(first)
                 return: 2
             if: Builder\arena_root\graph(arena first\root) != 0
                 Platform\text\line("--- the Builder refuses the source: passed over")
-                Parser\document\close(first)
+                Document\document\close(first)
                 return: 2
             out :@LowerText LowerOut\to_ref_text\new()
             name :@LowerText LowerOut\to_ref_text\new()
@@ -209,7 +209,7 @@ GraphToolCheck:
                     # the graph on one line where it is a small one: its cells are counted by a walk of it
                     if: Pair\arena_structure\cells(arena first\root) < 20000U
                         Pair\arena_root_failing\shown(arena first\root (cast: (@KernelLmx) refused))
-                    Parser\document\close(first)
+                    Document\document\close(first)
                     c.fflush(c.NULL)
                     return: 1
                 # the code is kept all the same: the copy lacks the cells refused
@@ -227,7 +227,7 @@ GraphToolCheck:
                     Platform\stream\close(stream)
                 Memory\address\free(counts)
                 Memory\address\free(firsts)
-                Parser\document\close(first)
+                Document\document\close(first)
                 c.fflush(c.NULL)
                 return: 3
             Platform\stream\close(stream)
@@ -236,7 +236,7 @@ GraphToolCheck:
             LowerOut\text_to_int\release(out)
             LowerOut\text_to_int\release(name)
             LowerOut\text_to_int\release(path)
-            Parser\document\close(first)
+            Document\document\close(first)
             c.fflush(c.NULL)
             if: failed = 0
                 return: 0

@@ -1,0 +1,13 @@
+# an input typed by a pointer to a data Structure of the source has no C TYPE in the unit: told as not written, never left to the C compiler
+ShapeInput:
+    import: @layout
+    Shape:
+        a :int 1
+    take:
+        p :@Shape
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        return: take\go(0)

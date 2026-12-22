@@ -154,7 +154,7 @@ PlacesCheck:
     minus:
         int: a b
         return: int
-        sub:
+        take:
             return: a - b
     ---
     Shape:
@@ -196,7 +196,7 @@ PlacesCheck:
         if: g\f(6) != 70 || g\f2() != 50
             return: 23
         # the actual parent of a referenced body: called through a reference, the DATA of minus says which input is which
-        less :@S @(PlacesCheck\minus\sub)
+        less :@S @(PlacesCheck\minus\take)
         if: less(20, 5) != 15
             return: 24
         # semantics 17.2, the first example: change owns its formal and writes 10 to it; outer keeps 5 with no

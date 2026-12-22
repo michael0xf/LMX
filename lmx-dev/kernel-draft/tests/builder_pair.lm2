@@ -157,7 +157,7 @@ BuilderPairCheck:
         pending :@P0Document Reader\arena_source_count\read(arena "f(:int 5)\n" 10U)
         if: pending = 0 || pending\code != 99
             return: 90
-        Parser\document\close(pending)
+        Document\document\close(pending)
         Arena\arena\release(arena)
         return: 0
     arena_source:

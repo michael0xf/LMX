@@ -165,7 +165,7 @@ Stub:
                     Platform\text\line("the program does not start: no memory to read the graph of the program")
                 else:
                     Platform\path_line_text_detail\report(name refusal\line refusal\message "")
-                    Parser\document\close(refusal)
+                    Document\document\close(refusal)
             Memory\address\free(text)
             Memory\address\free(name)
             return: root

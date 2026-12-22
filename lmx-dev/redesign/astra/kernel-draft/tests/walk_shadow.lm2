@@ -83,7 +83,7 @@ WalkShadow:
             else:
                 if: LowerOut\text_bytes_count_to_int\add(whole source size) != 0 || LowerOut\text_char_to_int\put(whole '\n') != 0
                     return: 1
-            Parser\document\close(document)
+            Document\document\close(document)
             Arena\arena\release(own)
             Memory\address\free(source)
             return: 0
@@ -180,7 +180,7 @@ WalkShadow:
                         return: 1
                 LowerOut\text_to_int\release(key)
                 Walk\state_to_int\release(state)
-            Parser\document\close(document)
+            Document\document\close(document)
             Arena\arena\release(own)
             return: 0
     ---

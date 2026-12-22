@@ -206,7 +206,7 @@ Translator:
                 Translator\document_text_to_int\refusal(document rule)
             else:
                 declaration_graph := document\root
-            Parser\document\close(document)
+            Document\document\close(document)
             if: refused = 0
                 refused := Builder\arena_root\graph(arena declaration_graph)
             if: refused = 0
@@ -220,7 +220,7 @@ Translator:
                     Translator\document_text_to_int\refusal(document rule)
                 else:
                     method_graph := document\root
-                Parser\document\close(document)
+                Document\document\close(document)
             if: refused = 0
                 refused := Builder\arena_root\graph(arena method_graph)
             if: refused = 0
@@ -281,11 +281,11 @@ Translator:
                     return: 2
                 Memory\destination_source_count\copy(held text\bytes text\used)
                 LowerOut\text_to_int\release(text)
-                Parser\document\close(document)
+                Document\document\close(document)
                 rule@ := held
                 return: 1
             graph@ := document\root
-            Parser\document\close(document)
+            Document\document\close(document)
             if: Builder\arena_root\graph(arena graph@) != 0
                 return: 2
             return: 0

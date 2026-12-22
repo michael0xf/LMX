@@ -18,7 +18,7 @@ P6AddressDump:
         return: int
         dump:
             size :size_t Memory\text\measure(text)
-            printed :@char ParserSetCheck\source_size_first_each_to_ref_char\printed(text size size 0U)
+            printed :@char ParserSetCheck\source_size_to_ref_char\printed(text size)
             if: printed = 0
                 return: 1
             Platform\text\line(label)

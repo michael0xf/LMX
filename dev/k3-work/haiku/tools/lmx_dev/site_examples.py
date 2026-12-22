@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The examples of the site through the native syntax checker of the cycle, in one start.
 
-Every ```lmx block of html/**/*.en.md is one source (the same fences as doc_examples.blocks: closed, lmx only). They are
+Every ```lmx block of html/**/*.en.md, and of every html/**/*.ru.md that has no .en.md twin, is one source (the same fences as
+doc_examples.blocks: closed, lmx only; the pages are chosen by that rule, not by name). They are
 written to a folder under /tmp, and the native checker runs once over all of them (the binary takes the files as arguments,
 as syntax_many_wsl.sh runs it). Stdlib only; the daily cycle runs it in the clone, inside WSL.
 
@@ -69,9 +70,14 @@ def fences(text, source):
 
 
 def pages(clone, only):
+    """The site's pages: every html/**/*.en.md, and every html/**/*.ru.md that has no .en.md twin (a rule, not a list of names)."""
     if only:
         return [clone / name for name in only]
-    return sorted((clone / "html").rglob("*.en.md"), key=lambda path: path.relative_to(clone).as_posix())
+    found = set((clone / "html").rglob("*.en.md"))
+    for ru in (clone / "html").rglob("*.ru.md"):
+        if not ru.with_name(ru.name[: -len(".ru.md")] + ".en.md").is_file():
+            found.add(ru)
+    return sorted(found, key=lambda path: path.relative_to(clone).as_posix())
 
 
 def main():

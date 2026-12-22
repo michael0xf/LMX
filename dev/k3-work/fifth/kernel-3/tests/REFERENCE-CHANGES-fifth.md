@@ -268,3 +268,4 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
   (LMX_semantics :926); the candidate is an ordinary argument under the check's contract (:1462; the source of the place, 3); a wrong arity is rejected before the
   check runs (:2644). So the check names its method and declares its input: `test: value @CheckRefused\positive\run`, `positive: x :int`, `return: x > 0`.
 - new: refused_test_zero (`refused:16`, :1443 «A required `test` returning 0 stops the build»), refused_test_no_input (`refused:17`: the old spelling, pinned).
+- new: refused_test_of_requirement (`refused:15`): an admission into a `@Model` that holds a `test:` (:1466) is told as not written; it was passed over.

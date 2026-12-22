@@ -48,8 +48,8 @@
     },
     {
       "path": "ARRAY_STORAGE.ru.md",
-      "bytes": 88665,
-      "sha256": "8551cd8933da6ce2bf5bbe538e68cc936dd9d22d8c4d7ae5a331f716c93a6e7e"
+      "bytes": 88641,
+      "sha256": "13185c43c0e0912c56377bdd02a64306bb07a8330168571a03dc794de9196feb"
     },
     {
       "path": "ARROW_EXAMPLES.md",
@@ -58,13 +58,13 @@
     },
     {
       "path": "BRACKET_SUBPARSER.en.md",
-      "bytes": 24981,
-      "sha256": "a6b7fecf54d891a9e55177346154105f0f3e484b2fcc112e6e8c862ad6c6b2a4"
+      "bytes": 24980,
+      "sha256": "1001221f8a51326be9ebccbfe9c3793602f2d9f3dc628e84ebf940254b5295b5"
     },
     {
       "path": "BRACKET_SUBPARSER.ru.md",
-      "bytes": 40862,
-      "sha256": "d4e7057f3f665288a3eb9b63859f574d113fbb71b8bd509fcb546c842dcbe08a"
+      "bytes": 40854,
+      "sha256": "32a2a4d8cb1ba3b38713c8207aa8d8b6bf542e5d4e68a4278874b66ae0280c29"
     },
     {
       "path": "CORE.md",
@@ -73,8 +73,8 @@
     },
     {
       "path": "CORE_FUNCTIONS.md",
-      "bytes": 59999,
-      "sha256": "e14e372e1b7249b3cbdb3c83f09b3e921fdc08233eefcaefccf45a1507b16ad5"
+      "bytes": 59997,
+      "sha256": "c4b68e1ed47e2c06f9d011643fc875613167436321c32dd8be060050c7022fda"
     },
     {
       "path": "CORE_SEQUENCES_REGEX.en.md",
@@ -93,8 +93,8 @@
     },
     {
       "path": "EXPRESSION_ALGORITHM.md",
-      "bytes": 51531,
-      "sha256": "afb2b5d861f4ed2d6225f89ef25e336b50edafef939de1299e753ce26ecfc9ad"
+      "bytes": 51507,
+      "sha256": "10ea8560e8987170ea9cc933574caf648f879ca49fce41a98425e01fcb43b363"
     },
     {
       "path": "EXPRESSION_GROUPING.md",
@@ -148,18 +148,18 @@
     },
     {
       "path": "L2_L3_CODING_INSTRUCTION.md",
-      "bytes": 89627,
-      "sha256": "6ad04e549e2f27d93786804fb89a0ff05bcc62b086ce4c1701c11a8aa4290d37"
+      "bytes": 89609,
+      "sha256": "fa5425badd164a2a9da9e9c164e767646d38deb0e1817c99783911a68588cfbf"
     },
     {
       "path": "L2_spec_en.md",
-      "bytes": 110976,
-      "sha256": "ef72b4991ab0aa255e680d73a534cc55d0c7d212bec8442fc1c11b555e28fade"
+      "bytes": 110955,
+      "sha256": "1f54b5f34497612362d7bd12406f6b4c28561aa8dab2c320836713377f1d7fba"
     },
     {
       "path": "L2_spec_ru.md",
-      "bytes": 185409,
-      "sha256": "9bf9cb5959e22f96d272a2dd13354438dbab6e40fbd69d61bc738ff0dd94e860"
+      "bytes": 185361,
+      "sha256": "0613e5280e53e140155bcec99deba1b2b511147c1a16dd8b440f1cb9a2a6a3bc"
     },
     {
       "path": "LMX_dynamic_binding_revision_2026-11-29.md",
@@ -168,13 +168,13 @@
     },
     {
       "path": "LMX_grammar.en.md",
-      "bytes": 130948,
-      "sha256": "b53a05cb5187bfb9cd7f3bf78ad2d87e62469e018250f18e822800234664cc97"
+      "bytes": 130951,
+      "sha256": "24fac84648641a1b0170e745faa3d6f88edfe7c47854243bd06a0e3f0d0b0c40"
     },
     {
       "path": "LMX_grammar.ru.md",
-      "bytes": 208880,
-      "sha256": "923f86f90ee138a731b1cd65c8f6fadfac4f398752424c1cbd88f4c6d965bc5a"
+      "bytes": 208861,
+      "sha256": "4e89b88ad19b74c0dc02a847470617ea4074f356b45589e33a3e13876e4fd547"
     },
     {
       "path": "LMX_semantics.en.md",
@@ -278,8 +278,8 @@
     },
     {
       "path": "TENSOR_EXPRESSIONS.md",
-      "bytes": 449727,
-      "sha256": "7822b3a8d637bf170626a8f0120e0634da5884d93ec8e6c69677018e8592b04c"
+      "bytes": 449688,
+      "sha256": "a3960773a2687556c8756ab1568537f9cc4e230076d9df669a734792ccdc497a"
     },
     {
       "path": "TERNARY_AND_SLICES.en.md",
@@ -4668,23 +4668,23 @@
     },
     {
       "path": "implementation-notes.en.md",
-      "bytes": 198899,
-      "sha256": "56624b9b70baa46480334c4fcb6b8a8841797c0dca7ba78d29fbfd5c63e890a9"
+      "bytes": 198881,
+      "sha256": "dd9bab4e7288a5d0d85270b77e0f1cdc058ecf8dd64ae20076c8ee264f371746"
     },
     {
       "path": "implementation-notes.ru.md",
-      "bytes": 318424,
-      "sha256": "ebcf9afbcb7e4f83c4a21ddccd049d42f0967847e1bd44b2a51ff742fcf4f110"
+      "bytes": 318400,
+      "sha256": "3bf205c8f8e90d82457bb5f1e7c6dd4452c14b580fcd22c9058c945c3a0a6125"
     },
     {
       "path": "kernel-implementation.en.md",
-      "bytes": 130276,
-      "sha256": "78b88c1f4d5b7d422ae665fd8b3d243e4ab1f6d93be68fd7866cfcfea0d8d40d"
+      "bytes": 130258,
+      "sha256": "f76d95d20e5c98d600f57eddd2b6d33abd216376d3da9cd3ad3f2204859347a1"
     },
     {
       "path": "kernel-implementation.ru.md",
-      "bytes": 228511,
-      "sha256": "fec24ad9729a8824983a4153e0c23adf12816529d220d1efcfa708237d80aa0c"
+      "bytes": 228487,
+      "sha256": "6e37939f819e1758dc6ff4e60a7979c550907d54d32b664937e85cd16e6320f3"
     },
     {
       "path": "patterns/01_iterator_comparison.en.md",

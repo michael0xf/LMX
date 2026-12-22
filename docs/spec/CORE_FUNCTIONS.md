@@ -382,7 +382,7 @@ A storage record in `sys.operators` contains `operation :@`, the ordinary method
 
 Determine the common operation type by the ordinary rules, including contextual literal types, and supply its descriptor to the method’s type input. This automatic type argument also applies to an ordinary generic call. Supply each present operand in its own position; on every operator use reset a missing declared side to `nil` and mark it unsupplied. A written numeric zero is supplied. Pass `depth := val` last only when depth is explicit, evaluating it once in its source context. Conversion, admission and consumption follow ordinary calls. DATA `required` checks supply before entry; CODE `required` checks the current invocation when reached. There is no `isArgument` operation.
 
-The [bracket contract](BRACKET_SUBPARSER.en.md) describes how semantic analysis at compilation or interpretation resolves a square structure that the one main parser has read; TYPE prefixes are analysed by the builder pass `sys.fromLmx`.
+The [bracket contract](BRACKET_SUBPARSER.en.md) describes how semantic analysis resolves a square structure that the one main parser has read, when the clean graph is built; TYPE prefixes are analysed by the builder pass `sys.fromLmx`.
 
 ## Publication and related implementations
 

@@ -15,6 +15,7 @@ builder_pair	builder_pair.lm2	BuilderPairCheck\run	0
 parser_stream	parser_stream.lm2	ParserStreamCheck\run	0	
 parser_set	parser_set.lm2	ParserSetCheck\run	0	
 parser_service	parser_service.lm2	ParserServiceCheck\run	0	
+parser_parallel	parser_parallel.lm2	ParserParallel\run	0	
 printer	printer.lm2	PrinterCheck\run	0	
 parser_random	parser_random.lm2	ParserRandomCheck\run	0	
 actual_attempt	actual_attempt.lm2	ActualAttemptCheck\run	0	

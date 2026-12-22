@@ -1039,7 +1039,7 @@ Depth is evaluated in the current frame and supplied as the ordinary named argum
 
 In `a [-] b` the brackets name a matrix operation. To supply arguments, put a colon immediately after the sign, as in `a [*: 1:0] b`. Compare the notation, the fields in the graph and their meaning.
 
-| Source | General parser | Semantic analysis (compilation or interpretation) |
+| Source | General parser | Semantic analysis (building the clean graph) |
 |---|---|---|
 | `A [*] B` | Structure `[` with the atom `*` | the atom `[*]`: the operation without arguments |
 | `A [*: -> 1 0] B` | Frame `*` with the body `-> 1 0` | the operation with the output part `-> 1 0` |
@@ -1600,8 +1600,8 @@ The parser retains every group. Removing single-element wrappers during [express
     // sign heads a Frame; a colon with no head on its left is an atom, and a
     // number is never a head. What the square Structure means, a head
     // prefix, a group, a call argument, an index, a slice or a matrix
-    // operation, is decided from the graph by the semantic analysis at
-    // compilation or interpretation (5.5.1, 5.7).
+    // operation, is decided by the semantic analysis when the clean graph
+    // is built, with no translation (5.5.1, 5.7).
 
     depth_modifier      ::= "." bounded_structure operation_or_call
                             ? one Structure headed by ".", containing

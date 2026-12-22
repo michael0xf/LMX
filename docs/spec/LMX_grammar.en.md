@@ -1967,8 +1967,8 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     // sign heads a Frame; a colon with no head on its left is an atom, and a
     // number is never a head. What the square Structure means, a head
     // prefix, a group, a call argument, an index, a slice or a matrix
-    // operation, is decided from the graph by the semantic analysis at
-    // compilation or interpretation (5.5.1, 5.7).
+    // operation, is decided by the semantic analysis when the clean graph
+    // is built, with no translation (5.5.1, 5.7).
 
     depth_modifier      ::= "." bounded_structure operation_or_call
                             ? one Structure headed by ".", containing

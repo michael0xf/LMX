@@ -685,6 +685,17 @@ layout:
         kind :int
         os_cells :@size_t, import_cells :@size_t
         os_count :size_t, import_count :size_t
+    # the places of an owner that the groups below it NEED as hidden formals (the author, §558: «Операция получает те значения, которые действительно требуются её контракту»): a group needs a place of the
+    # owner where a method of it names the place, or names a group (or a method) that needs it. The table of an owner is made as the groups are asked about: nodes are the Structures met, at most 255; places the
+    # names of the owner's places, at most 63; masks the places that the names of a node itself give it (scanned says it was read); edges the nodes a node names, a byte for each pair; closure the places that a node
+    # needs together with all it names (closed says it was made). overflow is 1 where the table cannot be made (every place is then needed, as before)
+    NeedTable:
+        owner :@KernelLmx
+        nodes :@@, places :@@
+        node_count :size_t, place_count :size_t
+        masks :@size_t, closure :@size_t
+        flags :@char, edges :@char
+        overflow :int
     # the state of a walk over the graph the one-pass reader wrote: the table of the signs and the names of the operations (which only say the use and the priority of a head), the list
     # the statement being walked stands in and its position in it, the group that holds the method (its DATA is seen whole), the name being looked for and the TYPE found for it, a stack
     # of cells for the TYPEs of the operands of the operation being walked (no TYPE is kept in a table), and the first form the walk does not write yet, 0 where none was met
@@ -736,6 +747,9 @@ layout:
         # the indexes of the names that the lists of the CODE declare (Walk state_container_to_ref_index): a few, the lists the walk is in and those that hold it; scope_age says which was used last
         scopes :@ScopeIndex
         scope_age :size_t
+        # the tables of the places that the groups need, one for each owner asked about (Walk state_owner_to_int needed)
+        needs :@NeedTable
+        need_count :size_t
         # the last step with an index that the TYPE walk of a path walked: 1 where its element is a record by value (the next step then needs the address of it), and the member it indexed
         byvalue :int
         byvalue_name :@KernelLmx

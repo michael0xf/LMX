@@ -136,6 +136,8 @@ def is_operation_atom(text):
 
 
 NUMBER_LIKE = re.compile(r'^-?[0-9][0-9.]*(e[+-]?[0-9]+)?$')
+DOT_SIGN = re.compile(r'\.\.|(?:^|[\s(\[{,;:=])\.(?![0-9])', re.M)
+NUMERAL_TOKEN = re.compile(r'(?<![A-Za-z_0-9.])(?:0[xX][0-9a-fA-F]+|0[oO][0-7]+|0[bB][01]+|\.?[0-9][0-9.]*(?:[eE][+-]?[0-9]+)?)(?![A-Za-z_0-9])')
 
 
 def is_binary(node):
@@ -451,6 +453,10 @@ def same_line(a, b):
         return False
     try:
         from decimal import Decimal, InvalidOperation
+        radix = re.match(r'^0([xXoObB])', ma.group(2)) or re.match(r'^0([xXoObB])', mb.group(2))
+        if radix:
+            base = {'x': 16, 'o': 8, 'b': 2}[radix.group(1).lower()]
+            return int(ma.group(2), base) == int(mb.group(2), base)
         return Decimal(ma.group(2)) == Decimal(mb.group(2))
     except (InvalidOperation, ValueError):
         return False
@@ -472,15 +478,28 @@ def judge(expected, read, source=None, refusal=None):
                 return 'refusal right', 'a glued or deeper-line binary sign, LMX_grammar 3.2:730; the words and the place agree', None
         return 'refused by the Reader', read[0], None
     tree, _ = parse_dump(expected, 0)
+    if source is not None and DOT_SIGN.search(re.sub(r'"[^"]*"|\'[^\']*\'|`[^`]*`', '', source)):
+        return 'cannot judge', 'a dot at an operand position or a doubled dot in the source: a sign of a later step', None
+    spelled = False
+    if source is not None:
+        # the flat dump holds the canonical numerals; the Reader names a free numeral by its spelling (html/LMX_semantics.en.md:199),
+        # so each numeral takes the spelling the source writes, in order, when the counts agree; otherwise only the values are compared
+        spellings = [m.group(0) for m in NUMERAL_TOKEN.finditer(source)]
+        slots = [n for n in preorder(tree) if n.kind == 'atom' and NUMBER_LIKE.match(n.text)]
+        if len(spellings) == len(slots):
+            for node, text in zip(slots, spellings):
+                node.text = text
+            spelled = True
     if any(n.kind == 'struct' and (n.tag or '').startswith('MIX') for n in preorder(tree)):
         return 'cannot judge', 'a MIX group (a mixed text, not in steps 1-3)', None
     atoms = [n for n in preorder(tree) if n.kind == 'atom' and n.text in ('+', '-')]
     if atoms:
         if source is None:
             return 'cannot judge', 'the source is needed for the spacing of + and -', None
+        unquoted = re.sub(r'"[^"\n]*"|\'[^\'\n]*\'|`[^`\n]*`', lambda q: ' ' * len(q.group(0)), source)
         occurrences = {'+': [], '-': []}
-        for m in re.finditer(r'[+\-]', source):
-            occurrences[m.group(0)].append(sign_kind(source, m))
+        for m in re.finditer(r'[+\-]', unquoted):
+            occurrences[m.group(0)].append(sign_kind(unquoted, m))
         for sign in '+-':
             wanted = [a for a in atoms if a.text == sign]
             if len(wanted) != len(occurrences[sign]):
@@ -500,7 +519,13 @@ def judge(expected, read, source=None, refusal=None):
         return 'cannot judge', str(why), None
     out = []
     render(grouped, 0, out)
-    if len(out) == len(read) and all(same_line(a, b) for a, b in zip(out, read)):
+    if not spelled and any(re.search(r'[0-9][A-Za-z]$', n.text) for n in preorder(grouped) if n.kind == 'atom'):
+        return 'cannot judge', 'a numeral with a suffix: its spelling is compared only with the source', None
+    # (c) the one-element group of a comma's segment goes only where the source says so: without the source it is not judged
+    if source is None and any(c.kind == 'struct' and c.tag is None and len(c.children) == 1 for c in grouped.children):
+        return 'cannot judge', 'a one-element group at the top: the separators of the source are needed (LMX_grammar 412)', None
+    same = (out == read) if spelled else (len(out) == len(read) and all(same_line(a, b) for a, b in zip(out, read)))
+    if same:
         return 'agree', '', out
     return 'differ', 'the grouped tree and the read tree differ', out
 
@@ -572,6 +597,63 @@ def read_random(path):
     return recs
 
 
+def read_random_pairs(path):
+    """The per-record pairs of parser_random's output: `@@MISMATCH`, `family N`, then `expected:` and `read:` dumps. Each pair
+    takes the source of the nearest `source` group before it: a block's header holds one source for its pairs."""
+    lines = open(path, encoding='utf-8', errors='replace').read().split('\n')
+    stops = {'seed', 'expected dump', 'actual dump', 'expected:', 'read:', '@@MISMATCH', 'parser random mismatch', 'index'}
+    sources = []
+    for s, l in enumerate(lines):
+        if l == 'source':
+            text = []
+            for x in lines[s + 1:]:
+                if x in stops:
+                    break
+                text.append(x)
+            sources.append((s, '\n'.join(text).rstrip('\n')))
+    starts = [k for k, l in enumerate(lines) if l == '@@MISMATCH']
+    pairs = []
+    for idx, s in enumerate(starts):
+        end = starts[idx + 1] if idx + 1 < len(starts) else len(lines)
+        block = lines[s + 1:end]
+        family = next((l.split()[1] for l in block if l.startswith('family ')), '')
+        expected, read = [], []
+        if 'expected:' in block and 'read:' in block:
+            e = block.index('expected:')
+            r = block.index('read:')
+            expected = dump_prefix(block[e + 1:r])
+            read = dump_prefix(block[r + 1:])
+        # the source of a pair is the `source` group inside its own block (the newer output of parser_random); the nearest
+        # block before it is not the pair's source (the families of the pairs and of the blocks do not match)
+        own = [text for pos, text in sources if (starts[idx - 1] if idx else 0) < pos < s]
+        source = own[-1] if own and family and ('family %s' % family) in '\n'.join(lines[:s]) and own else None
+        pairs.append({'key': '%s#%d' % (family, idx), 'expected': expected, 'read': read,
+                      'source': source, 'refusal': None, 'reason': ''})
+    return pairs
+
+
+def first_difference(expected, read):
+    """The kind of the first line where an expected dump and a read dump part."""
+    if not read:
+        return 'no graph read (refused or empty)'
+    for a, b in zip(expected, read):
+        if a == b:
+            continue
+        ma, mb = ATOM.match(a), ATOM.match(b)
+        if ma and mb and same_line(a, b):
+            return 'numeral spelling'
+        if ma and mb:
+            return 'atom text'
+        if (ma is None) != (mb is None):
+            return 'atom against group or frame'
+        if 'frame head=' in a and 'frame head=' in b:
+            return 'frame head'
+        if 'structure fields=' in a and 'structure fields=' in b:
+            return 'group field count'
+        return 'other shape'
+    return 'length only'
+
+
 def main(argv):
     run_out = argv[1]
     differ_show = int(argv[argv.index('--differ') + 1]) if '--differ' in argv else 0
@@ -580,7 +662,9 @@ def main(argv):
     paths = reference_paths(reference) if reference else {}
     text = open(run_out, encoding='utf-8', errors='replace').read()
     items = []
-    if 'parser random mismatch' in text:
+    if '@@MISMATCH' in text:
+        items = [(r['key'], r) for r in read_random_pairs(run_out)]
+    elif 'parser random mismatch' in text:
         items = [(r['key'], r) for r in read_random(run_out)]
     else:
         for n, (expected, read) in sorted(read_records(run_out).items()):
@@ -616,6 +700,8 @@ def main(argv):
         sums[verdict] += 1
         if verdict == 'differ':
             differ_list.append((key, why, out, r['read']))
+    if '@@MISMATCH' in text:
+        print('pairs of the run: %d   operations judged: %d   not judged as operations: %d' % (len(items), sums['agree'] + sums['differ'] + sums['refusal right'] + sums['cannot judge'], len(items) - (sums['agree'] + sums['differ'] + sums['refusal right'] + sums['cannot judge'])))
     print('operation records judged: %d' % (sums['agree'] + sums['differ'] + sums['refusal right'] + sums['cannot judge']))
     print('agree: %d   refusal right: %d   differ: %d   cannot judge: %d' % (
         sums['agree'], sums['refusal right'], sums['differ'], sums['cannot judge']))

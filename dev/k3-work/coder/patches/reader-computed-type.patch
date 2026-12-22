@@ -1,13 +1,14 @@
 diff --git a/lmx-dev/kernel-3/kernel/reader.lm2 b/lmx-dev/kernel-3/kernel/reader.lm2
-index 5f8dc95..cc0e4fd 100644
+index 9bbece6..d068ef9 100644
 --- a/lmx-dev/kernel-3/kernel/reader.lm2
 +++ b/lmx-dev/kernel-3/kernel/reader.lm2
-@@ -2065,6 +2065,40 @@ Reader:
-         # among the fields of the list, and the Frame the colon names, headed by the word `:T` as written, follows it with the tail of the line for its body; a comma ends it. T is a
-         # plain word, or a run of @ before a plain word or alone (`:@Node`, `:@@byte`, `:@@`); where the word before it is no plain word that stands last by itself, or T is
-         # anything else (`[n]T`, `(T)`), it is not written yet.
-+        # a TYPE that is computed, `:type(sample)`, `:@a[1]`, `:@a\b[1]` (LMX_grammar :850; :345: «The complete head is preserved»): the head is the Structure of
-+        # its parts as a composite TYPE's is, the colon, the marks @ where any stand, and the one expression read after them, which is evaluated where the TYPE is
+@@ -2059,6 +2059,33 @@ Reader:
+             state\open\mark := 1
+             state\at := past
+             return: 0
++        # a TYPE that is computed, `:type(sample)`, `:@a[1]`, `:@a\b[1]` (LMX_grammar :850; :345: «The complete head is preserved»): what stands behind the colon is
++        # read as one expression with the common grouping (:745: attached calls and indices bind before prefix @, prefix @ before the path), as the path `:@Calls\Host`
++        # is; the head is the Structure of the colon and that expression, which is evaluated where the TYPE is
 +        computed:
 +            text :@char state\text
 +            past :size_t Reader\state_at_stop_to_size_t\computed_end(state at + 1U stop)
@@ -16,34 +17,26 @@ index 5f8dc95..cc0e4fd 100644
 +                base := base + 1U
 +            if: past <= base || (past < stop && (text[past] = '(' || text[past] = '[' || text[past] = ':' || text[past] = '{' || text[past] = '\\' || text[past] = '.' || text[past] = '@'))
 +                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE is not a plain word")
-+            cells :size_t 2U
-+            if: base > at + 1U
-+                cells := 3U
 +            alone :@byte Reader\state_at_past_to_ref_byte\atom(state at at + 1U)
-+            parts :@KernelLmx Graph\arena_parent_count\create(state\arena 0 cells)
++            parts :@KernelLmx Graph\arena_parent_count\create(state\arena 0 2U)
 +            if: alone = 0 || parts = 0
 +                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
 +            slots :@@ (cast: (@@) parts\storage)
 +            slots[0] := (cast: (@) alone)
-+            if: cells = 3U
-+                marks :@byte Reader\state_at_past_to_ref_byte\atom(state at + 1U base)
-+                if: marks = 0
-+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
-+                slots[1] := (cast: (@) marks)
-+            expression :@KernelLmx Reader\state_at_past_to_ref_lmx\path(state base past parts)
++            expression :@KernelLmx Reader\state_at_past_to_ref_lmx\path(state at + 1U past parts)
 +            if: expression = 0
 +                return: 1
-+            slots[cells - 1U] := (cast: (@) expression)
++            slots[1] := (cast: (@) expression)
 +            cell :@ReadList Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\body parts state\open\level + 1U)
 +            if: cell = 0
 +                return: 1
 +            cell\declared := 1
 +            state\at := past
 +            return: 0
-         declaration:
-             text :@char state\text
-             ops :@OperationList state\open\ops
-@@ -2101,6 +2135,8 @@ Reader:
+         # A colon glued to a word and spaced from the word before it: the single declaration `x :T tail`, as P0 writes it (the pair that Builder settles): the word before it stays
+         # among the fields of the list, and the Frame the colon names, headed by the word `:T` as written, follows it with the tail of the line for its body; a comma ends it. T is a
+         # plain word, or a run of @ before a plain word or alone (`:@Node`, `:@@byte`, `:@@`); where the word before it is no plain word that stands last by itself, or T is
+@@ -2099,6 +2126,8 @@ Reader:
                  i := i + 1U
              while: i < past && text[i] != '@' && text[i] != '{'
                  i := i + 1U
@@ -52,7 +45,7 @@ index 5f8dc95..cc0e4fd 100644
              if: i < past || (past < stop && (text[past] = '(' || text[past] = '[' || text[past] = ':' || text[past] = '{'))
                  return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE is not a plain word")
              # the TYPE may be a path: `:@Calls\Host`. The old reader names the Frame by the first word of the head and writes the steps as atoms in its body (a `\` atom, then the
-@@ -2113,7 +2149,9 @@ Reader:
+@@ -2111,7 +2140,9 @@ Reader:
                  if: j < step
                      return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE is a path with an @ or a Mix mark in a step")
                  limit := step
@@ -63,7 +56,7 @@ index 5f8dc95..cc0e4fd 100644
                  return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE is a path that goes on in another form")
              if: limit > past
                  # a TYPE path is ONE expression, as a cast holds its TYPE (`(cast: (@Calls\Host) x)`: the Frame `\` of it): the Frame of the declaration is
-@@ -2840,6 +2878,30 @@ Reader:
+@@ -2890,6 +2921,30 @@ Reader:
                  return: at
              return: past
          # the end of the path glued at `at`: a name and the steps `\name` glued after it (LMX_grammar 4.2: «the path `Lib\T` leads to type `T`»); `at` where no name stands
@@ -95,28 +88,27 @@ index 5f8dc95..cc0e4fd 100644
              text :@char state\text
              end :size_t Reader\state_at_stop_to_size_t\name_end(state at stop)
 diff --git a/lmx-dev/kernel-3/tests/parser-set-reference.txt b/lmx-dev/kernel-3/tests/parser-set-reference.txt
-index d298fa2..d8ac15e 100644
+index 513197e..330cb2d 100644
 --- a/lmx-dev/kernel-3/tests/parser-set-reference.txt
 +++ b/lmx-dev/kernel-3/tests/parser-set-reference.txt
-@@ -2094,20 +2094,25 @@ tests/parser/current/t236_q06_c_at_in_brackets.lmxstructure fields=1
- tests/parser/current/t236_q07_c_arrow.lmxREFUSED 207 1:7
- == 256 48 15 0 0 0 0 0 0
- tests/parser/current/t236_q09_string_postfix.lmxREFUSED 18 1:9
+@@ -2097,20 +2097,23 @@ tests/parser/current/t236_q09_string_postfix.lmxstructure fields=1
+   frame head="x" body=structure fields=1
+     frame head="var@" body=structure fields=1
+       atom ""abc""
 -== 257 44 133 0 0 0 0 0 0
-+== 257 44 181 0 0 0 0 0 0
++== 257 44 192 0 0 0 0 0 0
  tests/parser/current/t236_g08_index_base.lmxstructure fields=1
    frame head="p" body=structure fields=3
 -    atom ":@a"
 -    Square structure fields=1
 -      atom "1"
 +    atom ":"
-+    atom parts=2
-+      atom "@"
++    frame head="@" body=structure fields=1
 +      frame head="a[" body=structure fields=1
 +        atom "1"
      atom "x"
 -== 258 49 160 0 0 0 0 0 0
-+== 258 49 247 0 0 0 0 0 0
++== 258 49 254 0 0 0 0 0 0
  tests/parser/current/t236_g09_path_index_base.lmxstructure fields=1
 -  frame head="p" body=structure fields=4
 -    atom ":@a"
@@ -125,23 +117,22 @@ index d298fa2..d8ac15e 100644
 -      atom "1"
 +  frame head="p" body=structure fields=3
 +    atom ":"
-+    atom parts=2
-+      atom "@"
-+      frame head="\" body=structure fields=2
++    frame head="\" body=structure fields=2
++      frame head="@" body=structure fields=1
 +        atom "a"
-+        frame head="b[" body=structure fields=1
-+          atom "1"
++      frame head="b[" body=structure fields=1
++        atom "1"
      atom "x"
  == 259 45 151 0 0 0 0 0 0
  tests/parser/current/t236_i03_sizeof_bare.lmxstructure fields=1
 diff --git a/lmx-dev/kernel-3/tests/reader-own-reference.txt b/lmx-dev/kernel-3/tests/reader-own-reference.txt
-index 9f7b20a..da05c5f 100644
+index f4f9e7d..ec304bf 100644
 --- a/lmx-dev/kernel-3/tests/reader-own-reference.txt
 +++ b/lmx-dev/kernel-3/tests/reader-own-reference.txt
-@@ -2015,3 +2015,41 @@ structure fields=1
-     frame head="#xvr" body=structure fields=2
-       atom "b"
-       atom "c"
+@@ -2064,3 +2064,39 @@ b": x
+ structure fields=1
+   frame head=""ab"" body=structure fields=1
+     atom "x"
 +== computed_type_is_a_call 16 139 0
 +y :type(sample)
 +structure fields=1
@@ -149,27 +140,25 @@ index 9f7b20a..da05c5f 100644
 +    atom ":"
 +    frame head="type" body=structure fields=1
 +      atom "sample"
-+== computed_type_after_the_address_sign_is_an_indexed_item 11 181 0
++== computed_type_after_the_address_sign_is_an_indexed_item 11 192 0
 +p :@a[1] x
 +structure fields=1
 +  frame head="p" body=structure fields=3
 +    atom ":"
-+    atom parts=2
-+      atom "@"
++    frame head="@" body=structure fields=1
 +      frame head="a[" body=structure fields=1
 +        atom "1"
 +    atom "x"
-+== computed_type_is_an_indexed_step_of_a_path 12 234 0
++== computed_type_is_an_indexed_step_of_a_path 12 241 0
 +p :@a\\b[1]
 +structure fields=1
 +  frame head="p" body=structure fields=2
 +    atom ":"
-+    atom parts=2
-+      atom "@"
-+      frame head="\" body=structure fields=2
++    frame head="\" body=structure fields=2
++      frame head="@" body=structure fields=1
 +        atom "a"
-+        frame head="b[" body=structure fields=1
-+          atom "1"
++      frame head="b[" body=structure fields=1
++        atom "1"
 +== computed_type_is_a_call_at_the_end_of_a_path 23 216 0
 +y :lib\\type(sample) 5
 +structure fields=1

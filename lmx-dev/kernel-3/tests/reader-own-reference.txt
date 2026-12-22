@@ -1386,3 +1386,33 @@ structure fields=1
     Square structure fields=2
       atom "::"
       atom "-1"
+== dot_colon_spaced_is_one_sign 15 172 0
+(a b c) .: f()
+structure fields=1
+  frame head=".:" body=structure fields=2
+    structure fields=3
+      atom "a"
+      atom "b"
+      atom "c"
+    frame head="f" body=structure fields=0
+== dot_after_indentation_is_an_atom 17 99 0
+y:
+    a
+    . b
+structure fields=1
+  frame head="y" body=structure fields=3
+    atom "a"
+    atom "."
+    atom "b"
+== dot_before_an_operation_needs_its_group 7 70 0
+a .+ b
+REFUSED 207 1:3 a dot before an operation needs its group: .(depth)op
+== dot_colon_glued_is_refused 5 62 0
+a.:x
+REFUSED 207 1:2 a sign of two operands is separated from both
+== dot_joins_a_name_and_its_first_member_only 8 61 0
+x: a .b
+REFUSED 207 1:6 a dot joins a name and its first member only
+== dot_twice_is_no_sign 10 38 0
+x: a .. b
+REFUSED 207 1:6 no sign is spelled ..

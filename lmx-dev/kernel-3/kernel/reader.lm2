@@ -2265,12 +2265,35 @@ Reader:
                         list\modifier := 1
                         state\at := at + 2U
                         return: 0
+                    # `.:` is one sign, the slice assignment (LMX_grammar :743), spaced from both its operands as every sign of two is. A dot before an operation needs its group and a
+                    # dot joins a name and its first member only: what else a spaced dot is glued to is refused by its rule
+                    spaced :int (cast: (int) (at > 0U && Text\value\is_horizontal_space(text[at - 1U]) != 0))
+                    if: at + 1U < stop && text[at + 1U] = ':'
+                        if: spaced != 0 && (at + 2U >= stop || Text\value\is_horizontal_space(text[at + 2U]) != 0 || Text\value\is_line_break(text[at + 2U]) != 0)
+                            return: sign()
+                        if: at + 2U < stop && text[at + 2U] = ':'
+                            return: Reader\state_code_at_message\refuse(state 207 at "a dot before an operation needs its group: .(depth)op")
+                        return: Reader\state_code_at_message\refuse(state 207 at "a sign of two operands is separated from both")
+                    if: at + 1U < stop && text[at + 1U] = '.'
+                        return: Reader\state_code_at_message\refuse(state 207 at "no sign is spelled ..")
+                    if: at + 1U < stop && text[at + 1U] = '`'
+                        return: Reader\state_code_at_message\refuse(state 207 at "an exact name stands glued after a dot")
+                    if: at + 1U < stop && Scan\character\is_word_start_byte(text[at + 1U]) != 0
+                        k :size_t at + 1U
+                        while: k < stop && Text\value\is_word_byte(text[k]) != 0
+                            k := k + 1U
+                        if: k < stop && text[k] = '\\'
+                            return: Reader\state_code_at_message\refuse(state 207 at "a dot before an operation needs its group: .(depth)op")
+                        return: Reader\state_code_at_message\refuse(state 207 at "a dot joins a name and its first member only")
+                    if: at + 1U < stop && text[at + 1U] != '#' && Text\value\is_sign(text[at + 1U]) != 0
+                        return: Reader\state_code_at_message\refuse(state 207 at "a dot before an operation needs its group: .(depth)op")
                     # a dot standing alone, with a space before it and a space, a mark or the end after it, is the atom `.` (grammar 433); a mark after it stays among the fields (2.8.1)
-                    # the spaces before the dot run back to a word or a closer of the same line: a dot after the line's start or after another dot is a level dot (431)
+                    # a dot with no space before it on its line, or after another dot, is a level dot (431)
                     size_t: before := at
                     while: before > 0U && Text\value\is_horizontal_space(text[before - 1U]) != 0
                         before := before - 1U
-                    if: before > 0U && before < at && text[before - 1U] != '.' && Text\value\is_line_break(text[before - 1U]) = 0 && (at + 1U >= stop || Text\value\is_line_break(text[at + 1U]) != 0 || Text\value\is_field_space(text[at + 1U]) != 0 || text[at + 1U] = '{')
+                    # (LMX_grammar :433: a dot after indentation spaces is an ordinary `.` atom; the dots that set levels stand at the start of their line)
+                    if: before < at && (before = 0U || text[before - 1U] != '.') && (at + 1U >= stop || Text\value\is_line_break(text[at + 1U]) != 0 || Text\value\is_field_space(text[at + 1U]) != 0 || text[at + 1U] = '{')
                         state\at := at + 1U
                         if: Reader\state_at_past_to_int\word(state at at + 1U) != 0
                             return: 1

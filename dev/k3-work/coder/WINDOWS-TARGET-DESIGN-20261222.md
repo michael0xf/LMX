@@ -1,73 +1,54 @@
-# A target as a field of the recipe (design, one page; coder, 22 December 2026; for fable_pc and Opus)
+# One C text for every platform (design, second shape; coder, 22 December 2026; for fable_pc, before any code)
 
-Paper only. Facts of the platform places: `dev/k3-work/haiku/WINDOWS-TARGET-INVENTORY-20261222.md`. The author's measure
-of what moves to a platform: the imprint, «минимально необходимая для развертывания на новой платформе … та же самая часть
-которая необходима для старта бинарника» (`LMX_blog/2026-12-21-imprint-carries-the-minimal-part.md`). TinyCC only; nothing
-is built on Windows by this.
+This page replaces the first shape (a target chosen at translation). The author, 20 December: the generated C of the
+kernel is «тупо тот же самый генерированный … Си который просто перенесли между платформами»
+(`LMX_blog/2026-12-20-kernel-graph-built-by-commands.md`); `html/introduction.en.md:27`: a snapshot «compiled on the
+target system». So the text is one, and the C compiler of the machine picks the platform. TinyCC only; nothing is built
+on Windows by steps 1 and 2.
 
-## What holds the target today
+## Step 1. `os:` is printed as branches of the preprocessor, every branch translated
 
-- `kernel/target.lm2`: a constant, the kernel's own (`win` or `linux`), chosen by its own `os:` branch.
-- `kernel/unit.lm2:132`: that word picks the branch of an `os:` block for the include items and registries of the unit.
-- `kernel/walk.lm2:4923`: in method bodies the branch is picked by `state\target`, **which nothing sets**: a body always
-  takes `default:`, whatever the constant says. A Windows unit would get Windows includes and Linux bodies.
-- The compiler's switches and libraries stand in six scripts (`build_from_seed.sh`, `generations_wsl.sh`,
-  `acceptance_by_tool_wsl.sh`, `daily_wsl.sh`, `tool_check_wsl.sh`, `syntax_build_wsl.sh` through `native_syntax.py`).
+- What stands under `os:` in the kernel today: the include items at a module's top (`platform.lm2`, `l1_platform.lm2`)
+  and method groups (`platform.lm2` seven, `l1_platform.lm2` two, `target.lm2` one). In all of them `win:` and
+  `default:` write the same names with the same signatures (checked).
+- The C condition of a branch word is one fact of the C interface, a record in LMX beside the records of cdoor:
+  `win` is `defined(_WIN32)`; `default` is what no other branch took.
+- Includes: the `win:` items under `#if defined(_WIN32)`, the `default:` items under `#else`, then `#endif`.
+- A method written in both branches is one C name: one prototype, and two whole definitions, one under `#if`, one under
+  `#else`. The walk translates both bodies, each reading the cells of its own branch. A call gives the same C for either.
+- Branches whose signatures differ, a name one branch lacks while it is called, or anything under `os:` that is neither an
+  include item nor a method: not written yet (15). The general form, a call whose C differs by branch printed under the
+  same `#if`, is the thing not written; no rule forbids such a source.
+- What leaves: the choice at `unit.lm2:132`; the walk's `state\target` (which nothing sets: today a method body takes
+  `default:` even under a `win` target); `Target\target\name` as a chooser.
+- First to look at: `l1_platform.lm2:100-112` (`conditional\join`) already sets two texts under `#ifdef _WIN32`; no
+  method of the kernel calls it today. Whether the printing stands on it is the first thing the code step settles.
+- Changes with it: `docs/spec/L2_L3_CODING_INSTRUCTION.md:294-296`. New text: «`os:` with `win:` and `default:` branches
+  ([L2 §20](L2_spec_en.md#lowlevel-abi)); every branch is translated, and the one C text holds each under its platform's
+  preprocessor condition (`win:` under `#if defined(_WIN32)`, `default:` under `#else`). A name both branches write has
+  one signature; where the signatures differ the translator does not write it yet.»
+- Proof: generations equal; the Linux acceptance as before (the same behaviour); the C holds both branches
+  (`GetCurrentThreadId` and `pthread_self`, `windows.h` under `#if`). The `win` text is compiled by nothing yet: an error
+  in it stays hidden until the Windows check build, and this step does not claim otherwise. The seed is refreshed.
 
-## The recipe
+## Step 2. What only a command line can say: `lmx.build`
 
 ```lmx
-recipe:
-    components: arena types records names parser graph expression binding translator l1 cdoor interpreter thread
-    product: "lmx.c"
-    imprint: "imprint.lm2"
     targets:
-        linux:
+        default:
             switches: "-DLMX_USE_PTHREAD_TLS=1" "-DLMX_USE_LIBATOMIC=1" "-pthread"
             libraries: "atomic"
-    checks:
 ```
 
-- A row of `targets` is named by the word of the `os:` branch: `win` takes `win:`, `linux` takes `default:` (there is no
-  `linux:` branch). No second field says the branch.
-- `switches` and `libraries` are what a C compiler needs for that target's C. A library is its name; where the compiler
-  and a library's file are on a machine is no fact of the target and stays with `CC` and the script.
-- The `win` row is written when a build proves its contents. Nothing is guessed into it now.
+A row is named by the branch word. The tool writes **every** row into `lmx.build` beside `lmx.c`; `build_from_seed.sh`
+and the five other scripts take their own row from the file and hold no switch. No row names a compiler or its version.
+The two `-D` switches leave the row when the text itself carries them under the platform's branch. Proof: the C byte for
+byte, the seed reproducing both files. No `seed/<target>/`.
 
-## Which target a translation is for
+## Step 3 and after
 
-The tool takes a fifth launch value, the name of a row; without it, the kernel's own (`Target\target\name()`). The product
-still depends on the launch values alone (`kernel/tool.lm2:17`). A name with no row is refused. The chosen word goes to
-the unit (in place of the constant at `unit.lm2:132`) **and** to the walk's `state\target`.
-
-## What the scripts read
-
-A shell cannot read LMX, and the first step on a platform is to compile the seed's C before any tool exists. So the tool
-writes beside `lmx.c` a file `lmx.build` from the chosen row:
-
-```text
-target=linux
-switches=-DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1 -pthread
-libraries=atomic
-```
-
-The seed is committed as `seed/<target>/lmx.c` with `seed/<target>/lmx.build`; `build_from_seed.sh [<seed folder>]` compiles
-by that file and compares both with what the tool writes, as it compares the C. The other scripts read the file of the
-product or of the seed they compile; none holds a switch of its own. `seed/linux` stays where it is.
-
-## Steps, each proved by generations and the acceptance
-
-1. `targets` with the `linux` row; the tool writes `lmx.build`; the scripts read it. Proof: the C is byte for byte what it
-   is today, the seed reproduces itself with both files.
-2. The fifth launch value and `state\target`. Proof: without the value the C is unchanged; with `win` (a row in a test's
-   own recipe) the unit holds `<windows.h>` and `GetCurrentThreadId`, the bodies no `pthread_create`. The C is not compiled.
-3. What `win` still lacks in the sources, found by reading that C: `<dirent.h>` stands outside `os:`
-   (`platform.lm2:4`, `opendir`/`readdir`); «an absolute path begins with `/`» (`l1_platform.lm2:65`). Each moves into its
-   `os:` branch.
-
-## Open, for your word
-
-- The fifth launch value (above) against one recipe per target: one recipe keeps one list of components.
-- A first Windows build is its own step, later. The archive's record of it (`lmx-dev/old/kernel-draft/VERIFICATION.md:405`)
-  used TinyCC 0.9.28rc, `__thread`, its own atomics header and met `sizeof(long double)` 8 against 16; which TinyCC a
-  Windows target names is for then.
+`<dirent.h>` (`platform.lm2:4`) and «an absolute path begins with `/`» (`l1_platform.lm2:65`) move into their `os:`
+branches. Then the short Windows check build with the `callback` case (Opus's word for the machine first). No size stands
+as a number in the text or in the imprint's commands where C's `sizeof` says it (`long double` is 8 bytes in the Windows
+TinyCC of the archive's record, 16 here): to be checked before that build. `executor_watchdog` in a form TinyCC builds
+(without `--wrap`) is a case of its own.

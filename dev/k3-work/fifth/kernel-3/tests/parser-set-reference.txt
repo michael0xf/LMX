@@ -2092,8 +2092,11 @@ tests/parser/current/t236_q06_c_at_in_brackets.lmxstructure fields=1
       atom "@"
 == 255 41 16 0 0 0 0 0 0
 tests/parser/current/t236_q07_c_arrow.lmxREFUSED 207 1:7
-== 256 48 15 0 0 0 0 0 0
-tests/parser/current/t236_q09_string_postfix.lmxREFUSED 18 1:9
+== 256 48 125 0 0 0 0 0 0
+tests/parser/current/t236_q09_string_postfix.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    frame head="var@" body=structure fields=1
+      atom ""abc""
 == 257 44 133 0 0 0 0 0 0
 tests/parser/current/t236_g08_index_base.lmxstructure fields=1
   frame head="p" body=structure fields=3
@@ -2841,8 +2844,8 @@ tests/parser/current/call_line_comment_after_call.lmxstructure fields=1
 tests/parser/current/call_line_unclosed_refused.lmxREFUSED 5 1:5
 == 307 65 14 0 0 0 0 0 0
 tests/parser/current/call_line_comment_swallows_close_refused.lmxREFUSED 5 1:5
-== 308 51 14 0 0 0 0 0 0
-tests/parser/current/call_line_empty_then_token.lmxREFUSED 6 1:7
+== 308 51 15 0 0 0 0 0 0
+tests/parser/current/call_line_empty_then_token.lmxREFUSED 18 1:7
 == 309 43 160 0 0 0 0 0 0
 tests/parser/current/call_line_in_group.lmxstructure fields=1
   frame head="y" body=structure fields=1

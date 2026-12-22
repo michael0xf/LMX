@@ -169,3 +169,11 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
 ## A disabled Structure inside a square (LMX_grammar 2.7)
 
 - `#x:`, `#f(a)`, `#a[i]`, `#(a b)` read inside square brackets as outside (a colon glued to a word heads a Frame there too); found by helper's random family.
+
+## A quoted text is an operand like a word (LMX_grammar :1442-1446, :501, :240); V11; an index behind a counted step; a zero byte
+
+- What stands glued behind a quoted text or an exact name is read by the word's own method: `(` a call, `[` an index headed `"a"[`, `:` a head, `@` its suffix, `\` the
+  step. A word or another quote there has no boundary: one refusal, 18 «missing separator», for it, for `a[1]b` and `f()g`. Records moved to 18: set 308 and the own
+  square case; set 256 (`"abc"@`) reads now as the suffix over the text, the former parser refused it.
+- An exact name runs over lines; only one never closed is refused (4). A zero byte in a name is refused 30. `a\(i)b[0]` reads. Rows left not-written.lm2: the byte, the
+  index behind a counted step, the exact name, the word glued after a bracket, the quoted text glued to what follows.

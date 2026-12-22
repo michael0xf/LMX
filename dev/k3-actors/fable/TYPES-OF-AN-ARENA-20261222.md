@@ -141,11 +141,44 @@ half.
 
 ## 9. Documents
 
-One sentence reads otherwise and is aligned in the same commit, both editions (`html/LMX_semantics` :221 and `docs/spec/LMX_semantics` :491, English and Russian):
-«…use the process-wide type tables. … the same mechanism finds or creates its complete type description». It becomes:
-the prepared descriptions are found in the process-wide tables; a description not prepared is found or created in
-the arena of the graph that needs it. `CORE.md:359` keeps «prepare». `KI:259` gains the half of section 6: where
-the accepting arena already holds an equal description, the references of the incoming records are relocated to it.
+`docs/spec/LMX_semantics` :491 (both editions) and `KI:259` are aligned in the slice's commit: the prepared
+descriptions are found in the process-wide tables, and a description not prepared is found or created in the arena
+of the graph that needs it; where the accepting arena already holds an equal description, the references of the
+incoming records are relocated to it. `CORE.md:359` keeps «prepare».
+
+`html/LMX_semantics` :221 stays as the author wrote it (the lead's limit, and I agree): «the same mechanism finds
+or creates its complete type description» does not say where, so it does not stand against the rule, and the
+site's reader needs no more.
 
 **No question for the author from me.** The choice follows from his rule of 18 December and three sentences that
 stand; the heavier reading (section 4) is not taken. He is told in my report and can overrule.
+
+## 10. «The same TYPE» across contexts (asked by the lead after fifth's rule for sealed records)
+
+After an attach with a sealed record two descriptions of one TYPE can stand in an arena, and a value read in place
+from another arena has a TypeRef of another address. Which operations may then compare by address?
+
+**None may answer «another TYPE» from the addresses alone.** The documents define every one of them by the
+requirements, and name the address only as a proof:
+
+- «Reference identity proves the same type; directed compatibility can also admit values of distinct complete types»
+  (`docs/spec/LMX_semantics.en.md:2940-2941`). Identity is sufficient, never necessary.
+- The documents already have equal requirements at different addresses, and say what applies: «Its description is
+  local to the frame, so equal requirements need not have equal TypeRef addresses» (:2827); «`[N]int` with the same
+  obtained N | Each execution creates a local description; matching requirements use ordinary admission» (:2870).
+- Admission: «A candidate type qualifies when its guarantees imply every requirement of the receiving type» (:512).
+- `satisfies` and the choice of a `case` branch for Structures compare contents: «Two independently constructed
+  Structures may supply all the same fields required by a consumer. For admission, `satisfies` checks their contents»
+  (:493).
+- Signatures: «The first two have the same type identity: two ordered int inputs and an int result» (:1758), and
+  «the names are not keys of the comparison» (:2105, row C25): identity by what is required.
+- Primitives through the conversion table: the author, 30 November 2026, one description is decided by its fields
+  and not by the name of a row or the address of a TypeRef.
+
+**D, the form.** One question of the kernel, «the same TYPE»: the same address; else, where neither description is
+computed, equal by the key the interner uses (family, bytes, alignment, axes) with the same question asked of their
+targets; a computed one goes to ordinary admission as today. The second step is reached only where the addresses
+differ, so within one context it costs nothing. Every place of the kernel that now writes `a = b` for two
+descriptions to DECIDE (admission of a primitive, the lookup of a conversion, the match of a signature, the
+classification by family of a target) asks that question; a place that uses the address as a key of its own table
+may keep it. fifth's rule for sealed records is then complete as it is: the two rows are one TYPE to every question.

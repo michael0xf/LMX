@@ -125,3 +125,20 @@ The counts by class come out of that reading; I give none, since a count from th
 3. Section 4: the room of 512 is a fixed size against `CORE.md:64`.
 4. Two classes in this page reverse what a reader of the notes would assume: `return_local_address` and
    `constant_written` look like refusals and are valid text by the author's words.
+
+## 11. The sentence for a name that nothing declares (asked by the lead after the page)
+
+No sentence says «an undeclared name is an error» in so many words. The documents say what a word IS in each
+position, and the refusal follows from that for three positions and not for a fourth.
+
+| The position of the word | What the documents give | The verdict |
+| --- | --- | --- |
+| the left side of `:=`, or under `@` | «`x := value` \| Assignment to an existing place» (`G:1132`); «In CODE `i := 5` writes an existing place» (`H:452`) | no place exists: **refused**, `the name selects no place: nothing declares it` |
+| the head of a call | «call syntax requires a callable target» (`H:452`) | **refused**, `the name is no method and no place that holds one` |
+| a value a TYPE is asked of: an operand of an operation, an actual of a typed input, the value of a typed declaration | binding finds the source of a name; «An unmarked name does not consult the caller chain at all and uses its ordinary lexical resolution» (`S:2212`); «If a reached operation has no admissible source, its ordinary failure rules apply» (`S:2216`); and no fallback stands behind it: «an unknown name is not automatically converted into a log string» (`H:1772`), «an unknown LMX name is not automatically sent to C» (`H:3372`); «Translation checks known requirements» (`S:2239`) | no source and nothing admitted: **refused**, `the name is not declared` |
+| a field where any LMX value stands: a region of DATA, a group, an actual of an `lmx` input | the word is an atom, a value of its own: «In an ordinary stream, `a T b` remain three values» (`S:859`); «does not turn unknown atoms into variables» (`S:886`); the one operator that takes a written identifier says so of itself, «The name may be undeclared» (`H:2249`) | valid text; where the walk does not write an atom as a value it is a **note** |
+
+**D.** So the refusal is not «the name is undeclared» but «this position needs a place, a method or a typed value,
+and the word gives none». The five `name` sites are in the walk of an expression whose TYPE is asked, so they are of
+the first three rows once the one more look of section 7 has found that the graph holds no declaration, method,
+group, TYPE or door of that word.

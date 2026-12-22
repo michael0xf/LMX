@@ -72,6 +72,8 @@ acceptance after every step.
 3. `block` (:3690, :3737) reads the inputs once: one loop over what `own` already lists, in place of one call of
    `before` for each input. The order is the same by the walk's own words (the head of `own`, «the same list that the
    calls take, `before`»).
+   The same for `state_table_to_int\open` (:3345-3373): it calls `before` once for each place to count them and
+   once more for each place to name them; one loop over the same list (found by Opus).
 4. The list of a container, grown from the index of names: name, TYPE, position, cell. Then the queries move to it
    one at a time, Q2, Q3, Q4, Q5, Q1, Q7; while a query moves, a check build computes both answers and stops where
    they differ, and the old scan leaves in the commit after.
@@ -80,8 +82,12 @@ acceptance after every step.
 
 ## 5. Two things I saw on the way
 
-- `state_table_size_to_int` (:3309) says of the table of an owner's places: «1 where it cannot be (more than 63
-  places, memory short)». A fixed limit of a table is row 6 of the form gate; either the gate judged it or it does
-  not see it. For whoever has the gate.
+- `walk.lm2` :3344 says of the table of an owner's places «more than 63 places»: only the comment is old
+  (corrected by Opus: `table\words := count / 64U + 1U`, :3373, grows with the count). No limit stands there.
+- `state\scopes` (:1533, :1540, :84) is a table of 64 rows searched in full; it is a cache that gives up its oldest
+  row (:1539-1551), no ceiling: where a row is gone the index is made again, and where it «could not be made … the
+  scan reads as it did» (:1528). **For step 4 this changes:** the list is then the one source of seven answers, so
+  it is kept for every container that is asked, in a table that grows with the count, for as long as the state
+  lives. No eviction and no «too short to be worth it»: either would keep the old scans alive as the fallback.
 - Haiku's table 1 gives no callers («none in the 7 files» in every row) and table 4 is empty; the script matched
   nothing. The steps above do not lean on them; the order inside step 2 leans on helper's counts.

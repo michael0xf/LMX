@@ -27,7 +27,7 @@ pair_refused:
         columns: message code count sentence
         rows:
             ("unterminated multiline quoted text" "4" "6" "A quoted text goes on over a later line and is not closed (code 4).")
-            ("blank line inside an unclosed form (the opening delimiter is at 1:4)" "5" "2" "A blank line stands inside a form that stays open over the next lines until its closing delimiter (LMX_grammar 2.8.1) (code 5).")
+            ("blank line inside an unclosed form" "5" "2" "A blank line stands inside a form that stays open over the next lines until its closing delimiter (LMX_grammar 2.8.1) (code 5).")
             ("unclosed index bracket form" "5" "3" "An index bracket form stays open to the end of the text and is refused (LMX_grammar 2.8.1) (code 5).")
             ("unclosed parenthesized form" "5" "15" "A parenthesized form stays open to the end of the text and is refused (LMX_grammar 2.8.1) (code 5).")
             ("unexpected character in field list" "6" "9" "A field list holds a character that its place does not allow, for example #abc with nothing that makes a Structure of it (code 6).")

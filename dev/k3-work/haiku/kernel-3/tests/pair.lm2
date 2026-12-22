@@ -334,9 +334,16 @@ Pair:
         list_root :@KernelLmx
         message :@char
         return: int
-        # the index of the kind of the list that holds the message: -1 where no kind holds it; -2 where the list does not walk
+        # the index of the kind of the list that holds the message without its place: the text up to the first ` (`, since a kind is a code and a message without the position; -1 where no kind holds it; -2 where the list does not walk
         row:
-            found :int ListRows\list_held\find(arena list_root "pair_refused" "kinds" 4U message (cast: (size_t) Memory\text\measure(message)))
+            kept :size_t 0U
+            more :int 1
+            while: more = 1
+                if: message[kept] = 0 || (message[kept] = ' ' && message[kept + 1U] = '(')
+                    more := 0
+                else:
+                    kept := kept + 1U
+            found :int ListRows\list_held\find(arena list_root "pair_refused" "kinds" 4U message (cast: (size_t) kept))
             return: found
     ---
     refused_report:

@@ -43,6 +43,8 @@ Writer:
         index :int 32
         # a declaration after the \ of its TYPE path: the step that follows is glued to it
         glued :int 64
+        # a group on a deeper line of a declaration, past its value: written as its line, with no brackets, since the Reader makes a group of each such line by itself
+        unbracketed :int 128
     # why a cell has no text: the writer fails with the number, and with the kind of the cell added where the kind has no form
     failure:
         memory :int 1
@@ -197,6 +199,12 @@ Writer:
                     Printer\state\space(state\page)
                 return
             if: role = Writer\role\declaration || role = Writer\role\assigned
+                # a single declaration has one value on its line (LMX_grammar, the EBNF: one optional expression), and a second value on that line begins the next field; what its body
+                # holds after the value stands on deeper lines, where the declaration keeps it («Deeper lines remain in the body»). The value is the cell after the TYPE and its `\` steps
+                if: role = Writer\role\declaration
+                    if: at > Writer\arena_list_to_size_t\valued(state\page\arena form\node)
+                        Printer\state_column\newline(state\page form\column + 4U)
+                        return
                 if: at != 0U && (form\flags & Writer\flag\glued) = 0 && (role != Writer\role\declaration || Writer\state_to_int\mark(state) = 0)
                     Printer\state\space(state\page)
                 return
@@ -271,7 +279,7 @@ Writer:
             if: (form\flags & Writer\flag\lines) != 0
                 Writer\form\comma(state form)
                 Printer\state_column\newline(state\page form\column)
-            if: form\role = Writer\role\call || form\role = Writer\role\group
+            if: form\role = Writer\role\call || (form\role = Writer\role\group && (form\flags & Writer\flag\unbracketed) = 0)
                 Printer\state_word\write(state\page ")")
             if: form\role = Writer\role\square
                 end :size_t 0U
@@ -280,10 +288,12 @@ Writer:
             if: (form\flags & Writer\flag\index) != 0
                 Printer\state_word\write(state\page "]")
             if: form\role = Writer\role\operation && form\use = Writer\use\suffix && (form\flags & Writer\flag\index) = 0
-                if: Writer\state_to_int\dotted(state) != 0
+                sign :@KernelLmx Operations\list_name_to_ref_lmx\sign(state\signs Names\arena_slot\lookup(state\page\arena form\slot))
+                # a dot ends a word unless the Reader keeps it in the name: before a postfix @ it does, so var@ over QZ.. is read back
+                # as one word (LMX_grammar.en.md:150, 433; the Reader reads the source QZ....@ so); the other suffixes keep the rule
+                if: Writer\state_to_int\dotted(state) != 0 && (length(sign) != 1U || ((cast: (@char) sign\storage))@ != '@')
                     state\page\failed := Writer\failure\name
                 else:
-                    sign :@KernelLmx Operations\list_name_to_ref_lmx\sign(state\signs Names\arena_slot\lookup(state\page\arena form\slot))
                     Printer\state_bytes_count\write(state\page (cast: (@char) sign\storage) length(sign))
             if: (form\flags & (Writer\flag\bracket | Writer\flag\opened)) != 0
                 Printer\state_word\write(state\page ")")
@@ -387,6 +397,8 @@ Writer:
             if: kind = Printer\field\group
                 # a group keeps its brackets under a head too: the Reader makes a group there from brackets and from nothing else
                 form\role := Writer\role\group
+                if: parent\role = Writer\role\declaration && at > Writer\arena_list_to_size_t\valued(arena parent\node) && length((cast: (@KernelLmx) slot@)) > 0U
+                    form\flags := form\flags | Writer\flag\unbracketed
             if: kind = Printer\field\square
                 form\role := Writer\role\square
             if: kind = Printer\field\declaration
@@ -439,7 +451,7 @@ Writer:
             slot :@@ form\slot
             name :@KernelLmx state\walk\name
             role :int form\role
-            if: role = Writer\role\group
+            if: role = Writer\role\group && (form\flags & Writer\flag\unbracketed) = 0
                 Printer\state_word\write(state\page "(")
             if: role = Writer\role\call
                 Writer\state_name\written(state name)
@@ -965,6 +977,13 @@ Writer:
         return: size_t
         # the cells from the first one that can stand on the line of their head one after another: atoms, literals, calls, operations, groups and squares, with no
         # comment under them
+        valued:
+            # the place of the value of a declaration in its body: the cell after its TYPE and after the `\` steps of a TYPE path
+            at :size_t 1U
+            cells :@@ (cast: (@@) list\storage)
+            while: at + 1U < length(list) && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "\\") != 0
+                at := at + 2U
+            return: at
         single:
             cells :@@ (cast: (@@) list\storage)
             at :size_t 0U

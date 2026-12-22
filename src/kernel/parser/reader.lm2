@@ -1536,8 +1536,48 @@ Reader:
                 return: 0
             state\at := past
             return: Reader\state_at_past_to_int\word(state at past)
+        # 1 where the value at `at` is a second one of a single declaration (LMX_grammar, the EBNF of a single declaration: `[ horizontal_space+ expression ]`; 4.1 «the optional value
+        # follows the type»): spaced from a complete value, a word that is no operator of the table, a literal, a group, a square or an @, with no operator waiting
+        another_value:
+            list :@ReadList state\open
+            if: list\kind != Reader\kind\body || list\declared = 0 || list\line != state\line || at = 0U || list\ops\last = 0 || list\ops\waiting != 0 || list\ops\holder != 0
+                return: 0
+            if: Text\value\is_horizontal_space(state\text[at - 1U]) = 0
+                return: 0
+            c :char state\text[at]
+            if: Text\value\is_decimal_digit(c) != 0 || c = '"' || c = '\'' || c = '`' || c = '(' || c = '[' || c = '@'
+                return: 1
+            if: c = '-' && at + 1U < stop && Text\value\is_decimal_digit(state\text[at + 1U]) != 0
+                return: 1
+            if: Scan\character\is_word_start_byte(c) = 0
+                return: 0
+            past :size_t Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(state\text stop at)
+            if: past <= at
+                return: 0
+            key :@KernelLmx Names\arena_bytes_count\intern(state\arena state\text + at past - at)
+            return: (cast: (int) (key != 0 && Operations\list_name_to_ref_sign\row(list\ops key) = 0))
+        # 1 where a colon at `at` stands in a square with no head on its left (LMX_grammar 5.5.1: «a colon with no head on its left, after a number, after another colon or at the start of
+        # the region, is an atom»), so it declares nothing
+        headless:
+            if: state\open\kind != Reader\kind\bracket || state\open\square != 2
+                return: 0
+            end :size_t at
+            while: end > 0U && Text\value\is_horizontal_space(state\text[end - 1U]) != 0
+                end := end - 1U
+            if: end = 0U || state\text[end - 1U] = '[' || state\text[end - 1U] = ':'
+                return: 1
+            begin :size_t end
+            while: begin > 0U && Text\value\is_field_space(state\text[begin - 1U]) = 0 && state\text[begin - 1U] != '[' && state\text[begin - 1U] != ':'
+                begin := begin - 1U
+            if: state\text[begin] = '-' && begin + 1U < end
+                begin := begin + 1U
+            return: (cast: (int) (begin < end && Text\value\is_decimal_digit(state\text[begin]) != 0))
         # what stands at the position: a bracket, a closer, a separator, or a piece
         element:
+            # a single declaration has one value: a new value where one stands ends it, and begins the next field of the list the declaration stands in
+            while: another_value() != 0
+                if: Reader\state_list_to_int\close(state state\open) != 0
+                    return: 1
             c :char state\text[at]
             # a square operation (`[*]`, `[+: 1:]`, `[-]`): the sign right after its [ is its head, and the separators of its arguments (`:`, `::`, `=`, `->`) are atoms, not signs
             if: state\open\square != 0
@@ -1854,7 +1894,7 @@ Reader:
             ahead :int Reader\text_index_stop_to_int\glued_after(text past stop)
             ops :@OperationList state\open\ops
             outcome :int 0
-            if: size = 1U && text[at] = ':' && behind = 0 && ahead != 0
+            if: size = 1U && text[at] = ':' && behind = 0 && ahead != 0 && headless() = 0
                 return: declaration()
             # a colon of an index or a slice (square 2): glued to what is next to it it is an atom; spaced, it closes the question mark that stands open, or else it is an atom (grammar 5.5.1)
             if: size = 1U && text[at] = ':' && state\open\kind = Reader\kind\bracket && state\open\square = 2
@@ -2934,8 +2974,12 @@ Reader:
             buffer :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch past - at + 2U 1U))
             if: buffer = 0
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            # the run of @ glued after the last part is the dereference of the joined word (`a{m}b@` is read as `ab@`)
+            core :size_t past
+            while: core > at && text[core - 1U] = '@'
+                core := core - 1U
             size_t: have := 0U, i := at
-            while: i < past
+            while: i < core
                 if: text[i] = '@'
                     return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a word with an @ or a Mix mark inside it")
                 if: text[i] != '{'
@@ -2963,6 +3007,15 @@ Reader:
             number :int Scan\text_end_index_start_to_int\number_at(buffer have 0U)
             if: number != 0 && Literal\text_count\literal(buffer have) = 0
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a number with a Mix mark inside it that is no number whole")
+            if: core < past
+                if: past < stop && (text[past] = '(' || text[past] = '[' || text[past] = ':')
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a dereference glued before a bracket or a colon")
+                state\text := buffer
+                written :int Reader\state_at_past_to_int\word(state 0U have)
+                state\text := text
+                if: written != 0
+                    return: 1
+                return: Reader\state_at_past_to_int\suffixes(state core past)
             if: past < stop && number = 0 && (text[past] = '(' || text[past] = '[')
                 buffer[have] := text[past]
                 state\text := buffer

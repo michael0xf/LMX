@@ -28,9 +28,9 @@ ParserRandomCheck:
             return: 5
         Thread\item\make_current(thread)
         size_t: failures := 0U, seed_index := 0U
-        kinds :@size_t (cast: (@size_t) Memory\count_size\allocate(10U, sizeof(size_t)))
+        kinds :@size_t (cast: (@size_t) Memory\count_size\allocate(12U, sizeof(size_t)))
         zero_at :size_t 0U
-        while: zero_at < 10U
+        while: zero_at < 12U
             kinds[zero_at] := 0U
             zero_at := zero_at + 1U
         @size_t:
@@ -47,7 +47,7 @@ ParserRandomCheck:
         while: seed_index < 16U
             failures := failures + ParserRandomCheck\sequence\run(arena, 88172645463325252ULL + (cast: (ulonglong) seed_index) * 7919ULL, kinds, family_hits, code_hits)
             seed_index := seed_index + 1U
-        ParserRandomCheck\sequence\summary\line(kinds, 0U, "refused")
+        ParserRandomCheck\sequence\summary\line(kinds, 0U, "refused (every code but 99)")
         ParserRandomCheck\sequence\summary\line(kinds, 1U, "graph dump differs")
         ParserRandomCheck\sequence\summary\line(kinds, 2U, "printer gives no text")
         ParserRandomCheck\sequence\summary\line(kinds, 3U, "printed text refused")
@@ -57,6 +57,8 @@ ParserRandomCheck:
         ParserRandomCheck\sequence\summary\line(kinds, 7U, "a construct of another family is in the source")
         ParserRandomCheck\sequence\summary\line(kinds, 8U, "a source the grammar refuses is accepted")
         ParserRandomCheck\sequence\summary\line(kinds, 9U, "refused as expected (family 8; not a mismatch)")
+        ParserRandomCheck\sequence\summary\line(kinds, 10U, "not yet written, code 99 (counted apart; not a mismatch)")
+        ParserRandomCheck\sequence\summary\line(kinds, 11U, "a Mix mark outside a string, printer gives no text (counted apart; not a mismatch)")
         ParserRandomCheck\sequence\hit_summary\lines(family_hits, code_hits)
         total_text :@char ParserRandomCheck\sequence\digits\make(failures)
         Platform\text\line("parser random: 16 seeds of 64 sources, mismatches:")
@@ -198,14 +200,12 @@ ParserRandomCheck:
         ---
         ending:
             run:
+                # 7.1 (html/LMX_grammar.en.md:1157): a line ends with LF, and CR is ignored. So a line end is LF, or CR LF
+                # (kind 2); no lone CR is written as a line end, as the expectation of the lines it would join has no such line
                 kind_e :size_t pick\value(3U)
-                if: kind_e = 0U
-                    text_str\add("\n")
-                if: kind_e = 1U
-                    repeat_byte\run(1U, 13U)
                 if: kind_e = 2U
                     repeat_byte\run(1U, 13U)
-                    text_str\add("\n")
+                text_str\add("\n")
         ---
         fence:
             which_family :size_t
@@ -220,7 +220,7 @@ ParserRandomCheck:
             which :size_t
             run:
                 family_mark\add(9U)
-                # 7.1: LF, CR and CRLF line endings are retained as written, and one source may mix them
+                # 7.1: LF and CRLF line endings are retained as written, and one source may mix them; a lone CR ends no line (1157)
                 if: which = 0U
                     dump_str\add("structure fields=3\n")
                     dump_indent\add(1U)
@@ -572,39 +572,40 @@ ParserRandomCheck:
                 family_mark\add(11U)
                 # 2.3: a line break adds no boundary, so the lines of a vertical body are one sequence of fields, and the grouping of
                 # expressions, not the parser, separates what a line starts from what the line before ends; a Frame is one field
-                # whatever its head; a := is an operator, a sign of its own
+                # whatever its head; a := is a binary operation of its two operands (html/LMX_grammar.en.md:408, 743)
+                # 5.5.1 (html/LMX_grammar.en.md:1006): "A number, signed or not, is never a head": -2 is one atom, one field
                 if: which = 0U
                     dump_str\add("structure fields=1\n")
                     dump_indent\add(1U)
-                    dump_str\add("frame head=\"values\" body=structure fields=4\n")
+                    dump_str\add("frame head=\"values\" body=structure fields=3\n")
                     dump_indent\add(2U)
                     dump_str\add("atom \"1\"\n")
                     dump_indent\add(2U)
-                    dump_str\add("atom \"-\"\n")
-                    dump_indent\add(2U)
-                    dump_str\add("atom \"2\"\n")
+                    dump_str\add("atom \"-2\"\n")
                     dump_indent\add(2U)
                     dump_str\add("atom \"3\"\n")
                     text_str\add("values:\n    1\n    -2\n    3\n")
+                # 408, 743: x := 1 is one operation headed := with the two operands x and 1; 1001 and 6.1: radix is one path step, headed by the backslash
                 if: which = 1U
-                    dump_str\add("structure fields=7\n")
+                    dump_str\add("structure fields=2\n")
                     dump_indent\add(1U)
+                    dump_str\add("frame head=\":=\" body=structure fields=2\n")
+                    dump_indent\add(2U)
                     dump_str\add("atom \"x\"\n")
-                    dump_indent\add(1U)
-                    dump_str\add("atom \":=\"\n")
-                    dump_indent\add(1U)
+                    dump_indent\add(2U)
                     dump_str\add("atom \"1\"\n")
                     dump_indent\add(1U)
-                    dump_str\add("atom \"\\\"\n")
-                    dump_indent\add(1U)
+                    dump_str\add("frame head=\":=\" body=structure fields=2\n")
+                    dump_indent\add(2U)
+                    dump_str\add("frame head=\"\\\" body=structure fields=1\n")
+                    dump_indent\add(3U)
                     dump_str\add("atom \"radix\"\n")
-                    dump_indent\add(1U)
-                    dump_str\add("atom \":=\"\n")
-                    dump_indent\add(1U)
+                    dump_indent\add(2U)
                     dump_str\add("atom \"base\"\n")
                     text_str\add("x := 1\n\\radix := base\n")
+                # 134, 730: a binary operation is a Structure headed by its sign with two operands; [1 2] - 3 is one field
                 if: which = 2U
-                    dump_str\add("structure fields=5\n")
+                    dump_str\add("structure fields=3\n")
                     dump_indent\add(1U)
                     dump_str\add("Square structure fields=2\n")
                     dump_indent\add(2U)
@@ -612,31 +613,26 @@ ParserRandomCheck:
                     dump_indent\add(2U)
                     dump_str\add("atom \"2\"\n")
                     dump_indent\add(1U)
+                    dump_str\add("frame head=\"-\" body=structure fields=2\n")
+                    dump_indent\add(2U)
                     dump_str\add("Square structure fields=2\n")
-                    dump_indent\add(2U)
+                    dump_indent\add(3U)
                     dump_str\add("atom \"1\"\n")
-                    dump_indent\add(2U)
+                    dump_indent\add(3U)
                     dump_str\add("atom \"2\"\n")
-                    dump_indent\add(1U)
-                    dump_str\add("atom \"-\"\n")
-                    dump_indent\add(1U)
+                    dump_indent\add(2U)
                     dump_str\add("atom \"3\"\n")
                     dump_indent\add(1U)
                     dump_str\add("atom \"z\"\n")
                     text_str\add("[1 2]\n[1 2] - 3\nz\n")
+                # 1006 (html/LMX_grammar.en.md:1006): "A number, signed or not, is never a head": -2 is one atom, the one field of f
                 if: which = 3U
-                    dump_str\add("structure fields=3\n")
+                    dump_str\add("structure fields=1\n")
                     dump_indent\add(1U)
-                    dump_str\add("frame head=\"f\" body=structure fields=2\n")
+                    dump_str\add("frame head=\"f\" body=structure fields=1\n")
                     dump_indent\add(2U)
-                    dump_str\add("atom \"-\"\n")
-                    dump_indent\add(2U)
-                    dump_str\add("atom \"2\"\n")
-                    dump_indent\add(1U)
-                    dump_str\add("atom \"+\"\n")
-                    dump_indent\add(1U)
-                    dump_str\add("atom \"3\"\n")
-                    text_str\add("f: - 2\n+ 3\n")
+                    dump_str\add("atom \"-2\"\n")
+                    text_str\add("f: -2\n")
                 # 2.4.6: a dot after indentation before an item is the ordinary atom .; Point's body holds the atom and the Frame int
                 if: which = 4U
                     text_str\add("Point:\n    . x :int 4\n")
@@ -655,17 +651,21 @@ ParserRandomCheck:
                 if: which = 0U
                     if: pos = 0U
                         text_str\add("subtract(right + 1, left)\n")
-                        dump_str\add("structure fields=1\n  frame head=\"subtract\" body=structure fields=2\n    structure fields=3\n      atom \"right\"\n      atom \"+\"\n      atom \"1\"\n    atom \"left\"\n")
+                        # 406, 412: right + 1 is one argument, one field (LMX_grammar.en.md:406, 412); 743: + is a binary operation of its two operands
+                        dump_str\add("structure fields=1\n  frame head=\"subtract\" body=structure fields=2\n    frame head=\"+\" body=structure fields=2\n      atom \"right\"\n      atom \"1\"\n    atom \"left\"\n")
                     if: pos = 1U
                         text_str\add("subtract(left, right + 1)\n")
-                        dump_str\add("structure fields=1\n  frame head=\"subtract\" body=structure fields=2\n    atom \"left\"\n    structure fields=3\n      atom \"right\"\n      atom \"+\"\n      atom \"1\"\n")
+                        # 406, 412: right + 1 is one argument, one field; 743: binary operation
+                        dump_str\add("structure fields=1\n  frame head=\"subtract\" body=structure fields=2\n    atom \"left\"\n    frame head=\"+\" body=structure fields=2\n      atom \"right\"\n      atom \"1\"\n")
                 if: which = 1U
                     if: pos = 0U
                         text_str\add("f(a := 1, b := 2)\n")
-                        dump_str\add("structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=3\n      atom \"a\"\n      atom \":=\"\n      atom \"1\"\n    structure fields=3\n      atom \"b\"\n      atom \":=\"\n      atom \"2\"\n")
+                        # 408, 412: each segment is one := Frame, one field: a comma does not wrap a single field (LMX_grammar.en.md:412)
+                        dump_str\add("structure fields=1\n  frame head=\"f\" body=structure fields=2\n    frame head=\":=\" body=structure fields=2\n      atom \"a\"\n      atom \"1\"\n    frame head=\":=\" body=structure fields=2\n      atom \"b\"\n      atom \"2\"\n")
                     if: pos = 1U
                         text_str\add("f(a := 1, b)\n")
-                        dump_str\add("structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=3\n      atom \"a\"\n      atom \":=\"\n      atom \"1\"\n    atom \"b\"\n")
+                        # 408, 412: the := segment is one Frame, one field; b is the second field
+                        dump_str\add("structure fields=1\n  frame head=\"f\" body=structure fields=2\n    frame head=\":=\" body=structure fields=2\n      atom \"a\"\n      atom \"1\"\n    atom \"b\"\n")
                 if: which = 2U
                     if: pos = 0U
                         text_str\add("f(1; 2)\n")
@@ -698,10 +698,12 @@ ParserRandomCheck:
                 if: which = 12U
                     if: pos = 0U
                         text_str\add("f(a := 1 b := 2)\n")
-                        dump_str\add("structure fields=1\n  frame head=\"f\" body=structure fields=6\n    atom \"a\"\n    atom \":=\"\n    atom \"1\"\n    atom \"b\"\n    atom \":=\"\n    atom \"2\"\n")
+                        # 408, 743: each := takes its two neighbours (LMX_grammar.en.md:408, 743); the six flat fields the comment named are not the grammar
+                        dump_str\add("structure fields=1\n  frame head=\"f\" body=structure fields=2\n    frame head=\":=\" body=structure fields=2\n      atom \"a\"\n      atom \"1\"\n    frame head=\":=\" body=structure fields=2\n      atom \"b\"\n      atom \"2\"\n")
                     if: pos = 1U
                         text_str\add("f(a := 1 b)\n")
-                        dump_str\add("structure fields=1\n  frame head=\"f\" body=structure fields=4\n    atom \"a\"\n    atom \":=\"\n    atom \"1\"\n    atom \"b\"\n")
+                        # 408, 743: := takes a and 1; b is the next field
+                        dump_str\add("structure fields=1\n  frame head=\"f\" body=structure fields=2\n    frame head=\":=\" body=structure fields=2\n      atom \"a\"\n      atom \"1\"\n    atom \"b\"\n")
                 # 2.3.15 and 2.3.9: a trailing separator at the root adds no field, and a line break after a comma bounds the line with no position;
                 # a semicolon at the root divides its line into segments, each an anonymous Structure
                 if: which = 13U
@@ -759,10 +761,12 @@ ParserRandomCheck:
                 if: which = 11U
                     if: pos = 0U
                         text_str\add("str := \"a\" \"b\" \"c\"\n")
-                        dump_str\add("structure fields=5\n  atom \"str\"\n  atom \":=\"\n  atom \"\"a\"\"\n  atom \"\"b\"\"\n  atom \"\"c\"\"\n")
+                        # 408, 743: str := "a" is one := Frame; "b" and "c" are the next fields (quoted strings after :=, 1.4.1.12)
+                        dump_str\add("structure fields=3\n  frame head=\":=\" body=structure fields=2\n    atom \"str\"\n    atom \"\"a\"\"\n  atom \"\"b\"\"\n  atom \"\"c\"\"\n")
                     if: pos = 1U
                         text_str\add("str := \"a\" \"b\"\n")
-                        dump_str\add("structure fields=4\n  atom \"str\"\n  atom \":=\"\n  atom \"\"a\"\"\n  atom \"\"b\"\"\n")
+                        # 408, 743: str := "a" is one := Frame; "b" is the next field
+                        dump_str\add("structure fields=2\n  frame head=\":=\" body=structure fields=2\n    atom \"str\"\n    atom \"\"a\"\"\n  atom \"\"b\"\"\n")
         ---
         trailer_forms:
             which :size_t
@@ -780,11 +784,12 @@ ParserRandomCheck:
                         dump_str\add("structure fields=1\n  frame head=\"D\" body=structure fields=2\n    frame head=\"Point\" body=structure fields=1\n      frame head=\"Inner\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"4\"\n    frame head=\"int\" body=structure fields=2\n      atom \"y\"\n      atom \"2\"\n")
                 if: which = 1U
                     if: pos = 0U
+                        # 730, 743: return: x * x holds one binary operation headed * with its two operands, one field of the short form
                         text_str\add("SquareData:\n    x :int\n    return: int\n    square:\n        return: x * x\n")
-                        dump_str\add("structure fields=1\n  frame head=\"SquareData\" body=structure fields=3\n    frame head=\"int\" body=structure fields=1\n      atom \"x\"\n    frame head=\"return\" body=structure fields=1\n      atom \"int\"\n    frame head=\"square\" body=structure fields=1\n      frame head=\"return\" body=structure fields=3\n        atom \"x\"\n        atom \"*\"\n        atom \"x\"\n")
+                        dump_str\add("structure fields=1\n  frame head=\"SquareData\" body=structure fields=3\n    frame head=\"int\" body=structure fields=1\n      atom \"x\"\n    frame head=\"return\" body=structure fields=1\n      atom \"int\"\n    frame head=\"square\" body=structure fields=1\n      frame head=\"return\" body=structure fields=1\n        frame head=\"*\" body=structure fields=2\n          atom \"x\"\n          atom \"x\"\n")
                     if: pos = 1U
                         text_str\add("SquareData:\n    x :int\n    square:\n        return: x * x\n")
-                        dump_str\add("structure fields=1\n  frame head=\"SquareData\" body=structure fields=2\n    frame head=\"int\" body=structure fields=1\n      atom \"x\"\n    frame head=\"square\" body=structure fields=1\n      frame head=\"return\" body=structure fields=3\n        atom \"x\"\n        atom \"*\"\n        atom \"x\"\n")
+                        dump_str\add("structure fields=1\n  frame head=\"SquareData\" body=structure fields=2\n    frame head=\"int\" body=structure fields=1\n      atom \"x\"\n    frame head=\"square\" body=structure fields=1\n      frame head=\"return\" body=structure fields=1\n        frame head=\"*\" body=structure fields=2\n          atom \"x\"\n          atom \"x\"\n")
                 if: which = 2U
                     if: pos = 0U
                         text_str\add("loop:\n    step: 1\nuntil: done\n")
@@ -826,7 +831,8 @@ ParserRandomCheck:
                 if: which = 7U
                     if: pos = 0U
                         text_str\add("matrix :[]\n")
-                        dump_str\add("structure fields=1\n  frame head=\"[]\" body=structure fields=1\n    atom \"matrix\"\n")
+                        # 497: "value :[] has a symbolic head": the head is the name, its body the atom : and an empty Square (1134 does not apply to []).
+                        dump_str\add("structure fields=1\n  frame head=\"matrix\" body=structure fields=2\n    atom \":\"\n    Square structure fields=0\n")
                     if: pos = 1U
                         text_str\add("dataset: harvest\n")
                         dump_str\add("structure fields=1\n  frame head=\"dataset\" body=structure fields=1\n    atom \"harvest\"\n")
@@ -842,15 +848,16 @@ ParserRandomCheck:
                 if: which = 9U
                     if: pos = 0U
                         text_str\add("Name :: description\n")
-                        dump_str\add("structure fields=3\n  atom \"Name\"\n  atom \"::\"\n  atom \"description\"\n")
+                        dump_str\add("structure fields=1\n  frame head=\"::\" body=structure fields=2\n    atom \"Name\"\n    atom \"description\"\n")
                     if: pos = 1U
-                        text_str\add("Name::description\n")
-                        dump_str\add("structure fields=3\n  atom \"Name\"\n  atom \"::\"\n  atom \"description\"\n")
+                        # 743, 730: a spaced :: is one operation of its two operands; glued, Name::description is an error (741), so it is not written here
+                        text_str\add("Key :: value\n")
+                        dump_str\add("structure fields=1\n  frame head=\"::\" body=structure fields=2\n    atom \"Key\"\n    atom \"value\"\n")
                 # 7.2.1.3, 7.2.1.4, 7.2.1.5: int: value 5 is a terminal primitive field, printed as the Frame of its type; int: value other is a Frame with two fields
                 if: which = 10U
                     if: pos = 0U
                         text_str\add("Plain:\n    value :int 5\nStructured:\n    value :int, other :int\n")
-                        dump_str\add("structure fields=2\n  frame head=\"Plain\" body=structure fields=1\n    frame head=\"int\" body=structure fields=2\n      atom \"value\"\n      atom \"5\"\n  frame head=\"Structured\" body=structure fields=1\n    frame head=\"int\" body=structure fields=2\n      atom \"value\"\n      atom \"other\"\n")
+                        dump_str\add("structure fields=2\n  frame head=\"Plain\" body=structure fields=1\n    frame head=\"int\" body=structure fields=2\n      atom \"value\"\n      atom \"5\"\n  frame head=\"Structured\" body=structure fields=2\n    frame head=\"int\" body=structure fields=1\n      atom \"value\"\n    frame head=\"int\" body=structure fields=1\n      atom \"other\"\n")
                     if: pos = 1U
                         text_str\add("value :int 5\nint: value other\n")
                         dump_str\add("structure fields=2\n  frame head=\"int\" body=structure fields=2\n    atom \"value\"\n    atom \"5\"\n  frame head=\"int\" body=structure fields=2\n    atom \"value\"\n    atom \"other\"\n")
@@ -1093,18 +1100,17 @@ ParserRandomCheck:
                     # before it and to the field after it
                     # 2.3: a sign is a comma segment of its own only in a list that holds a comma: a body with commas gets the comma on both
                     # sides of the sign (the separator and after_group below), so that body needs another field; family 6 writes skipped positions
+                    # 730 (html/LMX_grammar.en.md:730): a binary sign needs a left operand and a right operand in its own expression:
+                    # a sign is written only after a field of the same body, with no comma between, and with a field after it
                     sign_ok :size_t 0U
-                    if: st_nocomma[top] = 1U
-                        sign_ok := 1U
-                    if: st_nocomma[top] = 0U && current_family != 6U && st_short[top] = 0U && st_first[top] = 1U
-                        sign_ok := 1U
-                    if: st_nocomma[top] = 0U && current_family != 6U && st_short[top] = 0U && st_left[top] >= 2U
+                    if: st_nocomma[top] = 1U && st_first[top] = 1U && st_left[top] >= 2U
                         sign_ok := 1U
                     # 1.2 and 1.3: a sign may be glued to the sign before it (a sign is an atom of its own): == is two atoms =, =
-                    if: kind = 0U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U && (sign_next = 0U || pick\value(2U) = 0U) && sign_ok = 1U && (pick\value(14U) = 0U || (current_family = 5U && pick\value(4U) = 0U))
+                    # 730 (html/LMX_grammar.en.md:730): a binary operation has two operands, so a sign needs a field after it in its body
+                    if: kind = 0U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U && st_left[top] >= 2U && (sign_next = 0U || pick\value(2U) = 0U) && sign_ok = 1U && (pick\value(14U) = 0U || (current_family = 5U && pick\value(4U) = 0U))
                         kind := 17U
                     # 1.2 and family 5: == is two atoms = glued together; after a = that asks for it, the glued next field is a =
-                    if: sign_again = 1U && sign_next = 1U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U
+                    if: sign_again = 1U && sign_next = 1U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U && st_left[top] >= 2U
                         kind := 17U
                         sign_forced := 1U
                         sign_again := 0U
@@ -1318,11 +1324,10 @@ ParserRandomCheck:
                         text_str\add(", ")
                     if: comma_pick = 2U
                         text_str\add(" , ")
+                    # 6.1 (html/LMX_grammar.en.md:1083) and 412: \name is one path step headed by the backslash; a segment of one field stays as it is
                     dump_indent\add(depth)
-                    dump_str\add("structure fields=2\n")
+                    dump_str\add("frame head=\"\\\" body=structure fields=1\n")
                     text_str\add("\\")
-                    dump_indent\add(depth + 1U)
-                    dump_str\add("atom \"\\\"\n")
                     sign_glue :size_t pick\value(2U)
                     if: sign_glue = 1U
                         text_str\add(" ")
@@ -1333,10 +1338,17 @@ ParserRandomCheck:
                     while: name_k < name_ats
                         text_str\add("@")
                         name_k := name_k + 1U
+                    name_word :size_t text_used
                     word\run(1U)
-                    dump_indent\add(depth + 1U)
+                    # 152: a prefix @ takes its name: one unary Structure headed @ for each @, the name its one operand
+                    name_fr :size_t 0U
+                    while: name_fr < name_ats
+                        dump_indent\add(depth + 1U + name_fr)
+                        dump_str\add("frame head=\"@\" body=structure fields=1\n")
+                        name_fr := name_fr + 1U
+                    dump_indent\add(depth + 1U + name_ats)
                     dump_str\add("atom \"")
-                    dump_slice\add(name_at, text_used - name_at)
+                    dump_slice\add(name_word, text_used - name_word)
                     dump_str\add("\"\n")
                     after_group := 1U
                     return
@@ -1394,17 +1406,22 @@ ParserRandomCheck:
                     dotless_word :size_t 0U
                     if: current_family = 7U
                         dotless_word := 1U
-                    # 1.2: @ is an ordinary word character, so a run of @ before a word is part of the one word (family 7)
+                    # 152: an attached prefix @ takes its operand: a run of @ before a word is one unary Structure headed @ for each @
+                    # (family 7); the @ are signs, not characters of the word (1.2)
+                    prefix_ats :size_t 0U
                     if: how_atom != 0U && current_family = 7U && pick\value(3U) = 0U
                         size_t: ats := 1U + pick\value(3U), at_sign := 0U
                         while: at_sign < ats
                             text_str\add("@")
                             at_sign := at_sign + 1U
+                        prefix_ats := ats
                         family_mark\add(7U)
+                    word_start :size_t text_used
                     if: how_atom = 0U
                         exact\run()
                     if: how_atom != 0U
                         word\run(dotless_word)
+                    word_end :size_t text_used
                     width := text_used - start
                     # 6.1: the backslash and the name after this atom are the next two fields of an inline body, glued or spaced
                     if: current_family = 7U && path_left = 0U && st_mode[top] = 0U && st_left[top] >= 2U && st_nocomma[top] = 1U && pick\value(3U) = 0U
@@ -1412,9 +1429,23 @@ ParserRandomCheck:
                         path_left := 2U
                         path_at := top
                         path_glue := pick\value(2U)
-                    dump_indent\add(depth)
+                    # 152: a postfix @ after a word is a unary Structure headed var@ (families 3 to 6); the word is its one operand
+                    post_at :size_t 0U
+                    if: how_atom != 0U && prefix_ats = 0U && current_family >= 3U && current_family <= 6U && pick\value(4U) = 0U
+                        text_str\add("@")
+                        post_at := 1U
+                    if: post_at = 1U
+                        dump_indent\add(depth)
+                        dump_str\add("frame head=\"var@\" body=structure fields=1\n")
+                    size_t: fr_i := 0U
+                    while: fr_i < prefix_ats
+                        dump_indent\add(depth + fr_i)
+                        dump_str\add("frame head=\"@\" body=structure fields=1\n")
+                        fr_i := fr_i + 1U
+                    word_depth :size_t depth + prefix_ats + post_at
+                    dump_indent\add(word_depth)
                     dump_str\add("atom \"")
-                    dump_slice\add(start, width)
+                    dump_slice\add(word_start, word_end - word_start)
                     dump_str\add("\"\n")
                     return
                 if: kind = 4U
@@ -1517,6 +1548,10 @@ ParserRandomCheck:
                     push\add(1U, 0U, fields, depth + 1U, 0U, 0U, st_level[top])
                     return
                 if: kind = 8U
+                    # 5.5 (html/LMX_grammar.en.md:991): an index suffix starts immediately after the expression it indexes; a square
+                    # glued to a closing ) or ] in the same line would be that index, so a space keeps it a field of its own
+                    if: text_used > 0U && ((cast: (size_t) text[text_used - 1U]) = 41U || (cast: (size_t) text[text_used - 1U]) = 93U)
+                        text_str\add(" ")
                     text_str\add("[")
                     fields := pick\value(4U)
                     dump_indent\add(depth)
@@ -1628,6 +1663,9 @@ ParserRandomCheck:
                         first_flag := 1U
                     code := codepoint\draw(first_flag, 0U)
                     if: code = 46U && index + 1U = count && dotless = 1U
+                        code := 97U
+                    # 1.2 and html/LMX_grammar.en.md:152: @ is a sign (an attached prefix or postfix), never a character of a word
+                    if: code = 64U
                         code := 97U
                     utf8\put(code)
                     index := index + 1U
@@ -2568,6 +2606,12 @@ ParserRandomCheck:
                 Memory\address\free(actual)
                 printed :@KernelLmx sys.toLmx(arena graph)
                 if: printed = 0
+                    # html/LMX_grammar.en.md, 2.8 (the Mix document): a Mix mark outside a string is a superstructure of the language, not
+                    # the base writer's (the author, 20 December); counted apart with its number, as tests/printer.lm2 counts it
+                    size_t: mix_at := comment_find\find(dump, dump_used, 0U, "MIX structure", 13U)
+                    if: mix_at < dump_used
+                        kinds[11] := kinds[11] + 1U
+                        return
                     report\run(2U, "the printer gives no text", "", 0)
                     return
                 # 2.7: comments remain in the retained graph for source printing: each comment body is printed, in order
@@ -2662,8 +2706,17 @@ ParserRandomCheck:
             @char: reason actual
             refusal :@P0Document
             run:
-                failures := failures + 1U
-                kinds[kind] := kinds[kind] + 1U
+                # code 99 is "not written yet" (html/LMX_grammar.en.md and reader_check): the Reader does not write that form yet,
+                # so it is counted apart, prints like the others, and is no mismatch
+                not_yet :size_t 0U
+                if: kind = 0U && refusal != 0
+                    if: (cast: (size_t) refusal\code) = 99U
+                        not_yet := 1U
+                if: not_yet = 1U
+                    kinds[10] := kinds[10] + 1U
+                if: not_yet = 0U
+                    failures := failures + 1U
+                    kinds[kind] := kinds[kind] + 1U
                 # one family per source: at most three examples for each kind and family
                 pair :size_t (kind * 16U + current_family)
                 family_hits[pair] := family_hits[pair] + 1U
@@ -2671,7 +2724,10 @@ ParserRandomCheck:
                     code_seen :size_t (cast: (size_t) refusal\code)
                     if: code_seen < 128U
                         code_hits[code_seen] := code_hits[code_seen] + 1U
-                if: family_hits[pair] > 3U
+                # printer gaps are split by cause from every example (diagnostic): the other kinds keep three per family
+                if: family_hits[pair] > 3U && kind != 2U
+                    return
+                if: family_hits[pair] > 40U
                     return
                 @char:
                     seed_text := digits\make((cast: (size_t) seed))

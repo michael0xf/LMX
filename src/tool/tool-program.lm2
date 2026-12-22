@@ -347,6 +347,44 @@ Tool:
             Memory\address\free(bytes)
             return: (cast: (int) count)
         ---
+    message_size_t_to_int:
+        message :@char
+        before :size_t
+        return: int
+        # the line in «(the opening delimiter is at L:C)» is one of the one text; its file begins after `before` lines of it. The number is written again in place, never longer
+        in_its_file:
+            if: message = 0
+                return: 0
+            mark :@char "the opening delimiter is at "
+            size_t: span := Memory\text\measure(mark), count := Memory\text\measure(message), at := 0U
+            while: at + span < count && Memory\left_right_count\compare(message + at mark span) != 0
+                at := at + 1U
+            if: at + span >= count
+                return: 0
+            size_t: from := at + span, to := at + span, line := 0U
+            while: to < count && message[to] >= '0' && message[to] <= '9'
+                line := line * 10U + (cast: (size_t) (message[to] - '0'))
+                to := to + 1U
+            if: to = from || line <= before
+                return: 0
+            line := line - before
+            size_t: digits := 1U, rest := line
+            while: rest >= 10U
+                rest := rest / 10U
+                digits := digits + 1U
+            size_t: k := digits
+            rest := line
+            while: k > 0U
+                k := k - 1U
+                message[from + k] := (cast: (char) ('0' + (cast: (int) (rest % 10U))))
+                rest := rest / 10U
+            size_t: into := from + digits
+            while: to <= count
+                message[into] := message[to]
+                into := into + 1U
+                to := to + 1U
+            return: 0
+    ---
     arena_index_line_out_out_to_int:
         arena :@KernelArena
         index :@LowerText
@@ -495,6 +533,9 @@ Tool:
                 where :@char 0
                 inner :size_t 0U
                 if: Tool\arena_index_line_out_out_to_int\locate(arena index refused\line @where @inner) = 0
+                    # a blank line inside a bracket names a second place, where the bracket opened: it is told in the lines of the file too
+                    if: refused\code = 5
+                        Tool\message_size_t_to_int\in_its_file(refused\message refused\line - inner)
                     Platform\path_line_text_detail\report(where inner refused\message "")
                     Memory\address\free(where)
                 else:
@@ -522,9 +563,15 @@ Tool:
             if: made = 0
                 return: 10
             answer :@SysCompileFields (cast: (@SysCompileFields) made\storage)
-            if: length(answer\errors) != 0U
+            pending :int (cast: (int) (answer\unwritten != 0 && length(answer\unwritten) != 0U))
+            if: length(answer\errors) != 0U || pending != 0
+                # 11 where a rule refuses the text, 15 where only forms that this kernel does not translate yet stand in it
                 Tool\arena_errors\report(arena answer\errors)
-                return: 11
+                if: pending != 0
+                    Tool\arena_errors\report(arena answer\unwritten)
+                if: length(answer\errors) != 0U
+                    return: 11
+                return: 15
             made_out@ := made
             return: 0
     ---

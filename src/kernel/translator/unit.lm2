@@ -31,10 +31,12 @@ Unit:
         declarations :@LowerText
         methods :@LowerText
         errors :@@KernelLmx
+        unwritten :@@KernelLmx
         reads :@@KernelLmx
         return: int
         write:
             errors@ := 0
+            unwritten@ := 0
             reads@ := 0
             state :@WalkState Walk\arena_to_ref_state\open(arena)
             if: state = 0
@@ -46,8 +48,9 @@ Unit:
             state\groups := "*"
             # the walk collects its refusals (the lead, 19 December: a method whose form is not written is one diagnostic, and the walk goes on to collect the others)
             state\refused := RuntimeRecords\arena_parent_count\create_array(arena 0 0U)
+            state\unwritten := RuntimeRecords\arena_parent_count\create_array(arena 0 0U)
             key :@LowerText LowerOut\to_ref_text\new()
-            if: key = 0 || state\refused = 0
+            if: key = 0 || state\refused = 0 || state\unwritten = 0
                 LowerOut\text_to_int\release(key)
                 Walk\state_to_int\release(state)
                 return: 2
@@ -63,7 +66,7 @@ Unit:
                 if: top = 0
                     # an entry that stands in no tree of the arena is a refusal that names the entry
                     outcome := 2
-                    if: Unit\arena_refused_word_node_to_int\note(arena @(state\refused) "an entry stands in no tree of the arena" entry) = 0
+                    if: Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "an entry stands in no tree of the arena" entry) = 0
                         outcome := 1
                 if: outcome = 0
                     root := top
@@ -85,20 +88,20 @@ Unit:
                     outcome := 2
                 if: outcome = 0
                     outcome := Unit\arena_state_root_to_out\entry(arena state root main_text)
-                    if: outcome != 0 && length(state\refused) = 0U
+                    if: outcome != 0 && length(state\refused) + length(state\unwritten) = 0U
                         outcome := 2
-                    if: outcome != 0 && length(state\refused) != 0U
+                    if: outcome != 0 && length(state\refused) + length(state\unwritten) != 0U
                         outcome := 1
             if: outcome = 0
                 outcome := Unit\state_root_key_to_int\from(state root key 0)
                 # the loop answers 1 where memory was short, and goes on after a refusal to collect the others: the Array of the refusals tells them apart
-                if: outcome != 0 && length(state\refused) = 0U
+                if: outcome != 0 && length(state\refused) + length(state\unwritten) = 0U
                     outcome := 2
                 # a method the walk refused is one diagnostic of `errors`, whoever asks for the unit by the operator: the loop answers 0 after it
                 # collected one (it wrote no line of the method), and the tool then wrote a product with a hole in it and said nothing (arrays.lm2
                 # by generation 2, 20 December 08:05: a call of a function that is not in the unit). The answer is 1 and the diagnostics: no product,
                 # an exit that is not 0 (the lead). The stub of a test is the one exception: it stands in the unit for the method, and the texts are wanted
-                if: state\stub = 0 && length(state\refused) != 0U
+                if: state\stub = 0 && length(state\refused) + length(state\unwritten) != 0U
                     outcome := 1
             if: outcome = 0 && main_text != 0 && Unit\state_text_head_to_int\fill(state main_text 0 0) != 0
                 outcome := 2
@@ -139,7 +142,7 @@ Unit:
                         outcome := 2
                     if: aliased_answer = 1
                         outcome := 1
-                        Unit\arena_refused_word_node_to_int\note(arena @(state\refused) "a signature that an alias names has an input with no TYPE text" root)
+                        Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "a signature that an alias names has an input with no TYPE text" root)
                 if: outcome = 0
                     registered :int UnitDeclarations\arena_module_target_out_to_int\registries(arena root target declarations)
                     if: registered = 1
@@ -155,10 +158,11 @@ Unit:
                             if: Printer\arena_place\field(arena one) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena one) "layout") != 0
                                 registry := (cast: (@KernelLmx) rootcells[looked])
                             looked := looked + 1U
-                        if: Unit\arena_refused_word_node_to_int\note(arena @(state\refused) "a record of the layout has a field with no spelling" registry) = 0
+                        if: Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "a record of the layout has a field with no spelling" registry) = 0
                             outcome := 1
             if: outcome = 1
                 errors@ := state\refused
+                unwritten@ := state\unwritten
             LowerOut\text_to_int\release(key)
             Walk\state_to_int\release(state)
             return: outcome
@@ -203,7 +207,7 @@ Unit:
                         inside := inside + 1U
                 at := at + 1U
             if: start = 0 || finish = 0
-                if: Unit\arena_refused_word_node_to_int\note(arena @(state\refused) "the stub of the program is not in the tree: the module Stub has no group start or no group finish with a method (kernel/stub.lm2)" root) = 0
+                if: Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "the stub of the program is not in the tree: the module Stub has no group start or no group finish with a method (kernel/stub.lm2)" root) = 0
                     return: 2
                 return: 1
             # the formals of `main` are the DATA of its group, as the formals of every method are
@@ -372,6 +376,7 @@ Unit:
                     LowerOut\text_word_to_int\add(r0made "(thread)\n")
                 state\callee := 0
                 state\form := 0
+                state\ruled := 0
                 state\top := 0U
                 r0body :@LowerText LowerOut\to_ref_text\new()
                 if: r0body = 0
@@ -464,7 +469,7 @@ Unit:
                     if: entry_outcome != 0
                         if: entry_outcome = 2
                             return: 1
-                        Unit\arena_refused_word_node_to_int\note(state\arena @(state\refused) "the entry of a method whose address is taken is not written" state\wanted)
+                        Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "the entry of a method whose address is taken is not written" state\wanted)
                         return: 1
                     gnodes[groups] := (cast: (@) entry_method)
                     gsinks[groups] := (cast: (@) entry_sink)
@@ -888,7 +893,7 @@ Unit:
                         # a refusal of the context input is told by its note (CONTEXT-INPUT-20261221.md, section 5)
                         if: state\form != 0 && Memory\left_right_count\compare(state\form "context" 7U) = 0
                             why := state\form
-                        Unit\arena_refused_word_node_to_int\note(state\arena @(state\refused) why state\wanted)
+                        Unit\arena_refused_word_node_to_int\note(state\arena Unit\state_to_ref_array\list(state) why state\wanted)
                         return: 1
                 # the places of the owners above the group are its hidden formals: `x :@int` for the `x :int 3` of the group x, which the method of a nested group writes through (the walk passes them, hidden)
                 up :@KernelLmx holder\parent
@@ -902,7 +907,7 @@ Unit:
                             # a refusal of the context input is told by its note (CONTEXT-INPUT-20261221.md, section 5)
                             if: state\form != 0 && Memory\left_right_count\compare(state\form "context" 7U) = 0
                                 why := state\form
-                            Unit\arena_refused_word_node_to_int\note(state\arena @(state\refused) why state\wanted)
+                            Unit\arena_refused_word_node_to_int\note(state\arena Unit\state_to_ref_array\list(state) why state\wanted)
                             return: 1
                     up := up\parent
             characters :@char 0
@@ -1113,14 +1118,24 @@ Unit:
             rule :@LowerText LowerOut\to_ref_text\new()
             if: rule = 0
                 return: 1
-            LowerOut\text_word_to_int\add(rule "a form is not written yet: ")
+            if: state\ruled = 0
+                LowerOut\text_word_to_int\add(rule "a form is not written yet: ")
             LowerOut\text_word_to_int\add(rule state\form)
             if: state\form_name != 0
                 LowerOut\text_char_to_int\put(rule ' ')
                 LowerOut\text_lmx_to_int\add(rule state\form_name)
-            noted :int Unit\arena_refused_text_node_to_int\note(state\arena @(state\refused) rule state\method)
+            noted :int Unit\arena_refused_text_node_to_int\note(state\arena Unit\state_to_ref_array\list(state) rule state\method)
             LowerOut\text_to_int\release(rule)
             return: noted
+    ---
+    # the Array the diagnostic of the walk's form goes to: `errors` for a rule's refusal, `unwritten` for a form not written yet
+    state_to_ref_array:
+        state :@WalkState
+        return: @@KernelLmx
+        list:
+            if: state\ruled != 0
+                return: @(state\refused)
+            return: @(state\unwritten)
     ---
     state_list_key_to_int:
         state :@WalkState
@@ -1257,6 +1272,7 @@ Unit:
             if: state\rows = 0
                 state\rows := LowerOut\to_ref_text\new()
             state\form := 0
+            state\ruled := 0
             state\top := 0U
             cell :@WalkType Walk\state_to_ref_type\cell(state)
             outcome :int Walk\state_slot_out_to_int\type(state slot cell)
@@ -1277,6 +1293,7 @@ Unit:
                 if: text = 0
                     return: 1
                 state\form := 0
+                state\ruled := 0
                 # the cell of the root stays at the bottom of the stack: the writer checks the TYPE of a node by walking it into a cell above
                 state\top := 1U
                 written :int Walk\state_slot_text_to_int\written(state slot text)
@@ -1341,6 +1358,7 @@ Unit:
             LowerOut\text_lmx_to_int\add(made Names\arena_slot\lookup(arena slot))
             LowerOut\text_word_to_int\add(made ":\n")
             state\form := 0
+            state\ruled := 0
             state\top := 0U
             # the body is written first, since its calls decide which locals stand at the head of the method (the places of other modules that they give by address)
             body_text :@LowerText LowerOut\to_ref_text\new()

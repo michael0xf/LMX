@@ -44,34 +44,6 @@ P0Support:
             out_stop@ := count - 1U
             return: 1
     ---
-    text_byte_count_line_column:
-        const: text :@char
-        size_t: byte_count line column
-        return: size_t
-        offset_from_line_column:
-            size_t:
-                i := 0U
-                current_line := 1U
-                current_column := 1U
-            while: i < byte_count
-                if: current_line = line && current_column = column
-                    return: i
-                if: text[i] = '\r'
-                    current_line := current_line + 1U
-                    current_column := 1U
-                    if: i + 1U < byte_count && text[i + 1U] = '\n'
-                        i := i + 1U
-                    ---
-                else:
-                    if: text[i] = '\n'
-                        current_line := current_line + 1U
-                        current_column := 1U
-                    else:
-                        current_column := current_column + 1U
-                    ---
-                i := i + 1U
-            return: i
-    ---
     text_byte_count_index_base_line_base_column_out_line_out_column:
         const: text :@char
         size_t: byte_count index base_line base_column

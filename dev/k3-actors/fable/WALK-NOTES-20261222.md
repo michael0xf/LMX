@@ -142,3 +142,87 @@ position, and the refusal follows from that for three positions and not for a fo
 and the word gives none». The five `name` sites are in the walk of an expression whose TYPE is asked, so they are of
 the first three rows once the one more look of section 7 has found that the graph holds no declaration, method,
 group, TYPE or door of that word.
+
+## 12. The sites marked «to read», read (22 December, main 68a601776 and after; asked by the lead)
+
+I read the code around each. The question at every site: can a text the documents allow reach this line?
+**Three rows of section 5 are withdrawn here**, and one name that says «refused» is no refusal.
+
+### Settled as refusals, with the smallest source
+
+| Note (line) | The words | The sentence | Smallest source |
+| --- | --- | --- | --- |
+| `local_is_a_word` (1830, 1874) | `the name of a place is a word of C or of the TYPEs and cannot be compiled` | «A name restriction applies concretely: only to a Structure compiled along the call tree, and only where the name actually prevents its compilation» (`G:146`) | a method whose CODE is `short :int 1` then `return: short` |
+| `declaration_form`, more than one value (1867) | `a single declaration has one value` | `single_declaration ::= name … ":" type_head [ … expression ]` (`G:1467-1468`) | `x :int`, then two deeper lines `5` and `6`. One line cannot reach it: the value ends where the next begins |
+| `call_callable`, the scalar half (5032) | `the name is no method and no place that holds one` | «call syntax requires a callable target» (`H:452`) | a group with `n :int 1` and a method that writes `n(2)` |
+| `path_index_held`, the scalar half (5111) | `the item indexed is a scalar` | a Structure and an Array are indexed (`S:165-167`); a scalar record has no elements. **D** | a group with `n :int 1`, a method that returns `Rec\n[0]` |
+| `name_type`, the half where nothing declares the word (3569, 5361) | `the TYPE of the place names nothing` | a requirement comes from a TYPE of the closed set, a Structure, a door, «a type variable or a computed expression» (`G:850`); section 11 for the word itself | `x :Foo 1` then `x`, with no `Foo` anywhere |
+| `return_values` (1703) | `return: takes one value; several are written as a group` | «Each activation obtains its own result when `return: value` executes» (`H:1265`); «Multiple values required as one right side are written in a group» (`S:1444`). **D** | `return: a b` |
+
+`call_callable`, `path_index_held` and `name_type` are MIXED: one line serves a refusal and a valid form, and the
+site cannot tell them today. Each needs one more test before the `refuse`:
+
+- `call_callable`: the cell found by the name is a record of a pointer TYPE → it stays a note, «With
+  `fptr :@ getFuncPtr()` the expression `fptr("hello world")` … calls the function obtained» (`S:2473`); a record of
+  any other primitive TYPE, or an atom → the refusal.
+- `path_index_held`: the member is a Structure → a note (its fields are reached by index, `S:167`); a scalar of the
+  closed set → the refusal.
+- `name_type`: the base word of the TYPE is declared somewhere (a variable that holds a TYPE, `x :T`) → a note; it
+  is declared nowhere (the walk's `undeclared`, as for `name`) → the refusal.
+
+### Withdrawn: no refusal
+
+- **`path_index_integer` (5105).** I listed it as refused in section 5. It is not. An index of a known TYPE that is
+  no integer is another primitive description, and such a value is received «only through a conversion in this
+  actor's table and allowed by the Consumer's contract» (`S:501`): the table decides, not the walk and not C. This is
+  the author's correction of 17 December of a refusal of mine of the same kind. It stays a note, in plain words «an
+  index of another primitive TYPE, received through a conversion». One fault of order beside it: the TYPE of the index
+  is judged before what is indexed, so a text key of a Structure member would be told as a wrong index.
+- **`array_index_type` (5472).** No refusal, and the name misleads: it is the ELEMENT TYPE of the Array that has no
+  spelling for the cast the text route writes. A note: «an Array whose element TYPE the text route cannot spell».
+- **`refused: no TYPE by the rules` (6736).** Its name says refused; it is none. The line is reached where the TYPE
+  walk ends with no TYPE and the node is no call without a result, no door and no reference to a method. Two things
+  arrive there: an operand that has no TYPE, and operands of two TYPEs that C's rule does not join. For the second,
+  the same sentence holds (`S:501`): the other primitive is received through the conversion table, so C's constraint
+  refuses nothing by itself. A note: «an operation whose operands only a conversion joins». It should lose the word
+  «refused» from its name.
+
+### Notes that stay notes, in plain words
+
+| Note (line) | The form |
+| --- | --- |
+| `lmx` (4019, 4069, 4121) | an operation over a Structure: an operator registered for it (`S:169`), or a group assignment; a Structure as the condition of `?:` |
+| `arms` (4136) | the arms of `?:` are of two TYPEs that no rule joins: the receiving place admits each (its own comment) |
+| `graph_place_none` (6405), `graph_place_type` (6429) | a place of the graph whose TYPE the walk does not know, or cannot spell: a place declared by a variable that holds a TYPE, or by a computed TYPE |
+| `statement_square` (1675) | a square standing as a statement |
+| `operand_skip` where the field is a skip (3430, 5278) | a skipped position among the operands or the actuals: «A missing side in operator notation receives `nil` afresh» (`H:3524`); a skipped actual keeps its position (`G:410`) |
+
+### Neither a refusal nor a note: to be passed over
+
+- **Disabled source**, `statement_disabled` (1678) and `operand_disabled` (3432, 5276): «The translator skips such
+  names» (`G:632`). It is passed over as a comment is. No text reaches these lines today, since the Reader refuses a
+  glued `#`; they are reached as soon as form V6 of READER-FORMS is read.
+- **A comment among the operands**, `operand_skip` where the field is a comment (3430) and `operand_comment` (5280):
+  a comment is a field kept for printing (`G:623`) and no operand; it is passed over, as a comment standing as a
+  statement is already (1668).
+
+### Guards
+
+- `statement_skip` (1680), `statement_comment` (1682) and `statement_mark` cannot be reached: the same kinds of
+  field return 0 a few lines above (1668-1672). Dead lines.
+- `declaration_form` with no cell at all: no text gives a declaration with nothing in it.
+
+### Not decided by the code or the documents
+
+- **`alias_cycle` (4841).** A text reaches it: two signatures that name each other. I found no sentence that gives a
+  cycle of signatures a meaning and none that refuses it. **D:** a refusal, «a signature names itself through its
+  aliases», since no description is ever reached; the lead confirms or finds the sentence.
+- **`local_is_a_word` for a word of the TYPEs that is no word of C** (`real`, `decimal`). The sentence refuses a
+  name «only where the name actually prevents its compilation». A C reserved word does; whether a place named `real`
+  does I could not tell from the code.
+
+### What it changes above
+
+Section 5 keeps: `refused B5`, the four `actual_*`, `required_input`, `return_no_result`, `context_untyped`,
+`context_type`. It loses `path_index_integer` and `array_index_type`, and `name_type` and `path_index_held` hold
+only by the halves named here. `name` has its extra look in main already (`Walk\state_word_to_int\undeclared`).

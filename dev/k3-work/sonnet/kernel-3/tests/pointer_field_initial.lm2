@@ -1,0 +1,15 @@
+# a graph place with a reference for its initial value holds no value yet: the graph's builder does not resolve a name, so its read is not written
+PointerFieldInitial:
+    import: @layout
+    Model:
+        n :int 3
+    S:
+        link :@Model @Model
+        noop:
+            return: int
+            take:
+                return: 0
+    return: int
+    run:
+        p :@Model S\link
+        return: 0

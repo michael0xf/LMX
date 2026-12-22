@@ -6478,6 +6478,8 @@ Walk:
             if: state\hits != 1 || state\unknown != 0 || state\first = 0 || Walk\arena_place_to_int\unwritable(arena state\first_cell) != 0
                 state\wanted := member
                 return: Walk\state_form_to_int\note(state "a field with no value behind a pointer")
+            if: Printer\arena_place\field(arena state\first_cell) = Printer\field\declaration
+                return: Walk\state_form_to_int\note(state "the field is a declaration that is not one record")
             number :size_t Records\arena_list_slot_to_size_t\index(arena model state\first_cell)
             field_type :@KernelLmx state\first
             read_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_method_input_to_ref")
@@ -7273,6 +7275,10 @@ Walk:
                 return: Walk\state_form_to_int\note(state "graph_place_owner")
             if: leaf = 0
                 return: Walk\state_form_to_int\note(state "graph_place_cell")
+            # a field that the graph holds as its declaration (`j :int f()`, and every pointer to a Structure of the source, `link :@Model 0`, whose TYPE the graph's builder does not know) has no value of its
+            # own: «An explicit path reads the selected field, including the record of a computed declaration, without executing it» (LMX_semantics :928); its read, store and address as a value are not written
+            if: Printer\arena_place\field(arena leaf) = Printer\field\declaration
+                return: Walk\state_form_to_int\note(state "the field is a declaration that is not one record")
             if: place_type = 0 && place_text = 0
                 return: Walk\state_form_to_int\note(state "graph_place_none")
             read_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_method_input_to_ref")

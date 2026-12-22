@@ -102,6 +102,11 @@ doc_examples	doc_examples.lm2	DocExamplesCheck\run	0	every ```lmx block of html/
 counted_calls	counted_calls.lm2	CountedCalls\run	0	the occurrence chooses the method
 refused_repeated_call	refused_repeated_call.lm2	RefusedRepeatedCall\run	refused:11	an unindexed call of a repeated method is refused
 struct_occurrence	struct_occurrence.lm2	StructOccurrence\run	0	same-named fields by their occurrence
+numbers_pairs	numbers_pairs.lm2	NumbersPairsCheck\run	0	the bare number and its computation are one record or two, by their expectations (LMX_semantics :181; numbers.lm2:19-22)
 pointer_return	pointer_return.lm2	PointerReturn\run	0	a result @Model is a place of that requirement
 pointer_return_other	pointer_return_other.lm2	PointerReturnOther\run	refused:15	a return of another layout is not written
 pointer_return_field	pointer_return_field.lm2	PointerReturnField\run	refused:15	a field behind a returned pointer is not written
+pointer_field_initial	pointer_field_initial.lm2	PointerFieldInitial\run	refused:15	a reference as the initial value of a graph place is not written
+computed_field	computed_field.lm2	ComputedField\run	refused:15	a computed field of the graph is not read as a value
+folded_field	folded_field.lm2	FoldedField\run	0	an expression of literals is folded in the graph
+pointer_field_zero	pointer_field_zero.lm2	PointerFieldZero\run	refused:15	a graph place :@Model holds no value yet

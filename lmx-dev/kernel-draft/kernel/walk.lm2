@@ -1419,7 +1419,7 @@ Walk:
                 # a declaration cell: its value is the square among its children, whose cells are the elements
                 declared_holder :@KernelLmx (cast: (@KernelLmx) slot@)
                 declared_cells :@@ (cast: (@@) declared_holder\storage)
-                declared_at :size_t 0U
+                declared_at :size_t 2U
                 while: declared_at < length(declared_holder)
                     if: Printer\arena_place\field(arena declared_cells + declared_at) = Printer\field\square
                         square := declared_cells + declared_at
@@ -1904,7 +1904,7 @@ Walk:
                 at := at + 1U
             state\index := state\index - 1U
             return: 0
-        # a local with a value that is no literal, `name :TYPE value`: the Structure named by the variable it declares, whose first cell is the head of its TYPE and whose second, where there is one, is the
+        # a local with a value that is no literal, `name :TYPE value`: the Structure named by the variable it declares, whose cells are the colon, the TYPE and, where there is one, the
         # value (Builder arena_place_declared_to_ref_lmx head gives the head and the name); the head is written as the old Lowerer writes it, by the word that L1Graph pointer_head gives it, the value
         # after one space; a head that is no such word is a form that is not written yet
         declaration:
@@ -1918,7 +1918,7 @@ Walk:
                 if: Printer\arena_place\field(arena inner + body_at) != Printer\field\string_mark
                     body_cells := body_cells + 1U
                 body_at := body_at + 1U
-            if: body_cells < 1U || body_cells > 2U
+            if: body_cells < 2U || body_cells > 3U
                 return: Walk\state_form_to_int\note(state "declaration_form")
             declared_name :@KernelLmx 0
             head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena slot @declared_name)
@@ -1941,7 +1941,7 @@ Walk:
                 return: 2
             if: Records\value\type_of((cast: (@byte) word)) != Types\arena_to_ref_lmx\characters(arena) && Records\value\type_of((cast: (@byte) word)) != Types\arena_to_ref_lmx\name(arena)
                 # a declaration with no value (`arena :@KernelArena`): the head the Reader gives is no word of its own; the declaration is written as the Printer holds it, one line
-                if: body_cells = 1U
+                if: body_cells = 2U
                     whole :@KernelLmx WalkText\arena_slot_to_lmx\item(arena slot)
                     if: whole != 0 && length(whole) != 0U
                         LowerOut\text_count_to_int\spaces(text indent)
@@ -1965,9 +1965,9 @@ Walk:
                     if: shown = 1
                         return: 2
                     if: shown = 0
-                        if: body_cells = 2U
+                        if: body_cells = 3U
                             LowerOut\text_char_to_int\put(text ' ')
-                            valued :int Walk\state_slot_indent_text_to_int\expression(state inner + 1U indent text)
+                            valued :int Walk\state_slot_indent_text_to_int\expression(state inner + 2U indent text)
                             if: valued != 0
                                 return: valued
                         if: LowerOut\text_char_to_int\put(text '\n') != 0
@@ -1995,9 +1995,9 @@ Walk:
                         LowerOut\text_char_to_int\put(text '@')
                         word_ats := word_ats - 1U
             LowerOut\text_lmx_to_int\add(text word)
-            if: body_cells = 2U
+            if: body_cells = 3U
                 LowerOut\text_char_to_int\put(text ' ')
-                value :int Walk\state_slot_indent_text_to_int\expression(state inner + 1U indent text)
+                value :int Walk\state_slot_indent_text_to_int\expression(state inner + 2U indent text)
                 if: value != 0
                     return: value
             if: LowerOut\text_char_to_int\put(text '\n') != 0
@@ -4914,17 +4914,24 @@ Walk:
             if: described = 0 || ats = 0U
                 return: described
             return: Builder\arena_type_count\pointers(arena described ats 0)
-        # the base word of a head of squares, the terminal of its last square (`[]@KernelLmx`), as the TYPE it names where it names a Structure of the source (structure above, the pointers of the word over it): what
+        # the base word of a head of squares, its last part (`[]@KernelLmx`: the square, the `@`, the word), as the TYPE it names where it names a Structure of the source (structure above): what
         # the Builder takes for the base of the Array TYPE, which it has for the words of the system alone; 0 where the head is no Structure of squares or its base is no such word
         base:
             arena :@KernelArena state\arena
             if: head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena) || length(head) = 0U
                 return: 0
             head_slots :@@ (cast: (@@) head\storage)
-            if: Builder\arena_slot_to_size_t\type_square(arena @head_slots[length(head) - 1U]) = 0U
+            # a head of squares: a square stands among its parts before the base, the last part, a word
+            squares :int 0
+            part_at :size_t 0U
+            while: part_at + 1U < length(head)
+                if: Builder\arena_slot_to_size_t\type_square(arena @head_slots[part_at]) != 0U
+                    squares := 1
+                part_at := part_at + 1U
+            if: squares = 0 || Builder\arena_slot_to_size_t\type_square(arena @head_slots[length(head) - 1U]) != 0U
                 return: 0
-            tail_word :@KernelLmx 0
-            if: SquareParts\arena_square_output_to_int\base(arena, (cast: (@KernelLmx) head_slots[length(head) - 1U]), @tail_word) != 0 || tail_word = 0
+            tail_word :@KernelLmx Names\arena_slot\lookup(arena @head_slots[length(head) - 1U])
+            if: tail_word = 0 || Records\value\type_of((cast: (@byte) tail_word)) != Types\arena_to_ref_lmx\characters(arena)
                 return: 0
             if: Types\arena_spelling\system(arena Names\arena_bytes_count\intern(arena (cast: (@char) tail_word\storage) + Builder\word\ats(tail_word) length(tail_word) - Builder\word\ats(tail_word))) != 0
                 return: 0
@@ -6210,7 +6217,7 @@ Walk:
                     return: Walk\state_slot_text_to_int\node(state (cast: (@@) pair\storage) + 1U text)
                 state\wanted := Names\arena_slot\lookup(arena cell)
                 return: Walk\state_form_to_int\note(state "input_source")
-            # a declaration the Builder did not settle as a record (`x :T value`): the value is its second cell, or the input has none; a form that is none of these is no source the walk reads
+            # a declaration the Builder did not settle as a record (`x :T value`): the value is its third cell, or the input has none; a form that is none of these is no source the walk reads
             if: field = Printer\field\declaration
                 declared :@KernelLmx (cast: (@KernelLmx) cell@)
                 declared_cells :@@ (cast: (@@) declared\storage)
@@ -6222,7 +6229,7 @@ Walk:
                         counted_cells := counted_cells + 1U
                         last_cell := declared_cells + part
                     part := part + 1U
-                if: counted_cells = 2U
+                if: counted_cells = 3U
                     names_seen :int Walk\state_slot_to_int\source_names(state last_cell)
                     if: names_seen = 2
                         return: 2
@@ -6230,7 +6237,7 @@ Walk:
                         state\wanted := Names\arena_slot\lookup(arena cell)
                         return: Walk\state_form_to_int\note(state "input_source_named")
                     return: Walk\state_slot_text_to_int\node(state last_cell text)
-                if: counted_cells = 1U
+                if: counted_cells = 2U
                     if: LowerOut\text_char_to_int\put(text '0') != 0
                         return: 2
                     return: 0
@@ -6436,13 +6443,13 @@ Walk:
                 # a place of a pointer holds a method reference written in its declaration (`answer :@Host @(P\lexical\answer)`): the address of a method is fixed by the program, a constant as a number is; its value is
                 # written as the declaration writes it (the address of the function); any other pointer place is a variable
                 reference_body :@KernelLmx (cast: (@KernelLmx) (state\path_cell)@)
-                if: length(reference_body) < 2U
+                if: length(reference_body) < 3U
                     return: 0
                 reference_cells :@@ (cast: (@@) reference_body\storage)
-                reference_head :@KernelLmx Names\arena_slot\lookup(arena reference_cells + 1U)
-                if: Printer\arena_place\field(arena reference_cells + 1U) != Printer\field\frame || reference_head = 0 || length(reference_head) != 1U || ((cast: (@char) reference_head\storage))[0] != '@'
+                reference_head :@KernelLmx Names\arena_slot\lookup(arena reference_cells + 2U)
+                if: Printer\arena_place\field(arena reference_cells + 2U) != Printer\field\frame || reference_head = 0 || length(reference_head) != 1U || ((cast: (@char) reference_head\storage))[0] != '@'
                     return: 0
-                if: Walk\state_slot_text_to_int\node(state reference_cells + 1U text) != 0
+                if: Walk\state_slot_text_to_int\node(state reference_cells + 2U text) != 0
                     return: 2
                 return: 1
             if: WalkText\arena_slot_to_int\value_text(arena state\path_cell text) != 0

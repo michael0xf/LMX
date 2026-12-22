@@ -269,13 +269,16 @@ TypesArenas:
             if: Ownership\arena\release(accepting) != 0
                 return: 8
             return: 0
-        # 14: graphs whose heads are composite names, copied, the source released, print the same
+        # 14: graphs with composite names, on heads and as values, copied, the source released, print the same
         composite_names:
             code :int TypesArenas\arena_text_to_int\carried(canonical "[3]int: v\n")
             if: code = 0
                 code := TypesArenas\arena_text_to_int\carried(canonical "[n]@(m)T: w\n")
             if: code = 0
                 code := TypesArenas\arena_text_to_int\carried(canonical "x :@Calls\\Host\ny :[3]int\nz: @(2 + a)T\n")
+            # a glued TYPE that stands as a value is named by itself: the copy holds it so, in a list and as an actual
+            if: code = 0
+                code := TypesArenas\arena_text_to_int\carried(canonical "[3]int\nf([](2)int, [k]field, x)\n")
             return: code
     ---
     arena_text_to_int:

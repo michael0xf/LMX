@@ -69,6 +69,7 @@ P0RightTailCheck:
                 return: 10
             if: mode = 5 || mode = 6
                 return: P0RightTailCheck\arena_graph_mode_path\check(arena graph mode)
+            # a square with a word glued after it is one value, the composite of the two (LMX_grammar :913); spaced, they are two fields. `field[k]` is one field, an index
             wanted :size_t 1U
             if: mode = 1
                 wanted := 2U
@@ -78,31 +79,39 @@ P0RightTailCheck:
             if: fields[0] = 0 || Records\value\type_of((cast: (@byte) fields[0])) != Types\arena_to_ref_lmx\structure(arena)
                 return: 13
             square :@KernelLmx (cast: (@KernelLmx) fields[0])
-            if: parent(square) != graph || Printer\arena_place\field(arena @fields[0]) != Printer\field\square
-                return: 14
+            tail :@@ fields + 1U
+            if: mode != 1 && mode != 2
+                # the composite: named by itself, its parts the square and the word
+                glued :@KernelLmx square
+                if: (cast: (@) Names\arena_slot\lookup(arena @fields[0])) != fields[0] || parent(glued) != graph || length(glued) != 2U || Printer\arena_place\field(arena @fields[0]) != Printer\field\composite
+                    return: 39
+                both :@@ (cast: (@@) glued\storage)
+                tail := both + 1U
+                square := (cast: (@KernelLmx) both[0])
+                if: parent(square) != glued || Printer\arena_place\field(arena @both[0]) != Printer\field\square
+                    return: 14
+            else:
+                if: parent(square) != graph || Printer\arena_place\field(arena @fields[0]) != Printer\field\square
+                    return: 14
             head :@char "["
             if: mode = 2
                 head := "field["
-            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @fields[0]) head) = 0
+            opened :@@ fields
+            if: mode != 1 && mode != 2
+                opened := (cast: (@@) (cast: (@KernelLmx) fields[0])\storage)
+            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena opened) head) = 0
                 return: 15
             if: square\storage = 0 || length(square) = 0U
                 return: 16
             parts :@@ (cast: (@@) square\storage)
-            last :size_t (length(square) - 1U)
-            if: mode = 1 || mode = 2
+            if: mode != 2 && (tail@ = 0 || Records\value\type_of((cast: (@byte) tail@)) != Types\arena_to_ref_lmx\name(arena) || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena tail) "field") = 0)
+                return: 18
+            if: mode = 0 || mode = 1 || mode = 2
                 if: length(square) != 1U || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) "k") = 0
                     return: 17
-                if: mode = 1 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @fields[1]) "field") = 0
-                    return: 18
                 return: 0
-            if: parts[last] = 0 || Records\value\type_of((cast: (@byte) parts[last])) != Types\arena_to_ref_lmx\name(arena) || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[last]) "]field") = 0
-                return: 19
-            if: last = 0U
-                return: 20
-            if: mode = 0 && (last != 1U || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) "k") = 0)
-                return: 21
             if: mode = 3
-                if: last != 1U || parts[0] = 0 || Records\value\type_of((cast: (@byte) parts[0])) != Types\arena_to_ref_lmx\structure(arena)
+                if: length(square) != 1U || parts[0] = 0 || Records\value\type_of((cast: (@byte) parts[0])) != Types\arena_to_ref_lmx\structure(arena)
                     return: 22
                 call :@KernelLmx (cast: (@KernelLmx) parts[0])
                 if: parent(call) != square || Printer\arena_place\field(arena @parts[0]) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) "myIndex") = 0
@@ -193,11 +202,7 @@ P0RightTailCheck:
                                     seen := seen | 4
                                 if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) "k") != 0
                                     seen := seen | 8
-                                last :size_t (length(child) - 1U)
-                                if: parts[last] != 0 && Records\value\type_of((cast: (@byte) parts[last])) = Types\arena_to_ref_lmx\name(arena) && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[last]) "]field") != 0
-                                    if: last = 0U
-                                        result := 36
-                                        break
+                                if: i + 1U < length(current) && slots[i + 1U] != 0 && Records\value\type_of((cast: (@byte) slots[i + 1U])) = Types\arena_to_ref_lmx\name(arena) && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @slots[i + 1U]) "field") != 0
                                     found := found + 1U
                                 ---
                             ---
@@ -243,14 +248,16 @@ P0RightTailCheck:
             if: document\code = 0 && document\root != 0 && P0RightTailCheck\arena_graph_mode\shape(arena document\root 0) = 0
                 root :@KernelLmx document\root
                 fields :@@ (cast: (@@) root\storage)
-                square :@KernelLmx (cast: (@KernelLmx) fields[0])
+                glued :@KernelLmx (cast: (@KernelLmx) fields[0])
+                both :@@ (cast: (@@) glued\storage)
+                square :@KernelLmx (cast: (@KernelLmx) both[0])
                 parts :@@ (cast: (@@) square\storage)
-                @byte: old_index := (cast: (@byte) parts[0]), old_tail := (cast: (@byte) parts[1])
+                @byte: old_index := (cast: (@byte) parts[0]), old_tail := (cast: (@byte) both[1])
                 @KernelLmx:
                     replacement := Names\arena_bytes_count\intern(arena "q" 1U)
-                    tail := Names\arena_bytes_count\intern(arena "]other" 6U)
-                if: replacement != 0 && tail != 0 && Names\arena_slot_record\rename(arena @parts[0] replacement) = 0 && Names\arena_slot_record\rename(arena @parts[1] tail) = 0
-                    if: fields[0] = (cast: (@) square) && parts[0] = (cast: (@) old_index) && parts[1] = (cast: (@) old_tail) && parent(square) = root
+                    tail := Names\arena_bytes_count\intern(arena "other" 5U)
+                if: replacement != 0 && tail != 0 && Names\arena_slot_record\rename(arena @parts[0] replacement) = 0 && Names\arena_slot_record\rename(arena @both[1] tail) = 0
+                    if: fields[0] = (cast: (@) glued) && both[0] = (cast: (@) square) && parts[0] = (cast: (@) old_index) && both[1] = (cast: (@) old_tail) && parent(glued) = root && parent(square) = glued
                         result := P0RightTailCheck\arena_graph\roundtrip(arena root)
             Parser\document\close(document)
             return: result

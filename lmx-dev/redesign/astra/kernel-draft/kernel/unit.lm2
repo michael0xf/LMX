@@ -1195,7 +1195,7 @@ Unit:
                 return: Unit\state_list_key_to_int\visit(state inner key 0U)
             if: field = Printer\field\declaration
                 declared :@KernelLmx (cast: (@KernelLmx) slot@)
-                return: Unit\state_list_key_to_int\visit(state declared key 1U)
+                return: Unit\state_list_key_to_int\visit(state declared key 2U)
             if: field = Printer\field\group
                 body :@KernelLmx (cast: (@KernelLmx) slot@)
                 if: length(body) = 1U && Unit\state_slot_key_to_int\value(state (cast: (@@) body\storage) key) != 0

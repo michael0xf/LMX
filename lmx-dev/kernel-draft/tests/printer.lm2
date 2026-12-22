@@ -40,6 +40,8 @@ PrinterCheck:
         if: code != 0 && result = 0
             result := code
         code := PrinterCheck\arena_root_census\cases(arena root census)
+        if: code != 0 && result = 0
+            result := code
         code := PrinterCheck\arena_numeral\written(arena)
         if: code != 0 && result = 0
             result := code

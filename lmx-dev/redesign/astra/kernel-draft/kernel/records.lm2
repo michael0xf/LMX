@@ -211,6 +211,7 @@ Records:
         ---
     # the read of a place for an input that a call leaves out: nothing where the Thread has no program graph (the input then has its declared value: «Without an active owner ordinary declaration sources
     # and binding rules apply», LMX_semantics.en.md:1608); a graph that holds no such place is the loud refusal as for a read by path
+    # and nothing where the place holds no value yet
     owner_index_input_to_ref:
         owner :@KernelLmx
         index :size_t
@@ -220,7 +221,12 @@ Records:
         read:
             if: owner = 0
                 return: 0
-            return: Records\owner_index_method_input_to_ref\read(owner index method input)
+            found :@ Records\owner_index_method_input_to_ref\read(owner index method input)
+            # a record of no bytes is the absence of a value of its TYPE (LMX_semantics, an uninitialized primitive): it is no
+            # source, and the place of the frame stays as it was
+            if: found != 0 && Types\item\bytes(Records\value\type_of((cast: (@byte) found))) = 0U
+                return: 0
+            return: found
     ---
     # the place that was read, or where none was, the one that holds the declared value
     place_declared_to_ref:

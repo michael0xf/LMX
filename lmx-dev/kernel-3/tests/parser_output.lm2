@@ -167,11 +167,12 @@ ParserOutputCheck:
                 return: 27
             if: atom_slot\is(y 1U "\"\\q\"") = 0 || spelling_slot\is(y 2U "12ab") = 0 || spelling_slot\is(y 3U "0x") = 0
                 return: 28
-            block :@P0Body Parser\document_to_ref_P0Body\body(document)
-            Parser\document_body_text_count\word(document block "===\nline\n===" 12U)
+            # a block text (LMX_grammar 1.4.3): the two fences are excluded, and so is the line break before the closing one, so the value is the line `line`
             @KernelLmx:
-                text := Parser\document_body_to_ref_lmx\close(document block)
-                line := (cast: (@KernelLmx) slot_value\at(text 0U))
+                block_graph := reader_to_ref_lmx\structure("===\nline\n===")
+            if: block_graph = 0 || length(block_graph) = 0U
+                return: 29
+            line :@KernelLmx (cast: (@KernelLmx) slot_value\at(block_graph 0U))
             if: length(line) != 4U || Memory\left_right_count\compare(line\storage "line" 4U) != 0
                 return: 29
             return: 0

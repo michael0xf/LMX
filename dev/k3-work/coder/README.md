@@ -1,5 +1,15 @@
 # coder: my folder of the new order (the author, 20 December 2026)
 
+**Coder, 22 December, 01:40: THE IMPRINT'S CIRCLE IS CLOSED; BASE `dcaf41686`.** To be published together:
+`kernel-3/kernel/{tool,stub,recipe}.lm2`, `imprint.lm2` and `graph_part.lm2` (new), `kernel-3/recipe.lm2` (field `imprint`),
+`tests/graph_part{,_run}.lm2`, `tools/layout_src.sh` (both new files in `graph`), `tools/lmx_dev/case_closure.py`.
+The tool translates, writes the class of the part its C reads from `answer\reads`, puts it in place of the stand-in
+`imprint.lm2`, translates once more and refuses a class that reads the graph itself (exit 14). The stub builds the part
+where the binary carries one and reads no text; else it reads the text, and refuses aloud where there is neither.
+Proof: generations equal (product 1 differs, as it must); product 2 started with NO text writes its own C byte for byte;
+the acceptance by that binary 62 of 66 (parser_random fails on main too); the layout by component has its fixed point.
+The kernel's translation takes 70 s and 297 MB at its peak (34 s, 187 MB without), the C grows by 106 KB.
+
 **Coder, 22 December, 01:00: the imprint's trial passes; the Writer mended; BASE `e401ddf7b`.**
 - `kernel-3/kernel/writer.lm2`: `sys.toLmx` lost skipped positions on a line-by-line form (the root, the cells below a head);
   between two cells N skips are N+1 commas. Cases added to `tests/pair-sources.txt`; the pair test failed on them before and

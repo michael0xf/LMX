@@ -936,7 +936,9 @@ Walk:
             # the cells that declare the name wanted, in the order of the list, the first one before limit: the cells that declare no name are not read
             bucket :size_t ((cast: (size_t) (cast: (uintptr_t) state\wanted)) >> 4U) & (index\buckets - 1U)
             entry :size_t index\heads[bucket]
-            while: entry != 0U && state\hits = hits_before
+            # the first one gives the TYPE; a second one is read too, for it makes the bare name ambiguous («once another declaration appears at the same level, selecting that name requires (i)»,
+            # LMX_semantics.en.md:2118)
+            while: entry != 0U && state\hits < hits_before + 2
                 if: index\keys[entry - 1U] = (cast: (@) state\wanted)
                     if: index\cells[entry - 1U] >= limit
                         break
@@ -2860,7 +2862,7 @@ Walk:
         spelled:
             arena :@KernelArena state\arena
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
-            if: name = 0 || length(name) = 0U
+            if: name = 0 || Printer\arena_name\composite(arena name) != 0 || length(name) = 0U
                 return: 0
             first :int (cast: (int) (((cast: (@char) name\storage))@))
             if: first = 45 && length(name) > 1U
@@ -3726,10 +3728,11 @@ Walk:
             # «a direct reference atom can resolve backward and upward»: the first Structure of the name that the import exposes ends the search
             first :@KernelLmx 0
             count :size_t 0U
-            while: count < length(owner) && first = 0
+            while: count < length(owner)
                 if: Names\arena_slot\lookup(arena cells + count) = name && Printer\arena_place\field(arena cells + count) = Printer\field\frame
                     state\named := state\named + 1
-                    first := (cast: (@KernelLmx) (cells + count)@)
+                    if: first = 0
+                        first := (cast: (@KernelLmx) (cells + count)@)
                 count := count + 1U
             return: first
     ---
@@ -3808,9 +3811,18 @@ Walk:
                     imports := 1
             if: first = 0 && imports != 0
                 import_left := index\import_count
-                while: import_left != 0U && first = 0
+                # every import of the level is asked: two different Structures of the name are ambiguous without an occurrence («A reference to an ambiguous name requires an occurrence prefix», :359)
+                while: import_left != 0U
                     import_left := import_left - 1U
-                    first := Walk\state_holder_at_to_int\import_cell(state holder name index\import_cells[import_left])
+                    exposing :int state\named
+                    other :@KernelLmx Walk\state_holder_at_to_int\import_cell(state holder name index\import_cells[import_left])
+                    if: other = 0
+                        continue
+                    if: first = 0
+                        first := other
+                    else:
+                        if: (cast: (@byte) other) = (cast: (@byte) first)
+                            state\named := exposing
             return: first
     ---
     state_holder_at_to_int:
@@ -3874,9 +3886,18 @@ Walk:
                 imported :@KernelLmx (cast: (@KernelLmx) (slots + at)@)
                 operands :@@ (cast: (@@) imported\storage)
                 k :size_t 0U
-                while: k < length(imported) && found = 0
-                    found := Walk\state_slot_name_to_ref_lmx\exposed(state operands + k name)
+                while: k < length(imported)
+                    counted :int state\named
+                    one :@KernelLmx Walk\state_slot_name_to_ref_lmx\exposed(state operands + k name)
                     k := k + 1U
+                    if: one = 0
+                        continue
+                    if: found = 0
+                        found := one
+                    else:
+                        # the same Structure exposed by a second source keeps its one identity
+                        if: (cast: (@byte) one) = (cast: (@byte) found)
+                            state\named := counted
             return: found
     ---
     state_holder_import_to_int:
@@ -4915,7 +4936,7 @@ Walk:
             arena :@KernelArena state\arena
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
-            if: name = 0 || length(name) < 2U || length(holder) != 1U || (cast: (@char) name\storage)[0] = '#'
+            if: name = 0 || Printer\arena_name\composite(arena name) != 0 || length(name) < 2U || length(holder) != 1U || (cast: (@char) name\storage)[0] = '#'
                 return: Walk\state_form_to_int\note(state "operand_square")
             base :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) name\storage) length(name) - 1U)
             if: base = 0

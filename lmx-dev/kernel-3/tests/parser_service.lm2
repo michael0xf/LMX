@@ -47,11 +47,12 @@ ParserServiceCheck:
                 if: ParserServiceCheck\arena_source\same(arena sources[i]) = 0
                     Platform\code\exit(10 + (cast: (int) i))
                 i := i + 1U
+            # LMX_grammar 5.7 (the second column): `A [*] B` is one operation, so the fields of the first source are x, the operation, r, y
             graph :@KernelLmx sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena, sources[0], Memory\text\measure(sources[0]))))
-            if: graph = 0 || length(graph) != 6U
+            if: graph = 0 || length(graph) != 4U
                 Platform\code\exit(20)
             slots :@@ (cast: (@@) graph\storage)
-            if: Names\arena_slot\lookup(arena @slots[0]) != Names\arena_bytes_count\intern(arena "x" 1U) || Names\arena_slot\lookup(arena @slots[4]) != Names\arena_bytes_count\intern(arena "r" 1U)
+            if: Names\arena_slot\lookup(arena @slots[0]) != Names\arena_bytes_count\intern(arena "x" 1U) || Names\arena_slot\lookup(arena @slots[2]) != Names\arena_bytes_count\intern(arena "r" 1U)
                 Platform\code\exit(21)
             ParserServiceCheck\arena_source\refused(arena "r: (flag ? values[2:6]")
             round :size_t 0U
@@ -71,7 +72,7 @@ ParserServiceCheck:
         same:
             count :size_t Memory\text\measure(source)
             served :@KernelLmx sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source count)))
-            document :@P0Document Parser\arena_source_count\parse(arena source count)
+            document :@P0Document Reader\arena_source_count\read(arena source count)
             if: document = 0
                 return: 0
             equal :int 0
@@ -90,7 +91,7 @@ ParserServiceCheck:
             if: sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source count))) != 0
                 Platform\code\exit(30)
             reply :@KernelLmx ParserService\arena_text_count\asked(arena source count)
-            document :@P0Document Parser\arena_source_count\parse(arena source count)
+            document :@P0Document Reader\arena_source_count\read(arena source count)
             if: reply = 0 || length(reply) != ParserService\reply_fields\refused_count || document = 0 || document\code = 0
                 Platform\code\exit(31)
             slots :@@ (cast: (@@) reply\storage)

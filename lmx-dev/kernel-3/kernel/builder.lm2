@@ -659,7 +659,7 @@ Builder:
                                 answer := 1
                         else:
                             # an operator (`1 / 0`, `-(1 / 0)`) holds its operands: with operators they are walked as a group's are
-                            if: operators != 0 && name != 0 && length(name) != 0U && Text\value\is_sign(((cast: (@char) name\storage))@) != 0
+                            if: operators != 0 && name != 0 && Printer\arena_name\composite(arena name) = 0 && length(name) != 0U && Text\value\is_sign(((cast: (@char) name\storage))@) != 0
                                 opens := 1
                             else:
                                 answer := 1

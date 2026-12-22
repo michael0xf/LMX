@@ -398,7 +398,8 @@ Writer:
                 else:
                     form\use := Writer\arena_slot_list_to_int\operation(arena slot state\signs)
                     # a unary @ over one atom adjoins it, a TYPE path is `@Calls\Host` (LMX_grammar 1120): where the table gives no use, the @ is a prefix
-                    if: form\use = 0 && name != 0 && length(name) = 1U && length(form\node) = 1U && ((cast: (@char) name\storage))@ = '@'
+                    # the name of a composite head is a Structure of its parts, whose bytes are addresses and no spelling: a name is compared as the word it is
+                    if: form\use = 0 && length(form\node) = 1U && Printer\arena_name_word\equals(arena name "@") != 0
                         cells_of :@@ (cast: (@@) form\node\storage)
                         if: Printer\arena_place\field(arena cells_of + 0U) = Printer\field\atom
                             form\use := Writer\use\prefix
@@ -475,7 +476,10 @@ Writer:
                 Printer\state\space(state\page)
                 return
             if: role = Writer\role\assigned
-                Printer\state_bytes_count\write(state\page (cast: (@char) name\storage) length(name))
+                if: Printer\arena_name\composite(arena name) != 0
+                    Writer\state_name\written(state name)
+                else:
+                    Printer\state_bytes_count\write(state\page (cast: (@char) name\storage) length(name))
                 if: Writer\state_form_parent_to_int\alone(state state\forms + (state\count - 2U)) != 0
                     Printer\state_word\write(state\page ":")
                     Printer\state\space(state\page)
@@ -484,9 +488,9 @@ Writer:
                     form\flags := Writer\flag\opened
                 return
             if: role = Writer\role\operation
-                if: form\use = Writer\use\prefix && length(name) = 1U && ((cast: (@char) name\storage))@ = '@'
+                if: form\use = Writer\use\prefix && Printer\arena_name_word\equals(arena name "@") != 0
                     Printer\state_bytes_count\write(state\page (cast: (@char) name\storage) length(name))
-                if: form\use = Writer\use\prefix && (length(name) != 1U || ((cast: (@char) name\storage))@ != '@')
+                if: form\use = Writer\use\prefix && Printer\arena_name_word\equals(arena name "@") = 0
                     sign :@KernelLmx Operations\list_name_to_ref_lmx\sign(state\signs name)
                     Printer\state_bytes_count\write(state\page (cast: (@char) sign\storage) length(sign))
                 return
@@ -529,17 +533,28 @@ Writer:
                 if: SquareParts\arena_square_end_to_int\view(state\page\arena form\node @end) = SquareParts\status\present
                     return: 1
             return: 0
-        # whether the cell the form is on is a mark of a string: the nearest cell before it, marks apart, is a literal
+        # whether the mark the walk is on belongs to a string that is written: the nearest cell before it, marks and comments apart, is that literal, or the expression that holds it (a mark takes no
+        # part in the fields, so the Reader puts it after the expression the string stands in: `x := "a{b}"` reads as the pair and then the mark {1); the literal then has a { where the mark says
         stringed:
             cells :@@ (cast: (@@) form\node\storage)
+            # the number of the characters of the value before the mark is its name after the {
+            position :size_t 0U
+            digits :@char (cast: (@char) state\walk\name\storage)
+            k :size_t 1U
+            while: k < length(state\walk\name)
+                position := position * 10U + (cast: (size_t) (digits[k] - '0'))
+                k := k + 1U
             i :size_t form\written
             while: i != 0U
                 i := i - 1U
                 kind :int Printer\arena_place\field(state\page\arena cells + i)
                 if: kind = Printer\field\literal
                     return: 1
-                if: kind != Printer\field\string_mark
+                if: kind = Printer\field\string_mark || kind = Printer\field\comment
+                    continue
+                if: kind != Printer\field\frame && kind != Printer\field\group && kind != Printer\field\square
                     return: 0
+                return: Writer\state_node_size_to_int\braced(state (cast: (@KernelLmx) (cells + i)@) position)
             return: 0
         # a literal with a Mix mark after it (LMX_grammar 2.8.3): the string is written as an ordinary string with its braces as they are, so that the Reader reads
         # the mark again from the text; 1 where it was written, 0 where no mark follows or the literal is no string
@@ -588,6 +603,41 @@ Writer:
                     continue
                 hexed := Printer\state_code_mark_wide\character(page code '"' wide)
             Printer\state_word\write(page "\"")
+    ---
+    state_node_size_to_int:
+        state :@WriterState
+        node :@KernelLmx
+        position :size_t
+        return: int
+        # whether a literal of characters anywhere in a Structure has a { after position characters (2.8.3: «Their positions are counted in characters»); 0 also where memory is short
+        braced:
+            arena :@KernelArena state\page\arena
+            walk :@GraphWalkState GraphWalk\arena_structure\open(arena node)
+            if: walk = 0
+                return: 0
+            found :int 0
+            step :int GraphWalk\walk_to_int\step(walk)
+            while: found = 0 && step != GraphWalk\step\over && step != GraphWalk\step\short
+                if: step = GraphWalk\step\leaf && walk\kind = Printer\field\literal && walk\type != 0
+                    fields :@KernelTypeFields (cast: (@KernelTypeFields) walk\type\storage)
+                    if: fields\family = Types\arena_to_ref_lmx\characters(arena)
+                        array :@KernelLmx (cast: (@KernelLmx) walk\value)
+                        width :size_t Types\item\bytes(Arrays\arena_description\dense(arena walk\type))
+                        units :@byte (cast: (@byte) array\storage)
+                        size_t: at := 0U, chars := 0U
+                        while: at < length(array) && chars <= position
+                            code :ulonglong Printer\source_width\read(units + at * width, width)
+                            at := at + 1U
+                            if: width = 1U && code >= 128ULL && code < 192ULL
+                                continue
+                            if: width = 2U && code >= 56320ULL && code < 57344ULL
+                                continue
+                            if: chars = position && code = 123ULL
+                                found := 1
+                            chars := chars + 1U
+                step := GraphWalk\walk_to_int\step(walk)
+            GraphWalk\walk\close(walk)
+            return: found
     ---
     state_form_parent_to_int:
         state :@WriterState
@@ -799,7 +849,7 @@ Writer:
             return: Printer\arena_name_word\equals(arena name "var[]") != 0
         # whether a name is that of a disabled Structure: a # alone or a # before one word (LMX_grammar 2.7: a disabled Structure keeps the # in its name)
         disabled:
-            if: name = 0
+            if: name = 0 || Printer\arena_name\composite(arena name) != 0
                 return: 0
             count :size_t length(name)
             if: count = 0U

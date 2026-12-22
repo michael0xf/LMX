@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# A source declaration with no value has no initialized payload to receive a graph store (LMX_semantics, frame and graph
+# assignment): the translator refuses the store by path.
+AbsentStore:
+    g:
+        n :int
+        return: int
+        read:
+            return: n
+    ---
+    return: int
+    run:
+        AbsentStore\g\n := 9
+        return: 0
+    ---
+end: AbsentStore

@@ -118,18 +118,15 @@ class DocExamplesTests(unittest.TestCase):
         self.assertEqual((answer["execution"], answer["result"], answer["nativeSyntax"]["state"]), ("completed", "passed", "fresh"), answer)
 
     def make_pin(self):
-        """A pin that matches the files of this root and names the stand-in's binary."""
+        """A pin that matches the files of this root and names the stand-in's binary and text."""
         native_syntax._VERIFIED.clear()
-        write(self.root, "lmx-dev/bootstrap/translator.py", "print('translator')\n")
+        write(self.root, "lmx-dev/kernel-3/kernel/reader.lm2", "reader\n")
         write(self.root, "lmx-dev/kernel-3/tests/syntax_check.lm2", "entry\n")
-        write(self.root, "lmx-dev/kernel-3/bootstrap-check.json", json.dumps(
-            {"format": native_syntax.CHECK_FORMAT, "inputs": ["tests/syntax_check.lm2"],
-             "entry": "tests/syntax_check.lm2", "data_model": "lp64", "targetOs": "linux"}))
         inputs = native_syntax.input_paths(self.root)
-        closure = ["lmx-dev/kernel-3/tests/syntax_check.lm2"]
-        pin = {"format": native_syntax.PIN_FORMAT, "closure": closure, "inputs": inputs, "binarySha256": SHA,
-               "translator": native_syntax.translator_hash(self.root), "sourceCommit": "c0ffee", "built": "2026-12-19T15:51:55",
-               "fingerprint": native_syntax.fingerprint(self.root, closure, native_syntax.translator_hash(self.root), inputs)}
+        translator = native_syntax.translator_hash(self.root)
+        pin = {"format": native_syntax.PIN_FORMAT, "inputs": inputs, "binarySha256": SHA, "textSha256": SHA,
+               "translator": translator, "sourceCommit": "c0ffee", "built": "2026-12-19T15:51:55",
+               "fingerprint": native_syntax.fingerprint(self.root, inputs, translator)}
         (self.root / native_syntax.BUILD_DIR).mkdir(parents=True, exist_ok=True)
         (self.root / native_syntax.BUILD_DIR / native_syntax.PIN).write_text(json.dumps(pin), encoding="utf-8")
 
@@ -146,6 +143,20 @@ class DocExamplesTests(unittest.TestCase):
         self.assertEqual((answer["result"], answer["execution"]), ("indeterminate", "completed"), answer)
         self.assertEqual([item["status"] for item in answer["items"]], ["accepted", "unavailable", "accepted"])
         self.assertIn("cannot read", answer["items"][1]["reason"])
+
+    def test_a_form_the_reader_does_not_write_yet_is_counted_apart(self):
+        answer = doc_examples.check(self.root, ["docs/examples.md"], state=FRESH,
+                                    runner=Checker(binary_sha=SHA, unwritten={1}, refused_in="nothing"))
+        first = answer["items"][0]
+        self.assertEqual((first["status"], first["reason"], first["matchesExpectation"], answer["notWritten"]),
+                         ("unavailable", native_syntax.NOT_WRITTEN, None, 1), answer)
+        self.assertIn("line", first["diagnostics"][0])
+        # no error was found, and not every fence was checked
+        self.assertEqual(answer["result"], "indeterminate", answer)
+        # it hides no refusal of another fence
+        answer = doc_examples.check(self.root, ["docs/examples.md"], state=FRESH,
+                                    runner=Checker(binary_sha=SHA, unwritten={1}))
+        self.assertEqual((answer["result"], answer["items"][1]["status"], answer["notWritten"]), ("rejected", "refused", 1), answer)
 
     def test_names_pages_and_limits_are_checked_before_anything_runs(self):
         for names in (["../outside.md"], ["/abs.md"], ["docs/missing.md"], ["docs"], [5]):

@@ -1,13 +1,15 @@
 import json
-import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from tools.lmx_dev import native_syntax as ns
 
 SHA_A = "a" * 64
 SHA_B = "b" * 64
+SHA_TEXT = "c" * 64
+SHA_TOOL = "d" * 64
 
 
 class Done:
@@ -39,32 +41,45 @@ class NativeSyntaxTest(unittest.TestCase):
     def setUp(self):
         ns._VERIFIED.clear()
         self.tmp = tempfile.TemporaryDirectory()
+        commit = mock.patch.object(ns, "source_commit", lambda root: "abc123")  # the temporary root is no checkout
+        commit.start()
+        self.addCleanup(commit.stop)
         self.root = Path(self.tmp.name)
-        write(self.root, "lmx-dev/bootstrap/translator.py", "print('translator')\n")
         write(self.root, "lmx-dev/kernel-3/tests/syntax_check.lm2", "entry\n")
         write(self.root, "lmx-dev/kernel-3/kernel/reader.lm2", "reader\n")
         write(self.root, "lmx-dev/kernel-3/tests/sample.lm2", "x: 1\n")
-        write(self.root, "lmx-dev/kernel-3/bootstrap-check.json", json.dumps(
-            {"format": "lmx-bootstrap-check-1", "inputs": ["kernel/reader.lm2", "tests/syntax_check.lm2", "tests/sample.lm2"],
-             "entry": "tests/syntax_check.lm2", "data_model": "lp64", "targetOs": "linux"}))
-        self.closure = ["lmx-dev/kernel-3/kernel/reader.lm2", "lmx-dev/kernel-3/tests/syntax_check.lm2"]
 
     def tearDown(self):
         self.tmp.cleanup()
 
-    def make_pin(self, sha=SHA_A, closure=None):
-        closure = self.closure if closure is None else closure
+    def make_pin(self, sha=SHA_A):
         inputs = ns.input_paths(self.root)
         translator = ns.translator_hash(self.root)
-        pin = {"format": ns.PIN_FORMAT, "closure": closure, "inputs": inputs, "binarySha256": sha, "sourceCommit": "c0ffee",
+        pin = {"format": ns.PIN_FORMAT, "inputs": inputs, "binarySha256": sha, "textSha256": SHA_TEXT, "sourceCommit": "c0ffee",
                "runId": "r1", "built": "2026-12-18T07:00:00", "translator": translator,
-               "fingerprint": ns.fingerprint(self.root, closure, translator, inputs)}
+               "fingerprint": ns.fingerprint(self.root, inputs, translator)}
         (self.root / ns.BUILD_DIR).mkdir(parents=True, exist_ok=True)
         (self.root / ns.BUILD_DIR / ns.PIN).write_text(json.dumps(pin), encoding="utf-8")
         return pin
 
-    def sha_line(self, sha):
-        return Done(0, f"{sha}  {ns.BINARY}\n".encode())
+    def sha_line(self, sha, text=SHA_TEXT):
+        return Done(0, f"{sha}  {ns.BINARY}\n{text}  {ns.BINARY}.lmx\n".encode())
+
+    def builder(self, returncode=0, stderr=b""):
+        """A stand-in runner of a whole build: the WSL phase writes result.txt for the request it finds, sha256sum answers."""
+        calls = []
+
+        def run(argv, **kwargs):
+            calls.append(argv)
+            if "sha256sum" in argv:
+                return self.sha_line(SHA_A)
+            if ns.wsl_path(self.root / ns.WSL_BUILD_SCRIPT) in argv and returncode == 0:
+                record = json.loads((self.request_directory() / "request.json").read_text(encoding="utf-8"))
+                self.write_result(record["requestId"])
+            return Done(returncode, b"", stderr)
+
+        run.calls = calls
+        return run
 
     def test_applies_to_every_lmx_source_of_the_repository(self):
         for name in ("lmx-dev/kernel-3/kernel/reader.lm2", "src\\main.lm2", "./docs/x.lm2", "dev/k3-actors/fable/tool-draft.lm2",
@@ -79,7 +94,7 @@ class NativeSyntaxTest(unittest.TestCase):
         self.make_pin(SHA_A)
         write(self.root, "dev/fable/tool.lm2", "Tool:\n    return: int\n")
         write(self.root, "docs/example.lm3", "x :int 1\n")
-        runner = Recorder(self.sha_line(SHA_A), Done(0, b"producer: kernel-3 reader\n"), Done(0, b"producer: kernel-3 reader\n"))
+        runner = Recorder(self.sha_line(SHA_A), Done(0, b"### 1 0\nproducer: kernel-3 reader\n"), Done(0, b"### 1 0\nproducer: kernel-3 reader\n"))
         for name in ("dev/fable/tool.lm2", "docs/example.lm3"):
             answer = ns.check(self.root, name, ns.status(self.root, runner), runner)
             self.assertEqual((answer["execution"], answer["result"], answer["producer"]), ("completed", "passed", "kernel-3 reader"), answer)
@@ -149,7 +164,6 @@ class NativeSyntaxTest(unittest.TestCase):
     def test_the_native_check_holds_a_slot_while_it_runs_and_a_full_machine_refuses_it(self):
         """Through the runner the native check is a run of the machine (slots.py): it holds a slot while the checker runs
         and releases it; a machine whose slots are all taken starts the checker nowhere and is answered notRun."""
-        from unittest import mock
         from tools.lmx_dev import runner as service
         from tools.lmx_dev.tests import slots_helper
         self.make_pin(SHA_A)
@@ -183,127 +197,89 @@ class NativeSyntaxTest(unittest.TestCase):
         self.assertEqual(ns.parse_line("3:5: expected ':'"), {"line": 3, "column": 5, "message": "expected ':'"})
         self.assertEqual(ns.parse_line("usage"), {"text": "usage"})
 
-    def test_fingerprint_follows_the_closure_inputs_and_the_translator(self):
+    def test_fingerprint_follows_the_inputs_and_the_translator(self):
         inputs = ns.input_paths(self.root)
-        base = ns.fingerprint(self.root, self.closure, "t1", inputs)
-        self.assertEqual(base, ns.fingerprint(self.root, self.closure, "t1", inputs))
-        self.assertNotEqual(base, ns.fingerprint(self.root, self.closure, "t2", inputs))
-        self.assertNotEqual(base, ns.fingerprint(self.root, self.closure, "t1", inputs[:-1]))
+        base = ns.fingerprint(self.root, inputs, "t1")
+        self.assertEqual(base, ns.fingerprint(self.root, inputs, "t1"))
+        self.assertNotEqual(base, ns.fingerprint(self.root, inputs, "t2"))
+        self.assertNotEqual(base, ns.fingerprint(self.root, inputs[:-1], "t1"))
         write(self.root, "lmx-dev/kernel-3/kernel/reader.lm2", "changed\n")
-        self.assertNotEqual(base, ns.fingerprint(self.root, self.closure, "t1", inputs))
+        self.assertNotEqual(base, ns.fingerprint(self.root, inputs, "t1"))
+
     def test_status_is_missing_without_a_pin_and_names_the_route(self):
         state = ns.status(self.root, Recorder())
         self.assertEqual(state["state"], "missing")
         self.assertEqual(state["producer"], ns.NATIVE_UNAVAILABLE)
 
-    def test_status_is_stale_when_a_closure_file_changes(self):
+    def test_status_is_stale_when_a_file_of_the_kernel_changes(self):
         self.make_pin()
         write(self.root, "lmx-dev/kernel-3/kernel/reader.lm2", "changed\n")
         self.assertEqual(ns.status(self.root, Recorder())["state"], "stale")
 
-    def test_pin_stays_fresh_when_a_file_outside_the_reached_list_changes(self):
-        # the pin lists only reader.lm2: sample.lm2 is not among the files the translation reached
-        self.make_pin(SHA_A, closure=["lmx-dev/kernel-3/kernel/reader.lm2"])
+    def test_pin_stays_fresh_when_a_test_of_the_kernel_changes(self):
+        self.make_pin(SHA_A)
         write(self.root, "lmx-dev/kernel-3/tests/sample.lm2", "x: 2\n")
         self.assertEqual(ns.status(self.root, Recorder(self.sha_line(SHA_A)))["state"], "fresh")
 
-    def test_pin_goes_stale_when_a_file_inside_the_reached_list_changes(self):
-        self.make_pin(SHA_A, closure=["lmx-dev/kernel-3/kernel/reader.lm2"])
-        write(self.root, "lmx-dev/kernel-3/kernel/reader.lm2", "changed\n")
-        self.assertEqual(ns.status(self.root, Recorder(self.sha_line(SHA_A)))["state"], "stale")
-
-    def set_inputs(self, inputs):
-        write(self.root, "lmx-dev/kernel-3/bootstrap-check.json", json.dumps(
-            {"format": "lmx-bootstrap-check-1", "inputs": inputs, "entry": "tests/syntax_check.lm2",
-             "data_model": "lp64", "targetOs": "linux"}))
-
-    def test_pin_goes_stale_when_an_input_is_added(self):
-        self.make_pin(SHA_A, closure=["lmx-dev/kernel-3/kernel/reader.lm2"])
-        write(self.root, "lmx-dev/kernel-3/tests/extra.lm2", "extra\n")
-        self.set_inputs(["kernel/reader.lm2", "tests/syntax_check.lm2", "tests/sample.lm2", "tests/extra.lm2"])
-        state = ns.status(self.root, Recorder(self.sha_line(SHA_A)))
-        self.assertEqual(state["state"], "stale")
-        self.assertIn("input list", state["reason"])
-
-    def test_pin_goes_stale_when_an_input_is_removed(self):
-        self.make_pin(SHA_A, closure=["lmx-dev/kernel-3/kernel/reader.lm2"])
-        self.set_inputs(["kernel/reader.lm2", "tests/syntax_check.lm2"])
-        self.assertEqual(ns.status(self.root, Recorder(self.sha_line(SHA_A)))["state"], "stale")
-
-    def test_pin_goes_stale_when_a_listed_input_is_missing(self):
-        self.make_pin(SHA_A, closure=["lmx-dev/kernel-3/kernel/reader.lm2"])
-        (self.root / "lmx-dev/kernel-3/tests/sample.lm2").unlink()
-        self.assertEqual(ns.status(self.root, Recorder(self.sha_line(SHA_A)))["state"], "stale")
-
-    def test_finish_refuses_inputs_changed_after_the_request(self):
-        self.write_result(self.make_request())
-        self.set_inputs(["kernel/reader.lm2", "tests/syntax_check.lm2"])
-        with self.assertRaises(RuntimeError):
-            ns.finish(self.root)
-
-    def test_input_files_are_the_lm2_files_of_the_listed_directories(self):
-        self.set_inputs(["kernel", "tests"])
-        write(self.root, "lmx-dev/kernel-3/tests/a.lm2", "a\n")
-        write(self.root, "lmx-dev/kernel-3/tests/nested/b.lm2", "b\n")
-        write(self.root, "lmx-dev/kernel-3/tests/notes.txt", "not a source\n")
-        self.assertEqual(ns.input_paths(self.root), sorted([
-            "lmx-dev/kernel-3/kernel/reader.lm2", "lmx-dev/kernel-3/tests/a.lm2", "lmx-dev/kernel-3/tests/nested/b.lm2",
-            "lmx-dev/kernel-3/tests/sample.lm2", "lmx-dev/kernel-3/tests/syntax_check.lm2"]))
-
-    def test_pin_goes_stale_when_a_file_is_added_to_a_listed_directory(self):
-        self.set_inputs(["tests"])
-        self.make_pin(SHA_A, closure=["lmx-dev/kernel-3/tests/syntax_check.lm2"])
-        write(self.root, "lmx-dev/kernel-3/tests/new_probe.lm2", "new\n")
-        state = ns.status(self.root, Recorder(self.sha_line(SHA_A)))
-        self.assertEqual(state["state"], "stale")
-        self.assertIn("input list", state["reason"])
-
-    def test_pin_stays_fresh_when_a_non_source_file_is_added_to_a_listed_directory(self):
-        self.set_inputs(["tests"])
-        self.make_pin(SHA_A, closure=["lmx-dev/kernel-3/tests/syntax_check.lm2"])
-        write(self.root, "lmx-dev/kernel-3/tests/notes.txt", "not a source\n")
-        self.assertEqual(ns.status(self.root, Recorder(self.sha_line(SHA_A)))["state"], "fresh")
-
-    def test_pin_goes_stale_when_a_file_is_removed_from_a_listed_directory(self):
-        self.set_inputs(["tests"])
-        self.make_pin(SHA_A, closure=["lmx-dev/kernel-3/tests/syntax_check.lm2"])
-        (self.root / "lmx-dev/kernel-3/tests/sample.lm2").unlink()
-        self.assertEqual(ns.status(self.root, Recorder(self.sha_line(SHA_A)))["state"], "stale")
-
-    def test_a_listed_input_that_does_not_exist_is_an_error(self):
+    def test_pin_goes_stale_when_a_kernel_source_is_added_or_removed(self):
         self.make_pin(SHA_A)
-        self.set_inputs(["kernel/missing.lm2"])
+        write(self.root, "lmx-dev/kernel-3/kernel/extra.lm2", "extra\n")
+        state = ns.status(self.root, Recorder(self.sha_line(SHA_A)))
+        self.assertEqual(state["state"], "stale")
+        self.assertIn("input list", state["reason"])
+        (self.root / "lmx-dev/kernel-3/kernel/extra.lm2").unlink()
+        (self.root / "lmx-dev/kernel-3/kernel/reader.lm2").unlink()
+        self.assertEqual(ns.status(self.root, Recorder(self.sha_line(SHA_A)))["state"], "stale")
+
+    def test_input_files_are_the_kernel_sources_and_the_checker(self):
+        write(self.root, "lmx-dev/kernel-3/kernel/notes.txt", "not a source\n")
+        self.assertEqual(ns.input_paths(self.root), [
+            "lmx-dev/kernel-3/kernel/reader.lm2", "lmx-dev/kernel-3/tests/syntax_check.lm2"])
+
+    def test_a_missing_checker_program_is_an_error(self):
+        self.make_pin(SHA_A)
+        (self.root / "lmx-dev/kernel-3/tests/syntax_check.lm2").unlink()
         with self.assertRaises(ValueError):
             ns.input_paths(self.root)
         state = ns.status(self.root, Recorder(self.sha_line(SHA_A)))
         self.assertEqual(state["state"], "stale")
-        self.assertIn("cannot be read", state["reason"])
 
-    def test_translated_files_are_the_sources_of_the_run_mapped_to_the_repository(self):
-        run = self.root / "run"
-        run.mkdir()
-        (run / "closure.json").write_text(json.dumps({"sources": [{"path": "b.lm2"}, {"path": "a.lm2"}]}), encoding="utf-8")
-        (run / "request.json").write_text(json.dumps({"sourceMapping": {
-            "a.lm2": "lmx-dev/kernel-3/kernel/reader.lm2", "b.lm2": "lmx-dev/kernel-3/tests/sample.lm2"}}), encoding="utf-8")
-        self.assertEqual(ns.translated_files(run), ["lmx-dev/kernel-3/kernel/reader.lm2", "lmx-dev/kernel-3/tests/sample.lm2"])
+    def test_the_seed_translates_where_it_is_there_and_a_new_seed_makes_the_pin_stale(self):
+        self.assertEqual(ns.translator_hash(self.root), "k3-tool")
+        self.make_pin(SHA_A)
+        write(self.root, "seed/linux/lmx.c", "int main(void) { return 0; }\n")
+        write(self.root, "seed/linux/lmx.lmx", "x\n")
+        self.assertNotEqual(ns.translator_hash(self.root), "k3-tool")
+        self.assertEqual(ns.status(self.root, Recorder(self.sha_line(SHA_A)))["state"], "stale")
+
+    def test_finish_refuses_inputs_changed_after_the_request(self):
+        self.write_result(self.make_request())
+        write(self.root, "lmx-dev/kernel-3/kernel/extra.lm2", "extra\n")
+        with self.assertRaises(RuntimeError):
+            ns.finish(self.root)
+
+    def test_ensure_builds_a_missing_checker_and_answers_fresh(self):
+        runner = self.builder()
+        state = ns.ensure(self.root, runner)
+        self.assertEqual(state["state"], "fresh", state)
+        self.assertEqual(sum(1 for argv in runner.calls if "sh" in argv), 1)
+        self.assertEqual(ns.ensure(self.root, runner)["state"], "fresh")
+        self.assertEqual(sum(1 for argv in runner.calls if "sh" in argv), 1)  # a fresh pin builds nothing
+
+    def test_ensure_answers_unavailable_with_the_reason_where_the_build_fails(self):
+        state = ns.ensure(self.root, self.builder(returncode=5, stderr=b"the tool did not write the checker: a note"))
+        self.assertEqual((state["state"], state["producer"]), ("missing", ns.NATIVE_UNAVAILABLE))
+        self.assertIn("could not be built", state["reason"])
+        self.assertIn("a note", state["reason"])
 
     def test_check_names_the_reader_as_the_producer_of_an_accepted_answer(self):
         write(self.root, "lmx-dev/kernel-3/tests/probe_case.lm2", "x\n")
         state = {"state": "fresh"}
         answer = ns.check(self.root, "lmx-dev/kernel-3/tests/probe_case.lm2", state,
-                          runner=Recorder(Done(0, b"producer: kernel-3 reader\n")))
+                          runner=Recorder(Done(0, b"### 1 0\nproducer: kernel-3 reader\n")))
         self.assertEqual(answer["producer"], "kernel-3 reader")
         self.assertEqual(answer["syntax"], "accepted")
         self.assertEqual(answer["diagnostics"], [])
-
-    def test_check_names_the_p0_fallback_and_keeps_its_refusal(self):
-        write(self.root, "lmx-dev/kernel-3/tests/probe_case.lm2", "x\n")
-        state = {"state": "fresh"}
-        answer = ns.check(self.root, "lmx-dev/kernel-3/tests/probe_case.lm2", state, runner=Recorder(Done(
-            2, b"producer: kernel-3 P0 (the reader does not write this form yet)\n3:4: a message\n")))
-        self.assertEqual(answer["producer"], "kernel-3 P0 (the reader does not write this form yet)")
-        self.assertEqual(answer["syntax"], "rejected")
-        self.assertEqual(answer["diagnostics"], [{"line": 3, "column": 4, "message": "a message"}])
 
     def test_status_is_stale_for_a_pin_of_an_older_format(self):
         pin = self.make_pin()
@@ -315,7 +291,11 @@ class NativeSyntaxTest(unittest.TestCase):
         self.make_pin(SHA_A)
         runner = Recorder(self.sha_line(SHA_A))
         self.assertEqual(ns.status(self.root, runner)["state"], "fresh")
-        self.assertEqual(runner.calls[0][0], ["wsl.exe", "-d", "Ubuntu", "--exec", "sha256sum", ns.BINARY])
+        self.assertEqual(runner.calls[0][0], ["wsl.exe", "-d", "Ubuntu", "--exec", "sha256sum", ns.BINARY, ns.BINARY + ".lmx"])
+
+    def test_status_is_stale_when_the_text_beside_the_binary_differs(self):
+        self.make_pin(SHA_A)
+        self.assertEqual(ns.status(self.root, Recorder(self.sha_line(SHA_A, SHA_B)))["state"], "stale")
 
     def test_status_is_stale_when_the_binary_in_the_vm_differs(self):
         self.make_pin(SHA_A)
@@ -326,17 +306,17 @@ class NativeSyntaxTest(unittest.TestCase):
     def test_route_answers_only_check_syntax_of_applicable_files(self):
         self.assertIsNone(ns.route(self.root, "check:translate", "lmx-dev/kernel-3/kernel/reader.lm2", Recorder()))
         self.assertIsNone(ns.route(self.root, "check:syntax", "docs/a.md", Recorder()))
-        state = ns.route(self.root, "check:syntax", "lmx-dev/kernel-3/kernel/reader.lm2", Recorder())
-        self.assertEqual(state["state"], "missing")
+        state = ns.route(self.root, "check:syntax", "lmx-dev/kernel-3/kernel/reader.lm2", self.builder())
+        self.assertEqual(state["state"], "fresh", state)
 
     def test_check_runs_the_binary_through_wsl_with_the_file_path_and_no_shell(self):
         self.make_pin(SHA_A)
-        runner = Recorder(self.sha_line(SHA_A), Done(0, b""))
+        runner = Recorder(self.sha_line(SHA_A), Done(0, b"### 1 0\n"))
         state = ns.status(self.root, runner)
         result = ns.check(self.root, "lmx-dev/kernel-3/tests/sample.lm2", state, runner)
         argv, kwargs = runner.calls[1]
         path_in_vm = ns.wsl_path((self.root / "lmx-dev/kernel-3/tests/sample.lm2").resolve())
-        self.assertEqual(argv, ["wsl.exe", "-d", "Ubuntu", "--exec", "env", f"LMX_SYNTAX_FILE={path_in_vm}", ns.BINARY])
+        self.assertEqual(argv, ["wsl.exe", "-d", "Ubuntu", "--exec", ns.BINARY, path_in_vm])
         self.assertTrue(path_in_vm.startswith("/mnt/"))
         self.assertNotIn("input", kwargs)
         self.assertNotIn("sh", argv)
@@ -345,7 +325,7 @@ class NativeSyntaxTest(unittest.TestCase):
 
     def test_check_exit_2_is_a_refusal_with_its_diagnostics(self):
         self.make_pin(SHA_A)
-        runner = Recorder(self.sha_line(SHA_A), Done(2, b"1:4: unclosed parenthesized form\n"))
+        runner = Recorder(self.sha_line(SHA_A), Done(0, b"### 1 2\n1:4: unclosed parenthesized form\n"))
         state = ns.status(self.root, runner)
         result = ns.check(self.root, "lmx-dev/kernel-3/tests/sample.lm2", state, runner)
         self.assertEqual(result["result"], "refused")
@@ -358,6 +338,16 @@ class NativeSyntaxTest(unittest.TestCase):
         result = ns.check(self.root, "lmx-dev/kernel-3/tests/sample.lm2", state, runner)
         self.assertEqual(result["execution"], "unavailable")
         self.assertEqual(result["result"], "notRun")
+        # a file the checker says it cannot read (its line says 1) is unavailable too
+        answer = ns.check(self.root, "lmx-dev/kernel-3/tests/sample.lm2", state,
+                          Recorder(Done(0, b"### 1 1\ncannot read the source file\n")))
+        self.assertEqual((answer["execution"], answer["result"], answer["exitCode"]), ("unavailable", "notRun", 1))
+        # a form the Reader does not write yet is no refusal of the text: unavailable, with its place
+        answer = ns.check(self.root, "lmx-dev/kernel-3/tests/sample.lm2", state,
+                          Recorder(Done(0, b"### 1 3\nproducer: kernel-3 reader\n2:5: form not written yet: a sign of no width\n")))
+        self.assertEqual((answer["execution"], answer["result"], answer["syntax"], answer["exitCode"], answer["reason"]),
+                         ("unavailable", "notRun", None, 3, ns.NOT_WRITTEN))
+        self.assertEqual((answer["diagnostics"][0]["line"], answer["diagnostics"][0]["column"]), (2, 5))
 
     def test_check_refuses_a_state_that_is_not_fresh_and_runs_nothing(self):
         runner = Recorder()
@@ -397,34 +387,31 @@ class NativeSyntaxTest(unittest.TestCase):
         return self.root / ns.BUILD_DIR / ns.REQUEST_DIR
 
     def test_request_then_finish_writes_the_pin_for_the_matching_result(self):
-        c_file = self.root / "output.c"
-        c_file.write_text("int main(void) { return 0; }\n", encoding="utf-8", newline="\n")
-        request = ns.write_request(self.root, c_file, self.closure, "abc123")
+        request = ns.write_request(self.root, "abc123")
         env = (self.request_directory() / "request.env").read_text(encoding="utf-8")
         self.assertIn(f"tcc_sha256={ns.TCC_SHA256}", env)
         self.assertIn(f"binary={ns.BINARY}", env)
+        self.assertIn(f"sources={ns.wsl_path(self.root / 'lmx-dev/kernel-3')}", env)
+        self.assertIn(f"tool={ns.TOOL}", env)
+        self.assertIn("seed=\n", env)
         self.assertIn("cflags=-DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1", env)
         self.assertEqual(request["wslCommand"][:5], ["wsl.exe", "-d", "Ubuntu", "--exec", "sh"])
-        (self.request_directory() / "result.txt").write_text(
-            f"request_id={request['requestId']}\nbinary_sha256={SHA_A}\ncompiler_sha256={ns.TCC_SHA256}\n"
-            f"atomic_sha256={ns.LIBATOMIC_SHA256}\n", encoding="utf-8")
+        self.write_result(request["requestId"])
         out = ns.finish(self.root)
         self.assertEqual(out["binarySha256"], SHA_A)
         pin = json.loads((self.root / ns.BUILD_DIR / ns.PIN).read_text(encoding="utf-8"))
-        self.assertEqual(pin["format"], ns.PIN_FORMAT)
+        self.assertEqual((pin["format"], pin["textSha256"], pin["toolSha256"]), (ns.PIN_FORMAT, SHA_TEXT, SHA_TOOL))
         self.assertEqual(pin["compilerSha256"], ns.TCC_SHA256)
         self.assertEqual(pin["sourceCommit"], "abc123")
         self.assertEqual(ns.status(self.root, Recorder(self.sha_line(SHA_A)))["state"], "fresh")
 
     def make_request(self):
-        c_file = self.root / "output.c"
-        c_file.write_text("int main(void) { return 0; }\n", encoding="utf-8", newline="\n")
-        return ns.write_request(self.root, c_file, self.closure, "abc123")["requestId"]
+        return ns.write_request(self.root, "abc123")["requestId"]
 
     def write_result(self, request_id, compiler=ns.TCC_SHA256):
         (self.request_directory() / "result.txt").write_text(
-            f"request_id={request_id}\nbinary_sha256={SHA_A}\ncompiler_sha256={compiler}\n"
-            f"atomic_sha256={ns.LIBATOMIC_SHA256}\n", encoding="utf-8")
+            f"request_id={request_id}\nbinary_sha256={SHA_A}\ntext_sha256={SHA_TEXT}\ntool_sha256={SHA_TOOL}\n"
+            f"compiler_sha256={compiler}\natomic_sha256={ns.LIBATOMIC_SHA256}\n", encoding="utf-8")
 
     def test_finish_refuses_a_result_of_another_request(self):
         self.make_request()
@@ -443,36 +430,6 @@ class NativeSyntaxTest(unittest.TestCase):
         write(self.root, "lmx-dev/kernel-3/kernel/reader.lm2", "changed after the request\n")
         with self.assertRaises(RuntimeError):
             ns.finish(self.root)
-
-
-def _answer(answer: dict) -> dict:
-    """The part of a checker answer that is the checker's answer: its result, syntax, diagnostics and exit code."""
-    return {key: answer.get(key) for key in ("result", "syntax", "diagnostics", "exitCode")}
-
-
-@unittest.skipUnless(os.environ.get("LMX_PIN_INTEGRATION") == "1",
-                     "a window with the pinned binary: set LMX_PIN_INTEGRATION=1 and LMX_PIN_ROOT=<repository root>")
-class PinPromiseIntegration(unittest.TestCase):
-    """The promise of a fresh pin against the real checker: an edit outside the reached files keeps the pin fresh, and the
-    checker's answers on the test files stay equal. The positions in the binary's own traces are not compared."""
-
-    def test_outside_edit_keeps_the_answers_equal(self):
-        root = Path(os.environ["LMX_PIN_ROOT"])
-        files = [name for name in os.environ.get(
-            "LMX_PIN_FILES", "lmx-dev/kernel-3/tests/syntax_check.lm2,lmx-dev/kernel-3/tests/reader_check.lm2").split(",") if name]
-        outside = root / os.environ.get("LMX_PIN_OUTSIDE", "lmx-dev/kernel-3/kernel/callback.lm2")
-        state = ns.status(root)
-        self.assertEqual(state["state"], "fresh", state)
-        before = {name: _answer(ns.check(root, name, state)) for name in files}
-        original = outside.read_bytes()
-        try:
-            outside.write_bytes(original + b"# probe: outside the reached files\n")
-            state_after = ns.status(root)
-            self.assertEqual(state_after["state"], "fresh", state_after)
-            after = {name: _answer(ns.check(root, name, state_after)) for name in files}
-        finally:
-            outside.write_bytes(original)
-        self.assertEqual(before, after)
 
 
 if __name__ == "__main__":

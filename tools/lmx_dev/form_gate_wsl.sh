@@ -13,7 +13,12 @@
 # not a row of 0.8. The gate source is lmx-dev/kernel-3/tests/form_gate.lm2; while the lead has not
 # promoted it there, the script takes it from dev/k3-work/helper/kernel-3/tests/form_gate.lm2.
 # Every step is bounded in time and in address space and is measured, as in generations_wsl.sh; the
-# command refuses to start with less than 2500 MiB available.
+# command refuses to start with less than 900 MiB available.
+# THE GATE IS TRANSLATED BY THE TOOL (dev/k3-actors/fable/AFTER-THE-BOOTSTRAP-20261221.md, sections 1
+# and 2, step 3): the kernel of the checkout with the gate's source, the recipe `components: kernel test`
+# and a program file of one root line, FormGate\run(). The tool is the first named or there:
+# LMX_GATE_TOOL=<a binary with its text <binary>.lmx beside it>; the seed of the checkout (seed/linux),
+# compiled; /home/mtk/k3-tool.
 set -u
 CHECKOUT="${1:-}"
 [ -d "$CHECKOUT/lmx-dev/kernel-3/kernel" ] || { echo "usage: sh tools/lmx_dev/form_gate_wsl.sh <the checkout> [<out folder>]" >&2; exit 2; }
@@ -35,22 +40,37 @@ TCC_LIBDIR=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc
 ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
 CFLAGS="-DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1"
 LDFLAGS="-pthread"
-PYTHON="${LMX_GENERATIONS_PYTHON:-python3}"
 
 free_mib=$(awk '/MemAvailable/{printf "%d", $2/1024}' /proc/meminfo)
 echo "=== the form gate of $CHECKOUT, $free_mib MiB available"
-[ "$free_mib" -lt 2500 ] && { echo "form gate: less than 2500 MiB available, refusing to start" >&2; exit 2; }
-GATE_C="$OUT/form_gate.c"
-GATE_BIN="$OUT/form_gate"
+[ "$free_mib" -lt 900 ] && { echo "form gate: less than 900 MiB available, refusing to start" >&2; exit 2; }
+BUILD="$OUT/gate"
+rm -rf "$BUILD"
+mkdir -p "$BUILD/sources/kernel" "$BUILD/sources/test" "$BUILD/tool" "$BUILD/product" || exit 2
+GATE_C="$BUILD/product/lmx.c"
+GATE_BIN="$BUILD/product/lmx"
 : > "$OUT/verdict.txt"
 echo "gate source: $GATE" >> "$OUT/verdict.txt"
 
-( cd "$CHECKOUT" && ulimit -v $((1212 * 1024)) && exec /usr/bin/time -f "%M %e" -o "$OUT/translate.time" timeout 900 \
-    $PYTHON -B lmx-dev/bootstrap/bootstrap.py lmx-dev/kernel-3/kernel "$GATE" \
-    --entry 'FormGate\run' --data-model lp64 --target-os linux -o "$GATE_C" > "$OUT/translate.out" 2>&1 )
+TOOL="${LMX_GATE_TOOL:-}"
+if [ -z "$TOOL" ] && [ -f "$CHECKOUT/seed/linux/lmx.c" ]; then
+    "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$BUILD/tool/lmx" "$CHECKOUT/seed/linux/lmx.c" "$ATOMIC" $LDFLAGS > "$OUT/tool.out" 2>&1 \
+        || { echo "--- the seed's C is not built:"; head -5 "$OUT/tool.out"; exit 2; }
+    cp "$CHECKOUT/seed/linux/lmx.lmx" "$BUILD/tool/lmx.lmx" || exit 2
+    TOOL="$BUILD/tool/lmx"
+fi
+[ -n "$TOOL" ] || TOOL=/home/mtk/k3-tool/lmx
+[ -x "$TOOL" ] && [ -f "$TOOL.lmx" ] || { echo "form gate: no tool at $TOOL (a binary with $TOOL.lmx beside it)" >&2; exit 2; }
+echo "--- the tool: $TOOL (sha256 $(sha256sum "$TOOL" | cut -c1-16)...)"
+echo "tool=$TOOL $(sha256sum "$TOOL" | cut -d' ' -f1)" >> "$OUT/verdict.txt"
+cp "$SOURCES"/kernel/*.lm2 "$BUILD/sources/kernel/" && cp "$GATE" "$BUILD/sources/test/form_gate.lm2" || exit 2
+printf 'recipe:\n    components: kernel test\n    product: "lmx.c"\n    checks:\n' > "$BUILD/sources/recipe.lm2"
+printf 'FormGate\\run()\n' > "$BUILD/sources/program.lm2"
+( cd "$BUILD" && ulimit -v $((1212 * 1024)) && exec /usr/bin/time -f "%M %e" -o "$OUT/translate.time" timeout 900 \
+    "$TOOL" "$BUILD/sources/recipe.lm2" "$BUILD/sources" "$BUILD/sources/program.lm2" "$BUILD/product" > "$OUT/translate.out" 2>&1 )
 tr=$?
 last=$(tail -n 1 "$OUT/translate.time" 2> /dev/null)
-if [ "$tr" != 0 ]; then
+if [ "$tr" != 0 ] || [ ! -f "$GATE_C" ]; then
     echo "--- translate: exit $tr; the last words:"; tail -3 "$OUT/translate.out"; exit 2
 fi
 echo "--- translate: exit 0, the greatest resident set $(printf '%s\n' "$last" | cut -d' ' -f1) KiB, $(printf '%s\n' "$last" | cut -d' ' -f2) s"

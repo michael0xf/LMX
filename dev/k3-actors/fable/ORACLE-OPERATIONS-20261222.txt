@@ -1,0 +1,517 @@
+== 162 47 101 0 0 0 0 0 0
+tests/parser/current/double_colon_two_right.lmxstructure fields=2
+  frame head="::" body=structure fields=2
+    atom "Name"
+    atom "A"
+  atom "B"
+== 163 47 130 0 0 0 0 0 0
+tests/parser/current/double_colon_one_group.lmxstructure fields=1
+  frame head="::" body=structure fields=2
+    atom "Name"
+    structure fields=2
+      atom "A"
+      atom "B"
+== 164 42 297 0 0 0 0 0 0
+tests/parser/current/double_colon_data.lmxstructure fields=1
+  frame head="::" body=structure fields=2
+    atom "Name"
+    structure fields=3
+      frame head="int" body=structure fields=1
+        atom "a"
+      frame head="int" body=structure fields=1
+        atom "b"
+      frame head="return" body=structure fields=1
+        atom "int"
+== 165 47 101 0 0 0 0 0 0
+tests/parser/current/double_colon_reference.lmxstructure fields=1
+  frame head="::" body=structure fields=2
+    atom "Name"
+    atom "DataTemplate"
+== 166 45 16 0 0 0 0 0 0
+tests/parser/current/double_colon_compact.lmxREFUSED 207 1:5
+== 167 51 16 0 0 0 0 0 0
+tests/parser/current/double_colon_three_refused.lmxREFUSED 207 1:6
+== 168 49 158 0 0 0 0 0 0
+tests/parser/current/double_colon_assign_kept.lmxstructure fields=2
+  frame head="::" body=structure fields=2
+    atom "Name"
+    atom "A"
+  frame head=":=" body=structure fields=2
+    atom "a"
+    atom "5"
+== 242 48 180 0 0 0 0 0 0
+tests/parser/current/t233_f16_after_operator.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    frame head="+" body=structure fields=2
+      atom "1"
+      frame head="@" body=structure fields=1
+        atom "y"
+== 246 52 16 0 0 0 0 0 0
+tests/parser/current/t233_g05_empty_group_assign.lmxREFUSED 207 1:3
+== 262 46 87 0 0 0 0 0 0
+tests/parser/current/t237_a03_flags_assign.lmxstructure fields=1
+  frame head=":=" body=structure fields=2
+    atom "x"
+    atom "5"
+== 316 46 180 0 0 0 0 0 0
+tests/parser/current/call_line_token_after.lmxstructure fields=1
+  frame head="y" body=structure fields=1
+    frame head="+" body=structure fields=2
+      frame head="f" body=structure fields=1
+        atom "a"
+      atom "b"
+== 332 50 176 0 0 0 0 0 0
+tests/parser/current/group_line_under_question.lmxstructure fields=1
+  frame head="y" body=structure fields=1
+    frame head="?:" body=structure fields=3
+      atom "a"
+      structure fields=1
+        atom "b"
+      atom "c"
+== 333 54 193 0 0 0 0 0 0
+tests/parser/current/group_line_under_question_two.lmxstructure fields=1
+  frame head="y" body=structure fields=1
+    frame head="?:" body=structure fields=3
+      atom "a"
+      structure fields=2
+        atom "b"
+        atom "c"
+      atom "d"
+== 334 57 205 0 0 0 0 0 0
+tests/parser/current/group_line_under_question_nested.lmxstructure fields=1
+  frame head="y" body=structure fields=1
+    frame head="?:" body=structure fields=3
+      atom "a"
+      structure fields=1
+        structure fields=1
+          atom "b"
+      atom "c"
+== 394 49 172 0 0 0 0 0 0
+tests/parser/current/assign_group_call_spaced.lmxstructure fields=1
+  frame head=":=" body=structure fields=2
+    structure fields=3
+      atom "a"
+      atom "b"
+      atom "c"
+    frame head="f" body=structure fields=0
+== 395 48 16 0 0 0 0 0 0
+tests/parser/current/assign_group_call_glued.lmxREFUSED 207 1:8
+== 396 48 205 0 0 0 0 0 0
+tests/parser/current/assign_group_two_groups.lmxstructure fields=1
+  frame head=":=" body=structure fields=2
+    structure fields=2
+      atom "a"
+      atom "b"
+    structure fields=1
+      frame head="copy" body=structure fields=1
+        atom "Pair"
+== 397 52 269 0 0 0 0 0 0
+tests/parser/current/assign_group_call_semicolon.lmxstructure fields=2
+  structure fields=1
+    frame head=":=" body=structure fields=2
+      structure fields=3
+        atom "a"
+        atom "b"
+        atom "c"
+      frame head="f" body=structure fields=0
+  structure fields=1
+    frame head="g" body=structure fields=0
+== 398 52 141 0 0 0 0 0 0
+tests/parser/current/assign_token_first_in_group.lmxstructure fields=1
+  structure fields=2
+    frame head=":=" body=structure fields=2
+      PositionalSkip atom ""
+      atom "a"
+    atom "b"
+== 399 42 101 0 0 0 0 0 0
+tests/parser/current/assign_token_bare.lmxstructure fields=1
+  frame head=":=" body=structure fields=2
+    PositionalSkip atom ""
+    atom "a"
+== 400 46 225 0 0 0 0 0 0
+tests/parser/current/assign_group_in_field.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    frame head=":=" body=structure fields=2
+      structure fields=3
+        atom "a"
+        atom "b"
+        atom "c"
+      frame head="f" body=structure fields=0
+== 401 50 208 0 0 0 0 0 0
+tests/parser/current/assign_group_after_indent.lmxstructure fields=1
+  frame head="y" body=structure fields=1
+    frame head=":=" body=structure fields=2
+      structure fields=2
+        atom "a"
+        atom "b"
+      frame head="f" body=structure fields=0
+== 402 47 156 0 0 0 0 0 0
+tests/parser/current/assign_group_token_end.lmxstructure fields=1
+  frame head=":=" body=structure fields=2
+    structure fields=3
+      atom "a"
+      atom "b"
+      atom "c"
+    PositionalSkip atom ""
+== 403 49 87 0 0 0 0 0 0
+tests/parser/current/assign_kept_frame_spaced.lmxstructure fields=1
+  frame head=":=" body=structure fields=2
+    atom "a"
+    atom "b"
+== 404 48 16 0 0 0 0 0 0
+tests/parser/current/assign_kept_frame_glued.lmxREFUSED 207 1:2
+== 405 44 134 0 0 0 0 0 0
+tests/parser/current/assign_kept_in_call.lmxstructure fields=1
+  frame head="f" body=structure fields=1
+    frame head=":=" body=structure fields=2
+      atom "x"
+      atom "y"
+== 406 45 114 0 0 0 0 0 0
+tests/parser/current/assign_kept_in_group.lmxstructure fields=1
+  structure fields=1
+    frame head=":=" body=structure fields=2
+      atom "a"
+      atom "b"
+== 407 45 164 0 0 0 0 0 0
+tests/parser/current/assign_kept_in_index.lmxstructure fields=1
+  frame head="x[" body=structure fields=1
+    structure fields=1
+      frame head=":=" body=structure fields=2
+        atom "a"
+        atom "b"
+== 408 46 98 0 0 0 0 0 0
+tests/parser/current/assign_kept_two_names.lmxstructure fields=2
+  atom "a"
+  frame head=":=" body=structure fields=2
+    atom "b"
+    atom "c"
+== 409 45 101 0 0 0 0 0 0
+tests/parser/current/assign_kept_no_value.lmxstructure fields=1
+  frame head=":=" body=structure fields=2
+    atom "a"
+    PositionalSkip atom ""
+== 411 54 172 0 0 0 0 0 0
+tests/parser/current/assign_kept_double_colon_call.lmxstructure fields=1
+  frame head="::" body=structure fields=2
+    structure fields=3
+      atom "a"
+      atom "b"
+      atom "c"
+    frame head="f" body=structure fields=0
+== 412 54 16 0 0 0 0 0 0
+tests/parser/current/assign_kept_head_double_colon.lmxREFUSED 207 1:8
+== 559 50 208 0 0 0 0 0 0
+tests/parser/current/assign_call_spaced_fields.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    frame head=":=" body=structure fields=2
+      atom "a"
+      atom "1"
+    frame head=":=" body=structure fields=2
+      atom "b"
+      atom "2"
+== 560 49 208 0 0 0 0 0 0
+tests/parser/current/assign_call_comma_fields.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    frame head=":=" body=structure fields=2
+      atom "a"
+      atom "1"
+    frame head=":=" body=structure fields=2
+      atom "b"
+      atom "2"
+== 561 55 266 0 0 0 0 0 0
+tests/parser/current/assign_call_semicolon_segments.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=1
+      frame head=":=" body=structure fields=2
+        atom "a"
+        atom "1"
+    structure fields=1
+      frame head=":=" body=structure fields=2
+        atom "b"
+        atom "2"
+== 568 50 86 0 0 0 0 0 0
+tests/parser/current/remainder_percent_between.lmxstructure fields=1
+  frame head="%" body=structure fields=2
+    atom "a"
+    atom "b"
+== 569 48 175 0 0 0 0 0 0
+tests/parser/current/remainder_percent_group.lmxstructure fields=1
+  frame head="%" body=structure fields=2
+    atom "x"
+    structure fields=1
+      frame head="+" body=structure fields=2
+        atom "y"
+        atom "1"
+== 572 40 208 0 0 0 0 0 0
+tests/parser/current/spacing_comma_1.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    frame head=":=" body=structure fields=2
+      atom "a"
+      atom "1"
+    frame head=":=" body=structure fields=2
+      atom "b"
+      atom "2"
+== 573 40 208 0 0 0 0 0 0
+tests/parser/current/spacing_comma_2.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    frame head=":=" body=structure fields=2
+      atom "a"
+      atom "1"
+    frame head=":=" body=structure fields=2
+      atom "b"
+      atom "2"
+== 574 40 208 0 0 0 0 0 0
+tests/parser/current/spacing_comma_3.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    frame head=":=" body=structure fields=2
+      atom "a"
+      atom "1"
+    frame head=":=" body=structure fields=2
+      atom "b"
+      atom "2"
+== 575 44 266 0 0 0 0 0 0
+tests/parser/current/spacing_semicolon_1.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=1
+      frame head=":=" body=structure fields=2
+        atom "a"
+        atom "1"
+    structure fields=1
+      frame head=":=" body=structure fields=2
+        atom "b"
+        atom "2"
+== 576 44 266 0 0 0 0 0 0
+tests/parser/current/spacing_semicolon_2.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=1
+      frame head=":=" body=structure fields=2
+        atom "a"
+        atom "1"
+    structure fields=1
+      frame head=":=" body=structure fields=2
+        atom "b"
+        atom "2"
+== 577 47 297 0 0 0 0 0 0
+tests/parser/current/spacing_double_colon_1.lmxstructure fields=1
+  frame head="::" body=structure fields=2
+    atom "Name"
+    structure fields=3
+      frame head="int" body=structure fields=1
+        atom "a"
+      frame head="int" body=structure fields=1
+        atom "b"
+      frame head="return" body=structure fields=1
+        atom "int"
+== 578 47 297 0 0 0 0 0 0
+tests/parser/current/spacing_double_colon_2.lmxstructure fields=1
+  frame head="::" body=structure fields=2
+    atom "Name"
+    structure fields=3
+      frame head="int" body=structure fields=1
+        atom "a"
+      frame head="int" body=structure fields=1
+        atom "b"
+      frame head="return" body=structure fields=1
+        atom "int"
+== 579 47 16 0 0 0 0 0 0
+tests/parser/current/spacing_double_colon_3.lmxREFUSED 207 1:5
+== 592 41 16 0 0 0 0 0 3
+tests/parser/current/spacing_assign_1.lmxREFUSED 207 1:3
+== 593 41 16 0 0 0 0 0 3
+tests/parser/current/spacing_assign_2.lmxREFUSED 207 1:2
+== 594 41 87 0 0 0 0 0 3
+tests/parser/current/spacing_assign_3.lmxstructure fields=1
+  frame head=":=" body=structure fields=2
+    atom "a"
+    atom "b"
+== 595 47 172 0 0 0 0 0 3
+tests/parser/current/spacing_group_assign_1.lmxstructure fields=1
+  frame head=":=" body=structure fields=2
+    structure fields=3
+      atom "a"
+      atom "b"
+      atom "c"
+    frame head="f" body=structure fields=0
+== 596 47 16 0 0 0 0 0 3
+tests/parser/current/spacing_group_assign_2.lmxREFUSED 207 1:9
+== 270 50 16 0 0 0 0 0 0
+tests/parser/current/conditional_missing_colon.lmxREFUSED 207 ?:?
+== 271 49 16 0 0 0 0 0 0
+tests/parser/current/conditional_missing_then.lmxREFUSED 207 ?:?
+== 272 49 16 0 0 0 0 0 0
+tests/parser/current/conditional_missing_else.lmxREFUSED 207 ?:?
+== 276 61 16 0 0 0 0 0 0
+tests/parser/current/slice_cannot_close_outer_conditional.lmxREFUSED 207 ?:?
+== 341 49 16 0 0 0 0 0 0
+tests/parser/current/depth_short_plus_refused.lmxREFUSED 207 ?:?
+== 342 50 16 0 0 0 0 0 0
+tests/parser/current/depth_short_power_refused.lmxREFUSED 207 ?:?
+== 343 57 16 0 0 0 0 0 0
+tests/parser/current/depth_short_power_assign_refused.lmxREFUSED 207 ?:?
+== 344 57 16 0 0 0 0 0 0
+tests/parser/current/depth_short_double_colon_refused.lmxREFUSED 207 ?:?
+== 347 50 16 0 0 0 0 0 0
+tests/parser/current/depth_short_equal_refused.lmxREFUSED 207 ?:?
+== 348 56 16 0 0 0 0 0 0
+tests/parser/current/depth_short_equal_glued_refused.lmxREFUSED 207 ?:?
+== 349 57 16 0 0 0 0 0 0
+tests/parser/current/depth_short_square_group_refused.lmxREFUSED 207 ?:?
+== 353 58 16 0 0 0 0 0 0
+tests/parser/current/depth_joined_double_colon_refused.lmxREFUSED 207 ?:?
+== 354 51 16 0 0 0 0 0 0
+tests/parser/current/depth_joined_group_refused.lmxREFUSED 207 ?:?
+== 375 51 16 0 0 0 0 0 0
+tests/parser/current/depth_kept_number_dot_plus.lmxREFUSED 207 1:6
+== 377 53 16 0 0 0 0 0 0
+tests/parser/current/depth_kept_number_dot_assign.lmxREFUSED 207 1:6
+== 645 40 133 0 0 0 0 0 0
+tests/parser/current/spacing2_plus_1.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    frame head="+" body=structure fields=2
+      atom "a"
+      atom "b"
+== 646 40 16 0 0 0 0 0 0
+tests/parser/current/spacing2_plus_2.lmxREFUSED 207 1:5
+== 647 40 16 0 0 0 0 0 0
+tests/parser/current/spacing2_plus_3.lmxREFUSED 207 1:5
+== 648 40 131 0 0 0 0 0 0
+tests/parser/current/spacing2_plus_4.lmxstructure fields=1
+  frame head="x" body=structure fields=2
+    atom "a"
+    frame head="+" body=structure fields=1
+      atom "b"
+== 649 40 133 0 0 0 0 0 0
+tests/parser/current/spacing2_plus_5.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    frame head="+" body=structure fields=2
+      atom "a"
+      atom "b"
+== 650 39 134 0 0 0 0 0 0
+tests/parser/current/spacing2_and_1.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    frame head="&&" body=structure fields=2
+      atom "a"
+      atom "b"
+== 651 39 16 0 0 0 0 0 0
+tests/parser/current/spacing2_and_2.lmxREFUSED 207 1:5
+== 652 39 16 0 0 0 0 0 0
+tests/parser/current/spacing2_and_3.lmxREFUSED 207 1:5
+== 653 39 16 0 0 0 0 0 0
+tests/parser/current/spacing2_and_4.lmxREFUSED 207 1:6
+== 654 40 133 0 0 0 0 0 0
+tests/parser/current/spacing2_star_1.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    frame head="*" body=structure fields=2
+      atom "a"
+      atom "b"
+== 655 40 16 0 0 0 0 0 0
+tests/parser/current/spacing2_star_2.lmxREFUSED 207 1:5
+== 656 40 16 0 0 0 0 0 0
+tests/parser/current/spacing2_star_3.lmxREFUSED 207 1:6
+== 751 43 16 0 0 0 0 0 0
+tests/parser/current/spacing4_dotsign_1.lmxREFUSED 207 ?:?
+== 753 43 16 0 0 0 0 0 0
+tests/parser/current/spacing4_dotsign_3.lmxREFUSED 207 ?:?
+== 754 43 16 0 0 0 0 0 0
+tests/parser/current/spacing4_dotsign_4.lmxREFUSED 207 ?:?
+== 788 40 16 0 0 0 0 0 37
+tests/parser/current/spacing5_cond_1.lmxREFUSED 207 1:5
+== 789 40 16 0 0 0 0 0 37
+tests/parser/current/spacing5_cond_2.lmxREFUSED 207 ?:?
+== 790 40 16 0 0 0 0 0 37
+tests/parser/current/spacing5_cond_3.lmxREFUSED 207 1:6
+== 792 40 16 0 0 0 0 0 0
+tests/parser/current/spacing5_cond_5.lmxREFUSED 207 1:4
+== 793 40 16 0 0 0 0 0 0
+tests/parser/current/spacing5_cond_6.lmxREFUSED 207 ?:?
+== 794 40 41 0 0 0 0 0 0
+tests/parser/current/spacing5_sign_1.lmxstructure fields=2
+  atom "1"
+  atom "2"
+== 795 40 100 0 0 0 0 0 0
+tests/parser/current/spacing5_sign_2.lmxstructure fields=1
+  frame head="-" body=structure fields=2
+    PositionalSkip atom ""
+    atom "x"
+== 796 40 73 0 0 0 0 0 0
+tests/parser/current/spacing5_sign_3.lmxstructure fields=1
+  frame head="-" body=structure fields=1
+    atom "x"
+== 797 40 73 0 0 0 0 0 0
+tests/parser/current/spacing5_sign_4.lmxstructure fields=1
+  frame head="!" body=structure fields=1
+    atom "a"
+== 798 40 77 0 0 0 0 0 0
+tests/parser/current/spacing5_sign_5.lmxstructure fields=1
+  frame head="var--" body=structure fields=1
+    atom "i"
+== 799 40 16 0 0 0 0 0 0
+tests/parser/current/spacing5_sign_6.lmxREFUSED 207 1:3
+== 800 40 16 0 0 0 0 0 0
+tests/parser/current/spacing5_sign_7.lmxREFUSED 207 1:2
+== 808 44 16 0 0 0 0 0 0
+tests/parser/current/double_equals_glued.lmxREFUSED 207 1:5
+== 926 54 204 1 0 0 0 0 0
+tests/parser/current/levels_hand_author_same_level.lmxstructure fields=2
+  frame head="int" body=structure fields=2
+    atom "n"
+    atom "0"
+  frame head=":=" body=structure fields=2
+    frame head="var@" body=structure fields=1
+      atom "p"
+    atom "m"
+== 927 53 204 1 0 0 0 0 0
+tests/parser/current/levels_hand_author_semicolon.lmxstructure fields=2
+  frame head="int" body=structure fields=2
+    atom "n"
+    atom "0"
+  frame head=":=" body=structure fields=2
+    frame head="var@" body=structure fields=1
+      atom "p"
+    atom "m"
+== 930 57 259 1 0 0 0 0 0
+tests/parser/current/levels_hand_author_in_block_same.lmxstructure fields=1
+  frame head="a" body=structure fields=2
+    frame head="int" body=structure fields=2
+      atom "n"
+      atom "0"
+    frame head=":=" body=structure fields=2
+      frame head="var@" body=structure fields=1
+        atom "p"
+      atom "m"
+== 932 58 251 1 0 0 0 0 0
+tests/parser/current/levels_hand_author_in_block_outer.lmxstructure fields=2
+  frame head="a" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "n"
+      atom "0"
+  frame head=":=" body=structure fields=2
+    frame head="var@" body=structure fields=1
+      atom "p"
+    atom "m"
+== 1095 49 204 1 0 0 0 0 0
+tests/parser/current/levels_colon_author_pair.lmxstructure fields=2
+  frame head="int" body=structure fields=2
+    atom "n"
+    atom "0"
+  frame head=":=" body=structure fields=2
+    frame head="var@" body=structure fields=1
+      atom "p"
+    atom "m"
+== 1096 59 204 1 0 0 0 0 0
+tests/parser/current/levels_colon_author_pair_semicolon.lmxstructure fields=2
+  frame head="int" body=structure fields=2
+    atom "n"
+    atom "0"
+  frame head=":=" body=structure fields=2
+    frame head="var@" body=structure fields=1
+      atom "p"
+    atom "m"
+== 1098 49 194 1 0 0 0 0 0
+tests/parser/current/levels_colon_sign_inline.lmxstructure fields=1
+  frame head=":=" body=structure fields=2
+    atom "x"
+    frame head="-" body=structure fields=2
+      frame head="f" body=structure fields=1
+        atom "a"
+      atom "y"

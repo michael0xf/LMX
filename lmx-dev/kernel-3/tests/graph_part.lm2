@@ -1,0 +1,198 @@
+include: "<stddef.h>"
+
+# coder: the trial of the imprint. It builds the graph of the sources the file GP_SOURCES names (a path a line) as the tool builds it,
+# one text read once; takes the places of the file GP_PLACES (a line a place, the numbers of its fields from the root); makes the
+# part a graph (GraphPart); checks it; writes by the tool (GraphTool) the class that builds the part, into the folder GP_OUT as
+# graph_built_0.lm2; then prints the part by sys.toLmx, reads that text back and compares.
+# 0 all done; 1 a check fails; 2 a file, a variable or the arena is not there; 3 memory or a write.
+GraphPartCheck:
+    import: @layout
+    return: int
+    arena_to_ref_lmx:
+        arena :@KernelArena
+        root_out :@@
+        places_out :@@
+        starts_out :@@
+        lengths_out :@@
+        count_out :@size_t
+        return: @KernelLmx
+        # the graph of the sources and its part for the places (steps 1 to 3); 0 where it cannot be made
+        part:
+            listing :@char Platform\name\environment("GP_SOURCES")
+            placing :@char Platform\name\environment("GP_PLACES")
+            if: listing = 0 || placing = 0
+                Platform\text\line("GraphPartCheck: GP_SOURCES or GP_PLACES is not named")
+                return: 0
+            # 1. the graph
+            count :size_t 0U
+            sources :@char Platform\path_out_count\read(listing @count)
+            if: sources = 0
+                return: 0
+            whole :@LowerText LowerOut\to_ref_text\new()
+            if: whole = 0
+                return: 0
+            at :size_t 0U
+            while: at < count
+                from :size_t at
+                while: at < count && sources[at] != '\n'
+                    at := at + 1U
+                to :size_t at
+                if: to > from
+                    path :@char (cast: (@char) Memory\count_size\allocate(to - from + 1U 1U))
+                    if: path = 0
+                        return: 0
+                    Memory\destination_source_count\copy(path sources + from to - from)
+                    size :size_t 0U
+                    text :@char Platform\path_out_count\read(path @size)
+                    if: text = 0
+                        Platform\text\line(path)
+                        return: 0
+                    if: LowerOut\text_bytes_count_to_int\add(whole text size) != 0 || LowerOut\text_char_to_int\put(whole '\n') != 0
+                        return: 0
+                    Memory\address\free(text)
+                    Memory\address\free(path)
+                at := at + 1U
+            refusal :@P0Document 0
+            root :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena whole\bytes whole\used @refusal)
+            if: root = 0
+                Platform\text\line("GraphPartCheck: the sources are not read")
+                return: 0
+            # 2. the places
+            length_of :size_t 0U
+            places :@char Platform\path_out_count\read(placing @length_of)
+            if: places = 0
+                return: 0
+            numbers :@size_t (cast: (@size_t) Memory\count_size\allocate(length_of + 1U sizeof(size_t)))
+            starts :@size_t (cast: (@size_t) Memory\count_size\allocate(length_of + 1U sizeof(size_t)))
+            lengths :@size_t (cast: (@size_t) Memory\count_size\allocate(length_of + 1U sizeof(size_t)))
+            way :@size_t (cast: (@size_t) Memory\count_size\allocate(65U sizeof(size_t)))
+            if: numbers = 0 || starts = 0 || lengths = 0 || way = 0
+                return: 0
+            total :size_t 0U
+            place_count :size_t 0U
+            at := 0U
+            while: at < length_of
+                starts[place_count] := total
+                while: at < length_of && places[at] != '\n'
+                    if: places[at] >= '0' && places[at] <= '9'
+                        number :size_t 0U
+                        while: at < length_of && places[at] >= '0' && places[at] <= '9'
+                            number := 10U * number + (cast: (size_t) places[at]) - (cast: (size_t) '0')
+                            at := at + 1U
+                        numbers[total] := number
+                        total := total + 1U
+                    else:
+                        at := at + 1U
+                lengths[place_count] := total - starts[place_count]
+                if: lengths[place_count] != 0U
+                    place_count := place_count + 1U
+                at := at + 1U
+            Platform\text_code\line("places" (cast: (int) place_count))
+            # 3. the part
+            part :@KernelLmx GraphPart\arena_numbers_starts_lengths_count\select(arena numbers starts lengths place_count root way 64U)
+            if: part = 0
+                Platform\text\line("GraphPartCheck: the part is not made")
+                return: 0
+            root_out@ := root
+            places_out@ := numbers
+            starts_out@ := starts
+            lengths_out@ := lengths
+            count_out@ := place_count
+            return: part
+    ---
+    make:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 2
+        folder :@char Platform\name\environment("GP_OUT")
+        if: folder = 0
+            Platform\text\line("GraphPartCheck: no folder in GP_OUT")
+            return: 2
+        root_made :@ 0
+        numbers_made :@ 0
+        starts_made :@ 0
+        lengths_made :@ 0
+        place_count :size_t 0U
+        part :@KernelLmx GraphPartCheck\arena_to_ref_lmx\part(arena @root_made @numbers_made @starts_made @lengths_made @place_count)
+        if: part = 0
+            return: 1
+        root :@KernelLmx (cast: (@KernelLmx) root_made)
+        numbers :@size_t (cast: (@size_t) numbers_made)
+        starts :@size_t (cast: (@size_t) starts_made)
+        lengths :@size_t (cast: (@size_t) lengths_made)
+        # 4. every place reads alike: the same TYPE at the end of the same path
+        p :size_t 0U
+        while: p < place_count
+            old :@KernelLmx root
+            new :@KernelLmx part
+            k :size_t 0U
+            while: k < lengths[p]
+                number_at :size_t numbers[starts[p] + k]
+                if: number_at >= length(old) || length(new) != length(old)
+                    Platform\text_code\line("GraphPartCheck: a path or a length differs at the place" (cast: (int) p))
+                    return: 1
+                old_cells :@@ (cast: (@@) old\storage)
+                new_cells :@@ (cast: (@@) new\storage)
+                old := (cast: (@KernelLmx) old_cells[number_at])
+                new := (cast: (@KernelLmx) new_cells[number_at])
+                if: old = 0 || new = 0 || old = new
+                    Platform\text_code\line("GraphPartCheck: a cell is missing or shared at the place" (cast: (int) p))
+                    return: 1
+                k := k + 1U
+            if: Records\value\type_of((cast: (@byte) old)) != Records\value\type_of((cast: (@byte) new))
+                Platform\text_code\line("GraphPartCheck: the TYPE differs at the place" (cast: (int) p))
+                return: 1
+            p := p + 1U
+        Platform\text_code\line("length of the root" (cast: (int) length(part)))
+        # 5. the tool, unchanged, writes the class of the exact copy of the part
+        out :@LowerText LowerOut\to_ref_text\new()
+        refused :@ 0
+        if: out = 0
+            return: 3
+        failed :int GraphTool\arena_structure_name_bound_out_refused_counts_first\write(arena part "GraphBuilt_0" 1000U out @refused 0 0)
+        if: failed != 0
+            Platform\text\line(GraphTool\refusal_to_ref_char\word(failed))
+            return: 1
+        Platform\text_code\line("bytes of the class" (cast: (int) out\used))
+        if: Platform\folder_name_bytes_count\write(folder Names\arena_bytes_count\intern(arena "graph_built_0.lm2" 17U) out\bytes out\used) != 0
+            return: 3
+        # 6. the part has a text, and the text reads back to the same graph
+        printed :@KernelLmx sys.toLmx(arena part)
+        if: printed = 0
+            Platform\text\line("GraphPartCheck: sys.toLmx refuses the part")
+            return: 1
+        Platform\text_code\line("bytes of the text of the part" (cast: (int) length(printed)))
+        if: Platform\folder_name_bytes_count\write(folder Names\arena_bytes_count\intern(arena "part.lmx" 8U) (cast: (@char) printed\storage) length(printed)) != 0
+            return: 3
+        again_refusal :@P0Document 0
+        back :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena (cast: (@char) printed\storage) length(printed) @again_refusal)
+        if: back = 0
+            Platform\text\line("GraphPartCheck: the text of the part is not read back")
+            return: 1
+        reprinted :@KernelLmx sys.toLmx(arena back)
+        if: reprinted != 0 && Platform\folder_name_bytes_count\write(folder Names\arena_bytes_count\intern(arena "again.lmx" 9U) (cast: (@char) reprinted\storage) length(reprinted)) != 0
+            return: 3
+        if: reprinted = 0 || length(reprinted) != length(printed) || Memory\left_right_count\compare((cast: (@char) reprinted\storage) (cast: (@char) printed\storage) length(printed)) != 0
+            Platform\text\line("GraphPartCheck: the graph read back prints another text")
+            return: 1
+        p := 0U
+        while: p < place_count
+            first :@KernelLmx part
+            second :@KernelLmx back
+            step :size_t 0U
+            while: step < lengths[p]
+                field :size_t numbers[starts[p] + step]
+                if: field >= length(second) || length(second) != length(first)
+                    Platform\text_code\line("GraphPartCheck: read back, a position moved at the place" (cast: (int) p))
+                    return: 1
+                first_cells :@@ (cast: (@@) first\storage)
+                second_cells :@@ (cast: (@@) second\storage)
+                first := (cast: (@KernelLmx) first_cells[field])
+                second := (cast: (@KernelLmx) second_cells[field])
+                step := step + 1U
+            if: Records\value\type_of((cast: (@byte) first)) != Records\value\type_of((cast: (@byte) second))
+                Platform\text_code\line("GraphPartCheck: read back, another TYPE at the place" (cast: (int) p))
+                return: 1
+            p := p + 1U
+        return: 0
+end: GraphPartCheck

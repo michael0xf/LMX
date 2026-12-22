@@ -29,14 +29,17 @@ Stub:
             # THE GRAPH OF THE PROGRAM: read from the text beside the binary, under the name the binary was started by (the Reader, then the
             # Builder: sys.fromLmx), and it is the root of the Thread. Where it is not read, the program does not start: the method that
             # read it has said why, with the name of the file, and `main` answers 70; there is no empty root in its place
-            program :@char 0
-            if: argc > 0
-                program := argv[0]
-            root :@KernelLmx 0
-            if: program = 0
-                Platform\text\line("the program does not start: it was started under no name, and its text stands beside the program under that name")
-            else:
-                root := Stub\program_to_ref_lmx\read(arena program)
+            # A binary that carries the imprint of its graph builds it, the part its C reads, and reads no text (CORE, the graph is data;
+            # kernel/imprint.lm2 and the recipe's field `imprint`); the stand-in answers 0 and the program is read from its text
+            root :@KernelLmx Imprint\start\build(arena)
+            if: root = 0
+                program :@char 0
+                if: argc > 0
+                    program := argv[0]
+                if: program = 0
+                    Platform\text\line("the program does not start: it was started under no name, and its text stands beside the program under that name")
+                else:
+                    root := Stub\program_to_ref_lmx\read(arena program)
             if: root = 0
                 Ownership\arena\release(arena)
                 Ownership\arena\release(canonical)
@@ -151,7 +154,7 @@ Stub:
             count :size_t 0U
             text :@char Platform\path_out_count\read(name @count)
             if: text = 0
-                Platform\path_line_text_detail\report(program 0U "the program does not start: the text of the program is not read beside it, under its name with the ending .lmx: " name)
+                Platform\path_line_text_detail\report(program 0U "the program does not start: it carries no imprint of its graph, and the text of the program is not read beside it, under its name with the ending .lmx: " name)
                 Memory\address\free(name)
                 return: 0
             root :@KernelLmx 0

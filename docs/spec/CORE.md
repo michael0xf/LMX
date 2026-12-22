@@ -195,8 +195,9 @@ a method is written inside its body. Parser and semantic views preserve the orig
 parent instead of attaching a sibling to the preceding Structure. The temporary Python checks and
 the future kernel follow the same [author clarification](../../work_plan.md#parser-semantic-closure-20261206).
 
-`src/tool/` holds the build tool. Its recipe is LMX data: the list of components, their order, their products
-and the checks of the build.
+`src/tool/` holds the build tool. Its recipe is LMX data: the list of components, their order, their products,
+the checks of the build and, for a program that carries the imprint of its graph, the field `imprint`: the source file
+whose place the built class takes.
 The tool reads the recipe; it does not carry texts of headers or of generated code inside itself.
 
 <a id="c-declarations"></a>

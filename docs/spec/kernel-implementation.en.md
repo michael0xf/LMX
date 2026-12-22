@@ -152,7 +152,12 @@ One tool of the kernel, written in LMX, takes a ready LMX graph, which can there
 from the sources, and creates LMX code that builds an exact copy of it. The translator translates that code with the
 rest of the kernel, through L1 to C, as it translates any LMX; compiled, it calls the common constructors and builds
 the graph without parsing LMX. The kernel uses the tool for one thing only: the start of its own binary, for exactly
-the part of the kernel that is carried to another platform as generated C and completes its own build there. The C
+the part of the kernel that is carried to another platform as generated C and completes its own build there.
+The part is the places that the graph reads written in the kernel's C reach, with the Structures on their paths: a
+Structure of the part keeps its length, and a field that no read reaches is a skipped position. The translation answers
+those reads; the build makes the part a graph, the tool writes its class, and the class takes the place of a stand-in
+file named by the recipe's field `imprint`. A binary that carries the class builds the part at its start and reads no
+text; any other program is raised from its text. The C
 snapshot of the kernel is that same generated C; no special tool makes it. A graph built this way differs in nothing
 from the graph that `sys.fromLmx` gives. It is the only graph of its L3 Thread: `sys.toLmx` writes it at any moment,
 the full self-build starts from that text through `sys.fromLmx`, and `sys.fromLmx` can replace it. An ordinary

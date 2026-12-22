@@ -1016,7 +1016,7 @@ FoldRandomCheck:
         make:
             @char: out := (cast: (@char) Memory\count_size\allocate(26U, 1U))
             ulonglong: rest := value
-            if: negative = 1
+            if: negative = 1 && value >= 9223372036854775808ULL
                 rest := 0ULL - value
             size_t: count := 1U
             ulonglong: probe := rest / 10ULL
@@ -1024,7 +1024,7 @@ FoldRandomCheck:
                 count := count + 1U
                 probe := probe / 10ULL
             size_t: at := 0U
-            if: negative = 1
+            if: negative = 1 && value >= 9223372036854775808ULL
                 out[0] := (cast: (char) 45)
                 at := 1U
             size_t: k := count

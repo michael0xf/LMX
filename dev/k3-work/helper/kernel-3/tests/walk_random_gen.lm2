@@ -1,0 +1,870 @@
+# walk_random_gen.lm2 (helper, 22 December 2026): the generator of tests/walk_random.lm2 (variant b of the walk check).
+# The program prints the test as text; the output is committed as tests/walk_random.lm2 and the translator reads only what
+# is in git. Every expected number is a builder value: an operation is written once with its operands as places (the walk
+# side) and once with the same numbers as literals (the builder side, folded exactly); the taken branch, the arm and the count
+# of every while are drawn before the program is written around them. Ten methods, each calling the one below it once.
+WalkRandomGen:
+    import: @layout
+    return: int
+    run:
+        gen\run(88172645463325252ULL)
+        return: 0
+    gen:
+        seed :ulonglong
+        return: int
+        state :ulonglong 0ULL
+        arena :@KernelArena
+        @char: obuf
+        @char: tbuf
+        @char: hbuf
+        size_t: obuf_used := 0U, tbuf_used := 0U, hbuf_used := 0U, fallbacks := 0U, refused := 0U
+        longlong: tval := 0LL
+        size_t: evwhy := 0U
+        @size_t: fam pl pi psfx mtype
+        @longlong: lv pv cells ret argsa argsb
+        run:
+            state := seed
+            obuf := (cast: (@char) Memory\count_size\allocate(2097152U, 1U))
+            tbuf := (cast: (@char) Memory\count_size\allocate(4096U, 1U))
+            hbuf := (cast: (@char) Memory\count_size\allocate(65536U, 1U))
+            fam := (cast: (@size_t) Memory\count_size\allocate(16U, sizeof(size_t)))
+            pl := (cast: (@size_t) Memory\count_size\allocate(8U, sizeof(size_t)))
+            pi := (cast: (@size_t) Memory\count_size\allocate(8U, sizeof(size_t)))
+            psfx := (cast: (@size_t) Memory\count_size\allocate(8U, sizeof(size_t)))
+            mtype := (cast: (@size_t) Memory\count_size\allocate(16U, sizeof(size_t)))
+            pv := (cast: (@longlong) Memory\count_size\allocate(8U, sizeof(longlong)))
+            lv := (cast: (@longlong) Memory\count_size\allocate(5U, sizeof(longlong)))
+            cells := (cast: (@longlong) Memory\count_size\allocate(4U, sizeof(longlong)))
+            ret := (cast: (@longlong) Memory\count_size\allocate(16U, sizeof(longlong)))
+            argsa := (cast: (@longlong) Memory\count_size\allocate(16U, sizeof(longlong)))
+            argsb := (cast: (@longlong) Memory\count_size\allocate(16U, sizeof(longlong)))
+            canonical :@KernelArena Message\chunk_size\open(4096U)
+            if: canonical = 0
+                return: 2
+            arena := Message\canonical_chunk_size\open(canonical 4096U)
+            if: arena = 0
+                return: 3
+            thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+            if: thread = 0
+                return: 4
+            if: ParserService\arena_thread\start(arena thread) != 0
+                return: 5
+            Thread\item\make_current(thread)
+            size_t: k := 1U
+            while: k <= 10U
+                body\write(k)
+                k := k + 1U
+            entry\write()
+            put\add(0U, "# counts of this file: plain ")
+            num\write(0U, (cast: (longlong) fam[1]), 0U)
+            put\add(0U, ", precedence ")
+            num\write(0U, (cast: (longlong) fam[2]), 0U)
+            put\add(0U, ", compound ")
+            num\write(0U, (cast: (longlong) fam[3]), 0U)
+            put\add(0U, ", divide ")
+            num\write(0U, (cast: (longlong) fam[4]), 0U)
+            put\add(0U, ", shift ")
+            num\write(0U, (cast: (longlong) fam[5]), 0U)
+            put\add(0U, ", branch ")
+            num\write(0U, (cast: (longlong) fam[6]), 0U)
+            put\add(0U, ", loop ")
+            num\write(0U, (cast: (longlong) fam[7]), 0U)
+            put\add(0U, ", cell ")
+            num\write(0U, (cast: (longlong) fam[8]), 0U)
+            put\add(0U, ", call ")
+            num\write(0U, (cast: (longlong) fam[9]), 0U)
+            put\add(0U, ", literal fallbacks ")
+            num\write(0U, (cast: (longlong) fallbacks), 0U)
+            put\add(0U, "\n")
+            Thread\item\make_current(0)
+            if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+                return: 6
+            hbuf[hbuf_used] := (cast: (char) 0)
+            obuf[obuf_used] := (cast: (char) 0)
+            Platform\text\line(hbuf)
+            Platform\text\line(obuf)
+            return: 0
+        pick:
+            bound :size_t
+            return: size_t
+            value:
+                x :ulonglong state
+                x := x ^ (x << 13U)
+                x := x ^ (x >> 7U)
+                x := x ^ (x << 17U)
+                state := x
+                return: (cast: (size_t) (x % (cast: (ulonglong) bound)))
+        draw:
+            lo :longlong
+            hi :longlong
+            return: longlong
+            range:
+                size_t: span := (cast: (size_t) (hi - lo + 1LL))
+                size_t: picked := pick\value(span)
+                return: lo + (cast: (longlong) picked)
+        put:
+            target :size_t
+            text :@char
+            return: int
+            add:
+                size_t: count := Memory\text\measure(text)
+                size_t: at := 0U
+                if: target = 0U
+                    while: at < count
+                        obuf[obuf_used] := text[at]
+                        obuf_used := obuf_used + 1U
+                        at := at + 1U
+                    obuf[obuf_used] := (cast: (char) 0)
+                    return: 0
+                if: target = 2U
+                    while: at < count
+                        hbuf[hbuf_used] := text[at]
+                        hbuf_used := hbuf_used + 1U
+                        at := at + 1U
+                    hbuf[hbuf_used] := (cast: (char) 0)
+                    return: 0
+                while: at < count
+                    tbuf[tbuf_used] := text[at]
+                    tbuf_used := tbuf_used + 1U
+                    at := at + 1U
+                tbuf[tbuf_used] := (cast: (char) 0)
+                return: 0
+        num:
+            target :size_t
+            value :longlong
+            suffix :size_t
+            return: int
+            write:
+                @char: dbuf := (cast: (@char) Memory\count_size\allocate(32U, 1U))
+                ulonglong: mag := 0ULL
+                if: value < 0LL
+                    mag := (cast: (ulonglong) (0LL - value))
+                else:
+                    mag := (cast: (ulonglong) value)
+                size_t: len := 1U
+                ulonglong: probe := mag / 10ULL
+                while: probe != 0ULL
+                    len := len + 1U
+                    probe := probe / 10ULL
+                size_t: at := len
+                ulonglong: rest := mag
+                while: rest != 0ULL
+                    at := at - 1U
+                    dbuf[at] := (cast: (char) (48ULL + rest % 10ULL))
+                    rest := rest / 10ULL
+                if: mag = 0ULL
+                    dbuf[0] := (cast: (char) 48)
+                dbuf[len] := (cast: (char) 0)
+                if: value < 0LL
+                    put\add(target, "(-")
+                put\add(target, dbuf)
+                if: suffix = 1U
+                    put\add(target, "U")
+                if: suffix = 2U
+                    put\add(target, "LL")
+                if: value < 0LL
+                    put\add(target, ")")
+                return: 0
+        loc:
+            target :size_t
+            which :size_t
+            value :longlong
+            suffix :size_t
+            return: int
+            write:
+                if: target = 0U
+                    if: which = 0U
+                        put\add(0U, "p")
+                        return: 0
+                    if: which = 1U
+                        put\add(0U, "q")
+                        return: 0
+                    if: which = 2U
+                        put\add(0U, "r")
+                        return: 0
+                    if: which = 3U
+                        put\add(0U, "a")
+                        return: 0
+                    put\add(0U, "b")
+                    return: 0
+                num\write(1U, value, suffix)
+                return: 0
+        op:
+            target :size_t
+            code :size_t
+            return: int
+            emit:
+                if: code = 0U
+                    put\add(target, " + ")
+                    return: 0
+                if: code = 1U
+                    put\add(target, " - ")
+                    return: 0
+                if: code = 2U
+                    put\add(target, " * ")
+                    return: 0
+                if: code = 3U
+                    put\add(target, " & ")
+                    return: 0
+                if: code = 4U
+                    put\add(target, " | ")
+                    return: 0
+                if: code = 5U
+                    put\add(target, " ^ ")
+                    return: 0
+                if: code = 6U
+                    put\add(target, " / ")
+                    return: 0
+                if: code = 7U
+                    put\add(target, " % ")
+                    return: 0
+                if: code = 8U
+                    put\add(target, " << ")
+                    return: 0
+                if: code = 9U
+                    put\add(target, " >> ")
+                    return: 0
+                if: code = 10U
+                    put\add(target, " < ")
+                    return: 0
+                if: code = 11U
+                    put\add(target, " <= ")
+                    return: 0
+                if: code = 12U
+                    put\add(target, " == ")
+                    return: 0
+                if: code = 13U
+                    put\add(target, " != ")
+                    return: 0
+                if: code = 14U
+                    put\add(target, " > ")
+                    return: 0
+                put\add(target, " >= ")
+                return: 0
+        term:
+            target :size_t
+            slot :size_t
+            return: int
+            write:
+                if: pl[slot] = 1U
+                    loc\write(target, pi[slot], pv[slot], psfx[slot])
+                    return: 0
+                num\write(target, pv[slot], psfx[slot])
+                return: 0
+        need:
+            a :size_t
+            b :size_t
+            typ :size_t
+            return: int
+            place:
+                if: pl[a] = 0U && pl[b] = 0U
+                    size_t: which := pick\value(3U)
+                    pl[a] := 1U
+                    pi[a] := which
+                    pv[a] := lv[which]
+                    psfx[a] := typ
+                return: 0
+        picker:
+            slot :size_t
+            typ :size_t
+            return: int
+            choose:
+                if: pick\value(100U) < 55U
+                    size_t: which := pick\value(3U)
+                    if: typ = 2U
+                        which := pick\value(5U)
+                    pl[slot] := 1U
+                    pi[slot] := which
+                    pv[slot] := lv[which]
+                else:
+                    pl[slot] := 0U
+                    pi[slot] := 0U
+                    if: typ = 1U
+                        pv[slot] := draw\range(0LL, 999LL)
+                    else:
+                        pv[slot] := draw\range(-999LL, 999LL)
+                psfx[slot] := typ
+                return: 0
+        ev:
+            return: int
+            value:
+                size_t: count := tbuf_used
+                graph :@KernelLmx sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena, tbuf, count)))
+                if: graph = 0
+                    evwhy := 1U
+                    return: 1
+                if: length(graph) != 1U
+                    evwhy := 2U
+                    return: 1
+                slots :@@ (cast: (@@) graph\storage)
+                name :@KernelLmx Names\arena_slot\lookup(arena @slots[0])
+                if: name = 0
+                    evwhy := 3U
+                    return: 1
+                evwhy := 0U
+                size_t: n := length(name)
+                chars :@char (cast: (@char) name\storage)
+                size_t: at := 0U
+                longlong: sign := 1LL
+                longlong: acc := 0LL
+                if: n != 0U && chars[0] = '-'
+                    sign := -1LL
+                    at := 1U
+                while: at < n && chars[at] >= '0' && chars[at] <= '9'
+                    acc := acc * 10LL + ((cast: (longlong) chars[at]) - 48LL)
+                    at := at + 1U
+                tval := sign * acc
+                return: 0
+        bound:
+            typ :size_t
+            v :longlong
+            return: int
+            ok:
+                if: typ = 1U
+                    if: v < 0LL
+                        return: 0
+                    return: 1
+                if: typ = 0U
+                    if: v <= -1048576LL || v >= 1048576LL
+                        return: 0
+                    return: 1
+                if: v <= -1073741824LL || v >= 1073741824LL
+                    return: 0
+                return: 1
+        pair:
+            a :size_t
+            code :size_t
+            b :size_t
+            return: int
+            eval:
+                tbuf_used := 0U
+                term\write(1U, a)
+                op\emit(1U, code)
+                term\write(1U, b)
+                if: ev\value() != 0
+                    return: 1
+                return: 0
+            wpair:
+                put\add(0U, "(")
+                term\write(0U, a)
+                op\emit(0U, code)
+                term\write(0U, b)
+                put\add(0U, ")")
+                return: 0
+        tri:
+            a :size_t
+            c1 :size_t
+            b :size_t
+            c2 :size_t
+            c :size_t
+            return: int
+            eval:
+                tbuf_used := 0U
+                term\write(1U, a)
+                op\emit(1U, c1)
+                term\write(1U, b)
+                op\emit(1U, c2)
+                term\write(1U, c)
+                if: ev\value() != 0
+                    return: 1
+                return: 0
+        lit:
+            target :size_t
+            typ :size_t
+            return: int
+            make:
+                longlong: v := 0LL
+                if: typ = 1U
+                    v := draw\range(0LL, 999LL)
+                else:
+                    v := draw\range(-999LL, 999LL)
+                put\add(0U, "            ")
+                loc\write(0U, target, 0LL, typ)
+                put\add(0U, " := ")
+                num\write(0U, v, typ)
+                put\add(0U, "\n")
+                lv[target] := v
+                fallbacks := fallbacks + 1U
+                return: 0
+        plain:
+            target :size_t
+            typ :size_t
+            return: int
+            build:
+                size_t: code := pick\value(3U)
+                if: typ = 1U
+                    code := pick\value(6U)
+                picker\choose(0U, typ)
+                picker\choose(1U, typ)
+                need\place(0U, 1U, typ)
+                if: pair\eval(0U, code, 1U) != 0 || bound\ok(typ, tval) = 0
+                    lit\make(target, typ)
+                    return: 0
+                put\add(0U, "            ")
+                loc\write(0U, target, 0LL, typ)
+                put\add(0U, " := ")
+                pair\wpair(0U, code, 1U)
+                put\add(0U, "\n")
+                lv[target] := tval
+                fam[1] := fam[1] + 1U
+                return: 0
+        precedence:
+            target :size_t
+            typ :size_t
+            return: int
+            build:
+                picker\choose(0U, typ)
+                picker\choose(1U, typ)
+                picker\choose(2U, typ)
+                need\place(0U, 1U, typ)
+                if: pv[0] > 999LL || pv[0] < -999LL || pv[1] > 999LL || pv[1] < -999LL || pv[2] > 999LL || pv[2] < -999LL
+                    lit\make(target, typ)
+                    return: 0
+                size_t: opn := 3U
+                if: typ = 1U
+                    opn := 6U
+                size_t: c1 := pick\value(opn)
+                size_t: c2 := pick\value(opn)
+                if: tri\eval(0U, c1, 1U, c2, 2U) != 0 || bound\ok(typ, tval) = 0
+                    lit\make(target, typ)
+                    return: 0
+                put\add(0U, "            ")
+                loc\write(0U, target, 0LL, typ)
+                put\add(0U, " := ")
+                term\write(0U, 0U)
+                op\emit(0U, c1)
+                term\write(0U, 1U)
+                op\emit(0U, c2)
+                term\write(0U, 2U)
+                put\add(0U, "\n")
+                lv[target] := tval
+                fam[2] := fam[2] + 1U
+                return: 0
+        compound:
+            target :size_t
+            typ :size_t
+            return: int
+            build:
+                pl[0] := 1U
+                pi[0] := target
+                pv[0] := lv[target]
+                psfx[0] := typ
+                picker\choose(1U, typ)
+                size_t: code := pick\value(2U)
+                if: pair\eval(0U, code, 1U) != 0 || bound\ok(typ, tval) = 0
+                    lit\make(target, typ)
+                    return: 0
+                put\add(0U, "            ")
+                loc\write(0U, target, 0LL, typ)
+                if: code = 0U
+                    put\add(0U, " += ")
+                else:
+                    put\add(0U, " -= ")
+                term\write(0U, 1U)
+                put\add(0U, "\n")
+                lv[target] := tval
+                fam[3] := fam[3] + 1U
+                return: 0
+        divide:
+            target :size_t
+            typ :size_t
+            return: int
+            build:
+                picker\choose(0U, typ)
+                longlong: d := draw\range(2LL, 9LL)
+                if: typ != 1U && pick\value(2U) = 1U
+                    d := -d
+                pl[1] := 0U
+                pi[1] := 0U
+                pv[1] := d
+                psfx[1] := typ
+                need\place(0U, 1U, typ)
+                size_t: code := 6U + pick\value(2U)
+                if: pair\eval(0U, code, 1U) != 0 || bound\ok(typ, tval) = 0
+                    lit\make(target, typ)
+                    return: 0
+                put\add(0U, "            ")
+                loc\write(0U, target, 0LL, typ)
+                put\add(0U, " := ")
+                pair\wpair(0U, code, 1U)
+                put\add(0U, "\n")
+                lv[target] := tval
+                fam[4] := fam[4] + 1U
+                return: 0
+        shift:
+            target :size_t
+            return: int
+            build:
+                picker\choose(0U, 1U)
+                pl[1] := 0U
+                pi[1] := 0U
+                pv[1] := draw\range(0LL, 7LL)
+                psfx[1] := 0U
+                need\place(0U, 1U, 1U)
+                size_t: code := 8U + pick\value(2U)
+                if: pair\eval(0U, code, 1U) != 0 || bound\ok(1U, tval) = 0
+                    lit\make(target, 1U)
+                    return: 0
+                put\add(0U, "            ")
+                loc\write(0U, target, 0LL, 1U)
+                put\add(0U, " := ")
+                pair\wpair(0U, code, 1U)
+                put\add(0U, "\n")
+                lv[target] := tval
+                fam[5] := fam[5] + 1U
+                return: 0
+        branch:
+            target :size_t
+            typ :size_t
+            return: int
+            build:
+                picker\choose(0U, typ)
+                picker\choose(1U, typ)
+                need\place(0U, 1U, typ)
+                size_t: cmp := 10U + pick\value(6U)
+                longlong: want := (cast: (longlong) pick\value(2U))
+                if: pair\eval(0U, cmp, 1U) != 0
+                    lit\make(target, typ)
+                    return: 0
+                if: tval != want
+                    cmp := 25U - cmp
+                    if: pair\eval(0U, cmp, 1U) != 0
+                        lit\make(target, typ)
+                        return: 0
+                    if: tval != want
+                        lit\make(target, typ)
+                        return: 0
+                picker\choose(2U, typ)
+                picker\choose(3U, typ)
+                need\place(2U, 3U, typ)
+                size_t: opn := 3U
+                if: typ = 1U
+                    opn := 6U
+                size_t: armcode := pick\value(opn)
+                size_t: computed := 1U
+                if: pair\eval(2U, armcode, 3U) != 0 || bound\ok(typ, tval) = 0
+                    computed := 0U
+                longlong: armval := tval
+                longlong: litval := 0LL
+                longlong: litdead := 0LL
+                if: typ = 1U
+                    litval := draw\range(0LL, 999LL)
+                    litdead := draw\range(0LL, 999LL)
+                else:
+                    litval := draw\range(-999LL, 999LL)
+                    litdead := draw\range(-999LL, 999LL)
+                put\add(0U, "            if: ")
+                term\write(0U, 0U)
+                op\emit(0U, cmp)
+                term\write(0U, 1U)
+                put\add(0U, "\n")
+                put\add(0U, "                ")
+                loc\write(0U, target, 0LL, typ)
+                put\add(0U, " := ")
+                if: want = 1LL
+                    if: computed = 1U
+                        pair\wpair(2U, armcode, 3U)
+                        lv[target] := armval
+                    else:
+                        num\write(0U, litval, typ)
+                        lv[target] := litval
+                else:
+                    num\write(0U, litdead, typ)
+                put\add(0U, "\n")
+                put\add(0U, "            else:\n")
+                put\add(0U, "                ")
+                loc\write(0U, target, 0LL, typ)
+                put\add(0U, " := ")
+                if: want = 0LL
+                    if: computed = 1U
+                        pair\wpair(2U, armcode, 3U)
+                        lv[target] := armval
+                    else:
+                        num\write(0U, litval, typ)
+                        lv[target] := litval
+                else:
+                    num\write(0U, litdead, typ)
+                put\add(0U, "\n")
+                fam[6] := fam[6] + 1U
+                return: 0
+        loop:
+            target :size_t
+            typ :size_t
+            return: int
+            build:
+                size_t: count := 1U + pick\value(4U)
+                size_t: it := 0U
+                size_t: okflag := 1U
+                longlong: current := lv[target]
+                longlong: step := draw\range(1LL, 9LL)
+                while: it < count
+                    pl[0] := 0U
+                    pv[0] := current
+                    psfx[0] := typ
+                    pl[1] := 0U
+                    pv[1] := step
+                    psfx[1] := typ
+                    if: pair\eval(0U, 0U, 1U) != 0 || bound\ok(typ, tval) = 0
+                        okflag := 0U
+                    current := tval
+                    it := it + 1U
+                if: okflag = 0U
+                    lit\make(target, typ)
+                    return: 0
+                put\add(0U, "            c := 0\n")
+                put\add(0U, "            while: c < ")
+                num\write(0U, count, 0U)
+                put\add(0U, "\n")
+                put\add(0U, "                ")
+                loc\write(0U, target, 0LL, typ)
+                put\add(0U, " += ")
+                num\write(0U, step, typ)
+                put\add(0U, "\n")
+                put\add(0U, "                c += 1\n")
+                lv[target] := current
+                fam[7] := fam[7] + 1U
+                return: 0
+        cell:
+            target :size_t
+            return: int
+            build:
+                size_t: idx := pick\value(10U)
+                pl[0] := 0U
+                pv[0] := (cast: (longlong) idx)
+                psfx[0] := 0U
+                pl[1] := 0U
+                pv[1] := 3LL
+                psfx[1] := 0U
+                if: pair\eval(0U, 3U, 1U) != 0
+                    lit\make(target, 0U)
+                    return: 0
+                size_t: ci := (cast: (size_t) tval)
+                if: ci > 3U
+                    lit\make(target, 0U)
+                    return: 0
+                picker\choose(2U, 0U)
+                cells[ci] := pv[2]
+                put\add(0U, "            arr[(")
+                num\write(0U, (cast: (longlong) idx), 0U)
+                put\add(0U, " & 3)] := ")
+                term\write(0U, 2U)
+                put\add(0U, "\n")
+                size_t: idx2 := pick\value(10U)
+                pl[0] := 0U
+                pv[0] := (cast: (longlong) idx2)
+                psfx[0] := 0U
+                pl[1] := 0U
+                pv[1] := 3LL
+                psfx[1] := 0U
+                if: pair\eval(0U, 3U, 1U) != 0
+                    lit\make(target, 0U)
+                    return: 0
+                size_t: ci2 := (cast: (size_t) tval)
+                if: ci2 > 3U
+                    lit\make(target, 0U)
+                    return: 0
+                picker\choose(3U, 0U)
+                pl[0] := 0U
+                pv[0] := cells[ci2]
+                psfx[0] := 0U
+                if: pair\eval(0U, 0U, 3U) != 0 || bound\ok(0U, tval) = 0
+                    lit\make(target, 0U)
+                    return: 0
+                put\add(0U, "            ")
+                loc\write(0U, target, 0LL, 0U)
+                put\add(0U, " := (arr[(")
+                num\write(0U, (cast: (longlong) idx2), 0U)
+                put\add(0U, " & 3)] + ")
+                term\write(0U, 3U)
+                put\add(0U, ")\n")
+                lv[target] := tval
+                fam[8] := fam[8] + 1U
+                return: 0
+        call:
+            target :size_t
+            typ :size_t
+            j :size_t
+            return: int
+            build:
+                if: bound\ok(typ, ret[j]) = 0 || (typ = 1U && ret[j] < 0LL)
+                    lit\make(target, typ)
+                    return: 0
+                put\add(0U, "            ")
+                loc\write(0U, target, 0LL, typ)
+                put\add(0U, " := W")
+                num\write(0U, (cast: (longlong) j), 0U)
+                put\add(0U, "\\run(")
+                num\write(0U, argsa[j], 2U)
+                put\add(0U, ", ")
+                num\write(0U, argsb[j], 2U)
+                put\add(0U, ", bad)\n")
+                lv[target] := ret[j]
+                fam[9] := fam[9] + 1U
+                return: 0
+        statement:
+            target :size_t
+            typ :size_t
+            return: int
+            dispatch:
+                size_t: r := pick\value(100U)
+                if: r < 20U
+                    plain\build(target, typ)
+                    return: 0
+                if: r < 30U
+                    precedence\build(target, typ)
+                    return: 0
+                if: r < 42U
+                    compound\build(target, typ)
+                    return: 0
+                if: r < 52U
+                    divide\build(target, typ)
+                    return: 0
+                if: r < 60U
+                    if: typ = 1U
+                        shift\build(target)
+                        return: 0
+                    plain\build(target, typ)
+                    return: 0
+                if: r < 74U
+                    branch\build(target, typ)
+                    return: 0
+                if: r < 84U
+                    loop\build(target, typ)
+                    return: 0
+                if: r < 92U
+                    if: typ = 0U
+                        cell\build(target)
+                        return: 0
+                    plain\build(target, typ)
+                    return: 0
+                plain\build(target, typ)
+                return: 0
+        body:
+            k :size_t
+            return: int
+            write:
+                size_t: typ := pick\value(3U)
+                mtype[k] := typ
+                argsa[k] := draw\range(-900LL, 900LL)
+                argsb[k] := draw\range(-900LL, 900LL)
+                lv[3] := argsa[k]
+                lv[4] := argsb[k]
+                size_t: i := 0U
+                while: i < 3U
+                    if: typ = 1U
+                        lv[i] := draw\range(0LL, 900LL)
+                    else:
+                        lv[i] := draw\range(-900LL, 900LL)
+                    i := i + 1U
+                put\add(0U, "    W")
+                num\write(0U, (cast: (longlong) k), 0U)
+                put\add(0U, ":\n")
+                put\add(0U, "        a :longlong\n")
+                put\add(0U, "        b :longlong\n")
+                put\add(0U, "        bad :@size_t\n")
+                put\add(0U, "        return: longlong\n")
+                put\add(0U, "        run:\n")
+                put\add(0U, "            p :")
+                decl\write(typ, lv[0], 0U)
+                put\add(0U, "            q :")
+                decl\write(typ, lv[1], 1U)
+                put\add(0U, "            r :")
+                decl\write(typ, lv[2], 2U)
+                put\add(0U, "            c :int 0\n")
+                if: typ = 0U
+                    put\add(0U, "            arr :[4]int\n")
+                    size_t: m := 0U
+                    while: m < 4U
+                        cells[m] := draw\range(-900LL, 900LL)
+                        put\add(0U, "            arr[")
+                        num\write(0U, (cast: (longlong) m), 0U)
+                        put\add(0U, "] := ")
+                        num\write(0U, cells[m], 0U)
+                        put\add(0U, "\n")
+                        m := m + 1U
+                size_t: total := 6U + pick\value(3U)
+                size_t: callpos := total
+                if: k > 1U
+                    callpos := pick\value(total)
+                size_t: s := 0U
+                while: s < total
+                    size_t: tgt := pick\value(3U)
+                    if: s = callpos
+                        call\build(tgt, typ, k - 1U)
+                    else:
+                        statement\dispatch(tgt, typ)
+                    s := s + 1U
+                put\add(0U, "            if: p != ")
+                num\write(0U, lv[0], typ)
+                put\add(0U, " || q != ")
+                num\write(0U, lv[1], typ)
+                put\add(0U, " || r != ")
+                num\write(0U, lv[2], typ)
+                if: typ = 0U
+                    put\add(0U, " || arr[0] != ")
+                    num\write(0U, cells[0], 0U)
+                    put\add(0U, " || arr[1] != ")
+                    num\write(0U, cells[1], 0U)
+                    put\add(0U, " || arr[2] != ")
+                    num\write(0U, cells[2], 0U)
+                    put\add(0U, " || arr[3] != ")
+                    num\write(0U, cells[3], 0U)
+                put\add(0U, "\n")
+                put\add(0U, "                Platform\\text\\line(\"walk random: W")
+                num\write(0U, (cast: (longlong) k), 0U)
+                put\add(0U, " differs\")\n")
+                put\add(0U, "                bad@ := bad@ + 1U\n")
+                put\add(0U, "            return: p\n")
+                ret[k] := lv[0]
+                return: 0
+        decl:
+            typ :size_t
+            value :longlong
+            which :size_t
+            return: int
+            write:
+                if: typ = 1U
+                    put\add(0U, "uint ")
+                    num\write(0U, value, 1U)
+                    put\add(0U, "\n")
+                    return: 0
+                if: typ = 0U
+                    put\add(0U, "int ")
+                    num\write(0U, value, 0U)
+                    put\add(0U, "\n")
+                    return: 0
+                put\add(0U, "longlong ")
+                num\write(0U, value, 2U)
+                put\add(0U, "\n")
+                return: 0
+        entry:
+            return: int
+            write:
+                put\add(2U, "# tests/walk_random.lm2: generated by tests/walk_random_gen.lm2 (helper, 22 December 2026). Do not edit by hand.\n")
+                put\add(2U, "# Change the generator, run it through the shared tool, and commit this output: the translator reads only what is in git.\n")
+                put\add(2U, "# Variant (b) of the walk check: the program computes with places (locals, formals, array cells); every expected number below is a builder value, never the walk's own arithmetic.\n")
+                put\add(2U, "# Two sources of an expected number: (1) by construction: the generator draws the taken branch, the arm of every if and the count of every while before it writes the program; (2) for arithmetic: each operation is folded once by the builder with its numbers as literals (exact, typed where the operands are typed), and the walk computes the same operation with the numbers in places; nothing folds on the walk side.\n")
+                put\add(2U, "# Families by form: F1 one operation (+ - * and & | ^ on uint); F1p two operations without parentheses (precedence); F2 += and -= (uint wraps, C99 6.2.5); F3 while with a counter drawn before the loop (1 to 5 turns); F4 if and else; F5 / and % on int and longlong by a literal divisor of either sign (C99 6.5.5: truncation toward zero); F6 comparisons of one TYPE; F7 << and >> on uint with counts 0 to 7; F8 each method calls the one below it once; F9 Array of int [4] with the index (e & 3); F10 each method checks its final places and prints its name when they differ.\n")
+                put\add(2U, "# Int bound (C99 signed overflow): every int result is below 2^20 in magnitude and every longlong result below 2^30, checked by the builder before the statement is written; the operands of a two-operation form are at most 999 in magnitude, so its intermediate stays in int.\n")
+                put\add(2U, "# Not written by the translator today, so not used here: the postfix x++ (this file writes x += 1); array initializers (the cells are written before they are read); the conditional with locals ?: (not in this file). A form the tool does not write is refused (exit 15) and counted as not written, never as a pass.\n")
+                put\add(2U, "# Third road: when the interpreter comes it runs over the same sources (graph, native, interpreted); this file is not a replacement of the interpreter.\n")
+                put\add(2U, "# walk_random: ten methods, each calling the one below it once; the top one is called here\n")
+                put\add(2U, "WalkRandomCheck:\n")
+                put\add(2U, "    import: @layout\n")
+                put\add(2U, "    return: int\n")
+                put\add(2U, "    run:\n")
+                put\add(2U, "        differs :size_t 0U\n")
+                put\add(2U, "        if: W10\\run(")
+                num\write(2U, argsa[10], 2U)
+                put\add(2U, ", ")
+                num\write(2U, argsb[10], 2U)
+                put\add(2U, ", @differs) != ")
+                num\write(2U, ret[10], 2U)
+                put\add(2U, "\n")
+                put\add(2U, "            differs := differs + 1U\n")
+                put\add(2U, "        if: differs = 0U\n")
+                put\add(2U, "            Platform\\text\\line(\"walk random: 10 methods; every result and final place is its builder value\")\n")
+                put\add(2U, "            return: 0\n")
+                put\add(2U, "        Platform\\text_code\\line(\"walk random: methods that differ\", (cast: (int) differs))\n")
+                put\add(2U, "        return: 1\n")
+                return: 0

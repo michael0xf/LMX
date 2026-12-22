@@ -2284,8 +2284,11 @@ Reader:
                 return: computed()
             if: limit < stop && (text[limit] = ':' || text[limit] = '{' || text[limit] = '\\' || text[limit] = '.' || text[limit] = '@')
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE is a path that goes on in another form")
-            # a path is one expression, as a cast holds its TYPE (`(cast: (@Calls\Host) x)`: the Frame `\` of it)
-            if: limit > past
+            # a path, and a word behind marks `@`, are one expression each, `@`[Model], as a cast holds its TYPE (`(cast: (@Calls\Host) x)`); bare `@`, `@@` are atoms
+            marked :size_t at + 1U
+            while: marked < past && text[marked] = '@'
+                marked := marked + 1U
+            if: limit > past || (marked > at + 1U && marked < past)
                 return: computed()
             # the Frame the colon names: its head is the word `:T`, its body what follows on the line
             head :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at past - at)

@@ -1331,13 +1331,14 @@ structure fields=1
   frame head="const" body=structure fields=1
     frame head="@char" body=structure fields=1
       atom "text"
-== colon_e1_pointer_declaration_and_path_assignment 42 241 0
+== colon_e1_pointer_declaration_and_path_assignment 42 285 0
 pages :@KernelPages
 pages := arena\\pages
 structure fields=2
   frame head="pages" body=structure fields=2
     atom ":"
-    atom "@KernelPages"
+    frame head="@" body=structure fields=1
+      atom "KernelPages"
   frame head=":=" body=structure fields=2
     atom "pages"
     frame head="\" body=structure fields=2

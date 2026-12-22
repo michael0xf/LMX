@@ -97,6 +97,83 @@ ListRows:
             Memory\address\free(buffer)
             return: result
     ---
+    list_column:
+        arena :@KernelArena
+        root :@KernelLmx
+        section :@char
+        table :@char
+        columns :size_t
+        index :size_t
+        column :size_t
+        out :@char
+        capacity :size_t
+        return: int
+        # the value of column `column` of row `index` of the table: its characters copied into out, their count; -1 where the list has no such row; -2 where it does not walk; -3 where the value does not fit
+        read:
+            if: arena = 0 || root = 0
+                Platform\text_code\line("list walk stops at stage" 1)
+                return: -2
+            at_section :int ListRows\list_named\index(arena root section)
+            if: at_section < 0
+                Platform\text_code\line("list walk stops at stage" 2)
+                return: -2
+            section_slots :@@ (cast: (@@) root\storage)
+            section_slot :@@ (section_slots + (cast: (size_t) at_section))
+            section_held :@KernelLmx (cast: (@KernelLmx) section_slot@)
+            at_table :int ListRows\list_named\index(arena section_held table)
+            if: at_table < 0
+                Platform\text_code\line("list walk stops at stage" 3)
+                return: -2
+            table_slots :@@ (cast: (@@) section_held\storage)
+            table_slot :@@ (table_slots + (cast: (size_t) at_table))
+            table_held :@KernelLmx (cast: (@KernelLmx) table_slot@)
+            at_columns :int ListRows\list_named\index(arena table_held "columns")
+            at_rows :int ListRows\list_named\index(arena table_held "rows")
+            if: at_columns < 0 || at_rows < 0
+                Platform\text_code\line("list walk stops at stage" 4)
+                return: -2
+            column_slots :@@ (cast: (@@) table_held\storage)
+            columns_slot :@@ (column_slots + (cast: (size_t) at_columns))
+            columns_held :@KernelLmx (cast: (@KernelLmx) columns_slot@)
+            if: length(columns_held) != columns
+                Platform\text_code\line("list walk stops at stage" 5)
+                return: -2
+            if: columns = 0U
+                Platform\text_code\line("list walk stops at stage" 6)
+                return: -2
+            rows_slots :@@ (cast: (@@) table_held\storage)
+            rows_slot :@@ (rows_slots + (cast: (size_t) at_rows))
+            rows_kind :int ListRows\list_value\kind(arena rows_slot)
+            if: rows_kind = 3
+                return: -1
+            if: rows_kind != 2
+                Platform\text_code\line("list walk stops at stage" 7)
+                return: -2
+            rows_held :@KernelLmx (cast: (@KernelLmx) rows_slot@)
+            total :size_t length(rows_held)
+            if: index >= total
+                return: -1
+            row_slots :@@ (cast: (@@) rows_held\storage)
+            row_slot :@@ (row_slots + (cast: (size_t) index))
+            if: ListRows\list_value\kind(arena row_slot) != 2
+                Platform\text_code\line("list walk stops at stage" 8)
+                return: -2
+            row_held :@KernelLmx (cast: (@KernelLmx) row_slot@)
+            if: length(row_held) != columns
+                Platform\text_code\line("list walk stops at stage" 9)
+                return: -2
+            value_slots :@@ (cast: (@@) row_held\storage)
+            if: column >= columns
+                return: -2
+            column_slot :@@ (value_slots + (cast: (size_t) column))
+            copied :int ListRows\list_value\copy(arena column_slot out capacity)
+            if: copied = -3
+                return: -3
+            if: copied < 0
+                Platform\text_code\line("list walk stops at stage" 10)
+                return: -2
+            return: copied
+    ---
     list_walk:
         arena :@KernelArena
         root :@KernelLmx

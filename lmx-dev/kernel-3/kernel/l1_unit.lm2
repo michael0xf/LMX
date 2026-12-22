@@ -37,6 +37,22 @@ L1Unit:
             Memory\address\free(statics)
             L1Graph\operation_release\release(operations)
             return: 0
+        # the place macro calls the platform's block method (kernel/platform.lm2): a unit that uses a place and holds no such method
+        # is refused here by name, so that no call of an undeclared function reaches the C compiler
+        if: c_uses\tls != 0
+            @KernelLmx: beside := Unit\arena_holder_name_to_ref_lmx\cell_of(arena methods Names\arena_bytes_count\intern(arena "Platform" 8U))
+            if: beside != 0
+                beside := Unit\arena_holder_name_to_ref_lmx\cell_of(arena beside Names\arena_bytes_count\intern(arena "tls_block" 9U))
+            if: beside != 0
+                beside := Unit\arena_holder_name_to_ref_lmx\cell_of(arena beside Names\arena_bytes_count\intern(arena "current" 7U))
+            if: beside = 0
+                if: refused_rule != 0 && refused_rule@ = 0
+                    refused_rule@ := "a unit that uses the thread-local places needs the method Platform\\tls_block\\current beside it"
+                Memory\address\free(head)
+                Memory\address\free(statics)
+                Memory\address\free(functions)
+                L1Graph\operation_release\release(operations)
+                return: 0
         places :@char 0
         if: c_uses\tls != 0
             places := L1Receivers\tls_unit_text(arena := arena, unit := declarations, refused_rule := refused_rule, refused_node := refused_node)

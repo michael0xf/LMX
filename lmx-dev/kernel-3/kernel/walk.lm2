@@ -610,6 +610,10 @@ Walk:
                         colon :@KernelLmx Names\arena_slot\lookup(arena cells)
                         if: colon != 0 && Printer\arena_name_word\equals(arena colon ":") != 0
                             word :@KernelLmx Names\arena_slot\lookup(arena cells + 1U)
+                            if: Records\value\type_of((cast: (@byte) cells[1])) = Types\arena_to_ref_lmx\structure(arena)
+                                marked_word :@KernelLmx Builder\arena_slot_to_ref_lmx\marked(arena cells + 1U)
+                                if: marked_word != 0
+                                    word := marked_word
                             # a view `:@[]@ @S` may replace the address a slot of S holds: S is state
                             if: word != 0 && length(place) = 3U && Printer\arena_name\composite(arena word) != 0
                                 taken_cell :@@ cells + 2U

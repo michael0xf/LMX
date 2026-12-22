@@ -34,7 +34,7 @@ L1UnitCheck:
             declarations :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "fnptr: TlsUnary (input :int) int\ntls:\n    tls_target :TlsUnary 0\n    tls_counter :size_t 0U\n"))
             if: declarations = 0
                 return: 186
-            methods :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "external:\n    return: int\n    p2_tls_invoke:\n        return: c.tls_target(5)\n    p2_tls_discard:\n        c.tls_target(5)\n        return: 0\n    p2_tls_address_stable:\n        address :@TlsUnary @c.tls_target\n        return: address = @c.tls_target\n"))
+            methods :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "external:\n    return: int\n    p2_tls_invoke:\n        return: c.tls_target(5)\n    p2_tls_discard:\n        c.tls_target(5)\n        return: 0\n    p2_tls_address_stable:\n        address :@TlsUnary @c.tls_target\n        return: address = @c.tls_target\nPlatform:\n    tls_block:\n        return: @\n        current:\n            return: 0\n"))
             if: methods = 0
                 return: 187
             detail :@char 0
@@ -126,13 +126,21 @@ L1UnitCheck:
             if: same\run(unused_tls unit_text) != 0
                 return: 181
             Memory\address\free(unused_tls)
-            tls_methods :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "external:\n    return: size_t\n    tls_probe:\n        c.tls_counter := 11U,\n        address :@size_t @c.tls_counter\n        return: c.tls_counter + address@\n"))
+            tls_methods :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "external:\n    return: size_t\n    tls_probe:\n        c.tls_counter := 11U,\n        address :@size_t @c.tls_counter\n        return: c.tls_counter + address@\nPlatform:\n    tls_block:\n        return: @\n        current:\n            return: 0\n"))
             if: tls_methods = 0
                 return: 182
             used_tls :@char L1Unit\write(arena := arena, declarations := tls_declarations, methods := tls_methods, source := "unit.lm2")
             if: used_tls = 0 || c.strstr(used_tls "LMX_TLS_PLACE(tls_counter) = 11") = 0 || c.strstr(used_tls "&LMX_TLS_PLACE(tls_counter)") = 0 || c.strstr(used_tls "return LMX_TLS_PLACE(tls_counter)") = 0
                 return: 183
             Memory\address\free(used_tls)
+            # without the platform's block method the unit is refused by name: nothing calls an undeclared function
+            alone :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "external:\n    return: size_t\n    tls_alone:\n        return: c.tls_counter\n"))
+            if: alone = 0
+                return: 196
+            lone_rule :@char 0
+            lone_text :@char L1Unit\write(arena := arena, declarations := tls_declarations, methods := alone, source := "unit.lm2", refused_rule := @lone_rule)
+            if: lone_text != 0 || lone_rule = 0 || c.strstr(lone_rule "needs the method Platform\\tls_block\\current beside it") = 0
+                return: 197
             # the atomic doors as a unit of its own carries them: the doors' record in a prototype group of the
             # declarations, the call spelled as the door itself (the generic ABI; the order constants are their numbers)
             atomic_declarations :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "include: \"<stdio.h>\"\nprototype:\n    __atomic_store:\n        size :size_t\n        place :@\n        value :@\n        order :int\n"))

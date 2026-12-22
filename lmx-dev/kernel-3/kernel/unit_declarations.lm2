@@ -49,7 +49,10 @@ UnitDeclarations:
                         shape :@KernelLmx (cast: (@KernelLmx) fields[field - 1U])
                         if: length(shape) < 2U
                             return: 2
-                        written :@KernelLmx WalkText\arena_slot_to_lmx\item(arena (cast: (@@) shape\storage) + 1U)
+                        # a TYPE `@Model` is kept as the Frame `@`[Model], whose word a head reader gives back; alone it would be written `@: Model`
+                        written :@KernelLmx Builder\arena_slot_to_ref_lmx\marked(arena (cast: (@@) shape\storage) + 1U)
+                        if: written = 0
+                            written := WalkText\arena_slot_to_lmx\item(arena (cast: (@@) shape\storage) + 1U)
                         if: written = 0
                             return: 1
                         stop :size_t length(written)

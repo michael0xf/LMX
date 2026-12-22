@@ -140,3 +140,8 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
   is not written yet. The Writer writes the Structure named `#` alone as a call. Own cases: three. The walk's passing over disabled fields is not here (Sonnet).
 - `#a[i]: 1` heads `#a[i]` (the stream's off_composite). The lead's word: the stream's off_after_atom is the `+` Frame over `y` and `1` (one parser reads
   the contents as anywhere, :632); the three loose fields were the former parser's.
+
+## V7: the occurrence selector in a step of a path (LMX_grammar :1095)
+
+- `S\(number)field` is one composite step, the group and the word, with its call or its colon (record 774 moved to the oracle's tree). An index behind such a step is
+  not written yet. Own cases: four.

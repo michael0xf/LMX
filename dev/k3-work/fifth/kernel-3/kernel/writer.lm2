@@ -371,8 +371,9 @@ Writer:
             parts :@@ (cast: (@@) name\storage)
             if: length(name) = 0U
                 return: 0
+            # (a counted step of a path, the group and a word, is read as a call too: `a\(i)b(c)`)
             if: Printer\arena_place\field(arena parts) = Printer\field\group
-                return: 1
+                return: (cast: (int) (length(name) = 1U))
             return: (cast: (int) (length(name) > 1U && Printer\arena_place\field(arena parts) = Printer\field\atom && Printer\arena_place\field(arena parts + (length(name) - 1U)) = Printer\field\square))
     ---
     state_form_at:

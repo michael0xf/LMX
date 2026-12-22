@@ -127,7 +127,8 @@ GraphTransfer:
         ---
     # The description a copy takes in the destination (TYPES-OF-AN-ARENA-20261222 section 5; html/LMX_semantics, restoration in another context «finds or creates shared canonical type
     # descriptions and relocates the references to them»): a prepared one and one that the destination holds are kept by address; any other is found or made in the destination,
-    # its target first, since two rows are equal only where their targets are one address. A computed one (a template, a counted depth or rank) belongs to its frame and is kept
+    # its target first, since two rows are equal only where their targets are one address. A computed one (a template, a counted depth or rank) is kept by address as before: its
+    # template names a slot inside a Structure, which the copy does not follow, so it must not outlive its source (open: a copy of it as an ordinary Structure)
     context_description:
         context :@KernelLmx
         description :@KernelLmx
@@ -351,7 +352,12 @@ GraphTransfer:
                             (fields\error)@ := 1
                             return: 0
                         into[index] := child
-                        named :@KernelLmx Names\arena_slot\lookup(owner @from[index])
+                        # a lookup makes the address table of an arena that has none: only the Thread's own arena is written so
+                        named :@KernelLmx 0
+                        if: owner = source_arena && (fields\external)@ = 0
+                            named := Names\arena_slot\lookup(owner @from[index])
+                        else:
+                            named := Names\arena_slot\held(owner @from[index])
                         if: named != 0
                             carried :@KernelLmx context_named\carry(session named)
                             if: carried = 0 || Names\arena_slot_record\bind(destination, @into[index], carried) != 0

@@ -1544,7 +1544,7 @@ Types:
         # or, where they lack it, in the rows of the derived arena that needs it (dev/k3-actors/fable/TYPES-OF-AN-ARENA-20261222.md, section 5)
         # A RECIPE describes a written computed head, carries a marker and is never found by key.
         # A per-execution LOCAL descriptor lives in an execution arena, not canonical rows.
-        # Read only: return the existing shared row for this key, or 0.
+        # Read only: the description the arena holds for this key, of the prepared rows or else of its own, or 0.
         find:
             if: arena = 0 || arena\ready = 0 || template != 0 || requirements != 0 || rank != 0
                 return: 0
@@ -1552,14 +1552,16 @@ Types:
             if: canonical = 0 || canonical\root = 0
                 return: 0
             roots :@KernelRootFields (cast: (@KernelRootFields) canonical\root\storage)
-            if: roots\type_rows = 0
-                return: 0
-            row :@KernelLmx (cast: (@KernelLmx) (roots\type_rows)@)
+            row :@KernelLmx 0
+            if: roots\type_rows != 0
+                row := (cast: (@KernelLmx) (roots\type_rows)@)
             while: row != 0
                 link :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
                 if: item_to_int\matches(link\value) != 0
                     return: link\value
                 row := (cast: (@KernelLmx) (link\next)@)
+            if: arena != canonical
+                return: Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\made_here(arena family bytes alignment target shape requirements template rank)
             return: 0
         # the row of arena's OWN rows for this key, or 0: the prepared rows are not asked (an attach asks the accepting arena what it made itself)
         made_here:

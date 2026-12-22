@@ -20,9 +20,22 @@
             if: scratch = 0
                 return: status\invalid
             plan :@KernelRelocation (cast: (@KernelRelocation) Arena\arena_count_alignment\allocate(scratch sizeof(KernelRelocation) sys.alignof(KernelRelocation)))
-            if: plan = 0 || Ownership\destination_source_scratch_plan_to_int\pairs(destination source scratch plan) != 0 || Ownership\destination_source_scratch_plan_handed_count_to_int\words(destination source scratch plan handed count) != 0
+            if: plan = 0
                 Arena\arena\release(scratch)
                 return: status\invalid
+            plan\kept := Collection\arena_set\create(scratch)
+            plan\again := 1
+            # A SEALED CHUNK IS NEVER WRITTEN: an independent immutable branch may be held by other Threads (a copy shares it, graph_transfer), so a description that a sealed record
+            # names keeps its row and gets no pair; that may take pairs from the descriptions over it, so the plan is made again until nothing more is kept. A kept row is a second
+            # description of one TYPE in the accepting arena: `find` answers the accepted one, which stands first, and a value of the sealed record compares unequal by address with an
+            # equal TYPE made there, as it does where another arena's immutable data is read in place with no attach. It spreads upward: a description over a kept one has no equal, since
+            # its target differs by address
+            while: plan\again != 0
+                plan\again := 0
+                if: plan\kept = 0 || Ownership\destination_source_scratch_plan_to_int\pairs(destination source scratch plan) != 0 || Ownership\destination_source_scratch_plan_handed_count_to_int\words(destination source scratch plan handed count) != 0
+                    Arena\arena\release(scratch)
+                    return: status\invalid
+            # `apply` writes the source before the splice: the splice cannot refuse after the preflight (its one fallible step, the release of the source's activation context, was asked there)
             Ownership\destination_source_scratch_plan_to_int\apply(destination source scratch plan)
             Arena\arena\release(scratch)
             return: Ownership\destination_source_to_int\splice(destination source)
@@ -67,6 +80,7 @@
                 if: Ownership\destination_source_scratch_plan_value_to_int\record(destination source scratch plan value) != 0
                     return: 1
             roots :@KernelRootFields (cast: (@KernelRootFields) source\root\storage)
+            plan\sealed := 0
             row :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
             pass :int 0
             while: pass < 2
@@ -91,9 +105,13 @@
         slot :@@
         return: int
         word:
-            if: slot != 0 && Ownership\plan_value_to_ref\stands(plan slot@) != 0
-                return: Collection\arena_set_value\add(scratch plan\words (cast: (@) slot))
-            return: 0
+            if: slot = 0 || Ownership\plan_value_to_ref\stands(plan slot@) = 0
+                return: 0
+            if: plan\sealed != 0
+                if: Collection\set_value\contains(plan\kept slot@) = 0
+                    plan\again := 1
+                return: Collection\arena_set_value\add(scratch plan\kept slot@)
+            return: Collection\arena_set_value\add(scratch plan\words (cast: (@) slot))
     ---
     destination_source_scratch_plan_value_to_int:
         @KernelArena: destination source scratch
@@ -101,6 +119,12 @@
         value :@byte
         return: int
         record:
+            plan\sealed := 0
+            chunk :@KernelChunk source\eternal_first
+            while: chunk != 0
+                if: (cast: (uintptr_t) value) >= (cast: (uintptr_t) chunk\bytes) && (cast: (uintptr_t) value) < (cast: (uintptr_t) chunk\bytes) + chunk\used
+                    plan\sealed := 1
+                chunk := chunk\next
             prefix :@@ (cast: (@@) (value - sizeof(@)))
             if: Ownership\destination_source_scratch_plan_slot_to_int\word(destination source scratch plan prefix) != 0
                 return: 1
@@ -158,7 +182,7 @@
                 at := at - 1U
                 item :@KernelLmx (cast: (@KernelLmx) items[at])
                 described :@KernelTypeFields (cast: (@KernelTypeFields) item\storage)
-                if: (described\template)@ != 0 || (described\requirements)@ != 0 || (described\rank)@ != 0
+                if: (described\template)@ != 0 || (described\requirements)@ != 0 || (described\rank)@ != 0 || Collection\set_value\contains(plan\kept (cast: (@) item)) != 0
                     continue
                 target :@ (described\target)@
                 mapped :@ Ownership\plan_value_to_ref\stands(plan target)
@@ -170,7 +194,8 @@
                     plan\into[plan\pairs] := (cast: (@) equal)
                     plan\pairs := plan\pairs + 1U
             return: 0
-        # the plan written: the dropped rows leave the source's list, the words are relocated, and the rows that stay join the destination's
+        # the plan written: the dropped rows leave the source's list, the words are relocated, and the rows that stay join the destination's at the TAIL: `find` and a later attach take
+        # the first row of a key, so the accepted description stands before a kept duplicate of it, and the order is relied on
         apply:
             roots :@KernelRootFields (cast: (@KernelRootFields) source\root\storage)
             row :@KernelLmx (cast: (@KernelLmx) (roots\type_rows)@)

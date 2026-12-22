@@ -84,6 +84,9 @@ ExtentsCheck:
                     type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena Names\arena_slot\lookup(arena block) @status 0 0)
                     # a case that expects a refusal (`refused…` first): the Builder's status for the head is the refusal, E18 (an extent that is never given a value: `[1 / 0]`) or E20 (a negative one: `[0 - 1]`)
                     wants_refusal :int (cast: (int) (expected_bytes >= 7U && Memory\left_right_count\compare(expected "refused" 7U) = 0))
+                    # a case whose extent is an expression known at runtime (LMX_semantics 12.1.2: a call, a variable or a user operator) has no static
+                    # TYPE: the Builder keeps the expression in its Structure, and the expected text says `<runtime>` (moved by 12.1.2)
+                    wants_runtime :int ExtentsCheck\expected_bytes_text\runtime(expected expected_bytes written)
                     if: written = 0
                         Platform\text\line("  red: memory is short")
                     else:
@@ -99,8 +102,11 @@ ExtentsCheck:
                             Platform\text\line("  red: the Builder refuses the head of the declared place")
                          else:
                             if: type = 0
-                                Platform\text\line(name)
-                                Platform\text\line("  red: the head is no TYPE of an Array that the Builder knows (an extent it left as written)")
+                                if: wants_runtime != 0
+                                    outcome := 0
+                                else:
+                                    Platform\text\line(name)
+                                    Platform\text\line("  red: the head is no TYPE of an Array that the Builder knows (an extent it left as written)")
                             else:
                                 if: ExtentsCheck\arena_type_text\render(arena type written) != 0
                                     Platform\text\line(name)
@@ -198,5 +204,13 @@ ExtentsCheck:
             while: stop < bytes && expected[stop] != '>'
                 stop := stop + 1U
             return: (cast: (int) (stop - at = written\used && Memory\left_right_count\compare(expected + at written\bytes written\used) = 0))
+        # whether the expected text says `<runtime>`: an extent that is an expression known at runtime has no static TYPE (LMX_semantics 12.1.2)
+        runtime:
+            at :size_t 0U
+            while: at + 8U < bytes
+                if: expected[at] = '<' && Memory\left_right_count\compare(expected + at + 1U "runtime>" 8U) = 0
+                    return: 1
+                at := at + 1U
+            return: 0
     ---
 ---

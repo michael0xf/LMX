@@ -227,8 +227,9 @@ ParserOutputCheck:
             # a spaced sign opens no declaration: `@ x` is two fields, the sign and the name
             if: sample_graph\matches(arena "spaced" "@ x\n" "structure fields=2\n  atom \"@\"\n  atom \"x\"\n") = 0
                 return: 86
-            # the head with a square, `:@[2]q`, is not written yet: the Reader refuses it with code 99 and gives no graph (not a declaration of the four)
-            if: sample_refused\matches(arena "square head" "r :@[2]q\n" 99) = 0
+            # the head with a square, `:@[2]q`, is a composite head: a Structure of its parts, whose square holds an expression, so the square keeps
+            # what is glued behind it as its last atom, `]q` (LMX_grammar 5.2-5.3; as parser-set-reference records 210, 239 and 284)
+            if: sample_graph\matches(arena "square head" "r :@[2]q\n" "structure fields=1\n  frame head=\"r\" body=structure fields=2\n    atom \":@\"\n    Square structure fields=2\n      atom \"2\"\n      atom \"]q\"\n") = 0
                 return: 89
             return: 0
         # when a declaration of a system TYPE is its record, and when it stays a tree

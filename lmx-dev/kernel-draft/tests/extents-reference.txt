@@ -745,7 +745,7 @@ probe:
     run:
         sk12
 list code
-  sk12<[11]int>
+  sk12<runtime>
 == extent_of_an_overflowing_sum 603 146
 Rec:
     m :int 1

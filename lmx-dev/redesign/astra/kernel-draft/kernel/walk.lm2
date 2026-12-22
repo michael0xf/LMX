@@ -367,41 +367,67 @@ Walk:
                 return: 1
             return: 0
     ---
-    state_record_to_int:
+    state_type_to_int:
         state :@WalkState
-        cell :@@
+        type :@KernelLmx
         return: int
-        # 1 where the record at cell holds a pointer to a Structure of the source that holds data and is no record of a layout registry: no typedef of the unit declares such a name
-        undeclared_pointer:
+        # 1 where the TYPE is a run of pointers to a Structure of the source that holds data: no record of a layout registry and no shape of a signature
+        bare:
             arena :@KernelArena state\arena
-            held_type :@KernelLmx 0
-            if: Printer\arena_place\field(arena cell) = Printer\field\record
-                held_type := WalkText\arena_slot_to_lmx\recorded(arena cell)
-            else:
-                # a declaration kept without a value: its TYPE is the head, read as the search of a name reads it
-                declared :@KernelLmx 0
-                head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena cell @declared)
-                if: head = 0
-                    return: 0
-                status :int 0
-                held_type := Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0 Walk\state_head_to_ref_lmx\base(state head))
-                if: held_type = 0 && status = 0
-                    held_type := Walk\state_head_to_ref_lmx\pointed(state head)
-                if: status != 0
-                    return: 0
+            current :@KernelLmx type
             depth :size_t 0U
-            while: held_type != 0 && Walk\arena_type_to_int\pointer(arena held_type) != 0
-                held_type := Walk\arena_type_to_ref_lmx\target(arena held_type)
+            while: current != 0 && Walk\arena_type_to_int\pointer(arena current) != 0
+                current := Walk\arena_type_to_ref_lmx\target(arena current)
                 depth := depth + 1U
-            if: depth = 0U || held_type = 0 || Walk\arena_type_to_int\structure(arena held_type) = 0
+            if: depth = 0U || current = 0 || Walk\arena_type_to_int\structure(arena current) = 0
                 return: 0
-            owner :@KernelLmx (cast: (@KernelLmx) ((cast: (@KernelTypeFields) held_type\storage)\target)@)
+            owner :@KernelLmx (cast: (@KernelLmx) ((cast: (@KernelTypeFields) current\storage)\target)@)
             if: owner = 0 || owner\parent = 0 || Walk\state_group_to_int\declares_result(state owner) != 0
                 return: 0
             above :@KernelLmx Names\arena_address\lookup(arena (cast: (@) owner\parent))
             if: above != 0 && Printer\arena_name_word\equals(arena above "layout") != 0
                 return: 0
             return: 1
+    ---
+    state_head_type_to_int:
+        state :@WalkState
+        head :@KernelLmx
+        return: int
+        # 1 where the head of a declaration writes such a TYPE: by the Structure it points to, or through an alias of a Structure (`S :: @Shape` where Shape holds data: C has no name S)
+        head:
+            arena :@KernelArena state\arena
+            if: head = 0
+                return: 0
+            status :int 0
+            type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0 Walk\state_head_to_ref_lmx\base(state head))
+            if: status != 0
+                return: 0
+            if: type = 0
+                type := Walk\state_head_to_ref_lmx\pointed(state head)
+            if: type != 0
+                return: Walk\state_type_to_int\bare(state type)
+            ats :size_t Builder\word\ats(head)
+            if: ats = 0U || ats >= length(head) || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            word :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) head\storage) + ats length(head) - ats)
+            if: word = 0 || Walk\state_name_to_ref_lmx\aliased(state word) = 0 || Walk\state_name_to_ref_lmx\signature(state word) != 0
+                return: 0
+            return: 1
+    ---
+    state_record_to_int:
+        state :@WalkState
+        cell :@@
+        return: int
+        # 1 where the record or kept declaration at cell holds a pointer to a Structure of the source that holds data and is no record of a layout registry: no typedef of the unit declares such a name
+        undeclared_pointer:
+            arena :@KernelArena state\arena
+            if: Printer\arena_place\field(arena cell) = Printer\field\record
+                return: Walk\state_type_to_int\bare(state WalkText\arena_slot_to_lmx\recorded(arena cell))
+            declared :@KernelLmx 0
+            head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena cell @declared)
+            if: head = 0
+                return: 0
+            return: Walk\state_head_type_to_int\head(state head)
     ---
     state_form_to_int:
         state :@WalkState
@@ -1997,6 +2023,9 @@ Walk:
                 return: Walk\state_form_to_int\note(state "local_is_a_word")
             # a declaration of an Array of the language (`source :[]int [1 2 3]`, `d :[]int`): the head classifies as the TYPE of the Array, and the local is made by the library (array_local)
             array_status :int 0
+            if: Walk\state_head_type_to_int\head(state head) != 0
+                state\wanted := declared_name
+                return: Walk\state_form_to_int\note(state "a local that points to a Structure of the source")
             structure_node :@KernelLmx Walk\state_head_to_ref_lmx\base(state head)
             array_type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head @array_status 0 0 structure_node)
             if: array_type != 0 && array_status = 0

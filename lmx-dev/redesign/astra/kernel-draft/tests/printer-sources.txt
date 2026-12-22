@@ -265,3 +265,13 @@
 == ((a)): c
 == (a := b): x
 == (a + 1): x
+== arr[i]: x
+== int[]: values
+== a[i][j]: x
+== stack\items[i]: x
+== f(arr[i]: x, y)
+== k := v[i]: w
+== f(c[1]: a, d[2]: b)
+== x[a + 1]: y
+== f(x[a ? 1 : 2]: b)
+== w[f(x)]: 2

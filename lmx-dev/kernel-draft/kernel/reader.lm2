@@ -2357,6 +2357,12 @@ Reader:
                 if: Reader\state_at_past_to_int\word(state at core) != 0
                     return: 1
                 return: Reader\state_at_past_to_int\suffixes(state core past)
+            # a word and its indexes with a colon glued behind them are the complete head of a Frame (LMX_grammar :343-345: «The complete head is preserved»), outside square
+            # brackets, where a colon is an atom
+            if: past < stop && number = 0 && text[past] = '[' && state\open\ops\ask_count = 0U && !(state\open\kind = Reader\kind\bracket && state\open\closer = ']')
+                indexed :size_t Reader\state_at_stop_to_size_t\indexes(state past stop)
+                if: indexed < stop && text[indexed] = ':' && (indexed + 1U >= stop || (text[indexed + 1U] != ':' && text[indexed + 1U] != '='))
+                    return: Reader\state_at_past_to_int\headed(state at indexed)
             if: past < stop && number = 0 && (text[past] = '(' || text[past] = '[')
                 return: Reader\state_at_past_to_int\bracketed(state at past)
             if: past < stop && text[past] = ':' && (past + 1U >= stop || (text[past + 1U] != ':' && text[past + 1U] != '='))
@@ -2658,6 +2664,15 @@ Reader:
         state :@ReadState
         size_t: at stop
         return: size_t
+        # the end of the run of square brackets glued one behind another from `at`
+        indexes:
+            j :size_t at
+            while: j < stop && state\text[j] = '['
+                shut :size_t Reader\state_at_stop_to_size_t\closer(state j stop)
+                if: shut >= stop
+                    return: j
+                j := shut + 1U
+            return: j
         # the index of the `]` or `)` that closes the bracket at `at`, counting the square, parenthesis and brace pairs inside it, on its line; `stop` where none closes
         closer:
             text :@char state\text

@@ -23,7 +23,7 @@ Writer:
         assigned :int 6
         # a single declaration: the name, the head of its TYPE (its word, its parts, or its word and the \ and the steps of a path), then what follows on the line
         declaration :int 7
-        # a Frame headed by a group that does not stand alone: the head, a colon and its cells on the line
+        # a Frame whose head is read before a colon only, where it does not stand alone: the head, a colon and its cells on the line
         grouped :int 8
     # the use of an operation, as Operations list_node_to_int usage tells it
     use:
@@ -229,7 +229,7 @@ Writer:
                     if: state\walk\kind = Printer\field\skip || Printer\arena_place\field(state\page\arena cells + (at - 1U)) = Printer\field\skip
                         # a skip is an empty cell between two separators: the one before it ends the cell before, the one after it is its own
                         Printer\state_word\write(state\page ",")
-                    if: Writer\arena_slot_to_int\group_headed(state\page\arena cells + (at - 1U)) != 0
+                    if: Writer\arena_slot_to_int\colon_headed(state\page\arena cells + (at - 1U)) != 0
                         Printer\state_word\write(state\page ";")
                     Printer\state\space(state\page)
                 return
@@ -349,10 +349,10 @@ Writer:
         form :@WriterForm
         at :size_t
         return: @char
-        # the separator after the cell before at: a comma, or a semicolon where that cell is a short form that a group heads
+        # the separator after the cell before at: a comma, or a semicolon where that cell is such a short form
         between:
             cells :@@ (cast: (@@) form\node\storage)
-            if: Writer\arena_slot_to_int\group_headed(state\page\arena cells + (at - 1U)) != 0
+            if: Writer\arena_slot_to_int\colon_headed(state\page\arena cells + (at - 1U)) != 0
                 return: ";"
             return: ","
     ---
@@ -360,15 +360,20 @@ Writer:
         arena :@KernelArena
         slot :@@
         return: int
-        # whether the cell at slot is a Frame whose head begins with a group: the head is composite, its first part a group
-        group_headed:
+        # whether the cell at slot is a Frame whose head is read before a colon only: a composite head that begins with a group (LMX_grammar :497), or a word with its
+        # indexes (:343-345)
+        colon_headed:
             if: Printer\arena_place\field(arena slot) != Printer\field\frame
                 return: 0
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
             if: name = 0 || Printer\arena_name\composite(arena name) = 0
                 return: 0
             parts :@@ (cast: (@@) name\storage)
-            return: (cast: (int) (length(name) != 0U && Printer\arena_place\field(arena parts) = Printer\field\group))
+            if: length(name) = 0U
+                return: 0
+            if: Printer\arena_place\field(arena parts) = Printer\field\group
+                return: 1
+            return: (cast: (int) (length(name) > 1U && Printer\arena_place\field(arena parts) = Printer\field\atom && Printer\arena_place\field(arena parts + (length(name) - 1U)) = Printer\field\square))
     ---
     state_form_at:
         state :@WriterState
@@ -516,8 +521,8 @@ Writer:
             if: form\role = 0
                 state\page\failed := Writer\failure\kind + kind
                 return
-            # a group is a head before a colon only: such a Frame is never written as a call
-            if: (form\role = Writer\role\call || form\role = Writer\role\assigned) && Writer\arena_slot_to_int\group_headed(arena slot) != 0
+            # such a head is read before a colon only: its Frame is never written as a call
+            if: (form\role = Writer\role\call || form\role = Writer\role\assigned) && Writer\arena_slot_to_int\colon_headed(arena slot) != 0
                 form\role := Writer\role\grouped
             # a call with a depth is written as a call: its short forms take no depth dot
             if: form\depth != 0 && (form\role = Writer\role\head || form\role = Writer\role\assigned)

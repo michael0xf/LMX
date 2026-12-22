@@ -21,6 +21,7 @@ ADVICE = {
     "cancelled": ("LMX-DEV CANCELLED", "The owned job was cancelled. The receipt records the operation's last state."),
     "stale": ("LMX-DEV INPUTS CHANGED", "Repeat the check once on the intended inputs after the changes are settled."),
     "requestError": ("LMX-DEV REQUEST ERROR", "Correct the request using the diagnostic."),
+    "notTranslated": ("LMX-DEV NOT TRANSLATED", "The note names a rule's refusal or a form not written yet; read it at its place."),
 }
 
 
@@ -41,6 +42,8 @@ def category(payload: dict) -> str | None:
         return "requestError"
     if result in ("rejected", "refused"):  # a source the producer refused: the parser and the tool answer «refused»
         return "sourceRejected"
+    if result == "notTranslated":
+        return "notTranslated"
     if execution == "unavailable":
         return "notRun"
     if execution == "protocolError":

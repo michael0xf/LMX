@@ -4,8 +4,9 @@ The one command of the tool (recipe, folder of the components, program file, fol
 prepare_case.sh makes; nothing of the checked source is compiled or run. Static and translate are one run, because the tool calls
 sys.compile once: static keeps no C, translate keeps the C, the text and the list of the sources in the folder of the run. The
 tool is the seed's (tool_check_wsl.sh). The verdict is the tool's exit, never the presence of a C file: 0 passed; 9 the parser
-refused (file and line; a form the Reader does not write yet is unavailable, not a refusal); 11 the operator refused (the rule and
-the place); every other exit is notRun with the tool's own line.
+refused (file and line; a form the Reader does not write yet is unavailable, not a refusal); 11 is notTranslated, with the note's
+name and its place: the translator does not take the text, and its note does not say whether a rule refuses it or the form is not
+written yet (a returned local is legal and still 11); every other exit is notRun with the tool's own line.
 The temporary Python bootstrap stays reachable by closure="python-bootstrap" until it leaves.
 """
 from __future__ import annotations
@@ -29,6 +30,8 @@ SUFFIXES = (".lm2", ".lm3", ".lmx")
 TIMEOUT = 960.0
 PLACE = re.compile(r"^(.*?):(\d+): (.*)$")
 TOOL_EXIT = re.compile(r"^tool: exit (\d+)")
+NOTE = "a form is not written yet: "  # how the tool words every note of the walk, a rule's refusal among them (kernel/walk.lm2)
+NOT_TRANSLATED = "the translator does not take this: a rule's refusal or a form not written yet, the note does not say which"
 
 
 def selected(root: Path, operation: str, file: str | None, closure: str) -> bool:
@@ -58,6 +61,10 @@ def diagnostics(text: str, told: int, root: Path, source: Path, entry: str) -> l
         place = PLACE.match(line) if told == 9 else None
         if place:
             found.append({"file": named(place.group(1)), "line": int(place.group(2)), "message": place.group(3)})
+        elif told == 11 and line.startswith(NOTE):
+            found.append({"note": line[len(NOTE):], "message": line})
+        elif told == 11 and found and "note" in found[-1] and "place" not in found[-1] and line.startswith(("in ", "at ")):
+            found[-1]["place"] = line  # where the note stands, as the tool says it
         else:
             found.append({"message": line})
     return found[:50]
@@ -165,13 +172,17 @@ def answer(result: dict, code: int, run_dir: Path, root: Path, source: Path, ent
         if phase == "translate":
             result["artifacts"] = {str(run_dir / name): sha(run_dir / name)
                                    for name in ("output.c", "output.lmx", "closure.txt")}
-    elif tool_exit in (9, 11):
+    elif tool_exit == 9:
         found = diagnostics(said, tool_exit, root, source, entry)
-        if tool_exit == 9 and any(entry.get("message", "").startswith("form not written yet") for entry in found):
+        if any(entry.get("message", "").startswith("form not written yet") for entry in found):
             # the Reader's code 99: the text is not called wrong because the Reader is not finished
             result.update(execution="unavailable", result="notRun", message=native_syntax.NOT_WRITTEN, diagnostics=found)
         else:
             result.update(result="refused", diagnostics=found)
+    elif tool_exit == 11:
+        # neither a refusal (legal text may stand here) nor unavailable (a real error may): its own status, never passed
+        result.update(result="notTranslated", message=NOT_TRANSLATED,
+                      diagnostics=diagnostics(said, tool_exit, root, source, entry))
     else:
         lines = [line for line in said.split("\n") if line.strip()]
         result.update(result="notRun", message=" / ".join(lines[:3])[:600] or f"the tool ended with {tool_exit} and said nothing")

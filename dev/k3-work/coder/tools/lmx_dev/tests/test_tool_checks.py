@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from tools.lmx_dev import tool_checks
+from tools.lmx_dev import incidents, tool_checks
 from tools.lmx_dev.runner import Runner
 from tools.lmx_dev.tests.test_native_syntax import write
 
@@ -64,8 +64,12 @@ class ToolCase(unittest.TestCase):
         waiting = self.answer(9, "test/sample.lm2:2: form not written yet: a sign of no width\ntool: exit 9\n")
         self.assertEqual((waiting["execution"], waiting["result"], waiting["diagnostics"][0]["file"]),
                          ("unavailable", "notRun", "lmx-dev/kernel-3/tests/sample.lm2"))
-        walk = self.answer(11, "a rule\nin Sample\\run\ntool: exit 11\n")
-        self.assertEqual((walk["result"], [entry["message"] for entry in walk["diagnostics"]]), ("refused", ["a rule", "in Sample\\run"]))
+        walk = self.answer(11, "a form is not written yet: return_local_address return\nin Sample\\run\nthe unit is refused\ntool: exit 11\n")
+        self.assertEqual((walk["execution"], walk["result"], walk["message"]), ("completed", "notTranslated", tool_checks.NOT_TRANSLATED))
+        self.assertEqual(walk["diagnostics"], [
+            {"note": "return_local_address return", "place": "in Sample\\run",
+             "message": "a form is not written yet: return_local_address return"}, {"message": "the unit is refused"}])
+        self.assertEqual(incidents.category(walk), "notTranslated")
         for tool_exit, line in ((7, "the recipe names an executed check"), (13, "tool: the graph of the program has no spelling")):
             other = self.answer(tool_exit, f"{line}\ntool: exit {tool_exit}\n")
             self.assertEqual((other["result"], other["execution"]), ("notRun", "completed"), other)

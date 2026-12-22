@@ -64,7 +64,7 @@ class ToolCase(unittest.TestCase):
         waiting = self.answer(9, "test/sample.lm2:2: form not written yet: a sign of no width\ntool: exit 9\n")
         self.assertEqual((waiting["execution"], waiting["result"], waiting["diagnostics"][0]["file"]),
                          ("unavailable", "notRun", "lmx-dev/kernel-3/tests/sample.lm2"))
-        walk = self.answer(11, "a form is not written yet: return_local_address return\nin Sample\\run\nthe unit is refused\ntool: exit 11\n")
+        walk = self.answer(15, "a form is not written yet: return_local_address return\nin Sample\\run\nthe unit is refused\ntool: exit 11\n")
         self.assertEqual((walk["execution"], walk["result"], walk["message"]), ("completed", "notTranslated", tool_checks.NOT_TRANSLATED))
         self.assertEqual(walk["diagnostics"], [
             {"note": "return_local_address return", "place": "in Sample\\run",

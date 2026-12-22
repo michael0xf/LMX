@@ -13,8 +13,8 @@
 #   sh tools/k3_work.sh base AGENT        the commit the checkout starts from
 #   sh tools/k3_work.sh files AGENT       the files of the agents' folders and where each lands
 #
-# WHAT THE CHECKOUT HOLDS: the commit named by the agent — the first line of dev/k3-work/AGENT/BASE (`main`: origin/main) — of four
-# parts of the tree: lmx-dev/kernel-3, seed, tools/lmx_dev and tools/k3_work.sh, about 10 MB; and the files of
+# WHAT THE CHECKOUT HOLDS: the commit named by the agent — the first line of dev/k3-work/AGENT/BASE (`main`: origin/main) — of these
+# parts of the tree: lmx-dev/kernel-3, seed, tools/lmx_dev, tools/k3_work.sh and the author's two books that tests/doc_examples.lm2 reads, about 10 MB; and the files of
 # dev/k3-work/AGENT/ over it. A file of that folder lands in the checkout under its path; a path that begins with kernel-3/
 # lands under lmx-dev/ (the kernel's files are written short: kernel-3/kernel/stub.lm2). BASE and README.md of the
 # folder are not laid over. The file FOLDER/.k3-work names the agent, the commit and the files laid over: the scripts of the
@@ -24,7 +24,7 @@
 # Exit: 0 made; 2 a wrong call or no temporary folder; 3 the agent has no folder; 4 a folder is there that is no checkout;
 #      5 the commit or a part of the tree is not there; 6 the checkout is not made.
 set -u
-PARTS="lmx-dev/kernel-3 seed tools/lmx_dev tools/k3_work.sh"
+PARTS="lmx-dev/kernel-3 seed tools/lmx_dev tools/k3_work.sh html/LMX_grammar.en.md html/LMX_semantics.en.md"
 BASE=
 STAGE=
 LIST=

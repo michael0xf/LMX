@@ -95,7 +95,7 @@ probe:
         return: int
         run:
             return: 0
-Lmx * parent;== tls_places 93 191 244
+Lmx * parent;== tls_places 93 191 267
 struct: Ctx
     cells :@@ 0
 struct: Frame_1
@@ -116,7 +116,7 @@ Platform:
 typedef struct LmThreadState {
     size_t lmx_unattributed;
 } LmThreadState;
-#if defined(_WIN32)
+#if defined(_WIN32) && defined(__x86_64__)
 static DWORD lm_tls_key;
 #else
 static pthread_key_t lm_tls_key;

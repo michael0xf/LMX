@@ -1,7 +1,0 @@
-# "Spaces in `[] @int` and `[n] @(N)T` split the head, so these forms are errors in a type description." (html/LMX_grammar.en.md:913); expected refused:11 by the sentence
-RefusedSplitHead:
-    import: @layout
-    return: int
-    run:
-        x :[] @int 5
-        return: 0

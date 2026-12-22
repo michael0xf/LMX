@@ -104,3 +104,4 @@ refused_repeated_call	refused_repeated_call.lm2	RefusedRepeatedCall\run	refused:
 struct_occurrence	struct_occurrence.lm2	StructOccurrence\run	0	same-named fields by their occurrence
 pointer_return	pointer_return.lm2	PointerReturn\run	0	a result @Model is a place of that requirement
 pointer_return_other	pointer_return_other.lm2	PointerReturnOther\run	refused:15	a return of another layout is not written
+pointer_return_field	pointer_return_field.lm2	PointerReturnField\run	refused:15	a field behind a returned pointer is not written

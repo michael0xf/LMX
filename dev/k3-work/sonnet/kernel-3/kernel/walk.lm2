@@ -6576,6 +6576,15 @@ Walk:
                 # an operand that is no step takes the cast only where the call answers a pointer (what is stepped by the size of its target)
                 if: result_head != 0 && after = 0U && result_count = 0U && (length(result_head) = 0U || ((cast: (@char) result_head\storage))[0] != '@')
                     result_head := 0
+                # a result `@Model` is the header's address in C: no cast names it, and a field behind it is not written yet
+                if: result_head != 0
+                    stepped_model :int state\stepped
+                    modelled :@KernelLmx Walk\state_group_to_ref_lmx\result(state result_group)
+                    state\stepped := stepped_model
+                    if: Walk\state_model_to_ref_lmx\of_type(state modelled 0) != 0
+                        if: after != 0U
+                            return: Walk\state_form_to_int\note(state "a field behind a returned pointer")
+                        result_head := 0
                 if: result_head != 0 && LowerOut\text_word_to_int\add(text "((cast: (") != 0
                     return: 2
                 result_star :size_t 0U

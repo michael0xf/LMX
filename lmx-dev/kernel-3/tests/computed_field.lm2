@@ -1,0 +1,16 @@
+# a path that reads a field whose initial value is computed reads no value: the graph keeps the declaration (LMX_semantics :928, :1167)
+ComputedField:
+    import: @layout
+    g:
+        return: int
+        two:
+            return: 2
+    S:
+        j :int g\two()
+        noop:
+            return: int
+            take:
+                return: 0
+    return: int
+    run:
+        return: S\j

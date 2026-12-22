@@ -145,6 +145,9 @@ layout:
         tail :int, mark :int, declared :int, square :int
         # 1 for the group of a depth modifier: it is no field of the list below, it waits there for its operation
         modifier :int
+        # of a matrix operation with arguments: 1 while the list after `op:` is read (every sign is a cell), 2 in its settings behind the `;`; where the `)` of
+        # `[op(args)]` stands, 0 for none; the cells of the arguments once the settings began
+        args :int, skip :size_t, cells :@KernelLmx
         # what the semicolons said of the roots: events (index * 2 + 1: the root at index stands by itself; index * 2: a block ends after the first index roots)
         marks :@size_t, mark_count :size_t, mark_room :size_t
         # of a Mix mark: the columns of the lines outside it, which wait while it is open (its own lines are measured from column zero, LMX_grammar 2.8.1)
@@ -610,6 +613,8 @@ layout:
         slot :size_t
         # of a depth modifier: the head `.`, the group that waits for its operation, and the Structure that the last value was put in by it
         dot :@KernelLmx, depth :@KernelLmx, wrapped :@KernelLmx
+        # the cells that the next operation takes behind its operands: of a matrix operation, its arguments and settings
+        appended :@KernelLmx
         # where the question marks that wait for their colon stand, the last on top, and where the last colon that parted a conditional stands: a refusal points there
         asks :@size_t, ask_count :size_t, ask_room :size_t, part :size_t
     # what the walk gives a node (kernel/walk.lm2, dev/k3-frames/sonnet/ONE-PASS-DESIGN-1216.md 3.1 and 11): the TYPE its value has as P1 describes it, 0 where none is known; and what the

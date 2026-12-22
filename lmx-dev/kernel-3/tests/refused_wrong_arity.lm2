@@ -1,0 +1,12 @@
+# "A wrong arity is rejected before the target runs." (html/LMX_semantics.en.md:2644); expected refused:11 by the sentence
+RefusedArity:
+    import: @layout
+    return: int
+    take:
+        x :int
+        y :int
+        return: int
+        go:
+            return: x
+    run:
+        return: take\go(1 2 3)

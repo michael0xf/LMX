@@ -386,6 +386,21 @@ Operations:
         node :@KernelLmx
         index :size_t
         return: int
+        # the cells that the operation takes behind its operands (of a matrix operation, `args` and the settings) go into node from `index` on; a Structure among them
+        # becomes its child; 0
+        appended:
+            taken :@KernelLmx list\appended
+            from :@@ (cast: (@@) taken\storage)
+            into :@@ (cast: (@@) node\storage)
+            k :size_t 0U
+            while: k < length(taken)
+                into[index + k] := from[k]
+                if: Records\value\type_of((cast: (@byte) from[k])) = list\structure
+                    held :@KernelLmx (cast: (@KernelLmx) from[k])
+                    held\parent := node
+                k := k + 1U
+            list\appended := 0
+            return: 0
         # whether a position holds no operand: the record that Graph arena_parent_count create gives every slot is of the absent pointer TYPE
         empty:
             slots :@@ (cast: (@@) node\storage)
@@ -617,9 +632,15 @@ Operations:
                 outcome :int Operations\list_to_int\unfinished(list)
                 if: outcome != 0
                     return: outcome
-            made :@KernelLmx Operations\list_name_to_ref_lmx\prefixed(list name)
+            made :@KernelLmx 0
+            if: list\appended = 0
+                made := Operations\list_name_to_ref_lmx\prefixed(list name)
+            else:
+                made := Operations\list_name_count_to_ref_lmx\make(list name 1U + length(list\appended))
             if: made = 0
                 return: -1
+            if: list\appended != 0
+                Operations\list_node_index_to_int\appended(list made 1U)
             outer :@KernelLmx list\waiting
             if: Operations\list_item_to_int\place(list (cast: (@) made)) != 0
                 return: -1
@@ -628,12 +649,21 @@ Operations:
             list\waiting := made
             list\slot := Operations\list_node_to_size_t\operand(list made)
             return: Operations\list_node_to_int\modified(list made)
-        # a sign of two operands with nothing on its left, spaced from what follows: the operation with its left position skipped, waiting for the right one
-        # (LMX_semantics :630-637: an operation that lacks an operand is a valid graph, the error belongs to the numeric use)
+        # a spaced sign of two operands with no operand before it: the operation with that position skipped, waiting for the right one; where no operand comes, that is
+        # skipped too (LMX_semantics :632-636: an operation that lacks an operand is a valid graph, the error belongs to the numeric use)
         lone:
             row :@ExpressionSign Operations\list_name_to_ref_sign\row(list name)
             if: row = 0 || (row\uses & Operand\uses\infix) = 0
                 return: 7
+            # a neighbouring sign is no operand: between the two stands the empty position, which is the left operand of this sign, and the climb does the rest
+            if: list\waiting != 0 && Operations\list_node_to_int\usage(list list\waiting) = 1
+                slots :@@ (cast: (@@) list\waiting\storage)
+                list\holder := list\waiting
+                list\index := list\slot
+                list\last := slots[list\slot]
+                list\waiting := 0
+                list\slot := 0U
+                return: infix()
             if: list\waiting = 0 && list\last != 0
                 outcome :int Operations\list_to_int\unfinished(list)
                 if: outcome != 0
@@ -657,13 +687,26 @@ Operations:
             if: row = 0 || (row\uses & Operand\uses\infix) = 0
                 return: 7
             Operations\list_priority_rightward_suffix_to_int\ascend(list row\priority row\rightward 0)
+            # a path behind a depth group is the item of the modifier: its step goes on inside the Structure headed `.`
+            if: name = list\step && list\last != 0 && Records\value\type_of((cast: (@byte) list\last)) = list\structure
+                under :@KernelLmx (cast: (@KernelLmx) list\last)
+                if: length(under) = 2U && Names\arena_address\lookup(list\arena (cast: (@) under)) = list\dot
+                    held :@@ (cast: (@@) under\storage)
+                    list\holder := under
+                    list\index := 1U
+                    list\last := held[1]
             if: name = list\step && Records\value\type_of((cast: (@byte) list\last)) = list\structure
                 if: Operations\list_node_to_int\usage(list (cast: (@KernelLmx) list\last)) = 5
                     return: Operations\list_to_int\extend(list)
-            made :@KernelLmx Operations\list_name_count_to_ref_lmx\make(list name 2U)
+            extra :size_t 0U
+            if: list\appended != 0
+                extra := length(list\appended)
+            made :@KernelLmx Operations\list_name_count_to_ref_lmx\make(list name 2U + extra)
             if: made = 0
                 return: -1
             Operations\list_node_to_int\wrap(list made)
+            if: extra != 0U
+                Operations\list_node_index_to_int\appended(list made 2U)
             list\last := 0
             list\waiting := made
             list\slot := 1U

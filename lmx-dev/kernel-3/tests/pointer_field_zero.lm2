@@ -1,0 +1,16 @@
+# every graph place whose TYPE points to a Structure of the source is held as its declaration, `0` or not: the graph's builder does not know the TYPE at load, so its read is not written
+PointerFieldZero:
+    import: @layout
+    Model:
+        n :int 3
+    S:
+        link :@Model 0
+        noop:
+            return: int
+            take:
+                return: 0
+    return: int
+    run:
+        if: S\link != 0
+            return: 1
+        return: 0

@@ -380,7 +380,7 @@ L1EmitExpr:
                         return: 1
                     return: operand_done\mark(was_deref)
             # a name that stands in a cell of the arena (`lm_cells:`) is read, written and addressed through it
-            if: operations\cells != 0 && L1EmitExpr\arena_list_chars_count_to_int\celled(arena operations\cells chars n) != 0
+            if: operations != 0 && operations\cells != 0 && L1EmitExpr\arena_list_chars_count_to_int\celled(arena operations\cells chars n) != 0
                 if: word\add("(*lm_rc_") != 0 || bytes\add(chars n) != 0 || word\add(")") != 0
                     return: 1
                 return: operand_done\mark(was_deref)
@@ -426,7 +426,7 @@ L1EmitExpr:
                     return: tls_place\write(symbol count)
                 return: bytes\add(symbol count)
             # a name that stands in a cell of the arena (`lm_cells:`) is read and written through it
-            if: operations\cells != 0 && L1EmitExpr\arena_list_chars_count_to_int\celled(arena operations\cells chars n) != 0
+            if: operations != 0 && operations\cells != 0 && L1EmitExpr\arena_list_chars_count_to_int\celled(arena operations\cells chars n) != 0
                 return: word\add("(*lm_rc_") != 0 || bytes\add(chars n) != 0 || word\add(")") != 0
             return: bytes\add(chars n)
     ---

@@ -491,7 +491,7 @@ L1EmitStmt:
                 return: 1
             # a name that stands in a cell has its place already: the declaration is the write of its value, or nothing
             in_cell :int 0
-            if: operations\cells != 0 && variable != 0
+            if: operations != 0 && operations\cells != 0 && variable != 0
                 in_cell := L1EmitExpr\arena_list_chars_count_to_int\celled(arena operations\cells (cast: (@char) variable\storage) length(variable))
             if: in_cell = 0
                 word\add(line)
@@ -978,7 +978,8 @@ L1EmitStmt:
                 @KernelLmx: name := L1Graph\cell_name\lookup(arena cell), group := cell@
                 # `lm_cells: a b` of the walk: from here on the names stand in cells of the arena
                 if: name != 0 && name_is\check(name "lm_cells") != 0
-                    operations\cells := group
+                    if: operations != 0
+                        operations\cells := group
                     frame\at := frame\at + 1U
                     continue
                 if: name = 0 && L1Graph\operation_use\use(arena operations cell) = 0 && Records\value\type_of((cast: (@byte) group)) = Types\arena_to_ref_lmx\structure(arena)

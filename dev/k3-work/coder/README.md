@@ -1,5 +1,20 @@
 # coder: my folder of the new order (the author, 20 December 2026)
 
+**Coder, 22 December, 07:50: the removal patch of tools/, on main 335d46a37** (the cut is published).
+`patches/removal-service.patch`: apply it with `git apply` on main, with or without the files of
+`dev/k3-work/opus/removal_list.py` already gone (it deletes none of them; what it moves it adds as new files).
+In it: the former patch of the service (the Python bootstrap leaves it); `test_tool_checks` with the moved general cases;
+`USAGE.md` and `README.md` as fable_pc's `AFTER-CODERS-PATCH.md`; `generations_wsl.sh` without
+`LMX_GENERATIONS_BOOTSTRAP`; `configure.py` without the `bootstrap:` operations, `L2_RUNTIME_ROOT` and the watch of
+`selfbuild`; the form gate's `BANNED.txt` and samples in `tools/lmx_dev/form_gate/`, with my change of `form_gate_wsl.sh`
+(the tests flag, the judgements); `lmx-dev/js-parser/check_parity.py` and `parity_runner.mjs` leave (they compared with
+the bootstrap); comments of `natives_by_tool`, `acceptance_by_tool`, `check_docs`. Tests of `tools/lmx_dev` on a copy
+with the patch and without the listed files: every file passes but `test_services`, whose 42 failures and 1 error are the
+same without the patch there (files missing in the copy); a fuller copy runs now.
+Not touched, for the lead: `tools/k3_work.sh` (fable_pc's texts), `tools/lmx_dev/previous-lmx-implementation/` (names the
+former line), `lmx-dev/kernel-3/module-ledger.json` (a ledger of the former l2src modules; nothing in tools reads it),
+`lmx-dev/c99.py` (names no removed path).
+
 **Coder, 22 December, 07:30: the cut of the former parser, released by the author's word; the gate's row 6.**
 `patches/p0-cut.patch` (`git apply`; `patches/p0-cut.py` with `p0-cut-table.json` makes it again on a later main):
 8 methods of P0 stay as the group `Document`; `fields.lm2`, `parser.lm2`, 57 methods of `scan.lm2`, 11 records of

@@ -1,3 +1,479 @@
+diff --git a/lmx-dev/js-parser/check_parity.py b/lmx-dev/js-parser/check_parity.py
+deleted file mode 100644
+index 6f60a24..0000000
+--- a/lmx-dev/js-parser/check_parity.py
++++ /dev/null
+@@ -1,399 +0,0 @@
+-#!/usr/bin/env python3
+-"""Compare the JavaScript parser with the current temporary Python syntax reader.
+-
+-This is a compatibility check against an approximate implementation, not an
+-acceptance of the full LMX grammar. It parses source without executing LMX or
+-invoking a C compiler. The original syntax unittest suite supplies real API
+-invocations; complete corpus files and explicit boundary cases add coverage.
+-"""
+-
+-from __future__ import annotations
+-
+-import argparse
+-from collections import Counter
+-from dataclasses import fields, is_dataclass
+-import hashlib
+-import importlib.util
+-import inspect
+-import io
+-import json
+-from pathlib import Path
+-import subprocess
+-import sys
+-import unittest
+-
+-sys.dont_write_bytecode = True
+-
+-HERE = Path(__file__).resolve().parent
+-ROOT = HERE.parent.parent
+-BOOTSTRAP = ROOT / "lmx-dev" / "bootstrap"
+-OPERATIONS = ("lex", "source_comments", "parse_source", "parse_expression",
+-              "split_top_level", "read_number")
+-
+-
+-def load_module(name, path):
+-    spec = importlib.util.spec_from_file_location(name, path)
+-    module = importlib.util.module_from_spec(spec)
+-    sys.modules[name] = module
+-    spec.loader.exec_module(module)
+-    return module
+-
+-
+-def normalise(value):
+-    """Only Number.value needs a cross-language integer representation."""
+-    if is_dataclass(value):
+-        result = {item.name: normalise(getattr(value, item.name)) for item in fields(value)}
+-        if type(value).__name__ == "Number" and value.value is not None:
+-            result["value"] = str(value.value)
+-        return result
+-    if isinstance(value, (list, tuple)):
+-        return [normalise(item) for item in value]
+-    if isinstance(value, dict):
+-        return {key: normalise(item) for key, item in value.items()}
+-    return value
+-
+-
+-def captured_request(operation, arguments):
+-    if operation in ("lex", "source_comments", "parse_source"):
+-        request = {"op": operation, "text": arguments["text"], "source": arguments["source"]}
+-        if operation == "lex":
+-            request["comments"] = arguments["comments"] is not None
+-        return request
+-    if operation == "read_number":
+-        return {"op": operation, "spelling": arguments["spelling"]}
+-    request = {"op": operation, "tokens": normalise(arguments["tokens"])}
+-    if operation == "split_top_level":
+-        request["separators"] = sorted(arguments["separators"])
+-    return request
+-
+-
+-def collect_unittest_calls():
+-    """Observe calls made by the actual suite; do not reconstruct its literals."""
+-    module = load_module("lmx_js_parity_test_syntax", BOOTSTRAP / "tests" / "test_syntax.py")
+-    syntax = module.syntax
+-    originals = {name: getattr(syntax, name) for name in OPERATIONS}
+-    calls = []
+-    state = {"depth": 0, "test": "module"}
+-
+-    class Result(unittest.TextTestResult):
+-        def startTest(self, test):
+-            state["test"] = test.id().replace(module.__name__ + ".", "")
+-            super().startTest(test)
+-
+-    def wrap(name, function):
+-        signature = inspect.signature(function)
+-
+-        def observed(*args, **kwargs):
+-            if state["depth"] == 0:
+-                bound = signature.bind(*args, **kwargs)
+-                bound.apply_defaults()
+-                calls.append({
+-                    "id": f"unittest/{state['test']}/{len(calls) + 1}",
+-                    "origin": "python-syntax-unittest",
+-                    "request": captured_request(name, bound.arguments),
+-                })
+-            state["depth"] += 1
+-            try:
+-                return function(*args, **kwargs)
+-            finally:
+-                state["depth"] -= 1
+-
+-        return observed
+-
+-    aliases = {name: getattr(module, name) for name in OPERATIONS if hasattr(module, name)}
+-    for name, function in originals.items():
+-        wrapper = wrap(name, function)
+-        setattr(syntax, name, wrapper)
+-        if name in aliases:
+-            setattr(module, name, wrapper)
+-    stream = io.StringIO()
+-    try:
+-        suite = unittest.defaultTestLoader.loadTestsFromModule(module)
+-        result = unittest.TextTestRunner(stream=stream, resultclass=Result, verbosity=0).run(suite)
+-    finally:
+-        for name, function in originals.items():
+-            setattr(syntax, name, function)
+-        for name, function in aliases.items():
+-            setattr(module, name, function)
+-    return syntax, originals, calls, {
+-        "tests_run": result.testsRun,
+-        "failures": len(result.failures),
+-        "errors": len(result.errors),
+-        "skipped": len(result.skipped),
+-        "successful": result.wasSuccessful(),
+-        "log": stream.getvalue(),
+-        "captured_api_calls": len(calls),
+-    }
+-
+-
+-def add_boundaries(cases, api):
+-    def add(label, operation, **arguments):
+-        cases.append({"id": f"boundary/{label}", "origin": "explicit-boundaries",
+-                      "request": {"op": operation, **arguments}})
+-
+-    lexical = {
+-        "astral-comments": '`𝒙` "😀" # я\r\n  name # конец',
+-        "unicode-identifiers": "é 𝒙 名\n  строка # комментарий",
+-        "combining-mark-rejected": "e\u0301",
+-        "unicode-whitespace": "a\u00a0b\u2003c\u2028d",
+-        "exact-escaped-backtick": "`a``b` `` `# 😀` # end",
+-        "wide-literals": 'L"я" L\'😀\' "#" # tail',
+-        "spliced-literal": 'A:\n    @char: s "😀\\\nя" # after\n',
+-        "large-integers": "9007199254740993 18446744073709551615ULL 0xFFFFFFFFFFFFFFFFllu 077LU",
+-        "numeric-modifier-boundary": "1.(2) .5 1. 0x1.8p+2F",
+-        "numeric-adjacent-spellings": "0x1.2",
+-        "door-atoms": "c.item->length c.item.length py.a.b c.sizeof(@)",
+-        "invalid-dot-location": "`😀` .field",
+-        "invalid-number-location": "\r\n  09",
+-        "invalid-numeric-field-boundary": "12bad",
+-        "nul-outside": "\0",
+-        "nul-exact": "`a\0b`",
+-        "unterminated-exact": "`name",
+-        "unterminated-literal": '"abc',
+-        "unterminated-escape": '"abc\\',
+-        "literal-newline": '"a\nb"',
+-        "adjacent-literals": '"a""b"',
+-        "raw-quoted-text": '"""raw"""',
+-        "raw-file-comment": "***\nignored\n***\n",
+-        "disabled-line": "A:\n    % int: x 1\n",
+-        "unsupported-astral": "💡",
+-        "eof-comment": "# comment without a following statement",
+-    }
+-    for name, text in lexical.items():
+-        source = f"boundary/{name}.lm2"
+-        add(name + "/lex", "lex", text=text, source=source, comments=True)
+-        add(name + "/comments", "source_comments", text=text, source=source)
+-
+-    sources = {
+-        "end-return-siblings": "D:\n    run:\n        if: x\n            value := 1\n        else:\n            value := 2\n        return: value\n        end: anything\n",
+-        "multilevel-dedent": "A:\n    B:\n        C:\n            int: x 1\n    D:\n",
+-        "fence": "A:\n    B:\n        int: x 1\n    ---\n    C:\n",
+-        "long-fence": "A:\n    int: x 1\n" + "-" * 80 + "\nB:\n",
+-        "blank-reset": "A:\n    B:\n        int: x 1\n\n    C:\n        int: y 2\n",
+-        "comment-keeps-level": "A:\n    int: x 1\n# comment\n    int: y 2\n",
+-        "bounded": "A:\n    f(\n        1;\n        2\n    )\n",
+-        "bounded-blank-error": "A:\n    f(\n\n    )\n",
+-        "bounded-nested-error": "A:\n    f(\n        a\n            b\n    )\n",
+-        "mixed-indent-error": "A:\n \tB:\n",
+-        "unestablished-dedent": "A:\n    B:\n  C:\n",
+-        "scalar-parent-error": "A\n    B\n",
+-        "dotted-level-error": "A:\n. B:\n",
+-        "missing-bracket": "A:\n    f(1\n",
+-        "wrong-bracket": "A:\n    f(1]\n",
+-        "spliced-unicode": 'A:\n    @char: text "😀\\\nя"\n    int: count 2\n',
+-    }
+-    for name, text in sources.items():
+-        add(name, "parse_source", text=text, source=f"boundary/{name}.lm2")
+-    for index, ending in enumerate(("\n", "\r\n", "\r")):
+-        add(f"physical-newline-{index}", "parse_source",
+-            text=ending.join(("# header", "A:", "    int: x 1 # note", "    int: y 2")),
+-            source=f"boundary/physical-newline-{index}.lm2")
+-
+-    expressions = [
+-        "a + b * 2 = c || d && e", "a := b := 2", "a ? b : c ? d : e",
+-        "f(a b c)", "f(a,b,c)", "f(a; b; c)", "f(a; b c)", "f()", "f(())",
+-        "f((1 2))", "f(a := 1; b := 2)", "f(a := 1, b := 2)", "f(1;;2)",
+-        "[[1 2 3] [4 5 6]]", "((1 2) (3 4))", "(f)(1)", "(f) (1)",
+-        "(a)[1]", "(a) [1]", "[1 2; 3 4]", "[;]", "[,]", "a[]", "a[1)",
+-        "a[1:2]", "a ** b", "1 +", "a b", "", "`𝒙`(9007199254740993)",
+-        r"@Record\item", r"\ptr + arr[i + 1]", "(cast: (@char) address)",
+-        "cast: () x", "cast: int x", "end", "return", "return: x * x",
+-        "sizeof(@)", "sizeof(@(5)byte)", "sizeof([2][]@int)", "sizeof(@[]int)",
+-        "sizeof([](3)byte)", "sizeof(PostCursorFields)", "sizeof(touch())",
+-        "c.sizeof(@)", "sizeof()", "sizeof(int; char)", "sizeof(int, char)",
+-        "sizeof", r"box\sizeof", "offsetof(Header length)", "offsetof(Header; length)",
+-        "c.offsetof(c.Header; length)",
+-    ]
+-    for index, text in enumerate(expressions):
+-        tokens = api["lex"](text, f"boundary/expression-{index}.lm2")
+-        add(f"expression-{index}", "parse_expression", tokens=normalise(tokens))
+-    for index, (text, separators) in enumerate((
+-        (";a;(b;c);", [";"]), ("a,(b,c);d", [",", ";"]),
+-        ("", [";"]), ("(a;b]", [";"]), ("(a;b", [";"]),
+-    )):
+-        add(f"split-{index}", "split_top_level", tokens=normalise(api["lex"](text)), separators=separators)
+-    numbers = ["0", "00", "077LU", "42uL", "18446744073709551615ULL",
+-               "9007199254740993", "0xFFFFFFFFFFFFFFFFllu", "1.25e-3", ".5F",
+-               "0x1.8p+2L", "1e10", "09", "0xQ", "42uu", "1LLL", "0x1.2", ""]
+-    for index, spelling in enumerate(numbers):
+-        add(f"number-{index}", "read_number", spelling=spelling)
+-
+-
+-def add_corpus(cases, include_docs):
+-    directories = [
+-        ("kernel-draft", ROOT / "lmx-dev" / "kernel-draft"),
+-        ("bootstrap-fixtures", BOOTSTRAP / "tests" / "fixtures"),
+-        ("bootstrap-probes", ROOT / "lmx-dev" / "redesign" / "fable" / "bootstrap-probe"),
+-        ("dot-path-probes", ROOT / "lmx-dev" / "redesign" / "fable" / "dot-path-probe"),
+-    ]
+-    if include_docs:
+-        directories.append(("docs-examples", ROOT / "docs" / "spec" / "examples"))
+-    counts = {}
+-    for origin, directory in directories:
+-        paths = sorted(path for path in directory.rglob("*") if path.suffix in (".lmx", ".lm2", ".lm3"))
+-        if not paths:
+-            raise RuntimeError(f"required corpus is empty: {directory}")
+-        counts[origin] = len(paths)
+-        for path in paths:
+-            source = path.relative_to(ROOT).as_posix()
+-            # Preserve CRLF/CR in raw statements and physical coordinates.
+-            text = path.read_bytes().decode("utf-8")
+-            for operation in ("parse_source", "lex", "source_comments"):
+-                request = {"op": operation, "text": text, "source": source}
+-                if operation == "lex":
+-                    request["comments"] = True
+-                cases.append({"id": f"{operation}/{source}", "origin": origin, "request": request})
+-    return counts
+-
+-
+-def restore_tokens(tokens, syntax):
+-    result = []
+-    for original in tokens:
+-        item = dict(original)
+-        if item["number"] is not None:
+-            number = dict(item["number"])
+-            if number["value"] is not None:
+-                number["value"] = int(number["value"])
+-            item["number"] = syntax.Number(**number)
+-        result.append(syntax.Token(**item))
+-    return result
+-
+-
+-def python_response(request, syntax, api):
+-    operation = request["op"]
+-    try:
+-        if operation == "lex":
+-            if request.get("comments"):
+-                comments = []
+-                tokens = api[operation](request["text"], request["source"], comments=comments)
+-                value = {"tokens": tokens, "comments": comments}
+-            else:
+-                value = api[operation](request["text"], request["source"])
+-        elif operation in ("source_comments", "parse_source"):
+-            value = api[operation](request["text"], request["source"])
+-        elif operation == "read_number":
+-            value = api[operation](request["spelling"])
+-        elif operation == "split_top_level":
+-            value = api[operation](restore_tokens(request["tokens"], syntax), set(request["separators"]))
+-        else:
+-            value = api[operation](restore_tokens(request["tokens"], syntax))
+-        return {"ok": True, "value": normalise(value)}
+-    except syntax.BootstrapError as error:
+-        return {"ok": False, "error": {
+-            "message": error.message, "source": error.source, "line": error.line,
+-            "column": error.column, "display": str(error),
+-        }}
+-
+-
+-def first_difference(expected, actual, path="$", limit=600):
+-    if type(expected) is not type(actual):
+-        return {"path": path, "expected": repr(expected)[:limit], "actual": repr(actual)[:limit]}
+-    if isinstance(expected, dict):
+-        if expected.keys() != actual.keys():
+-            return {"path": path, "expected_keys": sorted(expected), "actual_keys": sorted(actual)}
+-        for key in expected:
+-            difference = first_difference(expected[key], actual[key], f"{path}.{key}")
+-            if difference:
+-                return difference
+-    elif isinstance(expected, list):
+-        if len(expected) != len(actual):
+-            return {"path": path, "expected_length": len(expected), "actual_length": len(actual)}
+-        for index, (left, right) in enumerate(zip(expected, actual)):
+-            difference = first_difference(left, right, f"{path}[{index}]")
+-            if difference:
+-                return difference
+-    elif expected != actual:
+-        return {"path": path, "expected": repr(expected)[:limit], "actual": repr(actual)[:limit]}
+-    return None
+-
+-
+-def digest(value):
+-    return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True,
+-                                     separators=(",", ":")).encode("utf-8")).hexdigest()
+-
+-
+-def main():
+-    parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument("--node", default="node", help="Node.js executable")
+-    parser.add_argument("--include-doc-examples", action="store_true")
+-    parser.add_argument("--report", type=Path, default=ROOT / "build" / "js-parser-20261207" / "parity.json")
+-    parser.add_argument("--timeout", type=int, default=180, help="Node transport timeout in seconds")
+-    args = parser.parse_args()
+-    report_path = args.report.resolve()
+-    if not report_path.is_relative_to((ROOT / "build").resolve()):
+-        parser.error("--report must be under this repository's build/")
+-
+-    syntax, api, cases, suite = collect_unittest_calls()
+-    add_boundaries(cases, api)
+-    corpus_counts = add_corpus(cases, args.include_doc_examples)
+-    # Escape Unicode in the wire format so line-oriented transports cannot
+-    # interpret U+2028/U+2029 as record boundaries. JSON.parse restores the
+-    # exact input before the parser sees it.
+-    input_lines = "".join(json.dumps(case["request"], ensure_ascii=True) + "\n" for case in cases)
+-    process = subprocess.run([args.node, str(HERE / "tests" / "parity_runner.mjs")],
+-                             input=input_lines, text=True, encoding="utf-8", capture_output=True,
+-                             timeout=args.timeout, cwd=ROOT)
+-    if process.returncode:
+-        raise RuntimeError(f"Node parity transport failed ({process.returncode}):\n{process.stderr}")
+-    # JSON strings may contain U+2028/U+2029; splitlines() would split those
+-    # within a valid JSON record. The transport delimiter is ASCII LF only.
+-    lines = process.stdout.split("\n")
+-    if lines and lines[-1] == "":
+-        lines.pop()
+-    if len(lines) != len(cases):
+-        raise RuntimeError(f"Node returned {len(lines)} results for {len(cases)} requests")
+-
+-    outcomes = []
+-    failures = []
+-    accepted = 0
+-    rejected = 0
+-    for case, line in zip(cases, lines):
+-        expected = python_response(case["request"], syntax, api)
+-        actual = json.loads(line)
+-        difference = first_difference(expected, actual)
+-        accepted += int(expected["ok"])
+-        rejected += int(not expected["ok"])
+-        outcome = {"id": case["id"], "origin": case["origin"], "operation": case["request"]["op"],
+-                   "python_accepted": expected["ok"], "matched": difference is None,
+-                   "python_sha256": digest(expected), "javascript_sha256": digest(actual)}
+-        if difference:
+-            failure = {**outcome, "first_difference": difference, "request": case["request"]}
+-            failures.append(failure)
+-        outcomes.append(outcome)
+-
+-    report = {
+-        "purpose": "Exact compatibility with the current approximate Python syntax implementation",
+-        "passed": not failures and suite["successful"],
+-        "python_syntax_sha256": hashlib.sha256((BOOTSTRAP / "syntax.py").read_bytes()).hexdigest(),
+-        "javascript_modules_sha256": {path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+-                                      for path in sorted(HERE.glob("*.mjs"))},
+-        "python_syntax_unittest": suite,
+-        "corpus_files": corpus_counts,
+-        "cases": len(cases), "matched": len(cases) - len(failures),
+-        "python_accepted": accepted, "python_rejected": rejected,
+-        "by_operation": dict(Counter(case["request"]["op"] for case in cases)),
+-        "by_origin": dict(Counter(case["origin"] for case in cases)),
+-        "comparison": "Full field-by-field trees, tokens, numeric facts, comments and error locations; only Number.value uses a decimal string",
+-        "limitations": [
+-            "The Python bootstrap is an approximate subset, not a full grammar oracle.",
+-            "Matching rejection means both implementations reject; it does not prove the source is invalid LMX.",
+-            "Corpus files are compared as complete source trees and token/comment streams; their statements are not all standalone expressions.",
+-            "No name resolution, type checking, LMX execution, C compilation or self-build is performed.",
+-            "The corpus is finite; malformed Unicode surrogate strings are not covered.",
+-        ],
+-        "failures": failures,
+-        "results": outcomes,
+-    }
+-    report_path.parent.mkdir(parents=True, exist_ok=True)
+-    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+-    print(json.dumps({key: report[key] for key in ("passed", "cases", "matched", "python_accepted", "python_rejected", "by_operation", "corpus_files")}, ensure_ascii=False))
+-    print(f"Report: {report_path}")
+-    for failure in failures[:12]:
+-        print(f"MISMATCH {failure['id']}: {json.dumps(failure['first_difference'], ensure_ascii=False)}")
+-    if not suite["successful"]:
+-        print(suite["log"], file=sys.stderr)
+-    return 0 if report["passed"] else 1
+-
+-
+-if __name__ == "__main__":
+-    raise SystemExit(main())
+diff --git a/lmx-dev/js-parser/tests/parity_runner.mjs b/lmx-dev/js-parser/tests/parity_runner.mjs
+deleted file mode 100644
+index 3c76a79..0000000
+--- a/lmx-dev/js-parser/tests/parity_runner.mjs
++++ /dev/null
+@@ -1,51 +0,0 @@
+-// JSONL transport for differential tests. This module runs the parser only.
+-import { createInterface } from 'node:readline';
+-import {
+-  lex, sourceComments, parseSource, parseExpression, splitTopLevel, readNumber,
+-} from '../index.mjs';
+-
+-function reviveNumber(_key, value) {
+-  if (value && typeof value === 'object' && typeof value.floating === 'boolean'
+-      && typeof value.spelling === 'string' && typeof value.value === 'string') {
+-    return { ...value, value: BigInt(value.value) };
+-  }
+-  return value;
+-}
+-
+-function run(request) {
+-  switch (request.op) {
+-    case 'lex': {
+-      if (!request.comments) return lex(request.text, request.source);
+-      const comments = [];
+-      const tokens = lex(request.text, request.source, { comments });
+-      return { tokens, comments };
+-    }
+-    case 'source_comments': return sourceComments(request.text, request.source);
+-    case 'parse_source': return parseSource(request.text, request.source);
+-    case 'parse_expression': return parseExpression(request.tokens);
+-    case 'split_top_level': return splitTopLevel(request.tokens, new Set(request.separators));
+-    case 'read_number': return readNumber(request.spelling);
+-    default: throw new Error(`Unknown parity operation: ${request.op}`);
+-  }
+-}
+-
+-const lines = createInterface({ input: process.stdin, crlfDelay: Infinity });
+-for await (const line of lines) {
+-  let response;
+-  try {
+-    response = { ok: true, value: run(JSON.parse(line, reviveNumber)) };
+-  } catch (error) {
+-    response = {
+-      ok: false,
+-      error: {
+-        message: error.message,
+-        source: error.source ?? null,
+-        line: error.line ?? null,
+-        column: error.column ?? null,
+-        display: String(error),
+-      },
+-    };
+-  }
+-  process.stdout.write(`${JSON.stringify(response, (_key, value) =>
+-    typeof value === 'bigint' ? value.toString() : value)}\n`);
+-}
+diff --git a/tools/check_docs.py b/tools/check_docs.py
+index 1be3625..595e95d 100644
+--- a/tools/check_docs.py
++++ b/tools/check_docs.py
+@@ -11,8 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
+ 
+ def doc_link_targets(text):
+     '''Targets of the `](...)` links of a document text (fences already removed). A `](` after an odd number of backticks in
+-    its paragraph (counted from the last blank line) stands in inline code and is not a link; the search goes on after it.
+-    Twin of dl_in_code in selfbuild/tools/docs_check_links.lm2.'''
++    its paragraph (counted from the last blank line) stands in inline code and is not a link; the search goes on after it.'''
+     targets=[];scan=0
+     while True:
+         first=text.find('](',scan)
 diff --git a/tools/lmx_dev/README.md b/tools/lmx_dev/README.md
 index 7390623..c34f231 100644
 --- a/tools/lmx_dev/README.md
@@ -102,6 +578,19 @@ index e22207a..d289fc3 100644
              result = public_result(result)
      except Exception as error:
          if args.command == "serve":
+diff --git a/tools/lmx_dev/acceptance_by_tool_wsl.sh b/tools/lmx_dev/acceptance_by_tool_wsl.sh
+index 6321cab..089ef81 100644
+--- a/tools/lmx_dev/acceptance_by_tool_wsl.sh
++++ b/tools/lmx_dev/acceptance_by_tool_wsl.sh
+@@ -5,7 +5,7 @@
+ # Every case of tools/lmx_dev/acceptance_cases.tsv (the 72 programs of the draft's acceptance, one line each: the case, the file of tests/ that
+ # holds its entry, the entry, the exit the native must end with) is translated by the TOOL, the binary of generation 2, built by the pinned TinyCC
+ # and run, and the exit is compared with the table. A case that the tool refuses is told with the first line it said; nothing is skipped silently.
+-# It runs INSIDE WSL Ubuntu and stands outside lmx-dev/bootstrap: it names no part of the bootstrap.
++# It runs INSIDE WSL Ubuntu.
+ #
+ # For each case a folder holds the kernel of the checkout, the test files that the case needs (the file of its entry and, transitively, every file of
+ # tests/ that defines a module that a file already taken names with `Module\`: a case is the whole closure of its test modules, as the draft's
 diff --git a/tools/lmx_dev/bootstrap_worker.py b/tools/lmx_dev/bootstrap_worker.py
 deleted file mode 100644
 index f8fd416..0000000
@@ -414,6 +903,440 @@ index 108c0ae..0000000
 -        else:
 -            # Retain compatibility with older exports and alternative key orders.
 -            yield json.loads(path.read_bytes())
+diff --git a/tools/lmx_dev/configure.py b/tools/lmx_dev/configure.py
+index 9411967..0fd773e 100644
+--- a/tools/lmx_dev/configure.py
++++ b/tools/lmx_dev/configure.py
+@@ -17,25 +17,22 @@ def accepted_w3(root: Path, output: Path) -> dict:
+         "observed": stage / "codex-w3-s2126i-g2-runtime/driver-observe.o",
+         "base": chain / "cold-candidate48/full48/g2/frontend"
+     }
+-    smoke = stage / "tests/codex-w3-generation-smoke10.tsv"
+-    required = [*values.values(), baseline / "src", baseline / "tests/full-suite.tsv", smoke]
++    required = [*values.values(), baseline / "src"]
+     absent = [str(p) for p in required if not p.exists()]
+     if absent:
+         raise ValueError("Accepted closure is incomplete: " + ", ".join(absent))
+     data = {
+         "version": 1,
+         "acceptedRevision": "cb7a8798a1c9a271ec7cb544db335f1f908563e9",
+-        "description": "W3 accepted producers. Bootstrap uses a private copy of the accepted W3 stage, not mutable W4 S.",
++        "description": "W3 accepted producers.",
+         "runs": str(root / "build/lmx_dev/runs"),
+         "permit": str(root / "build/lmx_dev/compiler-permit.json"),
+         "lock": str(t / "machine.lock.d"),
+         "busy_markers": [str(t / "docs-check.running"), str(t / "quiet.running")],
+         "stage": str(baseline),
+-        "stage_files": {str(smoke): "tests/service-smoke.tsv"},
+         "variables": {k: str(v) for k, v in values.items()},
+-        "pins": {str(p): sha(p) for p in [*list(values.values())[:5], smoke]},
+-        "watch": [str(baseline), str(root / "selfbuild"), str(values["base"])],
+-        "environment": {"L2_RUNTIME_ROOT": "l2src/"},
++        "pins": {str(p): sha(p) for p in list(values.values())[:5]},
++        "watch": [str(baseline), str(values["base"])],
+         "memory_start_mb": 900, "memory_floor_mb": 600,
+         "operations": {
+             "check:syntax": {
+@@ -53,25 +50,6 @@ def accepted_w3(root: Path, output: Path) -> dict:
+                 "argv": ["{fe}", "0", "entry", "0", "--", "{source}", "{run}/output.lm1"],
+                 "cwd": "{stage}/src", "timeout": 300, "suffixes": [".lm2"], "rejected_codes": [1, 2],
+                 "artifacts": ["{run}/output.lm1"], "achieved_phase": "L1 translation"
+-            },
+-            "bootstrap:smoke": {
+-                "memory_start_mb": 3500,
+-                "description": "Component suite10 using accepted W3 producers; executes target programs. Does not rebuild generations.",
+-                "copy_stage": True,
+-                "argv": ["{tool}", "0", "entry", "0", "--", "suite", "{stage}/tests/service-smoke.tsv",
+-                         "{repo}", "{stage}", "{base}", "{fe}", "{runtime}", "{run}/suite", "{observed}"],
+-                "cwd": "{repo}", "timeout": 7200, "rejected_codes": [1],
+-                "success_pattern": "^SUITE 10 rows, 0 failures$", "achieved_phase": "W3 component smoke10"
+-            },
+-            "bootstrap:selfHost": {
+-                "memory_start_mb": 3500,
+-                "description": "Explicit full G1/G2 bootstrap, full suite and artifact equality checks, on the copied accepted W3 source stage. Potentially hours.",
+-                "copy_stage": True,
+-                "argv": ["{tool}", "0", "entry", "0", "--", "bootstrap", "full", "{repo}", "{stage}",
+-                         "{base}", "{fe}", "selfhost", "{stage}/tests/service-smoke.tsv", "{stage}/tests/full-suite.tsv"],
+-                "cwd": "{repo}", "timeout": 86400, "rejected_codes": [1],
+-                "success_pattern": "^BOOTSTRAP full 0 failures$", "achieved_phase": "W3 G1/G2 full bootstrap",
+-                "artifacts": ["{stage}/selfhost/g1/bundle.sha256", "{stage}/selfhost/g2/bundle.sha256"]
+             }
+         }
+     }
+diff --git a/tools/lmx_dev/daily_wsl.sh b/tools/lmx_dev/daily_wsl.sh
+index 878e794..c59055a 100644
+--- a/tools/lmx_dev/daily_wsl.sh
++++ b/tools/lmx_dev/daily_wsl.sh
+@@ -49,7 +49,7 @@ main() {
+ 
+     mkdir -p "$W/tree" || return 2
+     paths="lmx-dev/kernel-3 tools tests"
+-    for also in seed/linux/lmx.c seed/linux/lmx.lmx lmx-dev/gate dev/k3-work/helper/probes; do
++    for also in seed/linux/lmx.c seed/linux/lmx.lmx dev/k3-work/helper/probes; do
+         ! git cat-file -e "$commit:$also" 2> /dev/null || paths="$paths $also"
+     done
+     git archive "$commit" $paths | tar -x -C "$W/tree" || { say "not run: the sources of the commit are not exported"; return 2; }
+diff --git a/tools/lmx_dev/form_gate/BANNED.txt b/tools/lmx_dev/form_gate/BANNED.txt
+new file mode 100644
+index 0000000..5ce38c3
+--- /dev/null
++++ b/tools/lmx_dev/form_gate/BANNED.txt
+@@ -0,0 +1,39 @@
++# Carrier identifiers the form gate refuses in the kernel draft (stage 0; design/stage-0/PLAN.md, section 3).
++# Read by the gate at run time. UTF-8; one identifier per line; empty lines and lines starting with # are comments;
++# a trailing * makes the entry a prefix (lmx_code_* refuses every whole token that starts with lmx_code_).
++# A whole token is a maximal run of letters, digits and underscores; the gate skips comments and string literals.
++# Each identifier follows a comment line with its source anchor.
++#
++# Sources: docs/spec/kernel-implementation.en.md#audit, section 9 (first column: the former carriers).
++# docs/spec/L2_L3_CODING_INSTRUCTION.md#carrier-replacements (section 0.7) names no identifier: its former-code
++# column describes the mechanisms of the audit, so it adds no entry.
++#
++# Not entries on purpose: the replacement words of the audit (TypeRef, Structure, TYPE, Message, Thread, ABI, DATA)
++# and the parser name P0 are not carriers. The heads fn: and sub: are checked by the gate's form rules.
++#
++# kernel-implementation.en.md#audit, row 1
++lmx_ids
++# kernel-implementation.en.md#audit, row 1
++l2_ids
++# kernel-implementation.en.md#audit, row 1
++LMX_ID_*
++# kernel-implementation.en.md#audit, row 2
++LmxSourceName
++# kernel-implementation.en.md#audit, row 3
++LmxActivationBinding
++# kernel-implementation.en.md#audit, row 4
++LmxOp
++# kernel-implementation.en.md#audit, row 4
++LMX_WALK_OP_*
++# kernel-implementation.en.md#audit, row 6
++VoidArray
++# kernel-implementation.en.md#audit, row 8
++LmxCodeLink
++# kernel-implementation.en.md#audit, row 8
++lmx_code_*
++# kernel-implementation.en.md#audit, row 8
++reset_gen
++# kernel-implementation.en.md#audit, row 8
++code_uses
++# kernel-implementation.en.md#audit, row 10 (fncall is also a form word of the gate; this entry is its carrier use)
++fncall
+diff --git a/tools/lmx_dev/form_gate/samples/accepted/near_forms.lm2 b/tools/lmx_dev/form_gate/samples/accepted/near_forms.lm2
+new file mode 100644
+index 0000000..62e54d1
+--- /dev/null
++++ b/tools/lmx_dev/form_gate/samples/accepted/near_forms.lm2
+@@ -0,0 +1,33 @@
++# the *** block of raw text moved to the Reader work (dev/k3-work/haiku/READER-AFTER-SWITCH.md)
++===
++data\ char@: fncall predef: in block text
++===
++# fn: sub: lmx_ids data\ [4]int: in a line comment
++Sample:
++    run:
++        text :@char "fn: sub: fncall private: predef: lmx_ids [4]int: call(a b c)"
++        raw :@char """data\ char@: x
++sub: inside a multiline text"""
++        quote :char '"'
++        call(@A @C)
++        call(@A @B; @C)
++        call(@A f: x y)
++        call: @C
++        Calls\call(a b c d)
++        x\sub(1)
++        v :int (flag ? sub : 0)
++        data :int 0
++        data\value := 1
++        slots[0] := x
++        source :[]int [1 2 3 4 5 6]
++        next_address :@ next
++        p :@ @x
++        bytes :@char (cast: (@char) address)
++        x_lmx_ids :int 0
++    holder:
++        graph :@lmx
++        return: int
++        call:
++            if: graph = 0
++                return: 1
++            return: 0
+diff --git a/tools/lmx_dev/form_gate/samples/refused/row1_definitions.lm2 b/tools/lmx_dev/form_gate/samples/refused/row1_definitions.lm2
+new file mode 100644
+index 0000000..342d2eb
+--- /dev/null
++++ b/tools/lmx_dev/form_gate/samples/refused/row1_definitions.lm2
+@@ -0,0 +1,17 @@
++# row 1: definitions headed fn or sub, fncall, call with three arguments, data\ with no declared data
++Sample:
++    fn: add (a :int; b :int) int
++        return: a + b
++    sub: reset
++        return
++    run:
++        x :int fncall(add 1 2)
++        call(@add @x @x)
++        call: @add @x @x
++        call:
++            @add
++            @x
++            @x
++        x := data\count
++        call(@add; @x; @x)
++        . . sub(reset)
+diff --git a/tools/lmx_dev/form_gate/samples/refused/row2_type_forms.lm2 b/tools/lmx_dev/form_gate/samples/refused/row2_type_forms.lm2
+new file mode 100644
+index 0000000..79486c9
+--- /dev/null
++++ b/tools/lmx_dev/form_gate/samples/refused/row2_type_forms.lm2
+@@ -0,0 +1,10 @@
++# row 2: type constructors after their base, a pointer with a separate type word, casts to such types
++Sample:
++    run:
++        char@: name 0
++        int[]: values
++        size_t[3]: sizes
++        p :@ (int @x)
++        q :@ (char 0)
++        r :@char (cast: (char@) 0)
++        s :@ cast((int[]) 0)
+diff --git a/tools/lmx_dev/form_gate/samples/refused/row3_private.lm2 b/tools/lmx_dev/form_gate/samples/refused/row3_private.lm2
+new file mode 100644
+index 0000000..856ac19
+--- /dev/null
++++ b/tools/lmx_dev/form_gate/samples/refused/row3_private.lm2
+@@ -0,0 +1,5 @@
++# row 3: the receiver private
++Sample:
++    private: x
++    run:
++        private(y)
+diff --git a/tools/lmx_dev/form_gate/samples/refused/row4_predef.lm2 b/tools/lmx_dev/form_gate/samples/refused/row4_predef.lm2
+new file mode 100644
+index 0000000..9e06d75
+--- /dev/null
++++ b/tools/lmx_dev/form_gate/samples/refused/row4_predef.lm2
+@@ -0,0 +1,5 @@
++# row 4: predef of a hand-written header; the files .lm1, .c and .h are checked by their names
++predef: "lmx_types.h.lm1"
++Sample:
++    run:
++        predef("graph.h.lm1")
+diff --git a/tools/lmx_dev/form_gate/samples/refused/row5_carriers.lm2 b/tools/lmx_dev/form_gate/samples/refused/row5_carriers.lm2
+new file mode 100644
+index 0000000..2b83d31
+--- /dev/null
++++ b/tools/lmx_dev/form_gate/samples/refused/row5_carriers.lm2
+@@ -0,0 +1,8 @@
++# row 5: identifiers of the carriers in the ban list, bare, behind the C door and as types
++Sample:
++    run:
++        lmx_ids(1)
++        x :int c.lmx_code_load(0)
++        LMX_WALK_OP_CALL := 1
++        reset_gen :size_t 0U
++        op :@LmxOp 0
+diff --git a/tools/lmx_dev/form_gate/samples/refused/row6_extents.lm2 b/tools/lmx_dev/form_gate/samples/refused/row6_extents.lm2
+new file mode 100644
+index 0000000..3f8345e
+--- /dev/null
++++ b/tools/lmx_dev/form_gate/samples/refused/row6_extents.lm2
+@@ -0,0 +1,11 @@
++# row 6: fixed extents with no reason, in one axis, two, a shape and a name
++Sample:
++    run:
++        table :[4]int
++        matrix :[2][3]double
++        []([2 3])int: shaped
++        buffer :[limit]char
++        names :[8]@char # fixed:
++        empty :[0]int
++        one :[1U]char
++        line :[64]char
+diff --git a/tools/lmx_dev/form_gate/samples/refused/row7_root_arena.lm2 b/tools/lmx_dev/form_gate/samples/refused/row7_root_arena.lm2
+new file mode 100644
+index 0000000..39095b6
+--- /dev/null
++++ b/tools/lmx_dev/form_gate/samples/refused/row7_root_arena.lm2
+@@ -0,0 +1,6 @@
++# row 7: a root-level declaration of KernelArena is a process-global arena; the same name inside a group is not refused
++Sample:
++    run:
++        inside :@KernelArena Arena\chunk_size\create(64U)
++        return: 0
++process_arena :@KernelArena Arena\chunk_size\create(64U)
+diff --git a/tools/lmx_dev/form_gate/samples/refused/row7_root_arena_forms.lm2 b/tools/lmx_dev/form_gate/samples/refused/row7_root_arena_forms.lm2
+new file mode 100644
+index 0000000..671f337
+--- /dev/null
++++ b/tools/lmx_dev/form_gate/samples/refused/row7_root_arena_forms.lm2
+@@ -0,0 +1,5 @@
++# row 7: a root-level declaration whose base type is KernelArena is refused whatever its prefixes; the type's own head is not
++value_arena :KernelArena Arena\chunk_size\create(64U)
++pointer_arena :@@KernelArena Arena\chunk_size\create(64U)
++lanes :[4]KernelArena Arena\chunk_size\create(64U) # fixed: four lanes of one table
++KernelArena:
+diff --git a/tools/lmx_dev/form_gate_wsl.sh b/tools/lmx_dev/form_gate_wsl.sh
+index 30897ba..8b96643 100644
+--- a/tools/lmx_dev/form_gate_wsl.sh
++++ b/tools/lmx_dev/form_gate_wsl.sh
+@@ -5,7 +5,8 @@
+ # `src/`», CORE 0.7), or, in a checkout with no src/, of lmx-dev/kernel-3; then over the battery of the
+ # samples and the probes, and prints ONE table: per file its exit and the first finding (row and path)
+ # or the reader's refusal. The findings of the tests are counted apart and listed whole in tests.txt. It runs before every commit into src/ and
+-# beside the generations; the old gate of lmx-dev/gate leaves with the bootstrap.
++# beside the generations. What it reads of its own, the list of the refused words and the samples of the rows, stands in
++# tools/lmx_dev/form_gate/.
+ #   wsl.exe -d Ubuntu --exec sh /mnt/c/<checkout>/tools/lmx_dev/form_gate_wsl.sh /mnt/c/<checkout> [<out folder>]
+ # Usage (in the VM): sh tools/lmx_dev/form_gate_wsl.sh <the checkout> [<out folder: build/form_gate>]
+ # Exit: 0 CLEAN (no finding anywhere); 1 FINDINGS (the table names them); 2 a step did not end as it
+@@ -86,7 +87,11 @@ fi
+ last=$(tail -n 1 "$OUT/compile.time" 2> /dev/null)
+ echo "--- compile: exit 0, the greatest resident set $(printf '%s\n' "$last" | cut -d' ' -f1) KiB, $(printf '%s\n' "$last" | cut -d' ' -f2) s"
+ 
+-BANNED="$CHECKOUT/lmx-dev/gate/BANNED.txt"
++# the judgements of the places the form cannot tell (row 6): <the file's name, a test's as tests/<name>> TAB <the names of the
++# place> TAB <why it is no ceiling>; beside the gate, with the tests
++JUDGED="$SOURCES/tests/form-gate-judged.tsv"
++[ -f "$JUDGED" ] || JUDGED=/dev/null
++BANNED="$CHECKOUT/tools/lmx_dev/form_gate/BANNED.txt"
+ [ -f "$BANNED" ] || BANNED=""
+ TABLE="$OUT/table.txt"
+ FINDINGS="$OUT/findings.txt"
+@@ -94,14 +99,28 @@ TESTS="$OUT/tests.txt"
+ : > "$TABLE"
+ : > "$FINDINGS"
+ : > "$TESTS"
++: > "$OUT/judged.txt"
+ clean=0; refused=0; findings=0; crashed=0; wrong=0; in_tests=0; test_files=0
+ # run_one <file> <tag> <fire|clean>: the battery's refused samples and p* probes must FIRE their row
+ # (a clean answer there is a wrong answer of the gate); the kernel's sources and the accepted forms
+ # must be CLEAN (a finding there is the verdict of the run). A reader refusal is reported apart
++# 0 where every finding of the last run is a row 6 that the judgements name
++judged() {
++    awk -F'\t' -v tag="$1" '
++        BEGIN { test = (tag ~ /^tests\//); sub(/.*\//, "", tag); if (test) tag = "tests/" tag }
++        FILENAME == ARGV[1] { if ($0 !~ /^#/ && NF >= 3) known[$1 SUBSEP $2] = 1; next }
++        /^row[: ]/ { if ($0 !~ /6$/) other = 1; names = ""; open = 1; next }
++        /^(to be judged|a depth|an extent|a table)/ { if (!((tag SUBSEP names) in known)) other = 1; else said = said "judged " tag " " names "\n"; seen++; open = 0; next }
++        open { names = names (names == "" ? "" : " ") $0 }
++        END { if (other || !seen) exit 1; printf "%s", said }' "$JUDGED" "$OUT/last.out" >> "$OUT/judged.txt"
++}
+ run_one() {
+     f="$1"; tag="$2"; want="$3"
+-    LMX_GATE_FILE="$f" LMX_GATE_BANNED="$BANNED" timeout 60 "$GATE_BIN" > "$OUT/last.out" 2> "$OUT/last.err"
++    in_test=""
++    [ "$want" != "test" ] || in_test=1
++    env ${in_test:+LMX_GATE_TEST=1} LMX_GATE_FILE="$f" LMX_GATE_BANNED="$BANNED" timeout 60 "$GATE_BIN" > "$OUT/last.out" 2> "$OUT/last.err"
+     rc=$?
++    if [ "$rc" = 1 ] && [ "$JUDGED" != /dev/null ] && judged "$tag"; then rc=0; fi
+     first=$(grep -v '^$' "$OUT/last.out" | head -2 | tr '\n' ' ')
+     if [ "$rc" = 2 ]; then
+         refused=$((refused + 1)); printf '%s rc=2 %s\n' "$tag" "$first" >> "$TABLE"
+@@ -119,6 +138,10 @@ run_one() {
+             return
+         fi
+     fi
++    if [ "$want" = "either" ] && { [ "$rc" = 0 ] || [ "$rc" = 1 ]; }; then
++        printf '%s rc=%s either %s\n' "$tag" "$rc" "$first" >> "$TABLE"
++        return
++    fi
+     if [ "$rc" = 1 ]; then
+         findings=$((findings + 1))
+         if [ "$want" = "clean" ]; then
+@@ -164,14 +187,15 @@ else
+     done
+ fi
+ # the battery: the samples of the rows, the accepted near forms, the per-line probes where they stand
+-for f in "$CHECKOUT"/lmx-dev/gate/samples/refused/*.lm2 "$CHECKOUT"/lmx-dev/gate/samples/accepted/*.lm2 \
++for f in "$CHECKOUT"/tools/lmx_dev/form_gate/samples/refused/*.lm2 "$CHECKOUT"/tools/lmx_dev/form_gate/samples/accepted/*.lm2 \
+          "$CHECKOUT"/dev/k3-work/helper/probes/fg_probes/*.lm2; do
+     [ -f "$f" ] || continue
+     # the probe's kind is its base name: c* stand for the accepted door forms, p* for the fires; the
+     # path alone cannot tell, a /mnt/c checkout makes */c*.lm2 match every probe
+     base="$(basename "$f")"
+     case "$f" in
+-        *refused/row7_*) tag="refused/${base%.lm2}"; want="clean";;
++        # the gate asks no row 7: what else such a sample holds may fire, and nothing is expected of it
++        *refused/row7_*) tag="refused/${base%.lm2}"; want="either";;
+         *refused/*) tag="refused/${base%.lm2}"; want="fire";;
+         *accepted/*) tag="accepted/${base%.lm2}"; want="clean";;
+         *)
+diff --git a/tools/lmx_dev/generations_wsl.sh b/tools/lmx_dev/generations_wsl.sh
+index 5c233ba..4727f6e 100644
+--- a/tools/lmx_dev/generations_wsl.sh
++++ b/tools/lmx_dev/generations_wsl.sh
+@@ -2,8 +2,8 @@
+ # The generations of the kernel in ONE command (docs/spec/CORE.md:219-223 and :249-251; dev/k3-actors/fable/AFTER-THE-BOOTSTRAP-20261221.md,
+ # sections 2 and 8): every step that changes the kernel is proven by it. One script for the daily loop and for the check before a
+ # publication.
+-#   generation 1  THE TOOL, not made from the sources: the seed's (seed/linux: its C compiled, its text beside it), or a tool that
+-#                 stands already, or — until the bootstrap leaves — the one the Python bootstrap translates (by a switch);
++#   generation 1  THE TOOL, not made from the sources: the seed's (seed/linux: its C compiled, its text beside it where there is one),
++#                 or a tool that stands already;
+ #   product 1     generation 1 translates the kernel's sources (build folder a/2);
+ #   product 2     product 1's binary translates them (build folder b/3, whose absolute path is another one);
+ #   product 3     product 2's binary translates them once more (b/4);
+@@ -15,7 +15,6 @@
+ #   With cases (or `all`), the acceptance by product 2's binary follows (acceptance_by_tool_wsl.sh of the checkout).
+ # Which tool is generation 1, the first that is named or there:
+ #   LMX_GENERATIONS_FROM_BINARY=<a tool: a binary with its text <binary>.lmx beside it>
+-#   LMX_GENERATIONS_BOOTSTRAP=1                              the Python bootstrap translates ToolEntry\run (the last commit removes it)
+ #   LMX_GENERATIONS_SEED=<a folder with lmx.c, and lmx.lmx where the tool reads a text>   else <the checkout>/seed/linux where it is there, else /home/mtk/k3-tool
+ # LMX_GENERATIONS_BOUND=<seconds>: the bound of one run of the tool (1800).
+ # Exit: 0 the fixed point holds; 1 it does not; 2 a step did not end as it should (what it said is printed, and kept in the out folder).
+@@ -37,7 +36,6 @@ TCC_LIBDIR=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc
+ ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
+ ATOMIC_SHA256=d4a3c900a38ad280bb34003fbf8326fff53229d4bc4fc368bd48783b74680a36
+ CFLAGS="-DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1"
+-PYTHON="${LMX_GENERATIONS_PYTHON:-python3}"
+ RUN_BOUND="${LMX_GENERATIONS_BOUND:-1800}"
+ 
+ # git of the checkout: the VM's own, or Windows' for a checkout of its disk. A tree with no .git, or a run folder (.k3-work), has
+@@ -96,9 +94,8 @@ for file in "$TCC" "$ATOMIC"; do [ -f "$file" ] || { echo "the pinned toolchain
+ FROM="${LMX_GENERATIONS_FROM_BINARY:-}"
+ SEED="${LMX_GENERATIONS_SEED:-}"
+ [ -z "$SEED" ] && [ -f "$CHECKOUT/seed/linux/lmx.c" ] && SEED="$CHECKOUT/seed/linux"
+-[ -z "$FROM" ] && [ "${LMX_GENERATIONS_BOOTSTRAP:-0}" != 1 ] && [ -z "$SEED" ] && FROM=/home/mtk/k3-tool/lmx
++[ -z "$FROM" ] && [ -z "$SEED" ] && FROM=/home/mtk/k3-tool/lmx
+ need=900
+-[ "${LMX_GENERATIONS_BOOTSTRAP:-0}" = 1 ] && need=2500
+ available=$(free -m | awk '/^Mem:/ {print $7}')
+ [ "$available" -ge "$need" ] || { echo "less than $need MiB available ($available): start the generations when memory is free" >&2; exit 2; }
+ rm -rf "$OUT"
+@@ -111,14 +108,6 @@ if [ -n "$FROM" ]; then
+     cp "$FROM" "$A/1/lmx" && cp "$FROM.lmx" "$A/1/lmx.lmx" || exit 2
+     echo "--- generation 1: the tool that stands, $FROM (sha256 $(sha "$A/1/lmx"))$([ -f "$(dirname "$FROM")/COMMIT" ] && echo ", the kernel of main $(cat "$(dirname "$FROM")/COMMIT")"); a tree older than that kernel may lack a method its C calls"
+     echo "generation1=$FROM $(sha "$A/1/lmx")" >> "$OUT/verdict.txt"
+-elif [ "${LMX_GENERATIONS_BOOTSTRAP:-0}" = 1 ]; then
+-    ( cd "$CHECKOUT" && bounded 2048 1800 "$A/1/translate.time" "$PYTHON" -B lmx-dev/bootstrap/bootstrap.py lmx-dev/kernel-3/kernel \
+-        lmx-dev/kernel-3/tests/tool_entry.lm2 --entry 'ToolEntry\run' --data-model lp64 --target-os linux -o "$A/1/lmx.c" \
+-        > "$A/1/translate.out" 2>&1 )
+-    code=$?
+-    measure "$A/1/translate.time" "generation 1 translated by the Python bootstrap" "$code"
+-    [ "$code" = 0 ] && [ -f "$A/1/lmx.c" ] || { head -40 "$A/1/translate.out"; refuse "the bootstrap did not write the C of generation 1"; }
+-    build "$A/1/lmx.c" "$A/1/lmx" "$A/1" "generation 1"
+ else
+     # a tool with its imprint reads no text: a seed may be lmx.c alone
+     [ -f "$SEED/lmx.c" ] || refuse "no seed at $SEED (lmx.c)"
+@@ -130,17 +119,7 @@ else
+ fi
+ 
+ # 2. the three products
+-if [ "${LMX_GENERATIONS_BOOTSTRAP:-0}" = 1 ] && [ -z "$FROM" ]; then
+-    # the tool the bootstrap makes takes its four values by the environment
+-    ( cd "$A/2" && LMX_TOOL_RECIPE="$SOURCES/recipe.lm2" LMX_TOOL_SOURCES="$SOURCES" LMX_TOOL_PROGRAM="$SOURCES/tool-program.lm2" \
+-        LMX_TOOL_PRODUCT="$A/2" bounded 1212 "$RUN_BOUND" "$A/2/run.time" "$A/1/lmx" > "$A/2/run.out" 2> "$A/2/run.err" )
+-    code=$?
+-    measure "$A/2/run.time" "product 1, by generation 1" "$code"
+-    cat "$A/2/run.out" "$A/2/run.err" | head -20 | cut -c1-300
+-    [ "$code" = 0 ] && [ -f "$A/2/lmx.c" ] && [ -f "$A/2/lmx.lmx" ] || refuse "generation 1 wrote no C or no text of the program"
+-else
+-    translate "$A/1/lmx" "$A/2" "product 1, by generation 1"
+-fi
++translate "$A/1/lmx" "$A/2" "product 1, by generation 1"
+ build "$A/2/lmx.c" "$A/2/lmx" "$A/2" "product 1"
+ translate "$A/2/lmx" "$B/3" "product 2, by product 1"
+ build "$B/3/lmx.c" "$B/3/lmx" "$B/3" "product 2"
 diff --git a/tools/lmx_dev/graph_tools.py b/tools/lmx_dev/graph_tools.py
 index 3eb4da0..9b8f605 100644
 --- a/tools/lmx_dev/graph_tools.py
@@ -861,6 +1784,22 @@ index 4657d4f..cd6a876 100644
          expected = ("Compiler window is closed.", "Compiler permit expired", "Configure accepted producers first:")
          if reason and not reason.startswith(expected):
              return "serverError"
+diff --git a/tools/lmx_dev/natives_by_tool_wsl.sh b/tools/lmx_dev/natives_by_tool_wsl.sh
+index f4eeb58..facfac0 100644
+--- a/tools/lmx_dev/natives_by_tool_wsl.sh
++++ b/tools/lmx_dev/natives_by_tool_wsl.sh
+@@ -1,9 +1,8 @@
+ #!/bin/sh
+ # Proof 5 (dev/k3-actors/fable/BOOTSTRAP-LEAVES-20261220.md, sections 3 and 4, row 7; the lead, 20 December): every native that stays is
+-# translated by GENERATION 2 — the tool — with the exit it has from the bootstrap. The tool is the producer; this driver stands outside
+-# lmx-dev/bootstrap.
++# translated by GENERATION 2 — the tool — with the exit it must end with. The tool is the producer.
+ # For each case: a generated folder with the kernel of the tree, the test as a component of its own, the recipe and a PROGRAM FILE OF ONE ROOT
+-# LINE (the entry of the case as the acceptance driver names it, lmx-dev/bootstrap/check_kernel_draft.py); the tool is started there with four
++# LINE (the entry of the case as the acceptance driver names it); the tool is started there with four
+ # arguments and what it said is kept whole; where it wrote a C, the pinned TinyCC builds it and it runs from the root of the checkout; the exit
+ # and the output are kept. The list of the forms the tool refuses is written apart, every line once with its count: the first list of refused
+ # forms is worth more than the completeness of the cases (the lead).
 diff --git a/tools/lmx_dev/new_sources.py b/tools/lmx_dev/new_sources.py
 index b3ac4f9..a910b34 100644
 --- a/tools/lmx_dev/new_sources.py
@@ -4254,7 +5193,7 @@ index 2755aee..e88ac10 100644
          with patch("tools.lmx_dev.server_state.subprocess.run", wraps=subprocess.run) as run:
              self.assertEqual(len(server_state.revision(self.root) or ""), 40)
 diff --git a/tools/lmx_dev/tests/test_tool_checks.py b/tools/lmx_dev/tests/test_tool_checks.py
-index 74f185e..cc11d0b 100644
+index 7675485..46a3e1f 100644
 --- a/tools/lmx_dev/tests/test_tool_checks.py
 +++ b/tools/lmx_dev/tests/test_tool_checks.py
 @@ -2,13 +2,16 @@
@@ -4268,14 +5207,14 @@ index 74f185e..cc11d0b 100644
  import unittest
  from unittest import mock
  
- from tools.lmx_dev import incidents, tool_checks
+ from tools.lmx_dev import incidents, slots, tool_checks
 -from tools.lmx_dev.runner import Runner
 +from tools.lmx_dev.runner import Runner, machine_lock, write_json
 +from tools.lmx_dev.sandbox import run as sandbox_run
  from tools.lmx_dev.tests.test_native_syntax import write
  
  SHA = "a" * 64
-@@ -47,7 +50,7 @@ class ToolCase(unittest.TestCase):
+@@ -53,7 +56,7 @@ class ToolCase(unittest.TestCase):
          file = "lmx-dev/kernel-3/tests/sample.lm2"
          self.assertTrue(tool_checks.selected(self.root, "check:static", file, ""))
          self.assertTrue(tool_checks.selected(self.root, "check:translate", "elsewhere/x.lm2", tool_checks.NAME))
@@ -4284,7 +5223,7 @@ index 74f185e..cc11d0b 100644
          self.assertFalse(tool_checks.selected(self.root, "check:syntax", file, ""))
          self.assertFalse(tool_checks.selected(self.root, "check:static", "elsewhere/x.lm2", ""))
  
-@@ -83,6 +86,54 @@ class ToolCase(unittest.TestCase):
+@@ -89,6 +92,54 @@ class ToolCase(unittest.TestCase):
          silent = self.answer(0, written=False, script_exit=2)
          self.assertEqual((silent["execution"], silent["result"]), ("protocolError", "indeterminate"))
  

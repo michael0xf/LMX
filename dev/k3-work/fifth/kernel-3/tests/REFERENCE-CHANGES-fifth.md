@@ -138,5 +138,5 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
 
 - `#(a b)`, `#f(a)`, `#a[i]`, `#:` read now (records 565, 566, 567, 776 equal their references); `#abc`, `#)`, `##x:` stay errors. A colon after a bracketed disabled head
   is not written yet. The Writer writes the Structure named `#` alone as a call. Own cases: three. The walk's passing over disabled fields is not here (Sonnet).
-- `#a[i]: 1` heads `#a[i]` (the stream's off_composite). Open, sent to the lead and not rewritten: the stream's off_after_atom expects `x #(y + 1)` with `y`, `+`, `1` as
-  three fields; the Reader forms `+` over `y` and `1` there as everywhere, so reader_check is red on this one record.
+- `#a[i]: 1` heads `#a[i]` (the stream's off_composite). The lead's word: the stream's off_after_atom is the `+` Frame over `y` and `1` (one parser reads
+  the contents as anywhere, :632); the three loose fields were the former parser's.

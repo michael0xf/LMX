@@ -58,47 +58,25 @@ if [ -e "$OUT" ]; then
 fi
 mkdir -p "$OUT" || exit 2
 export CHECKOUT TOOL OUT SOURCES TABLE ENVLAUNCH
+PREPARE=$HERE/prepare_case.sh
+[ -f "$PREPARE" ] || { echo "prepare_case.sh is not beside this script" >&2; exit 2; }
+export PREPARE
 export TCC=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/bin/tcc
 export TCC_LIBDIR=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc
 export ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
 export CFLAGS="-DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1"
-
-# the closure of the test files of a case: the file of its entry, and every file of tests/ that defines a module that a file taken names (comment lines are no use)
-cat > "$OUT/closure.py" <<'PY'
-import re, sys, pathlib
-tests = pathlib.Path(sys.argv[1]); first = sys.argv[2]
-def code(p):
-    t = p.read_text(encoding="utf-8", errors="replace")
-    return "\n".join(l for l in t.split("\n") if not l.lstrip().startswith("#"))
-files = {p.name: code(p) for p in tests.glob("*.lm2")}
-defs = {}
-for f, t in files.items():
-    for ln in t.split("\n"):
-        m = re.match(r"^([A-Z][A-Za-z0-9]*):\s*$", ln)
-        if m:
-            defs.setdefault(m.group(1), f)
-seen = {first}; stack = [first]
-while stack:
-    cur = stack.pop()
-    for mname, owner in defs.items():
-        if owner not in seen and re.search(r"(?<![A-Za-z0-9_])" + re.escape(mname) + r"\\", files.get(cur, "")):
-            seen.add(owner); stack.append(owner)
-print("\n".join(sorted(seen)))
-PY
 
 # one case: arguments name file entry expected
 cat > "$OUT/one.sh" <<'SH'
 #!/bin/sh
 name="$1"; file="$2"; entry="$3"; expected="$4"
 folder="$OUT/$name"
-mkdir -p "$folder/sources/kernel" "$folder/sources/test" "$folder/product" || exit 2
+mkdir -p "$folder/sources" "$folder/product" || exit 2
 result() { printf '%s\t%s\n' "$name" "$1" > "$folder/result.tsv"; }
 if [ "$expected" = "n/a" ]; then result "N/A the case cannot run under the pinned TinyCC (see the table)"; exit 0; fi
 if [ ! -f "$SOURCES/tests/$file" ]; then result "REFUSED no file tests/$file in the checkout"; exit 0; fi
-cp "$SOURCES"/kernel/*.lm2 "$folder/sources/kernel/" || exit 2
-for need in $(python3 "$OUT/closure.py" "$SOURCES/tests" "$file"); do cp "$SOURCES/tests/$need" "$folder/sources/test/$need" || exit 2; done
-printf 'recipe:\n    components: kernel test\n    product: "lmx.c"\n    checks:\n' > "$folder/sources/recipe.lm2"
-printf '%s()\n' "$entry" > "$folder/sources/program.lm2"
+# the folder the tool translates: the one preparation of this table and of the service's static and translate (prepare_case.sh)
+sh "$PREPARE" "$SOURCES" "$folder/sources" "$SOURCES/tests/$file" "$entry" || exit 2
 if [ "$ENVLAUNCH" = 1 ]; then
     ( cd "$folder" && ulimit -v $((1212 * 1024)) && LMX_TOOL_RECIPE="$folder/sources/recipe.lm2" LMX_TOOL_SOURCES="$folder/sources" LMX_TOOL_PROGRAM="$folder/sources/program.lm2" LMX_TOOL_PRODUCT="$folder/product" exec timeout 900 "$TOOL" > "$folder/tool.out" 2> "$folder/tool.err" )
 else

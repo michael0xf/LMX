@@ -40,13 +40,13 @@ CFLAGS="-DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1"
 PYTHON="${LMX_GENERATIONS_PYTHON:-python3}"
 RUN_BOUND="${LMX_GENERATIONS_BOUND:-1800}"
 
+# git of the checkout: the VM's own, or Windows' for a checkout of its disk. A tree with no .git, or a run folder (.k3-work), has
+# none to ask: git.exe on a \\wsl.localhost path of such a tree can hang for minutes. Each call of it is bounded.
 git_of() {
     if git -C "$CHECKOUT" rev-parse HEAD > /dev/null 2>&1; then git -C "$CHECKOUT" "$@"; return; fi
-    if command -v git.exe > /dev/null 2>&1 && git.exe -C "$(wslpath -w "$CHECKOUT")" rev-parse HEAD > /dev/null 2>&1; then
-        git.exe -C "$(wslpath -w "$CHECKOUT")" "$@"
-        return
-    fi
-    return 1
+    [ -e "$CHECKOUT/.git" ] && [ ! -e "$CHECKOUT/.k3-work" ] && command -v git.exe > /dev/null 2>&1 || return 1
+    timeout 10 git.exe -C "$(wslpath -w "$CHECKOUT")" rev-parse HEAD > /dev/null 2>&1 || return 1
+    timeout 10 git.exe -C "$(wslpath -w "$CHECKOUT")" "$@"
 }
 # a step with its bounds: <MiB of address space> <seconds> <the file of the measures> <command…>; its exit is answered
 bounded() {

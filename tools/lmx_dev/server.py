@@ -102,10 +102,13 @@ def create_server(runner) -> FastMCP:
         The syntax of any .lm2, .lm3 or .lmx source of the repository, wherever it lies, is checked by the native
         kernel-3 parser while its pin is fresh; the answer names the producer that decided it. Otherwise the
         answer says that the native route is unavailable and names the state of the native checker; no other
-        route answers in its place. static validates the bootstrap subset (including C lowering in memory,
-        discarded); translate publishes C and a closure manifest. A nearby bootstrap-check.json declares the
-        source closure and entry; entry may also be given explicitly. The supported subset is not full
-        sys\\check, and a pass is not full semantic or runtime admission. No entry is guessed. This source-only
+        route answers in its place. static and translate of a source under src/ or lmx-dev/ are one run of
+        the kernel's own tool in WSL: the kernel, the file with the files of its folder whose modules it names,
+        and a program file of one root line `entry()`, or the file itself when it has root code and no entry is
+        given. Exit 0 passed (translate keeps the C); 9 refused by the parser with places; 11 notTranslated,
+        with the note's name and place (a rule's refusal or a form not written yet, the note does not say
+        which: neither passed nor refused); anything else notRun with the tool's line. No entry is guessed, and a pass is not runtime admission. closure="python-bootstrap"
+        still asks the temporary bootstrap (with its bootstrap-check.json) until it leaves. This source-only
         route shares the machine lock and leaves the legacy permit unchanged.
 
         Other files keep the configured legacy route: syntax=P0, static=hosted CHECK where declared,

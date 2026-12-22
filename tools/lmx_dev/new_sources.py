@@ -279,20 +279,27 @@ def prune_runs(runs: Path, keep: int, current: str) -> list[str]:
 
 
 def status(runner) -> dict:
-    from . import native_syntax
+    """What answers check_file for the sources under src/ and lmx-dev/: the native checker and the kernel's own tool; and the
+    temporary bootstrap while it lasts."""
+    from . import native_syntax, tool_checks
     producer = runner.root / "lmx-dev/bootstrap/bootstrap.py"
-    answer = {"name": NAME, "automaticRoots": ["src/", "lmx-dev/"],
-              "producer": str(producer), "configured": producer.is_file(),
+    seed = runner.root / "seed/linux/lmx.c"
+    answer = {"name": tool_checks.NAME, "automaticRoots": ["src/", "lmx-dev/"],
+              "producer": "the kernel's own tool in WSL: compiled from " + ("seed/linux/lmx.c" if seed.is_file()
+                                                                           else native_syntax.TOOL + " (the checkout has no seed)"),
+              "configured": (runner.root / tool_checks.SCRIPT).is_file(),
               "legacyPermitRequired": False, "executesProgram": False,
-              "phases": PHASES,
+              "phases": dict({"syntax": "native kernel-3 checker"}, **tool_checks.PHASES),
               # the native kernel-3 checker answers check:syntax of every .lm2, .lm3 and .lmx source of the repository while
               # its pin is fresh (native_syntax.py); the JavaScript parser of lmx-dev/js-parser is the highlighter of the site
               "defaultSyntax": "the native kernel-3 checker for every .lm2, .lm3 and .lmx source of the repository; "
                                "outside a fresh pin this route answers no syntax",
               # what the pin records, read without starting anything: the state of the binary in the VM is asked by a check
               "nativeSyntax": native_syntax.pin_status(runner.root),
-              "modelStatus": "partial repair: source spelling and direct declarations; full kernel-3 graph/runtime acceptance pending",
-              "coverage": "The temporary bootstrap subset, not the complete language or a kernel self-build."}
+              "coverage": "The forms the kernel's Reader and tool write today; no execution, and a pass is not runtime admission.",
+              "bootstrap": {"name": NAME, "producer": str(producer), "configured": producer.is_file(), "phases": PHASES,
+                            "selectedBy": 'closure="python-bootstrap", an explicit target, or catalogue_build',
+                            "coverage": "The temporary bootstrap subset, not the complete language or a kernel self-build."}}
     try:
         config = settings(runner)
         answer.update(lock=config.get("lock"), pipelineBusy=bool(config.get("lock")) and Path(config["lock"]).exists(),

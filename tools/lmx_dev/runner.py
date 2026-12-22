@@ -290,6 +290,11 @@ class Runner:
         if keep_runs is not None and (type(keep_runs) is not int or keep_runs < 1):
             raise ValueError("keep_runs must be a positive integer, or None for unlimited")
         from .new_sources import run as bootstrap_run, selected as bootstrap_selected
+        # static and translate of src/ and lmx-dev/ are answered by the kernel's own tool; the bootstrap keeps the calls that
+        # name it, an explicit target and the catalogue export
+        from . import tool_checks
+        if target is None and not catalogue and tool_checks.selected(self.root, operation, file, closure):
+            return tool_checks.run(self, operation, file or "", cancel, entry, keep_runs, held_lock)
         if operation.startswith("check:") and bootstrap_selected(self.root, file, closure):
             return bootstrap_run(self, operation, file or "", cancel, closure, entry, target, catalogue, keep_runs,
                                  held_lock)

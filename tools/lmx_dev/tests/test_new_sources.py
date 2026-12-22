@@ -40,6 +40,9 @@ class NewSourceTests(unittest.TestCase):
         self.runner = Runner(self.root, self.config)
 
     def check(self, phase, **kwargs):
+        # these tests are of the temporary bootstrap: static and translate are answered by it only where it is named
+        if phase != "syntax":
+            kwargs.setdefault("closure", "python-bootstrap")
         return self.runner.run("check:" + phase, str(self.source), **kwargs)
 
     def test_three_phases_automatic_without_legacy_permit_and_no_execution(self):
@@ -48,7 +51,7 @@ class NewSourceTests(unittest.TestCase):
                 answer = self.check(phase)
                 self.assertEqual((answer["execution"], answer["result"]), ("completed", "passed"), answer)
                 self.assertEqual(answer["closure"]["name"], "python-bootstrap")
-                self.assertEqual(answer["closure"]["selection"], "automatic")
+                self.assertEqual(answer["closure"]["selection"], "automatic" if phase == "syntax" else "explicit")
                 self.assertFalse(answer["executesProgram"])
                 self.assertFalse(answer["stale"])
                 run = Path(answer["runDirectory"])
@@ -205,7 +208,7 @@ class NewSourceTests(unittest.TestCase):
         self.assertFalse((self.root / "permit.json").exists())
         status = self.runner.status()
         self.assertEqual(status["compilerWindow"], "closed")
-        self.assertTrue(status["sourceChecks"]["configured"])
+        self.assertTrue(status["sourceChecks"]["bootstrap"]["configured"])
         self.assertEqual((status["slots"]["freeSlots"], status["slots"]["limit"]), (8, 8))
         # the configuration is read again after the slot is taken: one edited meanwhile starts no run
         real = new_sources.run_slot
@@ -305,7 +308,7 @@ class BootstrapProtocolTests(unittest.IsolatedAsyncioTestCase):
                                               "catalogue_build", "query_catalogue", "check_doc_examples", "graph_diff"})
                 self.assertIn("entry", listed["check_file"]["inputSchema"]["properties"])
                 answer = await client.call_tool("service_status", {})
-                self.assertEqual(answer["sourceChecks"]["name"], "python-bootstrap")
+                self.assertEqual((answer["sourceChecks"]["name"], answer["sourceChecks"]["bootstrap"]["name"]), ("kernel-tool", "python-bootstrap"))
                 for phase in ("syntax", "static", "translate"):
                     answer = await client.call_tool("check_file", {"file": str(fixture.source), "phase": phase,
                                                                   "closure": "python-bootstrap"})
@@ -314,7 +317,8 @@ class BootstrapProtocolTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(answer["slot"], 1)  # the run took the first slot of the machine and released it
                 self.assertFalse((fixture.root / "build/lmx_dev/catalogue/catalogue.sqlite").exists())
                 fixture.source.write_text("Check:\n    return: int\n    run:\n        return: missing()\n")
-                reply = await client.call_tool("check_file", {"file": str(fixture.source), "phase": "static"}, raw=True)
+                reply = await client.call_tool("check_file", {"file": str(fixture.source), "phase": "static",
+                                                        "closure": "python-bootstrap"}, raw=True)
                 answer = reply["structuredContent"]
                 self.assertFalse(reply["isError"])
                 self.assertEqual(answer["result"], "rejected")

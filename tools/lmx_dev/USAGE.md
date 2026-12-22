@@ -38,9 +38,9 @@ python3 -B tools/lmx_dev/entry.py check example.lm2 --phase static --entry 'Exam
 python3 -B tools/lmx_dev/entry.py check example.lm2 --phase translate --entry 'Example\run'
 ```
 
-Syntax без entry/closure использует нативный парсер ядра kernel-3 для любого `.lm2`-, `.lm3`- или `.lmx`-файла репозитория. `passed` подтверждает разбор, и ответ называет producer (`kernel-3 reader` либо `kernel-3 P0 …`); `refused` — найденная ошибка записи с позицией и сообщением; `unavailable`/`notRun` — pin не свеж (`missing`, `stale`) либо файл не внутри репозитория, и другой маршрут вместо него не отвечает. Static/translate используют исправленную Python-затравку с неполным lowering нового графа. Они не исполняют программу и не подменяют normative `sys.check`/`sys.translate`.
+Syntax использует нативный парсер ядра kernel-3 для любого `.lm2`-, `.lm3`- или `.lmx`-файла репозитория. `passed` подтверждает разбор (producer `kernel-3 reader`); `refused` — найденная ошибка записи с позицией и сообщением; `unavailable`/`notRun` — форма, которую Reader ещё не пишет, парсер не удалось собрать либо файл не внутри репозитория. Static/translate источника под `src/` или `lmx-dev/` — прогон инструмента ядра в WSL: для модуля нужен `--entry`, программа с корневым кодом проверяется без него. Они не исполняют программу и не подменяют приёмку.
 
-Для программы ядра entry и замыкание читаются из `bootstrap-check.json`. По умолчанию каталог работает с kernel-3; вторичный kernel-draft выбирается явно и имеет отдельные snapshots. Не смешивайте receipt разных деревьев, ABI или producer. Старый exact stdout в `historical_expectation` не является ожидаемым деревом kernel-3: статус такого случая `PENDING_KERNEL3`.
+Затравочный перевод на Python вызывается только по имени (`--closure python-bootstrap`): для него entry и замыкание программы ядра читаются из `bootstrap-check.json`. По умолчанию каталог работает с kernel-3; вторичный kernel-draft выбирается явно и имеет отдельные snapshots. Не смешивайте receipt разных деревьев, ABI или producer. Старый exact stdout в `historical_expectation` не является ожидаемым деревом kernel-3: статус такого случая `PENDING_KERNEL3`.
 
 ## Native и прежние связки
 

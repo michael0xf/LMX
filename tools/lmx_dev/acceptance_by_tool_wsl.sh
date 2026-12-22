@@ -136,6 +136,8 @@ case "$expected" in
         if [ "$ran" = 0 ]; then result "PASS (the table still calls it known: mend the table)"
         elif [ "$ran" = "${expected#known:}" ]; then result "KNOWN RED exit $ran, the rule asks 0 (see the table)"
         else result "FAIL exit $ran, expected 0, known $expected"; fi ;;
+    # abort: the native ends by abort, which a shell of Linux reports as 128 + SIGABRT
+    abort) if [ "$ran" = 134 ]; then result "PASS"; else result "FAIL exit $ran, expected an abort"; fi ;;
     *) if [ "$ran" = "$expected" ]; then result "PASS"; else result "FAIL exit $ran, expected $expected"; fi ;;
 esac
 SH

@@ -1,0 +1,99 @@
+diff --git a/lmx-dev/kernel-3/kernel/reader.lm2 b/lmx-dev/kernel-3/kernel/reader.lm2
+index 4e47bdc..9d6aaea 100644
+--- a/lmx-dev/kernel-3/kernel/reader.lm2
++++ b/lmx-dev/kernel-3/kernel/reader.lm2
+@@ -2266,6 +2266,28 @@ Reader:
+                     return: 1
+                 state\at := past + 1U
+                 return: 0
++            # An exact name is a step like any other (LMX_grammar, Exact names: the name is the whole token with its backquotes): the path sign glued after it, its
++            # indexes and the dereference are read as after a bare word
++            if: quote = '`' && past < stop
++                if: text[past] = '\\'
++                    state\at := past
++                    return: Reader\state_at_past_to_int\word(state at past)
++                if: text[past] = '['
++                    if: state\open\ops\ask_count = 0U && !(state\open\kind = Reader\kind\bracket && state\open\closer = ']')
++                        indexed :size_t Reader\state_at_stop_to_size_t\indexes(state past stop)
++                        if: indexed < stop && text[indexed] = ':' && (indexed + 1U >= stop || (text[indexed + 1U] != ':' && text[indexed + 1U] != '='))
++                            return: Reader\state_at_past_to_int\headed(state at indexed)
++                    return: Reader\state_at_past_to_int\bracketed(state at past)
++                if: text[past] = '@'
++                    behind :size_t past
++                    while: behind < stop && text[behind] = '@'
++                        behind := behind + 1U
++                    if: behind < stop && (text[behind] = '(' || text[behind] = '[' || text[behind] = ':')
++                        return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a dereference glued before a bracket or a colon")
++                    state\at := behind
++                    if: Reader\state_at_past_to_int\word(state at past) != 0
++                        return: 1
++                    return: Reader\state_at_past_to_int\suffixes(state past behind)
+             # a word glued after the quoted text is a missing separator (code 18)
+             if: past < stop && Text\value\is_word_byte(text[past]) != 0
+                 return: Reader\state_code_at_message\refuse(state 18 past "missing separator")
+diff --git a/lmx-dev/kernel-3/tests/reader-own-reference.txt b/lmx-dev/kernel-3/tests/reader-own-reference.txt
+index 52aa9a7..b564e2f 100644
+--- a/lmx-dev/kernel-3/tests/reader-own-reference.txt
++++ b/lmx-dev/kernel-3/tests/reader-own-reference.txt
+@@ -1840,3 +1840,61 @@ structure fields=1
+ == index_after_a_counted_step_is_not_written_yet 11 77 0
+ a\\(i)b[0]
+ REFUSED 99 1:7 form not written yet: an index after a counted step of a path
++== multiline_with_code_zero_is_written_as_it_is 16 91 0
++x: """a\0b""" y
++structure fields=1
++  frame head="x" body=structure fields=2
++    atom ""a\0b""
++    atom "y"
++== multiline_over_lines_with_code_zero_at_its_ends 22 136 0
++x: """\0a
++b\0"""
++y: 1
++structure fields=2
++  frame head="x" body=structure fields=1
++    atom ""\0a\nb\0""
++  frame head="y" body=structure fields=1
++    atom "1"
++== multiline_of_a_carriage_return_alone_is_six_quotes 12 49 0
++x: """\r"""
++REFUSED 4 1:4 unterminated multiline quoted text
++== exact_name_heads_a_path 10 135 0
++x: `a`\\b
++structure fields=1
++  frame head="x" body=structure fields=1
++    frame head="\" body=structure fields=2
++      atom "`a`"
++      atom "b"
++== exact_name_in_the_middle_of_a_path 17 166 0
++S\\`a b`\\c := 2
++structure fields=1
++  frame head=":=" body=structure fields=2
++    frame head="\" body=structure fields=3
++      atom "S"
++      atom "`a b`"
++      atom "c"
++    atom "2"
++== exact_name_under_the_address_sign_before_a_step 29 248 0
++throws: copy(@`[*]`\\throws)
++structure fields=1
++  frame head="throws" body=structure fields=1
++    frame head="copy" body=structure fields=1
++      frame head="\" body=structure fields=2
++        frame head="@" body=structure fields=1
++          atom "`[*]`"
++        atom "throws"
++== exact_name_step_with_an_index 15 197 0
++n\\`x`[0] := 1
++structure fields=1
++  frame head=":=" body=structure fields=2
++    frame head="\" body=structure fields=2
++      atom "n"
++      frame head="`x`[" body=structure fields=1
++        atom "0"
++    atom "1"
++== exact_name_with_the_dereference_after_it 8 123 0
++x: `a`@
++structure fields=1
++  frame head="x" body=structure fields=1
++    frame head="var@" body=structure fields=1
++      atom "`a`"

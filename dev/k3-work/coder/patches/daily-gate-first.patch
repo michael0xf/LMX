@@ -1,0 +1,129 @@
+diff --git a/tools/lmx_dev/daily_wsl.sh b/tools/lmx_dev/daily_wsl.sh
+index 011d001..d1eb0f9 100644
+--- a/tools/lmx_dev/daily_wsl.sh
++++ b/tools/lmx_dev/daily_wsl.sh
+@@ -2,11 +2,12 @@
+ # The daily cycle of the kernel on WSL, one command (AFTER-THE-BOOTSTRAP, sections 2 and 5; AGENT_RULES, full builds on WSL):
+ #   sh tools/lmx_dev/daily_wsl.sh [<clone; /opt/apps/LMX>] [<results; $HOME/lmx-daily>]
+ # git pull --ff-only of the clone; the clean-clone check of the seed (where seed/linux/lmx.c and src/ are laid); the generations,
+-# from the seed where it is laid; the call cases by product 1 and by product 2, side by side; the acceptance by product 2; the
+-# self-build of the layout of src/; the form gate over that layout, its tests too. One page of result, dated, with the commit, in a
+-# folder of its own under <results> (outside git; the last 7 are kept). Every run writes its page into
+-# <results>/ready/dev/daily/<date>.md, one file a day, to be committed. Where everything is green it leaves in <results>/ready/ the C
+-# of the self-build of src/, the sources laid out as src/ and the commit, for the refresh of seed/linux and src/. It commits nothing.
++# from the seed where it is laid; the self-build of the layout of src/; the form gate over that layout, its tests too (before the
++# acceptance, so that a red gate is seen early); the call cases by product 1 and by product 2, side by side; the acceptance by
++# product 2. One page of result, dated, with the commit, in a folder of its own under <results> (outside git; the last 7 are
++# kept). Every run writes its page into <results>/ready/dev/daily/<date>.md, one file a day, to be committed. Where everything is
++# green it leaves in <results>/ready/ the C of the self-build of src/, the sources laid out as src/ and the commit, for the refresh
++# of seed/linux and src/. It commits nothing.
+ # Green: the generations equal; every call case passes under both products; no case of the acceptance fails, is refused or is not
+ # built (a known red is said, and is no failure); the self-build of the layout has its fixed point; the form gate has no finding;
+ # and the clean-clone check reproduces the seed, where the seed is laid.
+@@ -120,48 +121,7 @@ main() {
+         red "the generations: exit $code, $(grep -a '^===\|refused\|Refused' "$run/generations.log" | tail -n 1 | cut -c1-160) (generations.log)"
+     fi
+ 
+-    # 3. the acceptance: the call cases by product 1, then every case by product 2
+-    if [ "$code" = 0 ]; then
+-        bash "$W/tree/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$W/tree" "$W/gens/a/2/lmx" "$W/calls" --jobs 3 $CALL_CASES > "$run/calls.log" 2>&1
+-        start=$(date +%s)
+-        bash "$W/tree/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$W/tree" "$W/gens/b/3/lmx" "$W/acceptance" --jobs 3 > "$run/acceptance.log" 2>&1
+-        summary=$(grep -a '^=== [0-9]' "$run/acceptance.log" | tail -n 1 | sed 's/^=== //')
+-        failed=$(grep -a -c '| \(FAIL\|REFUSED\|TCC\)' "$run/acceptance.log")
+-        if [ -n "$summary" ] && [ "$failed" = 0 ]; then say "- the acceptance: $summary ($(($(date +%s) - start)) s)"
+-        else
+-            red "the acceptance: ${summary:-no summary} ($(($(date +%s) - start)) s)"
+-            grep -a '| \(FAIL\|REFUSED\|TCC\)' "$run/acceptance.log" | cut -c1-200 | while read -r line; do say "    - $line"; done
+-        fi
+-        grep -a '| KNOWN RED' "$run/acceptance.log" | cut -c1-160 | while read -r line; do say "    - $line"; done
+-        # the cases the translator refuses with exit 15 because the form is not written yet (the table's note says so), named apart from the refusals by rule
+-        notwritten=$(tr -d '\r' < "$W/tree/tools/lmx_dev/acceptance_cases.tsv" | awk -F"$(printf '\t')" '$4 == "refused:15" && index($5, "not written yet") { print $1 }')
+-        nw=""
+-        for c in $notwritten; do grep -a -q "^$c  *| PASS" "$run/acceptance.log" && nw="${nw:+$nw }$c"; done
+-        say "- not written yet (exit 15): ${nw:-none}"
+-        awk -F'\t' '$2 ~ /^N\/A/ { print $1 }' "$W/acceptance/results.tsv" 2> /dev/null | while read -r c; do
+-            say "- not applicable: $c, $(tr -d '\r' < "$W/tree/tools/lmx_dev/acceptance_cases.tsv" | awk -F'\t' -v c="$c" '$1 == c { sub(/ \(.*/, "", $5); sub(/;.*/, "", $5); print $5 }')"
+-        done
+-        check_lines "$W/acceptance" "$W/tree/lmx-dev/kernel-3/tests/not-written.lm2" > "$run/checks.txt"
+-        while IFS= read -r line; do say "$line"; done < "$run/checks.txt"
+-        if grep -q 'is not in the tree\|: no output' "$run/checks.txt"; then red "a check of the acceptance read nothing or left no output (the lines above)"; fi
+-        if grep -q 'a form not listed in tests/not-written.lm2' "$run/checks.txt"; then red "a form answered 99 that the list does not name (the lines above)"; fi
+-        say ""
+-        say "| call case | product 1 | product 2 |"
+-        say "| --- | --- | --- |"
+-        unmet=""
+-        for c in $CALL_CASES; do
+-            one=$(grep -a -m1 "^$c  *|" "$run/calls.log" | sed 's/^[^|]*| //' | cut -c1-90)
+-            two=$(grep -a -m1 "^$c  *|" "$run/acceptance.log" | sed 's/^[^|]*| //' | cut -c1-90)
+-            say "| $c | ${one:-no row} | ${two:-no row} |"
+-            [ "$one" = PASS ] && [ "$two" = PASS ] || unmet="$unmet $c"
+-        done
+-        say ""
+-        [ -z "$unmet" ] || red "the call cases under both products:$unmet"
+-    else
+-        say "- the acceptance: not run, no product"
+-    fi
+-
+-    # 4. the self-build of the layout of src/: what the refresh of seed/linux and src/ takes
++    # 3. the self-build of the layout of src/: what the refresh of seed/linux and src/ takes
+     if [ "$code" = 0 ]; then
+         ready=1
+         if ! sh "$W/tree/tools/layout_src.sh" "$W/tree/lmx-dev/kernel-3" "$W/src" > "$run/layout.log" 2>&1; then
+@@ -196,7 +156,7 @@ main() {
+         ready=0
+     fi
+ 
+-    # 5. the form gate over the layout, which is what the refresh makes src/
++    # 4. the form gate over the layout, which is what the refresh makes src/
+     if [ "$code" = 0 ] && [ -d "$W/src/kernel" ]; then
+         if [ -d "$W/clean/src" ]; then
+             say "- src/ of the commit and the layout of its sources: $(diff -rq "$W/clean/src" "$W/src" 2> /dev/null | grep -v -x "Only in $W/clean/src: README.md" | wc -l) entries differ (README.md, which the layout does not write, apart)"
+@@ -216,6 +176,47 @@ main() {
+         say "- the form gate: not run, no layout"
+     fi
+ 
++    # 5. the acceptance: the call cases by product 1, then every case by product 2
++    if [ "$code" = 0 ]; then
++        bash "$W/tree/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$W/tree" "$W/gens/a/2/lmx" "$W/calls" --jobs 3 $CALL_CASES > "$run/calls.log" 2>&1
++        start=$(date +%s)
++        bash "$W/tree/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$W/tree" "$W/gens/b/3/lmx" "$W/acceptance" --jobs 3 > "$run/acceptance.log" 2>&1
++        summary=$(grep -a '^=== [0-9]' "$run/acceptance.log" | tail -n 1 | sed 's/^=== //')
++        failed=$(grep -a -c '| \(FAIL\|REFUSED\|TCC\)' "$run/acceptance.log")
++        if [ -n "$summary" ] && [ "$failed" = 0 ]; then say "- the acceptance: $summary ($(($(date +%s) - start)) s)"
++        else
++            red "the acceptance: ${summary:-no summary} ($(($(date +%s) - start)) s)"
++            grep -a '| \(FAIL\|REFUSED\|TCC\)' "$run/acceptance.log" | cut -c1-200 | while read -r line; do say "    - $line"; done
++        fi
++        grep -a '| KNOWN RED' "$run/acceptance.log" | cut -c1-160 | while read -r line; do say "    - $line"; done
++        # the cases the translator refuses with exit 15 because the form is not written yet (the table's note says so), named apart from the refusals by rule
++        notwritten=$(tr -d '\r' < "$W/tree/tools/lmx_dev/acceptance_cases.tsv" | awk -F"$(printf '\t')" '$4 == "refused:15" && index($5, "not written yet") { print $1 }')
++        nw=""
++        for c in $notwritten; do grep -a -q "^$c  *| PASS" "$run/acceptance.log" && nw="${nw:+$nw }$c"; done
++        say "- not written yet (exit 15): ${nw:-none}"
++        awk -F'\t' '$2 ~ /^N\/A/ { print $1 }' "$W/acceptance/results.tsv" 2> /dev/null | while read -r c; do
++            say "- not applicable: $c, $(tr -d '\r' < "$W/tree/tools/lmx_dev/acceptance_cases.tsv" | awk -F'\t' -v c="$c" '$1 == c { sub(/ \(.*/, "", $5); sub(/;.*/, "", $5); print $5 }')"
++        done
++        check_lines "$W/acceptance" "$W/tree/lmx-dev/kernel-3/tests/not-written.lm2" > "$run/checks.txt"
++        while IFS= read -r line; do say "$line"; done < "$run/checks.txt"
++        if grep -q 'is not in the tree\|: no output' "$run/checks.txt"; then red "a check of the acceptance read nothing or left no output (the lines above)"; fi
++        if grep -q 'a form not listed in tests/not-written.lm2' "$run/checks.txt"; then red "a form answered 99 that the list does not name (the lines above)"; fi
++        say ""
++        say "| call case | product 1 | product 2 |"
++        say "| --- | --- | --- |"
++        unmet=""
++        for c in $CALL_CASES; do
++            one=$(grep -a -m1 "^$c  *|" "$run/calls.log" | sed 's/^[^|]*| //' | cut -c1-90)
++            two=$(grep -a -m1 "^$c  *|" "$run/acceptance.log" | sed 's/^[^|]*| //' | cut -c1-90)
++            say "| $c | ${one:-no row} | ${two:-no row} |"
++            [ "$one" = PASS ] && [ "$two" = PASS ] || unmet="$unmet $c"
++        done
++        say ""
++        [ -z "$unmet" ] || red "the call cases under both products:$unmet"
++    else
++        say "- the acceptance: not run, no product"
++    fi
++
+     # 6. the examples of the site: the cycle builds its own native checker from its own tree (tools/lmx_dev/syntax_build_wsl.sh,
+     # with the pinned TinyCC and libatomic, the request the service writes), then every lmx block of html/**/*.en.md through that
+     # checker in one start: one line for the site, and the refused blocks by file and line. Report only: a refusal does not make

@@ -61,20 +61,17 @@ shape as `question_is_one_operation`. Reader: not seen; that record passes with 
 ```text
 structure fields=1
   frame head="x" body=structure fields=1
-    Square structure fields=3
-      atom ":"
-      atom ":"
+    Square structure fields=2
+      atom "::"
       atom "-1"
 ```
 
-R4 for the two colons: the first stands at the start of the region, the second after another colon. R1 for the
-number: unary minus over a known integer is folded («a unary minus adjoins its operand», `G:417`), and its name is
-the canonical `-1`.
-**D, for the lead.** `G:743` says «Compound signs `:=`, `**`, `<=`, `&&`, `.:`, `::` and `->` are recognized whole».
-I read that for `::` as an operation between two operands (`S :: T`, `colon_03_double_colon`). Here it has no left
-operand and touches both neighbours, so as that sign it would be refused («A binary operation is separated from
-both operands», `G:730`), and the grammar writes `values[::-1]` as a valid slice. The former parser kept one atom
-`::`; if you keep that reading, the Square has `atom "::"` and `atom "-1"`, two fields.
+**Corrected on 22 December by the lead, and I agree.** I had two colon atoms here. The sign is read whole: «Compound
+signs `:=`, `**`, `<=`, `&&`, `.:`, `::` and `->` are recognized whole» (`G:743`), and the sentence I leaned on speaks
+of one read sign: «The analysis pairs a colon with a pending `?` in the same region first and reads `::` as two slice
+separators. `:=` and `.:` stay whole» (`G:1022`): it is the analysis of the slice that takes the one sign for two
+separators, not the parser. R1 for the number: unary minus over a known integer is folded («a unary minus adjoins
+its operand», `G:417`), and its name is the canonical `-1`.
 Reader: not seen. The accepted records `colon_06_leading_colon` and `colon_07_leading_colon_name` refuse `[:3]` and
 `[:n]` as «a declaration that no single name stands before», so a colon at the start of a square is not read by R4
 yet: fifth's.
@@ -260,7 +257,7 @@ declaration record of a pointer TYPE. Reader: not seen.
 | Sample | Fields at the root | The Reader | Whose |
 | --- | --- | --- | --- |
 | 04 | one Frame `x` holding `?:` of three | not seen | |
-| 09 | a Square of three: two colons and `-1` | a leading colon in a square is refused today | fifth |
+| 09 | a Square of two: the sign `::` and `-1` | a leading colon in a square is refused today | fifth |
 | 10 | `values[` of two: `-1` and a colon | not seen | |
 | e1 | a declaration kept as written; `:=` over a path | not seen | |
 | e2 | a record; `:=` whose left is `\p` | not seen | |
@@ -273,8 +270,8 @@ declaration record of a pointer TYPE. Reader: not seen.
 | e13 | two records, no Structure around the second | not seen | |
 | e14 | `const` holding a record with no value | not seen | |
 
-For the lead: two derivations decide four samples. R3's **D** decides e7 (and stands behind e12 already); the
-reading of `::` in a square decides 09.
+For the lead: R3's **D** decides e7 (and stands behind e12 already). The reading of `::` in a square was
+corrected by the lead: one sign.
 
 ## 4. Three open causes of the random sources (helper's RANDOM-CLASSES.md), asked by the lead
 
@@ -301,6 +298,11 @@ the sentence. To confirm without me: in each of the 8 pairs the byte after `n:` 
 mend is the generator's: only LF and CR LF end a line; a lone CR may stay in the sources as a byte that is ignored,
 with the expectation written for the lines it joins. Where all the endings are LF or CR LF, the body is the two
 fields `b` and `c` (`G:453`: «K → K | Continue with a sibling»), and a pair that differs there would be fifth's.
+
+**Confirmed by helper from the bytes of the run (22 December):** all eight pairs hold a lone CR. Five have it right
+after `n:` (records 14, 84, 85, 96, 121); three have it elsewhere (47 after `a` and after `c`, 67 after `a`, 120
+after `b` and `c`), where the same sentence joins other lines. In none is every ending LF or CR LF, so none is the
+Reader's.
 
 ### Cause 4, an index suffix after a call (`e()[…]`): the generator is wrong; the head's name follows the pattern
 

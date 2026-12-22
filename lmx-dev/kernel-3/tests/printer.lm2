@@ -40,6 +40,12 @@ PrinterCheck:
         if: code != 0 && result = 0
             result := code
         code := PrinterCheck\arena_root_census\cases(arena root census)
+        code := PrinterCheck\arena_numeral\written(arena)
+        if: code != 0 && result = 0
+            result := code
+        code := PrinterCheck\arena_numeral\changed(arena)
+        if: code != 0 && result = 0
+            result := code
         if: code != 0 && result = 0
             result := code
         PrinterCheck\arena_census\say(census)
@@ -335,6 +341,50 @@ PrinterCheck:
                 cursor@ := cursor@ + 1U
             cursor@ := cursor@ + 1U
             return: value
+    ---
+    arena_numeral:
+        arena :@KernelArena
+        return: int
+        # A free numeral is named by its spelling as it is written, and printed by that name while the name spells the value and
+        # TYPE its record holds now: the printer's one common check (arena_value_name\matches, asked by a field too). The Reader
+        # keeps `1e2`, `0.50` and `0x10` as written, and `7` as the integer it is; a value written into the record after it was read
+        # prints as its digits, so 7 written over to 8 prints `8`, not `7` (the lead, 21 December: a written value keeps its name)
+        written:
+            text :@char "D{ 1e2 0.50 0x10 7 }"
+            expected :@char "D {1e2 0.50 0x10 7}"
+            root :@KernelLmx PrinterCheck\arena_source_count\graph(arena text Memory\text\measure(text))
+            if: root = 0
+                return: 1
+            shown :@KernelLmx Printer\arena_structure\text(arena root)
+            if: shown = 0 || length(shown) != Memory\text\measure(expected) || Memory\left_right_count\compare(shown\storage expected length(shown)) != 0
+                return: 2
+            return: 0
+        ---
+        changed:
+            text :@char "D{ 7 }"
+            root :@KernelLmx PrinterCheck\arena_source_count\graph(arena text Memory\text\measure(text))
+            if: root = 0
+                return: 3
+            # the Frame D is the first Structure of the root; the root holds other slots that print as nothing
+            slots :@@ (cast: (@@) root\storage)
+            frame :@KernelLmx 0
+            at :size_t 0U
+            while: at < length(root) && frame = 0
+                if: Records\value\type_of((cast: (@byte) slots[at])) = Types\arena_to_ref_lmx\structure(arena)
+                    frame := (cast: (@KernelLmx) slots[at])
+                at := at + 1U
+            if: frame = 0 || length(frame) < 1U
+                return: 4
+            inside :@@ (cast: (@@) frame\storage)
+            record :@byte (cast: (@byte) inside[0])
+            named :@KernelLmx Names\arena_address\lookup(arena (cast: (@) record))
+            if: named = 0 || Printer\arena_value_name\matches(arena record named) = 0
+                return: 4
+            (cast: (@int) record)@ := 8
+            shown :@KernelLmx Printer\arena_structure\text(arena root)
+            if: shown = 0 || length(shown) != Memory\text\measure("D {8}") || Memory\left_right_count\compare(shown\storage "D {8}" length(shown)) != 0
+                return: 5
+            return: 0
     ---
     arena_source_count:
         arena :@KernelArena

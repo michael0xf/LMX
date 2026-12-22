@@ -596,6 +596,11 @@ GraphDump:
                     array :@KernelLmx (cast: (@KernelLmx) literal)
                     string_count_element\add((cast: (@byte) array\storage), length(array), Arrays\arena_description\dense(arena type))
                     return
+                # a free numeral is written as its name while the name spells the present value and TYPE (the printer's common check)
+                numeral_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) literal))
+                if: numeral_name != 0 && Printer\arena_value_name\matches(arena literal numeral_name) != 0
+                    bytes_count\add((cast: (@char) numeral_name\storage) length(numeral_name))
+                    return
                 # a record of an exact number (the rows from 4 to 6 of the one table of bare numbers): the
                 # decimal TYPE is the carrier of its value form, a sign, a coefficient and a decimal exponent,
                 # and the record is written as the digits of its own canonical name — the same digits the

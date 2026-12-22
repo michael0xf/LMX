@@ -1,0 +1,11 @@
+# call syntax requires a callable target (html/LMX_semantics :452)
+RefusedCall:
+    import: @layout
+    counted:
+        n :int 1
+        return: int
+        take:
+            return: n(2)
+    return: int
+    run:
+        return: counted\take()

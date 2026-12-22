@@ -392,6 +392,16 @@ Walk:
                 state\ruled := 1
             return: 1
     ---
+    state_unknown_to_int:
+        state :@WalkState
+        return: int
+        # 1 where the TYPE word of the declaration that find answered 2 for names nothing: state wanted is then that word
+        names_no_type:
+            given :@KernelLmx state\unknown_word
+            if: given = 0 || Records\value\type_of((cast: (@byte) given)) != Types\arena_to_ref_lmx\characters(state\arena)
+                return: 0
+            return: Walk\state_word_to_int\undeclared(state given)
+    ---
     # whether a word is held by no declaration, method, group, TYPE or door of the graph (LMX_semantics: a position that needs a typed value and a word that gives none, WALK-NOTES-20261222.md, section 11)
     state_word_to_int:
         state :@WalkState
@@ -1179,6 +1189,7 @@ Walk:
                 state\first_block := state\block
                 state\unknown := (cast: (int) (known = 2))
                 state\unknown_door := state\kept_door
+                state\unknown_word := state\kept_word
             state\hits := state\hits + 1
             return: 0
     ---
@@ -1247,6 +1258,7 @@ Walk:
                     return: 0
                 known := 2
                 state\kept_door := 1
+                state\kept_word := head
             else:
                 if: levels != 0U
                     type := Builder\arena_type_count\pointers(arena type levels 0)
@@ -1745,16 +1757,10 @@ Walk:
                 state\wanted := name
                 if: field = Printer\field\square || field = Printer\field\disabled_square
                     return: Walk\state_form_to_int\note(state "statement_square")
-                if: field = Printer\field\mark || field = Printer\field\string_mark || field = Printer\field\disabled_mark
-                    return: Walk\state_form_to_int\note(state "statement_mark")
                 if: field = Printer\field\depth
                     return: Walk\state_form_to_int\note(state "statement_depth")
                 if: field = Printer\field\disabled_group
                     return: Walk\state_form_to_int\note(state "statement_disabled")
-                if: field = Printer\field\skip
-                    return: Walk\state_form_to_int\note(state "statement_skip")
-                if: field = Printer\field\comment
-                    return: Walk\state_form_to_int\note(state "statement_comment")
                 if: field = Printer\field\literal
                     return: Walk\state_form_to_int\note(state "statement_literal")
                 return: Walk\state_form_to_int\note(state "statement_field")
@@ -1775,7 +1781,7 @@ Walk:
                     return: 0
             if: Walk\lmx_text_to_int\among(name "return") != 0
                 if: length(body) > 1U
-                    return: Walk\state_form_to_int\note(state "return_values")
+                    return: Walk\state_rule_to_int\refuse(state "return: takes one value; several are written as a group")
                 # a value given by `return: x` has nowhere to go where the group of the method declares no result: «`return: int` in DATA describes the requirement for an int result. Each activation
                 # obtains its own result when `return: value` executes in CODE» (html LMX_semantics, 1265), and a group with no result description gives none («No result can be obtained», :949): the
                 # method is refused with its name, never emitted as a function that drops the value. The code of the root (no group) takes the last value for the file's exit value
@@ -1938,7 +1944,9 @@ Walk:
                 if: Printer\arena_place\field(arena inner + body_at) != Printer\field\string_mark
                     body_cells := body_cells + 1U
                 body_at := body_at + 1U
-            if: body_cells < 2U || body_cells > 3U
+            if: body_cells > 3U
+                return: Walk\state_rule_to_int\refuse(state "a single declaration has one value")
+            if: body_cells < 2U
                 return: Walk\state_form_to_int\note(state "declaration_form")
             declared_name :@KernelLmx 0
             head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena slot @declared_name)
@@ -3310,6 +3318,7 @@ Walk:
                     status := 0
             if: type = 0 || status != 0
                 state\kept_door := (cast: (int) (CDoor\arena_name_to_int\door(arena head) != 0))
+                state\kept_word := head
                 return: 2
             state\found := type
             return: 1
@@ -3651,6 +3660,8 @@ Walk:
             if: seen = 2
                 # two causes with two answers: a TYPE of C (a door), whose TYPE is the adapter's and is written as it stands; and a TYPE word that the walk does not know, which is a refusal
                 if: state\unknown_door = 0
+                    if: Walk\state_unknown_to_int\names_no_type(state) != 0
+                        return: Walk\state_rule_to_int\refuse(state "the TYPE of the place names nothing")
                     state\wanted := name
                     return: Walk\state_form_to_int\note(state "name_type")
                 out\sort := Operations\sorts\value
@@ -3878,7 +3889,7 @@ Walk:
             walked :size_t 0U
             while: outcome = 0 && i < length(holder)
                 # a Mix mark inside a string belongs to the string that stands before it and remains in its text (grammar 2.8.3): base code passes it over, the string is one literal of its whole value
-                if: (Printer\arena_place\field(arena actuals + i) = Printer\field\mark || Printer\arena_place\field(arena actuals + i) = Printer\field\string_mark || Printer\arena_place\field(arena actuals + i) = Printer\field\disabled_mark)
+                if: (Printer\arena_place\field(arena actuals + i) = Printer\field\mark || Printer\arena_place\field(arena actuals + i) = Printer\field\string_mark || Printer\arena_place\field(arena actuals + i) = Printer\field\disabled_mark || Printer\arena_place\field(arena actuals + i) = Printer\field\comment)
                     i := i + 1U
                     continue
                 shown :@WalkType Walk\state_to_ref_type\cell(state)
@@ -4924,7 +4935,7 @@ Walk:
                         return: 0
                     if: tail = held_word
                         state\wanted := tail
-                        Walk\state_form_to_int\note(state "alias_cycle")
+                        Walk\state_form_to_int\note(state "two signatures name each other")
                         return: 0
                     steps := steps + 1U
                     if: steps = limit_step
@@ -5096,6 +5107,20 @@ Walk:
                 return: 0
             if: (field = Printer\field\frame || field = Printer\field\square) && state\container = 0 && name != 0 && length(name) >= 2U && (cast: (@char) name\storage)[length(name) - 1U] = '['
                 return: indexed()
+            # a step with an index over a member of the Structure the path has reached that is a number: a Structure and an Array are indexed (docs/spec semantics :165-167), a scalar has no elements
+            if: field = Printer\field\square && state\container != 0 && name != 0 && length(name) >= 2U && ((cast: (@char) name\storage))[length(name) - 1U] = '['
+                base :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) name\storage) length(name) - 1U)
+                if: base != 0
+                    state\wanted := base
+                    state\hits := 0
+                    state\unknown := 0
+                    state\level := 2
+                    state\block := 0
+                    state\found := 0
+                    state\first := 0
+                    Walk\state_container_limit_to_int\scan(state state\container (cast: (size_t) -1))
+                    if: state\hits = 1 && state\unknown = 0 && state\first != 0 && Walk\arena_type_to_int\number(arena state\first) != 0
+                        return: Walk\state_rule_to_int\refuse(state "the item indexed is a scalar")
             if: field != Printer\field\frame || state\container = 0
                 return: Walk\state_form_to_int\note(state "path_other")
             group :@KernelLmx state\container
@@ -5116,12 +5141,28 @@ Walk:
                 state\wanted := name
                 state\found := 0
                 seen_variable :int Walk\state_to_int\find(state)
+                # «call syntax requires a callable target» (html/LMX_semantics :452): a variable of a number holds no method
+                if: seen_variable = 1 && Walk\arena_type_to_int\number(arena state\found) != 0
+                    state\wanted := name
+                    return: Walk\state_rule_to_int\refuse(state "the name is no method and no place that holds one")
                 if: state\flat != 0 && (seen_variable = 1 || seen_variable = 2)
                     through := 1
                 else:
                     return: Walk\state_form_to_int\note(state "call_method")
             held :@KernelLmx callee
             if: through = 0 && Walk\state_slot_to_int\callable(state (cast: (@@) @held)) = 0
+                # «call syntax requires a callable target» (html/LMX_semantics :452): an atom or a record of a scalar TYPE holds no method; a pointer (`:2473`) and any other cell is not written yet
+                held_field :int Printer\arena_place\field(arena (cast: (@@) @held))
+                if: held_field = Printer\field\atom
+                    return: Walk\state_rule_to_int\refuse(state "the name is no method and no place that holds one")
+                if: held_field = Printer\field\record || held_field = Printer\field\declaration
+                    state\wanted := name
+                    state\found := 0
+                    seen_held :int Walk\state_to_int\find(state)
+                    if: seen_held = 1 && Walk\arena_type_to_int\number(arena state\found) != 0
+                        state\wanted := name
+                        return: Walk\state_rule_to_int\refuse(state "the name is no method and no place that holds one")
+                state\wanted := name
                 return: Walk\state_form_to_int\note(state "call_callable")
             result :@KernelLmx 0
             if: through = 0
@@ -5147,7 +5188,7 @@ Walk:
             marks :size_t 0U
             while: outcome = 0 && i < length(invoked)
                 # a Mix mark inside a string belongs to the string that stands before it (grammar 2.8.3): it is no actual
-                if: (Printer\arena_place\field(arena actuals + i) = Printer\field\mark || Printer\arena_place\field(arena actuals + i) = Printer\field\string_mark || Printer\arena_place\field(arena actuals + i) = Printer\field\disabled_mark)
+                if: (Printer\arena_place\field(arena actuals + i) = Printer\field\mark || Printer\arena_place\field(arena actuals + i) = Printer\field\string_mark || Printer\arena_place\field(arena actuals + i) = Printer\field\disabled_mark || Printer\arena_place\field(arena actuals + i) = Printer\field\comment)
                     marks := marks + 1U
                     i := i + 1U
                     continue
@@ -5194,13 +5235,14 @@ Walk:
             state\top := state\top - 1U
             if: outcome != 0
                 return: outcome
-            if: at\type = 0 || Walk\arena_type_to_int\integral(arena at\type) = 0
-                return: Walk\state_form_to_int\note(state "path_index_integer")
             element :@KernelLmx 0
             if: Walk\arena_type_to_int\pointer(arena held) != 0
                 element := Walk\arena_type_to_ref_lmx\target(arena held)
             else:
                 if: Walk\arena_type_to_int\array(arena held) = 0
+                    # a Structure and an Array are indexed (docs/spec semantics, :165-167); a scalar has no elements
+                    if: Walk\arena_type_to_int\number(arena held) != 0
+                        return: Walk\state_rule_to_int\refuse(state "the item indexed is a scalar")
                     return: Walk\state_form_to_int\note(state "path_index_held")
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) held\storage)
                 shape :@KernelLmx (cast: (@KernelLmx) (fields\axes)@)
@@ -5209,6 +5251,9 @@ Walk:
                 element := (cast: (@KernelLmx) (fields\target)@)
             if: element = 0
                 return: Walk\state_form_to_int\note(state "path_index_element")
+            # another primitive TYPE is received through the conversion table (docs/spec semantics, :501): no refusal
+            if: at\type = 0 || Walk\arena_type_to_int\integral(arena at\type) = 0
+                return: Walk\state_form_to_int\note(state "an index of another primitive TYPE, received through a conversion")
             state\pathtype := element
             state\steptype := element
             state\byvalue := (cast: (int) (Walk\arena_type_to_int\structure(arena element) != 0 && Walk\arena_type_to_int\pointer(arena element) = 0))
@@ -5451,6 +5496,8 @@ Walk:
             # a variable of a TYPE of C: the place it stands in is not told by a TYPE the walk holds, and it is written by its name
             if: seen = 2
                 if: state\unknown_door = 0
+                    if: Walk\state_unknown_to_int\names_no_type(state) != 0
+                        return: Walk\state_rule_to_int\refuse(state "the TYPE of the place names nothing")
                     return: Walk\state_form_to_int\note(state "name_type")
                 head_of_path :int state\path_head
                 state\path_head := 0
@@ -5562,7 +5609,7 @@ Walk:
                 if: held_spelled = 1
                     return: 2
                 if: held_spelled != 0
-                    return: Walk\state_form_to_int\note(state "array_index_type")
+                    return: Walk\state_form_to_int\note(state "an Array whose element TYPE the text route cannot spell")
                 if: LowerOut\text_word_to_int\add(text ") ") != 0 || LowerOut\text_lmx_to_int\add(text base) != 0 || LowerOut\text_word_to_int\add(text "\\storage))") != 0
                     return: 2
             else:
@@ -5650,7 +5697,7 @@ Walk:
             emitted :size_t 0U
             while: at < length(holder)
                 # a Mix mark among the operands is passed over (the author: marks are ordinary nodes with the sign of Mix, and base code passes them over; grammar 2.8.1, 2.8.3)
-                if: Printer\arena_place\field(arena operands + at) = Printer\field\mark || Printer\arena_place\field(arena operands + at) = Printer\field\string_mark || Printer\arena_place\field(arena operands + at) = Printer\field\disabled_mark
+                if: Printer\arena_place\field(arena operands + at) = Printer\field\mark || Printer\arena_place\field(arena operands + at) = Printer\field\string_mark || Printer\arena_place\field(arena operands + at) = Printer\field\disabled_mark || Printer\arena_place\field(arena operands + at) = Printer\field\comment
                     at := at + 1U
                     continue
                 if: emitted != 0U
@@ -5990,7 +6037,7 @@ Walk:
             k :size_t 0U
             while: k < length(holder)
                 # a Mix mark inside a string stands after the literal as a cell of its own and belongs to that string (grammar 2.8.3): it is no actual
-                if: (Printer\arena_place\field(arena actuals + k) = Printer\field\mark || Printer\arena_place\field(arena actuals + k) = Printer\field\string_mark || Printer\arena_place\field(arena actuals + k) = Printer\field\disabled_mark)
+                if: (Printer\arena_place\field(arena actuals + k) = Printer\field\mark || Printer\arena_place\field(arena actuals + k) = Printer\field\string_mark || Printer\arena_place\field(arena actuals + k) = Printer\field\disabled_mark || Printer\arena_place\field(arena actuals + k) = Printer\field\comment)
                     k := k + 1U
                     continue
                 labelled_actual :int 0

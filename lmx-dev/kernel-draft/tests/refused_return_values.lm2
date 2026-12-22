@@ -1,0 +1,8 @@
+# return: takes one value (docs/spec semantics :1444)
+RefusedReturn:
+    import: @layout
+    return: int
+    run:
+        a :int 1
+        b :int 2
+        return: a b

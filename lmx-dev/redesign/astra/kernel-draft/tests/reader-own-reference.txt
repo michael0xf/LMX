@@ -881,9 +881,15 @@ structure fields=1
       frame head="m[" body=structure fields=1
         atom "i"
       atom "j"
-== index_then_path_step 9 82 0
+== index_then_path_step 9 161 0
 (x)[0]\y
-REFUSED 99 1:1 form not written yet: the reader writes this form in a later batch
+structure fields=1
+  frame head="var[]" body=structure fields=4
+    frame head="f" body=structure fields=1
+      atom "a"
+    atom "1"
+    atom ":"
+    atom "2"
 == index_under_address_call 9 184 0
 @f(a)[i]
 structure fields=1
@@ -892,9 +898,15 @@ structure fields=1
       frame head="f" body=structure fields=1
         atom "a"
       atom "i"
-== slice_of_call 10 82 0
+== slice_of_call 10 161 0
 f(a)[1:2]
-REFUSED 99 1:1 form not written yet: the reader writes this form in a later batch
+structure fields=1
+  frame head="var[]" body=structure fields=4
+    frame head="f" body=structure fields=1
+      atom "a"
+    atom "1"
+    atom ":"
+    atom "2"
 == question_is_one_operation 15 176 0
 y: a ? (b) : c
 structure fields=1
@@ -1416,3 +1428,18 @@ REFUSED 207 1:6 a dot joins a name and its first member only
 == dot_twice_is_no_sign 10 38 0
 x: a .. b
 REFUSED 207 1:6 no sign is spelled ..
+== slice_colon_after_a_closed_group 8 128 0
+(x)[:3]
+structure fields=1
+  frame head="var[]" body=structure fields=3
+    structure fields=1
+      atom "x"
+    atom ":"
+    atom "3"
+== slice_colons_after_a_call 9 134 0
+f()[::2]
+structure fields=1
+  frame head="var[]" body=structure fields=3
+    frame head="f" body=structure fields=0
+    atom "::"
+    atom "2"

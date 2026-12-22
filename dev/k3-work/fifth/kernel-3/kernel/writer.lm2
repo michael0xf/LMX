@@ -202,8 +202,8 @@ Writer:
             walk\kind := Printer\arena_place\field(arena walk\slot)
             walk\value := (cast: (@byte) inner)
             walk\type := Records\value\type_of(walk\value)
-            # a matrix operation with arguments under a depth is written whole, the depth before its square
-            if: walk\kind = Printer\field\frame && Writer\arena_node_name_to_int\argued(arena inner walk\name) != 0
+            # a square, a word, a path or a matrix operation with arguments is written whole behind the depth group
+            if: walk\kind != Printer\field\frame || Writer\arena_slot_list_to_int\operation(arena cells + 1U state\signs) = Writer\use\path || Writer\arena_node_name_to_int\argued(arena inner walk\name) != 0
                 state\pending := cells
                 Writer\state\leaf(state)
                 return
@@ -318,7 +318,14 @@ Writer:
                 return
             form :@WriterForm state\forms + (state\count - 1U)
             form\written := form\written + 1U
-            Writer\state_cell\cell(state)
+            # (the item of a depth group that lift left to be written whole: the group, then the item by itself)
+            # (a matrix operation with arguments writes it itself, before its square)
+            if: state\pending != 0 && Writer\arena_node_name_to_int\argued(state\page\arena state\walk\place state\walk\name) = 0
+                Writer\state_slot\depth(state state\pending)
+                state\pending := 0
+                Writer\state_slot_to_int_part\part(state state\walk\slot)
+            else:
+                Writer\state_cell\cell(state)
             if: (form\flags & Writer\flag\lines) != 0
                 Writer\form\comma(state form)
         # a Structure ends
@@ -1074,6 +1081,9 @@ Writer:
                     before_cells :@@ (cast: (@@) form\node\storage)
                     if: Printer\arena_place\field(state\page\arena before_cells + (form\written - 2U)) != Printer\field\skip
                         Printer\state_word\write(state\page ",")
+                # the empty position behind a sign needs no comma where the sign of an enclosing operation or the separator of an enclosing list follows
+                if: form\role = Writer\role\operation && (form\flags & (Writer\flag\lines | Writer\flag\below)) = 0 && Writer\state_to_int\ended(state) != 0
+                    return
                 if: Writer\state_form_to_int\last(state form) != 0 || form\role = Writer\role\document || (form\flags & (Writer\flag\lines | Writer\flag\below)) != 0
                     Printer\state_word\write(state\page ",")
                 return
@@ -1162,6 +1172,23 @@ Writer:
     state_to_int:
         state :@WriterState
         return: int
+        # whether what is written next ends the operation that is open: a sign of an operation that holds it, or the separator of a list
+        ended:
+            k :size_t state\count - 1U
+            while: k > 0U
+                inner :@WriterForm state\forms + k
+                if: (inner\flags & (Writer\flag\bracket | Writer\flag\opened)) != 0
+                    return: 0
+                outer :@WriterForm state\forms + (k - 1U)
+                more :int (cast: (int) (outer\written < length(outer\node)))
+                if: outer\role = Writer\role\call || outer\role = Writer\role\group || outer\role = Writer\role\square
+                    return: more
+                if: outer\role != Writer\role\operation
+                    return: 0
+                if: more != 0
+                    return: 1
+                k := k - 1U
+            return: 0
         # whether a dot is the last byte written: a sign or an opening bracket glued after it would end the word there, which the Reader does not read back
         dotted:
             if: state\page\used = 0U

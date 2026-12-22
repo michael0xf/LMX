@@ -850,10 +850,10 @@ Reader:
         return: int
         # a value goes where the expression of the list puts it: into the one operand that waits, or as the root of the next expression; what the rules refuse is the answer
         append:
-            # only the place kept for a call takes a depth modifier
-            if: list\ops\depth != 0 && value != (cast: (@byte) state\hold)
-                return: Reader\state_code_at_message\refuse(state 99 state\at "form not written yet: a depth dot before what is no operation or call")
+            # whatever is glued behind a depth group takes it, a call, a square, a word or a path; only a bracket's Structure still comes to the place kept for it
             outcome :int Operations\list_item_to_int\value(list\ops (cast: (@) value))
+            if: value != (cast: (@byte) state\hold)
+                list\ops\wrapped := 0
             if: outcome < 0
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
             if: outcome != 0
@@ -1664,11 +1664,25 @@ Reader:
             key :@KernelLmx Names\arena_bytes_count\intern(state\arena spelled width)
             if: key = 0 || Operations\list_name_to_ref_sign\row(state\open\ops key) = 0
                 return: 0
-            shut_at :size_t Reader\state_at_stop_to_size_t\closer(state at stop)
-            if: shut_at >= stop
+            # (the list may run over lines, so its ] is searched past them, a bracket inside a quoted text closing nothing)
+            size_t: depth := 0U, shut_at := at
+            while: shut_at < state\end
+                if: text[shut_at] = '"' || text[shut_at] = '\'' || text[shut_at] = '`'
+                    past_quoted :size_t Reader\state_at_stop_to_size_t\quoted_end(state shut_at state\end)
+                    if: past_quoted > shut_at
+                        shut_at := past_quoted
+                        continue
+                if: text[shut_at] = '['
+                    depth := depth + 1U
+                if: text[shut_at] = ']'
+                    depth := depth - 1U
+                    if: depth = 0U
+                        break
+                shut_at := shut_at + 1U
+            if: shut_at >= state\end
                 return: 0
             behind :int Reader\text_index_stop_to_int\glued_before(text at stop)
-            ahead :int Reader\text_index_stop_to_int\glued_after(text shut_at + 1U stop)
+            ahead :int Reader\text_index_stop_to_int\glued_after(text shut_at + 1U state\end)
             ops :@OperationList state\open\ops
             # behind a depth group it is the operation of the modifier
             if: ops\depth != 0
@@ -2086,6 +2100,18 @@ Reader:
                 if: outcome < 0
                     return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
                 return: Reader\state_ops_to_int\refused(state ops outcome at)
+            # a sign or a name with a colon right after it heads a Frame (LMX_grammar :1056), `\: 1`, `+: 1`
+            headed_past :size_t (at + size)
+            if: Text\value\is_sign(text[at]) != 0 && text[at] != ':' && text[at] != '?' && headed_past < stop && text[headed_past] = ':' && (headed_past + 1U >= stop || (text[headed_past + 1U] != ':' && text[headed_past + 1U] != '=')) && state\open\square != 1 && Reader\state_at_to_int\field_start(state at) != 0
+                signed :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at size)
+                if: signed = 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                within :int state\open\square
+                if: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\body signed state\open\level + 1U) = 0
+                    return: 1
+                state\open\square := within
+                state\at := headed_past + 1U
+                return: 0
             # a call is no head: the colon glued behind its bracket has no head on its left and is an atom (LMX_grammar :1006)
             if: size = 1U && text[at] = ':' && behind != 0 && ahead = 0 && ops\ask_count = 0U && at > 0U && text[at - 1U] = ')'
                 return: Reader\state_at_past_to_int\separating(state at at + 1U)
@@ -2119,13 +2145,15 @@ Reader:
                     if: (Reader\text_index_stop_to_int\left_operand(text at stop) != 0 || Reader\state_at_to_int\after_colon(state at) != 0) && ops\last != 0 && ops\waiting = 0
                         use := 3
                     else:
-                        # with nothing on its left it is the operation with that position skipped, where something follows it on its line
-                        if: Reader\state_at_to_int\followed(state past) != 0
-                            use := 4
+                        # with no operand on its left it is the operation with that position skipped
+                        use := 4
                 if: text[at] = '\\'
                     # a backslash directly after a backslash is an empty step, which no path holds: refused at this backslash (the own record
                     # backslash_doubled_refused, 1:5, source `x: \\\\y`); the waiting-sign rule below must not make it a prefix step
                     if: at > 0U && text[at - 1U] = '\\'
+                        return: Reader\state_code_at_message\refuse(state 207 at "an expression that the rules of the operations refuse")
+                    # (an `@` is no step: `a\@b`, a `\` with no step behind it, as `a\ b`)
+                    if: behind != 0 && at + 1U < stop && text[at + 1U] = '@'
                         return: Reader\state_code_at_message\refuse(state 207 at "an expression that the rules of the operations refuse")
                     use := 0
                     if: behind != 0 && ahead != 0
@@ -2291,6 +2319,9 @@ Reader:
                 state\at := after + 1U
                 return: 0
             if: behind != 0 && ahead != 0
+                # a word glued behind the postfix has no boundary there
+                if: after < stop && Text\value\is_word_byte(text[after]) != 0 && text[after] != '@' && text[at - 1U] != '@' && Text\value\is_word_byte(text[at - 1U]) != 0
+                    return: Reader\state_code_at_message\refuse(state 18 after "missing separator")
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: an @ glued on both sides")
             if: behind = 0 && ahead = 0
                 state\at := after
@@ -2517,8 +2548,9 @@ Reader:
                     # the depth modifier: its group is read as a group that waits for the operation behind it, a sign, a square operation or a call (LMX_grammar 5.6).
                     # A word that is no call stays not written: the Reader makes no operation of a word
                     if: at + 1U < stop && text[at + 1U] = '('
-                        if: Reader\state_at_to_int\modified(state at) = 0
-                            return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a depth dot before what is no operation or call")
+                        follows :int Reader\state_at_to_int\modified(state at)
+                        if: follows = 0
+                            return: Reader\state_code_at_message\refuse(state 34 at "a depth dot with its group and no operation after it")
                         list :@ReadList Reader\state_kind_head_level_to_ref_list\sign(state Reader\kind\bracket 0 state\column_count)
                         if: list = 0
                             return: 1
@@ -2579,6 +2611,13 @@ Reader:
             # (a wide string or character, L"ab{c}", is one token whose marks are those of the string, not of a word: it stays a form that is not written yet)
             if: past > at && core > at && i < core && text[i] = '{' && Scan\text_end_index_start_to_int\starts_c_prefixed_quote(text stop at) = 0
                 return: Reader\state_at_stop_past_to_int\joined(state at stop past)
+            # a word glued behind a postfix @ has no boundary there: `x@y`
+            if: core > at && i < core && text[i] = '@' && i > at && Text\value\is_word_byte(text[i - 1U]) != 0
+                glued :size_t i
+                while: glued < core && text[glued] = '@'
+                    glued := glued + 1U
+                if: Text\value\is_word_byte(text[glued]) != 0
+                    return: Reader\state_code_at_message\refuse(state 18 glued "missing separator")
             if: past <= at || core <= at || i < core
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a word with an @ or a Mix mark inside it")
             # a word with the dereference glued after it: the atom of the word, then one suffix operation for each @
@@ -2639,15 +2678,6 @@ Reader:
                 return: 1
             before :char state\text[at - 1U]
             return: (cast: (int) (Text\value\is_field_space(before) != 0 || Text\value\is_line_break(before) != 0 || before = ',' || before = ';' || before = '(' || before = '[' || before = '{' || before = ':'))
-        followed:
-            # 1 where a field stands on the line after `at`: not the line's end, a closer, a separator or a comment
-            text :@char state\text
-            k :size_t at
-            while: k < state\end && Text\value\is_horizontal_space(text[k]) != 0
-                k := k + 1U
-            if: k >= state\end || Text\value\is_line_break(text[k]) != 0
-                return: 0
-            return: (cast: (int) (text[k] != ')' && text[k] != ']' && text[k] != '}' && text[k] != ',' && text[k] != ';' && text[k] != '#'))
         modified:
             text :@char state\text
             stop :size_t state\end
@@ -2664,21 +2694,15 @@ Reader:
             if: k >= stop || Text\value\is_line_break(text[k]) != 0
                 return: 1
             k := k + 1U
+            # the operation is the next source item on the line, glued to the `)` or after spaces: a sign, a call, a square, a word or a path, whatever it means later
+            # (LMX_semantics :670-672, «to the operation or method directly after it»); a colon, a comma, the end of the line or a closer is none
             while: k < stop && Text\value\is_horizontal_space(text[k]) != 0
                 k := k + 1U
             if: k >= stop || Text\value\is_line_break(text[k]) != 0
                 return: 0
-            # of the squares a matrix operation is one, bare or with its arguments
-            if: text[k] = '['
-                if: k + 1U >= stop || Text\value\is_sign(text[k + 1U]) = 0
-                    return: 0
-                closed :size_t Scan\text_end_index_start_to_size_t\scan_registry_compact_atom_piece(text stop k + 1U)
-                return: (cast: (int) (closed < stop && (text[closed] = ']' || text[closed] = ':' || text[closed] = '(')))
-            if: Scan\character\is_word_start_byte(text[k]) != 0
-                while: k < stop && (Text\value\is_word_byte(text[k]) != 0 || text[k] = '.')
-                    k := k + 1U
-                return: (cast: (int) (k < stop && text[k] = '('))
-            return: (cast: (int) (Text\value\is_sign(text[k]) != 0 && text[k] != '.' && text[k] != ':' && text[k] != '?' && text[k] != '\\'))
+            if: text[k] = ':' && (k + 1U >= stop || (text[k + 1U] != ':' && text[k + 1U] != '='))
+                return: 0
+            return: (cast: (int) (text[k] != ')' && text[k] != ']' && text[k] != '}' && text[k] != ',' && text[k] != ';' && text[k] != '#'))
     ---
     state_ops_at_to_int:
         state :@ReadState

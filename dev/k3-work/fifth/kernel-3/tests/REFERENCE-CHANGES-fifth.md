@@ -199,3 +199,21 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
 
 - `x :int 1 + a 5` kept `5` inside the declaration: a new value ended it only where the value was no operation. `x`, its one value, then the next field now; `x :[] @int 5`
   (helper's case) with it. Own cases: three.
+
+## The depth modifier takes the next item (LMX_semantics :670-672; READER-FORMS 11 as Opus corrected it)
+
+- The operation of `.(exp)` is the next source item on the line, glued or after spaces: a sign, a call, a square, a word, a path. `REFUSED 34` at the dot only where
+  none follows: the end of the line, a closing bracket, a colon, a comma. Set 267, 416, 425, 562, 765, 768 and stream `dot_words` read by it (helper's and Opus's records).
+  not-written.lm2: the row «a depth dot before what is no operation or call» left.
+- The Writer writes a square, a word or a path under a depth as the group and then the item.
+
+## A spaced sign with no operand on a side (LMX_semantics :632-636; LMX_grammar :146, :725, :915)
+
+- Its place there is a PositionalSkip, on both sides alike; a neighbouring sign is no operand: `y: + -` is `-` of [`+` of two skips, a skip]. The 207 for two bare signs
+  is gone. The Writer writes the comma for an empty right position only where no sign of an enclosing operation and no separator of a list follows.
+
+## Also
+
+- `\: 1`, `+: 1`: a sign with a colon right after it heads a Frame (:1056). `x: x@y` 18 (the word behind the postfix has no boundary); `a\@b` 207, as `a\ b`.
+- The pair of equal shape, `[-(1 / 0)]int` (the TYPE extent) and `[+(1:0)]A`: both read as the composite atom [Square[`-`|`+` of …], word]; the meaning of a square is the
+  graph builder's (LMX_grammar, «decided by the semantic analysis»). For fable_pc, as Opus asked.

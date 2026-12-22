@@ -612,3 +612,33 @@ says in so many words.
 | 12 | `fo{)}r` | `REFUSED 33 1:4`, as own `off_lost` | `G:499` «A closing bracket without an opener is an error. A bracket inside Mix cannot close an outer pair: `x: a {)} b` is invalid» |
 
 With these the message «form not written yet» and the code 99 have no source left in the Reader.
+
+## 13. Fourteen more sources of the pair test that answer 99 (22 December, on Opus's question)
+
+All fourteen are readings by the common road; none is a refusal. One rule is used four times and stated once:
+
+**What is a head.** A head is what the EBNF's `head` gives (`G:1438-1446`, `G:1461-1463`): its prefixes, a base
+(a name, an exact name, a quoted text, a sign, a square, a bounded group) and the squares glued to it. A head with
+a group glued, or with a colon right after it, is a Frame, and the complete head is retained (`G:345`, `G:497`).
+A call and the result of a suffix are no heads: a colon after them has «no head on its left» and is an atom
+(`G:1006`).
+
+| # | source | reading | the sentence |
+| --- | --- | --- | --- |
+| 1 | `[+: 1:] A` | two fields: the Square holding the Frame `+` of `1`, `:`; then `A` | `G:1054` «a prefix form, which adjoins its operand»: with the space it is neither form, so no operation (section 9, «Not V13 forms») |
+| 2 | `#[*: 1:0] A` | two fields: the disabled Square (`#` in its name, as `#[a]`) holding the Frame `*` of `1`, `:`, `0`; then `A` | `G:630-632`; the same |
+| 3 | `values[foo: 1:0]` | the index of `values` holding the Frame `foo` of `1`, `:`, `0` | `G:1006` «`values[lo:hi]` gives a Frame `lo` with the body `hi`»; a colon after a number is an atom |
+| 4 | `#[](3)x: 1` | the disabled Frame headed `#[](3)x` with `1`, as `#(a b): c` | `G:630-632`; `G:913` (the prefix, its group and the base are one head) |
+| 5 | `f(x)[0]: y` | three fields: `var[]` of [the Frame `f` of `x`, `0`], the atom `:`, `y` | the rule above: an indexed call is no head; the same as `#f(a): x` of ORACLE-OWN |
+| 6 | `h: x -@y` | `h` of two fields: `x`, and the Frame `-` of one child, the Frame `@` of `y` | `G:417` «`f(a -b)` … Two arguments, `a` and `(-b)`: a unary minus adjoins its operand»; `G:730` |
+| 7 | `s :"text"` | `s` of `:` and the quoted text | `G:853`; a quoted text is a base of a head (`G:1442-1445`) |
+| 12 | `s :"text" 0` | `s` of `:`, the quoted text, `0` | the same |
+| 8 | `f :() 1` | `f` of `:`, the empty group, `1` | `G:497` «Empty `()` is a bounded Structure»; `G:853` |
+| 9 | `f :(a :int, b) a + b` | `f` of `:`, the group of [the Frame `a` of `:` and `int`; `b`], and the Frame `+` of `a` and `b` | the common grouping behind the colon (section 10; section 12, row 7); what the group means there is the consumer's |
+| 10 | `a[1](2)` | the Frame headed `a[1]` with `2` | the rule above: `a[1]` is a base with its square; own `empty_index_heads_before_a_colon` prints such a head |
+| 11, 13 | `(a + b)(1)` | the Frame headed by the group `(a + b)` with `1` | `G:497` «A nonempty bounded group can also be a complete head … the group is retained as the complete head»; `G:363` (the colon form and the bracket form are one Frame) |
+| 14 | `p :@a\[b] 0` | `p` of `:`, `\` of [the Frame `@` of `a`, the Square of `b`], `0` | `G:1584-1587` (a square is a path step); section 10 |
+
+**D**: the dump's line for a disabled square (rows 2 and 4) and for a head that is an indexed word (row 10).
+By the same rule `p@:` is `var@` of `p` and the atom `:`, not a Frame headed `p@`; if a record holds the Frame, it
+is to correct.

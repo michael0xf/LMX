@@ -563,6 +563,21 @@ layout:
         # a floating number that no TYPE has chosen, held exactly as a decimal (FLOAT-FOLD-1217): where floating is 1 the value is ± magnitude × 10 to the exponent, the magnitude with no trailing zero; an
         # integer has floating 0. The old path, which does not read them, leaves them as they are
         floating :int, exponent :int
+    # a run of one method by the interpreter (interpreter.lm2): the arena of its Thread, the signs' list, the places of the activation (an ordinary Structure, each slot a
+    # {type value} record named in the table) and how many are filled, the TYPE and the value of the result, and why it was refused
+    InterpreterState:
+        arena :@KernelArena
+        list :@OperationList
+        places :@KernelLmx
+        used :size_t
+        type :@KernelLmx
+        result :@StaticValue
+        rule :@char
+        # the value an expression was just computed to, and the stack of operand values: its Array, its room and its top
+        answer :@StaticValue
+        values :@StaticValue
+        room :size_t
+        top :size_t
     # a sign of the language: its word, its built-in syntactic uses, its priority where it takes two arguments or one
     # before it, whether it binds to the right, the priority an argument of its prefix form must have at least, and the kind it types
     # as (Operations kinds)
@@ -644,9 +659,8 @@ layout:
     # the state of a walk over the graph the one-pass reader wrote: the table of the signs and the names of the operations (which only say the use and the priority of a head), the list
     # the statement being walked stands in and its position in it, the group that holds the method (its DATA is seen whole), the name being looked for and the TYPE found for it, a stack
     # of cells for the TYPEs of the operands of the operation being walked (no TYPE is kept in a table), and the first form the walk does not write yet, 0 where none was met
-    # the cell as the walk and the printer asked it: the place, its value, its name (0 where none), the TYPE of its value, its family, its
-    # kind (the numbers of Printer\field) and the head of a declaration's TYPE (0 where the cell is none). One method of graph fills it;
-    # the frame of the visit that asks it holds it (the probes of 22 December: dev/k3-work/helper/probes/RESULT-record-probes-20261222.md)
+    # the cell as it is asked (the record of step 1 of WALK-ONE-QUESTION): one method of graph fills it, and the frame of the visit
+    # that asks it holds it; kind is the numbers of Printer\field (the kind of the cell, as printer.lm2 classified it until now)
     CellAsked:
         place :@@
         value :@byte

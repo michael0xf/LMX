@@ -39,8 +39,11 @@ WalkCheck:
             if: reference = 0
                 return: 2
             stats :@size_t (cast: (@size_t) Memory\count_size\allocate(16U sizeof(size_t)))
-            forms :@@ (cast: (@@) Memory\count_size\allocate(32U sizeof(@)))
-            counts :@size_t (cast: (@size_t) Memory\count_size\allocate(32U sizeof(size_t)))
+            # one row per distinct form text: every row is an expression of the reference, and an expression takes a byte of it (CORE 0.1: sizes come from counts)
+            capacity :size_t 0U
+            capacity := count + 1U
+            forms :@@ (cast: (@@) Memory\count_size\allocate(capacity, sizeof(@)))
+            counts :@size_t (cast: (@size_t) Memory\count_size\allocate(capacity, sizeof(size_t)))
             if: stats = 0 || forms = 0 || counts = 0
                 return: 3
             stats[14] := (cast: (size_t) own)
@@ -69,7 +72,7 @@ WalkCheck:
                     taken := 1
                     stats[0] := stats[0] + 1U
                     stats[10] := stats[10] + 1U
-                if: taken = 0 && WalkCheck\source_expected_name_stats_to_int\walked(reference + next, source_bytes, reference + next + source_bytes, expected_bytes, reference + at + 3U, stats, forms, counts) != 0
+                if: taken = 0 && WalkCheck\source_expected_name_stats_to_int\walked(reference + next, source_bytes, reference + next + source_bytes, expected_bytes, reference + at + 3U, stats, forms, counts, capacity) != 0
                     return: 4
                 at := next + source_bytes + expected_bytes
             Platform\text_code\line("records" (cast: (int) stats[0]))
@@ -112,6 +115,7 @@ WalkCheck:
         stats :@size_t
         forms :@@
         counts :@size_t
+        capacity :size_t
         return: int
         # one record: the refusals and the texts that hold lists are counted and left; the others are read, walked and written, and compared with the one tree that the reference gives; 0, or
         # 1 where memory is short
@@ -202,7 +206,7 @@ WalkCheck:
                             Platform\text\line(state\form)
                 if: outcome != 0 && stats[14] = 0U
                     stats[5] := stats[5] + 1U
-                    if: WalkCheck\forms_counts_stats_to_int\note(forms counts stats state\form) != 0
+                    if: WalkCheck\forms_counts_stats_to_int\note(forms counts stats state\form capacity) != 0
                         return: 1
                 if: outcome = 0
                     used :size_t WalkCheck\state_slot_written_used_given_to_size_t\tree(state slot written 0U 0)
@@ -271,6 +275,7 @@ WalkCheck:
         counts :@size_t
         stats :@size_t
         form :@char
+        capacity :size_t
         return: int
         # one more expression that holds the form: counted by its text; 1 where the table is full
         note:
@@ -279,7 +284,7 @@ WalkCheck:
             while: row < stats[15] && (Memory\text\measure((cast: (@char) forms[row])) != size || Memory\left_right_count\compare((cast: (@char) forms[row]) form size) != 0)
                 row := row + 1U
             if: row >= stats[15]
-                if: stats[15] >= 31U
+                if: capacity <= stats[15]
                     return: 1
                 forms[row] := (cast: (@) form)
                 counts[row] := 0U

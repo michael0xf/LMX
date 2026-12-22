@@ -8,7 +8,7 @@ include: "<stddef.h>"
 # refusal, never as a failure of the writer. Two refusals of the writer are known and counted by name: a mark of Mix outside a string,
 # until Mix is ported, and an atom whose name keeps the quotes of a string with a mark inside (case 124 of the parser set). A written
 # text that the Reader refuses back is a fault of the pair. Nothing of these is only counted (the lead, 22 December): every source
-# whose graph the writer refuses, and every source whose written text the Reader refuses, is named in printer-known.txt with its
+# whose graph the writer refuses, and every source whose written text the Reader refuses, is named in printer-known.lmx with its
 # form and the sentence that says it is not written yet. The check is red for one that is not named there, and for one named there
 # that no longer happens.
 # No text of sys\toLmx is expected here (the author's decision of 20 December: toLmx writes the base grammar, by the writer of
@@ -346,20 +346,96 @@ PrinterCheck:
         refused :@LowerText
         root :@char
         return: int
-        # every line of this run's refusals is a line of printer-known.txt and the other way round; a line of the file that starts
-        # with # says a form and its sentence. 0, or 15: the lines that are only on one side are told
+        # every refusal of this run is a source of printer-known.lmx under its kind and the other way round. The file is LMX, read by the Reader and walked:
+        # `known:` holds one Structure for each kind, its form and its sentence as strings and its sources. 0, or 15: what is only on one side is told
         known:
             count :size_t 0U
-            file :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/printer-known.txt" @count)
+            file :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/printer-known.lmx" @count)
             if: file = 0
                 return: 15
+            listed :@LowerText LowerOut\to_ref_text\new()
+            if: listed = 0
+                return: 15
+            own :@KernelArena Arena\chunk_size\create(4096U)
+            if: own = 0 || Types\arena_to_int\start(own) != 0
+                return: 15
+            document :@P0Document Reader\arena_source_count\read(own file count)
             result :int 0
-            if: PrinterCheck\text_count_other_count_label\missing(refused\bytes refused\used file count "not named in printer-known.txt:") != 0
+            if: document = 0 || document\code != 0 || Builder\arena_root\graph(own document\root) != 0 || PrinterCheck\arena_root_listed\kinds(own document\root listed) != 0
+                Platform\text\line("printer-known.lmx is not read as known: with a Structure for each kind, its form, its sentence and its sources")
                 result := 15
-            if: PrinterCheck\text_count_other_count_label\missing(file count refused\bytes refused\used "named in printer-known.txt and not refused:") != 0
+            if: result = 0 && PrinterCheck\text_count_other_count_label\missing(refused\bytes refused\used listed\bytes listed\used "not named in printer-known.lmx:") != 0
                 result := 15
+            if: result = 0 && PrinterCheck\text_count_other_count_label\missing(listed\bytes listed\used refused\bytes refused\used "named in printer-known.lmx and not refused:") != 0
+                result := 15
+            if: document != 0
+                Parser\document\close(document)
+            Arena\arena\release(own)
+            LowerOut\text_to_int\release(listed)
             Memory\address\free(file)
             return: result
+    ---
+    arena_root_listed:
+        arena :@KernelArena
+        root :@KernelLmx
+        listed :@LowerText
+        return: int
+        # each source of each kind of `known:` as a line `kind<TAB>source` of listed; 0, or 1 where the graph is not of that shape
+        kinds:
+            if: root = 0
+                return: 1
+            # the file's comments are fields of the root as well: `known` is found by its name
+            slots :@@ (cast: (@@) root\storage)
+            found :size_t 0U
+            while: found < length(root) && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + found) "known") = 0
+                found := found + 1U
+            if: found >= length(root)
+                return: 1
+            known :@KernelLmx (cast: (@KernelLmx) slots[found])
+            held :@@ (cast: (@@) known\storage)
+            i :size_t 0U
+            while: i < length(known)
+                kind :@KernelLmx Names\arena_slot\lookup(arena held + i)
+                if: kind = 0 || PrinterCheck\arena_kind_name_listed\sources(arena (cast: (@KernelLmx) held[i]) kind listed) != 0
+                    return: 1
+                i := i + 1U
+            return: 0
+    ---
+    arena_kind_name_listed:
+        arena :@KernelArena
+        kind :@KernelLmx
+        name :@KernelLmx
+        listed :@LowerText
+        return: int
+        # one kind: a `form` and a `sentence` that say something, and its `sources`, each a string
+        sources:
+            fields :@@ (cast: (@@) kind\storage)
+            said :int 0
+            i :size_t 0U
+            while: i < length(kind)
+                field :@KernelLmx Names\arena_slot\lookup(arena fields + i)
+                body :@KernelLmx (cast: (@KernelLmx) fields[i])
+                cells :@@ (cast: (@@) body\storage)
+                if: Printer\arena_name_word\equals(arena field "form") != 0 || Printer\arena_name_word\equals(arena field "sentence") != 0
+                    if: length(body) != 1U || Types\value_to_ref_lmx\family((cast: (@byte) cells[0])) != Types\arena_to_ref_lmx\characters(arena) || length((cast: (@KernelLmx) cells[0])) = 0U
+                        return: 1
+                    said := said + 1
+                    i := i + 1U
+                    continue
+                if: Printer\arena_name_word\equals(arena field "sources") = 0
+                    return: 1
+                k :size_t 0U
+                while: k < length(body)
+                    if: Types\value_to_ref_lmx\family((cast: (@byte) cells[k])) != Types\arena_to_ref_lmx\characters(arena)
+                        return: 1
+                    source :@KernelLmx (cast: (@KernelLmx) cells[k])
+                    if: LowerOut\text_bytes_count_to_int\add(listed (cast: (@char) name\storage) length(name)) != 0 || LowerOut\text_char_to_int\put(listed '\t') != 0
+                        return: 1
+                    if: LowerOut\text_bytes_count_to_int\add(listed (cast: (@char) source\storage) length(source)) != 0 || LowerOut\text_char_to_int\put(listed '\n') != 0
+                        return: 1
+                    k := k + 1U
+                i := i + 1U
+            return: (cast: (int) (said != 2))
     ---
     text_count_other_count_label:
         text :@char
@@ -368,7 +444,7 @@ PrinterCheck:
         other_count :size_t
         label :@char
         return: int
-        # 1 where a line of text, a comment apart, is no line of other; each such line is told under label
+        # 1 where a line of text is no line of other; each such line is told under label
         missing:
             found :int 0
             at :size_t 0U
@@ -376,7 +452,7 @@ PrinterCheck:
                 stop :size_t at
                 while: stop < count && text[stop] != '\n'
                     stop := stop + 1U
-                if: stop > at && text[at] != '#'
+                if: stop > at
                     met :int 0
                     from :size_t 0U
                     while: met = 0 && from < other_count
@@ -510,7 +586,7 @@ PrinterCheck:
         return: int
         # a source through sys\toLmx and the Reader: 0 where the text reads back into an equal graph; 1 where it does not; 2 where the
         # Reader refuses the source; 3 where the writer refuses a mark of Mix outside a string and 5 where it refuses a name in quotes;
-        # 4 where the Reader refuses the written text. They are counted in the census; 3, 4 and 5 are also held against printer-known.txt
+        # 4 where the Reader refuses the written text. They are counted in the census; 3, 4 and 5 are also held against printer-known.lmx
         trip:
             rules :@int (cast: (@int) Memory\count_size\allocate(4U sizeof(int)))
             if: rules = 0

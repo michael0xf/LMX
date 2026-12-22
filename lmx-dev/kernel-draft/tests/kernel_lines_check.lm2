@@ -20,9 +20,10 @@ KernelLinesCheck:
         table :@size_t (cast: (@size_t) Memory\count_size\allocate(96U sizeof(size_t)))
         texts :@@char (cast: (@@char) Memory\count_size\allocate(48U sizeof(@)))
         stats :@size_t (cast: (@size_t) Memory\count_size\allocate(20U sizeof(size_t)))
+        capacity :size_t 48U
         if: table = 0 || texts = 0 || stats = 0
             return: 2
-        Memory\destination_value_count\fill(table 0 96U * sizeof(size_t))
+        Memory\destination_value_count\fill(table 0 capacity * 2U * sizeof(size_t))
         Memory\destination_value_count\fill(stats 0 20U * sizeof(size_t))
         size_t: at := 0U, files := 0U
         while: modules[at] != 0
@@ -37,7 +38,35 @@ KernelLinesCheck:
             size :size_t 0U
             source :@char TestFile\root_path_out_count\read(root path @size)
             if: source != 0
-                if: KernelLinesCheck\source_size_path_table_texts_stats_to_int\file(source size path table texts stats) != 0
+                # the tables grow before a file is read: one refusal makes one row at most per line, so the lines of the file are counted (CORE 0.1: sizes come from counts)
+                lines :size_t 1U
+                scan :size_t 0U
+                while: size > scan
+                    if: source[scan] = (cast: (char) 10)
+                        lines := lines + 1U
+                    scan := scan + 1U
+                if: capacity < stats[2] + lines
+                    wider :size_t 0U
+                    wider := capacity
+                    while: wider < stats[2] + lines
+                        wider := wider * 2U
+                    grown_table :@size_t (cast: (@size_t) Memory\count_size\allocate(wider * 2U, sizeof(size_t)))
+                    grown_texts :@@char (cast: (@@char) Memory\count_size\allocate(wider, sizeof(@)))
+                    if: grown_table = 0 || grown_texts = 0
+                        return: 2
+                    Memory\destination_value_count\fill(grown_table 0 wider * 2U * sizeof(size_t))
+                    row :size_t 0U
+                    while: row < stats[2]
+                        grown_table[row] := table[row]
+                        grown_table[wider + row] := table[capacity + row]
+                        grown_texts[row] := texts[row]
+                        row := row + 1U
+                    Memory\address\free(table)
+                    Memory\address\free(texts)
+                    table := grown_table
+                    texts := grown_texts
+                    capacity := wider
+                if: KernelLinesCheck\source_size_path_table_texts_stats_to_int\file(source size path table texts stats capacity) != 0
                     return: 3
                 if: KernelLinesCheck\source_size_path_stats_to_int\whole(source size path stats) != 0
                     return: 3
@@ -68,7 +97,7 @@ KernelLinesCheck:
         size_t: key := 0U
         while: key < stats[2]
             Platform\text_code\line(texts[key] (cast: (int) table[key]))
-            Platform\text_code\line("  lines refused so" (cast: (int) table[48U + key]))
+            Platform\text_code\line("  lines refused so" (cast: (int) table[capacity + key]))
             key := key + 1U
         return: 0
     ---
@@ -167,6 +196,7 @@ KernelLinesCheck:
         table :@size_t
         texts :@@char
         stats :@size_t
+        capacity :size_t
         return: int
         # every line of one file
         file:
@@ -195,7 +225,7 @@ KernelLinesCheck:
                     counted := 0
                 if: counted != 0
                     stats[0] := stats[0] + 1U
-                    if: KernelLinesCheck\own_source_from_stop_path_number_table_texts_stats_signs_to_int\one(own source from stop path number table texts stats signs) != 0
+                    if: KernelLinesCheck\own_source_from_stop_path_number_table_texts_stats_signs_to_int\one(own source from stop path number table texts stats signs capacity) != 0
                         return: 4
                 i := e + 1U
             Memory\address\free(signs)
@@ -212,6 +242,7 @@ KernelLinesCheck:
         texts :@@char
         stats :@size_t
         signs :@ExpressionSign
+        capacity :size_t
         return: int
         # one line read alone: counted as read, or under its refusal (the code and the words); the first four of each kind are printed with the file and the line
         one:
@@ -259,9 +290,9 @@ KernelLinesCheck:
                 else:
                     key := key + 1U
             if: found = 0
-                if: stats[2] >= 48U
+                if: capacity <= stats[2]
                     Parser\document\close(document)
-                    return: 0
+                    return: 7
                 size :size_t Memory\text\measure(document\message)
                 copy :@char (cast: (@char) Memory\count_size\allocate(size + 1U 1U))
                 if: copy = 0
@@ -272,8 +303,8 @@ KernelLinesCheck:
                 texts[stats[2]] := copy
                 key := stats[2]
                 stats[2] := stats[2] + 1U
-            table[48U + key] := table[48U + key] + 1U
-            if: table[48U + key] <= 4U
+            table[capacity + key] := table[capacity + key] + 1U
+            if: table[capacity + key] <= 4U
                 Platform\text_code\line(document\message document\code)
                 Platform\text_code\line(path (cast: (int) number))
                 shown :@char (cast: (@char) Memory\count_size\allocate(stop - from + 1U 1U))

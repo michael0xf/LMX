@@ -116,3 +116,14 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
 
 - `x :int 1` newline `+ a` broke the declaration (a stray field `x`, then `+` over the Frame `:int 1`); it is the graph of `x :int 1 + a` now. A glued sign, a comma, a
   blank line or a new word still begin the next field. Own cases: three. No parser-set record moved.
+
+## V4: a group as the complete head before a colon (LMX_grammar :497)
+
+- A group that starts a field with `:` glued behind it heads that field, outside square brackets (in a square the colon is an atom, oracle 328 and 414) and not where a
+  `?` waits. Records 212, 213, 214, 410, 901 read as their references now. The Writer writes such a Frame `(a b): c` where it does not stand alone, with `;` before a
+  following field. Own cases: three.
+
+## printer-known.lmx
+
+- The list of the printer check is an LMX file read by the Reader and its graph walked (`known:` - a Structure per kind: form, sentence, sources), tests/printer-known.txt
+  is to be deleted from lmx-dev.

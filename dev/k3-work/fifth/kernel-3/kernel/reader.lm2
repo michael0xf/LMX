@@ -1636,6 +1636,13 @@ Reader:
                         typed := 1
                     if: typed != 0
                         return: Reader\state_at_past_to_int\bare(state at chain_end)
+            # a group that starts a field and has a colon glued behind it is that field's complete head (LMX_grammar :497); where a question mark waits the colon is the
+            # conditional's
+            # (in a square the colon is a separator, an atom: LMX_grammar 5.2)
+            if: c = '(' && state\open\ops\ask_count = 0U && !(state\open\kind = Reader\kind\bracket && state\open\closer = ']') && Reader\state_at_to_int\field_start(state at) != 0
+                shut_at :size_t Reader\state_at_stop_to_size_t\closer(state at stop)
+                if: shut_at + 1U < stop && state\text[shut_at + 1U] = ':' && (shut_at + 2U >= stop || (state\text[shut_at + 2U] != ':' && state\text[shut_at + 2U] != '='))
+                    return: Reader\state_at_past_to_int\headed(state at shut_at + 1U)
             if: c = '(' || c = '[' || c = '{'
                 return: open()
             if: c = ')' || c = ']' || c = '}'
@@ -2400,6 +2407,12 @@ Reader:
             while: k > 0U && Text\value\is_horizontal_space(state\text[k - 1U]) != 0
                 k := k - 1U
             return: (cast: (int) (k > 0U && state\text[k - 1U] = ':'))
+        field_start:
+            # 1 where nothing is glued before `at`: the line's start, a space, a separator, an opening bracket or a colon
+            if: at = 0U
+                return: 1
+            before :char state\text[at - 1U]
+            return: (cast: (int) (Text\value\is_field_space(before) != 0 || Text\value\is_line_break(before) != 0 || before = ',' || before = ';' || before = '(' || before = '[' || before = '{' || before = ':'))
         followed:
             # 1 where a field stands on the line after `at`: not the line's end, a closer, a separator or a comment
             text :@char state\text

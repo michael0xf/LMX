@@ -2237,11 +2237,8 @@ tests/parser/current/operand_depth_designators.lmxstructure fields=34
     atom "3"
   atom "+"
   atom "2"
-== 268 57 84 0 0 0 0 0 0
-tests/parser/current/operand_depth_missing_designator.lmxstructure fields=2
-  atom "a"
-  frame head="." body=structure fields=1
-    atom "0"
+== 268 57 68 0 0 0 0 0 0
+tests/parser/current/operand_depth_missing_designator.lmxREFUSED 34 1:3 a depth dot with its group and no operation after it
 == 269 43 1345 0 0 0 0 0 0
 tests/parser/current/conditional_fields.lmxstructure fields=8
   frame head="tight" body=structure fields=3
@@ -2788,7 +2785,7 @@ tests/parser/current/semicolon_call_groups.lmxstructure fields=7
       atom "1"
     structure fields=1
       atom "2"
-== 298 45 1278 0 0 0 0 0 0
+== 298 45 1253 0 0 0 0 0 0
 tests/parser/current/semicolon_short_tail.lmxstructure fields=7
   frame head="WithComma" body=structure fields=1
     frame head="f" body=structure fields=2
@@ -2797,8 +2794,7 @@ tests/parser/current/semicolon_short_tail.lmxstructure fields=7
   frame head="WithSemicolon" body=structure fields=4
     frame head="f" body=structure fields=1
       atom "a"
-    structure fields=1
-      atom "b"
+    atom "b"
     frame head="f" body=structure fields=1
       atom "a"
     frame head="g" body=structure fields=1
@@ -3646,19 +3642,16 @@ tests/parser/current/depth_line_quiet_call_control.lmxstructure fields=1
     atom ""a {f(a ] b)} {ok}""
       MIX at 13 structure fields=1
         atom "ok"
-== 421 52 239 0 0 0 0 0 0
+== 421 52 139 0 0 0 0 0 0
 tests/parser/current/depth_line_quiet_depth_mark.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""a {.(2)} {ok}""
-      MIX at 2 structure fields=1
-        frame head="." body=structure fields=1
-          atom "2"
       MIX at 9 structure fields=1
         atom "ok"
 == 422 60 15 0 0 0 0 0 0
 tests/parser/current/depth_line_bracket_unclosed_refused.lmxREFUSED 33 1:8
-== 423 62 15 0 0 0 0 0 0
-tests/parser/current/depth_line_bracket_then_close_refused.lmxREFUSED 33 1:8
+== 423 62 68 0 0 0 0 0 0
+tests/parser/current/depth_line_bracket_then_close_refused.lmxREFUSED 34 1:6 a depth dot with its group and no operation after it
 == 424 49 14 0 0 0 0 0 0
 tests/parser/current/depth_line_unclosed_kept.lmxREFUSED 5 1:7
 == 425 54 204 0 0 0 0 0 0
@@ -4163,18 +4156,10 @@ tests/parser/current/foreign_empty_index_py.lmxstructure fields=1
   frame head="x" body=structure fields=1
     frame head="py.[" body=structure fields=1
       atom "1"
-== 463 46 131 0 0 0 0 0 11
-tests/parser/current/foreign_empty_paren_c.lmxstructure fields=1
-  frame head="x" body=structure fields=2
-    atom "c"
-    frame head="." body=structure fields=1
-      atom "1"
-== 464 47 132 0 0 0 0 0 11
-tests/parser/current/foreign_empty_paren_py.lmxstructure fields=1
-  frame head="x" body=structure fields=2
-    atom "py"
-    frame head="." body=structure fields=1
-      atom "1"
+== 463 46 68 0 0 0 0 0 11
+tests/parser/current/foreign_empty_paren_c.lmxREFUSED 34 1:5 a depth dot with its group and no operation after it
+== 464 47 68 0 0 0 0 0 11
+tests/parser/current/foreign_empty_paren_py.lmxREFUSED 34 1:6 a depth dot with its group and no operation after it
 == 465 46 112 0 0 0 0 0 11
 tests/parser/current/foreign_empty_space_c.lmxstructure fields=1
   frame head="x" body=structure fields=2
@@ -4252,12 +4237,8 @@ tests/parser/current/foreign_empty_eof_py.lmxstructure fields=1
 tests/parser/current/foreign_empty_eof_py.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom "py."
-== 476 47 132 1 0 0 0 0 0
-tests/parser/current/foreign_empty_paren_py.lmxstructure fields=1
-  frame head="x" body=structure fields=2
-    atom "py"
-    frame head="." body=structure fields=1
-      atom "1"
+== 476 47 68 1 0 0 0 0 0
+tests/parser/current/foreign_empty_paren_py.lmxREFUSED 34 1:6 a depth dot with its group and no operation after it
 == 477 46 119 1 0 0 0 0 0
 tests/parser/current/foreign_empty_head_py.lmxstructure fields=5
   atom "py"
@@ -5602,30 +5583,26 @@ tests/parser/current/spacing2_fence_2.lmxstructure fields=1
 tests/parser/current/spacing2_fence_3.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""a""
-== 671 45 107 0 0 0 0 0 0
+== 671 45 84 0 0 0 0 0 0
 tests/parser/current/spacing2_semicolon_1.lmxstructure fields=2
   frame head="x" body=structure fields=1
     atom "a"
-  structure fields=1
-    atom "b"
-== 672 45 107 0 0 0 0 0 0
+  atom "b"
+== 672 45 84 0 0 0 0 0 0
 tests/parser/current/spacing2_semicolon_2.lmxstructure fields=2
   frame head="x" body=structure fields=1
     atom "a"
-  structure fields=1
-    atom "b"
-== 673 45 107 0 0 0 0 0 0
+  atom "b"
+== 673 45 84 0 0 0 0 0 0
 tests/parser/current/spacing2_semicolon_3.lmxstructure fields=2
   frame head="x" body=structure fields=1
     atom "a"
-  structure fields=1
-    atom "b"
-== 674 45 107 0 0 0 0 0 0
+  atom "b"
+== 674 45 84 0 0 0 0 0 0
 tests/parser/current/spacing2_semicolon_4.lmxstructure fields=2
   frame head="x" body=structure fields=1
     atom "a"
-  structure fields=1
-    atom "b"
+  atom "b"
 == 675 42 157 0 0 0 0 0 0
 tests/parser/current/spacing2_nested_1.lmxstructure fields=1
   frame head="x" body=structure fields=1
@@ -5878,16 +5855,10 @@ tests/parser/current/spacing3_dssffield_3.lmxstructure fields=1
   frame head="x" body=structure fields=2
     atom "a"
     atom "b"
-== 719 46 118 0 0 0 0 0 0
-tests/parser/current/spacing3_dotcompact_1.lmxstructure fields=1
-  frame head="x" body=structure fields=1
-    frame head="." body=structure fields=1
-      atom "a"
-== 720 46 118 0 0 0 0 0 0
-tests/parser/current/spacing3_dotcompact_2.lmxstructure fields=1
-  frame head="x" body=structure fields=1
-    frame head="." body=structure fields=1
-      atom "a"
+== 719 46 68 0 0 0 0 0 0
+tests/parser/current/spacing3_dotcompact_1.lmxREFUSED 34 1:4 a depth dot with its group and no operation after it
+== 720 46 68 0 0 0 0 0 0
+tests/parser/current/spacing3_dotcompact_2.lmxREFUSED 34 1:4 a depth dot with its group and no operation after it
 == 721 46 118 0 0 0 0 0 0
 tests/parser/current/spacing3_dotcompact_3.lmxstructure fields=1
   frame head="x" body=structure fields=1
@@ -6052,24 +6023,12 @@ tests/parser/current/spacing4_dotsign_4.lmxstructure fields=4
   atom "."
   atom "+"
   atom "b"
-== 755 44 131 0 0 0 0 0 0
-tests/parser/current/spacing4_dotdepth_1.lmxstructure fields=1
-  frame head="x" body=structure fields=2
-    atom "a"
-    frame head="." body=structure fields=1
-      atom "1"
-== 756 44 131 0 0 0 0 0 0
-tests/parser/current/spacing4_dotdepth_2.lmxstructure fields=1
-  frame head="x" body=structure fields=2
-    atom "a"
-    frame head="." body=structure fields=1
-      atom "1"
-== 757 44 131 0 0 0 0 0 0
-tests/parser/current/spacing4_dotdepth_3.lmxstructure fields=1
-  frame head="x" body=structure fields=2
-    atom "a"
-    frame head="." body=structure fields=1
-      atom "1"
+== 755 44 68 0 0 0 0 0 0
+tests/parser/current/spacing4_dotdepth_1.lmxREFUSED 34 1:5 a depth dot with its group and no operation after it
+== 756 44 68 0 0 0 0 0 0
+tests/parser/current/spacing4_dotdepth_2.lmxREFUSED 34 1:6 a depth dot with its group and no operation after it
+== 757 44 68 0 0 0 0 0 0
+tests/parser/current/spacing4_dotdepth_3.lmxREFUSED 34 1:6 a depth dot with its group and no operation after it
 == 758 41 86 0 0 0 0 0 0
 tests/parser/current/spacing4_paths_1.lmxstructure fields=1
   frame head="\" body=structure fields=2
@@ -6080,8 +6039,8 @@ tests/parser/current/spacing4_paths_2.lmxstructure fields=3
   atom "a"
   atom "\"
   atom "b"
-== 760 41 16 0 0 0 0 0 0
-tests/parser/current/spacing4_paths_3.lmxREFUSED 207 1:2
+== 760 41 70 0 0 0 0 0 0
+tests/parser/current/spacing4_paths_3.lmxREFUSED 207 1:2 an expression that the rules of the operations refuse
 == 761 41 84 0 0 0 0 0 0
 tests/parser/current/spacing4_paths_4.lmxstructure fields=2
   atom "a"
@@ -6156,8 +6115,8 @@ tests/parser/current/spacing5_sq_6.lmxstructure fields=1
     Square structure fields=2
       atom "i"
       atom "]b"
-== 775 38 16 0 0 0 0 0 48
-tests/parser/current/spacing5_sq_7.lmxREFUSED 207 1:5
+== 775 38 70 0 0 0 0 0 48
+tests/parser/current/spacing5_sq_7.lmxREFUSED 207 1:5 an expression that the rules of the operations refuse
 == 776 38 86 0 0 0 0 0 0
 tests/parser/current/spacing5_sq_8.lmxstructure fields=2
   frame head="#a[" body=structure fields=1
@@ -6494,7 +6453,7 @@ tests/parser/imported/01-old-worked/tests/brace_mark_tail_line.lmxstructure fiel
           atom "red"
   frame head="end" body=structure fields=1
     atom "root"
-== 835 72 390 0 0 0 0 0 0
+== 835 72 367 0 0 0 0 0 0
 tests/parser/imported/01-old-worked/tests/comma_semicolon_short_form.lmxstructure fields=4
   frame head="commaShort" body=structure fields=3
     atom "a"
@@ -6502,8 +6461,7 @@ tests/parser/imported/01-old-worked/tests/comma_semicolon_short_form.lmxstructur
     atom "c"
   frame head="semicolonShort" body=structure fields=1
     atom "a"
-  structure fields=1
-    atom "b"
+  atom "b"
   frame head="call" body=structure fields=2
     frame head="int" body=structure fields=2
       atom "a"
@@ -6808,28 +6766,25 @@ tests/parser/imported/03-l1/tests/p0_tree_contract/B_comma.lmxstructure fields=1
   frame head="head" body=structure fields=2
     atom "arg0"
     atom "arg1"
-== 888 72 124 0 0 0 0 0 0
+== 888 72 101 0 0 0 0 0 0
 tests/parser/imported/03-l1/tests/p0_tree_contract/B_print_ab_semi_c.lmxstructure fields=2
   frame head="print" body=structure fields=2
     atom "a"
     atom "b"
-  structure fields=1
-    atom "c"
-== 889 71 185 0 0 0 0 0 0
+  atom "c"
+== 889 71 158 0 0 0 0 0 0
 tests/parser/imported/03-l1/tests/p0_tree_contract/B_repeat_decl_p0.lmxstructure fields=2
   frame head="int" body=structure fields=2
     atom "x"
     atom "5"
-  structure fields=1
-    frame head="int" body=structure fields=2
-      atom "y"
-      atom "10"
-== 890 66 116 0 0 0 0 0 0
+  frame head="int" body=structure fields=2
+    atom "y"
+    atom "10"
+== 890 66 93 0 0 0 0 0 0
 tests/parser/imported/03-l1/tests/p0_tree_contract/B_semicolon.lmxstructure fields=2
   frame head="head" body=structure fields=1
     atom "arg0"
-  structure fields=1
-    atom "arg1"
+  atom "arg1"
 == 891 69 15 0 0 0 0 0 0
 tests/parser/imported/03-l1/tests/p0_tree_contract/C_nested_short.lmxREFUSED 13 2:5
 == 892 68 131 0 0 0 0 0 0
@@ -7961,24 +7916,26 @@ tests/parser/current/levels_semi_b286375f.lmxstructure fields=1
       structure fields=2
         atom "c"
         atom "d"
-== 1023 45 113 1 0 0 0 0 0
+== 1023 45 140 1 0 0 0 0 0
 tests/parser/current/levels_semi_175352c6.lmxstructure fields=1
-  frame head="f" body=structure fields=1
+  frame head="f" body=structure fields=2
     structure fields=2
       atom "a"
       atom "b"
+    PositionalSkip atom ""
 == 1024 45 113 1 0 0 0 0 0
 tests/parser/current/levels_semi_a1f966ed.lmxstructure fields=1
   frame head="f" body=structure fields=1
     structure fields=2
       atom "a"
       atom "b"
-== 1025 45 178 1 0 0 0 0 0
+== 1025 45 205 1 0 0 0 0 0
 tests/parser/current/levels_semi_e5f6e731.lmxstructure fields=1
-  frame head="f" body=structure fields=2
+  frame head="f" body=structure fields=3
     structure fields=2
       atom "a"
       atom "b"
+    PositionalSkip atom ""
     structure fields=1
       structure fields=1
         atom "c"
@@ -8101,21 +8058,23 @@ tests/parser/current/levels_semi_129f8a91.lmxstructure fields=1
       structure fields=2
         atom "c"
         atom "d"
-== 1039 45 98 1 0 0 0 0 0
+== 1039 45 125 1 0 0 0 0 0
 tests/parser/current/levels_semi_e5c7b662.lmxstructure fields=1
-  frame head="f" body=structure fields=1
+  frame head="f" body=structure fields=2
     structure fields=1
       atom "a"
+    PositionalSkip atom ""
 == 1040 45 98 1 0 0 0 0 0
 tests/parser/current/levels_semi_510b687e.lmxstructure fields=1
   frame head="f" body=structure fields=1
     structure fields=1
       atom "a"
-== 1041 45 163 1 0 0 0 0 0
+== 1041 45 190 1 0 0 0 0 0
 tests/parser/current/levels_semi_94c09671.lmxstructure fields=1
-  frame head="f" body=structure fields=2
+  frame head="f" body=structure fields=3
     structure fields=1
       atom "a"
+    PositionalSkip atom ""
     structure fields=1
       structure fields=1
         atom "c"
@@ -8233,24 +8192,26 @@ tests/parser/current/levels_semi_2fde58f0.lmxstructure fields=1
       structure fields=2
         atom "c"
         atom "d"
-== 1055 45 145 1 0 0 0 0 0
+== 1055 45 172 1 0 0 0 0 0
 tests/parser/current/levels_semi_79d20589.lmxstructure fields=1
-  frame head="g" body=structure fields=1
+  frame head="g" body=structure fields=2
     structure fields=1
       frame head="f" body=structure fields=1
         atom "a"
+    PositionalSkip atom ""
 == 1056 45 145 1 0 0 0 0 0
 tests/parser/current/levels_semi_1266e939.lmxstructure fields=1
   frame head="g" body=structure fields=1
     structure fields=1
       frame head="f" body=structure fields=1
         atom "a"
-== 1057 45 210 1 0 0 0 0 0
+== 1057 45 237 1 0 0 0 0 0
 tests/parser/current/levels_semi_a758b6b6.lmxstructure fields=1
-  frame head="g" body=structure fields=2
+  frame head="g" body=structure fields=3
     structure fields=1
       frame head="f" body=structure fields=1
         atom "a"
+    PositionalSkip atom ""
     structure fields=1
       structure fields=1
         atom "c"
@@ -8373,11 +8334,12 @@ tests/parser/current/levels_semi_71db877e.lmxstructure fields=1
       structure fields=2
         atom "c"
         atom "d"
-== 1071 45 98 1 0 0 0 0 0
+== 1071 45 125 1 0 0 0 0 0
 tests/parser/current/levels_semi_845919fb.lmxstructure fields=1
-  frame head="x" body=structure fields=1
+  frame head="x" body=structure fields=2
     structure fields=1
       atom "5"
+    PositionalSkip atom ""
 == 1072 45 98 1 0 0 0 0 0
 tests/parser/current/levels_semi_a3119245.lmxstructure fields=1
   frame head="x" body=structure fields=1
@@ -8391,11 +8353,12 @@ tests/parser/current/levels_semi_66f43934.lmxstructure fields=1
     structure fields=1
       structure fields=1
         atom "c"
-== 1074 45 163 1 0 0 0 0 0
+== 1074 45 190 1 0 0 0 0 0
 tests/parser/current/levels_semi_8b7a9958.lmxstructure fields=1
-  frame head="x" body=structure fields=2
+  frame head="x" body=structure fields=3
     structure fields=1
       atom "5"
+    PositionalSkip atom ""
     structure fields=1
       structure fields=1
         atom "c"

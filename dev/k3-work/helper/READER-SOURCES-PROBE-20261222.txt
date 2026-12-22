@@ -1,0 +1,103 @@
+== row01_closer_at_level 5 14 0
+f(
+)
+REFUSED 0 0:0
+== row01_closer_left_of_opener 7 14 0
+  f(
+)
+REFUSED 0 0:0
+== row02_mix_over_lines 11 14 0
+y: {
+  a
+}
+REFUSED 0 0:0
+== row03_equal_run_indented 6 14 0
+  ===
+REFUSED 0 0:0
+== row04_dots_no_item 4 14 0
+{..
+REFUSED 0 0:0
+== row06_type_groups_after_squares 9 14 0
+[](2)(3)
+REFUSED 0 0:0
+== row07_hash_glued_brace 5 14 0
+#{a}
+REFUSED 0 0:0
+== row07_hash_glued_word 5 14 0
+#abc
+REFUSED 0 0:0
+== row08_group_bracket_index 7 14 0
+(a)[1]
+REFUSED 0 0:0
+== row09_group_colon_word 6 14 0
+(a):b
+REFUSED 0 0:0
+== row09_word_question_word 4 14 0
+a?b
+REFUSED 0 0:0
+== row10_colon_no_name 7 14 0
+:int 5
+REFUSED 0 0:0
+== row11_number_then_declaration 9 14 0
+1 :int 5
+REFUSED 0 0:0
+== row12_type_squares_group_value 14 14 0
+x :[]int(1) 5
+REFUSED 0 0:0
+== row12_type_squares_matrix 14 14 0
+x :[][3]int 5
+REFUSED 0 0:0
+== row13_type_group 11 14 0
+x :(int) 5
+REFUSED 0 0:0
+== row14_type_call 10 14 0
+y :f(2) 5
+REFUSED 0 0:0
+== row15_type_path_at 11 14 0
+x :S\\p@ 5
+REFUSED 0 0:0
+== row16_type_path_index 13 14 0
+x :S\\p[1] 5
+REFUSED 0 0:0
+== row17_type_path_spaced_backslash 11 14 0
+x :S\\ p 5
+REFUSED 0 0:0
+== row18_at_glued_both 4 14 0
+a@b
+REFUSED 0 0:0
+== row19_quote_glued_before 5 14 0
+a"b"
+REFUSED 0 0:0
+== row20_quote_glued_after_dot 6 14 0
+a."b"
+REFUSED 0 0:0
+== row21_dot_no_member 3 14 0
+a.
+REFUSED 0 0:0
+== row22_percent 6 14 0
+1 % 2
+REFUSED 0 0:0
+== row23_mix_mark_in_word 9 14 0
+fo{# c}r
+REFUSED 0 0:0
+== row24_deref_bracket 6 14 0
+p@[1]
+REFUSED 0 0:0
+== row24_deref_colon 4 14 0
+p@:
+REFUSED 0 0:0
+== row26_mix_unclosed_in_word 7 14 0
+fo{# c
+REFUSED 0 0:0
+== row27_mix_bracket_in_word 7 14 0
+fo{)}r
+REFUSED 0 0:0
+== row28_mix_in_number 8 14 0
+1{# c}2
+REFUSED 0 0:0
+== control_star_binary 6 14 0
+1 * 2
+REFUSED 0 0:0
+== control_percent_names 6 14 0
+a % b
+REFUSED 0 0:0

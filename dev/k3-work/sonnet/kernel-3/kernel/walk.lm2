@@ -2131,6 +2131,14 @@ Walk:
                 if: length(body) = 1U && Walk\state_slot_to_int\frame_address(state inner) != 0
                     state\wanted := Names\arena_slot\lookup(state\arena slot)
                     return: Walk\state_form_to_int\note(state "return_local_address")
+                # a `return:` of a result described `@Model` is an admission into that requirement
+                if: length(body) = 1U && state\group != 0
+                    stepped_kept :int state\stepped
+                    described :@KernelLmx Walk\state_group_to_ref_lmx\result(state state\group)
+                    state\stepped := stepped_kept
+                    returned_model :@KernelLmx Walk\state_model_to_ref_lmx\of_type(state described 0)
+                    if: returned_model != 0 && Walk\state_admission_to_int\admits(state returned_model inner) = 0
+                        return: Walk\state_form_to_int\note(state "a pointer place takes a target of its Model's own layout: this one is not told to be one")
                 state\ret_done := 1
                 LowerOut\text_count_to_int\spaces(text indent)
                 LowerOut\text_word_to_int\add(text "return")
@@ -2756,6 +2764,14 @@ Walk:
                             state\wanted := Names\arena_slot\lookup(arena cells + at)
                             Walk\state_form_to_int\note(state "header_type")
                             return: 1
+                        stepped_own :int state\stepped
+                        described_own :@KernelLmx Walk\state_group_to_ref_lmx\result(state holder)
+                        state\stepped := stepped_own
+                        if: Walk\state_model_to_ref_lmx\of_type(state described_own 0) != 0
+                            LowerOut\text_count_to_int\spaces(text indent)
+                            if: LowerOut\text_word_to_int\add(text "return: @KernelLmx\n") != 0
+                                return: 2
+                            return: 0
                         LowerOut\text_count_to_int\spaces(text indent)
                         if: LowerOut\text_word_to_int\add(text "return: ") != 0
                             return: 2
@@ -2851,6 +2867,15 @@ Walk:
         # the TYPE of the `return:` of a group, a word under any number of @, written after nothing: `int`, `@char`; `void` where the group declares none or its TYPE is no word
         result_type:
             arena :@KernelArena state\arena
+            # a result `@Model` is a place of that requirement: the unit's C holds it as the header's address, no typedef declares a Structure (POINTER-TO-STRUCTURE.md)
+            stepped_before :int state\stepped
+            described :@KernelLmx Walk\state_group_to_ref_lmx\result(state holder)
+            state\stepped := stepped_before
+            if: Walk\state_model_to_ref_lmx\of_type(state described 0) != 0
+                LowerOut\text_count_to_int\spaces(text indent)
+                if: LowerOut\text_word_to_int\add(text "@KernelLmx") != 0
+                    return: 2
+                return: 0
             cells :@@ (cast: (@@) holder\storage)
             at :size_t 0U
             while: at < length(holder)

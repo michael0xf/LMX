@@ -14,3 +14,9 @@ CDoorRecords:
         return: @c.FILE
         value:
             return: c.stderr
+    # the condition of the C preprocessor under which the branch `win:` of an `os:` Structure stands; `default:` is what no other
+    # branch took
+    windows:
+        return: @char
+        condition:
+            return: "#if defined(_WIN32)\n"

@@ -2104,3 +2104,345 @@ REFUSED 18 1:6 missing separator
 == raw_quoted_text_takes_no_suffix_grammar_1116 12 34 0
 x: """a"""@
 REFUSED 18 1:11 missing separator
+== matrix_arguments_behind_the_operands 13 226 0
+A [*: 1:0] B
+structure fields=1
+  frame head="[*]" body=structure fields=3
+    atom "A"
+    atom "B"
+    frame head=":=" body=structure fields=2
+      atom "args"
+      structure fields=3
+        atom "1"
+        atom ":"
+        atom "0"
+== matrix_arguments_in_brackets_are_the_colon_form 13 226 0
+A [*(1:0)] B
+structure fields=1
+  frame head="[*]" body=structure fields=3
+    atom "A"
+    atom "B"
+    frame head=":=" body=structure fields=2
+      atom "args"
+      structure fields=3
+        atom "1"
+        atom ":"
+        atom "0"
+== matrix_present_empty_list_is_a_group 12 202 0
+A [*: ()] B
+structure fields=1
+  frame head="[*]" body=structure fields=3
+    atom "A"
+    atom "B"
+    frame head=":=" body=structure fields=2
+      atom "args"
+      structure fields=1
+        structure fields=0
+== matrix_output_part_is_cells 16 227 0
+A [*: -> 1 0] B
+structure fields=1
+  frame head="[*]" body=structure fields=3
+    atom "A"
+    atom "B"
+    frame head=":=" body=structure fields=2
+      atom "args"
+      structure fields=3
+        atom "->"
+        atom "1"
+        atom "0"
+== matrix_link_signs_are_cells_and_nothing_folds 13 226 0
+A [/: 0=0] B
+structure fields=1
+  frame head="[/]" body=structure fields=3
+    atom "A"
+    atom "B"
+    frame head=":=" body=structure fields=2
+      atom "args"
+      structure fields=3
+        atom "0"
+        atom "="
+        atom "0"
+== matrix_setting_behind_the_semicolon 28 307 0
+A [+: 1:0; reduce := min] B
+structure fields=1
+  frame head="[+]" body=structure fields=4
+    atom "A"
+    atom "B"
+    frame head=":=" body=structure fields=2
+      atom "args"
+      structure fields=3
+        atom "1"
+        atom ":"
+        atom "0"
+    frame head=":=" body=structure fields=2
+      atom "reduce"
+      atom "min"
+== matrix_prefix_form_with_an_omitted_part 9 196 0
+[+: 1:]A
+structure fields=1
+  frame head="[+]" body=structure fields=2
+    atom "A"
+    frame head=":=" body=structure fields=2
+      atom "args"
+      structure fields=2
+        atom "1"
+        atom ":"
+== matrix_pair_of_names_is_one_cell 13 241 0
+A [*: a:b] B
+structure fields=1
+  frame head="[*]" body=structure fields=3
+    atom "A"
+    atom "B"
+    frame head=":=" body=structure fields=2
+      atom "args"
+      structure fields=1
+        frame head="a" body=structure fields=1
+          atom "b"
+== matrix_two_rules_leave_their_cells_in_a_row 18 277 0
+A [*: 0=0, 2:1] B
+structure fields=1
+  frame head="[*]" body=structure fields=3
+    atom "A"
+    atom "B"
+    frame head=":=" body=structure fields=2
+      atom "args"
+      structure fields=6
+        atom "0"
+        atom "="
+        atom "0"
+        atom "2"
+        atom ":"
+        atom "1"
+== matrix_group_in_the_list_is_read_as_usual 19 327 0
+A [*: (n + 1):0] B
+structure fields=1
+  frame head="[*]" body=structure fields=3
+    atom "A"
+    atom "B"
+    frame head=":=" body=structure fields=2
+      atom "args"
+      structure fields=3
+        structure fields=1
+          frame head="+" body=structure fields=2
+            atom "n"
+            atom "1"
+        atom ":"
+        atom "0"
+== matrix_under_a_depth_modifier 16 304 0
+A .(0)[+: 1:] B
+structure fields=1
+  frame head="." body=structure fields=2
+    structure fields=1
+      atom "0"
+    frame head="[+]" body=structure fields=3
+      atom "A"
+      atom "B"
+      frame head=":=" body=structure fields=2
+        atom "args"
+        structure fields=2
+          atom "1"
+          atom ":"
+== square_of_a_negated_group_alone_is_a_square 12 195 0
+x := [-(a)]
+structure fields=1
+  frame head=":=" body=structure fields=2
+    atom "x"
+    Square structure fields=1
+      frame head="-" body=structure fields=1
+        structure fields=1
+          atom "a"
+== declaration_value_that_is_an_operation_is_one_value 15 172 0
+x :int 1 + a 5
+structure fields=2
+  frame head="x" body=structure fields=3
+    atom ":"
+    atom "int"
+    frame head="+" body=structure fields=2
+      atom "1"
+      atom "a"
+  atom "5"
+== declaration_value_that_is_a_path_is_one_value 14 172 0
+x :int a\\b 5
+structure fields=2
+  frame head="x" body=structure fields=3
+    atom ":"
+    atom "int"
+    frame head="\" body=structure fields=2
+      atom "a"
+      atom "b"
+  atom "5"
+== declaration_value_that_is_an_address_is_one_value 13 174 0
+x :[] @int 5
+structure fields=2
+  frame head="x" body=structure fields=3
+    atom ":"
+    Square structure fields=0
+    frame head="@" body=structure fields=1
+      atom "int"
+  atom "5"
+== two_bare_signs_are_two_operations_with_skips 7 239 0
+y: + -
+structure fields=1
+  frame head="y" body=structure fields=1
+    frame head="-" body=structure fields=2
+      frame head="+" body=structure fields=2
+        PositionalSkip atom ""
+        PositionalSkip atom ""
+      PositionalSkip atom ""
+== square_of_two_bare_signs_is_one_field 9 279 0
+y: [+ -]
+structure fields=1
+  frame head="y" body=structure fields=1
+    Square structure fields=1
+      frame head="-" body=structure fields=2
+        frame head="+" body=structure fields=2
+          PositionalSkip atom ""
+          PositionalSkip atom ""
+        PositionalSkip atom ""
+== lone_sign_is_the_operation_of_two_skips 5 161 0
+x: +
+structure fields=1
+  frame head="x" body=structure fields=1
+    frame head="+" body=structure fields=2
+      PositionalSkip atom ""
+      PositionalSkip atom ""
+== square_of_an_operation_name_stays_its_name 7 70 0
+y: [*]
+REFUSED 207 1:4 an expression that the rules of the operations refuse
+== square_of_bare_signs_behind_a_depth 17 402 0
+x: a .(0)[+ -] b
+structure fields=1
+  frame head="x" body=structure fields=3
+    atom "a"
+    frame head="." body=structure fields=2
+      structure fields=1
+        atom "0"
+      Square structure fields=1
+        frame head="-" body=structure fields=2
+          frame head="+" body=structure fields=2
+            PositionalSkip atom ""
+            PositionalSkip atom ""
+          PositionalSkip atom ""
+    atom "b"
+== neighbouring_sign_is_no_operand_by_priority 8 160 0
+a + * b
+structure fields=1
+  frame head="+" body=structure fields=2
+    atom "a"
+    frame head="*" body=structure fields=2
+      PositionalSkip atom ""
+      atom "b"
+== depth_takes_the_glued_path 19 253 0
+x: a .(0)Lib\\op b
+structure fields=1
+  frame head="x" body=structure fields=3
+    atom "a"
+    frame head="." body=structure fields=2
+      structure fields=1
+        atom "0"
+      frame head="\" body=structure fields=2
+        atom "Lib"
+        atom "op"
+    atom "b"
+== depth_takes_the_glued_word 10 133 0
+a .(d)b c
+structure fields=3
+  atom "a"
+  frame head="." body=structure fields=2
+    structure fields=1
+      atom "d"
+    atom "b"
+  atom "c"
+== depth_with_no_item_after_it_is_refused 10 68 0
+a .(d): b
+REFUSED 34 1:3 a depth dot with its group and no operation after it
+== sign_with_colon_heads_a_frame 6 73 0
+\\: 1
+structure fields=1
+  frame head="\" body=structure fields=1
+    atom "1"
+== word_glued_behind_a_postfix_is_refused 7 33 0
+x: x@y
+REFUSED 18 1:6 missing separator
+== backslash_with_an_at_for_a_step_is_refused 6 70 0
+a\\@b
+REFUSED 207 1:2 an expression that the rules of the operations refuse
+== depth_takes_the_next_item_after_a_space 21 242 0
+1 + .(2) myFunc(a b)
+structure fields=1
+  frame head="+" body=structure fields=2
+    atom "1"
+    frame head="." body=structure fields=2
+      structure fields=1
+        atom "2"
+      frame head="myFunc" body=structure fields=2
+        atom "a"
+        atom "b"
+== depth_takes_the_next_word_after_a_space 9 122 0
+a .(d) b
+structure fields=2
+  atom "a"
+  frame head="." body=structure fields=2
+    structure fields=1
+      atom "d"
+    atom "b"
+== zero_byte_in_name 5 8 0
+a\0b
+REFUSED
+== zero_byte_in_backtick_name 7 8 0
+`a\0b`
+REFUSED
+== unclosed_square_at_end 3 8 0
+[a
+REFUSED
+== mix_blank_line_unclosed_wrapper 6 8 0
+{a
+
+b
+REFUSED
+== unclosed_bracket_in_disabled_structure 9 8 0
+#Draft (
+REFUSED
+== spaced_binary_minus_refused 4 8 0
+a-b
+REFUSED
+== double_colon_without_spaces 5 8 0
+a::b
+REFUSED
+== arrow_without_spaces 5 8 0
+a->b
+REFUSED
+== number_is_never_a_head 5 52 0
+1: x
+structure fields=3
+  atom "1"
+  atom ":"
+  atom "x"
+== signed_number_is_never_a_head 6 53 0
+-1: x
+structure fields=3
+  atom "-1"
+  atom ":"
+  atom "x"
+== type_split_head_square 13 174 0
+x :[] @int 5
+structure fields=2
+  frame head="x" body=structure fields=3
+    atom ":"
+    Square structure fields=0
+    frame head="@" body=structure fields=1
+      atom "int"
+  atom "5"
+== type_split_head_square_n 15 218 0
+x :[n] @(N)T 5
+structure fields=2
+  frame head="x" body=structure fields=3
+    atom ":"
+    Square structure fields=1
+      atom "n"
+    atom parts=3
+      atom "@"
+      structure fields=1
+        atom "N"
+      atom "T"
+  atom "5"

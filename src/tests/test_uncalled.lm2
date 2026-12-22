@@ -12,5 +12,12 @@ CheckStored:
         take:
             return: value
     return: int
+    known:
+        return: int
+        give:
+            return: 3
     run:
+        # the stored data above is not reached and gets no check; the reached method gives a value, and the case looks at it
+        if: CheckStored\known\give() != 3
+            return: 1
         return: 0

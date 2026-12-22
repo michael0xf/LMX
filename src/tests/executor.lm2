@@ -404,7 +404,8 @@ ExecutorCheck:
         if: close_result_6 != 0
             Platform\code\exit(140)
         ---
-    # Link this entry with the Linux watchdog_join fixture to inject one join refusal.
+    # the close deferred by the watcher's OS thread, the retry, one release. A close that completes at once leaves nothing to check
+    # here: 2, the deferred close is not there
     watchdog:
         return: int
         run:
@@ -418,29 +419,43 @@ ExecutorCheck:
             parent :@KernelLmx (cast: (@KernelLmx) (fields\parent)@)
             arena :@KernelArena (cast: (@KernelArena) (fields\arena)@)
             before :size_t Clock\size_t\now()
-            # the first close ends with the disarm deferred (1) while the watcher's OS thread has not finished, or completed (0): both
-            # are right; a completed close has released the arenas, so nothing after it is read
+            # the first close answers 1 with the watchdog still armed: R0 is not ready yet, or it is and the watcher's OS thread has not
+            # finished, so the disarm is deferred (CORE §7: nothing waits)
             first_close :int Executor\item_to_int\close(launch)
-            if: first_close = 0
-                return: 0
             if: first_close != 1
                 return: 2
             if: (fields\state)@ != Executor\state\awaiting_watchdog || (fields\close_outcome)@ != 0
                 return: 3
-            # the stages ran once, before the refused join: the counters of the stop and of the keep are one each
+            # the stages ran once: the counters of the stop and of the keep are one each
             if: (fields\stops)@ != 1 || (fields\keeps)@ != 1
                 return: 14
             roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-            if: token = 0 || (roots\opened)@ = 0 || (fields\root_token)@ != token || (roots\execution_roots)@ != token
+            if: token = 0 || (roots\opened)@ = 0 || (fields\root_token)@ != token
                 return: 4
-            if: Thread\parent_child\contains(parent root) != 0 || Thread\item_to_size_t\count(root) != 0U
+            # R0 is settled, and leaves its parent, only after the watchdog is disarmed; it has no child Thread
+            if: Thread\parent_child\contains(parent root) = 0 || Thread\item_to_size_t\count(root) != 0U
                 return: 5
             watchdog :@KernelLmx (cast: (@KernelLmx) (fields\watchdog)@)
             if: watchdog = 0 || watchdog\storage = 0
                 return: 6
             watch :@ProcessDeadlineFields (cast: (@ProcessDeadlineFields) watchdog\storage)
-            if: (watch\armed)@ = 0 || (watch\thread)@ = 0 || (watch\callback)@ = 0 || Memory\flag\acquire(watch\signaled) != 1
+            if: (watch\armed)@ = 0 || (watch\thread)@ = 0 || (watch\callback)@ = 0
                 return: 7
+            # the watcher's packet is a root of the arena while its OS thread may still enter it (P2-CALLBACK-CARRIER): the executor's token
+            # and that packet's stand on the list of roots, each once
+            held :@KernelLmx Callback\packet_to_ref_KernelLmx\token((cast: (@KernelLmx) (watch\callback)@))
+            row :@KernelLmx (cast: (@KernelLmx) (roots\execution_roots)@)
+            own_rows :int 0
+            packet_rows :int 0
+            while: row != 0
+                if: row = token
+                    own_rows := own_rows + 1
+                if: row = held
+                    packet_rows := packet_rows + 1
+                link :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
+                row := (cast: (@KernelLmx) (link\next)@)
+            if: own_rows != 1 || packet_rows != 1
+                return: 17
             deadline :size_t (watch\deadline)@
             if: deadline = 0U || deadline - before < limit || deadline - Clock\size_t\now() > limit
                 return: 8
@@ -448,8 +463,8 @@ ExecutorCheck:
             extra :@KernelLmx ExecutionRoots\arena_value\retain(arena, (cast: (@byte) live))
             if: live = 0 || extra = 0
                 return: 9
-            # the retry does the disarm of the same record: while the watcher's OS thread has not finished, the disarm is deferred (1) and
-            # the retry is repeated with no stage; the bound makes a watcher that never ends a failure, not a hang
+            # the retry does the disarm of the same record once R0 is ready: while it is not, or while the watcher's OS thread has not
+            # finished, the close answers 1 and is repeated with no stage; the bound makes an end that never comes a failure, not a hang
             retried :int Executor\item_to_int\close(launch)
             tries :int 0
             while: (fields\state)@ = Executor\state\awaiting_watchdog && tries < 5000

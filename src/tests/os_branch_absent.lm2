@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+# A method under `os:` that is called and that the other branch does not have: the one C text of all platforms would lack a body on
+# one of them, so the translator says it is not written yet (15).
+OsBranchAbsent:
+    import: @layout
+    return: int
+    os:
+        default:
+            pick:
+                return: int
+                run:
+                    return: 0
+            ---
+    check:
+        return: int
+        main:
+            return: OsBranchAbsent\pick\run()

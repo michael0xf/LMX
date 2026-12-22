@@ -1,0 +1,15 @@
+# a `return:` that gives a target of another layout into a result described `@Model` is not written yet
+PointerReturnOther:
+    import: @layout
+    Model:
+        n :int 3
+    Other:
+        k :int 5
+    g:
+        return: @Model
+        get:
+            return: @Other
+    return: int
+    run:
+        p :@Model g\get()
+        return: 0

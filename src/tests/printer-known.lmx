@@ -1,11 +1,6 @@
 # The sources whose graph the writer refuses, or whose written text the Reader refuses (tests/printer.lm2), one Structure for each kind: the form, the sentence that says
 # it is not written yet, and the sources. The check is red for a refusal that is not here and for a source that is no longer refused.
 known:
-    back:
-        form: "the arguments after op: of a matrix operation in a square"
-        sentence: "LMX_grammar 5.7, the table: A [+: 1:0; reduce := min] B is the Frame + and then the setting field, with 1:0 and 0=0 glued. The Reader reads +: there as the unary + over : (and refuses [*: ...] and [/: ...]), so the text of that graph is not read back. Not written yet."
-        sources:
-            "A [+: 1:0; reduce := min] B"
     mix:
         form: "a mark of Mix outside a string"
         sentence: "LMX_grammar 2.8.1: at a word boundary, after a space, before an opening parenthesis, a square bracket or a colon, or after a dot, a backslash or @, the mark remains among the fields. The writer of the base grammar does not write a mark yet: Mix is not ported."

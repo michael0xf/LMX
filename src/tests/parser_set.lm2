@@ -50,9 +50,6 @@ ParserSetCheck:
                 at := 0U
                 found := 0U
                 failed := 0U
-                unwritten := 0U
-                rewritten := 0U
-                operations := 0U
             while: at < count
                 size_t:
                     cursor := at + 3U
@@ -77,17 +74,8 @@ ParserSetCheck:
                     return: 5
                 expected :@char (reference + cursor + path_bytes)
                 matched :int 1
-                if: ParserSetCheck\record_to_int\rewritten(record) != 0
-                    rewritten := rewritten + 1U
-                if: ParserSetCheck\record_to_int\rewritten(record) = 0
-                    matched := ParserSetCheck\source_size_expected_bytes\read(source, size, expected, expected_bytes)
-                    if: matched = 2
-                        unwritten := unwritten + 1U
-                        matched := 1
-                    if: matched = 0 && ParserSetCheck\source_size_to_int\signed(source, size) != 0
-                        operations := operations + 1U
-                        matched := 1
-                if: matched = 0
+                matched := ParserSetCheck\source_size_expected_bytes\read(source, size, expected, expected_bytes)
+                if: matched != 1
                     Platform\text_code\line(path (cast: (int) record))
                     if: entry != 0U
                         Platform\text_code\line("  in the no-space catalogue as NS" (cast: (int) entry))
@@ -104,11 +92,8 @@ ParserSetCheck:
                 found := found + 1U
             if: found < 300U
                 return: 9
-            Platform\text_code\line("not yet written" (cast: (int) unwritten))
-            Platform\text_code\line("records the reader's own cases hold" (cast: (int) rewritten))
-            Platform\text_code\line("operations written from the rules" (cast: (int) operations))
             equal :size_t 0U
-            equal := found - failed - rewritten - unwritten - operations
+            equal := found - failed
             Platform\text_code\line("compared and equal" (cast: (int) equal))
             Platform\text_code\line("records read" (cast: (int) found))
             if: failed != 0U
@@ -169,63 +154,6 @@ ParserSetCheck:
                 cursor@ := cursor@ + 1U
                 return: value
     ---
-    record_to_int:
-        record :size_t
-        return: int
-        # the records that the ruling on the semicolon changes (FABLE-SEMICOLON-1216, the levels_semi records): their cases are written from the rule in
-        # reader-own-reference.txt, which the reader check holds; they are not compared here, as the reader check does not compare them with the old text
-        rewritten:
-            if: record = 298U || record = 671U || record = 672U || record = 673U || record = 674U || record = 835U || record = 888U || record = 889U || record = 890U
-                return: 1
-            if: record >= 1023U && record <= 1026U
-                return: 1
-            if: record >= 1039U && record <= 1042U
-                return: 1
-            if: record >= 1055U && record <= 1058U
-                return: 1
-            if: record >= 1071U && record <= 1074U
-                return: 1
-            if: record = 421U || record = 268U || record = 423U || record = 463U || record = 464U || record = 476U || (record >= 719U && record <= 722U) || (record >= 755U && record <= 757U)
-                return: 1
-            return: record = 927U || record = 952U || record = 1096U || record = 1099U || record = 300U || record = 760U || record = 775U
-        ---
-    ---
-    source_size_to_int:
-        source :@char
-        size :size_t
-        return: int
-        # a source that holds a sign, by the reader check's rule: a run of - = * of fewer than three, one of the signs + / % < > ! & | ^ ~ ? @ \, a :: or .:, an index glued
-        # to a closer, and a colon inside an index. A mismatch of such a source is an operation the reader builds, counted apart (the references are written from the rules)
-        signed:
-            signs :int 0
-            size_t: i := 0U
-            size_t: square_depth := 0U
-            while: signs = 0 && i < size
-                c :char source[i]
-                if: c = '-' || c = '=' || c = '*'
-                    size_t: repeats := 0U
-                    while: i + repeats < size && source[i + repeats] = c
-                        repeats := repeats + 1U
-                    if: repeats < 3U
-                        signs := 1
-                    i := i + repeats
-                    continue
-                if: c = '+' || c = '/' || c = '%' || c = '<' || c = '>' || c = '!' || c = '&' || c = '|' || c = '^' || c = '~' || c = '?' || c = '@' || c = '\\'
-                    signs := 1
-                if: (c = ':' || c = '.') && i + 1U < size && source[i + 1U] = ':'
-                    signs := 1
-                if: c = '[' && i > 0U && (source[i - 1U] = ')' || source[i - 1U] = ']')
-                    signs := 1
-                if: c = '['
-                    square_depth := square_depth + 1U
-                if: c = ']' && square_depth > 0U
-                    square_depth := square_depth - 1U
-                if: c = ':' && square_depth > 0U
-                    signs := 1
-                i := i + 1U
-            return: signs
-        ---
-    ---
     arena_source_count:
         arena :@KernelArena
         source :@char
@@ -259,7 +187,7 @@ ParserSetCheck:
         expected :@char
         bytes :size_t
         return: int
-        # 1 where the reading prints as expected, 0 where it does not, 2 where the Reader does not write the form yet
+        # 1 where the reading prints as expected; 0 and 2 are failures: 2 (the Reader does not write the form yet) is no answer since no record waits for a form (9eee5bcd9)
         read:
             printed :@char ParserSetCheck\source_size_to_ref_char\printed(source size)
             if: printed = 0

@@ -248,6 +248,33 @@ L1EmitHeader:
                     text :@char L1Receivers\include_text(arena := arena, holder := value, at_node := node_name, refused_rule := refused_rule, refused_node := refused_node)
                     if: text = 0 || say\run(text) != 0
                         return: 1
+                if: L1Headers\heads\same(arena L1Graph\cell_name\lookup(arena item) "os" 2U) != 0
+                    platforms :@KernelLmx item@
+                    pass :int 0
+                    if: say\run(CDoorRecords\windows\condition()) != 0
+                        return: 1
+                    while: pass < 2
+                        if: pass = 1 && say\run("#else\n") != 0
+                            return: 1
+                        platform_at :size_t 0U
+                        platform :@@ L1Headers\cells\nth(arena platforms 0U)
+                        while: platform != 0
+                            platform_name :@KernelLmx L1Graph\cell_name\lookup(arena platform)
+                            if: (pass = 0 && L1Headers\heads\same(arena platform_name "win" 3U) != 0) || (pass = 1 && L1Headers\heads\same(arena platform_name "default" 7U) != 0)
+                                line_at :size_t 0U
+                                line_item :@@ L1Headers\cells\nth(arena platform@ 0U)
+                                while: line_item != 0
+                                    @KernelLmx: line_value := line_item@, line_name := named\of(arena line_item)
+                                    line_text :@char L1Receivers\include_text(arena := arena, holder := line_value, at_node := line_name, refused_rule := refused_rule, refused_node := refused_node)
+                                    if: line_text = 0 || say\run(line_text) != 0
+                                        return: 1
+                                    line_at := line_at + 1U
+                                    line_item := L1Headers\cells\nth(arena platform@ line_at)
+                            platform_at := platform_at + 1U
+                            platform := L1Headers\cells\nth(arena platforms platform_at)
+                        pass := pass + 1
+                    if: say\run("#endif\n") != 0
+                        return: 1
                 i := i + 1U
                 item := L1Headers\cells\nth(arena unit i)
             return: 0

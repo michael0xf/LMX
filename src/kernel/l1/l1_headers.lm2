@@ -572,7 +572,27 @@ L1Headers:
                 return: 0
             if: L1Headers\heads\same(arena head "predef" 6U) != 0
                 return: 0
-            if: L1Headers\heads\same(arena head "import" 6U) != 0 || L1Headers\heads\same(arena head "os" 2U) != 0 || L1Headers\heads\same(arena head "ifdef" 5U) != 0
+            # `os:` of a header unit: the branches `win:` and `default:`, each of include lines alone
+            if: L1Headers\heads\same(arena head "os" 2U) != 0
+                platform_at :size_t 0U
+                platform :@@ L1Headers\cells\nth(arena value 0U)
+                while: platform != 0
+                    platform_name :@KernelLmx L1Graph\cell_name\lookup(arena platform)
+                    if: L1Headers\heads\same(arena platform_name "win" 3U) = 0 && L1Headers\heads\same(arena platform_name "default" 7U) = 0
+                        return: "an os: branch that is neither win nor default"
+                    if: platform@ = 0 || Records\value\type_of((cast: (@byte) platform@)) != Types\arena_to_ref_lmx\structure(arena)
+                        return: "unsupported header unit form"
+                    line_at :size_t 0U
+                    line_item :@@ L1Headers\cells\nth(arena platform@ 0U)
+                    while: line_item != 0
+                        if: L1Headers\heads\same(arena L1Graph\cell_name\lookup(arena line_item) "include" 7U) = 0
+                            return: "executable body"
+                        line_at := line_at + 1U
+                        line_item := L1Headers\cells\nth(arena platform@ line_at)
+                    platform_at := platform_at + 1U
+                    platform := L1Headers\cells\nth(arena value platform_at)
+                return: 0
+            if: L1Headers\heads\same(arena head "import" 6U) != 0 || L1Headers\heads\same(arena head "ifdef" 5U) != 0
                 return: "executable body"
             return: "unsupported header unit form"
     ---

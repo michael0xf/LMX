@@ -48,6 +48,9 @@ L1EmitFn:
         memory:
             return: "out of memory for a function text"
         ---
+        branch_signatures:
+            return: "a method of os: whose branches declare different signatures is not written yet"
+        ---
     ---
     # a refusal: the rule and the graph name of the node it refuses, written into the caller's records while they are empty
     refusal:
@@ -411,6 +414,9 @@ L1EmitFn:
         unit\stack_count := 0U
         unit\stack_room := 0U
         size_t: top := L1Graph\slots\count(unit_body), t := top
+        # the top group `os` is no group of the unit: it holds, under the same module, group and method names, the methods of the
+        # branches `win:`; each stands with the method of its path as one C function of two bodies
+        twins :@KernelLmx 0
         while: t != 0U
             t := t - 1U
             top_cell :@@ L1Graph\slot_at\address(unit_body t)
@@ -419,6 +425,9 @@ L1EmitFn:
                 refusal\refuse(rule\unit_group(), top_name)
                 record\release\run(unit)
                 return: 0
+            if: L1Headers\heads\same(arena top_name "os" 2U) != 0
+                twins := top_value
+                continue
             if: L1Headers\heads\same(arena top_name "prototype" 9U) = 0 || holds_method\check(arena top_cell) != 0
                 if: stacked\push(unit := unit, value := top_value) != 0
                     record\release\run(unit)
@@ -494,7 +503,46 @@ L1EmitFn:
                     refusal\refuse(0, text_name)
                     record\release\run(unit)
                     return: 0
-                if: word\add(piece) != 0
+                other :@KernelLmx 0
+                if: prototypes = 0 && twins != 0
+                    other := twin\find(twins, fnode)
+                other_piece :@char 0
+                if: other != 0
+                    @KernelLmx: other_group := other\parent
+                    held_out_sign :@char out
+                    size_t: held_used_sign := used, held_room_sign := room
+                    signature :@char L1EmitDecl\signature_text(arena := arena, body := fn_parent, signature_name := text_name, refused_rule := refused_rule, refused_node := refused_node)
+                    other_signature :@char L1EmitDecl\signature_text(arena := arena, body := other_group, signature_name := text_name, refused_rule := refused_rule, refused_node := refused_node)
+                    out := held_out_sign
+                    used := held_used_sign
+                    room := held_room_sign
+                    differ :int 1
+                    if: signature != 0 && other_signature != 0 && Memory\left_right\compare(signature other_signature) = 0
+                        differ := 0
+                    Memory\address\free(signature)
+                    Memory\address\free(other_signature)
+                    if: differ != 0
+                        refusal\refuse(rule\branch_signatures(), text_name)
+                        record\release\run(unit)
+                        return: 0
+                    held_out_sign := out
+                    held_used_sign := used
+                    held_room_sign := room
+                    other_piece := method_text\text(arena := arena, data := other_group, code := other, name := text_name, exported := is_exported)
+                    out := held_out_sign
+                    used := held_used_sign
+                    room := held_room_sign
+                    if: other_piece = 0
+                        refusal\refuse(0, text_name)
+                        record\release\run(unit)
+                        return: 0
+                    if: word\add(CDoorRecords\windows\condition()) != 0 || word\add(other_piece) != 0 || word\add("#else\n") != 0
+                        Memory\address\free(other_piece)
+                        Memory\address\free(piece)
+                        record\release\run(unit)
+                        return: 0
+                    Memory\address\free(other_piece)
+                if: word\add(piece) != 0 || (other != 0 && word\add("#endif\n") != 0)
                     Memory\address\free(piece)
                     record\release\run(unit)
                     return: 0
@@ -505,6 +553,42 @@ L1EmitFn:
                     return: 0
         record\release\run(unit)
         return: out
+    ---
+    # the method of the `os` group of the method text that stands on the path of fnode (module, group, method): 0 where none does
+    twin:
+        twins :@KernelLmx
+        fnode :@KernelLmx
+        return: @KernelLmx
+        find:
+            @KernelLmx: group := fnode\parent
+            if: group = 0 || group\parent = 0
+                return: 0
+            @KernelLmx: module := group\parent
+            if: module\parent = 0 || (cast: (@byte) module\parent) != (cast: (@byte) unit_body)
+                return: 0
+            @KernelLmx: at := holder_wanted\named(twins, in_parent\name(module))
+            if: at != 0
+                at := holder_wanted\named(at, in_parent\name(group))
+            if: at != 0
+                at := holder_wanted\named(at, in_parent\name(fnode))
+            return: at
+    ---
+    # the value of the cell of holder that has the name wanted: 0 where none has
+    holder_wanted:
+        holder :@KernelLmx
+        wanted :@KernelLmx
+        return: @KernelLmx
+        named:
+            if: wanted = 0
+                return: 0
+            size_t: i := 0U, count := L1Graph\slots\count(holder)
+            while: i < count
+                cell :@@ L1Graph\slot_at\address(holder i)
+                name :@KernelLmx L1Graph\cell_name\lookup(arena cell)
+                if: name != 0 && length(name) = length(wanted) && Memory\left_right_count\compare((cast: (@char) name\storage) (cast: (@char) wanted\storage) length(wanted)) = 0
+                    return: (cast: (@KernelLmx) cell@)
+                i := i + 1U
+            return: 0
     ---
     # The record of one unit's names and stack (section 7n): unit_text creates it at its start and releases it at its end. clear
     # frees its names and stack, and release frees the record too. Two units are two records, and no state is shared between them.

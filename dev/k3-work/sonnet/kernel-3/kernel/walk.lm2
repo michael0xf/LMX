@@ -286,6 +286,90 @@ Walk:
                 state\form_statement := state\statement_cell
             return: 1
     ---
+    # a refusal by a sentence of the documents: its rule in words is kept as the form, marked ruled, so that the unit puts it into `errors` (a note, «not written yet», goes to `unwritten`); 1
+    state_rule_to_int:
+        state :@WalkState
+        words :@char
+        return: int
+        refuse:
+            if: state\form = 0
+                state\form := words
+                state\form_name := state\wanted
+                state\form_statement := state\statement_cell
+                state\ruled := 1
+            return: 1
+    ---
+    # whether a word is held by no declaration, method, group, TYPE or door of the graph (LMX_semantics: a position that needs a typed value and a word that gives none, WALK-NOTES-20261222.md, section 11)
+    state_word_to_int:
+        state :@WalkState
+        word :@KernelLmx
+        return: int
+        undeclared:
+            if: word = 0 || length(word) = 0U
+                return: 0
+            arena :@KernelArena state\arena
+            bytes :@char (cast: (@char) word\storage)
+            at :size_t 0U
+            while: at < length(word)
+                symbol :char bytes[at]
+                if: !((symbol >= 'a' && symbol <= 'z') || (symbol >= 'A' && symbol <= 'Z') || symbol = '_' || (at != 0U && symbol >= '0' && symbol <= '9'))
+                    return: 0
+                at := at + 1U
+            if: Walk\lmx_text_to_int\among(word "return if while else break continue until include end import os true false null NULL sys c py const required immutable independent dynamic context uninit lmx") != 0
+                return: 0
+            state\wanted := word
+            state\found := 0
+            if: Walk\state_to_int\find(state) != 0
+                return: 0
+            state\named := 0
+            if: Walk\state_name_to_ref_lmx\structure(state word) != 0 || state\named != 0
+                return: 0
+            status :int 0
+            if: Builder\arena_head_status_to_ref_lmx\classify(arena word @status 0 0 Walk\state_head_to_ref_lmx\base(state word)) != 0 || status != 0
+                return: 0
+            # no declaration of the word anywhere in the graph, not only where the search looks (a place of a `dynamic:` block is declared and read by no rule of the walk yet)
+            if: Walk\state_word_to_int\declared_anywhere(state word) != 0
+                return: 0
+            state\wanted := word
+            return: 1
+        # whether a cell of the graph declares the word: a record, a declaration or a Frame of that name, or an atom in a block whose head is a TYPE; 1 also where the graph cannot be walked
+        declared_anywhere:
+            arena :@KernelArena state\arena
+            top :@KernelLmx state\method
+            while: top != 0 && top\parent != 0
+                top := top\parent
+            if: top = 0
+                return: 1
+            walk :@GraphWalkState GraphWalk\arena_structure\open(arena top)
+            if: walk = 0
+                return: 1
+            found :int 0
+            node :@KernelLmx top
+            node_head :@KernelLmx 0
+            step :int GraphWalk\step\begin
+            while: found = 0 && step != GraphWalk\step\over && step != GraphWalk\step\short
+                if: step = GraphWalk\step\begin && node != 0
+                    typed :int 0
+                    status :int 0
+                    if: node_head != 0 && length(node_head) != 0U && Builder\arena_head_status_to_ref_lmx\classify(arena node_head @status 0 0 Walk\state_head_to_ref_lmx\base(state node_head)) != 0
+                        typed := 1
+                    cells :@@ (cast: (@@) node\storage)
+                    at :size_t 0U
+                    while: found = 0 && at < length(node)
+                        name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                        if: name != 0 && (cast: (@byte) name) = (cast: (@byte) word)
+                            field :int Printer\arena_place\field(arena cells + at)
+                            if: field = Printer\field\record || field = Printer\field\declaration || field = Printer\field\frame || (field = Printer\field\atom && typed != 0)
+                                found := 1
+                        at := at + 1U
+                step := GraphWalk\walk_to_int\step(walk)
+                node := walk\place
+                node_head := walk\name
+            if: step = GraphWalk\step\short
+                found := 1
+            GraphWalk\walk\close(walk)
+            return: found
+    ---
     lmx_text_to_int:
         name :@KernelLmx
         text :@char
@@ -1178,6 +1262,7 @@ Walk:
             wants_return :int (cast: (int) (state\ret_word != 0))
             state\ret_word := 0
             state\form := 0
+            state\ruled := 0
             state\top := 0U
             state\callee := 0
             cell :@WalkType Walk\state_to_ref_type\cell(state)
@@ -1191,6 +1276,7 @@ Walk:
                 if: LowerOut\text_word_to_int\add(text "return: ") != 0
                     return: 2
             state\form := 0
+            state\ruled := 0
             state\top := 1U
             return: Walk\state_slot_text_to_int\written(state slot text)
         # the cells of the Structure the cell at slot holds, each one a statement at the indent, from the cell `from`; the cell the walk looks from is kept for the visibility of the names (a name is
@@ -1586,7 +1672,7 @@ Walk:
                 # method is refused with its name, never emitted as a function that drops the value. The code of the root (no group) takes the last value for the file's exit value
                 if: length(body) = 1U && state\group != 0 && Walk\state_group_to_int\declares_result(state state\group) = 0
                     state\wanted := Names\arena_slot\lookup(state\arena slot)
-                    return: Walk\state_form_to_int\note(state "return_no_result")
+                    return: Walk\state_rule_to_int\refuse(state "return: value in a method whose group describes no result")
                 # the address of a place of the frame of this very call, or of the result of an expression, is no value the caller can keep («the storage for a returned local is the language's, and the collector
                 # frees it», LMX_blog 2026-12-20-returned-local-storage; html #returned-local-storage): the C would return `&x` of a frame local, a wrong program that no one is told of. The form is
                 # refused with its name until that storage is built. The address of an element of heap storage (`@slots[i]`) or a field through a pointer is no such case
@@ -2067,7 +2153,7 @@ Walk:
                     while: atom_at < length(named)
                         if: Printer\arena_place\field(arena inner + atom_at) = Printer\field\atom
                             state\wanted := Names\arena_slot\lookup(arena inner + atom_at)
-                            Walk\state_form_to_int\note(state "context_untyped")
+                            Walk\state_rule_to_int\refuse(state "context: with a name and no TYPE")
                             return: 1
                         atom_at := atom_at + 1U
                 block_at := block_at + 1U
@@ -2367,7 +2453,7 @@ Walk:
             state\wanted := name
             seen :int Walk\state_to_int\find(state)
             if: seen = 3
-                return: Walk\state_form_to_int\note(state "refused B5")
+                return: Walk\state_rule_to_int\refuse(state "the name is declared more than once at this level; write (i)name")
             if: seen = 0
                 if: state\r0 != 0 && state\method\parent = 0
                     if: LowerOut\text_char_to_int\put(text '0') != 0
@@ -2392,8 +2478,10 @@ Walk:
             while: typed = 0 && required_depth < required_text\used && required_text\bytes[required_depth] = '@'
                 required_depth := required_depth + 1U
             LowerOut\text_to_int\release(required_text)
-            if: typed != 0 || required_depth != caller_depth
+            if: typed != 0
                 return: Walk\state_form_to_int\note(state "context_type")
+            if: required_depth != caller_depth
+                return: Walk\state_rule_to_int\refuse(state "the caller's place of that name is not of the TYPE the input declares")
             state\wanted := name
             return: Walk\state_slot_text_to_int\named(state 0 text)
     ---
@@ -3438,7 +3526,7 @@ Walk:
             state\found := 0
             seen :int Walk\state_to_int\find(state)
             if: seen = 3
-                return: Walk\state_form_to_int\note(state "refused B5")
+                return: Walk\state_rule_to_int\refuse(state "the name is declared more than once at this level; write (i)name")
             # a variable declared by a TYPE of C (`c.timespec: reading := …`) is a value of the adapter's TYPE, which the walk does not hold: found, with no TYPE, as a door's word is
             if: seen = 2
                 # two causes with two answers: a TYPE of C (a door), whose TYPE is the adapter's and is written as it stands; and a TYPE word that the walk does not know, which is a refusal
@@ -3450,6 +3538,8 @@ Walk:
                 state\rule := "the TYPE of a variable of C is the adapter's (L2 specification, c.name)"
                 return: 0
             if: seen != 1
+                if: Walk\state_word_to_int\undeclared(state name) != 0
+                    return: Walk\state_rule_to_int\refuse(state "the name is not declared")
                 return: Walk\state_form_to_int\note(state "name")
             out\type := state\found
             out\sort := Operations\sorts\value
@@ -3561,8 +3651,10 @@ Walk:
             state\found := 0
             seen :int Walk\state_to_int\find(state)
             if: seen = 3
-                return: Walk\state_form_to_int\note(state "refused B5")
+                return: Walk\state_rule_to_int\refuse(state "the name is declared more than once at this level; write (i)name")
             if: seen != 1
+                if: Walk\state_word_to_int\undeclared(state base) != 0
+                    return: Walk\state_rule_to_int\refuse(state "the name is not declared")
                 return: Walk\state_form_to_int\note(state "name")
             held :@KernelLmx state\found
             if: state\top + 1U > state\room
@@ -3737,6 +3829,8 @@ Walk:
                     out\type := 0
                     out\sort := Operations\sorts\value
                     if: state\container = 0
+                        if: Walk\state_word_to_int\undeclared(state label) != 0
+                            return: Walk\state_rule_to_int\refuse(state "the name is not declared")
                         return: Walk\state_form_to_int\note(state "name")
                     return: 0
             state\structures := Walk\state_slot_to_int\base(state slot)
@@ -5215,7 +5309,7 @@ Walk:
             arena :@KernelArena state\arena
             seen :int Walk\state_to_int\find(state)
             if: seen = 3
-                return: Walk\state_form_to_int\note(state "refused B5")
+                return: Walk\state_rule_to_int\refuse(state "the name is declared more than once at this level; write (i)name")
             # a word that no declaration has is the name of a TYPE, of a Structure or of a door, or the word after a step: «it is written as it stands» (the old Lowerer, lower.lm2 operand)
             if: seen = 0
                 routine :int routine()
@@ -5791,18 +5885,18 @@ Walk:
                         probe := probe + 1U
                     if: target >= counted
                         state\wanted := label
-                        return: Walk\state_form_to_int\note(state "actual_label_unknown")
+                        return: Walk\state_rule_to_int\refuse(state "the call names an input the method does not have")
                     if: target != next
                         ordered := 0
                 else:
                     if: ordered = 0
-                        return: Walk\state_form_to_int\note(state "actual_after_label")
+                        return: Walk\state_rule_to_int\refuse(state "an unnamed actual follows a named one of another position")
                     target := next
                     if: target >= counted
-                        return: Walk\state_form_to_int\note(state "actual_extra")
+                        return: Walk\state_rule_to_int\refuse(state "the call gives more actuals than the method has inputs")
                 if: values[target] != 0
                     state\wanted := Names\arena_slot\lookup(arena (cast: (@@) names[target]))
-                    return: Walk\state_form_to_int\note(state "actual_twice")
+                    return: Walk\state_rule_to_int\refuse(state "the call gives one input twice")
                 values[target] := value_cell
                 next := target + 1U
                 k := k + 1U
@@ -5822,7 +5916,7 @@ Walk:
                 # a `required` input that no actual supplies: «For a direct call the translator refuses a call that does not supply a `required` input» (html LMX_semantics 1171)
                 if: values[at] = 0 && (needed[at] & 1) != 0
                     state\wanted := formal_name
-                    return: Walk\state_form_to_int\note(state "required_input")
+                    return: Walk\state_rule_to_int\refuse(state "the call does not supply a required input")
                 if: values[at] != 0
                     named_part :int Walk\state_slot_text_to_int\node(state values[at] text)
                     if: named_part != 0
@@ -5843,7 +5937,7 @@ Walk:
                     if: active = 0 && (needed[at] & 2) != 0
                         from_context := Walk\state_cell_to_int\valueless(state formal_cell)
                         if: from_context < 0
-                            return: Walk\state_form_to_int\note(state "context_untyped")
+                            return: Walk\state_rule_to_int\refuse(state "context: with a name and no TYPE")
                     if: active != 0
                         filled :int named()
                         if: filled != 0

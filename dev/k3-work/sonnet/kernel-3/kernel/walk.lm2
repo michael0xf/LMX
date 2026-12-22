@@ -1991,6 +1991,30 @@ Walk:
         # the inputs of a group as the header of its functions writes them, one line `name :TYPE` for each in the order of their declaration, from the graph (the same list that the calls take, `before`), and the
         # `return:` of the group as `return: TYPE`; the name of a hidden place is written `lm_name :@TYPE`. A TYPE that has no text here is the refusal `header_type`. 0 written; 1 where a refusal was made;
         # 2 where memory is short
+        # the signature of a group: its header lines without their names, `:TYPE` for each input and `return: TYPE`; 0, or 1 where it has none
+        signature:
+            made :@LowerText LowerOut\to_ref_text\new()
+            if: made = 0
+                return: 1
+            kept_form :@char state\form
+            kept_wanted :@KernelLmx state\wanted
+            answer :int Walk\state_holder_text_to_int\own(state holder made 0U)
+            state\form := kept_form
+            state\wanted := kept_wanted
+            at :size_t 0U
+            while: answer = 0 && at < made\used
+                stop :size_t at
+                while: stop < made\used && made\bytes[stop] != '\n'
+                    stop := stop + 1U
+                from :size_t at
+                if: stop - at < 7U || Memory\left_right_count\compare(made\bytes + at "return:" 7U) != 0
+                    while: from < stop && made\bytes[from] != ':'
+                        from := from + 1U
+                if: LowerOut\text_bytes_count_to_int\add(text made\bytes + from stop - from) != 0 || LowerOut\text_char_to_int\put(text '\n') != 0
+                    answer := 1
+                at := stop + 1U
+            LowerOut\text_to_int\release(made)
+            return: answer
         own:
             arena :@KernelArena state\arena
             index :size_t 0U
@@ -2465,6 +2489,29 @@ Walk:
                     return: 1
                 at := at + 1U
             return: 0
+        # whether the signature of the method's group is that of a general entry, Calls\Body or Calls\Host (their TYPEs, not their names): 1 or 0
+        shaped:
+            found :int 0
+            if: method\parent = 0
+                return: 0
+            mine :@LowerText LowerOut\to_ref_text\new()
+            theirs :@LowerText LowerOut\to_ref_text\new()
+            if: mine = 0 || theirs = 0
+                return: 0
+            if: Walk\state_holder_text_to_int\signature(state method\parent mine 0U) = 0
+                which :int 0
+                while: which < 2 && found = 0
+                    path :@char "Calls\\body_data"
+                    if: which = 1
+                        path := "Calls\\host_data"
+                    signature_group :@KernelLmx Walk\state_name_to_ref_lmx\path(state Names\arena_bytes_count\intern(state\arena path Memory\text\measure(path)))
+                    theirs\used := 0U
+                    if: signature_group != 0 && Walk\state_holder_text_to_int\signature(state signature_group theirs 0U) = 0 && theirs\used = mine\used && Memory\left_right_count\compare(theirs\bytes mine\bytes mine\used) = 0
+                        found := 1
+                    which := which + 1
+            LowerOut\text_to_int\release(mine)
+            LowerOut\text_to_int\release(theirs)
+            return: found
         # the method has an entry from now on: 0, or 1 where it cannot be kept (more than 255, memory short)
         keep:
             if: kept() != 0
@@ -2564,6 +2611,34 @@ Walk:
                 return: outcome
             LowerOut\text_lmx_to_int\add(made Names\arena_address\lookup(arena (cast: (@) method)))
             LowerOut\text_word_to_int\add(made ":\n")
+            # THE POINTER TO THE GRAPH of an entry is reached from its `lexical`, the input of the TYPE @KernelLmx: the top of its chain of parents
+            signature_text :@LowerText LowerOut\to_ref_text\new()
+            if: signature_text = 0 || Walk\state_holder_text_to_int\signature(state group signature_text 0U) != 0
+                return: 2
+            size_t: line := 0U, line_at := 0U, lexical_line := 1000U
+            while: line_at < signature_text\used
+                stop :size_t line_at
+                while: stop < signature_text\used && signature_text\bytes[stop] != '\n'
+                    stop := stop + 1U
+                if: lexical_line = 1000U && stop - line_at = 11U && Memory\left_right_count\compare(signature_text\bytes + line_at ":@KernelLmx" 11U) = 0
+                    lexical_line := line
+                line := line + 1U
+                line_at := stop + 1U
+            LowerOut\text_to_int\release(signature_text)
+            if: lexical_line != 1000U
+                state\want_name := 0
+                state\want_on := 1
+                state\want_at := lexical_line
+                lexical_total :size_t 0U
+                Walk\state_container_cell_size_to_int\before(state group 0 @lexical_total)
+                state\want_on := 0
+                lexical_name :@KernelLmx state\want_name
+                state\callee := Walk\state_text_text_text_to_ref_lmx\library(state "Calls" "lexical_graph" "root")
+                if: state\callee = 0 || lexical_name = 0
+                    return: Walk\state_form_to_int\note(state "entry_lexical")
+                if: LowerOut\text_word_to_int\add(made "    lm0_graph :@KernelLmx ") != 0 || Walk\state_slot_text_to_int\named_path(state 0 made) != 0 || LowerOut\text_char_to_int\put(made '(') != 0 || LowerOut\text_lmx_to_int\add(made lexical_name) != 0 || LowerOut\text_word_to_int\add(made ")\n") != 0
+                    return: 2
+                state\callee := 0
             if: state\heads != 0
                 LowerOut\text_bytes_count_to_int\add(made state\heads\bytes state\heads\used)
                 LowerOut\text_to_int\release(state\heads)
@@ -3473,9 +3548,15 @@ Walk:
                         owner_above := owner_above\parent
                     # a method whose group has hidden formals is reached by address through an entry with the public signature of the group: the entry makes those places itself, fills them by the one fill
                     # and calls the method (Walk state_entry_text_to_int)
-                    if: hidden_places != 0 && Walk\state_entry_to_int\keep(state named_method) != 0
+                    general :int Walk\state_entry_to_int\shaped(state named_method)
+                    refused_here :int 0
+                    if: general = 0 && hidden_places != 0
+                        outcome := Walk\state_form_to_int\note(state "method_ref_hidden")
+                        refused_here := 1
+                    if: general != 0 && Walk\state_entry_to_int\keep(state named_method) != 0
                         outcome := Walk\state_form_to_int\note(state "method_entry")
-                    else:
+                        refused_here := 1
+                    if: refused_here = 0
                         state\method_ref := named_method
                         state\method_ref_seen := 1
                         state\container := 0
@@ -5868,12 +5949,8 @@ Walk:
             if: place_type = 0 && place_text = 0
                 return: Walk\state_form_to_int\note(state "graph_place_none")
             read_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_method_input_to_ref")
-            graph_call :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "item_to_ref_lmx" "program")
-            current_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Thread" "ref_lmx")
             if: read_call = 0
                 return: Walk\state_form_to_int\note(state "graph_place_read")
-            if: graph_call = 0 || current_call = 0
-                return: Walk\state_form_to_int\note(state "graph_place_thread")
             # the path as the numbers of the fields from the leaf up to the root (the place in its group, the group in its owner, ... the module in the root), of any depth: they are counted first, then written
             # from the root down as nested reads, read(read(read(graph, k0), k1), k2), the last read being the address of the record of the place
             depth :size_t 1U
@@ -5934,11 +6011,8 @@ Walk:
                 if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                     return: 2
                 level := level + 1U
-            state\callee := graph_call
-            if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
-                return: 2
-            state\callee := current_call
-            if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_word_to_int\add(text "()), ") != 0
+            # the pointer to the graph is the local lm0_graph of the method (the unit gives it as a hidden formal where it is needed; R0 declares it)
+            if: LowerOut\text_word_to_int\add(text "lm0_graph, ") != 0
                 return: 2
             state\callee := 0
             # each step: the number of the field in the Structure the reads have reached; the first is the one next to the root. The owner and its parents are climbed once for each step
@@ -5982,12 +6056,8 @@ Walk:
                 return: Walk\state_form_to_int\note(state "graph_place_owner")
             # THE PLACE IS READ FROM THE PROGRAM'S GRAPH, whatever Thread is current: «Граф — опубликованное состояние программы. Запись в него видна всем следующим чтениям … Незаполненный вход вызова читает своё место графа» (the author, 20 December, LMX_blog/2026-12-20-graph-is-built-before-native-code.md:36). `current()` is the Thread that runs; the graph it holds as the program's is the one the place stands in
             read_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_method_input_to_ref")
-            graph_call :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "item_to_ref_lmx" "program")
-            current_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Thread" "ref_lmx")
             if: read_call = 0
                 return: Walk\state_form_to_int\note(state "graph_place_read")
-            if: graph_call = 0 || current_call = 0
-                return: Walk\state_form_to_int\note(state "graph_place_thread")
             depth :size_t 0U
             climb :@KernelLmx node
             while: climb != 0 && climb\parent != 0
@@ -6001,11 +6071,8 @@ Walk:
                 if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                     return: 2
                 level := level + 1U
-            state\callee := graph_call
-            if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
-                return: 2
-            state\callee := current_call
-            if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_word_to_int\add(text "()), ") != 0
+            # the pointer to the graph is the local lm0_graph of the method (the unit gives it as a hidden formal where it is needed; R0 declares it)
+            if: LowerOut\text_word_to_int\add(text "lm0_graph, ") != 0
                 return: 2
             state\callee := 0
             step :size_t 0U

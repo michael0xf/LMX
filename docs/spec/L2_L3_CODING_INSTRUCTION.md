@@ -300,8 +300,10 @@ No authored C header is added to the draft.
 Four more forms are listed with their [bootstrap translation](../../lmx-dev/old/bootstrap/README.md):
 `sys.c\zero(c.Layout)` (a zeroed local C object),
 `sys.c\tls:` (OS-thread-local places read as `c.name`), the doors `c.__atomic_*` with `c.__ATOMIC_*`, and `os:`
-with `win:` and `default:` branches ([L2 §20](L2_spec_en.md#lowlevel-abi)); only the explicit target's branch
-is translated.
+with `win:` and `default:` branches ([L2 §20](L2_spec_en.md#lowlevel-abi)); every branch is translated, and the one C
+text holds each under its platform's preprocessor condition (`win:` under `#if defined(_WIN32)`, `default:` under
+`#else`). A method both branches write is one C name with one signature; a method that the other branch lacks, or
+whose signature differs there, is not written yet.
 
 <a id="door-paths"></a>
 Use `p\field` to select a field in a native record addressed by an LMX place. The

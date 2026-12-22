@@ -114,3 +114,9 @@ pointer_field_zero	pointer_field_zero.lm2	PointerFieldZero\run	refused:15	a grap
 refused_eq	refused_eq.lm2	RefusedEq\run	refused:9	a == is not an LMX operation: the Reader refuses it (html/LMX_semantics.en.md:517); refused on 0b4387cf2
 view_slots	view_slots.lm2	ViewSlots\run	0	a view of slots replaces an address
 view_refused	view_refused.lm2	ViewRefused\run	refused:15	a view of a number is not written
+refused_static_incompatible	refused_static_incompatible.lm2	RefusedStatic\run	refused:11	an actual no route converts is refused
+routed_actuals	routed_actuals.lm2	RoutedActuals\run	0	actuals converted by routes
+refused_split_head	refused_split_head.lm2	RefusedSplitHead\run	refused:11	an Array TYPE split by a space is refused
+refused_split_head_b	refused_split_head_b.lm2	RefusedSplitHeadB\run	refused:11	an Array TYPE split by a space is refused
+os_branch_absent	os_branch_absent.lm2	OsBranchAbsent\check\main	refused:15	a called method under os: that the other branch lacks is not written yet
+os_branch_signature	os_branch_signature.lm2	OsBranchSignature\check\main	refused:15	branches of os: that declare different signatures are not written yet

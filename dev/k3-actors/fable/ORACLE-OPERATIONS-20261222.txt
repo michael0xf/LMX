@@ -888,3 +888,121 @@ tests/parser/current/levels_colon_comma_decl_line.lmxstructure fields=3
   frame head=":=" body=structure fields=2
     atom "q"
     atom "1"
+== 273 37 2455 0 0 0 0 0 0
+tests/parser/current/slice_fields.lmxstructure fields=13
+  frame head="omitted" body=structure fields=1
+    frame head="values[" body=structure fields=2
+      atom "::"
+      atom "2"
+  frame head="negative" body=structure fields=1
+    frame head="values[" body=structure fields=5
+      atom "5"
+      atom ":"
+      atom "1"
+      atom ":"
+      atom "-1"
+  frame head="emptyGroups" body=structure fields=1
+    frame head="values[" body=structure fields=1
+      frame head="()" body=structure fields=1
+        structure fields=0
+  frame head="bound" body=structure fields=1
+    frame head="values[" body=structure fields=3
+      frame head="?:" body=structure fields=3
+        atom "flag"
+        atom "1"
+        atom "2"
+      atom ":"
+      atom "6"
+  frame head="grouped" body=structure fields=1
+    frame head="values[" body=structure fields=1
+      frame head="(flag ? 1 : 2)" body=structure fields=1
+        atom "6"
+  frame head="stop" body=structure fields=1
+    frame head="values[" body=structure fields=3
+      atom "1"
+      atom ":"
+      frame head="?:" body=structure fields=3
+        atom "flag"
+        atom "5"
+        atom "6"
+  frame head="nested" body=structure fields=1
+    frame head="values[" body=structure fields=1
+      frame head="a[:: 2]" body=structure fields=1
+        atom "6"
+  frame head="signature" body=structure fields=1
+    frame head="values[" body=structure fields=1
+      frame head="(a :: T)" body=structure fields=0
+  frame head="outer" body=structure fields=1
+    frame head="?:" body=structure fields=3
+      atom "flag"
+      frame head="values[" body=structure fields=3
+        atom "1"
+        atom ":"
+        atom "3"
+      frame head="values[" body=structure fields=3
+        atom "2"
+        atom ":"
+        atom "6"
+  frame head="calls" body=structure fields=1
+    frame head="values[" body=structure fields=5
+      frame head="f" body=structure fields=1
+        atom "x"
+      atom ":"
+      frame head="g" body=structure fields=1
+        atom "y"
+      atom ":"
+      frame head="step" body=structure fields=1
+        atom "z"
+  frame head="protected" body=structure fields=1
+    frame head="values[" body=structure fields=1
+      frame head="`a::b`" body=structure fields=1
+        atom ""c:d""
+  frame head="index" body=structure fields=1
+    frame head="values[" body=structure fields=1
+      atom "-1"
+  frame head="zeroStep" body=structure fields=1
+    frame head="values[" body=structure fields=2
+      atom "::"
+      atom "0"
+== 280 40 514 0 0 0 0 0 0
+tests/parser/current/slice_multiline.lmxstructure fields=3
+  frame head="omitted" body=structure fields=1
+    frame head="values[" body=structure fields=2
+      atom "1"
+      atom ":"
+  frame head="split" body=structure fields=1
+    frame head="values[" body=structure fields=3
+      atom "1"
+      atom ":"
+      atom "2"
+  frame head="conditional" body=structure fields=1
+    frame head="values[" body=structure fields=3
+      frame head="?:" body=structure fields=3
+        atom "flag"
+        atom "1"
+        atom "2"
+      atom ":"
+      atom "6"
+== 947 54 138 1 0 0 0 0 0
+tests/parser/current/levels_hand_atoms_sign_deeper.lmxstructure fields=2
+  atom "3"
+  structure fields=1
+    frame head="+" body=structure fields=2
+      PositionalSkip atom ""
+      atom "3"
+== 949 56 181 1 0 0 0 0 0
+tests/parser/current/levels_hand_compact_sign_deeper.lmxstructure fields=2
+  frame head="f" body=structure fields=1
+    atom "a"
+  structure fields=1
+    frame head="+" body=structure fields=2
+      PositionalSkip atom ""
+      atom "3"
+== 951 54 189 1 0 0 0 0 0
+tests/parser/current/levels_hand_short_sign_deeper.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    atom "a"
+    structure fields=1
+      frame head="+" body=structure fields=2
+        PositionalSkip atom ""
+        atom "3"

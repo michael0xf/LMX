@@ -77,6 +77,17 @@ For the dotted abbreviations the code is open as well as the place (`REFUSED ? ?
      a Frame» (:1006) and an indexed head before a colon is a head (:343), so `a[::2]:6` reads two ways.
    - 1083 `x := 1{m}2`: a Mix mark inside a number, with the Mix slice.
 
+## The lead's rulings of 22 December on portion 3 and the lines left out
+
+- A line of the same level that begins with a binary sign continues the expression, on either side of the sign
+  (grammar :424, «Fields in a vertical body continue across lines», with :730). A semicolon closes the short form and
+  the sign after it has nothing on its left (:388).
+- 947, 949, 951: a DEEPER line that begins with a sign continues nothing; it is the Structure that every deeper line
+  opens (:388, :540), holding the sign over a skipped position and its operand. Written in portion 4.
+- 273, 280: the general rule of a head before a colon holds in a square for an indexed head, a group and an exact
+  name; a call is no head. Written in portion 4.
+- 267, 385, 425, 433, 562, 1083 stay out: they wait for forms not written.
+
 ## The records
 
 ### Portion 1: 50 records
@@ -250,3 +261,13 @@ For the dotted abbreviations the code is open as well as the place (`REFUSED ? ?
 | 1097 | `x := f: a ⏎ - y` | graph | the separator of a binary sign may be «a line break after which the next line stays at the same level and continues the expression» (grammar :730). D: this holds on either side of the sign, so a line of the same level that begins with a binary sign continues the expression of the line before it; the subtraction is stronger than the assignment (semantics :527, :534) |
 | 1099 | `x := f: a; - y` | graph | as record 952: the semicolon ends the expression. D |
 | 1100 | `n :int 0 ⏎ p@ := m, ⏎ q := 1` | graph | one trailing separator is allowed (grammar :410); three fields |
+
+### Portion 4: 5 records
+
+| Record | Source | Expected | The sentence |
+| --- | --- | --- | --- |
+| 273 | `omitted: values[::2] ⏎ negative: values[5:1:-1] ⏎ emptyGroups: values[():()] ⏎ bound: values[flag ? 1 : 2:6] ⏎ grouped: values[(flag ? 1 : 2):6] ⏎ stop: values[1:flag ? 5 : 6] ⏎ nested: values[a[::2]:6] ⏎ signature: values[(a :: T):] ⏎ outer: flag ? values[1:3] : values[2:6] ⏎ calls: values[f(x):g(y):step(z)] ⏎ protected: values[`a::b`:"c:d"] ⏎ index: values[-1] ⏎ zeroStep: values[::0]` | graph | thirteen lines. In a square the usual expression rules apply (grammar :915). «A colon right after a name heads a Frame; a colon with no head on its left, after a number, after another colon or at the start of the region, is an atom» (:1006), and the general rule of a head holds «regardless of the head spelling» (:343): a group before a colon is the complete head (:497: `():()`, `(flag ? 1 : 2):6`, `(a :: T):`), an indexed head too (`a[::2]:6`), an exact name too; a call is no head, so the colon after its `)` is an atom. The conditional is one Structure and its colon is paired first (:1022). A composite head is printed by its text as the reference prints it today (`a[:: 2]`) |
+| 280 | `omitted: values[1: ⏎ ] ⏎ split: values[ ⏎     1: ⏎     2 ⏎ ] ⏎ conditional: values[ ⏎     flag ? 1 ⏎     : 2 : 6 ⏎ ]` | graph | a square goes on over its lines (grammar :424, «Fields in a vertical body continue across lines»); a colon after a number is an atom (:1006); the line that begins with the colon continues the conditional of the line before it (:730), and the second colon is the separator |
+| 947 | `1 + 2 ⏎     + 3` | graph | `1 + 2` is known and folded (docs/spec/CORE.md :355). a deeper line stays at no same level, so it continues nothing (grammar :730); it is the Structure that every deeper line opens: «the Structure opened by a deeper line starts with that line's first field» (:388; :540, `a` followed by an anonymous Structure). In it the sign has nothing on its left (semantics :3524) |
+| 949 | `f(a) ⏎     + 3` | graph | a deeper line stays at no same level, so it continues nothing (grammar :730); it is the Structure that every deeper line opens: «the Structure opened by a deeper line starts with that line's first field» (:388; :540, `a` followed by an anonymous Structure). In it the sign has nothing on its left (semantics :3524) |
+| 951 | `f: a ⏎     + 3` | graph | a deeper line stays at no same level, so it continues nothing (grammar :730); it is the Structure that every deeper line opens: «the Structure opened by a deeper line starts with that line's first field» (:388; :540, `a` followed by an anonymous Structure). In it the sign has nothing on its left (semantics :3524); under a colon form it is a separate field of the body, after `a` (:347) |

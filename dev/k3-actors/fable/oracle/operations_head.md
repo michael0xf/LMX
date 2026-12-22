@@ -76,3 +76,14 @@ For the dotted abbreviations the code is open as well as the place (`REFUSED ? ?
      grammar's own example is `values[lo():hi():step()]` (:1013), three fields; but «A colon right after a name heads
      a Frame» (:1006) and an indexed head before a colon is a head (:343), so `a[::2]:6` reads two ways.
    - 1083 `x := 1{m}2`: a Mix mark inside a number, with the Mix slice.
+
+## The lead's rulings of 22 December on portion 3 and the lines left out
+
+- A line of the same level that begins with a binary sign continues the expression, on either side of the sign
+  (grammar :424, «Fields in a vertical body continue across lines», with :730). A semicolon closes the short form and
+  the sign after it has nothing on its left (:388).
+- 947, 949, 951: a DEEPER line that begins with a sign continues nothing; it is the Structure that every deeper line
+  opens (:388, :540), holding the sign over a skipped position and its operand. Written in portion 4.
+- 273, 280: the general rule of a head before a colon holds in a square for an indexed head, a group and an exact
+  name; a call is no head. Written in portion 4.
+- 267, 385, 425, 433, 562, 1083 stay out: they wait for forms not written.

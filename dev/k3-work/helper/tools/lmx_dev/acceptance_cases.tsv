@@ -132,3 +132,5 @@ walk_v3_p1_explicit	walk_v3_p1_explicit.lm2	WalkV3P1Explicit\run	refused:15	fami
 walk_v3_p1_explicit_negative_control	walk_v3_p1_explicit_negative_control.lm2	WalkV3P1ExplicitControl\run	refused:15	P1 control, held with its test at refused:15; becomes 1 when the family is written
 walk_v3_p1_decl	walk_v3_p1_decl.lm2	WalkV3P1Decl\run	refused:15	family P1, pointer declared to a field path: not written yet; accepted by the translator, its C does not compile (lmx.c:1947 struct or union expected): a fault for sonnet
 walk_v3_p1_decl_negative_control	walk_v3_p1_decl_negative_control.lm2	WalkV3P1DeclControl\run	refused:15	P1 control, held with its test at refused:15; becomes 1 when the family is written
+walk_v3_p5_slots	walk_v3_p5_slots.lm2	WalkV3P5Slots\run	0	family P5, slots[n] := p with the extent 2 (LMX_semantics 1421): the value of cell is read through the slot
+walk_v3_p5_slots_negative_control	walk_v3_p5_slots_negative_control.lm2	WalkV3P5SlotsControl\run	1	control: expects 6 where cell holds 5; must fail with 1

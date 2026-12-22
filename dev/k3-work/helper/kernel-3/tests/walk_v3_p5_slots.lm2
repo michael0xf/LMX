@@ -1,13 +1,13 @@
-# walk_v3_p5_slots.lm2 (helper, 22 December 2026): family P5, slots[n] := p through []@ (LMX_semantics 1421: the slot
-# takes the address p holds). Not in haiku's matrix and no ruling yet: the status is what the tool answers, and the answer is
-# recorded as it is (a pass, a refusal or a fault). Its declaration head `:[]` is the matrix's item 1 (not written), so a
-# refusal at the declaration is the expected answer until the array head is written.
+# walk_v3_p5_slots.lm2 (helper, 22 December 2026): family P5, slots[n] := p through []@ (LMX_semantics 1421: the slot takes the
+# address p holds). The Array has its extent: slots :[2]@longlong. An Array with no extent and no value is an Array of extent 0
+# (LMX_semantics 1506), so a store into it would pass its end; the native checks nothing (LMX_semantics 1434), so that fault
+# would be the program's. The expected value is 5, the value of cell, read through the slot.
 WalkV3P5Slots:
     import: @layout
     return: int
     run:
         cell :longlong 5LL
-        slots :[]@longlong
+        slots :[2]@longlong
         slots[0] := @cell
         if: slots[0]@ != 5LL
             return: 1

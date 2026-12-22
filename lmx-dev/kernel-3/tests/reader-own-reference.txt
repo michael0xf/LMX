@@ -653,9 +653,9 @@ structure fields=1
     structure fields=1
       atom "1"
     atom "x"
-== square_with_a_word_glued_after_it_is_not_written_yet 6 14 0
+== square_with_a_word_glued_after_it_is_not_written_yet 6 33 0
 a[1]b
-REFUSED 6 1:5
+REFUSED 18 1:5 missing separator
 == path_with_a_group_and_a_word_glued_after_it_is_not_written_yet 13 162 0
 S\\(1)int\\x
 structure fields=1
@@ -1844,9 +1844,16 @@ structure fields=1
           atom "i"
           atom "1"
       atom "f"
-== index_after_a_counted_step_is_not_written_yet 11 77 0
+== index_after_a_counted_step 11 195 0
 a\\(i)b[0]
-REFUSED 99 1:7 form not written yet: an index after a counted step of a path
+structure fields=1
+  frame head="\" body=structure fields=2
+    atom "a"
+    atom parts=2
+      structure fields=1
+        atom "i"
+      frame head="b[" body=structure fields=1
+        atom "0"
 == multiline_with_code_zero_is_written_as_it_is 16 91 0
 x: """a\0b""" y
 structure fields=1
@@ -1923,9 +1930,11 @@ structure fields=3
 structure fields=1
   frame head="#[" body=structure fields=1
     atom "a"
-== quoted_text_glued_to_a_colon_is_not_written_yet 10 14 0
+== quoted_text_glued_to_a_colon_is_not_written_yet 10 79 0
 """u""":x
-REFUSED ? ?:?
+structure fields=1
+  frame head=""""u"""" body=structure fields=1
+    atom "x"
 == spliced_line_end_keeps_the_next_lines_spaces 15 91 0
 y: "a\\
   b" c
@@ -2015,3 +2024,83 @@ structure fields=1
     frame head="#xvr" body=structure fields=2
       atom "b"
       atom "c"
+== computed_type_is_a_call 16 139 0
+y :type(sample)
+structure fields=1
+  frame head="y" body=structure fields=2
+    atom ":"
+    frame head="type" body=structure fields=1
+      atom "sample"
+== computed_type_after_the_address_sign_is_an_indexed_item 11 192 0
+p :@a[1] x
+structure fields=1
+  frame head="p" body=structure fields=3
+    atom ":"
+    frame head="@" body=structure fields=1
+      frame head="a[" body=structure fields=1
+        atom "1"
+    atom "x"
+== computed_type_is_an_indexed_step_of_a_path 12 241 0
+p :@a\\b[1]
+structure fields=1
+  frame head="p" body=structure fields=2
+    atom ":"
+    frame head="\" body=structure fields=2
+      frame head="@" body=structure fields=1
+        atom "a"
+      frame head="b[" body=structure fields=1
+        atom "1"
+== computed_type_is_a_call_at_the_end_of_a_path 23 216 0
+y :lib\\type(sample) 5
+structure fields=1
+  frame head="y" body=structure fields=3
+    atom ":"
+    frame head="\" body=structure fields=2
+      atom "lib"
+      frame head="type" body=structure fields=1
+        atom "sample"
+    atom "5"
+== quoted_text_with_an_index_is_its_head 7 76 0
+'s'[1]
+structure fields=1
+  frame head="'s'[" body=structure fields=1
+    atom "1"
+== quoted_text_takes_no_suffix_grammar_1116 5 33 0
+"a"@
+REFUSED 18 1:4 missing separator
+== quoted_text_step_of_a_path 7 88 0
+"a"\\b
+structure fields=1
+  frame head="\" body=structure fields=2
+    atom ""a""
+    atom "b"
+== word_glued_before_a_quoted_text_has_no_boundary 5 33 0
+a"b"
+REFUSED 18 1:2 missing separator
+== two_quoted_texts_with_no_boundary 7 33 0
+"a""b"
+REFUSED 18 1:4 missing separator
+== exact_name_over_two_lines 11 89 0
+`a
+b`[1]
+y
+structure fields=2
+  frame head="`a
+b`[" body=structure fields=1
+    atom "1"
+  atom "y"
+== exact_name_never_closed 7 42 0
+x: `ab
+REFUSED 4 1:4 an exact name is not closed
+== quoted_head_of_a_spliced_text 11 76 0
+"a\\
+b": x
+structure fields=1
+  frame head=""ab"" body=structure fields=1
+    atom "x"
+== quoted_text_takes_no_increment_grammar_1116 8 33 0
+"abc"++
+REFUSED 18 1:6 missing separator
+== raw_quoted_text_takes_no_suffix_grammar_1116 12 34 0
+x: """a"""@
+REFUSED 18 1:11 missing separator

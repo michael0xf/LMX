@@ -965,6 +965,10 @@ Writer:
                 return: count >= 2U && bytes[count - 1U] = '`'
             # a quoted name, one whole C-quoted token as the Reader reads it at a head (`'s'`, `"s"`), reads back as the same name where a word stands
             if: bytes[0] = '"' || bytes[0] = '\''
+                # three or more quotes: the text closes with the same run (LMX_grammar 1.4.2), and it heads a Frame as any quoted text does
+                if: Text\text_byte_count_index\starts_multiline_quote(bytes count 0U) != 0
+                    size_t: after := 0U
+                    return: Scan\text_end_index_start_out_end\find_multiline_quote_end(bytes count 0U @after) != 0 && after = count
                 return: Scan\text_end_index_quote_index\scan_c_quoted_token(bytes count 0U) = count
             return: Writer\bytes_count_to_int\word(bytes count)
         # whether a name is the head var[]: the index of an item that is no word, which the Reader makes outside the table of the signs

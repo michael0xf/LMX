@@ -91,3 +91,27 @@ acceptance after every step.
   lives. No eviction and no «too short to be worth it»: either would keep the old scans alive as the fallback.
 - Haiku's table 1 gives no callers («none in the 7 files» in every row) and table 4 is empty; the script matched
   nothing. The steps above do not lean on them; the order inside step 2 leans on helper's counts.
+
+## 6. Step 4, the record of an entry: helper's page judged (evening)
+
+`dev/k3-work/helper/steps/LIST-PLACES.md`, read against `walk.lm2` of main 5334c068b (the line numbers of the
+sections above are of the morning's tree). The entry is right; four changes went to helper before code.
+
+1. **Not in the traversal of the index of names.** `fill` goes from the last cell to the first and keeps the number
+   of the TOP cell for every member (:1776, :1791, :1850); the index asks `declaring` (:1664, word tests), while
+   `before` skips disabled cells (:2069) and counts members by `classify` and `structure` / `pointed` (:2114-2120);
+   `get` answers 0 with no wanted name (:1869). The list is built by the body of `before` turned into a builder, one
+   forward pass. The check build prints where the names of the list and the names of the index differ: two
+   predicates for «what does this cell declare» is the fault itself.
+2. **One pass gives every field.** `levels` is counted before the members are read (:2087-2092). The copy to state
+   mirrors the two branches: an entry with head 0 leaves `want_levels` untouched (its one reader, :3139, stands under
+   `want_head != 0`, :3128). The modifier flags are arguments of the builder from 0.
+3. **No `type` in the entry yet.** No reader of this step reads it, and it is the field that costs and touches
+   state (`kept` :1705; `kept_door`, `known = 2` :2024-2034). It comes with Q1, in the form Q1 reads.
+4. **Purity, not eviction, is the question of order.** **D**: `before` is no function of the container alone:
+   `Walk\state_name_to_ref_lmx\structure` looks a head's Structure up from `state\method` or `state\origin`, where
+   the walk stands, and leaves `state\named`, `state\rule`, `state\ambiguous` (:6029). The builder saves and puts
+   them back; the check build compares the old answer with the list at EVERY ask, and those three fields; a
+   difference is a fault of today's tree (a TYPE word resolved from the asker's place) and comes to me. The table
+   is the walk state's own: rows never moved and never given up, found by a hash of the container's address,
+   released with the state (section 5).

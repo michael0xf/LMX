@@ -103,3 +103,22 @@ change what is compiled, only what is written.
 4. Whether `+: a b` reads back as another graph I did not check; I took it as the lead's fact. By the grammar a sign
    with a colon right after it heads a Frame (`html/LMX_grammar.en.md` §5.7, «`op:` is the ordinary head form»), so
    the difference, where there is one, is in what the Builder does with the Frame, and `tests/pair.lm2` would name it.
+
+## 7. Slice 2 against today's sources (evening, after Coder's page)
+
+Coder's page `dev/k3-work/coder/ONE-WRITER-TODAY-20261222.md` (bbdb9d36e) puts slice 2 first and the rename last;
+both agreed. One correction to the question. At the five places of `walk.lm2` (:2303, :3170, :3288, :3562, :7663
+on bbdb9d36e) the item scanned is a **record**, and a record has no value cell: its TYPE and its value are in it.
+So the question is not «which cell is the value», and `item` (part E) is not its answer. The Printer's own `record`
+(`printer.lm2` :603-611) already writes a record by three methods of part C, and those are the three questions:
+
+- has it a value: `Printer\arena_value_to_int\written`;
+- the text of its TYPE: `Printer\state_value\type` over `Printer\arena_value\head`;
+- the text of its value: `Printer\state_value\declared`, and for an Array record one element at a time.
+
+**D**: each becomes a method that gives the text of that one part, called by the Printer's `record` too, so the
+bytes are the same by construction. A cell of the kind `declaration` and the pair `a := 1` do have a value cell;
+there the cell is found from the cells and the byte proof tells whether it written alone equals the slice of the
+line. One difference to expect: `value_start` (`walk_text.lm2` :105-112) takes the first space after the colon as
+the end of the TYPE, so a TYPE whose text holds a space is cut inside the TYPE today; the graph's answer is then
+the right one.

@@ -1,0 +1,240 @@
+include: "<stddef.h>"
+
+# The walker of a table that the Reader has read (moved here from tests/reader_check.lm2, 22 December). A list is an ordinary LMX source: the Reader
+# reads it and the check walks its graph; no parser of its own reads a table. `list_walk\row` gives the first value of a row; `list_held\find` finds the row
+# whose first value is a key in a document that the caller has open (read once); `list_find\row` and `list_cell\read` read the text for one call.
+ListRows:
+    import: @layout
+    list_find:
+        text :@char
+        count :size_t
+        section :@char
+        table :@char
+        columns :size_t
+        key :@char
+        key_count :size_t
+        return: int
+        # the row of the table whose first value is the key, for one call: the text is read once by the Reader and walked: its index; -1 when no row has it; -2 when the list does not read or has another shape
+        row:
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                return: -2
+            document :@P0Document Reader\arena_source_count\read(arena text count)
+            result :int -2
+            if: document = 0
+                Platform\text_code\line("list reader gives no document" 0)
+            if: document != 0
+                if: document\code != 0
+                    Platform\text_code\line("list reader refuses, code" (cast: (int) document\code))
+                    if: document\message != 0
+                        Platform\text\line(document\message)
+                if: document\code = 0
+                    result := ListRows\list_held\find(arena document\root section table columns key key_count)
+                Document\document\close(document)
+            Arena\arena\release(arena)
+            return: result
+    ---
+    list_cell:
+        text :@char
+        count :size_t
+        section :@char
+        table :@char
+        columns :size_t
+        index :size_t
+        out :@char
+        capacity :size_t
+        return: int
+        # the first value of row `index` of the table in the section of the list text, read by the Reader like any source and walked: copied into out
+        # (capacity bytes); its count; -1 when the list has no such row; -2 when the list does not read; -3 when the value does not fit
+        read:
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                return: -2
+            document :@P0Document Reader\arena_source_count\read(arena text count)
+            result :int -2
+            if: document = 0
+                Platform\text_code\line("list reader gives no document" 0)
+            if: document != 0
+                if: document\code != 0
+                    Platform\text_code\line("list reader refuses, code" (cast: (int) document\code))
+                    if: document\message != 0
+                        Platform\text\line(document\message)
+                if: document\code = 0
+                    result := ListRows\list_walk\row(arena document\root section table columns index out capacity)
+                Document\document\close(document)
+            Arena\arena\release(arena)
+            return: result
+    ---
+    list_held:
+        arena :@KernelArena
+        root :@KernelLmx
+        section :@char
+        table :@char
+        columns :size_t
+        key :@char
+        key_count :size_t
+        return: int
+        # the row of a document that is already open (the caller reads the list once and keeps it) whose first value is the key: its index; -1 when no row has it; -2 when the list has another shape
+        find:
+            buffer :@char (cast: (@char) Memory\count_size\allocate(512U, 1U))
+            if: buffer = 0
+                return: -2
+            result :int -1
+            more :int 1
+            index :size_t 0U
+            while: more = 1
+                got :int ListRows\list_walk\row(arena root section table columns index buffer 512U)
+                if: got = -2 || got = -3
+                    result := -2
+                    more := 0
+                if: got = -1
+                    more := 0
+                if: got >= 0 && got = (cast: (int) key_count)
+                    if: Memory\left_right_count\compare(buffer key key_count) = 0
+                        result := (cast: (int) index)
+                        more := 0
+                index := index + 1U
+            Memory\address\free(buffer)
+            return: result
+    ---
+    list_walk:
+        arena :@KernelArena
+        root :@KernelLmx
+        section :@char
+        table :@char
+        columns :size_t
+        index :size_t
+        out :@char
+        capacity :size_t
+        return: int
+        # the root holds the section (a named Structure), the section the table, and the table `columns` and `rows`: the values of rows are
+        # the slots of rows in order, `columns` to a row
+        row:
+            if: arena = 0 || root = 0
+                Platform\text_code\line("list walk stops at stage" 1)
+                return: -2
+            at_section :int ListRows\list_named\index(arena root section)
+            if: at_section < 0
+                Platform\text_code\line("list walk stops at stage" 2)
+                return: -2
+            section_slots :@@ (cast: (@@) root\storage)
+            section_slot :@@ (section_slots + (cast: (size_t) at_section))
+            section_held :@KernelLmx (cast: (@KernelLmx) section_slot@)
+            at_table :int ListRows\list_named\index(arena section_held table)
+            if: at_table < 0
+                Platform\text_code\line("list walk stops at stage" 3)
+                return: -2
+            table_slots :@@ (cast: (@@) section_held\storage)
+            table_slot :@@ (table_slots + (cast: (size_t) at_table))
+            table_held :@KernelLmx (cast: (@KernelLmx) table_slot@)
+            at_columns :int ListRows\list_named\index(arena table_held "columns")
+            at_rows :int ListRows\list_named\index(arena table_held "rows")
+            if: at_columns < 0 || at_rows < 0
+                Platform\text_code\line("list walk stops at stage" 4)
+                return: -2
+            column_slots :@@ (cast: (@@) table_held\storage)
+            columns_slot :@@ (column_slots + (cast: (size_t) at_columns))
+            columns_held :@KernelLmx (cast: (@KernelLmx) columns_slot@)
+            if: length(columns_held) != columns
+                Platform\text_code\line("list walk stops at stage" 5)
+                return: -2
+            if: columns = 0U
+                Platform\text_code\line("list walk stops at stage" 6)
+                return: -2
+            rows_slots :@@ (cast: (@@) table_held\storage)
+            rows_slot :@@ (rows_slots + (cast: (size_t) at_rows))
+            rows_kind :int ListRows\list_value\kind(arena rows_slot)
+            if: rows_kind = 3
+                return: -1
+            if: rows_kind != 2
+                Platform\text_code\line("list walk stops at stage" 7)
+                return: -2
+            rows_held :@KernelLmx (cast: (@KernelLmx) rows_slot@)
+            total :size_t length(rows_held)
+            if: index >= total
+                return: -1
+            row_slots :@@ (cast: (@@) rows_held\storage)
+            row_slot :@@ (row_slots + (cast: (size_t) index))
+            if: ListRows\list_value\kind(arena row_slot) != 2
+                Platform\text_code\line("list walk stops at stage" 8)
+                return: -2
+            row_held :@KernelLmx (cast: (@KernelLmx) row_slot@)
+            if: length(row_held) != columns
+                Platform\text_code\line("list walk stops at stage" 9)
+                return: -2
+            value_slots :@@ (cast: (@@) row_held\storage)
+            copied :int ListRows\list_value\copy(arena value_slots out capacity)
+            if: copied = -3
+                return: -3
+            if: copied < 0
+                Platform\text_code\line("list walk stops at stage" 10)
+                return: -2
+            return: copied
+    ---
+    list_named:
+        arena :@KernelArena
+        held :@KernelLmx
+        word :@char
+        return: int
+        # the index of the first slot of the Structure held whose name is the word; -1 when none has it
+        index:
+            if: held = 0
+                return: -1
+            slots :@@ (cast: (@@) held\storage)
+            total :size_t length(held)
+            k :size_t 0U
+            while: k < total
+                slot :@@ (slots + k)
+                name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: ListRows\list_word\same(name word Memory\text\measure(word)) != 0
+                    return: (cast: (int) k)
+                k := k + 1U
+            return: -1
+    ---
+    list_word:
+        name :@KernelLmx
+        word :@char
+        bytes :size_t
+        return: int
+        # whether the name is the word, letter for letter
+        same:
+            if: name = 0 || length(name) != bytes
+                return: 0
+            letters :@char (cast: (@char) name\storage)
+            if: Memory\left_right_count\compare(letters word bytes) = 0
+                return: 1
+            return: 0
+    ---
+    list_value:
+        arena :@KernelArena
+        slot :@@
+        out :@char
+        capacity :size_t
+        return: int
+        # the characters of the value of a slot, copied into out: their count; -1 when the value is not characters; -3 when it does not fit
+        copy:
+            value :@byte (cast: (@byte) slot@)
+            type :@KernelLmx Records\value\type_of(value)
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            if: fields\family != Types\arena_to_ref_lmx\characters(arena)
+                return: -1
+            array :@KernelLmx (cast: (@KernelLmx) value)
+            bytes :size_t length(array)
+            if: bytes > capacity
+                return: -3
+            text :@char (cast: (@char) array\storage)
+            Memory\destination_source_count\copy(out text bytes)
+            return: (cast: (int) bytes)
+        # what the value of a slot is: 1 characters, 2 a Structure (a group, a body, a table), 3 absent (an empty body), 0 other
+        kind:
+            value :@byte (cast: (@byte) slot@)
+            type :@KernelLmx Records\value\type_of(value)
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            if: fields\family = Types\arena_to_ref_lmx\characters(arena)
+                return: 1
+            if: fields\family = Types\arena_to_ref_lmx\structure(arena)
+                return: 2
+            if: fields\family = Types\arena_to_ref_lmx\absent_size(arena)
+                return: 3
+            return: 0
+    ---

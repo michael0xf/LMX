@@ -591,16 +591,17 @@ structure fields=4
     atom ".5"
   frame head="c" body=structure fields=1
     atom "5"
-== dot_words 25 184 0
+== dot_words 25 211 0
 [TK..e, []] a..(2) b.. c
-structure fields=5
+structure fields=4
   Square structure fields=2
     atom "TK..e"
     Square structure fields=0
   atom "a."
-  frame head="." body=structure fields=1
-    atom "2"
-  atom "b.."
+  frame head="." body=structure fields=2
+    structure fields=1
+      atom "2"
+    atom "b.."
   atom "c"
 == number_spellings 29 111 0
 x 08 0x 1e 1e+x 1.2.foo 1..5

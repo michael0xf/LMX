@@ -11,7 +11,7 @@ tests/terra_arena_page_index.lm2	pages chunks	the same index, its other half (ha
 tests/pair.lm2	depth	two levels are the form of the TYPE description under test (haiku)
 tests/pair.lm2	census	a counter for each thing the test names (the cell kinds of the walk, its numbered counts, two tables of codes with an overflow place): no index leaves the 128 places
 tests/pair.lm2	rules	one counter for each of the four rules folded() answers, 0 to 3
-tests/parser_random.lm2	family_hits	ten kinds by sixteen families, two fixed enumerations
+tests/parser_random.lm2	family_hits	the two fixed enumerations of the file: the kinds of the summary and the families of the generator; each place is one pair of them
 tests/parser_random.lm2	code_hits	one counter per code of the Reader, a code of 255 or more counted at place 255: no index leaves the table and none is dropped
 tests/parser_random.lm2	level	fifty levels are the depth of one generated source, chosen to test a deep nesting: a property of the input, no limit of what is read
 tests/parser_random.lm2	depth	how deep and wide the random generator draws its sources before it draws leaves only: a bound of the generated input, no limit of what is read

@@ -2164,57 +2164,8 @@ tests/parser/current/t237_a14_flags_mark.lmxstructure fields=3
   atom "b"
 == 266 49 16 0 0 0 0 0 0
 tests/parser/current/operand_depth_one_tokens.lmxREFUSED 207 2:8
-== 267 50 996 0 0 0 0 0 0
-tests/parser/current/operand_depth_designators.lmxstructure fields=34
-  atom "a"
-  atom "`.operator`"
-  atom "b"
-  atom "a"
-  atom "+"
-  frame head="c.field" body=structure fields=1
-    atom "b"
-  frame head="p" body=structure fields=4
-    atom ":"
-    atom "@"
-    structure fields=1
-      atom "N"
-    atom "c.FILE"
-  atom "1"
-  frame head="." body=structure fields=1
-    atom "3"
-  atom "+"
-  atom "2"
-  frame head="." body=structure fields=1
-    atom "2"
-  atom "+"
-  atom "3"
-  atom "1"
-  frame head="." body=structure fields=1
-    atom "3"
-  atom "+"
-  atom "2"
-  frame head="." body=structure fields=1
-    atom "2"
-  atom "+"
-  atom "3"
-  atom "a"
-  frame head="." body=structure fields=1
-    atom "0"
-  atom ":"
-  frame head="f" body=structure fields=0
-  atom "a"
-  frame head="." body=structure fields=1
-    frame head="probe" body=structure fields=1
-      frame head="j[" body=structure fields=1
-        atom "0"
-  atom "Lib"
-  atom "\"
-  atom "op"
-  atom "b"
-  frame head="." body=structure fields=1
-    atom "3"
-  atom "+"
-  atom "2"
+== 267 50 15 0 0 0 0 0 0
+tests/parser/current/operand_depth_designators.lmxREFUSED 34 6:3
 == 268 57 15 0 0 0 0 0 0
 tests/parser/current/operand_depth_missing_designator.lmxREFUSED 34 1:3
 == 269 43 16 0 0 0 0 0 0
@@ -3393,15 +3344,16 @@ tests/parser/current/assign_colon_space_equal_refused.lmxstructure fields=2
   frame head="=" body=structure fields=2
     atom ":"
     frame head="f" body=structure fields=0
-== 416 53 240 0 0 0 0 0 0
+== 416 53 309 0 0 0 0 0 0
 tests/parser/current/depth_line_exact_with_spaces.lmxstructure fields=1
-  frame head="x" body=structure fields=5
-    frame head="." body=structure fields=1
-      frame head="f" body=structure fields=1
-        atom "2"
-    atom "Lib"
-    atom "\"
-    atom "`op with (spaces)\`"
+  frame head="x" body=structure fields=2
+    frame head="." body=structure fields=2
+      structure fields=1
+        frame head="f" body=structure fields=1
+          atom "2"
+      frame head="\" body=structure fields=2
+        atom "Lib"
+        atom "`op with (spaces)\`"
     atom "tail"
 == 417 55 287 0 0 0 0 0 0
 tests/parser/current/depth_line_custom_operand_kept.lmxstructure fields=1
@@ -3452,15 +3404,19 @@ tests/parser/current/depth_line_bracket_unclosed_refused.lmxREFUSED 33 1:8
 tests/parser/current/depth_line_bracket_then_close_refused.lmxREFUSED 34 1:6
 == 424 49 14 0 0 0 0 0 0
 tests/parser/current/depth_line_unclosed_kept.lmxREFUSED 5 1:7
-== 425 54 204 0 0 0 0 0 0
+== 425 54 402 0 0 0 0 0 0
 tests/parser/current/depth_line_bracket_group_kept.lmxstructure fields=1
-  frame head="x" body=structure fields=4
+  frame head="x" body=structure fields=3
     atom "a"
-    frame head="." body=structure fields=1
-      atom "0"
-    Square structure fields=2
-      atom "+"
-      atom "-"
+    frame head="." body=structure fields=2
+      structure fields=1
+        atom "0"
+      Square structure fields=1
+        frame head="-" body=structure fields=2
+          frame head="+" body=structure fields=2
+            PositionalSkip atom ""
+            PositionalSkip atom ""
+          PositionalSkip atom ""
     atom "b"
 == 426 41 1259 1 0 0 0 0 0
 tests/parser/current/parts_constructs.lmxstructure fields=8
@@ -4691,52 +4647,59 @@ tests/parser/current/assign_call_semicolon_segments.lmxstructure fields=1
       frame head=":=" body=structure fields=2
         atom "b"
         atom "2"
-== 562 64 879 0 0 0 0 0 0
-tests/parser/current/operand_depth_designators_without_line6.lmxstructure fields=30
+== 562 64 1374 0 0 0 0 0 0
+tests/parser/current/operand_depth_designators_without_line6.lmxstructure fields=10
   atom "a"
   atom "`.operator`"
   atom "b"
-  atom "a"
-  atom "+"
-  frame head="c.field" body=structure fields=1
-    atom "b"
-  frame head="p" body=structure fields=4
+  frame head="+" body=structure fields=2
+    atom "a"
+    frame head="c.field" body=structure fields=1
+      atom "b"
+  frame head="p" body=structure fields=2
     atom ":"
-    atom "@"
+    atom parts=3
+      atom "@"
+      structure fields=1
+        atom "N"
+      atom "c.FILE"
+  frame head="." body=structure fields=2
     structure fields=1
-      atom "N"
-    atom "c.FILE"
-  atom "1"
-  frame head="." body=structure fields=1
-    atom "3"
-  atom "+"
-  atom "2"
-  frame head="." body=structure fields=1
-    atom "2"
-  atom "+"
-  atom "3"
-  atom "1"
-  frame head="." body=structure fields=1
-    atom "3"
-  atom "+"
-  atom "2"
-  frame head="." body=structure fields=1
-    atom "2"
-  atom "+"
-  atom "3"
+      atom "2"
+    frame head="+" body=structure fields=2
+      frame head="." body=structure fields=2
+        structure fields=1
+          atom "3"
+        frame head="+" body=structure fields=2
+          atom "1"
+          atom "2"
+      atom "3"
+  frame head="." body=structure fields=2
+    structure fields=1
+      atom "2"
+    frame head="+" body=structure fields=2
+      frame head="." body=structure fields=2
+        structure fields=1
+          atom "3"
+        frame head="+" body=structure fields=2
+          atom "1"
+          atom "2"
+      atom "3"
   atom "a"
-  frame head="." body=structure fields=1
-    frame head="probe" body=structure fields=1
-      frame head="j[" body=structure fields=1
-        atom "0"
-  atom "Lib"
-  atom "\"
-  atom "op"
-  atom "b"
-  frame head="." body=structure fields=1
-    atom "3"
-  atom "+"
-  atom "2"
+  frame head="." body=structure fields=2
+    structure fields=1
+      frame head="probe" body=structure fields=1
+        frame head="j[" body=structure fields=1
+          atom "0"
+    frame head="\" body=structure fields=2
+      atom "Lib"
+      atom "op"
+  frame head="." body=structure fields=2
+    structure fields=1
+      atom "3"
+    frame head="+" body=structure fields=2
+      atom "b"
+      atom "2"
 == 563 50 14 0 0 0 0 0 0
 tests/parser/current/hash_glued_composite_name.lmxREFUSED 6 1:1
 == 564 46 91 0 0 0 0 0 0
@@ -5795,10 +5758,8 @@ tests/parser/current/spacing5_at_3.lmxstructure fields=1
     frame head="@" body=structure fields=1
       frame head="@" body=structure fields=1
         atom "x"
-== 765 38 75 0 0 0 0 0 0
-tests/parser/current/spacing5_at_4.lmxstructure fields=1
-  frame head="x" body=structure fields=1
-    atom "x@y"
+== 765 38 15 0 0 0 0 0 0
+tests/parser/current/spacing5_at_4.lmxREFUSED 18 1:6
 == 766 38 77 0 0 0 0 0 0
 tests/parser/current/spacing5_at_5.lmxstructure fields=1
   frame head="@@int" body=structure fields=1
@@ -5807,11 +5768,8 @@ tests/parser/current/spacing5_at_5.lmxstructure fields=1
 tests/parser/current/spacing5_at_6.lmxstructure fields=1
   frame head="@[]int" body=structure fields=1
     atom "a"
-== 768 38 53 0 0 0 0 0 0
-tests/parser/current/spacing5_at_7.lmxstructure fields=3
-  atom "a"
-  atom "\"
-  atom "@b"
+== 768 38 16 0 0 0 0 0 0
+tests/parser/current/spacing5_at_7.lmxREFUSED 207 1:2
 == 769 38 121 0 0 0 0 0 7
 tests/parser/current/spacing5_sq_1.lmxstructure fields=1
   frame head="x" body=structure fields=1

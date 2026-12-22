@@ -1,0 +1,78 @@
+include: "<stddef.h>"
+
+# Where a TYPE description lives (dev/k3-actors/fable/TYPES-OF-AN-ARENA-20261222.md, cases 2 to 5, and a description kept through a collection). The exit code is the number of the
+# case that fails; 100 where there is no memory. Run with LMX_POISON_FREED set, a description that is read after its arena is released reads as 0xAA.
+TypesArenas:
+    import: @layout
+    return: int
+    run:
+        canonical :@KernelArena Message\chunk_size\open(8192U)
+        if: canonical = 0
+            return: 100
+        # chunks of 64 bytes: each record of `third` lies in a chunk of its own, so that a collection that loses a description frees it
+        first :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+        second :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+        third :@KernelArena Message\canonical_chunk_size\open(canonical 64U)
+        if: first = 0 || second = 0 || third = 0
+            return: 100
+        wide :@KernelLmx Literal\arena_spelled\system(first "long")
+        ptr :@KernelLmx Types\arena_item\pointer(first wide)
+        deep :@KernelLmx Types\arena_item\pointer(first ptr)
+        # 2: one arena interns @@long twice and has one description, its own where the prepared set holds none
+        if: wide = 0 || ptr = 0 || deep = 0 || Types\arena_item\pointer(first ptr) != deep || Arena\arena_address\owns_value(first (cast: (@byte) deep)) = 0
+            return: 2
+        # 3: two arenas have two descriptions, each in its own chunks
+        other :@KernelLmx Types\arena_item\pointer(second Types\arena_item\pointer(second wide))
+        if: other = 0 || other = deep || Arena\arena_address\owns_value(second (cast: (@byte) other)) = 0
+            return: 3
+        # 4: a value of @@long copied into an arena that has none makes it there
+        nothing :@ 0
+        value :@byte Records\arena_description_source\write(first deep @nothing)
+        graph :@KernelLmx Graph\arena_parent_count\create(first 0 1U)
+        if: value = 0 || graph = 0
+            return: 4
+        slots :@@ (cast: (@@) graph\storage)
+        slots[0] := (cast: (@) value)
+        copied :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(first third graph 0)
+        if: copied = 0
+            return: 4
+        cells :@@ (cast: (@@) copied\storage)
+        type :@KernelLmx Records\value\type_of((cast: (@byte) cells[0]))
+        if: type = deep || Arena\arena_address\owns_value(third (cast: (@byte) type)) = 0
+            return: 4
+        if: type != Types\arena_item\pointer(third Types\arena_item\pointer(third wide))
+            return: 4
+        # 5: the source released, the copy reads its TYPE
+        if: Ownership\arena\release(first) != 0
+            return: 5
+        if: TypesArenas\arena_type_wide_to_int\two(third type wide) = 0
+            return: 5
+        # 6: a collection of the arena keeps the descriptions that a live record holds and those of its rows
+        token :@KernelLmx ExecutionRoots\arena_value\retain(third (cast: (@byte) copied))
+        if: token = 0
+            return: 6
+        if: Collection\arena_thread\collect(third 0) != 0
+            return: 6
+        if: Records\value\type_of((cast: (@byte) cells[0])) != type || TypesArenas\arena_type_wide_to_int\two(third type wide) = 0
+            return: 6
+        if: Types\arena_item\pointer(third Types\arena_item\pointer(third wide)) != type
+            return: 6
+        if: ExecutionRoots\arena_token\release(third token) != 0 || Ownership\arena\release(third) != 0 || Ownership\arena\release(second) != 0 || Ownership\arena\release(canonical) != 0
+            return: 7
+        return: 0
+    ---
+    arena_type_wide_to_int:
+        arena :@KernelArena
+        @KernelLmx: type wide
+        return: int
+        # 1 where type reads as @@ over long: a pointer whose target is a pointer whose target is wide
+        two:
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            if: fields\family != Types\arena_to_ref_lmx\pointer(arena)
+                return: 0
+            inner :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+            inner_fields :@KernelTypeFields (cast: (@KernelTypeFields) inner\storage)
+            return: (cast: (int) (inner_fields\family = Types\arena_to_ref_lmx\pointer(arena) && (cast: (@KernelLmx) (inner_fields\target)@) = wide))
+    ---
+end: TypesArenas
+include: "<string.h>"

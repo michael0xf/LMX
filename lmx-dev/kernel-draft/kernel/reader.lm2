@@ -262,6 +262,11 @@ Reader:
                 if: list\head != 0 && Names\arena_address_record\bind(state\arena made list\head) != 0
                     return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
                 return: 0
+            # the group of a depth modifier is no field of the list below: it waits there for the operation or the call that follows it
+            if: list\modifier != 0
+                if: Operations\list_group_to_int\modifier(below\ops made) != 0
+                    return: Reader\state_code_at_message\refuse(state 207 state\at "an expression that the rules of the operations refuse")
+                return: 0
             # the Structure takes the place kept for it: among the roots of the list below, or in the operation that holds that place
             if: list\pholder = 0
                 below\ops\roots[list\pindex] := (cast: (@) made)
@@ -565,6 +570,12 @@ Reader:
             behind :int Reader\text_index_stop_to_int\glued_before(state\text list\opened stop)
             ahead :int Reader\text_index_stop_to_int\glued_after(state\text at + 1U stop)
             ops :@OperationList below\ops
+            # behind a depth group, whatever is glued, it is the operation of the modifier: of two where an operand stands before the dot, of one where none does
+            if: ops\depth != 0
+                behind := 0
+                ahead := 1
+                if: ops\last != 0 && ops\waiting = 0
+                    ahead := 0
             outcome :int 7
             if: behind = 0 && ahead != 0
                 outcome := Operations\list_name_to_int\prefix(ops key)
@@ -772,6 +783,11 @@ Reader:
                 made\place := (cast: (@) state\hold)
                 made\pholder := made\below\ops\holder
                 made\pindex := made\below\ops\index
+                # after a depth dot the call stands second in the Structure headed `.`
+                if: made\below\ops\wrapped != 0
+                    made\pholder := made\below\ops\wrapped
+                    made\pindex := 1U
+                    made\below\ops\wrapped := 0
             state\open := made
             return: made
         ---
@@ -801,6 +817,9 @@ Reader:
         return: int
         # a value goes where the expression of the list puts it: into the one operand that waits, or as the root of the next expression; what the rules refuse is the answer
         append:
+            # only the place kept for a call takes a depth modifier
+            if: list\ops\depth != 0 && value != (cast: (@byte) state\hold)
+                return: Reader\state_code_at_message\refuse(state 99 state\at "form not written yet: a depth dot before what is no operation or call")
             outcome :int Operations\list_item_to_int\value(list\ops (cast: (@) value))
             if: outcome < 0
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
@@ -1656,7 +1675,8 @@ Reader:
                 before := text[at - 1U]
             # a Mix mark after a word, which the scanner did not cut into it (`for{mark}`), or a ( after a mark (`a{m}(b)`): the mark stays among the fields (LMX_grammar 2.8.1: «at a word boundary, after a space, before `(`, `[` or `:`, or after `.`, `\` or `@`, the mark remains among the fields»)
             glued_mark :int (text[at] = '{' && Text\value\is_word_byte(before) != 0) || (text[at] = '(' && before = '}')
-            if: glued_mark = 0 && Text\value\is_field_space(before) = 0 && before != ',' && before != ';' && before != '(' && before != '[' && before != '{' && before != '}' && before != ':' && before != '@' && Text\value\is_sign(before) = 0 && ((before != ']' && before != ')') || text[at] != '[')
+            # behind a depth group its square operation or call stands glued to the )
+            if: glued_mark = 0 && state\open\ops\depth = 0 && Text\value\is_field_space(before) = 0 && before != ',' && before != ';' && before != '(' && before != '[' && before != '{' && before != '}' && before != ':' && before != '@' && Text\value\is_sign(before) = 0 && ((before != ']' && before != ')') || text[at] != '[')
                 # a Mix mark `{` glued to a closing bracket, `){0}`, stands in none of the positions of LMX_grammar 2.8.1 («at a word boundary, after a space, before `(`, `[` or `:`, or after `.`, `\`
                 # or `@`, the mark remains among the fields»; «a mark inside a word disappears»; a closing bracket is none of those): it is malformed, with a code of its own (34), which a string
                 # ignores (2.8.3) and a source outside a string refuses («a grammar error inside Mix outside a string makes the source invalid»). A mark glued to a word is a valid one (the
@@ -1784,11 +1804,11 @@ Reader:
             # a word glued after a ) or a ] (`(1)x`, `S\(1)int\x`, `[n]int: z`) is read as another field of the list by the old reader: the form is not written yet, and the new reader refuses it as such
             # instead of reading it wrongly
             # (the byte @ is a word byte of the scanner but no word: `(p)@` is the dereference of a group, a suffix sign)
-            if: list\square != 1 && (state\text[at] = ')' || state\text[at] = ']') && at + 1U < stop && state\text[at + 1U] != '@' && Text\value\is_word_byte(state\text[at + 1U]) != 0
+            if: list\square != 1 && list\modifier = 0 && (state\text[at] = ')' || state\text[at] = ']') && at + 1U < stop && state\text[at + 1U] != '@' && Text\value\is_word_byte(state\text[at + 1U]) != 0
                 return: Reader\state_code_at_message\refuse(state 99 at + 1U "form not written yet: a word glued after a closing bracket")
             # a [ glued to the closer that closes this list: the item that the closer completes is complete, and the [ begins its index (grammar 2.5 :503, :745), so the
             # list is reopened as that index, and not closed here (state_list_to_int\reopen)
-            if: (state\text[at] = ')' || state\text[at] = ']') && at + 1U < stop && state\text[at + 1U] = '['
+            if: list\modifier = 0 && (state\text[at] = ')' || state\text[at] = ']') && at + 1U < stop && state\text[at + 1U] = '['
                 return: Reader\state_list_index_to_int\reopen(state list at)
             if: state\column_count > list\level
                 state\column_count := list\level
@@ -1955,6 +1975,11 @@ Reader:
                             return: Reader\state_code_at_message\refuse(state 207 at "an expression that the rules of the operations refuse")
                         state\at := past
                         return: Reader\state_at_past_to_int\word(state at past)
+                # behind a depth group the sign is the operation of the modifier: of two where an operand stands before the dot, of one where none does
+                if: ops\depth != 0 && text[at] != '\\'
+                    use := 1
+                    if: ops\last != 0 && ops\waiting = 0
+                        use := 3
                 if: use = 0
                     return: Reader\state_code_at_message\refuse(state 207 at "an expression that the rules of the operations refuse")
                 name :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at size)
@@ -2227,9 +2252,19 @@ Reader:
                                 k := k + 1U
                             if: k >= stop || text[k] = '}' || text[k] = ')' || text[k] = ']' || text[k] = ',' || text[k] = ';' || Text\value\is_line_break(text[k]) != 0
                                 return: Reader\state_code_at_message\refuse(state 34 at "a depth dot with its group and no operation after it")
-                    # a depth dot with a group and an operation after it (`.(0)+`) is the depth modifier that is not written yet, under its own name
+                    # the depth modifier: its group is read as a group that waits for the operation behind it, a sign, a square operation or a call (LMX_grammar 5.6).
+                    # A word that is no call stays not written: the Reader makes no operation of a word
                     if: at + 1U < stop && text[at + 1U] = '('
-                        return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a depth dot with an operation after its group")
+                        if: Reader\state_at_to_int\modified(state at) = 0
+                            return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a depth dot before what is no operation or call")
+                        list :@ReadList Reader\state_kind_head_level_to_ref_list\sign(state Reader\kind\bracket 0 state\column_count)
+                        if: list = 0
+                            return: 1
+                        list\closer := ')'
+                        list\opened := at + 1U
+                        list\modifier := 1
+                        state\at := at + 2U
+                        return: 0
                     # a dot standing alone, with a space before it and a space, a mark or the end after it, is the atom `.` (grammar 433); a mark after it stays among the fields (2.8.1)
                     # the spaces before the dot run back to a word or a closer of the same line: a dot after the line's start or after another dot is a level dot (431)
                     size_t: before := at
@@ -2290,6 +2325,44 @@ Reader:
                 return: Reader\state_at_past_to_int\word(state at past)
             state\at := past
             return: Reader\state_at_past_to_int\word(state at past)
+    ---
+    state_at_to_int:
+        state :@ReadState
+        at :size_t
+        return: int
+        # 1 where what follows the group of the depth dot at `at` is an operation: a sign, a square operation or a call; 1 also where the group goes on past its
+        # line, whose reader sees what follows
+        modified:
+            text :@char state\text
+            stop :size_t state\end
+            depth :size_t 0U
+            k :size_t at + 1U
+            while: k < stop && Text\value\is_line_break(text[k]) = 0
+                if: text[k] = '('
+                    depth := depth + 1U
+                if: text[k] = ')'
+                    depth := depth - 1U
+                    if: depth = 0U
+                        break
+                k := k + 1U
+            if: k >= stop || Text\value\is_line_break(text[k]) != 0
+                return: 1
+            k := k + 1U
+            while: k < stop && Text\value\is_horizontal_space(text[k]) != 0
+                k := k + 1U
+            if: k >= stop || Text\value\is_line_break(text[k]) != 0
+                return: 0
+            # of the squares only a bare `[op]` is an operation
+            if: text[k] = '['
+                if: k + 1U >= stop || Text\value\is_sign(text[k + 1U]) = 0
+                    return: 0
+                closed :size_t Scan\text_end_index_start_to_size_t\scan_registry_compact_atom_piece(text stop k + 1U)
+                return: (cast: (int) (closed < stop && text[closed] = ']'))
+            if: Scan\character\is_word_start_byte(text[k]) != 0
+                while: k < stop && (Text\value\is_word_byte(text[k]) != 0 || text[k] = '.')
+                    k := k + 1U
+                return: (cast: (int) (k < stop && text[k] = '('))
+            return: (cast: (int) (Text\value\is_sign(text[k]) != 0 && text[k] != '.' && text[k] != ':' && text[k] != '?' && text[k] != '\\'))
     ---
     state_line_end_to_size_t:
         state :@ReadState

@@ -287,6 +287,8 @@ layout:
         place :@, pholder :@KernelLmx, pindex :size_t
         line :size_t
         tail :int, mark :int, declared :int, square :int
+        # 1 for the group of a depth modifier: it is no field of the list below, it waits there for its operation
+        modifier :int
         # what the semicolons said of the roots: events (index * 2 + 1: the root at index stands by itself; index * 2: a block ends after the first index roots)
         marks :@size_t, mark_count :size_t, mark_room :size_t
         # of a Mix mark: the columns of the lines outside it, which wait while it is open (its own lines are measured from column zero, LMX_grammar 2.8.1)
@@ -544,6 +546,8 @@ layout:
         outer :@KernelLmx
         stopped :int
         comma :int
+        # the group of the depth modifier of this operation or call, or 0
+        depth :@@
     # the writer of the base grammar at work: the page of the printer, the forms open, the walk and the table of the signs
     WriterState:
         page :@PrinterState
@@ -551,6 +555,8 @@ layout:
         count :size_t, room :size_t
         walk :@GraphWalkState
         signs :@OperationList
+        # the depth group of the form that begins now
+        pending :@@
     # a table of the addresses a tool met (kernel/graph_tool.lm2): each once, in the order of its first meeting, and the table that finds one
     # (the number of an address and one; 0 an empty place)
     GraphToolTable:
@@ -746,6 +752,8 @@ layout:
         index :size_t
         waiting :@KernelLmx
         slot :size_t
+        # of a depth modifier: the head `.`, the group that waits for its operation, and the Structure that the last value was put in by it
+        dot :@KernelLmx, depth :@KernelLmx, wrapped :@KernelLmx
     # what the walk gives a node (kernel/walk.lm2, dev/k3-frames/sonnet/ONE-PASS-DESIGN-1216.md 3.1 and 11): the TYPE its value has as P1 describes it, 0 where none is known; and what the
     # node is: a value, or a TYPE written as an operand (Expression sorts)
     WalkType:

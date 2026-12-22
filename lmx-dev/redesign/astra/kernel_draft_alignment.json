@@ -132,7 +132,7 @@
       "target": "lmx-dev/kernel-draft/kernel/fold.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/fold.lm2",
       "previousActiveSha256": null,
-      "sha256": "ce09601ef4ae183102abbeb80241aed91e389755e4aaab064149639a73d63c46"
+      "sha256": "7f8bb7d20c2311c230da29f3c7bee86b292799b89ede12a07f0e148c12f4cbec"
     },
     {
       "target": "lmx-dev/kernel-draft/kernel/frame_types.lm2",
@@ -240,7 +240,7 @@
       "target": "lmx-dev/kernel-draft/kernel/layout.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/layout.lm2",
       "previousActiveSha256": "38f46640968bc850b604ee001e79226b2711691cb3aa7ff48c83a03fd355f469",
-      "sha256": "cedb190e14f70f5fd5cbbac15696ff90ead58891160c7b9f08e503d6e86ea5fc"
+      "sha256": "5509fe4e35a013a9f0937d188e9e71355350e30c670dd2722bb6bb5daaf1fdaf"
     },
     {
       "target": "lmx-dev/kernel-draft/kernel/literal.lm2",
@@ -300,7 +300,7 @@
       "target": "lmx-dev/kernel-draft/kernel/operations.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/operations.lm2",
       "previousActiveSha256": null,
-      "sha256": "73679b60e3fb34298f0824c750afeb1627a3c42b2101241e9187cf1d8c7b499a"
+      "sha256": "ee821614df1bedba5cde90f5e8148461c14e4462dcea60f7a1284dae7afc43c2"
     },
     {
       "target": "lmx-dev/kernel-draft/kernel/orphan.lm2",
@@ -648,7 +648,7 @@
       "target": "lmx-dev/kernel-draft/tests/reader-own-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/reader-own-reference.txt",
       "previousActiveSha256": null,
-      "sha256": "365d4f05a7c0982374656e577a3a6e87f043d5774a9406ab47721968057b4e7d"
+      "sha256": "447a3c5d40aecf3d3a395ee4651c3876a7dc94b83d7250d083e729cf97c0c730"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/reader-probe-sources.txt",
@@ -887,7 +887,7 @@
       "target": "lmx-dev/kernel-draft/tests/parser-set-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/parser-set-reference.txt",
       "previousActiveSha256": "61e103cfeb76105a9758c19e49e74c7cccc5b84a140fc3119de03ea8512eff32",
-      "sha256": "d432e1fcb6d297c7c4e165e3e4e66de8c138c9c6d53e288e14af061da28394ad"
+      "sha256": "ece8431c48a0eb05947c06acf9e46ada5821a160a0871cf30657e0a6a8bf3862"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/parser-set-skips.tsv",
@@ -953,7 +953,7 @@
       "target": "lmx-dev/kernel-draft/tests/printer-sources.txt",
       "activeSource": "lmx-dev/kernel-3/tests/printer-sources.txt",
       "previousActiveSha256": "c9506cfc92d1f356be62e677d3ac26dc414d960c04c56a3165210e53c91adcec",
-      "sha256": "049f8c015ca86b81c677959ac314fd31ba3b46d458aabaa6a78b8da20179ef8b"
+      "sha256": "1dd2fab1cd7c606562103046da7cbad154871a5f07cccd7af62ed68862df69dd"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/printer.lm2",
@@ -1151,7 +1151,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/fold.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/fold.lm2",
       "previousActiveSha256": null,
-      "sha256": "ce09601ef4ae183102abbeb80241aed91e389755e4aaab064149639a73d63c46"
+      "sha256": "7f8bb7d20c2311c230da29f3c7bee86b292799b89ede12a07f0e148c12f4cbec"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/frame_types.lm2",
@@ -1259,7 +1259,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/layout.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/layout.lm2",
       "previousActiveSha256": "adb7c180a4d2019835310712564468e353a188bf729bfaa41d4eed0ca4ca7486",
-      "sha256": "cedb190e14f70f5fd5cbbac15696ff90ead58891160c7b9f08e503d6e86ea5fc"
+      "sha256": "5509fe4e35a013a9f0937d188e9e71355350e30c670dd2722bb6bb5daaf1fdaf"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/literal.lm2",
@@ -1319,7 +1319,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/operations.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/operations.lm2",
       "previousActiveSha256": null,
-      "sha256": "73679b60e3fb34298f0824c750afeb1627a3c42b2101241e9187cf1d8c7b499a"
+      "sha256": "ee821614df1bedba5cde90f5e8148461c14e4462dcea60f7a1284dae7afc43c2"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/orphan.lm2",
@@ -1667,7 +1667,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/reader-own-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/reader-own-reference.txt",
       "previousActiveSha256": null,
-      "sha256": "365d4f05a7c0982374656e577a3a6e87f043d5774a9406ab47721968057b4e7d"
+      "sha256": "447a3c5d40aecf3d3a395ee4651c3876a7dc94b83d7250d083e729cf97c0c730"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/reader-probe-sources.txt",
@@ -1906,7 +1906,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/parser-set-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/parser-set-reference.txt",
       "previousActiveSha256": "61e103cfeb76105a9758c19e49e74c7cccc5b84a140fc3119de03ea8512eff32",
-      "sha256": "d432e1fcb6d297c7c4e165e3e4e66de8c138c9c6d53e288e14af061da28394ad"
+      "sha256": "ece8431c48a0eb05947c06acf9e46ada5821a160a0871cf30657e0a6a8bf3862"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/parser-set-skips.tsv",
@@ -1972,7 +1972,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/printer-sources.txt",
       "activeSource": "lmx-dev/kernel-3/tests/printer-sources.txt",
       "previousActiveSha256": "c9506cfc92d1f356be62e677d3ac26dc414d960c04c56a3165210e53c91adcec",
-      "sha256": "049f8c015ca86b81c677959ac314fd31ba3b46d458aabaa6a78b8da20179ef8b"
+      "sha256": "1dd2fab1cd7c606562103046da7cbad154871a5f07cccd7af62ed68862df69dd"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/printer.lm2",

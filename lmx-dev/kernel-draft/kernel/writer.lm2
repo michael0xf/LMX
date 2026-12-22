@@ -170,6 +170,10 @@ Writer:
                     GraphWalk\walk\skip(state\walk)
                     Writer\state\leaf(state)
                     continue
+                # the Structure headed `.` of a depth modifier is no form of its own: its operation or call is written where it stands, its depth with it
+                if: step = GraphWalk\step\begin && state\walk\kind = Printer\field\depth && length(state\walk\place) = 2U
+                    Writer\state\lift(state)
+                    continue
                 if: step = GraphWalk\step\begin
                     Writer\state\begin(state)
                 else:
@@ -177,6 +181,25 @@ Writer:
                         Writer\state\leaf(state)
                     else:
                         Writer\state\end(state)
+        # the walk leaves the Structure of a depth modifier and goes into its operation, which begins with the depth
+        lift:
+            arena :@KernelArena state\page\arena
+            walk :@GraphWalkState state\walk
+            wrapper :@KernelLmx walk\place
+            cells :@@ (cast: (@@) wrapper\storage)
+            GraphWalk\walk\skip(walk)
+            inner :@KernelLmx (cast: (@KernelLmx) cells[1])
+            walk\slot := cells + 1U
+            walk\place := inner
+            walk\name := Names\arena_slot\lookup(arena walk\slot)
+            walk\kind := Printer\arena_place\field(arena walk\slot)
+            walk\value := (cast: (@byte) inner)
+            walk\type := Records\value\type_of(walk\value)
+            if: walk\kind != Printer\field\frame || walk\type != walk\structure || GraphWalk\walk_count_structure\push(walk 16U inner) = 0
+                state\page\failed := Writer\failure\kind
+                return
+            state\pending := cells
+            Writer\state\begin(state)
         # what stands before a cell of the open form: a new line, a space, a comma or the sign of an operation
         before:
             form :@WriterForm state\forms + (state\count - 1U)
@@ -242,6 +265,12 @@ Writer:
                     return
                 if: form\use = Writer\use\two && at = 1U
                     sign :@KernelLmx Names\arena_slot\lookup(state\page\arena form\slot)
+                    if: form\depth != 0
+                        Printer\state\space(state\page)
+                        Writer\state_slot\depth(state form\depth)
+                        Printer\state_bytes_count\write(state\page (cast: (@char) sign\storage) length(sign))
+                        Printer\state\space(state\page)
+                        return
                     # the path \ is written glued, `Calls\Host`, wherever it stands; the other binary signs stand between spaces
                     path :int length(sign) = 1U && ((cast: (@char) sign\storage))@ = '\\'
                     if: path = 0
@@ -339,6 +368,31 @@ Writer:
                 form\comma := 1
     ---
     ---
+    state_slot:
+        state :@WriterState
+        slot :@@
+        # `.(…)`: the dot and the group of a depth, written by the writer of the group itself
+        depth:
+            arena :@KernelArena state\page\arena
+            holder :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+            if: holder = 0
+                state\page\failed := Writer\failure\memory
+                return
+            held :@@ (cast: (@@) holder\storage)
+            held[0] := slot@
+            written :@KernelLmx 0
+            failing :@KernelLmx 0
+            failed :int Writer\arena_structure_to_int\refusal(arena holder @written @failing)
+            if: failed != 0 || written = 0
+                state\page\failed := Writer\failure\kind
+                return
+            bytes :@char (cast: (@char) written\storage)
+            count :size_t length(written)
+            while: count > 0U && (bytes[count - 1U] = '\n' || bytes[count - 1U] = ' ')
+                count := count - 1U
+            Printer\state_word\write(state\page ".")
+            Printer\state_bytes_count\write(state\page bytes count)
+    ---
     state_form:
         state :@WriterState
         # room for one more form
@@ -373,6 +427,8 @@ Writer:
             form\column := state\page\column
             form\written := 0U
             form\flags := 0
+            form\depth := state\pending
+            state\pending := 0
             form\outer := parent\outer
             form\stopped := parent\stopped
             form\comma := 0
@@ -417,6 +473,9 @@ Writer:
             if: form\role = 0
                 state\page\failed := Writer\failure\kind + kind
                 return
+            # a call with a depth is written as a call: its short forms take no depth dot
+            if: form\depth != 0 && (form\role = Writer\role\head || form\role = Writer\role\assigned)
+                form\role := Writer\role\call
             if: form\role != Writer\role\operation
                 # the form has brackets of its own or a line of its own: its tree stays in them, and no sign of it climbs to the operation that waits for the form
                 form\outer := 0
@@ -441,6 +500,8 @@ Writer:
             if: role = Writer\role\group && (form\flags & Writer\flag\unbracketed) = 0
                 Printer\state_word\write(state\page "(")
             if: role = Writer\role\call
+                if: form\depth != 0
+                    Writer\state_slot\depth(state form\depth)
                 Writer\state_name\written(state name)
                 if: state\page\failed != 0
                     return
@@ -487,6 +548,11 @@ Writer:
                     form\flags := Writer\flag\opened
                 return
             if: role = Writer\role\operation
+                if: form\depth != 0 && form\use = Writer\use\prefix
+                    Writer\state_slot\depth(state form\depth)
+                if: form\depth != 0 && form\use != Writer\use\prefix && form\use != Writer\use\two
+                    state\page\failed := Writer\failure\kind
+                    return
                 if: form\use = Writer\use\prefix && Printer\arena_name_word\equals(arena name "@") != 0
                     Printer\state_bytes_count\write(state\page (cast: (@char) name\storage) length(name))
                 if: form\use = Writer\use\prefix && Printer\arena_name_word\equals(arena name "@") = 0
@@ -971,7 +1037,7 @@ Writer:
                 if: kind = Printer\field\atom || kind = Printer\field\literal || kind = Printer\field\skip || kind = Printer\field\composite
                     at := at + 1U
                     continue
-                if: kind != Printer\field\group && kind != Printer\field\square && kind != Printer\field\frame
+                if: kind != Printer\field\group && kind != Printer\field\square && kind != Printer\field\frame && kind != Printer\field\depth
                     return: at
                 if: kind = Printer\field\frame && Printer\arena_wrapper\assigned(arena cells + at) != 0
                     return: at

@@ -3402,39 +3402,43 @@ tests/parser/current/depth_kept_c_surface_head.lmxstructure fields=1
   frame head="x" body=structure fields=2
     atom ":"
     atom "c.FILE"
-== 383 59 250 0 0 0 0 0 0
+== 383 59 287 0 0 0 0 0 0
 tests/parser/current/depth_kept_explicit_custom_operand.lmxstructure fields=1
-  frame head="x" body=structure fields=2
-    frame head="." body=structure fields=1
-      atom "1"
-    frame head="myFunc" body=structure fields=2
+  frame head="x" body=structure fields=1
+    frame head="." body=structure fields=2
       structure fields=1
-        atom "a"
-      structure fields=1
-        atom "b"
-== 384 57 241 0 0 0 0 0 0
+        atom "1"
+      frame head="myFunc" body=structure fields=2
+        structure fields=1
+          atom "a"
+        structure fields=1
+          atom "b"
+== 384 57 395 0 0 0 0 0 0
 tests/parser/current/depth_kept_explicit_after_number.lmxstructure fields=1
-  frame head="x" body=structure fields=7
-    atom "1"
-    frame head="." body=structure fields=1
-      atom "3"
-    atom "+"
-    atom "2"
-    frame head="." body=structure fields=1
-      atom "2"
-    atom "+"
-    atom "3"
-== 385 60 241 0 0 0 0 0 0
+  frame head="x" body=structure fields=1
+    frame head="." body=structure fields=2
+      structure fields=1
+        atom "2"
+      frame head="+" body=structure fields=2
+        frame head="." body=structure fields=2
+          structure fields=1
+            atom "3"
+          frame head="+" body=structure fields=2
+            atom "1"
+            atom "2"
+        atom "3"
+== 385 60 310 0 0 0 0 0 0
 tests/parser/current/depth_kept_explicit_multiline_group.lmxstructure fields=1
   frame head="x" body=structure fields=2
     atom "a"
-    structure fields=3
+    structure fields=1
       frame head="." body=structure fields=2
-        atom "j"
-        Square structure fields=1
-          atom "0"
-      atom "+"
-      atom "b"
+        structure fields=2
+          atom "j"
+          Square structure fields=1
+            atom "0"
+        frame head="+" body=structure fields=1
+          atom "b"
 == 386 55 124 0 0 0 0 0 0
 tests/parser/current/depth_kept_head_c_surface_call.lmxstructure fields=1
   frame head="x" body=structure fields=1
@@ -3640,34 +3644,35 @@ tests/parser/current/depth_line_exact_with_spaces.lmxstructure fields=1
     atom "\"
     atom "`op with (spaces)\`"
     atom "tail"
-== 417 55 250 0 0 0 0 0 0
+== 417 55 287 0 0 0 0 0 0
 tests/parser/current/depth_line_custom_operand_kept.lmxstructure fields=1
-  frame head="x" body=structure fields=2
-    frame head="." body=structure fields=1
-      atom "1"
-    frame head="myFunc" body=structure fields=2
+  frame head="x" body=structure fields=1
+    frame head="." body=structure fields=2
       structure fields=1
-        atom "a"
-      structure fields=1
-        atom "b"
-== 418 50 187 0 0 0 0 0 0
+        atom "1"
+      frame head="myFunc" body=structure fields=2
+        structure fields=1
+          atom "a"
+        structure fields=1
+          atom "b"
+== 418 50 224 0 0 0 0 0 0
 tests/parser/current/depth_line_multiline_kept.lmxstructure fields=1
-  frame head="x" body=structure fields=4
-    atom "a"
-    frame head="." body=structure fields=3
-      atom "1"
-      atom "+"
-      atom "1"
-    atom "+"
-    atom "b"
-== 419 50 195 0 0 0 0 0 0
+  frame head="x" body=structure fields=1
+    frame head="." body=structure fields=2
+      structure fields=1
+        atom "2"
+      frame head="+" body=structure fields=2
+        atom "a"
+        atom "b"
+== 419 50 262 0 0 0 0 0 0
 tests/parser/current/depth_line_next_line_kept.lmxstructure fields=1
-  frame head="x" body=structure fields=5
-    atom "a"
-    frame head="." body=structure fields=1
-      atom "0"
-    atom "+"
-    atom "b"
+  frame head="x" body=structure fields=2
+    frame head="." body=structure fields=2
+      structure fields=1
+        atom "0"
+      frame head="+" body=structure fields=2
+        atom "a"
+        atom "b"
     structure fields=1
       atom "c"
 == 420 54 144 0 0 0 0 0 0
@@ -4373,30 +4378,32 @@ tests/parser/current/resume_long_prefix.lmxstructure fields=3
       atom "2"
   frame head="return" body=structure fields=1
     atom "f"
-== 491 42 265 1 0 0 0 0 0
+== 491 42 332 1 0 0 0 0 0
 tests/parser/current/resume_long_depth.lmxstructure fields=3
   frame head="int" body=structure fields=2
     atom "f"
     atom "0"
-  structure fields=4
-    atom "a"
-    frame head="." body=structure fields=1
-      atom "3"
-    atom "+"
-    atom "2"
+  structure fields=1
+    frame head="." body=structure fields=2
+      structure fields=1
+        atom "3"
+      frame head="+" body=structure fields=2
+        atom "a"
+        atom "2"
   frame head="return" body=structure fields=1
     atom "f"
-== 492 43 265 1 0 0 0 0 0
+== 492 43 332 1 0 0 0 0 0
 tests/parser/current/resume_split_depth.lmxstructure fields=3
   frame head="int" body=structure fields=2
     atom "f"
     atom "0"
-  structure fields=4
-    atom "a"
-    frame head="." body=structure fields=1
-      atom "3"
-    atom "+"
-    atom "2"
+  structure fields=1
+    frame head="." body=structure fields=2
+      structure fields=1
+        atom "3"
+      frame head="+" body=structure fields=2
+        atom "a"
+        atom "2"
   frame head="return" body=structure fields=1
     atom "f"
 == 496 42 187 2 12 5 2 1 0
@@ -4495,30 +4502,32 @@ tests/parser/current/resume_long_prefix.lmxstructure fields=3
       atom "2"
   frame head="return" body=structure fields=1
     atom "f"
-== 510 42 265 1 0 0 0 0 0
+== 510 42 332 1 0 0 0 0 0
 tests/parser/current/resume_long_depth.lmxstructure fields=3
   frame head="int" body=structure fields=2
     atom "f"
     atom "0"
-  structure fields=4
-    atom "a"
-    frame head="." body=structure fields=1
-      atom "3"
-    atom "+"
-    atom "2"
+  structure fields=1
+    frame head="." body=structure fields=2
+      structure fields=1
+        atom "3"
+      frame head="+" body=structure fields=2
+        atom "a"
+        atom "2"
   frame head="return" body=structure fields=1
     atom "f"
-== 511 43 265 1 0 0 0 0 0
+== 511 43 332 1 0 0 0 0 0
 tests/parser/current/resume_split_depth.lmxstructure fields=3
   frame head="int" body=structure fields=2
     atom "f"
     atom "0"
-  structure fields=4
-    atom "a"
-    frame head="." body=structure fields=1
-      atom "3"
-    atom "+"
-    atom "2"
+  structure fields=1
+    frame head="." body=structure fields=2
+      structure fields=1
+        atom "3"
+      frame head="+" body=structure fields=2
+        atom "a"
+        atom "2"
   frame head="return" body=structure fields=1
     atom "f"
 == 514 41 336 0 0 0 0 0 0
@@ -5179,30 +5188,34 @@ tests/parser/current/spacing_index_2.lmxstructure fields=1
   frame head="x" body=structure fields=1
     frame head="a[" body=structure fields=1
       atom "i"
-== 582 40 241 0 0 0 0 0 0
+== 582 40 395 0 0 0 0 0 0
 tests/parser/current/spacing_depth_1.lmxstructure fields=1
-  frame head="x" body=structure fields=7
-    atom "1"
-    frame head="." body=structure fields=1
-      atom "3"
-    atom "+"
-    atom "2"
-    frame head="." body=structure fields=1
-      atom "2"
-    atom "+"
-    atom "3"
-== 583 40 241 0 0 0 0 0 0
+  frame head="x" body=structure fields=1
+    frame head="." body=structure fields=2
+      structure fields=1
+        atom "2"
+      frame head="+" body=structure fields=2
+        frame head="." body=structure fields=2
+          structure fields=1
+            atom "3"
+          frame head="+" body=structure fields=2
+            atom "1"
+            atom "2"
+        atom "3"
+== 583 40 395 0 0 0 0 0 0
 tests/parser/current/spacing_depth_2.lmxstructure fields=1
-  frame head="x" body=structure fields=7
-    atom "1"
-    frame head="." body=structure fields=1
-      atom "3"
-    atom "+"
-    atom "2"
-    frame head="." body=structure fields=1
-      atom "2"
-    atom "+"
-    atom "3"
+  frame head="x" body=structure fields=1
+    frame head="." body=structure fields=2
+      structure fields=1
+        atom "2"
+      frame head="+" body=structure fields=2
+        frame head="." body=structure fields=2
+          structure fields=1
+            atom "3"
+          frame head="+" body=structure fields=2
+            atom "1"
+            atom "2"
+        atom "3"
 == 584 43 268 0 0 0 0 0 0
 tests/parser/current/spacing_indent_2sp.lmxstructure fields=2
   frame head="A" body=structure fields=1

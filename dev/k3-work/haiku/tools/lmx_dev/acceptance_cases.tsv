@@ -91,4 +91,5 @@ c_words	c_words.lm2	CWords\run	0	names that are words of C99 get C names of the 
 type_word_input	type_word_input.lm2	WordInput\run	refused:15	an input named as a system TYPE is not written yet
 shape_input	shape_input.lm2	ShapeInput\run	refused:15	a pointer to a source Structure in a header is not written yet
 refused_no_left_statement	refused_no_left_statement.lm2	RefusedStatement\run	refused:11	a statement without its left operand is refused
+shape_local	shape_local.lm2	ShapeLocal\run	refused:15	a local pointing to a source Structure through an alias is not written yet
 pair	pair.lm2	Pair\run	0	the text written by sys\toLmx reads back into an equal graph

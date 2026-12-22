@@ -284,3 +284,64 @@ is the name of its file).
 
 The recipe line of `src/` is then the one `recipe.lm2:4` carries, with `interpreter` after `cdoor`:
 `components: arena types records names parser graph expression binding translator l1 cdoor interpreter thread`.
+
+## The trace of `source_document.lm2` (asked by the lead, 21 December, evening)
+
+Made by a script over the file at 4fbf7431e and checked by reading the seven bodies; nothing was run. The file
+is the one group `Parser`: 44 sub-groups, 84 methods, 1 660 lines. A method **stays** when a file of `kernel/` that
+stays calls it by path (every file but `source_document`, `fields`, `parser`, `parser_service`; coder's `graph_put`
+and `graph_tool` were read too), or when a method that stays calls it. The calls inside the file were followed in
+three spellings: `Parser\group\method`, `group\method`, and a bare `method(` inside its own sub-group.
+
+**Seven methods stay, and nothing else.** They call no other method of the file but one another, and none of
+them names `Fields` or `P0Support`:
+
+| Method | Lines | Called from |
+| --- | --- | --- |
+| `arena_source_count\open` | 14-37 | `reader` |
+| `document\close` | 77-79 | `reader`, `l1_graph`, `stub`, `tool`, `translator` |
+| `document_code_line_column_message\set_diagnostic` | 87-100 | `reader`, `scan` |
+| `document_bytes_alignment\zeroed` | 465-470 | `reader` |
+| `document_to_int\out_of_memory` | 988-990 | `reader` |
+| `document_written\append` | 1307-1311 | `reader` |
+| `document_number\append` | 1317-1326 | `reader` |
+
+That is the document of a reading: it is opened over a text, takes a diagnostic with its place and its message,
+gives zeroed bytes of its scratch arena, and is closed. About 110 lines with the heads of their sub-groups.
+
+**The other 77 methods leave with the P0 parse,** 1 331 of the 1 660 lines: the four entries
+(`arena_source_count\parse`, `parse_borrowed`; `arena_to_ref_P0Document\parse_begin`;
+`arena_path_to_ref_P0Document\parse_file`), the stream (`parse_append`, `parse_continue`, `state_new`,
+`stream_wait_place`), the reading of lines, levels, comments and delimiters (`document_to_int\advance` …
+`close_top`, the `document_line_start_line_end*` and `document_level*` groups, the queue of comments), and the
+bodies and fields that `fields.lm2` builds through (`body`, `field`, `append`, `word`, `atom`, `comment`, `skip`,
+`close`, `made`, `group`, `composite`, `frame`, `disabled`, `square`, `quote_marks`, `quoted_mark`, `attach`,
+`installed`, `comment_at`, `pointer_source_offset`, `copy_payload_diagnostic`, `grown`). Nineteen of them are called
+from `fields.lm2` or `parser_service.lm2`, which leave in the same step.
+
+**What still holds them: the tests.** 26 files of `tests/` name a method that leaves or one of the groups `Fields`,
+`ParserService`, `P0Support`; 12 more name only the seven.
+
+| Tests | What they name |
+| --- | --- |
+| `builder_pair`, `p0_right_tail`, `parser_parallel`, `syntax_check`, `definition_collision_check`, `parser_random`, `parser_service` | `arena_source_count\parse` |
+| `p0_colon`, `parser_set`, `parser_stream` | the stream: `parse_begin`, `parse_append`, `parse_continue`, `parse_file` |
+| `parser_output` | `parse_borrowed` and the bodies (`skip`, `frame`, `composite`, …) |
+| `flat_driver`, `flat_unit_probe`, `forms`, `recipe`, the ten `l1_*` tests, `l1_two_routes` | one of the three groups by name; I did not open each line, a comment may be among them |
+
+The file can be cut when none of these names a method that leaves. `syntax_check` is among them: its fall back to
+P0 (`tests/syntax_check.lm2:31-38`) is the last use on the road of the service.
+
+**The records of `layout.lm2`.** Twelve records carry the name `P0…`. Files that stay name two: `P0Document`
+(`reader`, `scan`, `l1_graph`, `stub`, `tool`, `translator`) and `P0Slice` (`scan` alone). The other ten
+(`P0Body`, `P0Comment`, `P0Context`, `P0Delimiter`, `P0Fence`, `P0Field`, `P0Layout`, `P0Level`, `P0Quoted`,
+`P0Stream`) are named by no file that stays and leave with the parse. `P0Document` then keeps the fields the seven
+methods and the Reader read; `open` writes `source_room`, `incomplete` and `stream` (lines 30-36) only to clear
+them, so whether they stay is seen when the Reader's reads of the record are listed (not done by me).
+
+**D, the step that follows from it.** In the commit where the last test leaves P0: `source_document.lm2` keeps the
+seven methods under the group name the lead chose, `Document`; `fields.lm2`, `parser_service.lm2` and `parser.lm2`
+leave, the one method `position_in_slice` moving to `text` first (it is called at `reader.lm2:97`, `:102` and
+`scan.lm2:1201`); the ten records leave `layout.lm2`. Proof: generations 2 and 3 equal, and the C of generation 2
+differs from the one before only by the lines of the renamed group, since the unit already reaches none of the 77
+(to be confirmed by `unit_reach.py` on that commit, which I did not run).

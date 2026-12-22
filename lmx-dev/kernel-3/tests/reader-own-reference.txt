@@ -1576,3 +1576,37 @@ structure fields=1
           atom "a"
           atom "b"
     atom "z"
+== sign_line_after_a_declaration_continues_its_value 13 161 0
+x :int 1
++ a
+structure fields=1
+  frame head="x" body=structure fields=3
+    atom ":"
+    atom "int"
+    frame head="+" body=structure fields=2
+      atom "1"
+      atom "a"
+== assign_line_after_a_declaration_without_body_continues 21 231 0
+y
+x :int f(1)
+:= a
+z
+structure fields=3
+  atom "y"
+  frame head="x" body=structure fields=3
+    atom ":"
+    atom "int"
+    frame head=":=" body=structure fields=2
+      frame head="f" body=structure fields=1
+        atom "1"
+      atom "a"
+  atom "z"
+== glued_sign_line_after_a_declaration_is_a_new_field 12 142 0
+x :int 1
+-a
+structure fields=2
+  frame head="int" body=structure fields=2
+    atom "x"
+    atom "1"
+  frame head="-" body=structure fields=1
+    atom "a"

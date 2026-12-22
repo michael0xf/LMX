@@ -371,3 +371,74 @@ For the same commit:
 
 765 `x: x@y` = `REFUSED 18 1:6`; 768 `a\@b` refused at 1:3 with the code of `a\ b`. Helper's tree of 562: lines 2
 and 3 are one field each, the root has 10 fields.
+
+## The third judgement (22 December; the page 4e68cc29f, the cycle on ae42a2587)
+
+**What I looked at.** The page `dev/daily/2026-12-22.md` of commit 4e68cc29f (the whole daily cycle on
+ae42a2587, in one go, GREEN) and the tree of ae42a2587 itself, read by `git show`. **I ran nothing**: the page is
+the receipt of the runs, and what I say of the tree I read in it. `docs/spec/CORE.md` 0.7 is the team's contract,
+not the author's text.
+
+| # | Condition | Signed | What proves it |
+| --- | --- | --- | --- |
+| 1 | The form gate is zero | **Yes** | the page: «clean 253, not read 0, … wrong 0, crashed 0; of 142 test files, 0 with findings» |
+| 2 | Generations 2 and 3 equal | **Yes** | the page: «the generations are equal», C of generation 2 9763799b7d2f63d0, 2010569 bytes |
+| 3 | The five conditions | **Yes, the reservation is lifted** | the former parser and the bridge are out of the tree; the generations are equal after it |
+| 4 | The base self-checks | **Yes** | `physical` is among the 100 that pass |
+| 5 | Tests from rules, in current forms | **Yes** | 0 not compared, 0 wrong in the four tables; the eight records not written hold the rule's text |
+| 6 | Call semantics in generations 1 and 2 | **Yes** | the page's table: four call cases PASS under product 1 and product 2 |
+| 7 | No check passed over | **Yes** | the five `test` cases are in the table of the judged commit, all of it ran: 100 of 101, the one named |
+| 8 | The seed restores on a clean clone | **Yes** | the page: «the clean clone reproduces the seed, twice»; the seed is 430e083a1d520051 |
+
+**All eight are signed. By 0.7 the first build is accepted, on commit ae42a2587.**
+
+### 1. The form gate
+
+The page's line, and with it: `src/` of the commit equals the layout of its sources («0 entries differ», README
+apart), so the gate read the files that are in git. The 30 findings are the battery's samples that must fire
+(«wrong 0»). The 15 judged places of `tests/form-gate-judged.tsv` I read row by row and accept: each reason is a
+property of the thing (the roles of one operation, the layout of one record, the bound of a generated input). A
+source the gate cannot read is red (`tools/lmx_dev/form_gate_wsl.sh` :214, `unread`).
+
+### 3. The five conditions
+
+`kernel/parser.lm2` and `tests/p0_colon.lm2` are not in the tree; `kernel/source_document.lm2` is the document the
+Reader fills. No `lmx_callback` and no `sys.c\callback` in `kernel/`, `tests/`, `src/`, the seed or
+`docs/spec/L2_L3_CODING_INSTRUCTION.md`: every node of the kernel's graph names what the program has. Nothing of
+my reservation is left.
+
+### 5. Tests from rules
+
+- `reader_check`: set 1081 (881 equal, 193 refused as expected, 7 not written yet), stream 149 (121, 27, 1), own
+  270 (224, 46, 0), own numbers 139 (139); in all four 0 not compared and 0 wrong.
+- The eight not written yet, by form on the page. I read the text each holds in the references of ae42a2587:
+  267 `REFUSED 34 6:3`; 416, 425 and 562 the graphs of READER-FORMS section 11 (562 with 10 fields); 558 the Frame
+  `\`; 765 `REFUSED 18 1:6`; 768 `REFUSED 207 1:2`; the stream's `dot_words` the graph with `.` of `(2)` and `b..`.
+  Each is the rule's text; none is the Reader's answer. No reference names `REFUSED 99` (searched, all eleven).
+- `tests/not-written.lm2`: eight rows, each with its sentence; no file of `src/` uses such a form («not read 0»).
+- `parser_random`: 17 families, 0 mismatches; its three classes counted apart each carry their reason on the line
+  (refused as expected; code 99, 3 of one listed form; the Mix boundary, the author's of 20 December).
+- `doc_examples`: 124 of the author's 124 blocks accepted; the site: 461 of 461.
+- The translator's three tests of a form not written (`type_word_input`, `shape_local`, `pointer_other`) are named
+  on the page, and the head of each says what the rule gives, with its sentence.
+
+### Reservations (none of them an item of 0.7)
+
+1. **Windows.** The thread entry `Callback\thread_entry_to_ulong\win32` (`kernel/platform.lm2` :258) is written
+   and no run proves it: the cycle is WSL's. 0.7 asks the generations on WSL Ubuntu; a short check build on
+   Windows with the `callback` case is owed by the rule of the short Windows builds.
+2. **Row 2 of the gate** stands on one sample, `row2_type_forms_read`; the two with `char@:` prove nothing until
+   the Reader reads that form (the page says so). A file of `src/` with it would be «not read» and red.
+3. **`executor_watchdog`** is not applicable under TinyCC (it needs `--wrap` of GNU ld), so no case exercises the
+   watchdog of the executor. It is named on the page; the case is owed in a form TinyCC builds.
+4. **Two orders of the files**, the flat tree's and `src/`'s, give two C texts that differ in 75 lines. Both are
+   fixed points and the seed is `src/`'s. It ends when the flat tree is moved into `src/` in one commit.
+
+### Only for after it
+
+- The eight forms not written by the Reader and the three by the translator: the next stage, by the evidence
+  table (0.7, its last line).
+- A bare `@Word` behind a declaration's colon as the Frame `@` (READER-FORMS section 10): five records.
+- ONE-WRITER (`ONE-WRITER-20261222.md`).
+- The builder's record for `link :@Model 0` and the refusal of a call with no conversion route
+  (`WALK-NOTES-20261222.md` section 14).

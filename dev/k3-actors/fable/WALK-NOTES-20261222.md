@@ -308,3 +308,18 @@ kind taken for storage.
 2. the walk's refusal «the place is read before it has a value» for a local of CODE where the walk sees it in one
    pass (declared with no value, read with no write between), with these words; a place of DATA is never refused so;
 3. nothing in native L2 at run time.
+
+## 14. Two answers of 22 December (sent to Opus)
+
+**A graph field `link :@Model 0`.** The builder owes the record, and it is the destination's: `{@Model 0}`.
+`html/LMX_semantics.en.md` :179 (every determined primitive of an initializer is stored as `{type value}`), :197
+(«When a direct initializer has a known destination type, the builder … creates the destination's value record»),
+:101 (a pointer's description is canonical). **D**: `Model` is a Structure of the graph being built, so the
+builder finds it itself; a declaration read before `Model` waits in a temporary list and is finished when the
+build ends. Where `Model` is not in that graph, the declaration stays as written with the finished `0`, and :181
+applies (the automatically assigned type is converted by the one who brings the TYPE).
+
+**`take\go("text")` into `x :int` in native L2.** The compilation owes the refusal as the absence of a route in
+the conversion table: :229 («Without such a route, the conversion is rejected»), :1712 («A statically known
+incompatibility in a call's data is diagnosed when that call is compiled»). :1429 and :1434 speak of the code that
+runs. Nothing more is owed by L2.

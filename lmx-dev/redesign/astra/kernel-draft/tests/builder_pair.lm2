@@ -61,6 +61,25 @@ BuilderPairCheck:
         slots := (cast: (@@) root\storage)
         if: (cast: (@char) slots[1])@ != 'a' || Names\arena_slot\lookup(arena @slots[2]) != Names\arena_bytes_count\intern(arena "p" 1U)
             return: 41
+        # LMX_semantics :209: written integers keep low bits at their declared place.
+        root := BuilderPairCheck\arena_source\built(arena "s :short 32768\nc :char 300\ni :int 0x80000000\nu :uint -1\n")
+        if: root = 0 || length(root) != 4U
+            return: 120
+        slots := (cast: (@@) root\storage)
+        if: BuilderPairCheck\arena_root_index_word_type\is(arena root 0U "s" "short") = 0 || (cast: (@short) slots[0])@ != -32768 || BuilderPairCheck\arena_root_index_word_type\is(arena root 1U "c" "char") = 0 || (cast: (@char) slots[1])@ != 44 || BuilderPairCheck\arena_root_index_word_type\is(arena root 2U "i" "int") = 0 || (cast: (@int) slots[2])@ != -2147483648 || BuilderPairCheck\arena_root_index_word_type\is(arena root 3U "u" "uint") = 0 || (cast: (@uint) slots[3])@ != (cast: (uint) -1)
+            return: 121
+        # An Array element is also a written integer place and keeps the low bits.
+        root := BuilderPairCheck\arena_source\built(arena "a :[]uchar [300]\n")
+        if: root = 0 || length(root) != 1U || Names\arena_slot\lookup(arena (cast: (@@) root\storage)) != Names\arena_bytes_count\intern(arena "a" 1U)
+            return: 124
+        slots := (cast: (@@) root\storage)
+        array :@KernelLmx (cast: (@KernelLmx) slots[0])
+        array_type :@KernelLmx Records\value\type_of((cast: (@byte) slots[0]))
+        if: length(array) != 1U || Arrays\arena_description\dense(arena array_type) != Literal\arena_spelled\system(arena "uchar")
+            return: 125
+        array_values :@uchar (cast: (@uchar) array\storage)
+        if: array_values[0] != 44U
+            return: 126
         # an Array: its elements are the values of the square
         root := BuilderPairCheck\arena_source\built(arena "y :[2]int [1 -2]\n")
         if: root = 0 || length(root) != 1U || Names\arena_slot\lookup(arena (cast: (@@) root\storage)) != Names\arena_bytes_count\intern(arena "y" 1U)

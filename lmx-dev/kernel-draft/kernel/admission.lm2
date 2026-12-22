@@ -107,7 +107,7 @@ Admission:
                 negative@ := exact_negative
             return: 1
     ---
-    # a number written at a typed place, whether its text is a spelling or Reader has made a record
+    # a number written at a typed place, whether its text is a spelling or Reader has made a record; integer places keep low bits
     arena_type_written_number:
         arena :@KernelArena
         type :@KernelLmx
@@ -145,6 +145,8 @@ Admission:
                 if: magnitude > greatest
                     return: 0
                 return: Admission\arena_type_literal_negate\record(arena type value negate)
+            if: numeric = Types\arena_to_ref_lmx\signed_class(arena) || numeric = Types\arena_to_ref_lmx\unsigned_class(arena)
+                return: Types\arena_type_negative_magnitude_to_ref_byte\kept(arena type negative magnitude)
             return: Types\arena_type_negative_magnitude_to_ref_byte\written(arena type negative magnitude)
     ---
     arena_type_square:
@@ -273,7 +275,7 @@ Admission:
                         spelled := 1
                         if: walk\made != 0
                             # floating text is read directly at the element precision, once. Every other
-                            # spelling is first made into its written record, then range-checked at the place.
+                            # spelling is first made into its written record, then converted at the integer place with low bits kept.
                             if: Types\item_to_ref_lmx\numeric(walk\element) = Types\arena_to_ref_lmx\floating_class(walk\arena)
                                 admitted := Literal\arena_type_text_count_negate\written(walk\arena, walk\element, (cast: (@char) digits\storage), length(digits), negate)
                             else:
@@ -284,7 +286,7 @@ Admission:
                             if: admitted = 0
                                 return: (cast: (size_t) -1)
                 else:
-                    # a numeric record made by Reader or a fold is checked as the value already written
+                    # a numeric record made by Reader or a fold is converted as the value already written
                     if: walk\made != 0 && Admission\arena_value\number(walk\arena item) != 0
                         admitted := Admission\arena_type_written_number\record(walk\arena walk\element item negate)
                         if: admitted = 0

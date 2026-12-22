@@ -727,7 +727,7 @@ Builder:
         return: @byte
         # The record of TYPE that what a declaration writes after its name is: nothing (uninitialized), one value (a literal, or the elements of
         # an Array in [...] or in a group, which ARRAY_STORAGE 4.3 does not tell apart), or a minus and a literal; admitted by the translator's
-        # own functions (Admission), 0 keeps the tree. A number is admitted at the TYPE of its place with that place's range checked.
+        # own functions (Admission), 0 keeps the tree. At an integer place, the built-in conversion keeps low bits (LMX_semantics :209).
         value:
             if: count = 0U
                 return: Admission\arena_type\uninitialized(arena type)
@@ -766,7 +766,7 @@ Builder:
                     if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\floating_class(arena)
                         return: Literal\arena_type_text_count_negate\written(arena, type, (cast: (@char) digits\storage), length(digits), negate)
                 # a character or a string takes the record the walk would have given it
-                # A non-floating numeral is typed too, then the checked place path reads its exact record.
+                # A non-floating numeral is typed too, then the integer place path reads its exact record and keeps low bits.
                 tail := Literal\arena_literal\typed(arena tail)
                 if: tail = 0
                     return: 0
@@ -781,8 +781,8 @@ Builder:
         value :@byte
         negate :int
         return: @byte
-        # A number written into a declared place is admitted with its range checked, regardless of whether it reached the
-        # Builder as a spelling, a Reader constructor or a typed machine record. Runtime conversions still use kept.
+        # A number written into an integer place keeps low bits, whether it reached the Builder as a spelling, a Reader
+        # constructor or a typed machine record. Logical, floating and pointer places keep their own rules.
         record:
             if: arena = 0 || type = 0 || value = 0
                 return: 0
@@ -814,6 +814,8 @@ Builder:
                 if: magnitude > greatest
                     return: 0
                 return: Admission\arena_type_literal_negate\record(arena type value negate)
+            if: numeric = Types\arena_to_ref_lmx\signed_class(arena) || numeric = Types\arena_to_ref_lmx\unsigned_class(arena)
+                return: Types\arena_type_negative_magnitude_to_ref_byte\kept(arena type negative magnitude)
             return: Types\arena_type_negative_magnitude_to_ref_byte\written(arena type negative magnitude)
     ---
     arena_slot_to_int:

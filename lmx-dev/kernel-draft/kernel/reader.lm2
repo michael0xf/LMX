@@ -30,11 +30,30 @@ Reader:
         const: source :@char
         count :size_t
         return: @P0Document
-        # the whole text read once
+        # the whole text read once. A line ends with LF and CR is ignored (LMX_grammar 7.1: «A line ends with LF; CR is ignored.»): where the text holds a CR byte,
+        # the reader reads a copy of it without those bytes, so that no CR counts as a character, a line or a place of the graph
         read:
             input :@char (cast: (@char) source)
             if: input = 0
                 input := ""
+            size_t: crs := 0U, at := 0U
+            while: at < count
+                if: input[at] = '\r'
+                    crs := crs + 1U
+                at := at + 1U
+            if: crs != 0U
+                size_t: kept := 0U
+                stripped :@char (cast: (@char) Arena\arena_count_alignment\allocate(arena count - crs + 1U 1U))
+                if: stripped = 0
+                    return: 0
+                at := 0U
+                while: at < count
+                    if: input[at] != '\r'
+                        stripped[kept] := input[at]
+                        kept := kept + 1U
+                    at := at + 1U
+                input := stripped
+                count := kept
             document :@P0Document Parser\arena_source_count\open(arena input count)
             if: document = 0
                 return: 0

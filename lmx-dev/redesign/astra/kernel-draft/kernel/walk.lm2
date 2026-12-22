@@ -51,6 +51,7 @@ Walk:
         release:
             Operations\list_to_int\release(state\ops)
             Walk\state_to_int\forget_scopes(state)
+            Walk\state_to_int\forget_needs(state)
             Memory\address\free(state\reach)
             Memory\address\free(state\reach_table)
             Memory\address\free(state\signs)
@@ -73,6 +74,24 @@ Walk:
                 at := at + 1U
             Memory\address\free(state\scopes)
             state\scopes := 0
+            return: 0
+        # the tables of the places that the groups need are given back
+        forget_needs:
+            if: state\needs = 0
+                return: 0
+            at :size_t 0U
+            while: at < state\need_count
+                entry :@NeedTable (state\needs + at)
+                Memory\address\free(entry\nodes)
+                Memory\address\free(entry\places)
+                Memory\address\free(entry\masks)
+                Memory\address\free(entry\closure)
+                Memory\address\free(entry\flags)
+                Memory\address\free(entry\edges)
+                at := at + 1U
+            Memory\address\free(state\needs)
+            state\needs := 0
+            state\need_count := 0U
             return: 0
         # the method in state callee is put on the work list of the unit, once: the unit is the methods that the calls reach from its start, so that no method is written that no call names (flat mode); 0, 1 where
         # memory is short
@@ -1483,6 +1502,9 @@ Walk:
             # a comment and a blank are no statement: the old Lowerer builds its text from the nodes of the code, and they are none (a Structure that is a comment, formatting never kept)
             if: field = Printer\field\comment || field = Printer\field\skip
                 return: 0
+            # a Mix mark is an ordinary node with the sign of Mix, and base code passes it over like a comment (the author; grammar 2.8.1 keeps the marks among the fields)
+            if: field = Printer\field\mark || field = Printer\field\string_mark || field = Printer\field\disabled_mark
+                return: 0
             if: field != Printer\field\frame || name = 0
                 state\wanted := name
                 if: field = Printer\field\square || field = Printer\field\disabled_square
@@ -2171,6 +2193,260 @@ Walk:
                 return: 2
             return: 0
     ---
+    # THE PLACES OF AN OWNER THAT A GROUP BELOW IT NEEDS. A place of an owner is a hidden formal of a group below it (the lexical frame of the owner: its DATA is filled by the actuals of the caller, so the place is
+    # no place of the graph). «Операция получает те значения, которые действительно требуются её контракту» (html/LMX_semantics.ru.md:558): a group needs a place only where a method of it names the place,
+    # or names a group or a method (below the same owner, found as the walk finds it, by the levels of its Structure) that needs it; every other group takes no formal for it, so that a method of it has the one
+    # TYPE its signature says and its address is an ordinary function. The names of the cells are read once for each Structure met; the table lives in the state of the walk (needs) and is given back with it
+    state_owner_to_int:
+        state :@WalkState
+        owner :@KernelLmx
+        group :@KernelLmx
+        place :@KernelLmx
+        return: int
+        # 1 where the group needs the place of the owner called place (or where that cannot be told), 0 where it does not
+        needed:
+            if: state\flat = 0 || owner = 0 || group = 0 || place = 0
+                return: 1
+            if: state\needs = 0
+                state\needs := (cast: (@NeedTable) Memory\count_size\allocate(256U sizeof(NeedTable)))
+                state\need_count := 0U
+                if: state\needs = 0
+                    return: 1
+            table :@NeedTable 0
+            at :size_t 0U
+            while: at < state\need_count && table = 0
+                entry :@NeedTable (state\needs + at)
+                if: (cast: (@byte) entry\owner) = (cast: (@byte) owner)
+                    table := entry
+                at := at + 1U
+            if: table = 0
+                if: state\need_count >= 256U
+                    return: 1
+                table := state\needs + state\need_count
+                state\need_count := state\need_count + 1U
+                table\owner := owner
+                # the places of the owner, by name: the walk keeps its own want_* cells for the place being asked about
+                kept_name :@KernelLmx state\want_name
+                kept_cell :@@ state\want_cell
+                kept_required :int state\want_required
+                kept_const :int state\want_const
+                kept_head :@KernelLmx state\want_head
+                kept_levels :size_t state\want_levels
+                kept_at :size_t state\want_at
+                kept_on :int state\want_on
+                if: Walk\state_table_to_int\open(state table) != 0
+                    table\overflow := 1
+                    Walk\state_form_to_int\note(state "need_table_places")
+                state\want_name := kept_name
+                state\want_cell := kept_cell
+                state\want_required := kept_required
+                state\want_const := kept_const
+                state\want_head := kept_head
+                state\want_levels := kept_levels
+                state\want_at := kept_at
+                state\want_on := kept_on
+            if: table\overflow != 0
+                return: 1
+            place_at :size_t 0U
+            while: place_at < table\place_count && (cast: (@byte) table\places[place_at]) != (cast: (@byte) place)
+                place_at := place_at + 1U
+            if: place_at >= table\place_count
+                return: 1
+            node_at :size_t 0U
+            while: node_at < table\node_count && (cast: (@byte) table\nodes[node_at]) != (cast: (@byte) group)
+                node_at := node_at + 1U
+            if: node_at >= table\node_count
+                if: table\node_count >= 255U
+                    table\overflow := 1
+                    Walk\state_form_to_int\note(state "need_table_nodes")
+                    return: 1
+                table\nodes[node_at] := (cast: (@) group)
+                table\node_count := table\node_count + 1U
+            if: ((table\flags[node_at]) & 2) = 0
+                if: Walk\state_table_to_int\close(state table node_at) != 0
+                    table\overflow := 1
+                    Walk\state_form_to_int\note(state "need_table_closure")
+                    return: 1
+            return: (cast: (int) (((table\closure[node_at]) >> place_at) & (cast: (size_t) 1U)))
+    ---
+    state_table_to_int:
+        state :@WalkState
+        table :@NeedTable
+        node_at :size_t
+        return: int
+        # the arrays of the table and the names of the owner's places. 0 where it is made, 1 where it cannot be (more than 63 places, memory short)
+        open:
+            arena :@KernelArena state\arena
+            owner :@KernelLmx table\owner
+            table\places := (cast: (@@) Memory\count_size\allocate(64U sizeof(size_t)))
+            table\nodes := (cast: (@@) Memory\count_size\allocate(256U sizeof(size_t)))
+            table\masks := (cast: (@size_t) Memory\count_size\allocate(256U sizeof(size_t)))
+            table\closure := (cast: (@size_t) Memory\count_size\allocate(256U sizeof(size_t)))
+            table\flags := (cast: (@char) Memory\count_size\allocate(256U 1U))
+            table\edges := (cast: (@char) Memory\count_size\allocate(65536U 1U))
+            if: table\places = 0 || table\nodes = 0 || table\masks = 0 || table\closure = 0 || table\flags = 0 || table\edges = 0
+                return: 1
+            index :size_t 0U
+            while: index < 64U
+                state\want_name := 0
+                state\want_on := 1
+                state\want_at := index
+                total :size_t 0U
+                Walk\state_container_cell_size_to_int\before(state owner 0 @total)
+                state\want_on := 0
+                if: state\want_name = 0
+                    break
+                if: index >= 63U
+                    return: 1
+                table\places[index] := (cast: (@) state\want_name)
+                table\place_count := index + 1U
+                index := index + 1U
+            return: 0
+        # the names of the cells of the node at node_at, at any depth: a place of the owner sets its bit, a Structure that a name finds (by the levels from the node up to the owner) that is no part of the node
+        # makes an edge to it; the node is read once. 0 where it is read, 1 where it cannot be (more than 255 nodes, a body deeper than 255 levels, memory short)
+        scan:
+            arena :@KernelArena state\arena
+            owner :@KernelLmx table\owner
+            node :@KernelLmx (cast: (@KernelLmx) table\nodes[node_at])
+            table\flags[node_at] := (table\flags[node_at]) | 1
+            stack :@@ (cast: (@@) Memory\count_size\allocate(256U sizeof(size_t)))
+            positions :@size_t (cast: (@size_t) Memory\count_size\allocate(256U sizeof(size_t)))
+            if: stack = 0 || positions = 0
+                Memory\address\free(stack)
+                Memory\address\free(positions)
+                return: 1
+            kept_named :int state\named
+            failed :int 0
+            path_node :@KernelLmx 0
+            depth :size_t 1U
+            stack[0] := (cast: (@) node)
+            positions[0] := 0U
+            while: failed = 0 && depth > 0U
+                cells_node :@KernelLmx (cast: (@KernelLmx) stack[depth - 1U])
+                position :size_t positions[depth - 1U]
+                if: position >= length(cells_node)
+                    depth := depth - 1U
+                    continue
+                positions[depth - 1U] := position + 1U
+                cells :@@ (cast: (@@) cells_node\storage)
+                here :@@ cells + position
+                cell_name :@KernelLmx Names\arena_slot\lookup(arena here)
+                if: cell_name != 0 && length(cell_name) != 0U
+                    chars :@char (cast: (@char) cell_name\storage)
+                    size :size_t length(cell_name)
+                    start :size_t 0U
+                    while: failed = 0 && start < size
+                        first :char chars[start]
+                        if: !((first >= 'a' && first <= 'z') || (first >= 'A' && first <= 'Z') || (first >= '0' && first <= '9') || first = '_')
+                            start := start + 1U
+                            continue
+                        stop :size_t start
+                        while: stop < size && ((chars[stop] >= 'a' && chars[stop] <= 'z') || (chars[stop] >= 'A' && chars[stop] <= 'Z') || (chars[stop] >= '0' && chars[stop] <= '9') || chars[stop] = '_')
+                            stop := stop + 1U
+                        word :@KernelLmx Names\arena_bytes_count\intern(arena chars + start stop - start)
+                        if: word != 0
+                            place_at :size_t 0U
+                            while: place_at < table\place_count
+                                if: (cast: (@byte) table\places[place_at]) = (cast: (@byte) word)
+                                    table\masks[node_at] := table\masks[node_at] | ((cast: (size_t) 1U) << place_at)
+                                place_at := place_at + 1U
+                            # the Structure that the word names, as the walk finds the steps of a path: the first word by the levels from the node up to the root, each word after a `\` in the Structure the one before found
+                            found :@KernelLmx 0
+                            if: start > 0U && chars[start - 1U] = '\\' && path_node != 0
+                                found := Walk\state_holder_name_to_ref_lmx\level(state path_node word)
+                            else:
+                                level_node :@KernelLmx node
+                                while: found = 0 && level_node != 0
+                                    found := Walk\state_holder_name_to_ref_lmx\level(state level_node word)
+                                    level_node := level_node\parent
+                            path_node := found
+                            # a Structure below the owner that is no part of the node is a node it names, and so is the group that holds it (a method is named by its group's header)
+                            step :int 0
+                            while: found != 0 && step < 2
+                                below :int 0
+                                inside :int 0
+                                above :@KernelLmx found
+                                while: above != 0 && above != owner
+                                    if: (cast: (@byte) above) = (cast: (@byte) node)
+                                        inside := 1
+                                    above := above\parent
+                                if: above != 0
+                                    below := 1
+                                # a method that stands in the owner itself (not a group of it, which holds a method of its own) takes the places of the owner as the formals of its signature, and the call passes every one of them: the caller needs them all
+                                is_group :int 0
+                                if: step = 0 && below != 0 && inside = 0 && found\parent != 0 && (cast: (@byte) found\parent) = (cast: (@byte) owner)
+                                    found_cells :@@ (cast: (@@) found\storage)
+                                    found_at :size_t 0U
+                                    while: found_at < length(found) && is_group = 0
+                                        if: Unit\state_slot_to_int\method(state found_cells + found_at) != 0
+                                            is_group := 1
+                                        found_at := found_at + 1U
+                                if: step = 0 && below != 0 && inside = 0 && found\parent != 0 && (cast: (@byte) found\parent) = (cast: (@byte) owner) && is_group = 0
+                                    table\masks[node_at] := table\masks[node_at] | (((cast: (size_t) 1U) << table\place_count) - (cast: (size_t) 1U))
+                                if: below != 0 && inside = 0 && (cast: (@byte) found) != (cast: (@byte) owner)
+                                    target :size_t 0U
+                                    while: target < table\node_count && (cast: (@byte) table\nodes[target]) != (cast: (@byte) found)
+                                        target := target + 1U
+                                    if: target >= table\node_count
+                                        if: table\node_count >= 255U
+                                            failed := 1
+                                        else:
+                                            table\nodes[target] := (cast: (@) found)
+                                            table\node_count := table\node_count + 1U
+                                    if: failed = 0
+                                        table\edges[node_at * 256U + target] := 1
+                                found := found\parent
+                                step := step + 1
+                        start := stop
+                field :int Printer\arena_place\field(arena here)
+                if: field = Printer\field\frame || field = Printer\field\group || field = Printer\field\square || field = Printer\field\declaration || field = Printer\field\disabled_group || field = Printer\field\disabled_square
+                    if: depth >= 255U
+                        failed := 1
+                    else:
+                        stack[depth] := (cast: (@) here@)
+                        positions[depth] := 0U
+                        depth := depth + 1U
+            state\named := kept_named
+            Memory\address\free(stack)
+            Memory\address\free(positions)
+            return: failed
+        # the places that the node at node_at needs together with every node it names, at any distance: the nodes are read as they are met. 0 where it is made, 1 where it cannot be
+        close:
+            queue :@size_t (cast: (@size_t) Memory\count_size\allocate(256U sizeof(size_t)))
+            seen :@char (cast: (@char) Memory\count_size\allocate(256U 1U))
+            if: queue = 0 || seen = 0
+                Memory\address\free(queue)
+                Memory\address\free(seen)
+                return: 1
+            gathered :size_t 0U
+            failed :int 0
+            head :size_t 0U
+            tail :size_t 1U
+            queue[0] := node_at
+            seen[node_at] := 1
+            while: failed = 0 && head < tail
+                current :size_t queue[head]
+                head := head + 1U
+                if: ((table\flags[current]) & 1) = 0
+                    if: Walk\state_table_to_int\scan(state table current) != 0
+                        failed := 1
+                if: failed = 0
+                    gathered := gathered | table\masks[current]
+                    target :size_t 0U
+                    while: target < table\node_count
+                        if: table\edges[current * 256U + target] != 0 && seen[target] = 0
+                            seen[target] := 1
+                            queue[tail] := target
+                            tail := tail + 1U
+                        target := target + 1U
+            Memory\address\free(queue)
+            Memory\address\free(seen)
+            if: failed != 0
+                return: 1
+            table\closure[node_at] := gathered
+            table\flags[node_at] := (table\flags[node_at]) | 2
+            return: 0
+    ---
     state_holder_up_text_to_int:
         state :@WalkState
         holder :@KernelLmx
@@ -2191,7 +2467,7 @@ Walk:
                 state\want_on := 0
                 if: state\want_name = 0
                     break
-                if: Walk\state_shadow_to_int\between(state holder up state\want_name) = 0
+                if: Walk\state_shadow_to_int\between(state holder up state\want_name) = 0 && Walk\state_owner_to_int\needed(state up holder state\want_name) != 0
                     LowerOut\text_count_to_int\spaces(text indent)
                     if: LowerOut\text_word_to_int\add(text "lm_") != 0 || LowerOut\text_lmx_to_int\add(text state\want_name) != 0 || LowerOut\text_word_to_int\add(text " :@") != 0
                         return: 2
@@ -2905,17 +3181,24 @@ Walk:
         # a call of a C function through a door, `c.calloc(count size)`: «`c.name` selects a foreign C symbol; its adapter defines arguments, result, and ownership» (L2 specification), so the TYPE of the
         # result is the adapter's and not the walk's: none, and the actuals are walked
         foreign:
+            arena :@KernelArena state\arena
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
             actuals :@@ (cast: (@@) holder\storage)
             if: state\top + length(holder) > state\room
                 return: Walk\state_form_to_int\note(state "depth")
             outcome :int 0
             i :size_t 0U
+            walked :size_t 0U
             while: outcome = 0 && i < length(holder)
+                # a Mix mark inside a string belongs to the string that stands before it and remains in its text (grammar 2.8.3): base code passes it over, the string is one literal of its whole value
+                if: (Printer\arena_place\field(arena actuals + i) = Printer\field\mark || Printer\arena_place\field(arena actuals + i) = Printer\field\string_mark || Printer\arena_place\field(arena actuals + i) = Printer\field\disabled_mark)
+                    i := i + 1U
+                    continue
                 shown :@WalkType Walk\state_to_ref_type\cell(state)
                 outcome := Walk\state_slot_out_to_int\type(state actuals + i shown)
                 i := i + 1U
-            state\top := state\top - i
+                walked := walked + 1U
+            state\top := state\top - walked
             if: outcome != 0
                 return: outcome
             out\sort := Operations\sorts\value
@@ -3044,14 +3327,20 @@ Walk:
                     owner_above :@KernelLmx named_method\parent\parent
                     hidden_places :int 0
                     while: owner_above != 0 && owner_above\parent != 0 && hidden_places = 0
-                        state\want_name := 0
-                        state\want_on := 1
-                        state\want_at := 0U
-                        probe_total :size_t 0U
-                        Walk\state_container_cell_size_to_int\before(state owner_above 0 @probe_total)
-                        state\want_on := 0
-                        if: state\want_name != 0
-                            hidden_places := 1
+                        # a place of an owner above is a hidden formal of the group only where a method of the group needs it (Walk state_owner_to_int needed): the address of a method that needs none is an ordinary function
+                        probe_index :size_t 0U
+                        while: hidden_places = 0
+                            state\want_name := 0
+                            state\want_on := 1
+                            state\want_at := probe_index
+                            probe_total :size_t 0U
+                            Walk\state_container_cell_size_to_int\before(state owner_above 0 @probe_total)
+                            state\want_on := 0
+                            if: state\want_name = 0
+                                break
+                            if: Walk\state_shadow_to_int\between(state named_method\parent owner_above state\want_name) = 0 && Walk\state_owner_to_int\needed(state owner_above named_method\parent state\want_name) != 0
+                                hidden_places := 1
+                            probe_index := probe_index + 1U
                         owner_above := owner_above\parent
                     if: hidden_places != 0
                         outcome := Walk\state_form_to_int\note(state "method_ref_hidden")
@@ -4115,7 +4404,7 @@ Walk:
             marks :size_t 0U
             while: outcome = 0 && i < length(invoked)
                 # a Mix mark inside a string belongs to the string that stands before it (grammar 2.8.3): it is no actual
-                if: Printer\arena_place\field(arena actuals + i) = Printer\field\string_mark
+                if: (Printer\arena_place\field(arena actuals + i) = Printer\field\mark || Printer\arena_place\field(arena actuals + i) = Printer\field\string_mark || Printer\arena_place\field(arena actuals + i) = Printer\field\disabled_mark)
                     marks := marks + 1U
                     i := i + 1U
                     continue
@@ -4610,8 +4899,13 @@ Walk:
                     if: LowerOut\text_lmx_to_int\add(text name) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                         return: 2
             at :size_t 0U
+            emitted :size_t 0U
             while: at < length(holder)
-                if: at != 0U
+                # a Mix mark among the operands is passed over (the author: marks are ordinary nodes with the sign of Mix, and base code passes them over; grammar 2.8.1, 2.8.3)
+                if: Printer\arena_place\field(arena operands + at) = Printer\field\mark || Printer\arena_place\field(arena operands + at) = Printer\field\string_mark || Printer\arena_place\field(arena operands + at) = Printer\field\disabled_mark
+                    at := at + 1U
+                    continue
+                if: emitted != 0U
                     if: Walk\lmx_text_to_int\among(name "cast") != 0
                         if: LowerOut\text_char_to_int\put(text ' ') != 0
                             return: 2
@@ -4642,6 +4936,7 @@ Walk:
                             if: LowerOut\text_lmx_to_int\add(text door_word) != 0 || LowerOut\text_char_to_int\put(text ')') != 0
                                 return: 2
                             at := at + 1U
+                            emitted := emitted + 1U
                             continue
                     if: made = 0
                         if: length(wrapped) = 1U
@@ -4664,11 +4959,13 @@ Walk:
                     if: LowerOut\text_char_to_int\put(text ')') != 0
                         return: 2
                     at := at + 1U
+                    emitted := emitted + 1U
                     continue
                 part :int Walk\state_slot_text_to_int\node(state operands + at text)
                 if: part != 0
                     return: part
                 at := at + 1U
+                emitted := emitted + 1U
             if: LowerOut\text_char_to_int\put(text ')') != 0
                 return: 2
             return: 0
@@ -4936,7 +5233,7 @@ Walk:
             k :size_t 0U
             while: k < length(holder)
                 # a Mix mark inside a string stands after the literal as a cell of its own and belongs to that string (grammar 2.8.3): it is no actual
-                if: Printer\arena_place\field(arena actuals + k) = Printer\field\string_mark
+                if: (Printer\arena_place\field(arena actuals + k) = Printer\field\mark || Printer\arena_place\field(arena actuals + k) = Printer\field\string_mark || Printer\arena_place\field(arena actuals + k) = Printer\field\disabled_mark)
                     k := k + 1U
                     continue
                 labelled_actual :int 0
@@ -5264,6 +5561,10 @@ Walk:
                         break
                     # a place that a nearer declaration of the same name shadows is no hidden formal (Unit hidden_lines leaves it out of the header the same way)
                     if: Walk\state_shadow_to_int\between(state state\callee\parent above state\want_name) != 0
+                        index := index + 1U
+                        continue
+                    # a place that the group of the callee does not need is no hidden formal of it (Walk state_owner_to_int needed): the header gives it none and the call passes none
+                    if: Walk\state_owner_to_int\needed(state above state\callee\parent state\want_name) = 0
                         index := index + 1U
                         continue
                     if: passed != 0U && LowerOut\text_word_to_int\add(text ", ") != 0

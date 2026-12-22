@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+fold_bits	fold_bits.lm2	FoldBitsCheck\run	0	the literal operations with negative operands against the same operations at run time in the compiled C (fold_bits.py)

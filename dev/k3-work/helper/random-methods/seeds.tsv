@@ -1,0 +1,3 @@
+# case	test file	entry	expected exit	note
+interpreter_random_s2	interpreter_random_s2.lm2	InterpreterRandomCheck2\run	0	seed 2, ten methods, the same three values and the control
+interpreter_random_s3	interpreter_random_s3.lm2	InterpreterRandomCheck3\run	0	seed 3, ten methods, the same three values and the control

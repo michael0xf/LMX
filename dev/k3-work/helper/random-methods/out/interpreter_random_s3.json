@@ -1,0 +1,197 @@
+{
+ "seed": 3,
+ "module": "InterpreterRandomCheck3",
+ "count": 10,
+ "methods": [
+  {
+   "name": "RandS3Method01",
+   "text": "p :int y\n        q :int ((-1) | (y % 5))\n        r :int (-5)\n        c1 :int 0\n        c2 :int 0\n        c1 := 0\n        while: c1 < 4\n            c1++\n            c2 := 0\n            while: c2 < 1\n                c2++\n                continue\n        p -= (r && y)\n        if: y\n            return: ((r | p) = (1 > 9))\n        if: (-5)\n            if: ((y + q) & (3 | 1))\n                return: ((y | 0) - (1 / 4))\n        else:\n            q := ((y % 4) | (q * 1))\n        return: 5",
+   "inputs": [
+    [
+     2,
+     2
+    ],
+    [
+     -1,
+     6
+    ]
+   ],
+   "values": [
+    0,
+    0
+   ],
+   "control_first_input": false
+  },
+  {
+   "name": "RandS3Method02",
+   "text": "p :int x\n        q :int ((y / 6) | ((-5) + x))\n        r :int (-1)\n        r -= ((-2) % 5)\n        if: (-(x * y))\n            return: ((y | r) * (r & q))\n        p := ((q >= 7) | (0 <= y))\n        r := ((-(-4)) % 6)\n        return: ((-6) & ((-8) || y))",
+   "inputs": [
+    [
+     -6,
+     8
+    ],
+    [
+     -6,
+     -4
+    ]
+   ],
+   "values": [
+    9,
+    -3
+   ],
+   "control_first_input": false
+  },
+  {
+   "name": "RandS3Method03",
+   "text": "p :int x\n        q :int (-(y * y))\n        r :int (-9)\n        if: q\n            return: ((q / 6) | (r && q))\n        if: (-(4 ^ q))\n            return: ((q ^ y) && ((-1) | x))\n        r := ((6 | q) <= x)\n        return: ((0 / 6) != (x / 6))",
+   "inputs": [
+    [
+     -8,
+     8
+    ],
+    [
+     1,
+     9
+    ]
+   ],
+   "values": [
+    -9,
+    -13
+   ],
+   "control_first_input": false
+  },
+  {
+   "name": "RandS3Method04",
+   "text": "p :int x\n        q :int ((3 && y) && (7 | (-5)))\n        r :int 3\n        q := ((r - y) & (r && p))\n        q := q\n        r := ((r >= x) > (y < (-7)))\n        q := p\n        return: (-8)",
+   "inputs": [
+    [
+     -1,
+     -4
+    ],
+    [
+     -8,
+     1
+    ]
+   ],
+   "values": [
+    -8,
+    -8
+   ],
+   "control_first_input": false
+  },
+  {
+   "name": "RandS3Method05",
+   "text": "p :int x\n        q :int y\n        r :int (-8)\n        c1 :int 0\n        --r\n        q := ((p | q) ^ (-1))\n        r := ((p = 8) = (9 + (-5)))\n        r := ((y & p) / 3)\n        c1 := 0\n        while: c1 < 1\n            c1++\n            continue\n        return: (q & (3 != x))",
+   "inputs": [
+    [
+     2,
+     6
+    ],
+    [
+     -6,
+     -5
+    ]
+   ],
+   "values": [
+    1,
+    0
+   ],
+   "control_first_input": false
+  },
+  {
+   "name": "RandS3Method06",
+   "text": "p :int ((y ^ 3) / 7)\n        q :int 3\n        r :int (-3)\n        c1 :int 0\n        if: (-8)\n            if: ((0 | 7) || (y || (-9)))\n                return: (-2)\n        else:\n            r := 5\n            q := ((-y) + (p * (-5)))\n        c1 := 0\n        while: c1 < 3\n            c1++\n            p := ((q > 8) + (q + q))\n        r := ((p - q) * (q / 6))\n        p := 5\n        return: (-q)",
+   "inputs": [
+    [
+     -8,
+     -8
+    ],
+    [
+     -2,
+     3
+    ]
+   ],
+   "values": [
+    -2,
+    -2
+   ],
+   "control_first_input": false
+  },
+  {
+   "name": "RandS3Method07",
+   "text": "p :int x\n        q :int x\n        r :int (-4)\n        c1 :int 0\n        c2 :int 0\n        c1 := 0\n        while: c1 < 3\n            c1++\n            if: 6\n                q := ((x * (-7)) | (-x))\n                r := r\n        q -= (-r)\n        c2 := 0\n        while: c2 < 4\n            c2++\n            p := ((q && 8) % 4)\n        q := ((3 ^ (-8)) ^ (-9))\n        if: (-6)\n            return: ((2 ^ y) < (q | y))\n        return: y",
+   "inputs": [
+    [
+     -5,
+     9
+    ],
+    [
+     -9,
+     -6
+    ]
+   ],
+   "values": [
+    1,
+    1
+   ],
+   "control_first_input": false
+  },
+  {
+   "name": "RandS3Method08",
+   "text": "p :int (-2)\n        q :int ((x || x) | (y * x))\n        r :int 6\n        --r\n        if: (q & (x - 2))\n            return: ((-8) - (y - 5))\n        r := ((r && 0) | (-(-9)))\n        if: (q + (q = q))\n            return: ((4 != q) ^ (q * p))\n        if: ((-5) < (q / 4))\n            return: ((8 * 5) < (1 && q))\n        return: (-4)",
+   "inputs": [
+    [
+     9,
+     -2
+    ],
+    [
+     -5,
+     4
+    ]
+   ],
+   "values": [
+    -1,
+    -7
+   ],
+   "control_first_input": false
+  },
+  {
+   "name": "RandS3Method09",
+   "text": "p :int (y * (y || x))\n        q :int (-(-6))\n        r :int 4\n        --q\n        r++\n        if: (q - (p - 6))\n            if: ((y - y) & (x + y))\n                p := ((p - x) + (p || q))\n                q := ((q - (-7)) != ((-6) <= (-9)))\n        else:\n            if: 8\n                return: 4\n        q := ((q & p) * (0 >= (-4)))\n        p -= (y + x)\n        return: q",
+   "inputs": [
+    [
+     9,
+     2
+    ],
+    [
+     7,
+     -1
+    ]
+   ],
+   "values": [
+    0,
+    5
+   ],
+   "control_first_input": false
+  },
+  {
+   "name": "RandS3Method10",
+   "text": "p :int y\n        q :int ((2 * 1) & ((-2) + 1))\n        r :int (-2)\n        --q\n        q := ((-r) || (x & y))\n        q := (p != (y <= x))\n        r += p\n        p++\n        return: 1",
+   "inputs": [
+    [
+     8,
+     5
+    ],
+    [
+     2,
+     -3
+    ]
+   ],
+   "values": [
+    1,
+    1
+   ],
+   "control_first_input": true
+  }
+ ]
+}

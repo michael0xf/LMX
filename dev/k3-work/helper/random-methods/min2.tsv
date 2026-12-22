@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_min2	interpreter_min2.lm2	InterpreterMinCheck2\run	0	the short bitwise forms with negative operands and their positive controls (min_cases2)

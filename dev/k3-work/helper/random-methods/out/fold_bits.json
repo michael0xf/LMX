@@ -1,0 +1,761 @@
+{
+ "module": "FoldBitsCheck",
+ "cases": [
+  {
+   "group": "BitsG001",
+   "literal": "((-7) & (-7))",
+   "op": "&",
+   "a": -7,
+   "b": -7,
+   "python_value": -7,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG002",
+   "literal": "((-7) & (-1))",
+   "op": "&",
+   "a": -7,
+   "b": -1,
+   "python_value": -7,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG003",
+   "literal": "((-7) & 0)",
+   "op": "&",
+   "a": -7,
+   "b": 0,
+   "python_value": 0,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG004",
+   "literal": "((-7) & 3)",
+   "op": "&",
+   "a": -7,
+   "b": 3,
+   "python_value": 1,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG005",
+   "literal": "((-1) & (-7))",
+   "op": "&",
+   "a": -1,
+   "b": -7,
+   "python_value": -7,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG006",
+   "literal": "((-1) & (-1))",
+   "op": "&",
+   "a": -1,
+   "b": -1,
+   "python_value": -1,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG007",
+   "literal": "((-1) & 0)",
+   "op": "&",
+   "a": -1,
+   "b": 0,
+   "python_value": 0,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG008",
+   "literal": "((-1) & 3)",
+   "op": "&",
+   "a": -1,
+   "b": 3,
+   "python_value": 3,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG009",
+   "literal": "(0 & (-7))",
+   "op": "&",
+   "a": 0,
+   "b": -7,
+   "python_value": 0,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG010",
+   "literal": "(0 & (-1))",
+   "op": "&",
+   "a": 0,
+   "b": -1,
+   "python_value": 0,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG011",
+   "literal": "(0 & 0)",
+   "op": "&",
+   "a": 0,
+   "b": 0,
+   "python_value": 0,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG012",
+   "literal": "(0 & 3)",
+   "op": "&",
+   "a": 0,
+   "b": 3,
+   "python_value": 0,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG013",
+   "literal": "(3 & (-7))",
+   "op": "&",
+   "a": 3,
+   "b": -7,
+   "python_value": 1,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG014",
+   "literal": "(3 & (-1))",
+   "op": "&",
+   "a": 3,
+   "b": -1,
+   "python_value": 3,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG015",
+   "literal": "(3 & 0)",
+   "op": "&",
+   "a": 3,
+   "b": 0,
+   "python_value": 0,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG016",
+   "literal": "(3 & 3)",
+   "op": "&",
+   "a": 3,
+   "b": 3,
+   "python_value": 3,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG017",
+   "literal": "((-7) | (-7))",
+   "op": "|",
+   "a": -7,
+   "b": -7,
+   "python_value": -7,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG018",
+   "literal": "((-7) | (-1))",
+   "op": "|",
+   "a": -7,
+   "b": -1,
+   "python_value": -1,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG019",
+   "literal": "((-7) | 0)",
+   "op": "|",
+   "a": -7,
+   "b": 0,
+   "python_value": -7,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG020",
+   "literal": "((-7) | 3)",
+   "op": "|",
+   "a": -7,
+   "b": 3,
+   "python_value": -5,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG021",
+   "literal": "((-1) | (-7))",
+   "op": "|",
+   "a": -1,
+   "b": -7,
+   "python_value": -1,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG022",
+   "literal": "((-1) | (-1))",
+   "op": "|",
+   "a": -1,
+   "b": -1,
+   "python_value": -1,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG023",
+   "literal": "((-1) | 0)",
+   "op": "|",
+   "a": -1,
+   "b": 0,
+   "python_value": -1,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG024",
+   "literal": "((-1) | 3)",
+   "op": "|",
+   "a": -1,
+   "b": 3,
+   "python_value": -1,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG025",
+   "literal": "(0 | (-7))",
+   "op": "|",
+   "a": 0,
+   "b": -7,
+   "python_value": -7,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG026",
+   "literal": "(0 | (-1))",
+   "op": "|",
+   "a": 0,
+   "b": -1,
+   "python_value": -1,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG027",
+   "literal": "(0 | 0)",
+   "op": "|",
+   "a": 0,
+   "b": 0,
+   "python_value": 0,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG028",
+   "literal": "(0 | 3)",
+   "op": "|",
+   "a": 0,
+   "b": 3,
+   "python_value": 3,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG029",
+   "literal": "(3 | (-7))",
+   "op": "|",
+   "a": 3,
+   "b": -7,
+   "python_value": -5,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG030",
+   "literal": "(3 | (-1))",
+   "op": "|",
+   "a": 3,
+   "b": -1,
+   "python_value": -1,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG031",
+   "literal": "(3 | 0)",
+   "op": "|",
+   "a": 3,
+   "b": 0,
+   "python_value": 3,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG032",
+   "literal": "(3 | 3)",
+   "op": "|",
+   "a": 3,
+   "b": 3,
+   "python_value": 3,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG033",
+   "literal": "((-7) ^ (-7))",
+   "op": "^",
+   "a": -7,
+   "b": -7,
+   "python_value": 0,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG034",
+   "literal": "((-7) ^ (-1))",
+   "op": "^",
+   "a": -7,
+   "b": -1,
+   "python_value": 6,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG035",
+   "literal": "((-7) ^ 0)",
+   "op": "^",
+   "a": -7,
+   "b": 0,
+   "python_value": -7,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG036",
+   "literal": "((-7) ^ 3)",
+   "op": "^",
+   "a": -7,
+   "b": 3,
+   "python_value": -6,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG037",
+   "literal": "((-1) ^ (-7))",
+   "op": "^",
+   "a": -1,
+   "b": -7,
+   "python_value": 6,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG038",
+   "literal": "((-1) ^ (-1))",
+   "op": "^",
+   "a": -1,
+   "b": -1,
+   "python_value": 0,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG039",
+   "literal": "((-1) ^ 0)",
+   "op": "^",
+   "a": -1,
+   "b": 0,
+   "python_value": -1,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG040",
+   "literal": "((-1) ^ 3)",
+   "op": "^",
+   "a": -1,
+   "b": 3,
+   "python_value": -4,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG041",
+   "literal": "(0 ^ (-7))",
+   "op": "^",
+   "a": 0,
+   "b": -7,
+   "python_value": -7,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG042",
+   "literal": "(0 ^ (-1))",
+   "op": "^",
+   "a": 0,
+   "b": -1,
+   "python_value": -1,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG043",
+   "literal": "(0 ^ 0)",
+   "op": "^",
+   "a": 0,
+   "b": 0,
+   "python_value": 0,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG044",
+   "literal": "(0 ^ 3)",
+   "op": "^",
+   "a": 0,
+   "b": 3,
+   "python_value": 3,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG045",
+   "literal": "(3 ^ (-7))",
+   "op": "^",
+   "a": 3,
+   "b": -7,
+   "python_value": -6,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG046",
+   "literal": "(3 ^ (-1))",
+   "op": "^",
+   "a": 3,
+   "b": -1,
+   "python_value": -4,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG047",
+   "literal": "(3 ^ 0)",
+   "op": "^",
+   "a": 3,
+   "b": 0,
+   "python_value": 3,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG048",
+   "literal": "(3 ^ 3)",
+   "op": "^",
+   "a": 3,
+   "b": 3,
+   "python_value": 0,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG049",
+   "literal": "((-7) << (-7))",
+   "op": "<<",
+   "a": -7,
+   "b": -7,
+   "python_value": null,
+   "undefined_in_c": true
+  },
+  {
+   "group": "BitsG050",
+   "literal": "((-7) << (-1))",
+   "op": "<<",
+   "a": -7,
+   "b": -1,
+   "python_value": null,
+   "undefined_in_c": true
+  },
+  {
+   "group": "BitsG051",
+   "literal": "((-7) << 0)",
+   "op": "<<",
+   "a": -7,
+   "b": 0,
+   "python_value": -7,
+   "undefined_in_c": true
+  },
+  {
+   "group": "BitsG052",
+   "literal": "((-7) << 3)",
+   "op": "<<",
+   "a": -7,
+   "b": 3,
+   "python_value": -56,
+   "undefined_in_c": true
+  },
+  {
+   "group": "BitsG053",
+   "literal": "((-1) << (-7))",
+   "op": "<<",
+   "a": -1,
+   "b": -7,
+   "python_value": null,
+   "undefined_in_c": true
+  },
+  {
+   "group": "BitsG054",
+   "literal": "((-1) << (-1))",
+   "op": "<<",
+   "a": -1,
+   "b": -1,
+   "python_value": null,
+   "undefined_in_c": true
+  },
+  {
+   "group": "BitsG055",
+   "literal": "((-1) << 0)",
+   "op": "<<",
+   "a": -1,
+   "b": 0,
+   "python_value": -1,
+   "undefined_in_c": true
+  },
+  {
+   "group": "BitsG056",
+   "literal": "((-1) << 3)",
+   "op": "<<",
+   "a": -1,
+   "b": 3,
+   "python_value": -8,
+   "undefined_in_c": true
+  },
+  {
+   "group": "BitsG057",
+   "literal": "(0 << (-7))",
+   "op": "<<",
+   "a": 0,
+   "b": -7,
+   "python_value": null,
+   "undefined_in_c": true
+  },
+  {
+   "group": "BitsG058",
+   "literal": "(0 << (-1))",
+   "op": "<<",
+   "a": 0,
+   "b": -1,
+   "python_value": null,
+   "undefined_in_c": true
+  },
+  {
+   "group": "BitsG059",
+   "literal": "(0 << 0)",
+   "op": "<<",
+   "a": 0,
+   "b": 0,
+   "python_value": 0,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG060",
+   "literal": "(0 << 3)",
+   "op": "<<",
+   "a": 0,
+   "b": 3,
+   "python_value": 0,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG061",
+   "literal": "(3 << (-7))",
+   "op": "<<",
+   "a": 3,
+   "b": -7,
+   "python_value": null,
+   "undefined_in_c": true
+  },
+  {
+   "group": "BitsG062",
+   "literal": "(3 << (-1))",
+   "op": "<<",
+   "a": 3,
+   "b": -1,
+   "python_value": null,
+   "undefined_in_c": true
+  },
+  {
+   "group": "BitsG063",
+   "literal": "(3 << 0)",
+   "op": "<<",
+   "a": 3,
+   "b": 0,
+   "python_value": 3,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG064",
+   "literal": "(3 << 3)",
+   "op": "<<",
+   "a": 3,
+   "b": 3,
+   "python_value": 24,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG065",
+   "literal": "((-7) >> (-7))",
+   "op": ">>",
+   "a": -7,
+   "b": -7,
+   "python_value": null,
+   "undefined_in_c": true
+  },
+  {
+   "group": "BitsG066",
+   "literal": "((-7) >> (-1))",
+   "op": ">>",
+   "a": -7,
+   "b": -1,
+   "python_value": null,
+   "undefined_in_c": true
+  },
+  {
+   "group": "BitsG067",
+   "literal": "((-7) >> 0)",
+   "op": ">>",
+   "a": -7,
+   "b": 0,
+   "python_value": -7,
+   "undefined_in_c": true
+  },
+  {
+   "group": "BitsG068",
+   "literal": "((-7) >> 3)",
+   "op": ">>",
+   "a": -7,
+   "b": 3,
+   "python_value": -1,
+   "undefined_in_c": true
+  },
+  {
+   "group": "BitsG069",
+   "literal": "((-1) >> (-7))",
+   "op": ">>",
+   "a": -1,
+   "b": -7,
+   "python_value": null,
+   "undefined_in_c": true
+  },
+  {
+   "group": "BitsG070",
+   "literal": "((-1) >> (-1))",
+   "op": ">>",
+   "a": -1,
+   "b": -1,
+   "python_value": null,
+   "undefined_in_c": true
+  },
+  {
+   "group": "BitsG071",
+   "literal": "((-1) >> 0)",
+   "op": ">>",
+   "a": -1,
+   "b": 0,
+   "python_value": -1,
+   "undefined_in_c": true
+  },
+  {
+   "group": "BitsG072",
+   "literal": "((-1) >> 3)",
+   "op": ">>",
+   "a": -1,
+   "b": 3,
+   "python_value": -1,
+   "undefined_in_c": true
+  },
+  {
+   "group": "BitsG073",
+   "literal": "(0 >> (-7))",
+   "op": ">>",
+   "a": 0,
+   "b": -7,
+   "python_value": null,
+   "undefined_in_c": true
+  },
+  {
+   "group": "BitsG074",
+   "literal": "(0 >> (-1))",
+   "op": ">>",
+   "a": 0,
+   "b": -1,
+   "python_value": null,
+   "undefined_in_c": true
+  },
+  {
+   "group": "BitsG075",
+   "literal": "(0 >> 0)",
+   "op": ">>",
+   "a": 0,
+   "b": 0,
+   "python_value": 0,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG076",
+   "literal": "(0 >> 3)",
+   "op": ">>",
+   "a": 0,
+   "b": 3,
+   "python_value": 0,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG077",
+   "literal": "(3 >> (-7))",
+   "op": ">>",
+   "a": 3,
+   "b": -7,
+   "python_value": null,
+   "undefined_in_c": true
+  },
+  {
+   "group": "BitsG078",
+   "literal": "(3 >> (-1))",
+   "op": ">>",
+   "a": 3,
+   "b": -1,
+   "python_value": null,
+   "undefined_in_c": true
+  },
+  {
+   "group": "BitsG079",
+   "literal": "(3 >> 0)",
+   "op": ">>",
+   "a": 3,
+   "b": 0,
+   "python_value": 3,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG080",
+   "literal": "(3 >> 3)",
+   "op": ">>",
+   "a": 3,
+   "b": 3,
+   "python_value": 0,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG081",
+   "literal": "(~(-7))",
+   "op": "~",
+   "a": -7,
+   "b": null,
+   "python_value": 6,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG082",
+   "literal": "(~(-1))",
+   "op": "~",
+   "a": -1,
+   "b": null,
+   "python_value": 0,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG083",
+   "literal": "(~0)",
+   "op": "~",
+   "a": 0,
+   "b": null,
+   "python_value": -1,
+   "undefined_in_c": false
+  },
+  {
+   "group": "BitsG084",
+   "literal": "(~3)",
+   "op": "~",
+   "a": 3,
+   "b": null,
+   "python_value": -4,
+   "undefined_in_c": false
+  }
+ ]
+}

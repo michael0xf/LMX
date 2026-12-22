@@ -959,7 +959,7 @@
       "target": "lmx-dev/kernel-draft/tests/printer.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/printer.lm2",
       "previousActiveSha256": "7698818fff92ca9322b42945346832f956759214e9cfcb4f7076ae142fbecd30",
-      "sha256": "2b410a98c2b24000998ea7d1101a44080c3b0626fa87a67db64187dc41be9112"
+      "sha256": "4255bce526c45660d9174e4b5e1d8acfc94bf6dd35be1029ed3ef3e562dd4722"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/repair_graph.lm2",
@@ -1978,7 +1978,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/printer.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/printer.lm2",
       "previousActiveSha256": "ef5591b0560a7ac92abc479027211f4f3abafeca811a6ba6008c7c5ae2bacfd3",
-      "sha256": "2b410a98c2b24000998ea7d1101a44080c3b0626fa87a67db64187dc41be9112"
+      "sha256": "4255bce526c45660d9174e4b5e1d8acfc94bf6dd35be1029ed3ef3e562dd4722"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/repair_graph.lm2",

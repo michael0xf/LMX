@@ -2562,60 +2562,67 @@ structure fields=1
     frame head="-" body=structure fields=1
       frame head="@" body=structure fields=1
         atom "y"
-== t13_07_quoted_text_after_colon 10 91 0
-s :"text"
+== t13_07_h_quoted_text_after_colon 13 138 0
+h: s :"text"
 structure fields=1
-  frame head="s" body=structure fields=2
-    atom ":"
-    atom ""text""
-== t13_08_empty_group_then_value 8 109 0
-f :() 1
+  frame head="h" body=structure fields=1
+    frame head="s" body=structure fields=2
+      atom ":"
+      atom ""text""
+== t13_08_h_empty_group_then_value 11 158 0
+h: f :() 1
 structure fields=1
-  frame head="f" body=structure fields=3
-    atom ":"
-    structure fields=0
-    atom "1"
-== t13_09_group_after_colon_holds_declaration_and_plus 21 265 0
-f :(a :int, b) a + b
+  frame head="h" body=structure fields=1
+    frame head="f" body=structure fields=3
+      atom ":"
+      structure fields=0
+      atom "1"
+== t13_09_h_group_after_colon_holds_declaration_and_plus 24 326 0
+h: f :(a :int, b) a + b
 structure fields=1
-  frame head="f" body=structure fields=3
-    atom ":"
-    structure fields=2
-      frame head="a" body=structure fields=2
-        atom ":"
-        atom "int"
-      atom "b"
-    frame head="+" body=structure fields=2
-      atom "a"
-      atom "b"
-== t13_10_index_head_before_group 8 76 0
-a[1](2)
-structure fields=1
-  frame head="a[1]" body=structure fields=1
-    atom "2"
-== t13_11_group_head_before_group 11 79 0
-(a + b)(1)
-structure fields=1
-  frame head="(a + b)" body=structure fields=1
-    atom "1"
-== t13_12_quoted_text_colon_value 12 104 0
-s :"text" 0
-structure fields=1
-  frame head="s" body=structure fields=3
-    atom ":"
-    atom ""text""
-    atom "0"
-== t13_13_path_type_with_square_step 13 240 0
-p :@a\\[b] 0
-structure fields=1
-  frame head="p" body=structure fields=3
-    atom ":"
-    frame head="\" body=structure fields=2
-      frame head="@" body=structure fields=1
-        atom "a"
-      Square structure fields=1
+  frame head="h" body=structure fields=1
+    frame head="f" body=structure fields=3
+      atom ":"
+      structure fields=2
+        frame head="a" body=structure fields=2
+          atom ":"
+          atom "int"
         atom "b"
-    atom "0"
+      frame head="+" body=structure fields=2
+        atom "a"
+        atom "b"
+== t13_10_h_index_head_before_group 11 121 0
+h: a[1](2)
+structure fields=1
+  frame head="h" body=structure fields=1
+    frame head="a[1]" body=structure fields=1
+      atom "2"
+== t13_11_h_group_head_before_group 14 124 0
+h: (a + b)(1)
+structure fields=1
+  frame head="h" body=structure fields=1
+    frame head="(a + b)" body=structure fields=1
+      atom "1"
+== t13_12_h_quoted_text_colon_value 15 153 0
+h: s :"text" 0
+structure fields=1
+  frame head="h" body=structure fields=1
+    frame head="s" body=structure fields=3
+      atom ":"
+      atom ""text""
+      atom "0"
+== t13_13_h_path_type_with_square_step 16 297 0
+h: p :@a\\[b] 0
+structure fields=1
+  frame head="h" body=structure fields=1
+    frame head="p" body=structure fields=3
+      atom ":"
+      frame head="\" body=structure fields=2
+        frame head="@" body=structure fields=1
+          atom "a"
+        Square structure fields=1
+          atom "b"
+      atom "0"
 == t13_14_postfix_at_then_colon 4 87 0
 p@:
 structure fields=2

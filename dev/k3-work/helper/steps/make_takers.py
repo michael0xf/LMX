@@ -125,14 +125,19 @@ def replace_in_method(walk, name, old, new, label):
     return walk[:start] + region.replace(old, new, 1) + walk[end:]
 
 
-def main():
-    pristine, out = sys.argv[1], sys.argv[2]
-    walk = load(pristine)
+def apply_takers(walk):
+    """The takers be, aliased and headed (step 2 of the record): the walk text with the three applied, each anchor once."""
     walk = replace_once(walk, OLD_FRAME, NEW_FRAME, 'be: frame branch of before')
     walk = replace_once(walk, ALIASED_CELL_OLD, ALIASED_CELL_NEW, 'aliased: the cell of the holder')
     walk = replace_once(walk, ALIASED_GIVEN_OLD, ALIASED_GIVEN_NEW, 'aliased: the given words')
     walk = replace_in_method(walk, 'headed', HEADED_OLD, HEADED_NEW, 'headed: the walk up the frames')
     walk = replace_in_method(walk, 'headed', HEADED_KIND_OLD, HEADED_KIND_NEW, 'headed: the kind of the head')
+    return walk
+
+
+def main():
+    pristine, out = sys.argv[1], sys.argv[2]
+    walk = apply_takers(load(pristine))
     with open(out, 'wb') as f:
         f.write(walk.encode('utf-8'))
     print('written: %s' % out)

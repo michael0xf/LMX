@@ -24,8 +24,8 @@
 # double; later halves and quarters only) and mixed TYPEs of long (its width depends on the host).
 #
 # The family of a conditional with locals (?: over locals) is switched by CONDITIONAL_LOCALS in gen\run below.
-# It is 0 in this version: the translator does not write a conditional with locals yet (sonnet). With 1, the generator
-# writes such pairs, and the translator refuses the program at the first one until sonnet's hash.
+# It is 1 in this version: the walk of sonnet's 83b49d989 writes a conditional with locals (walk.lm2 chosen, l1_emit_expr.lm2, l1_graph.lm2).
+# The shared tool writes it once it is built from that tree; until then the check is refused (exit 15: conditional q1).
 #
 # Undefined family, two kinds. EXACT (7): bare numbers beyond int are OPEN (LMX_semantics :181; fold.lm2): an operation of
 # them is computed exactly and the graph holds the value with the first TYPE that holds it; each one must give a single
@@ -49,7 +49,7 @@ FoldRandomGen:
         @size_t: nkind nop nleft nright ntype nvalue pool_type pool_value class_len class_list
         @ulonglong: nbound
         size_t: ncount := 0U, cur_class := 0U, pair_total := 60U, exact_total := 7U, kept_total := 8U
-        size_t: cond_gate := 0U
+        size_t: cond_gate := 1U
         run:
             state := seed
             obuf_room := 65536U
@@ -125,7 +125,7 @@ FoldRandomGen:
             emit\add("# Change the generator, run it through the shared tool, and commit this output: the translator reads only what is in git.")
             emit2\add("# Seed 88172645463325252 (xorshift64, the stream of parser_random). Valid pairs: ", pair_total, ", four forms each: LB, LU, EU, EB.")
             emit\add("# Families: classes M (int, uint), L (int, long, longlong), U (int, uint, ulonglong), S (int, longlong); one class per pair.")
-            emit2\add("# CONDITIONAL_LOCALS = ", cond_gate, " (0: the family ?: over locals is not written; 1: written, refused by the translator until sonnet's hash).")
+            emit2\add("# CONDITIONAL_LOCALS = ", cond_gate, " (0: the family ?: over locals is not written; 1: written; the shared tool writes it once it is built from sonnet's 83b49d989, until then the check is refused).")
             emit2\add("# Undefined family: ", exact_total, " bare numbers beyond int, each with its exact value (LMX_semantics :181).")
             emit2\add("# ", kept_total, " sources stay operations: a chosen TYPE (const or a suffix), or a value beyond 2^64 - 1 (LMX_semantics :190).")
             emit\add("#")
@@ -307,7 +307,7 @@ FoldRandomGen:
         make:
             @char: out := (cast: (@char) Memory\count_size\allocate(26U, 1U))
             ulonglong: rest := value
-            if: negative = 1
+            if: negative = 1 && value >= 9223372036854775808ULL
                 rest := 0ULL - value
             size_t: count := 1U
             ulonglong: probe := rest / 10ULL
@@ -315,7 +315,7 @@ FoldRandomGen:
                 count := count + 1U
                 probe := probe / 10ULL
             size_t: at := 0U
-            if: negative = 1
+            if: negative = 1 && value >= 9223372036854775808ULL
                 out[0] := (cast: (char) 45)
                 at := 1U
             size_t: k := count

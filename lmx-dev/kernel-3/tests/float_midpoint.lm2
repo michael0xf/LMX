@@ -1,0 +1,79 @@
+include: "<stddef.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# Memory\text_end_to_float\parse rounds once: a spelling on the middle of two neighbouring floats, just above and just below it,
+# at the top of the range and among the subnormals, decimal and hexadecimal. The platform of the run is Linux, whose strtof is
+# correctly rounded: the two answers are compared bit for bit. Returns the number of spellings that differ.
+FloatMidpointCheck:
+    import: @layout
+    return: int
+    same:
+        text :@char
+        return: int
+        run:
+            ours :float Memory\text_end_to_float\parse(text 0)
+            theirs :float c.strtof(text c.NULL)
+            if: c.memcmp(@ours @theirs sizeof(float)) != 0
+                Platform\text\line(text)
+                return: 1
+            return: 0
+        ---
+    all:
+        return: int
+        run:
+            wrong :int 0
+            wrong := wrong + FloatMidpointCheck\same\run("1.000000059604644775390625")
+            wrong := wrong + FloatMidpointCheck\same\run("1.0000000596046447753906250000000000000000000000000000001")
+            wrong := wrong + FloatMidpointCheck\same\run("1.00000005960464477539062417281933814316574881535346969700181626004853452371889943606220185756683349609375")
+            wrong := wrong + FloatMidpointCheck\same\run("1.000000178813934326171875")
+            wrong := wrong + FloatMidpointCheck\same\run("1.0000001788139343261718750000000000000000000000000000001")
+            wrong := wrong + FloatMidpointCheck\same\run("1.00000017881393432617187417281923953555259618887779323093115591176982537291451080818660557270050048828125")
+            wrong := wrong + FloatMidpointCheck\same\run("340282356779733661637539395458142568448")
+            wrong := wrong + FloatMidpointCheck\same\run("340282356779733661637539395458142568448.0000000000000000000000000000001")
+            wrong := wrong + FloatMidpointCheck\same\run("340282356779733661637539113983174246400")
+            wrong := wrong + FloatMidpointCheck\same\run("0.000000000000000000000000000000000000000000000700649232162408535461864791644958065640130970938257885878534141944895541342930300743319094181060791015625")
+            wrong := wrong + FloatMidpointCheck\same\run("0.0000000000000000000000000000000000000000000007006492321624085354618647916449580656401309709382578858785341419448955413429303007433190941810607910156250000000000000000000000000000001")
+            wrong := wrong + FloatMidpointCheck\same\run("0.00000000000000000000000000000000000000000000070064923216240853546186421208149702073053945035462326905986017826289886043808616745596613830897640107353765666998707449868163494704388499981890202350509611051165848039090633392333984375")
+            wrong := wrong + FloatMidpointCheck\same\run("0.000000000000000000000000000000000000000000002101947696487225606385594374934874196920392912814773657635602425834686624028790902229957282543182373046875")
+            wrong := wrong + FloatMidpointCheck\same\run("0.0000000000000000000000000000000000000000000021019476964872256063855943749348741969203929128147736576356024258346866240287909022299572825431823730468750000000000000000000000000000001")
+            wrong := wrong + FloatMidpointCheck\same\run("0.00000000000000000000000000000000000000000000210194769648722560638559263624449106219161835106386980717958053478869658131425850236789841492692920322061297000996122349604490484113165499945670607051528833153497544117271900177001953125")
+            wrong := wrong + FloatMidpointCheck\same\run("0.000000000000000000000000000000000000011754942807573642917278829910357665133228589927589904276829631184250030649651730385585324256680905818939208984375")
+            wrong := wrong + FloatMidpointCheck\same\run("0.0000000000000000000000000000000000000117549428075736429172788299103576651332285899275899042768296311842500306496517303855853242566809058189392089843750000000000000000000000000000001")
+            wrong := wrong + FloatMidpointCheck\same\run("0.00000000000000000000000000000000000001175494280757364291727882018689687303865571742458134082902012208065498070482476581993474693512943351073697207654855719608539900605806887307723668031228005104171785433209151960909366607666015625")
+            wrong := wrong + FloatMidpointCheck\same\run("16777217")
+            wrong := wrong + FloatMidpointCheck\same\run("16777217.0000000000000000000000000000001")
+            wrong := wrong + FloatMidpointCheck\same\run("16777216.99999999999999998612221136500493069167692927745605402378714643418788909912109375")
+            wrong := wrong + FloatMidpointCheck\same\run("0.5000000298023223876953125")
+            wrong := wrong + FloatMidpointCheck\same\run("0.50000002980232238769531250000000000000000000000000000001")
+            wrong := wrong + FloatMidpointCheck\same\run("0.500000029802322387695312086409669071582874407676734848500908130024267261859449718031100928783416748046875")
+            wrong := wrong + FloatMidpointCheck\same\run("-1.0000000596046447753906251")
+            wrong := wrong + FloatMidpointCheck\same\run("1000000059604644775390625e-24")
+            wrong := wrong + FloatMidpointCheck\same\run("10000000596046447753906251E-25")
+            wrong := wrong + FloatMidpointCheck\same\run("1.000000059604644775390625e+0")
+            wrong := wrong + FloatMidpointCheck\same\run("0.1")
+            wrong := wrong + FloatMidpointCheck\same\run("3.4028235e38")
+            wrong := wrong + FloatMidpointCheck\same\run("3.402823e38")
+            wrong := wrong + FloatMidpointCheck\same\run("1e-45")
+            wrong := wrong + FloatMidpointCheck\same\run("7e-46")
+            wrong := wrong + FloatMidpointCheck\same\run("1e39")
+            wrong := wrong + FloatMidpointCheck\same\run("0.0")
+            wrong := wrong + FloatMidpointCheck\same\run("0")
+            wrong := wrong + FloatMidpointCheck\same\run("123456789.0e-3")
+            wrong := wrong + FloatMidpointCheck\same\run("0x1.000001p0")
+            wrong := wrong + FloatMidpointCheck\same\run("0x1.0000010000000000001p0")
+            wrong := wrong + FloatMidpointCheck\same\run("0x1.000000fffffffffffffp0")
+            wrong := wrong + FloatMidpointCheck\same\run("-0x1.000003p0")
+            wrong := wrong + FloatMidpointCheck\same\run("0x1.000003p0")
+            wrong := wrong + FloatMidpointCheck\same\run("0x1.ffffffp127")
+            wrong := wrong + FloatMidpointCheck\same\run("0x1.fffffefffffffffffp127")
+            wrong := wrong + FloatMidpointCheck\same\run("0x1p-150")
+            wrong := wrong + FloatMidpointCheck\same\run("0x1.0000000000000000001p-150")
+            wrong := wrong + FloatMidpointCheck\same\run("0x1.8p-149")
+            wrong := wrong + FloatMidpointCheck\same\run("0x1.7ffffffffffffffffp-149")
+            wrong := wrong + FloatMidpointCheck\same\run("0x3.000003p-2")
+            wrong := wrong + FloatMidpointCheck\same\run("0x.8p1")
+            return: wrong
+        ---
+    ---
+---

@@ -62,6 +62,9 @@ L1EmitExpr:
         deref_call:
             return: "a call of a dereferenced callee needs the grouping of P4 (section 7l)"
         ---
+        call_result:
+            return: "a call of a call's result needs the grouping of P4 (section 7l)"
+        ---
         call_place:
             return: "a call through a C place needs a function pointer type"
         ---
@@ -220,6 +223,8 @@ L1EmitExpr:
                 word\add("]")
             if: kind = 6 && job\mode = 7
                 word\add("]")
+            if: kind = 6 && job\mode = 10
+                bytes\add((cast: (@char) job\sign\storage) + 3 2U)
             if: kind = 6 && job\closer != 0
                 word\add(")")
             last_kind := 0
@@ -283,7 +288,11 @@ L1EmitExpr:
                 if: length(name) = 4U && L1Text\words\equals\text(chars 4U "var@") != 0
                     word\add("*")
                 else:
-                    bytes\add(chars length(name))
+                    # `++var` and `--var` are written by the two characters of their sign
+                    sign_size :size_t length(name)
+                    if: sign_size = 5U && (L1Text\words\equals\text(chars 5U "++var") != 0 || L1Text\words\equals\text(chars 5U "--var") != 0)
+                        sign_size := 2U
+                    bytes\add(chars sign_size)
                 last_kind := 1
             return: push_operation\body(list := (cast: (@KernelLmx) cell@), sign := name, mode := kind, closer := nested)
     ---
@@ -935,6 +944,13 @@ L1EmitExpr:
             int: was_deref := deref_state, was_sys := sys_name
             deref_state := 0
             sys_name := 0
+            # the arms of a conditional: ` ? ` before the second operand, ` : ` before the third
+            if: kind = 6 && job\mode = 9 && job\operands = 1U
+                word\add(" ? ")
+                last_kind := 1
+            if: kind = 6 && job\mode = 9 && job\operands = 2U
+                word\add(" : ")
+                last_kind := 1
             # the steps of a path are parted by ->, the pointer step of C (the Reader's Frame named \ holds the first operand and each step as its cells)
             if: kind = 6 && job\mode = 5 && job\operands >= 1U
                 word\add("->")
@@ -961,6 +977,9 @@ L1EmitExpr:
             op_kind :int L1Graph\operation_use\use(arena operations cell)
             if: op_kind != 0
                 return: operation_write\write(cell L1Graph\operation_sign\name(arena cell) op_kind)
+            # the postfix update, `var++` and `var--`: the sign stands behind its one operand (mode 10)
+            if: name != 0 && Printer\arena_name\composite(arena name) = 0 && length(name) = 5U && (L1Text\words\equals\text((cast: (@char) name\storage) 5U "var++") != 0 || L1Text\words\equals\text((cast: (@char) name\storage) 5U "var--") != 0) && value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena) && L1Graph\slots\count((cast: (@KernelLmx) value)) = 1U
+                return: operation_write\write(cell name 10)
             # a postfix dereference, p@, is the C prefix *p of its one operand (the postfix form of the L1 spec, L1_spec_en.md:28)
             if: name != 0 && Printer\arena_name\composite(arena name) = 0 && length(name) = 4U && L1Text\words\equals\text((cast: (@char) name\storage) 4U "var@") != 0 && value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)
                 return: operation_write\write(cell name 2)
@@ -1001,6 +1020,17 @@ L1EmitExpr:
                 return: literal_number\write(value was_deref)
             # a square, a cast or a call: the name with its structure
             if: value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)
+                # a head that is itself a call or a dereference, `f(y)(a)`, `b@(a)` (LMX_semantics :2148), is a composite: its parts are no letters
+                if: Printer\arena_name\composite(arena name) != 0
+                    parts :@@ (cast: (@@) name\storage)
+                    k :size_t 0U
+                    while: k < length(name)
+                        if: Printer\arena_place\field(arena parts + k) = Printer\field\frame
+                            inside :@KernelLmx Names\arena_slot\lookup(arena parts + k)
+                            if: inside != 0 && Printer\arena_name\composite(arena inside) = 0 && length(inside) = 4U && L1Text\words\equals\text((cast: (@char) inside\storage) 4U "var@") != 0
+                                return: refusal\refuse(rule\deref_call(), inside)
+                            return: refusal\refuse(rule\call_result(), inside)
+                        k := k + 1U
                 chars :@char (cast: (@char) name\storage)
                 n :size_t length(name)
                 if: n >= 1U && chars[n - 1U] = '['

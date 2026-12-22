@@ -2,7 +2,7 @@ include: "<stddef.h>"
 
 # The new reader against the references of the old one (dev/k3-frames/sonnet/ONE-PASS-DESIGN-1216.md, 10.5). Each case of parser-set-reference.txt and of
 # parser-stream-reference.txt is read WHOLE by Reader, built and printed as the old one is (ParserStreamCheck rendered: the clean graph, with the comments where the case asks
-# for them, or `REFUSED code line:column message`). A form the reader does not write yet answers code 99 and is counted; a record it reads as the reference says (a tree
+# for them, or `REFUSED code line:column message`). A form the reader does not write yet answers code 99, which no record expects: it is a wrong answer; a record it reads as the reference says (a tree
 # exactly, a refusal by its code and place) is counted equal; any other is wrong, printed, and the gate is `wrong = 0` in both files.
 # A free numeral is named by its spelling (html/LMX_semantics.en.md:199), so the eight records of parser-set-reference.txt that held the canonical digits
 # (128, 129, 801, 802, 804, 805, 806, 917: `0.5`, `10.0`, `21.3`, `12.5`, `500.0`) now hold `.5`, `10.00`, `21.30`, `12.50`, `.5e3` as the sources write them.
@@ -24,27 +24,18 @@ ReaderCheck:
         listing :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/not-compared.lm2" @listing_count)
         if: listing = 0
             return: 10
-        forms_count :size_t 0U
-        forms :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/not-written.lm2" @forms_count)
-        if: forms = 0
-            return: 13
-        hits :@size_t (cast: (@size_t) Memory\count_size\allocate(forms_count + 1U, sizeof(size_t)))
-        hit_at :size_t 0U
-        while: hit_at < forms_count + 1U
-            hits[hit_at] := 0U
-            hit_at := hit_at + 1U
         count :size_t 0U
         reference :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/parser-set-reference.txt" @count)
         if: reference = 0
             return: 3
         # the three files are all read, whatever one of them says: what is wrong in each shows in the one run
-        result :int arena_root_reference_count\cases(arena root reference count listing listing_count forms forms_count hits)
+        result :int arena_root_reference_count\cases(arena root reference count listing listing_count)
         Memory\address\free(reference)
         count := 0U
         reference := TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/parser-stream-reference.txt" @count)
         if: reference = 0
             return: 6
-        if: ReaderCheck\arena_reference_count_least_title\cases(arena reference count 80U listing listing_count forms forms_count hits "stream") != 0
+        if: ReaderCheck\arena_reference_count_least_title\cases(arena reference count 80U listing listing_count "stream") != 0
             result := 7
         Memory\address\free(reference)
         count := 0U
@@ -52,17 +43,16 @@ ReaderCheck:
         if: reference = 0
             return: 8
         Platform\text_code\line("bytes of reader-own-reference.txt" (cast: (int) count))
-        if: ReaderCheck\arena_reference_count_least_title\cases(arena reference count 5U listing listing_count forms forms_count hits "own") != 0
+        if: ReaderCheck\arena_reference_count_least_title\cases(arena reference count 5U listing listing_count "own") != 0
             result := 7
         Memory\address\free(reference)
         count := 0U
         reference := TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/reader-numbers-reference.txt" @count)
         if: reference = 0
             return: 9
-        if: ReaderCheck\arena_reference_count_least_title\cases(arena reference count 5U listing listing_count forms forms_count hits "own numbers") != 0
+        if: ReaderCheck\arena_reference_count_least_title\cases(arena reference count 5U listing listing_count "own numbers") != 0
             result := 7
         Memory\address\free(reference)
-        ReaderCheck\not_written_forms\print(forms forms_count hits)
         Memory\address\free(listing)
         return: result
     arena_root_reference_count:
@@ -71,9 +61,6 @@ ReaderCheck:
         count :size_t
         listing :@char
         listing_count :size_t
-        forms :@char
-        forms_count :size_t
-        hits :@size_t
         return: int
         # each case: `== record path-bytes expected-bytes mode split offset line phase catalogue`, then the path and the expected text
         cases:
@@ -82,7 +69,6 @@ ReaderCheck:
                 found := 0U
                 equal := 0U
                 refused := 0U
-                unwritten := 0U
                 operations := 0U
                 left := 0U
                 wrong := 0U
@@ -110,7 +96,7 @@ ReaderCheck:
                     return: 5
                 expected :@char (reference + cursor + path_bytes)
                 # every record is read whole, the mode of the case aside: the Reader reads a source whole, and a split case (mode 2) has the graph of the whole source (22 December)
-                answer :int ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size 0 0 expected expected_bytes (wrong < 400U || operations < 6U) forms forms_count)
+                answer :int ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size 0 0 expected expected_bytes (wrong < 400U || operations < 6U))
                 listed :int ReaderCheck\list_key\of_number(listing listing_count "not_compared" "set" record)
                 answer := ReaderCheck\verdict\decide(answer listed)
                 # a reference never names code 99 as its expectation (99 is the Reader's answer of a form it does not write yet)
@@ -130,15 +116,6 @@ ReaderCheck:
                         refused := refused + 1U
                     else:
                         equal := equal + 1U
-                if: answer >= 100
-                    unwritten := unwritten + 1U
-                    form_k :size_t (cast: (size_t) (answer - 100))
-                    hits[form_k] := hits[form_k] + 1U
-                    Platform\text_code\line("  not yet written, record" (cast: (int) record))
-                    ReaderCheck\form_text\print(forms forms_count (cast: (size_t) (answer - 100)))
-                if: answer = 6
-                    wrong := wrong + 1U
-                    Platform\text_code\line("  a form the list does not name, record" (cast: (int) record))
                 if: answer = 3
                     operations := operations + 1U
                     Platform\text_code\line("not compared, set record" (cast: (int) record))
@@ -152,13 +129,12 @@ ReaderCheck:
                 found := found + 1U
             Platform\text_code\line("records" (cast: (int) found))
             Platform\text_code\line("equal" (cast: (int) equal))
-            Platform\text_code\line("not yet written" (cast: (int) unwritten))
             Platform\text_code\line("operations, not compared" (cast: (int) operations))
             Platform\text_code\line("leaves the list" (cast: (int) left))
             Platform\text_code\line("refused as expected" (cast: (int) refused))
             Platform\text_code\line("wrong" (cast: (int) wrong))
-            # every record got one verdict: equal, refused as expected, not written yet, not compared or wrong (a skipped record would break the sum)
-            if: equal + refused + unwritten + operations + wrong != found
+            # every record got one verdict: equal, refused as expected, not compared or wrong (a 99 of the Reader is a wrong answer) (a skipped record would break the sum)
+            if: equal + refused + operations + wrong != found
                 Platform\text_code\line("the verdicts do not add up to the records" (cast: (int) found))
                 return: 11
             if: found < 300U
@@ -184,9 +160,6 @@ ReaderCheck:
         least :size_t
         listing :@char
         listing_count :size_t
-        forms :@char
-        forms_count :size_t
-        hits :@size_t
         const: title :@char
         return: int
         # each case of a file in the stream format: `== name source-bytes tree-bytes comments`, then the source (escaped) and the expected text; the new reader reads each source
@@ -197,7 +170,6 @@ ReaderCheck:
                 found := 0U
                 equal := 0U
                 refused := 0U
-                unwritten := 0U
                 operations := 0U
                 left := 0U
                 wrong := 0U
@@ -228,7 +200,7 @@ ReaderCheck:
                     Platform\text\line(reference + at + 3U)
                     reference[space] := ' '
                 if: ReaderCheck\escape_known\valid(reference + next source_bytes) != 0
-                    answer := ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size (cast: (int) comments) exactness reference + next + source_bytes tree_bytes (wrong < 400U || operations < 6U) forms forms_count)
+                    answer := ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size (cast: (int) comments) exactness reference + next + source_bytes tree_bytes (wrong < 400U || operations < 6U))
                 listed :int 0
                 if: exactness = 1
                     listed := ReaderCheck\list_key\of_number(listing listing_count "not_compared" "stream" found)
@@ -252,20 +224,6 @@ ReaderCheck:
                         refused := refused + 1U
                     else:
                         equal := equal + 1U
-                if: answer >= 100
-                    unwritten := unwritten + 1U
-                    form_k :size_t (cast: (size_t) (answer - 100))
-                    hits[form_k] := hits[form_k] + 1U
-                    reference[space] := 0
-                    Platform\text_code\line("  not yet written, stream record" (cast: (int) found))
-                    ReaderCheck\form_text\print(forms forms_count (cast: (size_t) (answer - 100)))
-                    Platform\text\line(reference + at + 3U)
-                    reference[space] := ' '
-                if: answer = 6
-                    wrong := wrong + 1U
-                    reference[space] := 0
-                    Platform\text_code\line("  a form the list does not name, stream record" (cast: (int) found))
-                    Platform\text\line(reference + at + 3U)
                     reference[space] := ' '
                 if: answer = 3
                     operations := operations + 1U
@@ -284,13 +242,12 @@ ReaderCheck:
             Platform\text\line((cast: (@char) title))
             Platform\text_code\line("cases" (cast: (int) found))
             Platform\text_code\line("equal" (cast: (int) equal))
-            Platform\text_code\line("not yet written" (cast: (int) unwritten))
             Platform\text_code\line("operations, not compared" (cast: (int) operations))
             Platform\text_code\line("leaves the list" (cast: (int) left))
             Platform\text_code\line("refused as expected" (cast: (int) refused))
             Platform\text_code\line("wrong" (cast: (int) wrong))
-            # every record got one verdict: equal, refused as expected, not written yet, not compared or wrong (a skipped record would break the sum)
-            if: equal + refused + unwritten + operations + wrong != found
+            # every record got one verdict: equal, refused as expected, not compared or wrong (a 99 of the Reader is a wrong answer) (a skipped record would break the sum)
+            if: equal + refused + operations + wrong != found
                 Platform\text_code\line("the verdicts do not add up to the records" (cast: (int) found))
                 return: 11
             if: found < least
@@ -355,62 +312,6 @@ ReaderCheck:
                 else:
                     i := i + 1U
             return: 1
-    ---
-    not_written:
-        forms :@char
-        count :size_t
-        message :@char
-        return: int
-        # the answer of a form the Reader does not write yet (code 99): 100 plus the row of tests/not-written.lm2 that holds the form (the Reader's
-        # text after "form not written yet: "); 6 when the list does not name it or does not read: red
-        answer:
-            key_count :size_t Memory\text\measure(message) - 22U
-            row :int ListRows\list_find\row(forms count "not_written" "forms" 2U message + 22U key_count)
-            if: row >= 0
-                return: 100 + row
-            return: 6
-    ---
-    form_text:
-        forms :@char
-        count :size_t
-        row :size_t
-        return: int
-        # prints the form of a row of tests/not-written.lm2: the line under each record that waits for it
-        print:
-            buffer :@char (cast: (@char) Memory\count_size\allocate(512U, 1U))
-            if: buffer = 0
-                return: 1
-            got :int ListRows\list_cell\read(forms count "not_written" "forms" 2U row buffer 512U)
-            if: got >= 0
-                Platform\text_count\line(buffer (cast: (size_t) got))
-            Memory\address\free(buffer)
-            return: 0
-    ---
-    not_written_forms:
-        forms :@char
-        count :size_t
-        hits :@size_t
-        return: int
-        # one line per form of tests/not-written.lm2, in the list's order, with the records answered under it
-        print:
-            buffer :@char (cast: (@char) Memory\count_size\allocate(512U, 1U))
-            if: buffer = 0
-                return: 1
-            row :size_t 0U
-            more :int 1
-            while: more = 1
-                got :int ListRows\list_cell\read(forms count "not_written" "forms" 2U row buffer 512U)
-                if: got = -1
-                    more := 0
-                if: got = -2 || got = -3
-                    Platform\text_code\line("the list of forms does not read, or has another shape" (cast: (int) got))
-                    more := 0
-                if: got >= 0
-                    Platform\text_count\line(buffer (cast: (size_t) got))
-                    Platform\text_code\line("  records answered under it" (cast: (int) hits[row]))
-                    row := row + 1U
-            Memory\address\free(buffer)
-            return: 0
     ---
     list_key:
         listing :@char
@@ -504,8 +405,6 @@ ReaderCheck:
         expected :@char
         bytes :size_t
         show :int
-        forms :@char
-        forms_count :size_t
         return: int
         # one source read whole by the new reader, in an arena of its own so that none searches the names the others left (`exact`: the printed text is the expected text to the byte,
         # as the stream file has it, where the parser-set file has a refusal by its code and place): 0 where it reads as the reference says, 1 where
@@ -518,14 +417,6 @@ ReaderCheck:
             if: document = 0
                 Arena\arena\release(own)
                 return: 2
-            if: document\code = 99
-                # the cause of every record that waits is told, one line each: the table of what to write next. The answer is taken
-                # before the document is closed: its message lives in the arena that the close releases
-                Platform\text_code\line(document\message 99)
-                not_written_answer :int ReaderCheck\not_written\answer(forms forms_count document\message)
-                Document\document\close(document)
-                Arena\arena\release(own)
-                return: not_written_answer
             printed :@char 0
             # where the environment says LMX_READER_BUILDER (any value), the graph is printed as the reader left it, with no pass of Builder after it (stage 1b: the reader writes the records);
             # a case that asks for the marks (comments 2) is always printed so, the marks telling a number that stays as written

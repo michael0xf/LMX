@@ -49,12 +49,15 @@ L1Graph:
             # a name that begins with @ is an address or a dereference: it keeps its present branch, whatever its kind in the table
             if: first = '@'
                 return: 0
-            # the operation writer writes a two-sided sign (kind 1) and a prefix (kind 2); a suffix, a conditional and a path keep their present branches
+            # the operation writer writes a two-sided sign (kind 1), a prefix (kind 2) and the conditional (9); a suffix and a path keep their present branches
             kind :int Operations\list_node_to_int\usage(list node)
             if: kind = 1 && length(node) = 2U
                 return: 1
             if: kind = 2 && length(node) = 1U
                 return: 2
+            # the conditional, one operation of three fields, is written as C's `?:`
+            if: kind = 4 && length(node) = 3U
+                return: 9
             return: 0
     ---
     operation_sign:

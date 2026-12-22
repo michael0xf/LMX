@@ -236,37 +236,109 @@ Fold:
                 return: 0
             slot@ := made
             return: 1
-        # a conditional of three positions whose condition is a known number is its selected arm, as it
-        # stands: a bare numeral is the record the reader made of it at the reading (the one constructor),
-        # and anything else — a spelling the exact form does not hold, a number with a suffix or TYPE, a
-        # character constant, a word, a record a computation left — stands as it is, whether the other arm
-        # is known or not; the arm that is not selected is not read (docs/spec/TERNARY_AND_SLICES.en.md).
-        # The condition is true where it is not zero. A condition that is not known keeps the conditional.
-        # 1 where the arm is in the cell, 0 where the conditional stays
+        # a conditional of three positions whose condition is a known number and whose arms are both known numbers is the value of its selected arm in the TYPE of the
+        # expression (LMX_semantics :181 «The TYPE of a result is therefore the TYPE the expression gives»; :533: only the evaluation takes one branch): the common TYPE
+        # of both arms by the usual arithmetic conversions of C99, as for the operands of `+`. Two open numbers stay open: the selected one as it was read (floating
+        # where the other is floating). Where an arm is no known number its TYPE is not the builder's to say, and the conditional stays: C chooses. The condition is
+        # true where it is not zero. 1 where the value is in the cell, 0 where the conditional stays, -1 where memory is short
         chosen:
             arena :@KernelArena list\arena
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
             cells :@@ (cast: (@@) holder\storage)
             first :@StaticValue values
             arm :@StaticValue values + 1U
+            other :@StaticValue values + 2U
             if: Fold\list_slot_value_to_int\known(list cells first) != Static\states\known
                 return: 0
-            picked :@@
+            picked :@@ cells + 2
+            rest :@@ cells + 1
             if: first\magnitude != 0ULL
                 picked := cells + 1
-            else:
-                picked := cells + 2
-            # the selected open number gets the record of the one constructor; where the exact form does not
-            # hold it (nothing is rounded) or memory is short, the arm stays as it was read
-            held :@byte (cast: (@byte) picked@)
-            if: Records\value\type_of(held) = Types\arena_to_ref_lmx\literal_spelling(arena)
-                if: Fold\list_slot_value_to_int\known(list picked arm) = Static\states\known
-                    made :@byte Fold\arena_value_to_ref_byte\finished(arena arm)
-                    if: made != 0
-                        slot@ := made
+                rest := cells + 2
+            # of the arm that is not evaluated only the TYPE is taken; an arm has one where it is a known number, or an operation over known numbers whose value is undefined, `1 / 0`
+            other_has :int Fold\list_values_slot_operand_to_int\armed(list values rest operand)
+            if: other_has <= 0
+                return: other_has
+            unread :@KernelLmx other\type
+            unread_floating :int other\floating
+            taken_has :int Fold\list_values_slot_operand_to_int\armed(list values picked operand)
+            if: taken_has <= 0
+                return: taken_has
+            Memory\destination_source_count\copy(arm other sizeof(StaticValue))
+            # an arm with no value stands for the conditional only where both are open, int either way; where a TYPE joins in, C chooses
+            if: taken_has = 2
+                if: arm\type != 0 || unread != 0 || arm\floating != unread_floating
+                    return: 0
+                slot@ := picked@
+                return: 1
+            taken :@StaticValue arm
+            floating :int (cast: (int) (arm\floating != 0 || unread_floating != 0))
+            if: arm\type = 0 && unread = 0
+                if: floating != 0 && taken\floating = 0
+                    Fold\value_to_int\decimal(taken)
+                    taken\floating := 1
+                    made :@byte Fold\arena_value_to_ref_byte\finished(arena taken)
+                    if: made = 0
+                        return: -1
+                    slot@ := made
+                    return: 1
+                # the selected open number gets the record of the one constructor; where the exact form does not hold it (nothing is rounded) or memory is short,
+                # the arm stays as it was read
+                held :@byte (cast: (@byte) picked@)
+                if: Records\value\type_of(held) = Types\arena_to_ref_lmx\literal_spelling(arena)
+                    spelled_as :@byte Fold\arena_value_to_ref_byte\finished(arena taken)
+                    if: spelled_as != 0
+                        slot@ := spelled_as
                         return: 1
-            slot@ := picked@
+                slot@ := picked@
+                return: 1
+            # (a typed number beside a floating one is C's to convert; a wchar_t is promoted as Static does not say)
+            wide :@KernelLmx Literal\arena_spelled\system(arena "wchar_t")
+            if: floating != 0 || arm\type = wide || unread = wide
+                return: 0
+            if: arm\type = 0
+                arm\type := Fold\arena_value_to_ref_lmx\carrier(arena arm)
+            # (an open arm that is not evaluated: the TYPE that holds its number, int where it has none)
+            if: unread = 0
+                if: other_has = 1 && Fold\list_slot_value_to_int\known(list rest other) = Static\states\known
+                    unread := Fold\arena_value_to_ref_lmx\carrier(arena other)
+                else:
+                    unread := Types\arena_to_ref_lmx\integer(arena)
+            if: arm\type = 0 || unread = 0
+                return: 0
+            common :@KernelLmx Static\arena_left_right_to_ref_lmx\arithmetic(arena arm\type unread)
+            if: common = 0
+                return: 0
+            ulonglong: pattern := Static\arena_type_negative_magnitude_to_ulonglong\bits(arena common taken\negative taken\magnitude)
+            taken\type := common
+            Static\arena_type_bits_result_to_int\stored(arena common pattern taken)
+            taken\state := Static\states\known
+            typed :@byte Fold\arena_value_to_ref_byte\finished(arena taken)
+            if: typed = 0
+                return: -1
+            slot@ := typed
             return: 1
+        # the TYPE of the arm of a conditional at slot, in values + 2: 1 where it is a known number (its value there too), 2 where it is an operation over known
+        # numbers whose value is undefined, 0 where the builder does not know its TYPE, -1 where memory is short
+        armed:
+            arena :@KernelArena list\arena
+            out :@StaticValue values + 2U
+            if: Fold\list_slot_value_to_int\known(list slot out) = Static\states\known
+                return: 1
+            inner :@@ slot
+            while: Records\value\type_of((cast: (@byte) inner@)) = Types\arena_to_ref_lmx\structure(arena) && Names\arena_address\lookup(arena (cast: (@) inner@)) = 0 && length((cast: (@KernelLmx) inner@)) = 1U
+                inner := (cast: (@@) (cast: (@KernelLmx) inner@)\storage)
+            if: Records\value\type_of((cast: (@byte) inner@)) != Types\arena_to_ref_lmx\structure(arena) || Static\arena_name_to_int\operator(arena Names\arena_address\lookup(arena (cast: (@) inner@))) = Static\operators\none
+                return: 0
+            out\state := Static\states\none
+            out\type := 0
+            out\floating := 0
+            done :int Fold\list_values_slot_operand_to_int\computed(list values inner operand)
+            if: done < 0
+                return: -1
+            if: out\state != Static\states\undefined
+                return: 0
+            return: 2
     ---
     list_slot_value_to_int:
         list :@OperationList

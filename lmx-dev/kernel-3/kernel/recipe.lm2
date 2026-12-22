@@ -52,6 +52,10 @@ Recipe:
                 return: frame
             return: cell@
         ---
+        # the Structure of the optional field `targets`, one row of it per platform branch; 0 where the field is absent
+        targets:
+            return: Recipe\arena_root_name_to_lmx\field(arena Recipe\arena_root_to_lmx\recipe(arena root) "targets")
+        ---
     ---
     # the number of cells of the body of the field `checks`; -1 where the root is no recipe or names no such field, 0 for
     # the empty body the recipe of the first build writes. A group of its own: a group has one return, and this one is an

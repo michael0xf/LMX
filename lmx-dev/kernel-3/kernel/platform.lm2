@@ -178,6 +178,29 @@ Platform:
             Memory\address\free(tmp)
             return: failed
         ---
+    # THE BLOCK OF THE RUNNING THREAD'S PLACES (the place macro the receiver sys\c\tls prints calls it): made zeroed at its
+    # first use, given back by the last act of the thread's entry and, for the first thread, by the stub's finish
+    tls_block:
+        return: @
+        current:
+            block :@ Platform\tls_slot_to_ref\read()
+            if: block = 0
+                block := Memory\count_size\allocate(1U sizeof(c.LmThreadState))
+                if: block = 0 || Platform\tls_ref_to_int\write(block) != 0
+                    Platform\text\abort("lmx: the block of thread-local places is not made\n")
+            return: block
+        ---
+    tls_release:
+        return: int
+        run:
+            block :@ Platform\tls_slot_to_ref\read()
+            if: block = 0
+                return: 0
+            if: Platform\tls_ref_to_int\write(0) != 0
+                return: 1
+            Memory\address\free(block)
+            return: 0
+        ---
     path_line_text_detail:
         path :@char
         line :size_t
@@ -255,24 +278,25 @@ Platform:
             tls_key:
                 return: int
                 # the key of the block of thread-local places: made once, by the start of the binary, while the process has one
-                # thread; 0 made, 1 not made. free is what the system calls with a thread's block at that thread's end
+                # thread; 0 made, 1 not made. The system calls nothing at a thread's end: the thread's entry releases its block
                 make:
-                    key :c.DWORD c.FlsAlloc(c.free)
-                    if: key = c.FLS_OUT_OF_INDEXES
+                    key :c.DWORD c.TlsAlloc()
+                    if: key = c.TLS_OUT_OF_INDEXES
                         return: 1
                     c.lm_tls_key := key
                     return: 0
                 ---
-            tls_block:
+            tls_slot_to_ref:
                 return: @
-                # the block of the running thread, made zeroed at its first use
-                current:
-                    block :@ c.FlsGetValue(c.lm_tls_key)
-                    if: block = 0
-                        block := Memory\count_size\allocate(1U sizeof(c.LmThreadState))
-                        if: block = 0 || c.FlsSetValue(c.lm_tls_key block) = 0
-                            Platform\text\abort("lmx: the block of thread-local places is not made\n")
-                    return: block
+                read:
+                    return: c.TlsGetValue(c.lm_tls_key)
+                ---
+            tls_ref_to_int:
+                block :@
+                return: int
+                # 0 written, 1 not
+                write:
+                    return: (cast: (int) (c.TlsSetValue(c.lm_tls_key block) = 0))
                 ---
             # a folder is listed through FindFirstFileA, for msvcrt has no opendir: the block holds the handle, 1 while the
             # name found by the opening is not taken yet, and the found record
@@ -392,19 +416,20 @@ Platform:
             tls_key:
                 return: int
                 make:
-                    if: c.pthread_key_create(@c.lm_tls_key c.free) != 0
+                    if: c.pthread_key_create(@c.lm_tls_key c.NULL) != 0
                         return: 1
                     return: 0
                 ---
-            tls_block:
+            tls_slot_to_ref:
                 return: @
-                current:
-                    block :@ c.pthread_getspecific(c.lm_tls_key)
-                    if: block = 0
-                        block := Memory\count_size\allocate(1U sizeof(c.LmThreadState))
-                        if: block = 0 || c.pthread_setspecific(c.lm_tls_key block) != 0
-                            Platform\text\abort("lmx: the block of thread-local places is not made\n")
-                    return: block
+                read:
+                    return: c.pthread_getspecific(c.lm_tls_key)
+                ---
+            tls_ref_to_int:
+                block :@
+                return: int
+                write:
+                    return: (cast: (int) (c.pthread_setspecific(c.lm_tls_key block) != 0))
                 ---
             path:
                 path :@char

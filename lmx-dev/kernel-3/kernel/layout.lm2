@@ -569,28 +569,6 @@ layout:
     ExpressionSign:
         name :@KernelLmx
         uses :int, priority :int, rightward :int, threshold :int, kind :int
-    # Isolated runtime experiment: one source occurrence and one dynamic demand attempt. These are not ExpressionActual.
-    ActualSource:
-        owner :@KernelArena
-        retained :@KernelLmx
-        slot :@@
-        region :@KernelLmx, label :@KernelLmx
-        root :size_t
-        group :int
-        context :@, producer :@, resolver :@, reader :@
-        place_expression :int
-        body :@
-    ActualAttemptState:
-        owner :@KernelArena
-        retained :@KernelLmx, root_token :@KernelLmx
-        slot :@@
-        region :@KernelLmx, label :@KernelLmx
-        root :size_t
-        group :int
-        context :@, producer :@, resolver :@, reader :@
-        place_expression :int
-        body :@, value :@, place :@
-        value_state :int, value_status :int, place_state :int, place_status :int, read_active :int
     # the reading of ONE list of expressions as it goes (kernel/operations.lm2, dev/k3-frames/sonnet/ONE-PASS-DESIGN-1216.md 2.2): the table of the signs and the names the
     # rules ask for, the absent pointer TYPE that tells an empty position and the Structure TYPE, the roots read so far (each the root of an expression: an operand or the
     # operation that grew to hold it), the last operand and where it hangs (the operation that holds it and the position in it, or, where it is a root, none and its place among

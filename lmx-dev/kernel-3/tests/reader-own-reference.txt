@@ -2447,3 +2447,273 @@ structure fields=2
         atom "N"
       atom "T"
   atom "5"
+== t12_closer_left_of_opener_refused 7 15 0
+  f(
+)
+REFUSED 13 2:1
+== t12_indented_equal_run_refused 6 16 0
+  ===
+REFUSED 207 1:3
+== t12_hash_brace_disabled_reading 5 74 0
+#{a}
+structure fields=1
+  frame head="#{" body=structure fields=1
+    atom "a"
+== t12_colon_int_no_name_reading 7 54 0
+:int 5
+structure fields=3
+  atom ":"
+  atom "int"
+  atom "5"
+== t12_number_colon_int_reading 9 65 0
+1 :int 5
+structure fields=4
+  atom "1"
+  atom ":"
+  atom "int"
+  atom "5"
+== t12_type_squares_group_reading 14 199 0
+x :[]int(1) 5
+structure fields=1
+  frame head="x" body=structure fields=3
+    atom ":"
+    atom parts=2
+      Square structure fields=0
+      frame head="int" body=structure fields=1
+        atom "1"
+    atom "5"
+== t12_type_group_int_reading 11 126 0
+x :(int) 5
+structure fields=1
+  frame head="x" body=structure fields=3
+    atom ":"
+    structure fields=1
+      atom "int"
+    atom "5"
+== t12_type_path_deref_reading 11 209 0
+x :S\\p@ 5
+structure fields=1
+  frame head="x" body=structure fields=3
+    atom ":"
+    frame head="\" body=structure fields=2
+      atom "S"
+      frame head="var@" body=structure fields=1
+        atom "p"
+    atom "5"
+== t12_type_path_spaced_backslash_refused 11 16 0
+x :S\\ p 5
+REFUSED 207 1:5
+== t12_index_of_deref_reading 6 138 0
+p@[1]
+structure fields=1
+  frame head="var[]" body=structure fields=2
+    frame head="var@" body=structure fields=1
+      atom "p"
+    atom "1"
+== t12_mix_not_closed_refused 7 8 0
+fo{# c
+REFUSED
+== t12_mix_closer_inside_word_refused 7 15 0
+fo{)}r
+REFUSED 33 1:4
+== t13_01_square_holds_plus_frame 10 131 0
+[+: 1:] A
+structure fields=2
+  Square structure fields=1
+    frame head="+" body=structure fields=2
+      atom "1"
+      atom ":"
+  atom "A"
+== t13_02_disabled_square_holds_star_frame 12 160 0
+#[*: 1:0] A
+structure fields=2
+  frame head="#[" body=structure fields=1
+    frame head="*" body=structure fields=3
+      atom "1"
+      atom ":"
+      atom "0"
+  atom "A"
+== t13_03_index_of_word_holds_foo_frame 17 156 0
+values[foo: 1:0]
+structure fields=1
+  frame head="values[" body=structure fields=1
+    frame head="foo" body=structure fields=3
+      atom "1"
+      atom ":"
+      atom "0"
+== t13_04_disabled_head_with_square_and_group 11 79 0
+#[](3)x: 1
+structure fields=1
+  frame head="#[](3)x" body=structure fields=1
+    atom "1"
+== t13_05_index_of_call_then_colon_atom 11 157 0
+f(x)[0]: y
+structure fields=3
+  frame head="var[]" body=structure fields=2
+    frame head="f" body=structure fields=1
+      atom "x"
+    atom "0"
+  atom ":"
+  atom "y"
+== t13_06_minus_adjoins_at_frame 9 178 0
+h: x -@y
+structure fields=1
+  frame head="h" body=structure fields=2
+    atom "x"
+    frame head="-" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "y"
+== t13_07_h_quoted_text_after_colon 13 138 0
+h: s :"text"
+structure fields=1
+  frame head="h" body=structure fields=1
+    frame head="s" body=structure fields=2
+      atom ":"
+      atom ""text""
+== t13_08_h_empty_group_then_value 11 158 0
+h: f :() 1
+structure fields=1
+  frame head="h" body=structure fields=1
+    frame head="f" body=structure fields=3
+      atom ":"
+      structure fields=0
+      atom "1"
+== t13_09_h_group_after_colon_holds_declaration_and_plus 24 307 0
+h: f :(a :int, b) a + b
+structure fields=1
+  frame head="h" body=structure fields=1
+    frame head="f" body=structure fields=3
+      atom ":"
+      structure fields=2
+        frame head="int" body=structure fields=1
+          atom "a"
+        atom "b"
+      frame head="+" body=structure fields=2
+        atom "a"
+        atom "b"
+== t13_10_h_index_head_before_group 11 121 0
+h: a[1](2)
+structure fields=1
+  frame head="h" body=structure fields=1
+    frame head="a[1]" body=structure fields=1
+      atom "2"
+== t13_11_h_group_head_before_group 14 125 0
+h: (a + b)(1)
+structure fields=1
+  frame head="h" body=structure fields=1
+    frame head="(+(a b))" body=structure fields=1
+      atom "1"
+== t13_12_h_quoted_text_colon_value 15 153 0
+h: s :"text" 0
+structure fields=1
+  frame head="h" body=structure fields=1
+    frame head="s" body=structure fields=3
+      atom ":"
+      atom ""text""
+      atom "0"
+== t13_13_h_path_type_with_square_step 16 297 0
+h: p :@a\\[b] 0
+structure fields=1
+  frame head="h" body=structure fields=1
+    frame head="p" body=structure fields=3
+      atom ":"
+      frame head="\" body=structure fields=2
+        frame head="@" body=structure fields=1
+          atom "a"
+        Square structure fields=1
+          atom "b"
+      atom "0"
+== t13_14_postfix_at_then_colon 4 87 0
+p@:
+structure fields=2
+  frame head="var@" body=structure fields=1
+    atom "p"
+  atom ":"
+== quoted_text_glued_behind_a_call_is_refused 7 33 0
+f()"x"
+REFUSED 18 1:4 missing separator
+== dot_that_opens_a_bracket_is_the_atom 5 73 0
+f(.)
+structure fields=1
+  frame head="f" body=structure fields=1
+    atom "."
+== dot_glued_behind_a_group_is_refused 7 61 0
+x (a).
+REFUSED 207 1:6 a dot joins a name and its first member only
+== word_glued_behind_a_dereference_dot_is_refused 4 33 0
+a@.
+REFUSED 18 1:3 missing separator
+== index_of_a_dereferenced_group 8 165 0
+(p)@[1]
+structure fields=1
+  frame head="var[]" body=structure fields=2
+    frame head="var@" body=structure fields=1
+      structure fields=1
+        atom "p"
+    atom "1"
+== call_glued_behind_a_dereference_is_refused 6 79 0
+p@(1)
+structure fields=1
+  frame head="var@(p)" body=structure fields=1
+    atom "1"
+== comment_in_a_mark_that_goes_on_is_read 9 55 0
+a {# c
+}
+structure fields=2
+  atom "a"
+  MIX structure fields=0
+== call_behind_a_call_is_no_head_refused 8 76 0
+f(x)(y)
+structure fields=1
+  frame head="f(x)" body=structure fields=1
+    atom "y"
+== computed_type_that_is_no_expression_refused 13 147 0
+x :a(1)(2) 5
+structure fields=1
+  frame head="x" body=structure fields=3
+    atom ":"
+    frame head="a(1)" body=structure fields=1
+      atom "2"
+    atom "5"
+== mark_before_level_dots_with_no_item_refused 6 57 0
+{a} .
+structure fields=1
+  MIX structure fields=1
+    atom "a"
+== computed_group_goes_on_over_lines 24 150 0
+f :(a # )
+    , b) 1, c
+structure fields=2
+  frame head="f" body=structure fields=3
+    atom ":"
+    structure fields=2
+      atom "a"
+      atom "b"
+    atom "1"
+  atom "c"
+== dereference_before_a_colon_is_no_head 14 115 0
+char@: name 0
+structure fields=4
+  frame head="var@" body=structure fields=1
+    atom "char"
+  atom ":"
+  atom "name"
+  atom "0"
+== call_of_a_call_result_twice 11 76 0
+f(x)(y)(z)
+structure fields=1
+  frame head="f(y)" body=structure fields=1
+    atom "z"
+== conditional_of_an_int_and_a_uint_is_the_uint_value 14 74 0
+x: 1 ? 7 : 2U
+structure fields=1
+  frame head="x" body=structure fields=1
+    atom "7U"
+== conditional_with_an_arm_of_unknown_type_stays 13 149 0
+x: 1 ? 7 : y
+structure fields=1
+  frame head="x" body=structure fields=1
+    frame head="?:" body=structure fields=3
+      atom "1"
+      atom "7"
+      atom "y"

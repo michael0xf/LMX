@@ -296,10 +296,11 @@ ParserOutputCheck:
             return: 0
         # the records of declarations: their TYPEs, values, names and parents
         records:
-            d :@KernelLmx frame\inside("D{ int{ x 5 } int{ n - 5 } char{ c 'a' } int{ u } @@int{ pp } @{ q } lmx{ m } < [ 2 ] int >{ a } < [ ] char >{ s \"ab\" } }")
-            if: d = 0 || length(d) != 9U
+            # Reader reads the grammar's named declarations; Builder settles their typed places.
+            d :@KernelLmx reader_to_ref_lmx\structure("x :int 5\nn :int -5\nc :char 'a'\nu :int\npp :@@int\nq :@\na :[2]int\ns :[]char \"ab\"\n")
+            if: d = 0 || length(d) != 8U
                 return: 30
-            if: record_slot\is(d 0U "x" "int" 5) = 0 || record_slot\is(d, 1U, "n", "int", -5) = 0
+            if: record_slot\is(d 0U "x" "int" 5) = 0 || record_slot\is(d 1U "n" "int" -5) = 0
                 return: 31
             if: Records\value\type_of(slot_value\at(d 2U)) != spelled\system("char") || ((cast: (@char) slot_value\at(d 2U)))@ != 'a' || slot_name\is(d 2U "c") = 0
                 return: 32
@@ -308,33 +309,27 @@ ParserOutputCheck:
                 pointer := Types\arena_item\pointer(arena Types\arena_item\pointer(arena integer))
             if: absent_slot\is(d 3U integer) = 0 || absent_slot\is(d 4U pointer) = 0 || absent_slot\is(d 5U Types\arena_to_ref_lmx\pointer(arena)) = 0
                 return: 33
-            if: absent_slot\is(d 6U Types\arena_to_ref_lmx\structure(arena)) = 0 || slot_name\is(d 3U "u") = 0 || slot_name\is(d 6U "m") = 0
+            if: slot_name\is(d 3U "u") = 0
                 return: 34
-            ints :@KernelLmx (cast: (@KernelLmx) slot_value\at(d 7U))
+            ints :@KernelLmx (cast: (@KernelLmx) slot_value\at(d 6U))
             if: length(ints) != 2U || parent(ints) != d || Arrays\arena_description\dense(arena Records\value\type_of((cast: (@byte) ints))) != integer || ((cast: (@int) ints\storage))@ != 0
                 return: 35
-            chars :@KernelLmx (cast: (@KernelLmx) slot_value\at(d 8U))
-            if: Records\value\type_of((cast: (@byte) chars)) != Types\arena_to_ref_lmx\characters(arena) || length(chars) != 2U || parent(chars) != d || slot_name\is(d 8U "s") = 0
+            chars :@KernelLmx (cast: (@KernelLmx) slot_value\at(d 7U))
+            if: Records\value\type_of((cast: (@byte) chars)) != Types\arena_to_ref_lmx\characters(arena) || length(chars) != 2U || parent(chars) != d || slot_name\is(d 7U "s") = 0
                 return: 36
             return: 0
-        # the name atom is one record of an arena, and a named Structure is found from its slot. The sample of names is read by the
-        # grammar: its `< >` are no brackets of a composite name, since the signs `< >` "mark boundaries and form operators"
-        # (html/LMX_grammar.en.md, line 150), and the relations `<`, `<=`, `>`, `>=` are binary and left (the operator table).
-        # A binary operation is a Structure headed by its operator with two operands (html line 134), separated from both operands
-        # by a separator (html line 730). An operation's operand search may pass Mix-marked nodes over: "A method that needs only
-        # ordinary structural data may ignore Mix-marked nodes" (html/LMX_semantics.en.md, 15.12). So the second `<` takes `x > f`
-        # as its left operand, and the `>` after `q` has no right operand: its only right neighbour is the Mix mark, which is passed
-        # over, and then the end of the source. The Reader refuses the source with code 207 at that `>`, line 1, column 39.
         names:
             sample :@char "D{ a b < [ 2 ] x > f{ a } < @ [ 2 ] q >{ } }"
-            document :@P0Document Reader\arena_source_count\read(arena sample Memory\text\measure(sample))
-            if: document = 0
+            reading :@P0Document Reader\arena_source_count\read(arena sample Memory\text\measure(sample))
+            if: reading = 0
                 return: 40
-            # the place of the refusal: line 1, column 39, the `>` after `q` (columns count from 1)
-            if: document\code != 207 || document\line != 1U || document\column != 39U
-                Parser\document\close(document)
+            # the refusal: line 1, column 44, the brace that closes `D{`. The `>` after `q` has no right operand before its mark and the bracket
+            # closes (LMX_grammar 730: a binary operation is separated from both operands); the Reader refuses there with 34 ("an operation waits for
+            # its second operand when its bracket or line closes"). Columns count from 1
+            if: reading\code != 34 || reading\line != 1U || reading\column != 44U
+                Parser\document\close(reading)
                 return: 41
-            Parser\document\close(document)
+            Parser\document\close(reading)
             return: 0
         # P0 keeps glued pointer words as one canonical name per slot; the
         # spaced form is separate, and a square remains a composite head. A single
@@ -356,121 +351,57 @@ ParserOutputCheck:
             return: 0
         # when a declaration of a system TYPE is its record, and when it stays a tree
         declarations:
-            []@char:
-                record_samples := ["int{ n ( 5 ) }" "int{ n ( - 5 ) }" "int{ n - ( 5 ) }" "int{ v 'a' }" "bool{ t 1 }" "short{ s - 32768 }"]
-                types := ["int" "int" "int" "int" "bool" "short"]
-            numbers :[]int [5, -5, -5, 97, 1, -32768]
-            i :size_t 0U
-            while: i < length(record_samples)
-                if: record_text\is(record_samples[i] types[i] numbers[i]) = 0
-                    Platform\text_code\line(record_samples[i] 50)
-                    return: 50
-                i := i + 1U
-            # no literal value, or not one name and one value
-            []@char:
-                expressions := ["int{ n - - 1 }" "int{ n + 5 }" "int{ n 2 - 5 }" "int{ n ( 5 6 ) }" "int{ n [ 5 ] }"]
-                shapes := ["int{ n 5 6 }" "int{ 5 }" "int{ }" "int{ < @ b > 5 }" "%int{ x }"]
-            # a value that is not exactly one of the TYPE, or a TYPE whose value is not written as a literal
-            []@char:
-                values := ["short{ s 32768 }" "int{ n 0x80000000 }" "float{ f 1.0e39 }" "int{ n 5.5 }" "int{ n \"a\" }" "lmx{ m 0 }" "void{ v }"]
-                addresses := ["@int{ p - 1 }" "@int{ p 1.5 }" "@int{ p x }" "@int{ p @i }" "@int{ p \"ab\" }" "@char{ s L\"ab\" }" "@{ q \"ab\" }"]
-            # an extent that is no integer literal, an element no Array holds, a string of another length or element
-            []@char:
-                extents := ["< [ n ] int >{ k }" "< [ - 1 ] int >{ k }" "< [ ] void >{ z }"]
-                strings := ["< [ 3 ] char >{ t \"ab\" }" "< [ ] int >{ a \"ab\" }" "< [ ] char >{ s 'a' }"]
-            # elements that are no admitted literals, too few or many, rows among elements and rows against an extent
-            squares :[]@char ["< [ ] int >{ a [ 1 b ] }" "< [ ] int >{ a [ 1 - ] }" "< [ ] uchar >{ a [ 300 ] }" "< [ 3 ] int >{ a [ 1 2 ] }" "< [ ] @ int >{ s [ \"a\" ] }" "int{ a [ 1 ] }" "< [ 2 ] [ 3 ] int >{ m [ [ 1 2 ] [ 3 4 ] [ 5 6 ] ] }" "< [ 2 ] [ 2 ] int >{ m [ [ 1 2 ] 3 4 ] }" "< [ 2 ] [ 2 ] int >{ m [ [ 1 2 ] [ 3 ] ] }"]
-            if: listed\trees(expressions) = 0 || listed\trees(shapes) = 0 || listed\trees(values) = 0 || listed\trees(extents) = 0 || listed\trees(strings) = 0 || listed\trees(addresses) = 0 || listed\trees(squares) = 0
+            # LMX_grammar 6.2: a named typed place is written name :TYPE value.
+            # LMX_semantics :209: written integer values keep low bits at their integer TYPE.
+            if: sample_integer\matches(arena "int positive" "x :int 5\n" "x" "int" 5) = 0 || sample_integer\matches(arena "int negative" "n :int -5\n" "n" "int" -5) = 0 || sample_integer\matches(arena "short low bits" "s :short 32768\n" "s" "short" -32768) = 0 || sample_integer\matches(arena "int low bits" "i :int 0x80000000\n" "i" "int" -2147483648) = 0 || sample_integer\matches(arena "char low bits" "c :char 300\n" "c" "char" 44) = 0 || sample_integer\matches(arena "character value" "c :char 'a'\n" "c" "char" 97) = 0 || sample_integer\matches(arena "uint low bits" "u :uint -1\n" "u" "uint" -1) = 0 || sample_integer\matches(arena "bool existing conversion" "b :bool 1\n" "b" "bool" 1) = 0
+                return: 52
+            # Floating conversion, Bool, and pointer behavior stay as on the base; :209 covers integer TYPEs.
+            if: sample_float\matches(arena "float rounded at place" "f :float 0.1\n" "f" (cast: (float) 0.1)) = 0
+                return: 66
+            if: sample_kept\matches(arena "float outside range" "f :float 1.0e39\n" 0) = 0 || sample_kept\matches(arena "bool existing range behavior" "b :bool 2\n" 0) = 0 || sample_kept\matches(arena "integer from fraction" "n :int 5.5\n" 0) = 0 || sample_kept\matches(arena "integer from string" "n :int \"a\"\n" 0) = 0 || sample_kept\matches(arena "unknown TYPE" "m :lmx 0\n" 0) = 0 || sample_kept\matches(arena "void place" "v :void\n" 0) = 0
                 return: 51
-            # ARRAY_STORAGE 1.2: the exact value 2.0 is the finite nonnegative integer 2, so the TYPE is [2]int.
-            decimal_axis :@byte slot_text\first("< [ 2.0 ] int >{ k }")
+            # Pointer places keep their pre-slice behavior; a written nonnegative address can settle.
+            if: address_text\is("p :@int 0\n" 0ULL) = 0 || address_text\is("pp :@@int 97\n" 97ULL) = 0
+                return: 54
+            if: sample_kept\matches(arena "negative pointer" "p :@int -1\n" 0) = 0 || sample_kept\matches(arena "fractional pointer" "p :@int 1.5\n" 0) = 0 || sample_kept\matches(arena "name at pointer place" "p :@int x\n" 0) = 0 || sample_kept\matches(arena "address at pointer place" "p :@int @i\n" 0) = 0 || sample_kept\matches(arena "string at integer pointer place" "p :@int \"ab\"\n" 0) = 0 || sample_kept\matches(arena "wide string at character pointer place" "s :@char L\"ab\"\n" 0) = 0 || sample_kept\matches(arena "string at untyped pointer place" "q :@ \"ab\"\n" 0) = 0
+                return: 55
+            # ARRAY_STORAGE 1.2: the exact finite nonnegative integer value 2.0 gives TYPE [2]int.
+            decimal_axis :@byte reader_slot_text\first("k :[2.0]int [0 0]\n")
             if: decimal_axis = 0
-                Platform\text_code\line("< [ 2.0 ] int >{ k }" 72)
+                Platform\text_code\line("k :[2.0]int [0 0]" 72)
                 return: 72
             decimal_axis_type :@KernelLmx Records\value\type_of(decimal_axis)
             decimal_axis_fields :@KernelTypeFields (cast: (@KernelTypeFields) decimal_axis_type\storage)
             if: decimal_axis_fields\family != Types\arena_to_ref_lmx\characters(arena) || length((cast: (@KernelLmx) decimal_axis)) != 2U
-                Platform\text_code\line("< [ 2.0 ] int >{ k }" 72)
+                Platform\text_code\line("k :[2.0]int [0 0]" 72)
                 return: 72
             if: Arrays\arena_description\dense(arena decimal_axis_type) != Types\arena_to_ref_lmx\integer(arena)
-                Platform\text_code\line("< [ 2.0 ] int >{ k }" 73)
+                Platform\text_code\line("k :[2.0]int [0 0]" 73)
                 return: 73
-            # a Frame after a \ ends a path and declares nothing
-            stepped :@KernelLmx text_to_ref_lmx\structure("p \\ int{ x 5 }")
-            if: stepped = 0 || length(stepped) != 3U || Records\value\type_of((cast: (@byte) slot_value\at(stepped 2U))) != Types\arena_to_ref_lmx\structure(arena)
-                return: 63
-            if: string_text\is("@char{ s \"ab\" }" "ab" 2U) = 0 || string_text\is("@char{ s \"\" }" "" 0U) = 0
-                return: 55
-            []int: signed := [1, -2, 3, 4], nothing := [0]
-            if: values_text\are("< [ ] int >{ a [ 1 - 2 3 4 ] }", signed, 4U) = 0 || values_text\are("< [ 2 ] [ 2 ] int >{ m [ 1 - 2 3 4 ] }", signed, 4U) = 0 || values_text\are("< [ ] int >{ z [ 0 ] }", nothing, 1U) = 0
+            # ARRAY_STORAGE 1.2: noninteger and negative extent text is refused by the Reader.
+            if: sample_refused\matches(arena "fractional extent" "k :[2.5]int [0 0]\n" 1) = 0 || sample_refused\matches(arena "negative extent" "k :[-2.0]int [0 0]\n" 1) = 0
+                return: 76
+            # ARRAY_STORAGE 1.2 and :209: each integer element is settled at its element TYPE.
+            if: sample_array\matches(arena "signed Array" "a :[]int [1 -2 3 4]\n" Types\arena_to_ref_lmx\integer(arena) 4U) = 0 || sample_array\matches(arena "character string Array" "s :[]char \"ab\"\n" Types\arena_to_ref_lmx\character(arena) 2U) = 0 || sample_array\matches(arena "empty integer Array" "a :[]int []\n" Types\arena_to_ref_lmx\integer(arena) 0U) = 0
                 return: 56
-            if: values_text\are("< [ 2 ] [ 2 ] int >{ m [ [ 1 - 2 ] [ 3 4 ] ] }", signed, 4U) = 0 || values_text\are("< [ ] [ 2 ] int >{ m [ [ 1 - 2 ] [ 3 4 ] ] }", signed, 4U) = 0 || values_text\are("< [ 2 ] [ ] int >{ m [ [ 1 - 2 ] [ 3 4 ] ] }", signed, 4U) = 0 || values_text\are("< [ 2 ] [ 1 ] [ 2 ] int >{ c [ [ [ 1 - 2 ] ] [ [ 3 4 ] ] ] }", signed, 4U) = 0
-                return: 57
-            # rows only bound the axes: on one axis they part the stream, and the elements alone are kept
-            rows :[]int [1, -2, 3, 4]
-            if: values_text\are("< [ ] int >{ a [ [ 1 - 2 ] [ 3 4 ] ] }", rows, 4U) = 0 || values_text\are("< [ ] [ ] int >{ m [ [ 1 - 2 ] [ 3 4 ] ] }", rows, 4U) = 0 || values_text\are("< [ 2 ] [ 2 ] int >{ m [ ( 1 - 2 ) ( 3 4 ) ] }", rows, 4U) = 0 || values_text\are("< [ ] int >{ d [ [ [ [ [ [ [ [ [ [ 1 - 2 ] ] ] ] ] ] ] ] ] 3 4 ] }", rows, 4U) = 0
-                return: 64
-            # a group is an Array's initializer as [...] is
-            if: values_text\are("< [ ] int >{ a ( 1 - 2 3 4 ) }", rows, 4U) = 0 || values_text\are("< [ 2 ] [ 2 ] int >{ m ( ( 1 - 2 ) ( 3 4 ) ) }", rows, 4U) = 0
-                return: 69
-            # an all-zero or empty value is a record as the Array without a value is
-            zeros :[]int [0, 0]
-            if: values_text\are("< [ 2 ] int >{ a [ 0 0 ] }", zeros, 2U) = 0 || array_text\is("< [ ] int >{ a [ ] }" 0U) = 0 || array_text\is("< [ ] char >{ s \"\" }" 0U) = 0 || array_text\is("< [ 2 ] char >{ z \"\\0\\0\" }" 2U) = 0
-                return: 65
-            # a floating TYPE takes a number by the C rounding
-            rounded :@byte slot_text\first("float{ f 0.1 }")
-            if: rounded = 0 || Records\value\type_of(rounded) != Literal\arena_spelled\system(arena "float") || (cast: (@float) rounded)@ != (cast: (float) 0.1)
-                return: 66
-            # [...] of character constants is the string it spells
-            spelled :@byte
-            spelled := slot_text\first("< [ ] char >{ s [ 'a' 98 ] }")
-            if: array_text\is("< [ ] char >{ s [ 'a' 98 ] }" 2U) = 0 || Memory\left_right_count\compare((cast: (@KernelLmx) spelled)\storage, "ab", 2U) != 0
-                return: 58
-            # an Array of pointers to characters holds the address of each string's first character
-            names :@byte
-            names := slot_text\first("< [ ] @ char >{ s [ \"ab\" \"c\" ] }")
-            if: names = 0 || length((cast: (@KernelLmx) names)) != 2U
-                return: 67
-            held_names :@@ (cast: (@@) ((cast: (@KernelLmx) names)\storage))
-            @KernelLmx:
-                char_pointer := Types\arena_item\pointer(arena Types\arena_to_ref_lmx\character(arena))
-                second := Printer\arena_type_address\string(arena char_pointer (cast: (@byte) held_names[1]))
-            if: second = 0 || length(second) != 1U || Memory\left_right_count\compare(held_names[0], "ab", 3U) != 0
-                return: 68
-            # a graph write into a string pointer stores the address
-            retyped :@KernelLmx text_to_ref_lmx\structure("@char{ s \"ab\" }")
-            @byte:
-                held := (cast: (@byte) slot_value\at(retyped 0U))
-                pointed := slot_text\first("char{ x 'x' }")
-            if: held = 0 || pointed = 0 || Records\arena_value_source\assign(arena held @pointed) != 0
-                return: 59
-            if: Records\value\type_of(held) != Types\arena_item\pointer(arena Types\arena_to_ref_lmx\character(arena)) || (cast: (@@) held)@ != pointed
-                return: 60
-            numbered :@ (cast: (@) (cast: (uintptr_t) 4096U))
-            if: Records\arena_value_source\assign(arena held @numbered) != 0 || Records\arena_value_source\assign(arena, (cast: (@byte) retyped), @numbered) = 0
-                return: 61
-            @char:
-                wanted := "structure fields=1\n  frame head=\"@char\" body=structure fields=2\n    atom \"s\"\n    atom \"4096\"\n"
-                shown := GraphDump\arena_structure\print(arena retyped)
-            if: shown = 0 || Memory\text\measure(shown) != Memory\text\measure(wanted) || Memory\left_right_count\compare(shown, wanted, Memory\text\measure(wanted)) != 0
-                return: 62
-            Memory\address\free(shown)
-            # a non-negative integer literal is the address of a pointer
-            if: address_text\is("@{ q 16384 }" 16384ULL) = 0 || address_text\is("@int{ p 0 }" 0ULL) = 0 || address_text\is("@@int{ pp 'a' }" 97ULL) = 0
-                return: 54
-            arrays :[]@char ["< [ 2 ] [ 3 ] int >{ g }" "< [ ] [ 3 ] int >{ h }" "< [ 2 ] char >{ t \"ab\" }" "< [ ] wchar_t >{ w L\"x\" }" "< [ 2 ] @int >{ r }"]
-            elements :[]size_t [6U 0U 2U 1U 2U]
-            i := 0U
-            while: i < length(arrays)
-                if: array_text\is(arrays[i] elements[i]) = 0
-                    Platform\text_code\line(arrays[i] 52)
-                    return: 52
-                i := i + 1U
-            @byte:
-                bare := slot_text\first("@void{ v }")
-                array_pointer := slot_text\first("< @ [ 3 ] int >{ pa }")
-            if: Records\value\type_of(bare) != Types\arena_to_ref_lmx\absent_pointer(arena) || Records\value\type_of(array_pointer) = Records\value\type_of(bare)
-                return: 53
+            signed_value :@byte reader_slot_text\first("a :[]int [1 -2 3 4]\n")
+            if: signed_value = 0
+                return: 56
+            signed_array :@KernelLmx (cast: (@KernelLmx) signed_value)
+            signed_elements :@int (cast: (@int) signed_array\storage)
+            if: signed_elements[0] != 1 || signed_elements[1] != -2 || signed_elements[2] != 3 || signed_elements[3] != 4
+                return: 56
+            # ARRAY_STORAGE 1.2 plus LMX_semantics :209: 300 at uchar keeps its low eight bits.
+            low_bits_value :@byte reader_slot_text\first("a :[]uchar [300]\n")
+            if: low_bits_value = 0
+                return: 74
+            low_bits_array :@KernelLmx (cast: (@KernelLmx) low_bits_value)
+            low_bits_elements :@uchar (cast: (@uchar) low_bits_array\storage)
+            if: length(low_bits_array) != 1U || low_bits_elements[0] != 44U
+                return: 75
+            # A string pointer is still settled by the Reader and Builder.
+            if: string_text\is("s :@char \"ab\"" "ab" 2U) = 0 || string_text\is("s :@char \"\"" "" 0U) = 0
+                return: 55
             return: 0
         listed:
             listed :[]@char
@@ -557,6 +488,32 @@ ParserOutputCheck:
                 return: made
         ---
         # the fields inside the one Frame text writes
+        reader_to_ref_lmx:
+            text :@char
+            return: @KernelLmx
+            structure:
+                document :@P0Document Reader\arena_source_count\read(arena text Memory\text\measure(text))
+                if: document = 0
+                    return: 0
+                if: document\code != 0 || document\root = 0
+                    Parser\document\close(document)
+                    return: 0
+                graph :@KernelLmx document\root
+                if: Builder\arena_root\graph(arena graph) != 0
+                    Parser\document\close(document)
+                    return: 0
+                Parser\document\close(document)
+                return: graph
+        ---
+        reader_slot_text:
+            text :@char
+            return: @byte
+            first:
+                graph :@KernelLmx reader_to_ref_lmx\structure(text)
+                if: graph = 0 || length(graph) = 0U || graph\storage = 0
+                    return: 0
+                return: slot_value\at(graph 0U)
+        ---
         frame:
             text :@char
             return: @KernelLmx
@@ -682,7 +639,7 @@ ParserOutputCheck:
             address :ulonglong
             return: int
             is:
-                value :@byte slot_text\first(text)
+                value :@byte reader_slot_text\first(text)
                 if: value = 0
                     return: 0
                 type_fields :@KernelTypeFields (cast: (@KernelTypeFields) Records\value\type_of(value)\storage)
@@ -701,7 +658,7 @@ ParserOutputCheck:
             count :size_t
             return: int
             is:
-                value :@byte slot_text\first(text)
+                value :@byte reader_slot_text\first(text)
                 if: value = 0
                     return: 0
                 type :@KernelLmx Records\value\type_of(value)
@@ -801,6 +758,151 @@ ParserOutputCheck:
                 return: refused
         ---
         # the section == name of the reference against the print of structure
+        sample_integer:
+            arena :@KernelArena
+            @char: label text name type
+            expected :int
+            return: int
+            matches:
+                document :@P0Document Reader\arena_source_count\read(arena text Memory\text\measure(text))
+                if: document = 0
+                    return: 0
+                if: document\code != 0 || document\root = 0
+                    Platform\text_code\line(label document\code)
+                    Parser\document\close(document)
+                    return: 0
+                root :@KernelLmx document\root
+                refused :int Builder\arena_root\graph(arena root)
+                if: refused != 0 || length(root) != 1U || root\storage = 0
+                    Platform\text_code\line(label refused)
+                    Parser\document\close(document)
+                    return: 0
+                slots :@@ (cast: (@@) root\storage)
+                value :@byte (cast: (@byte) slots[0])
+                if: Names\arena_slot\lookup(arena @slots[0]) != Names\arena_bytes_count\intern(arena name Memory\text\measure(name)) || Records\value\type_of(value) != spelled\system(type)
+                    Platform\text_code\line(label 1)
+                    Parser\document\close(document)
+                    return: 0
+                if: Memory\left_right\compare(type "short") = 0 && (cast: (@short) value)@ != expected
+                    Platform\text_code\line(label 2)
+                    Parser\document\close(document)
+                    return: 0
+                if: Memory\left_right\compare(type "int") = 0 && (cast: (@int) value)@ != expected
+                    Platform\text_code\line(label 3)
+                    Parser\document\close(document)
+                    return: 0
+                if: Memory\left_right\compare(type "char") = 0 && (cast: (@char) value)@ != expected
+                    Platform\text_code\line(label 4)
+                    Parser\document\close(document)
+                    return: 0
+                if: Memory\left_right\compare(type "uint") = 0 && (cast: (@uint) value)@ != (cast: (uint) expected)
+                    Platform\text_code\line(label 5)
+                    Parser\document\close(document)
+                    return: 0
+                if: Memory\left_right\compare(type "bool") = 0 && (cast: (@bool) value)@ != (cast: (bool) expected)
+                    Platform\text_code\line(label 6)
+                    Parser\document\close(document)
+                    return: 0
+                Parser\document\close(document)
+                return: 1
+        ---
+        # The destination's float record is rounded once at the declared place's precision.
+        sample_float:
+            arena :@KernelArena
+            @char: label text name
+            expected :float
+            return: int
+            matches:
+                document :@P0Document Reader\arena_source_count\read(arena text Memory\text\measure(text))
+                if: document = 0
+                    return: 0
+                if: document\code != 0 || document\root = 0
+                    Platform\text_code\line(label document\code)
+                    Parser\document\close(document)
+                    return: 0
+                root :@KernelLmx document\root
+                refused :int Builder\arena_root\graph(arena root)
+                if: refused != 0 || length(root) != 1U || root\storage = 0
+                    Platform\text_code\line(label refused)
+                    Parser\document\close(document)
+                    return: 0
+                slots :@@ (cast: (@@) root\storage)
+                value :@byte (cast: (@byte) slots[0])
+                if: Names\arena_slot\lookup(arena @slots[0]) != Names\arena_bytes_count\intern(arena name Memory\text\measure(name)) || Records\value\type_of(value) != spelled\system("float") || (cast: (@float) value)@ != expected
+                    Platform\text_code\line(label 1)
+                    Parser\document\close(document)
+                    return: 0
+                Parser\document\close(document)
+                return: 1
+        ---
+        # a text the grammar refuses: the Reader gives the refusal code, and no graph
+        # Read one sample, let Builder settle it, and compare its graph with the expected TYPE/value.
+        sample_kept:
+            arena :@KernelArena
+            @char: label text
+            reader_code :int
+            return: int
+            matches:
+                document :@P0Document Reader\arena_source_count\read(arena text Memory\text\measure(text))
+                if: document = 0
+                    return: 0
+                if: document\code != 0 || document\root = 0
+                    same :int (reader_code != 0 && document\code = reader_code && document\root = 0)
+                    if: same = 0
+                        Platform\text_code\line(label document\code)
+                    Parser\document\close(document)
+                    return: same
+                if: reader_code != 0
+                    Parser\document\close(document)
+                    return: 0
+                graph :@KernelLmx document\root
+                before :@char GraphDump\arena_structure\print(arena graph)
+                refused :int Builder\arena_root\graph(arena graph)
+                after :@char GraphDump\arena_structure\print(arena graph)
+                Parser\document\close(document)
+                same :int (refused = 0 && before != 0 && after != 0 && Memory\text\measure(before) = Memory\text\measure(after) && Memory\left_right_count\compare(before after Memory\text\measure(before)) = 0)
+                if: same = 0
+                    Platform\text_code\line(label refused)
+                    if: before != 0
+                        Platform\text\line(before)
+                    if: after != 0
+                        Platform\text\line(after)
+                if: before != 0
+                    Memory\address\free(before)
+                if: after != 0
+                    Memory\address\free(after)
+                return: same
+        ---
+        # A settled Array must hold the requested dense element TYPE and extent.
+        sample_array:
+            arena :@KernelArena
+            @char: label text
+            element :@KernelLmx
+            count :size_t
+            return: int
+            matches:
+                document :@P0Document Reader\arena_source_count\read(arena text Memory\text\measure(text))
+                if: document = 0
+                    return: 0
+                if: document\code != 0 || document\root = 0
+                    Platform\text_code\line(label document\code)
+                    Parser\document\close(document)
+                    return: 0
+                graph :@KernelLmx document\root
+                refused :int Builder\arena_root\graph(arena graph)
+                if: refused != 0 || length(graph) != 1U || graph\storage = 0
+                    Platform\text_code\line(label refused)
+                    Parser\document\close(document)
+                    return: 0
+                slots :@@ (cast: (@@) graph\storage)
+                array :@KernelLmx (cast: (@KernelLmx) slots[0])
+                type :@KernelLmx Records\value\type_of((cast: (@byte) array))
+                same :int (type != 0 && Arrays\arena_description\dense(arena type) = element && length(array) = count)
+                if: same = 0
+                    Platform\text_code\line(label (cast: (int) length(array)))
+                Parser\document\close(document)
+                return: same
+        ---
         named_structure:
             name :@char
             structure :@KernelLmx

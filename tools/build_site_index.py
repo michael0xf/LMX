@@ -3,7 +3,7 @@
 import argparse
 from bisect import bisect_left, bisect_right
 from collections import defaultdict
-from fnmatch import fnmatchcase
+from fnmatch import fnmatchcase, translate as fnmatch_translate
 from functools import lru_cache
 import gzip
 import hashlib
@@ -239,6 +239,26 @@ def check_reader_modules():
     return len(READER_MODULES) + len(MARKDOWN_READER_ASSETS) + len(C_READER_ASSETS) + len(SEARCH_ASSETS) + len(SOURCE_LINK_ASSETS) + len(NAVIGATION_TRAIL_ASSETS)
 
 
+def _pattern_matcher(patterns):
+    """Answer what the pattern loop answers, with the patterns split once and compiled once.
+
+    A pattern without * ? or [ matches only a name it is a prefix of (the name equal to it included), and
+    the prefix test asks every pattern first, so such a pattern needs no fnmatch. The patterns with a
+    wildcard keep the leading-dot rule: a name that starts with a dot is matched only by a pattern that
+    starts with one. Each compiled expression is the one fnmatchcase builds (fnmatch.translate).
+    """
+    prefixes = tuple(patterns)
+    wild = [pattern for pattern in patterns if any(char in pattern for char in "*?[")]
+    every = tuple(re.compile(fnmatch_translate(pattern)).match for pattern in wild)
+    dotted = tuple(re.compile(fnmatch_translate(pattern)).match for pattern in wild if pattern.startswith("."))
+
+    def matches(name):
+        if name.startswith(prefixes):
+            return True
+        return any(match(name) for match in (dotted if name.startswith(".") else every))
+    return matches
+
+
 def published_git_files(root=None, filters=None, candidates=None):
     """Actual Pages eligibility, without ignored local build trees.
 
@@ -252,14 +272,12 @@ def published_git_files(root=None, filters=None, candidates=None):
             ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=root)
         candidates = [Path(value.decode("utf-8")) for value in listing.split(b"\0") if value]
 
-    def matches(patterns, name):
-        return any(name.startswith(pattern) or
-                   (not name.startswith(".") or pattern.startswith(".")) and fnmatchcase(name, pattern)
-                   for pattern in patterns)
+    include_matches = _pattern_matcher(filters["include"])
+    exclude_matches = _pattern_matcher(filters["exclude"])
 
     @lru_cache(maxsize=None)
     def included(name):
-        return matches(filters["include"], name)
+        return include_matches(name)
 
     @lru_cache(maxsize=None)
     def allowed(name):
@@ -271,7 +289,7 @@ def published_git_files(root=None, filters=None, candidates=None):
         if included(entry):
             return True
         return not (entry.startswith((".", "_", "#", "~")) or entry.endswith("~")
-                    or matches(filters["exclude"], name.as_posix()))
+                    or exclude_matches(name.as_posix()))
 
     return sorted({Path(name) for name in candidates
                    if not Path(name).is_absolute() and ".." not in Path(name).parts

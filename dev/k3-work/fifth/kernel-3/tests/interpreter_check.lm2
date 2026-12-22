@@ -19,6 +19,7 @@ InterpreterCheck:
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: q" 0 "a name that no place of the method has is not interpreted yet")
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1\n        x :int 2\n        return: x" 0 "a second place of one name in one method is not interpreted yet")
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1" 0 "a method that ends without return: is not interpreted yet")
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1\n        return: (20 + ((18 + ((16 + ((14 + ((12 + ((10 + ((8 + ((6 + ((4 + ((2 + (x + 1 * 1)) + 3 * 1)) + 5 * 1)) + 7 * 1)) + 9 * 1)) + 11 * 1)) + 13 * 1)) + 15 * 1)) + 17 * 1)) + 19 * 1))" 211 0)
         Platform\text_code\line("interpreter check: failed " failed)
         if: failed != 0
             return: 1

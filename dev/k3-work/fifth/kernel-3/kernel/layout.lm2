@@ -573,6 +573,11 @@ layout:
         type :@KernelLmx
         result :@StaticValue
         rule :@char
+        # the value an expression was just computed to, and the stack of operand values: its Array, its room and its top
+        answer :@StaticValue
+        values :@StaticValue
+        room :size_t
+        top :size_t
     # a sign of the language: its word, its built-in syntactic uses, its priority where it takes two arguments or one
     # before it, whether it binds to the right, the priority an argument of its prefix form must have at least, and the kind it types
     # as (Operations kinds)

@@ -1,9 +1,12 @@
-# haiku state note (21-22 December 2026)
+# haiku state note (22 December 2026, late)
 
-Shared on main: 182a57643 (parser_service, definition_collision_check, parser_stream), 5f63afbc8 (builder_pair), dfef8f097 (p0_right_tail), b910df996 (13 colon records in reader-own-reference.txt), 4c994ba97 (parser_set).
+Shared on main (my commits): 182a57643 (parser_service, definition_collision_check, parser_stream), 5f63afbc8 (builder_pair), dfef8f097 (p0_right_tail), b910df996 (13 colon records), 68530b1cc (parser_random with the restored literals and its diagnostic block, red; colon_14_type_T), 6476a2b89 (colon_02_assign, colon_03_double_colon).
 
-Held, not shared: parser_parallel (its Reader version exits 4: the canonical arena checksum changes; fifth has it); p0_colon (the operators and declarations by hand are not written yet; lines 119-140 wait for the author); parser_random (see parser_random/; the operations and the numerals are not compared; fifth's oracle and helper's operations_oracle.py are to read the blocks).
+Held, not shared:
+- parser_parallel: the Reader version exits 4 (the canonical arena checksum changes); fifth has the one-line test.
+- p0_colon: 36 samples; 13 in reader-own, 2 more shared; operators (e1, e2, 04, 09, 10, e4, e5, e13 and others), the declarations e6-e14 and e3 (withheld: the Reader does not settle x :int a + b alone) are not written. Share when all 36 stand (Opus's rule). Lines 119-140 stay until the author answers on portions.
+- parser_random: red (174 blocks at d8c3f37eb). The oracle (helper's operations_oracle.py) judged 83 operation records of the blocks: 20 differ, 63 cannot judge (39 need the source text for the spacing of + and -; 21 the sign backslash).
 
-Tools: the kernel's fast check on a scratch tree of the shared tool's commit (run folders /tmp/k3-coder-fast-haiku-*; my scratch trees in the VM are removed when read). Lock and memory checked hourly (coord-log.md in scratch).
+Not started: the cut of P0 (77 methods, fields.lm2, parser.lm2, ten layout records; group Document keeps the seven).
 
-Next (if the budget allows): the hand-written expectations of p0_colon's operators (about a dozen); then the P0 cut, prepared, not merged (77 methods, fields.lm2, parser.lm2, ten layout records; the group Document keeps the seven).
+Scratch: the trees and run folders in the VM were removed; the three trees of other agents (k3-root-canon, h31, h32) are not mine.

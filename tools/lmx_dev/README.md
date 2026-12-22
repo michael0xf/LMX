@@ -109,11 +109,10 @@ MCP обслуживает ping во время работы и передаёт
 ## Проверка сервиса
 
 ```sh
-python3 -B lmx-dev/redesign/astra/check_restored_tools.py --smoke
 python3 -B tools/lmx_dev/verify.py --rule astra.declarations --rule astra.modifiers
 ```
 
-Обе команды запускают настоящий сервер: нужен Python окружения `.venv/lmx-dev` с `fastmcp`. Первая проверяет источники скриптов и ограниченные группы probes, в том числе реальный MCP stdio и четыре native-программы bootstrap. Она не исполняет автоматически все архивные suites. [TOOLS-RESTORATION](../../lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md) и [script_inventory.json](../../lmx-dev/redesign/astra/script_inventory.json) дают точные результаты и открытые участки. Тесты JavaScript-парсера (`node --test lmx-dev/js-parser/tests/…`) проверяют подсветку сайта, а не службу.
+Команда запускает настоящий сервер: нужен Python окружения `.venv/lmx-dev` с `fastmcp`. Тесты JavaScript-парсера (`node --test lmx-dev/js-parser/tests/…`) проверяют подсветку сайта, а не службу.
 
 Проверки stdio, отмены, журнала ошибок, текущих правил и проверки инструментом ядра запускают настоящий сервер через `tools/lmx_dev/stdio_client.py`:
 

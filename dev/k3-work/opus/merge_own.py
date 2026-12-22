@@ -1,7 +1,7 @@
 """merge_own.py OUT BASE OURS THEIRS [BASE THEIRS ...] : the reader's own reference merged by record.
 Each argument is REV:PATH of git. OURS is taken whole; of every pair (BASE, THEIRS) the records that THEIRS adds or changes
 against BASE are laid over it, a new one after the record that stands before it in THEIRS. A record both changed is an error."""
-import re, subprocess, sys
+import os, re, subprocess, sys
 HEAD = re.compile(rb"== (\S+) (\d+) (\d+) \d+\n")
 def read(name):
     data = subprocess.run(["git", "show", name], capture_output=True, check=True).stdout
@@ -25,7 +25,7 @@ for base, theirs in zip(rest[::2], rest[1::2]):
             now = dict(records)
             if name in now:
                 if now[name] != text:
-                    assert now[name] == was.get(name), "both changed " + name
+                    assert now[name] == was.get(name) or name in os.environ.get("TAKE", "").split(), "both changed " + name
                     records = [(n, text if n == name else t) for n, t in records]; print("changed", name)
             else:
                 i = next((k for k, (n, _) in enumerate(records) if n == before), len(records) - 1)

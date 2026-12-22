@@ -73,7 +73,7 @@ def public_result(result: dict) -> dict:
     keys = ("operation", "execution", "result", "achievedPhase", "stale", "message",
             "runId", "exitCode", "durationSeconds", "log", "receipt", "diagnostics",
             "diagnosticCount", "closure", "coverage",
-            "entry", "dataModel", "targetOs", "sourceFiles", "sourceManifest", "treeRoot", "ledgerHash", "executesProgram", "serverIssue",
+            "entry", "sourceFiles", "executesProgram", "serverIssue",
             "catalogue", "file", "producer", "reason", "syntax", "nativeSyntax",
             "slot", "peakRssMiB", "holders", "numbers")
     answer = {key: result[key] for key in keys if key in result}

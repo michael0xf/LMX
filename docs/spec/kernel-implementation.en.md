@@ -1314,8 +1314,8 @@ only checks actually run. Historical receipts do not prove this edition's behavi
 
 Implementation acceptance should exercise the changed common mechanisms with the relevant
 native, interpreted, and forced paths, plus source-graph observations rather than return values
-alone. Rebuild affected components and dependencies for code changes; broaden bootstrap/fixedpoint
-or regression coverage when shared ABI, export, graph/image, or build-chain changes justify it.
+alone. Rebuild affected components and dependencies for code changes; broaden the check of the
+generations or regression coverage when shared ABI, export, graph/image, or build-chain changes justify it.
 A clean traversal test starts a second traversal with no previous namespace tables or P0 tree,
 observes the changed graph's expected result, restores it into a second simultaneously live arena,
 and observes that same intended state there. Native update tests respect explicit compilation and

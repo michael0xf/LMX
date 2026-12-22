@@ -106,12 +106,12 @@ BuilderPairCheck:
             return: 61
         if: BuilderPairCheck\arena_root_index_word_type\is(arena root 1U "ok" "int") = 0 || BuilderPairCheck\arena_root_index_word_type\is(arena root 2U "invalid" "int") = 0
             return: 62
-        # the source of the parser service check: six slots, the pairs gone
+        # the source of the parser service check: LMX_grammar 5.7 (the second column): `A [*] B` is one operation, so four slots: x, the operation, r, y
         root := BuilderPairCheck\arena_source\built(arena "x :int 5\nA [*] B\nr: f(a, b)\ny :[2]int [1 -2]\n")
-        if: root = 0 || length(root) != 6U
+        if: root = 0 || length(root) != 4U
             return: 70
         slots := (cast: (@@) root\storage)
-        if: Names\arena_slot\lookup(arena @slots[0]) != Names\arena_bytes_count\intern(arena "x" 1U) || Names\arena_slot\lookup(arena @slots[4]) != Names\arena_bytes_count\intern(arena "r" 1U) || Names\arena_slot\lookup(arena @slots[5]) != Names\arena_bytes_count\intern(arena "y" 1U)
+        if: Names\arena_slot\lookup(arena @slots[0]) != Names\arena_bytes_count\intern(arena "x" 1U) || Names\arena_slot\lookup(arena @slots[2]) != Names\arena_bytes_count\intern(arena "r" 1U) || Names\arena_slot\lookup(arena @slots[3]) != Names\arena_bytes_count\intern(arena "y" 1U)
             return: 71
         # a TYPE the Builder does not know, a value that is an expression, a value the TYPE does not take: the tree stays, as ONE cell: a Structure named by the
         # declared name, whose body is the cell of the head `:T` and then what was written; the number in it is typed
@@ -130,8 +130,9 @@ BuilderPairCheck:
         head :@KernelLmx Builder\arena_structure_index_declared_to_ref_lmx\head(arena root 0U @declared)
         if: head != Names\arena_bytes_count\intern(arena "Model" 5U) || declared != Names\arena_bytes_count\intern(arena "m" 1U)
             return: 83
+        # the declared value is ONE expression (LMX_grammar 4.1 and 3.2): `a + b` is one operation, so the cell of the declaration holds the name and the value, as the string cell below
         root := BuilderPairCheck\arena_source\built(arena "x :int a + b\n")
-        if: root = 0 || length(root) != 1U || length((cast: (@KernelLmx) (cast: (@@) root\storage)[0])) != 4U
+        if: root = 0 || length(root) != 1U || length((cast: (@KernelLmx) (cast: (@@) root\storage)[0])) != 2U
             return: 84
         root := BuilderPairCheck\arena_source\built(arena "x :int \"ab\"\n")
         if: root = 0 || length(root) != 1U || length((cast: (@KernelLmx) (cast: (@@) root\storage)[0])) != 2U
@@ -151,9 +152,12 @@ BuilderPairCheck:
         if: root = 0 || length(root) != 1U || Builder\arena_structure_index_declared_to_ref_lmx\head(arena root 0U @declared) != 0
             return: 89
         # no declared name before the Frame, or a colon that is an atom at the start of its region: no pair
-        root := BuilderPairCheck\arena_source\built(arena "f(:int 5)\n")
-        if: root = 0 || length(root) != 1U || Builder\arena_structure_index_declared_to_ref_lmx\head(arena root 0U @declared) != 0
+        # not written yet (LMX_grammar 4.1): a declaration that no single name stands before, in a call; the Reader refuses it with code 99,
+        # which the reader check and parser_set count apart as not written yet, so the check names that refusal
+        pending :@P0Document Reader\arena_source_count\read(arena "f(:int 5)\n" 10U)
+        if: pending = 0 || pending\code != 99
             return: 90
+        Parser\document\close(pending)
         Arena\arena\release(arena)
         return: 0
     arena_source:
@@ -162,7 +166,7 @@ BuilderPairCheck:
         return: @KernelLmx
         # the root of the graph the parser read and the builder settled; 0 where either refuses
         built:
-            document :@P0Document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+            document :@P0Document Reader\arena_source_count\read(arena source Memory\text\measure(source))
             if: document = 0 || document\code != 0
                 return: 0
             if: Builder\arena_root\graph(arena document\root) != 0

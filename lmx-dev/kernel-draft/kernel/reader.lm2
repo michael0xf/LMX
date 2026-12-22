@@ -144,12 +144,20 @@ Reader:
         at :size_t
         const: message :@char
         return: int
-        # the first refusal stays: its code, the place it was found at and its words; the answer is 1
+        # the first refusal stays: its code, the place it was found at and its words; the answer is 1. The words are kept in the scratch of this document, which lives as long as
+        # the document that carries them: those of a nested document (a square or a group of a TYPE head) are closed with it right after
         refuse:
             if: state\code = 0
                 state\code := code
                 state\fault := at
                 state\message := (cast: (@char) message)
+                if: message != 0
+                    size :size_t Memory\text\measure(message)
+                    kept :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch size + 1U 1U))
+                    if: kept != 0
+                        Memory\destination_source_count\copy(kept message size)
+                        kept[size] := 0
+                        state\message := kept
             return: 1
     ---
     state_to_int:

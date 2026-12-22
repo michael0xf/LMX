@@ -452,13 +452,14 @@ PrinterCheck:
                 message := first\message
             else:
                 graph := first\root
-            Parser\document\close(first)
             if: code != 0
                 census[3] := census[3] + 1
                 if: Pair\arena_int_int_size_size\kind(census code 8U 32U) != 0
                     Platform\text_code\line("  the Reader refuses a source, code" code)
                     Platform\path_line_text_detail\report(label line message "")
+                Parser\document\close(first)
                 return: 2
+            Parser\document\close(first)
             if: Builder\arena_root\graph(arena graph) != 0
                 Platform\text\line(label)
                 Platform\text\line("refused by the Builder")
@@ -495,7 +496,6 @@ PrinterCheck:
                 message := second\message
             else:
                 again := second\root
-            Parser\document\close(second)
             if: code != 0
                 census[4] := census[4] + 1
                 if: Pair\arena_int_int_size_size\kind(census code 72U 16U) != 0
@@ -503,7 +503,9 @@ PrinterCheck:
                     Platform\path_line_text_detail\report(label line message "")
                     Platform\text\line("the source:")
                     Platform\text_count\line(source count)
+                Parser\document\close(second)
                 return: 4
+            Parser\document\close(second)
             if: again = 0 || Builder\arena_root\graph(arena again) != 0
                 Platform\text\line(label)
                 Platform\text\line("the written text is refused by the Builder")

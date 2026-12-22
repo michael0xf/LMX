@@ -39,10 +39,16 @@ P0RightTailCheck:
         mode :int
         return: int
         trip:
-            first :@P0Document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+            first :@P0Document Reader\arena_source_count\read(arena source Memory\text\measure(source))
             if: first = 0
                 return: 3
             result :int 4
+            # LMX_grammar 6.1: `a\ b` is an error (a backslash that is spaced on the right is refused), so the sample of mode 5 is refused by its code
+            if: mode = 5
+                if: first\code = 207
+                    result := 0
+                Parser\document\close(first)
+                return: result
             if: first\code = 0 && first\root != 0
                 result := P0RightTailCheck\arena_graph_mode\shape(arena first\root mode)
                 if: result = 0
@@ -214,7 +220,7 @@ P0RightTailCheck:
             text :@KernelLmx Printer\arena_structure\text(arena graph)
             if: text = 0
                 return: 30
-            second :@P0Document Parser\arena_source_count\parse(arena, (cast: (@char) text\storage), length(text))
+            second :@P0Document Reader\arena_source_count\read(arena, (cast: (@char) text\storage), length(text))
             if: second = 0
                 return: 31
             equal :int 0
@@ -230,7 +236,7 @@ P0RightTailCheck:
         return: int
         edited:
             source :@char "[k]field\n"
-            document :@P0Document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+            document :@P0Document Reader\arena_source_count\read(arena source Memory\text\measure(source))
             if: document = 0
                 return: 33
             result :int 34

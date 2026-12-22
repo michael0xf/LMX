@@ -1116,6 +1116,8 @@ numbers of the fields on the path, first the number of the field of the root; a 
 or installed native; it and `sys.check`/`sys.checkL3` do not execute application code or `test`.
 Reuse common working builder components for the requested operation; no second infrastructure is
 required to maintain hypothetical future execution.
+`unwritten` holds a diagnostic for each form of the text that this kernel does not translate yet; while it is not empty no
+`c` is made. It is empty once every documented form is written, and leaves the answer then.
 
 <a id="endturn-receiver"></a>
 `sys.endturn()` exits through registered finally cleanups in reverse order to the ordinary turn

@@ -480,7 +480,7 @@ layout:
     SysTranslateFields:
         l1 :@KernelLmx, errors :@KernelLmx
     SysCompileFields:
-        l1 :@KernelLmx, errors :@KernelLmx, c :@KernelLmx, reads :@KernelLmx
+        l1 :@KernelLmx, errors :@KernelLmx, c :@KernelLmx, reads :@KernelLmx, unwritten :@KernelLmx
     ExecutorSettingsFields:
         mainArgs :@KernelLmx, environment :@KernelLmx
     ExecutorEnvironmentFields:
@@ -852,6 +852,9 @@ layout:
         reads_graph :@char, reads_graph_room :size_t
         call_from :@size_t, call_to :@size_t, call_count :size_t, call_room :size_t
         reads :@@, read_count :size_t, read_room :size_t
+        # 1 where the form kept is a rule's refusal (Walk state_rule_to_int refuse), whose diagnostic goes to `errors`; a note («not written yet») goes to `unwritten` (WALK-NOTES-20261222.md)
+        ruled :int
+        unwritten :@KernelLmx
         needs :@NeedTable
         need_count :size_t, need_room :size_t
         # the methods whose address is taken while their group has hidden formals: the unit writes for each an entry with the public signature of the group (Walk state_entry_text_to_int)

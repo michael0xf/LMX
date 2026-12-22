@@ -110,7 +110,6 @@ refused_wrong_arity	refused_wrong_arity.lm2	RefusedArity\run	refused:11	more act
 pointer_field_initial	pointer_field_initial.lm2	PointerFieldInitial\run	refused:15	a reference as the initial value of a graph place is not written
 computed_field	computed_field.lm2	ComputedField\run	refused:15	a computed field of the graph is not read as a value
 folded_field	folded_field.lm2	FoldedField\run	0	an expression of literals is folded in the graph
-pointer_field_zero	pointer_field_zero.lm2	PointerFieldZero\run	refused:15	a graph place :@Model holds no value yet
 refused_eq	refused_eq.lm2	RefusedEq\run	refused:9	a == is not an LMX operation: the Reader refuses it (html/LMX_semantics.en.md:517); refused on 0b4387cf2
 view_slots	view_slots.lm2	ViewSlots\run	0	a view of slots replaces an address
 view_refused	view_refused.lm2	ViewRefused\run	refused:15	a view of a number is not written
@@ -148,3 +147,7 @@ walk_random_s3_branch_control	walk_random_s3_branch_control.lm2	WalkRandomCheck3
 walk_random_c1_branch_control	walk_random_c1_branch_control.lm2	WalkRandomCheck11\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1)
 walk_random_c2_branch_control	walk_random_c2_branch_control.lm2	WalkRandomCheck12\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1)
 walk_random_c3_branch_control	walk_random_c3_branch_control.lm2	WalkRandomCheck13\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1)
+pointer_field	pointer_field.lm2	PointerField\run	0	a graph field :@Model 0 holds its record
+pointer_field_other	pointer_field_other.lm2	PointerFieldOther\run	refused:15	a store of another layout is not written
+pointer_field_zero	pointer_field_zero.lm2	PointerFieldZero\run	0	a graph field :@Model 0 is read as a null pointer
+held_bytes	held_bytes.lm2	HeldBytesCheck\all\run	0	the significant bytes of a value are never more than its size

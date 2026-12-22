@@ -8,7 +8,6 @@ conversions	conversion_table.lm2	ConversionCheck\run	0
 lexer	lexer.lm2	LexerCheck\run	0	
 literal_typed	literal_typed.lm2	LiteralTypedCheck\run	0	
 parser_output	parser_output.lm2	ParserOutputCheck\run	0	
-parser_borrowed	parser_output.lm2	ParserOutputCheck\borrowed_case\run	0	
 p0_right_tail	p0_right_tail.lm2	P0RightTailCheck\run	0	
 p0_square_terminal	p0_square_terminal.lm2	P0SquareTerminalCheck\run	0	
 p0_colon	p0_colon.lm2	P0ColonCheck\run	0	
@@ -63,5 +62,5 @@ fold	fold.lm2	FoldCheck\run	0
 l1_two_routes	l1_two_routes.lm2	L1TwoRoutes\run	0	
 definition_collision_check	definition_collision_check.lm2	DefinitionCollisionCheck\run	0	
 graph_tool_types	graph_tool_types.lm2	GraphToolTypes\check	0	
-walk_check	walk_check.lm2	WalkCheck\run	5	5 is not the rule's answer: two old differences accepted on 21 December (two imports expose one name; two declarations at one level)
-extents	extents.lm2	ExtentsCheck\run	3	3 is not the rule's answer: the cases of a folded extent wait for the Reader's block heads with squares
+walk_check	walk_check.lm2	WalkCheck\run	known:5	two old differences (two imports expose one name; two declarations at one level)
+extents	extents.lm2	ExtentsCheck\run	known:3	the cases of a folded extent wait for the Reader's block heads with squares

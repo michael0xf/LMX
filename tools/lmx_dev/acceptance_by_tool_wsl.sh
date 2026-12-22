@@ -104,10 +104,11 @@ if [ "$ENVLAUNCH" = 1 ]; then
 else
     ( cd "$folder" && ulimit -v $((1212 * 1024)) && exec timeout 900 "$TOOL" "$folder/sources/recipe.lm2" "$folder/sources" "$folder/sources/program.lm2" "$folder/product" > "$folder/tool.out" 2> "$folder/tool.err" )
 fi
-if [ ! -f "$folder/product/lmx.c" ]; then
+told=$?
+if [ "$told" != 0 ] || [ ! -f "$folder/product/lmx.c" ]; then
     said=$(cat "$folder/tool.out" "$folder/tool.err" 2> /dev/null | grep -v '^[[:space:]]*$' | head -n 1 | cut -c1-200)
     [ -n "$said" ] || said="the tool said nothing and wrote no C"
-    result "REFUSED $said"
+    result "REFUSED the tool's exit $told: $said"
     exit 0
 fi
 ( ulimit -v $((1212 * 1024)) && exec timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$folder/product/lmx" "$folder/product/lmx.c" "$ATOMIC" -pthread > "$folder/compile.out" 2>&1 )
@@ -126,7 +127,14 @@ if [ ! -e "$CHECKOUT/tests" ] && [ -n "$TESTS_SRC" ]; then ln -s "$TESTS_SRC" "$
 MODULES=$(cd "$CHECKOUT" && ls lmx-dev/kernel-3/kernel/*.lm2 lmx-dev/kernel-3/tests/*.lm2 | tr '\n' ';' | sed 's/;$//')
 ( cd "$CHECKOUT" && ulimit -v $((1212 * 1024)) && exec env LMX_KERNEL_TEST_ROOT="$CHECKOUT" LMX_KERNEL_TEST_MODULES="$MODULES" LMX_KERNEL_TEST_CASE="$name" timeout 120 "$folder/product/lmx" > "$folder/run.out" 2> "$folder/run.err" )
 ran=$?
-if [ "$ran" = "$expected" ]; then result "PASS"; else result "FAIL exit $ran, expected $expected"; fi
+# known:N — the exit of today is N and the rule asks 0: it is told apart, never as a pass (docs/spec/CORE.md 0.7, item 5)
+case "$expected" in
+    known:*)
+        if [ "$ran" = 0 ]; then result "PASS (the table still calls it known: mend the table)"
+        elif [ "$ran" = "${expected#known:}" ]; then result "KNOWN RED exit $ran, the rule asks 0 (see the table)"
+        else result "FAIL exit $ran, expected 0, known $expected"; fi ;;
+    *) if [ "$ran" = "$expected" ]; then result "PASS"; else result "FAIL exit $ran, expected $expected"; fi ;;
+esac
 SH
 chmod +x "$OUT/one.sh"
 
@@ -160,7 +168,8 @@ refused=$(awk -F'\t' '$2 ~ /^REFUSED/' "$OUT/results.tsv" | wc -l)
 tccfail=$(awk -F'\t' '$2 ~ /^TCC/' "$OUT/results.tsv" | wc -l)
 failed=$(awk -F'\t' '$2 ~ /^FAIL/' "$OUT/results.tsv" | wc -l)
 na=$(awk -F'\t' '$2 ~ /^N\/A/' "$OUT/results.tsv" | wc -l)
+known=$(awk -F'\t' '$2 ~ /^KNOWN RED/' "$OUT/results.tsv" | wc -l)
 echo "--- what the tool refused, every first line once with its count:"
 awk -F'\t' '$2 ~ /^REFUSED/ { sub(/^REFUSED /, "", $2); print $2 }' "$OUT/results.tsv" | sed 's/ in .*//' | sort | uniq -c | sort -rn | head -40
-echo "=== $pass of $total PASS; $failed ran with another exit; $tccfail not built by TinyCC; $refused refused by the tool; $na not applicable"
+echo "=== $pass of $total PASS; $failed ran with another exit; $tccfail not built by TinyCC; $refused refused by the tool; $known known red; $na not applicable"
 [ "$pass" = "$((total - na))" ] && [ "$total" != 0 ]

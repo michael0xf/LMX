@@ -589,3 +589,26 @@ does not come from an arbitrary neighbouring Structure … an operation consumed
 operand contract»), `G:146`, `G:915`. The Reader's 207 for it has no sentence. `[*]` does not reach this rule: 5.7
 names it first. **D**: the edge of a region stands to a sign as the edge of a line; a sign alone in its region is
 the Frame of two Skips.
+
+## 12. The last twelve sources that answer 99 (22 December, on Opus's question)
+
+No branch for one spelling: where the common road gives a reading, that is the reading; a refusal carries the code
+and place of an accepted record of the same fault. Seven readings, five refusals. **D** marks what no sentence
+says in so many words.
+
+| # | source | answer | the sentence |
+| --- | --- | --- | --- |
+| 1 | `  f(` and `)` left of the opener's level | `REFUSED 13 2:1`, as own `group_shallow` | `G:484` «Inside a bounded form, a continued physical line must be deeper than the line that opened it. Only a line beginning with the matching closer may return to the opener's level» |
+| 2 | `  ===` (an indented run of `=` or `*`) | no fence: the run is read as signs by the sign rules, and a run that spells no sign is `REFUSED 207` at its first character (`1:3`), as `{..` | `G:288` «Both fences start at column zero», `G:646` «A pure column-zero line of N asterisks»; `G:150` (the signs form operators) |
+| 3 | `#{a}` | a reading: the Mix Structure, disabled, `#` in its name (**D** for the dump's line, as `#[a]`) | `G:630` «the whole Structure and its nested fields are disabled. The same applies to `#block: a b` and `#(a b)`», `G:632`; a Mix form is a Structure (EBNF `mix_structure`) |
+| 4 | `:int 5` | a reading: the atoms `:`, `int`, `5` | `G:1006` «a colon with no head on its left, after a number, after another colon or at the start of the region, is an atom» |
+| 5 | `1 :int 5` | a reading: the atoms `1`, `:`, `int`, `5` | `G:1006` the same, and «A number, signed or not, is never a head» |
+| 6 | `x :[]int(1) 5` | a reading: `x` of `:`, the composite of the empty Square and the Frame `int` with `1`, `5` (**D** for the composite's parts) | `G:913` «The prefixes and the base form a single head»; `G:857` «the complete expression `type(sample)` supplies the requirement»; own `grouped_type_heads` |
+| 7 | `x :(int) 5` | a reading: `x` of `:`, the group of `int`, `5` | `G:853` «A single declaration's complete requirement can come from a type variable or a computed expression»; section 10 (the common grouping behind the colon) |
+| 8 | `x :S\p@ 5` | a reading: `x` of `:`, `\` of [`S`, `var@` of `p`], `5` | `G:745` «Prefix `@` binds before postfix `@`, which binds before path `\`»; `G:1083` «A computation Structure in a slot is evaluated to obtain the pointer for the next transition»; what `@` means in a TYPE (`G:1116`) is the consumer's |
+| 9 | `x :S\ p 5` | `REFUSED 207 1:5`, as own `backslash_glued_before_refused` | `G:1085` «`a\ b` is an error» |
+| 10 | `p@[1]` | a reading: `var[]` of [`var@` of `p`, `1`], as own `index_then_path_step` indexes a group | `G:501` «The opening `[` of an index must immediately follow the expression being indexed» |
+| 11 | `fo{# c` (not closed) | `REFUSED`, the code and place the Reader gives an unclosed bracket at the end of the document (own `unclosed_square_at_end`, `mix_blank_line_unclosed_wrapper` hold `REFUSED` alone) | `G:484` «Round, square and Mix regions use the same source-level rules»; `G:618` «the outer wrapper still needs its `}`»; `G:648` (the closing `}` ends a line comment in a Mix document) |
+| 12 | `fo{)}r` | `REFUSED 33 1:4`, as own `off_lost` | `G:499` «A closing bracket without an opener is an error. A bracket inside Mix cannot close an outer pair: `x: a {)} b` is invalid» |
+
+With these the message «form not written yet» and the code 99 have no source left in the Reader.

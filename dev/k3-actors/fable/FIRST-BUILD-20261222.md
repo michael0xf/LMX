@@ -442,3 +442,15 @@ my reservation is left.
 - ONE-WRITER (`ONE-WRITER-20261222.md`).
 - The builder's record for `link :@Model 0` and the refusal of a call with no conversion route
   (`WALK-NOTES-20261222.md` section 14).
+
+## After the judgement: Coder's design of a Windows target (dev/k3-work/coder/WINDOWS-TARGET-DESIGN-20261222.md)
+
+Not approved as a target chosen at translation. The author's words give one C text: `html/introduction.en.md` :27
+(«a compact, automatically generated C99 snapshot of the core: it is compiled on the target system») and
+`LMX_blog/2026-12-20-kernel-graph-built-by-commands.md` :6, :28 («кроссплатформенного генерируемого Си-отпечатка
+ядра», «тот же самый генерированный L2->L1->Си который просто перенесли между платформами»). **D**: an `os:` block
+is printed as preprocessor branches of C, every branch translated; the generated C does so already for the
+thread-local places (`seed/linux/lmx.c` :1147-1206). No fifth launch value, no `state\target`, no `seed/<target>/`.
+`lmx.build` beside the product stays for the libraries, every platform's row in it; no row names a compiler.
+`sizeof(long double)` 8 against 16 on the archive's Windows build: no size stands as a number where C's `sizeof`
+can say it.

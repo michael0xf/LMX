@@ -3,7 +3,7 @@
 # after another, at low priority, each through the shared tool exactly as the acceptance runner runs a case: the folder
 # of the case (prepare_case.sh), the translation by the tool, the build by the pinned TinyCC, the run; the value the cell
 # prints (`matrix value N`) is compared with the manifest. Runs in WSL, never beside an acceptance run.
-#   bash run_cells.sh <folder of the cells> <manifest cells.psv> <out folder under /tmp/k3-matrix/>
+#   bash run_cells.sh <folder of the cells> <manifest cells.psv> <out folder under /tmp/k3-matrix/> [resume]
 # Output: <out>/results.psv, one line per cell: row|column|verdict|detail; the folder of each cell is kept under <out>
 # (its tool.out, compile.out, run.out) until the matrix is read, then deleted by its owner.
 set -u
@@ -21,11 +21,15 @@ MODS=$(cd "$CK" && ls lmx-dev/kernel-3/kernel/*.lm2 lmx-dev/kernel-3/tests/*.lm2
 [ -x "$TOOL" ] || { echo "no tool $TOOL" >&2; exit 2; }
 mkdir -p "$OUT" || exit 2
 RES="$OUT/results.psv"
-: > "$RES"
+# a fourth argument `resume` keeps the results already written and runs only the cells that have none (after a stop)
+RESUME=${4:-}
+if [ -z "$RESUME" ]; then : > "$RES"; fi
+touch "$RES"
 result() { # row col verdict detail
     printf '%s|%s|%s|%s\n' "$1" "$2" "$3" "$(printf '%s' "$4" | tr '|\t\r\n' '    ' | cut -c1-220)" >> "$RES"
 }
 tail -n +2 "$MAN" | while IFS='|' read -r row col exp file state; do
+    if [ -n "$RESUME" ] && grep -q "^${row}|${col}|" "$RES"; then continue; fi
     if [ "$state" != RUN ]; then result "$row" "$col" NA "not allowed by the books in this column"; continue; fi
     W="$OUT/${row}_${col}"
     rm -rf "$W"; mkdir -p "$W/product"

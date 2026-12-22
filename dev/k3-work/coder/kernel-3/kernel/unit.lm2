@@ -488,6 +488,10 @@ Unit:
                 state\target := 0
                 branch_held :@KernelLmx Unit\arena_lmx_to_ref_lmx\os_branch(arena node)
                 if: branch_held != 0
+                    # a branch of another name has no place in the one text: its code would be left out with no word
+                    if: Unit\arena_lmx_to_int\stranger(arena node) != 0
+                        Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "an os: branch that is neither win nor default" node)
+                        return: 1
                     if: Unit\arena_lmx_to_int\windows(arena node) != 0
                         state\target := Names\arena_bytes_count\intern(arena "win" 3U)
                     paired :@KernelLmx Unit\arena_lmx_to_ref_lmx\twin(arena node)
@@ -703,6 +707,21 @@ Unit:
         arena :@KernelArena
         node :@KernelLmx
         return: int
+        # 1 where the `os:` Structure that holds node has a branch that is neither `win` nor `default`
+        stranger:
+            branch :@KernelLmx Unit\arena_lmx_to_ref_lmx\os_branch(arena node)
+            if: branch = 0 || branch\parent = 0
+                return: 0
+            @KernelLmx: held := branch\parent
+            slots :@@ (cast: (@@) held\storage)
+            i :size_t 0U
+            while: i < length(held)
+                if: Printer\arena_place\field(arena slots + i) = Printer\field\frame
+                    name :@KernelLmx Names\arena_slot\lookup(arena slots + i)
+                    if: name != 0 && Printer\arena_name_word\equals(arena name "win") = 0 && Printer\arena_name_word\equals(arena name "default") = 0
+                        return: 1
+                i := i + 1U
+            return: 0
         # 1 where node stands under the branch `win:` of an `os:` Structure
         windows:
             branch :@KernelLmx Unit\arena_lmx_to_ref_lmx\os_branch(arena node)

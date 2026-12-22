@@ -116,3 +116,4 @@ view_slots	view_slots.lm2	ViewSlots\run	0	a view of slots replaces an address
 view_refused	view_refused.lm2	ViewRefused\run	refused:15	a view of a number is not written
 os_branch_absent	os_branch_absent.lm2	OsBranchAbsent\check\main	refused:15	a called method under os: that the other branch lacks is not written yet
 os_branch_signature	os_branch_signature.lm2	OsBranchSignature\check\main	refused:15	branches of os: that declare different signatures are not written yet
+os_branch_other	os_branch_other.lm2	OsBranchOther\check\main	refused:15	a branch of os: that is neither win nor default is not passed over

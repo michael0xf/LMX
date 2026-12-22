@@ -1,0 +1,30 @@
+include: "<stddef.h>"
+
+# A branch of `os:` that is neither `win:` nor `default:` has no place in the one C text of all platforms: its code would be left
+# out with no word, so the translator says it is not written yet (15).
+OsBranchOther:
+    import: @layout
+    return: int
+    os:
+        win:
+            pick:
+                return: int
+                run:
+                    return: 0
+            ---
+        default:
+            pick:
+                return: int
+                run:
+                    return: 0
+            ---
+        linux:
+            pick:
+                return: int
+                run:
+                    return: 0
+            ---
+    check:
+        return: int
+        main:
+            return: OsBranchOther\pick\run()

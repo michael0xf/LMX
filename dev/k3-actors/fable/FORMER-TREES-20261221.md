@@ -66,7 +66,8 @@ first table of [BOOTSTRAP-USERS](../../k3-work/coder/seed/BOOTSTRAP-USERS.md) (C
 | `tools/lmx_dev/form_gate_wsl.sh`, `generations_wsl.sh`, `acceptance_by_tool_wsl.sh`, `natives_by_tool_wsl.sh`, `acceptance_cases.tsv` | `lmx-dev/gate`, the bootstrap (some only in comments) | steps 2 and 3 of AFTER-THE-BOOTSTRAP |
 | `html/source-files.json` | lists files of `l1src`, `l2src`, the bootstrap, the gate, `kernel-draft`, `seed`, two C tests of `tools/` | it is generated (`tools/build_site_index.py`): rebuilt, not edited |
 | `.gitattributes`, `.gitignore` | lines for `dev/pointer_forms`, `seed/`, `l2src`, `lm1` | the lines of the removed paths go |
-| `tools/check_docs.py`, `docs/tools/sync_lmx_documentation_metadata.py` | name `selfbuild/` | not opened by me: to read before the commit |
+| `tools/check_docs.py` | names `selfbuild/` at `:15`, in a comment | nothing to change but the comment |
+| `docs/tools/sync_lmx_documentation_metadata.py` | names `selfbuild/` | not opened by me: to read before the commit |
 | `lmx-dev/kernel-3/module-ledger.json`, `bootstrap-check.json` | name the former trees | they leave themselves (AFTER-THE-BOOTSTRAP, section 3) |
 
 The tests of the kernel do not read the former trees: `tests/l1_emit_decl.lm2`, `l1_emit_header.lm2`,
@@ -125,3 +126,38 @@ are sandboxes of the former sources); the root documents of the former plan (`ne
 `optimization_*.md`, `plan_critical_*.md`); `include_languages/`, `projects/`, `provenance/`, `memory/`.
 `dev/l2src_sandbox` and `dev/mixa_sandbox` are the first I would look at next: if they are copies of `l2src/` laid
 for experiments, they are «overlay layers under `dev/`» in substance.
+
+## 8. The answers (21 December, by the author's delegation)
+
+The author told me to answer the questions of `LMX_blog/q/current/` («ответь пожалуйста на вопросы …»). My answers
+to the four of section 6, sent to the lead for the record; he can overrule any before the removal commit.
+
+1. The notes stay, the layers leave, by one rule: `dev/pointer_forms/{coder,codex,fable,opus}` stay whole; in the
+   layer folders (all of `dev/leaf_writer/`, and `dev/pointer_forms/{sonnet,helper,haiku}/`) the Markdown reports
+   stay (20 and 186 files, 2.7 MB) and everything else leaves: the layer sources, the s5 scripts, tables, patches,
+   checksums, logs. The table of section 2 changes by that: of the 2 285 files of its two rows about 2 080 leave.
+2. `lmx-dev/js-parser/` stays where it is in the removal commit; its move is a commit of its own afterwards
+   (my proposal: `tools/js-parser/`, beside its readers).
+3. `steps/witnesses/` and `dev/archive/` stay as the archive.
+4. The four `tmp_*` files and `L1_PIN.txt` leave; one line of `_config.yml` names the pin and goes with it.
+
+## 9. The two sandboxes of section 7, and a third beside them (asked by the lead)
+
+By the same method: sizes of the tracked files, a search of the name over what stays, and the head of each
+folder's README, which I opened.
+
+| Path | Files | MB | What it is | Verdict |
+| --- | ---: | ---: | --- | --- |
+| `dev/l2src_sandbox/` | 3 256 | 10.99 | the sources of the former L2 line themselves: «`dev/l2src_sandbox/` — поддерживаемые 35 runtime-модулей L2, P0/compiler helpers и полный driver L2», and «`l2src/` в корне LMX — копия `dev/l2src_sandbox/` на старом месте» (`dev/README.md:9-10`). 3 037 of the files are its `tests/` | **leaves**, by the sentence that names `l2src/` (`CORE.md` 0.3): the copy is named there, and this is its original |
+| `dev/l1src_sandbox/` | 3 | 0.23 | «a development copy of the stable `l1src/parser.lm1`» (its README) | **leaves** with `l1src/`, by the same sentence |
+| `dev/mixa_sandbox/` | 996 | 8.26 | not of the kernel: «active C→L1 migration workspace for mixa_manager» (its README, September 2026); 822 of the files are the C sources of that application | **stays.** No sentence names it, nothing of the removal reads it, and it holds an application's sources. It is said to the author in my report, with no question: he removes it by a word if he wants |
+
+Named by, among what stays: for `dev/l2src_sandbox` the former-line tools of section 2 (they leave),
+`.gitignore:9`, `to_codex.md`, `to_openrouter.md`, `dev/README.md`; for `dev/l1src_sandbox`
+`tools/build_parser_dev.py` (it leaves) and `dev/README.md`; for `dev/mixa_sandbox` six lines of `.gitignore` and
+`tools/check_docs.py:179`, `:196`, which passes over that folder in its end-of-line check. `tools/check_docs.py:15`
+names `selfbuild/` in a comment only (the twin it was copied from); no line of it reads a removed tree.
+The lines of `.gitignore` and of `dev/README.md` for the two that leave go in the same commit.
+
+With them the removal is about 10 740 files and 210 MB before the answer 1 of section 8 keeps the reports, about
+10 530 files after it.

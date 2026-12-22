@@ -2092,11 +2092,8 @@ tests/parser/current/t236_q06_c_at_in_brackets.lmxstructure fields=1
       atom "@"
 == 255 41 16 0 0 0 0 0 0
 tests/parser/current/t236_q07_c_arrow.lmxREFUSED 207 1:7
-== 256 48 125 0 0 0 0 0 0
-tests/parser/current/t236_q09_string_postfix.lmxstructure fields=1
-  frame head="x" body=structure fields=1
-    frame head="var@" body=structure fields=1
-      atom ""abc""
+== 256 48 15 0 0 0 0 0 0
+tests/parser/current/t236_q09_string_postfix.lmxREFUSED 18 1:9
 == 257 44 133 0 0 0 0 0 0
 tests/parser/current/t236_g08_index_base.lmxstructure fields=1
   frame head="p" body=structure fields=3

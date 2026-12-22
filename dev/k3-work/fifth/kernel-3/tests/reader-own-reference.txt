@@ -2029,11 +2029,9 @@ structure fields=1
 structure fields=1
   frame head="'s'[" body=structure fields=1
     atom "1"
-== quoted_text_with_a_suffix 5 78 0
+== quoted_text_takes_no_suffix_grammar_1116 5 33 0
 "a"@
-structure fields=1
-  frame head="var@" body=structure fields=1
-    atom ""a""
+REFUSED 18 1:4 missing separator
 == quoted_text_step_of_a_path 7 88 0
 "a"\\b
 structure fields=1
@@ -2064,3 +2062,9 @@ b": x
 structure fields=1
   frame head=""ab"" body=structure fields=1
     atom "x"
+== quoted_text_takes_no_increment_grammar_1116 8 33 0
+"abc"++
+REFUSED 18 1:6 missing separator
+== raw_quoted_text_takes_no_suffix_grammar_1116 12 34 0
+x: """a"""@
+REFUSED 18 1:11 missing separator

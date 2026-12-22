@@ -2662,6 +2662,9 @@ Reader:
             next :char text[past]
             if: next = '"' || next = '\'' || next = '`' || (next != '@' && Text\value\is_word_byte(next) != 0)
                 return: Reader\state_code_at_message\refuse(state 18 past "missing separator")
+            # «A quoted text takes no postfix `@`, because a closing ordinary quote must be followed by a field boundary» (LMX_grammar :1116): no suffix sign behind it
+            if: (text[at] = '"' || text[at] = '\'' || text[at] = 'L') && (next = '@' || ((next = '+' || next = '-') && past + 1U < stop && text[past + 1U] = next))
+                return: Reader\state_code_at_message\refuse(state 18 past "missing separator")
             if: next = '[' && state\open\ops\ask_count = 0U && !(state\open\kind = Reader\kind\bracket && state\open\closer = ']')
                 indexed :size_t Reader\state_at_stop_to_size_t\indexes(state past stop)
                 if: indexed < stop && text[indexed] = ':' && (indexed + 1U >= stop || (text[indexed + 1U] != ':' && text[indexed + 1U] != '='))

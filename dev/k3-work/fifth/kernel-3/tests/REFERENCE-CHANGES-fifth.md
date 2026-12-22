@@ -177,3 +177,7 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
   square case; set 256 (`"abc"@`) reads now as the suffix over the text, the former parser refused it.
 - An exact name runs over lines; only one never closed is refused (4). A zero byte in a name is refused 30. `a\(i)b[0]` reads. Rows left not-written.lm2: the byte, the
   index behind a counted step, the exact name, the word glued after a bracket, the quoted text glued to what follows.
+
+## A quoted text takes no suffix sign (LMX_grammar :1116)
+
+- `"abc"@`, `"abc"++` are refused 18 at the sign (the lead took the suffix ruling back). Record 256 is the refusal again. Own cases: three.

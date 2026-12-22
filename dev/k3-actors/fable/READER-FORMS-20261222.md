@@ -563,9 +563,12 @@ quote and a suffix sign are refused (`G:240`).
 
 ## 11. The depth modifier before a path, a square or a colon; `\: 1` (22 December, on Opus's question)
 
-**One rule.** The operation of `.(exp)` is the source item glued to the closing `)`: a sign, a call, a square, a
-word or a path. With an item the Structure `.` has its two fields (`G:1606-1609`); with none glued (a space, a
-colon, the end of the line, a closing bracket) it is `REFUSED 34` at the dot, as the nine accepted own records.
+**One rule (corrected the same day; «glued» was wrong, found by fifth).** The operation of `.(exp)` is the NEXT
+source item after the group on the line, glued or spaced: a sign, a call, a square, a word or a path. The author's
+text, `html/LMX_semantics.en.md` :670: «In `1 + .(2) myFunc(a b)` it goes to `myFunc`», and :672 «to the operation
+or method directly after it»; the accepted line `tests/parser_set.lm2` :372 `x: a .(2) + b`. With an item the
+Structure `.` has its two fields (`G:1606-1609`); where none follows (the end of the line, a closing bracket, a
+colon, a comma) it is `REFUSED 34` at the dot, as the nine accepted own records.
 Whether a name or a square is an operation is the semantic analysis's to know (5.7: «At any given point `op` has
 one meaning»). A path as the operation: `docs/spec/OPERATOR_DEPTH.en.md` :13 and `x .(1 + 1)DepthProbe\apply 20`;
 a square: «`A .(0)[*] B` selects scalar cells»; `.(d):` «is not an assignment alias» (:16).
@@ -573,8 +576,16 @@ a square: «`A .(0)[*] B` selects scalar cells»; `.(d):` «is not an assignment
 | record | source | answer |
 | --- | --- | --- |
 | 416 | ``x: .(f(2))Lib\`op with (spaces)\` tail`` | valid: `.` of the group and the path, then `tail` |
-| 425 | `x: a .(0)[+ -] b` | valid: `a`, `.` of the group and the Square as built, `b` (no sentence names a square of two signs an operation) |
+| 425 | `x: a .(0)[+ -] b` | valid: `a`, `.` of the group and the Square, `b`; the Square holds ONE field, the Frame `-` of [the Frame `+` of two Skips, Skip] (corrected the same day: my two atoms had no sentence) |
 | 562 | seven lines | valid; line 6 is `a`, `.` of the group and the path `Lib\op`, `b`; lines 4-5 are not folded (**D**); line 7 continues line 6 by `G:730` (**D**) |
 | 267 | the same with `a .(0): f()` | `REFUSED 34` at that dot |
-| stream 70 | `a..(2) b.. c` | `REFUSED 34` at the dot of `.(2)` |
+| stream 70 | `a..(2) b.. c` | valid: the word `a.`, `.` of the group `(2)` and the word `b..`, then `c` (the item after the group is spaced) |
 | 558 | `\: 1` | the Frame headed `\` with the body `1`: `G:1056` (a sign with a colon right after it heads a Frame), `G:150` (`\` is a sign), EBNF `G:1443`, `G:1446` |
+
+**Signs with no operand (`y: + -`, `y: [+ -]`, 425).** The usual grouping, every absent operand a PositionalSkip:
+`+ -` is `_ + _ - _`, the Frame `-` of [the Frame `+` of two Skips, Skip]. `html/LMX_semantics.en.md` :632-636
+(an incomplete expression is a valid graph, «The error belongs to that numeric use»), `G:725` («A required operand
+does not come from an arbitrary neighbouring Structure … an operation consumed as an expression must satisfy its
+operand contract»), `G:146`, `G:915`. The Reader's 207 for it has no sentence. `[*]` does not reach this rule: 5.7
+names it first. **D**: the edge of a region stands to a sign as the edge of a line; a sign alone in its region is
+the Frame of two Skips.

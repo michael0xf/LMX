@@ -36,6 +36,12 @@ RunningCheck:
             isolation := 9,
             result@ := 0
             return: 0
+        # a body bound into a graph that holds its owner: the entry reaches the graph from its lexical and reads the published value of the owner's place
+        owner_read:
+            if: lexical = 0
+                return: 1
+            result@ := isolation,
+            return: 0
         parent:
             current :@KernelLmx Thread\ref_lmx\current()
             fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(current)
@@ -125,6 +131,9 @@ RunningCheck:
         ---
     return: int
     run:
+        owner_result :int owner_check()
+        if: owner_result != 0
+            return: owner_result
         # the check is a program of its own: its R0 Thread is made first and stays current for the whole run
         root_canonical :@KernelArena Message\chunk_size\open(4096U)
         if: root_canonical = 0
@@ -240,6 +249,25 @@ RunningCheck:
             return: 301
         if: Ownership\arena\release(root_arena) != 0 || Ownership\arena\release(root_canonical) != 0
             return: 93
+        return: 0
+    # a body bound by Calls into a graph that HOLDS its owner reads the owner's place after a path write (dev/k3-actors/fable/GRAPH-POINTER-20261221.md, point 5); in running's other bodies lexical is 0
+    owner_check:
+        current :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(current)
+        # a Structure of the program graph whose parent is its root: the first module (its lexical is the root)
+        root :@KernelLmx Thread\item_to_ref_lmx\graph(current)
+        node :@KernelLmx (cast: (@KernelLmx) Records\owner_index_to_ref\read(root 0U))
+        if: arena = 0 || node = 0 || node\parent != root
+            return: 50
+        got :int 0
+        RunningCheck\isolation := 9
+        if: Calls\arena_graph_body\put(arena node @(arena_lexical_result\owner_read)) != 0
+            return: 51
+        if: Calls\arena_graph_result\invoke(arena node @got) != 0
+            return: 52
+        if: got != 9
+            return: 53
+        RunningCheck\isolation := 5
         return: 0
     nested_check:
         @KernelArena:

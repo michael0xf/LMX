@@ -530,6 +530,10 @@ L1EmitExpr:
                 if: chars[i] < '0' || chars[i] > '9'
                     digits_only := 0
                 i := i + 1U
+            # a numeral is written as its name while the name spells the value and TYPE the record holds now: the one common check
+            # of the printer (arena_value_name\matches), the rule of Printer and GraphDump; a literal_spelling record is its own text
+            if: Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\literal_spelling(arena) && Printer\arena_value_name\matches(arena (cast: (@byte) value) spelling) = 0
+                return: 0
             if: marked != 0 || (digits_only != 0 && n > 1U && first = '0')
                 return: 1
             return: 0

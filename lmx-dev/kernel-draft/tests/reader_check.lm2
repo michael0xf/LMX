@@ -6,6 +6,8 @@ include: "<stddef.h>"
 # exactly, a refusal by its code and place) is counted equal; any other is wrong, printed, and the gate is `wrong = 0` in both files. The cases that wait at a place of a
 # source read in parts (mode 2 of the set) are not read: the text is read whole. The output layer (parser-output-reference.txt) is the calls the old parser makes, not a
 # reading of text: the new reader has none, and what it writes is checked through the same printer.
+# A free numeral is named by its spelling (html/LMX_semantics.en.md:199), so the eight records of parser-set-reference.txt that held the canonical digits
+# (128, 129, 801, 802, 804, 805, 806, 917: `0.5`, `10.0`, `21.3`, `12.5`, `500.0`) now hold `.5`, `10.00`, `21.30`, `12.50`, `.5e3` as the sources write them.
 ReaderCheck:
     import: @layout
     return: int

@@ -766,6 +766,13 @@ Printer:
                 array :@KernelLmx (cast: (@KernelLmx) value)
                 Printer\state_units_count_element\string(state, (cast: (@byte) array\storage), length(array), Arrays\arena_description\dense(arena type))
                 return
+            # a free numeral is written as its name, its spelling with radix and suffix, while the name spells the value and TYPE
+            # the record holds now: the one common check of the printer (arena_value_name\matches, asked by a field too). A
+            # value written after it was read keeps its name, and then the digits of the value are written, below
+            numeral_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) value))
+            if: numeral_name != 0 && Printer\arena_value_name\matches(arena value numeral_name) != 0
+                Printer\state_bytes_count\write(state (cast: (@char) numeral_name\storage) length(numeral_name))
+                return
             # a record of an exact number (the rows from 4 to 6 of the one table of bare numbers): the decimal
             # TYPE is the carrier of its value form, a sign, a coefficient and a decimal exponent, and the record
             # is written as the numeral of its own canonical name — the digits of the value form, which read back

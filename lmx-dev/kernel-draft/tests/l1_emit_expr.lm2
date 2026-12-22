@@ -149,6 +149,18 @@ L1EmitExprCheck:
             # a hexadecimal number is written in its radix, as the C99 numeric model takes it (section 7r)
             if: written\expect("x: 0x1F" "0x1F") != 0
                 return: 31
+            # a free numeral is written as the spelling it has in the text: its name is its full spelling, with radix and suffix
+            # (html/LMX_semantics.en.md:199), so `1e2`, `0.50`, `.5`, `0x10` and `10U` are written as they are written
+            if: written\expect("x: 1e2" "1e2") != 0
+                return: 81
+            if: written\expect("x: 0.50" "0.50") != 0
+                return: 82
+            if: written\expect("x: .5" ".5") != 0
+                return: 83
+            if: written\expect("x: 0x10" "0x10") != 0
+                return: 84
+            if: written\expect("x: 10U" "10U") != 0
+                return: 85
             if: written\expect("x: p@\\f" "(*p)->f") != 0
                 return: 32
             # an index attaches to a group or an element, not to the postfix @ itself: (p@)[i] is the grouped form (grammar 1054, 1120)

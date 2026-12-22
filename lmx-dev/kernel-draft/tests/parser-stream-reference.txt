@@ -559,27 +559,27 @@ structure fields=3
     atom "d"
     structure fields=1
       atom "e"
-== dot_numbers 46 300 0
+== dot_numbers 46 287 0
 x .5 .5e3
 (b, .713e12) f(.5,-.5)
 c:
     .5 .5
 structure fields=6
   atom "x"
-  atom "0.5"
-  atom "500.0"
+  atom ".5"
+  atom ".5e3"
   structure fields=2
     atom "b"
-    atom "713000000000.0"
+    atom ".713e12"
   frame head="f" body=structure fields=2
-    atom "0.5"
+    atom ".5"
     structure fields=2
       atom "-"
-      atom "0.5"
+      atom ".5"
   frame head="c" body=structure fields=2
-    atom "0.5"
-    atom "0.5"
-== dot_levels 20 183 0
+    atom ".5"
+    atom ".5"
+== dot_levels 20 181 0
 a:
 .5
 b:
@@ -588,9 +588,9 @@ c:
 . 5
 structure fields=4
   frame head="a" body=structure fields=0
-  atom "0.5"
+  atom ".5"
   frame head="b" body=structure fields=1
-    atom "0.5"
+    atom ".5"
   frame head="c" body=structure fields=1
     atom "5"
 == dot_words 25 184 0

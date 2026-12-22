@@ -10,6 +10,16 @@ Calls:
     host_data:
         lexical :@KernelLmx
         return: int
+    # the root of the graph that a body's `lexical` stands in: the top of its chain of parents, 0 where lexical is 0 (the address entry of a method, CORE.md:66, :71, :205)
+    lexical_graph:
+        lexical :@KernelLmx
+        return: @KernelLmx
+        root:
+            top :@KernelLmx lexical
+            while: top != 0 && top\parent != 0
+                top := top\parent
+            return: top
+    ---
     arena_graph_body:
         arena :@KernelArena
         graph :@KernelLmx

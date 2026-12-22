@@ -373,25 +373,27 @@ Reader:
         close:
             below :@ReadList list\below
             state\open := below
-            made :@KernelLmx Reader\state_list_to_ref_lmx\made(state list)
-            if: made = 0
-                return: 1
-            if: list\head != 0 && Names\arena_address_record\bind(state\arena made list\head) != 0
+            # the bare square `[op]` has no arguments: its operation is made from its key, as a sign is made, and it takes the operands before and after it
+            # (grammar 3.2 and 5.7; the operation of a square is the operator op of the common namespace, TENSOR_EXPRESSIONS 5.0). The square's own list holds nothing
+            key :@KernelLmx list\head
+            if: key = 0
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
             behind :int Reader\text_index_stop_to_int\glued_before(state\text list\opened stop)
             ahead :int Reader\text_index_stop_to_int\glued_after(state\text at + 1U stop)
             ops :@OperationList below\ops
             outcome :int 7
             if: behind = 0 && ahead != 0
-                outcome := Operations\list_name_to_int\prefix(ops made)
+                outcome := Operations\list_name_to_int\prefix(ops key)
             else:
                 if: behind = 0 && ahead = 0
-                    outcome := Operations\list_name_to_int\infix(ops made)
+                    outcome := Operations\list_name_to_int\infix(ops key)
+            if: list\ops != 0
+                Operations\list_to_int\release(list\ops)
+                list\ops := 0
             if: outcome < 0
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
             if: outcome != 0
                 return: Reader\state_code_at_message\refuse(state 200 + outcome list\opened "an expression that the rules of the operations refuse")
-            made\parent := ops\waiting
             below\mark := 1
             return: 0
     ---
@@ -586,6 +588,14 @@ Reader:
                 made\place := (cast: (@) state\hold)
                 made\pholder := made\below\ops\holder
                 made\pindex := made\below\ops\index
+            state\open := made
+            return: made
+        ---
+        # a square operation (`[*]`, `[-]`) is a sign of the list below, not an operand: its list is opened without the empty Structure that a bracket places there
+        sign:
+            made :@ReadList Reader\state_kind_head_level_to_ref_list\start(state kind head level)
+            if: made = 0
+                return: 0
             state\open := made
             return: made
         ---
@@ -1397,7 +1407,8 @@ Reader:
             square :int 0
             if: text[at] = '[' && at + 1U < stop && Text\value\is_sign(text[at + 1U]) != 0 && text[at + 1U] != '.'
                 sign_end :size_t Scan\text_end_index_start_to_size_t\scan_registry_compact_atom_piece(text stop at + 1U)
-                if: sign_end > at + 1U && sign_end < stop && (text[sign_end] = ']' || text[sign_end] = '(' || (text[sign_end] = ':' && (sign_end + 1U >= stop || (text[sign_end + 1U] != ':' && text[sign_end + 1U] != '='))))
+                # only the bare `[op]` is written: the forms with arguments (`[op: args]`, `[op(args)]`) are not written yet, so they keep their refusal (LMX_grammar 5.7)
+                if: sign_end > at + 1U && sign_end < stop && text[sign_end] = ']'
                     size_t: width := sign_end - at + 1U
                     spelled :@char (cast: (@char) Memory\count_size\allocate(width 1U))
                     if: spelled = 0
@@ -1425,7 +1436,11 @@ Reader:
             if: closing = '}'
                 list := Reader\state_kind_head_level_to_ref_list\mark(state Reader\kind\bracket head depth)
             else:
-                list := Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\bracket head depth)
+                # a square operation is a sign of the list below, not an operand: its list places nothing there (see `sign`)
+                if: square = 1
+                    list := Reader\state_kind_head_level_to_ref_list\sign(state Reader\kind\bracket head depth)
+                else:
+                    list := Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\bracket head depth)
             if: list = 0
                 return: 1
             list\closer := closing

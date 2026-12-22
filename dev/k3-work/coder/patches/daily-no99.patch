@@ -1,0 +1,66 @@
+diff --git a/tools/lmx_dev/daily_wsl.sh b/tools/lmx_dev/daily_wsl.sh
+index 19401e3..124d2ea 100644
+--- a/tools/lmx_dev/daily_wsl.sh
++++ b/tools/lmx_dev/daily_wsl.sh
+@@ -14,8 +14,8 @@
+ # Exit: 0 green; 1 not green (the page says what); 2 the cycle could not run.
+ # The whole script is one function called on the last line: the pull may change this file while it runs.
+ 
+-# what the three checks of the acceptance say at their end, from their own output: the Reader's check by its four sets and the
+-# forms it does not write yet, the random check by its counts and the forms behind its 99s, the examples of the books
++# what the three checks of the acceptance say at their end, from their own output: the Reader's check by its four sets, the
++# random check by its counts, the examples of the books
+ check_lines() {
+     out="$1/reader_check/run.out"
+     if [ -f "$out" ]; then
+@@ -23,12 +23,9 @@ check_lines() {
+              /^(stream|own|own numbers)$/ { name = $0 }
+              /^cases [0-9]+$/ { total = $2 }
+              /^equal [0-9]+$/ { equal = $2 }
+-             /^not yet written [0-9]+$/ { unwritten = $4 }
+              /^operations, not compared [0-9]+$/ { apart = $4 }
+              /^refused as expected [0-9]+$/ { refused = $4 }
+-             /^wrong [0-9]+$/ { printf "- reader_check, %s: %s cases, %s equal, %s refused as expected, %s not written yet, %s not compared, %s wrong\n", name, total, equal, refused, unwritten, apart, $2 }' "$out"
+-        forms=$(awk '/^  records answered under it [0-9]+$/ { if ($5 > 0) printf "%s%s \"%s\"", sep, $5, prev; if ($5 > 0) sep = "; " } { prev = $0 }' "$out")
+-        echo "- reader_check, not written yet by form: ${forms:-none}"
++             /^wrong [0-9]+$/ { printf "- reader_check, %s: %s cases, %s equal, %s refused as expected, %s not compared, %s wrong\n", name, total, equal, refused, apart, $2 }' "$out"
+     else
+         echo "- reader_check: no output"
+     fi
+@@ -36,13 +33,7 @@ check_lines() {
+     if [ -f "$out" ]; then
+         families=$(grep -a -m1 '^families of the generator: ' "$out" | sed 's/^families of the generator: //')
+         echo "- parser_random: ${families:+$families families, }$(grep -a -m1 -A1 '^parser random: ' "$out" | paste -sd' ' | sed 's/^parser random: //')"
+-        echo "    - $(awk '/^refused \(every code but 99\)$/ { on = 1 } /^kind$/ { on = 0 } on' "$out" | paste -d' ' - - | paste -sd'|' | sed 's/|/; /g')"
+-        # the program's own table: every row of tests/not-written.lm2 with the valid sources answered 99 under it, and at the end
+-        # those of a 99 that names no row; the page says the rows that have any
+-        forms=$(awk '/^valid sources:$/ { getline n; getline form; if (n + 0 > 0) { printf "%s%s \"%s\"", sep, n, form; sep = "; " } }' "$out")
+-        echo "    - the forms behind its 99s, each with its valid sources: ${forms:-none}"
+-        unnamed=$(awk '/^valid sources of a 99 that names no row/ { getline n; print n }' "$out")
+-        [ "${unnamed:-missing}" = 0 ] || echo "    - parser_random: valid sources of a 99 that names no row of tests/not-written.lm2: ${unnamed:-the line is not printed}"
++        echo "    - $(awk '/^refused \(every code/ { on = 1 } /^kind$/ { on = 0 } on' "$out" | paste -d' ' - - | paste -sd'|' | sed 's/|/; /g')"
+     else
+         echo "- parser_random: no output"
+     fi
+@@ -52,6 +43,12 @@ check_lines() {
+     else
+         echo "- doc_examples: no output"
+     fi
++    # the Reader answers no code 99: a number of forms «not written yet» that any of the three still prints is red
++    for c in reader_check parser_random doc_examples; do
++        if [ -f "$1/$c/run.out" ] && grep -a -q -i -e 'not yet written' -e 'not written yet' -e 'names no row' "$1/$c/run.out"; then
++            echo "- $c prints a count of forms not written"
++        fi
++    done
+ }
+ 
+ main() {
+@@ -198,7 +195,7 @@ main() {
+         check_lines "$W/acceptance" > "$run/checks.txt"
+         while IFS= read -r line; do say "$line"; done < "$run/checks.txt"
+         if grep -q 'is not in the tree\|: no output' "$run/checks.txt"; then red "a check of the acceptance read nothing or left no output (the lines above)"; fi
+-        if grep -q 'a 99 that names no row of tests/not-written.lm2' "$run/checks.txt"; then red "parser_random: a 99 that names no row of the list (the lines above)"; fi
++        if grep -q ' prints a count of forms not written$' "$run/checks.txt"; then red "a check prints a count of forms not written (the lines above)"; fi
+         say ""
+         say "| call case | product 1 | product 2 |"
+         say "| --- | --- | --- |"

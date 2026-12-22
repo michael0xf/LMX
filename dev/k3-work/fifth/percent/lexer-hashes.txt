@@ -1,0 +1,42 @@
+tests/parser/current/disabled_balanced_forms.lmx
+source 774709134
+answers -1745332751
+tests/parser/current/disabled_lost_brace.lmx
+source 1186291540
+answers 2122151974
+tests/parser/current/disabled_lost_bracket.lmx
+source -2037862796
+answers 2122151974
+tests/parser/current/disabled_lost_bracket_in_call.lmx
+source -1824676857
+answers -1526927544
+tests/parser/current/disabled_lost_paren.lmx
+source -1256503352
+answers -1975719498
+tests/parser/current/disabled_lost_paren_in_bracket_form.lmx
+source -307982370
+answers -285860428
+tests/parser/current/disabled_mark_comment.lmx
+source -1525868214
+answers 1362626339
+tests/parser/current/group_disabled_item.lmx
+source 1197772057
+answers -1836789504
+tests/parser/current/parts_constructs.lmx
+source 146532753
+answers 780615963
+tests/parser/current/parts_disabled_long.lmx
+source 2009805333
+answers -1399281972
+tests/parser/current/parts_unterminated_disabled.lmx
+source -179086975
+answers 1860559575
+tests/parser/current/string_mark_disabled_item.lmx
+source 966265826
+answers 194245698
+tests/parser/current/t236_d06_inactive_array.lmx
+source 683748760
+answers -660640294
+tests/parser/current/t237_a13_flags_inactive.lmx
+source 2028738602
+answers 1872277750

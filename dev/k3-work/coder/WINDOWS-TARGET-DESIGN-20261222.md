@@ -19,6 +19,19 @@ on Windows by steps 1 and 2.
 - Branches whose signatures differ, a name one branch lacks while it is called, or anything under `os:` that is neither an
   include item nor a method: not written yet (15). The general form, a call whose C differs by branch printed under the
   same `#if`, is the thing not written; no rule forbids such a source.
+- A method under `os:` is two nodes of the graph (one per branch) and one C name. The graph is the same on every
+  platform, and the native entry of the running platform answers for the node of its own branch.
+- Approved by fable_pc (22 December) with two things to try in the code step: compare the old and the new `lmx.c` after
+  the pinned TinyCC's preprocessor on Linux (`-E`, no line markers), and one look whether the pinned TinyCC's own sources
+  give a `x86_64-win32` cross compiler that takes the `win` branch with `-c`.
+- The look is taken (22 December, WSL): the pinned TinyCC builds `x86_64-win32-tcc` from the sources of its own version
+  (Ubuntu's `orig.tar.bz2`, hash as in the `.dsc`); it is kept at `/home/mtk/.local/opt/lmx-tcc-win32` for `-c` checks.
+  It takes `windows.h`, `direct.h`, `dirent.h`, the `__atomic_*` prototypes, `GetTickCount64`, `TlsAlloc`, defines
+  `_WIN32`, and `long double` is 8 there. **TinyCC 0.9.27 has no `__thread`, native or cross** (that is why Linux builds
+  with `LMX_USE_PTHREAD_TLS`), and `__declspec(thread)` passes silently while the archive's record saw one address for
+  three threads. So the thread-local text the translator prints has no Windows form TinyCC compiles: it needs a `_WIN32`
+  branch by `TlsAlloc`/`TlsGetValue` (`l1_receivers.lm2:253-290`), a step of its own before the whole `lmx.c` passes
+  `-c`.
 - What leaves: the choice at `unit.lm2:132`; the walk's `state\target` (which nothing sets: today a method body takes
   `default:` even under a `win` target); `Target\target\name` as a chooser.
 - First to look at: `l1_platform.lm2:100-112` (`conditional\join`) already sets two texts under `#ifdef _WIN32`; no

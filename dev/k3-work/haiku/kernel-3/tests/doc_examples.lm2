@@ -31,21 +31,21 @@ DocExamplesCheck:
         if: list_text = 0
             Platform\text\line("doc_examples: lmx-dev/kernel-3/tests/not-written.lm2 cannot be read")
             return: 3
-        grammar_blocks :int DocExamplesCheck\page\count(grammar grammar_size)
-        semantics_blocks :int DocExamplesCheck\page\count(semantics semantics_size)
+        grammar_blocks :size_t DocExamplesCheck\page_count\count(grammar grammar_size)
+        semantics_blocks :size_t DocExamplesCheck\page_count\count(semantics semantics_size)
         total :size_t 0U
-        total := (cast: (size_t) grammar_blocks) + (cast: (size_t) semantics_blocks)
+        total := grammar_blocks + semantics_blocks
         status_bytes :size_t 0U
         status_bytes := (total + 1U) * sizeof(size_t)
         status :@size_t (cast: (@size_t) Memory\count_size\allocate(total + 1U, sizeof(size_t)))
         if: status = 0
             return: 4
         Memory\destination_value_count\fill(status 0 status_bytes)
-        grammar_found :int DocExamplesCheck\page\walk(arena "html/LMX_grammar.en.md" grammar grammar_size 0U status list_text list_size)
-        if: grammar_found != (cast: (int) grammar_blocks)
+        grammar_walk :int DocExamplesCheck\page_walk\walk(arena "html/LMX_grammar.en.md" grammar grammar_size 0U grammar_blocks status list_text list_size)
+        if: grammar_walk != 0
             return: 5
-        semantics_found :int DocExamplesCheck\page\walk(arena "html/LMX_semantics.en.md" semantics semantics_size (cast: (size_t) grammar_blocks) status list_text list_size)
-        if: semantics_found != (cast: (int) semantics_blocks)
+        semantics_walk :int DocExamplesCheck\page_walk\walk(arena "html/LMX_semantics.en.md" semantics semantics_size grammar_blocks semantics_blocks status list_text list_size)
+        if: semantics_walk != 0
             return: 5
         accepted :size_t 0U
         listed :size_t 0U
@@ -71,15 +71,15 @@ DocExamplesCheck:
         if: unlisted > 0U || refused > 0U
             return: 1
         return: 0
-    page:
+    page_count:
+        text :@char
+        size :size_t
+        return: size_t
+        # the ```lmx blocks of one page: a line that is exactly ```lmx opens one (a CR before the LF is ignored); the next line that starts with ``` closes it
         count:
-            text :@char
-            size :size_t
-            return: int
-            # the ```lmx blocks of one page: a line that is exactly ```lmx opens one (a CR before the LF is ignored); the next line that starts with ``` closes it
             at :size_t 0U
             inside :int 0
-            found :int 0
+            found :size_t 0U
             while: at < size
                 line_end :size_t at
                 while: line_end < size && text[line_end] != (cast: (char) 10)
@@ -89,30 +89,32 @@ DocExamplesCheck:
                     content_end := content_end - 1U
                 if: inside = 1 && (content_end - at) >= 3U && Memory\left_right_count\compare(text + at "```" 3U) = 0
                     inside := 0
-                    found := found + 1
+                    found := found + 1U
                 else:
                     if: inside = 0 && (content_end - at) = 6U && Memory\left_right_count\compare(text + at "```lmx" 6U) = 0
                         inside := 1
                 at := line_end + 1U
             return: found
+    page_walk:
+        arena :@KernelArena
+        page_label :@char
+        text :@char
+        size :size_t
+        base :size_t
+        expected :size_t
+        status :@size_t
+        list_text :@char
+        list_count :size_t
+        return: int
+        # every block of the page is read as one source, in order: the state of block base + n is set (0 accepted; 1 not written yet and listed;
+        # 2 not written yet and not listed, red; 3 refused, red), and each block that is not accepted is printed with its file and line
         walk:
-            arena :@KernelArena
-            page_label :@char
-            text :@char
-            size :size_t
-            base :size_t
-            status :@size_t
-            list_text :@char
-            list_count :size_t
-            return: int
-            # every block of the page is read as one source, in order: the state of block base + n is set (0 accepted; 1 not written yet and listed;
-            # 2 not written yet and not listed, red; 3 refused, red), and each block that is not accepted is printed with its file and line
             at :size_t 0U
             line_no :size_t 1U
             inside :int 0
             block_start :size_t 0U
             block_line :size_t 0U
-            found :int 0
+            found :size_t 0U
             while: at < size
                 line_end :size_t at
                 while: line_end < size && text[line_end] != (cast: (char) 10)
@@ -127,10 +129,10 @@ DocExamplesCheck:
                     piece_length :size_t 0U
                     piece_length := at - block_start
                     slot :size_t 0U
-                    slot := base + (cast: (size_t) found)
-                    if: DocExamplesCheck\example\check(arena page_label piece piece_length block_line status slot list_text list_count) != 0
-                        return: -1
-                    found := found + 1
+                    slot := base + found
+                    if: DocExamplesCheck\example_check\check(arena page_label piece piece_length block_line status slot list_text list_count) != 0
+                        return: 2
+                    found := found + 1U
                 else:
                     if: inside = 0 && (content_end - at) = 6U && Memory\left_right_count\compare(text + at "```lmx" 6U) = 0
                         inside := 1
@@ -138,21 +140,23 @@ DocExamplesCheck:
                         block_line := line_no + 1U
                 at := line_end + 1U
                 line_no := line_no + 1U
-            return: found
-    example:
+            if: found != expected
+                return: 1
+            return: 0
+    example_check:
+        arena :@KernelArena
+        page_label :@char
+        piece :@char
+        piece_length :size_t
+        block_line :size_t
+        status :@size_t
+        slot :size_t
+        list_text :@char
+        list_count :size_t
+        return: int
+        # the block is read as one source; its state goes to status[slot]: 0 accepted, 1 not written yet and listed, 2 not written yet and not listed (red), 3 refused (red).
+        # The number printed after the file is the line of the block's first text.
         check:
-            arena :@KernelArena
-            page_label :@char
-            piece :@char
-            piece_length :size_t
-            block_line :size_t
-            status :@size_t
-            slot :size_t
-            list_text :@char
-            list_count :size_t
-            return: int
-            # the block is read as one source; its state goes to status[slot]: 0 accepted, 1 not written yet and listed, 2 not written yet and not listed (red), 3 refused (red).
-            # The number printed after the file is the line of the block's first text.
             document :@P0Document Reader\arena_source_count\read(arena piece piece_length)
             if: document = 0
                 return: 4
@@ -166,7 +170,7 @@ DocExamplesCheck:
                 if: Memory\left_right_count\compare(message "form not written yet: " 22U) = 0
                     body := message + 22U
                     body_count := body_count - 22U
-                is_listed :int DocExamplesCheck\in_list\search(list_text list_count body body_count)
+                is_listed :int DocExamplesCheck\in_list_search\search(list_text list_count body body_count)
                 if: is_listed = 1
                     status[slot] := 1U
                     Platform\text_code\line(page_label (cast: (int) block_line))
@@ -179,22 +183,22 @@ DocExamplesCheck:
                     Platform\text\line(message)
             if: document\code != 0 && document\code != 99
                 status[slot] := 3U
-                message :@char
-                message := document\message
+                refusal_message :@char
+                refusal_message := document\message
                 Platform\text_code\line(page_label (cast: (int) block_line))
                 Platform\text_code\line("  refused (red), code" (cast: (int) document\code))
                 Platform\text_code\line("  at line of the block" (cast: (int) document\line))
-                Platform\text\line(message)
+                Platform\text\line(refusal_message)
             Document\document\close(document)
             return: 0
-    in_list:
+    in_list_search:
+        list_text :@char
+        list_count :size_t
+        body :@char
+        body_count :size_t
+        return: int
+        # 1 where a row of tests/not-written.lm2 holds the body as its first value, that is ("body" "sentence"); 0 where none does
         search:
-            list_text :@char
-            list_count :size_t
-            body :@char
-            body_count :size_t
-            return: int
-            # 1 where a row of tests/not-written.lm2 holds the body as its first value, that is ("body" "sentence"); 0 where none does
             at :size_t 0U
             while: at + body_count + 5U <= list_count
                 matched :int 1

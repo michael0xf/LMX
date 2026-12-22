@@ -1,5 +1,14 @@
 # coder: my folder of the new order (the author, 20 December 2026)
 
+**Coder, 21 December, 23:25: the syntax checker is translated by the tool; BASE `9391968b8`.** `kernel-3/tests/syntax_check.lm2`
+reads the files that are its launch values, one or many, each in an arena of its own, and has `import: @layout` (the tool
+needs it) and no fall-back to P0. `tools/lmx_dev/`: `native_syntax.py` (the pin: binary and text, the inputs the whole
+kernel and the checker; the service builds a stale checker itself), `syntax_build_wsl.sh` (the tool translates),
+`syntax_many_wsl.sh` (one start), `__main__.py`, `doc_examples.py`, the tests. Proofs: 48 tests; 1,367 files (the parser
+corpus and the grammar's fences): the tool-made checker answers each as the bootstrap-made one of the same program, exit
+and lines, all in one start of 19.6 s (a start reads the 2.4 MB text of its graph: 1.05 s, 72 MB). The form gate and the
+generations script are published and have left this folder.
+
 **Coder, 21 December, 22:30: the graph tool is published (8f9430cbc), its files have left this folder; BASE `eba1d11c1`.**
 In the folder now: `seed/` (the proof that the seed reproduces itself, and the list of what still names the bootstrap;
 passed on 60a8f5b6d with the seed's two hashes), `tools/lmx_dev/generations_wsl.sh` (the generations from the seed's

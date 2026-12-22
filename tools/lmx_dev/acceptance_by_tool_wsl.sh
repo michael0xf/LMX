@@ -48,7 +48,15 @@ case "$OUT" in
 esac
 [ -x "$TOOL" ] || { echo "no executable: $TOOL" >&2; exit 2; }
 SOURCES="$CHECKOUT/lmx-dev/kernel-3"
-[ -d "$SOURCES/kernel" ] && [ -d "$SOURCES/tests" ] || { echo "no lmx-dev/kernel-3 under $CHECKOUT" >&2; exit 2; }
+# A checkout that holds only src/ (a clean clone: src/kernel/<component>/, src/tool/, src/tests/): the tests name their files under
+# lmx-dev/kernel-3/, so the run makes that view of src/ in its out folder, below, and runs in it
+LAID=
+if [ ! -d "$SOURCES/kernel" ] && [ -d "$CHECKOUT/src/kernel" ]; then
+    LAID="$CHECKOUT/src"
+    [ -d "$LAID/tests" ] || { echo "no tests under $LAID" >&2; exit 2; }
+else
+    [ -d "$SOURCES/kernel" ] && [ -d "$SOURCES/tests" ] || { echo "no lmx-dev/kernel-3 and no src/ under $CHECKOUT" >&2; exit 2; }
+fi
 HERE=$(cd "$(dirname "$0")" && pwd)
 [ -n "$TABLE" ] || TABLE="$HERE/acceptance_cases.tsv"
 [ -f "$TABLE" ] || { echo "no table of cases: $TABLE" >&2; exit 2; }
@@ -57,6 +65,17 @@ if [ -e "$OUT" ]; then
     exit 2
 fi
 mkdir -p "$OUT" || exit 2
+if [ -n "$LAID" ]; then
+    view="$OUT/view"
+    mkdir -p "$view/lmx-dev/kernel-3/kernel" || exit 2
+    cp "$LAID"/kernel/*/*.lm2 "$view/lmx-dev/kernel-3/kernel/" || exit 2
+    cp -r "$LAID/tests" "$view/lmx-dev/kernel-3/tests" || exit 2
+    # the modules of the tool stand in the program file of src/tool; a test that names one takes them, without the root lines
+    grep -v '^[A-Za-z_][A-Za-z0-9_\\]*(' "$LAID/tool/tool-program.lm2" > "$view/lmx-dev/kernel-3/kernel/tool_modules.lm2" || exit 2
+    if [ -d "$CHECKOUT/tests" ]; then ln -s "$(cd "$CHECKOUT/tests" && pwd)" "$view/tests" || exit 2; fi
+    CHECKOUT=$view
+    SOURCES="$view/lmx-dev/kernel-3"
+fi
 export CHECKOUT TOOL OUT SOURCES TABLE ENVLAUNCH
 PREPARE=$HERE/prepare_case.sh
 [ -f "$PREPARE" ] || { echo "prepare_case.sh is not beside this script" >&2; exit 2; }

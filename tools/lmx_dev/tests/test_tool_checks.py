@@ -70,7 +70,8 @@ class ToolCase(unittest.TestCase):
             {"note": "return_local_address return", "place": "in Sample\\run",
              "message": "a form is not written yet: return_local_address return"}, {"message": "the unit is refused"}])
         self.assertEqual(incidents.category(walk), "notTranslated")
-        for tool_exit, line in ((7, "the recipe names an executed check"), (13, "tool: the graph of the program has no spelling")):
+        for tool_exit, line in ((7, "the recipe names an executed check"), (13, "tool: the graph of the program has no spelling"),
+                               (14, "tool: the imprint: the part of the graph or its class is not made")):
             other = self.answer(tool_exit, f"{line}\ntool: exit {tool_exit}\n")
             self.assertEqual((other["result"], other["execution"]), ("notRun", "completed"), other)
             self.assertIn(line, other["message"])

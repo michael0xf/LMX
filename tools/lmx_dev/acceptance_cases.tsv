@@ -66,5 +66,8 @@ fold	fold.lm2	FoldCheck\run	0
 l1_two_routes	l1_two_routes.lm2	L1TwoRoutes\run	0	
 definition_collision_check	definition_collision_check.lm2	DefinitionCollisionCheck\run	0	
 graph_tool_types	graph_tool_types.lm2	GraphToolTypes\check	0	
-walk_check	walk_check.lm2	WalkCheck\run	known:5	two old differences (two imports expose one name; two declarations at one level)
+walk_check	walk_check.lm2	WalkCheck\run	0	
 extents	extents.lm2	ExtentsCheck\run	0	
+graph_part	graph_part_cases.lm2	GraphPartCases\run	0	
+skip_read	skip_read.lm2	SkipRead\run	134	a read of a skipped position ends aloud
+types_arenas	types_arenas.lm2	TypesArenas\run	0	

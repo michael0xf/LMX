@@ -1227,15 +1227,24 @@ structure fields=1
     structure fields=1
       atom "2"
     atom "int"
-== colon_02_assign 7 87 0
-x := 5
+== colon_14_type_T 5 74 0
+x :T
 structure fields=1
-  frame head=":=" body=structure fields=2
-    atom "x"
-    atom "5"
-== colon_03_double_colon 7 87 0
-S :: T
+  frame head="x" body=structure fields=1
+    atom ":T"
+== colon_e9_call 12 135 0
+f(x :int 5)
 structure fields=1
-  frame head="::" body=structure fields=2
-    atom "S"
-    atom "T"
+  frame head="f" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "x"
+      atom "5"
+== colon_e12_comma 26 164 0
+ok :int 0, invalid :int 1
+structure fields=2
+  frame head="int" body=structure fields=2
+    atom "ok"
+    atom "0"
+  frame head="int" body=structure fields=2
+    atom "invalid"
+    atom "1"

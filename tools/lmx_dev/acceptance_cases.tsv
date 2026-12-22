@@ -66,4 +66,4 @@ l1_two_routes	l1_two_routes.lm2	L1TwoRoutes\run	0
 definition_collision_check	definition_collision_check.lm2	DefinitionCollisionCheck\run	0	
 graph_tool_types	graph_tool_types.lm2	GraphToolTypes\check	0	
 walk_check	walk_check.lm2	WalkCheck\run	known:5	two old differences (two imports expose one name; two declarations at one level)
-extents	extents.lm2	ExtentsCheck\run	known:3	the cases of a folded extent wait for the Reader's block heads with squares
+extents	extents.lm2	ExtentsCheck\run	0	

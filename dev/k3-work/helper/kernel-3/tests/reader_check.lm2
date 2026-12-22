@@ -217,7 +217,14 @@ ReaderCheck:
                     return: 4
                 size :size_t from_bytes_to\unescaped(reference + next, source_bytes, source)
                 source[size] := 0
-                answer :int ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size (cast: (int) comments) exactness reference + next + source_bytes tree_bytes (wrong < 400U || operations < 6U) forms forms_count)
+                answer :int 2
+                if: ReaderCheck\escape_known\valid(reference + next source_bytes) = 0
+                    reference[space] := 0
+                    Platform\text\line("a backslash with no known escape in the reference, case:")
+                    Platform\text\line(reference + at + 3U)
+                    reference[space] := ' '
+                if: ReaderCheck\escape_known\valid(reference + next source_bytes) != 0
+                    answer := ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size (cast: (int) comments) exactness reference + next + source_bytes tree_bytes (wrong < 400U || operations < 6U) forms forms_count)
                 listed :int 0
                 if: exactness = 1
                     listed := ReaderCheck\list_key\of_number(listing listing_count "not_compared" "stream" found)
@@ -320,6 +327,26 @@ ReaderCheck:
                     made := made + 1U
                     i := i + 1U
                 return: made
+    ---
+    escape_known:
+        from :@char
+        bytes :size_t
+        return: int
+        # 1 when every backslash of a source of a reference (escaped: \\, \r, \0, \s, \t) is followed by one of these escapes; 0 otherwise:
+        # the reference is wrong there, and the case is told red with its name (a dropped byte would read another source)
+        valid:
+            i :size_t 0U
+            while: i < bytes
+                if: from[i] = '\\'
+                    if: i + 1U >= bytes
+                        return: 0
+                    here :char from[i + 1U]
+                    if: here != '\\' && here != 'r' && here != '0' && here != 's' && here != 't'
+                        return: 0
+                    i := i + 2U
+                else:
+                    i := i + 1U
+            return: 1
     ---
     not_written:
         forms :@char

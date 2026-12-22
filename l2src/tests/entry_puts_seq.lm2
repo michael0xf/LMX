@@ -1,6 +1,0 @@
-L2:
-    c.puts: "one"
-    c.puts: "two"
-    sendMessage: exit(exit_code: 0; stdout: ""; stderr: "")
-    return
-end: L2

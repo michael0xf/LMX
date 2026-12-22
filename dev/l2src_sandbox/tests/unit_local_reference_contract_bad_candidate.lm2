@@ -1,9 +1,0 @@
-fn: read () int
-    Outer:
-        @: int p 1
-    end: Outer
-    Outer
-    return: 7
-end: read
-sendMessage: exit(exit_code: read(); stdout: ""; stderr: "")
-return

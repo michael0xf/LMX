@@ -1,3 +1,0 @@
-struct K
-    int: f 1
-@: g K\[[0]f

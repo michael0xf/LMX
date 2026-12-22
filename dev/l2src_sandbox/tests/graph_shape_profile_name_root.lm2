@@ -1,3 +1,0 @@
-# The sole source container is an ordinary named Structure, not a file wrapper.
-L2:
-    int: value 7

@@ -2,8 +2,8 @@
 # The generations of the kernel in ONE command (docs/spec/CORE.md:219-223 and :249-251; dev/k3-actors/fable/AFTER-THE-BOOTSTRAP-20261221.md,
 # sections 2 and 8): every step that changes the kernel is proven by it. One script for the daily loop and for the check before a
 # publication.
-#   generation 1  THE TOOL, not made from the sources: the seed's (seed/linux: its C compiled, its text beside it), or a tool that
-#                 stands already, or — until the bootstrap leaves — the one the Python bootstrap translates (by a switch);
+#   generation 1  THE TOOL, not made from the sources: the seed's (seed/linux: its C compiled, its text beside it where there is one),
+#                 or a tool that stands already;
 #   product 1     generation 1 translates the kernel's sources (build folder a/2);
 #   product 2     product 1's binary translates them (build folder b/3, whose absolute path is another one);
 #   product 3     product 2's binary translates them once more (b/4);
@@ -15,7 +15,6 @@
 #   With cases (or `all`), the acceptance by product 2's binary follows (acceptance_by_tool_wsl.sh of the checkout).
 # Which tool is generation 1, the first that is named or there:
 #   LMX_GENERATIONS_FROM_BINARY=<a tool: a binary with its text <binary>.lmx beside it>
-#   LMX_GENERATIONS_BOOTSTRAP=1                              the Python bootstrap translates ToolEntry\run (the last commit removes it)
 #   LMX_GENERATIONS_SEED=<a folder with lmx.c, and lmx.lmx where the tool reads a text>   else <the checkout>/seed/linux where it is there, else /home/mtk/k3-tool
 # LMX_GENERATIONS_BOUND=<seconds>: the bound of one run of the tool (1800).
 # Exit: 0 the fixed point holds; 1 it does not; 2 a step did not end as it should (what it said is printed, and kept in the out folder).
@@ -37,7 +36,6 @@ TCC_LIBDIR=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc
 ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
 ATOMIC_SHA256=d4a3c900a38ad280bb34003fbf8326fff53229d4bc4fc368bd48783b74680a36
 CFLAGS="-DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1"
-PYTHON="${LMX_GENERATIONS_PYTHON:-python3}"
 RUN_BOUND="${LMX_GENERATIONS_BOUND:-1800}"
 
 # git of the checkout: the VM's own, or Windows' for a checkout of its disk. A tree with no .git, or a run folder (.k3-work), has
@@ -96,9 +94,8 @@ for file in "$TCC" "$ATOMIC"; do [ -f "$file" ] || { echo "the pinned toolchain 
 FROM="${LMX_GENERATIONS_FROM_BINARY:-}"
 SEED="${LMX_GENERATIONS_SEED:-}"
 [ -z "$SEED" ] && [ -f "$CHECKOUT/seed/linux/lmx.c" ] && SEED="$CHECKOUT/seed/linux"
-[ -z "$FROM" ] && [ "${LMX_GENERATIONS_BOOTSTRAP:-0}" != 1 ] && [ -z "$SEED" ] && FROM=/home/mtk/k3-tool/lmx
+[ -z "$FROM" ] && [ -z "$SEED" ] && FROM=/home/mtk/k3-tool/lmx
 need=900
-[ "${LMX_GENERATIONS_BOOTSTRAP:-0}" = 1 ] && need=2500
 available=$(free -m | awk '/^Mem:/ {print $7}')
 [ "$available" -ge "$need" ] || { echo "less than $need MiB available ($available): start the generations when memory is free" >&2; exit 2; }
 rm -rf "$OUT"
@@ -111,14 +108,6 @@ if [ -n "$FROM" ]; then
     cp "$FROM" "$A/1/lmx" && cp "$FROM.lmx" "$A/1/lmx.lmx" || exit 2
     echo "--- generation 1: the tool that stands, $FROM (sha256 $(sha "$A/1/lmx"))$([ -f "$(dirname "$FROM")/COMMIT" ] && echo ", the kernel of main $(cat "$(dirname "$FROM")/COMMIT")"); a tree older than that kernel may lack a method its C calls"
     echo "generation1=$FROM $(sha "$A/1/lmx")" >> "$OUT/verdict.txt"
-elif [ "${LMX_GENERATIONS_BOOTSTRAP:-0}" = 1 ]; then
-    ( cd "$CHECKOUT" && bounded 2048 1800 "$A/1/translate.time" "$PYTHON" -B lmx-dev/bootstrap/bootstrap.py lmx-dev/kernel-3/kernel \
-        lmx-dev/kernel-3/tests/tool_entry.lm2 --entry 'ToolEntry\run' --data-model lp64 --target-os linux -o "$A/1/lmx.c" \
-        > "$A/1/translate.out" 2>&1 )
-    code=$?
-    measure "$A/1/translate.time" "generation 1 translated by the Python bootstrap" "$code"
-    [ "$code" = 0 ] && [ -f "$A/1/lmx.c" ] || { head -40 "$A/1/translate.out"; refuse "the bootstrap did not write the C of generation 1"; }
-    build "$A/1/lmx.c" "$A/1/lmx" "$A/1" "generation 1"
 else
     # a tool with its imprint reads no text: a seed may be lmx.c alone
     [ -f "$SEED/lmx.c" ] || refuse "no seed at $SEED (lmx.c)"
@@ -130,17 +119,7 @@ else
 fi
 
 # 2. the three products
-if [ "${LMX_GENERATIONS_BOOTSTRAP:-0}" = 1 ] && [ -z "$FROM" ]; then
-    # the tool the bootstrap makes takes its four values by the environment
-    ( cd "$A/2" && LMX_TOOL_RECIPE="$SOURCES/recipe.lm2" LMX_TOOL_SOURCES="$SOURCES" LMX_TOOL_PROGRAM="$SOURCES/tool-program.lm2" \
-        LMX_TOOL_PRODUCT="$A/2" bounded 1212 "$RUN_BOUND" "$A/2/run.time" "$A/1/lmx" > "$A/2/run.out" 2> "$A/2/run.err" )
-    code=$?
-    measure "$A/2/run.time" "product 1, by generation 1" "$code"
-    cat "$A/2/run.out" "$A/2/run.err" | head -20 | cut -c1-300
-    [ "$code" = 0 ] && [ -f "$A/2/lmx.c" ] && [ -f "$A/2/lmx.lmx" ] || refuse "generation 1 wrote no C or no text of the program"
-else
-    translate "$A/1/lmx" "$A/2" "product 1, by generation 1"
-fi
+translate "$A/1/lmx" "$A/2" "product 1, by generation 1"
 build "$A/2/lmx.c" "$A/2/lmx" "$A/2" "product 1"
 translate "$A/2/lmx" "$B/3" "product 2, by product 1"
 build "$B/3/lmx.c" "$B/3/lmx" "$B/3" "product 2"

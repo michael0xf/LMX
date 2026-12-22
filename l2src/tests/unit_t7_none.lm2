@@ -1,2 +1,0 @@
-fn: wrap (int: k) fn: (int: x) int
-    return: merge(y: k)

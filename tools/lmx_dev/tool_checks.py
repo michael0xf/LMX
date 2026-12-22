@@ -7,7 +7,6 @@ tool is the seed's (tool_check_wsl.sh). The verdict is the tool's exit, never th
 refused (file and line; a form the Reader does not write yet is unavailable, not a refusal); 11 is refused, with the rule in words
 and its place; 15 is notTranslated, with the note's name and its place: a form that this kernel does not translate yet (a returned
 local is legal and still 15); every other exit is notRun with the tool's own line.
-The temporary Python bootstrap stays reachable by closure="python-bootstrap" until it leaves.
 """
 from __future__ import annotations
 

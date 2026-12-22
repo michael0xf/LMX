@@ -1,5 +1,0 @@
-L2:
-    fn: main (int: argc; int: argc) int
-        return: 0
-    end: main
-end: L2

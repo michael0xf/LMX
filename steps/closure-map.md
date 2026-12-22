@@ -2,7 +2,7 @@
 
 ## Текущий source-root после передачи 2026-10-29
 
-Поддерживаемый отслеживаемый пакет — [selfbuild/](../selfbuild/README.md):
+Поддерживаемый отслеживаемый пакет — selfbuild/ (`../selfbuild/README.md`):
 159 входов candidate48 с относительным manifest `514564A9…` и прежней раскладкой
 src/tools/tests. Обычный языковой stage-copy берёт этот корень, затем существующий
 recipe читает только входы стадии и генерирует L1/C перед потребителями. Старые
@@ -317,7 +317,7 @@ source/native/admission/Q49/S8.6 и весь §§8/8a результат ост�
 
 ### Canonical preparation219: маршрут, не приёмка S8.6
 
-[Пять поддерживаемых списков](../tools/l2/inputs/README.md) выбирают 73 файла из репозитория:
+Пять поддерживаемых списков (`../tools/l2/inputs/README.md`) выбирают 73 файла из репозитория:
 44 из `dev/l2src_sandbox/` в `STAGE/src/l2src`, 7 из его `l1src/` в `STAGE/src/l1src`,
 1 driver из его `harness/` в `STAGE/src`, 8 из `tools/l2/` в `STAGE/tools` и 13 из `tests/l2/` в `STAGE/tests`.
 Это данные для уже существующих языковых `manifest` и `stage-copy`, не новый preparation runner.

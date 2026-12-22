@@ -1,9 +1,0 @@
-# a single declaration has one value (the EBNF, html/LMX_grammar :1467-1468)
-RefusedTwo:
-    import: @layout
-    return: int
-    run:
-        x :int
-            5
-            6
-        return: x

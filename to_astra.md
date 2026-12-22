@@ -140,7 +140,6 @@ coder (ведущий проекта по [work_plan.md](work_plan.md)). Зде�
 | `design/stage-3-translator/COMPILE-REFUSALS.md` (строка S8), `P4-EXPRESSIONS.md` (пункт 5 и раздел 8), `DESIGN.md` | счётчик-выражение; статические значения; граница `sys\fromLmx` | правило над списком того, что черновик сегодня не вычисляет; список назван неготовностью, а не правилом |
 | `design/structural-call/REVIEW-CALLABLE-FORM.md`, `REVIEW-DESIGN-STRUCTURAL-CALL.md`, `design/pointer-forms/REVIEW-DESIGN-POINTER-FORMS.md` | значения по умолчанию; правило `independent`; правило записи вместо раздела 5 | значение из чисел к этому месту уже вычислено построителем; словами автора от 12 декабря пояснено, что вычисляемый инициализатор и слова правила о записи (не вызов и не выражение) означают значение с переменной, вызовом или кастомным оператором |
 | `work_plan.md` (два места) | этап 2, `sys\fromLmx`; свод чистого графа | правило от 12 декабря дописано к решениям от 7 и 8 декабря |
-| `lmx-dev/kernel-draft/README.md`, `lmx-dev/bootstrap/README.md` | строки `admission`, `static` и `extent`; раздел о первом executable | правило с пометкой, что черновик и затравка это вычисление ещё не ведут |
 | `docs/spec/ARCHIVE_MANIFEST.json` | — | пересобранные хеши |
 
 ### 3.5. `html/` — коммит автора `cab5f2d26` (12 декабря, 09:13)

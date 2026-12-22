@@ -9,7 +9,6 @@ from unittest.mock import patch
 
 from tools.lmx_dev import server_state
 from tools.lmx_dev.docs_audit import DocsAudit
-from tools.lmx_dev.graph_tools import GraphTools
 
 
 def git_subcommand(argv: list[str]) -> str:
@@ -44,12 +43,6 @@ class ChildStdinTest(unittest.TestCase):
             audit.selected_files([])
             audit.snapshot([])
         self.assert_isolated(run, {"ls-files", "rev-parse", "check-attr", "diff"})
-
-    def test_graph_tools_revision_call_is_isolated(self):
-        tools = GraphTools(self.root)
-        with patch("tools.lmx_dev.graph_tools.subprocess.run", wraps=subprocess.run) as run:
-            self.assertEqual(len(tools._revision("HEAD")), 40)
-        self.assert_isolated(run, {"rev-parse"})
 
     def test_server_state_revision_call_is_isolated(self):
         with patch("tools.lmx_dev.server_state.subprocess.run", wraps=subprocess.run) as run:

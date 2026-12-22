@@ -1,2 +1,0 @@
-fn: ctl_count (@@int: p) @(2)int
-    return: p

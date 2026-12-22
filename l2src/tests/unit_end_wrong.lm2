@@ -1,4 +1,0 @@
-fn: add (int: a; int: b) int
-    return: a + b
-end: other
-return: 0

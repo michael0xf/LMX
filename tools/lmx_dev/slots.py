@@ -1,6 +1,6 @@
 """The slots of the machine: several runs at once, each admitted by memory.
 
-A run of the source-check routes (a bootstrap translation, a graph tool, an acceptance run) does not wait for the one
+A run of the source-check routes (a translation by the kernel's tool, an acceptance run) does not wait for the one
 machine lock. It asks for a slot: one of at most `limit` directories under one place of the machine, each holding the owner
 file of lock_owner.py (the holder's pid and the time it was created) beside the operation's name, the peak it announced
 and the pid of the worker it runs. A run starts only while a slot is free and when free physical memory, minus what the
@@ -19,7 +19,7 @@ directory of the user and of the operating system side, unless the configuration
 The expected peak of a run is not one figure for its operation: the closure of lmx-dev/kernel-3 took 1384 MiB and a small
 one 16. It is the greatest peak the receipts of the same work measured (new_sources.work_key: the sources, the entry, what
 else changes the memory), rounded up to 16 MiB; a work without a receipt announces the default of its operation
-(DEFAULT_PEAKS_MB). The bootstrap writes its own measure, PeakWorkingSetSize, into every translate receipt; the service adds
+(DEFAULT_PEAKS_MB). The service writes into every receipt
 the peak it read at the end of the worker.
 
 What writes one shared result keeps its own exclusive lock, runner.machine_lock: the catalogue, the syntax pin, the
@@ -44,10 +44,9 @@ MUTEX_NAME = "admission.lock.d"
 MUTEX_WAIT_SECONDS = 10.0
 WRITE_SECONDS = 1.0
 ENVIRONMENT = "LMX_DEV_SLOTS_DIR"
-# The expected peak of a work WITHOUT a receipt, in MiB, by the operation's name: what a first run announces. The bootstrap
-# route's figure is the peak of the receipts of 18 December (503 MiB for a translation that writes no catalogue; one closure
-# of the kernel took 621 to 657, measured on 19 December, which its receipts now say); the native checker needs under 20 MiB
-# in the VM and its worker is small beside it. An operation that is not named here is counted with "default".
+# The expected peak of a work WITHOUT a receipt, in MiB, by the operation's name: what a first run announces. A translation by the
+# kernel's tool takes up to 300 MiB (the kernel itself, 22 December); the native checker needs under 20 MiB in the VM and its worker
+# is small beside it. An operation that is not named here is counted with "default".
 DEFAULT_PEAKS_MB = {"check:translate": 600, "check:static": 600, "check:syntax": 64, "check_doc_examples": 64, "default": 1024}
 SLOT_NAME = re.compile(r"^(\d+)\.d$")
 SAMPLE_SECONDS = 1.0

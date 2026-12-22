@@ -1,3 +1,0 @@
-# A bare atom that names nothing is an unresolved name, as it would be anywhere else.
-nothing
-return

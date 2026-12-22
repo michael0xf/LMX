@@ -1,7 +1,0 @@
-probe:
-    Holder:
-        s :@char "abc"
-    Seen:
-        total :int 0
-    run:
-        Seen\total := Holder\s[1]

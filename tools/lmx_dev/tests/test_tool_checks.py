@@ -2,13 +2,16 @@
 replaced by a stand-in that writes what the script writes; nothing is compiled and no VM is used."""
 from __future__ import annotations
 
+import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 from unittest import mock
 
 from tools.lmx_dev import incidents, slots, tool_checks
-from tools.lmx_dev.runner import Runner
+from tools.lmx_dev.runner import Runner, machine_lock, write_json
+from tools.lmx_dev.sandbox import run as sandbox_run
 from tools.lmx_dev.tests.test_native_syntax import write
 
 SHA = "a" * 64
@@ -53,7 +56,7 @@ class ToolCase(unittest.TestCase):
         file = "lmx-dev/kernel-3/tests/sample.lm2"
         self.assertTrue(tool_checks.selected(self.root, "check:static", file, ""))
         self.assertTrue(tool_checks.selected(self.root, "check:translate", "elsewhere/x.lm2", tool_checks.NAME))
-        self.assertFalse(tool_checks.selected(self.root, "check:static", file, "python-bootstrap"))
+        self.assertFalse(tool_checks.selected(self.root, "check:static", file, "accepted"))
         self.assertFalse(tool_checks.selected(self.root, "check:syntax", file, ""))
         self.assertFalse(tool_checks.selected(self.root, "check:static", "elsewhere/x.lm2", ""))
 
@@ -88,6 +91,54 @@ class ToolCase(unittest.TestCase):
         self.assertIn("nothing to translate", nothing["message"])
         silent = self.answer(0, written=False, script_exit=2)
         self.assertEqual((silent["execution"], silent["result"]), ("protocolError", "indeterminate"))
+
+    def test_what_is_not_a_check_of_the_tool_runs_nothing(self):
+        write(self.root, "lmx-dev/kernel-3/tests/notes.txt", "text\n")
+        other = self.runner.run("check:static", "lmx-dev/kernel-3/tests/notes.txt", entry="Sample\\run")
+        self.assertEqual((other["execution"], other["result"]), ("unavailable", "notRun"), other)
+        write(self.root, "config.json", json.dumps({"version": 1, "lock": str(self.root / "machine.lock.d"), "runs": str(self.root / "runs"),
+                                                    "operations": {}, "sourceChecks": {"enabled": False}}))
+        disabled = Runner(self.root, self.root / "config.json").run("check:static", "lmx-dev/kernel-3/tests/sample.lm2", entry="Sample\\run")
+        self.assertEqual((disabled["execution"], disabled["result"]), ("unavailable", "notRun"), disabled)
+        self.assertEqual(self.calls, [])
+
+    def test_a_source_changed_during_the_check_is_no_verdict(self):
+        source = self.root / "lmx-dev/kernel-3/tests/sample.lm2"
+
+        def execute(argv, cwd, env, output, *rest):
+            output.write_text("", encoding="utf-8")
+            (output.parent / "tool.out").write_text("", encoding="utf-8")
+            (output.parent / "result.txt").write_text(f"tool_exit=0\ntool_sha256={SHA}\nc_sha256={SHA}\n", encoding="utf-8")
+            source.write_text("Sample:\n    return: int\n    run:\n        return: 0\n", encoding="utf-8")
+            return "completed", 0
+
+        with mock.patch.object(tool_checks, "execute", execute):
+            answer = self.runner.run("check:static", "lmx-dev/kernel-3/tests/sample.lm2", entry="Sample\\run")
+        self.assertEqual((answer["stale"], answer["result"]), (True, "indeterminate"), answer)
+
+    def test_old_run_folders_are_removed_after_a_completed_request(self):
+        self.answer(0)
+        for _ in range(4):
+            last = self.answer(0)
+        runs = Path(last["runDirectory"]).parent
+        # three stay by default, and the run of the request itself where its name sorts before them
+        self.assertLess(len([path for path in runs.iterdir() if path.is_dir()]), 5)
+
+
+class SandboxBesideTheChecks(unittest.TestCase):
+    def test_sandbox_uses_second_slot_even_when_core_closed_or_busy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            config = root / "config.json"
+            core = root / "machine.lock.d"
+            write_json(config, {"version": 1, "lock": str(core), "runs": str(root / "runs"), "operations": {}})
+            runner = Runner(root, config)
+            with machine_lock(core, []):
+                answer = sandbox_run(runner, root, [sys.executable, "-c", "print('application')"])
+                self.assertEqual((answer["execution"], answer["result"]), ("completed", "passed"), answer)
+            with machine_lock(core.with_name("sandbox-build.lock.d"), []):
+                self.assertEqual(sandbox_run(runner, root, [sys.executable, "-c", "pass"])["result"], "notRun")
+            self.assertFalse((root / "permit.json").exists())
 
 
 if __name__ == "__main__":

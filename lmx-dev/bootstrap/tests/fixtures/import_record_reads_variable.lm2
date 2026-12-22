@@ -1,6 +1,0 @@
-probe:
-    import: @library
-    Seen:
-        result :int 0
-    run:
-        Seen\result := limit

@@ -32,7 +32,7 @@ def category(payload: dict) -> str | None:
     if payload.get("compilerWindow") == "closed":
         reason = payload.get("reason", "") or ""
         # A clean clone intentionally has no former compiler configuration. The
-        # separately reported source-only bootstrap route remains usable there.
+        # separately reported source-only route remains usable there.
         expected = ("Compiler window is closed.", "Compiler permit expired", "Configure accepted producers first:")
         if reason and not reason.startswith(expected):
             return "serverError"

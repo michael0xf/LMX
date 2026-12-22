@@ -54,10 +54,8 @@ def main() -> int:
     check.add_argument("file")
     check.add_argument("--phase", choices=["syntax", "static", "translate"], default="syntax")
     check.add_argument("--closure", default="",
-                       help="Producer name; new sources automatically select python-bootstrap")
-    check.add_argument("--entry", default="", help="Bootstrap method path; otherwise read bootstrap-check.json")
-    bootstrap = sub.add_parser("bootstrap")
-    bootstrap.add_argument("profile", choices=["smoke", "selfHost"], default="smoke", nargs="?")
+                       help="Producer name; sources under src/ and lmx-dev/ are checked by the kernel's own tool")
+    check.add_argument("--entry", default="", help="The method the root calls, for a file that has no root code")
     permit = sub.add_parser("permit", help="Lead only: admit compiler jobs after releasing the shared pipeline")
     permit.add_argument("--seconds", required=True, type=int)
     permit.add_argument("--reason", required=True)
@@ -155,8 +153,7 @@ def main() -> int:
             from .sandbox import run as sandbox_run
             result = sandbox_run(runner, args.cwd, args.argv)
         else:
-            result = (runner.run("check:" + args.phase, args.file, closure=args.closure, entry=args.entry) if args.command == "check"
-                      else runner.run("bootstrap:" + args.profile))
+            result = runner.run("check:" + args.phase, args.file, closure=args.closure, entry=args.entry)
             result = public_result(result)
     except Exception as error:
         if args.command == "serve":

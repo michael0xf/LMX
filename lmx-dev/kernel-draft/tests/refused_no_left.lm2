@@ -1,7 +1,0 @@
-# an operation that lacks its left operand is refused where it is compiled (html/LMX_grammar :725)
-RefusedLeft:
-    import: @layout
-    return: int
-    run:
-        a :int 1
-        return: / a

@@ -1,3 +1,0 @@
-probe:
-    run:
-        text :[10]char "abc"

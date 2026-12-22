@@ -1,8 +1,0 @@
-fn: tick () int
-    return: 7
-end: tick
-
-Model: ()
-@: ptr tick
-@: ptr Model
-return

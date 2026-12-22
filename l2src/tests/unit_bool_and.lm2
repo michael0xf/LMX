@@ -1,4 +1,0 @@
-fn: f (int: z) int
-    return: 7
-end: f
-return: 1 && f(0)

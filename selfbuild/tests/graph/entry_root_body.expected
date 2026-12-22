@@ -1,2 +1,0 @@
-int: seen 4
-Main: (:= (data \ seen) 4)

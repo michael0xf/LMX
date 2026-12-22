@@ -412,18 +412,5 @@ class RunSlotTests(unittest.TestCase):
             self.assertEqual(expected_peak_mb([runs], "a work without a receipt", 600), 600)
             self.assertEqual(expected_peak_mb([runs / "no such folder"], key, 64), 64)
 
-    def test_the_acceptance_driver_announces_the_greater_of_its_translations_and_its_natives(self):
-        sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "lmx-dev" / "bootstrap"))
-        try:
-            import check_kernel_draft as driver
-        finally:
-            sys.path.pop(0)
-        config = {"slots": {"peaksMb": {"check:translate": 600}}}
-        self.assertEqual(driver.acceptance_peak_mb(SimpleNamespace(jobs=1, translate_jobs=1), config), 600)
-        self.assertEqual(driver.acceptance_peak_mb(SimpleNamespace(jobs=4, translate_jobs=1), config), 1600)
-        self.assertEqual(driver.acceptance_peak_mb(SimpleNamespace(jobs=1, run_jobs=2, translate_jobs=3), config), 1800)
-        self.assertEqual(driver.acceptance_peak_mb(SimpleNamespace(jobs=1, translate_jobs=1, peak_mb=2500), config), 2500)
-
-
 if __name__ == "__main__":
     unittest.main()

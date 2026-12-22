@@ -1,8 +1,0 @@
-int: x 7
-Old:
-    int: x 1
-    int: seen 1
-    C: (:= (node \ seen) x)
-end: Old
-@: Ref C
-Main: (Ref)

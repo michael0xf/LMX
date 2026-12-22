@@ -1,2 +1,0 @@
---- rt02 l2_u head (task pattern):
---- rt01 l2_u head (task pattern):

@@ -5,7 +5,8 @@
 # `src/`», CORE 0.7), or, in a checkout with no src/, of lmx-dev/kernel-3; then over the battery of the
 # samples and the probes, and prints ONE table: per file its exit and the first finding (row and path)
 # or the reader's refusal. The findings of the tests are counted apart and listed whole in tests.txt. It runs before every commit into src/ and
-# beside the generations; the old gate of lmx-dev/gate leaves with the bootstrap.
+# beside the generations. What it reads of its own, the list of the refused words and the samples of the rows, stands in
+# tools/lmx_dev/form_gate/.
 #   wsl.exe -d Ubuntu --exec sh /mnt/c/<checkout>/tools/lmx_dev/form_gate_wsl.sh /mnt/c/<checkout> [<out folder>]
 # Usage (in the VM): sh tools/lmx_dev/form_gate_wsl.sh <the checkout> [<out folder: build/form_gate>]
 # Exit: 0 CLEAN (no finding anywhere); 1 FINDINGS (the table names them); 2 a step did not end as it
@@ -86,7 +87,11 @@ fi
 last=$(tail -n 1 "$OUT/compile.time" 2> /dev/null)
 echo "--- compile: exit 0, the greatest resident set $(printf '%s\n' "$last" | cut -d' ' -f1) KiB, $(printf '%s\n' "$last" | cut -d' ' -f2) s"
 
-BANNED="$CHECKOUT/lmx-dev/gate/BANNED.txt"
+# the judgements of the places the form cannot tell (row 6): <the file's name, a test's as tests/<name>> TAB <the names of the
+# place> TAB <why it is no ceiling>; beside the gate, with the tests
+JUDGED="$SOURCES/tests/form-gate-judged.tsv"
+[ -f "$JUDGED" ] || JUDGED=/dev/null
+BANNED="$CHECKOUT/tools/lmx_dev/form_gate/BANNED.txt"
 [ -f "$BANNED" ] || BANNED=""
 TABLE="$OUT/table.txt"
 FINDINGS="$OUT/findings.txt"
@@ -94,14 +99,28 @@ TESTS="$OUT/tests.txt"
 : > "$TABLE"
 : > "$FINDINGS"
 : > "$TESTS"
+: > "$OUT/judged.txt"
 clean=0; refused=0; findings=0; crashed=0; wrong=0; in_tests=0; test_files=0
 # run_one <file> <tag> <fire|clean>: the battery's refused samples and p* probes must FIRE their row
 # (a clean answer there is a wrong answer of the gate); the kernel's sources and the accepted forms
 # must be CLEAN (a finding there is the verdict of the run). A reader refusal is reported apart
+# 0 where every finding of the last run is a row 6 that the judgements name
+judged() {
+    awk -F'\t' -v tag="$1" '
+        BEGIN { test = (tag ~ /^tests\//); sub(/.*\//, "", tag); if (test) tag = "tests/" tag }
+        FILENAME == ARGV[1] { if ($0 !~ /^#/ && NF >= 3) known[$1 SUBSEP $2] = 1; next }
+        /^row[: ]/ { if ($0 !~ /6$/) other = 1; names = ""; open = 1; next }
+        /^(to be judged|a depth|an extent|a table)/ { if (!((tag SUBSEP names) in known)) other = 1; else said = said "judged " tag " " names "\n"; seen++; open = 0; next }
+        open { names = names (names == "" ? "" : " ") $0 }
+        END { if (other || !seen) exit 1; printf "%s", said }' "$JUDGED" "$OUT/last.out" >> "$OUT/judged.txt"
+}
 run_one() {
     f="$1"; tag="$2"; want="$3"
-    LMX_GATE_FILE="$f" LMX_GATE_BANNED="$BANNED" timeout 60 "$GATE_BIN" > "$OUT/last.out" 2> "$OUT/last.err"
+    in_test=""
+    [ "$want" != "test" ] || in_test=1
+    env ${in_test:+LMX_GATE_TEST=1} LMX_GATE_FILE="$f" LMX_GATE_BANNED="$BANNED" timeout 60 "$GATE_BIN" > "$OUT/last.out" 2> "$OUT/last.err"
     rc=$?
+    if [ "$rc" = 1 ] && [ "$JUDGED" != /dev/null ] && judged "$tag"; then rc=0; fi
     first=$(grep -v '^$' "$OUT/last.out" | head -2 | tr '\n' ' ')
     if [ "$rc" = 2 ]; then
         refused=$((refused + 1)); printf '%s rc=2 %s\n' "$tag" "$first" >> "$TABLE"
@@ -118,6 +137,10 @@ run_one() {
             grep -v '^$' "$OUT/last.out" >> "$TESTS"
             return
         fi
+    fi
+    if [ "$want" = "either" ] && { [ "$rc" = 0 ] || [ "$rc" = 1 ]; }; then
+        printf '%s rc=%s either %s\n' "$tag" "$rc" "$first" >> "$TABLE"
+        return
     fi
     if [ "$rc" = 1 ]; then
         findings=$((findings + 1))
@@ -164,14 +187,15 @@ else
     done
 fi
 # the battery: the samples of the rows, the accepted near forms, the per-line probes where they stand
-for f in "$CHECKOUT"/lmx-dev/gate/samples/refused/*.lm2 "$CHECKOUT"/lmx-dev/gate/samples/accepted/*.lm2 \
+for f in "$CHECKOUT"/tools/lmx_dev/form_gate/samples/refused/*.lm2 "$CHECKOUT"/tools/lmx_dev/form_gate/samples/accepted/*.lm2 \
          "$CHECKOUT"/dev/k3-work/helper/probes/fg_probes/*.lm2; do
     [ -f "$f" ] || continue
     # the probe's kind is its base name: c* stand for the accepted door forms, p* for the fires; the
     # path alone cannot tell, a /mnt/c checkout makes */c*.lm2 match every probe
     base="$(basename "$f")"
     case "$f" in
-        *refused/row7_*) tag="refused/${base%.lm2}"; want="clean";;
+        # the gate asks no row 7: what else such a sample holds may fire, and nothing is expected of it
+        *refused/row7_*) tag="refused/${base%.lm2}"; want="either";;
         *refused/*) tag="refused/${base%.lm2}"; want="fire";;
         *accepted/*) tag="accepted/${base%.lm2}"; want="clean";;
         *)

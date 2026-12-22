@@ -1,7 +1,0 @@
-# At the root `S(1; 2)` is a call by the ordinary CODE contract (the book #root-entry: R0 has no data that would
-# declare S); no S is declared, so the call refuses as the call of an unknown name, answer 3, before the
-# following write.
-int: reached 0
-reached := 1
-S(1; 2)
-reached := 2

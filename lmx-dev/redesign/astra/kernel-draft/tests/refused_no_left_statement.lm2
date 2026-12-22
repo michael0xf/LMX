@@ -1,8 +1,0 @@
-# a statement that lacks its left operand, the first line of a body, is refused where it is compiled (html/LMX_grammar :725)
-RefusedStatement:
-    import: @layout
-    a :int 1
-    return: int
-    run:
-        := a
-        return: 0

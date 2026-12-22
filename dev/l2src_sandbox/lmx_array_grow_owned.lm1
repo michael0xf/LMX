@@ -1,4 +1,0 @@
-predef: "lmx_array_grow_owned.h.lm1"
-
-# Retired: growable membership is lmx_list_owned.lm1 (raw VoidDynamicArray).
-# Fixed graph Array has the common Lmx header; List is independent C storage.

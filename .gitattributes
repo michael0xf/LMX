@@ -8,7 +8,6 @@ tests/parser/current/** -text
 provenance/semantics-sources/** -text
 # Probes of the strings task hold the bytes under test: code 0 inside a literal and CRLF line ends are their
 # content, and the rule rewrites neither (helper and coder, 5 December 2026).
-dev/pointer_forms/helper/p2911/strings2-cases/** -text
 # archived branch patches: byte-exact copies whose content carries lone CRs and control bytes (probe strings); never normalized
 dev/archive/branches/** -text
 dev/k3-frames/terra/d1-part1-roundtrip/** -text
@@ -101,7 +100,7 @@ dev/script_ports/** -text
 # normalized (until 4 Dec they were hidden by a local .git/info/exclude; the author's rule: authored files are in git).
 /steps/witnesses/used-scope-20261020/physical-cell131-probe.lm2 -text
 /steps/witnesses/used-scope-20261020/physical-cell131-test.c -text
-# The seed of the L2 build chain (tools/seed_tool.py): byte for byte, its SHA-256 is pinned by seed/MANIFEST.tsv.
+# The seed (seed/linux): byte for byte, the generations compare it.
 seed/** -text
 # the output of one run of a test, with the control bytes its sources hold
 dev/k3-work/haiku/parser_random/*.txt -text

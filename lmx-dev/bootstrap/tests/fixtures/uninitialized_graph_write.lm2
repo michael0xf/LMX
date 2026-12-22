@@ -1,5 +1,0 @@
-probe:
-    data:
-        x :int
-    run:
-        data\x := 5

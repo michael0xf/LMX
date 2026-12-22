@@ -1,3 +1,0 @@
-fn: main (int x) int
-    return: 0
-end: main

@@ -49,7 +49,7 @@ main() {
 
     mkdir -p "$W/tree" || return 2
     paths="lmx-dev/kernel-3 tools tests"
-    for also in seed/linux/lmx.c seed/linux/lmx.lmx lmx-dev/gate dev/k3-work/helper/probes; do
+    for also in seed/linux/lmx.c seed/linux/lmx.lmx dev/k3-work/helper/probes; do
         ! git cat-file -e "$commit:$also" 2> /dev/null || paths="$paths $also"
     done
     git archive "$commit" $paths | tar -x -C "$W/tree" || { say "not run: the sources of the commit are not exported"; return 2; }

@@ -1,8 +1,0 @@
-# C01_accept: the declaration is accepted
-# Form: @@int: pp
-# Norm: TYPE_DECLARATION_FORMS section 2
-Case:
-    int: seen 0
-    run:
-        @@int: pp
-        data\seen := 42

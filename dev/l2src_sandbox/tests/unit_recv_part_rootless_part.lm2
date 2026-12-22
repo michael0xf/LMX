@@ -1,2 +1,0 @@
-fn: getq (Wide: q) int
-return: q\x

@@ -14,9 +14,9 @@
 #   sh tools/k3_work.sh files AGENT       the files of the agents' folders and where each lands
 #
 # WHAT THE CHECKOUT HOLDS: the commit named by the agent — the first line of dev/k3-work/AGENT/BASE (`main`: origin/main) — of four
-# parts of the tree: lmx-dev/kernel-3, lmx-dev/bootstrap, tools/lmx_dev and tools/k3_work.sh, about 10 MB; and the files of
-# dev/k3-work/AGENT/ over it. A file of that folder lands in the checkout under its path; a path that begins with kernel-3/ or
-# bootstrap/ lands under lmx-dev/ (the kernel's files are written short: kernel-3/kernel/stub.lm2). BASE and README.md of the
+# parts of the tree: lmx-dev/kernel-3, seed, tools/lmx_dev and tools/k3_work.sh, about 10 MB; and the files of
+# dev/k3-work/AGENT/ over it. A file of that folder lands in the checkout under its path; a path that begins with kernel-3/
+# lands under lmx-dev/ (the kernel's files are written short: kernel-3/kernel/stub.lm2). BASE and README.md of the
 # folder are not laid over. The file FOLDER/.k3-work names the agent, the commit and the files laid over: the scripts of the
 # generations and of the natives take FOLDER as their checkout, and the generations name that commit in their verdict where the
 # folder has no git.
@@ -24,7 +24,7 @@
 # Exit: 0 made; 2 a wrong call or no temporary folder; 3 the agent has no folder; 4 a folder is there that is no checkout;
 #      5 the commit or a part of the tree is not there; 6 the checkout is not made.
 set -u
-PARTS="lmx-dev/kernel-3 lmx-dev/bootstrap tools/lmx_dev tools/k3_work.sh"
+PARTS="lmx-dev/kernel-3 seed tools/lmx_dev tools/k3_work.sh"
 BASE=
 STAGE=
 LIST=
@@ -41,7 +41,7 @@ list_of() {
         [ -d "$R/dev/k3-work/$ONE" ] || { echo "no folder dev/k3-work/$ONE" >&2; exit 3; }
         ( cd "$R/dev/k3-work/$ONE" && find . -mindepth 1 -type f ! -path ./BASE ! -path ./README.md | sed 's#^\./##' | LC_ALL=C sort ) | while IFS= read -r f; do
             case "$f" in
-                kernel-3/*|bootstrap/*) printf '%s/%s\tlmx-dev/%s\n' "$ONE" "$f" "$f" ;;
+                kernel-3/*) printf '%s/%s\tlmx-dev/%s\n' "$ONE" "$f" "$f" ;;
                 *) printf '%s/%s\t%s\n' "$ONE" "$f" "$f" ;;
             esac
         done >> "$LIST"

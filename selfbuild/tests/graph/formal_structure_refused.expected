@@ -1,8 +1,0 @@
-BadArgs:
-    arg: Model
-end: BadArgs
-int: before 0
-int: after 0
-:=: before 1
-fn: bad BadArgs int ((return 7))
-:=: after 2

@@ -1,2 +1,0 @@
-fn: ctl_char (@char: p) @char
-    return: p

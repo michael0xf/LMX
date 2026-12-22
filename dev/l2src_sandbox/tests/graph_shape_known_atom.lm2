@@ -1,5 +1,0 @@
-# Known primitive b cannot be the body of an unknown Structure head A.
-int: b 5
-A: b
-sendMessage: exit(exit_code: 0; stdout: ""; stderr: "")
-return

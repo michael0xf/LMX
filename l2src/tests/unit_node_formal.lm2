@@ -1,4 +1,0 @@
-fn: add (int: node; int: b) int
-    return: node + b
-end: add
-return: add(1, 2)

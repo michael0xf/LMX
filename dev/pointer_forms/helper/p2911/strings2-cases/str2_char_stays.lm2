@@ -1,7 +1,0 @@
-fn: checks () int
-    char: 'a'
-    char: 'x'
-    return: 7
-end: checks
-sendMessage: exit(exit_code: checks(); stdout: ""; stderr: "")
-return

@@ -5859,7 +5859,7 @@ split-указатель, голый `return`) остаётся OPEN и прод
 файлов (9 frontend, 13 ядра, фикстура владельца, `tools/build.lm2`, `tools/lmxtool_methods.lm2`). Текущий пакет —
 проверенный whole QUICK89; FULL на этих байтах не запускался, результаты FULL48 относятся к байтам candidate48.
 Линия draft79 в пакет не входит и остаётся OPEN. [Срез246](witnesses/fix246-20261031/notes.md);
-[пакет](../selfbuild/README.md).
+пакет (`../selfbuild/README.md`).
 
 ### Opus, 2026-11-01 — срез247
 

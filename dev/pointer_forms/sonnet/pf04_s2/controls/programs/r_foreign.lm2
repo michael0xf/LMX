@@ -1,2 +1,0 @@
-fn: ctl_node (@c.Lmx: p) @c.Lmx
-    return: p

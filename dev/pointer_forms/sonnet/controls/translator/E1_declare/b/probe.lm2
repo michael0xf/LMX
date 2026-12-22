@@ -1,3 +1,0 @@
-fn: probe (@: x) int
-    @@int: p 0
-    return: 42

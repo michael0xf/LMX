@@ -1,9 +1,0 @@
-fn: outer () int (
-    fn: inner () int
-        return: 7
-    end: inner
-)
-    return: (inner)
-end: outer
-int: by_name 7
-int: by_path 7

@@ -45,7 +45,7 @@ procedures, no hidden part such as a second graph, one arena stream of `{type va
 section is rewritten by the rules of the [coding instruction](L2_L3_CODING_INSTRUCTION.md#from-c-scheme).
 
 The current [language rules](../../lmx-dev/redesign/astra/01-LMX-rules.ru.md) supersede conflicting historical assumptions in this plan. Active documentation and tools must use the repaired rules; the archived source tree remains an unchanged snapshot.
-The reasons, the bootstrap and the decisions that wait for the author are in the
+The reasons, the account of the removed bootstrap and the decisions that wait for the author are in the
 [redesign project](../../design/redesign.md). The order of work is the [work plan](../../work_plan.md).
 
 A future implementation must demonstrate the contracts below before its first accepted build. This documentation update supplies no runtime acceptance result. Sections 1–10 describe the required architecture.
@@ -109,10 +109,8 @@ src/                    the source of the working self-build; the only input of 
     tests/              the self-checks of the kernel
 lmx-dev/                the working directory of the new line
     <step>/<agent>/     working files of a step: probes, inventories, reports
-    gate/               the form gate of §0.7
-    bootstrap/          the temporary first translator; removed after the first build
-    kernel-2/           working LMX sources and checks before acceptance into src/
-    kernel-draft/       previous draft and evidence
+    kernel-3/           the working tree: kernel/ and tests/, laid out into src/ by tools/layout_src.sh
+    old/                the archive of the former kernel, draft and bootstrap
 build/                  disposable build output, ignored at the repository root
 seed/                   the tracked C snapshot that starts a self-build on a clean clone
 ```
@@ -120,12 +118,12 @@ seed/                   the tracked C snapshot that starts a self-build on a cle
 - `src/` holds `.lm2` and `.lm3` sources only. Nothing in it is generated, and nothing is copied from the former
   trees without the transformation of the coding instruction.
 - Every file of `src/` passes the form gate at every commit.
-- The former trees (`selfbuild/`, the overlay layers under `dev/`, `l1src/`, `l2src/`, `lm1/`) are read-only
-  source material. They are removed when the first build is accepted.
+- The former trees (`selfbuild/`, the overlay layers under `dev/`, `l1src/`, `l2src/`, `lm1/`) were removed on
+  22 December 2026, after generations 2 and 3 became equal and the seed was restored on a clean tree; git history
+  keeps them.
 - The service `lmx-dev` (`tools/lmx_dev`: the MCP server for rule lookup, the compiler window and coordinated
-  checks) temporarily uses its Python implementation. New `.lm2` files under `src/` and `lmx-dev/` go through
-  the Python bootstrap with their complete manifest: `check:syntax` builds the indentation structure,
-  `check:static` checks the supported semantics and lowering, and `check:translate` emits C. None executes
+  checks) uses its Python implementation. `check:syntax` is answered by the kernel's native parser;
+  `check:static` and `check:translate` by the kernel's own tool built from `seed/linux`. None executes
   LMX. Native compilation and execution have separate evidence. The former producers retain their permit
   and lock rules; the former LMX service is archived in `tools/lmx_dev/previous-lmx-implementation/`.
   The working directory `lmx-dev/` is a different thing with the same name.
@@ -221,26 +219,25 @@ The tool reads the recipe; it does not carry texts of headers or of generated co
 
 | Generation | Produced from `src/` by | Role |
 | --- | --- | --- |
-| 1 | The temporary bootstrap translator of `lmx-dev/bootstrap/` | A throwaway kernel that can translate `src/`. |
+| 1 | The tool compiled from `seed/linux`; the first time, the temporary bootstrap translator | A kernel that can translate `src/`. |
 | 2 | Generation 1 | The first kernel built by the new kernel. |
 | 3 | Generation 2 | The proof of the fixed point. |
 
 The historical closure described here is archived in `lmx-dev/old/kernel-2/`; this plan does not certify it against the repaired language.
-The temporary bootstrap and development service stand outside that closure. The bootstrap translates only the
-forms that the first build uses, and it is never an input of generations 2 and 3. "Throwaway" names how long
-generation 1 is used; it allows no other semantics in it. The tools of the former line cannot produce
-generation 1: its interpreter executes no C door, and its translators emit no machine code for the methods of a
-group ([probe of 6 December 2026](../../lmx-dev/old/redesign/fable/bootstrap-probe/REPORT.md)). The author has ordered
-the temporary translator in Python ([scope](../../work_plan.md#python-bootstrap-order-20261206)). It emits C
-without executing LMX; its source and necessary translator checks stay in
-[the archived bootstrap](../../lmx-dev/old/bootstrap/README.md). This exception changes neither the language of `src/`
-nor the product: no former runtime or Python bootstrap is linked into generation 1 or used to build generations
-2 and 3. A passing bootstrap probe is not generation 1 or acceptance of a self-build.
+The temporary bootstrap stood outside that closure, and the development service stands outside it. The bootstrap
+translated only the forms that the first build uses, and it was never an input of generations 2 and 3. "Throwaway"
+named how long that first generation 1 was used; it allowed no other semantics in it. The tools of the former line
+could not produce generation 1: its interpreter executed no C door, and its translators emitted no machine code for
+the methods of a group ([probe of 6 December 2026](../../lmx-dev/old/redesign/fable/bootstrap-probe/REPORT.md)). The
+author ordered the temporary translator in Python ([scope](../../work_plan.md#python-bootstrap-order-20261206)). It
+emitted C without executing LMX; its source and necessary translator checks are in
+[the archived bootstrap](../../lmx-dev/old/bootstrap/README.md). The exception changed neither the language of `src/`
+nor the product: no former runtime or Python bootstrap was linked into generation 1 or used to build generations
+2 and 3. The bootstrap was removed on 22 December 2026 (the commit of the removal).
 
-The seed is the C snapshot of generation 2. Before anything is removed, the seed is restored on a clean clone
-that has neither `build/` nor the bootstrap translator nor a product of the former line, and the self-build of
-`src/` is repeated from it. Only after that the bootstrap translator and the former trees are removed, and a
-clean clone starts from `seed/`.
+The seed is the C snapshot of generation 2. It was restored on a clean tree that had neither `build/` nor the
+bootstrap translator nor a product of the former line, and the self-build of `src/` was repeated from it; then
+the bootstrap translator and the former trees were removed. A clean clone starts from `seed/`.
 
 <a id="first-build"></a>
 ### 0.7 The first build and its gates
@@ -845,8 +842,8 @@ parser's material there is no working graph, no log beside the graph, no second 
 code that builds the graph. Checks are elementary: the parser refuses only what it cannot read, the walk only where
 it cannot write code, native L2 checks nothing, and interpreted L2 and L3 check no more than the JVM does; that is
 the maximum ([the author's words, 18 December 2026](../../LMX_blog/2026-12-18-parser-builds-material-builder-builds-the-clean-graph.md)).
-The temporary bootstrap translates the documented language; its limits never
-shape the kernel ([the author's words, 16 December 2026](../../LMX_blog/2026-12-16-elementary-structures-one-pass-reader.md)).
+The temporary bootstrap translated the documented language; its limits never
+shaped the kernel ([the author's words, 16 December 2026](../../LMX_blog/2026-12-16-elementary-structures-one-pass-reader.md)).
 
 `sys.compile([@S])` passes the address of Structure `S` as the sole element of its one Array argument. `sys.compile` and `sys.translate` each take one Array of entrypoint addresses. Compile explicitly checks/prepares the selected graph, translates through L1/C, runs its required
 build/test phase in interpretation mode on the graph being accepted, and only after the tests pass invokes the host toolchain and installs

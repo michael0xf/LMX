@@ -11,8 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def doc_link_targets(text):
     '''Targets of the `](...)` links of a document text (fences already removed). A `](` after an odd number of backticks in
-    its paragraph (counted from the last blank line) stands in inline code and is not a link; the search goes on after it.
-    Twin of dl_in_code in selfbuild/tools/docs_check_links.lm2.'''
+    its paragraph (counted from the last blank line) stands in inline code and is not a link; the search goes on after it.'''
     targets=[];scan=0
     while True:
         first=text.find('](',scan)
@@ -186,6 +185,8 @@ def check_ctrl(listing):
     check_eol.'''
     CTRL_C99='third_party/lmx_c99_compact/'
     CTRL_BYTES={CTRL_C99+'vendor/libsodium/build-aux/ltmain.sh':{0x1B},CTRL_C99+'vendor/libsodium/test/default/Makefile.in':{0x1B},CTRL_C99+'vendor/libsodium/configure':{0x07},CTRL_C99+'vendor/postgresql/configure':{0x07}}
+    # the kernel's test of a text literal that holds the byte 1 holds that byte itself: it is what the test is about
+    for tree in ('lmx-dev/kernel-3','src'):CTRL_BYTES[tree+'/tests/mark_byte.lm2']={0x01}
     NUL=bytes([0]);TAB=bytes([9]);bad=[]
     for rec in listing.split(NUL):
         if not rec:continue

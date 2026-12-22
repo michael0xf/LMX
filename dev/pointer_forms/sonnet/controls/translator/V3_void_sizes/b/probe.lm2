@@ -1,3 +1,0 @@
-fn: probe (@: x) int
-    [2][3]: a
-    return: 42

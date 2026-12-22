@@ -1,5 +1,0 @@
-# The same composed declaration/assignment applies at the program root.
-i: int: 5
-i: int: 7
-sendMessage: exit(exit_code: i; stdout: ""; stderr: "")
-return

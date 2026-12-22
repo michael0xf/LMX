@@ -99,7 +99,7 @@ merge были обсуждением. Поэтому `merge: b A` с b как �
 
 ### Что прочитано в текущем коде
 
-В [l2trans](../dev/l2src_sandbox/l2trans.lm1):
+В l2trans (`../dev/l2src_sandbox/l2trans.lm1`):
 
 - `l2_merge_frame:30915` ищет внутренний Frame merge под внешним получателем;
 - `l2_merge_arity:30944` считает операнды внутреннего merge;
@@ -116,7 +116,7 @@ merge были обсуждением. Поэтому `merge: b A` с b как �
 
 Прочитаны раздел «Возвращаемый вложенный метод»
 [семантики §20](../docs/spec/LMX_semantics.ru.md#composition),
-[unit_make_adder](../dev/l2src_sandbox/tests/unit_make_adder.lm2) и
+unit_make_adder (`../dev/l2src_sandbox/tests/unit_make_adder.lm2`) и
 конструктор `l2_emit_mad_construct_one:28925` в l2trans.
 
 Существующий свидетель создаёт два результата makeAdder с n=5 и n=100,

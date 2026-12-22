@@ -1,9 +1,8 @@
 #!/bin/sh
 # Proof 5 (dev/k3-actors/fable/BOOTSTRAP-LEAVES-20261220.md, sections 3 and 4, row 7; the lead, 20 December): every native that stays is
-# translated by GENERATION 2 — the tool — with the exit it has from the bootstrap. The tool is the producer; this driver stands outside
-# lmx-dev/bootstrap.
+# translated by GENERATION 2 — the tool — with the exit it must end with. The tool is the producer.
 # For each case: a generated folder with the kernel of the tree, the test as a component of its own, the recipe and a PROGRAM FILE OF ONE ROOT
-# LINE (the entry of the case as the acceptance driver names it, lmx-dev/bootstrap/check_kernel_draft.py); the tool is started there with four
+# LINE (the entry of the case as the acceptance driver names it); the tool is started there with four
 # arguments and what it said is kept whole; where it wrote a C, the pinned TinyCC builds it and it runs from the root of the checkout; the exit
 # and the output are kept. The list of the forms the tool refuses is written apart, every line once with its count: the first list of refused
 # forms is worth more than the completeness of the cases (the lead).

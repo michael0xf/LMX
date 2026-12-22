@@ -1,7 +1,0 @@
-Holder\inner()
-Holder:
-    inner:
-        int: k 1
-    end: inner
-end: Holder
-return

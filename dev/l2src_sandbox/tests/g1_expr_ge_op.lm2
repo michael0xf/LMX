@@ -1,3 +1,0 @@
-# >= retains SUB(LIT 1, LT(left, right)); both OPs are live code.
-sendMessage: exit(exit_code: 3 >= 10; stdout: ""; stderr: "")
-return

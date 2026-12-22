@@ -1,3 +1,0 @@
-     20 l2_u
-     19 l2_unit_ref
-      8 l2_uses_node_for_root

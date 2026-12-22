@@ -138,7 +138,7 @@ references и C-символов call/body. Прежние значения 27/0
 
 Source-only `check_file` доказывает разбор, static lowering и получение C. Он не исполняет
 LMX-тесты и не доказывает B1/B2/B3. Нативные проверки переработанного черновика публикуются
-отдельно в [его отчёте](../../lmx-dev/kernel-draft/VERIFICATION.md). Ниже сохранена приёмка
+отдельно в его отчёте, `lmx-dev/kernel-draft/VERIFICATION.md`. Ниже сохранена приёмка
 предыдущей редакции; её старое число tools и прежний C-хеш относятся только к той базе.
 
 ## Историческая приёмка до расширения службы
@@ -246,7 +246,7 @@ ff219d6441c1a73af2cc211e2c338fec4b63641e4801a59da3f14734f8a656c1
 `build2/kernel-draft/verification-20261206-141837-494abf76b761/`.
 Сам check_file подтвердил `executesProgram=false`: его три результата
 доказывают разбор, статическую проверку и перевод. Нативные проверки шести
-программ описаны в [проверке черновика](../../lmx-dev/kernel-draft/VERIFICATION.md).
+программ описаны в проверке черновика, `lmx-dev/kernel-draft/VERIFICATION.md`.
 
 После сессии sourceChecks.pipelineBusy=false, старое compilerWindow=closed.
 Оба раздела grammar#parser-semantic-boundary и semantics#completion-semantics

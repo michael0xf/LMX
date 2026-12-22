@@ -11,12 +11,12 @@ Normative direction remains [l3-receiver.md](l3-receiver.md) (§ activation plan
 
 | Fact | Where |
 | --- | --- |
-| `LmxCallable { method; header }` in M child[0]; copies share the descriptor | [lmx.h.lm1](../dev/l2src_sandbox/lmx.h.lm1) |
-| Walk entry today: four passes (count scan, load scan, order, nowns==nfound); `header` unread | [lmx_walk.lm1](../dev/l2src_sandbox/lmx_walk.lm1) `lmx_walk_enter` |
-| Body role recognition by physical address; operand layouts only in `lmx_walk_scan_node` | [lmx_walk.lm1](../dev/l2src_sandbox/lmx_walk.lm1) |
-| `l2_layout_owns` / `l2_own_mslot` group unhosted owns before body hosts — **not** source lexical order (`own a; while { own t }; own b` → native a,b,t vs lexical a,t,b) | [l2trans.lm1](../dev/l2src_sandbox/l2trans.lm1) ~7793–7832 |
-| Highest domain/kind today: `LMX_DOMAIN_SCRATCH` 32 / `LMX_DOMAIN_KIND_SCRATCH` 18 | [lmx_implements.h.lm1](../dev/l2src_sandbox/lmx_implements.h.lm1) |
-| `l2trans` still emits bare `LmxMethod` in slot 0; no L3 body nodes yet | [l2trans.lm1](../dev/l2src_sandbox/l2trans.lm1) ~14274–14433 |
+| `LmxCallable { method; header }` in M child[0]; copies share the descriptor | lmx.h.lm1 |
+| Walk entry today: four passes (count scan, load scan, order, nowns==nfound); `header` unread | lmx_walk.lm1 `lmx_walk_enter` |
+| Body role recognition by physical address; operand layouts only in `lmx_walk_scan_node` | lmx_walk.lm1 |
+| `l2_layout_owns` / `l2_own_mslot` group unhosted owns before body hosts — **not** source lexical order (`own a; while { own t }; own b` → native a,b,t vs lexical a,t,b) | l2trans.lm1 ~7793–7832 |
+| Highest domain/kind today: `LMX_DOMAIN_SCRATCH` 32 / `LMX_DOMAIN_KIND_SCRATCH` 18 | lmx_implements.h.lm1 |
+| `l2trans` still emits bare `LmxMethod` in slot 0; no L3 body nodes yet | l2trans.lm1 ~14274–14433 |
 
 ## 2. Split: generic plan module vs receiver-owned body scanning
 

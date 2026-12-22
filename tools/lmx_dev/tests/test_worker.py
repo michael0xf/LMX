@@ -30,8 +30,8 @@ class WorkerTreeTests(unittest.IsolatedAsyncioTestCase):
         for path in (ROOT / "tools/lmx_dev").glob("*.py"):
             shutil.copyfile(path, target / path.name)
         (target / "mcp.json").write_text('{}\n')
-        (self.root / "lmx-dev/bootstrap").mkdir(parents=True)
-        (self.root / "lmx-dev/bootstrap/bootstrap.py").write_text('# fixture producer\n')
+        (self.root / "seed/linux").mkdir(parents=True)
+        (self.root / "seed/linux/producer.py").write_text('# fixture producer\n')
         (self.root / "rule.md").write_text('<a id="rule"></a>\n# Rule\n\nExact rule.\n')
         (target / "catalogue.json").write_text(json.dumps({"documents": {"rule.md": "normative"},
                  "rules": [{"id": "rule", "source": "rule.md#rule"}]}))

@@ -1,9 +1,0 @@
-probe:
-    data:
-        x :int
-        return: int
-        read:
-            return: x
-    ---
-    run:
-        data\read("abc")

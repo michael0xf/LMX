@@ -5,7 +5,7 @@
   "busy_markers": [],
   "memory_start_mb": 0,
   "memory_floor_mb": 0,
-  "bootstrapSourceChecks": {
+  "sourceChecks": {
     "enabled": true,
     "timeout": 3600,
     "keepRuns": 20

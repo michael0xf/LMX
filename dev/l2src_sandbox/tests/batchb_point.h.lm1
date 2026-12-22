@@ -1,4 +1,0 @@
-struct: BatchBPoint
-    int: x
-    int: y
-end: BatchBPoint

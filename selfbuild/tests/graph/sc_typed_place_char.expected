@@ -1,3 +1,0 @@
-char: c 65
-char: d 65
-Main: (:= (node \ d) (node \ c))

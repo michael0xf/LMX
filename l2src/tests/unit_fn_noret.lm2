@@ -1,4 +1,0 @@
-fn: bad () int
-    return
-end: bad
-return: 0

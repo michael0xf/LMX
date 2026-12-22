@@ -1,4 +1,0 @@
-fn: div0 (int: a; int: b) int
-    return: a / b
-end: div0
-return: 1 || div0(1, 0)

@@ -5,7 +5,7 @@
 # Every case of tools/lmx_dev/acceptance_cases.tsv (the 72 programs of the draft's acceptance, one line each: the case, the file of tests/ that
 # holds its entry, the entry, the exit the native must end with) is translated by the TOOL, the binary of generation 2, built by the pinned TinyCC
 # and run, and the exit is compared with the table. A case that the tool refuses is told with the first line it said; nothing is skipped silently.
-# It runs INSIDE WSL Ubuntu and stands outside lmx-dev/bootstrap: it names no part of the bootstrap.
+# It runs INSIDE WSL Ubuntu.
 #
 # For each case a folder holds the kernel of the checkout, the test files that the case needs (the file of its entry and, transitively, every file of
 # tests/ that defines a module that a file already taken names with `Module\`: a case is the whole closure of its test modules, as the draft's

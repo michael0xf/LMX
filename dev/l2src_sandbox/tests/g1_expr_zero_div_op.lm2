@@ -1,3 +1,0 @@
-# The source ADD can become DIV or MOD in the retained code graph.
-sendMessage: exit(exit_code: 10 + 0; stdout: ""; stderr: "")
-return

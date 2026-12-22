@@ -1,3 +1,0 @@
-size_t: r 3000000000U
-size_t: n 3000000000U
-Main: (:= (node \ r) (node \ n))

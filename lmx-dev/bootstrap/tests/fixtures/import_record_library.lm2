@@ -1,4 +1,0 @@
-library:
-    Settings:
-        width :int 3
-    limit :int 5

@@ -11,7 +11,7 @@ import subprocess
 RECONNECT_ACTION = "reconnect: /mcp → lmx-dev → Reconnect; if still stale, restart the session"
 RESTART_ACTION = ("restart the session: tools/lmx_dev/mcp.json is read once at session start, "
                   "and Reconnect reuses the command read at start")
-INFORMATION_NOTE = "runtimeConfig and bootstrap are information only: read per call; no reconnect needed"
+INFORMATION_NOTE = "runtimeConfig and seed are information only: read per call; no reconnect needed"
 
 
 def digest(data: bytes) -> str:
@@ -91,14 +91,14 @@ class ServerState:
         return {"configSha256": file_hash(self.config),
                 "modules": files_snapshot(self.root, self.modules),
                 "runtimeConfigSha256": file_hash(self.runtime_config) if self.runtime_config else None,
-                "bootstrap": code_snapshot(self.root, "lmx-dev/bootstrap")}
+                "seed": code_snapshot(self.root, "seed/linux")}
 
     def status(self, tools: list[dict] | None = None) -> dict:
         current = self.snapshot()
         config_changed = current["configSha256"] != self.started["configSha256"]
         modules_changed = current["modules"] != self.started["modules"]
         runtime_changed = current["runtimeConfigSha256"] != self.started["runtimeConfigSha256"]
-        bootstrap_changed = current["bootstrap"]["sha256"] != self.started["bootstrap"]["sha256"]
+        seed_changed = current["seed"]["sha256"] != self.started["seed"]["sha256"]
         result = {"implementation": "python", "startedAt": self.started_at,
                   "startedFromRevision": self.started_revision,
                   "configPath": self.config.relative_to(self.root).as_posix(),
@@ -114,9 +114,9 @@ class ServerState:
                   "runtimeConfigSha256AtStart": self.started["runtimeConfigSha256"],
                   "runtimeConfigSha256Now": current["runtimeConfigSha256"],
                   "runtimeConfigChangedSinceStart": runtime_changed,
-                  "bootstrapSha256AtStart": self.started["bootstrap"]["sha256"],
-                  "bootstrapSha256Now": current["bootstrap"]["sha256"],
-                  "bootstrapChangedSinceStart": bootstrap_changed,
+                  "seedSha256AtStart": self.started["seed"]["sha256"],
+                  "seedSha256Now": current["seed"]["sha256"],
+                  "seedChangedSinceStart": seed_changed,
                   "note": INFORMATION_NOTE,
                   "stale": config_changed or modules_changed,
                   "action": action_for(config_changed, modules_changed),

@@ -1,4 +1,0 @@
-char: value 'A'
-@: int pointer
-pointer: (@: value)
-return

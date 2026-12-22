@@ -1,3 +1,0 @@
-fn: second_value (unsigned: value) unsigned
-    return: value
-end: second_value

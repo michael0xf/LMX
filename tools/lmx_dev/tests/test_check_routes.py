@@ -113,7 +113,7 @@ class CheckRoutesTest(unittest.TestCase):
         self.assertEqual(type(facade).__module__, "fastmcp.server.server")
         declared = asyncio.run(server_state.declared_tools(facade))
         self.assertEqual([tool["name"] for tool in declared], [
-            "bootstrap", "catalogue_build", "check_doc_examples", "check_docs_edit", "check_file", "get_spec_rule",
+            "catalogue_build", "check_doc_examples", "check_docs_edit", "check_file", "get_spec_rule",
             "graph_diff", "query_catalogue", "service_status"])
         by_name = {tool["name"]: tool["parameters"] for tool in declared}
         self.assertEqual(by_name["check_file"], ["closure", "entry", "file", "phase"])
@@ -123,7 +123,6 @@ class CheckRoutesTest(unittest.TestCase):
         self.assertEqual(by_name["graph_diff"], ["files", "limit", "offset", "revA", "revB"])
         self.assertEqual(by_name["get_spec_rule"], ["include_history", "max_chars", "topic"])
         self.assertEqual(by_name["check_docs_edit"], ["budget", "files", "limit", "offset", "report_id"])
-        self.assertEqual(by_name["bootstrap"], ["profile"])
         self.assertEqual(by_name["service_status"], [])
 
 

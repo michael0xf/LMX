@@ -1,3 +1,0 @@
-# N4 (LMX_semantics.ru.md #method-parts): call with no operand has no code to run.
-call()
-return

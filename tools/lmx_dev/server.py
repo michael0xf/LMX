@@ -1,4 +1,4 @@
-"""MCP facade for rule lookup, source-only bootstrap checks and legacy jobs.
+"""MCP facade for rule lookup, source checks and legacy jobs.
 
 The shell keeps the tool declarations, the middleware and the start snapshot. Every tool body runs in a fresh
 worker process (worker.py) on the code of the current checkout, so implementation changes need no reconnect.
@@ -107,26 +107,16 @@ def create_server(runner) -> FastMCP:
         and a program file of one root line `entry()`, or the file itself when it has root code and no entry is
         given. Exit 0 passed (translate keeps the C); 9 refused by the parser with places; 11 notTranslated,
         with the note's name and place (a rule's refusal or a form not written yet, the note does not say
-        which: neither passed nor refused); anything else notRun with the tool's line. No entry is guessed, and a pass is not full semantic or runtime admission. closure="python-bootstrap"
-        still asks the temporary bootstrap (with its bootstrap-check.json) until it leaves. This source-only
-        route shares the machine lock and leaves the legacy permit unchanged.
+        which: neither passed nor refused); anything else notRun with the tool's line. No entry is guessed, and a pass is not full semantic or runtime admission. This source-only route shares the machine
+        lock and leaves the legacy permit unchanged.
 
         Other files keep the configured legacy route: syntax=P0, static=hosted CHECK where declared,
         translate=L1. Legacy static is not the normative sys\\check and has no library or machine context.
-        A nonempty closure selects a registered legacy bundle or python-bootstrap by NAME,
+        A nonempty closure selects a registered legacy bundle by NAME,
         never an executable or command. Legacy checks require their existing permit and pins. This tool
         never opens a compiler window. Every started check has a fresh log and receipt.
         """
         return await run("check:" + phase, file, closure, entry)
-
-    @mcp.tool(annotations={"readOnlyHint": False, "destructiveHint": True, "openWorldHint": False})
-    async def bootstrap(profile: Literal["smoke", "selfHost"] = "smoke") -> dict:
-        """Run component smoke or EXPLICIT full G1/G2 selfHost; both execute target programs.
-
-        Uses a private stage copy, accepted pinned producers and the shared pipeline lock.
-        selfHost includes the full suite and may take hours. Never automatic after a check.
-        """
-        return await run("bootstrap:" + profile)
 
     @mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
     async def check_docs_edit(files: list[str] | None = None, budget: int = 2600,
@@ -147,12 +137,7 @@ def create_server(runner) -> FastMCP:
     async def catalogue_build(scope: list[str] | str, phase: Literal["syntax", "static", "translate"] = "syntax",
                               entry: str = "", offset: int = 0, limit: int = 100,
                               tree_root: str = "lmx-dev/kernel-3") -> dict:
-        """Index a source manifest, source tree or files using the existing bootstrap parser and analysis.
-
-        Saves a derived SQLite catalogue under build/lmx_dev; never edits sources or executes LMX.
-        Uses the shared machine lock. Rejected files retain located diagnostics. Rows are tied to
-        source and producer SHA-256 hashes; stale rows are never returned as current.
-        """
+        """Index source graphs. No producer since the temporary bootstrap left: answers unavailable."""
         return await graph_operation("catalogue_build", scope, phase, entry, offset, limit, tree_root)
 
     @mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
@@ -185,7 +170,7 @@ def create_server(runner) -> FastMCP:
         """Compare parsed source graphs from two Git revisions without checkout or program execution.
 
         Reports added, removed and moved nodes and changed leaves, including changed parents.
-        Uses the same bootstrap parser and shared machine lock; results are not textual heuristics.
+        No producer since the temporary bootstrap left: answers unavailable.
         """
         return await graph_operation("graph_diff", revA, revB, files, offset, limit)
 

@@ -1,3 +1,0 @@
-# E declares no throws: a `throws:` at unit level is not a method head.
-throws: Oops
-return: 0

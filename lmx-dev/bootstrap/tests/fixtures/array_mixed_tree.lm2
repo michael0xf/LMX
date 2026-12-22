@@ -1,8 +1,0 @@
-probe:
-    Holder:
-        x :int 7
-        a :[]int [1 x]
-    Seen:
-        total :int 0
-    run:
-        Seen\total := Holder\a[1]

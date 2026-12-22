@@ -1,8 +1,0 @@
-# a Structure and an Array are indexed (docs/spec semantics :165-167)
-RefusedIndex:
-    import: @layout
-    Rec:
-        n :int 1
-    return: int
-    run:
-        return: Rec\n[0]

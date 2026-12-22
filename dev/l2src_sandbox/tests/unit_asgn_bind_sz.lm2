@@ -1,5 +1,0 @@
-fn: inc (size_t: n) int
-    n: n + 1U
-    return: 0
-end: inc
-return: 0

@@ -1,4 +1,0 @@
-Case:
-    int: seen 5
-    run: (:= (Case \ seen) 5)
-end: Case

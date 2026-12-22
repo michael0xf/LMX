@@ -1,3 +1,0 @@
-unsigned: a 4000000000U
-unsigned: b 4000000000U
-Main: (:= (node \ b) (node \ a))

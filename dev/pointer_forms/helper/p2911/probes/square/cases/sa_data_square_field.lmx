@@ -1,3 +1,0 @@
-struct M
-    []int: xs [1 2 3]
-M: m

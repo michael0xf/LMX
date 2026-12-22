@@ -1,5 +1,0 @@
-fn: wrong (int: n) int
-    size_t: n
-return: 7
-sendMessage: exit(exit_code: wrong(3); stdout: ""; stderr: "")
-return

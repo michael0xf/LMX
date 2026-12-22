@@ -1,6 +1,0 @@
-fn: broken () int
-    arg: 7
-    return: 0
-end: broken
-
-return: broken()

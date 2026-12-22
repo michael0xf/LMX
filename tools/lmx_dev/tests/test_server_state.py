@@ -46,8 +46,8 @@ class ServerIdentity(unittest.IsolatedAsyncioTestCase):
         for path in (ROOT / "tools/lmx_dev").glob("*.py"):
             shutil.copyfile(path, target / path.name)
         (target / "mcp.json").write_text('{}\n')
-        (self.root / "lmx-dev/bootstrap").mkdir(parents=True)
-        (self.root / "lmx-dev/bootstrap/bootstrap.py").write_text('# fixture producer\n')
+        (self.root / "seed/linux").mkdir(parents=True)
+        (self.root / "seed/linux/producer.py").write_text('# fixture producer\n')
         self.runtime = self.root / "build/lmx_dev/config.json"
         (self.root / "rule.md").write_text('<a id="rule"></a>\n# Rule\n\nExact rule.\n')
         (target / "catalogue.json").write_text(json.dumps({"documents": {"rule.md": "normative"},
@@ -64,20 +64,20 @@ class ServerIdentity(unittest.IsolatedAsyncioTestCase):
         spec.loader.exec_module(module)
         return path
 
-    def test_runtime_config_and_bootstrap_are_information_only(self):
+    def test_runtime_config_and_seed_are_information_only(self):
         self.runtime.parent.mkdir(parents=True)
-        self.runtime.write_text('{"bootstrapSourceChecks": {"timeout": 60}}\n')
+        self.runtime.write_text('{"sourceChecks": {"timeout": 60}}\n')
         state = ServerState(self.root, self.runtime)
         self.assertFalse(state.status()["stale"])
-        self.runtime.write_text('{"bootstrapSourceChecks": {"timeout": 120}}\n')
-        (self.root / "lmx-dev/bootstrap/bootstrap.py").write_text('# changed producer\n')
+        self.runtime.write_text('{"sourceChecks": {"timeout": 120}}\n')
+        (self.root / "seed/linux/producer.py").write_text('# changed producer\n')
         status = state.status()
         self.assertFalse(status["stale"])
         self.assertIsNone(status["action"])
         self.assertTrue(status["runtimeConfigChangedSinceStart"])
         self.assertNotEqual(status["runtimeConfigSha256AtStart"], status["runtimeConfigSha256Now"])
-        self.assertTrue(status["bootstrapChangedSinceStart"])
-        self.assertNotEqual(status["bootstrapSha256AtStart"], status["bootstrapSha256Now"])
+        self.assertTrue(status["seedChangedSinceStart"])
+        self.assertNotEqual(status["seedSha256AtStart"], status["seedSha256Now"])
         self.assertIn("no reconnect needed", status["note"])
 
     def test_changed_shell_module_is_stale_and_says_reconnect(self):
@@ -130,7 +130,7 @@ class ServerIdentity(unittest.IsolatedAsyncioTestCase):
             tools = await client.list_tools()
             before = await client.call_tool("service_status", {})
             self.assertFalse(before["server"]["stale"])
-            self.assertEqual(len(before["server"]["tools"]), 9)
+            self.assertEqual(len(before["server"]["tools"]), 8)
             declared = {row["name"]: row for row in before["server"]["tools"]}
             for tool in tools:
                 self.assertEqual(declared[tool["name"]]["descriptionSha256"],

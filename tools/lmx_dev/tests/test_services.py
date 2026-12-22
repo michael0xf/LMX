@@ -310,7 +310,7 @@ class ProtocolTests(unittest.IsolatedAsyncioTestCase):
         config = Path(temp.name) / "unconfigured.json"
         async with Client(ROOT, config) as client:
             names = {tool["name"] for tool in await client.list_tools()}
-            self.assertEqual(names, {"get_spec_rule", "check_file", "bootstrap", "service_status", "check_docs_edit",
+            self.assertEqual(names, {"get_spec_rule", "check_file", "service_status", "check_docs_edit",
                                      "catalogue_build", "query_catalogue", "check_doc_examples", "graph_diff"})
             result = await client.call_tool("get_spec_rule", {"topic": "R0"})
             self.assertEqual(result["ruleId"], "program.root_startup")

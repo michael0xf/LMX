@@ -145,7 +145,7 @@ def public_result(result: dict) -> dict:
             "runId", "exitCode", "logicalExitCode", "durationSeconds", "log", "receipt", "diagnostics",
             "diagnosticCount", "unparsedDiagnosticLines", "diagnosticsOmitted", "closure", "coverage", "writtenFiles",
             "entry", "dataModel", "targetOs", "sourceFiles", "sourceManifest", "treeRoot", "ledgerHash", "executesProgram", "serverIssue",
-            "bootstrapProducerSha256", "catalogue", "file", "producer", "reason", "syntax", "nativeSyntax",
+            "catalogue", "file", "producer", "reason", "syntax", "nativeSyntax",
             "slot", "peakRssMiB", "holders", "numbers")
     answer = {key: result[key] for key in keys if key in result}
     if result.get("artifacts"):
@@ -240,8 +240,8 @@ class Runner:
         except (OSError, ValueError, KeyError, Unavailable):
             permit = None
         lock = config.get("lock")
-        from .new_sources import status as bootstrap_status
-        source_checks = bootstrap_status(self)
+        from .new_sources import status as source_status
+        source_checks = source_status(self)
         return {"compilerWindow": "permitted" if ready else "closed", "reason": reason,
                 "pipelineBusy": bool(lock and Path(lock).exists()), "config": str(self.config),
                 "operations": {name: {"description": op.get("description"),
@@ -253,23 +253,15 @@ class Runner:
                 "closures": listing(config, permit), "sourceChecks": source_checks,
                 "slots": source_checks.get("slots", {"unavailable": source_checks.get("reason")})}
 
-    def translate_batch(self, file: str, cases: list[tuple[str, str]], cancel: Event | None = None,
-                        target: dict | None = None, keep_runs: int | None = None, held_lock: bool = False,
-                        jobs: int = 1, timeout: float | None = None) -> tuple[dict, dict]:
-        """The Python bootstrap's batch translation of several entries of one closure: (summary, receipts by case)."""
-        from .new_sources import run_batch
-        return run_batch(self, file, cancel or Event(), cases, target, keep_runs, held_lock, jobs, timeout)
-
     def run(self, operation: str, file: str | None = None, cancel: Event | None = None, closure: str = "",
-            entry: str = "", target: dict | None = None, catalogue: bool = False,
-            keep_runs: int | None = None, held_lock: bool = False) -> dict:
+            entry: str = "", keep_runs: int | None = None, held_lock: bool = False) -> dict:
         # check:syntax of any .lm2, .lm3 or .lmx source of the repository is answered by the native kernel-3 parser while
         # its pin is fresh. Otherwise the answer says that the native route is unavailable and names the state; no other
         # route answers in its place. The check takes a slot of the machine like every run (slots.py).
         from . import native_syntax
         native = native_syntax.route(self.root, operation, file)
         if native is None:
-            return self._run(operation, file, cancel, closure, entry, target, catalogue, keep_runs, held_lock)
+            return self._run(operation, file, cancel, closure, entry, keep_runs, held_lock)
         if native["state"] != "fresh":
             return native_syntax.unavailable(file, native)
         from .new_sources import native_slot
@@ -284,28 +276,22 @@ class Runner:
             return native_syntax.check(self.root, file, native)
 
     def _run(self, operation: str, file: str | None = None, cancel: Event | None = None, closure: str = "",
-             entry: str = "", target: dict | None = None, catalogue: bool = False,
-             keep_runs: int | None = None, held_lock: bool = False) -> dict:
+             entry: str = "", keep_runs: int | None = None, held_lock: bool = False) -> dict:
         cancel = cancel or Event()
         if keep_runs is not None and (type(keep_runs) is not int or keep_runs < 1):
             raise ValueError("keep_runs must be a positive integer, or None for unlimited")
-        from .new_sources import run as bootstrap_run, selected as bootstrap_selected
-        # static and translate of src/ and lmx-dev/ are answered by the kernel's own tool; the bootstrap keeps the calls that
-        # name it, an explicit target and the catalogue export
+        # static and translate of src/ and lmx-dev/ are answered by the kernel's own tool
         from . import tool_checks
-        if target is None and not catalogue and tool_checks.selected(self.root, operation, file, closure):
+        if tool_checks.selected(self.root, operation, file, closure):
             return tool_checks.run(self, operation, file or "", cancel, entry, keep_runs, held_lock)
-        if operation.startswith("check:") and bootstrap_selected(self.root, file, closure):
-            return bootstrap_run(self, operation, file or "", cancel, closure, entry, target, catalogue, keep_runs,
-                                 held_lock)
         result = {"operation": operation, "execution": "unavailable", "result": "notRun",
                   "achievedPhase": None, "stale": None}
         run_dir = None
         try:
-            if entry or target is not None:
-                raise ValueError("entry and target apply only to the Python bootstrap source-check route")
+            if entry:
+                raise ValueError("entry applies only to the check of a source by the kernel's tool")
             if keep_runs is not None or held_lock:
-                raise ValueError("keep_runs and held_lock apply only to the Python bootstrap source-check route")
+                raise ValueError("keep_runs and held_lock apply only to the check of a source by the kernel's tool")
             config = self.load()
             op = config.get("operations", {}).get(operation)
             if op is None or op.get("unavailable"):

@@ -1,0 +1,17 @@
+# a graph field `link :@Model 0` takes no address of a Structure with other fields: there is no conversion of it (11)
+PointerFieldOther:
+    import: @layout
+    Model:
+        n :int 3
+    Other:
+        k :int 5
+    S:
+        link :@Model 0
+        noop:
+            return: int
+            take:
+                return: 0
+    return: int
+    run:
+        S\link := @Other
+        return: 0

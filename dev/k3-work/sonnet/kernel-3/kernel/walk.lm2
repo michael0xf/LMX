@@ -449,6 +449,30 @@ Walk:
                 return: 0
             return: Names\arena_bytes_count\intern(arena (cast: (@char) name\storage) length(name) - 1U)
     ---
+    state_layout_to_int:
+        state :@WalkState
+        left :@KernelLmx
+        right :@KernelLmx
+        return: int
+        # 1 where two data Structures certainly have different fields: another count, another name at a place, or records of different TYPEs; 0 where they may be equal
+        differs:
+            arena :@KernelArena state\arena
+            if: left = 0 || right = 0 || left = right
+                return: 0
+            if: length(left) != length(right)
+                return: 1
+            ours :@@ (cast: (@@) left\storage)
+            theirs :@@ (cast: (@@) right\storage)
+            at :size_t 0U
+            while: at < length(left)
+                if: Names\arena_slot\lookup(arena ours + at) != Names\arena_slot\lookup(arena theirs + at)
+                    return: 1
+                if: Printer\arena_place\field(arena ours + at) = Printer\field\record && Printer\arena_place\field(arena theirs + at) = Printer\field\record
+                    if: WalkText\arena_slot_to_lmx\recorded(arena ours + at) != WalkText\arena_slot_to_lmx\recorded(arena theirs + at)
+                        return: 1
+                at := at + 1U
+            return: 0
+    ---
     state_model_to_ref_lmx:
         state :@WalkState
         type :@KernelLmx
@@ -582,6 +606,15 @@ Walk:
                 return: 1
             # an Array has no row into a number: the rows of an address are those of a pointer (conversion_table.lm2)
             given :@KernelTypeFields (cast: (@KernelTypeFields) from\storage)
+            # «To convert a primitive» (LMX_semantics :229) is what the table is for: the address of a Structure goes into a place `@Model` by its fields. Other fields have no route; equal
+            # fields are one TYPE (the author, 30 November), and the admission of the place decides (15 where it is not written)
+            required :@KernelLmx Walk\state_model_to_ref_lmx\of_type(state into 0)
+            if: required != 0 && given\family = Types\arena_to_ref_lmx\pointer(arena)
+                pointee :@KernelLmx Walk\arena_type_to_ref_lmx\target(arena from)
+                if: pointee != 0
+                    pointee_fields :@KernelTypeFields (cast: (@KernelTypeFields) pointee\storage)
+                    if: pointee_fields\family = Types\arena_to_ref_lmx\structure(arena)
+                        return: (cast: (int) (Walk\state_layout_to_int\differs(state required (cast: (@KernelLmx) (pointee_fields\target)@)) = 0))
             if: Types\item_to_ref_lmx\numeric(into) != 0 && given\family = Types\arena_to_ref_lmx\characters(arena)
                 return: 0
             # a number into a pointer is what the table says it is: its rows into an address are the only ones (`size_t` into `@`)
@@ -7547,6 +7580,9 @@ Walk:
             if: Walk\state_pointed_to_int\pointed(state state\path_owner) != 0
                 return: 0
             # a place of a pointer is a variable even where its value is the literal 0 (`buffer :@char 0`): it is written, so its path is no constant of the program
+            # the record `{@Model 0}` of a graph field holds a pointer: it is written too
+            if: Printer\arena_place\field(arena state\path_cell) = Printer\field\record && Walk\state_model_to_ref_lmx\of_type(state WalkText\arena_slot_to_lmx\recorded(arena state\path_cell) 0) != 0
+                return: 0
             constant_name :@KernelLmx 0
             constant_head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena state\path_cell @constant_name)
             if: constant_head != 0 && Builder\word\ats(constant_head) != 0U

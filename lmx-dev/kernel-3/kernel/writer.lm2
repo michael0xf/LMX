@@ -732,16 +732,32 @@ Writer:
                 text :@KernelLmx (cast: (@KernelLmx) slot@)
                 bytes :@char (cast: (@char) text\storage)
                 count :size_t length(text)
-                # `#` alone is a comment with no text (LMX_grammar 2.7: # followed by a space, a tab or the line end starts a comment)
-                if: count != 0U && bytes[0] != ' ' && bytes[0] != '\t'
-                    state\page\failed := Writer\failure\comment
-                    return
+                # `#` alone is a comment with no text (LMX_grammar 2.7: # followed by a space, a tab or the line end starts a comment). A text that # cannot take, and one that holds
+                # line breaks, is written as the raw comment *** (2.7). Its fences stand at column zero and it takes the level of the line after it («A comment line stands at its
+                # own level, but no shallower than the line after it»), so it is not the last cell of a body written by indentation, whose next line is shallower, nor a cell of a
+                # declaration. A CR is no part of a source (7.1: «CR is ignored»)
+                raw :int (count != 0U && bytes[0] != ' ' && bytes[0] != '\t')
                 i :size_t 0U
                 while: i < count
-                    if: bytes[i] = '\n' || bytes[i] = '\r'
+                    if: bytes[i] = '\r'
                         state\page\failed := Writer\failure\comment
                         return
+                    if: bytes[i] = '\n'
+                        raw := 1
                     i := i + 1U
+                if: raw != 0
+                    if: form\role = Writer\role\declaration || form\role = Writer\role\assigned
+                        state\page\failed := Writer\failure\comment
+                        return
+                    if: form\role = Writer\role\head
+                        # the marks of a string are not written: a cell after the comment is one that is
+                        cells :@@ (cast: (@@) form\node\storage)
+                        later :size_t form\written
+                        while: later < length(form\node) && Printer\arena_place\field(state\page\arena cells + later) = Printer\field\string_mark
+                            later := later + 1U
+                        if: later >= length(form\node)
+                            state\page\failed := Writer\failure\comment
+                            return
                 Printer\state_place_column\comment(state\page slot state\page\column)
                 return
             if: kind = Printer\field\record

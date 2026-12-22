@@ -268,6 +268,8 @@ layout:
         code :int, fault :size_t, message :@char
         # where the opening sign of the bracket that a refusal names stands, plus one (a blank line inside a bracket points at the blank line and names that sign), 0 where none
         opener :size_t
+        # the level of the block text that was the last item, plus one, 0 where the last item was none: the marks of a line that no item follows stay in its block
+        block_level :size_t
     # one open list of the reader: the level, the head's body or the anonymous Structure that a deeper line opened, with the expression it reads (`ops`: the roots read so far
     # and what the rules of the operations keep of the one in progress; a name is bound to its value when the value is made: the relation of names is keyed by the address of
     # the value), where its Structure is to stand in the list below (a place kept when it opened, so that what a shallower line puts in the list below stands after it: the
@@ -289,6 +291,8 @@ layout:
         marks :@size_t, mark_count :size_t, mark_room :size_t
         # of a Mix mark: the columns of the lines outside it, which wait while it is open (its own lines are measured from column zero, LMX_grammar 2.8.1)
         outer_columns :@size_t, outer_count :size_t, outer_room :size_t
+        # the anonymous Structure that a marker (a fence of dashes, a line of level dots) opened: a text after the marker belongs in it (LMX_grammar 1.4.3)
+        of_marker :int
     KernelChunk:
         next :@KernelChunk
         capacity :size_t, used :size_t

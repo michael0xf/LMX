@@ -1,0 +1,22 @@
+# coder: the Thread of the program is the current one while R0 runs. The probe asks R0 for the current Thread, its arena, and makes
+# a Structure in that arena: a Thread that was never entered answers nothing.
+include: "<stddef.h>"
+
+EnterProbe:
+    import: @layout
+    return: int
+    run:
+        current :@KernelLmx Thread\ref_lmx\current()
+        if: current = 0
+            Platform\text\line("EnterProbe: no Thread is current in R0")
+            return: 1
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(current)
+        if: arena = 0
+            Platform\text\line("EnterProbe: the current Thread answers no arena")
+            return: 2
+        made :@KernelLmx Graph\arena_parent_count\create(arena 0 0U)
+        if: made = 0
+            Platform\text\line("EnterProbe: nothing is made in the arena of the current Thread")
+            return: 3
+        Platform\text\line("EnterProbe: a Thread is current in R0 and answers its arena: PASS")
+        return: 0

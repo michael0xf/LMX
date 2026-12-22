@@ -1,0 +1,432 @@
+Executor:
+    import: @layout
+    state:
+        preparing :int 0
+        opened :int 1
+        closed :int 2
+        closing :int 3
+        awaiting_watchdog :int 4
+        awaiting_release :int 5
+        refused_armed :int 7
+    status:
+        ok :int 0
+        invalid :int 1
+        done :int 2
+    item_to_ref_ExecutorFields:
+        item :@KernelLmx
+        return: @ExecutorFields
+        fields:
+            if: item = 0 || length(item) != sizeof(ExecutorFields) / sizeof(@) || item\storage = 0
+                return: 0
+            return: (cast: (@ExecutorFields) item\storage)
+        ---
+    chunk_size_turn_limit_close_limit:
+        chunk_size :size_t
+        turn_limit :ulong
+        close_limit :size_t
+        return: @KernelLmx
+        canonical_parent_arena_arena:
+            @KernelArena: canonical parent_arena arena
+            allocation:
+                parent :@KernelLmx 0
+                if: parent_arena != 0 && parent_arena\root != 0
+                    roots :@KernelRootFields (cast: (@KernelRootFields) parent_arena\root\storage)
+                    parent := (cast: (@KernelLmx) (roots\thread)@)
+                if: arena != 0 && arena\root != 0
+                    roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                    thread :@KernelLmx (cast: (@KernelLmx) (roots\thread)@)
+                    if: thread != 0
+                        fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+                        if: fields != 0
+                            # leaving the stub also takes R0 out of the stub's registry
+                            if: (fields\parent)@ = parent && parent != 0
+                                Thread\parent_child\remove(parent thread)
+                            if: (fields\mail)@ != 0
+                                ThreadMail\arena_item\close(arena thread)
+                            ---
+                        ---
+                    ---
+                if: parent != 0
+                    fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(parent)
+                    if: fields != 0 && (fields\mail)@ != 0
+                        ThreadMail\arena_item\close(parent_arena parent)
+                    ---
+                Ownership\arena\release(arena)
+                Ownership\arena\release(parent_arena)
+                Ownership\arena\release(canonical)
+            ---
+        open:
+            if: turn_limit = 0U || close_limit = 0U || close_limit >= Clock\size_t\half()
+                return: 0
+            canonical :@KernelArena Message\chunk_size\open(chunk_size)
+            if: canonical = 0
+                return: 0
+            @KernelArena:
+                parent_arena := Message\canonical_chunk_size\open(canonical chunk_size)
+                arena := Message\canonical_chunk_size\open(canonical chunk_size)
+            if: parent_arena = 0 || arena = 0
+                canonical_parent_arena_arena\allocation(canonical parent_arena arena)
+                return: 0
+            @KernelLmx:
+                parent_graph := Graph\arena_parent_count\create(parent_arena 0 0U)
+                parent := Thread\arena_graph_limit\create(parent_arena parent_graph turn_limit)
+            if: parent = 0
+                canonical_parent_arena_arena\allocation(canonical parent_arena arena)
+                return: 0
+            if: Thread\item_to_int\enter(parent) != 0
+                canonical_parent_arena_arena\allocation(canonical parent_arena arena)
+                return: 0
+            thread :@KernelLmx Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve(parent parent_arena arena 0 parent_graph 0 turn_limit)
+            Thread\item_to_int\leave(parent)
+            if: thread = 0
+                canonical_parent_arena_arena\allocation(canonical parent_arena arena)
+                return: 0
+            # R0 is published as any child is, and joins the registry of the stub's own children
+            if: Child\parent_arena\publish(parent parent_arena) != 0
+                if: Child\parent\drop_prepared(parent) = 0
+                    canonical_parent_arena_arena\allocation(canonical parent_arena 0)
+                return: 0
+            item :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, thread, sizeof(ExecutorFields) / sizeof(@))
+            if: item = 0
+                canonical_parent_arena_arena\allocation(canonical parent_arena arena)
+                return: 0
+            fields :@ExecutorFields (cast: (@ExecutorFields) item\storage)
+            fields\canonical := RuntimeRecords\arena_value_to_ref_ref\make(arena canonical)
+            fields\parent_arena := RuntimeRecords\arena_value_to_ref_ref\make(arena parent_arena)
+            fields\parent := RuntimeRecords\arena_value_to_ref_ref\make(arena parent)
+            fields\arena := RuntimeRecords\arena_value_to_ref_ref\make(arena arena)
+            fields\thread := RuntimeRecords\arena_value_to_ref_ref\make(arena thread)
+            fields\root_token := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+            fields\watchdog := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+            fields\close_limit := RuntimeRecords\arena_value_to_ref_size_t\make(arena close_limit)
+            fields\close_outcome := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+            fields\deadline := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
+            fields\progress := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+            fields\stops := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+            fields\keeps := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+            fields\state := RuntimeRecords\arena_value_to_ref_int\make(arena state\preparing)
+            if: RuntimeRecords\item\complete(item) = 0
+                canonical_parent_arena_arena\allocation(canonical parent_arena arena)
+                return: 0
+            schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(thread)
+            if: Schedule\item_now\wait(schedule Clock\ulong\now()) != 0
+                canonical_parent_arena_arena\allocation(canonical parent_arena arena)
+                return: 0
+            token :@KernelLmx ExecutionRoots\arena_value\retain(arena, (cast: (@byte) item))
+            if: token = 0
+                canonical_parent_arena_arena\allocation(canonical parent_arena arena)
+                return: 0
+            (fields\root_token)@ := token
+            @KernelRootFields:
+                canonical_roots := (cast: (@KernelRootFields) canonical\root\storage)
+                parent_roots := (cast: (@KernelRootFields) parent_arena\root\storage)
+                roots := (cast: (@KernelRootFields) arena\root\storage)
+            (canonical_roots\opened)@ := 1,
+            (parent_roots\opened)@ := 1,
+            (roots\opened)@ := 1,
+            (fields\state)@ := state\opened
+            # R0 starts its parser, a child on its own lane that sys\fromLmx asks
+            if: ParserService\arena_thread\start(arena thread) != 0
+                Executor\item_to_int\close(item)
+                return: 0
+            return: item
+        ---
+    root_end:
+        thread :@KernelLmx
+        return: int
+        # the facts of R0's end live in the stub's entry of R0 once R0 is given back (retire copied them before the give-back, and nothing
+        # reads R0 after it); while R0 is live, its own cells are read
+        done:
+            row :@KernelLmx Executor\thread_to_ref_lmx\entry(thread)
+            if: row != 0
+                facts :@ServiceEntryFields (cast: (@ServiceEntryFields) row\storage)
+                return: (cast: (int) ((facts\ended)@ != 0 || (facts\body)@ != 0 || (facts\overdue)@ != 0))
+            root :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+            if: (root\state)@ = Thread\state\done || (root\body_status)@ != 0
+                return: 1
+            return: (cast: (int) (Schedule\item_to_int\read(Thread\item_to_ref_lmx\schedule(thread)) = Schedule\state\overdue))
+        running:
+            row :@KernelLmx Executor\thread_to_ref_lmx\entry(thread)
+            if: row != 0
+                return: 0
+            return: Thread\item_to_int\running(thread)
+        success:
+            row :@KernelLmx Executor\thread_to_ref_lmx\entry(thread)
+            if: row != 0
+                facts :@ServiceEntryFields (cast: (@ServiceEntryFields) row\storage)
+                return: (cast: (int) (facts\success)@)
+            root :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+            return: Memory\flag\load(root\success)
+        body:
+            row :@KernelLmx Executor\thread_to_ref_lmx\entry(thread)
+            if: row != 0
+                facts :@ServiceEntryFields (cast: (@ServiceEntryFields) row\storage)
+                return: (cast: (int) (facts\body)@)
+            root :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+            return: (root\body_status)@
+    thread_to_ref_lmx:
+        thread :@KernelLmx
+        return: @KernelLmx
+        entry:
+            parent :@KernelLmx Thread\item_to_ref_lmx\parent(thread)
+            if: parent = 0
+                return: 0
+            registry :@KernelLmx Thread\item_to_ref_lmx\service(parent)
+            if: registry = 0 || Service\service_target\state(registry thread) != Service\member\retired
+                return: 0
+            return: Service\service_address_to_ref_lmx\row(registry thread)
+    item_entry_ticks_now:
+        item :@KernelLmx
+        entry :@Calls\Host
+        ticks :uint
+        now :ulong
+        return: int
+        step:
+            fields :@ExecutorFields item_to_ref_ExecutorFields\fields(item)
+            if: fields = 0 || (fields\state)@ != state\opened || ticks = 0U
+                return: status\invalid
+            thread :@KernelLmx (cast: (@KernelLmx) (fields\thread)@)
+            if: Thread\item_entry\bind(thread entry) != Thread\status\ok
+                return: status\invalid
+            # the stub has an empty graph and no parent, so its step answers the mark of R0 and steps R0 through its manager
+            outcome :int Thread\item_ticks_now\step((cast: (@KernelLmx) (fields\parent)@) ticks now)
+            # R0 had ended before this step, failed its turn or waited out its limit: the run is done and the exit closes it; R0's end is read from
+            # its entry once R0 is given back, and from R0 only while it is live
+            if: Executor\root_end\done(thread) != 0
+                return: status\done
+            if: outcome != Thread\status\ok
+                return: status\invalid
+            return: status\ok
+        ---
+    item_now:
+        item :@KernelLmx
+        now :ulong
+        return: int
+        renew:
+            fields :@ExecutorFields item_to_ref_ExecutorFields\fields(item)
+            if: fields = 0 || (fields\state)@ != state\opened
+                return: 1
+            return: Schedule\item_now\wait(Thread\item_to_ref_lmx\schedule((cast: (@KernelLmx) (fields\thread)@)) now)
+        ---
+    item_entry:
+        item :@KernelLmx
+        entry :@Calls\Host
+        return: int
+        run:
+            fields :@ExecutorFields item_to_ref_ExecutorFields\fields(item)
+            if: fields = 0 || (fields\state)@ != state\opened
+                return: status\invalid
+            thread :@KernelLmx (cast: (@KernelLmx) (fields\thread)@)
+            # the executor's own loop is R0's work: R0 is current while the loop runs, and the previous Thread is restored after it
+            previous :@KernelLmx Thread\ref_lmx\current()
+            Thread\item\make_current(thread)
+            while: Executor\root_end\running(thread) != 0 && Executor\root_end\success(thread) = 0
+                outcome :int item_entry_ticks_now\step(item entry 1U Clock\ulong\now())
+                if: outcome = status\done
+                    break
+                if: outcome != status\ok
+                    Thread\item\make_current(previous)
+                    return: status\invalid
+                # R0 gets its next step in the next millisecond slot, as a Thread on its own lane does: the loop does not spin
+                Platform\ms\milliseconds(1U)
+            Thread\item\make_current(previous)
+            # a refused turn of R0 refuses the run
+            if: Executor\root_end\body(thread) != 0
+                return: status\invalid
+            return: status\ok
+        ---
+    fields:
+        fields :@ExecutorFields
+        return: int
+        releasable:
+            parent_arena :@KernelArena (cast: (@KernelArena) (fields\parent_arena)@)
+            canonical :@KernelArena (cast: (@KernelArena) (fields\canonical)@)
+            if: Ownership\arena\releasable(parent_arena) != 0 || Ownership\arena\releasable(canonical) != 0
+                return: 0
+            # R0's executor token may remain until the final release, and the packet of the arena's own activation context (a carrier's packet is a root of its arena until its Thread closes the
+            # context: P2-CALLBACK-CARRIER row 10; the packet of the bootstrap's C runtime is no root): any other root refuses
+            arena :@KernelArena (cast: (@KernelArena) (fields\arena)@)
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            row :@KernelLmx (cast: (@KernelLmx) (roots\execution_roots)@)
+            own :@KernelLmx 0
+            if: arena\context != 0 && arena\context\packet != 0 && Arena\arena_address\owns_value(arena, (cast: (@byte) arena\context\packet)) != 0
+                own := Callback\packet_to_ref_KernelLmx\token((cast: (@KernelLmx) arena\context\packet))
+            while: row != 0
+                if: row != (cast: (@KernelLmx) (fields\root_token)@) && row != own
+                    return: 0
+                link :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
+                row := (cast: (@KernelLmx) (link\next)@)
+            return: 1
+        ---
+    bit:
+        stop :int 1
+        keep :int 2
+        levels :int 4
+        mail_parent :int 8
+        retired :int 16
+        settled :int 32
+    item_to_int:
+        item :@KernelLmx
+        return: int
+        # the checks of a close, before any arm: nothing changes (R0 is a child of the stub and listed in its registry, and
+        # both mailboxes can close)
+        preflight:
+            fields :@ExecutorFields item_to_ref_ExecutorFields\fields(item)
+            if: fields = 0
+                return: 1
+            @KernelArena:
+                arena := (cast: (@KernelArena) (fields\arena)@)
+                parent_arena := (cast: (@KernelArena) (fields\parent_arena)@)
+            @KernelLmx: thread := (cast: (@KernelLmx) (fields\thread)@), parent := (cast: (@KernelLmx) (fields\parent)@)
+            @ThreadFields:
+                thread_fields := Thread\item_to_ref_ThreadFields\fields(thread)
+                parent_fields := Thread\item_to_ref_ThreadFields\fields(parent)
+            if: Thread\parent_child\removable(parent thread) = 0
+                return: 1
+            if: (parent_fields\mail)@ != 0 && ThreadMail\arena_item\closable(parent_arena parent) != 0
+                return: 1
+            if: (thread_fields\mail)@ != 0 && ThreadMail\arena_item\closable(arena thread) != 0
+                return: 1
+            return: 0
+        ---
+        item_deadline:
+            item :@KernelLmx
+            deadline :size_t
+            return: int
+            # The stages after the watchdog is armed. Each runs once: a stage whose bit is set is skipped on a retry, and a
+            # refusal keeps the bits of the stages that completed. The deadline is the absolute one stored at the first arm.
+            stages:
+                fields :@ExecutorFields item_to_ref_ExecutorFields\fields(item)
+                @KernelArena:
+                    arena := (cast: (@KernelArena) (fields\arena)@)
+                    parent_arena := (cast: (@KernelArena) (fields\parent_arena)@)
+                @KernelLmx: thread := (cast: (@KernelLmx) (fields\thread)@), parent := (cast: (@KernelLmx) (fields\parent)@)
+                @ThreadFields:
+                    thread_fields := Thread\item_to_ref_ThreadFields\fields(thread)
+                    parent_fields := Thread\item_to_ref_ThreadFields\fields(parent)
+                # keep changes the capacity row of the stub's Array and no membership; it is atomic, so a refusal leaves the row
+                # unchanged and its bit stays clear
+                if: ((fields\progress)@ & bit\keep) = 0
+                    if: Thread\parent_child\keep(parent thread) != Thread\status\ok
+                        return: 1
+                    (fields\keeps)@ := (fields\keeps)@ + 1
+                    (fields\progress)@ := (fields\progress)@ + bit\keep
+                # R0 stops once: its running flag is committed by this stage and not again
+                if: ((fields\progress)@ & bit\stop) = 0
+                    Memory\flag_value\store(thread_fields\running 0)
+                    (fields\stops)@ := (fields\stops)@ + 1
+                    (fields\progress)@ := (fields\progress)@ + bit\stop
+                # the per-child pass is resumable (R8). Its wait for R0's children runs in one_level (settle.lm2): each child's lane must end,
+                # and a child whose own limit has passed since its stop refuses this stage with overdue. The absolute deadline, stored at the
+                # first arm and never re-armed, bounds the whole close (the watchdog aborts when it passes), not this wait alone
+                if: ((fields\progress)@ & bit\levels) = 0
+                    # overdue is passed up as itself (close returns it); any other refusal of the level pass is 1
+                    level_outcome :int Settle\item_arena_deadline\one_level(thread arena deadline)
+                    if: level_outcome = Settle\status\overdue
+                        return: level_outcome
+                    if: level_outcome != 0
+                        return: 1
+                    (fields\progress)@ := (fields\progress)@ + bit\levels
+                # the mailbox of the stub closes: the preflight checked it
+                if: ((fields\progress)@ & bit\mail_parent) = 0
+                    if: (parent_fields\mail)@ != 0 && ThreadMail\arena_item\shut(parent_arena parent) != Post\status\ok
+                        return: 1
+                    (fields\progress)@ := (fields\progress)@ + bit\mail_parent
+                # R0 is given back: its entry takes the facts of R0's end and is retired, then R0 is given back; nothing after this touches R0 except the
+                # the settle of R0 is the close's last act, after R0 is ready and the watchdog is disarmed (see close)
+                if: ((fields\progress)@ & bit\retired) = 0
+                    # an entry retired by an earlier step (its driver gave R0 back) is not read again
+                    if: Executor\thread_to_ref_lmx\entry(thread) = 0
+                        if: Thread\item_to_int\retire(thread) != Thread\status\ok || Thread\item_to_int\relinquish(thread) != Thread\status\ok
+                            return: 1
+                    (fields\progress)@ := (fields\progress)@ + bit\retired
+                return: 0
+            ---
+        close:
+            fields :@ExecutorFields item_to_ref_ExecutorFields\fields(item)
+            if: fields = 0
+                return: 1
+            stage :int (fields\state)@
+            # opened is the first attempt; refused_armed is a retry after a stage refused with the watchdog armed (its arm is kept)
+            if: stage != state\opened && stage != state\refused_armed && stage != state\awaiting_watchdog && stage != state\awaiting_release
+                return: 1
+            @KernelArena:
+                arena := (cast: (@KernelArena) (fields\arena)@)
+                parent_arena := (cast: (@KernelArena) (fields\parent_arena)@)
+                canonical := (cast: (@KernelArena) (fields\canonical)@)
+            @KernelLmx: thread := (cast: (@KernelLmx) (fields\thread)@), parent := (cast: (@KernelLmx) (fields\parent)@)
+            if: stage = state\opened
+                if: Executor\fields\releasable(fields) = 0
+                    return: 1
+                # the preflight runs before the arm: a refusal here arms nothing and changes nothing
+                if: Executor\item_to_int\preflight(item) != 0
+                    return: 1
+                # the deadline is absolute: it is set once, at the first arm, and every attempt after it runs under the same one
+                if: (fields\deadline)@ = 0U
+                    (fields\deadline)@ := Clock\size_t\now() + (cast: (size_t) (fields\close_limit)@)
+                    if: (fields\deadline)@ = 0U
+                        (fields\deadline)@ := 1U
+                watchdog :@KernelLmx ProcessDeadline\arena_deadline\arm(arena (fields\deadline)@)
+                if: watchdog = 0
+                    return: 1
+                (fields\watchdog)@ := watchdog
+            # the stages run with the watchdog armed, on the first attempt and on every retry. A stage that refuses keeps the arm: the
+            # watchdog fires at the absolute deadline if no later attempt completes the stages (the exit of a close that never ends)
+            if: stage = state\opened || stage = state\refused_armed
+                (fields\state)@ := state\closing
+                outcome :int item_deadline\stages(item (fields\deadline)@)
+                (fields\close_outcome)@ := outcome
+                if: outcome != 0
+                    (fields\state)@ := state\refused_armed
+                    return: outcome
+                (fields\state)@ := state\awaiting_watchdog
+            # R0's readiness comes first, while the watchdog is still armed: readiness is monotonic, and reading it touches no arena. While R0
+            # is not ready (its lane has not ended, or its OS thread has not finished) the close answers 1 and the watchdog keeps its absolute
+            # deadline over a lane that never ends; the caller's retry repeats the check. CORE §7: nothing waits here.
+            if: (fields\state)@ = state\awaiting_watchdog
+                if: Settle\item\ready(thread) = 0 || Thread\item_to_int\lane_ended(thread) = 0
+                    return: 1
+                thread_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+                thread_schedule :@KernelLmx (cast: (@KernelLmx) (thread_fields\slot)@)
+                lane_slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(thread_schedule)
+                if: lane_slot != 0 && (lane_slot\lane)@ != 0 && RunningWork\item\thread_done((cast: (@KernelLmx) (lane_slot\lane)@)) = 0
+                    return: 1
+                # R0 is ready: the watchdog is disarmed; a deferred disarm returns 1 and the caller's retry repeats it
+                if: ProcessDeadline\item\disarm((cast: (@KernelLmx) (fields\watchdog)@)) != 0
+                    return: 1
+                (fields\watchdog)@ := 0
+                (fields\state)@ := state\awaiting_release
+                ---
+            # the settle of R0 is the close's last act with R0: with R0 ready it succeeds; a refusal changes nothing and the caller's retry
+            # repeats it. A successful settle releases R0's arena (or hands it over): after it nothing of R0 or of the record is read
+            if: (fields\state)@ = state\awaiting_release
+                if: Executor\fields\releasable(fields) = 0
+                    return: 1
+                token :@KernelLmx (cast: (@KernelLmx) (fields\root_token)@)
+                if: token != 0 && ExecutionRoots\arena_token\release(arena token) != 0
+                    return: 1
+                (fields\root_token)@ := 0
+                @KernelRootFields:
+                    settled_roots := (cast: (@KernelRootFields) arena\root\storage)
+                (settled_roots\opened)@ := 0
+                if: Settle\item\ready(thread) = 0
+                    return: 1
+                settle_outcome :int Settle\parent_parent_arena_child_now\one(parent parent_arena thread Clock\ulong\now())
+                if: settle_outcome = Settle\status\overdue
+                    return: settle_outcome
+                if: settle_outcome != 0
+                    return: 1
+                # the stub Thread's activation context is its own: closed before the roots are cleared (the thread stepped
+                # its turns at :192 above, so the packet has run and the close cannot refuse)
+                if: Thread\arena_item\close_context(parent_arena) != 0
+                    return: 1
+                @KernelRootFields:
+                    parent_roots := (cast: (@KernelRootFields) parent_arena\root\storage)
+                    context_roots := (cast: (@KernelRootFields) canonical\root\storage)
+                (parent_roots\opened)@ := 0,
+                (context_roots\opened)@ := 0
+                Arena\arena\release(parent_arena)
+                Arena\arena\release(canonical)
+                return: 0
+            return: 1
+        ---

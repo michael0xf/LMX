@@ -1,0 +1,268 @@
+include: "<stddef.h>"
+
+# The cases of parser-stream-reference.txt (lmx-dev/redesign/sonnet/parser-port/parser_stream_samples.py) are read whole by the Reader, and each
+# reading prints as the former P0 printed the tree, or as its refusal. Then files of the repository. The split readings of the stream (byte by byte,
+# by sevens, in two parts) and the places where a reading waits are not run here: the Reader reads a source whole (docs/spec/LMX_grammar names a
+# reading in portions in row 12 of its checks: the author is asked). The numbers of dot_numbers keep the name they are written with: the name of a
+# free numeric atom is its full spelling (html/LMX_semantics.en.md:199), so the reference holds .5, .5e3 and .713e12 as the source writes them.
+ParserStreamCheck:
+    import: @layout
+    return: int
+    run:
+        root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        if: root = 0
+            return: 1
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 2
+        count :size_t 0U
+        reference :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/parser-stream-reference.txt" @count)
+        if: reference = 0
+            return: 3
+        result :int arena_reference_count\cases(arena reference count)
+        Memory\address\free(reference)
+        if: result != 0
+            return: result
+        return: arena_root_to_int\files(arena root)
+    arena_reference_count:
+        arena :@KernelArena
+        reference :@char
+        count :size_t
+        return: int
+        # each case: `== name source-bytes tree-bytes comments`, then the source and the expected text
+        cases:
+            size_t: at := 0U, found := 0U, unwritten := 0U, operations := 0U
+            while: at < count
+                space :size_t (at + 3U)
+                while: reference[space] != ' '
+                    space := space + 1U
+                size_t:
+                    next := space + 1U
+                    source_bytes := place\number(@next)
+                    tree_bytes := place\number(@next)
+                    comments := place\number(@next)
+                source :@char (cast: (@char) Memory\count_size\allocate(source_bytes + 1U, 1U))
+                if: source = 0
+                    return: 4
+                size :size_t from_bytes_to\unescaped(reference + next, source_bytes, source)
+                result :int ParserStreamCheck\source_size_comments_expected_bytes\check(source, size, (cast: (int) comments), reference + next + source_bytes, tree_bytes)
+                Memory\address\free(source)
+                if: result = 8
+                    unwritten := unwritten + 1U
+                    result := 0
+                if: result = 9
+                    operations := operations + 1U
+                    result := 0
+                if: result != 0
+                    reference[space] := 0
+                    Platform\text\line("failed case:")
+                    Platform\text\line(reference + at + 3U)
+                    return: result
+                at := next + source_bytes + tree_bytes
+                found := found + 1U
+            if: found < 80U
+                return: 9
+            Platform\text_code\line("not yet written" (cast: (int) unwritten))
+            Platform\text_code\line("operations not compared" (cast: (int) operations))
+            Platform\text_code\line("records read" (cast: (int) found))
+            return: 0
+        place:
+            cursor :@size_t
+            return: size_t
+            # the digits at a cursor of the file, then the byte after them
+            number:
+                value :size_t 0U
+                while: reference[cursor@] >= '0' && reference[cursor@] <= '9'
+                    value := value * 10U + (cast: (size_t) (reference[cursor@] - '0')),
+                    cursor@ := cursor@ + 1U
+                cursor@ := cursor@ + 1U
+                return: value
+            ---
+        from_bytes_to:
+            from :@char
+            bytes :size_t
+            to :@char
+            return: size_t
+            # a source of the file with its \\, \r and \0 undone
+            unescaped:
+                size_t: made := 0U, i := 0U
+                while: i < bytes
+                    here :char from[i]
+                    if: here = '\\'
+                        i := i + 1U
+                        here := from[i]
+                        if: here = 'r'
+                            here := '\r'
+                        if: here = '0'
+                            here := '\0'
+                        if: here = 's'
+                            here := ' '
+                        if: here = 't'
+                            here := '\t'
+                        ---
+                    to[made] := here
+                    made := made + 1U
+                    i := i + 1U
+                return: made
+    ---
+    source_size_to_int:
+        source :@char
+        size :size_t
+        return: int
+        # a source that holds a sign, by the reader check's rule: a run of - = * of fewer than three, one of the signs + / % < > ! & | ^ ~ ? @ \, a :: or .:, an index glued
+        # to a closer, and a colon inside an index. A mismatch of such a source is an operation the reader builds, counted apart (the references are written from the rules)
+        signed:
+            signs :int 0
+            size_t: i := 0U
+            size_t: square_depth := 0U
+            while: signs = 0 && i < size
+                c :char source[i]
+                if: c = '-' || c = '=' || c = '*'
+                    size_t: repeats := 0U
+                    while: i + repeats < size && source[i + repeats] = c
+                        repeats := repeats + 1U
+                    if: repeats < 3U
+                        signs := 1
+                    i := i + repeats
+                    continue
+                if: c = '+' || c = '/' || c = '%' || c = '<' || c = '>' || c = '!' || c = '&' || c = '|' || c = '^' || c = '~' || c = '?' || c = '@' || c = '\\'
+                    signs := 1
+                if: (c = ':' || c = '.') && i + 1U < size && source[i + 1U] = ':'
+                    signs := 1
+                if: c = '[' && i > 0U && (source[i - 1U] = ')' || source[i - 1U] = ']')
+                    signs := 1
+                if: c = '['
+                    square_depth := square_depth + 1U
+                if: c = ']' && square_depth > 0U
+                    square_depth := square_depth - 1U
+                if: c = ':' && square_depth > 0U
+                    signs := 1
+                i := i + 1U
+            return: signs
+        ---
+    source_size_comments_expected_bytes:
+        source :@char
+        size :size_t
+        comments :int
+        expected :@char
+        expected_bytes :size_t
+        return: int
+        check:
+            return: whole\matches()
+        # the whole reading of the case by the Reader, printed as the former P0 printed the tree, or as its refusal
+        whole:
+            return: int
+            matches:
+                own :@KernelArena Arena\chunk_size\create(4096U)
+                if: own = 0 || Types\arena_to_int\start(own) != 0
+                    return: 5
+                document :@P0Document Reader\arena_source_count\read(own source size)
+                if: document = 0
+                    return: 5
+                code :int document\code
+                printed :@char ParserStreamCheck\arena_document_comments\rendered(own document comments)
+                Parser\document\close(document)
+                Arena\arena\release(own)
+                if: printed = 0
+                    return: 6
+                result :int 0
+                if: Memory\text\measure(printed) != expected_bytes || Memory\left_right_count\compare(printed expected expected_bytes) != 0
+                    result := 7
+                    # a refusal of the Reader as not written yet (code 99) is counted apart; a source that holds a sign is an operation, counted apart too (as parser_set does)
+                    if: code = 99
+                        result := 8
+                    if: code != 99 && ParserStreamCheck\source_size_to_int\signed(source, size) != 0
+                        result := 9
+                    if: result = 7
+                        Platform\text\line(printed)
+                Memory\address\free(printed)
+                return: result
+    ---
+    arena_document_comments:
+        arena :@KernelArena
+        document :@P0Document
+        comments :int
+        return: @char
+        # the clean graph (the parser's, then Builder's value or tree, as sys\fromLmx reads it), comments shown where
+        # asked, or `REFUSED code line:column message`
+        rendered:
+            if: document\code = 0
+                if: Builder\arena_root\graph(arena document\root) != 0
+                    return: 0
+                if: comments != 0
+                    return: GraphDump\arena_structure\print_comments(arena document\root)
+                return: GraphDump\arena_structure\print(arena document\root)
+            out :@char (cast: (@char) Memory\count_size\allocate(384U 1U))
+            if: out = 0
+                return: 0
+            used :size_t 0U
+            ParserStreamCheck\out_used_word\put(out @used "REFUSED ")
+            ParserStreamCheck\out_used_number\put(out, @used, (cast: (size_t) document\code))
+            ParserStreamCheck\out_used_word\put(out @used " ")
+            ParserStreamCheck\out_used_number\put(out @used document\line)
+            ParserStreamCheck\out_used_word\put(out @used ":")
+            ParserStreamCheck\out_used_number\put(out @used document\column)
+            ParserStreamCheck\out_used_word\put(out @used " ")
+            ParserStreamCheck\out_used_word\put(out @used document\message)
+            ParserStreamCheck\out_used_word\put(out @used "\n")
+            return: out
+    ---
+    out_used_word:
+        out :@char
+        used :@size_t
+        word :@char
+        put:
+            size :size_t Memory\text\measure(word)
+            Memory\destination_source_count\copy(out + used@, word, size),
+            used@ := used@ + size
+            out[used@] := 0
+    ---
+    out_used_number:
+        out :@char
+        used :@size_t
+        number :size_t
+        put:
+            scale :size_t 1U
+            while: number / scale >= 10U
+                scale := scale * 10U
+            while: scale != 0U
+                out[used@] := (cast: (char) (48 + (cast: (int) (number / scale % 10U)))),
+                used@ := used@ + 1U
+                scale := scale / 10U
+            out[used@] := 0
+    ---
+    arena_root_to_int:
+        arena :@KernelArena
+        root :@char
+        return: int
+        # a file of the repository, a file that is absent, and a file longer than one part: each read by the Reader from its text
+        files:
+            size_t: fence_size := 0U
+            fence_text :@char TestFile\root_path_out_count\read(root "tests/parser/current/standalone_fence.lmx" @fence_size)
+            if: fence_text = 0
+                return: 81
+            fence :@P0Document Reader\arena_source_count\read(arena fence_text fence_size)
+            result :int 0
+            if: fence = 0 || fence\code != 0 || length(fence\root) != 0U
+                result := 81
+            if: fence != 0
+                Parser\document\close(fence)
+            Memory\address\free(fence_text)
+            if: result != 0
+                return: result
+            size_t: absent_size := 0U
+            if: TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/parser-stream-absent.lm2" @absent_size) != 0
+                return: 82
+            # 600 Frames in 5400 bytes
+            size_t: long_size := 0U
+            long_text :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/parser-stream-long.txt" @long_size)
+            if: long_text = 0
+                return: 83
+            parted :@P0Document Reader\arena_source_count\read(arena long_text long_size)
+            result := 83
+            if: parted != 0 && parted\code = 0 && length(parted\root) = 600U && parted\source_length = 5400U
+                result := 0
+            if: parted != 0
+                Parser\document\close(parted)
+            Memory\address\free(long_text)
+            return: result

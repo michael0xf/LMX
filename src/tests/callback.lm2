@@ -1,0 +1,349 @@
+# A check of the LMX side of the native callback carrier (kernel/callback.lm2): a carrier is made as an item of an arena, entered
+# synchronously, its outcome is read, and it is released. No thread is started here: the C thread entries of a carrier belong
+# to the receiver of sys\c\callback.
+
+CallbackCheck:
+    import: @layout
+    # the native row of the owner's canonical root, read through the table of the current Thread: the entry a reference stands for
+    owner:
+        owner :@KernelLmx
+        return: @
+        bridge:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(owner)
+            canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+            return: Tables\reference_to_ref\bridge(canonical\root)
+        ---
+    ---
+    probe:
+        argument :@
+        return: int
+        run:
+            if: argument = Thread\ref_lmx\current()
+                return: 8
+            return: 23
+        ---
+        # the inner entry of a nested packet: it runs as its owner, and the owner's row is its own entry
+        inner:
+            owner :@KernelLmx (cast: (@KernelLmx) argument)
+            target :@Callback\Entry @(probe\inner)
+            if: Thread\ref_lmx\current() != owner || CallbackCheck\owner\bridge(owner) != (cast: (@) target)
+                return: 1
+            return: 8
+        ---
+        # the outer entry: it runs as its owner, enters a nested packet (the argument) synchronously, and gets its Thread back after it
+        outer:
+            owner :@KernelLmx Thread\ref_lmx\current()
+            target :@Callback\Entry @(probe\outer)
+            if: owner = 0 || CallbackCheck\owner\bridge(owner) != (cast: (@) target)
+                return: 1
+            nested :@KernelLmx (cast: (@KernelLmx) argument)
+            if: Callback\packet\enter(nested) != 0 || Callback\packet\read(nested) != 8
+                return: 2
+            if: Thread\ref_lmx\current() != owner
+                return: 3
+            return: 23
+        ---
+    exercise:
+        arena :@KernelArena
+        @KernelLmx: owner other
+        return: int
+        run:
+            target :@Callback\Entry @(probe\run)
+            Thread\item\make_current(other)
+            if: Callback\maker\make(arena target owner) != 0
+                return: 8
+            Thread\item\make_current(owner)
+            async_packet :@KernelLmx Callback\maker\make(arena target owner)
+            if: async_packet = 0
+                return: 22
+            async_fields :@CallbackFields (cast: (@CallbackFields) async_packet\storage)
+            async_token :@KernelLmx (cast: (@KernelLmx) (async_fields\root_token)@)
+            if: async_token = 0
+                return: 23
+            # Fill a separate, larger chunk so the two packet records do not share the current allocation chunk.
+            filler :@byte Arena\arena_count_alignment\allocate(arena 8192U 1U)
+            if: filler = 0
+                return: 31
+            packet :@KernelLmx Callback\maker\make(arena target owner)
+            if: packet = 0 || packet = async_packet
+                return: 9
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            fields :@CallbackFields (cast: (@CallbackFields) packet\storage)
+            if: (fields\root_token)@ = 0 || (roots\execution_roots)@ = 0
+                return: 10
+            if: Collection\arena_thread\collect(arena owner) != 0 || Arena\arena_address\held_value(arena, (cast: (@byte) packet)) = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) async_packet)) = 0
+                return: 28
+            token :@KernelLmx (cast: (@KernelLmx) (fields\root_token)@)
+            (fields\root_token)@ := packet
+            if: Callback\packet\publish_sync(packet) = 0
+                return: 25
+            owner_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(owner)
+            if: (owner_fields\callback_packet)@ != 0 || (fields\root_token)@ != packet
+                return: 26
+            if: Callback\packet\release(packet) = 0 || (fields\entry)@ = 0 || (fields\owner)@ != owner
+                return: 27
+            (fields\root_token)@ := token
+            Thread\item\make_current(other)
+            if: Callback\packet\enter(packet) != 0 || Thread\ref_lmx\current() != other
+                return: 11
+            if: Callback\packet\read(packet) != 8
+                return: 13
+            if: Callback\packet\publish_sync(packet) = 0
+                return: 14
+            Thread\item\make_current(owner)
+            if: Callback\packet\publish_sync(packet) != 0
+                return: 15
+            if: (owner_fields\callback_packet)@ != packet || (fields\root_token)@ != 0 || (roots\execution_roots)@ != async_token
+                return: 16
+            if: Collection\arena_thread\collect(arena owner) != 0 || Arena\arena_address\held_value(arena, (cast: (@byte) packet)) = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) async_packet)) = 0
+                return: 29
+            if: Callback\packet\enter(packet) != 0 || Callback\packet\read(packet) != 8 || Callback\packet\enter(async_packet) != 0 || Callback\packet\read(async_packet) != 8
+                return: 30
+            if: Callback\packet\release(async_packet) != 0 || (async_fields\root_token)@ != 0 || (roots\execution_roots)@ != 0 || (owner_fields\callback_packet)@ != packet
+                return: 24
+            if: Callback\packet\publish_sync(packet) = 0
+                return: 17
+            if: Callback\packet\release(packet) != 0
+                return: 18
+            if: (owner_fields\callback_packet)@ != 0 || Callback\packet\enter(packet) = 0
+                return: 19
+            return: 0
+        ---
+    # two arenas with one canonical key and two distinct native rows (one entry per arena), a nested packet made by the inner
+    # owner and an outer packet that holds it as its argument: the outer is entered synchronously and gives 23
+    nested:
+        canonical :@KernelArena
+        return: int
+        run:
+            first :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+            second :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+            if: first = 0 || second = 0
+                return: 1
+            outer_owner :@KernelLmx Thread\arena_graph_limit\create(first Graph\arena_parent_count\create(first 0 0U) 1000U)
+            inner_owner :@KernelLmx Thread\arena_graph_limit\create(second Graph\arena_parent_count\create(second 0 0U) 1000U)
+            if: outer_owner = 0 || inner_owner = 0
+                return: 2
+            outer_target :@Callback\Entry @(probe\outer)
+            inner_target :@Callback\Entry @(probe\inner)
+            if: Tables\arena_key_pointer_to_int\row(first canonical\root (cast: (@) outer_target)) != 0 || Tables\arena_key_pointer_to_int\row(second canonical\root (cast: (@) inner_target)) != 0
+                return: 4
+            # the Thread that is current here (the program's own, in the product) is taken up again after the two packets are made: the places of the program are read through it
+            caller :@KernelLmx Thread\ref_lmx\current()
+            Thread\item\make_current(inner_owner)
+            inner :@KernelLmx Callback\maker\make(second inner_target inner_owner)
+            if: inner = 0
+                return: 5
+            Thread\item\make_current(outer_owner)
+            outer :@KernelLmx Callback\maker\make(first outer_target (cast: (@) inner))
+            if: outer = 0
+                return: 6
+            Thread\item\make_current(caller)
+            # with the packets alive, neither arena can be released, and a collection keeps both packets
+            if: Ownership\arena\releasable(first) != Ownership\status\refused || Ownership\arena\releasable(second) != Ownership\status\refused
+                return: 11
+            if: Collection\arena_thread\collect(first outer_owner) != 0 || Collection\arena_thread\collect(second inner_owner) != 0
+                return: 12
+            if: Arena\arena_address\held_value(first, (cast: (@byte) outer)) = 0 || Arena\arena_address\held_value(second, (cast: (@byte) inner)) = 0
+                return: 13
+            if: Callback\packet\enter(outer) != 0 || Callback\packet\read(outer) != 23 || Thread\ref_lmx\current() != caller
+                return: 7
+            if: Callback\packet\release(outer) != 0 || Callback\packet\release(inner) != 0
+                return: 8
+            if: ThreadMail\arena_item\close(first outer_owner) != 0 || ThreadMail\arena_item\close(second inner_owner) != 0
+                return: 9
+            Arena\arena\release(first)
+            Arena\arena\release(second)
+            return: 0
+        ---
+    ---
+    # An armed sync packet (its OS thread has not run it) refuses close_context before any change: the context is kept and
+    # the status comes back. Once the packet is no longer armed the close succeeds and clears the context; the release then
+    # refuses while the context is set, and succeeds after the close.
+    release_refusal:
+        return: int
+        run:
+            canonical :@KernelArena Message\chunk_size\open(4096U)
+            if: canonical = 0
+                return: 1
+            arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+            if: arena = 0
+                Arena\arena\release(canonical)
+                return: 2
+            graph :@KernelLmx Graph\arena_parent_count\create(arena 0 0U)
+            owner :@KernelLmx Thread\arena_graph_limit\create(arena graph 1000U)
+            if: owner = 0
+                Arena\arena\release(arena)
+                Arena\arena\release(canonical)
+                return: 3
+            if: Thread\arena_item\open_context(arena owner) != 0 || arena\context = 0
+                ThreadMail\arena_item\close(arena owner)
+                Arena\arena\release(arena)
+                Arena\arena\release(canonical)
+                return: 4
+            context :@KernelContext arena\context
+            c.lmx_callback_arm(context\packet)
+            # the armed packet refuses the close and, with the context still set, the release as well; nothing changes
+            refuse_status :int Thread\arena_item\close_context(arena)
+            kept :int 0
+            if: arena\context = context
+                kept := 1
+            refuse_release :int Arena\arena\release(arena)
+            c.lmx_callback_disarm(context\packet)
+            # disarmed, the close succeeds and clears the context; the release then succeeds plainly
+            released :int Thread\arena_item\close_context(arena)
+            last_context :@KernelContext arena\context
+            Arena\arena\release(arena)
+            Arena\arena\release(canonical)
+            if: refuse_status != 1 || kept = 0 || refuse_release != 1
+                return: 5
+            if: released != 0 || last_context != 0
+                return: 6
+            return: 0
+        ---
+    ---
+    # The splice preflight refuses while the source arena's sync packet has not run: nothing changes, and the chains of both arenas keep
+    # their heads. Splice itself is only called after its preflight (child.lm2), so the test calls the preflight.
+    splice_refusal:
+        return: int
+        run:
+            canonical :@KernelArena Message\chunk_size\open(4096U)
+            if: canonical = 0
+                return: 1
+            destination :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+            if: destination = 0
+                Arena\arena\release(canonical)
+                return: 2
+            source :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+            if: source = 0
+                Arena\arena\release(destination)
+                Arena\arena\release(canonical)
+                return: 3
+            graph :@KernelLmx Graph\arena_parent_count\create(source 0 0U)
+            owner :@KernelLmx Thread\arena_graph_limit\create(source graph 1000U)
+            if: owner = 0 || Thread\arena_item\open_context(source owner) != 0 || source\context = 0
+                Arena\arena\release(source)
+                Arena\arena\release(destination)
+                Arena\arena\release(canonical)
+                return: 4
+            context :@KernelContext source\context
+            destination_first :@KernelChunk destination\first
+            destination_last :@KernelChunk destination\last
+            source_first :@KernelChunk source\first
+            source_last :@KernelChunk source\last
+            c.lmx_callback_arm(context\packet)
+            refused :int Ownership\destination_source_to_int\preflight(destination source)
+            unchanged :int 0
+            if: destination\first = destination_first && destination\last = destination_last && source\first = source_first && source\last = source_last
+                unchanged := 1
+            c.lmx_callback_disarm(context\packet)
+            ThreadMail\arena_item\close(source owner)
+            Arena\arena\release(source)
+            Arena\arena\release(destination)
+            Arena\arena\release(canonical)
+            if: refused != Ownership\status\refused
+                return: 5
+            if: unchanged = 0
+                return: 6
+            return: 0
+        ---
+    ---
+    # The gates of a carrier (Callback carrier, packet arm, disarm, done, run, retire): a packet no OS thread holds is done; an armed one is not, and refuses to be retired; the entry runs where it is called and the thread
+    # that held the packet says it is done after it; a retired packet gives its root back and forgets its entry
+    gates:
+        return: int
+        run:
+            canonical :@KernelArena Message\chunk_size\open(4096U)
+            if: canonical = 0
+                return: 1
+            arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+            if: arena = 0
+                Arena\arena\release(canonical)
+                return: 2
+            graph :@KernelLmx Graph\arena_parent_count\create(arena 0 0U)
+            owner :@KernelLmx Thread\arena_graph_limit\create(arena graph 1000U)
+            if: owner = 0
+                Arena\arena\release(arena)
+                Arena\arena\release(canonical)
+                return: 3
+            previous :@KernelLmx Thread\ref_lmx\current()
+            Thread\item\make_current(owner)
+            target :@Callback\Entry @(probe\run)
+            packet :@KernelLmx Callback\carrier\make(arena target (cast: (@) owner))
+            outcome :int 0
+            if: packet = 0
+                outcome := 4
+            if: outcome = 0 && (Callback\packet\done(packet) != 1 || Callback\packet\read(packet) != 0)
+                outcome := 5
+            if: outcome = 0 && (Callback\packet\arm(packet) != 0 || Callback\packet\done(packet) != 0 || Callback\packet\retire(packet) != 1)
+                outcome := 6
+            if: outcome = 0 && (Callback\packet\run(packet) != 8 || Callback\packet\read(packet) != 8 || Callback\packet\done(packet) != 1)
+                outcome := 7
+            if: outcome = 0 && (Callback\packet\arm(packet) != 0 || Callback\packet\disarm(packet) != 0 || Callback\packet\done(packet) != 1)
+                outcome := 8
+            if: outcome = 0 && (Callback\packet\retire(packet) != 0 || Callback\packet\run(packet) != 1 || Callback\packet\retire(packet) != 0)
+                outcome := 9
+            Thread\item\make_current(previous)
+            ThreadMail\arena_item\close(arena owner)
+            Arena\arena\release(arena)
+            Arena\arena\release(canonical)
+            return: outcome
+        ---
+    ---
+    check:
+        return: int
+        run:
+            canonical :@KernelArena Message\chunk_size\open(4096U)
+            if: canonical = 0
+                return: 1
+            arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+            if: arena = 0
+                Arena\arena\release(canonical)
+                return: 2
+            graph :@KernelLmx Graph\arena_parent_count\create(arena 0 0U)
+            owner :@KernelLmx Thread\arena_graph_limit\create(arena graph 1000U)
+            if: owner = 0
+                Arena\arena\release(arena)
+                Arena\arena\release(canonical)
+                return: 4
+            other_arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+            if: other_arena = 0
+                ThreadMail\arena_item\close(arena owner)
+                Arena\arena\release(arena)
+                Arena\arena\release(canonical)
+                return: 5
+            other_graph :@KernelLmx Graph\arena_parent_count\create(other_arena 0 0U)
+            other :@KernelLmx Thread\arena_graph_limit\create(other_arena other_graph 1000U)
+            if: other = 0
+                ThreadMail\arena_item\close(arena owner)
+                Arena\arena\release(other_arena)
+                Arena\arena\release(arena)
+                Arena\arena\release(canonical)
+                return: 7
+            previous :@KernelLmx Thread\ref_lmx\current()
+            outcome :int exercise\run(arena owner other)
+            Thread\item\make_current(previous)
+            other_closed :int ThreadMail\arena_item\close(other_arena other)
+            owner_closed :int ThreadMail\arena_item\close(arena owner)
+            nested_outcome :int nested\run(canonical)
+            release_outcome :int release_refusal\run()
+            splice_outcome :int splice_refusal\run()
+            gates_outcome :int gates\run()
+            Arena\arena\release(other_arena)
+            Arena\arena\release(arena)
+            Arena\arena\release(canonical)
+            if: outcome != 0
+                return: outcome
+            if: nested_outcome != 0
+                return: 40 + nested_outcome
+            if: release_outcome != 0
+                return: 60 + release_outcome
+            if: splice_outcome != 0
+                return: 70 + splice_outcome
+            if: gates_outcome != 0
+                return: 80 + gates_outcome
+            if: other_closed != 0 || owner_closed != 0
+                return: 20
+            Platform\text\line("kernel callback: PASS")
+            return: 0
+        ---
+    ---

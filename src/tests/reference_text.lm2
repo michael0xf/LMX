@@ -1,0 +1,106 @@
+include: "<stddef.h>"
+
+# The small helpers of the tests that read a reference text and write what a walk gave (the cursor over the numbers of a reference file, the bytes a name or a text adds to a written
+# text, the head of a TYPE as the references write it). They stood in the tests of the old Binding and Expression, which left with those modules.
+ReferenceText:
+    import: @layout
+    reference_cursor:
+        reference :@char
+        cursor :@size_t
+        return: size_t
+        # the digits at a cursor of the file, then the byte after them
+        number:
+            made :size_t 0U
+            while: reference[cursor@] >= '0' && reference[cursor@] <= '9'
+                made := made * 10U + (cast: (size_t) (reference[cursor@] - '0')),
+                cursor@ := cursor@ + 1U
+            cursor@ := cursor@ + 1U
+            return: made
+    ---
+    written_at_lmx:
+        written :@char
+        at :size_t
+        name :@KernelLmx
+        return: size_t
+        # the bytes of a name after at
+        copy:
+            Memory\destination_source_count\copy(written + at name\storage length(name))
+            return: at + length(name)
+    ---
+    written_used_text:
+        written :@char
+        used :size_t
+        text :@char
+        return: size_t
+        # the bytes of a text after used
+        add:
+            size :size_t Memory\text\measure(text)
+            Memory\destination_source_count\copy(written + used text size)
+            return: used + size
+    ---
+    arena_type_written_used:
+        arena :@KernelArena
+        type :@KernelLmx
+        written :@char
+        used :size_t
+        return: size_t
+        # a TYPE as a head writes it: a @ for each pointer, a [n] for each axis of an Array, then the name of the system TYPE; a bare
+        # pointer is @ alone, and a TYPE with no name is ?
+        spelled:
+            # a TYPE with a template is written by its template name, the head as it was written, by the printer that writes every head: [a + 1]int
+            named :@KernelLmx Types\arena_type_to_ref_lmx\template_name(arena type)
+            if: named != 0
+                shown :@KernelLmx Printer\arena_head\text(arena named)
+                if: shown = 0
+                    return: used
+                return: ReferenceText\written_at_lmx\copy(written used shown)
+            # the internal name: the counted forms and the shorter absent runs (K51 item 6)
+            internal_name :@KernelLmx Types\arena_type_to_ref_lmx\internal_name(arena type)
+            if: internal_name != 0
+                return: ReferenceText\written_at_lmx\copy(written used internal_name)
+            current :@KernelLmx type
+            while: current != 0
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) current\storage)
+                # the description of a Structure of the source is written by the name of the Structure
+                if: Walk\arena_type_to_int\structure(arena current) != 0
+                    return: ReferenceText\written_at_lmx\copy(written used Names\arena_address\lookup(arena (cast: (@) (fields\target)@)))
+                if: fields\family = Types\arena_to_ref_lmx\pointer(arena)
+                    written[used] := '@'
+                    used := used + 1U
+                    current := (cast: (@KernelLmx) (fields\target)@)
+                    continue
+                if: fields\family = Types\arena_to_ref_lmx\characters(arena)
+                    shape :@KernelLmx (cast: (@KernelLmx) (fields\axes)@)
+                    axes :@@ (cast: (@@) shape\storage)
+                    i :size_t 0U
+                    while: i < length(shape)
+                        written[used] := '['
+                        used := used + 1U
+                        if: Records\value\type_of((cast: (@byte) axes[i])) = Types\arena_to_ref_lmx\size(arena)
+                            size_t:
+                                extent := (cast: (@size_t) axes[i])@
+                                digits := 1U
+                                scale := 1U
+                            while: extent / scale >= 10U
+                                scale := scale * 10U
+                                digits := digits + 1U
+                            while: scale != 0U
+                                written[used] := (cast: (char) ('0' + (cast: (int) (extent / scale % 10U))))
+                                used := used + 1U
+                                scale := scale / 10U
+                        written[used] := ']'
+                        used := used + 1U
+                        i := i + 1U
+                    current := (cast: (@KernelLmx) (fields\target)@)
+                    continue
+                spelled :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena current)
+                if: spelled = 0
+                    # the decimal TYPE, the carrier of the value form of an exact number, carries no
+                    # system name: the drivers write its word here
+                    if: current = Types\arena_to_ref_lmx\decimal(arena)
+                        return: ReferenceText\written_used_text\add(written used "decimal")
+                    written[used] := '?'
+                    return: used + 1U
+                return: ReferenceText\written_at_lmx\copy(written used spelled)
+            return: used
+    ---

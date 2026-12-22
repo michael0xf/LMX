@@ -17,6 +17,6 @@
 - Каждый файл проходит [ворота форм](../docs/spec/L2_L3_CODING_INSTRUCTION.md#form-gate) при каждом коммите.
 
 Код сюда приходит после каждой успешной полной самосборки на WSL: исходники, которые её дали, обновляются здесь
-и коммитятся вместе с отпечатком ([правило](../AGENT_RULES.md#full-builds-on-wsl)). Пока самосборки нового ядра
-нет, здесь только этот файл. Работа идёт в [lmx-dev/kernel-2/](../lmx-dev/kernel-2/README.md)
-по [текущей очереди](../work_plan.md#kernel-2-20261213).
+и коммитятся вместе с отпечатком ([правило](../AGENT_RULES.md#full-builds-on-wsl)). Отпечаток — [seed/linux/lmx.c](../seed/README.md), проверка вместе с ним — `sh tools/build_from_seed.sh`.
+Рабочее дерево — [lmx-dev/kernel-3/](../lmx-dev/kernel-3/README.md); сюда попадает только то, что дало принятую
+самосборку, разложенное скриптом [tools/layout_src.sh](../tools/layout_src.sh).

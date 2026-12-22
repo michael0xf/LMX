@@ -1,0 +1,136 @@
+include: "<stddef.h>"
+
+# The part of a graph that a set of places needs, made a graph of its own (the author, 20 December 2026: the tool takes a ready graph; so
+# the part is first a ready graph). A place is its path, the numbers of the fields from the root. The copy keeps every Structure on a
+# path at its full length, its TYPE, its names and its parents; a cell at the end of a path is copied; every other cell is a skipped
+# position, the cell the Reader makes for `a,,c` (html/LMX_grammar.en.md:410), so that a later field keeps its position, sys.toLmx
+# prints the part and sys.fromLmx reads it back. A Structure at the end of a path has its length and only skips, unless a longer path
+# goes into it. The copy stands in the arena of the graph; the graph is not written to.
+GraphPart:
+    import: @layout
+    arena_numbers_starts_lengths_count:
+        arena :@KernelArena
+        numbers :@size_t
+        starts :@size_t
+        lengths :@size_t
+        count :size_t
+        root :@KernelLmx
+        way :@size_t
+        deepest :size_t
+        return: @KernelLmx
+        # the part of the graph at root for the count places: numbers holds their numbers one after another, place p from starts[p],
+        # lengths[p] of them. way is room for the path of the Structure being copied, deepest numbers. 0 where memory is short or a
+        # place leads through a cell that is no Structure
+        select:
+            if: arena = 0 || root = 0 || way = 0
+                return: 0
+            return: GraphPart\arena_numbers_starts_lengths_count_depth\copy(arena numbers starts lengths count 0U way deepest root (cast: (@KernelLmx) root\parent))
+    ---
+    arena_numbers_starts_lengths_count_depth:
+        arena :@KernelArena
+        numbers :@size_t
+        starts :@size_t
+        lengths :@size_t
+        count :size_t
+        depth :size_t
+        way :@size_t
+        deepest :size_t
+        old :@KernelLmx
+        parent :@KernelLmx
+        return: @KernelLmx
+        # the copy of the Structure old, whose path is the depth numbers of way, under the parent
+        copy:
+            description :@KernelLmx Records\value\type_of((cast: (@byte) old))
+            made :@KernelLmx Records\arena_description_parent_count\create(arena description parent length(old))
+            if: made = 0
+                return: 0
+            made\length := length(old)
+            from :@@ (cast: (@@) old\storage)
+            into :@@ (cast: (@@) made\storage)
+            index :size_t 0U
+            while: index < length(old)
+                reach :int GraphPart\numbers_starts_lengths_count_depth\reaches(numbers starts lengths count depth way index)
+                if: reach = 0
+                    into[index] := Records\arena_description\fresh(arena Types\arena_to_ref_lmx\absent_pointer(arena))
+                    if: into[index] = 0
+                        return: 0
+                else:
+                    child :@byte (cast: (@byte) from[index])
+                    if: child = 0
+                        return: 0
+                    kind :@KernelLmx Records\value\type_of(child)
+                    if: kind = Types\arena_to_ref_lmx\structure(arena)
+                        if: depth + 1U > deepest
+                            return: 0
+                        way[depth] := index
+                        into[index] := GraphPart\arena_numbers_starts_lengths_count_depth\copy(arena numbers starts lengths count depth + 1U way deepest (cast: (@KernelLmx) child) made)
+                    else:
+                        # a longer path goes on through a cell that is no Structure: the places and the graph are not of one unit
+                        if: reach = 2
+                            return: 0
+                        # THE PART IS CLOSED: a cell that points at another is not carried, the target may stand outside the part and the
+                        # copy would hold it whole or the address of this build. A null pointer points at nothing
+                        if: GraphPart\arena_cell_to_int\closed(arena child) = 0
+                            Platform\text\line("the part of a graph: a place holds a pointer, or a record that may point, whose target is not in the part")
+                            return: 0
+                        if: Types\item\bytes(kind) = 0U
+                            into[index] := Records\arena_description\fresh(arena kind)
+                        else:
+                            into[index] := Records\arena_description_source\write(arena kind child)
+                    if: into[index] = 0
+                        return: 0
+                    named :@KernelLmx Names\arena_slot\lookup(arena @from[index])
+                    if: named != 0 && Names\arena_slot_record\bind(arena @into[index] named) != 0
+                        return: 0
+                index := index + 1U
+            return: made
+    ---
+    arena_cell_to_int:
+        arena :@KernelArena
+        cell :@byte
+        return: int
+        # 1 where a cell that is no Structure points at nothing: a record of no bytes, a number, an Array of numbers, a null pointer
+        closed:
+            type :@KernelLmx Records\value\type_of(cell)
+            if: Types\item\bytes(type) = 0U
+                return: 1
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            if: fields\family = Types\arena_to_ref_lmx\pointer(arena)
+                if: (cast: (@@) cell)@ = 0
+                    return: 1
+                return: 0
+            if: fields\family = Types\arena_to_ref_lmx\characters(arena)
+                element :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+                element_fields :@KernelTypeFields (cast: (@KernelTypeFields) element\storage)
+                fields := element_fields
+            if: GraphTool\kind\command(GraphTool\arena_item\kind(arena fields\family)) >= 0
+                return: 1
+            return: 0
+    ---
+    numbers_starts_lengths_count_depth:
+        numbers :@size_t
+        starts :@size_t
+        lengths :@size_t
+        count :size_t
+        depth :size_t
+        way :@size_t
+        index :size_t
+        return: int
+        # whether a path goes through the field index of the Structure whose path is the depth numbers of way: 0 none, 1 one ends there,
+        # 2 one goes on
+        reaches:
+            found :int 0
+            p :size_t 0U
+            while: p < count
+                if: lengths[p] > depth
+                    k :size_t 0U
+                    while: k < depth && numbers[starts[p] + k] = way[k]
+                        k := k + 1U
+                    if: k = depth && numbers[starts[p] + depth] = index
+                        if: lengths[p] > depth + 1U
+                            return: 2
+                        found := 1
+                p := p + 1U
+            return: found
+    ---
+end: GraphPart

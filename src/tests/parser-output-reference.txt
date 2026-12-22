@@ -1,0 +1,43 @@
+== literals
+structure fields=1
+  frame head="D" body=structure fields=1
+    frame head="x" body=structure fields=8
+      atom "5"
+      atom "0x1f"
+      atom "010"
+      atom "10U"
+      atom "1.5"
+      atom "'c'"
+      atom "L'd'"
+      atom ""a\nb""
+== records
+structure fields=1
+  frame head="D" body=structure fields=9
+    frame head="int" body=structure fields=2
+      atom "x"
+      atom "5"
+    frame head="int" body=structure fields=3
+      atom "n"
+      atom "-"
+      atom "5"
+    frame head="char" body=structure fields=2
+      atom "c"
+      atom "'a'"
+    frame head="int" body=structure fields=1
+      atom "u"
+    frame head="@@int" body=structure fields=1
+      atom "pp"
+    frame head="@" body=structure fields=1
+      atom "q"
+    frame head="lmx" body=structure fields=1
+      atom "m"
+    frame head="[2]int" body=structure fields=1
+      atom "a"
+    frame head="[]char" body=structure fields=2
+      atom "s"
+      atom ""ab""
+== comment
+structure fields=1
+  frame head="D" body=structure fields=1
+    frame head="f" body=structure fields=1
+      atom "a"

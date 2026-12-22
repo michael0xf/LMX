@@ -1,0 +1,9 @@
+FoldProbe1Check:
+    import: @layout
+    return: int
+    run:
+        a :int 7
+        b :int 3
+        c :int 2
+        int: g := (cast: (int) (((a + b) * c) * 0 - 1 < 0))
+        return: 0

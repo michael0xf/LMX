@@ -1,0 +1,10 @@
+FoldProbe11Check:
+    import: @layout
+    return: int
+    run:
+        a :int 7
+        b :int 3
+        k1 :int 1
+        k2 :int 2
+        int: x := (a > b) ? k1 : k2
+        return: 0

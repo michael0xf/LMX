@@ -1,0 +1,178 @@
+# tests/fold_random.lm2, the first version by hand (helper, 22 December 2026): ten pairs of one expression, once written with
+# literals (the builder folds it, LMX_semantics :181) and once with the same values in locals of the machine TYPE that the
+# literal's suffix names (7 int, 7U uint, 7L long, 7ULL ulonglong). Each pair compares the value, sizeof of the expression and
+# the signedness observer (E) * 0 - 1 < 0 of both sides. A pair that differs is printed with both values.
+FoldRandomNegCheck:
+    import: @layout
+    return: int
+    run:
+        # the locals of the pairs, each with the machine TYPE of its suffix
+        a :int 7
+        b :int 3
+        c :int 2
+        g :int 1
+        f :int 8
+        h :int 1
+        z :int 0
+        k1 :int 1
+        k2 :int 2
+        p :uint 7
+        q :uint 3
+        r :uint 1
+        s :long 7
+        t :int 40
+        u :ulonglong 7
+        w :ulonglong 3
+        size_t: differs := 0U
+        # pair 1: (7 + 3) * 2  against  (a + b) * c
+        size_t: w1a := sizeof((7 + 3) * 2)
+        size_t: w1b := sizeof((a + b) * c)
+        longlong: v1a := (cast: (longlong) ((7 + 3) * 2))
+        longlong: v1b := (cast: (longlong) ((a + b) * c))
+        int: g1a := (cast: (int) (((7 + 3) * 2) * 0 - 1 < 0))
+        int: g1b := (cast: (int) (((a + b) * c) * 0 - 1 < 0))
+        if: v1a != v1b || w1a != w1b || g1a != g1b
+            differs := differs + 1U
+            FoldRandomNegCheck\report\pair(1U, v1a, v1b, w1a, w1b, g1a, g1b)
+        # pair 3: (7 << 2) >> 1  against  (a << c) >> g
+        size_t: w3a := sizeof((7 << 2) >> 1)
+        size_t: w3b := sizeof((a << c) >> g)
+        longlong: v3a := (cast: (longlong) ((7 << 2) >> 2))
+        longlong: v3b := (cast: (longlong) ((a << c) >> g))
+        int: g3a := (cast: (int) (((7 << 2) >> 1) * 0 - 1 < 0))
+        int: g3b := (cast: (int) (((a << c) >> g) * 0 - 1 < 0))
+        if: v3a != v3b || w3a != w3b || g3a != g3b
+            differs := differs + 1U
+            FoldRandomNegCheck\report\pair(3U, v3a, v3b, w3a, w3b, g3a, g3b)
+        # pair 4: (7 & 3) | (8 ^ 1)  against  (a & b) | (f ^ h)
+        size_t: w4a := sizeof((7 & 3) | (8 ^ 1))
+        size_t: w4b := sizeof((a & b) | (f ^ h))
+        longlong: v4a := (cast: (longlong) ((7 & 3) | (8 ^ 1)))
+        longlong: v4b := (cast: (longlong) ((a & b) | (f ^ h)))
+        int: g4a := (cast: (int) (((7 & 3) | (8 ^ 1)) * 0 - 1 < 0))
+        int: g4b := (cast: (int) (((a & b) | (f ^ h)) * 0 - 1 < 0))
+        if: v4a != v4b || w4a != w4b || g4a != g4b
+            differs := differs + 1U
+            FoldRandomNegCheck\report\pair(4U, v4a, v4b, w4a, w4b, g4a, g4b)
+        # pair 5: (~7) + (!0)  against  (~a) + (!z)
+        size_t: w5a := sizeof((~7) + (!0))
+        size_t: w5b := sizeof((~a) + (!z))
+        longlong: v5a := (cast: (longlong) ((~7) + (!0)))
+        longlong: v5b := (cast: (longlong) ((~a) + (!z)))
+        int: g5a := (cast: (int) (((~7) + (!0)) * 0 - 1 < 0))
+        int: g5b := (cast: (int) (((~a) + (!z)) * 0 - 1 < 0))
+        if: v5a != v5b || w5a != w5b || g5a != g5b
+            differs := differs + 1U
+            FoldRandomNegCheck\report\pair(5U, v5a, v5b, w5a, w5b, g5a, g5b)
+        # pair 6: ((7 > 3) && (2 = 2)) || 0  against  ((a > b) && (c = 2)) || z
+        size_t: w6a := sizeof(((7 > 3) && (2 = 2)) || 0)
+        size_t: w6b := sizeof(((a > b) && (c = 2)) || z)
+        longlong: v6a := (cast: (longlong) (((7 > 3) && (2 = 2)) || 0))
+        longlong: v6b := (cast: (longlong) (((a > b) && (c = 2)) || z))
+        int: g6a := (cast: (int) ((((7 > 3) && (2 = 2)) || 0) * 0 - 1 < 0))
+        int: g6b := (cast: (int) ((((a > b) && (c = 2)) || z) * 0 - 1 < 0))
+        if: v6a != v6b || w6a != w6b || g6a != g6b
+            differs := differs + 1U
+            FoldRandomNegCheck\report\pair(6U, v6a, v6b, w6a, w6b, g6a, g6b)
+        # pair 7: 7U * 3U - 1U  against  p * q - r
+        size_t: w7a := sizeof(7U * 3U - 1U)
+        size_t: w7b := sizeof(p * q - r)
+        longlong: v7a := (cast: (longlong) (7U * 3U - 1U))
+        longlong: v7b := (cast: (longlong) (p * q - r))
+        int: g7a := (cast: (int) ((7U * 3U - 1U) * 0 - 1 < 0))
+        int: g7b := (cast: (int) ((p * q - r) * 0 - 1 < 0))
+        if: v7a != v7b || w7a != w7b || g7a != g7b
+            differs := differs + 1U
+            FoldRandomNegCheck\report\pair(7U, v7a, v7b, w7a, w7b, g7a, g7b)
+        # pair 8: 7 + 3U  against  a + q
+        size_t: w8a := sizeof(7 + 3U)
+        size_t: w8b := sizeof(a + q)
+        longlong: v8a := (cast: (longlong) (7 + 3U))
+        longlong: v8b := (cast: (longlong) (a + q))
+        int: g8a := (cast: (int) ((7 + 3U) * 0 - 1 < 0))
+        int: g8b := (cast: (int) ((a + q) * 0 - 1 < 0))
+        if: v8a != v8b || w8a != w8b || g8a != g8b
+            differs := differs + 1U
+            FoldRandomNegCheck\report\pair(8U, v8a, v8b, w8a, w8b, g8a, g8b)
+        # pair 9: 7L << 40  against  s << t
+        size_t: w9a := sizeof(7L << 40)
+        size_t: w9b := sizeof(s << t)
+        longlong: v9a := (cast: (longlong) (7L << 40))
+        longlong: v9b := (cast: (longlong) (s << t))
+        int: g9a := (cast: (int) ((7L << 40) * 0 - 1 < 0))
+        int: g9b := (cast: (int) ((s << t) * 0 - 1 < 0))
+        if: v9a != v9b || w9a != w9b || g9a != g9b
+            differs := differs + 1U
+            FoldRandomNegCheck\report\pair(9U, v9a, v9b, w9a, w9b, g9a, g9b)
+        # pair 10: 7ULL * 3ULL  against  u * w
+        size_t: w10a := sizeof(7ULL * 3ULL)
+        size_t: w10b := sizeof(u * w)
+        longlong: v10a := (cast: (longlong) (7ULL * 3ULL))
+        longlong: v10b := (cast: (longlong) (u * w))
+        int: g10a := (cast: (int) ((7ULL * 3ULL) * 0 - 1 < 0))
+        int: g10b := (cast: (int) ((u * w) * 0 - 1 < 0))
+        if: v10a != v10b || w10a != w10b || g10a != g10b
+            differs := differs + 1U
+            FoldRandomNegCheck\report\pair(10U, v10a, v10b, w10a, w10b, g10a, g10b)
+        if: differs = 0U
+            Platform\text\line("fold random: ten pairs by hand, every value, width and signedness as the compiled code gives")
+            return: 0
+        Platform\text_code\line("fold random: pairs that differ" (cast: (int) differs))
+        return: 1
+    report:
+        number :size_t
+        v1 :longlong
+        v2 :longlong
+        w1 :size_t
+        w2 :size_t
+        g1 :int
+        g2 :int
+        return: int
+        # a pair whose two sides differ: its number and both values (decimal), both widths and both signedness flags
+        pair:
+            Platform\text\line("fold pair differs")
+            Platform\text_code\line("  number" (cast: (int) number))
+            @char: t1 := FoldRandomNegCheck\signed\make(v1)
+            @char: t2 := FoldRandomNegCheck\signed\make(v2)
+            Platform\text\line("  value, literal:")
+            Platform\text\line(t1)
+            Platform\text\line("  value, computed:")
+            Platform\text\line(t2)
+            Platform\text_code\line("  width, literal" (cast: (int) w1))
+            Platform\text_code\line("  width, computed" (cast: (int) w2))
+            Platform\text_code\line("  signed, literal" (cast: (int) g1))
+            Platform\text_code\line("  signed, computed" (cast: (int) g2))
+            Memory\address\free(t1)
+            Memory\address\free(t2)
+            return: 0
+    signed:
+        value :longlong
+        return: @char
+        # the decimal text of a value of either sign: a new allocation of 26 bytes, the caller frees it
+        make:
+            out :@char (cast: (@char) Memory\count_size\allocate(26U, 1U))
+            ulonglong: rest := 0ULL
+            size_t: count := 0U
+            if: value < 0
+                out[0] := (cast: (char) 45)
+                count := 1U
+                rest := (cast: (ulonglong) (0LL - value))
+            else:
+                rest := (cast: (ulonglong) value)
+            size_t: first := count
+            if: rest = 0ULL
+                out[count] := (cast: (char) 48)
+                count := count + 1U
+            while: rest != 0ULL
+                out[count] := (cast: (char) (48U + (cast: (size_t) (rest % 10ULL))))
+                rest := rest / 10ULL
+                count := count + 1U
+            size_t: low := first, high := count - 1U
+            while: low < high
+                swap :char out[low]
+                out[low] := out[high]
+                out[high] := swap
+                low := low + 1U
+                high := high - 1U
+            out[count] := 0
+            return: out

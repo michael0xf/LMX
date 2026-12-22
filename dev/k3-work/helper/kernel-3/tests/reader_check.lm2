@@ -71,6 +71,7 @@ ReaderCheck:
                 at := 0U
                 found := 0U
                 equal := 0U
+                refused := 0U
                 unwritten := 0U
                 operations := 0U
                 left := 0U
@@ -98,27 +99,35 @@ ReaderCheck:
                     Platform\text\line(path)
                     return: 5
                 expected :@char (reference + cursor + path_bytes)
-                if: mode != 2U && ReaderCheck\record_to_int\rewritten(record) = 0
-                    answer :int ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size 0 0 expected expected_bytes (wrong < 400U || operations < 6U))
-                    listed :int ReaderCheck\on_list\scan(listing listing_count "set" record path path_bytes)
-                    answer := ReaderCheck\verdict\decide(answer listed)
-                    if: answer = 0
+                # every record gets a verdict: a case the reader does not read (mode 2) is 5, not read; a listed record is not compared; any other difference is wrong
+                answer :int 5
+                if: mode != 2U
+                    answer := ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size 0 0 expected expected_bytes (wrong < 400U || operations < 6U))
+                listed :int ReaderCheck\on_list\scan(listing listing_count "set" record path path_bytes)
+                answer := ReaderCheck\verdict\decide(answer listed)
+                if: answer = 0
+                    if: ReaderCheck\refused_text\is(expected expected_bytes) = 1
+                        refused := refused + 1U
+                    else:
                         equal := equal + 1U
-                    if: answer = 4
+                if: answer = 4
+                    left := left + 1U
+                    Platform\text_code\line("leaves the list, set record" (cast: (int) record))
+                    Platform\text\line(path)
+                    if: ReaderCheck\refused_text\is(expected expected_bytes) = 1
+                        refused := refused + 1U
+                    else:
                         equal := equal + 1U
-                        left := left + 1U
-                        Platform\text_code\line("leaves the list, set record" (cast: (int) record))
-                        Platform\text\line(path)
-                    if: answer = 1
-                        unwritten := unwritten + 1U
-                        Platform\text_code\line("  not yet written, record" (cast: (int) record))
-                    if: answer = 3
-                        operations := operations + 1U
-                        Platform\text_code\line("not compared, set record" (cast: (int) record))
-                        Platform\text\line(path)
-                    if: answer = 2
-                        Platform\text_code\line(path (cast: (int) record))
-                        wrong := wrong + 1U
+                if: answer = 1
+                    unwritten := unwritten + 1U
+                    Platform\text_code\line("  not yet written, record" (cast: (int) record))
+                if: answer = 3
+                    operations := operations + 1U
+                    Platform\text_code\line("not compared, set record" (cast: (int) record))
+                    Platform\text\line(path)
+                if: answer = 2
+                    Platform\text_code\line(path (cast: (int) record))
+                    wrong := wrong + 1U
                 Memory\address\free(source)
                 Memory\address\free(path)
                 at := cursor + path_bytes + expected_bytes
@@ -128,7 +137,12 @@ ReaderCheck:
             Platform\text_code\line("not yet written" (cast: (int) unwritten))
             Platform\text_code\line("operations, not compared" (cast: (int) operations))
             Platform\text_code\line("leaves the list" (cast: (int) left))
+            Platform\text_code\line("refused as expected" (cast: (int) refused))
             Platform\text_code\line("wrong" (cast: (int) wrong))
+            # every record got one verdict: equal, refused as expected, not written yet, not compared or wrong (a skipped record would break the sum)
+            if: equal + refused + unwritten + operations + wrong != found
+                Platform\text_code\line("the verdicts do not add up to the records" (cast: (int) found))
+                return: 11
             if: found < 300U
                 return: 9
             if: wrong != 0U
@@ -161,6 +175,7 @@ ReaderCheck:
                 at := 0U
                 found := 0U
                 equal := 0U
+                refused := 0U
                 unwritten := 0U
                 operations := 0U
                 left := 0U
@@ -185,19 +200,26 @@ ReaderCheck:
                     return: 4
                 size :size_t from_bytes_to\unescaped(reference + next, source_bytes, source)
                 source[size] := 0
-                answer :int ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size (cast: (int) comments) exactness reference + next + source_bytes tree_bytes (wrong < 400U || operations < 6U))
+                answer :int 5
+                answer := ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size (cast: (int) comments) exactness reference + next + source_bytes tree_bytes (wrong < 400U || operations < 6U))
                 name_bytes :size_t (space - (at + 3U))
                 listed :int ReaderCheck\on_list\scan(listing listing_count title found reference + at + 3U name_bytes)
                 answer := ReaderCheck\verdict\decide(answer listed)
                 if: answer = 0
-                    equal := equal + 1U
+                    if: ReaderCheck\refused_text\is(reference + next + source_bytes tree_bytes) = 1
+                        refused := refused + 1U
+                    else:
+                        equal := equal + 1U
                 if: answer = 4
-                    equal := equal + 1U
                     left := left + 1U
                     reference[space] := 0
                     Platform\text_code\line("leaves the list, stream record" (cast: (int) found))
                     Platform\text\line(reference + at + 3U)
                     reference[space] := ' '
+                    if: ReaderCheck\refused_text\is(reference + next + source_bytes tree_bytes) = 1
+                        refused := refused + 1U
+                    else:
+                        equal := equal + 1U
                 if: answer = 1
                     unwritten := unwritten + 1U
                 if: answer = 3
@@ -220,7 +242,12 @@ ReaderCheck:
             Platform\text_code\line("not yet written" (cast: (int) unwritten))
             Platform\text_code\line("operations, not compared" (cast: (int) operations))
             Platform\text_code\line("leaves the list" (cast: (int) left))
+            Platform\text_code\line("refused as expected" (cast: (int) refused))
             Platform\text_code\line("wrong" (cast: (int) wrong))
+            # every record got one verdict: equal, refused as expected, not written yet, not compared or wrong (a skipped record would break the sum)
+            if: equal + refused + unwritten + operations + wrong != found
+                Platform\text_code\line("the verdicts do not add up to the records" (cast: (int) found))
+                return: 11
             if: found < least
                 return: 9
             if: wrong != 0U
@@ -297,6 +324,16 @@ ReaderCheck:
                 line := line_end + 1U
             return: found
     ---
+    refused_text:
+        expected :@char
+        bytes :size_t
+        return: int
+        # an expectation that is a refusal by its code and place (`REFUSED code line:column`, the parser-set reference): counted apart from the equal cases
+        is:
+            if: bytes >= 7U && Memory\left_right_count\compare(expected "REFUSED" 7U) = 0
+                return: 1
+            return: 0
+    ---
     verdict:
         answer :int
         listed :int
@@ -306,35 +343,15 @@ ReaderCheck:
         decide:
             if: listed = 2
                 return: 2
+            if: answer = 5 && listed = 1
+                return: 3
+            if: answer = 5
+                return: 2
             if: listed = 1 && answer = 2
                 return: 3
             if: listed = 1 && answer = 0
                 return: 4
             return: answer
-    ---
-    record_to_int:
-        record :size_t
-        return: int
-        # the records of the parser-set file that the ruling on the semicolon changes (FABLE-SEMICOLON-1216: the wrapper around what follows a short form its own semicolon closed
-        # goes): not compared with the old text. Nine of them have no sign and are written from the rule in reader-own-reference.txt; four have one (operations). Sixteen more are
-        # changed by FABLE-SEMICOLON-LINE-1216 (the levels_semi records 1023 to 1026, 1039 to 1042, 1055 to 1058 and 1071 to 1074: `; ;` and `;; c` on the line below a short form keep
-        # a skipped position, as the old reader itself does on one line): their cases are written from the rule in reader-own-reference.txt.
-        rewritten:
-            if: record = 298U || record = 671U || record = 672U || record = 673U || record = 674U || record = 835U || record = 888U || record = 889U || record = 890U
-                return: 1
-            if: record >= 1023U && record <= 1026U
-                return: 1
-            if: record >= 1039U && record <= 1042U
-                return: 1
-            if: record >= 1055U && record <= 1058U
-                return: 1
-            if: record >= 1071U && record <= 1074U
-                return: 1
-            # the two records of the backslash glued to what is before it only (`a\ b`, `x: a\ [i] b`): E7 by FABLE-BACKSLASH-1217, written as own cases
-            # the thirteen records of a depth dot with its group and NOTHING after it (421 `x: "a {.(2)} {ok}"`, 268, 423, 463, 464, 476, 719 to 722, 755 to 757): the old reader read the group as the body of a Frame headed `.`; LMX_grammar 3 (:1027, :1603) says that is no depth modifier, so it is malformed (the code 34) and 2.8.3 ignores it inside a string (opus, 18 December). Written from the rule in reader-own-reference.txt
-            if: record = 421U || record = 268U || record = 423U || record = 463U || record = 464U || record = 476U || (record >= 719U && record <= 722U) || (record >= 755U && record <= 757U)
-                return: 1
-            return: record = 927U || record = 952U || record = 1096U || record = 1099U || record = 300U || record = 760U || record = 775U
     ---
     source_size_comments_exact_expected_bytes_show:
         source :@char

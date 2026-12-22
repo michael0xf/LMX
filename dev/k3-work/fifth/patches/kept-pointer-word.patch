@@ -1,0 +1,56 @@
+--- a/lmx-dev/kernel-3/kernel/builder.lm2
++++ b/lmx-dev/kernel-3/kernel/builder.lm2
+@@ -1002,11 +1002,12 @@
+                 fields[0] := mark
+                 # the TYPE: a word as its atom, a TYPE of one Structure (a path) as that Structure, a composite as the value named by itself
+                 if: Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena)
+-                    word :@byte Records\arena_description\fresh(arena Types\arena_to_ref_lmx\name(arena))
+-                    if: word = 0 || Names\arena_address_record\bind(arena word head) != 0
++                    fields[1] := Builder\arena_name_to_ref_byte\pointed(arena head)
++                    if: fields[1] = 0
+                         status@ := 1
+                         return: 3
+-                    fields[1] := word
++                    if: Records\value\type_of((cast: (@byte) fields[1])) = Types\arena_to_ref_lmx\structure(arena)
++                        sys.changeParent((cast: (@KernelLmx) fields[1]) made)
+                 else:
+                     if: length(head) = 1U
+                         fields[1] := ((cast: (@@) head\storage))@
+@@ -1043,6 +1044,37 @@
+             structure\length := length(structure) - 1U
+             return: 1
+     ---
++    arena_name_to_ref_byte:
++        arena :@KernelArena
++        name :@KernelLmx
++        return: @byte
++        # the value of the TYPE word of a kept declaration: a word behind marks `@` is the Frame `@`[word], one Frame for each mark, the shape a path and a computed
++        # TYPE have; any other word, and bare `@`, `@@`, is its atom; 0 where memory is short
++        pointed:
++            bytes :@char (cast: (@char) name\storage)
++            marks :size_t 0U
++            while: marks < length(name) && bytes[marks] = '@'
++                marks := marks + 1U
++            if: marks = length(name)
++                marks := 0U
++            spelled :@KernelLmx name
++            if: marks != 0U
++                spelled := Names\arena_bytes_count\intern(arena bytes + marks length(name) - marks)
++            value :@byte Records\arena_description\fresh(arena Types\arena_to_ref_lmx\name(arena))
++            if: spelled = 0 || value = 0 || Names\arena_address_record\bind(arena value spelled) != 0
++                return: 0
++            while: marks != 0U
++                frame :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
++                if: frame = 0 || Names\arena_address_record\bind(arena frame Names\arena_bytes_count\intern(arena "@" 1U)) != 0
++                    return: 0
++                slots :@@ (cast: (@@) frame\storage)
++                slots[0] := value
++                if: Records\value\type_of(value) = Types\arena_to_ref_lmx\structure(arena)
++                    sys.changeParent((cast: (@KernelLmx) value) frame)
++                value := (cast: (@byte) frame)
++                marks := marks - 1U
++            return: value
++    ---
+     arena_value_name_negate:
+         arena :@KernelArena
+         value :@byte

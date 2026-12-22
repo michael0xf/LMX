@@ -2199,6 +2199,33 @@ Reader:
             state\open\mark := 1
             state\at := past
             return: 0
+        # a TYPE that is computed, `:type(sample)`, `:@a[1]`, `:@a\b[1]` (LMX_grammar :850; :345: «The complete head is preserved»): what stands behind the colon is
+        # read as one expression with the common grouping (:745: attached calls and indices bind before prefix @, prefix @ before the path), as the path `:@Calls\Host`
+        # is; the head is the Structure of the colon and that expression, which is evaluated where the TYPE is
+        computed:
+            text :@char state\text
+            past :size_t Reader\state_at_stop_to_size_t\computed_end(state at + 1U stop)
+            base :size_t at + 1U
+            while: base < stop && text[base] = '@'
+                base := base + 1U
+            if: past <= base || (past < stop && (text[past] = '(' || text[past] = '[' || text[past] = ':' || text[past] = '{' || text[past] = '\\' || text[past] = '.' || text[past] = '@'))
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE is not a plain word")
+            alone :@byte Reader\state_at_past_to_ref_byte\atom(state at at + 1U)
+            parts :@KernelLmx Graph\arena_parent_count\create(state\arena 0 2U)
+            if: alone = 0 || parts = 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            slots :@@ (cast: (@@) parts\storage)
+            slots[0] := (cast: (@) alone)
+            expression :@KernelLmx Reader\state_at_past_to_ref_lmx\path(state at + 1U past parts)
+            if: expression = 0
+                return: 1
+            slots[1] := (cast: (@) expression)
+            cell :@ReadList Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\body parts state\open\level + 1U)
+            if: cell = 0
+                return: 1
+            cell\declared := 1
+            state\at := past
+            return: 0
         # A colon glued to a word and spaced from the word before it: the single declaration `x :T tail`, as P0 writes it (the pair that Builder settles): the word before it stays
         # among the fields of the list, and the Frame the colon names, headed by the word `:T` as written, follows it with the tail of the line for its body; a comma ends it. T is a
         # plain word, or a run of @ before a plain word or alone (`:@Node`, `:@@byte`, `:@@`); where the word before it is no plain word that stands last by itself, or T is
@@ -2239,6 +2266,8 @@ Reader:
                 i := i + 1U
             while: i < past && text[i] != '@' && text[i] != '{'
                 i := i + 1U
+            if: i = past && past < stop && (text[past] = '(' || text[past] = '[')
+                return: computed()
             if: i < past || (past < stop && (text[past] = '(' || text[past] = '[' || text[past] = ':' || text[past] = '{'))
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE is not a plain word")
             # the TYPE may be a path: `:@Calls\Host`. The old reader names the Frame by the first word of the head and writes the steps as atoms in its body (a `\` atom, then the
@@ -2251,44 +2280,13 @@ Reader:
                 if: j < step
                     return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE is a path with an @ or a Mix mark in a step")
                 limit := step
-            if: limit < stop && (text[limit] = '(' || text[limit] = '[' || text[limit] = ':' || text[limit] = '{' || text[limit] = '\\' || text[limit] = '.' || text[limit] = '@')
+            if: limit < stop && (text[limit] = '(' || text[limit] = '[')
+                return: computed()
+            if: limit < stop && (text[limit] = ':' || text[limit] = '{' || text[limit] = '\\' || text[limit] = '.' || text[limit] = '@')
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE is a path that goes on in another form")
+            # a path is one expression, as a cast holds its TYPE (`(cast: (@Calls\Host) x)`: the Frame `\` of it)
             if: limit > past
-                # a TYPE path is ONE expression, as a cast holds its TYPE (`(cast: (@Calls\Host) x)`: the Frame `\` of it): the Frame of the declaration is
-                # headed by that Structure, read from the text of the path as a source of its own; no step is an atom of the body
-                size_t: tail := limit - at - 1U
-                typed :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch tail + 2U 1U))
-                if: typed = 0
-                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
-                Memory\destination_source_count\copy(typed, text + at + 1U, tail)
-                typed_document :@P0Document Reader\arena_source_count\read(state\arena typed tail)
-                if: typed_document = 0
-                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
-                if: typed_document\code != 0 || typed_document\root = 0 || length(typed_document\root) != 1U
-                    Document\document\close(typed_document)
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE path is no single expression")
-                typed_cells :@@ (cast: (@@) typed_document\root\storage)
-                path_expression :@KernelLmx (cast: (@KernelLmx) typed_cells[0])
-                Document\document\close(typed_document)
-                if: path_expression = 0
-                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE path is no single expression")
-                # the TYPE head is the Structure of the parts with the colon first, as a square TYPE's is (the colon, then the Structure the path reads as); the path
-                # expression is its second cell, the Frame `\` that a cast holds for the same TYPE
-                alone :@byte Reader\state_at_past_to_ref_byte\atom(state at at + 1U)
-                parts :@KernelLmx Graph\arena_parent_count\create(state\arena 0 2U)
-                if: alone = 0 || parts = 0
-                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
-                path_slots :@@ (cast: (@@) parts\storage)
-                path_slots[0] := (cast: (@) alone)
-                path_slots[1] := (cast: (@) path_expression)
-                if: Records\value\type_of((cast: (@byte) path_expression)) = Types\arena_to_ref_lmx\structure(state\arena)
-                    sys.changeParent(path_expression parts)
-                path_cell :@ReadList Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\body parts state\open\level + 1U)
-                if: path_cell = 0
-                    return: 1
-                path_cell\declared := 1
-                state\at := limit
-                return: 0
+                return: computed()
             # the Frame the colon names: its head is the word `:T`, its body what follows on the line
             head :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at past - at)
             if: head = 0
@@ -3032,6 +3030,30 @@ Reader:
                 return: at
             return: past
         # the end of the path glued at `at`: a name and the steps `\name` glued after it (LMX_grammar 4.2: «the path `Lib\T` leads to type `T`»); `at` where no name stands
+        # where a computed TYPE that begins at `at` ends (LMX_grammar :850: a requirement can come from a computed expression): its marks @, a name, then what
+        # is glued to it, a group, a square or a step of a path; `at` where no name stands after the marks
+        computed_end:
+            text :@char state\text
+            from :size_t at
+            while: from < stop && text[from] = '@'
+                from := from + 1U
+            end :size_t Reader\state_at_stop_to_size_t\name_end(state from stop)
+            if: end = from
+                return: at
+            while: end < stop
+                if: text[end] = '(' || text[end] = '['
+                    shut :size_t Reader\state_at_stop_to_size_t\closer(state end stop)
+                    if: shut >= stop
+                        break
+                    end := shut + 1U
+                    continue
+                if: text[end] != '\\'
+                    break
+                step :size_t Reader\state_at_stop_to_size_t\name_end(state end + 1U stop)
+                if: step = end + 1U
+                    break
+                end := step
+            return: end
         path_end:
             text :@char state\text
             end :size_t Reader\state_at_stop_to_size_t\name_end(state at stop)

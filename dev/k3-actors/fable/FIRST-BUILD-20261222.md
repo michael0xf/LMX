@@ -293,3 +293,39 @@ With it leave `sys.c\callback(entry payload)` (three kernel lines; the walk find
 `walk.lm2` :5122.
 
 The page I judge is the one of the tree after the removal.
+
+## Read ahead of the rehearsal (534ef9179, nothing run)
+
+Three more things keep item 5 open; items 1 and 7 are not touched by them.
+
+1. `tests/reader-own-reference.txt`, record `index_after_a_counted_step_is_not_written_yet` (`a\(i)b[0]`): the
+   expected text is `REFUSED 99 …`, the Reader's answer. The rule's text is the path of `a` and the composite
+   step of `(i)` and the Frame `b[` with `0`. It is the only record of the three references that names 99.
+2. Three rows of `tests/not-written.lm2` say that no sentence of the grammar was found. The sentences:
+   `html/LMX_grammar.en.md` :240 (a closing quote is followed by a field boundary) with the EBNF :1442-1445
+   (a quoted head), :150 and :148 (the bytes of a name), `docs/spec/OPERATOR_DEPTH.en.md` :65. By them part of
+   each row is a refusal by rule and no form to write.
+3. The translator's three rows of `refused:15` for a form not written (`type_word_input`, `shape_local`,
+   `pointer_other`): named on the page apart from the refusals by rule, the head of each test saying what the
+   rule gives.
+
+Accepted as read: the 15 rows of `tests/form-gate-judged.tsv`; the three `refused_no_*` tests
+(`html/LMX_semantics.en.md` :636); the five `test` rows of the acceptance table.
+
+For the page: the three of the author's 124 examples that are not read, by name.
+
+## The rehearsal's page (27efc9e53, on 79051d2d2; read only)
+
+No new open item. Four lines the page of the signature needs:
+
+1. Item 5 is not on the page: the lines of `parser_set`, `parser_stream`, `reader_check`, `parser_random` and the
+   translator's three tests of a form not written yet. «96 of 97 PASS» says only that the cases exited 0.
+2. `tools/lmx_dev/form_gate_wsl.sh` :126-128 with :213-214: a file of `src/` that the Reader refuses leaves the
+   gate green. Today both refusals are samples of the battery (`char@:`, row 2), so item 1 is not open by it;
+   the refusal of a file that must be clean is to be red.
+3. Two C texts of equal length (2004208 bytes) and different hashes for one kernel: generation 2 of the flat tree
+   (45d55b7b2301a25b) and the layout of `src/` (f8268267c2dfec59, the seed). The page says what differs.
+4. «1 not applicable» and «1 entries differ» are named.
+
+A bracket glued behind a closing quote is valid (Opus's ruling, agreed: `html/LMX_grammar.en.md` :1398-1404,
+:501); :240 refuses a glued word and a glued quote.

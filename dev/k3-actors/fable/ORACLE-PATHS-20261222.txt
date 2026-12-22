@@ -108,12 +108,13 @@ tests/parser/current/t233_g04_address_compact.lmxstructure fields=1
       frame head="\" body=structure fields=2
         atom "D"
         atom "field"
-== 258 49 208 0 0 0 0 0 0
+== 258 49 254 0 0 0 0 0 0
 tests/parser/current/t236_g09_path_index_base.lmxstructure fields=1
   frame head="p" body=structure fields=3
     atom ":"
     frame head="\" body=structure fields=2
-      atom "@a"
+      frame head="@" body=structure fields=1
+        atom "a"
       frame head="b[" body=structure fields=1
         atom "1"
     atom "x"

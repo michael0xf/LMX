@@ -536,3 +536,27 @@ name is resolved, the matrix operator template reads the operation arguments»),
 the list after `op:` and the settings after `;`; a list is written with spaces between its cells, which reads back
 as the same cells), `tests/pair.lm2` for the proof of the pair, and the walk, which has nothing to compile here
 until the common template method exists: a note, «a matrix operation with arguments».
+
+## 10. A TYPE that begins with `@` and is a path or an indexed item (22 December, on Opus's question)
+
+One shape, the common parser's, the same behind a declaration's colon and in a cast group:
+
+| source | graph |
+| --- | --- |
+| `entry :@Calls\Host` | `\` of the Frame `@`[`Calls`] and `Host` (accepted own `decl_type_path_is_cast_shaped`) |
+| `p :@a\b[1] x` | `\` of the Frame `@`[`a`] and the Frame `b[`[`1`] |
+| `p :@a[1] x` | the Frame `@` of one child, the Frame `a[`[`1`] |
+
+The sentences: `G:745` (indices bind before prefix `@`, prefix `@` before path `\`); the EBNF `G:1576-1577`
+(a path step and an index are suffixes «attached to the preceding source item») and `G:1442-1444` (no path among
+the bases of a head); the EBNF comment `G:1456-1457` («Each nested region uses the common parser»); the author,
+1 December: one type form at any place. `G:913` («The prefixes and the base form a single head») speaks of the base
+TYPE of 5.2; the composite of `:@(P)Model` is that head. What 4.2 says of `item :@(N)Lib\T` is the meaning of the
+value in a TYPE position, read by the consumer: the prefixes on the first item are those of the TYPE the path
+leads to. **D**: the walk cites that sentence where it reads so.
+
+Left for after the judged tree: a bare `@Word` behind the colon is the one name `atom "@Word"` (five records),
+and before a path step it is the Frame; by the same rule the bare one should end as the Frame.
+
+A quoted text takes no postfix `@` (`G:1116`); after a closing quote `(`, `[` and `:` stand, a glued word, a glued
+quote and a suffix sign are refused (`G:240`).

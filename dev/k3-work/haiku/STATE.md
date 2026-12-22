@@ -9,3 +9,8 @@ Held in my folder, not on the kernel tree:
 Not started: the cut of P0 (77 methods of source_document.lm2, fields.lm2, parser.lm2, the ten records of layout.lm2; the group Document keeps the seven), after the compaction, from FILE-TO-COMPONENT-20261221.md.
 
 Scratch: the trees and run folders of mine in the VM are removed; the trees of other agents (k3-root-canon, h31, h32) are not mine.
+
+## P0 cut (WIP, from main 301a07c66)
+- Step 0 done: 10 files of kernel-3 that main has deleted from the folder; kept tests/p0_colon.lm2 and tests/parser_parallel.lm2 (the first removal form was blocked by the safety check; the suggested rewrite with ${F:?} ran).
+- Step 1 done: P0-CUT.md (script: ps10/p0cut_list.py in scratch): 87 leaves = 7 stay, 76 leave, 4 portions (parse_begin, parse_append, parse_continue, stream_wait_place); trace says 84 methods and 77 leaves, to reconcile.
+- Next: step 2 (methods nobody calls, in groups of about ten, by fast_check with kernel_lines and reader_check).

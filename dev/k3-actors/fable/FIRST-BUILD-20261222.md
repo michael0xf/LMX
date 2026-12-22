@@ -353,3 +353,21 @@ checks nothing automatically» speak of the code that runs. The table decides, n
 translator asks it for the route from the actual's TYPE to the input's TYPE; where the answer is known when the
 call is compiled and there is none, the call is refused. Nothing more is owed by L2: no `satisfies` of used
 fields, no check of a value.
+
+## The cycle on aea8493ad was not green (page dev/k3-work/opus/daily-aea8493ad-not-green.md, 0b4387cf2)
+
+Red by one thing: the gate found a ceiling (row 6) in `tests/parser_random.lm2`, a table of 64 forms. All the
+lines I asked for are on the page: `reader_check` by reference (set 1081: 881 equal, 193 refused as expected,
+7 not written yet, 0 not compared, 0 wrong; stream 149: 121 / 27 / 1 / 0 / 0; own 270: 224 / 46 / 0 / 0 / 0),
+`parser_random` (17 families, 0 mismatches), `doc_examples` 124 of 124, the site 461 of 461, the three tests of
+exit 15 by name, executor_watchdog by name, the two C texts (75 lines, the order of the files).
+
+For the same commit:
+1. The eight records still not written (562, 416, 425, 267, stream 70, 558, 765, 768) hold the rule's text;
+   then they may stay «not written yet» on the judged page.
+2. `parser_random`: «3» of code 99 against «4» of the form «an @ glued on both sides»; that form is a refusal
+   by rule (R7), so the generator expects it or does not draw it.
+3. «a Mix mark outside a string, printer gives no text … 28» gets its reason (Mix is a superstructure).
+
+765 `x: x@y` = `REFUSED 18 1:6`; 768 `a\@b` refused at 1:3 with the code of `a\ b`. Helper's tree of 562: lines 2
+and 3 are one field each, the root has 10 fields.

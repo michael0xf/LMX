@@ -62,6 +62,34 @@ and the five other scripts take their own row from the file and hold no switch. 
 The two `-D` switches leave the row when the text itself carries them under the platform's branch. Proof: the C byte for
 byte, the seed reproducing both files. No `seed/<target>/`.
 
+## The thread-local places under Windows (a step of its own; after step 1, before step 3)
+
+`l1_receivers.lm2` (`tls_unit_text`, `tls_runtime`) prints one of two forms chosen by `-DLMX_USE_PTHREAD_TLS`; the
+second (`__thread`, `__declspec(thread)` for `_MSC_VER`) serves no compiler of the project. New shape, one text:
+
+```c
+#if defined(_WIN32)
+/* LmThreadState; a slot made once; the block made at a thread's first use and freed at the thread's end */
+static DWORD lm_tls_key; static volatile LONG lm_tls_once;          /* 0 none, 1 being made, 2 made */
+static void WINAPI lm_tls_end(void *block) { free(block); }
+/* lm_tls_state: InterlockedCompareExchange 0->1, FlsAlloc(lm_tls_end), 2; others wait by Sleep(0); FlsGetValue,
+   malloc and FlsSetValue as the POSIX function does; LMX_TLS_RELEASE: FlsSetValue(0) and free */
+#else
+/* the pthread text of today, unchanged */
+#endif
+```
+
+- `FlsAlloc`, not `TlsAlloc`: it takes a function called at the thread's end, as `pthread_key_create` takes `free`; a
+  `TlsAlloc` slot has none and a thread that does not release would leak. The kernel makes no fibers, so per fiber is
+  per thread. (`InitOnceExecuteOnce` is not declared by TinyCC's Windows headers; `FlsAlloc`,
+  `InterlockedCompareExchange` are.)
+- `__thread`, `_MSC_VER`, `LMX_THREAD_LOCAL` and the switch leave; the scripts stop passing it with `lmx.build`
+  (step 2), and pass it harmlessly until then.
+- Proof: with the switch, the old `lmx.c` and without it the new one are the same after `-E` on Linux; the cross
+  compiler takes the whole `lmx.c` with `-c` and no `-D__thread=`; generations, acceptance.
+- Not settled by this: at link on Windows the `__atomic_*` calls need their definitions (no libatomic there); that is
+  for the check build.
+
 ## Step 3 and after
 
 `<dirent.h>` (`platform.lm2:4`) and «an absolute path begins with `/`» (`l1_platform.lm2:65`) move into their `os:`

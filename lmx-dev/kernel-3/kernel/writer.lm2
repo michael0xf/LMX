@@ -820,6 +820,12 @@ Writer:
                 # a skip is an empty cell between two separators (LMX_grammar: repeated separators preserve a skipped position, a leading separator skips the
                 # first): the separators of the form stand where they are. Where none follows, at the end of a form or after a sign that waits, and where the
                 # cells of the form stand one by a line, this comma is the separator that makes it
+                # between two cells N skips stand between N+1 separators, and a new line is none: where the cell before stands on its own line with no
+                # comma after it (the root, the cells below a head), the first skip of a run writes the separator that ends that cell too
+                if: (form\role = Writer\role\document || (form\flags & Writer\flag\below) != 0) && (form\flags & Writer\flag\lines) = 0 && form\written > 1U
+                    before_cells :@@ (cast: (@@) form\node\storage)
+                    if: Printer\arena_place\field(state\page\arena before_cells + (form\written - 2U)) != Printer\field\skip
+                        Printer\state_word\write(state\page ",")
                 if: Writer\state_form_to_int\last(state form) != 0 || form\role = Writer\role\document || (form\flags & (Writer\flag\lines | Writer\flag\below)) != 0
                     Printer\state_word\write(state\page ",")
                 return

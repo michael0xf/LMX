@@ -344,7 +344,7 @@ Found by Coder's first Windows run (`dev/k3-work/coder/WINDOWS-FIRST-RUN-2026122
 `a :ldouble 0.1` the emitter receives the translating machine's long double, named `a`; `h :ldouble 0x1.8p+2` is
 printed `6.0L`; the Windows tool writes `1.8446744073709552e+019L` for `18446744073709551616.0L`.
 
-**The decision (D).** The reception of a numeral into a typed place does not replace the numeral's record. The
+**WITHDRAWN the same day (see «The decision as it stands» below).** My first shape: the reception of a numeral into a typed place does not replace the numeral's record. The
 declaration keeps its value field as the Reader built it (the atom named by its spelling, with the numeral's own
 record); the destination's value record of `html/LMX_semantics.en.md` :197 is made from it where the place is made:
 by the C compiler for a native local, by the builder on the running machine for a place of the running graph. Three
@@ -371,3 +371,36 @@ can be read, the table of the signs in it; then the stub's fromLmx reads the tex
 builds replaces what the commands built, while the process has one thread. The author's sequence:
 `LMX_blog/2026-12-20-kernel-graph-built-by-commands.md` :6. **D**: the imprint is a property of the product, not an
 option of a recipe.
+
+### The decision as it stands (Coder's narrow shape, agreed)
+
+My first shape went beyond the author's text: `html/LMX_semantics.en.md` :185 gives a settled place its value
+(«A directly named leaf `x` with record `{int 4}`»), :197 says the builder «creates the destination's value record»,
+and formatting is never kept (the author, 7 December). toLmx owes the value's canonical spelling, not the numeral.
+
+What stands: it is the walk's existing rule, a declaration whose value is not known when the graph is built stays
+as written. In a graph built to be translated, the value of a place whose TYPE has the target's representation
+(`ldouble`, `long`, `ulong`) is not known, so that declaration is the kept Frame and the emitter prints the numeral
+beside the place's TYPE. Conditions: the class is named by its property in `types`; the builder is told by its
+caller whether it builds a text for any machine (the tool) or the graph of this machine (the stub's start, where
+everything settles, :197 in full) (**D**); such a kept declaration in the imprint's part is «not written yet».
+
+`float` and `double` stay settled, so their text comes from a machine value, and it is the same on every machine
+only by digits made with integer arithmetic from the value's bits. So that printer IS needed for the C text; my
+«(b) is not needed» is withdrawn. One printer in `numbers`, used by the emitter and by toLmx.
+
+### The decision, final (after Opus's hole: the walk answers 15 at a read of a kept graph field)
+
+Both shapes above are withdrawn. The author asks that a text written on one machine compile and run right on
+another (`LMX_blog/2026-12-20-kernel-graph-built-by-commands.md` :28; introduction :27); he does not ask that every
+machine write the same text. That demand was mine, and it alone produced the kept declarations and the builder's
+input. No declaration is kept for its TYPE; the builder settles as `html/LMX_semantics.en.md` :197 says.
+
+What is left is printing: the floating TYPE told by the TYPE; one printer of a machine floating value by integer
+arithmetic in `numbers` (no host `printf`); for `ldouble` the digits that read back to the same value at the widest
+long double the kernel knows (64 bits of mantissa), whatever machine prints; the held bytes never more than
+`sizeof`. A property, said and not mended: an `ldouble` constant of a carried text was read at the precision of the
+machine that wrote the text. `long` and `ulong` need nothing; the «wider line» is a note, since every carried text
+is written on WSL.
+
+A lesson for me: before a shape, ask which sentence demands the property it serves.

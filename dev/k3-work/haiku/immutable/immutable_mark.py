@@ -27,18 +27,28 @@ MARK = 'immutable:'
 
 
 def quote_open(line):
-    """True when the line leaves a quoted text open (an odd number of unescaped quotes)."""
-    n = 0
-    esc = False
-    for ch in line:
-        if esc:
-            esc = False
-            continue
-        if ch == '\\':
-            esc = True
+    """True when the line leaves a quoted text open: a quote written as a character ('"') and a quote in a comment are none (opus)."""
+    inside = False
+    i = 0
+    while i < len(line):
+        ch = line[i]
+        if inside:
+            if ch == '\\':
+                i += 2
+                continue
+            if ch == '"':
+                inside = False
+        elif ch == "'":
+            end = i + 2 if line[i + 1:i + 2] != '\\' else i + 3
+            if line[end:end + 1] == "'":
+                i = end + 1
+                continue
         elif ch == '"':
-            n += 1
-    return n % 2 == 1
+            inside = True
+        elif ch == '#' and (i == 0 or line[i - 1].isspace()):
+            return False
+        i += 1
+    return inside
 
 
 def is_item(line):

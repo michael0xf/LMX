@@ -2086,13 +2086,7 @@ Reader:
                     while: held\kind = Reader\kind\body && held\line = first_line
                         held\line := state\line
                         held := held\below
-                # a mark inside the text is not written yet (the marks of a string, LMX_grammar 2.8.3), and a quoted text glued to what follows it is refused as the others are
-                # a mark of a text on one line is read below, by the marks of a string; a mark of a text over several lines is not written yet
-                size_t: k := at + run
-                while: after > stop && k + run < after
-                    if: text[k] = '{'
-                        return: Reader\state_code_at_message\refuse(state 99 k "form not written yet: a mark inside a quoted text over several lines")
-                    k := k + 1U
+                # the marks of the text are those of its value, whatever lines it stands on (LMX_grammar 2.8.3); a quoted text glued to what follows it is refused as the others are
                 # a word glued after the closing run is a missing separator (code 18)
                 if: after < closing_stop && Text\value\is_word_byte(text[after]) != 0
                     return: Reader\state_code_at_message\refuse(state 18 after "missing separator")
@@ -2101,9 +2095,7 @@ Reader:
                 if: Reader\state_quoted_value_to_int\triple(state at after run quote) != 0
                     return: 1
                 state\at := after
-                if: after > stop
-                    return: 0
-                return: Reader\state_at_past_to_int\marks(state at after)
+                return: 0
             past :size_t open + 1U
             if: quote = '`'
                 # the name closes at the first backtick that is not doubled: a doubled internal backtick is two characters of the name (LMX_grammar 2.x, Exact names:
@@ -2313,7 +2305,10 @@ Reader:
                 value[made] := c
                 made := made + 1U
                 i := i + 1U
-            return: Reader\state_value_size_mask_to_int\written(state value made 0)
+            if: Reader\state_value_size_mask_to_int\written(state value made 0) != 0
+                return: 1
+            # the marks of the text are those of the value the atom holds
+            return: Reader\state_value_size_mask_to_int\marks(state value made 0)
     ---
     state_value_size_mask_to_int:
         state :@ReadState
@@ -2805,25 +2800,17 @@ Reader:
         state :@ReadState
         size_t: at past
         return: int
-        # The marks of the string whose token stands from `at` to `past` (its quotes included), as the old reader finds them (html/LMX_grammar.en.md#mix-overlay, "2.8.3 Marks inside
+        # The marks of the string whose token stands from `at` to `past` (its quotes included, one on each side), as the old reader finds them (html/LMX_grammar.en.md#mix-overlay, "2.8.3 Marks inside
         # strings"): a { that finds no } is text and from then on the strings, characters, names and comments inside the text are passed whole; each other { starts a mark that ends
         # at its balancing }, the strings, characters, names, comments, blocks and inner marks inside it passed whole; the mark is read, and the text goes on after its }
         marks:
             text :@char state\text
             # the marks of the VALUE of the string (LMX_grammar 2.8.3; the graph holds the value): an ordinary string's value is its text with the C99 escapes
-            # expanded, where a malformed escape such as `\{` keeps its backslash; a triple text's value is its text as written. A mark is found there and counted there
-            size_t: start := at
-            if: text[start] = 'L'
-                start := start + 1U
-            size_t: run := 0U
-            while: start + run < past && text[start + run] = '"'
-                run := run + 1U
-            int: raw := 0
-            if: run >= 3U
-                raw := 1
-            else:
-                run := 1U
-            size_t: body := start + run, body_end := past - run
+            # expanded, where a malformed escape such as `\{` keeps its backslash (a text of three or more quotes reads its marks as it writes its value). A mark is found
+            # there and counted there. The body stands between the quotes, after the L of a wide literal
+            size_t: body := at + 1U, body_end := past - 1U
+            if: text[at] = 'L'
+                body := at + 2U
             value :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch past - at + 1U 1U))
             if: value = 0
                 return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
@@ -2839,7 +2826,7 @@ Reader:
                 bad_mask[clear] := 0
                 clear := clear + 1U
             while: j < body_end
-                if: raw != 0 || text[j] != '\\'
+                if: text[j] != '\\'
                     value[made] := text[j]
                     made := made + 1U
                     j := j + 1U

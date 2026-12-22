@@ -5549,7 +5549,10 @@ Walk:
             state\path_cell := cell
             state\graph_type := 0
             state\graph_text := type_text
+            state\graph_soft := 1
+            state\want_cell := cell
             written :int Walk\state_slot_text_to_int\graph_place(state 0 text)
+            state\graph_soft := 0
             state\path_owner := 0
             state\path_cell := 0
             LowerOut\text_to_int\release(type_text)
@@ -5719,7 +5722,11 @@ Walk:
                         state\heads_serial := state\heads_serial + 1U
                         held_serial :size_t state\heads_serial
                         held_cell :@@ state\want_cell
-                        if: LowerOut\text_word_to_int\add(state\heads "    lm_h") != 0 || LowerOut\text_number_to_int\write(state\heads held_serial) != 0 || LowerOut\text_word_to_int\add(state\heads " :") != 0 || LowerOut\text_bytes_count_to_int\add(state\heads held_text\bytes held_text\used) != 0 || LowerOut\text_char_to_int\put(state\heads ' ') != 0
+                        line_text :@LowerText LowerOut\to_ref_text\new()
+                        value_text :@LowerText LowerOut\to_ref_text\new()
+                        if: line_text = 0 || value_text = 0
+                            return: 2
+                        if: LowerOut\text_word_to_int\add(line_text "    lm_h") != 0 || LowerOut\text_number_to_int\write(line_text held_serial) != 0 || LowerOut\text_word_to_int\add(line_text " :") != 0 || LowerOut\text_bytes_count_to_int\add(line_text held_text\bytes held_text\used) != 0 || LowerOut\text_char_to_int\put(line_text ' ') != 0
                             LowerOut\text_to_int\release(held_text)
                             return: 2
                         LowerOut\text_to_int\release(held_text)
@@ -5731,17 +5738,19 @@ Walk:
                         kept_called :@KernelLmx state\callee
                         state\bind_callee := 0
                         state\path_owner := above
-                        held_value :int Walk\state_slot_text_to_int\graph_input(state := state, slot := 0, text := state\heads)
+                        held_value :int Walk\state_slot_text_to_int\graph_input(state := state, slot := 0, text := value_text)
                         state\bind_callee := kept_callee
                         state\callee := kept_called
                         state\path_owner := 0
                         if: held_value = -1
                             state\want_cell := held_cell
-                            held_value := Walk\state_slot_text_to_int\initial(state := state, slot := 0, text := state\heads)
+                            held_value := Walk\state_slot_text_to_int\initial(state := state, slot := 0, text := value_text)
                         if: held_value != 0
                             return: held_value
-                        if: LowerOut\text_char_to_int\put(state\heads '\n') != 0
+                        if: LowerOut\text_bytes_count_to_int\add(state\heads line_text\bytes line_text\used) != 0 || LowerOut\text_bytes_count_to_int\add(state\heads value_text\bytes value_text\used) != 0 || LowerOut\text_char_to_int\put(state\heads '\n') != 0
                             return: 2
+                        LowerOut\text_to_int\release(line_text)
+                        LowerOut\text_to_int\release(value_text)
                         if: LowerOut\text_word_to_int\add(text "@lm_h") != 0 || LowerOut\text_number_to_int\write(text held_serial) != 0
                             return: 2
                         passed := passed + 1U
@@ -5865,11 +5874,39 @@ Walk:
                 if: written_type = 1
                     return: 2
                 return: Walk\state_form_to_int\note(state "graph_place_type")
+            # the read of an input that a call leaves out stands against a local that holds the declared value, made at the head of the method (the Thread may have no program graph)
+            soft :int state\graph_soft
+            state\graph_soft := 0
+            declared_serial :size_t 0U
+            if: soft != 0
+                if: state\heads = 0
+                    state\heads := LowerOut\to_ref_text\new()
+                if: state\heads = 0
+                    return: 2
+                state\heads_serial := state\heads_serial + 1U
+                declared_serial := state\heads_serial
+                if: LowerOut\text_word_to_int\add(state\heads "    lm_d") != 0 || LowerOut\text_number_to_int\write(state\heads declared_serial) != 0 || LowerOut\text_word_to_int\add(state\heads " :") != 0 || LowerOut\text_bytes_count_to_int\add(state\heads element_text\bytes element_text\used) != 0 || LowerOut\text_char_to_int\put(state\heads ' ') != 0
+                    return: 2
+                declared_value :int Walk\state_slot_text_to_int\initial(state := state, slot := 0, text := state\heads)
+                if: declared_value != 0
+                    return: declared_value
+                if: LowerOut\text_char_to_int\put(state\heads '\n') != 0
+                    return: 2
+                read_call := Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_input_to_ref")
+            choose_call :@KernelLmx 0
+            if: soft != 0
+                choose_call := Walk\state_text_text_to_ref_lmx\library(state "Records" "place_declared_to_ref")
+                if: read_call = 0 || choose_call = 0
+                    return: Walk\state_form_to_int\note(state "graph_place_read")
             # the record of the place, read as its TYPE
             if: LowerOut\text_word_to_int\add(text "((cast: (@") != 0 || LowerOut\text_bytes_count_to_int\add(text element_text\bytes element_text\used) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0
                 LowerOut\text_to_int\release(element_text)
                 return: 2
             LowerOut\text_to_int\release(element_text)
+            if: soft != 0
+                state\callee := choose_call
+                if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+                    return: 2
             level :size_t 0U
             while: level < depth
                 state\callee := read_call
@@ -5909,6 +5946,8 @@ Walk:
                     if: LowerOut\text_word_to_int\add(text ", ") != 0
                         return: 2
                 step := step + 1U
+            if: soft != 0 && (LowerOut\text_word_to_int\add(text ", (cast: (@) @lm_d") != 0 || LowerOut\text_number_to_int\write(text declared_serial) != 0 || LowerOut\text_word_to_int\add(text "))") != 0)
+                return: 2
             if: LowerOut\text_word_to_int\add(text "))@") != 0
                 return: 2
             return: 0

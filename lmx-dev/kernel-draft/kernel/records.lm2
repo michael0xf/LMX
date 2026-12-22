@@ -196,6 +196,28 @@ Records:
             fields :@@ (cast: (@@) owner\storage)
             return: fields[index]
         ---
+    # the read of a place for an input that a call leaves out: nothing where the Thread has no program graph (the input then has its declared value: «Without an active owner ordinary declaration sources
+    # and binding rules apply», LMX_semantics.en.md:1608); a graph that holds no such place is the loud refusal as for a read by path
+    owner_index_input_to_ref:
+        owner :@KernelLmx
+        index :size_t
+        method :@char
+        input :@char
+        return: @
+        read:
+            if: owner = 0
+                return: 0
+            return: Records\owner_index_method_input_to_ref\read(owner index method input)
+    ---
+    # the place that was read, or where none was, the one that holds the declared value
+    place_declared_to_ref:
+        @: place declared
+        return: @
+        chosen:
+            if: place = 0
+                return: declared
+            return: place
+    ---
     arena_description:
         arena :@KernelArena
         description :@KernelLmx

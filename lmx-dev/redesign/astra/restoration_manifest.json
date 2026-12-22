@@ -2593,7 +2593,7 @@
       "target": "lmx-dev/kernel-3/tests/parser-set-reference.txt",
       "sourceSha256": "61e103cfeb76105a9758c19e49e74c7cccc5b84a140fc3119de03ea8512eff32",
       "action": "copied_for_migration",
-      "activeSha256": "8687c3db1dab630fd24ce56033410477ace1fd7927c55ad866e7923cfe4a798c",
+      "activeSha256": "e7f46881070b0e150b9c4695c0b9914e50d1749b4e67dea790e7e29858b2c196",
       "activeDiffersFromArchive": true
     },
     {
@@ -2681,7 +2681,7 @@
       "target": "lmx-dev/kernel-3/tests/printer-sources.txt",
       "sourceSha256": "c9506cfc92d1f356be62e677d3ac26dc414d960c04c56a3165210e53c91adcec",
       "action": "copied_for_migration",
-      "activeSha256": "3f74045482004d8804351e8760b4c001c333c8594ceb40505eea736805b8598c",
+      "activeSha256": "37b33435e7a0c32a1d08514bfdf225bd833acf8cacbe8862ef073a3275d30ef1",
       "activeDiffersFromArchive": false
     },
     {
@@ -3745,7 +3745,7 @@
       "target": "lmx-dev/kernel-draft/tests/parser-set-reference.txt",
       "sourceSha256": "61e103cfeb76105a9758c19e49e74c7cccc5b84a140fc3119de03ea8512eff32",
       "action": "copied_for_migration",
-      "activeSha256": "8687c3db1dab630fd24ce56033410477ace1fd7927c55ad866e7923cfe4a798c",
+      "activeSha256": "e7f46881070b0e150b9c4695c0b9914e50d1749b4e67dea790e7e29858b2c196",
       "activeDiffersFromArchive": true
     },
     {
@@ -3841,7 +3841,7 @@
       "target": "lmx-dev/kernel-draft/tests/printer-sources.txt",
       "sourceSha256": "c9506cfc92d1f356be62e677d3ac26dc414d960c04c56a3165210e53c91adcec",
       "action": "copied_for_migration",
-      "activeSha256": "3f74045482004d8804351e8760b4c001c333c8594ceb40505eea736805b8598c",
+      "activeSha256": "37b33435e7a0c32a1d08514bfdf225bd833acf8cacbe8862ef073a3275d30ef1",
       "activeDiffersFromArchive": false
     },
     {
@@ -5001,7 +5001,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/parser-set-reference.txt",
       "sourceSha256": "61e103cfeb76105a9758c19e49e74c7cccc5b84a140fc3119de03ea8512eff32",
       "action": "copied_for_migration",
-      "activeSha256": "8687c3db1dab630fd24ce56033410477ace1fd7927c55ad866e7923cfe4a798c",
+      "activeSha256": "e7f46881070b0e150b9c4695c0b9914e50d1749b4e67dea790e7e29858b2c196",
       "activeDiffersFromArchive": true
     },
     {
@@ -5097,7 +5097,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/printer-sources.txt",
       "sourceSha256": "c9506cfc92d1f356be62e677d3ac26dc414d960c04c56a3165210e53c91adcec",
       "action": "copied_for_migration",
-      "activeSha256": "3f74045482004d8804351e8760b4c001c333c8594ceb40505eea736805b8598c",
+      "activeSha256": "37b33435e7a0c32a1d08514bfdf225bd833acf8cacbe8862ef073a3275d30ef1",
       "activeDiffersFromArchive": false
     },
     {

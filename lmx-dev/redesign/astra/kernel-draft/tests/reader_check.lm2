@@ -99,10 +99,8 @@ ReaderCheck:
                     Platform\text\line(path)
                     return: 5
                 expected :@char (reference + cursor + path_bytes)
-                # every record gets a verdict: a case the reader does not read (mode 2) is 5, not read; a listed record is not compared; any other difference is wrong
-                answer :int 5
-                if: mode != 2U
-                    answer := ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size 0 0 expected expected_bytes (wrong < 400U || operations < 6U))
+                # every record is read whole, the mode of the case aside: the Reader reads a source whole, and a split case (mode 2) has the graph of the whole source (22 December)
+                answer :int ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size 0 0 expected expected_bytes (wrong < 400U || operations < 6U))
                 listed :int ReaderCheck\on_list\scan(listing listing_count "set" record path path_bytes)
                 answer := ReaderCheck\verdict\decide(answer listed)
                 if: answer = 0
@@ -200,8 +198,7 @@ ReaderCheck:
                     return: 4
                 size :size_t from_bytes_to\unescaped(reference + next, source_bytes, source)
                 source[size] := 0
-                answer :int 5
-                answer := ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size (cast: (int) comments) exactness reference + next + source_bytes tree_bytes (wrong < 400U || operations < 6U))
+                answer :int ReaderCheck\source_size_comments_exact_expected_bytes_show\read(source size (cast: (int) comments) exactness reference + next + source_bytes tree_bytes (wrong < 400U || operations < 6U))
                 name_bytes :size_t (space - (at + 3U))
                 listed :int ReaderCheck\on_list\scan(listing listing_count title found reference + at + 3U name_bytes)
                 answer := ReaderCheck\verdict\decide(answer listed)
@@ -342,10 +339,6 @@ ReaderCheck:
         # says leaves the list (4); a list that names another case, and every other difference, is wrong (2)
         decide:
             if: listed = 2
-                return: 2
-            if: answer = 5 && listed = 1
-                return: 3
-            if: answer = 5
                 return: 2
             if: listed = 1 && answer = 2
                 return: 3

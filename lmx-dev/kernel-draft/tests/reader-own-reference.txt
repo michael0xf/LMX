@@ -1476,3 +1476,29 @@ structure fields=1
     atom "x"
     atom ":"
     atom "y"
+== colon_after_a_number_is_an_atom 11 113 0
+f(a, -1:2)
+structure fields=1
+  frame head="f" body=structure fields=4
+    atom "a"
+    atom "-1"
+    atom ":"
+    atom "2"
+== spaced_colon_with_no_question_is_an_atom 6 52 0
+x : y
+structure fields=3
+  atom "x"
+  atom ":"
+  atom "y"
+== two_dots_after_indentation_are_two_atoms 22 150 0
+a:
+    . . sub(reset)
+structure fields=1
+  frame head="a" body=structure fields=3
+    atom "."
+    atom "."
+    frame head="sub" body=structure fields=1
+      atom "reset"
+== colon_of_a_conditional_is_not_glued 9 65 0
+a ? 1: 2
+REFUSED 207 1:6 a question mark needs its own colon, both spaced

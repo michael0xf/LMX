@@ -132,6 +132,16 @@ Platform:
     # count bytes written as the file folder/name, through a temporary file beside it that takes its place;
     # 0 written, 1 where anything fails. `name` is a KernelLmx char Array: its bytes sit at name\storage,
     # length(name) of them, with no closing zero. The separator is the chosen branch's own.
+    # the one end of a method whose local place finds no memory in the arena of its Thread: it says so and ends the process;
+    # not written yet: a Thread ends alone on its memory
+    no_local_memory:
+        return: int
+        end:
+            c.fputs("lmx: the arena of this Thread cannot give a local place its memory\n" c.stderr)
+            c.abort()
+            return: 1
+        ---
+    ---
     folder_name_bytes_count:
         @char: folder
         name :@KernelLmx

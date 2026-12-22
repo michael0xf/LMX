@@ -2,11 +2,15 @@ ArrayCommitCheck:
     import: @layout
     return: int
     run:
-        arena :@KernelArena Message\chunk_size\open(4096U)
+        # the canonical arena of the TYPEs, which `collect` never collects, and a working arena over it, which it does
+        canonical :@KernelArena Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 1
+        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
         if: arena = 0
             return: 1
         outcome :int ArrayCommitCheck\arena_to_int\check(arena)
-        if: Ownership\arena\release(arena) != 0
+        if: Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
             return: 2
         return: outcome
     ---

@@ -1110,6 +1110,19 @@ Builder:
             if: Records\value\type_of((cast: (@byte) place@)) != Types\arena_to_ref_lmx\structure(arena)
                 return: 0
             name :@KernelLmx Names\arena_slot\lookup(arena place)
+            return: Builder\arena_place_named_declared_to_ref_lmx\head(arena place name declared)
+    ---
+    # the reader above for a place whose name the caller has looked up already: name is Names\arena_slot\lookup(arena place), and the
+    # name is not looked up a second time (the printer's field has it); the rest is the reader above, unchanged
+    arena_place_named_declared_to_ref_lmx:
+        arena :@KernelArena
+        place :@@
+        name :@KernelLmx
+        declared :@@KernelLmx
+        return: @KernelLmx
+        head:
+            if: Records\value\type_of((cast: (@byte) place@)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
             if: name = 0 || length(name) = 0U || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
                 return: 0
             first :char ((cast: (@char) name\storage))@

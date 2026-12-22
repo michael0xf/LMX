@@ -28,9 +28,21 @@ touch "$RES"
 result() { # row col verdict detail
     printf '%s|%s|%s|%s\n' "$1" "$2" "$3" "$(printf '%s' "$4" | tr '|\t\r\n' '    ' | cut -c1-220)" >> "$RES"
 }
+memwait() { # a translation waits while free memory is below 1500 MiB (the rule of the machine); at most 40 polls of 20 s
+    local n=0 f
+    while :; do
+        # stdin is the manifest of the loop: the child must not read it (it would take the rest of the rows)
+        f=$(powershell.exe -NoProfile -Command '[int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1024)' < /dev/null 2>/dev/null | tr -d '\r' | tail -n 1)
+        case "$f" in ''|*[!0-9]*) return 0 ;; esac
+        [ "$f" -ge 1500 ] && return 0
+        n=$((n+1)); [ $n -gt 40 ] && return 1
+        sleep 20
+    done
+}
 tail -n +2 "$MAN" | while IFS='|' read -r row col exp file state; do
     if [ -n "$RESUME" ] && grep -q "^${row}|${col}|" "$RES"; then continue; fi
     if [ "$state" != RUN ]; then result "$row" "$col" NA "not allowed by the books in this column"; continue; fi
+    memwait || continue
     W="$OUT/${row}_${col}"
     rm -rf "$W"; mkdir -p "$W/product"
     if ! sh "$PREP" "$CK/lmx-dev/kernel-3" "$W/sources" "$CELLS/$file" 'Cell\run' > "$W/prep.out" 2>&1; then

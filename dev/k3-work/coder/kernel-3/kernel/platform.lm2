@@ -1,0 +1,385 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<limits.h>"
+include: "<dirent.h>"
+os:
+    win:
+        include: "<windows.h>"
+        include: "<direct.h>"
+    default:
+        include: "<pthread.h>"
+        include: "<sched.h>"
+        include: "<time.h>"
+        include: "<unistd.h>"
+
+Platform:
+    import: @layout
+    text:
+        text :@char
+        line:
+            c.puts(text)
+        abort:
+            c.fputs(text c.stderr)
+            c.fflush(c.NULL)
+            c.abort()
+        ---
+    text_count:
+        text :@char
+        count :size_t
+        line:
+            if: count != 0U
+                Platform\stream_bytes_count\write(c.stdout text count)
+            c.putchar('\n')
+        ---
+    text_code:
+        text :@char
+        code :int
+        line:
+            c.printf("%s %d\n" text code)
+        ---
+    code:
+        code :int
+        exit:
+            c.exit(code)
+        ---
+    name:
+        name :@char
+        return: @char
+        environment:
+            return: c.getenv(name)
+        ---
+    uint:
+        return: uint
+        maximum:
+            return: (cast: (uint) c.UINT_MAX)
+        ---
+    path_mode:
+        @char: path mode
+        return: @
+        open:
+            return: c.fopen(path mode)
+        ---
+    stream:
+        stream :@
+        close:
+            c.fclose(stream)
+        rewind:
+            c.rewind(stream)
+        ---
+    stream_bytes_count:
+        @: stream bytes
+        count :size_t
+        return: size_t
+        read:
+            return: c.fread(bytes 1U count stream)
+        write:
+            return: c.fwrite(bytes 1U count stream)
+        ---
+    stream_text:
+        stream :@
+        text :@char
+        return: int
+        write:
+            return: c.fputs(text stream)
+        ---
+    # the whole file of a path read into an allocation of exactly its size (a read past the end stays visible);
+    # its byte count in out_count@, and 0 where it cannot be opened or read or the memory is short. The caller frees.
+    path_out_count:
+        @char: path
+        out_count :@size_t
+        return: @char
+        read:
+            stream :@ Platform\path_mode\open(path "rb")
+            if: stream = 0
+                return: 0
+            size_t: capacity := 4096U, bytes := 0U
+            buffer :@char (cast: (@char) Memory\count_size\allocate(capacity 1U))
+            if: buffer = 0
+                Platform\stream\close(stream)
+                return: 0
+            while: 1
+                got :size_t Platform\stream_bytes_count\read(stream, buffer + bytes, capacity - bytes)
+                if: got = 0U
+                    break
+                bytes := bytes + got
+                if: bytes = capacity
+                    if: capacity > (cast: (size_t) -1) / 2U
+                        Memory\address\free(buffer)
+                        Platform\stream\close(stream)
+                        return: 0
+                    grown :@char (cast: (@char) Memory\count_size\allocate(capacity * 2U, 1U))
+                    if: grown = 0
+                        Memory\address\free(buffer)
+                        Platform\stream\close(stream)
+                        return: 0
+                    Memory\destination_source_count\copy(grown buffer bytes)
+                    Memory\address\free(buffer)
+                    buffer := grown
+                    capacity := capacity * 2U
+            Platform\stream\close(stream)
+            room :size_t bytes
+            if: room = 0U
+                room := 1U
+            whole :@char (cast: (@char) Memory\count_size\allocate(room 1U))
+            if: whole = 0
+                Memory\address\free(buffer)
+                return: 0
+            Memory\destination_source_count\copy(whole buffer bytes)
+            Memory\address\free(buffer)
+            out_count@ := bytes
+            return: whole
+        ---
+    # count bytes written as the file folder/name, through a temporary file beside it that takes its place;
+    # 0 written, 1 where anything fails. `name` is a KernelLmx char Array: its bytes sit at name\storage,
+    # length(name) of them, with no closing zero. The separator is the chosen branch's own.
+    folder_name_bytes_count:
+        @char: folder
+        name :@KernelLmx
+        bytes :@char
+        count :size_t
+        return: int
+        write:
+            if: folder = 0 || bytes = 0
+                return: 1
+            fsize :size_t Memory\text\measure(folder)
+            nsize :size_t length(name)
+            # no second separator after one: `out/` and `out` name the same folder
+            marks :size_t 1U
+            if: fsize != 0U && (folder[fsize - 1U] = 47 || folder[fsize - 1U] = 92)
+                marks := 0U
+            total :size_t fsize + marks + nsize
+            joined :@char (cast: (@char) Memory\count_size\allocate(total + 1U, 1U))
+            tmp :@char (cast: (@char) Memory\count_size\allocate(total + 5U, 1U))
+            if: joined = 0 || tmp = 0
+                Memory\address\free(joined)
+                Memory\address\free(tmp)
+                return: 1
+            Memory\destination_source_count\copy(joined folder fsize)
+            if: marks = 1U
+                joined[fsize] := Platform\separator_byte\read()
+            Memory\destination_source_count\copy(joined + fsize + marks, (cast: (@char) name\storage), nsize)
+            joined[total] := 0
+            Memory\destination_source_count\copy(tmp joined total)
+            Memory\destination_source_count\copy(tmp + total, ".tmp", 4U)
+            tmp[total + 4U] := 0
+            stream :@ Platform\path_mode\open(tmp "wb")
+            if: stream = 0
+                Memory\address\free(joined)
+                Memory\address\free(tmp)
+                return: 1
+            wrote :size_t Platform\stream_bytes_count\write(stream, bytes, count)
+            Platform\stream\close(stream)
+            if: wrote != count
+                Memory\address\free(joined)
+                Memory\address\free(tmp)
+                return: 1
+            failed :int L1Platform\replace_file\run(tmp joined)
+            Memory\address\free(joined)
+            Memory\address\free(tmp)
+            return: failed
+        ---
+    path:
+        path :@char
+        return: @
+        open_directory:
+            return: c.opendir(path)
+        ---
+    directory:
+        directory :@
+        close:
+            c.closedir(directory)
+        ---
+    # the next name of an open directory, or 0; it stays valid until the next call on the same directory
+    directory_to_ref_char:
+        directory :@
+        return: @char
+        next_name:
+            entry :@c.dirent c.readdir(directory)
+            if: entry = 0
+                return: 0
+            return: entry\d_name
+        ---
+    path_line_text_detail:
+        path :@char
+        line :size_t
+        @char: text detail
+        report:
+            c.printf("%s:%lu: %s%s\n", path, (cast: (ulong) line), text, detail)
+        ---
+    callback_release:
+        callback :@
+        return: int
+        # 1 while the OS thread of the packet has not run it: the packet is kept, and a join must come first
+        release:
+            return: Callback\packet\retire((cast: (@KernelLmx) callback))
+        ---
+        done:
+            return: Callback\packet\done((cast: (@KernelLmx) callback))
+        ---
+    os:
+        win:
+            size_t:
+                return: size_t
+                id:
+                    return: (cast: (size_t) c.GetCurrentThreadId())
+                ---
+            uint64_t:
+                return: uint64_t
+                read:
+                    return: (cast: (uint64_t) c.GetTickCount64())
+                ---
+            ms:
+                ms :uint
+                return: int
+                returned:
+                    return: int
+                    yield:
+                        c.Sleep(0U)
+                        return: 0
+                    ---
+                milliseconds:
+                    if: ms = 0U
+                        return: returned\yield()
+                    c.Sleep(ms)
+                    return: 0
+                ---
+            ref:
+                return: @
+                create:
+                    return: Memory\count_size\allocate(1U sizeof(c.HANDLE))
+                ---
+            carrier_callback:
+                carrier :@
+                callback :@KernelLmx
+                return: int
+                start:
+                    slot :@c.HANDLE (cast: (@c.HANDLE) carrier)
+                    Callback\packet\arm(callback)
+                    slot@ := c.CreateThread(c.NULL 0U @(Callback\thread_entry_to_ulong\win32) callback 0U c.NULL)
+                    created :@ (cast: (@) slot@)
+                    if: created = 0
+                        Callback\packet\disarm(callback)
+                    ---
+                    # the thread is detached at its start: the kernel never joins it, and its handle is closed here (the thread runs on)
+                    if: created != 0
+                        c.CloseHandle(slot@)
+                    ---
+                    return: (cast: (int) (created = 0))
+                ---
+            buffer_size:
+                buffer :@char
+                size :size_t
+                return: @char
+                current:
+                    return: c._getcwd(buffer, (cast: (int) size))
+                ---
+            tls_key:
+                return: int
+                # the key of the block of thread-local places: made once, by the start of the binary, while the process has one
+                # thread; 0 made, 1 not made. free is what the system calls with a thread's block at that thread's end
+                make:
+                    key :c.DWORD c.FlsAlloc(c.free)
+                    if: key = c.FLS_OUT_OF_INDEXES
+                        return: 1
+                    c.lm_tls_key := key
+                    return: 0
+                ---
+            tls_block:
+                return: @
+                # the block of the running thread, made zeroed at its first use
+                current:
+                    block :@ c.FlsGetValue(c.lm_tls_key)
+                    if: block = 0
+                        block := Memory\count_size\allocate(1U sizeof(c.LmThreadState))
+                        if: block = 0 || c.FlsSetValue(c.lm_tls_key block) = 0
+                            Platform\text\abort("lmx: the block of thread-local places is not made\n")
+                    return: block
+                ---
+            separator_byte:
+                return: int
+                read:
+                    return: 92
+                ---
+            ---
+        default:
+            size_t:
+                return: size_t
+                id:
+                    return: (cast: (size_t) c.pthread_self())
+                ---
+            uint64_t:
+                return: uint64_t
+                read:
+                    c.timespec: reading := sys.c\zero(c.timespec)
+                    if: c.clock_gettime(c.CLOCK_MONOTONIC @reading) != 0
+                        return: 0U
+                    return: (cast: (uint64_t) reading\tv_sec) * 1000U + (cast: (uint64_t) reading\tv_nsec) / 1000000U
+                ---
+            ms:
+                ms :uint
+                return: int
+                returned:
+                    return: int
+                    yield:
+                        return: c.sched_yield()
+                    ---
+                milliseconds:
+                    if: ms = 0U
+                        return: returned\yield()
+                    c.timespec: interval := sys.c\zero(c.timespec)
+                    interval\tv_sec := (cast: (c.time_t) (ms / 1000U))
+                    interval\tv_nsec := (cast: (long) ((ms % 1000U) * 1000000U))
+                    c.nanosleep(@interval c.NULL)
+                    return: 0
+                ---
+            ref:
+                return: @
+                create:
+                    return: Memory\count_size\allocate(1U sizeof(c.pthread_t))
+                ---
+            carrier_callback:
+                carrier :@
+                callback :@KernelLmx
+                return: int
+                start:
+                    handle :@c.pthread_t (cast: (@c.pthread_t) carrier)
+                    Callback\packet\arm(callback)
+                    status :int c.pthread_create(handle c.NULL @(Callback\thread_entry\posix) callback)
+                    # the thread is detached at its start: the kernel never joins it (CORE §7, mail-only-synchronization)
+                    if: status = 0
+                        c.pthread_detach(handle@)
+                    ---
+                    if: status != 0
+                        Callback\packet\disarm(callback)
+                    ---
+                    return: status
+                ---
+            buffer_size:
+                buffer :@char
+                size :size_t
+                return: @char
+                current:
+                    return: c.getcwd(buffer size)
+                ---
+            tls_key:
+                return: int
+                make:
+                    if: c.pthread_key_create(@c.lm_tls_key c.free) != 0
+                        return: 1
+                    return: 0
+                ---
+            tls_block:
+                return: @
+                current:
+                    block :@ c.pthread_getspecific(c.lm_tls_key)
+                    if: block = 0
+                        block := Memory\count_size\allocate(1U sizeof(c.LmThreadState))
+                        if: block = 0 || c.pthread_setspecific(c.lm_tls_key block) != 0
+                            Platform\text\abort("lmx: the block of thread-local places is not made\n")
+                    return: block
+                ---
+            separator_byte:
+                return: int
+                read:
+                    return: 47
+                ---

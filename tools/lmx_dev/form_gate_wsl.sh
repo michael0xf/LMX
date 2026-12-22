@@ -127,6 +127,10 @@ run_one() {
     first=$(grep -v '^$' "$OUT/last.out" | head -2 | tr '\n' ' ')
     if [ "$rc" = 2 ]; then
         refused=$((refused + 1)); printf '%s rc=2 %s\n' "$tag" "$first" >> "$TABLE"
+        # a test of the Reader's own refusal: its case of the acceptance expects a refusal, so nobody reads it
+        if [ "$want" = "test" ] && awk -F'\t' -v file="$(basename "$f")" '$2 == file && $4 ~ /^refused/ { found = 1 } END { exit !found }' "$CHECKOUT/tools/lmx_dev/acceptance_cases.tsv"; then
+            return
+        fi
         if [ "$battery" = 0 ]; then
             unread=$((unread + 1)); printf 'UNREAD %s %s\n' "$tag" "$first" >> "$FINDINGS"
         else

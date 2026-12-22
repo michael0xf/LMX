@@ -169,3 +169,19 @@ routed_places	routed_places.lm2	RoutedPlaces\run	0	routes at return, assignment 
 refused_return_route	refused_return_route.lm2	RefusedReturnRoute\run	refused:11	no route from int to a pointer
 refused_assign_route	refused_assign_route.lm2	RefusedAssignRoute\run	refused:11	no route from int to a pointer
 refused_initial_route	refused_initial_route.lm2	RefusedInitialRoute\run	refused:11	no route from int to a pointer
+zeroed_object	zeroed_object.lm2	ZeroedObjectCheck\check\run	0	sys.c\zero gives a zeroed struct and union after a constant was read
+data_rows	data_rows.lm2	DataRows\run	0	rows of literals are data, not statements
+pointer_deref_field	pointer_deref_field.lm2	PointerDerefField\run	0	a field through a dereference
+refused_address_as_value	refused_address_as_value.lm2	RefusedAddressAsValue\run	refused:11	@S\p is the value of p
+interpreter_check	interpreter_check.lm2	InterpreterCheck\run	0	the interpreter runs a method of a graph read from a text: a value of each case, and a refusal by its rule
+walk_v3_p1_explicit	walk_v3_p1_explicit.lm2	WalkV3P1Explicit\run	0	family P1, p@\x: a field through a dereference, read and stored
+walk_v3_p1_explicit_negative_control	walk_v3_p1_explicit_negative_control.lm2	WalkV3P1ExplicitControl\run	1	control of walk_v3_p1_explicit: must fail
+walk_v3_p1_decl	walk_v3_p1_decl.lm2	WalkV3P1Decl\run	refused:11	family P1, pointer declared to the VALUE of a field path (no parentheses: `@V3Rec\y`); html/LMX_grammar.en.md line 1116 gives the address of a place as `@(S\p)`; expected refused:11, no route from longlong to an address; today the translator accepts the form and its C does not compile (lmx.c:1947): the refusal is the aim once sonnet's work is in
+walk_v3_p1_decl_negative_control	walk_v3_p1_decl_negative_control.lm2	WalkV3P1DeclControl\run	refused:11	control of walk_v3_p1_decl: the same refused declaration, so the same refusal (a refusal runs no program); the control of the passing form is walk_v3_p1_decl_paren_negative_control
+walk_v3_p1_decl_paren	walk_v3_p1_decl_paren.lm2	WalkV3P1DeclParen\run	refused:15	the address of a field of a group of literals: not written yet (constant_written), 0 when the constant route leaves
+walk_v3_p1_decl_paren_negative_control	walk_v3_p1_decl_paren_negative_control.lm2	WalkV3P1DeclParenControl\run	refused:15	control of walk_v3_p1_decl_paren: 1 when the constant route leaves
+refused_same_fields_field	refused_same_fields_field.lm2	RefusedSameFieldsField\run	refused:15	an address of equal fields is admitted by fields, not written yet
+refused_same_fields_return	refused_same_fields_return.lm2	RefusedSameFieldsReturn\run	refused:15	an address of equal fields is admitted by fields, not written yet
+refused_same_fields_initial	refused_same_fields_initial.lm2	RefusedSameFieldsInitial\run	refused:15	an address of equal fields is admitted by fields, not written yet
+holder_field	holder_field.lm2	HolderField\run	0	a graph field of a Structure without methods is written and read
+signed_numbers	signed_numbers.lm2	SignedNumbersCheck\check\run	0	unary minus over floating values and floating numbers written with a minus

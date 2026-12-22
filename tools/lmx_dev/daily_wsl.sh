@@ -178,6 +178,8 @@ main() {
         start=$(date +%s)
         bash "$W/tree/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$W/tree" "$W/gens/b/3/lmx" "$W/acceptance" --jobs 3 > "$run/acceptance.log" 2>&1
         summary=$(grep -a '^=== [0-9]' "$run/acceptance.log" | tail -n 1 | sed 's/^=== //')
+        win32_line=$(grep -a '^win32: ' "$run/acceptance.log" | tail -n 1)
+        case $win32_line in "win32: RED"*) red "the acceptance: $win32_line" ;; ?*) say "- the acceptance: $win32_line" ;; esac
         failed=$(grep -a -c '| \(FAIL\|REFUSED\|TCC\)' "$run/acceptance.log")
         if [ -n "$summary" ] && [ "$failed" = 0 ]; then say "- the acceptance: $summary ($(($(date +%s) - start)) s)"
         else
@@ -212,6 +214,10 @@ main() {
     else
         say "- the acceptance: not run, no product"
     fi
+
+    # 5a. the win32 branches of the self-build of the layout, which Linux never compiles: compiled and linked, not run (the
+    # tool's and the cases' are in the acceptance)
+    win32_line=$(sh "$W/tree/tools/lmx_dev/win32_check.sh" "$run" "layout=$W/laid2/lmx.c") && say "- the layout: $win32_line" || red "the layout: $win32_line"
 
     # 6. the examples of the site: the cycle builds its own native checker from its own tree (tools/lmx_dev/syntax_build_wsl.sh,
     # with the pinned TinyCC and libatomic, the request the service writes), then every lmx block of html/**/*.en.md through that

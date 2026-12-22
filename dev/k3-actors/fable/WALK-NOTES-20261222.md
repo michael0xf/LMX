@@ -404,3 +404,27 @@ machine that wrote the text. `long` and `ulong` need nothing; the «wider line»
 is written on WSL.
 
 A lesson for me: before a shape, ask which sentence demands the property it serves.
+
+## 17. A path reads the place; the number through a path is `immutable`'s, not `const`'s (22 December, on Opus's question)
+
+The walk's «flat route» (`kernel/walk.lm2` :7374-7387) prints the literal for a path to a place of a group of
+literal values and answers «not written yet: constant_written» to a store or an address of it. It is no reading of
+the documents:
+
+- `html/LMX_semantics.en.md` :928 «An explicit path reads the selected field … `D\x` addresses the original graph»;
+  :1450 «An explicit graph read or write in the program becomes the corresponding memory operation»; the author,
+  20 December: «_компиляция не имеет никакого отношения к публикации в граф_».
+- `const` gives the number for the binding, the name (:1448, :191), not through a path: :1556 «`const` protects a
+  binding … A direct `\` path accesses the graph, following the selected slot's write rules»; :2284
+  «`D\const\value := 8` can update an initialized int graph value».
+- `immutable` «Protects the value through every reference» (:1548, 9.3.2). A place of an immutable value cannot
+  change, so the translator may print its number: an optimisation, the dependency stays the read of the place.
+
+**The order (D):** (i) the walk reads the mark `immutable`: a path read of an immutable primitive place prints its
+number, a store into it is refused by rule; the flat route still stands; the seed is refreshed. (ii) The kernel's
+groups of codes are marked `immutable`. (iii) The flat route and `constant_written` leave; every other place is read
+from memory, its store and address are ordinary.
+
+**To settle on paper before (ii):** whether a modifier's node stands in an explicit path (:1558 and :2284 write the
+step `const`; :933 speaks of the lexical lookup of a name). If it does, the mark must sit above what the kernel's
+paths name, or every use changes. If the three sentences leave it open, it is a question for the author.

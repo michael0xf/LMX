@@ -634,7 +634,7 @@ A call and the result of a suffix are no heads: a colon after them has «no head
 | 7 | `s :"text"` | `s` of `:` and the quoted text | `G:853`; a quoted text is a base of a head (`G:1442-1445`) |
 | 12 | `s :"text" 0` | `s` of `:`, the quoted text, `0` | the same |
 | 8 | `f :() 1` | `f` of `:`, the empty group, `1` | `G:497` «Empty `()` is a bounded Structure»; `G:853` |
-| 9 | `f :(a :int, b) a + b` | `f` of `:`, the group of [the Frame `a` of `:` and `int`; `b`], and the Frame `+` of `a` and `b` | the common grouping behind the colon (section 10; section 12, row 7); what the group means there is the consumer's |
+| 9 | `f :(a :int, b) a + b` | `f` of `:`, the group of [the Frame `int` of `a`; `b`], and the Frame `+` of `a` and `b` (corrected the same day, found by helper: a declaration with a written word TYPE is the Frame of the TYPE, own `p0_e6_no_value_then_one`) | the common grouping behind the colon (section 10; section 12, row 7); what the group means there is the consumer's |
 | 10 | `a[1](2)` | the Frame headed `a[1]` with `2` | the rule above: `a[1]` is a base with its square; own `empty_index_heads_before_a_colon` prints such a head |
 | 11, 13 | `(a + b)(1)` | the Frame headed by the group `(a + b)` with `1` | `G:497` «A nonempty bounded group can also be a complete head … the group is retained as the complete head»; `G:363` (the colon form and the bracket form are one Frame) |
 | 14 | `p :@a\[b] 0` | `p` of `:`, `\` of [the Frame `@` of `a`, the Square of `b`], `0` | `G:1584-1587` (a square is a path step); section 10 |
@@ -642,3 +642,7 @@ A call and the result of a suffix are no heads: a colon after them has «no head
 **D**: the dump's line for a disabled square (rows 2 and 4) and for a head that is an indexed word (row 10).
 By the same rule `p@:` is `var@` of `p` and the atom `:`, not a Frame headed `p@`; if a record holds the Frame, it
 is to correct.
+
+**Left for after the Reader is closed (Opus's question).** One TYPE behind the colon has two shapes today: `int`[y, 6]
+for a plain word (the Frame of the TYPE, `G:345`) and `y`[`:`, TYPE, 6] for every other TYPE. With the bare `@Word`
+of section 10 it is one question: is it one form in two shapes, and does any consumer need the difference.

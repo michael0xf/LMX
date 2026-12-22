@@ -85,7 +85,3 @@ the generations nor the acceptance saw it. A probe copy with `= {0}` in those tw
 mend is in my folder, ccc303c64). `tests/platform_file.lm2`, which is no case of the acceptance, the tool does not
 translate even on Linux (`name_type arena`): not a Windows matter. No program linked with a missing function or a warning,
 and none needed `-pthread` or `atomic` there.
-
-## Not run
-
-The executor's end, clocks and the file listing: your word was «only if the three stand», and as they are they do not.

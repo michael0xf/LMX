@@ -176,3 +176,14 @@ refused_same_fields_field	refused_same_fields_field.lm2	RefusedSameFieldsField\r
 refused_same_fields_return	refused_same_fields_return.lm2	RefusedSameFieldsReturn\run	refused:15	an address of equal fields is admitted by fields, not written yet
 refused_same_fields_initial	refused_same_fields_initial.lm2	RefusedSameFieldsInitial\run	refused:15	an address of equal fields is admitted by fields, not written yet
 holder_field	holder_field.lm2	HolderField\run	0	a graph field of a Structure without methods is written and read
+modified_name	modified_name.lm2	ModifiedName\run	0	a name passes over a modifier
+refused_step_over_modifier	refused_step_over_modifier.lm2	RefusedStepOverModifier\run	refused:11	a step of a path is a physical field
+step_names_modifier	step_names_modifier.lm2	StepNamesModifier\run	0	the path names the modifier
+modified_row_name	modified_row_name.lm2	ModifiedRowName\run	refused:11	the author's table of lookups through a modifier
+modified_row_path	modified_row_path.lm2	ModifiedRowPath\run	refused:11	the author's table of lookups through a modifier
+modified_row_named	modified_row_named.lm2	ModifiedRowNamed\run	refused:11	the author's table of lookups through a modifier
+modified_row_direct	modified_row_direct.lm2	ModifiedRowDirect\run	0	the author's table of lookups through a modifier
+immutable_read	immutable_read.lm2	ImmutableRead\run	0	a place under immutable
+refused_immutable_store	refused_immutable_store.lm2	RefusedImmutableStore\run	refused:11	a place under immutable
+refused_immutable_step	refused_immutable_step.lm2	RefusedImmutableStep\run	refused:11	a place under immutable
+refused_immutable_address	refused_immutable_address.lm2	RefusedImmutableAddress\run	refused:11	a place under immutable

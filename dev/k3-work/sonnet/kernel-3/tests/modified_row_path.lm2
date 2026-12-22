@@ -1,0 +1,13 @@
+# the author's table (LMX_semantics :945-951), row: `D\Inner()`: fail field selection, D has no direct physical Inner field
+ModifiedRowPath:
+    import: @layout
+    D:
+        return: int
+        const:
+            Inner(return: 7)
+        Call(return: D\Inner())
+    ---
+    return: int
+    run:
+        v :int D\Call()
+        return: v - 7

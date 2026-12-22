@@ -155,3 +155,7 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
 
 - The Writer forced the head form on every Structure whose name begins with `#`, so `N: #f(a), g(b)` was written so that `g(b)` read back inside `#f`. Such a Structure
   takes now the form any Structure takes in its place. Printer sources: eight.
+
+## A bracket inside a quoted text closes nothing
+
+- The search for a bracket's closer did not know quoted texts, so `["]a{" b]` took the `]` of the text for the square's end and refused the inner piece (19). Own cases: six.

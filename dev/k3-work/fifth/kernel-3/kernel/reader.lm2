@@ -2772,6 +2772,12 @@ Reader:
                 sign := ')'
             size_t: depth := 0U, j := at
             while: j < stop && Text\value\is_line_break(text[j]) = 0
+                # a bracket inside a quoted text or an exact name closes nothing
+                if: text[j] = '"' || text[j] = '\'' || text[j] = '`'
+                    quoted_past :size_t Reader\state_at_stop_to_size_t\quoted_end(state j stop)
+                    if: quoted_past > j
+                        j := quoted_past
+                        continue
                 if: text[j] = '[' || text[j] = '(' || text[j] = '{'
                     depth := depth + 1U
                 if: text[j] = ']' || text[j] = ')' || text[j] = '}'
@@ -2782,6 +2788,27 @@ Reader:
                         return: stop
                 j := j + 1U
             return: stop
+        # the place behind the quoted text that opens at `at` and closes before `stop`: a text of the C form, a run of three or more quotes, or a name between
+        # backquotes; `at` where none closes there
+        quoted_end:
+            text :@char state\text
+            if: text[at] = '`'
+                j :size_t (at + 1U)
+                while: j < stop && text[j] != '`' && Text\value\is_line_break(text[j]) = 0
+                    j := j + 1U
+                if: j < stop && text[j] = '`'
+                    return: j + 1U
+                return: at
+            run :size_t (cast: (size_t) Text\text_byte_count_index\starts_multiline_quote(text state\end at))
+            if: run != 0U
+                size_t: after := 0U
+                if: Scan\text_end_index_start_out_end\find_multiline_quote_end(text state\end at @after) = 0 || after > stop
+                    return: at
+                return: after
+            past :size_t Scan\text_end_index_quote_index\scan_c_quoted_token(text stop at)
+            if: past <= at + 1U
+                return: at
+            return: past
         # the end of the path glued at `at`: a name and the steps `\name` glued after it (LMX_grammar 4.2: «the path `Lib\T` leads to type `T`»); `at` where no name stands
         path_end:
             text :@char state\text

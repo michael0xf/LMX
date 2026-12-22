@@ -1874,3 +1874,40 @@ b
 REFUSED 19 1:8 an unescaped line break before the closing quote
 == quoted_text_left_open_at_the_end_of_the_text 6 64 0
 x: "abREFUSED 19 1:7 an unescaped line break before the closing quote
+== brace_in_a_quoted_text_in_a_square_opens_no_mark 10 77 0
+["]a{" b]
+structure fields=1
+  Square structure fields=2
+    atom ""]a{""
+    atom "b"
+== brace_text_and_more_in_a_square 21 152 0
+[w: K 'h'; "]a{"  b]
+structure fields=1
+  Square structure fields=3
+    frame head="w" body=structure fields=2
+      atom "K"
+      atom "'h'"
+    atom ""]a{""
+    atom "b"
+== brace_in_a_quoted_text_before_a_word 9 45 0
+"a{b"  c
+structure fields=2
+  atom ""a{b""
+  atom "c"
+== two_quoted_braces_are_two_texts 8 45 0
+"{" "}"
+structure fields=2
+  atom ""{""
+  atom ""}""
+== authors_braces_and_mix_in_a_quoted_text 22 144 0
+x: "text{)}text{mix}"
+structure fields=1
+  frame head="x" body=structure fields=1
+    atom ""text{)}text{mix}""
+      MIX at 11 structure fields=1
+        atom "mix"
+== closing_bracket_in_a_quoted_index 10 78 0
+x["]"]: y
+structure fields=1
+  frame head="x["]"]" body=structure fields=1
+    atom "y"

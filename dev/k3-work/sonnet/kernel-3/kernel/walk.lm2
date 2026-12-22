@@ -367,6 +367,42 @@ Walk:
                 return: 1
             return: 0
     ---
+    state_record_to_int:
+        state :@WalkState
+        cell :@@
+        return: int
+        # 1 where the record at cell holds a pointer to a Structure of the source that holds data and is no record of a layout registry: no typedef of the unit declares such a name
+        undeclared_pointer:
+            arena :@KernelArena state\arena
+            held_type :@KernelLmx 0
+            if: Printer\arena_place\field(arena cell) = Printer\field\record
+                held_type := WalkText\arena_slot_to_lmx\recorded(arena cell)
+            else:
+                # a declaration kept without a value: its TYPE is the head, read as the search of a name reads it
+                declared :@KernelLmx 0
+                head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena cell @declared)
+                if: head = 0
+                    return: 0
+                status :int 0
+                held_type := Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0 Walk\state_head_to_ref_lmx\base(state head))
+                if: held_type = 0 && status = 0
+                    held_type := Walk\state_head_to_ref_lmx\pointed(state head)
+                if: status != 0
+                    return: 0
+            depth :size_t 0U
+            while: held_type != 0 && Walk\arena_type_to_int\pointer(arena held_type) != 0
+                held_type := Walk\arena_type_to_ref_lmx\target(arena held_type)
+                depth := depth + 1U
+            if: depth = 0U || held_type = 0 || Walk\arena_type_to_int\structure(arena held_type) = 0
+                return: 0
+            owner :@KernelLmx (cast: (@KernelLmx) ((cast: (@KernelTypeFields) held_type\storage)\target)@)
+            if: owner = 0 || owner\parent = 0 || Walk\state_group_to_int\declares_result(state owner) != 0
+                return: 0
+            above :@KernelLmx Names\arena_address\lookup(arena (cast: (@) owner\parent))
+            if: above != 0 && Printer\arena_name_word\equals(arena above "layout") != 0
+                return: 0
+            return: 1
+    ---
     state_form_to_int:
         state :@WalkState
         form :@char
@@ -1832,7 +1868,11 @@ Walk:
                         return: outcome
                     at := at + 1U
                 return: 0
+            if: Walk\state_slot_to_int\lacking(state slot) != 0
+                return: 1
             if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U
+                if: state\flat != 0 && Walk\state_slot_text_to_int\empty_target(state inner text) != 0
+                    return: 1
                 LowerOut\text_count_to_int\spaces(text indent)
                 head :int Walk\state_slot_indent_text_to_int\expression(state inner indent text)
                 if: head != 0
@@ -2311,6 +2351,19 @@ Walk:
                 state\want_on := 0
                 if: state\want_name = 0
                     break
+                # a name that is a system TYPE too cannot be told from the TYPE where the unit's text reads it: not written yet (html/LMX_grammar :146 refuses only what really prevents compilation)
+                if: Walk\state_label_to_int\word(state state\want_name) != 0
+                    state\wanted := state\want_name
+                    Walk\state_form_to_int\note(state "local_is_a_word")
+                    return: 1
+                # a pointer to a Structure of the source that holds data has no C TYPE in the unit (no typedef declares it): told as not written, never given to the C compiler
+                state\origin := holder
+                sourced :int (cast: (int) (state\want_head = 0 && Walk\state_record_to_int\undeclared_pointer(state state\want_cell) != 0))
+                state\origin := 0
+                if: sourced != 0
+                    state\wanted := state\want_name
+                    Walk\state_form_to_int\note(state "a pointer to a Structure of the source in a header")
+                    return: 1
                 LowerOut\text_count_to_int\spaces(text indent)
                 if: state\want_head = 0
                     line_item :@KernelLmx WalkText\arena_slot_to_lmx\item(arena state\want_cell)
@@ -3193,6 +3246,39 @@ Walk:
                 index := index + 1U
             return: 0
     ---
+    arena_place_to_int:
+        arena :@KernelArena
+        place :@@
+        return: int
+        # 1 where the cell of the graph at place holds nothing a store could write: a record of no bytes, the absence of a
+        # value of its TYPE or a retained computation, or a declaration kept without a value
+        unwritable:
+            if: place = 0 || place@ = 0
+                return: 0
+            if: Records\value\type_of((cast: (@byte) place@)) != Types\arena_to_ref_lmx\structure(arena)
+                return: Types\item\bytes(Records\value\type_of((cast: (@byte) place@))) = 0U
+            declared :@KernelLmx 0
+            if: Builder\arena_place_declared_to_ref_lmx\head(arena place @declared) = 0
+                return: 0
+            return: length((cast: (@KernelLmx) place@)) = 2U
+    ---
+    arena_slot_to_int:
+        arena :@KernelArena
+        slot :@@
+        return: int
+        # 1 where the node at slot is a path, itself or the one expression a group wraps
+        path:
+            field :int Printer\arena_place\field(arena slot)
+            if: field = Printer\field\group
+                held :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: length(held) != 1U
+                    return: 0
+                return: Walk\arena_slot_to_int\path(arena (cast: (@@) held\storage))
+            if: field != Printer\field\frame
+                return: 0
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            return: name != 0 && Walk\lmx_text_to_int\among(name "\\") != 0
+    ---
     state_slot_to_int:
         state :@WalkState
         slot :@@
@@ -3368,6 +3454,29 @@ Walk:
                 at := at + 1U
             if: use = 2 && length(holder) = 1U && Printer\arena_place\field(arena operands) = Printer\field\atom && writes = 0
                 return: 2
+            return: 0
+        # an operation that lacks an operand is a valid graph, and the error belongs to its use (html/LMX_semantics :630-637): the walk compiles the use, so it refuses, by the side that is absent; 1 where
+        # it refused, 0 for any other cell
+        lacking:
+            arena :@KernelArena state\arena
+            if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                return: 0
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: name = 0 || Operations\list_name_to_ref_sign\row(state\ops name) = 0
+                return: 0
+            use :int Operations\list_node_to_int\usage(state\ops holder)
+            if: use < 1 || use > 3
+                return: 0
+            operand_cells :@@ (cast: (@@) holder\storage)
+            operand_at :size_t 0U
+            while: operand_at < length(holder)
+                if: Printer\arena_place\field(arena operand_cells + operand_at) = Printer\field\skip
+                    state\wanted := name
+                    if: operand_at = 0U && (length(holder) > 1U || use = 3)
+                        return: Walk\state_rule_to_int\refuse(state "the operation has no left operand")
+                    return: Walk\state_rule_to_int\refuse(state "the operation has no right operand")
+                operand_at := operand_at + 1U
             return: 0
         # whether the cell at slot is callable: a Frame that is no sign, no door, no word of a statement and no block that declares (a head that is a TYPE of the system)
         callable:
@@ -3764,17 +3873,8 @@ Walk:
             if: name = 0 || Operations\list_name_to_ref_sign\row(state\ops name) = 0
                 return: Walk\state_form_to_int\note(state "frame_unnamed")
             use :int Operations\list_node_to_int\usage(state\ops holder)
-            # an operation that lacks an operand is a valid graph, and the error belongs to its use (html/LMX_semantics :630-637): the walk compiles the use, so it refuses, by the side that is absent
-            if: use >= 1 && use <= 3
-                operand_cells :@@ (cast: (@@) holder\storage)
-                operand_at :size_t 0U
-                while: operand_at < length(holder)
-                    if: Printer\arena_place\field(arena operand_cells + operand_at) = Printer\field\skip
-                        state\wanted := name
-                        if: operand_at = 0U && (length(holder) > 1U || use = 3)
-                            return: Walk\state_rule_to_int\refuse(state "the operation has no left operand")
-                        return: Walk\state_rule_to_int\refuse(state "the operation has no right operand")
-                    operand_at := operand_at + 1U
+            if: Walk\state_slot_to_int\lacking(state slot) != 0
+                return: 1
             if: use = 1
                 return: infix()
             if: use = 2
@@ -6650,6 +6750,21 @@ Walk:
             if: folded = 1
                 return: Walk\state_form_to_int\note(state "constant_written")
             return: 0
+        # a store by path into a place that has no value to receive it (LMX_semantics, frame and graph assignment): 0 where the node is
+        # no such place, else the note of the refusal
+        empty_target:
+            arena :@KernelArena state\arena
+            if: Walk\arena_slot_to_int\path(arena slot) = 0
+                return: 0
+            cell :@WalkType Walk\state_to_ref_type\cell(state)
+            if: cell = 0
+                return: 0
+            state\path_cell := 0
+            outcome :int Walk\state_slot_out_to_int\type(state slot cell)
+            state\top := state\top - 1U
+            if: outcome != 0 || Walk\arena_place_to_int\unwritable(arena state\path_cell) = 0
+                return: 0
+            return: Walk\state_rule_to_int\refuse(state "the place has no value to be written: it is declared without one (LMX_semantics, frame and graph assignment)")
         # a path that names a constant of the program is the literal that constant was written with: «For `const: a :int 5` it can use `5` directly in a computation. No graph read is needed for `a` or its
         # `const` modifier» (semantics, native L2) and «an operation of finished records and a built-in sign becomes its value when it closes» (CORE 8); the constants are the records of a group that holds
         # places of literal values only (the rule of the old Lowerer, P5 section 6). 0 where the path names none (the TYPE walk of the path says so: its last step is no such declaration), 1 where its literal
@@ -7071,6 +7186,8 @@ Walk:
                 state\open_type := Walk\state_operands_which_assign_to_ref_lmx\type(state operands 0U assigning)
             if: assigning != 0 && state\flat != 0 && Walk\state_slot_text_to_int\constant_target(state operands text) != 0
                 return: 1
+            if: row\kind = Operations\kinds\assignment && state\flat != 0 && Walk\state_slot_text_to_int\empty_target(state operands text) != 0
+                return: 1
             sum_sign :int (cast: (int) (state\flat != 0 && assigning = 0))
             state\cast_call := sum_sign
             outcome :int Walk\state_slot_text_to_int\node(state operands text)
@@ -7101,6 +7218,8 @@ Walk:
             arena :@KernelArena state\arena
             if: LowerOut\text_lmx_to_int\add(text Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot))) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                 return: 2
+            if: state\flat != 0 && Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "++ --") != 0 && Walk\state_slot_text_to_int\empty_target(state (cast: (@@) holder\storage) text) != 0
+                return: 1
             if: state\flat != 0 && Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "@") != 0 && Walk\state_slot_text_to_int\constant_target(state (cast: (@@) holder\storage) text) != 0
                 return: 1
             outcome :int Walk\state_slot_text_to_int\node(state (cast: (@@) holder\storage) text)
@@ -7117,6 +7236,8 @@ Walk:
             sign :@KernelLmx Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot))
             above :@@ (cast: (@@) holder\storage)
             outcome :int 0
+            if: state\flat != 0 && Walk\lmx_text_to_int\among(sign "++ --") != 0 && Walk\state_slot_text_to_int\empty_target(state above text) != 0
+                return: 1
             if: Walk\lmx_text_to_int\among(sign "@") = 0
                 if: LowerOut\text_char_to_int\put(text '(') != 0
                     return: 2

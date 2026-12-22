@@ -27,8 +27,9 @@
 # It is 0 in this version: the translator does not write a conditional with locals yet (sonnet). With 1, the generator
 # writes such pairs, and the translator refuses the program at the first one until sonnet's hash.
 #
-# Undefined family: 8 literal sources whose graph must keep the operation, not one atom (LMX_semantics :190-191: an
-# undefined result cannot be assigned an invented value). The program does not run them; it checks the graph only.
+# Undefined family: 8 literal sources whose graph must keep the operation (LMX_semantics :190-191: an undefined result
+# cannot be assigned an invented value). The check reads the first field of the graph: a value (its TYPE family is
+# decimal or hex, as in numbers_pairs) is a folded undefined result. The program does not run these sources.
 FoldRandomGen:
     import: @layout
     return: int

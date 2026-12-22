@@ -5711,16 +5711,10 @@ tests/parser/current/spacing3_dssffield_3.lmxstructure fields=1
 tests/parser/current/spacing3_dotcompact_1.lmxREFUSED 34 1:4
 == 720 46 15 0 0 0 0 0 0
 tests/parser/current/spacing3_dotcompact_2.lmxREFUSED 34 1:4
-== 721 46 118 0 0 0 0 0 0
-tests/parser/current/spacing3_dotcompact_3.lmxstructure fields=1
-  frame head="x" body=structure fields=1
-    frame head="." body=structure fields=1
-      atom "a"
-== 722 46 118 0 0 0 0 0 0
-tests/parser/current/spacing3_dotcompact_4.lmxstructure fields=1
-  frame head="x" body=structure fields=1
-    frame head="." body=structure fields=1
-      atom "a"
+== 721 46 15 0 0 0 0 0 0
+tests/parser/current/spacing3_dotcompact_3.lmxREFUSED 34 1:4
+== 722 46 15 0 0 0 0 0 0
+tests/parser/current/spacing3_dotcompact_4.lmxREFUSED 34 1:4
 == 723 43 75 0 0 0 0 0 16
 tests/parser/current/spacing3_dotword_1.lmxstructure fields=1
   frame head="x" body=structure fields=1
@@ -7743,12 +7737,13 @@ tests/parser/current/levels_semi_175352c6.lmxstructure fields=1
       atom "a"
       atom "b"
     PositionalSkip atom ""
-== 1024 45 113 1 0 0 0 0 0
+== 1024 45 140 1 0 0 0 0 0
 tests/parser/current/levels_semi_a1f966ed.lmxstructure fields=1
-  frame head="f" body=structure fields=1
+  frame head="f" body=structure fields=2
     structure fields=2
       atom "a"
       atom "b"
+    PositionalSkip atom ""
 == 1025 45 205 1 0 0 0 0 0
 tests/parser/current/levels_semi_e5f6e731.lmxstructure fields=1
   frame head="f" body=structure fields=3
@@ -7759,12 +7754,13 @@ tests/parser/current/levels_semi_e5f6e731.lmxstructure fields=1
     structure fields=1
       structure fields=1
         atom "c"
-== 1026 45 178 1 0 0 0 0 0
+== 1026 45 205 1 0 0 0 0 0
 tests/parser/current/levels_semi_062920d1.lmxstructure fields=1
-  frame head="f" body=structure fields=2
+  frame head="f" body=structure fields=3
     structure fields=2
       atom "a"
       atom "b"
+    PositionalSkip atom ""
     structure fields=1
       structure fields=1
         atom "c"
@@ -7884,11 +7880,12 @@ tests/parser/current/levels_semi_e5c7b662.lmxstructure fields=1
     structure fields=1
       atom "a"
     PositionalSkip atom ""
-== 1040 45 98 1 0 0 0 0 0
+== 1040 45 125 1 0 0 0 0 0
 tests/parser/current/levels_semi_510b687e.lmxstructure fields=1
-  frame head="f" body=structure fields=1
+  frame head="f" body=structure fields=2
     structure fields=1
       atom "a"
+    PositionalSkip atom ""
 == 1041 45 190 1 0 0 0 0 0
 tests/parser/current/levels_semi_94c09671.lmxstructure fields=1
   frame head="f" body=structure fields=3
@@ -7898,11 +7895,12 @@ tests/parser/current/levels_semi_94c09671.lmxstructure fields=1
     structure fields=1
       structure fields=1
         atom "c"
-== 1042 45 163 1 0 0 0 0 0
+== 1042 45 190 1 0 0 0 0 0
 tests/parser/current/levels_semi_d3169f04.lmxstructure fields=1
-  frame head="f" body=structure fields=2
+  frame head="f" body=structure fields=3
     structure fields=1
       atom "a"
+    PositionalSkip atom ""
     structure fields=1
       structure fields=1
         atom "c"
@@ -8019,12 +8017,13 @@ tests/parser/current/levels_semi_79d20589.lmxstructure fields=1
       frame head="f" body=structure fields=1
         atom "a"
     PositionalSkip atom ""
-== 1056 45 145 1 0 0 0 0 0
+== 1056 45 172 1 0 0 0 0 0
 tests/parser/current/levels_semi_1266e939.lmxstructure fields=1
-  frame head="g" body=structure fields=1
+  frame head="g" body=structure fields=2
     structure fields=1
       frame head="f" body=structure fields=1
         atom "a"
+    PositionalSkip atom ""
 == 1057 45 237 1 0 0 0 0 0
 tests/parser/current/levels_semi_a758b6b6.lmxstructure fields=1
   frame head="g" body=structure fields=3
@@ -8035,12 +8034,13 @@ tests/parser/current/levels_semi_a758b6b6.lmxstructure fields=1
     structure fields=1
       structure fields=1
         atom "c"
-== 1058 45 210 1 0 0 0 0 0
+== 1058 45 237 1 0 0 0 0 0
 tests/parser/current/levels_semi_0df493fc.lmxstructure fields=1
-  frame head="g" body=structure fields=2
+  frame head="g" body=structure fields=3
     structure fields=1
       frame head="f" body=structure fields=1
         atom "a"
+    PositionalSkip atom ""
     structure fields=1
       structure fields=1
         atom "c"
@@ -8160,16 +8160,18 @@ tests/parser/current/levels_semi_845919fb.lmxstructure fields=1
     structure fields=1
       atom "5"
     PositionalSkip atom ""
-== 1072 45 98 1 0 0 0 0 0
+== 1072 45 125 1 0 0 0 0 0
 tests/parser/current/levels_semi_a3119245.lmxstructure fields=1
-  frame head="x" body=structure fields=1
-    structure fields=1
-      atom "5"
-== 1073 45 163 1 0 0 0 0 0
-tests/parser/current/levels_semi_66f43934.lmxstructure fields=1
   frame head="x" body=structure fields=2
     structure fields=1
       atom "5"
+    PositionalSkip atom ""
+== 1073 45 190 1 0 0 0 0 0
+tests/parser/current/levels_semi_66f43934.lmxstructure fields=1
+  frame head="x" body=structure fields=3
+    structure fields=1
+      atom "5"
+    PositionalSkip atom ""
     structure fields=1
       structure fields=1
         atom "c"

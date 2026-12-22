@@ -1,0 +1,4 @@
+# case	test file	entry	expected exit	note
+record_probe_array	record_probe_array.lm2	RecordProbeArray\run	0	probe of Opus's form: facts :[1]CellFacts, seen :@CellFacts @facts[0], recursion three deep (22 December)
+record_probe_zero_c	record_probe_zero_c.lm2	RecordProbeZeroC\run	0	probe of fable's form: facts :c.KernelAssociationFields sys.c\zero(c.KernelAssociationFields) (22 December)
+record_probe_zero_plain	record_probe_zero_plain.lm2	RecordProbeZeroPlain\run	0	the same with the LMX name without the door c. (22 December)

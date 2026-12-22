@@ -160,7 +160,7 @@ file named by the recipe's field `imprint`. A binary that carries the class buil
 text; any other program is raised from its text. The C
 snapshot of the kernel is that same generated C; no special tool makes it. A graph built this way differs in nothing
 from the graph that `sys.fromLmx` gives. It is the only graph of its L3 Thread: `sys.toLmx` writes it at any moment,
-the full self-build starts from that text through `sys.fromLmx`, and `sys.fromLmx` can replace it. An ordinary
+and `sys.fromLmx` can replace it. The full self-build reads the kernel's sources through `sys.fromLmx`. An ordinary
 program is raised by the running kernel through `sys.fromLmx`. Neither start executes arbitrary initializers or
 `test` to prepare future calls. Construction from text, `sys.fromLmx`, copy/merge results, child reservation, and
 mail uses the common graph allocation and ownership mechanisms. Constant property acquisition, admission, or DATA consumption uses its own

@@ -16,7 +16,6 @@ L1Unit:
     operations :@OperationList 0
     # 1: every CODE member of a group of a module is a function of the unit (L1EmitFn every)
     every :int 0
-    process_entry :int 0
     return: @char
     # the text of the unit, or 0 when a part is refused (the refusal is in the caller's records)
     write:
@@ -41,9 +40,6 @@ L1Unit:
         places :@char 0
         if: c_uses\tls != 0
             places := L1Receivers\tls_unit_text(arena := arena, unit := declarations, refused_rule := refused_rule, refused_node := refused_node)
-        else:
-            if: process_entry != 0
-                places := "#define LMX_TLS_RELEASE() ((void)0)\n"
         # the atomic doors stand as records in the unit (the prototype: group of kernel/atomic_doors.lm2); no hand-written text
         unit_out :@char 0
         if: c_uses\tls = 0 || places != 0

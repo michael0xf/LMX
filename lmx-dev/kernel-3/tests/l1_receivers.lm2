@@ -66,14 +66,14 @@ L1ReceiversCheck:
             kinds_text :@char L1Receivers\layout_unit_text(arena := arena, unit := kinds, refused_rule := @rule, refused_node := @named_node)
             if: kinds_text = 0 || L1ReceiversCheck\same\run(kinds_text "#include <x.h>\n\ntypedef char lm_check_word_t_size[(sizeof(word_t) == sizeof(unsigned int)) ? 1 : -1];\ntypedef char lm_check_word_t_sign[((word_t)-1 > (word_t)0) ? 1 : -1];\n\n") != 0
                 return: 31
-            # Both providers declare the same typed places with zero initial values.
+            # The declarations of the places: the record, the key by the platform, the place through the running thread's block.
             tls_unit :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "tls:\n    lmx_thread_current :@ 0\n    lmx_counter :size_t 0U\n"))
             if: tls_unit = 0
                 return: 48
             tls_text :@char L1Receivers\tls_unit_text(arena := arena, unit := tls_unit, refused_rule := @rule, refused_node := @named_node)
-            if: tls_text = 0 || c.strstr(tls_text "    void * lmx_thread_current;\n    size_t lmx_counter;\n") = 0 || c.strstr(tls_text "*state = (LmThreadState){0};") = 0
+            if: tls_text = 0 || c.strstr(tls_text "typedef struct LmThreadState {\n    void * lmx_thread_current;\n    size_t lmx_counter;\n} LmThreadState;\n") = 0 || c.strstr(tls_text "static DWORD lm_tls_key;\n#else\nstatic pthread_key_t lm_tls_key;\n#endif\n") = 0
                 return: 49
-            if: c.strstr(tls_text "static LMX_THREAD_LOCAL void * lmx_thread_current = 0;\nstatic LMX_THREAD_LOCAL size_t lmx_counter = 0;\n") = 0 || c.strstr(tls_text "#define LMX_TLS_PLACE(name) (lm_tls_state()->name)") = 0
+            if: c.strstr(tls_text "#define LMX_TLS_PLACE(name) (((LmThreadState *)l_Platform_tls_block_current_") = 0 || c.strstr(tls_text "())->name)\n") = 0
                 return: 50
             Memory\address\free(tls_text)
             # three wrong registries: a path that is no header in angle brackets, a scalar that is no system TYPE, a kind with no check

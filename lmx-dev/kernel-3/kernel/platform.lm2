@@ -273,6 +273,28 @@ Platform:
                 current:
                     return: c._getcwd(buffer, (cast: (int) size))
                 ---
+            tls_key:
+                return: int
+                # the key of the block of thread-local places: made once, by the start of the binary, while the process has one
+                # thread; 0 made, 1 not made. free is what the system calls with a thread's block at that thread's end
+                make:
+                    key :c.DWORD c.FlsAlloc(c.free)
+                    if: key = c.FLS_OUT_OF_INDEXES
+                        return: 1
+                    c.lm_tls_key := key
+                    return: 0
+                ---
+            tls_block:
+                return: @
+                # the block of the running thread, made zeroed at its first use
+                current:
+                    block :@ c.FlsGetValue(c.lm_tls_key)
+                    if: block = 0
+                        block := Memory\count_size\allocate(1U sizeof(c.LmThreadState))
+                        if: block = 0 || c.FlsSetValue(c.lm_tls_key block) = 0
+                            Platform\text\abort("lmx: the block of thread-local places is not made\n")
+                    return: block
+                ---
             separator_byte:
                 return: int
                 read:
@@ -338,6 +360,23 @@ Platform:
                 return: @char
                 current:
                     return: c.getcwd(buffer size)
+                ---
+            tls_key:
+                return: int
+                make:
+                    if: c.pthread_key_create(@c.lm_tls_key c.free) != 0
+                        return: 1
+                    return: 0
+                ---
+            tls_block:
+                return: @
+                current:
+                    block :@ c.pthread_getspecific(c.lm_tls_key)
+                    if: block = 0
+                        block := Memory\count_size\allocate(1U sizeof(c.LmThreadState))
+                        if: block = 0 || c.pthread_setspecific(c.lm_tls_key block) != 0
+                            Platform\text\abort("lmx: the block of thread-local places is not made\n")
+                    return: block
                 ---
             separator_byte:
                 return: int

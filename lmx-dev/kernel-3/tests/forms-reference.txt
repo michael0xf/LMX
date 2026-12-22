@@ -95,7 +95,7 @@ probe:
         return: int
         run:
             return: 0
-Lmx * parent;== tls_places 93 109 52
+Lmx * parent;== tls_places 93 109 76
 struct: Ctx
     cells :@@ 0
 struct: Frame_1
@@ -108,7 +108,9 @@ probe:
         return: size_t
         run:
             return: c.lmx_unattributed
-static LMX_THREAD_LOCAL size_t lmx_unattributed = 0;== lmx_cast 57 112 22
+typedef struct LmThreadState {
+    size_t lmx_unattributed;
+} LmThreadState;== lmx_cast 57 112 22
 struct: Ctx
     cells :@@ 0
 struct: Frame_1

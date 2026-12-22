@@ -19,6 +19,12 @@ Stub:
         argv :@@char
         return: @KernelLmx
         run:
+            # THE KEY OF THE THREAD-LOCAL PLACES is made here, before anything reads one, while the process has one thread; every
+            # later thread only reads it. The block of this first thread is made with it
+            if: Platform\tls_key\make() != 0
+                return: 0
+            if: Platform\tls_block\current() = 0
+                return: 0
             canonical :@KernelArena Message\chunk_size\open(4096U)
             if: canonical = 0
                 return: 0

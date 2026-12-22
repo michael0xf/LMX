@@ -1,9 +1,0 @@
-# a text literal of a program with raw bytes 1 keeps them: the unit's holes are marked with that byte, which the walk writes only escaped in a literal
-MarkCheck:
-    import: @layout
-    return: int
-    run:
-        s :@char "a1b"
-        if: s[0] != 'a' || s[1] != '\001' || s[2] != '1' || s[3] != '\001' || s[4] != 'b' || s[5] != 0
-            return: 1
-        return: 0

@@ -5456,6 +5456,84 @@ Walk:
         state :@WalkState
         step :@@
         return: int
+        # `S\(number)field` selects the zero-based occurrence among all same-named fields of the owner, those under its modifiers among them, «before testing type or callability» (LMX_grammar :1095). The number
+        # is a literal: a computed one is not written yet. A record or a declaration gives the step its TYPE and its place, a Structure becomes the place the path has reached
+        counted:
+            arena :@KernelArena state\arena
+            composite :@KernelLmx Names\arena_slot\lookup(arena step)
+            if: composite = 0 || length(composite) != 2U || state\container = 0
+                return: Walk\state_form_to_int\note(state "a counted step of a value")
+            parts :@@ (cast: (@@) composite\storage)
+            if: Printer\arena_place\field(arena parts) != Printer\field\group
+                return: Walk\state_form_to_int\note(state "a counted step with a computed number")
+            numbered :@KernelLmx (cast: (@KernelLmx) parts@)
+            if: length(numbered) != 1U
+                return: Walk\state_form_to_int\note(state "a counted step with a computed number")
+            digits :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) numbered\storage))
+            member :@KernelLmx Names\arena_slot\lookup(arena parts + 1U)
+            if: digits = 0 || length(digits) = 0U || member = 0 || Printer\arena_name\composite(arena member) != 0
+                return: Walk\state_form_to_int\note(state "a counted step with a computed number")
+            wanted_at :size_t 0U
+            digit_at :size_t 0U
+            while: digit_at < length(digits)
+                digit :char ((cast: (@char) digits\storage))[digit_at]
+                if: digit < '0' || digit > '9'
+                    return: Walk\state_form_to_int\note(state "a counted step with a computed number")
+                wanted_at := wanted_at * 10U + (cast: (size_t) (digit - '0'))
+                digit_at := digit_at + 1U
+            state\wanted := member
+            owner :@KernelLmx state\container
+            cells :@@ (cast: (@@) owner\storage)
+            at :size_t 0U
+            while: at < length(owner)
+                here :@@ cells + at
+                if: Walk\state_slot_to_int\disabled(state here) != 0
+                    at := at + 1U
+                    continue
+                named :@KernelLmx Names\arena_slot\lookup(arena here)
+                holder :@KernelLmx owner
+                holder_at :size_t at
+                inner_at :size_t 0U
+                inner_length :size_t 1U
+                modifier :int 0
+                if: named != 0 && Printer\arena_place\field(arena here) = Printer\field\frame && Modifiers\arena_name_to_int\modifier(arena named) != 0
+                    holder := (cast: (@KernelLmx) here@)
+                    modifier := 1
+                    inner_length := length(holder)
+                # a modifier block holds fields of the owner: each of them is counted in its turn
+                while: inner_at < inner_length
+                    cell :@@ here
+                    if: modifier != 0
+                        cell := (cast: (@@) holder\storage) + inner_at
+                        holder_at := inner_at
+                    called :@KernelLmx Names\arena_slot\lookup(arena cell)
+                    if: called != 0 && (cast: (@byte) called) = (cast: (@byte) member)
+                        if: wanted_at = 0U
+                            kind :int Printer\arena_place\field(arena cell)
+                            if: kind = Printer\field\record || kind = Printer\field\declaration
+                                state\hits := 0
+                                state\unknown := 0
+                                state\level := 2
+                                state\block := 0
+                                state\found := 0
+                                state\first := 0
+                                Walk\state_container_cell_to_int\visit(state holder holder_at)
+                                if: state\hits != 1 || state\unknown != 0 || state\first = 0
+                                    return: Walk\state_form_to_int\note(state "path_level")
+                                state\pathtype := state\first
+                                state\steptype := state\first
+                                state\path_cell := state\first_cell
+                                state\path_owner := state\first_owner
+                                state\container := 0
+                                return: 0
+                            if: Records\value\type_of((cast: (@byte) cell@)) != Types\arena_to_ref_lmx\structure(arena)
+                                return: Walk\state_form_to_int\note(state "path_level")
+                            state\container := (cast: (@KernelLmx) cell@)
+                            return: 0
+                        wanted_at := wanted_at - 1U
+                    inner_at := inner_at + 1U
+                at := at + 1U
+            return: Walk\state_rule_to_int\refuse(state "the occurrence selects no field of that name")
         # one step of a path, from the place the path has reached (state container: a Structure that the path named, a module or a group, or state pathtype: the TYPE of a value): a name selects the one Structure of
         # that name in a Structure, or the member of that name in the Structure a pointer or a value points to; a call `name(actuals)` is a method of the group that the path has reached, whose TYPE is
         # the result description of the group (state_group_to_ref_lmx result), and whose actuals are walked. The place after the step and the TYPE of the step (state steptype) are left in the state; 0, or 1
@@ -5474,6 +5552,11 @@ Walk:
             if: name = 0
                 return: Walk\state_form_to_int\note(state "path_noname")
             field :int Printer\arena_place\field(arena step)
+            # `S\(1)x`: one composite step, the group with the number and the name (LMX_grammar :1095)
+            if: field = Printer\field\composite
+                return: counted()
+            if: field = Printer\field\frame && Printer\arena_name\composite(arena name) != 0
+                return: Walk\state_form_to_int\note(state "a counted step that is called")
             # the name of the step that is not written yet is told by the shadow (state wanted)
             state\wanted := name
             if: field = Printer\field\atom
@@ -5497,6 +5580,8 @@ Walk:
                                 state\container := 0
                                 Walk\state_name_place_to_int\row(state name 5)
                                 return: 0
+                        if: state\named > 1 || state\hits > 1
+                            return: Walk\state_rule_to_int\refuse(state "the name is declared more than once at this level; write (i)name")
                         return: Walk\state_form_to_int\note(state "path_level")
                     state\container := inner
                     return: 0

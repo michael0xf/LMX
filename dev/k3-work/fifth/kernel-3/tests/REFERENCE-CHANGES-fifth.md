@@ -106,3 +106,8 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
 
 - `x : y`, `1: x`, `f(a, -1:2)`, `: a` are fields with the atom `:`; after a conditional a colon is one too many (205); a `:` glued where a `?` waits is 207. A second dot
   after indentation is an atom too (`. . sub(reset)`, gate row1). Record 415 written, equal to the oracle. Own cases: four.
+
+## The closer of a Mix mark returns to its opener's level (LMX_grammar 2.5 :484)
+
+- `y: {` ... `}` a level deep was refused 17 (the mark measures its lines from column zero, so the closer found no column). Own cases: the three closers at the root and
+  one level deep. A `}` left of its opener is measured from column zero as before (brace_mark_block_string_payload).

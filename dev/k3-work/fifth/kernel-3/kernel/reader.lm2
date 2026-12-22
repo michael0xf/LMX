@@ -1274,6 +1274,14 @@ Reader:
         # (it ends the bracket, and with it the lists the bracket holds).
         level_of:
             bracket :@ReadList Reader\state_to_ref_list\bracket(state)
+            # the closer of a Mix mark returns to the level of the line that opened it, as the closers of the other bounded forms do (LMX_grammar 2.5 :484), though the
+            # lines inside the mark measure from column zero; a closer left of that line is measured from column zero as the lines of the mark are
+            if: bracket != 0 && bracket\closer = '}' && state\text[first] = '}'
+                opened_on :size_t 0U
+                if: bracket\outer_count != 0U
+                    opened_on := bracket\outer_columns[bracket\outer_count - 1U]
+                if: indent >= opened_on
+                    return: (cast: (int) bracket\level)
             # a Mix mark measures its lines from column zero (LMX_grammar 2.8.1): no line of it is held to the column of the line it opened on
             if: bracket != 0 && bracket\closer != '}'
                 opening :size_t state\columns[bracket\level - 1U]

@@ -102,6 +102,13 @@ the seed's commit had no acceptance yet when I read it.
   5.3), skipped positions (:410), the square operations (5.7). `walk_check` turned green in 10f37d47f by a change of
   the TEST (it now spells an operation as `sys.toLmx` writes it); I did not judge whether that is the rule or the
   run. `extents` and `parser_output` I did not open record by record.
+- **Read afterwards, at the lead's word.** `walk_check` (10f37d47f) moved by rule: one record by the spelling of a
+  numeral (html semantics :199), and the test's printing of a group now goes through the Writer, the expectation
+  untouched; which change made its two long-known records pass is not named anywhere. `extents` (7d92ea3df) moved by
+  rule: an extent that holds a call is known at runtime (html semantics :1942). `parser_output`'s sample `r :@[2]q`
+  did NOT: it expects `atom "]q"` inside the Square, the former parser's carrier, cited from records of
+  `parser-set-reference.txt`, where nine atoms begin with `]`. No atom can be so named (grammar :148, a bracket
+  separates words), and the base is a part of the head (:913).
 - A stale line: `src/tests/places.lm2:169-170` says `context:` lives apart «because the bootstrap of the first build
   translates no context: input».
 

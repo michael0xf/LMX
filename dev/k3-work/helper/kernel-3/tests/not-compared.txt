@@ -11,11 +11,8 @@
 #   the two records of the backslash glued to what is before it only (`a\ b`, `x: a\ [i] b`): E7 by FABLE-BACKSLASH-1217, written as own cases
 #   the thirteen records of a depth dot with its group and NOTHING after it (421 `x: "a {.(2)} {ok}"`, 268, 423, 463, 464, 476, 719 to 722, 755 to 757): the old reader read the group as the body of a Frame headed `.`; LMX_grammar 3 (:1027, :1603) says that is no depth modifier, so it is malformed (the code 34) and 2.8.3 ignores it inside a string (opus, 18 December). Written from the rule in reader-own-reference.txt
 set 234 tests/parser/current/t233_e11_two_indexes.lmx
-set 245 tests/parser/current/t233_g04_address_compact.lmx
 set 270 tests/parser/current/conditional_missing_colon.lmx
-set 271 tests/parser/current/conditional_missing_then.lmx
 set 272 tests/parser/current/conditional_missing_else.lmx
-set 273 tests/parser/current/slice_fields.lmx
 set 276 tests/parser/current/slice_cannot_close_outer_conditional.lmx
 set 277 tests/parser/current/slice_cannot_close_inner_conditional.lmx
 set 278 tests/parser/current/slice_cannot_supply_conditional_else.lmx
@@ -44,7 +41,6 @@ set 748 tests/parser/current/spacing3_signalone_1.lmx
 set 749 tests/parser/current/spacing3_signalone_2.lmx
 set 750 tests/parser/current/spacing3_signalone_3.lmx
 set 789 tests/parser/current/spacing5_cond_2.lmx
-set 793 tests/parser/current/spacing5_cond_6.lmx
 set 795 tests/parser/current/spacing5_sign_2.lmx
 set 857 tests/parser/imported/01-old-worked/tests/invalid_disabled_block_string_fence_too_long.lmx
 set 858 tests/parser/imported/01-old-worked/tests/invalid_disabled_block_string_hash.lmx

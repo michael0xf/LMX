@@ -1,0 +1,38 @@
+include: "<stddef.h>"
+
+# The significant bytes of a value of every system TYPE are never more than its size (a value of ldouble is held in 10 bytes
+# of 16 where the format is x87's, and in all of its bytes where ldouble is double). Returns the number of TYPEs that fail.
+HeldBytesCheck:
+    import: @layout
+    return: int
+    one:
+        arena :@KernelArena
+        name :@char
+        return: int
+        run:
+            type :@KernelLmx Literal\arena_spelled\system(arena name)
+            if: type = 0 || Types\arena_item_to_size_t\held(arena type) > Types\item\bytes(type) || Types\arena_item_to_size_t\held(arena type) = 0U
+                Platform\text\line(name)
+                return: 1
+            return: 0
+        ---
+    all:
+        return: int
+        run:
+            arena :@KernelArena Arena\chunk_size\create(65536U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                return: 100
+            wrong :int 0
+            wrong := wrong + HeldBytesCheck\one\run(arena "char")
+            wrong := wrong + HeldBytesCheck\one\run(arena "short")
+            wrong := wrong + HeldBytesCheck\one\run(arena "int")
+            wrong := wrong + HeldBytesCheck\one\run(arena "long")
+            wrong := wrong + HeldBytesCheck\one\run(arena "longlong")
+            wrong := wrong + HeldBytesCheck\one\run(arena "float")
+            wrong := wrong + HeldBytesCheck\one\run(arena "double")
+            wrong := wrong + HeldBytesCheck\one\run(arena "ldouble")
+            wrong := wrong + HeldBytesCheck\one\run(arena "size_t")
+            return: wrong
+        ---
+    ---
+---

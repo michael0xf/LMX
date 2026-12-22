@@ -1,0 +1,17 @@
+# a store of another layout into a graph place `:@Model` is not written yet
+PointerFieldOther:
+    import: @layout
+    Model:
+        n :int 3
+    Other:
+        k :int 5
+    S:
+        link :@Model 0
+        noop:
+            return: int
+            take:
+                return: 0
+    return: int
+    run:
+        S\link := @Other
+        return: 0

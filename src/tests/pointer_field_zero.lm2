@@ -1,4 +1,4 @@
-# every graph place whose TYPE points to a Structure of the source is held as its declaration, `0` or not: the graph's builder does not know the TYPE at load, so its read is not written
+# a graph field `link :@Model 0` whose Model the graph holds owes its record, a null pointer of that TYPE (LMX_semantics :179, :197): its read answers 0
 PointerFieldZero:
     import: @layout
     Model:

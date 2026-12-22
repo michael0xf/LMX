@@ -278,10 +278,10 @@ s = s[:a] + """    state_at_to_int:
         # line, whose reader sees what follows
         modified:
             text :@char state\\text
-            stop :size_t state\\stop
+            stop :size_t state\\end
             depth :size_t 0U
             k :size_t at + 1U
-            while: k < stop
+            while: k < stop && Text\\value\\is_line_break(text[k]) = 0
                 if: text[k] = '('
                     depth := depth + 1U
                 if: text[k] = ')'
@@ -289,7 +289,7 @@ s = s[:a] + """    state_at_to_int:
                     if: depth = 0U
                         break
                 k := k + 1U
-            if: k >= stop
+            if: k >= stop || Text\\value\\is_line_break(text[k]) != 0
                 return: 1
             k := k + 1U
             while: k < stop && Text\\value\\is_horizontal_space(text[k]) != 0
@@ -307,6 +307,14 @@ s = s[:a] + """    state_at_to_int:
 """ + s[a:]
 s = s.replace("Reader\\state_at_past_to_int\\modified(state at)", "Reader\\state_at_to_int\\modified(state at)")
 io.open(K + 'reader.lm2', 'w', encoding='utf-8', newline='').write(s)
+
+patch('reader', [("            if: list\\square != 1 && (state\\text[at] = ')' || state\\text[at] = ']') && at + 1U < stop && state\\text[at + 1U] != '@'", "            if: list\\square != 1 && list\\modifier = 0 && (state\\text[at] = ')' || state\\text[at] = ']') && at + 1U < stop && state\\text[at + 1U] != '@'"), ("            if: (state\\text[at] = ')' || state\\text[at] = ']') && at + 1U < stop && state\\text[at + 1U] = '['\n                return: Reader\\state_list_index_to_int\\reopen(state list at)", "            if: list\\modifier = 0 && (state\\text[at] = ')' || state\\text[at] = ']') && at + 1U < stop && state\\text[at + 1U] = '['\n                return: Reader\\state_list_index_to_int\\reopen(state list at)"), ("            if: glued_mark = 0 && Text\\value\\is_field_space(before) = 0 && before != ','", "            # behind a depth group its square operation or call stands glued to the )\n            if: glued_mark = 0 && state\\open\\ops\\depth = 0 && Text\\value\\is_field_space(before) = 0 && before != ','")])
+
+patch('reader', [('            outcome :int 7\n            if: behind = 0 && ahead != 0\n                outcome := Operations\\list_name_to_int\\prefix(ops key)\n', '            # behind a depth group, whatever is glued, it is the operation of the modifier: of two where an operand stands before the dot, of one where none does\n            if: ops\\depth != 0\n                behind := 0\n                ahead := 1\n                if: ops\\last != 0 && ops\\waiting = 0\n                    ahead := 0\n            outcome :int 7\n            if: behind = 0 && ahead != 0\n                outcome := Operations\\list_name_to_int\\prefix(ops key)\n')])
+
+patch('writer', [('                if: step = GraphWalk\\step\\begin && state\\walk\\kind = Printer\\field\\frame && length(state\\walk\\place) = 2U && Printer\\arena_name_word\\equals(state\\page\\arena state\\walk\\name ".") != 0\n', '                if: step = GraphWalk\\step\\begin && state\\walk\\kind = Printer\\field\\depth && length(state\\walk\\place) = 2U\n'), ('                if: kind != Printer\\field\\group && kind != Printer\\field\\square && kind != Printer\\field\\frame\n                    return: at\n', '                if: kind != Printer\\field\\group && kind != Printer\\field\\square && kind != Printer\\field\\frame && kind != Printer\\field\\depth\n                    return: at\n')])
+
+patch('reader', [("            if: text[k] = '['\n                return: (cast: (int) (k + 1U < stop && Text\\value\\is_sign(text[k + 1U]) != 0))\n", "            # of the squares only a bare `[op]` is an operation\n            if: text[k] = '['\n                if: k + 1U >= stop || Text\\value\\is_sign(text[k + 1U]) = 0\n                    return: 0\n                closed :size_t Scan\\text_end_index_start_to_size_t\\scan_registry_compact_atom_piece(text stop k + 1U)\n                return: (cast: (int) (closed < stop && text[closed] = ']'))\n")])
 
 patch('fold', [
     ("""            if: Operations\\list_name_to_ref_sign\\row(list name) = 0

@@ -66,3 +66,10 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
   part with the next one (a failed square source left the exit 0), mended. A name that ends in `[` is an index, never a declared name (builder.lm2 head).
 - parser-set records written after comparing the Reader's reading of every source before and after: 132, 195, 196, 201, 204, 210, 247, 249, 259, 260, 261, 283, 284, 286, 289, 290, 291, 292, 293, 294,
   928, 929, 931 (glued TYPEs as one value, the colon apart; operations by the Reader's reading). 1093 is main's again.
+
+## V1: the depth modifier `.(exp)op` (LMX_grammar 5.6)
+
+- `.`[the depth group, the operation or call]: infix, prefix, a bare square operation `[op]`, a call. The operation is not folded; its operands are. The Writer writes it back.
+- parser-set records 383, 384, 385, 417, 418, 419, 491, 492, 510, 511, 582, 583 written; own case depth_dot_with_a_group_and_an_operation.
+- Left «not written yet»: a user operator by path (`a .(x)Lib\op b`, `.(f(2))Lib\`op\``: the Reader makes no operation of a word), so records 267, 416, 562 stay; a square with arguments
+  (`a .(0)[+ -] b`); `a .(0): f()`; `a .(1) b` (no operation). printer-sources.txt holds the written forms.

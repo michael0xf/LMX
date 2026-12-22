@@ -1227,60 +1227,8 @@ structure fields=1
     structure fields=1
       atom "2"
     atom "int"
-== colon_01_head 5 73 0
-x: 5
+== colon_14_type_T 5 74 0
+x :T
 structure fields=1
   frame head="x" body=structure fields=1
-    atom "5"
-== colon_05_slice 15 154 0
-x: values[1:3]
-structure fields=1
-  frame head="x" body=structure fields=1
-    frame head="values[" body=structure fields=3
-      atom "1"
-      atom ":"
-      atom "3"
-== colon_08_slice_open 8 120 0
-x: [1:]
-structure fields=1
-  frame head="x" body=structure fields=1
-    Square structure fields=2
-      atom "1"
-      atom ":"
-== colon_e16_matrix 11 134 0
-x: m[:, 1]
-structure fields=1
-  frame head="x" body=structure fields=1
-    frame head="m[" body=structure fields=2
-      atom ":"
-      atom "1"
-== colon_04b_spacing5 11 92 0
-x: a ?b :c
-REFUSED 99 1:6 form not written yet: a question mark or a colon glued to what is next to it
-== colon_06_leading_colon 8 85 0
-x: [:3]
-REFUSED 99 1:5 form not written yet: a declaration that no single name stands before
-== colon_07_leading_colon_name 8 85 0
-x: [:n]
-REFUSED 99 1:5 form not written yet: a declaration that no single name stands before
-== colon_15_type_call 16 82 0
-x :type(sample)
-REFUSED 99 1:3 form not written yet: a declaration whose TYPE is not a plain word
-== colon_16_type_paren 7 89 0
-x :(T)
-REFUSED 99 1:3 form not written yet: a declaration whose TYPE does not begin with a word
-== colon_17_comment_declaration 10 49 0
-#x :int 5
-REFUSED 6 1:1 unexpected character in field list
-== colon_e15_call_head 18 82 0
-x :type(sample) 5
-REFUSED 99 1:3 form not written yet: a declaration whose TYPE is not a plain word
-== colon_e18_type_args 14 82 0
-x :type(a, b)
-REFUSED 99 1:3 form not written yet: a declaration whose TYPE is not a plain word
-== colon_11_int 9 88 0
-x :int 5
-structure fields=1
-  frame head="int" body=structure fields=2
-    atom "x"
-    atom "5"
+    atom ":T"

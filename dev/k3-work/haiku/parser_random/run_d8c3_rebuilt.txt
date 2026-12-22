@@ -1,0 +1,7253 @@
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463325252
+index
+3
+family of the source
+4
+source
+xZs_(N2򨄨(>)  `>񇿦`, "")
+
+expected dump
+structure fields=1
+  frame head="xZs_" body=structure fields=3
+    frame head="N2򨄨" body=structure fields=1
+      atom ">"
+    atom "`>񇿦`"
+    atom """"
+
+actual dump
+
+refusal code
+207
+refusal line
+1
+refusal column
+14
+refusal message
+an expression that the rules of the operations refuse
+@@MISMATCH
+family 5
+expected:
+structure fields=6
+  atom "4.3e+02"
+  atom "𻧡0񜰀􃕇򯕳񡶜󔣚"
+  structure fields=0
+  atom "7735180589339177330521"
+  atom ""
+  atom "𗄯򒚓󒶧򄍛𤓟󺀋y𹑭"
+
+read:
+structure fields=6
+  atom "43e+1"
+  atom "𻧡0񜰀􃕇򯕳񡶜󔣚"
+  structure fields=0
+  atom "7735180589339177330521"
+  atom ""
+  atom "𗄯򒚓󒶧򄍛𤓟󺀋y𹑭"
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463325252
+index
+4
+family of the source
+5
+source
+43e+1
+𻧡0񜰀􃕇򯕳񡶜󔣚
+()
+7735180589339177330521
+
+𗄯򒚓󒶧򄍛𤓟󺀋y𹑭
+
+expected dump
+structure fields=6
+  atom "4.3e+02"
+  atom "𻧡0񜰀􃕇򯕳񡶜󔣚"
+  structure fields=0
+  atom "7735180589339177330521"
+  atom ""
+  atom "𗄯򒚓󒶧򄍛𤓟󺀋y𹑭"
+
+actual dump
+structure fields=6
+  atom "43e+1"
+  atom "𻧡0񜰀􃕇򯕳񡶜󔣚"
+  structure fields=0
+  atom "7735180589339177330521"
+  atom ""
+  atom "𗄯򒚓󒶧򄍛𤓟󺀋y𹑭"
+
+first difference at line
+2
+expected line
+  atom "4.3e+02"
+actual line
+  atom "43e+1"
+no diagnostic record from the parser
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463325252
+index
+6
+family of the source
+7
+source
+"򼇋񴗒\u03bb󛰛"
+𓛅y跇򭝛
+R:  , @@񢗸셪񚘟QB
+󟌘򪘴򠐦󱖄񤔂򯸶🭁𥣸: [/󀀞񏓝𦦹v󏃭򝳜B]  P񝥱  
+򯻜󕙜G󅩁򉴿윎
+
+expected dump
+structure fields=5
+  atom ""򼇋񴗒λ󛰛""
+  atom "𓛅y跇򭝛"
+  frame head="R" body=structure fields=2
+    atom ""
+    atom "@@񢗸셪񚘟QB"
+  frame head="󟌘򪘴򠐦󱖄񤔂򯸶🭁𥣸" body=structure fields=2
+    Square structure fields=2
+      atom "/"
+      atom "󀀞񏓝𦦹v󏃭򝳜B"
+    atom "P񝥱"
+  atom "򯻜󕙜G󅩁򉴿윎"
+
+actual dump
+
+refusal code
+207
+refusal line
+4
+refusal column
+36
+refusal message
+an expression that the rules of the operations refuse
+parser random mismatch
+the printer gives no text
+seed
+88172645463325252
+index
+8
+family of the source
+9
+source
+x:
+    {end: blue}
+    y
+
+expected dump
+structure fields=1
+  frame head="x" body=structure fields=2
+    MIX structure fields=1
+      frame head="end" body=structure fields=1
+        atom "blue"
+    atom "y"
+
+actual dump
+
+no diagnostic record from the parser
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463325252
+index
+10
+family of the source
+11
+source
+f: - 2
++ 3
+
+expected dump
+structure fields=3
+  frame head="f" body=structure fields=2
+    atom "-"
+    atom "2"
+  atom "+"
+  atom "3"
+
+actual dump
+
+refusal code
+207
+refusal line
+1
+refusal column
+4
+refusal message
+an expression that the rules of the operations refuse
+@@MISMATCH
+family 12
+expected:
+structure fields=1
+  frame head="f" body=structure fields=6
+    atom "a"
+    atom ":="
+    atom "1"
+    atom "b"
+    atom ":="
+    atom "2"
+
+read:
+structure fields=1
+  frame head="f" body=structure fields=2
+    frame head=":=" body=structure fields=2
+      atom "a"
+      atom "1"
+    frame head=":=" body=structure fields=2
+      atom "b"
+      atom "2"
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463325252
+index
+11
+family of the source
+12
+source
+f(a := 1 b := 2)
+
+expected dump
+structure fields=1
+  frame head="f" body=structure fields=6
+    atom "a"
+    atom ":="
+    atom "1"
+    atom "b"
+    atom ":="
+    atom "2"
+
+actual dump
+structure fields=1
+  frame head="f" body=structure fields=2
+    frame head=":=" body=structure fields=2
+      atom "a"
+      atom "1"
+    frame head=":=" body=structure fields=2
+      atom "b"
+      atom "2"
+
+first difference at line
+2
+expected line
+  frame head="f" body=structure fields=6
+actual line
+  frame head="f" body=structure fields=2
+no diagnostic record from the parser
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463325252
+index
+19
+family of the source
+7
+source
+򹦴: @[[],.(􌨍󍈯𣋸񇎲󋂛 @@s𤆳,[@@𕟯󏋷])]
+@[(Od_􊗥񾣂򌓛P  [󖑍󱧬TLhB.O  򖚰񥌢]	񛉀򚇳bP򩭾󠖛󑆒: 뇓󻧒򃜎󲘿	񍌡: .(":\x33zK") ;.(󉔧  VW0DW񧩭: 򏞂bCMI;򒞖))]
+
+expected dump
+structure fields=2
+  frame head="򹦴" body=structure fields=1
+    frame head="@[" body=structure fields=2
+      Square structure fields=0
+      frame head="." body=structure fields=3
+        atom "􌨍󍈯𣋸񇎲󋂛"
+        atom "@@s𤆳"
+        Square structure fields=1
+          atom "@@𕟯󏋷"
+  frame head="@[" body=structure fields=1
+    structure fields=3
+      atom "Od_􊗥񾣂򌓛P"
+      Square structure fields=2
+        atom "󖑍󱧬TLhB.O"
+        atom "򖚰񥌢"
+      frame head="񛉀򚇳bP򩭾󠖛󑆒" body=structure fields=3
+        atom "뇓󻧒򃜎󲘿"
+        frame head="񍌡" body=structure fields=1
+          frame head="." body=structure fields=1
+            atom "":3zK""
+        frame head="." body=structure fields=3
+          atom "󉔧"
+          frame head="VW0DW񧩭" body=structure fields=1
+            atom "򏞂bCMI"
+          atom "򒞖"
+
+actual dump
+
+refusal code
+34
+refusal line
+1
+refusal column
+12
+refusal message
+a depth dot with its group and no operation after it
+parser random mismatch
+the printer gives no text
+seed
+88172645463325252
+index
+21
+family of the source
+9
+source
+{color: red}    item: value
+
+expected dump
+structure fields=1
+  structure fields=2
+    MIX structure fields=1
+      frame head="color" body=structure fields=1
+        atom "red"
+    frame head="item" body=structure fields=1
+      atom "value"
+
+actual dump
+
+no diagnostic record from the parser
+@@MISMATCH
+family 11
+expected:
+structure fields=7
+  atom "x"
+  atom ":="
+  atom "1"
+  atom "\"
+  atom "radix"
+  atom ":="
+  atom "base"
+
+read:
+structure fields=2
+  frame head=":=" body=structure fields=2
+    atom "x"
+    atom "1"
+  frame head=":=" body=structure fields=2
+    frame head="\" body=structure fields=1
+      atom "radix"
+    atom "base"
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463325252
+index
+23
+family of the source
+11
+source
+x := 1
+\radix := base
+
+expected dump
+structure fields=7
+  atom "x"
+  atom ":="
+  atom "1"
+  atom "\"
+  atom "radix"
+  atom ":="
+  atom "base"
+
+actual dump
+structure fields=2
+  frame head=":=" body=structure fields=2
+    atom "x"
+    atom "1"
+  frame head=":=" body=structure fields=2
+    frame head="\" body=structure fields=1
+      atom "radix"
+    atom "base"
+
+first difference at line
+1
+expected line
+structure fields=7
+actual line
+structure fields=2
+no diagnostic record from the parser
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463325252
+index
+26
+family of the source
+1
+source
+󀩇  
+"񘃦"
+𣞾
+㷃5:
+ []
+ 򺐮X𼛁𪈛yM񵥍򕐖
+ ["񶚥\b𨭈"	󴲱񏔪񄤶9󮧚, ^]
+---
+򄥘  
+s񅛒񓥿b[󫼩񈨐 񡵒a: 󙳒􌜶򚩚񱳾𗕏 ;a3[㯌񶟵	󢆑C]]
+
+expected dump
+structure fields=6
+  atom "󀩇"
+  atom ""񘃦""
+  atom "𣞾"
+  frame head="㷃5" body=structure fields=3
+    Square structure fields=0
+    atom "򺐮X𼛁𪈛yM񵥍򕐖"
+    frame head="[" body=structure fields=3
+      atom ""񶚥𨭈""
+      atom "󴲱񏔪񄤶9󮧚"
+      atom "^"
+  atom "򄥘"
+  frame head="s񅛒񓥿b[" body=structure fields=3
+    atom "󫼩񈨐"
+    frame head="񡵒a" body=structure fields=1
+      atom "󙳒􌜶򚩚񱳾𗕏"
+    frame head="a3[" body=structure fields=2
+      atom "㯌񶟵"
+      atom "󢆑C"
+
+actual dump
+
+refusal code
+207
+refusal line
+7
+refusal column
+38
+refusal message
+an expression that the rules of the operations refuse
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463325252
+index
+30
+family of the source
+5
+source
+򺬗f𤇹𣄧[󋎲r򜒵ᕷ񖀐 (𻥐𯚂𾢠V[C𯊇: Z󅟴[""];,뼴񄢫񛖫]), Q@6򉈿I]  
+6826UL
+[]  
+[6697453598012560571777319801296602068054.0f , d􎦏񼢙򑑜𖐇𲩛l𺋙]
+
+expected dump
+structure fields=4
+  frame head="򺬗f𤇹𣄧[" body=structure fields=3
+    atom "󋎲r򜒵ᕷ񖀐"
+    structure fields=1
+      frame head="𻥐𯚂𾢠V[" body=structure fields=3
+        frame head="C𯊇" body=structure fields=1
+          frame head="Z󅟴[" body=structure fields=1
+            atom """"
+        atom ""
+        atom "뼴񄢫񛖫"
+    atom "Q@6򉈿I"
+  atom "6826UL"
+  Square structure fields=0
+  Square structure fields=2
+    atom "6697453598012560571777319801296602068054.0f"
+    atom "d􎦏񼢙򑑜𖐇𲩛l𺋙"
+
+actual dump
+
+refusal code
+99
+refusal line
+1
+refusal column
+82
+refusal message
+form not written yet: a word with an @ or a Mix mark inside it
+parser random mismatch
+the printer gives no text
+seed
+88172645463325252
+index
+34
+family of the source
+9
+source
+x: a {# )} b
+z
+
+expected dump
+structure fields=2
+  frame head="x" body=structure fields=3
+    atom "a"
+    MIX structure fields=0
+    atom "b"
+  atom "z"
+
+actual dump
+
+no diagnostic record from the parser
+@@MISMATCH
+family 11
+expected:
+structure fields=1
+  frame head="values" body=structure fields=4
+    atom "1"
+    atom "-"
+    atom "2"
+    atom "3"
+
+read:
+structure fields=1
+  frame head="values" body=structure fields=3
+    atom "1"
+    atom "-2"
+    atom "3"
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463325252
+index
+36
+family of the source
+11
+source
+values:
+    1
+    -2
+    3
+
+expected dump
+structure fields=1
+  frame head="values" body=structure fields=4
+    atom "1"
+    atom "-"
+    atom "2"
+    atom "3"
+
+actual dump
+structure fields=1
+  frame head="values" body=structure fields=3
+    atom "1"
+    atom "-2"
+    atom "3"
+
+first difference at line
+2
+expected line
+  frame head="values" body=structure fields=4
+actual line
+  frame head="values" body=structure fields=3
+no diagnostic record from the parser
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463325252
+index
+43
+family of the source
+5
+source
+Z󽴵󒚱򘓠󃡰: d O𥞁񺐧񐁉
+򓢿󺂣Yml: 񲍐򟠊 a󛻙򀶵m㤎򑒞_	(󰢮,((==) "8H󾷰U󂷪󘴲" H򸸊))  
+𝍳l򪮾
+""
+
+expected dump
+structure fields=4
+  frame head="Z󽴵󒚱򘓠󃡰" body=structure fields=2
+    atom "d"
+    atom "O𥞁񺐧񐁉"
+  frame head="򓢿󺂣Yml" body=structure fields=3
+    atom "񲍐򟠊"
+    atom "a󛻙򀶵m㤎򑒞_"
+    structure fields=2
+      atom "󰢮"
+      structure fields=3
+        structure fields=2
+          atom "="
+          atom "="
+        atom ""8H󾷰U󂷪󘴲""
+        atom "H򸸊"
+  atom "𝍳l򪮾"
+  atom """"
+
+actual dump
+
+refusal code
+207
+refusal line
+2
+refusal column
+51
+refusal message
+an expression that the rules of the operations refuse
+@@MISMATCH
+family 7
+expected:
+structure fields=5
+  atom "𲲄񖔾욅hg񔗠󸼂"
+  atom "'v'"
+  frame head="C򙆈E9" body=structure fields=1
+    atom "󚿘񀺶􋸷P𸶦R"
+  atom "@@򢎐F𞮣񄮤@"
+  atom "𰽮񌠩⭶򒈝"
+
+read:
+structure fields=5
+  atom "𲲄񖔾욅hg񔗠󸼂"
+  atom "'v'"
+  frame head="C򙆈E9" body=structure fields=1
+    atom "󚿘񀺶􋸷P𸶦R"
+  frame head="var@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "򢎐F𞮣񄮤"
+  atom "𰽮񌠩⭶򒈝"
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463325252
+index
+45
+family of the source
+7
+source
+𲲄񖔾욅hg񔗠󸼂
+'v'
+C򙆈E9: 󚿘񀺶􋸷P𸶦R  
+@@򢎐F𞮣񄮤@
+𰽮񌠩⭶򒈝
+
+expected dump
+structure fields=5
+  atom "𲲄񖔾욅hg񔗠󸼂"
+  atom "'v'"
+  frame head="C򙆈E9" body=structure fields=1
+    atom "󚿘񀺶􋸷P𸶦R"
+  atom "@@򢎐F𞮣񄮤@"
+  atom "𰽮񌠩⭶򒈝"
+
+actual dump
+structure fields=5
+  atom "𲲄񖔾욅hg񔗠󸼂"
+  atom "'v'"
+  frame head="C򙆈E9" body=structure fields=1
+    atom "󚿘񀺶􋸷P𸶦R"
+  frame head="var@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "򢎐F𞮣񄮤"
+  atom "𰽮񌠩⭶򒈝"
+
+first difference at line
+6
+expected line
+  atom "@@򢎐F𞮣񄮤@"
+actual line
+  frame head="var@" body=structure fields=1
+no diagnostic record from the parser
+@@MISMATCH
+family 11
+expected:
+structure fields=1
+  frame head="values" body=structure fields=4
+    atom "1"
+    atom "-"
+    atom "2"
+    atom "3"
+
+read:
+structure fields=1
+  frame head="values" body=structure fields=3
+    atom "1"
+    atom "-2"
+    atom "3"
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463325252
+index
+49
+family of the source
+11
+source
+values:
+    1
+    -2
+    3
+
+expected dump
+structure fields=1
+  frame head="values" body=structure fields=4
+    atom "1"
+    atom "-"
+    atom "2"
+    atom "3"
+
+actual dump
+structure fields=1
+  frame head="values" body=structure fields=3
+    atom "1"
+    atom "-2"
+    atom "3"
+
+first difference at line
+2
+expected line
+  frame head="values" body=structure fields=4
+actual line
+  frame head="values" body=structure fields=3
+no diagnostic record from the parser
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463325252
+index
+54
+family of the source
+3
+source
+񔃄𿵗𥎅􄵵C񹲚[| (󑣦񌟌񎽈: >,𧪌󚄕C񝐇󨕼,LK󬦭Qr𒕔;󩝻tU򦖹)]  
+񆢐3񩙦y
+󺩡󨖣󱛯6a: 渗󃵞H(b񰱭) 񊷪񝦬򨖒E𠔈k
+
+expected dump
+structure fields=3
+  frame head="񔃄𿵗𥎅􄵵C񹲚[" body=structure fields=2
+    atom "|"
+    structure fields=2
+      frame head="󑣦񌟌񎽈" body=structure fields=3
+        atom ">"
+        atom "𧪌󚄕C񝐇󨕼"
+        atom "LK󬦭Qr𒕔"
+      atom "󩝻tU򦖹"
+  atom "񆢐3񩙦y"
+  frame head="󺩡󨖣󱛯6a" body=structure fields=2
+    frame head="渗󃵞H" body=structure fields=1
+      atom "b񰱭"
+    atom "񊷪񝦬򨖒E𠔈k"
+
+actual dump
+
+refusal code
+207
+refusal line
+1
+refusal column
+24
+refusal message
+an expression that the rules of the operations refuse
+@@MISMATCH
+family 5
+expected:
+structure fields=3
+  atom "G󷄥J餸󴇂"
+  atom "𵉢Y񙐲􋭹󎖾"
+  atom "5e+02"
+
+read:
+structure fields=3
+  atom "G󷄥J餸󴇂"
+  atom "𵉢Y񙐲􋭹󎖾"
+  atom ".5e3"
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463325252
+index
+56
+family of the source
+5
+source
+G󷄥J餸󴇂  
+𵉢Y񙐲􋭹󎖾
+.5e3
+
+expected dump
+structure fields=3
+  atom "G󷄥J餸󴇂"
+  atom "𵉢Y񙐲􋭹󎖾"
+  atom "5e+02"
+
+actual dump
+structure fields=3
+  atom "G󷄥J餸󴇂"
+  atom "𵉢Y񙐲􋭹󎖾"
+  atom ".5e3"
+
+first difference at line
+4
+expected line
+  atom "5e+02"
+actual line
+  atom ".5e3"
+no diagnostic record from the parser
+@@MISMATCH
+family 7
+expected:
+structure fields=4
+  frame head="􀬭񧹫󛤋󅜛" body=structure fields=3
+    atom "z㥻򊽃򆗓򤄖󸚈"
+    atom "\"
+    atom "@c𹙏󐠫N福"
+  atom "@@@ﯣ𥂺񩵭􄴡󚢪"
+  frame head="󜏢󂮮" body=structure fields=3
+    atom "뉃y1򿽗T1o"
+    structure fields=2
+      atom "\"
+      atom "񊏨z3𒶥񐦸"
+    atom "@@lj"
+  atom "񡈈󀬍D0񖆇"
+
+read:
+structure fields=4
+  frame head="􀬭񧹫󛤋󅜛" body=structure fields=3
+    atom "z㥻򊽃򆗓򤄖󸚈"
+    atom "\"
+    frame head="@" body=structure fields=1
+      atom "c𹙏󐠫N福"
+  frame head="@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "ﯣ𥂺񩵭􄴡󚢪"
+  frame head="󜏢󂮮" body=structure fields=4
+    atom "뉃y1򿽗T1o"
+    atom "\"
+    atom "񊏨z3𒶥񐦸"
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "lj"
+  atom "񡈈󀬍D0񖆇"
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463325252
+index
+58
+family of the source
+7
+source
+􀬭񧹫󛤋󅜛: z㥻򊽃򆗓򤄖󸚈  \ @c𹙏󐠫N福
+@@@ﯣ𥂺񩵭􄴡󚢪
+󜏢󂮮(뉃y1򿽗T1o,\ 񊏨z3𒶥񐦸,@@lj)
+񡈈󀬍D0񖆇
+
+expected dump
+structure fields=4
+  frame head="􀬭񧹫󛤋󅜛" body=structure fields=3
+    atom "z㥻򊽃򆗓򤄖󸚈"
+    atom "\"
+    atom "@c𹙏󐠫N福"
+  atom "@@@ﯣ𥂺񩵭􄴡󚢪"
+  frame head="󜏢󂮮" body=structure fields=3
+    atom "뉃y1򿽗T1o"
+    structure fields=2
+      atom "\"
+      atom "񊏨z3𒶥񐦸"
+    atom "@@lj"
+  atom "񡈈󀬍D0񖆇"
+
+actual dump
+structure fields=4
+  frame head="􀬭񧹫󛤋󅜛" body=structure fields=3
+    atom "z㥻򊽃򆗓򤄖󸚈"
+    atom "\"
+    frame head="@" body=structure fields=1
+      atom "c𹙏󐠫N福"
+  frame head="@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "ﯣ𥂺񩵭􄴡󚢪"
+  frame head="󜏢󂮮" body=structure fields=4
+    atom "뉃y1򿽗T1o"
+    atom "\"
+    atom "񊏨z3𒶥񐦸"
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "lj"
+  atom "񡈈󀬍D0񖆇"
+
+first difference at line
+5
+expected line
+    atom "@c𹙏󐠫N福"
+actual line
+    frame head="@" body=structure fields=1
+no diagnostic record from the parser
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463325252
+index
+62
+family of the source
+11
+source
+Point:
+    . x :int 4
+
+expected dump
+structure fields=1
+  frame head="Point" body=structure fields=2
+    atom "."
+    frame head="int" body=structure fields=2
+      atom "x"
+      atom "4"
+
+actual dump
+
+refusal code
+99
+refusal line
+2
+refusal column
+5
+refusal message
+form not written yet: a dot that no word holds
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463333171
+index
+1
+family of the source
+2
+source
+𹳈􉕫du$󝆆e𣪜[] # 򫴂𼃰󒘸𲐤X  
+z􃔴
+[]  
+#()
+
+expected dump
+structure fields=4
+  frame head="𹳈􉕫du$󝆆e𣪜[" body=structure fields=0
+  atom "z􃔴"
+  Square structure fields=0
+  frame head="#" body=structure fields=0
+
+actual dump
+
+refusal code
+99
+refusal line
+4
+refusal column
+1
+refusal message
+form not written yet: a hash glued to what follows
+@@MISMATCH
+family 5
+expected:
+structure fields=2
+  atom ""=񰓑[񟐣󥃚""
+  atom "0.5"
+
+read:
+structure fields=2
+  atom ""=񰓑[񟐣󥃚""
+  atom ".5"
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463333171
+index
+4
+family of the source
+5
+source
+"=񰓑[\f񟐣󥃚"
+.5
+
+expected dump
+structure fields=2
+  atom ""=񰓑[񟐣󥃚""
+  atom "0.5"
+
+actual dump
+structure fields=2
+  atom ""=񰓑[񟐣󥃚""
+  atom ".5"
+
+first difference at line
+3
+expected line
+  atom "0.5"
+actual line
+  atom ".5"
+no diagnostic record from the parser
+@@MISMATCH
+family 7
+expected:
+structure fields=6
+  atom "@@E󐗧񎏎򋝦􁰦򠀍"
+  structure fields=0
+  atom "񳳡򦷅b"
+  atom "'v'"
+  atom "􋂷"
+  atom "@@@K󮭴񘿞f򪑦e"
+
+read:
+structure fields=6
+  frame head="@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      atom "E󐗧񎏎򋝦􁰦򠀍"
+  structure fields=0
+  atom "񳳡򦷅b"
+  atom "'v'"
+  atom "􋂷"
+  frame head="@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "K󮭴񘿞f򪑦e"
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463333171
+index
+6
+family of the source
+7
+source
+@@E󐗧񎏎򋝦􁰦򠀍
+()
+񳳡򦷅b
+'v'  
+􋂷
+@@@K󮭴񘿞f򪑦e
+
+expected dump
+structure fields=6
+  atom "@@E󐗧񎏎򋝦􁰦򠀍"
+  structure fields=0
+  atom "񳳡򦷅b"
+  atom "'v'"
+  atom "􋂷"
+  atom "@@@K󮭴񘿞f򪑦e"
+
+actual dump
+structure fields=6
+  frame head="@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      atom "E󐗧񎏎򋝦􁰦򠀍"
+  structure fields=0
+  atom "񳳡򦷅b"
+  atom "'v'"
+  atom "􋂷"
+  frame head="@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "K󮭴񘿞f򪑦e"
+
+first difference at line
+2
+expected line
+  atom "@@E󐗧񎏎򋝦􁰦򠀍"
+actual line
+  frame head="@" body=structure fields=1
+no diagnostic record from the parser
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463333171
+index
+9
+family of the source
+10
+source
+𝓳񠳸i򕑝򖦝󼿐(񤻟􁟒𹈿 o򑰥򵌴򳅐񔨱󂟃񎉸)
+򟏷񵸧󣉸v((򳊐𖈜򅠏U񴢿: 󨤹j𲊭 , &; n􌅺򴱜P򁝎(񰘉)),𫵫􀏧퀖󓓷򠩁􊼿)
+񄏛쒴򐍃cv򃋛M[]
+폷g󃚘
+mPlO[𸙇𡳹: 􅀲򡽣򒾳; 񬒫kV񋅗7񅶛  qC@䩰6񉴋]  
+B𛤙er򦵠: 𔮒񗱵򧧨5Ud𡙫: [] , 񘬈󬁭򥎊􁢭G 򯴝S(򁳸󂤶𩿃󁹍V󚍣	p.8󌇷v򺣐E	􅝤𞆐󪦓󠟡􇈀$);𒴎
+
+expected dump
+structure fields=6
+  frame head="𝓳񠳸i򕑝򖦝󼿐" body=structure fields=2
+    atom "񤻟􁟒𹈿"
+    atom "o򑰥򵌴򳅐񔨱󂟃񎉸"
+  frame head="򟏷񵸧󣉸v" body=structure fields=2
+    structure fields=2
+      frame head="򳊐𖈜򅠏U񴢿" body=structure fields=2
+        atom "󨤹j𲊭"
+        atom "&"
+      frame head="n􌅺򴱜P򁝎" body=structure fields=1
+        atom "񰘉"
+    atom "𫵫􀏧퀖󓓷򠩁􊼿"
+  frame head="񄏛쒴򐍃cv򃋛M[" body=structure fields=0
+  atom "폷g󃚘"
+  frame head="mPlO[" body=structure fields=3
+    frame head="𸙇𡳹" body=structure fields=1
+      atom "􅀲򡽣򒾳"
+    atom "񬒫kV񋅗7񅶛"
+    atom "qC@䩰6񉴋"
+  frame head="B𛤙er򦵠" body=structure fields=2
+    frame head="𔮒񗱵򧧨5Ud𡙫" body=structure fields=3
+      Square structure fields=0
+      atom "񘬈󬁭򥎊􁢭G"
+      frame head="򯴝S" body=structure fields=3
+        atom "򁳸󂤶𩿃󁹍V󚍣"
+        atom "p.8󌇷v򺣐E"
+        atom "􅝤𞆐󪦓󠟡􇈀$"
+    atom "𒴎"
+
+actual dump
+
+refusal code
+207
+refusal line
+2
+refusal column
+48
+refusal message
+an expression that the rules of the operations refuse
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463333171
+index
+10
+family of the source
+11
+source
+f: - 2
++ 3
+
+expected dump
+structure fields=3
+  frame head="f" body=structure fields=2
+    atom "-"
+    atom "2"
+  atom "+"
+  atom "3"
+
+actual dump
+
+refusal code
+207
+refusal line
+1
+refusal column
+4
+refusal message
+an expression that the rules of the operations refuse
+parser random mismatch
+the printer gives no text
+seed
+88172645463333171
+index
+12
+family of the source
+13
+source
+x: {
+a:
+    b
+
+c}
+
+expected dump
+structure fields=1
+  frame head="x" body=structure fields=1
+    MIX structure fields=2
+      frame head="a" body=structure fields=1
+        atom "b"
+      atom "c"
+
+actual dump
+
+no diagnostic record from the parser
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463333171
+index
+17
+family of the source
+5
+source
+𸬔񞚅󶅅: =
+85E14  
+[]
+.5
+
+expected dump
+structure fields=4
+  frame head="𸬔񞚅󶅅" body=structure fields=1
+    atom "="
+  atom "8.5e+15"
+  Square structure fields=0
+  atom "0.5"
+
+actual dump
+
+refusal code
+207
+refusal line
+1
+refusal column
+15
+refusal message
+an expression that the rules of the operations refuse
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463333171
+index
+19
+family of the source
+7
+source
+"\U0001F600󾚅󈓃򊿹"
+@@񌛭h𘁬P  
+[򂷚򞹮E (򽘱𚉭򹾐󝕕脶򈆿 򊽐񚟱)]
+@w򪁯򚐟  
+񢂫񒾖PI  
+󅍉: 𪥜("m񉜩\fv", ('i' , 񡹢񣁷򥪶󢜯锺꒤.(: @񱫰𞤓򐖰񺮻)), =)	o󢊥𣊩򣚣 󻷺
+
+expected dump
+structure fields=6
+  atom ""😀󾚅󈓃򊿹""
+  atom "@@񌛭h𘁬P"
+  Square structure fields=2
+    atom "򂷚򞹮E"
+    structure fields=2
+      atom "򽘱𚉭򹾐󝕕脶򈆿"
+      atom "򊽐񚟱"
+  atom "@w򪁯򚐟"
+  atom "񢂫񒾖PI"
+  frame head="󅍉" body=structure fields=3
+    frame head="𪥜" body=structure fields=3
+      atom ""m񉜩v""
+      structure fields=3
+        atom "'i'"
+        atom "񡹢񣁷򥪶󢜯锺꒤"
+        frame head="." body=structure fields=1
+          frame head="" body=structure fields=1
+            atom "@񱫰𞤓򐖰񺮻"
+      atom "="
+    atom "o󢊥𣊩򣚣"
+    atom "󻷺"
+
+actual dump
+
+refusal code
+34
+refusal line
+6
+refusal column
+55
+refusal message
+a depth dot with its group and no operation after it
+@@MISMATCH
+family 1
+expected:
+structure fields=6
+  atom "򀘤𺨺󝿿"
+  atom "T03󄑦󚄜"
+  atom "2"
+  atom "򿼝󳘿𵷞gc"
+  frame head="񬨤x񙐂t󳵔Y" body=structure fields=1
+    atom "0.25"
+  Square structure fields=3
+    atom "󕅢m󇅹󴞈"
+    atom ""󒪩󅪿𰌨""
+    atom "񪬇𠲛񖗇.qu󳊼q"
+
+read:
+structure fields=6
+  atom "򀘤𺨺󝿿"
+  atom "T03󄑦󚄜"
+  atom "2"
+  atom "򿼝󳘿𵷞gc"
+  frame head="񬨤x񙐂t󳵔Y" body=structure fields=1
+    atom ".25"
+  Square structure fields=3
+    atom "󕅢m󇅹󴞈"
+    atom ""󒪩󅪿𰌨""
+    atom "񪬇𠲛񖗇.qu󳊼q"
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463333171
+index
+26
+family of the source
+1
+source
+򀘤𺨺󝿿  
+T03󄑦󚄜
+2
+򿼝󳘿𵷞gc
+񬨤x񙐂t󳵔Y:  
+..25
+[󕅢m󇅹󴞈  "󒪩󅪿𰌨"	񪬇𠲛񖗇.qu󳊼q]
+
+expected dump
+structure fields=6
+  atom "򀘤𺨺󝿿"
+  atom "T03󄑦󚄜"
+  atom "2"
+  atom "򿼝󳘿𵷞gc"
+  frame head="񬨤x񙐂t󳵔Y" body=structure fields=1
+    atom "0.25"
+  Square structure fields=3
+    atom "󕅢m󇅹󴞈"
+    atom ""󒪩󅪿𰌨""
+    atom "񪬇𠲛񖗇.qu󳊼q"
+
+actual dump
+structure fields=6
+  atom "򀘤𺨺󝿿"
+  atom "T03󄑦󚄜"
+  atom "2"
+  atom "򿼝󳘿𵷞gc"
+  frame head="񬨤x񙐂t󳵔Y" body=structure fields=1
+    atom ".25"
+  Square structure fields=3
+    atom "󕅢m󇅹󴞈"
+    atom ""󒪩󅪿𰌨""
+    atom "񪬇𠲛񖗇.qu󳊼q"
+
+first difference at line
+7
+expected line
+    atom "0.25"
+actual line
+    atom ".25"
+no diagnostic record from the parser
+@@MISMATCH
+family 6
+expected:
+structure fields=3
+  atom "Cp0"
+  atom "@򺲼3񓕫񖥕W񍿧"
+  atom """"
+
+read:
+structure fields=3
+  atom "Cp0"
+  frame head="@" body=structure fields=1
+    atom "򺲼3񓕫񖥕W񍿧"
+  atom """"
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463333171
+index
+31
+family of the source
+6
+source
+Cp0  
+@򺲼3񓕫񖥕W񍿧  
+""
+
+expected dump
+structure fields=3
+  atom "Cp0"
+  atom "@򺲼3񓕫񖥕W񍿧"
+  atom """"
+
+actual dump
+structure fields=3
+  atom "Cp0"
+  frame head="@" body=structure fields=1
+    atom "򺲼3񓕫񖥕W񍿧"
+  atom """"
+
+first difference at line
+3
+expected line
+  atom "@򺲼3񓕫񖥕W񍿧"
+actual line
+  frame head="@" body=structure fields=1
+no diagnostic record from the parser
+@@MISMATCH
+family 7
+expected:
+structure fields=2
+  atom ""ᛦ""
+  atom "@p󴌉"
+
+read:
+structure fields=2
+  atom ""ᛦ""
+  frame head="@" body=structure fields=1
+    atom "p󴌉"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=1
+  frame head="values" body=structure fields=4
+    atom "1"
+    atom "-"
+    atom "2"
+    atom "3"
+
+read:
+structure fields=1
+  frame head="values" body=structure fields=3
+    atom "1"
+    atom "-2"
+    atom "3"
+
+@@END
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463333171
+index
+38
+family of the source
+13
+source
+x:
+    y: {
+        a
+        b
+    }
+
+expected dump
+structure fields=1
+  frame head="x" body=structure fields=1
+    frame head="y" body=structure fields=1
+      MIX structure fields=1
+        structure fields=2
+          atom "a"
+          atom "b"
+
+actual dump
+
+refusal code
+17
+refusal line
+5
+refusal column
+5
+refusal message
+unindent does not match any outer indentation level
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463333171
+index
+39
+family of the source
+1
+source
+--- # 񄺾
+    L">-]/z"
+---
+G򼯢S᪘񇅝񃭃(񋚋: 𞟋򍳽 􃑵; 񫯛b򑀏񖈑񩺮: 򅩣(); 򧕉򢈠􅝾N򄋮)
+򯹢󚷔X򙭔$򛘱𒶿[󂍥􏖠@O󽑚󽩂y𓇈  񋯒Oj𸙱X𼇲]
+
+expected dump
+structure fields=3
+  structure fields=1
+    atom "L">-]/z""
+  frame head="G򼯢S᪘񇅝񃭃" body=structure fields=3
+    frame head="񋚋" body=structure fields=2
+      atom "𞟋򍳽"
+      atom "􃑵"
+    frame head="񫯛b򑀏񖈑񩺮" body=structure fields=1
+      frame head="򅩣" body=structure fields=0
+    atom "򧕉򢈠􅝾N򄋮"
+  frame head="򯹢󚷔X򙭔$򛘱𒶿[" body=structure fields=2
+    atom "󂍥􏖠@O󽑚󽩂y𓇈"
+    atom "񋯒Oj𸙱X𼇲"
+
+actual dump
+
+refusal code
+99
+refusal line
+5
+refusal column
+25
+refusal message
+form not written yet: a word with an @ or a Mix mark inside it
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463333171
+index
+40
+family of the source
+2
+source
+[-] # 򴝝𽚊  
+X()
+
+expected dump
+structure fields=2
+  Square structure fields=1
+    atom "-"
+  frame head="X" body=structure fields=0
+
+actual dump
+
+refusal code
+207
+refusal line
+1
+refusal column
+1
+refusal message
+an expression that the rules of the operations refuse
+@@MISMATCH
+family 11
+expected:
+structure fields=7
+  atom "x"
+  atom ":="
+  atom "1"
+  atom "\"
+  atom "radix"
+  atom ":="
+  atom "base"
+
+read:
+structure fields=2
+  frame head=":=" body=structure fields=2
+    atom "x"
+    atom "1"
+  frame head=":=" body=structure fields=2
+    frame head="\" body=structure fields=1
+      atom "radix"
+    atom "base"
+
+@@END
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463333171
+index
+50
+family of the source
+12
+source
+"a\
+    b"
+
+expected dump
+structure fields=1
+  atom ""a    b""
+
+actual dump
+
+refusal code
+99
+refusal line
+1
+refusal column
+1
+refusal message
+form not written yet: a quoted text that does not close on its line
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463333171
+index
+51
+family of the source
+13
+source
+(): value
+
+expected dump
+structure fields=1
+  frame head="()" body=structure fields=1
+    atom "value"
+
+actual dump
+
+refusal code
+99
+refusal line
+1
+refusal column
+3
+refusal message
+form not written yet: a question mark or a colon glued to what is next to it
+@@MISMATCH
+family 7
+expected:
+structure fields=4
+  frame head="@[" body=structure fields=3
+    atom "贇6󧄮D򃣙󖥮L"
+    atom "\"
+    atom "r󆮙NaC2񦅕"
+  atom "@@o񻄈󻐟󨈨򼺀"
+  frame head="񸡙R" body=structure fields=1
+    atom "L"1P""
+  atom "'p'"
+
+read:
+structure fields=4
+  frame head="@[" body=structure fields=1
+    frame head="\" body=structure fields=2
+      atom "贇6󧄮D򃣙󖥮L"
+      atom "r󆮙NaC2񦅕"
+  frame head="@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      atom "o񻄈󻐟󨈨򼺀"
+  frame head="񸡙R" body=structure fields=1
+    atom "L"1P""
+  atom "'p'"
+
+@@END
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463333171
+index
+60
+family of the source
+9
+source
+'s': v
+"t": w
+"""u""": x'a\'b': y
+expected dump
+structure fields=4
+  frame head="'s'" body=structure fields=1
+    atom "v"
+  frame head=""t"" body=structure fields=1
+    atom "w"
+  frame head=""""u"""" body=structure fields=1
+    atom "x"
+  frame head="'a\'b'" body=structure fields=1
+    atom "y"
+
+actual dump
+
+refusal code
+99
+refusal line
+3
+refusal column
+8
+refusal message
+form not written yet: a quoted text glued to what follows it
+@@MISMATCH
+family 11
+expected:
+structure fields=5
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  atom "-"
+  atom "3"
+  atom "z"
+
+read:
+structure fields=3
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  frame head="-" body=structure fields=2
+    Square structure fields=2
+      atom "1"
+      atom "2"
+    atom "3"
+  atom "z"
+
+@@END
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463341090
+index
+1
+family of the source
+2
+source
+(- , nI󮏺󾡰󊹊􏫝􏉬)
+
+expected dump
+structure fields=1
+  structure fields=2
+    atom "-"
+    atom "nI󮏺󾡰󊹊􏫝􏉬"
+
+actual dump
+
+refusal code
+207
+refusal line
+1
+refusal column
+2
+refusal message
+an expression that the rules of the operations refuse
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463341090
+index
+2
+family of the source
+3
+source
+𖛳􍒆: z񽏰򽉥 y񧫚M󚨢𫁈𶈓򎨝: 'r'; [[r	V񟀄Ibh[񂃤廔򘝠Rr󵄭🏷[񵖼󈸙󇫲񠷐󍌲	"""𧾌舅1"񨝴r""""
+expected dump
+structure fields=5
+  frame head="𖛳􍒆" body=structure fields=3
+    atom "z񽏰򽉥"
+    frame head="y񧫚M󚨢𫁈𶈓򎨝" body=structure fields=1
+      atom "'r'"
+    Square structure fields=3
+      Square structure fields=2
+        atom "r"
+        frame head="V񟀄Ibh[" body=structure fields=3
+          frame head="񂃤廔򘝠Rr󵄭🏷[" body=structure fields=2
+            atom "񵖼󈸙󇫲񠷐󍌲"
+            atom ""𧾌舅1\"񨝴r\"\"\"\0X󆊌""
+          atom "V񟣋"
+          structure fields=0
+      Square structure fields=3
+        atom "/"
+        atom "򊊊񼮥񥃾󲎶"
+        Square structure fields=1
+          frame head="Q𚹷𽚶9" body=structure fields=2
+            atom ""񞕠񭧬T󱣡""
+            atom "L"a""
+      atom "۠v򸶈꾀򜓘󃏍𩙧򢖂"
+  frame head="$L𷑼󩩹򡇧𼠼" body=structure fields=3
+    frame head="򁒠n0" body=structure fields=1
+      atom "瑢򓣊򅒢𧻝𓚥񗟭"
+    Square structure fields=0
+    atom "􉡈󘥫"
+  atom "񞘔񦤅𥃰񌊬𢑆gz"
+  atom "􆽝䅇򈏍NC񌙙𦼬"
+  frame head="􋱁D𽸐6򾜀򋊞" body=structure fields=3
+    structure fields=1
+      atom "󝪓򡶶򉥩Ὕ𔟼QJ"
+    atom ""[񴹼é󮃞m񞱫""
+    atom "$f𬅔𗉛󲼽񌑖"
+
+actual dump
+
+refusal code
+207
+refusal line
+1
+refusal column
+156
+refusal message
+an expression that the rules of the operations refuse
+@@MISMATCH
+family 5
+expected:
+structure fields=2
+  frame head="񔑹񰹣򷊆" body=structure fields=3
+    atom "0x49ff"
+    frame head="򋞍󒍴$񗮣" body=structure fields=2
+      frame head="񕔯򄄕󛎮񗢩" body=structure fields=0
+      atom "咤򡸑ZOwT𿗨"
+    frame head="󨐄3" body=structure fields=0
+  atom "䯨󕭏"
+
+read:
+structure fields=2
+  frame head="񔑹񰹣򷊆" body=structure fields=3
+    atom "0x49fF"
+    frame head="򋞍󒍴$񗮣" body=structure fields=2
+      frame head="񕔯򄄕󛎮񗢩" body=structure fields=0
+      atom "咤򡸑ZOwT𿗨"
+    frame head="󨐄3" body=structure fields=0
+  atom "䯨󕭏"
+
+@@END
+@@MISMATCH
+family 6
+expected:
+structure fields=4
+  frame head="b񻢄󵱂h8_" body=structure fields=3
+    Square structure fields=0
+    atom "򀂳6󏉷"
+    frame head="󏠒񲓘񆡈" body=structure fields=1
+      frame head="򭵊" body=structure fields=0
+  atom "w򜃀𬭽󙣎"
+  atom "穔4󘾄𐈨꽋B􈫣"
+  atom "@u򫘃򜻜u𓢀6"
+
+read:
+structure fields=4
+  frame head="b񻢄󵱂h8_" body=structure fields=3
+    Square structure fields=0
+    atom "򀂳6󏉷"
+    frame head="󏠒񲓘񆡈" body=structure fields=1
+      frame head="򭵊" body=structure fields=0
+  atom "w򜃀𬭽󙣎"
+  atom "穔4󘾄𐈨꽋B􈫣"
+  frame head="@" body=structure fields=1
+    atom "u򫘃򜻜u𓢀6"
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463341090
+index
+5
+family of the source
+6
+source
+b񻢄󵱂h8_: []  򀂳6󏉷,󏠒񲓘񆡈(򭵊(),)
+w򜃀𬭽󙣎  
+穔4󘾄𐈨꽋B􈫣
+@u򫘃򜻜u𓢀6
+
+expected dump
+structure fields=4
+  frame head="b񻢄󵱂h8_" body=structure fields=3
+    Square structure fields=0
+    atom "򀂳6󏉷"
+    frame head="󏠒񲓘񆡈" body=structure fields=1
+      frame head="򭵊" body=structure fields=0
+  atom "w򜃀𬭽󙣎"
+  atom "穔4󘾄𐈨꽋B􈫣"
+  atom "@u򫘃򜻜u𓢀6"
+
+actual dump
+structure fields=4
+  frame head="b񻢄󵱂h8_" body=structure fields=3
+    Square structure fields=0
+    atom "򀂳6󏉷"
+    frame head="󏠒񲓘񆡈" body=structure fields=1
+      frame head="򭵊" body=structure fields=0
+  atom "w򜃀𬭽󙣎"
+  atom "穔4󘾄𐈨꽋B􈫣"
+  frame head="@" body=structure fields=1
+    atom "u򫘃򜻜u𓢀6"
+
+first difference at line
+9
+expected line
+  atom "@u򫘃򜻜u𓢀6"
+actual line
+  frame head="@" body=structure fields=1
+no diagnostic record from the parser
+@@MISMATCH
+family 9
+expected:
+structure fields=3
+  atom "a"
+  frame head="n" body=structure fields=2
+    atom "b"
+    atom "c"
+  atom "d"
+
+read:
+structure fields=3
+  atom "a"
+  frame head="n" body=structure fields=2
+    atom "b"
+    structure fields=1
+      atom "c"
+  atom "d"
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463341090
+index
+8
+family of the source
+9
+source
+a
+n:    b
+    c
+d
+
+expected dump
+structure fields=3
+  atom "a"
+  frame head="n" body=structure fields=2
+    atom "b"
+    atom "c"
+  atom "d"
+
+actual dump
+structure fields=3
+  atom "a"
+  frame head="n" body=structure fields=2
+    atom "b"
+    structure fields=1
+      atom "c"
+  atom "d"
+
+first difference at line
+5
+expected line
+    atom "c"
+actual line
+    structure fields=1
+no diagnostic record from the parser
+@@MISMATCH
+family 11
+expected:
+structure fields=7
+  atom "x"
+  atom ":="
+  atom "1"
+  atom "\"
+  atom "radix"
+  atom ":="
+  atom "base"
+
+read:
+structure fields=2
+  frame head=":=" body=structure fields=2
+    atom "x"
+    atom "1"
+  frame head=":=" body=structure fields=2
+    frame head="\" body=structure fields=1
+      atom "radix"
+    atom "base"
+
+@@END
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463341090
+index
+12
+family of the source
+13
+source
+x:
+    y: {
+        a
+        b
+    }
+
+expected dump
+structure fields=1
+  frame head="x" body=structure fields=1
+    frame head="y" body=structure fields=1
+      MIX structure fields=1
+        structure fields=2
+          atom "a"
+          atom "b"
+
+actual dump
+
+refusal code
+17
+refusal line
+5
+refusal column
+5
+refusal message
+unindent does not match any outer indentation level
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463341090
+index
+16
+family of the source
+4
+source
+[𒈲  󛹟]
+[`q`]
+`9`: (E䃢񲪩  󭾍f󓀩z `񜨓^;eGf`),𘰩𭦬􈱴0𗺖	'p'
+󀱾R@񙖿񫥅򓾦(L"J")
+u񓒘G𚕔񄽎
+"\117%񱾍񅯘\065"
+
+expected dump
+structure fields=6
+  Square structure fields=2
+    atom "𒈲"
+    atom "󛹟"
+  Square structure fields=1
+    atom "`q`"
+  frame head="`9`" body=structure fields=3
+    structure fields=3
+      atom "E䃢񲪩"
+      atom "󭾍f󓀩z"
+      atom "`񜨓^;eGf`"
+    atom "𘰩𭦬􈱴0𗺖"
+    atom "'p'"
+  frame head="󀱾R@񙖿񫥅򓾦" body=structure fields=1
+    atom "L"J""
+  atom "u񓒘G𚕔񄽎"
+  atom ""O%񱾍񅯘5""
+
+actual dump
+
+refusal code
+99
+refusal line
+4
+refusal column
+1
+refusal message
+form not written yet: a word with an @ or a Mix mark inside it
+@@MISMATCH
+family 5
+expected:
+structure fields=6
+  atom "0x6b"
+  structure fields=0
+  structure fields=0
+  atom "5e+02"
+  frame head="𺩲H𳼁r2[" body=structure fields=1
+    atom "VN0"
+  frame head="蠚q񩀸0t[" body=structure fields=1
+    frame head="x򊙶󍱅𖑄R񶗓𝨖[" body=structure fields=0
+
+read:
+structure fields=6
+  atom "0x6B"
+  structure fields=0
+  structure fields=0
+  atom ".5e3"
+  frame head="𺩲H𳼁r2[" body=structure fields=1
+    atom "VN0"
+  frame head="蠚q񩀸0t[" body=structure fields=1
+    frame head="x򊙶󍱅𖑄R񶗓𝨖[" body=structure fields=0
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=5
+  frame head="􆯼󭶣H񮧹򄥾u򺀊E" body=structure fields=0
+  Square structure fields=0
+  atom "@@򐁋򇶩󏢏򀒷򸽮"
+  atom "򢗲󩞴𵑞"
+  atom "@􋿏򜥦񄺸b򁖹򟢇Q"
+
+read:
+structure fields=5
+  frame head="􆯼󭶣H񮧹򄥾u򺀊E" body=structure fields=0
+  Square structure fields=0
+  frame head="@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      atom "򐁋򇶩󏢏򀒷򸽮"
+  atom "򢗲󩞴𵑞"
+  frame head="@" body=structure fields=1
+    atom "􋿏򜥦񄺸b򁖹򟢇Q"
+
+@@END
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463341090
+index
+21
+family of the source
+9
+source
+'s': v
+"t": w
+"""u""": x
+'a\'b': y
+expected dump
+structure fields=4
+  frame head="'s'" body=structure fields=1
+    atom "v"
+  frame head=""t"" body=structure fields=1
+    atom "w"
+  frame head=""""u"""" body=structure fields=1
+    atom "x"
+  frame head="'a\'b'" body=structure fields=1
+    atom "y"
+
+actual dump
+
+refusal code
+99
+refusal line
+3
+refusal column
+8
+refusal message
+form not written yet: a quoted text glued to what follows it
+@@MISMATCH
+family 11
+expected:
+structure fields=7
+  atom "x"
+  atom ":="
+  atom "1"
+  atom "\"
+  atom "radix"
+  atom ":="
+  atom "base"
+
+read:
+structure fields=2
+  frame head=":=" body=structure fields=2
+    atom "x"
+    atom "1"
+  frame head=":=" body=structure fields=2
+    frame head="\" body=structure fields=1
+      atom "radix"
+    atom "base"
+
+@@END
+@@MISMATCH
+family 12
+expected:
+structure fields=4
+  atom "str"
+  atom ":="
+  atom ""a""
+  atom ""b""
+
+read:
+structure fields=2
+  frame head=":=" body=structure fields=2
+    atom "str"
+    atom ""a""
+  atom ""b""
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463341090
+index
+24
+family of the source
+12
+source
+str := "a" "b"
+
+expected dump
+structure fields=4
+  atom "str"
+  atom ":="
+  atom ""a""
+  atom ""b""
+
+actual dump
+structure fields=2
+  frame head=":=" body=structure fields=2
+    atom "str"
+    atom ""a""
+  atom ""b""
+
+first difference at line
+1
+expected line
+structure fields=4
+actual line
+structure fields=2
+no diagnostic record from the parser
+@@MISMATCH
+family 7
+expected:
+structure fields=5
+  atom "񗹩񐷢򜘓E"
+  frame head="B򜭃𙌞𱥕򿻀󑽈n" body=structure fields=3
+    frame head="򯁎A򮥜󥥅e" body=structure fields=0
+    Square structure fields=2
+      atom "󘎷񲛎j𵠀񵑬򩧣"
+      atom "e񲋨񟁗"
+    atom "򇎗O󅝦f򵆃󊆑t"
+  atom "Kf"
+  atom "M򵺎񫦴񒘥񓔖񬊶􆇽R"
+  atom "򆒘􅯤"
+
+read:
+structure fields=5
+  atom "񗹩񐷢򜘓E"
+  frame head="B򜭃𙌞𱥕򿻀󑽈n" body=structure fields=2
+    frame head="var[]" body=structure fields=3
+      frame head="򯁎A򮥜󥥅e" body=structure fields=0
+      atom "󘎷񲛎j𵠀񵑬򩧣"
+      atom "e񲋨񟁗"
+    atom "򇎗O󅝦f򵆃󊆑t"
+  atom "Kf"
+  atom "M򵺎񫦴񒘥񓔖񬊶􆇽R"
+  atom "򆒘􅯤"
+
+@@END
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463341090
+index
+44
+family of the source
+6
+source
+􋩎bH񠛩
+𰕕_t񰈌񨋏@󲣇􅟳
+eI
+"򀧠𘟲󘯼"  
+򕠣󱺂郮󫣁򕄭: 񝏎񀺴󦀵󍝨򪭃𚸖򐷆q , [],򪐈󩵟4f􌏡
+
+expected dump
+structure fields=5
+  atom "􋩎bH񠛩"
+  atom "𰕕_t񰈌񨋏@󲣇􅟳"
+  atom "eI"
+  atom ""򀧠𘟲󘯼""
+  frame head="򕠣󱺂郮󫣁򕄭" body=structure fields=3
+    atom "񝏎񀺴󦀵󍝨򪭃𚸖򐷆q"
+    Square structure fields=0
+    atom "򪐈󩵟4f􌏡"
+
+actual dump
+
+refusal code
+99
+refusal line
+2
+refusal column
+1
+refusal message
+form not written yet: a word with an @ or a Mix mark inside it
+@@MISMATCH
+family 7
+expected:
+structure fields=3
+  frame head="񪅷" body=structure fields=2
+    atom "񅨹𜱒񌮖ox𰽥񜟔"
+    atom "@@PA6P􌦱"
+  atom "񄅹񃀛"
+  frame head="󉦓Ti󃢙󠲔I񇚨[" body=structure fields=3
+    atom "󨶹󓷛Lw"
+    frame head="񶍭񶺶𮖺񞷵" body=structure fields=0
+    atom "'x'"
+
+read:
+structure fields=3
+  frame head="񪅷" body=structure fields=2
+    atom "񅨹𜱒񌮖ox𰽥񜟔"
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "PA6P􌦱"
+  atom "񄅹񃀛"
+  frame head="󉦓Ti󃢙󠲔I񇚨[" body=structure fields=3
+    atom "󨶹󓷛Lw"
+    frame head="񶍭񶺶𮖺񞷵" body=structure fields=0
+    atom "'x'"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=7
+  atom "x"
+  atom ":="
+  atom "1"
+  atom "\"
+  atom "radix"
+  atom ":="
+  atom "base"
+
+read:
+structure fields=2
+  frame head=":=" body=structure fields=2
+    atom "x"
+    atom "1"
+  frame head=":=" body=structure fields=2
+    frame head="\" body=structure fields=1
+      atom "radix"
+    atom "base"
+
+@@END
+@@MISMATCH
+family 12
+expected:
+structure fields=4
+  atom "str"
+  atom ":="
+  atom ""a""
+  atom ""b""
+
+read:
+structure fields=2
+  frame head=":=" body=structure fields=2
+    atom "str"
+    atom ""a""
+  atom ""b""
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463341090
+index
+50
+family of the source
+12
+source
+str := "a" "b"
+
+expected dump
+structure fields=4
+  atom "str"
+  atom ":="
+  atom ""a""
+  atom ""b""
+
+actual dump
+structure fields=2
+  frame head=":=" body=structure fields=2
+    atom "str"
+    atom ""a""
+  atom ""b""
+
+first difference at line
+1
+expected line
+structure fields=4
+actual line
+structure fields=2
+no diagnostic record from the parser
+@@MISMATCH
+family 5
+expected:
+structure fields=6
+  atom "񺔍hc"
+  atom "oN񏈽𵩢󷷫"
+  atom "0.5"
+  Square structure fields=0
+  atom "񦇛V"
+  atom ""󓩯v""
+
+read:
+structure fields=6
+  atom "񺔍hc"
+  atom "oN񏈽𵩢󷷫"
+  atom ".5"
+  Square structure fields=0
+  atom "񦇛V"
+  atom ""󓩯v""
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=6
+  atom "@@c񇗧񠠝M"
+  atom "𶥦qM󝽆o"
+  atom "SB"
+  atom "n򈳍񊕇򁇄󟄰@"
+  atom "򼮸򼒨$󹈰s񥖴"
+  atom "NkB󻓄r"
+
+read:
+structure fields=6
+  frame head="@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      atom "c񇗧񠠝M"
+  atom "𶥦qM󝽆o"
+  atom "SB"
+  frame head="var@" body=structure fields=1
+    atom "n򈳍񊕇򁇄󟄰"
+  atom "򼮸򼒨$󹈰s񥖴"
+  atom "NkB󻓄r"
+
+@@END
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463349009
+index
+2
+family of the source
+3
+source
+Fヸ
+((G󭶨@󁷺񣲅W , j) 'i' , 򪔭y)
+
+expected dump
+structure fields=2
+  atom "Fヸ"
+  structure fields=3
+    structure fields=2
+      atom "G󭶨@󁷺񣲅W"
+      atom "j"
+    atom "'i'"
+    atom "򪔭y"
+
+actual dump
+
+refusal code
+99
+refusal line
+2
+refusal column
+3
+refusal message
+form not written yet: a word with an @ or a Mix mark inside it
+@@MISMATCH
+family 7
+expected:
+structure fields=2
+  atom "@󤬵􌡿󞌡󛚬O"
+  Square structure fields=1
+    atom "@@@񵄒"
+
+read:
+structure fields=2
+  frame head="@" body=structure fields=1
+    atom "󤬵􌡿󞌡󛚬O"
+  Square structure fields=1
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        frame head="@" body=structure fields=1
+          atom "񵄒"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=5
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  atom "-"
+  atom "3"
+  atom "z"
+
+read:
+structure fields=3
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  frame head="-" body=structure fields=2
+    Square structure fields=2
+      atom "1"
+      atom "2"
+    atom "3"
+  atom "z"
+
+@@END
+@@MISMATCH
+family 12
+expected:
+structure fields=1
+  frame head="subtract" body=structure fields=2
+    structure fields=3
+      atom "right"
+      atom "+"
+      atom "1"
+    atom "left"
+
+read:
+structure fields=1
+  frame head="subtract" body=structure fields=2
+    frame head="+" body=structure fields=2
+      atom "right"
+      atom "1"
+    atom "left"
+
+@@END
+@@MISMATCH
+family 13
+expected:
+structure fields=1
+  frame head="SquareData" body=structure fields=3
+    frame head="int" body=structure fields=1
+      atom "x"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="square" body=structure fields=1
+      frame head="return" body=structure fields=3
+        atom "x"
+        atom "*"
+        atom "x"
+
+read:
+structure fields=1
+  frame head="SquareData" body=structure fields=3
+    frame head="int" body=structure fields=1
+      atom "x"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="square" body=structure fields=1
+      frame head="return" body=structure fields=1
+        frame head="*" body=structure fields=2
+          atom "x"
+          atom "x"
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463349009
+index
+12
+family of the source
+13
+source
+SquareData:
+    x :int
+    return: int
+    square:
+        return: x * x
+
+expected dump
+structure fields=1
+  frame head="SquareData" body=structure fields=3
+    frame head="int" body=structure fields=1
+      atom "x"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="square" body=structure fields=1
+      frame head="return" body=structure fields=3
+        atom "x"
+        atom "*"
+        atom "x"
+
+actual dump
+structure fields=1
+  frame head="SquareData" body=structure fields=3
+    frame head="int" body=structure fields=1
+      atom "x"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="square" body=structure fields=1
+      frame head="return" body=structure fields=1
+        frame head="*" body=structure fields=2
+          atom "x"
+          atom "x"
+
+first difference at line
+8
+expected line
+      frame head="return" body=structure fields=3
+actual line
+      frame head="return" body=structure fields=1
+no diagnostic record from the parser
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463349009
+index
+21
+family of the source
+9
+source
+'s': v
+"t": w"""u""": x
+'a\'b': y
+expected dump
+structure fields=4
+  frame head="'s'" body=structure fields=1
+    atom "v"
+  frame head=""t"" body=structure fields=1
+    atom "w"
+  frame head=""""u"""" body=structure fields=1
+    atom "x"
+  frame head="'a\'b'" body=structure fields=1
+    atom "y"
+
+actual dump
+
+refusal code
+99
+refusal line
+2
+refusal column
+7
+refusal message
+form not written yet: a quoted text glued to what is before it
+@@MISMATCH
+family 13
+expected:
+structure fields=2
+  frame head="Plain" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "value"
+      atom "5"
+  frame head="Structured" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "value"
+      atom "other"
+
+read:
+structure fields=2
+  frame head="Plain" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "value"
+      atom "5"
+  frame head="Structured" body=structure fields=2
+    frame head="int" body=structure fields=1
+      atom "value"
+    frame head="int" body=structure fields=1
+      atom "other"
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463349009
+index
+25
+family of the source
+13
+source
+Plain:
+    value :int 5
+Structured:
+    value :int, other :int
+
+expected dump
+structure fields=2
+  frame head="Plain" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "value"
+      atom "5"
+  frame head="Structured" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "value"
+      atom "other"
+
+actual dump
+structure fields=2
+  frame head="Plain" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "value"
+      atom "5"
+  frame head="Structured" body=structure fields=2
+    frame head="int" body=structure fields=1
+      atom "value"
+    frame head="int" body=structure fields=1
+      atom "other"
+
+first difference at line
+6
+expected line
+  frame head="Structured" body=structure fields=1
+actual line
+  frame head="Structured" body=structure fields=2
+no diagnostic record from the parser
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463349009
+index
+29
+family of the source
+4
+source
+``: D񨆹󘅬󦔸񑒙񘛡DZ `𦽁``#򝂝q`  𚑜񥲀񫂽I𴛹C[K򮩏.]
+'s'
+򙱴􋧢_  
+񐸒󊎓8[򼫭M_𦛢𫺢􃝔	񠍀@󽉽𖙆f򚳯: 􍰞񛥽󁩳񃇼J[] L""]
+MJ𤠙
+򇓛f9򿾩9p񅭶
+
+expected dump
+structure fields=6
+  frame head="``" body=structure fields=3
+    atom "D񨆹󘅬󦔸񑒙񘛡DZ"
+    atom "`𦽁``#򝂝q`"
+    frame head="𚑜񥲀񫂽I𴛹C[" body=structure fields=1
+      atom "K򮩏."
+  atom "'s'"
+  atom "򙱴􋧢_"
+  frame head="񐸒󊎓8[" body=structure fields=2
+    atom "򼫭M_𦛢𫺢􃝔"
+    frame head="񠍀@󽉽𖙆f򚳯" body=structure fields=2
+      frame head="􍰞񛥽󁩳񃇼J[" body=structure fields=0
+      atom "L"""
+  atom "MJ𤠙"
+  atom "򇓛f9򿾩9p񅭶"
+
+actual dump
+
+refusal code
+99
+refusal line
+4
+refusal column
+32
+refusal message
+form not written yet: a word with an @ or a Mix mark inside it
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463349009
+index
+31
+family of the source
+6
+source
+V@񢛓Y()
+L"t\b"
+煠
+T  
+􄏝󆖕c󿋳w𨨂󻬥: 򤁪q񲸾􉫊𢌞񰁸ꝏ𷔋 T, tOs𜇜򍥆  
+䯫
+
+expected dump
+structure fields=6
+  frame head="V@񢛓Y" body=structure fields=0
+  atom "L"t""
+  atom "煠"
+  atom "T"
+  frame head="􄏝󆖕c󿋳w𨨂󻬥" body=structure fields=3
+    atom "򤁪q񲸾􉫊𢌞񰁸ꝏ𷔋"
+    atom "T"
+    atom "tOs𜇜򍥆"
+  atom "䯫"
+
+actual dump
+
+refusal code
+99
+refusal line
+1
+refusal column
+1
+refusal message
+form not written yet: a word with an @ or a Mix mark inside it
+@@MISMATCH
+family 7
+expected:
+structure fields=5
+  structure fields=2
+    structure fields=3
+      frame head="񌴰Vr񷒭𐐒𠞜[" body=structure fields=1
+        atom "𵛨K򂜜"
+      atom "@@@񝵜𝇿򵅡𸀖h"
+      frame head="@[" body=structure fields=3
+        atom "򡴗G𥺆򉀲"
+        atom "\"
+        atom "@@󜎍V򕺢t񢽕􇮺P"
+    structure fields=2
+      atom "\"
+      atom "򢕌q"
+  Square structure fields=0
+  atom "𣔔󝵻񿿢"
+  atom "@Y孛"
+  frame head="񝲀񱻲򙎆򖍍" body=structure fields=1
+    atom "@@@I񤩈"
+
+read:
+structure fields=5
+  structure fields=2
+    structure fields=3
+      frame head="񌴰Vr񷒭𐐒𠞜[" body=structure fields=1
+        atom "𵛨K򂜜"
+      frame head="@" body=structure fields=1
+        frame head="@" body=structure fields=1
+          frame head="@" body=structure fields=1
+            atom "񝵜𝇿򵅡𸀖h"
+      frame head="@[" body=structure fields=3
+        atom "򡴗G𥺆򉀲"
+        atom "\"
+        frame head="@" body=structure fields=1
+          frame head="@" body=structure fields=1
+            atom "󜎍V򕺢t񢽕􇮺P"
+    frame head="\" body=structure fields=1
+      atom "򢕌q"
+  Square structure fields=0
+  atom "𣔔󝵻񿿢"
+  frame head="@" body=structure fields=1
+    atom "Y孛"
+  frame head="񝲀񱻲򙎆򖍍" body=structure fields=1
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        frame head="@" body=structure fields=1
+          atom "I񤩈"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=5
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  atom "-"
+  atom "3"
+  atom "z"
+
+read:
+structure fields=3
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  frame head="-" body=structure fields=2
+    Square structure fields=2
+      atom "1"
+      atom "2"
+    atom "3"
+  atom "z"
+
+@@END
+@@MISMATCH
+family 12
+expected:
+structure fields=1
+  frame head="subtract" body=structure fields=2
+    atom "left"
+    structure fields=3
+      atom "right"
+      atom "+"
+      atom "1"
+
+read:
+structure fields=1
+  frame head="subtract" body=structure fields=2
+    atom "left"
+    frame head="+" body=structure fields=2
+      atom "right"
+      atom "1"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=5
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  atom "-"
+  atom "3"
+  atom "z"
+
+read:
+structure fields=3
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  frame head="-" body=structure fields=2
+    Square structure fields=2
+      atom "1"
+      atom "2"
+    atom "3"
+  atom "z"
+
+@@END
+@@MISMATCH
+family 5
+expected:
+structure fields=4
+  atom "𞹴"
+  atom "􂱅񝚥"
+  atom "0xb6"
+  frame head="lr𸌩" body=structure fields=2
+    atom "㦸"
+    atom "󠘨9򃌅𮝸񚴺"
+
+read:
+structure fields=4
+  atom "𞹴"
+  atom "􂱅񝚥"
+  atom "0xB6"
+  frame head="lr𸌩" body=structure fields=2
+    atom "㦸"
+    atom "󠘨9򃌅𮝸񚴺"
+
+@@END
+@@MISMATCH
+family 6
+expected:
+structure fields=6
+  atom "'h'"
+  atom "󈚙񧦦"
+  atom "L"hS""
+  atom "@󄎮2G񓢨󮤩C"
+  structure fields=3
+    atom "󹾻𤈂"
+    atom ""m򓦖""
+    atom "􀎱9Gu"
+  atom "󬇆󐥂򀲶𳵗򧕰񡧟"
+
+read:
+structure fields=6
+  atom "'h'"
+  atom "󈚙񧦦"
+  atom "L"hS""
+  frame head="@" body=structure fields=1
+    atom "󄎮2G񓢨󮤩C"
+  structure fields=3
+    atom "󹾻𤈂"
+    atom ""m򓦖""
+    atom "􀎱9Gu"
+  atom "󬇆󐥂򀲶𳵗򧕰񡧟"
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463349009
+index
+57
+family of the source
+6
+source
+'h'
+󈚙񧦦  
+L"hS"
+@󄎮2G񓢨󮤩C
+(󹾻𤈂	"m򓦖"  􀎱9Gu)
+󬇆󐥂򀲶𳵗򧕰񡧟
+
+expected dump
+structure fields=6
+  atom "'h'"
+  atom "󈚙񧦦"
+  atom "L"hS""
+  atom "@󄎮2G񓢨󮤩C"
+  structure fields=3
+    atom "󹾻𤈂"
+    atom ""m򓦖""
+    atom "􀎱9Gu"
+  atom "󬇆󐥂򀲶𳵗򧕰񡧟"
+
+actual dump
+structure fields=6
+  atom "'h'"
+  atom "󈚙񧦦"
+  atom "L"hS""
+  frame head="@" body=structure fields=1
+    atom "󄎮2G񓢨󮤩C"
+  structure fields=3
+    atom "󹾻𤈂"
+    atom ""m򓦖""
+    atom "􀎱9Gu"
+  atom "󬇆󐥂򀲶𳵗򧕰񡧟"
+
+first difference at line
+5
+expected line
+  atom "@󄎮2G񓢨󮤩C"
+actual line
+  frame head="@" body=structure fields=1
+no diagnostic record from the parser
+@@MISMATCH
+family 7
+expected:
+structure fields=2
+  atom "@@󸔢2j"
+  atom "@@@𖘯󺗇3"
+
+read:
+structure fields=2
+  frame head="@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      atom "󸔢2j"
+  frame head="@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "𖘯󺗇3"
+
+@@END
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463356928
+index
+0
+family of the source
+1
+source
+񇪡sCsA񤱓
+"3"  
+򣖍𻝇
+ᣋ􂂼(򨇁@f$꼄𻼜񝻭)
+---
+    򬮨󥸺𼣃򫪩񰀦: Z6u0yU[􁆾񛑓N󴍑󅉆𔹿4]	ⴆ򴍌򀏘A
+    󙵓򲭰k򯚥
+    [𥋓	[]]
+""
+
+expected dump
+structure fields=6
+  atom "񇪡sCsA񤱓"
+  atom ""3""
+  atom "򣖍𻝇"
+  frame head="ᣋ􂂼" body=structure fields=1
+    atom "򨇁@f$꼄𻼜񝻭"
+  structure fields=3
+    frame head="򬮨󥸺𼣃򫪩񰀦" body=structure fields=2
+      frame head="Z6u0yU[" body=structure fields=1
+        atom "􁆾񛑓N󴍑󅉆𔹿4"
+      atom "ⴆ򴍌򀏘A"
+    atom "󙵓򲭰k򯚥"
+    Square structure fields=2
+      atom "𥋓"
+      Square structure fields=0
+  atom """"
+
+actual dump
+
+refusal code
+99
+refusal line
+4
+refusal column
+9
+refusal message
+form not written yet: a word with an @ or a Mix mark inside it
+@@MISMATCH
+family 13
+expected:
+structure fields=2
+  frame head="Plain" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "value"
+      atom "5"
+  frame head="Structured" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "value"
+      atom "other"
+
+read:
+structure fields=2
+  frame head="Plain" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "value"
+      atom "5"
+  frame head="Structured" body=structure fields=2
+    frame head="int" body=structure fields=1
+      atom "value"
+    frame head="int" body=structure fields=1
+      atom "other"
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463356928
+index
+12
+family of the source
+13
+source
+Plain:
+    value :int 5
+Structured:
+    value :int, other :int
+
+expected dump
+structure fields=2
+  frame head="Plain" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "value"
+      atom "5"
+  frame head="Structured" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "value"
+      atom "other"
+
+actual dump
+structure fields=2
+  frame head="Plain" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "value"
+      atom "5"
+  frame head="Structured" body=structure fields=2
+    frame head="int" body=structure fields=1
+      atom "value"
+    frame head="int" body=structure fields=1
+      atom "other"
+
+first difference at line
+6
+expected line
+  frame head="Structured" body=structure fields=1
+actual line
+  frame head="Structured" body=structure fields=2
+no diagnostic record from the parser
+@@MISMATCH
+family 1
+expected:
+structure fields=5
+  frame head="󚿠cL󆹹7򀪗󺋳P" body=structure fields=1
+    atom "5e+02"
+  atom "󞪈"
+  Square structure fields=1
+    atom "𫝹󽚔󒧢fd󁼞"
+  frame head="󩰪򃟁񁕻y󙀿𻻏" body=structure fields=1
+    atom "Re"
+  structure fields=2
+    frame head="󻁌򪞳𫙕m𬂉[" body=structure fields=3
+      atom ""
+      atom "󍗰"
+      atom "Iw"
+    atom "L"Ix""
+
+read:
+structure fields=5
+  frame head="󚿠cL󆹹7򀪗󺋳P" body=structure fields=1
+    atom ".5e3"
+  atom "󞪈"
+  Square structure fields=1
+    atom "𫝹󽚔󒧢fd󁼞"
+  frame head="󩰪򃟁񁕻y󙀿𻻏" body=structure fields=1
+    atom "Re"
+  structure fields=2
+    frame head="󻁌򪞳𫙕m𬂉[" body=structure fields=3
+      atom ""
+      atom "󍗰"
+      atom "Iw"
+    atom "L"Ix""
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463356928
+index
+13
+family of the source
+1
+source
+󚿠cL󆹹7򀪗󺋳P:  
+..5e3
+󞪈
+[𫝹󽚔󒧢fd󁼞]  
+󩰪򃟁񁕻y󙀿𻻏: Re
+---
+.
+. 󻁌򪞳𫙕m𬂉[, 󍗰,Iw]
+. L"Ix"
+
+expected dump
+structure fields=5
+  frame head="󚿠cL󆹹7򀪗󺋳P" body=structure fields=1
+    atom "5e+02"
+  atom "󞪈"
+  Square structure fields=1
+    atom "𫝹󽚔󒧢fd󁼞"
+  frame head="󩰪򃟁񁕻y󙀿𻻏" body=structure fields=1
+    atom "Re"
+  structure fields=2
+    frame head="󻁌򪞳𫙕m𬂉[" body=structure fields=3
+      atom ""
+      atom "󍗰"
+      atom "Iw"
+    atom "L"Ix""
+
+actual dump
+structure fields=5
+  frame head="󚿠cL󆹹7򀪗󺋳P" body=structure fields=1
+    atom ".5e3"
+  atom "󞪈"
+  Square structure fields=1
+    atom "𫝹󽚔󒧢fd󁼞"
+  frame head="󩰪򃟁񁕻y󙀿𻻏" body=structure fields=1
+    atom "Re"
+  structure fields=2
+    frame head="󻁌򪞳𫙕m𬂉[" body=structure fields=3
+      atom ""
+      atom "󍗰"
+      atom "Iw"
+    atom "L"Ix""
+
+first difference at line
+3
+expected line
+    atom "5e+02"
+actual line
+    atom ".5e3"
+no diagnostic record from the parser
+@@MISMATCH
+family 5
+expected:
+structure fields=2
+  atom "0.25"
+  Square structure fields=1
+    atom "dS𴟦"
+
+read:
+structure fields=2
+  atom ".25"
+  Square structure fields=1
+    atom "dS𴟦"
+
+@@END
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463356928
+index
+18
+family of the source
+6
+source
+󂲅@f: x[B񖣾 d󦱴𣎷񉵸򁧍]
+󆐴򀽿󡅬
+񋰖򢈊7𻩁
+𼧦I󖉴: J𙑬𖍏𵈦񞽝񐸻񙴩
+򹁞
+: 򢹭J񒲝񯜈 , N(b򠚚𺚯  򰝃9f,)
+
+expected dump
+structure fields=6
+  frame head="󂲅@f" body=structure fields=1
+    frame head="x[" body=structure fields=2
+      atom "B񖣾"
+      atom "d󦱴𣎷񉵸򁧍"
+  atom "󆐴򀽿󡅬"
+  atom "񋰖򢈊7𻩁"
+  frame head="𼧦I󖉴" body=structure fields=1
+    atom "J𙑬𖍏𵈦񞽝񐸻񙴩"
+  atom "򹁞"
+  frame head="" body=structure fields=2
+    atom "򢹭J񒲝񯜈"
+    frame head="N" body=structure fields=2
+      atom "b򠚚𺚯"
+      atom "򰝃9f"
+
+actual dump
+
+refusal code
+99
+refusal line
+1
+refusal column
+1
+refusal message
+form not written yet: a word with an @ or a Mix mark inside it
+@@MISMATCH
+family 7
+expected:
+structure fields=5
+  Square structure fields=3
+    atom "z񠵩F􌞘򃓽"
+    atom "󥱬􀋦"
+    atom "@@@􋁜񺋗󌱎𻡱vv"
+  frame head="ᅀF$𪯪򸈺򇯨yG" body=structure fields=2
+    atom "⵺"
+    atom "d򁓍"
+  frame head="򕏣C񐖩" body=structure fields=1
+    structure fields=1
+      frame head="j򁙋Bc򾎰" body=structure fields=3
+        frame head="𚿬P" body=structure fields=1
+          atom "@o"
+        Square structure fields=1
+          frame head="IFE" body=structure fields=3
+            atom "e0򀛩w󏪸"
+            atom "\"
+            atom "򤁓S󼫅򻉪򼱙𛏝"
+        Square structure fields=0
+  atom "LKW󩂁򧏽i󱡕"
+  frame head="𿑕󣹘񏿼" body=structure fields=1
+    atom "" ""
+
+read:
+structure fields=5
+  Square structure fields=3
+    atom "z񠵩F􌞘򃓽"
+    atom "󥱬􀋦"
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        frame head="@" body=structure fields=1
+          atom "􋁜񺋗󌱎𻡱vv"
+  frame head="ᅀF$𪯪򸈺򇯨yG" body=structure fields=2
+    atom "⵺"
+    atom "d򁓍"
+  frame head="򕏣C񐖩" body=structure fields=1
+    structure fields=1
+      frame head="j򁙋Bc򾎰" body=structure fields=2
+        frame head="𚿬P" body=structure fields=1
+          frame head="@" body=structure fields=1
+            atom "o"
+        frame head="var[]" body=structure fields=1
+          Square structure fields=1
+            frame head="IFE" body=structure fields=1
+              frame head="\" body=structure fields=2
+                atom "e0򀛩w󏪸"
+                atom "򤁓S󼫅򻉪򼱙𛏝"
+  atom "LKW󩂁򧏽i󱡕"
+  frame head="𿑕󣹘񏿼" body=structure fields=1
+    atom "" ""
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=1
+  frame head="values" body=structure fields=4
+    atom "1"
+    atom "-"
+    atom "2"
+    atom "3"
+
+read:
+structure fields=1
+  frame head="values" body=structure fields=3
+    atom "1"
+    atom "-2"
+    atom "3"
+
+@@END
+@@MISMATCH
+family 1
+expected:
+structure fields=2
+  frame head="𖂁󀽄R𜶫" body=structure fields=3
+    structure fields=3
+      atom "󣧒J򖟗󥶬"
+      atom "f񷔙"
+      atom "i"
+    atom "𗴅򽹓1񂾐73"
+    Square structure fields=3
+      Square structure fields=2
+        frame head="@񸗂􇷿EE[" body=structure fields=2
+          atom "󖑓"
+          atom "󈏮E𶘋"
+        Square structure fields=3
+          atom "𰩑񕧛B"
+          frame head="I" body=structure fields=0
+          atom "n"
+      atom "s8󒓹U󘝣"
+      atom "򱜅Y􊴊򝿬"
+  atom "c󘤣󡊺W􍋙𮄖M󺳽"
+
+read:
+structure fields=2
+  frame head="𖂁󀽄R𜶫" body=structure fields=3
+    structure fields=3
+      atom "󣧒J򖟗󥶬"
+      atom "f񷔙"
+      atom "i"
+    atom "𗴅򽹓1񂾐73"
+    Square structure fields=3
+      Square structure fields=2
+        frame head="@" body=structure fields=1
+          frame head="񸗂􇷿EE[" body=structure fields=2
+            atom "󖑓"
+            atom "󈏮E𶘋"
+        Square structure fields=3
+          atom "𰩑񕧛B"
+          frame head="I" body=structure fields=0
+          atom "n"
+      atom "s8󒓹U󘝣"
+      atom "򱜅Y􊴊򝿬"
+  atom "c󘤣󡊺W􍋙𮄖M󺳽"
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463356928
+index
+26
+family of the source
+1
+source
+𖂁󀽄R𜶫: (󣧒J򖟗󥶬 , f񷔙 i) 𗴅򽹓1񂾐73  [[@񸗂􇷿EE[󖑓, 󈏮E𶘋]  [𰩑񕧛B,I(), n]] s8󒓹U󘝣 򱜅Y􊴊򝿬]
+c󘤣󡊺W􍋙𮄖M󺳽
+
+expected dump
+structure fields=2
+  frame head="𖂁󀽄R𜶫" body=structure fields=3
+    structure fields=3
+      atom "󣧒J򖟗󥶬"
+      atom "f񷔙"
+      atom "i"
+    atom "𗴅򽹓1񂾐73"
+    Square structure fields=3
+      Square structure fields=2
+        frame head="@񸗂􇷿EE[" body=structure fields=2
+          atom "󖑓"
+          atom "󈏮E𶘋"
+        Square structure fields=3
+          atom "𰩑񕧛B"
+          frame head="I" body=structure fields=0
+          atom "n"
+      atom "s8󒓹U󘝣"
+      atom "򱜅Y􊴊򝿬"
+  atom "c󘤣󡊺W􍋙𮄖M󺳽"
+
+actual dump
+structure fields=2
+  frame head="𖂁󀽄R𜶫" body=structure fields=3
+    structure fields=3
+      atom "󣧒J򖟗󥶬"
+      atom "f񷔙"
+      atom "i"
+    atom "𗴅򽹓1񂾐73"
+    Square structure fields=3
+      Square structure fields=2
+        frame head="@" body=structure fields=1
+          frame head="񸗂􇷿EE[" body=structure fields=2
+            atom "󖑓"
+            atom "󈏮E𶘋"
+        Square structure fields=3
+          atom "𰩑񕧛B"
+          frame head="I" body=structure fields=0
+          atom "n"
+      atom "s8󒓹U󘝣"
+      atom "򱜅Y􊴊򝿬"
+  atom "c󘤣󡊺W􍋙𮄖M󺳽"
+
+first difference at line
+10
+expected line
+        frame head="@񸗂􇷿EE[" body=structure fields=2
+actual line
+        frame head="@" body=structure fields=1
+no diagnostic record from the parser
+@@MISMATCH
+family 5
+expected:
+structure fields=3
+  atom "0.5"
+  atom "s򢌩c_򌪱"
+  frame head="1O" body=structure fields=1
+    atom "󷾊𥄝蛗"
+
+read:
+structure fields=3
+  atom ".5"
+  atom "s򢌩c_򌪱"
+  frame head="1O" body=structure fields=1
+    atom "󷾊𥄝蛗"
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=2
+  atom "@@@MH􂦠𐑷𛝈񤎼"
+  atom "@𳙚񊳘󳏛"
+
+read:
+structure fields=2
+  frame head="@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "MH􂦠𐑷𛝈񤎼"
+  frame head="@" body=structure fields=1
+    atom "𳙚񊳘󳏛"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=7
+  atom "x"
+  atom ":="
+  atom "1"
+  atom "\"
+  atom "radix"
+  atom ":="
+  atom "base"
+
+read:
+structure fields=2
+  frame head=":=" body=structure fields=2
+    atom "x"
+    atom "1"
+  frame head=":=" body=structure fields=2
+    frame head="\" body=structure fields=1
+      atom "radix"
+    atom "base"
+
+@@END
+@@MISMATCH
+family 12
+expected:
+structure fields=1
+  frame head="subtract" body=structure fields=2
+    structure fields=3
+      atom "right"
+      atom "+"
+      atom "1"
+    atom "left"
+
+read:
+structure fields=1
+  frame head="subtract" body=structure fields=2
+    frame head="+" body=structure fields=2
+      atom "right"
+      atom "1"
+    atom "left"
+
+@@END
+@@MISMATCH
+family 5
+expected:
+structure fields=4
+  atom "0.5"
+  atom "Q񐬬󮇷"
+  atom "򉵵0󁹩񈑀򰝬"
+  atom "2510U"
+
+read:
+structure fields=4
+  atom ".5"
+  atom "Q񐬬󮇷"
+  atom "򉵵0󁹩񈑀򰝬"
+  atom "2510u"
+
+@@END
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463356928
+index
+50
+family of the source
+12
+source
+"a\
+    b"
+
+expected dump
+structure fields=1
+  atom ""a    b""
+
+actual dump
+
+refusal code
+99
+refusal line
+1
+refusal column
+1
+refusal message
+form not written yet: a quoted text that does not close on its line
+parser random mismatch
+the printer gives no text
+seed
+88172645463356928
+index
+51
+family of the source
+13
+source
+{a
+    b}
+
+expected dump
+structure fields=1
+  MIX structure fields=2
+    atom "a"
+    structure fields=1
+      atom "b"
+
+actual dump
+
+no diagnostic record from the parser
+@@MISMATCH
+family 1
+expected:
+structure fields=5
+  atom ""􃚔;:򕺎\\4""
+  structure fields=3
+    atom "􃠜Oad򝎵򥪵󛻄"
+    atom "󒳟hoyy0"
+    atom "𰫋񳝣"
+  atom "񤋘񂫣T򉔑񄝓b􃙃W"
+  structure fields=3
+    atom "i"
+    atom "񃺲rT"
+    frame head="󊨏𓢵" body=structure fields=2
+      atom "0x7ac"
+      atom "677.0f"
+  atom "򭉯񤓛𬏐"
+
+read:
+structure fields=5
+  atom ""􃚔;:򕺎\\4""
+  structure fields=3
+    atom "􃠜Oad򝎵򥪵󛻄"
+    atom "󒳟hoyy0"
+    atom "𰫋񳝣"
+  atom "񤋘񂫣T򉔑񄝓b􃙃W"
+  structure fields=3
+    atom "i"
+    atom "񃺲rT"
+    frame head="󊨏𓢵" body=structure fields=2
+      atom "0x7Ac"
+      atom "677.F"
+  atom "򭉯񤓛𬏐"
+
+@@END
+@@MISMATCH
+family 5
+expected:
+structure fields=5
+  Square structure fields=1
+    atom "򉃍d"
+  frame head="񀆇p" body=structure fields=1
+    structure fields=0
+  atom "'k'"
+  atom "m񙐟򳯎8󇃼o򅷋l"
+  frame head="򢿯񫗹$𬯼z𗍷" body=structure fields=3
+    atom "'e'"
+    atom "="
+    frame head="򶃼󟦈" body=structure fields=0
+
+read:
+structure fields=5
+  Square structure fields=1
+    atom "򉃍d"
+  frame head="񀆇p" body=structure fields=1
+    structure fields=0
+  atom "'k'"
+  atom "m񙐟򳯎8󇃼o򅷋l"
+  frame head="򢿯񫗹$𬯼z𗍷" body=structure fields=1
+    frame head="=" body=structure fields=2
+      atom "'e'"
+      frame head="򶃼󟦈" body=structure fields=0
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=4
+  atom "@@@񨷔򒿘𱼕"
+  atom ""𬳍""
+  frame head="򋷡􎂲" body=structure fields=1
+    atom "@@$󟱰󼎨󶁤T𠆎𢮢񋏝"
+  atom "Rw"
+
+read:
+structure fields=4
+  frame head="@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "񨷔򒿘𱼕"
+  atom ""𬳍""
+  frame head="򋷡􎂲" body=structure fields=1
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "$󟱰󼎨󶁤T𠆎𢮢񋏝"
+  atom "Rw"
+
+@@END
+@@MISMATCH
+family 4
+expected:
+structure fields=6
+  atom "򀟷􈥈AG󎂁"
+  frame head="G󻍠v񸗵𻀲W[" body=structure fields=3
+    frame head="񂖪𖃥񵰎j󊛱" body=structure fields=2
+      atom "'b'"
+      frame head="򟁽𥶊􀭫" body=structure fields=2
+        frame head="_lo_" body=structure fields=1
+          atom "󍟁񉵹򝄖t󧹗𽩮󝘓"
+        frame head="``" body=structure fields=2
+          frame head="b񺣓[" body=structure fields=0
+          atom ""񒜹""
+    frame head="`>``1F`" body=structure fields=1
+      atom "@􏕺򳖅"
+    atom "𓶝2񧡨񑁏"
+  atom "􊳨󙂽"
+  atom """"
+  Square structure fields=0
+  atom "X񟜺񶊱񶃣h𱨙"
+
+read:
+structure fields=6
+  atom "򀟷􈥈AG󎂁"
+  frame head="G󻍠v񸗵𻀲W[" body=structure fields=3
+    frame head="񂖪𖃥񵰎j󊛱" body=structure fields=2
+      atom "'b'"
+      frame head="򟁽𥶊􀭫" body=structure fields=2
+        frame head="_lo_" body=structure fields=1
+          atom "󍟁񉵹򝄖t󧹗𽩮󝘓"
+        frame head="``" body=structure fields=2
+          frame head="b񺣓[" body=structure fields=0
+          atom ""񒜹""
+    frame head="`>``1F`" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "􏕺򳖅"
+    atom "𓶝2񧡨񑁏"
+  atom "􊳨󙂽"
+  atom """"
+  Square structure fields=0
+  atom "X񟜺񶊱񶃣h𱨙"
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463364847
+index
+3
+family of the source
+4
+source
+򀟷􈥈AG󎂁
+G󻍠v񸗵𻀲W[񂖪𖃥񵰎j󊛱('b'	򟁽𥶊􀭫: _lo_(󍟁񉵹򝄖t󧹗𽩮󝘓) ``(b񺣓[]  "\b񒜹")) , `>``1F`(@􏕺򳖅),𓶝2񧡨񑁏]
+􊳨󙂽  
+""
+[]
+X񟜺񶊱񶃣h𱨙
+
+expected dump
+structure fields=6
+  atom "򀟷􈥈AG󎂁"
+  frame head="G󻍠v񸗵𻀲W[" body=structure fields=3
+    frame head="񂖪𖃥񵰎j󊛱" body=structure fields=2
+      atom "'b'"
+      frame head="򟁽𥶊􀭫" body=structure fields=2
+        frame head="_lo_" body=structure fields=1
+          atom "󍟁񉵹򝄖t󧹗𽩮󝘓"
+        frame head="``" body=structure fields=2
+          frame head="b񺣓[" body=structure fields=0
+          atom ""񒜹""
+    frame head="`>``1F`" body=structure fields=1
+      atom "@􏕺򳖅"
+    atom "𓶝2񧡨񑁏"
+  atom "􊳨󙂽"
+  atom """"
+  Square structure fields=0
+  atom "X񟜺񶊱񶃣h𱨙"
+
+actual dump
+structure fields=6
+  atom "򀟷􈥈AG󎂁"
+  frame head="G󻍠v񸗵𻀲W[" body=structure fields=3
+    frame head="񂖪𖃥񵰎j󊛱" body=structure fields=2
+      atom "'b'"
+      frame head="򟁽𥶊􀭫" body=structure fields=2
+        frame head="_lo_" body=structure fields=1
+          atom "󍟁񉵹򝄖t󧹗𽩮󝘓"
+        frame head="``" body=structure fields=2
+          frame head="b񺣓[" body=structure fields=0
+          atom ""񒜹""
+    frame head="`>``1F`" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "􏕺򳖅"
+    atom "𓶝2񧡨񑁏"
+  atom "􊳨󙂽"
+  atom """"
+  Square structure fields=0
+  atom "X񟜺񶊱񶃣h𱨙"
+
+first difference at line
+13
+expected line
+      atom "@􏕺򳖅"
+actual line
+      frame head="@" body=structure fields=1
+no diagnostic record from the parser
+@@MISMATCH
+family 5
+expected:
+structure fields=1
+  frame head="񪜓E" body=structure fields=1
+    frame head="佀󓧏K" body=structure fields=2
+      atom "ia񿐘"
+      structure fields=1
+        frame head="񸎞􎡵񌱒􇬮󈯞񢱺[" body=structure fields=2
+          structure fields=1
+            atom "񻺲c"
+          Square structure fields=3
+            atom "򻯊Pgs@"
+            atom "mi񢏛4􂤚󙠻"
+            atom "󨈌I򎚙򽓂󍐹H"
+
+read:
+structure fields=1
+  frame head="񪜓E" body=structure fields=1
+    frame head="佀󓧏K" body=structure fields=2
+      atom "ia񿐘"
+      structure fields=1
+        frame head="񸎞􎡵񌱒􇬮󈯞񢱺[" body=structure fields=2
+          structure fields=1
+            atom "񻺲c"
+          Square structure fields=3
+            frame head="var@" body=structure fields=1
+              atom "򻯊Pgs"
+            atom "mi񢏛4􂤚󙠻"
+            atom "󨈌I򎚙򽓂󍐹H"
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=2
+  frame head="򶡴3𾻾򛺠񖠰򊠁󠍛[" body=structure fields=1
+    atom "@@u"
+  atom "@@@󪥽"
+
+read:
+structure fields=2
+  frame head="򶡴3𾻾򛺠񖠰򊠁󠍛[" body=structure fields=1
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "u"
+  frame head="@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "󪥽"
+
+@@END
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463364847
+index
+11
+family of the source
+12
+source
+"ab\
+cd"
+
+expected dump
+structure fields=1
+  atom ""abcd""
+
+actual dump
+
+refusal code
+99
+refusal line
+1
+refusal column
+1
+refusal message
+form not written yet: a quoted text that does not close on its line
+parser random mismatch
+the printer gives no text
+seed
+88172645463364847
+index
+12
+family of the source
+13
+source
+x: {
+a:
+    b
+
+c}
+
+expected dump
+structure fields=1
+  frame head="x" body=structure fields=1
+    MIX structure fields=2
+      frame head="a" body=structure fields=1
+        atom "b"
+      atom "c"
+
+actual dump
+
+no diagnostic record from the parser
+@@MISMATCH
+family 9
+expected:
+structure fields=3
+  atom "a"
+  frame head="n" body=structure fields=2
+    atom "b"
+    atom "c"
+  atom "d"
+
+read:
+structure fields=1
+  frame head="an" body=structure fields=2
+    atom "b"
+    atom "cd"
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463364847
+index
+21
+family of the source
+9
+source
+an:
+    b
+    cd
+
+expected dump
+structure fields=3
+  atom "a"
+  frame head="n" body=structure fields=2
+    atom "b"
+    atom "c"
+  atom "d"
+
+actual dump
+structure fields=1
+  frame head="an" body=structure fields=2
+    atom "b"
+    atom "cd"
+
+first difference at line
+1
+expected line
+structure fields=3
+actual line
+structure fields=1
+no diagnostic record from the parser
+@@MISMATCH
+family 11
+expected:
+structure fields=7
+  atom "x"
+  atom ":="
+  atom "1"
+  atom "\"
+  atom "radix"
+  atom ":="
+  atom "base"
+
+read:
+structure fields=2
+  frame head=":=" body=structure fields=2
+    atom "x"
+    atom "1"
+  frame head=":=" body=structure fields=2
+    frame head="\" body=structure fields=1
+      atom "radix"
+    atom "base"
+
+@@END
+@@MISMATCH
+family 13
+expected:
+structure fields=3
+  atom "Name"
+  atom "::"
+  atom "description"
+
+read:
+structure fields=1
+  frame head="::" body=structure fields=2
+    atom "Name"
+    atom "description"
+
+@@END
+@@MISMATCH
+family 4
+expected:
+structure fields=6
+  atom "c񅯿򬉿@"
+  atom """"
+  atom "𐓻_0"
+  frame head="E󊜏k񧄹񘦱." body=structure fields=1
+    atom "񫩼𡲺N𒬴"
+  structure fields=0
+  atom "S𡑢𚜄򃦮"
+
+read:
+structure fields=6
+  frame head="var@" body=structure fields=1
+    atom "c񅯿򬉿"
+  atom """"
+  atom "𐓻_0"
+  frame head="E󊜏k񧄹񘦱." body=structure fields=1
+    atom "񫩼𡲺N𒬴"
+  structure fields=0
+  atom "S𡑢𚜄򃦮"
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463364847
+index
+55
+family of the source
+4
+source
+c񅯿򬉿@
+""  
+𐓻_0
+E󊜏k񧄹񘦱.: 񫩼𡲺N𒬴
+()
+S𡑢𚜄򃦮
+
+expected dump
+structure fields=6
+  atom "c񅯿򬉿@"
+  atom """"
+  atom "𐓻_0"
+  frame head="E󊜏k񧄹񘦱." body=structure fields=1
+    atom "񫩼𡲺N𒬴"
+  structure fields=0
+  atom "S𡑢𚜄򃦮"
+
+actual dump
+structure fields=6
+  frame head="var@" body=structure fields=1
+    atom "c񅯿򬉿"
+  atom """"
+  atom "𐓻_0"
+  frame head="E󊜏k񧄹񘦱." body=structure fields=1
+    atom "񫩼𡲺N𒬴"
+  structure fields=0
+  atom "S𡑢𚜄򃦮"
+
+first difference at line
+2
+expected line
+  atom "c񅯿򬉿@"
+actual line
+  frame head="var@" body=structure fields=1
+no diagnostic record from the parser
+@@MISMATCH
+family 5
+expected:
+structure fields=4
+  atom ""񯾁󍌦""
+  atom "񢂭󊏰H񶕼񏮼󴮒"
+  atom "0.5"
+  atom "𩣓p"
+
+read:
+structure fields=4
+  atom ""񯾁󍌦""
+  atom "񢂭󊏰H񶕼񏮼󴮒"
+  atom ".5"
+  atom "𩣓p"
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=5
+  atom "􉤓򂈈쨷"
+  atom "񩏢F𧴬L񕽘l"
+  Square structure fields=1
+    atom ""𲚗""
+  frame head="󇊸淹񱉭" body=structure fields=1
+    atom "@򣕼񋬢򰀅8X񖨝𽇅󈻈"
+  atom "Z򽏀򈶺"
+
+read:
+structure fields=5
+  atom "􉤓򂈈쨷"
+  atom "񩏢F𧴬L񕽘l"
+  Square structure fields=1
+    atom ""𲚗""
+  frame head="󇊸淹񱉭" body=structure fields=1
+    frame head="@" body=structure fields=1
+      atom "򣕼񋬢򰀅8X񖨝𽇅󈻈"
+  atom "Z򽏀򈶺"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=7
+  atom "x"
+  atom ":="
+  atom "1"
+  atom "\"
+  atom "radix"
+  atom ":="
+  atom "base"
+
+read:
+structure fields=2
+  frame head=":=" body=structure fields=2
+    atom "x"
+    atom "1"
+  frame head=":=" body=structure fields=2
+    frame head="\" body=structure fields=1
+      atom "radix"
+    atom "base"
+
+@@END
+@@MISMATCH
+family 12
+expected:
+structure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=3
+      atom "a"
+      atom ":="
+      atom "1"
+    structure fields=3
+      atom "b"
+      atom ":="
+      atom "2"
+
+read:
+structure fields=1
+  frame head="f" body=structure fields=2
+    frame head=":=" body=structure fields=2
+      atom "a"
+      atom "1"
+    frame head=":=" body=structure fields=2
+      atom "b"
+      atom "2"
+
+@@END
+@@MISMATCH
+family 5
+expected:
+structure fields=4
+  frame head="򶚢i[" body=structure fields=3
+    Square structure fields=1
+      atom "𻆂"
+    atom "𻨀p"
+    atom "𒢷򳑐𷨀𛋘"
+  Square structure fields=3
+    atom "8759"
+    atom ""!|Pz""
+    atom "L"ec0""
+  atom "FQz"
+  atom "5e+02"
+
+read:
+structure fields=4
+  frame head="򶚢i[" body=structure fields=3
+    Square structure fields=1
+      atom "𻆂"
+    atom "𻨀p"
+    atom "𒢷򳑐𷨀𛋘"
+  Square structure fields=3
+    atom "8759"
+    atom ""!|Pz""
+    atom "L"ec0""
+  atom "FQz"
+  atom ".5e3"
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=2
+  Square structure fields=2
+    atom ""y􌇫ꈿ>""
+    atom ""\r\0""
+  frame head="󞎑􎕹񀔂񔫴" body=structure fields=2
+    atom ""𝷀€""
+    structure fields=2
+      atom "\"
+      atom "􈢛򪃬󹳊򡤞󪳊MRX"
+
+read:
+structure fields=2
+  Square structure fields=2
+    atom ""y􌇫ꈿ>""
+    atom ""\r\0""
+  frame head="󞎑􎕹񀔂񔫴" body=structure fields=2
+    atom ""𝷀€""
+    frame head="\" body=structure fields=1
+      atom "􈢛򪃬󹳊򡤞󪳊MRX"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=5
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  atom "-"
+  atom "3"
+  atom "z"
+
+read:
+structure fields=3
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  frame head="-" body=structure fields=2
+    Square structure fields=2
+      atom "1"
+      atom "2"
+    atom "3"
+  atom "z"
+
+@@END
+@@MISMATCH
+family 13
+expected:
+structure fields=1
+  frame head="SquareData" body=structure fields=3
+    frame head="int" body=structure fields=1
+      atom "x"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="square" body=structure fields=1
+      frame head="return" body=structure fields=3
+        atom "x"
+        atom "*"
+        atom "x"
+
+read:
+structure fields=1
+  frame head="SquareData" body=structure fields=3
+    frame head="int" body=structure fields=1
+      atom "x"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="square" body=structure fields=1
+      frame head="return" body=structure fields=1
+        frame head="*" body=structure fields=2
+          atom "x"
+          atom "x"
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=2
+  atom "@@@tṬ󳞃"
+  Square structure fields=1
+    atom "򏦁๻񱉹0"
+
+read:
+structure fields=2
+  frame head="@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "tṬ󳞃"
+  Square structure fields=1
+    atom "򏦁๻񱉹0"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=7
+  atom "x"
+  atom ":="
+  atom "1"
+  atom "\"
+  atom "radix"
+  atom ":="
+  atom "base"
+
+read:
+structure fields=2
+  frame head=":=" body=structure fields=2
+    atom "x"
+    atom "1"
+  frame head=":=" body=structure fields=2
+    frame head="\" body=structure fields=1
+      atom "radix"
+    atom "base"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=5
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  atom "-"
+  atom "3"
+  atom "z"
+
+read:
+structure fields=3
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  frame head="-" body=structure fields=2
+    Square structure fields=2
+      atom "1"
+      atom "2"
+    atom "3"
+  atom "z"
+
+@@END
+@@MISMATCH
+family 13
+expected:
+structure fields=2
+  frame head="Plain" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "value"
+      atom "5"
+  frame head="Structured" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "value"
+      atom "other"
+
+read:
+structure fields=2
+  frame head="Plain" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "value"
+      atom "5"
+  frame head="Structured" body=structure fields=2
+    frame head="int" body=structure fields=1
+      atom "value"
+    frame head="int" body=structure fields=1
+      atom "other"
+
+@@END
+@@MISMATCH
+family 3
+expected:
+structure fields=1
+  frame head="񍝀󷩝񰽢[" body=structure fields=2
+    atom "@𒌆p𗨹"
+    atom "X𺕇a"
+
+read:
+structure fields=1
+  frame head="񍝀󷩝񰽢[" body=structure fields=2
+    frame head="@" body=structure fields=1
+      atom "𒌆p𗨹"
+    atom "X𺕇a"
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463372766
+index
+41
+family of the source
+3
+source
+񍝀󷩝񰽢[@𒌆p𗨹 X𺕇a]
+
+expected dump
+structure fields=1
+  frame head="񍝀󷩝񰽢[" body=structure fields=2
+    atom "@𒌆p𗨹"
+    atom "X𺕇a"
+
+actual dump
+structure fields=1
+  frame head="񍝀󷩝񰽢[" body=structure fields=2
+    frame head="@" body=structure fields=1
+      atom "𒌆p𗨹"
+    atom "X𺕇a"
+
+first difference at line
+3
+expected line
+    atom "@𒌆p𗨹"
+actual line
+    frame head="@" body=structure fields=1
+no diagnostic record from the parser
+@@MISMATCH
+family 7
+expected:
+structure fields=6
+  frame head="㮐U" body=structure fields=0
+  atom "򁟲u𗌵d𦻆Q"
+  frame head="ﮥM񐾴Ze񒯌" body=structure fields=3
+    Square structure fields=3
+      atom "򀫋󖶡򃕶򂤼񃩡"
+      atom "@򻕔"
+      frame head="C񳪈񲚐򽊡" body=structure fields=3
+        atom "󝢿5"
+        atom "@@jIN"
+        atom "@@󁡙񘚿p򦣘󘤵7񓢧n"
+    frame head="􍁃󖗽" body=structure fields=3
+      frame head="􄒗m[" body=structure fields=1
+        atom ""􌇛򲣛򉤸𠉋x""
+      atom "@񭫈𭲎񶃜󬦖"
+      atom "@񧇷󝹦󝶸򩈠"
+    frame head="@[" body=structure fields=0
+  atom "I"
+  atom "𹱸񡹞򩼘3D$"
+  atom "󱊐򯠋"
+
+read:
+structure fields=6
+  frame head="㮐U" body=structure fields=0
+  atom "򁟲u𗌵d𦻆Q"
+  frame head="ﮥM񐾴Ze񒯌" body=structure fields=3
+    Square structure fields=3
+      atom "򀫋󖶡򃕶򂤼񃩡"
+      frame head="@" body=structure fields=1
+        atom "򻕔"
+      frame head="C񳪈񲚐򽊡" body=structure fields=3
+        atom "󝢿5"
+        frame head="@" body=structure fields=1
+          frame head="@" body=structure fields=1
+            atom "jIN"
+        frame head="@" body=structure fields=1
+          frame head="@" body=structure fields=1
+            atom "󁡙񘚿p򦣘󘤵7񓢧n"
+    frame head="􍁃󖗽" body=structure fields=3
+      frame head="􄒗m[" body=structure fields=1
+        atom ""􌇛򲣛򉤸𠉋x""
+      frame head="@" body=structure fields=1
+        atom "񭫈𭲎񶃜󬦖"
+      frame head="@" body=structure fields=1
+        atom "񧇷󝹦󝶸򩈠"
+    frame head="@[" body=structure fields=0
+  atom "I"
+  atom "𹱸񡹞򩼘3D$"
+  atom "󱊐򯠋"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=5
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  atom "-"
+  atom "3"
+  atom "z"
+
+read:
+structure fields=3
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  frame head="-" body=structure fields=2
+    Square structure fields=2
+      atom "1"
+      atom "2"
+    atom "3"
+  atom "z"
+
+@@END
+@@MISMATCH
+family 5
+expected:
+structure fields=1
+  atom "5e+02"
+
+read:
+structure fields=1
+  atom ".5e3"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=5
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  atom "-"
+  atom "3"
+  atom "z"
+
+read:
+structure fields=3
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  frame head="-" body=structure fields=2
+    Square structure fields=2
+      atom "1"
+      atom "2"
+    atom "3"
+  atom "z"
+
+@@END
+@@MISMATCH
+family 5
+expected:
+structure fields=3
+  atom "P𷭯xy񁟡3"
+  atom ""€q""
+  atom "0.25"
+
+read:
+structure fields=3
+  atom "P𷭯xy񁟡3"
+  atom ""€q""
+  atom ".25"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=5
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  atom "-"
+  atom "3"
+  atom "z"
+
+read:
+structure fields=3
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  frame head="-" body=structure fields=2
+    Square structure fields=2
+      atom "1"
+      atom "2"
+    atom "3"
+  atom "z"
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=4
+  atom "@K񢂚V"
+  atom "@@@L2􎋜hL"
+  atom """"
+  atom "@阏󛴕񣯠h󖶮񄕐"
+
+read:
+structure fields=4
+  frame head="@" body=structure fields=1
+    atom "K񢂚V"
+  frame head="@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "L2􎋜hL"
+  atom """"
+  frame head="@" body=structure fields=1
+    atom "阏󛴕񣯠h󖶮񄕐"
+
+@@END
+@@MISMATCH
+family 9
+expected:
+structure fields=3
+  atom "a"
+  frame head="n" body=structure fields=2
+    atom "b"
+    atom "c"
+  atom "d"
+
+read:
+structure fields=2
+  frame head="an" body=structure fields=2
+    atom "b"
+    atom "c"
+  atom "d"
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463380685
+index
+34
+family of the source
+9
+source
+an:
+    b
+    c
+d
+
+expected dump
+structure fields=3
+  atom "a"
+  frame head="n" body=structure fields=2
+    atom "b"
+    atom "c"
+  atom "d"
+
+actual dump
+structure fields=2
+  frame head="an" body=structure fields=2
+    atom "b"
+    atom "c"
+  atom "d"
+
+first difference at line
+1
+expected line
+structure fields=3
+actual line
+structure fields=2
+no diagnostic record from the parser
+@@MISMATCH
+family 11
+expected:
+structure fields=5
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  atom "-"
+  atom "3"
+  atom "z"
+
+read:
+structure fields=3
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  frame head="-" body=structure fields=2
+    Square structure fields=2
+      atom "1"
+      atom "2"
+    atom "3"
+  atom "z"
+
+@@END
+@@MISMATCH
+family 13
+expected:
+structure fields=2
+  frame head="Plain" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "value"
+      atom "5"
+  frame head="Structured" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "value"
+      atom "other"
+
+read:
+structure fields=2
+  frame head="Plain" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "value"
+      atom "5"
+  frame head="Structured" body=structure fields=2
+    frame head="int" body=structure fields=1
+      atom "value"
+    frame head="int" body=structure fields=1
+      atom "other"
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=1
+  atom "@@򯉱𽆗񪆲"
+
+read:
+structure fields=1
+  frame head="@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      atom "򯉱𽆗񪆲"
+
+@@END
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463380685
+index
+61
+family of the source
+10
+source
+򠞸  
+Zv𢷐7𽟹󧻿F: (d񰴔w򚥌񈷭,𰰈񠢡X: 򹀆,󒍇l@7򥫀󑙀; b󤺚󴀚􊷽򄢗񛺊ꄓ: 󤋖R񂇶񓱤 Q)
+dS􅹟
+񞟲X
+v򄤏񁧅e򺼸󆣄3
+
+expected dump
+structure fields=5
+  atom "򠞸"
+  frame head="Zv𢷐7𽟹󧻿F" body=structure fields=1
+    structure fields=3
+      atom "d񰴔w򚥌񈷭"
+      frame head="𰰈񠢡X" body=structure fields=2
+        atom "򹀆"
+        atom "󒍇l@7򥫀󑙀"
+      frame head="b󤺚󴀚􊷽򄢗񛺊ꄓ" body=structure fields=2
+        atom "󤋖R񂇶񓱤"
+        atom "Q"
+  atom "dS􅹟"
+  atom "񞟲X"
+  atom "v򄤏񁧅e򺼸󆣄3"
+
+actual dump
+
+refusal code
+99
+refusal line
+2
+refusal column
+52
+refusal message
+form not written yet: a word with an @ or a Mix mark inside it
+@@MISMATCH
+family 11
+expected:
+structure fields=1
+  frame head="values" body=structure fields=4
+    atom "1"
+    atom "-"
+    atom "2"
+    atom "3"
+
+read:
+structure fields=1
+  frame head="values" body=structure fields=3
+    atom "1"
+    atom "-2"
+    atom "3"
+
+@@END
+@@MISMATCH
+family 12
+expected:
+structure fields=1
+  frame head="subtract" body=structure fields=2
+    atom "left"
+    structure fields=3
+      atom "right"
+      atom "+"
+      atom "1"
+
+read:
+structure fields=1
+  frame head="subtract" body=structure fields=2
+    atom "left"
+    frame head="+" body=structure fields=2
+      atom "right"
+      atom "1"
+
+@@END
+@@MISMATCH
+family 5
+expected:
+structure fields=5
+  structure fields=0
+  atom "1742666308252035132606664713060114576814.0f"
+  atom "D7X򽗘"
+  atom ""󿡜t񔏨A""
+  atom "2.66e+17"
+
+read:
+structure fields=5
+  structure fields=0
+  atom "1742666308252035132606664713060114576814.0f"
+  atom "D7X򽗘"
+  atom ""󿡜t񔏨A""
+  atom "26.6E16"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=5
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  atom "-"
+  atom "3"
+  atom "z"
+
+read:
+structure fields=3
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  frame head="-" body=structure fields=2
+    Square structure fields=2
+      atom "1"
+      atom "2"
+    atom "3"
+  atom "z"
+
+@@END
+@@MISMATCH
+family 12
+expected:
+structure fields=5
+  atom "str"
+  atom ":="
+  atom ""a""
+  atom ""b""
+  atom ""c""
+
+read:
+structure fields=3
+  frame head=":=" body=structure fields=2
+    atom "str"
+    atom ""a""
+  atom ""b""
+  atom ""c""
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=6
+  Square structure fields=3
+    atom "𥙉qK򁁑"
+    atom "񘠭Kg򢯸񌄏"
+    atom "Gr󁃻񲴆"
+  frame head="󃺆oa󐐑OK󛪅Z[" body=structure fields=3
+    atom "@쉘I𩕒zg"
+    atom "@@k4"
+    Square structure fields=2
+      atom "񞟗񾎴򟴇𗲀"
+      atom """"
+  atom ""𣒈S""
+  atom "󸊵𒗳G.s"
+  atom "𲲻򨨭g򫫜"
+  atom "@"
+
+read:
+structure fields=6
+  Square structure fields=3
+    atom "𥙉qK򁁑"
+    atom "񘠭Kg򢯸񌄏"
+    atom "Gr󁃻񲴆"
+  frame head="󃺆oa󐐑OK󛪅Z[" body=structure fields=3
+    frame head="@" body=structure fields=1
+      atom "쉘I𩕒zg"
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "k4"
+    Square structure fields=2
+      atom "񞟗񾎴򟴇𗲀"
+      atom """"
+  atom ""𣒈S""
+  atom "󸊵𒗳G.s"
+  atom "𲲻򨨭g򫫜"
+  frame head="@" body=structure fields=1
+    atom ""
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=5
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  atom "-"
+  atom "3"
+  atom "z"
+
+read:
+structure fields=3
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  frame head="-" body=structure fields=2
+    Square structure fields=2
+      atom "1"
+      atom "2"
+    atom "3"
+  atom "z"
+
+@@END
+@@MISMATCH
+family 5
+expected:
+structure fields=4
+  atom "󖡔"
+  atom "0.25"
+  atom "򙹋@"
+  atom "􇝞_𷪦L򁱳򛐠"
+
+read:
+structure fields=4
+  atom "󖡔"
+  atom ".25"
+  frame head="var@" body=structure fields=1
+    atom "򙹋"
+  atom "􇝞_𷪦L򁱳򛐠"
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=6
+  atom ""𿧌""
+  frame head="򠳛󽲆Fr3" body=structure fields=3
+    frame head="𫹙" body=structure fields=0
+    Square structure fields=3
+      atom "𚥰񶯳󀋇􇾛"
+      atom "􇲅񏤣񤗃񉶨"
+      atom "􍟸񜗇"
+    Square structure fields=2
+      atom "@b􌽘"
+      atom "񋃨"
+  atom "@@@񠳶M񸩲B󹤇e"
+  atom "􄕲"
+  atom "@@򃒁𗵀􉿔t򢣻"
+  atom "J󂠒J򎜥𒟨"
+
+read:
+structure fields=6
+  atom ""𿧌""
+  frame head="򠳛󽲆Fr3" body=structure fields=1
+    frame head="var[]" body=structure fields=3
+      frame head="var[]" body=structure fields=4
+        frame head="𫹙" body=structure fields=0
+        atom "𚥰񶯳󀋇􇾛"
+        atom "􇲅񏤣񤗃񉶨"
+        atom "􍟸񜗇"
+      frame head="@" body=structure fields=1
+        atom "b􌽘"
+      atom "񋃨"
+  frame head="@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "񠳶M񸩲B󹤇e"
+  atom "􄕲"
+  frame head="@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      atom "򃒁𗵀􉿔t򢣻"
+  atom "J󂠒J򎜥𒟨"
+
+@@END
+@@MISMATCH
+family 12
+expected:
+structure fields=1
+  frame head="f" body=structure fields=4
+    atom "a"
+    atom ":="
+    atom "1"
+    atom "b"
+
+read:
+structure fields=1
+  frame head="f" body=structure fields=2
+    frame head=":=" body=structure fields=2
+      atom "a"
+      atom "1"
+    atom "b"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=1
+  frame head="values" body=structure fields=4
+    atom "1"
+    atom "-"
+    atom "2"
+    atom "3"
+
+read:
+structure fields=1
+  frame head="values" body=structure fields=3
+    atom "1"
+    atom "-2"
+    atom "3"
+
+@@END
+@@MISMATCH
+family 1
+expected:
+structure fields=6
+  frame head="􌝔_򅅍" body=structure fields=1
+    atom "w񪊲󠑢񦉈𰣕"
+  atom "'b'"
+  structure fields=1
+    atom "0.0020751953125"
+  Square structure fields=1
+    frame head="򺎎􁊢[" body=structure fields=2
+      atom "򥟼󯼴"
+      atom "nd_"
+  atom "𮗌2󟻳􃤯$򧮃𾊑"
+  frame head="o" body=structure fields=1
+    atom "󑮛򥻥"
+
+read:
+structure fields=6
+  frame head="􌝔_򅅍" body=structure fields=1
+    atom "w񪊲󠑢񦉈𰣕"
+  atom "'b'"
+  structure fields=1
+    atom "0x1.1p-9"
+  Square structure fields=1
+    frame head="򺎎􁊢[" body=structure fields=2
+      atom "򥟼󯼴"
+      atom "nd_"
+  atom "𮗌2󟻳􃤯$򧮃𾊑"
+  frame head="o" body=structure fields=1
+    atom "󑮛򥻥"
+
+@@END
+@@MISMATCH
+family 5
+expected:
+structure fields=4
+  atom "񼟫񷛪񩮰뮊􃲺"
+  frame head="𦈼񯬁򯑸򮏮" body=structure fields=0
+  atom "0.25"
+  frame head="zw𞟍l򱶗" body=structure fields=3
+    atom "񛱼񇇾aK_"
+    atom "𳚧Pv"
+    atom "󀦏򄖃1񇱷򷢃c򵣝d"
+
+read:
+structure fields=4
+  atom "񼟫񷛪񩮰뮊􃲺"
+  frame head="𦈼񯬁򯑸򮏮" body=structure fields=0
+  atom ".25"
+  frame head="zw𞟍l򱶗" body=structure fields=3
+    atom "񛱼񇇾aK_"
+    atom "𳚧Pv"
+    atom "󀦏򄖃1񇱷򷢃c򵣝d"
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=1
+  frame head="󦨝򳈂󾗒x" body=structure fields=1
+    atom "@@󎻝򜹽"
+
+read:
+structure fields=1
+  frame head="󦨝򳈂󾗒x" body=structure fields=1
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "󎻝򜹽"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=5
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  atom "-"
+  atom "3"
+  atom "z"
+
+read:
+structure fields=3
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  frame head="-" body=structure fields=2
+    Square structure fields=2
+      atom "1"
+      atom "2"
+    atom "3"
+  atom "z"
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=3
+  atom "𯂩h󂍪_󁡰"
+  Square structure fields=0
+  atom "@@O򑍒y𰧱c򜉹"
+
+read:
+structure fields=3
+  atom "𯂩h󂍪_󁡰"
+  Square structure fields=0
+  frame head="@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      atom "O򑍒y𰧱c򜉹"
+
+@@END
+@@MISMATCH
+family 9
+expected:
+structure fields=3
+  atom "a"
+  frame head="n" body=structure fields=2
+    atom "b"
+    atom "c"
+  atom "d"
+
+read:
+structure fields=3
+  atom "a"
+  frame head="n" body=structure fields=2
+    atom "b"
+    structure fields=1
+      atom "c"
+  atom "d"
+
+@@END
+@@MISMATCH
+family 9
+expected:
+structure fields=3
+  atom "a"
+  frame head="n" body=structure fields=2
+    atom "b"
+    atom "c"
+  atom "d"
+
+read:
+structure fields=2
+  frame head="an" body=structure fields=2
+    atom "b"
+    atom "c"
+  atom "d"
+
+@@END
+@@MISMATCH
+family 1
+expected:
+structure fields=6
+  frame head="񵓧" body=structure fields=3
+    atom "񫬑洰񷜖"
+    atom "󡁵T󉸷񷻎"
+    atom "󘩔l"
+  atom "𭫁Jfຎi񹿣"
+  structure fields=2
+    frame head="🫥g󂟅򸤶w[" body=structure fields=3
+      atom "񇠑r3򴻮񽛂"
+      structure fields=0
+      atom "𞸩𸋐I򼣵񡂟T"
+    atom "0.5"
+  atom "H󴢳h"
+  atom "񞟓w"
+  atom "1󯆝9"
+
+read:
+structure fields=6
+  frame head="񵓧" body=structure fields=3
+    atom "񫬑洰񷜖"
+    atom "󡁵T󉸷񷻎"
+    atom "󘩔l"
+  atom "𭫁Jfຎi񹿣"
+  structure fields=2
+    frame head="🫥g󂟅򸤶w[" body=structure fields=3
+      atom "񇠑r3򴻮񽛂"
+      structure fields=0
+      atom "𞸩𸋐I򼣵񡂟T"
+    atom ".5"
+  atom "H󴢳h"
+  atom "񞟓w"
+  atom "1󯆝9"
+
+@@END
+@@MISMATCH
+family 5
+expected:
+structure fields=3
+  atom "🿉"
+  atom "0.5"
+  atom "'t'"
+
+read:
+structure fields=3
+  atom "🿉"
+  atom ".5"
+  atom "'t'"
+
+@@END
+@@MISMATCH
+family 1
+expected:
+structure fields=3
+  structure fields=1
+    structure fields=1
+      atom "򙁜򲎔t𙵼f򇛨"
+  atom "QF"
+  structure fields=2
+    atom "!"
+    atom "񭰁􅁔"
+
+read:
+structure fields=3
+  structure fields=1
+    structure fields=1
+      atom "򙁜򲎔t𙵼f򇛨"
+  atom "QF"
+  structure fields=1
+    frame head="!" body=structure fields=1
+      atom "񭰁􅁔"
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=5
+  atom "@@@W򍫍Oi@"
+  atom "L"r`ޑB""
+  atom "򞻡k𢹩E𧏧"
+  atom ""\"""
+  atom "@򛨐䭤T򨠁򧻘󔐙􀲐"
+
+read:
+structure fields=5
+  frame head="var@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        frame head="@" body=structure fields=1
+          atom "W򍫍Oi"
+  atom "L"r`ޑB""
+  atom "򞻡k𢹩E𧏧"
+  atom ""\"""
+  frame head="@" body=structure fields=1
+    atom "򛨐䭤T򨠁򧻘󔐙􀲐"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=5
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  atom "-"
+  atom "3"
+  atom "z"
+
+read:
+structure fields=3
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  frame head="-" body=structure fields=2
+    Square structure fields=2
+      atom "1"
+      atom "2"
+    atom "3"
+  atom "z"
+
+@@END
+@@MISMATCH
+family 12
+expected:
+structure fields=1
+  frame head="f" body=structure fields=4
+    atom "a"
+    atom ":="
+    atom "1"
+    atom "b"
+
+read:
+structure fields=1
+  frame head="f" body=structure fields=2
+    frame head=":=" body=structure fields=2
+      atom "a"
+      atom "1"
+    atom "b"
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=5
+  atom "󬩒J"
+  atom "G󲣯"
+  atom "𞹻x񄀉򤑇T򃊓"
+  atom "@H"
+  atom ""򣴽""
+
+read:
+structure fields=5
+  atom "󬩒J"
+  atom "G󲣯"
+  atom "𞹻x񄀉򤑇T򃊓"
+  frame head="@" body=structure fields=1
+    atom "H"
+  atom ""򣴽""
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=1
+  frame head="values" body=structure fields=4
+    atom "1"
+    atom "-"
+    atom "2"
+    atom "3"
+
+read:
+structure fields=1
+  frame head="values" body=structure fields=3
+    atom "1"
+    atom "-2"
+    atom "3"
+
+@@END
+@@MISMATCH
+family 13
+expected:
+structure fields=1
+  frame head="SquareData" body=structure fields=2
+    frame head="int" body=structure fields=1
+      atom "x"
+    frame head="square" body=structure fields=1
+      frame head="return" body=structure fields=3
+        atom "x"
+        atom "*"
+        atom "x"
+
+read:
+structure fields=1
+  frame head="SquareData" body=structure fields=2
+    frame head="int" body=structure fields=1
+      atom "x"
+    frame head="square" body=structure fields=1
+      frame head="return" body=structure fields=1
+        frame head="*" body=structure fields=2
+          atom "x"
+          atom "x"
+
+@@END
+@@MISMATCH
+family 3
+expected:
+structure fields=3
+  frame head="𬣒򐪑G𾴞󛐧" body=structure fields=1
+    atom "񘣰"
+  atom "@󊹫."
+  frame head="󀮕𗸤O" body=structure fields=1
+    atom """"
+
+read:
+structure fields=3
+  frame head="𬣒򐪑G𾴞󛐧" body=structure fields=1
+    atom "񘣰"
+  frame head="@" body=structure fields=1
+    atom "󊹫."
+  frame head="󀮕𗸤O" body=structure fields=1
+    atom """"
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463404442
+index
+41
+family of the source
+3
+source
+𬣒򐪑G𾴞󛐧: 񘣰
+@󊹫.
+󀮕𗸤O:  
+===
+===
+
+expected dump
+structure fields=3
+  frame head="𬣒򐪑G𾴞󛐧" body=structure fields=1
+    atom "񘣰"
+  atom "@󊹫."
+  frame head="󀮕𗸤O" body=structure fields=1
+    atom """"
+
+actual dump
+structure fields=3
+  frame head="𬣒򐪑G𾴞󛐧" body=structure fields=1
+    atom "񘣰"
+  frame head="@" body=structure fields=1
+    atom "󊹫."
+  frame head="󀮕𗸤O" body=structure fields=1
+    atom """"
+
+first difference at line
+4
+expected line
+  atom "@󊹫."
+actual line
+  frame head="@" body=structure fields=1
+no diagnostic record from the parser
+parser random mismatch
+the parser refuses a generated source
+seed
+88172645463404442
+index
+61
+family of the source
+10
+source
+L"\?C"
+🠧$򀍼𫫚(𹽆󐌽 , 䶹𪯃򯡚񯁘h(𓹘򱷧􃁌𽐖󚢈픰[I𭲘򪒁v􏕌􌛕󽉫  󥉶𙠆: _񐯴󎝂󢿝  񃉢tj򉨹􉴅(񨗍h,򵴪) D򩀐􈫳񆠵(㚠z󘀅t򾕰1񫹠󵭙 򝻐)]  a󸄀񄌔󈃋񻫒󻎈𽱀C(񙚹򊯮m(򴬞񿶹	S󤩗񄛡𒜮rl @򗔖E񃮺񆞔󙰩򥹙[ZO8񑆇X򅬞򼞛 U􌿋]))) , ?)  
+􂖪𢥀0: 򓟴e񴡰򍷴󬒯[񆫊: (UJ$󽜅)  []]
+򀸽󛔷n󦢼񀹒  
+--------------------------------------------------------------------------------
+ []
+
+expected dump
+structure fields=5
+  atom "L"?C""
+  frame head="🠧$򀍼𫫚" body=structure fields=3
+    atom "𹽆󐌽"
+    frame head="䶹𪯃򯡚񯁘h" body=structure fields=2
+      frame head="𓹘򱷧􃁌𽐖󚢈픰[" body=structure fields=2
+        atom "I𭲘򪒁v􏕌􌛕󽉫"
+        frame head="󥉶𙠆" body=structure fields=3
+          atom "_񐯴󎝂󢿝"
+          frame head="񃉢tj򉨹􉴅" body=structure fields=2
+            atom "񨗍h"
+            atom "򵴪"
+          frame head="D򩀐􈫳񆠵" body=structure fields=2
+            atom "㚠z󘀅t򾕰1񫹠󵭙"
+            atom "򝻐"
+      frame head="a󸄀񄌔󈃋񻫒󻎈𽱀C" body=structure fields=1
+        frame head="񙚹򊯮m" body=structure fields=3
+          atom "򴬞񿶹"
+          atom "S󤩗񄛡𒜮rl"
+          frame head="@򗔖E񃮺񆞔󙰩򥹙[" body=structure fields=2
+            atom "ZO8񑆇X򅬞򼞛"
+            atom "U􌿋"
+    atom "?"
+  frame head="􂖪𢥀0" body=structure fields=1
+    frame head="򓟴e񴡰򍷴󬒯[" body=structure fields=1
+      frame head="񆫊" body=structure fields=2
+        structure fields=1
+          atom "UJ$󽜅"
+        Square structure fields=0
+  atom "򀸽󛔷n󦢼񀹒"
+  structure fields=1
+    Square structure fields=0
+
+actual dump
+
+refusal code
+202
+refusal line
+2
+refusal column
+314
+refusal message
+an expression that the rules of the operations refuse
+@@MISMATCH
+family 11
+expected:
+structure fields=5
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  atom "-"
+  atom "3"
+  atom "z"
+
+read:
+structure fields=3
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  frame head="-" body=structure fields=2
+    Square structure fields=2
+      atom "1"
+      atom "2"
+    atom "3"
+  atom "z"
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=4
+  frame head="Xt􀊧򔷑C[" body=structure fields=1
+    frame head="𡴗𝛓I" body=structure fields=0
+  atom "@󷾘Q"
+  atom "w򣃤K񘺸"
+  atom "󭅛X󲚥񔻞򪅗󾼊񲇴"
+
+read:
+structure fields=4
+  frame head="Xt􀊧򔷑C[" body=structure fields=1
+    frame head="𡴗𝛓I" body=structure fields=0
+  frame head="@" body=structure fields=1
+    atom "󷾘Q"
+  atom "w򣃤K񘺸"
+  atom "󭅛X󲚥񔻞򪅗󾼊񲇴"
+
+@@END
+@@MISMATCH
+family 9
+expected:
+structure fields=3
+  atom "a"
+  frame head="n" body=structure fields=2
+    atom "b"
+    atom "c"
+  atom "d"
+
+read:
+structure fields=2
+  frame head="an" body=structure fields=2
+    atom "b"
+    structure fields=1
+      atom "c"
+  atom "d"
+
+@@END
+@@MISMATCH
+family 4
+expected:
+structure fields=4
+  frame head="񦽟򚍃񵲂󘘘􌽰9񅧡񟻢" body=structure fields=3
+    atom "`E[`"
+    atom "􌖨󳖲J󁋦𔁠C𱿙"
+    atom "@𘙖􌬪0"
+  atom "񊸲N"
+  atom "󣾑d񫪢R"
+  structure fields=1
+    atom "𱻈𓍿"
+
+read:
+structure fields=4
+  frame head="񦽟򚍃񵲂󘘘􌽰9񅧡񟻢" body=structure fields=3
+    atom "`E[`"
+    atom "􌖨󳖲J󁋦𔁠C𱿙"
+    frame head="@" body=structure fields=1
+      atom "𘙖􌬪0"
+  atom "񊸲N"
+  atom "󣾑d񫪢R"
+  structure fields=1
+    atom "𱻈𓍿"
+
+@@END
+parser random mismatch
+the graph dump differs
+seed
+88172645463412361
+index
+16
+family of the source
+4
+source
+񦽟򚍃񵲂󘘘􌽰9񅧡񟻢: `E[` , 􌖨󳖲J󁋦𔁠C𱿙,@𘙖􌬪0
+񊸲N
+󣾑d񫪢R
+(𱻈𓍿)
+
+expected dump
+structure fields=4
+  frame head="񦽟򚍃񵲂󘘘􌽰9񅧡񟻢" body=structure fields=3
+    atom "`E[`"
+    atom "􌖨󳖲J󁋦𔁠C𱿙"
+    atom "@𘙖􌬪0"
+  atom "񊸲N"
+  atom "󣾑d񫪢R"
+  structure fields=1
+    atom "𱻈𓍿"
+
+actual dump
+structure fields=4
+  frame head="񦽟򚍃񵲂󘘘􌽰9񅧡񟻢" body=structure fields=3
+    atom "`E[`"
+    atom "􌖨󳖲J󁋦𔁠C𱿙"
+    frame head="@" body=structure fields=1
+      atom "𘙖􌬪0"
+  atom "񊸲N"
+  atom "󣾑d񫪢R"
+  structure fields=1
+    atom "𱻈𓍿"
+
+first difference at line
+5
+expected line
+    atom "@𘙖􌬪0"
+actual line
+    frame head="@" body=structure fields=1
+no diagnostic record from the parser
+@@MISMATCH
+family 11
+expected:
+structure fields=7
+  atom "x"
+  atom ":="
+  atom "1"
+  atom "\"
+  atom "radix"
+  atom ":="
+  atom "base"
+
+read:
+structure fields=2
+  frame head=":=" body=structure fields=2
+    atom "x"
+    atom "1"
+  frame head=":=" body=structure fields=2
+    frame head="\" body=structure fields=1
+      atom "radix"
+    atom "base"
+
+@@END
+@@MISMATCH
+family 1
+expected:
+structure fields=4
+  Square structure fields=1
+    atom "gc򺎞"
+  frame head="𩨧򵁊􌜈𼻲򨻕AE" body=structure fields=2
+    atom "0.5"
+    structure fields=3
+      structure fields=0
+      atom "񙔒"
+      atom "L"[ASEg""
+  atom "𣱧2x򝴷X5"
+  Square structure fields=0
+
+read:
+structure fields=4
+  Square structure fields=1
+    atom "gc򺎞"
+  frame head="𩨧򵁊􌜈𼻲򨻕AE" body=structure fields=2
+    atom ".5"
+    structure fields=3
+      structure fields=0
+      atom "񙔒"
+      atom "L"[ASEg""
+  atom "𣱧2x򝴷X5"
+  Square structure fields=0
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=1
+  atom "@@Y󘰇򲘃󕅪E"
+
+read:
+structure fields=1
+  frame head="@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      atom "Y󘰇򲘃󕅪E"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=7
+  atom "x"
+  atom ":="
+  atom "1"
+  atom "\"
+  atom "radix"
+  atom ":="
+  atom "base"
+
+read:
+structure fields=2
+  frame head=":=" body=structure fields=2
+    atom "x"
+    atom "1"
+  frame head=":=" body=structure fields=2
+    frame head="\" body=structure fields=1
+      atom "radix"
+    atom "base"
+
+@@END
+@@MISMATCH
+family 12
+expected:
+structure fields=1
+  frame head="f" body=structure fields=6
+    atom "a"
+    atom ":="
+    atom "1"
+    atom "b"
+    atom ":="
+    atom "2"
+
+read:
+structure fields=1
+  frame head="f" body=structure fields=2
+    frame head=":=" body=structure fields=2
+      atom "a"
+      atom "1"
+    frame head=":=" body=structure fields=2
+      atom "b"
+      atom "2"
+
+@@END
+@@MISMATCH
+family 13
+expected:
+structure fields=1
+  frame head="SquareData" body=structure fields=3
+    frame head="int" body=structure fields=1
+      atom "x"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="square" body=structure fields=1
+      frame head="return" body=structure fields=3
+        atom "x"
+        atom "*"
+        atom "x"
+
+read:
+structure fields=1
+  frame head="SquareData" body=structure fields=3
+    frame head="int" body=structure fields=1
+      atom "x"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="square" body=structure fields=1
+      frame head="return" body=structure fields=1
+        frame head="*" body=structure fields=2
+          atom "x"
+          atom "x"
+
+@@END
+@@MISMATCH
+family 5
+expected:
+structure fields=5
+  atom "u"
+  atom "񪘅w"
+  Square structure fields=0
+  atom "e򃇽􈾪񹿷򍮥"
+  atom "0.5"
+
+read:
+structure fields=5
+  atom "u"
+  atom "񪘅w"
+  Square structure fields=0
+  atom "e򃇽􈾪񹿷򍮥"
+  atom ".5"
+
+@@END
+@@MISMATCH
+family 6
+expected:
+structure fields=6
+  structure fields=1
+    atom "򔾇󐠌򚟡E"
+  frame head="񩥂񑎭S" body=structure fields=2
+    structure fields=3
+      structure fields=2
+        atom "񟎗"
+        atom "Jf󉷀"
+      atom "F񖶦k򃂳J󜺄"
+      structure fields=0
+    atom "𭻟𦛶񴒆󷐳@"
+  atom "'p'"
+  atom "񰉋"
+  atom "񄱏灷"
+  atom "y򋀁򥂫򵖂򂬀y"
+
+read:
+structure fields=6
+  structure fields=1
+    atom "򔾇󐠌򚟡E"
+  frame head="񩥂񑎭S" body=structure fields=2
+    structure fields=3
+      structure fields=2
+        atom "񟎗"
+        atom "Jf󉷀"
+      atom "F񖶦k򃂳J󜺄"
+      structure fields=0
+    frame head="var@" body=structure fields=1
+      atom "𭻟𦛶񴒆󷐳"
+  atom "'p'"
+  atom "񰉋"
+  atom "񄱏灷"
+  atom "y򋀁򥂫򵖂򂬀y"
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=4
+  atom "򏌐󅟂D񥷋󹱉𾸹"
+  atom "@@@􏑑򾮹򧘕󽂥6T񭐁󌤜"
+  atom "jg"
+  atom "򂱚O𪙓"
+
+read:
+structure fields=4
+  atom "򏌐󅟂D񥷋󹱉𾸹"
+  frame head="@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "􏑑򾮹򧘕󽂥6T񭐁󌤜"
+  atom "jg"
+  atom "򂱚O𪙓"
+
+@@END
+@@MISMATCH
+family 12
+expected:
+structure fields=1
+  frame head="subtract" body=structure fields=2
+    structure fields=3
+      atom "right"
+      atom "+"
+      atom "1"
+    atom "left"
+
+read:
+structure fields=1
+  frame head="subtract" body=structure fields=2
+    frame head="+" body=structure fields=2
+      atom "right"
+      atom "1"
+    atom "left"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=5
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  atom "-"
+  atom "3"
+  atom "z"
+
+read:
+structure fields=3
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  frame head="-" body=structure fields=2
+    Square structure fields=2
+      atom "1"
+      atom "2"
+    atom "3"
+  atom "z"
+
+@@END
+@@MISMATCH
+family 13
+expected:
+structure fields=1
+  frame head="[]" body=structure fields=1
+    atom "matrix"
+
+read:
+structure fields=1
+  frame head="matrix" body=structure fields=2
+    atom ":"
+    Square structure fields=0
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=4
+  frame head="@[" body=structure fields=0
+  Square structure fields=2
+    atom "𼾽j񾿶򬢘􀖙k"
+    frame head="j򀷅c񢟣󏕓􀡥di" body=structure fields=2
+      atom "򀋛1􆔘񇹗"
+      atom "񴶓񶕙𥗼"
+  atom "@󬄧񽤥N򻼹󆇏⒋򣩻"
+  frame head="z땒瘺𵕢[" body=structure fields=0
+
+read:
+structure fields=4
+  frame head="@[" body=structure fields=0
+  Square structure fields=2
+    atom "𼾽j񾿶򬢘􀖙k"
+    frame head="j򀷅c񢟣󏕓􀡥di" body=structure fields=2
+      atom "򀋛1􆔘񇹗"
+      atom "񴶓񶕙𥗼"
+  frame head="@" body=structure fields=1
+    atom "󬄧񽤥N򻼹󆇏⒋򣩻"
+  frame head="z땒瘺𵕢[" body=structure fields=0
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=7
+  atom "x"
+  atom ":="
+  atom "1"
+  atom "\"
+  atom "radix"
+  atom ":="
+  atom "base"
+
+read:
+structure fields=2
+  frame head=":=" body=structure fields=2
+    atom "x"
+    atom "1"
+  frame head=":=" body=structure fields=2
+    frame head="\" body=structure fields=1
+      atom "radix"
+    atom "base"
+
+@@END
+@@MISMATCH
+family 13
+expected:
+structure fields=2
+  frame head="Plain" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "value"
+      atom "5"
+  frame head="Structured" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "value"
+      atom "other"
+
+read:
+structure fields=2
+  frame head="Plain" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "value"
+      atom "5"
+  frame head="Structured" body=structure fields=2
+    frame head="int" body=structure fields=1
+      atom "value"
+    frame head="int" body=structure fields=1
+      atom "other"
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=3
+  frame head="s" body=structure fields=2
+    atom ""󣔉?j}""
+    atom "@@@󯔾"
+  atom "𕇓YS򘌤򓊏󋼠󟌨"
+  atom "򱜫􊧖僄􅘗򬠒򄸝"
+
+read:
+structure fields=3
+  frame head="s" body=structure fields=2
+    atom ""󣔉?j}""
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        frame head="@" body=structure fields=1
+          atom "󯔾"
+  atom "𕇓YS򘌤򓊏󋼠󟌨"
+  atom "򱜫􊧖僄􅘗򬠒򄸝"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=1
+  frame head="values" body=structure fields=4
+    atom "1"
+    atom "-"
+    atom "2"
+    atom "3"
+
+read:
+structure fields=1
+  frame head="values" body=structure fields=3
+    atom "1"
+    atom "-2"
+    atom "3"
+
+@@END
+@@MISMATCH
+family 5
+expected:
+structure fields=5
+  atom "󂍗񱪹𠢷򣷸󤡎𸟷"
+  frame head="󲆟򵴱[" body=structure fields=3
+    atom "@쓹"
+    frame head="L򋵪񋏃" body=structure fields=3
+      atom "d񑱟򺳼󓿏"
+      atom "񁢯f򐗍󈜱H񴟴"
+      atom "𢮑򚅩񵠍3y"
+    atom "x$"
+  atom "􃍵𽼉G򪎧󱌆"
+  atom "'w'"
+  atom "v"
+
+read:
+structure fields=5
+  atom "󂍗񱪹𠢷򣷸󤡎𸟷"
+  frame head="󲆟򵴱[" body=structure fields=3
+    frame head="@" body=structure fields=1
+      atom "쓹"
+    frame head="L򋵪񋏃" body=structure fields=3
+      atom "d񑱟򺳼󓿏"
+      atom "񁢯f򐗍󈜱H񴟴"
+      atom "𢮑򚅩񵠍3y"
+    atom "x$"
+  atom "􃍵𽼉G򪎧󱌆"
+  atom "'w'"
+  atom "v"
+
+@@END
+@@MISMATCH
+family 12
+expected:
+structure fields=1
+  frame head="f" body=structure fields=4
+    atom "a"
+    atom ":="
+    atom "1"
+    atom "b"
+
+read:
+structure fields=1
+  frame head="f" body=structure fields=2
+    frame head=":=" body=structure fields=2
+      atom "a"
+      atom "1"
+    atom "b"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=5
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  atom "-"
+  atom "3"
+  atom "z"
+
+read:
+structure fields=3
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  frame head="-" body=structure fields=2
+    Square structure fields=2
+      atom "1"
+      atom "2"
+    atom "3"
+  atom "z"
+
+@@END
+@@MISMATCH
+family 12
+expected:
+structure fields=1
+  frame head="subtract" body=structure fields=2
+    structure fields=3
+      atom "right"
+      atom "+"
+      atom "1"
+    atom "left"
+
+read:
+structure fields=1
+  frame head="subtract" body=structure fields=2
+    frame head="+" body=structure fields=2
+      atom "right"
+      atom "1"
+    atom "left"
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=3
+  Square structure fields=2
+    frame head="Q􊎍𞵇D" body=structure fields=1
+      structure fields=3
+        atom "Hf񁰤7"
+        structure fields=2
+          atom "\"
+          atom "@@󣙔񩑿🇴򱹗𩐘񀩖"
+        frame head="@[" body=structure fields=2
+          atom "@뙞򀃚"
+          atom "'v'"
+    atom "񴿯鎦󤷼"
+  atom "@񎆩Mzu𣯑K􈪨"
+  atom "@@dJ9򡽏𣽔e"
+
+read:
+structure fields=3
+  Square structure fields=2
+    frame head="Q􊎍𞵇D" body=structure fields=1
+      structure fields=4
+        atom "Hf񁰤7"
+        atom "\"
+        frame head="@" body=structure fields=1
+          frame head="@" body=structure fields=1
+            atom "󣙔񩑿🇴򱹗𩐘񀩖"
+        frame head="@[" body=structure fields=2
+          frame head="@" body=structure fields=1
+            atom "뙞򀃚"
+          atom "'v'"
+    atom "񴿯鎦󤷼"
+  frame head="@" body=structure fields=1
+    atom "񎆩Mzu𣯑K􈪨"
+  frame head="@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      atom "dJ9򡽏𣽔e"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=5
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  atom "-"
+  atom "3"
+  atom "z"
+
+read:
+structure fields=3
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  frame head="-" body=structure fields=2
+    Square structure fields=2
+      atom "1"
+      atom "2"
+    atom "3"
+  atom "z"
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=5
+  atom ""񡦄""
+  atom "d"
+  atom "򯴁d󎻥"
+  atom "@@@񡸚t"
+  structure fields=0
+
+read:
+structure fields=5
+  atom ""񡦄""
+  atom "d"
+  atom "򯴁d󎻥"
+  frame head="@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "񡸚t"
+  structure fields=0
+
+@@END
+@@MISMATCH
+family 9
+expected:
+structure fields=3
+  atom "a"
+  frame head="n" body=structure fields=2
+    atom "b"
+    atom "c"
+  atom "d"
+
+read:
+structure fields=2
+  atom "a"
+  frame head="n" body=structure fields=2
+    atom "b"
+    atom "cd"
+
+@@END
+@@MISMATCH
+family 9
+expected:
+structure fields=3
+  atom "a"
+  frame head="n" body=structure fields=2
+    atom "b"
+    atom "c"
+  atom "d"
+
+read:
+structure fields=1
+  frame head="an" body=structure fields=2
+    atom "b"
+    structure fields=1
+      atom "cd"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=5
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  atom "-"
+  atom "3"
+  atom "z"
+
+read:
+structure fields=3
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  frame head="-" body=structure fields=2
+    Square structure fields=2
+      atom "1"
+      atom "2"
+    atom "3"
+  atom "z"
+
+@@END
+@@MISMATCH
+family 12
+expected:
+structure fields=1
+  frame head="f" body=structure fields=4
+    atom "a"
+    atom ":="
+    atom "1"
+    atom "b"
+
+read:
+structure fields=1
+  frame head="f" body=structure fields=2
+    frame head=":=" body=structure fields=2
+      atom "a"
+      atom "1"
+    atom "b"
+
+@@END
+@@MISMATCH
+family 5
+expected:
+structure fields=4
+  atom "'k'"
+  structure fields=2
+    atom "B𿼲"
+    structure fields=1
+      Square structure fields=2
+        frame head="𻨙󑗢lh" body=structure fields=3
+          atom "񸓆Q񕬝tBwjj"
+          atom ""
+          atom "1.3e+20L"
+        atom "883232556232583225455905"
+  frame head="X𭈂򁆧h𰥡a" body=structure fields=1
+    atom "Cf꾔_"
+  atom "5e+02"
+
+read:
+structure fields=4
+  atom "'k'"
+  structure fields=2
+    atom "B𿼲"
+    structure fields=1
+      Square structure fields=2
+        frame head="𻨙󑗢lh" body=structure fields=3
+          atom "񸓆Q񕬝tBwjj"
+          atom ""
+          atom "13E19L"
+        atom "883232556232583225455905"
+  frame head="X𭈂򁆧h𰥡a" body=structure fields=1
+    atom "Cf꾔_"
+  atom ".5e3"
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=6
+  atom "𔮮󼃃𯭠򑜀K7"
+  structure fields=2
+    frame head="@[" body=structure fields=0
+    atom "@򵙢󯚓b򤚻󻽴𺳰񴁰䕊"
+  structure fields=1
+    atom "@󚢞"
+  atom "沾򼔸E򔂺󹓿"
+  frame head="򝣗󂠅W򏎙2񶯟" body=structure fields=1
+    atom ""8𝼅,""
+  frame head="︳󲄗񂃍갢H𫾿[" body=structure fields=0
+
+read:
+structure fields=6
+  atom "𔮮󼃃𯭠򑜀K7"
+  structure fields=2
+    frame head="@[" body=structure fields=0
+    frame head="@" body=structure fields=1
+      atom "򵙢󯚓b򤚻󻽴𺳰񴁰䕊"
+  structure fields=1
+    frame head="@" body=structure fields=1
+      atom "󚢞"
+  atom "沾򼔸E򔂺󹓿"
+  frame head="򝣗󂠅W򏎙2񶯟" body=structure fields=1
+    atom ""8𝼅,""
+  frame head="︳󲄗񂃍갢H𫾿[" body=structure fields=0
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=5
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  atom "-"
+  atom "3"
+  atom "z"
+
+read:
+structure fields=3
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  frame head="-" body=structure fields=2
+    Square structure fields=2
+      atom "1"
+      atom "2"
+    atom "3"
+  atom "z"
+
+@@END
+@@MISMATCH
+family 12
+expected:
+structure fields=1
+  frame head="f" body=structure fields=6
+    atom "a"
+    atom ":="
+    atom "1"
+    atom "b"
+    atom ":="
+    atom "2"
+
+read:
+structure fields=1
+  frame head="f" body=structure fields=2
+    frame head=":=" body=structure fields=2
+      atom "a"
+      atom "1"
+    frame head=":=" body=structure fields=2
+      atom "b"
+      atom "2"
+
+@@END
+@@MISMATCH
+family 5
+expected:
+structure fields=5
+  frame head="񭜻" body=structure fields=3
+    atom "󣩠񊚯𧀬Eb󟄺"
+    atom "𥐦񩦎🻗𒤊"
+    atom "@s2V"
+  Square structure fields=0
+  atom "񌙰"
+  frame head="󸟵X񾡿񝒔򠧣[" body=structure fields=1
+    atom "@g񡑥󡰑𶫮񘵝"
+  atom "2257"
+
+read:
+structure fields=5
+  frame head="񭜻" body=structure fields=3
+    atom "󣩠񊚯𧀬Eb󟄺"
+    atom "𥐦񩦎🻗𒤊"
+    frame head="@" body=structure fields=1
+      atom "s2V"
+  Square structure fields=0
+  atom "񌙰"
+  frame head="󸟵X񾡿񝒔򠧣[" body=structure fields=1
+    frame head="@" body=structure fields=1
+      atom "g񡑥󡰑𶫮񘵝"
+  atom "2257"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=7
+  atom "x"
+  atom ":="
+  atom "1"
+  atom "\"
+  atom "radix"
+  atom ":="
+  atom "base"
+
+read:
+structure fields=2
+  frame head=":=" body=structure fields=2
+    atom "x"
+    atom "1"
+  frame head=":=" body=structure fields=2
+    frame head="\" body=structure fields=1
+      atom "radix"
+    atom "base"
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=2
+  structure fields=3
+    frame head="hD󰷈1" body=structure fields=3
+      atom "@@𽕂򽐪KCw󬲋k"
+      atom "\"
+      atom "󎅡𹃗𑻰񎦣򚶉k򔏥"
+    atom "콃􁛚⦇w򸔢T"
+    frame head="𯸮" body=structure fields=1
+      frame head="􊘬󦖷𭅦c񚥇ʀ򥬋[" body=structure fields=3
+        atom "@@@渥c𭰹񹴕"
+        frame head="񽋖򭠱Mx򵀽񙉍[" body=structure fields=0
+        atom "o𕑥򅠠񹠭𜡘"
+  atom "F󮿊F񞺮"
+
+read:
+structure fields=2
+  structure fields=3
+    frame head="hD󰷈1" body=structure fields=1
+      frame head="\" body=structure fields=2
+        frame head="@" body=structure fields=1
+          frame head="@" body=structure fields=1
+            atom "𽕂򽐪KCw󬲋k"
+        atom "󎅡𹃗𑻰񎦣򚶉k򔏥"
+    atom "콃􁛚⦇w򸔢T"
+    frame head="𯸮" body=structure fields=1
+      frame head="􊘬󦖷𭅦c񚥇ʀ򥬋[" body=structure fields=3
+        frame head="@" body=structure fields=1
+          frame head="@" body=structure fields=1
+            frame head="@" body=structure fields=1
+              atom "渥c𭰹񹴕"
+        frame head="񽋖򭠱Mx򵀽񙉍[" body=structure fields=0
+        atom "o𕑥򅠠񹠭𜡘"
+  atom "F󮿊F񞺮"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=7
+  atom "x"
+  atom ":="
+  atom "1"
+  atom "\"
+  atom "radix"
+  atom ":="
+  atom "base"
+
+read:
+structure fields=2
+  frame head=":=" body=structure fields=2
+    atom "x"
+    atom "1"
+  frame head=":=" body=structure fields=2
+    frame head="\" body=structure fields=1
+      atom "radix"
+    atom "base"
+
+@@END
+@@MISMATCH
+family 4
+expected:
+structure fields=1
+  frame head="" body=structure fields=3
+    atom "`󢛦~-`"
+    atom "*"
+    atom "D"
+
+read:
+structure fields=1
+  frame head="" body=structure fields=1
+    frame head="*" body=structure fields=2
+      atom "`󢛦~-`"
+      atom "D"
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=4
+  atom "򕈂򡛯𴲍"
+  atom "򿌤􄲪񱰳񢓝再𤟡񌎠"
+  atom "󱣉󶽴y󗍡􂀥4"
+  atom "@@󜍑"
+
+read:
+structure fields=4
+  atom "򕈂򡛯𴲍"
+  atom "򿌤􄲪񱰳񢓝再𤟡񌎠"
+  atom "󱣉󶽴y󗍡􂀥4"
+  frame head="@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      atom "󜍑"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=5
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  atom "-"
+  atom "3"
+  atom "z"
+
+read:
+structure fields=3
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  frame head="-" body=structure fields=2
+    Square structure fields=2
+      atom "1"
+      atom "2"
+    atom "3"
+  atom "z"
+
+@@END
+@@MISMATCH
+family 1
+expected:
+structure fields=1
+  structure fields=2
+    frame head="󚃭B󺱗𝣯" body=structure fields=3
+      atom "0.25"
+      frame head="󳑿󺬽" body=structure fields=2
+        atom "xྗ0"
+        structure fields=2
+          frame head="_򦝨񍓛Y[" body=structure fields=0
+          atom "򔜸8zI򢙡򫢬"
+      Square structure fields=3
+        atom "W3b򣀴"
+        atom "񐨈"
+        atom "񎚰񅴰HK"
+    frame head="Mb" body=structure fields=3
+      structure fields=1
+        frame head="𯰩9򁤠񺋵𖡼󒻸N" body=structure fields=2
+          atom "𩪄b"
+          structure fields=3
+            atom ""󯻻󄤱""
+            atom ""v􅲳""
+            atom "󨱫R񭒖"
+      frame head="冩󨘙󷲸" body=structure fields=2
+        atom "x򕐢"
+        atom "𛴞b0򾋯Q"
+      structure fields=0
+
+read:
+structure fields=1
+  structure fields=2
+    frame head="󚃭B󺱗𝣯" body=structure fields=3
+      atom ".25"
+      frame head="󳑿󺬽" body=structure fields=2
+        atom "xྗ0"
+        structure fields=2
+          frame head="_򦝨񍓛Y[" body=structure fields=0
+          atom "򔜸8zI򢙡򫢬"
+      Square structure fields=3
+        atom "W3b򣀴"
+        atom "񐨈"
+        atom "񎚰񅴰HK"
+    frame head="Mb" body=structure fields=3
+      structure fields=1
+        frame head="𯰩9򁤠񺋵𖡼󒻸N" body=structure fields=2
+          atom "𩪄b"
+          structure fields=3
+            atom ""󯻻󄤱""
+            atom ""v􅲳""
+            atom "󨱫R񭒖"
+      frame head="冩󨘙󷲸" body=structure fields=2
+        atom "x򕐢"
+        atom "𛴞b0򾋯Q"
+      structure fields=0
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=5
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  atom "-"
+  atom "3"
+  atom "z"
+
+read:
+structure fields=3
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  frame head="-" body=structure fields=2
+    Square structure fields=2
+      atom "1"
+      atom "2"
+    atom "3"
+  atom "z"
+
+@@END
+@@MISMATCH
+family 5
+expected:
+structure fields=5
+  atom "345LL"
+  atom "5e+02"
+  frame head="򈢍[" body=structure fields=1
+    frame head="oiZo[" body=structure fields=2
+      atom "𓫞𑀼𨃚񡣣"
+      Square structure fields=0
+  atom "B􅋒"
+  atom "n🚛k"
+
+read:
+structure fields=5
+  atom "345ll"
+  atom ".5e3"
+  frame head="򈢍[" body=structure fields=1
+    frame head="oiZo[" body=structure fields=2
+      atom "𓫞𑀼𨃚񡣣"
+      Square structure fields=0
+  atom "B􅋒"
+  atom "n🚛k"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=5
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  atom "-"
+  atom "3"
+  atom "z"
+
+read:
+structure fields=3
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  frame head="-" body=structure fields=2
+    Square structure fields=2
+      atom "1"
+      atom "2"
+    atom "3"
+  atom "z"
+
+@@END
+@@MISMATCH
+family 12
+expected:
+structure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=3
+      atom "a"
+      atom ":="
+      atom "1"
+    atom "b"
+
+read:
+structure fields=1
+  frame head="f" body=structure fields=2
+    frame head=":=" body=structure fields=2
+      atom "a"
+      atom "1"
+    atom "b"
+
+@@END
+@@MISMATCH
+family 13
+expected:
+structure fields=2
+  frame head="Plain" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "value"
+      atom "5"
+  frame head="Structured" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "value"
+      atom "other"
+
+read:
+structure fields=2
+  frame head="Plain" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "value"
+      atom "5"
+  frame head="Structured" body=structure fields=2
+    frame head="int" body=structure fields=1
+      atom "value"
+    frame head="int" body=structure fields=1
+      atom "other"
+
+@@END
+@@MISMATCH
+family 6
+expected:
+structure fields=6
+  frame head="򩍎㾦𨜝񇍎񷵺👒" body=structure fields=3
+    atom "󇩞񺺵򴂒"
+    structure fields=0
+    structure fields=3
+      structure fields=3
+        atom "󢅂榳󈝀󧽓񉓆򽪪"
+        atom "񐼠"
+        atom "l󔭴"
+      structure fields=2
+        atom "􄸵x𕍺"
+        atom "򄚌󾒛񣳰@"
+      structure fields=3
+        atom "󥚚Jy"
+        atom "򱰣󉨺󦛰"
+        atom "󜤩񻭃􈤂R"
+  atom "$񱈯"
+  atom "vg󨱪"
+  atom "k󖌘_𒴁񶰠񏩂"
+  Square structure fields=2
+    atom "񦍂fE󍢙􎓵"
+    atom "񏡚񮈗󡃘𽸀A򶁮A"
+  atom "򷧞y󳡋r򈬏󫻖򷊀"
+
+read:
+structure fields=6
+  frame head="򩍎㾦𨜝񇍎񷵺👒" body=structure fields=3
+    atom "󇩞񺺵򴂒"
+    structure fields=0
+    structure fields=3
+      structure fields=3
+        atom "󢅂榳󈝀󧽓񉓆򽪪"
+        atom "񐼠"
+        atom "l󔭴"
+      structure fields=2
+        atom "􄸵x𕍺"
+        frame head="var@" body=structure fields=1
+          atom "򄚌󾒛񣳰"
+      structure fields=3
+        atom "󥚚Jy"
+        atom "򱰣󉨺󦛰"
+        atom "󜤩񻭃􈤂R"
+  atom "$񱈯"
+  atom "vg󨱪"
+  atom "k󖌘_𒴁񶰠񏩂"
+  Square structure fields=2
+    atom "񦍂fE󍢙􎓵"
+    atom "񏡚񮈗󡃘𽸀A򶁮A"
+  atom "򷧞y󳡋r򈬏󫻖򷊀"
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=6
+  atom "𱾘򝆅瞥"
+  atom "@l󾨫񋢣"
+  atom "􏶒H𭿱G򽠤y񰭒"
+  atom "󔨃񱞖୬9󰙥"
+  Square structure fields=2
+    Square structure fields=3
+      atom "𒗣𔽖"
+      atom "\"
+      atom "􄓽"
+    atom "򓍥3"
+  atom "񡣩E8񣴎W"
+
+read:
+structure fields=6
+  atom "𱾘򝆅瞥"
+  frame head="@" body=structure fields=1
+    atom "l󾨫񋢣"
+  atom "􏶒H𭿱G򽠤y񰭒"
+  atom "󔨃񱞖୬9󰙥"
+  Square structure fields=2
+    Square structure fields=1
+      frame head="\" body=structure fields=2
+        atom "𒗣𔽖"
+        atom "􄓽"
+    atom "򓍥3"
+  atom "񡣩E8񣴎W"
+
+@@END
+@@MISMATCH
+family 5
+expected:
+structure fields=6
+  frame head="񟧽_" body=structure fields=1
+    frame head="󌃎[" body=structure fields=2
+      atom "፱𣁽j2"
+      frame head="d󎜶񖑉􈣋" body=structure fields=1
+        atom "mw񹸴V"
+  atom ""b,𞙹᩷""
+  atom "j󏺮"
+  atom "1230LL"
+  atom "0.25"
+  atom "򽑪򜣼󒈭U񓭠􊕷X𥕵"
+
+read:
+structure fields=6
+  frame head="񟧽_" body=structure fields=1
+    frame head="󌃎[" body=structure fields=2
+      atom "፱𣁽j2"
+      frame head="d󎜶񖑉􈣋" body=structure fields=1
+        atom "mw񹸴V"
+  atom ""b,𞙹᩷""
+  atom "j󏺮"
+  atom "1230ll"
+  atom ".25"
+  atom "򽑪򜣼󒈭U񓭠􊕷X𥕵"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=5
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  atom "-"
+  atom "3"
+  atom "z"
+
+read:
+structure fields=3
+  Square structure fields=2
+    atom "1"
+    atom "2"
+  frame head="-" body=structure fields=2
+    Square structure fields=2
+      atom "1"
+      atom "2"
+    atom "3"
+  atom "z"
+
+@@END
+@@MISMATCH
+family 12
+expected:
+structure fields=4
+  atom "str"
+  atom ":="
+  atom ""a""
+  atom ""b""
+
+read:
+structure fields=2
+  frame head=":=" body=structure fields=2
+    atom "str"
+    atom ""a""
+  atom ""b""
+
+@@END
+@@MISMATCH
+family 13
+expected:
+structure fields=1
+  frame head="SquareData" body=structure fields=2
+    frame head="int" body=structure fields=1
+      atom "x"
+    frame head="square" body=structure fields=1
+      frame head="return" body=structure fields=3
+        atom "x"
+        atom "*"
+        atom "x"
+
+read:
+structure fields=1
+  frame head="SquareData" body=structure fields=2
+    frame head="int" body=structure fields=1
+      atom "x"
+    frame head="square" body=structure fields=1
+      frame head="return" body=structure fields=1
+        frame head="*" body=structure fields=2
+          atom "x"
+          atom "x"
+
+@@END
+@@MISMATCH
+family 1
+expected:
+structure fields=6
+  frame head="e󵲂񢰿󘻴t򷳣𞷴" body=structure fields=2
+    atom "k򔜭򈸨񞏛󉁜"
+    atom "X󱎍򄡰t󧳎󚃸󤵟"
+  atom "@󐆏𣰀󖣲􃬊"
+  frame head="󃒀񠔞" body=structure fields=2
+    structure fields=3
+      atom "'u'"
+      frame head="򻴣􄵼U𽚵oS" body=structure fields=3
+        atom "893.0L"
+        frame head="z񤪪󭝊񷳱" body=structure fields=0
+        frame head="𵩝󂿰𳴨" body=structure fields=1
+          atom "'n'"
+      structure fields=2
+        Square structure fields=3
+          atom "s󈎢"
+          Square structure fields=0
+          atom "򧆭XB󟻥ၰ"
+        frame head="񰙗[" body=structure fields=0
+    atom "󔽶󖫸􂽏򻗜y"
+  atom "𸝵"
+  atom ""M😀󺈑fN=""
+  atom "疓E"
+
+read:
+structure fields=6
+  frame head="e󵲂񢰿󘻴t򷳣𞷴" body=structure fields=2
+    atom "k򔜭򈸨񞏛󉁜"
+    atom "X󱎍򄡰t󧳎󚃸󤵟"
+  frame head="@" body=structure fields=1
+    atom "󐆏𣰀󖣲􃬊"
+  frame head="󃒀񠔞" body=structure fields=2
+    structure fields=3
+      atom "'u'"
+      frame head="򻴣􄵼U𽚵oS" body=structure fields=3
+        atom "893.l"
+        frame head="z񤪪󭝊񷳱" body=structure fields=0
+        frame head="𵩝󂿰𳴨" body=structure fields=1
+          atom "'n'"
+      structure fields=2
+        Square structure fields=3
+          atom "s󈎢"
+          Square structure fields=0
+          atom "򧆭XB󟻥ၰ"
+        frame head="񰙗[" body=structure fields=0
+    atom "󔽶󖫸􂽏򻗜y"
+  atom "𸝵"
+  atom ""M😀󺈑fN=""
+  atom "疓E"
+
+@@END
+@@MISMATCH
+family 7
+expected:
+structure fields=3
+  atom "@@@񯩦񺉋򳹚𞍀"
+  frame head="񦩩𸵄$򹶙󥘨" body=structure fields=2
+    Square structure fields=3
+      Square structure fields=2
+        atom "L"0o8~:""
+        atom "@@􎳃𺺆󦿞񠎚"
+      frame head="GH򽈴Pj󃨘" body=structure fields=0
+      structure fields=1
+        atom "@@򯥳u𮥼𻺗"
+    atom "󈆙񖼰񒱑1񿴆0㵟򥝅"
+  atom "𶡺"
+
+read:
+structure fields=3
+  frame head="@" body=structure fields=1
+    frame head="@" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "񯩦񺉋򳹚𞍀"
+  frame head="񦩩𸵄$򹶙󥘨" body=structure fields=2
+    Square structure fields=3
+      Square structure fields=2
+        atom "L"0o8~:""
+        frame head="@" body=structure fields=1
+          frame head="@" body=structure fields=1
+            atom "􎳃𺺆󦿞񠎚"
+      frame head="GH򽈴Pj󃨘" body=structure fields=0
+      structure fields=1
+        frame head="@" body=structure fields=1
+          frame head="@" body=structure fields=1
+            atom "򯥳u𮥼𻺗"
+    atom "󈆙񖼰񒱑1񿴆0㵟򥝅"
+  atom "𶡺"
+
+@@END
+@@MISMATCH
+family 11
+expected:
+structure fields=1
+  frame head="values" body=structure fields=4
+    atom "1"
+    atom "-"
+    atom "2"
+    atom "3"
+
+read:
+structure fields=1
+  frame head="values" body=structure fields=3
+    atom "1"
+    atom "-2"
+    atom "3"
+
+@@END
+refused
+187
+graph dump differs
+174
+printer gives no text
+24
+printed text refused
+0
+printed text reads back differently
+0
+comment lost by the printer
+0
+a printed literal reads back with another TYPE
+0
+a construct of another family is in the source
+0
+a source the grammar refuses is accepted
+0
+refused as expected (family 8; not a mismatch)
+105
+kind
+0
+family
+1
+mismatches
+11
+kind
+0
+family
+2
+mismatches
+20
+kind
+0
+family
+3
+mismatches
+18
+kind
+0
+family
+4
+mismatches
+8
+kind
+0
+family
+5
+mismatches
+24
+kind
+0
+family
+6
+mismatches
+7
+kind
+0
+family
+7
+mismatches
+30
+kind
+0
+family
+9
+mismatches
+12
+kind
+0
+family
+10
+mismatches
+5
+kind
+0
+family
+11
+mismatches
+33
+kind
+0
+family
+12
+mismatches
+7
+kind
+0
+family
+13
+mismatches
+12
+kind
+1
+family
+1
+mismatches
+10
+kind
+1
+family
+3
+mismatches
+2
+kind
+1
+family
+4
+mismatches
+4
+kind
+1
+family
+5
+mismatches
+26
+kind
+1
+family
+6
+mismatches
+5
+kind
+1
+family
+7
+mismatches
+40
+kind
+1
+family
+9
+mismatches
+8
+kind
+1
+family
+11
+mismatches
+47
+kind
+1
+family
+12
+mismatches
+19
+kind
+1
+family
+13
+mismatches
+13
+kind
+2
+family
+9
+mismatches
+17
+kind
+2
+family
+13
+mismatches
+7
+refusal code
+4
+refusals with this code
+3
+refusal code
+5
+refusals with this code
+10
+refusal code
+6
+refusals with this code
+2
+refusal code
+13
+refusals with this code
+6
+refusal code
+17
+refusals with this code
+2
+refusal code
+18
+refusals with this code
+5
+refusal code
+20
+refusals with this code
+3
+refusal code
+24
+refusals with this code
+4
+refusal code
+25
+refusals with this code
+18
+refusal code
+30
+refusals with this code
+6
+refusal code
+31
+refusals with this code
+6
+refusal code
+33
+refusals with this code
+9
+refusal code
+34
+refusals with this code
+19
+refusal code
+99
+refusals with this code
+104
+parser random: 16 seeds of 64 sources, mismatches:
+385

@@ -50,7 +50,9 @@ RC = sys.argv[1] if len(sys.argv) > 1 else 'dev/k3-work/helper/run/rc-m103.out'
 OWN = sys.argv[2] if len(sys.argv) > 2 else 'dev/k3-work/helper/run/cand-own12.txt'
 rc = load_lines(RC)
 set99 = [int(l.split()[-1]) for l in rc if l.startswith('  not yet written, record ')]
-stream99 = [int(l.split()[-1]) for l in rc if l.startswith('  not yet written, stream record ')]
+# the stream's lines come before the first own case: the own cases print their own ordinal with the same words
+first_own = next((i for i, l in enumerate(rc) if l.startswith('own case at byte')), len(rc))
+stream99 = [int(l.split()[-1]) for l in rc[:first_own] if l.startswith('  not yet written, stream record ')]
 # the own records answered 99: the block that starts at 'own case at byte N' is the record that starts at byte N of the own file
 own_bytes = open(OWN, 'rb').read()
 offs = {}

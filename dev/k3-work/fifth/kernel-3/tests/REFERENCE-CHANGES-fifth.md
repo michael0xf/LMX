@@ -256,3 +256,8 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
   one as before (floating where the other is); else the selected value in the common TYPE by the usual arithmetic conversions; an arm with no value stands for the
   conditional only where both are open. An arm of unknown TYPE (a name, a call) keeps the conditional. Own graph cases: two. No record of a reference changes.
 - l1_emit_expr refuses a callee that is a call or a dereference (`b@(a)`: section 7l grouping; `f(y)(a)`: a rule of its own); it wrote `x(a)` for them.
+- Six records by that ruling (LMX_semantics :181 «The TYPE of a result is therefore the TYPE the expression gives»; :533 «consume only the selected branch», the
+  evaluation, not the TYPE; Opus): reader-numbers `fold_a_conditional_with_a_call_arm_stays`, `…_of_an_integer_and_a_fraction_is_floating` (`2.0`),
+  `…_with_an_arm_that_is_not_known_stays`, `…_with_an_operation_arm_over_a_name_stays` (they replace `…_drops_the_arm_that_is_a_call`, `…_takes_the_integer`,
+  `…_takes_an_arm_that_is_not_known`, `…_takes_an_arm_that_is_an_operation`); walk-own `a_known_conditional_over_names_keeps_both_arms_condition_true|false`
+  (they replace `…_is_its_first|second_arm_with_its_own_type`).

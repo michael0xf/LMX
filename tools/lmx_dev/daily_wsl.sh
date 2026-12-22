@@ -60,8 +60,7 @@ main() {
     TCCR=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr
     CC="$TCCR/bin/tcc -B$TCCR/lib/x86_64-linux-gnu/tcc"
     ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
-    CFLAGS="-DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1"
-    export CC LIBS="$ATOMIC" CFLAGS
+    export CC ATOMIC
     # the cases of the call semantics (CORE.md 0.7): matching generations alone do not show a binding error
     CALL_CASES="places places_graph places_context running"
     mkdir -p "$RESULTS" || return 2
@@ -132,7 +131,9 @@ main() {
                     red "the self-build of the layout: product $i is not written (laid$i.log)"; ready=0; break
                 fi
                 if [ $i = 1 ]; then
-                    $CC $CFLAGS -o "$W/laid1/lmx" "$W/laid1/lmx.c" "$ATOMIC" -pthread > "$run/laid1.cc.log" 2>&1 || { red "the self-build of the layout: product 1 is not compiled"; ready=0; break; }
+                    . "$W/tree/tools/lmx_dev/target_row.sh"
+                    lmx_target "$W/laid1/lmx.build" "$ATOMIC"
+                    $CC $CFLAGS -o "$W/laid1/lmx" "$W/laid1/lmx.c" $LIBS > "$run/laid1.cc.log" 2>&1 || { red "the self-build of the layout: product 1 is not compiled"; ready=0; break; }
                     tool="$W/laid1/lmx"
                 fi
             done
@@ -226,6 +227,8 @@ main() {
         say "- examples of the site: not run (no tools/lmx_dev/site_examples.py in the clone)"
     else
         mkdir -p "$syn/request" || return 2
+        . "$W/tree/tools/lmx_dev/target_row.sh"
+        lmx_target "$W/gens/b/3/lmx.build" "$ATOMIC"
         {
             echo "request_id=daily-$(date +%Y%m%d%H%M%S)"
             echo "sources=$W/tree/lmx-dev/kernel-3"
@@ -238,7 +241,7 @@ main() {
             echo "libatomic=$ATOMIC"
             echo "libatomic_sha256=d4a3c900a38ad280bb34003fbf8326fff53229d4bc4fc368bd48783b74680a36"
             echo "cflags=$CFLAGS"
-            echo "ldflags=-pthread"
+            echo "ldflags="
         } > "$syn/request/request.env"
         if sh "$W/tree/tools/lmx_dev/syntax_build_wsl.sh" "$syn/request" > "$run/syntax-build.log" 2>&1; then
             sbin="$syn/syntax_check_kernel3"
@@ -256,10 +259,10 @@ main() {
 
     say ""
     if [ $green = 1 ] && [ $ready = 1 ]; then
-        rm -rf "$RESULTS/ready.new" && mkdir -p "$RESULTS/ready.new" && cp "$W/laid2/lmx.c" "$RESULTS/ready.new/lmx.c" && cp -r "$W/src" "$RESULTS/ready.new/src" && echo "$commit" > "$RESULTS/ready.new/COMMIT" || { say "the ready C is not kept"; return 2; }
+        rm -rf "$RESULTS/ready.new" && mkdir -p "$RESULTS/ready.new" && cp "$W/laid2/lmx.c" "$RESULTS/ready.new/lmx.c" && { [ ! -f "$W/laid2/lmx.build" ] || cp "$W/laid2/lmx.build" "$RESULTS/ready.new/lmx.build"; } && cp -r "$W/src" "$RESULTS/ready.new/src" && echo "$commit" > "$RESULTS/ready.new/COMMIT" || { say "the ready C is not kept"; return 2; }
         [ ! -d "$RESULTS/ready/dev" ] || cp -r "$RESULTS/ready/dev" "$RESULTS/ready.new/dev" || return 2
         rm -rf "$RESULTS/ready" && mv "$RESULTS/ready.new" "$RESULTS/ready" || return 2
-        say "**GREEN.** For the refresh of seed/linux and src/: $RESULTS/ready/ (lmx.c, src/, COMMIT). Nothing is committed."
+        say "**GREEN.** For the refresh of seed/linux and src/: $RESULTS/ready/ (lmx.c, lmx.build, src/, COMMIT). Nothing is committed."
     else
         green=0
         if [ -f "$RESULTS/ready/COMMIT" ]; then say "**NOT GREEN.** Nothing is made ready; $RESULTS/ready/ stays of commit $(cat "$RESULTS/ready/COMMIT")."

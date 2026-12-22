@@ -40,8 +40,7 @@ GATE="$SOURCES/tests/form_gate.lm2"
 TCC=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/bin/tcc
 TCC_LIBDIR=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc
 ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
-CFLAGS="-DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1"
-LDFLAGS="-pthread"
+. "$(cd "$(dirname "$0")" && pwd)/target_row.sh"
 
 free_mib=$(awk '/MemAvailable/{printf "%d", $2/1024}' /proc/meminfo)
 echo "=== the form gate of $CHECKOUT, $free_mib MiB available"
@@ -56,7 +55,8 @@ echo "gate source: $GATE" >> "$OUT/verdict.txt"
 
 TOOL="${LMX_GATE_TOOL:-}"
 if [ -z "$TOOL" ] && [ -f "$CHECKOUT/seed/linux/lmx.c" ]; then
-    "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$BUILD/tool/lmx" "$CHECKOUT/seed/linux/lmx.c" "$ATOMIC" $LDFLAGS > "$OUT/tool.out" 2>&1 \
+    lmx_target "$CHECKOUT/seed/linux/lmx.build" "$ATOMIC"
+    "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$BUILD/tool/lmx" "$CHECKOUT/seed/linux/lmx.c" $LIBS > "$OUT/tool.out" 2>&1 \
         || { echo "--- the seed's C is not built:"; head -5 "$OUT/tool.out"; exit 2; }
     # a tool with its imprint reads no text: a seed may be lmx.c alone
     [ ! -f "$CHECKOUT/seed/linux/lmx.lmx" ] || cp "$CHECKOUT/seed/linux/lmx.lmx" "$BUILD/tool/lmx.lmx" || exit 2
@@ -78,8 +78,9 @@ if [ "$tr" != 0 ] || [ ! -f "$GATE_C" ]; then
 fi
 echo "--- translate: exit 0, the greatest resident set $(printf '%s\n' "$last" | cut -d' ' -f1) KiB, $(printf '%s\n' "$last" | cut -d' ' -f2) s"
 
+lmx_target "$BUILD/product/lmx.build" "$ATOMIC"
 ( ulimit -v $((1212 * 1024)) && exec /usr/bin/time -f "%M %e" -o "$OUT/compile.time" timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS \
-    -o "$GATE_BIN" "$GATE_C" "$ATOMIC" $LDFLAGS > "$OUT/compile.out" 2>&1 )
+    -o "$GATE_BIN" "$GATE_C" $LIBS > "$OUT/compile.out" 2>&1 )
 cr=$?
 if [ "$cr" != 0 ]; then
     echo "--- compile: exit $cr; the first words:"; head -5 "$OUT/compile.out"; exit 2

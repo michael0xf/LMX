@@ -24,7 +24,9 @@ if [ -f "$seed" ]; then
     cache=/tmp/lmx-seed-tool-$key
     if [ ! -x "$cache/lmx" ]; then
         mkdir -p "$cache" || exit 2
-        "$TCCR/bin/tcc" -B"$TCCR/lib/x86_64-linux-gnu/tcc" -DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1 -o "$W/lmx" "$seed" "$ATOMIC" -pthread || { echo "the seed does not compile"; exit 3; }
+        . "$(cd "$(dirname "$0")" && pwd)/target_row.sh"
+        lmx_target "$(dirname "$seed")/lmx.build" "$ATOMIC"
+        "$TCCR/bin/tcc" -B"$TCCR/lib/x86_64-linux-gnu/tcc" $CFLAGS -o "$W/lmx" "$seed" $LIBS || { echo "the seed does not compile"; exit 3; }
         [ -z "$text" ] || cp "$text" "$cache/lmx.lmx" || exit 2
         mv "$W/lmx" "$cache/lmx" || exit 2
     fi

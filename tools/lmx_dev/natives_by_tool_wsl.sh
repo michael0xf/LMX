@@ -32,7 +32,7 @@ fi
 TCC=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/bin/tcc
 TCC_LIBDIR=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc
 ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
-CFLAGS="-DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1"
+. "$(cd "$(dirname "$0")" && pwd)/target_row.sh"
 
 # the entries of the acceptance driver for the natives that stay. printf, never echo: the echo of sh reads a backslash as an escape
 # (`\r` of `MailCheck\run` became a carriage return, and nine of the eleven cases were "not found" on the first run)
@@ -98,7 +98,8 @@ for case in "$@"; do
         # the native is built BESIDE the C, under the name of the product, as a program of the build will stand: the text of the program
         # beside it, `<its own name>.lmx`, is what every program reads at its start (kernel/stub.lm2; dev/k3-actors/fable/
         # PROGRAM-GRAPH-20261220.md) — the piece after the Printer; a tool that writes no text is a tool from before it
-        ( ulimit -v $((1212 * 1024)) && exec timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$folder/product/lmx" "$folder/product/lmx.c" "$ATOMIC" -pthread \
+        lmx_target "$folder/product/lmx.build" "$ATOMIC"
+        ( ulimit -v $((1212 * 1024)) && exec timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$folder/product/lmx" "$folder/product/lmx.c" $LIBS \
             > "$folder/compile.out" 2>&1 )
         compiled=$?
         if [ "$compiled" = 0 ]; then

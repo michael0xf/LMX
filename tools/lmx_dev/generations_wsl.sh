@@ -35,7 +35,6 @@ TCC_SHA256=fb07d3c3d5d2ee7fbc5821dbe870c7651aea8f41dc38c089c5dcbb266f62ba89
 TCC_LIBDIR=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc
 ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
 ATOMIC_SHA256=d4a3c900a38ad280bb34003fbf8326fff53229d4bc4fc368bd48783b74680a36
-CFLAGS="-DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1"
 RUN_BOUND="${LMX_GENERATIONS_BOUND:-1800}"
 
 # git of the checkout: the VM's own, or Windows' for a checkout of its disk. A tree with no .git, or a run folder (.k3-work), has
@@ -64,8 +63,9 @@ measure() {  # <the file of the measures> <what the step is> <its exit>: one lin
 sha() { sha256sum "$1" | cut -d' ' -f1; }
 refuse() { echo "$1" >&2; echo "verdict=REFUSED: $1" >> "$OUT/verdict.txt" 2>/dev/null; exit 2; }
 build() {  # <the C> <the binary> <the folder of the measures> <what>
+    lmx_target "$(dirname "$1")/lmx.build" "$ATOMIC"
     ( ulimit -v $((1212 * 1024)) && exec /usr/bin/time -f "%M %e" -o "$3/compile.time" timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS \
-        -o "$2" "$1" "$ATOMIC" -pthread > "$3/compile.out" 2>&1 )
+        -o "$2" "$1" $LIBS > "$3/compile.out" 2>&1 )
     code=$?
     measure "$3/compile.time" "$4 built by TinyCC ($(grep -c warning "$3/compile.out" 2>/dev/null) warnings)" "$code"
     [ "$code" = 0 ] || { head -20 "$3/compile.out"; refuse "the C of $4 is not built"; }
@@ -87,6 +87,7 @@ if [ -n "$(git_of status --porcelain -- lmx-dev/kernel-3 2>/dev/null)" ]; then
     exit 2
 fi
 [ -f "$SOURCES/recipe.lm2" ] && [ -f "$SOURCES/tool-program.lm2" ] || { echo "no recipe.lm2 or tool-program.lm2 under lmx-dev/kernel-3" >&2; exit 2; }
+. "$CHECKOUT/tools/lmx_dev/target_row.sh"
 for file in "$TCC" "$ATOMIC"; do [ -f "$file" ] || { echo "the pinned toolchain is not at $file" >&2; exit 2; }; done
 [ "$(sha "$TCC")" = "$TCC_SHA256" ] || { echo "the pinned tcc does not have the recorded SHA-256" >&2; exit 2; }
 [ "$(sha "$ATOMIC")" = "$ATOMIC_SHA256" ] || { echo "libatomic does not have the recorded SHA-256" >&2; exit 2; }

@@ -8,7 +8,8 @@
 # The sources: a folder laid out by component (tool/recipe.lm2, tool/tool-program.lm2, kernel/<component>/) or the flat one
 # (recipe.lm2, tool-program.lm2, kernel/).
 #
-# The C compiler is $CC (tcc where it is not named), with $CFLAGS and $LIBS. The project's checks use TinyCC 0.9.27, the package
+# The C compiler is $CC (tcc where it is not named); its switches and libraries are the lmx.build beside the C it compiles
+# (tools/lmx_dev/target_row.sh); $ATOMIC names the file of libatomic where -latomic does not find it. The project's checks use TinyCC 0.9.27, the package
 # tcc 0.9.27+git20200814.62c30a4a-1 of Ubuntu jammy, unpacked without installing:
 #   apt-get download tcc && dpkg-deb -x tcc_0.9.27+git20200814.62c30a4a-1_amd64.deb ~/.local/opt/lmx-tcc-jammy/root
 # and then CC="$HOME/.local/opt/lmx-tcc-jammy/root/usr/bin/tcc -B$HOME/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc".
@@ -20,12 +21,12 @@ SEED=${1:-seed/linux}
 SOURCES=${2:-src}
 OUT=${3:-build/seed}
 CC=${CC:-tcc}
-CFLAGS=${CFLAGS:--DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1}
-if [ -z "${LIBS:-}" ]
+. "$(dirname "$0")/lmx_dev/target_row.sh"
+if [ -z "${ATOMIC:-}" ] && [ -f /usr/lib/x86_64-linux-gnu/libatomic.so.1 ]
 then
-    LIBS=-latomic
-    [ -f /usr/lib/x86_64-linux-gnu/libatomic.so.1 ] && LIBS=/usr/lib/x86_64-linux-gnu/libatomic.so.1
+    ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1
 fi
+ATOMIC=${ATOMIC:-}
 
 # the three inputs of the tool, by the layout of the sources
 if [ -f "$SOURCES/tool/recipe.lm2" ]
@@ -79,12 +80,19 @@ same() {
         exit 1
     fi
     echo "the C of $1 is the seed's, byte for byte"
+    if [ -f "$SEED/lmx.build" ] && ! cmp -s "$SEED/lmx.build" "$1/lmx.build"
+    then
+        echo "DIFFERENCE: lmx.build of the seed and of $1"
+        exit 1
+    fi
 }
 
-step "the seed's C compiled" $CC $CFLAGS -o "$OUT/1/lmx" "$SEED/lmx.c" $LIBS -pthread
+lmx_target "$SEED/lmx.build" "$ATOMIC"
+step "the seed's C compiled" $CC $CFLAGS -o "$OUT/1/lmx" "$SEED/lmx.c" $LIBS
 step "the seed's tool on the sources" "$OUT/1/lmx" "$RECIPE" "$FOLDER" "$PROGRAM" "$OUT/2"
 same "$OUT/2"
-step "that product compiled" $CC $CFLAGS -o "$OUT/2/lmx" "$OUT/2/lmx.c" $LIBS -pthread
+lmx_target "$OUT/2/lmx.build" "$ATOMIC"
+step "that product compiled" $CC $CFLAGS -o "$OUT/2/lmx" "$OUT/2/lmx.c" $LIBS
 step "that product's tool on the sources" "$OUT/2/lmx" "$RECIPE" "$FOLDER" "$PROGRAM" "$OUT/3"
 same "$OUT/3"
 echo "SEED REPRODUCES ITSELF"

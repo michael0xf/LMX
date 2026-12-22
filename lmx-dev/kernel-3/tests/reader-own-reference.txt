@@ -1610,3 +1610,22 @@ structure fields=2
     atom "1"
   frame head="-" body=structure fields=1
     atom "a"
+== group_before_a_colon_is_the_complete_head 9 77 0
+(a b): p
+structure fields=1
+  frame head="(a b)" body=structure fields=1
+    atom "p"
+== group_before_a_colon_inside_a_call 10 120 0
+f((a): b)
+structure fields=1
+  frame head="f" body=structure fields=1
+    frame head="(a)" body=structure fields=1
+      atom "b"
+== group_before_a_colon_in_a_square_is_no_head 10 125 0
+x[(a): b]
+structure fields=1
+  frame head="x[" body=structure fields=3
+    structure fields=1
+      atom "a"
+    atom ":"
+    atom "b"

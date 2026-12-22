@@ -23,6 +23,8 @@ Writer:
         assigned :int 6
         # a single declaration: the name, the head of its TYPE (its word, its parts, or its word and the \ and the steps of a path), then what follows on the line
         declaration :int 7
+        # a Frame headed by a group that does not stand alone: the head, a colon and its cells on the line
+        grouped :int 8
     # the use of an operation, as Operations list_node_to_int usage tells it
     use:
         two :int 1
@@ -227,6 +229,8 @@ Writer:
                     if: state\walk\kind = Printer\field\skip || Printer\arena_place\field(state\page\arena cells + (at - 1U)) = Printer\field\skip
                         # a skip is an empty cell between two separators: the one before it ends the cell before, the one after it is its own
                         Printer\state_word\write(state\page ",")
+                    if: Writer\arena_slot_to_int\group_headed(state\page\arena cells + (at - 1U)) != 0
+                        Printer\state_word\write(state\page ";")
                     Printer\state\space(state\page)
                 return
             if: role = Writer\role\declaration || role = Writer\role\assigned
@@ -287,7 +291,7 @@ Writer:
                 Writer\state_form_at\pause(state form at)
                 return
             if: at != 0U
-                Printer\state_word\write(state\page ",")
+                Printer\state_word\write(state\page Writer\state_form_at_to_ref_char\between(state form at))
                 Printer\state\space(state\page)
         # a Structure begins
         begin:
@@ -339,6 +343,32 @@ Writer:
                     if: bare != 0
                         parent\comma := 2
                     Writer\form\comma(state parent)
+    ---
+    state_form_at_to_ref_char:
+        state :@WriterState
+        form :@WriterForm
+        at :size_t
+        return: @char
+        # the separator after the cell before at: a comma, or a semicolon where that cell is a short form that a group heads
+        between:
+            cells :@@ (cast: (@@) form\node\storage)
+            if: Writer\arena_slot_to_int\group_headed(state\page\arena cells + (at - 1U)) != 0
+                return: ";"
+            return: ","
+    ---
+    arena_slot_to_int:
+        arena :@KernelArena
+        slot :@@
+        return: int
+        # whether the cell at slot is a Frame whose head begins with a group: the head is composite, its first part a group
+        group_headed:
+            if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                return: 0
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: name = 0 || Printer\arena_name\composite(arena name) = 0
+                return: 0
+            parts :@@ (cast: (@@) name\storage)
+            return: (cast: (int) (length(name) != 0U && Printer\arena_place\field(arena parts) = Printer\field\group))
     ---
     state_form_at:
         state :@WriterState
@@ -486,6 +516,9 @@ Writer:
             if: form\role = 0
                 state\page\failed := Writer\failure\kind + kind
                 return
+            # a group is a head before a colon only: such a Frame is never written as a call
+            if: (form\role = Writer\role\call || form\role = Writer\role\assigned) && Writer\arena_slot_to_int\group_headed(arena slot) != 0
+                form\role := Writer\role\grouped
             # a call with a depth is written as a call: its short forms take no depth dot
             if: form\depth != 0 && (form\role = Writer\role\head || form\role = Writer\role\assigned)
                 form\role := Writer\role\call
@@ -512,6 +545,13 @@ Writer:
             role :int form\role
             if: role = Writer\role\group && (form\flags & Writer\flag\unbracketed) = 0
                 Printer\state_word\write(state\page "(")
+            if: role = Writer\role\grouped
+                Writer\state_name\written(state name)
+                if: state\page\failed != 0
+                    return
+                Printer\state_word\write(state\page ":")
+                Printer\state\space(state\page)
+                return
             if: role = Writer\role\call
                 if: form\depth != 0
                     Writer\state_slot\depth(state form\depth)

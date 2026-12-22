@@ -1,24 +1,23 @@
-# walk_v3_hand10.lm2 (helper, 22 December 2026): the first ten methods of walk_random version 3, written by hand before the
-# generator (Opus: ten by hand first, on the kernel that j95 publishes). Each method returns 0 when its values hold and 1
-# otherwise; the entry returns the number of failing methods, so 0 is a pass.
+# walk_v3_hand9.lm2 (helper, 22 December 2026): nine of the ten methods of walk_random version 3, written by hand before the
+# generator. The tenth, W10 (a repeated name through a pointer, p\(1)n), is not written yet: the tool refuses it with
+# "a form is not written yet: a counted step of a value p" (run of 22 December 2026, WalkV3Hand10\W10\run); it is in
+# walk_v3_refused_p2_pointer.lm2. Each method returns 0 when its values hold and 1 otherwise; the entry returns the number of
+# failing methods, so 0 is a pass.
 #
-# Families the translator writes today, each with the sentence that makes its values what they are:
-#   P2  repeated names by occurrence: V3Rec\(0)n and V3Rec\(1)n. The zero-based occurrence counts every same-named field of
-#       the owner, whatever its TYPE (LMX_grammar 1095): the first n is int 4, the second is longlong 9.
+# Families written today, each with the sentence that makes its values what they are:
+#   P2  repeated names by occurrence on the Structure: V3Rec\(0)n and V3Rec\(1)n. The zero-based occurrence counts every same-named
+#       field of the owner, whatever its TYPE (LMX_grammar 1095): the first n is int 4, the second is longlong 9.
 #   P1i a field reached through a pointer without an explicit @: p\y, the form pointer_model.lm2 already writes
 #       (LMX_semantics 1798: a pointer to a Structure is followed by \ to its field).
 #   P3  a pointer passed on to a callee, which reads a field through it: V3Read\go(p).
-#   P4g a pointer returned to a graph place: V3Id\go(p) returns the address it received; V3Rec is a named Structure.
+#   P4g a pointer returned to a graph place: V3Id\go(p) returns the address it received (V3Rec is a named Structure).
 #   P4i a pointer returned to an input's place: V3Keep\go(@cell) returns the input pointer, the caller's place, not the address
 #       of a frame place (LMX_semantics 1882; walk.lm2 refuses frame places and expression results only).
 #   P6  aliases: q := p, then a write through q is read through p (LMX_semantics 1841: p := a value sets the address).
 # Each method restores what it changes, so the methods are independent of their order.
 #
-# The expected values are worked out here, by hand: V3Rec has x 3, n 4 (int), n 9 (longlong), y 10.
-# The forms not written yet are not in this file: explicit p@\x, a pointer declared to a field path, and the return of a local
-# address. Each is its own case (walk_v3_refused_*.lm2), refused by the tool and counted as refused. slots[n] := p has no
-# status yet, so it is its own case walk_v3_p5_slots.lm2, recorded as the tool answers it.
-WalkV3Hand10:
+# The expected values are worked out by hand: V3Rec has x 3, n 4 (int), n 9 (longlong), y 10.
+WalkV3Hand9:
     import: @layout
     return: int
     run:
@@ -40,8 +39,6 @@ WalkV3Hand10:
         if: W8\run() != 0
             failed := failed + 1
         if: W9\run() != 0
-            failed := failed + 1
-        if: W10\run() != 0
             failed := failed + 1
         return: failed
     V3Rec:
@@ -137,13 +134,4 @@ WalkV3Hand10:
             if: V3Rec\x != 6
                 return: 1
             r\x := 3
-            return: 0
-    W10:
-        return: int
-        run:
-            p :@V3Rec @V3Rec
-            p\(1)n := 13LL
-            if: V3Rec\(1)n != 13LL || V3Rec\(0)n != 4
-                return: 1
-            p\(1)n := 9LL
             return: 0

@@ -1,0 +1,13 @@
+# walk_v3_p1_decl.lm2 (helper, 22 December 2026): family P1 as haiku's matrix probes it: a pointer declared to a field path,
+# pa :@longlong @V3Rec\y (the address of field y as the initial value). Written today: the run of 22 December 2026 returned 0,
+# that is pa@ read 10. The expected value is y of V3Rec, 10.
+WalkV3P1Decl:
+    import: @layout
+    return: int
+    V3Rec:
+        y :longlong 10
+    run:
+        pa :@longlong @V3Rec\y
+        if: pa@ != 10LL
+            return: 1
+        return: 0

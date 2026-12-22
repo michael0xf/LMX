@@ -124,3 +124,11 @@ walk_random_s3_branch_control	walk_random_s3_branch_control.lm2	WalkRandomCheck3
 walk_random_c1_branch_control	walk_random_c1_branch_control.lm2	WalkRandomCheck11\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1)
 walk_random_c2_branch_control	walk_random_c2_branch_control.lm2	WalkRandomCheck12\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1)
 walk_random_c3_branch_control	walk_random_c3_branch_control.lm2	WalkRandomCheck13\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1)
+walk_v3_hand9	walk_v3_hand9.lm2	WalkV3Hand9\run	0	nine methods by hand (version 3), compiled and run: every value holds; W10 is walk_v3_refused_p2_pointer.lm2
+walk_v3_hand9_negative_control	walk_v3_hand9_negative_control.lm2	WalkV3Hand9Control\run	1	control: W4 expects one more than its value; must fail with 1
+walk_v3_refused_p2_pointer	walk_v3_refused_p2_pointer.lm2	WalkV3RefusedP2Pointer\run	refused:15	family P2 through a pointer, p\(1)n: not written yet (a counted step of a value p)
+walk_v3_refused_p4_local	walk_v3_refused_p4_local.lm2	WalkV3RefusedP4Local\run	refused:15	family P4, return of a local address: not written yet (return_local_address), lawful by the author
+walk_v3_p1_explicit	walk_v3_p1_explicit.lm2	WalkV3P1Explicit\run	refused:15	family P1, p@\x: not written yet; accepted by the translator, its C does not compile (lmx.c:1948 pointer expected): a fault for sonnet
+walk_v3_p1_explicit_negative_control	walk_v3_p1_explicit_negative_control.lm2	WalkV3P1ExplicitControl\run	refused:15	P1 control, held with its test at refused:15; becomes 1 when the family is written
+walk_v3_p1_decl	walk_v3_p1_decl.lm2	WalkV3P1Decl\run	refused:15	family P1, pointer declared to a field path: not written yet; accepted by the translator, its C does not compile (lmx.c:1947 struct or union expected): a fault for sonnet
+walk_v3_p1_decl_negative_control	walk_v3_p1_decl_negative_control.lm2	WalkV3P1DeclControl\run	refused:15	P1 control, held with its test at refused:15; becomes 1 when the family is written

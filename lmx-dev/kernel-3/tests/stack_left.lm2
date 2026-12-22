@@ -1,0 +1,31 @@
+include: "<stddef.h>"
+
+# Platform\stack_left: the stack left below a call is more than nothing and less where the call stands deeper, by at least
+# the frames between. Returns 0, or the number of the line that is wrong.
+StackLeftCheck:
+    import: @layout
+    return: int
+    deeper:
+        levels :int
+        return: size_t
+        down:
+            filler :[512]char
+            filler[0] := 1
+            if: levels = 0
+                return: Platform\stack_left\read() + (cast: (size_t) filler[0]) - 1U
+            return: StackLeftCheck\deeper\down(levels - 1)
+        ---
+    ---
+    check:
+        return: int
+        run:
+            top :size_t StackLeftCheck\deeper\down(0)
+            low :size_t StackLeftCheck\deeper\down(20)
+            if: top < 65536U
+                return: 1
+            if: low >= top
+                return: 2
+            if: top - low < 1000U
+                return: 3
+            return: 0
+---

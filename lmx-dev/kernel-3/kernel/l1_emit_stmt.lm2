@@ -489,11 +489,21 @@ L1EmitStmt:
             if: line = 0
                 failed := 1
                 return: 1
-            word\add(line)
+            # a name that stands in a cell has its place already: the declaration is the write of its value, or nothing
+            in_cell :int 0
+            if: operations != 0 && operations\cells != 0 && variable != 0
+                in_cell := L1EmitExpr\arena_list_chars_count_to_int\celled(arena operations\cells (cast: (@char) variable\storage) length(variable))
+            if: in_cell = 0
+                word\add(line)
             Memory\address\free(line)
             if: has_value = 0
-                word\add(";\n")
+                if: in_cell = 0
+                    word\add(";\n")
                 return: 0
+            if: in_cell != 0
+                word\add("(*lm_rc_")
+                bytes\add((cast: (@char) variable\storage) length(variable))
+                word\add(")")
             word\add(" = ")
             value_text :@char 0
             if: typed != 0
@@ -966,6 +976,12 @@ L1EmitStmt:
                 stop :size_t (frame\count - 1U)
                 cell :@@ L1Graph\slot_at\address(frame\list frame\at)
                 @KernelLmx: name := L1Graph\cell_name\lookup(arena cell), group := cell@
+                # `lm_cells: a b` of the walk: from here on the names stand in cells of the arena
+                if: name != 0 && name_is\check(name "lm_cells") != 0
+                    if: operations != 0
+                        operations\cells := group
+                    frame\at := frame\at + 1U
+                    continue
                 if: name = 0 && L1Graph\operation_use\use(arena operations cell) = 0 && Records\value\type_of((cast: (@byte) group)) = Types\arena_to_ref_lmx\structure(arena)
                     # a group at the start of a statement is a statement of its own: a comma ends an expression, and the
                     # expressions it separates are groups of the list (grammar 2.3); its cells are walked with no brace

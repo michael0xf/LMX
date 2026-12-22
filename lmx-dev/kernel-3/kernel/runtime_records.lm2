@@ -39,28 +39,64 @@ RuntimeRecords:
         value :size_t
         return: @size_t
         make:
-            return: (cast: (@size_t) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @value))
+            return: (cast: (@size_t) RuntimeRecords\arena_size_t_to_ref_byte\record(arena value))
+        ---
+    arena_int_to_ref_byte:
+        arena :@KernelArena
+        value :int
+        return: @byte
+        # `@value` stands here, where the result is of another TYPE: a method whose result can carry the address of a place gives
+        # that place a cell of the arena, and the maker needs none
+        record:
+            return: Records\arena_description_source\write(arena Types\arena_to_ref_lmx\integer(arena) @value)
+        ---
+    arena_uint_to_ref_byte:
+        arena :@KernelArena
+        value :uint
+        return: @byte
+        # `@value` stands here, where the result is of another TYPE: a method whose result can carry the address of a place gives
+        # that place a cell of the arena, and the maker needs none
+        record:
+            return: Records\arena_description_source\write(arena Types\arena_to_ref_lmx\unsigned_integer(arena) @value)
+        ---
+    arena_ulong_to_ref_byte:
+        arena :@KernelArena
+        value :ulong
+        return: @byte
+        # `@value` stands here, where the result is of another TYPE: a method whose result can carry the address of a place gives
+        # that place a cell of the arena, and the maker needs none
+        record:
+            return: Records\arena_description_source\write(arena Types\arena_to_ref_lmx\long_integer(arena) @value)
+        ---
+    arena_size_t_to_ref_byte:
+        arena :@KernelArena
+        value :size_t
+        return: @byte
+        # `@value` stands here, where the result is of another TYPE: a method whose result can carry the address of a place gives
+        # that place a cell of the arena, and the maker needs none
+        record:
+            return: Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @value)
         ---
     arena_value_to_ref_int:
         arena :@KernelArena
         value :int
         return: @int
         make:
-            return: (cast: (@int) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\integer(arena) @value))
+            return: (cast: (@int) RuntimeRecords\arena_int_to_ref_byte\record(arena value))
         ---
     arena_value_to_ref_uint:
         arena :@KernelArena
         value :uint
         return: @uint
         make:
-            return: (cast: (@uint) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\unsigned_integer(arena) @value))
+            return: (cast: (@uint) RuntimeRecords\arena_uint_to_ref_byte\record(arena value))
         ---
     arena_value_to_ref_ulong:
         arena :@KernelArena
         value :ulong
         return: @ulong
         make:
-            return: (cast: (@ulong) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\long_integer(arena) @value))
+            return: (cast: (@ulong) RuntimeRecords\arena_ulong_to_ref_byte\record(arena value))
         ---
     item:
         item :@KernelLmx

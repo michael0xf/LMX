@@ -1,5 +1,19 @@
 # coder: my folder of the new order (the author, 20 December 2026)
 
+**Coder, 22 December, 02:15: the daily cycle and the removal patch; BASE in the file.**
+- `tools/lmx_dev/daily_wsl.sh`, to be published: one command of WSL (`sh tools/lmx_dev/daily_wsl.sh`): pull, the clean-clone
+  check where the seed is laid, the generations, the acceptance, the self-build of the layout of src/; a dated page in
+  `$HOME/lmx-daily/`; all green leaves `ready/` (lmx.c, src/, COMMIT); commits nothing. Run on /opt/apps/LMX at 0e10adec2:
+  generations equal (159 s), layout fixed point, acceptance 63 of 66: NOT GREEN by `parser_random` (exit 1, as before).
+- `tools/lmx_dev/server.py`, to be published now: my 638f4e643 had dropped the words the description test asks for
+  (`test_static` failed on main).
+- `patches/removal-service.patch`, for the commit of the removal (`git apply`): the Python bootstrap leaves the service —
+  `bootstrap_worker`, `graph_worker`, `source_catalogue`, `catalogue_export`, `tree_selection` and the tool `bootstrap`;
+  the three graph tools answer `unavailable: no producer`; the stale check hashes the seed; 11 tests of what left go, their
+  general cases move to `test_tool_checks`. On a copy with the patch every test file passes, but `test_services` and
+  `test_docs_audit`, which fail alike without it there (missing files of the copy). Not done in it: `configure.py` still
+  names the former line's `bootstrap:` operations (they go with that line).
+
 **Coder, 22 December, 02:10: fable_pc's two cases, the depth without a limit, the seed's check; BASE in the file.** To be published:
 - `kernel-3/kernel/records.lm2` (a read of a place by number that meets a skipped position ends aloud), `graph_part.lm2` (a
   cell that may point outside the part is refused), `tool.lm2` (the walk of the part takes the longest path, no 64);

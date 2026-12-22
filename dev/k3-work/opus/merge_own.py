@@ -1,6 +1,7 @@
 """merge_own.py OUT BASE OURS THEIRS [BASE THEIRS ...] : the reader's own reference merged by record.
 Each argument is REV:PATH of git, or a file. OURS is taken whole; of every pair (BASE, THEIRS) the records that THEIRS adds or changes
-against BASE are laid over it, a new one after the record that stands before it in THEIRS. A record both changed is an error."""
+against BASE are laid over it, a new one after the record that stands before it in THEIRS,
+and the ones it took out go. A record both changed is an error."""
 import os, re, subprocess, sys
 HEAD = re.compile(rb"== (\S+) (\d+) (\d+) \d+\n")
 def read(name):
@@ -19,7 +20,9 @@ out, base0, ours = sys.argv[1:4]
 lead, records = read(ours); start = dict(records)
 rest = [base0] + sys.argv[4:]
 for base, theirs in zip(rest[::2], rest[1::2]):
-    was = dict(read(base)[1]); before = None
+    was = dict(read(base)[1]); before = None; keeps = {n for n, _ in read(theirs)[1]}
+    for name in [n for n in was if n not in keeps]:  # a record that THEIRS took out goes, if nobody changed it since
+        if dict(records).get(name) == was[name]: records = [(n, t) for n, t in records if n != name]; print("gone", name)
     for name, text in read(theirs)[1]:
         if was.get(name) != text:
             now = dict(records)

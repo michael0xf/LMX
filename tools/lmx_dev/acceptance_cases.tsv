@@ -102,3 +102,4 @@ doc_examples	doc_examples.lm2	DocExamplesCheck\run	0	every ```lmx block of html/
 counted_calls	counted_calls.lm2	CountedCalls\run	0	the occurrence chooses the method
 refused_repeated_call	refused_repeated_call.lm2	RefusedRepeatedCall\run	refused:11	an unindexed call of a repeated method is refused
 struct_occurrence	struct_occurrence.lm2	StructOccurrence\run	0	same-named fields by their occurrence
+numbers_pairs	numbers_pairs.lm2	NumbersPairsCheck\run	0	the bare number and its computation are one record or two, by their expectations (LMX_semantics :181; numbers.lm2:19-22)

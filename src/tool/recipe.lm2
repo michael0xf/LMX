@@ -15,6 +15,6 @@ recipe:
     imprint: "imprint.lm2"
     targets:
         default:
-            switches: "-pthread"
+            switches: "-pthread -D_GNU_SOURCE"
             libraries: "atomic"
     checks:

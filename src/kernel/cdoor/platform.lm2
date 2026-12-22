@@ -142,6 +142,19 @@ Platform:
             return: 1
         ---
     ---
+    # how much of the stack of the current thread is left below this call, in bytes, from the bound the system gave that thread
+    # (LMX_semantics, the limit of automatic checks: the end of the stack); 0 where the system does not say
+    stack_left:
+        return: size_t
+        read:
+            if: c.lmx_stack_low = 0
+                c.lmx_stack_low := (cast: (@) Platform\stack_low\read())
+            if: c.lmx_stack_low = 0
+                return: 0U
+            here :char 0
+            return: (cast: (size_t) ((cast: (uintptr_t) (cast: (@) @here)) - (cast: (uintptr_t) c.lmx_stack_low)))
+        ---
+    ---
     folder_name_bytes_count:
         @char: folder
         name :@KernelLmx
@@ -230,6 +243,15 @@ Platform:
         ---
     os:
         win:
+            stack_low:
+                return: uintptr_t
+                read:
+                    # a place of the stack itself: its allocation begins at the lowest address the stack may grow to
+                    probe :c.MEMORY_BASIC_INFORMATION sys.c\zero(c.MEMORY_BASIC_INFORMATION)
+                    if: c.VirtualQuery(@probe @probe sizeof(c.MEMORY_BASIC_INFORMATION)) = 0
+                        return: 0U
+                    return: (cast: (uintptr_t) probe\AllocationBase)
+                ---
             size_t:
                 return: size_t
                 id:
@@ -372,6 +394,20 @@ Platform:
                 ---
             ---
         default:
+            stack_low:
+                return: uintptr_t
+                read:
+                    attributes :c.pthread_attr_t sys.c\zero(c.pthread_attr_t)
+                    if: c.pthread_getattr_np(c.pthread_self() @attributes) != 0
+                        return: 0U
+                    low :@ 0
+                    size :size_t 0U
+                    outcome :int c.pthread_attr_getstack(@attributes @low @size)
+                    c.pthread_attr_destroy(@attributes)
+                    if: outcome != 0
+                        return: 0U
+                    return: (cast: (uintptr_t) low)
+                ---
             size_t:
                 return: size_t
                 id:

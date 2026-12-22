@@ -1,2 +1,2 @@
-default.switches=-pthread
+default.switches=-pthread -D_GNU_SOURCE
 default.libraries=atomic

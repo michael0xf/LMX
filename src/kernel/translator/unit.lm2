@@ -170,12 +170,12 @@ Unit:
                         outcome := 2
                         registry :@KernelLmx 0
                         looked :size_t 0U
-                        rootcells :@@ (cast: (@@) root\storage)
-                        while: looked < length(root) && registry = 0
-                            one :@@ rootcells + looked
+                        one :@@ Walk\arena_rooted_to_ref_ref\group_at(arena root 0U)
+                        while: one != 0 && registry = 0
                             if: Printer\arena_place\field(arena one) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena one) "layout") != 0
-                                registry := (cast: (@KernelLmx) rootcells[looked])
+                                registry := (cast: (@KernelLmx) one@)
                             looked := looked + 1U
+                            one := Walk\arena_rooted_to_ref_ref\group_at(arena root looked)
                         if: Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "a record of the layout has a field with no spelling" registry) = 0
                             outcome := 1
             if: outcome = 1
@@ -207,10 +207,9 @@ Unit:
             # the header of its module and reaches what the method calls, and the method is not written (the thirteenth run, 20 December)
             start :@KernelLmx 0
             finish :@KernelLmx 0
-            cells :@@ (cast: (@@) root\storage)
             at :size_t 0U
-            while: at < length(root) && finish = 0
-                module :@@ cells + at
+            module :@@ Walk\arena_rooted_to_ref_ref\group_at(arena root 0U)
+            while: module != 0 && finish = 0
                 if: Printer\arena_place\field(arena module) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena module) "Stub") != 0
                     held :@KernelLmx (cast: (@KernelLmx) module@)
                     inner :@@ (cast: (@@) held\storage)
@@ -224,6 +223,7 @@ Unit:
                                 finish := Unit\arena_state_slot_to_ref_lmx\method_of(arena state one)
                         inside := inside + 1U
                 at := at + 1U
+                module := Walk\arena_rooted_to_ref_ref\group_at(arena root at)
             if: start = 0 || finish = 0
                 if: Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "the stub of the program is not in the tree: the module Stub has no group start or no group finish with a method (kernel/stub.lm2)" root) = 0
                     return: 2
@@ -525,7 +525,7 @@ Unit:
                 # the key of the group: its module, its own name and a bar, as the walk of the whole tree keys it
                 # the module of the group (a group that is the module itself, where its methods stand in the module, is its own module)
                 top :@KernelLmx group
-                while: top != 0 && top\parent != 0 && top\parent\parent != 0
+                while: top != 0 && top\parent != 0 && Walk\arena_rooted_to_int\module_level(arena top) = 0
                     top := top\parent
                 if: top = 0
                     return: 1
@@ -604,7 +604,7 @@ Unit:
                 while: first < groups
                     if: gsinks[first] != 0 && Unit\arena_lmx_to_int\windows(arena gnodes[first]) = platform
                         module :@KernelLmx (cast: (@KernelLmx) gnodes[first])
-                        while: module != 0 && module\parent != 0 && module\parent\parent != 0
+                        while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0
                             module := module\parent
                         part :@LowerText LowerOut\to_ref_text\new()
                         if: part = 0
@@ -615,7 +615,7 @@ Unit:
                         while: other < groups
                             if: gsinks[other] != 0 && Unit\arena_lmx_to_int\windows(arena gnodes[other]) = platform
                                 same :@KernelLmx (cast: (@KernelLmx) gnodes[other])
-                                while: same != 0 && same\parent != 0 && same\parent\parent != 0
+                                while: same != 0 && same\parent != 0 && Walk\arena_rooted_to_int\module_level(arena same) = 0
                                     same := same\parent
                                 if: (cast: (@byte) same) = (cast: (@byte) module)
                                     text :@LowerText (cast: (@LowerText) gsinks[other])
@@ -1134,7 +1134,7 @@ Unit:
         depth:
             level :int 1
             up :@KernelLmx holder\parent
-            while: up != 0 && up\parent != 0 && up\parent\parent != 0
+            while: up != 0 && up\parent != 0 && Walk\arena_rooted_to_int\module_level(arena up) = 0
                 level := level + 1
                 up := up\parent
             return: level
@@ -1518,11 +1518,14 @@ Unit:
             if: body_text = 0
                 return: 1
             state\heads := 0
+            state\cell_count := 0U
             outcome :int Walk\state_slot_indent_text_to_int\cells(state slot 4U body_text)
             if: state\heads != 0
                 LowerOut\text_bytes_count_to_int\add(made state\heads\bytes state\heads\used)
                 LowerOut\text_to_int\release(state\heads)
                 state\heads := 0
+            if: outcome = 0 && state\cell_count != 0U && Walk\state_text_to_int_cells\local_cells(state made) != 0
+                return: 1
             LowerOut\text_bytes_count_to_int\add(made body_text\bytes body_text\used)
             LowerOut\text_to_int\release(body_text)
             line :@LowerText LowerOut\to_ref_text\new()

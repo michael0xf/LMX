@@ -312,6 +312,23 @@ Arrays:
                 return: 0
             return: Graph\arena_parent_count\create(arena 0 rank)
     ---
+    local_cell:
+        spelled :@char
+        levels :size_t
+        return: @byte
+        # a cell for a returned local: a record of the system TYPE `spelled` behind `levels` pointers, in the arena of this Thread
+        new:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            if: arena = 0
+                return: 0
+            type :@KernelLmx Literal\arena_spelled\system(arena spelled)
+            if: type != 0 && levels != 0U
+                type := Builder\arena_type_count\pointers(arena type levels 0)
+            if: type = 0
+                return: 0
+            zero :ldouble 0
+            return: (cast: (@byte) Records\arena_description_source\write(arena type @zero))
+    ---
     extent_to_ref_byte:
         extent :size_t
         return: @byte

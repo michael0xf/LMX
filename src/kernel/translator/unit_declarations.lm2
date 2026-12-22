@@ -131,10 +131,9 @@ UnitDeclarations:
                 return: 1
             if: LowerOut\text_bytes_count_to_int\add(windows out\bytes above) != 0 || LowerOut\text_bytes_count_to_int\add(others out\bytes above) != 0
                 return: 1
-            items :@@ (cast: (@@) top\storage)
             item :size_t 0U
-            while: item < length(top)
-                here :@@ (items + item)
+            while: Walk\arena_rooted_to_ref_ref\group_at(arena top item) != 0
+                here :@@ Walk\arena_rooted_to_ref_ref\group_at(arena top item)
                 item := item + 1U
                 if: Records\value\type_of((cast: (@byte) here@)) != Types\arena_to_ref_lmx\structure(arena)
                     continue
@@ -168,10 +167,9 @@ UnitDeclarations:
         # places) as it was written; a registry of prototypes (the C doors, kernel/atomic_doors.lm2) as it was written too, for the head of the unit prints
         # them by its own route; a Structure so named that holds methods is a group and no registry. 0 written, 1 where memory is short, 2 where a field has no spelling
         registries:
-            items :@@ (cast: (@@) top\storage)
             item :size_t 0U
-            while: item < length(top)
-                here :@@ (items + item)
+            while: Walk\arena_rooted_to_ref_ref\group_at(arena top item) != 0
+                here :@@ Walk\arena_rooted_to_ref_ref\group_at(arena top item)
                 item := item + 1U
                 if: Records\value\type_of((cast: (@byte) here@)) != Types\arena_to_ref_lmx\structure(arena)
                     continue

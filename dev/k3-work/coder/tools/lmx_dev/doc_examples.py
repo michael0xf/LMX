@@ -3,7 +3,8 @@
 A fence is a code block whose language is lmx, lm2 or lm3; a block of another language is a preserved text and is ignored.
 The fences of the asked page are written as the files of one fresh folder under build/lmx_dev, the pinned checker reads them
 in one call into the VM (native_syntax.check_many, syntax_many_wsl.sh), and the folder goes. Each fence comes back accepted,
-refused with the positions and messages of the checker on its Markdown lines, or unavailable.
+refused with the positions and messages of the checker on its Markdown lines, or unavailable. A form the kernel's Reader does
+not write yet is unavailable with its place and is no error of the page: such fences are counted apart (`notWritten`).
 
 A deliberately invalid fence is declared in tools/lmx_dev/doc_examples.json by file, anchor and the SHA-256 of its exact
 text. An undeclared refusal, an exception that matches no current block and a fence that is never closed reject the answer.
@@ -110,7 +111,8 @@ def check(root: Path, names, offset: int = 0, limit: int = 100, state: dict | No
 
     Every fence of the documents is found; the page is the fences from `offset`, at most `limit`. While the pin of the
     checker is not fresh nothing runs and the answer says so (`execution` "unavailable"); otherwise each fence of the page is
-    accepted, refused or unavailable, and the answer is passed, rejected or indeterminate. The call into the VM takes a
+    accepted, refused or unavailable, and the answer is passed, rejected or indeterminate; a form the Reader does not write yet
+    neither passes nor rejects the page. The call into the VM takes a
     slot of the machine by the service configuration (`config`): a run that may not start now is answered notRun with
     the holders and the numbers."""
     if not isinstance(offset, int) or offset < 0 or not isinstance(limit, int) or not 1 <= limit <= 1000:
@@ -131,7 +133,7 @@ def check(root: Path, names, offset: int = 0, limit: int = 100, state: dict | No
                     "total": len(sources), "offset": offset, "limit": limit,
                     "truncated": offset + len(window) < len(sources),
                     "nextOffset": offset + len(window) if offset + len(window) < len(sources) else None,
-                    "unclosedFences": unclosed, "staleExceptions": [], "executesProgram": False, "coverage": COVERAGE}
+                    "unclosedFences": unclosed, "staleExceptions": [], "notWritten": 0, "executesProgram": False, "coverage": COVERAGE}
     if state is None:
         state = native_syntax.ensure(root, runner)
     answer["nativeSyntax"] = {key: state[key] for key in ("state", "producer", "reason", "binarySha256", "sourceCommit",
@@ -176,6 +178,9 @@ def check(root: Path, names, offset: int = 0, limit: int = 100, state: dict | No
             item["status"] = "accepted"
         elif code == 2:
             item["status"] = "refused"
+        elif code == native_syntax.NOT_WRITTEN_CODE:
+            item.update(status="unavailable", reason=native_syntax.NOT_WRITTEN, notWritten=True)
+            answer["notWritten"] += 1
         else:
             item["status"] = "unavailable"
             said = [entry["text"] for entry in row["diagnostics"] if "text" in entry]
@@ -196,15 +201,19 @@ def check(root: Path, names, offset: int = 0, limit: int = 100, state: dict | No
                                                                   for entry in item["diagnostics"])))
         else:
             item["matchesExpectation"] = item["status"] == "accepted"
+        if item.get("notWritten"):
+            item["matchesExpectation"] = None  # nothing was decided about the text
         answer["items"].append(item)
     asked = {fence["file"] for fence in sources}
     answer["staleExceptions"] = [dict(entry, issue="Exception does not match a current block hash")
                                 for index, entry in enumerate(listed)
                                 if index not in used and entry.get("file") in asked]
-    if any(item["status"] == "unavailable" for item in answer["items"]):
+    if any(item["status"] == "unavailable" and not item.get("notWritten") for item in answer["items"]):
         answer["result"] = "indeterminate"
-    elif unclosed or answer["staleExceptions"] or any(not item["matchesExpectation"] for item in answer["items"]):
+    elif unclosed or answer["staleExceptions"] or any(item["matchesExpectation"] is False for item in answer["items"]):
         answer["result"] = "rejected"
+    elif answer["notWritten"]:
+        answer["result"] = "indeterminate"  # no error found, and not every fence was checked
     else:
         answer["result"] = "passed"
     return answer

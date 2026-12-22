@@ -104,12 +104,13 @@ def translator_hash(root: Path) -> str:
 
 
 def input_paths(root: Path) -> list[str]:
-    """The repository-relative source files of the translation: every .lm2 of the kernel's folder and the checker's program.
+    """The repository-relative source files of the translation: every .lm2 of the kernel's folder, its component folders with it, and
+    the checker's program.
     Sorted. A missing folder or program is an error, not an empty list."""
     kernel = root / KERNEL_DIR
     if not kernel.is_dir() or not (root / ENTRY).is_file():
         raise ValueError(f"the sources of the checker are not there: {KERNEL_DIR}, {ENTRY}")
-    return sorted([path.relative_to(root).as_posix() for path in kernel.glob("*.lm2")] + [ENTRY])
+    return sorted([path.relative_to(root).as_posix() for path in kernel.rglob("*.lm2")] + [ENTRY])
 
 
 def fingerprint(root: Path, inputs: list[str], translator: str) -> str:
@@ -238,10 +239,16 @@ def _text(value) -> str:
     return value or ""
 
 
+MANY_HEAD = re.compile(r"^### (\d+) (-?\d+)$")
+NOT_WRITTEN_CODE = 3
+NOT_WRITTEN = "the kernel's Reader does not write this form yet"
+
+
 def check(root: Path, file: str, state: dict, runner=subprocess.run, timeout: float = 300.0) -> dict:
     """Run the pinned checker on one file through wsl.exe --exec: the file's path in the VM is its one launch value. It answers a
-    line `### 1 <code>` and what the check says: 0 accepted, 2 refused by the parser; any other code, no such line, an exit of the
-    program other than 0, or no answer in time, is unavailable. A state that is not fresh runs nothing."""
+    line `### 1 <code>` and what the check says: 0 accepted, 2 refused by the parser, 3 a form the Reader does not write yet, which
+    is unavailable with its place and never a refusal; any other code, no such line, an exit of the program other than 0, or no
+    answer in time, is unavailable. A state that is not fresh runs nothing."""
     if state.get("state") != "fresh":
         return unavailable(file, state)
     result = {"operation": "check:syntax", "file": file.replace("\\", "/"), "producer": PRODUCER,
@@ -266,6 +273,8 @@ def check(root: Path, file: str, state: dict, runner=subprocess.run, timeout: fl
         result.update(syntax="accepted", result="passed")
     elif code == 2:
         result.update(syntax="rejected", result="refused")
+    elif code == NOT_WRITTEN_CODE:
+        result.update(execution="unavailable", reason=NOT_WRITTEN)
     else:
         result.update(execution="unavailable", reason=(stdout + stderr).strip()[-400:] or f"exit {done.returncode}")
     lines = lines[1:] if head is not None else lines
@@ -276,7 +285,6 @@ def check(root: Path, file: str, state: dict, runner=subprocess.run, timeout: fl
     return result
 
 
-MANY_HEAD = re.compile(r"^### (\d+) (-?\d+)$")
 
 
 def check_many(root: Path, files: list[Path], state: dict, runner=subprocess.run,

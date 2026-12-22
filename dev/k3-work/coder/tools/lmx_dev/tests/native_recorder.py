@@ -29,9 +29,10 @@ class Checker:
     """The stand-in. It refuses a file that holds `refused_in` anywhere and accepts the rest. Each call is recorded with the
     files it read (their paths in the VM, their text)."""
 
-    def __init__(self, refused_in: str = "item.length", binary_sha: str | None = None, on_exit=None, unreadable=()):
+    def __init__(self, refused_in: str = "item.length", binary_sha: str | None = None, on_exit=None, unreadable=(), unwritten=()):
         self.refused_in, self.binary_sha, self.on_exit = refused_in, binary_sha, on_exit
         self.unreadable = set(unreadable)  # the numbers, from 1, of the files of a list it cannot read (exit 1)
+        self.unwritten = set(unwritten)  # the numbers of the files of a list with a form the Reader does not write yet (3)
         self.calls = []
 
     @staticmethod
@@ -57,6 +58,8 @@ class Checker:
         for number, (_name, text) in enumerate(files, 1):
             if text is None or number in self.unreadable:
                 out += [f"### {number} 1", "cannot read the file"]
+            elif number in self.unwritten:
+                out += [f"### {number} 3", "producer: kernel-3 reader", "1:1: form not written yet: a sign of no width"]
             elif self.refused_in in text:
                 out += [f"### {number} 2", "producer: kernel-3 reader", self._refusal(text, self.refused_in).rstrip("\n")]
             else:

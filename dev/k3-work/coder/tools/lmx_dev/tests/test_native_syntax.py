@@ -342,6 +342,12 @@ class NativeSyntaxTest(unittest.TestCase):
         answer = ns.check(self.root, "lmx-dev/kernel-3/tests/sample.lm2", state,
                           Recorder(Done(0, b"### 1 1\ncannot read the source file\n")))
         self.assertEqual((answer["execution"], answer["result"], answer["exitCode"]), ("unavailable", "notRun", 1))
+        # a form the Reader does not write yet is no refusal of the text: unavailable, with its place
+        answer = ns.check(self.root, "lmx-dev/kernel-3/tests/sample.lm2", state,
+                          Recorder(Done(0, b"### 1 3\nproducer: kernel-3 reader\n2:5: form not written yet: a sign of no width\n")))
+        self.assertEqual((answer["execution"], answer["result"], answer["syntax"], answer["exitCode"], answer["reason"]),
+                         ("unavailable", "notRun", None, 3, ns.NOT_WRITTEN))
+        self.assertEqual((answer["diagnostics"][0]["line"], answer["diagnostics"][0]["column"]), (2, 5))
 
     def test_check_refuses_a_state_that_is_not_fresh_and_runs_nothing(self):
         runner = Recorder()

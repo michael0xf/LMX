@@ -144,6 +144,20 @@ class DocExamplesTests(unittest.TestCase):
         self.assertEqual([item["status"] for item in answer["items"]], ["accepted", "unavailable", "accepted"])
         self.assertIn("cannot read", answer["items"][1]["reason"])
 
+    def test_a_form_the_reader_does_not_write_yet_is_counted_apart(self):
+        answer = doc_examples.check(self.root, ["docs/examples.md"], state=FRESH,
+                                    runner=Checker(binary_sha=SHA, unwritten={1}, refused_in="nothing"))
+        first = answer["items"][0]
+        self.assertEqual((first["status"], first["reason"], first["matchesExpectation"], answer["notWritten"]),
+                         ("unavailable", native_syntax.NOT_WRITTEN, None, 1), answer)
+        self.assertIn("line", first["diagnostics"][0])
+        # no error was found, and not every fence was checked
+        self.assertEqual(answer["result"], "indeterminate", answer)
+        # it hides no refusal of another fence
+        answer = doc_examples.check(self.root, ["docs/examples.md"], state=FRESH,
+                                    runner=Checker(binary_sha=SHA, unwritten={1}))
+        self.assertEqual((answer["result"], answer["items"][1]["status"], answer["notWritten"]), ("rejected", "refused", 1), answer)
+
     def test_names_pages_and_limits_are_checked_before_anything_runs(self):
         for names in (["../outside.md"], ["/abs.md"], ["docs/missing.md"], ["docs"], [5]):
             with self.subTest(names=names), self.assertRaises(ValueError):

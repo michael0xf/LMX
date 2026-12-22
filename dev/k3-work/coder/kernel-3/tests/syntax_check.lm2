@@ -5,7 +5,8 @@ include: "<stdio.h>"
 # name of the program are the files, one or many: each is read by the one-pass Reader in an arena of its own that goes back, and is
 # answered by a line `### <its number from 1> <its code>` followed by what the check of it says: `producer: kernel-3 reader`, and
 # for a refused file `line:column: message`. A refusal of the Reader is the final answer, with no fallback, a form the Reader does
-# not write yet among them. The code of a file: 0 accepted, 2 refused, 1 input that cannot be checked. The program ends 0 where
+# not write yet among them, but that one is no refusal of the text. The code of a file: 0 accepted, 2 refused, 3 a form the Reader
+# does not write yet (the Reader's code 99), 1 input that cannot be checked. The program ends 0 where
 # every file got its line, 1 where it was given none. No parser logic is written here.
 SyntaxCheck:
     import: @layout
@@ -53,12 +54,14 @@ SyntaxCheck:
                 code := 0
                 if: document\code != 0
                     code := 2
+                    if: document\code = 99
+                        code := 3
             c.printf("### %zu %d\n" number code)
             if: text = 0
                 Platform\text\line("cannot read the source file")
             if: document != 0
                 Platform\text\line("producer: kernel-3 reader")
-                if: code = 2
+                if: code != 0
                     SyntaxCheck\refusal\print(arena document)
                 Parser\document\close(document)
             if: text != 0

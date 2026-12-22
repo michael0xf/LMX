@@ -192,3 +192,47 @@
 == [](2)@(3): v
 == @@@@int: v
 == [][][]int: v
+# skipped positions (LMX_grammar, Separators: between two cells N separators make N-1 skips, a new line is no separator): first,
+# between, several in a row and last; on one line, one by a line, in an indented group, in round and in square brackets
+== ,x :int 1
+== x :int 1,, y :int 2
+== x :int 1,,,, y :int 2
+== x :int 1,,
+== x :int 1
+=+ ,
+=+ ,
+=+ y :int 2
+== ,
+=+ x :int 1
+=+ ,,
+=+ ,,,
+== G:
+=+     ,
+=+     a :int 0
+=+     ,
+=+     ,
+=+     ,,
+=+ ,
+=+ ,
+=+ x :int 1
+== G:
+=+     a :int 0
+=+     ,,,
+== G:
+=+     a :int 0
+=+ ,,
+=+ x :int 1
+== G:
+=+     H:
+=+         a :int 0
+=+         ,,
+=+     ,,
+=+     b :int 1
+== f(,a,, b,,)
+== (,1,,2,,)
+== a[,1,,2]
+== x :int 1
+=+ # a comment
+=+ ,
+=+ ,
+=+ y :int 2

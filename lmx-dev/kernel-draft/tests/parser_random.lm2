@@ -2543,6 +2543,14 @@ ParserRandomCheck:
                     # diagnostic: one block per graph-dump mismatch, in the reader check's form (expected: / read:)
                     Platform\text\line("@@MISMATCH")
                     Platform\text_code\line("family" (cast: (int) current_family))
+                    # the source of the case, as the oracle reads it: one group before expected:
+                    source_copy :@char (cast: (@char) Memory\count_size\allocate(text_used + 1U, 1U))
+                    if: source_copy != 0
+                        Memory\destination_source_count\copy(source_copy, text, text_used)
+                        source_copy[text_used] := 0
+                        Platform\text\line("source:")
+                        Platform\text\line(source_copy)
+                        Memory\address\free(source_copy)
                     Platform\text\line("expected:")
                     Platform\text\line(dump)
                     Platform\text\line("read:")

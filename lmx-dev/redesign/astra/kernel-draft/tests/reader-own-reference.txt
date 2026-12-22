@@ -1232,3 +1232,17 @@ x :T
 structure fields=1
   frame head="x" body=structure fields=1
     atom ":T"
+== colon_e11_body_end 12 119 0
+D:
+    x :T
+structure fields=1
+  frame head="D" body=structure fields=1
+    frame head="x" body=structure fields=1
+      atom ":T"
+== colon_e10_vertical 13 88 0
+x :int
+    5
+structure fields=1
+  frame head="int" body=structure fields=2
+    atom "x"
+    atom "5"

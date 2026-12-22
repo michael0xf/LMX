@@ -51,3 +51,19 @@ Diagnostic copy: `dev/k3-work/helper/run/reader_check-diag.lm2` (out of the shar
 - m45 and m46: refused by the tool (exit 15) at a flag declared as `name :size_t 0U` inside `one_source` (`binary_unit` accepted,
   `atom_path_unit` refused, renamed `path_after_atom_unit` refused too). The state of the generator declares its flags as members
   of the `@size_t:` block, as `depth_next` does: m47 runs that form.
+
+## The lists in LMX, walked by the check (22 Dec)
+
+- `kernel-3/tests/not-compared.lm2`: the records the check does not compare (CORE 0.7). Two tables, `set` and `stream`, each with
+  `columns` and `rows`; a row is one group `(…)`, its first value the record's number as text. Both are empty now.
+- `kernel-3/tests/not-written.lm2`: the forms the Reader answers with code 99, one row per form (its message and its sentence). A 99
+  whose form is not in the table is red. The check prints the records under each form.
+- `reader_check.lm2` reads these files with `Reader\arena_source_count\read` and walks the graph: root, section, table, `rows`, the
+  groups, the first value. The line scanners are gone. A walk that stops prints `list walk stops at stage N` (the stage numbers are in
+  the source). An empty `rows:` body means no row.
+- Two faults found on the way and fixed in the check (not in any expectation): the message of a 99 was read after the arena that holds
+  it was released; a row written as a bare line is a field of its own, so the walk reads one group per row.
+- A refusal expectation is compared by its code and place (the line end of the expectation is not part of the place); the stream
+  and the own cases follow the set's rule.
+- The references: `parser-set-reference.txt` (main already holds the 21 texts of the oracle), `parser-stream-reference.txt` (14
+  records of the oracle), `reader-own-reference.txt` (3 records of the oracle). Candidates are full copies of main plus those texts.

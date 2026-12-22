@@ -1,0 +1,13 @@
+# tests/not-compared.lm2: the records that the check does not compare. CORE 0.7: this list reaches zero, and it is empty now.
+# An ordinary LMX source, read by the Reader like any other source; the check walks the graph of its tables.
+# Each table holds `columns` and `rows`: `columns` names the values of a row, and each row is one group `(…)` that is one field of `rows`.
+# An empty table has no row: its `rows:` has no body.
+# The first value of a row is the record's number as text (a record matches by its text): its number in parser-set-reference.txt for `set`,
+# its ordinal in parser-stream-reference.txt for `stream`. The second value is the path (set) or the title (stream); the third is the reason.
+not_compared:
+    set:
+        columns: number path reason
+        rows:
+    stream:
+        columns: number title reason
+        rows:

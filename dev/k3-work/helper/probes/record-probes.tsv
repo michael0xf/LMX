@@ -2,3 +2,4 @@
 record_probe_array	record_probe_array.lm2	RecordProbeArray\run	0	probe of Opus's form: facts :[1]CellFacts, seen :@CellFacts @facts[0], recursion three deep (22 December)
 record_probe_zero_c	record_probe_zero_c.lm2	RecordProbeZeroC\run	0	probe of fable's form: facts :c.KernelAssociationFields sys.c\zero(c.KernelAssociationFields) (22 December)
 record_probe_zero_plain	record_probe_zero_plain.lm2	RecordProbeZeroPlain\run	0	the same with the LMX name without the door c. (22 December)
+record_probe_layout	record_probe_layout.lm2	RecordProbeLayout\run	0	the record CellAsked declared in kernel/layout.lm2 (overlay of BASE 81b224b20), facts zeroed by sys.c\zero(c.CellAsked), its address handed down, recursion three deep (22 December)

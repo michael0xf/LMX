@@ -1,0 +1,33 @@
+# record_probe_layout.lm2 (helper, 22 December 2026): the probe of the record of a cell as Opus and fable set it: the record CellAsked
+# is declared in kernel/layout.lm2 among the others (the overlay of BASE 81b224b20 in dev/k3-work/helper/kernel-3/kernel/layout.lm2),
+# and the frame holds a zeroed C object of it, asked :c.CellAsked sys.c\zero(c.CellAsked); its address goes to a callee that fills it;
+# the fields are read by offset (asked\kind) and through the address (seen\kind); recursion three deep, each depth with its own values,
+# checked after the deeper calls. Expected exit 0; exit 1 where a deeper frame overwrote a shallower one. Not yet run on the tool.
+RecordProbeLayout:
+    import: @layout
+    return: int
+    Fill:
+        cell :@CellAsked
+        value :int
+        return: int
+        fill:
+            cell\kind := value
+            return: 0
+    Visit:
+        depth :int
+        return: int
+        walk:
+            asked :c.CellAsked sys.c\zero(c.CellAsked)
+            seen :@CellAsked @asked
+            if: asked\kind != 0 || seen\name != 0 || seen\head != 0 || asked\family != 0
+                return: 1
+            filled :int Fill\fill(seen depth)
+            if: depth < 3
+                deeper :int Visit\walk(depth + 1)
+                if: deeper != 0
+                    return: deeper
+            if: filled != 0 || seen\kind != depth || asked\kind != depth
+                return: 1
+            return: 0
+    run:
+        return: Visit\walk(0)

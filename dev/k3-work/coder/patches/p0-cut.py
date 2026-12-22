@@ -62,7 +62,7 @@ s = "\n".join(rows)
 # the hand cases of parser_set whose tree the Reader gives another way: rewritten where the difference is the Reader's graph
 # following the grammar, left out (and named to the owner of the Reader) where the Reader does not read the form
 import json
-for number, expected in json.load(open(Path(__file__).with_name("p0-full-cut-table.json"), encoding="utf-8")).items():
+for number, expected in json.load(open(Path(__file__).with_name("p0-cut-table.json"), encoding="utf-8")).items():
     found = re.search(r'( *if: text_expected\\differs\("(?:\\.|[^"\\])*" ")((?:\\.|[^"\\])*)("\) != 0\n *return: %s\n)' % number, s)
     assert found, number
     s = s[:found.start()] + (found[1] + expected + found[3] if expected is not None else "") + s[found.end():]
@@ -230,6 +230,102 @@ p = root / "tools/lmx_dev/acceptance_cases.tsv"
 s, crlf = read(p)
 s = "\n".join(l for l in s.split("\n") if l.split("\t")[0] not in TESTS_GONE)
 write(p, s, crlf)
+
+# what speaks of a source read in parts goes from the checks: the author, 22 December, asks for no such reading
+def change(rel, old, new, count=1):
+    p = base / rel
+    s, crlf = read(p)
+    assert s.count(old) == count, (rel, old[:60], s.count(old))
+    write(p, s.replace(old, new), crlf)
+
+
+rel = "tests/parser_set.lm2"
+change(rel, """# names a source of tests/parser; it is parsed and its graph""", """# names a source of tests/parser; it is read and its graph""") if False else None
+s, crlf = read(base / rel)
+ls = s.split("\n")
+first = next(n for n, l in enumerate(ls) if l.startswith("# printed as the former P0 printed trees"))
+last = next(n for n, l in enumerate(ls) if l.startswith("# The Reader reads every case whole"))
+ls[first:last + 1] = ["# printed as the former P0 printed trees, or its refusal as `REFUSED code line:column`. Every case is read whole. Every failing",
+                      "# source is printed with its record number and its entry of the no-space catalogue if it has one, the first forty with what was",
+                      "# read. Then the whole set goes through the parser service, each graph that of the parser called in place and built; then a[i]",
+                      "# and a [i] are one graph, and the comma rule, .(E), the squares and heads give theirs. A case the Reader does not write yet is",
+                      "# counted apart, as the reader check does. Five numbers of a record's head are read and asked by no check."]
+write(base / rel, "\n".join(ls), crlf)
+change(rel, "                waiting := 0U\n", "")
+change(rel, """                    mode := place\\number(@cursor)
+                    split := place\\number(@cursor)
+                    offset := place\\number(@cursor)
+                    line := place\\number(@cursor)
+                    phase := place\\number(@cursor)
+""", """                    past_1 := place\\number(@cursor)
+                    past_2 := place\\number(@cursor)
+                    past_3 := place\\number(@cursor)
+                    past_4 := place\\number(@cursor)
+                    past_5 := place\\number(@cursor)
+""")
+change(rel, """                if: mode = 2U
+                    waiting := waiting + 1U
+                if: mode != 2U && ParserSetCheck\\record_to_int\\rewritten(record) != 0
+""", """                if: ParserSetCheck\\record_to_int\\rewritten(record) != 0
+""")
+change(rel, """                if: mode != 2U && ParserSetCheck\\record_to_int\\rewritten(record) = 0
+                    matched := ParserSetCheck\\source_size_expected_bytes_splits\\read(source, size, expected, expected_bytes, 0)
+""", """                if: ParserSetCheck\\record_to_int\\rewritten(record) = 0
+                    matched := ParserSetCheck\\source_size_expected_bytes\\read(source, size, expected, expected_bytes)
+""")
+change(rel, "ParserSetCheck\\source_size_first_each_to_ref_char\\printed(source size size 0U)", "ParserSetCheck\\source_size_to_ref_char\\printed(source size)")
+change(rel, """            Platform\\text_code\\line("stream records, left to P0" (cast: (int) waiting))
+""", "")
+change(rel, "equal := found - failed - waiting - rewritten - unwritten - operations", "equal := found - failed - rewritten - unwritten - operations")
+s, crlf = read(base / rel)
+a = s.index("    source_size_expected_bytes_splits:\n")
+b = s.index("    printed_expected_bytes:\n")
+s = s[:a] + """    source_size_expected_bytes:
+        source :@char
+        size :size_t
+        expected :@char
+        bytes :size_t
+        return: int
+        # 1 where the reading prints as expected, 0 where it does not, 2 where the Reader does not write the form yet
+        read:
+            printed :@char ParserSetCheck\\source_size_to_ref_char\\printed(source size)
+            if: printed = 0
+                return: 0
+            if: Memory\\text\\measure(printed) = 15U && Memory\\left_right_count\\compare(printed "NOT WRITTEN YET" 15U) = 0
+                Memory\\address\\free(printed)
+                return: 2
+            result :int ParserSetCheck\\printed_expected_bytes\\matches(printed expected bytes)
+            Memory\\address\\free(printed)
+            return: result
+    ---
+    source_size_to_ref_char:
+        source :@char
+        size :size_t
+        return: @char
+        # The tree or refusal of a reading. A reading has an arena of its own, so that none searches the names the others left.
+        printed:
+""" + s[s.index("            own :@KernelArena Arena\\chunk_size\\create(4096U)\n", a):b] + s[b:]
+write(base / rel, s, crlf)
+change("tests/p6_address_dump.lm2", "ParserSetCheck\\source_size_first_each_to_ref_char\\printed(text size size 0U)", "ParserSetCheck\\source_size_to_ref_char\\printed(text size)")
+s, crlf = read(base / "tests/reader_check.lm2")
+a = s.index(" The cases that wait at a place of a\n# source read in parts") if " The cases that wait at a place of a\n# source read in parts" in s else s.index(" The cases that wait at a place of a")
+b = s.index("checked through the same printer.", a) + len("checked through the same printer.")
+write(base / "tests/reader_check.lm2", s[:a] + s[b:], crlf)
+s, crlf = read(base / "tests/parser_stream.lm2")
+a = s.index("Then files of the repository. ") + len("Then files of the repository. ")
+b = s.index("The numbers of dot_numbers keep", a)
+write(base / "tests/parser_stream.lm2", s[:a] + s[b:], crlf)
+change("tests/parser_stream.lm2", "a file longer than one part: each read by the Reader from its text", "a long file: each read by the Reader from its text")
+change("kernel/layout.lm2", """    # a parse of P0 into arena: its source, its first diagnostic, the scratch arena of its open bodies, the root when the
+    # source is read, and the state of a stream whose source still arrives
+""", """    # the document of a reading into arena: its source, its first diagnostic, the scratch arena of its open bodies and the root
+    # when the source is read
+""")
+
+# the two places of the document that only a reading in parts used
+change("kernel/layout.lm2", "        source_length :size_t, source_room :size_t\n", "        source_length :size_t\n")
+change("kernel/layout.lm2", "        incomplete :int, code :int\n", "        code :int\n")
+change("kernel/source_document.lm2", "            document\\source_room := 0U\n            document\\incomplete := 0\n", "")
 
 # row 12 of the checks of the grammar, both editions
 for name, old, new in (("docs/spec/LMX_grammar.en.md", "; different portions of the input in streaming reading |", " |"),

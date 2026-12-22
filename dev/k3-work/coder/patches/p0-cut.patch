@@ -1,7 +1,7 @@
-NOT TO PUBLISH before the author answers LMX_blog/q/current/source-in-portions-20261222.md (reading a source in portions).
-The full cut of the former parser P0, made by p0-full-cut.py on main 3f2bc42e7ad07e0ac2621372b6742a3818ab565c. Apply: git apply p0-full-cut.patch.
-On a later main: python p0-full-cut.py <a checkout> (it computes what leaves).
-Proof on that main: generations equal; acceptance 70 of 72 PASS, parser_random alone red (as on main), 1 not applicable.
+The full cut of the former parser P0 (the author, 22 December: no rule asks for a source read in portions; one pass, fast).
+Made by p0-cut.py on main a7f5d7b2677b73d5c2657267e9db7b120a693e80. Apply: git apply p0-cut.patch (files leave, so it is a patch and not laid files).
+On a later main: python p0-cut.py <a checkout> (it computes what leaves).
+Proof on that main: generations equal; acceptance 84 of 85 PASS, no case red, 1 not applicable.
 
 diff --git a/docs/spec/LMX_grammar.en.md b/docs/spec/LMX_grammar.en.md
 index 5f134bc..888b41d 100644
@@ -1506,10 +1506,24 @@ index df93a76..2e25a29 100644
                  return: 0
              return: graph
 diff --git a/lmx-dev/kernel-3/kernel/layout.lm2 b/lmx-dev/kernel-3/kernel/layout.lm2
-index 11051fd..bfa65b7 100644
+index 988076c..a46ff8a 100644
 --- a/lmx-dev/kernel-3/kernel/layout.lm2
 +++ b/lmx-dev/kernel-3/kernel/layout.lm2
-@@ -106,150 +106,6 @@ layout:
+@@ -96,160 +96,16 @@ layout:
+         key :@@
+         capacity :@size_t
+         next :@@
+-    # a parse of P0 into arena: its source, its first diagnostic, the scratch arena of its open bodies, the root when the
+-    # source is read, and the state of a stream whose source still arrives
++    # the document of a reading into arena: its source, its first diagnostic, the scratch arena of its open bodies and the root
++    # when the source is read
+     P0Document:
+         arena :@KernelArena, scratch :@KernelArena
+         source :@char
+-        source_length :size_t, source_room :size_t
+-        incomplete :int, code :int
++        source_length :size_t
++        code :int
          line :size_t, column :size_t
          message :@char
          root :@KernelLmx
@@ -1783,7 +1797,7 @@ index 0360c40..f61d484 100644
              while: i < count
                  if: slots[i] = 0
 diff --git a/lmx-dev/kernel-3/kernel/reader.lm2 b/lmx-dev/kernel-3/kernel/reader.lm2
-index 41eecd9..e417cc0 100644
+index 3852686..7443f86 100644
 --- a/lmx-dev/kernel-3/kernel/reader.lm2
 +++ b/lmx-dev/kernel-3/kernel/reader.lm2
 @@ -54,13 +54,13 @@ Reader:
@@ -1837,7 +1851,7 @@ index 41eecd9..e417cc0 100644
              return: document
      # 1 where an operation (a Structure named by a sign of the table) of the expression holds an empty operand (the absent pointer TYPE) at any depth,
      # else 0. The common reader keeps such an operation (its ruling: the graph is valid and its walk refuses the value where a method needs it), so a
-@@ -2064,11 +2064,11 @@ Reader:
+@@ -2085,11 +2085,11 @@ Reader:
                  if: typed_document = 0
                      return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
                  if: typed_document\code != 0 || typed_document\root = 0 || length(typed_document\root) != 1U
@@ -1851,7 +1865,7 @@ index 41eecd9..e417cc0 100644
                  if: path_expression = 0
                      return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a declaration whose TYPE path is no single expression")
                  # the TYPE head is the Structure of the parts with the colon first, as a square TYPE's is (the colon, then the Structure the path reads as); the path
-@@ -2638,7 +2638,7 @@ Reader:
+@@ -2749,7 +2749,7 @@ Reader:
          size_t: at past
          return: @byte
          # One written word as a record that no list holds yet. A string takes the record of its characters as it is read, as the old reader makes it
@@ -1860,7 +1874,7 @@ index 41eecd9..e417cc0 100644
          # literal spelling named by it, which the builder types; any other word is an atom named by its spelling.
          value:
              text :@char (state\text + at)
-@@ -2816,14 +2816,14 @@ Reader:
+@@ -2927,14 +2927,14 @@ Reader:
                          return: 0
                      if: document\code != 0
                          Reader\state_code_at_message\refuse(state document\code at + 1U document\message)
@@ -1878,7 +1892,7 @@ index 41eecd9..e417cc0 100644
                      if: expression = 0
                          return: 0
                      if: Reader\state_value_to_int\sound(state expression at + 1U) = 0
-@@ -2865,12 +2865,12 @@ Reader:
+@@ -2976,12 +2976,12 @@ Reader:
                  Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
                  return: 0
              if: document\code != 0 || document\root = 0 || length(document\root) != 1U
@@ -1893,7 +1907,7 @@ index 41eecd9..e417cc0 100644
              if: path_made = 0
                  return: 0
              if: Records\value\type_of((cast: (@byte) path_made)) = Types\arena_to_ref_lmx\structure(arena)
-@@ -2892,10 +2892,10 @@ Reader:
+@@ -3003,10 +3003,10 @@ Reader:
                  return: 0
              if: document\code != 0
                  Reader\state_code_at_message\refuse(state document\code at + 1U document\message)
@@ -1906,7 +1920,7 @@ index 41eecd9..e417cc0 100644
              if: made = 0 || Reader\state_value_to_int\sound(state made at + 1U) = 0
                  return: 0
              sys.changeParent(made head)
-@@ -2945,7 +2945,7 @@ Reader:
+@@ -3056,7 +3056,7 @@ Reader:
                  return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
              code :int document\code
              tree :@KernelLmx document\root
@@ -1915,7 +1929,7 @@ index 41eecd9..e417cc0 100644
              if: code = 1
                  return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
              # «A malformed candidate inside a string is ignored as a mark without invalidating the string» (LMX_grammar 2.8.3, with the example `x: "text{)}text{mix}"`).
-@@ -3047,7 +3047,7 @@ Reader:
+@@ -3158,7 +3158,7 @@ Reader:
                  if: document = 0
                      return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
                  code :int document\code
@@ -3162,7 +3176,7 @@ index e98305f..1314759 100644
 +    ---
 \ No newline at end of file
 diff --git a/lmx-dev/kernel-3/kernel/source_document.lm2 b/lmx-dev/kernel-3/kernel/source_document.lm2
-index e3d2283..06ababa 100644
+index e3d2283..b20b953 100644
 --- a/lmx-dev/kernel-3/kernel/source_document.lm2
 +++ b/lmx-dev/kernel-3/kernel/source_document.lm2
 @@ -1,10 +1,8 @@
@@ -3179,7 +3193,14 @@ index e3d2283..06ababa 100644
      import: @layout
      arena_source_count:
          arena :@KernelArena
-@@ -33,21 +31,6 @@ Parser:
+@@ -26,28 +24,11 @@ Parser:
+             document\scratch := scratch
+             document\source := (cast: (@char) source)
+             document\source_length := source_count
+-            document\source_room := 0U
+-            document\incomplete := 0
+             document\code := 0
+             document\line := 0U
              document\column := 0U
              document\message := message
              document\root := 0
@@ -3201,7 +3222,7 @@ index e3d2283..06ababa 100644
              return: document
      ---
      document:
-@@ -79,354 +62,6 @@ Parser:
+@@ -79,354 +60,6 @@ Parser:
                  Memory\destination_source_count\copy(buffer message size)
              buffer[size] := 0
      ---
@@ -3556,7 +3577,7 @@ index e3d2283..06ababa 100644
      document_bytes_alignment:
          document :@P0Document
          size_t: bytes alignment
-@@ -438,812 +73,13 @@ Parser:
+@@ -438,812 +71,13 @@ Parser:
                  Memory\destination_value_count\fill(made 0 bytes)
              return: made
      ---
@@ -4370,7 +4391,7 @@ index e3d2283..06ababa 100644
      document_written:
          document :@P0Document
          const: written :@char
-@@ -1270,334 +106,27 @@ Parser:
+@@ -1270,334 +104,27 @@ Parser:
                  scale := scale / 10U
              document\message[used] := 0
      ---
@@ -4841,10 +4862,10 @@ index 2954950..416c787 100644
              return: same
      ---
 diff --git a/lmx-dev/kernel-3/tests/form_gate.lm2 b/lmx-dev/kernel-3/tests/form_gate.lm2
-index 623209a..352dd03 100644
+index 7b4d497..131497d 100644
 --- a/lmx-dev/kernel-3/tests/form_gate.lm2
 +++ b/lmx-dev/kernel-3/tests/form_gate.lm2
-@@ -64,11 +64,11 @@ FormGate:
+@@ -65,11 +65,11 @@ FormGate:
              Platform\text_code\line("reader-refused line" document\line)
              if: document\message != 0
                  Platform\text_count\line(document\message Memory\text\measure(document\message))
@@ -5479,6 +5500,19 @@ index 9df6687..2edb635 100644
 -            Parser\document\close(document)
 +            Document\document\close(document)
              return: result
+diff --git a/lmx-dev/kernel-3/tests/p6_address_dump.lm2 b/lmx-dev/kernel-3/tests/p6_address_dump.lm2
+index 5b93e99..9989ff3 100644
+--- a/lmx-dev/kernel-3/tests/p6_address_dump.lm2
++++ b/lmx-dev/kernel-3/tests/p6_address_dump.lm2
+@@ -18,7 +18,7 @@ P6AddressDump:
+         return: int
+         dump:
+             size :size_t Memory\text\measure(text)
+-            printed :@char ParserSetCheck\source_size_first_each_to_ref_char\printed(text size size 0U)
++            printed :@char ParserSetCheck\source_size_to_ref_char\printed(text size)
+             if: printed = 0
+                 return: 1
+             Platform\text\line(label)
 diff --git a/lmx-dev/kernel-3/tests/pair.lm2 b/lmx-dev/kernel-3/tests/pair.lm2
 index 07c2901..95ed290 100644
 --- a/lmx-dev/kernel-3/tests/pair.lm2
@@ -5607,10 +5641,10 @@ index 5a83bba..0000000
 -      atom "a"
 diff --git a/lmx-dev/kernel-3/tests/parser_output.lm2 b/lmx-dev/kernel-3/tests/parser_output.lm2
 deleted file mode 100644
-index bf4ffc6..0000000
+index 34da3d4..0000000
 --- a/lmx-dev/kernel-3/tests/parser_output.lm2
 +++ /dev/null
-@@ -1,813 +0,0 @@
+@@ -1,805 +0,0 @@
 -include: "<stddef.h>"
 -include: "<string.h>"
 -include: "<stdint.h>"
@@ -5667,7 +5701,7 @@ index bf4ffc6..0000000
 -            return: depth_graph()
 -        # each sample is read by the Reader, and its graph, printed by GraphDump, is compared with the structure the grammar gives: 2.8.1 (each {...} after a word
 -        # is a Mix mark, a separate document), 6.1 (the scope \ is a value of its own), 5.5 (the square brackets of an expression are a square). A sample the
--        # operations refuse is checked for its refusal (heads: 34, `>` waits for its right operand when its bracket closes; the mark after `>` stays among the fields, LMX_grammar 2.8.1); trees is accepted, and its graph is checked, the marks standing as the grammar places them. literals and records (Luna's slice)
+-        # operations refuse would be checked for its refusal; none is now, for an operation that lacks an operand keeps the position empty (heads: `>` has no right operand; the mark after `>` stays among the fields, LMX_grammar 2.8.1); trees is accepted, and its graph is checked, the marks standing as the grammar places them. literals and records (Luna's slice)
 -        # and depth (a Mix mark beside an operation, 15.12: the placement is open) keep their P0 sections until their owners decide
 -        samples:
 -            @char:
@@ -5712,9 +5746,8 @@ index bf4ffc6..0000000
 -                return: 14
 -            if: sample_graph\matches(arena "trees" trees trees_expected) = 0
 -                return: 15
--            # the operations' own rule, by its message «an operation waits for its second operand when its bracket or line closes» (code 34; the mark rule uses
--            # the same number for `){` and `}{` only, not for a sign): `>` has no right operand, and the same with the mark after it passed over
--            if: sample_refused\matches(arena "heads" heads 34) = 0
+-            # `>` has no right operand before the closing bracket: the graph is valid, the position skipped (LMX_semantics :630-637), and the mark after it passed over
+-            if: sample_graph\matches(arena "heads" heads "structure fields=2\n  atom \"D\"\n  MIX structure fields=4\n    frame head=\"<\" body=structure fields=2\n      frame head=\"@\" body=structure fields=1\n        atom \"Model\"\n      Square structure fields=1\n        frame head=\"+\" body=structure fields=2\n          atom \"n\"\n          atom \"1\"\n    MIX structure fields=1\n      atom \"m\"\n    frame head=\">\" body=structure fields=2\n      atom \"int\"\n      PositionalSkip atom \"\"\n    MIX structure fields=1\n      atom \"a\"\n") = 0
 -                return: 16
 -            if: sample_graph\matches(arena "paths" paths paths_expected) = 0
 -                return: 18
@@ -5815,16 +5848,9 @@ index bf4ffc6..0000000
 -            return: 0
 -        names:
 -            sample :@char "D{ a b < [ 2 ] x > f{ a } < @ [ 2 ] q >{ } }"
--            reading :@P0Document Reader\arena_source_count\read(arena sample Memory\text\measure(sample))
--            if: reading = 0
--                return: 40
--            # the refusal: line 1, column 44, the brace that closes `D{`. The `>` after `q` has no right operand before its mark and the bracket
--            # closes (LMX_grammar 730: a binary operation is separated from both operands); the Reader refuses there with 34 ("an operation waits for
--            # its second operand when its bracket or line closes"). Columns count from 1
--            if: reading\code != 34 || reading\line != 1U || reading\column != 44U
--                Parser\document\close(reading)
+-            # the `>` after `q` has no right operand before its mark and the closing bracket: the position is skipped and the graph is valid (LMX_semantics :630-637)
+-            if: sample_graph\matches(arena "names" sample "structure fields=2\n  atom \"D\"\n  MIX structure fields=7\n    atom \"a\"\n    frame head=\"<\" body=structure fields=2\n      atom \"b\"\n      Square structure fields=1\n        atom \"2\"\n    frame head=\"<\" body=structure fields=2\n      frame head=\">\" body=structure fields=2\n        atom \"x\"\n        atom \"f\"\n      atom \"@\"\n    MIX structure fields=1\n      atom \"a\"\n    Square structure fields=1\n      atom \"2\"\n    frame head=\">\" body=structure fields=2\n      atom \"q\"\n      PositionalSkip atom \"\"\n    MIX structure fields=0\n") = 0
 -                return: 41
--            Parser\document\close(reading)
 -            return: 0
 -        # P0 keeps glued pointer words as one canonical name per slot; the
 -        # spaced form is separate, and a square remains a composite head. A single
@@ -6438,10 +6464,10 @@ index 7b32737..dae13ee 100644
      ---
      # the text read in `donor` and in `serial` gives the same graph
 diff --git a/lmx-dev/kernel-3/tests/parser_random.lm2 b/lmx-dev/kernel-3/tests/parser_random.lm2
-index a550edf..e87abee 100644
+index e4ab9eb..2cb5462 100644
 --- a/lmx-dev/kernel-3/tests/parser_random.lm2
 +++ b/lmx-dev/kernel-3/tests/parser_random.lm2
-@@ -2574,13 +2574,13 @@ ParserRandomCheck:
+@@ -2865,13 +2865,13 @@ ParserRandomCheck:
                          expected_code :size_t (cast: (size_t) expected_refusal\code)
                          if: expected_code < 128U
                              code_hits[expected_code] := code_hits[expected_code] + 1U
@@ -6457,7 +6483,7 @@ index a550edf..e87abee 100644
                      return
                  actual :@char GraphDump\arena_structure\print(arena, graph)
                  if: Memory\left_right\compare(dump, actual) != 0
-@@ -2635,7 +2635,7 @@ ParserRandomCheck:
+@@ -2926,7 +2926,7 @@ ParserRandomCheck:
                      printed_copy :@char slice_copy\make(printed_text, 0U, printed_count)
                      report\run(3U, "the printed text is refused", printed_copy, printed_refusal)
                      Memory\address\free(printed_copy)
@@ -6487,10 +6513,91 @@ index 9b6aca9..297ba43 100644
 +            Document\document\close(document)
              return: 0
 diff --git a/lmx-dev/kernel-3/tests/parser_set.lm2 b/lmx-dev/kernel-3/tests/parser_set.lm2
-index 04a3f20..2e732b7 100644
+index 04a3f20..2179c62 100644
 --- a/lmx-dev/kernel-3/tests/parser_set.lm2
 +++ b/lmx-dev/kernel-3/tests/parser_set.lm2
-@@ -255,7 +255,7 @@ ParserSetCheck:
+@@ -2,12 +2,11 @@ include: "<stddef.h>"
+ 
+ # The author's parser set as steps 4 and 5 carry it (design stage-2-parser, PORT). Each case of parser-set-reference.txt
+ # (lmx-dev/redesign/sonnet/parser-port/parser_set_samples.py) names a source of tests/parser; it is parsed and its graph
+-# printed as the former P0 printed trees, or its refusal as `REFUSED code line:column` -- read whole, in every split of
+-# the stream modes leave with P0 (the split and waiting reads are not run here). Every failing source is printed with its record number and its entry of the
+-# no-space catalogue if it has one, the first forty with what was read. Then the whole set goes through the parser
+-# service, each graph that of the parser called in place and built; then a[i] and a [i] are one graph, and the comma
+-# rule, .(E), the squares and heads give theirs.
+-# The Reader reads every case whole; the stream modes (split, waiting) leave with P0, and a case the Reader does not write yet is counted apart, as the reader check does.
++# printed as the former P0 printed trees, or its refusal as `REFUSED code line:column`. Every case is read whole. Every failing
++# source is printed with its record number and its entry of the no-space catalogue if it has one, the first forty with what was
++# read. Then the whole set goes through the parser service, each graph that of the parser called in place and built; then a[i]
++# and a [i] are one graph, and the comma rule, .(E), the squares and heads give theirs. A case the Reader does not write yet is
++# counted apart, as the reader check does. Five numbers of a record's head are read and asked by no check.
+ # Numbers in this set: a decimal is printed as its exact value with the fewest digits and at least one after the point, as the
+ # numerals of the Reader do (`10.00` is `10.0`, `12.50` is `12.5`; the numbers reference has `4.0` for `1.5 + 2.5`). The former P0
+ # printed the C double of such a value (`1e+01`); the five records that did so (128, 129, 913, 915, 916) carry `10.0` now, by
+@@ -52,7 +51,6 @@ ParserSetCheck:
+                 found := 0U
+                 failed := 0U
+                 unwritten := 0U
+-                waiting := 0U
+                 rewritten := 0U
+                 operations := 0U
+             while: at < count
+@@ -61,11 +59,11 @@ ParserSetCheck:
+                     record := place\number(@cursor)
+                     path_bytes := place\number(@cursor)
+                     expected_bytes := place\number(@cursor)
+-                    mode := place\number(@cursor)
+-                    split := place\number(@cursor)
+-                    offset := place\number(@cursor)
+-                    line := place\number(@cursor)
+-                    phase := place\number(@cursor)
++                    past_1 := place\number(@cursor)
++                    past_2 := place\number(@cursor)
++                    past_3 := place\number(@cursor)
++                    past_4 := place\number(@cursor)
++                    past_5 := place\number(@cursor)
+                     entry := place\number(@cursor)
+                 path :@char (cast: (@char) Memory\count_size\allocate(path_bytes + 1U, 1U))
+                 if: path = 0
+@@ -79,12 +77,10 @@ ParserSetCheck:
+                     return: 5
+                 expected :@char (reference + cursor + path_bytes)
+                 matched :int 1
+-                if: mode = 2U
+-                    waiting := waiting + 1U
+-                if: mode != 2U && ParserSetCheck\record_to_int\rewritten(record) != 0
++                if: ParserSetCheck\record_to_int\rewritten(record) != 0
+                     rewritten := rewritten + 1U
+-                if: mode != 2U && ParserSetCheck\record_to_int\rewritten(record) = 0
+-                    matched := ParserSetCheck\source_size_expected_bytes_splits\read(source, size, expected, expected_bytes, 0)
++                if: ParserSetCheck\record_to_int\rewritten(record) = 0
++                    matched := ParserSetCheck\source_size_expected_bytes\read(source, size, expected, expected_bytes)
+                     if: matched = 2
+                         unwritten := unwritten + 1U
+                         matched := 1
+@@ -96,7 +92,7 @@ ParserSetCheck:
+                     if: entry != 0U
+                         Platform\text_code\line("  in the no-space catalogue as NS" (cast: (int) entry))
+                     if: failed < 40U
+-                        printed :@char ParserSetCheck\source_size_first_each_to_ref_char\printed(source size size 0U)
++                        printed :@char ParserSetCheck\source_size_to_ref_char\printed(source size)
+                         if: printed != 0
+                             Platform\text\line(printed)
+                             Memory\address\free(printed)
+@@ -109,11 +105,10 @@ ParserSetCheck:
+             if: found < 300U
+                 return: 9
+             Platform\text_code\line("not yet written" (cast: (int) unwritten))
+-            Platform\text_code\line("stream records, left to P0" (cast: (int) waiting))
+             Platform\text_code\line("records the reader's own cases hold" (cast: (int) rewritten))
+             Platform\text_code\line("operations written from the rules" (cast: (int) operations))
+             equal :size_t 0U
+-            equal := found - failed - waiting - rewritten - unwritten - operations
++            equal := found - failed - rewritten - unwritten - operations
+             Platform\text_code\line("compared and equal" (cast: (int) equal))
+             Platform\text_code\line("records read" (cast: (int) found))
+             if: failed != 0U
+@@ -255,39 +250,32 @@ ParserSetCheck:
                  same := one != 0 && other != 0 && Memory\left_right\compare(one other) = 0
                  Memory\address\free(one)
                  Memory\address\free(other)
@@ -6498,8 +6605,53 @@ index 04a3f20..2e732b7 100644
 +            Document\document\close(document)
              return: same
      ---
-     source_size_expected_bytes_splits:
-@@ -303,7 +303,7 @@ ParserSetCheck:
+-    source_size_expected_bytes_splits:
++    source_size_expected_bytes:
+         source :@char
+         size :size_t
+         expected :@char
+         bytes :size_t
+-        splits :int
+         return: int
+-        # read whole; with splits, byte by byte, by sevens and in two parts split at every place too
++        # 1 where the reading prints as expected, 0 where it does not, 2 where the Reader does not write the form yet
+         read:
+-            return: parts\matches(size 0U)
+-        parts:
+-            size_t: first each
+-            return: int
+-            matches:
+-                printed :@char ParserSetCheck\source_size_first_each_to_ref_char\printed(source size first each)
+-                if: printed = 0
+-                    return: 0
+-                if: Memory\text\measure(printed) = 15U && Memory\left_right_count\compare(printed "NOT WRITTEN YET" 15U) = 0
+-                    Memory\address\free(printed)
+-                    return: 2
+-                result :int ParserSetCheck\printed_expected_bytes\matches(printed expected bytes)
++            printed :@char ParserSetCheck\source_size_to_ref_char\printed(source size)
++            if: printed = 0
++                return: 0
++            if: Memory\text\measure(printed) = 15U && Memory\left_right_count\compare(printed "NOT WRITTEN YET" 15U) = 0
+                 Memory\address\free(printed)
+-                return: result
++                return: 2
++            result :int ParserSetCheck\printed_expected_bytes\matches(printed expected bytes)
++            Memory\address\free(printed)
++            return: result
+     ---
+-    source_size_first_each_to_ref_char:
++    source_size_to_ref_char:
+         source :@char
+-        size_t: size first each
++        size :size_t
+         return: @char
+-        # The tree or refusal of a reading whose parts hold first bytes, then each bytes (0: the rest at once). A reading
+-        # has an arena of its own, so that none searches the names the others left.
++        # The tree or refusal of a reading. A reading has an arena of its own, so that none searches the names the others left.
+         printed:
+             own :@KernelArena Arena\chunk_size\create(4096U)
+             if: own = 0 || Types\arena_to_int\start(own) != 0
+@@ -303,7 +291,7 @@ ParserSetCheck:
                      out[15] := 0
              else:
                  out := ParserStreamCheck\arena_document_comments\rendered(own document 0)
@@ -6508,7 +6660,7 @@ index 04a3f20..2e732b7 100644
              Arena\arena\release(own)
              return: out
      ---
-@@ -350,88 +350,54 @@ ParserSetCheck:
+@@ -350,88 +338,66 @@ ParserSetCheck:
                  return: 71
              if: text_expected\differs("f(())\n" "structure fields=1\n  frame head=\"f\" body=structure fields=1\n    structure fields=0\n") != 0
                  return: 72
@@ -6553,13 +6705,17 @@ index 04a3f20..2e732b7 100644
                  return: 77
              # .(E) is a field of its own, the Frame ".", whatever follows it
 -            if: text_expected\differs("x: a .(2)+ b\n" "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"a\"\n    frame head=\".\" body=structure fields=1\n      atom \"2\"\n    atom \"+\"\n    atom \"b\"\n") != 0
--                return: 38
++            if: text_expected\differs("x: a .(2)+ b\n" "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\".\" body=structure fields=2\n      structure fields=1\n        atom \"2\"\n      frame head=\"+\" body=structure fields=2\n        atom \"a\"\n        atom \"b\"\n") != 0
+                 return: 38
 -            if: text_expected\differs("x: a .(2) + b\n" "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"a\"\n    frame head=\".\" body=structure fields=1\n      atom \"2\"\n    atom \"+\"\n    atom \"b\"\n") != 0
--                return: 39
++            if: text_expected\differs("x: a .(2) + b\n" "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\".\" body=structure fields=2\n      structure fields=1\n        atom \"2\"\n      frame head=\"+\" body=structure fields=2\n        atom \"a\"\n        atom \"b\"\n") != 0
+                 return: 39
 -            if: text_expected\differs("x: a .(2)+ b, c\n" "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    structure fields=4\n      atom \"a\"\n      frame head=\".\" body=structure fields=1\n        atom \"2\"\n      atom \"+\"\n      atom \"b\"\n    atom \"c\"\n") != 0
--                return: 40
++            if: text_expected\differs("x: a .(2)+ b, c\n" "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    frame head=\".\" body=structure fields=2\n      structure fields=1\n        atom \"2\"\n      frame head=\"+\" body=structure fields=2\n        atom \"a\"\n        atom \"b\"\n    atom \"c\"\n") != 0
+                 return: 40
 -            if: text_expected\differs(".(d)f(a)\n" "structure fields=2\n  frame head=\".\" body=structure fields=1\n    atom \"d\"\n  frame head=\"f\" body=structure fields=1\n    atom \"a\"\n") != 0
--                return: 41
++            if: text_expected\differs(".(d)f(a)\n" "structure fields=1\n  frame head=\".\" body=structure fields=2\n    structure fields=1\n      atom \"d\"\n    frame head=\"f\" body=structure fields=1\n      atom \"a\"\n") != 0
+                 return: 41
 -            if: text_expected\differs(".(d)f: a\n" "structure fields=2\n  frame head=\".\" body=structure fields=1\n    atom \"d\"\n  frame head=\"f\" body=structure fields=1\n    atom \"a\"\n") != 0
 -                return: 42
 -            if: text_expected\differs(".(1)[i]\n" "structure fields=2\n  frame head=\".\" body=structure fields=1\n    atom \"1\"\n  Square structure fields=1\n    atom \"i\"\n") != 0
@@ -6584,12 +6740,13 @@ index 04a3f20..2e732b7 100644
                  return: 50
 -            if: text_expected\differs("x: 1(y)\n" "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"1\"\n    structure fields=1\n      atom \"y\"\n") != 0
 -                return: 51
--            if: text_expected\differs("x : y\n" "structure fields=3\n  atom \"x\"\n  atom \":\"\n  atom \"y\"\n") != 0
--                return: 52
+             if: text_expected\differs("x : y\n" "structure fields=3\n  atom \"x\"\n  atom \":\"\n  atom \"y\"\n") != 0
+                 return: 52
 -            if: text_expected\differs("a .(0): f()\n" "structure fields=4\n  atom \"a\"\n  frame head=\".\" body=structure fields=1\n    atom \"0\"\n  atom \":\"\n  frame head=\"f\" body=structure fields=0\n") != 0
 -                return: 53
 -            if: text_expected\differs("f(a, -1:2)\n" "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    structure fields=4\n      atom \"-\"\n      atom \"1\"\n      atom \":\"\n      atom \"2\"\n") != 0
--                return: 54
++            if: text_expected\differs("f(a, -1:2)\n" "structure fields=1\n  frame head=\"f\" body=structure fields=4\n    atom \"a\"\n    atom \"-1\"\n    atom \":\"\n    atom \"2\"\n") != 0
+                 return: 54
              # LMX_grammar 5.7, the second column: a square that names an operation and stands between operands is the operation [*](A, B), read by the Reader in one pass
              if: text_reader_expected\differs("A [*] B\n" "structure fields=1\n  frame head=\"[*]\" body=structure fields=2\n    atom \"A\"\n    atom \"B\"\n") != 0
                  return: 55
@@ -6657,10 +6814,21 @@ index 04a3f20..2e732b7 100644
 +                Document\document\close(document)
                  return: out
 diff --git a/lmx-dev/kernel-3/tests/parser_stream.lm2 b/lmx-dev/kernel-3/tests/parser_stream.lm2
-index 7604c42..1b31305 100644
+index 7604c42..77c46e6 100644
 --- a/lmx-dev/kernel-3/tests/parser_stream.lm2
 +++ b/lmx-dev/kernel-3/tests/parser_stream.lm2
-@@ -161,7 +161,7 @@ ParserStreamCheck:
+@@ -1,9 +1,7 @@
+ include: "<stddef.h>"
+ 
+ # The cases of parser-stream-reference.txt (lmx-dev/redesign/sonnet/parser-port/parser_stream_samples.py) are read whole by the Reader, and each
+-# reading prints as the former P0 printed the tree, or as its refusal. Then files of the repository. The split readings of the stream (byte by byte,
+-# by sevens, in two parts) and the places where a reading waits are not run here: the Reader reads a source whole (docs/spec/LMX_grammar names a
+-# reading in portions in row 12 of its checks: the author is asked). The numbers of dot_numbers keep the name they are written with: the name of a
++# reading prints as the former P0 printed the tree, or as its refusal. Then files of the repository. The numbers of dot_numbers keep the name they are written with: the name of a
+ # free numeric atom is its full spelling (html/LMX_semantics.en.md:199), so the reference holds .5, .5e3 and .713e12 as the source writes them.
+ ParserStreamCheck:
+     import: @layout
+@@ -161,7 +159,7 @@ ParserStreamCheck:
                      return: 5
                  code :int document\code
                  printed :@char ParserStreamCheck\arena_document_comments\rendered(own document comments)
@@ -6669,7 +6837,16 @@ index 7604c42..1b31305 100644
                  Arena\arena\release(own)
                  if: printed = 0
                      return: 6
-@@ -246,7 +246,7 @@ ParserStreamCheck:
+@@ -235,7 +233,7 @@ ParserStreamCheck:
+         arena :@KernelArena
+         root :@char
+         return: int
+-        # a file of the repository, a file that is absent, and a file longer than one part: each read by the Reader from its text
++        # a file of the repository, a file that is absent, and a long file: each read by the Reader from its text
+         files:
+             size_t: fence_size := 0U
+             fence_text :@char TestFile\root_path_out_count\read(root "tests/parser/current/standalone_fence.lmx" @fence_size)
+@@ -246,7 +244,7 @@ ParserStreamCheck:
              if: fence = 0 || fence\code != 0 || length(fence\root) != 0U
                  result := 81
              if: fence != 0
@@ -6678,7 +6855,7 @@ index 7604c42..1b31305 100644
              Memory\address\free(fence_text)
              if: result != 0
                  return: result
-@@ -263,6 +263,6 @@ ParserStreamCheck:
+@@ -263,6 +261,6 @@ ParserStreamCheck:
              if: parted != 0 && parted\code = 0 && length(parted\root) = 600U && parted\source_length = 5400U
                  result := 0
              if: parted != 0
@@ -6687,10 +6864,10 @@ index 7604c42..1b31305 100644
              Memory\address\free(long_text)
              return: result
 diff --git a/lmx-dev/kernel-3/tests/printer.lm2 b/lmx-dev/kernel-3/tests/printer.lm2
-index 1a87b9f..de1e075 100644
+index 48175e2..f93ab3f 100644
 --- a/lmx-dev/kernel-3/tests/printer.lm2
 +++ b/lmx-dev/kernel-3/tests/printer.lm2
-@@ -401,7 +401,7 @@ PrinterCheck:
+@@ -494,7 +494,7 @@ PrinterCheck:
              root :@KernelLmx 0
              if: first\code = 0
                  root := first\root
@@ -6699,7 +6876,7 @@ index 1a87b9f..de1e075 100644
              if: root = 0
                  return: 0
              if: Builder\arena_root\graph(arena root) != 0
-@@ -459,9 +459,9 @@ PrinterCheck:
+@@ -552,9 +552,9 @@ PrinterCheck:
                  if: Pair\arena_int_int_size_size\kind(census code 8U 32U) != 0
                      Platform\text_code\line("  the Reader refuses a source, code" code)
                      Platform\path_line_text_detail\report(label line message "")
@@ -6711,7 +6888,7 @@ index 1a87b9f..de1e075 100644
              if: Builder\arena_root\graph(arena graph) != 0
                  Platform\text\line(label)
                  Platform\text\line("refused by the Builder")
-@@ -505,9 +505,9 @@ PrinterCheck:
+@@ -598,9 +598,9 @@ PrinterCheck:
                      Platform\path_line_text_detail\report(label line message "")
                      Platform\text\line("the source:")
                      Platform\text_count\line(source count)
@@ -6775,10 +6952,21 @@ index 2671304..6d57a59 100644
              at := at + 1U
          return: 0
 diff --git a/lmx-dev/kernel-3/tests/reader_check.lm2 b/lmx-dev/kernel-3/tests/reader_check.lm2
-index f13c261..40b105d 100644
+index 006438f..5550723 100644
 --- a/lmx-dev/kernel-3/tests/reader_check.lm2
 +++ b/lmx-dev/kernel-3/tests/reader_check.lm2
-@@ -273,7 +273,7 @@ ReaderCheck:
+@@ -3,9 +3,7 @@ include: "<stddef.h>"
+ # The new reader against the references of the old one (dev/k3-frames/sonnet/ONE-PASS-DESIGN-1216.md, 10.5). Each case of parser-set-reference.txt and of
+ # parser-stream-reference.txt is read WHOLE by Reader, built and printed as the old one is (ParserStreamCheck rendered: the clean graph, with the comments where the case asks
+ # for them, or `REFUSED code line:column message`). A form the reader does not write yet answers code 99 and is counted; a record it reads as the reference says (a tree
+-# exactly, a refusal by its code and place) is counted equal; any other is wrong, printed, and the gate is `wrong = 0` in both files. The cases that wait at a place of a
+-# source read in parts (mode 2 of the set) are not read: the text is read whole. The output layer (parser-output-reference.txt) is the calls the old parser makes, not a
+-# reading of text: the new reader has none, and what it writes is checked through the same printer.
++# exactly, a refusal by its code and place) is counted equal; any other is wrong, printed, and the gate is `wrong = 0` in both files.
+ # A free numeral is named by its spelling (html/LMX_semantics.en.md:199), so the eight records of parser-set-reference.txt that held the canonical digits
+ # (128, 129, 801, 802, 804, 805, 806, 917: `0.5`, `10.0`, `21.3`, `12.5`, `500.0`) now hold `.5`, `10.00`, `21.30`, `12.50`, `.5e3` as the sources write them.
+ # tests/not-compared.txt (beside the references) lists the records that are not compared: `set record path` for parser-set-reference.txt and
+@@ -369,7 +367,7 @@ ReaderCheck:
              if: document\code = 99
                  # the cause of every record that waits is told, one line each: the table of what to write next
                  Platform\text_code\line(document\message 99)
@@ -6787,7 +6975,7 @@ index f13c261..40b105d 100644
                  Arena\arena\release(own)
                  return: 1
              printed :@char 0
-@@ -334,7 +334,7 @@ ReaderCheck:
+@@ -402,7 +400,7 @@ ReaderCheck:
                      Platform\text\line(printed)
              if: printed != 0
                  Memory\address\free(printed)
@@ -6924,7 +7112,7 @@ index 4e43f85..4638543 100644
          expression) echo "operations operand static" ;;
          binding) echo "modifiers" ;;
 diff --git a/tools/lmx_dev/acceptance_cases.tsv b/tools/lmx_dev/acceptance_cases.tsv
-index da2ae1b..f2137b0 100644
+index c3c491f..2cb0f7a 100644
 --- a/tools/lmx_dev/acceptance_cases.tsv
 +++ b/tools/lmx_dev/acceptance_cases.tsv
 @@ -7,10 +7,8 @@ names	names.lm2	NamesCheck\run	0

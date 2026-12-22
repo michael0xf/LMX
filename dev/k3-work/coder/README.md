@@ -1,5 +1,15 @@
 # coder: my folder of the new order (the author, 20 December 2026)
 
+**Coder, 22 December, 07:30: the cut of the former parser, released by the author's word; the gate's row 6.**
+`patches/p0-cut.patch` (`git apply`; `patches/p0-cut.py` with `p0-cut-table.json` makes it again on a later main):
+8 methods of P0 stay as the group `Document`; `fields.lm2`, `parser.lm2`, 57 methods of `scan.lm2`, 11 records of
+`layout.lm2` and two of its fields, `p0_colon`, `parser_output` leave; nothing speaks of portions any more; row 12 of the
+grammar's checks in both editions. Generations equal, acceptance 84 of 85 (1 not applicable). 12 forms of `parser_set`
+that the former parser read and the Reader does not read alike leave with it: `p0-cut-forms-the-reader-lacks.md`.
+Gate (not in the patch): `kernel-3/tests/form_gate.lm2`, `form-gate-judged.tsv`, `tools/lmx_dev/form_gate_wsl.sh`: a table
+is a finding only where an index is not bounded by the form, then «to be judged», the judgement beside with its reason;
+no extent is asked of a test; `places.lm2` renames `minus\sub` (row 1 asks no frame named sub).
+
 **Coder, 22 December, 06:40: a place declared without a value is read as nothing and never written** (fable_pc,
 WALK-NOTES section 13; LMX_semantics :125, :2287). `kernel/records.lm2`: the fill of a left-out input takes nothing from
 a record of no bytes. `kernel/walk.lm2`: a store by path into such a place (`:=`, the compound ones, `++`, `--`, a

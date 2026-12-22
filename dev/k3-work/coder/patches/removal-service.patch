@@ -1541,7 +1541,7 @@ index 42c9130..195e5b2 100644
              op = config.get("operations", {}).get(operation)
              if op is None or op.get("unavailable"):
 diff --git a/tools/lmx_dev/server.py b/tools/lmx_dev/server.py
-index 305227a..daf91c6 100644
+index d6d4d2f..daf91c6 100644
 --- a/tools/lmx_dev/server.py
 +++ b/tools/lmx_dev/server.py
 @@ -1,4 +1,4 @@
@@ -1554,7 +1554,7 @@ index 305227a..daf91c6 100644
          and a program file of one root line `entry()`, or the file itself when it has root code and no entry is
          given. Exit 0 passed (translate keeps the C); 9 refused by the parser with places; 11 notTranslated,
          with the note's name and place (a rule's refusal or a form not written yet, the note does not say
--        which: neither passed nor refused); anything else notRun with the tool's line. No entry is guessed, and a pass is not runtime admission. closure="python-bootstrap"
+-        which: neither passed nor refused); anything else notRun with the tool's line. No entry is guessed, and a pass is not full semantic or runtime admission. closure="python-bootstrap"
 -        still asks the temporary bootstrap (with its bootstrap-check.json) until it leaves. This source-only
 -        route shares the machine lock and leaves the legacy permit unchanged.
 +        which: neither passed nor refused); anything else notRun with the tool's line. No entry is guessed, and a pass is not full semantic or runtime admission. This source-only route shares the machine
@@ -4254,7 +4254,7 @@ index 2755aee..e88ac10 100644
          with patch("tools.lmx_dev.server_state.subprocess.run", wraps=subprocess.run) as run:
              self.assertEqual(len(server_state.revision(self.root) or ""), 40)
 diff --git a/tools/lmx_dev/tests/test_tool_checks.py b/tools/lmx_dev/tests/test_tool_checks.py
-index abdca14..77b9298 100644
+index 74f185e..cc11d0b 100644
 --- a/tools/lmx_dev/tests/test_tool_checks.py
 +++ b/tools/lmx_dev/tests/test_tool_checks.py
 @@ -2,13 +2,16 @@
@@ -4284,7 +4284,7 @@ index abdca14..77b9298 100644
          self.assertFalse(tool_checks.selected(self.root, "check:syntax", file, ""))
          self.assertFalse(tool_checks.selected(self.root, "check:static", "elsewhere/x.lm2", ""))
  
-@@ -82,6 +85,54 @@ class ToolCase(unittest.TestCase):
+@@ -83,6 +86,54 @@ class ToolCase(unittest.TestCase):
          silent = self.answer(0, written=False, script_exit=2)
          self.assertEqual((silent["execution"], silent["result"]), ("protocolError", "indeterminate"))
  
@@ -4355,13 +4355,13 @@ index 5761551..dbb5a56 100644
          (target / "catalogue.json").write_text(json.dumps({"documents": {"rule.md": "normative"},
                   "rules": [{"id": "rule", "source": "rule.md#rule"}]}))
 diff --git a/tools/lmx_dev/tool_checks.py b/tools/lmx_dev/tool_checks.py
-index 458f12d..37560dc 100644
+index d5cedb1..fe99f62 100644
 --- a/tools/lmx_dev/tool_checks.py
 +++ b/tools/lmx_dev/tool_checks.py
 @@ -7,7 +7,6 @@ tool is the seed's (tool_check_wsl.sh). The verdict is the tool's exit, never th
- refused (file and line; a form the Reader does not write yet is unavailable, not a refusal); 11 is notTranslated, with the note's
- name and its place: the translator does not take the text, and its note does not say whether a rule refuses it or the form is not
- written yet (a returned local is legal and still 11); every other exit is notRun with the tool's own line.
+ refused (file and line; a form the Reader does not write yet is unavailable, not a refusal); 11 is refused, with the rule in words
+ and its place; 15 is notTranslated, with the note's name and its place: a form that this kernel does not translate yet (a returned
+ local is legal and still 15); every other exit is notRun with the tool's own line.
 -The temporary Python bootstrap stays reachable by closure="python-bootstrap" until it leaves.
  """
  from __future__ import annotations

@@ -253,6 +253,17 @@ Printer:
             if: at != 0U && state\out[at - 1U] != '\n'
                 newline()
             ---
+        # a line of its own at the margin (column is 0), where a fence stands: what indent the current one holds goes
+        margin:
+            end :size_t state\used
+            while: end != 0U && state\out[end - 1U] = ' '
+                end := end - 1U
+            if: end = 0U || state\out[end - 1U] = '\n'
+                state\used := end
+                state\broken := 0
+                state\column := column
+                return
+            newline()
         # a new line indented to column; none before the first line
         newline:
             state\broken := 0
@@ -519,10 +530,26 @@ Printer:
                 stars :size_t 3U
                 while: stars < 80U && Printer\bytes_count_stars\written(bytes count stars) != 0
                     stars := stars + 1U
-                Printer\state_column\fresh(state column)
+                # the fence stands at column zero (LMX_grammar 2.7: «A pure column-zero line of N asterisks»)
+                Printer\state_column\margin(state 0U)
                 Printer\state_char_count\repeat(state '*' stars)
                 Printer\state_word\write(state "\n")
-                Printer\state_bytes_count\write(state bytes count)
+                # a word of asterisks longer than the fence is written with one more, which reading takes away again (2.7: «A word of M asterisks, where M > N, loses one
+                # character»)
+                size_t: from := 0U, k := 0U
+                while: k < count
+                    if: bytes[k] = '*' && (k = 0U || bytes[k - 1U] = ' ' || bytes[k - 1U] = '\t' || bytes[k - 1U] = '\n')
+                        run :size_t 0U
+                        while: k + run < count && bytes[k + run] = '*'
+                            run := run + 1U
+                        if: run > stars && (k + run = count || bytes[k + run] = ' ' || bytes[k + run] = '\t' || bytes[k + run] = '\n')
+                            Printer\state_bytes_count\write(state bytes + from k - from)
+                            Printer\state_word\write(state "*")
+                            from := k
+                        k := k + run
+                        continue
+                    k := k + 1U
+                Printer\state_bytes_count\write(state bytes + from count - from)
                 Printer\state_word\write(state "\n")
                 Printer\state_char_count\repeat(state '*' stars)
             # the comment ends its line: the next token starts a new line at column, so the column of the line is that one now,

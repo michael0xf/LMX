@@ -1,0 +1,54 @@
+# The probe of helper (21 December): the Reader's graph of three sources read one after another in one arena, each printed by
+# GraphDump on stdout, the exit the mask of the sources whose root does not hold the count of the flat reading (`x := 12`: 3,
+# `1 + 2 + 3`: 5, `y := 5`: 3). A source alone in a fresh arena is the first one. Run on main and on a tree; compare the output.
+NumeralOpProbe:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 2
+        one_mask :int NumeralOpProbe\arena_one\first(arena)
+        two_mask :int NumeralOpProbe\arena_one\second(arena)
+        three_mask :int NumeralOpProbe\arena_one\third(arena)
+        return: one_mask + 2 * two_mask + 4 * three_mask
+    ---
+    arena_one:
+        arena :@KernelArena
+        return: int
+        first:
+            text :@char "x := 12"
+            document :@P0Document Reader\arena_source_count\read(arena text Memory\text\measure(text))
+            if: document = 0 || document\code != 0
+                return: 1
+            root :@KernelLmx document\root
+            if: Builder\arena_root\graph(arena root) != 0
+                Platform\text\line("builder refused")
+            shown :@char GraphDump\arena_structure\print(arena root)
+            Platform\text\line(shown)
+            return: (cast: (int) (length(root) != 3U))
+        ---
+        second:
+            text :@char "1 + 2 + 3"
+            document :@P0Document Reader\arena_source_count\read(arena text Memory\text\measure(text))
+            if: document = 0 || document\code != 0
+                return: 1
+            root :@KernelLmx document\root
+            if: Builder\arena_root\graph(arena root) != 0
+                Platform\text\line("builder refused")
+            shown :@char GraphDump\arena_structure\print(arena root)
+            Platform\text\line(shown)
+            return: (cast: (int) (length(root) != 5U))
+        ---
+        third:
+            text :@char "y := 5"
+            document :@P0Document Reader\arena_source_count\read(arena text Memory\text\measure(text))
+            if: document = 0 || document\code != 0
+                return: 1
+            root :@KernelLmx document\root
+            if: Builder\arena_root\graph(arena root) != 0
+                Platform\text\line("builder refused")
+            shown :@char GraphDump\arena_structure\print(arena root)
+            Platform\text\line(shown)
+            return: (cast: (int) (length(root) != 3U))
+    ---

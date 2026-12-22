@@ -110,7 +110,6 @@ refused_wrong_arity	refused_wrong_arity.lm2	RefusedArity\run	refused:11	more act
 pointer_field_initial	pointer_field_initial.lm2	PointerFieldInitial\run	refused:15	a reference as the initial value of a graph place is not written
 computed_field	computed_field.lm2	ComputedField\run	refused:15	a computed field of the graph is not read as a value
 folded_field	folded_field.lm2	FoldedField\run	0	an expression of literals is folded in the graph
-pointer_field_zero	pointer_field_zero.lm2	PointerFieldZero\run	refused:15	a graph place :@Model holds no value yet
 refused_eq	refused_eq.lm2	RefusedEq\run	refused:9	a == is not an LMX operation: the Reader refuses it (html/LMX_semantics.en.md:517); refused on 0b4387cf2
 view_slots	view_slots.lm2	ViewSlots\run	0	a view of slots replaces an address
 view_refused	view_refused.lm2	ViewRefused\run	refused:15	a view of a number is not written
@@ -124,7 +123,6 @@ refused_split_head_b	refused_split_head_b.lm2	RefusedSplitHeadB\run	refused:11	a
 executor_close_deferred	executor.lm2	ExecutorCheck\watchdog\run	0	the close deferred by the watcher, its retry and one release
 fold_random_gen	fold_random_gen.lm2	FoldRandomGen\run	0	the generator prints tests/fold_random.lm2 (seed 88172645463325252, 60 valid pairs, four forms each; the undefined family: 7 bare numbers exact, 8 operations kept)
 fold_random	fold_random.lm2	FoldRandomCheck\run	0	the committed output of fold_random_gen: the valid pairs in four forms (LB, LU, EU, EB) with unary minus; bare numbers beyond int give their exact values (LMX_semantics :181); operations with a chosen TYPE or beyond 2^64 - 1 stay operations (:190)
-conditional	conditional.lm2	Conditional\run	0	the conditional over variables
-local_array_init	local_array_init.lm2	LocalArrayInit\run	0	the initializer of a local Array
-postfix_update	postfix_update.lm2	PostfixUpdate\run	0	the postfix and prefix steps
-refused_structure_zeros	refused_structure_zeros.lm2	RefusedStructureZeros\run	refused:15	numbers for an Array of Structures are not written
+pointer_field	pointer_field.lm2	PointerField\run	0	a graph field :@Model 0 holds its record
+pointer_field_other	pointer_field_other.lm2	PointerFieldOther\run	refused:15	a store of another layout is not written
+pointer_field_zero	pointer_field_zero.lm2	PointerFieldZero\run	0	a graph field :@Model 0 is read as a null pointer

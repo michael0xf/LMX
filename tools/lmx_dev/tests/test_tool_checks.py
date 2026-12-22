@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from tools.lmx_dev import incidents, tool_checks
+from tools.lmx_dev import incidents, slots, tool_checks
 from tools.lmx_dev.runner import Runner
 from tools.lmx_dev.tests.test_native_syntax import write
 
@@ -25,6 +25,12 @@ class ToolCase(unittest.TestCase):
             write(self.root, name, "script\n")
         self.runner = Runner(self.root, self.root / "no-config.json")
         self.calls = []
+        # the slot of a run asks the machine for its free memory: the test hands it a memory of its own, or a busy
+        # machine would fail it with nothing said of the code
+        admit = slots.admit
+        patch = mock.patch.object(slots, "admit", lambda *args, **named: admit(*args, **{**named, "memory": lambda: 64000}))
+        patch.start()
+        self.addCleanup(patch.stop)
 
     def answer(self, tool_exit, said="", script_exit=0, written=True, operation="check:static", log=""):
         def execute(argv, cwd, env, output, timeout, cancel, floor=0, observe=None):

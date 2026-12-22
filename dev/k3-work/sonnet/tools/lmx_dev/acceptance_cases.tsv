@@ -155,3 +155,4 @@ routed_places	routed_places.lm2	RoutedPlaces\run	0	routes at return, assignment 
 refused_return_route	refused_return_route.lm2	RefusedReturnRoute\run	refused:11	no route from int to a pointer
 refused_assign_route	refused_assign_route.lm2	RefusedAssignRoute\run	refused:11	no route from int to a pointer
 refused_initial_route	refused_initial_route.lm2	RefusedInitialRoute\run	refused:11	no route from int to a pointer
+data_rows	data_rows.lm2	DataRows\run	0	rows of literals are data, not statements

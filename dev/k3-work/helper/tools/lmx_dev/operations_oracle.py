@@ -203,13 +203,36 @@ def make_binary(op, left, right):
     return node
 
 
+def is_question(node):
+    return node.kind == 'atom' and node.text == '?'
+
+
+def is_colon(node):
+    return node.kind == 'atom' and node.text == ':'
+
+
 def parse_expr(tokens, i, minprec):
     left, i = operand(tokens, i)
-    while i < len(tokens) and is_binary(tokens[i]) and BINARY[tokens[i].text][0] >= minprec:
-        op = tokens[i].text
-        prec, assoc, _ = BINARY[op]
-        right, i = parse_expr(tokens, i + 1, prec if assoc == 'right' else prec + 1)
-        left = make_binary(op, left, right)
+    while i < len(tokens):
+        tok = tokens[i]
+        if is_question(tok):
+            # the conditional form (LMX_grammar 3.5, html/LMX_grammar.en.md:771-785): one Structure of three operands, the
+            # condition and the two branches; its priority is the C conditional's (20, right-assoc) under the operators above
+            if minprec > 20:
+                break
+            mid, j = parse_expr(tokens, i + 1, 0)
+            if j >= len(tokens) or not is_colon(tokens[j]):
+                raise Unsupported('a ? without its separate colon (LMX_grammar 3.5)')
+            right, i = parse_expr(tokens, j + 1, 20)
+            left = Node('frame', '?:', children=[left, mid, right])
+            continue
+        if is_binary(tok) and BINARY[tok.text][0] >= minprec:
+            op = tok.text
+            prec, assoc, _ = BINARY[op]
+            right, i = parse_expr(tokens, i + 1, prec if assoc == 'right' else prec + 1)
+            left = make_binary(op, left, right)
+            continue
+        break
     return left, i
 
 
@@ -228,12 +251,15 @@ def process(node, root=False):
     # a pointer sign glued to its name is the unary or postfix operation it spells (step 2): `@y`, `p@`
     node.children = [glued_pointer(c.text) if c.kind == 'atom' and is_glued_unary(c.text) else c for c in node.children]
     node.children = [process(c) if c.kind in ('struct', 'frame') else c for c in node.children]
+    if node.kind == 'frame' and node.text.endswith('[') and any(is_sign(c) for c in node.children):
+        raise Unsupported('an index square with a sign: whether the names denote an index, a slice or an operation decides (LMX_grammar 5.5)')
     if any(is_sign(c) for c in node.children):
-        if node.tag is not None:
-            raise Unsupported('a sign inside a %s group (step 3)' % node.tag.strip())
+        # a square group bounds its own region and the usual rules apply inside it (LMX_grammar 5.1); a MIX group is not judged
+        if node.tag == 'MIX ':
+            raise Unsupported('a sign inside a MIX group: not in steps 1-3')
         for c in node.children:
-            if is_sign(c) and c.text not in BINARY and c.text not in UNARY:
-                raise Unsupported('the sign %r is not in step 1 or 2' % c.text)
+            if is_sign(c) and c.text not in BINARY and c.text not in UNARY and c.text not in ('?', ':'):
+                raise Unsupported('the sign %r is not in steps 1-3' % c.text)
         node.children = group_values(node.children)
     if (root or node.kind == 'frame') and node.tag is None:
         # html/LMX_grammar.en.md:412: a comma ends the expression; a segment whose fields group into one field is that field
@@ -420,6 +446,10 @@ def judge(expected, read, source=None, refusal=None):
                 node.hint = kind
         if any(getattr(a, 'hint', '') == 'glued' for a in atoms):
             return 'differ', 'the Reader reads a sign glued to its operand, an error by LMX_grammar 3.2 (x:=5, a-b)', None
+    if any(is_question(n) for n in preorder(tree)) and source is not None:
+        for m in re.finditer(r'[?]|:(?![=:])', source):
+            if sign_kind(source, m) != 'binary':
+                return 'cannot judge', 'a ? or a colon glued to its operand in the source: the Frame form of 3.5 (positions needed)', None
     SEPS = separators(source)
     try:
         grouped = process(tree, root=True)

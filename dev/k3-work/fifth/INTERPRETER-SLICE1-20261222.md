@@ -13,15 +13,18 @@ form the call frame.» `S:` 330: «Each call owns its declared input places and 
   A place is a `{type value}` record, the same as in the graph. No frame format, no side table, no pass before the walk.
 - Filling a formal (`S:` 1165-1171): the actual; else the value of an active lexical frame; else the declared source in
   the graph, evaluated in this frame when the value is needed. **D**: the frame's parent is the frame of the lexically
-  enclosing activation, so a name is looked up outwards by the chain that exists. The graph is never written by a call.
+  enclosing owner, carried by the call, or 0 where that owner has no active one (then the declared source in the graph). It is never found by going up
+  the callers (`S:` 1169). A call never writes the graph. A declaration reached again in the same activation fills the same place.
 - A name is found by the identity of its interned name among the places. **D**: linear, as the graph does; the JVM's
-  fixed slots are not a check, so they are no matter of this slice.
+  fixed slots are not a check, so they are no matter of this slice. The place of a name does not change while a method runs, so later the walk may
+  keep the index in the frame, never in the graph.
 
 ## B. A call, interpreter to interpreter
 
-Actuals are evaluated left to right in the caller's frame into value records; the callee's frame opens and takes them; its
+The actuals are obtained in the caller's frame before the call, in no order that the page or a test leans on (the demand by role of `S:` 661 is a
+later slice); the callee's frame opens and takes them; its
 CODE is walked; `return:` puts one value record into the caller's buffer and ends the walk of that method. The frame is
-then simply left: the collector at `endturn` owns it. **D**: a call depth bound with a refusal (the JVM has one); a
+then simply left: the collector at `endturn` owns it. The only check on depth is «the end of the stack or memory» (`S:` 1437), measured by the Thread's own limits, with no number of ours; a
 loop of calls grows the arena until the turn ends, which slice 1 accepts and says.
 
 ## C. One walk, and no second list of forms
@@ -35,11 +38,12 @@ A cell of CODE is a declaration, an operation, a statement word (`if else while 
 - Values: record to value as the fold reads it; a computed value lives on the C stack; `:=` writes the bytes of the place,
   keeping the low bits. No allocation per operation.
 - Checks, at the operation and on its own operands: no value (`/ 0`, a shift count), the call depth; with pointers, the
-  write wrapper of `S:` 1445. Nothing else. A form not covered is told by name, as the walk does.
+  write wrapper of `S:` 1445, a read of a local place with no value yet, and the TYPEs of the operands (`S:` 1436-1437). Nothing else. A form not covered is told by name, as the walk does.
 
 ## D. The Thread, its start and the Message
 
-- The tool generates the C first (`S:` 1443: the `test` phase follows L1/C generation and precedes machine compilation).
+- The C, the program's text and the imprint are all written before the graph is given away: a test may write the graph through a path, so nothing of
+  the product is made from it afterwards. The tool generates the C first (`S:` 1443: the `test` phase follows L1/C generation and precedes machine compilation).
   **D**: so the tool has no further use of the graph, and hands it to the interpreter with its arena, as the parser's
   reply hands over its donor arena. Ownership moves; nothing is shared, nothing is copied, and nothing comes back.
 - The tool creates the interpreter as a child Thread (the shape of `parser_service.lm2`), sends the Message with the
@@ -56,8 +60,12 @@ A cell of CODE is a declaration, an operation, a statement word (`if else while 
    stops the build with the name.
 3. `while`, `else`, `:=`, the rest of the signs, pointers; random methods by both roads.
 
-## One question
+## Which tests run (fable_pc's answer)
 
-`S:` 1468: «A stored `test:` form remains data. It runs for the corresponding `satisfies` check or in the build-test
-phase.» **D**: the build-test phase runs every `test:` form the program holds, in source order, and each is «required».
-If some form is meant to be optional, how is it written?
+Not every stored `test:`: a test belongs to a Consumer (`S:` 1466), and the build runs those that admit a call being compiled (`S:` 1428, 3796-3798). The
+translator's walk meets each such association at the call it compiles and gives the tool the list (checking Structure, candidate), which the tool sends
+with the graph. «Multiple tests run in order. The first 0 stops the check; success requires every test to return 1» (`S:` 1466). A `test:` that no compiled
+call reaches is data.
+
+Settled (Opus, the same day): the phase runs the tests of the Consumers that admit a call being compiled, each once, in the order the walk meets them. Slice 1
+interprets every call: in this phase the program's own C is not compiled yet, so the native methods of `S:` 1443 are only those the tool itself carries.

@@ -1,0 +1,154 @@
+# case	test file	entry	expected exit	note
+# The cases of the acceptance by the tool (dev/k3-actors/fable/BOOTSTRAP-LEAVES-20261220.md, proof 5): the 72 programs of lmx-dev/bootstrap/check_kernel_draft.py CASES, one line each.
+# expected exit: the exit the native has (0 where nothing else); abort: the native ends by abort (the driver knows its platform's number); n/a: the case cannot run under TinyCC (the driver says so and counts it apart).
+base	base.lm2	DraftChecks\run	0	
+physical	physical.lm2	PhysicalCheck\run	0	
+names	names.lm2	NamesCheck\run	0	
+conversions	conversion_table.lm2	ConversionCheck\run	0	
+lexer	lexer.lm2	LexerCheck\run	0	
+literal_typed	literal_typed.lm2	LiteralTypedCheck\run	0	
+p0_right_tail	p0_right_tail.lm2	P0RightTailCheck\run	0	
+p0_square_terminal	p0_square_terminal.lm2	P0SquareTerminalCheck\run	0	
+builder_pair	builder_pair.lm2	BuilderPairCheck\run	0	
+parser_stream	parser_stream.lm2	ParserStreamCheck\run	0	
+parser_set	parser_set.lm2	ParserSetCheck\run	0	
+parser_service	parser_service.lm2	ParserServiceCheck\run	0	
+parser_parallel	parser_parallel.lm2	ParserParallel\run	0	
+printer	printer.lm2	PrinterCheck\run	0	
+parser_random	parser_random.lm2	ParserRandomCheck\run	0	
+static_rules	static_rules.lm2	StaticRulesCheck\run	0	
+graph_tables	graph_tables.lm2	GraphTablesCheck\run	0	
+arrays	arrays.lm2	ArrayCheck\run	0	
+array_commit	array_commit.lm2	ArrayCommitCheck\run	0	
+array_snapshot	array_snapshot.lm2	ArraySnapshotCheck\run	0	
+array_snapshot_reason	array_snapshot_reason.lm2	ArraySnapshotReasonCheck\run	0	
+array_snapshot_oom	array_snapshot_oom.lm2	ArraySnapshotOOMCheck\run	0	
+mark_byte	mark_byte.lm2	MarkByteCheck\run	0	
+places	places.lm2	PlacesCheck\run	0	
+places_context	places_context.lm2	PlacesContextCheck\run	0	
+places_graph	places_graph.lm2	PlacesGraphCheck\run	0	
+mail	mail.lm2	MailCheck\run	0	
+memory	memory.lm2	MemoryCheck\run	0	
+ownership	ownership.lm2	OwnershipCheck\run	0	
+name_identity	name_identity.lm2	NameIdentityCheck\run	0	
+names_index	names_index.lm2	NamesIndexCheck\run	0	
+child	child.lm2	ChildCheck\run	0	
+callback	callback.lm2	CallbackCheck\check\run	0	
+running_message	running_message.lm2	RunningMessageCheck\run	0	
+thread_leave	thread_leave.lm2	ThreadLeaveCheck\run	0	
+collect_current	collect_current.lm2	CollectCurrentCheck\run	0	
+forms	forms.lm2	FormsCheck\run	0	
+thread	thread.lm2	ThreadCheck\run	0	
+running	running.lm2	RunningCheck\run	0	
+executor	executor.lm2	ExecutorCheck\R0	0	
+watchdog_past	watchdog.lm2	WatchdogCheck\past\run	abort	SIGABRT: a deadline already past, never disarmed, aborts the process
+watchdog_deferred	watchdog.lm2	WatchdogCheck\deferred\run	0	a disarm before the watcher has left is deferred; the retry releases once
+executor_mail	executor_mail.lm2	ExecutorMailCheck\run	0	
+deadline_expiry	running.lm2	RunningCheck\expired	abort	SIGABRT: the close deadline aborts the process
+c_call_one_actual	c_call_one_actual.lm2	CDoorProbe\run	7	the probe returns 7 (one C door call)
+l1_graph	l1_graph.lm2	L1GraphCheck\run	0	
+l1_text	l1_text.lm2	L1TextCheck\run	0	
+l1_state	l1_state.lm2	L1StateCheck\run	0	
+l1_emit_expr	l1_emit_expr.lm2	L1EmitExprCheck\run	0	
+l1_emit_stmt	l1_emit_stmt.lm2	L1EmitStmtCheck\run	0	
+l1_emit_decl	l1_emit_decl.lm2	L1EmitDeclCheck\run	0	
+l1_emit_header	l1_emit_header.lm2	L1EmitHeaderCheck\run	0	
+l1_receivers	l1_receivers.lm2	L1ReceiversCheck\run	0	
+l1_emit_fn	l1_emit_fn.lm2	L1EmitFnCheck\run	0	
+l1_platform	l1_platform.lm2	L1PlatformCheck\run	0	
+l1_unit	l1_unit.lm2	L1UnitCheck\run	0	
+# the gates of the Reader, the fold and the walk, until 21 December translated by the bootstrap alone
+reader_check	reader_check.lm2	ReaderCheck\run	0	the Reader's graphs against the references; its last line `wrong N`
+kernel_lines	kernel_lines_check.lm2	KernelLinesCheck\run	0	every source of the kernel and the tests is read, none refused
+fold	fold.lm2	FoldCheck\run	0	
+l1_two_routes	l1_two_routes.lm2	L1TwoRoutes\run	0	
+definition_collision_check	definition_collision_check.lm2	DefinitionCollisionCheck\run	0	
+graph_tool_types	graph_tool_types.lm2	GraphToolTypes\check	0	
+walk_check	walk_check.lm2	WalkCheck\run	0	
+extents	extents.lm2	ExtentsCheck\run	0	
+graph_part	graph_part_cases.lm2	GraphPartCases\run	0	
+skip_read	skip_read.lm2	SkipRead\run	abort	a read of a skipped position ends aloud
+types_arenas	types_arenas.lm2	TypesArenas\run	0	
+test_in_data	test_in_data.lm2	CheckRefused\run	refused:15	a test: in the DATA of a called method is refused (CORE 0.7)
+test_uncalled	test_uncalled.lm2	CheckStored\run	0	a test: in a method nothing calls is stored data
+test_expression	test_expression.lm2	CheckExpression\run	refused:15	a test: with an expression beside its reference is still refused
+test_unreadable	test_unreadable.lm2	CheckUnreadable\run	refused:15	a test Frame that cannot be told from a check is said aloud
+test_data_group	test_data_group.lm2	CheckData\run	0	a group of data named test translates
+refused_two_values	refused_two_values.lm2	RefusedTwo\run	refused:11	a second value of a single declaration is refused
+refused_return_values	refused_return_values.lm2	RefusedReturn\run	refused:11	return: a b is refused
+refused_call_scalar	refused_call_scalar.lm2	RefusedCall\run	refused:11	a call of a scalar is refused
+refused_index_scalar	refused_index_scalar.lm2	RefusedIndex\run	refused:11	an index of a scalar is refused
+refused_type_names_nothing	refused_type_names_nothing.lm2	RefusedType\run	refused:11	a TYPE that nothing declares is refused
+named_through	named_through.lm2	NamedThrough\run	0	named actuals through a typed reference take the signature's positions
+deep_pointer	deep_pointer.lm2	DeepPointer\run	0	places of four and five pointer levels are read
+refused_no_right	refused_no_right.lm2	RefusedRight\run	refused:11	an operation without its right operand is refused
+refused_no_left	refused_no_left.lm2	RefusedLeft\run	refused:11	an operation without its left operand is refused
+stored_no_operand	stored_no_operand.lm2	StoredMissing\run	0	the same operation in a method nothing calls is data
+absent_places	absent_places.lm2	AbsentPlacesCheck\run	0	a left-out input takes nothing from a place with no value
+absent_store	absent_store.lm2	AbsentStore\run	refused:11	a store by path into a place without a value
+absent_step	absent_step.lm2	AbsentStep\run	refused:11	an increment of such a place
+c_words	c_words.lm2	CWords\run	0	names that are words of C99 get C names of the translator's own
+type_word_input	type_word_input.lm2	WordInput\run	refused:15	an input named as a system TYPE is not written yet
+shape_input	shape_input.lm2	ShapeInput\run	0	a pointer to a source Structure in a header is written
+refused_no_left_statement	refused_no_left_statement.lm2	RefusedStatement\run	refused:11	a statement without its left operand is refused
+shape_local	shape_local.lm2	ShapeLocal\run	refused:15	a local pointing to a source Structure through an alias is not written yet
+pair	pair.lm2	Pair\run	0	the text written by sys\toLmx reads back into an equal graph
+pointer_model	pointer_model.lm2	PointerModel\run	0	a pointer to a data Structure is read, written and passed
+pointer_other	pointer_other.lm2	PointerOther\run	refused:15	a target of another layout: not written yet
+disabled_places	disabled_places.lm2	DisabledPlaces\run	0	disabled Structures of every head are skipped
+occurrences	occurrences.lm2	Occurrences\run	0	a repeated field is selected by its occurrence
+refused_repeated_name	refused_repeated_name.lm2	RefusedRepeated\run	refused:11	an unindexed repeated name is refused
+doc_examples	doc_examples.lm2	DocExamplesCheck\run	0	every ```lmx block of html/LMX_grammar.en.md and html/LMX_semantics.en.md through the Reader
+counted_calls	counted_calls.lm2	CountedCalls\run	0	the occurrence chooses the method
+refused_repeated_call	refused_repeated_call.lm2	RefusedRepeatedCall\run	refused:11	an unindexed call of a repeated method is refused
+struct_occurrence	struct_occurrence.lm2	StructOccurrence\run	0	same-named fields by their occurrence
+numbers_pairs	numbers_pairs.lm2	NumbersPairsCheck\run	0	the bare number and its computation are one record or two, by their expectations (LMX_semantics :181; numbers.lm2:19-22)
+pointer_return	pointer_return.lm2	PointerReturn\run	0	a result @Model is a place of that requirement
+pointer_return_other	pointer_return_other.lm2	PointerReturnOther\run	refused:15	a return of another layout is not written
+pointer_return_field	pointer_return_field.lm2	PointerReturnField\run	refused:15	a field behind a returned pointer is not written
+refused_wrong_arity	refused_wrong_arity.lm2	RefusedArity\run	refused:11	more actuals than the method has inputs (html/LMX_semantics :2644)
+pointer_field_initial	pointer_field_initial.lm2	PointerFieldInitial\run	refused:15	a reference as the initial value of a graph place is not written
+computed_field	computed_field.lm2	ComputedField\run	refused:15	a computed field of the graph is not read as a value
+folded_field	folded_field.lm2	FoldedField\run	0	an expression of literals is folded in the graph
+refused_eq	refused_eq.lm2	RefusedEq\run	refused:9	a == is not an LMX operation: the Reader refuses it (html/LMX_semantics.en.md:517); refused on 0b4387cf2
+view_slots	view_slots.lm2	ViewSlots\run	0	a view of slots replaces an address
+view_refused	view_refused.lm2	ViewRefused\run	refused:15	a view of a number is not written
+os_branch_absent	os_branch_absent.lm2	OsBranchAbsent\check\main	refused:15	a called method under os: that the other branch lacks is not written yet
+os_branch_signature	os_branch_signature.lm2	OsBranchSignature\check\main	refused:15	branches of os: that declare different signatures are not written yet
+os_branch_other	os_branch_other.lm2	OsBranchOther\check\main	refused:15	a branch of os: that is neither win nor default is not passed over
+refused_static_incompatible	refused_static_incompatible.lm2	RefusedStatic\run	refused:11	an actual no route converts is refused
+routed_actuals	routed_actuals.lm2	RoutedActuals\run	0	actuals converted by routes
+refused_split_head	refused_split_head.lm2	RefusedSplitHead\run	refused:11	an Array TYPE split by a space is refused
+refused_split_head_b	refused_split_head_b.lm2	RefusedSplitHeadB\run	refused:11	an Array TYPE split by a space is refused
+executor_close_deferred	executor.lm2	ExecutorCheck\watchdog\run	0	the close deferred by the watcher, its retry and one release
+fold_random_gen	fold_random_gen.lm2	FoldRandomGen\run	0	the generator prints tests/fold_random.lm2 (seed 88172645463325252, 60 valid pairs, four forms each; the undefined family: 7 bare numbers exact, 8 operations kept)
+fold_random	fold_random.lm2	FoldRandomCheck\run	0	the committed output of fold_random_gen: the valid pairs in four forms (LB, LU, EU, EB) with unary minus; bare numbers beyond int give their exact values (LMX_semantics :181); operations with a chosen TYPE or beyond 2^64 - 1 stay operations (:190)
+float_midpoint	float_midpoint.lm2	FloatMidpointCheck\all\run	0	a float is rounded once: the middle of two floats is decided by the exact spelling
+conditional	conditional.lm2	Conditional\run	0	the conditional over variables
+local_array_init	local_array_init.lm2	LocalArrayInit\run	0	the initializer of a local Array
+postfix_update	postfix_update.lm2	PostfixUpdate\run	0	the postfix and prefix steps
+refused_structure_zeros	refused_structure_zeros.lm2	RefusedStructureZeros\run	refused:15	numbers for an Array of Structures are not written
+walk_random_gen	walk_random_gen.lm2	WalkRandomGen\run1	0	the generator of the three full walk tests (seeds 1 to 3, run1 to run3; run4 to run6 are the compatible variants)
+walk_random_s1	walk_random_s1.lm2	WalkRandomCheck1\run	0	full seed 1: nested calls, pointers, nested loops, two-branch returns, longlong with uint, cells through a place, conditional, x++; needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
+walk_random_s2	walk_random_s2.lm2	WalkRandomCheck2\run	0	full seed 2; needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
+walk_random_s3	walk_random_s3.lm2	WalkRandomCheck3\run	0	full seed 3; needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
+walk_random_c1	walk_random_c1.lm2	WalkRandomCheck11\run	0	compatible seed 1 (the same families without conditional and x++): every result and final place is its builder value
+walk_random_c2	walk_random_c2.lm2	WalkRandomCheck12\run	0	compatible seed 2 (as c1)
+walk_random_c3	walk_random_c3.lm2	WalkRandomCheck13\run	0	compatible seed 3 (as c1)
+walk_random_s1_negative_control	walk_random_s1_negative_control.lm2	WalkRandomCheck1\run	1	control: one expected place of W3 changed by one; must FAIL and print W3 differs; needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
+walk_random_s2_negative_control	walk_random_s2_negative_control.lm2	WalkRandomCheck2\run	1	control: one expected place of W3 changed by one; must FAIL and print W3 differs; needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
+walk_random_s3_negative_control	walk_random_s3_negative_control.lm2	WalkRandomCheck3\run	1	control: one expected place of W3 changed by one; must FAIL and print W3 differs; needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
+walk_random_c1_negative_control	walk_random_c1_negative_control.lm2	WalkRandomCheck11\run	1	control: one expected place of W3 changed by one; must FAIL and print W3 differs
+walk_random_c2_negative_control	walk_random_c2_negative_control.lm2	WalkRandomCheck12\run	1	control: one expected place of W3 changed by one; must FAIL and print W3 differs
+walk_random_c3_negative_control	walk_random_c3_negative_control.lm2	WalkRandomCheck13\run	1	control: one expected place of W3 changed by one; must FAIL and print W3 differs
+walk_random_s1_branch_control	walk_random_s1_branch_control.lm2	WalkRandomCheck1\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1); needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
+walk_random_s2_branch_control	walk_random_s2_branch_control.lm2	WalkRandomCheck2\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1); needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
+walk_random_s3_branch_control	walk_random_s3_branch_control.lm2	WalkRandomCheck3\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1); needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
+walk_random_c1_branch_control	walk_random_c1_branch_control.lm2	WalkRandomCheck11\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1)
+walk_random_c2_branch_control	walk_random_c2_branch_control.lm2	WalkRandomCheck12\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1)
+walk_random_c3_branch_control	walk_random_c3_branch_control.lm2	WalkRandomCheck13\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1)
+pointer_field	pointer_field.lm2	PointerField\run	0	a graph field :@Model 0 holds its record
+pointer_field_other	pointer_field_other.lm2	PointerFieldOther\run	refused:15	a store of another layout is not written
+pointer_field_zero	pointer_field_zero.lm2	PointerFieldZero\run	0	a graph field :@Model 0 is read as a null pointer
+held_bytes	held_bytes.lm2	HeldBytesCheck\all\run	0	the significant bytes of a value are never more than its size
+interpreter_check	interpreter_check.lm2	InterpreterCheck\run	0	the interpreter runs a method of a graph read from a text: a value of each case, and a refusal by its rule

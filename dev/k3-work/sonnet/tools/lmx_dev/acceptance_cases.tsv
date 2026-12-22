@@ -86,3 +86,4 @@ deep_pointer	deep_pointer.lm2	DeepPointer\run	0	places of four and five pointer 
 refused_no_right	refused_no_right.lm2	RefusedRight\run	refused:11	an operation without its right operand is refused
 refused_no_left	refused_no_left.lm2	RefusedLeft\run	refused:11	an operation without its left operand is refused
 stored_no_operand	stored_no_operand.lm2	StoredMissing\run	0	the same operation in a method nothing calls is data
+c_words	c_words.lm2	CWords\run	0	names that are words of C99 get C names of the translator's own

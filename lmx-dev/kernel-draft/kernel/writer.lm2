@@ -288,10 +288,12 @@ Writer:
             if: (form\flags & Writer\flag\index) != 0
                 Printer\state_word\write(state\page "]")
             if: form\role = Writer\role\operation && form\use = Writer\use\suffix && (form\flags & Writer\flag\index) = 0
-                if: Writer\state_to_int\dotted(state) != 0
+                sign :@KernelLmx Operations\list_name_to_ref_lmx\sign(state\signs Names\arena_slot\lookup(state\page\arena form\slot))
+                # a dot ends a word unless the Reader keeps it in the name: before a postfix @ it does, so var@ over QZ.. is read back
+                # as one word (LMX_grammar.en.md:150, 433; the Reader reads the source QZ....@ so); the other suffixes keep the rule
+                if: Writer\state_to_int\dotted(state) != 0 && (length(sign) != 1U || ((cast: (@char) sign\storage))@ != '@')
                     state\page\failed := Writer\failure\name
                 else:
-                    sign :@KernelLmx Operations\list_name_to_ref_lmx\sign(state\signs Names\arena_slot\lookup(state\page\arena form\slot))
                     Printer\state_bytes_count\write(state\page (cast: (@char) sign\storage) length(sign))
             if: (form\flags & (Writer\flag\bracket | Writer\flag\opened)) != 0
                 Printer\state_word\write(state\page ")")

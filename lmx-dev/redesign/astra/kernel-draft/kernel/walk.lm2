@@ -23,7 +23,8 @@ Walk:
                 Memory\address\free(state)
                 return: 0
             ops :@OperationList Operations\arena_signs_count_to_ref_list\open(arena signs count)
-            cells :@WalkType (cast: (@WalkType) Memory\count_size\allocate(512U sizeof(WalkType)))
+            block :@WalkType (cast: (@WalkType) Memory\count_size\allocate(512U sizeof(WalkType)))
+            cells :@@ (cast: (@@) Memory\count_size\allocate(512U sizeof(size_t)))
             if: ops = 0 || cells = 0
                 Memory\address\free(cells)
                 Memory\address\free(signs)
@@ -40,6 +41,10 @@ Walk:
             state\signs := signs
             state\sign_count := count
             state\ops := ops
+            filled :size_t 0U
+            while: cells != 0 && block != 0 && filled < 512U
+                cells[filled] := (cast: (@) (block + filled))
+                filled := filled + 1U
             state\cells := cells
             state\room := 512U
             return: state
@@ -60,6 +65,13 @@ Walk:
             Memory\address\free(state\reach)
             Memory\address\free(state\reach_table)
             Memory\address\free(state\signs)
+            # the cells stand in blocks: the first of 512, then each of the size of all before it (state_size_to_int grown)
+            if: state\cells != 0
+                Memory\address\free(state\cells[0])
+                first_of :size_t 512U
+                while: first_of < state\room
+                    Memory\address\free(state\cells[first_of])
+                    first_of := first_of * 2U
             Memory\address\free(state\cells)
             Memory\address\free(state)
             return: 0
@@ -266,13 +278,35 @@ Walk:
         return: @WalkType
         # the next cell of the stack, with nothing known in it; 0 where the stack is full
         cell:
-            if: state\top >= state\room
+            if: state\top >= state\room && Walk\state_size_to_int\grown(state 1U) != 0
                 return: 0
-            made :@WalkType (state\cells + state\top)
+            made :@WalkType (cast: (@WalkType) state\cells[state\top])
             made\type := 0
             made\sort := 0
             state\top := state\top + 1U
             return: made
+    ---
+    # room for wanted more cells of the stack: the list of the cells grows and a new block of cells is made, the old cells standing where they are (CORE 0.1 row 7); 0, or 1 where memory is short
+    state_size_to_int:
+        state :@WalkState
+        wanted :size_t
+        return: int
+        grown:
+            while: state\top + wanted > state\room
+                wider :size_t state\room * 2U
+                list :@ Walk\address_size_to_ref\wider((cast: (@) state\cells) state\room * sizeof(size_t) wider * sizeof(size_t))
+                if: list = 0
+                    return: 1
+                state\cells := (cast: (@@) list)
+                block :@WalkType (cast: (@WalkType) Memory\count_size\allocate(wider - state\room sizeof(WalkType)))
+                if: block = 0
+                    return: 1
+                at :size_t state\room
+                while: at < wider
+                    state\cells[at] := (cast: (@) (block + (at - state\room)))
+                    at := at + 1U
+                state\room := wider
+            return: 0
     ---
     state_form_to_int:
         state :@WalkState
@@ -3657,7 +3691,7 @@ Walk:
                     return: Walk\state_rule_to_int\refuse(state "the name is not declared")
                 return: Walk\state_form_to_int\note(state "name")
             held :@KernelLmx state\found
-            if: state\top + 1U > state\room
+            if: Walk\state_size_to_int\grown(state 1U) != 0
                 return: Walk\state_form_to_int\note(state "depth")
             at :@WalkType Walk\state_to_ref_type\cell(state)
             outcome :int Walk\state_slot_out_to_int\type(state (cast: (@@) holder\storage) at)
@@ -3692,7 +3726,7 @@ Walk:
             if: length(holder) != 2U
                 return: Walk\state_form_to_int\note(state "square")
             cells :@@ (cast: (@@) holder\storage)
-            if: state\top + 2U > state\room
+            if: Walk\state_size_to_int\grown(state 2U) != 0
                 return: Walk\state_form_to_int\note(state "depth")
             at :@WalkType Walk\state_to_ref_type\cell(state)
             outcome :int Walk\state_slot_out_to_int\type(state cells at)
@@ -3731,7 +3765,7 @@ Walk:
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
             if: length(holder) != 1U
                 return: Walk\state_form_to_int\note(state "call_parent")
-            if: state\top + 1U > state\room
+            if: Walk\state_size_to_int\grown(state 1U) != 0
                 return: Walk\state_form_to_int\note(state "depth")
             at :@WalkType Walk\state_to_ref_type\cell(state)
             outcome :int Walk\state_slot_out_to_int\type(state (cast: (@@) holder\storage) at)
@@ -3751,7 +3785,7 @@ Walk:
             arena :@KernelArena state\arena
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
             actuals :@@ (cast: (@@) holder\storage)
-            if: state\top + length(holder) > state\room
+            if: Walk\state_size_to_int\grown(state length(holder)) != 0
                 return: Walk\state_form_to_int\note(state "depth")
             outcome :int 0
             i :size_t 0U
@@ -3802,7 +3836,7 @@ Walk:
                 door_cast := 1
             if: made = 0 && door_cast = 0
                 return: Walk\state_form_to_int\note(state "cast")
-            if: state\top + 1U > state\room
+            if: Walk\state_size_to_int\grown(state 1U) != 0
                 return: Walk\state_form_to_int\note(state "depth")
             at :@WalkType Walk\state_to_ref_type\cell(state)
             outcome :int Walk\state_slot_out_to_int\type(state operands + 1U at)
@@ -3844,7 +3878,7 @@ Walk:
             arena :@KernelArena state\arena
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
             operands :@@ (cast: (@@) holder\storage)
-            if: state\top + 1U > state\room
+            if: Walk\state_size_to_int\grown(state 1U) != 0
                 return: Walk\state_form_to_int\note(state "depth")
             # the operator `sys.c\zero(c.T)`: a value of the TYPE of C that the call names, which the walk does not hold (L2 section 21)
             if: length(holder) = 2U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands) "sys.c") != 0 && Printer\arena_place\field(arena operands + 1U) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands + 1U) "zero") != 0
@@ -3859,7 +3893,7 @@ Walk:
                     return: Walk\state_form_to_int\note(state "callback_target")
                 call_holder :@KernelLmx (cast: (@KernelLmx) (operands + 1U)@)
                 call_actuals :@@ (cast: (@@) call_holder\storage)
-                if: state\top + length(call_holder) > state\room
+                if: Walk\state_size_to_int\grown(state length(call_holder)) != 0
                     return: Walk\state_form_to_int\note(state "depth")
                 call_outcome :int 0
                 call_at :size_t 0U
@@ -3970,7 +4004,7 @@ Walk:
             kind :int row\kind
             if: kind = 0 || kind = Operations\kinds\step || kind = Operations\kinds\other || kind = Operations\kinds\address || kind = Operations\kinds\increment
                 return: Walk\state_form_to_int\note(state "sign")
-            if: state\top + 2U > state\room
+            if: Walk\state_size_to_int\grown(state 2U) != 0
                 return: Walk\state_form_to_int\note(state "depth")
             operands :@@ (cast: (@@) holder\storage)
             left :@WalkType Walk\state_to_ref_type\cell(state)
@@ -4025,7 +4059,7 @@ Walk:
                 return: Walk\state_form_to_int\note(state "dereference")
             if: kind != Operations\kinds\arithmetic && kind != Operations\kinds\bitwise && kind != Operations\kinds\logical && kind != Operations\kinds\address && kind != Operations\kinds\increment
                 return: Walk\state_form_to_int\note(state "sign")
-            if: state\top + 1U > state\room
+            if: Walk\state_size_to_int\grown(state 1U) != 0
                 return: Walk\state_form_to_int\note(state "depth")
             held :@WalkType Walk\state_to_ref_type\cell(state)
             outcome :int Walk\state_slot_out_to_int\type(state (cast: (@@) holder\storage) held)
@@ -4051,7 +4085,7 @@ Walk:
             kind :int row\kind
             if: kind != Operations\kinds\address && kind != Operations\kinds\increment
                 return: Walk\state_form_to_int\note(state "sign")
-            if: state\top + 1U > state\room
+            if: Walk\state_size_to_int\grown(state 1U) != 0
                 return: Walk\state_form_to_int\note(state "depth")
             held :@WalkType Walk\state_to_ref_type\cell(state)
             outcome :int Walk\state_slot_out_to_int\type(state (cast: (@@) holder\storage) held)
@@ -4070,7 +4104,7 @@ Walk:
         conditional:
             arena :@KernelArena state\arena
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
-            if: state\top + 3U > state\room
+            if: Walk\state_size_to_int\grown(state 3U) != 0
                 return: Walk\state_form_to_int\note(state "depth")
             operands :@@ (cast: (@@) holder\storage)
             tested :@WalkType Walk\state_to_ref_type\cell(state)
@@ -5013,7 +5047,7 @@ Walk:
                 return: Walk\state_form_to_int\note(state "call_result")
             invoked :@KernelLmx (cast: (@KernelLmx) step@)
             actuals :@@ (cast: (@@) invoked\storage)
-            if: state\top + length(invoked) > state\room
+            if: Walk\state_size_to_int\grown(state length(invoked)) != 0
                 return: Walk\state_form_to_int\note(state "depth")
             outcome :int 0
             i :size_t 0U
@@ -5060,7 +5094,7 @@ Walk:
             held :@KernelLmx Walk\state_type_name_to_ref_lmx\member(state state\pathtype member)
             if: held = 0
                 return: Walk\state_form_to_int\note(state "path_index_member")
-            if: state\top + 1U > state\room
+            if: Walk\state_size_to_int\grown(state 1U) != 0
                 return: Walk\state_form_to_int\note(state "depth")
             at :@WalkType Walk\state_to_ref_type\cell(state)
             outcome :int Walk\state_slot_out_to_int\type(state (cast: (@@) holder\storage) at)

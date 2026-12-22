@@ -235,6 +235,84 @@ PhysicalCheck:
             if: Records\value\type_of((cast: (@byte) first)) != int_type || Records\value\type_of((cast: (@byte) second)) != real_type
                 return: 66
             return: 0
+        # FIRST-BUILD item 4 (fable_pc, 22 December): a record, the storage of an Array and the spelling of a name keep their addresses
+        # and their bytes when the arena opens new chunks (16 blocks of 30000 bytes: several 65536-byte chunks); the arena still owns each one
+        stable:
+            chunk :@KernelChunk arena\first
+            @byte:
+                record_at := Arena\arena_count_alignment\allocate(arena, sizeof(KernelLmx), sys.alignof(KernelLmx))
+                array_at := Arena\arena_count_alignment_owner\allocate(arena, 64U, 8U, (cast: (@KernelLmx) record_at))
+                text_at := Arena\arena_count_alignment\allocate(arena, 8U, 1U)
+            if: record_at = 0 || array_at = 0 || text_at = 0
+                return: 70
+            size_t: i := 0U, k := 0U, chunks_before := 0U, chunks_after := 0U
+            while: i < sizeof(KernelLmx)
+                record_at[i] := (cast: (char) 90)
+                i += 1U
+            i := 0U
+            while: i < 64U
+                array_at[i] := (cast: (char) i)
+                i += 1U
+            i := 0U
+            while: i < 8U
+                text_at[i] := (cast: (char) (97U + i))
+                i += 1U
+            @byte:
+                record_copy := Memory\count_size\allocate(sizeof(KernelLmx), 1U)
+                array_copy := Memory\count_size\allocate(64U, 1U)
+                text_copy := Memory\count_size\allocate(8U, 1U)
+            if: record_copy = 0 || array_copy = 0 || text_copy = 0
+                return: 74
+            i := 0U
+            while: i < sizeof(KernelLmx)
+                record_copy[i] := record_at[i]
+                i += 1U
+            i := 0U
+            while: i < 64U
+                array_copy[i] := array_at[i]
+                i += 1U
+            i := 0U
+            while: i < 8U
+                text_copy[i] := text_at[i]
+                i += 1U
+            chunk := arena\first
+            while: chunk != 0
+                chunks_before += 1U
+                chunk := chunk\next
+            while: k < 16U
+                @byte:
+                    grown := Arena\arena_count_alignment\allocate(arena, 30000U, 8U)
+                if: grown = 0
+                    return: 75
+                k += 1U
+            chunk := arena\first
+            while: chunk != 0
+                chunks_after += 1U
+                chunk := chunk\next
+            if: chunks_after < chunks_before + 3U
+                return: 76
+            i := 0U
+            while: i < sizeof(KernelLmx)
+                if: record_at[i] != record_copy[i]
+                    return: 77
+                i += 1U
+            i := 0U
+            while: i < 64U
+                if: array_at[i] != array_copy[i]
+                    return: 78
+                i += 1U
+            i := 0U
+            while: i < 8U
+                if: text_at[i] != text_copy[i]
+                    return: 79
+                i += 1U
+            if: Arena\arena_address\owns_value(arena, (cast: (@byte) record_at)) = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) array_at)) = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) text_at)) = 0
+                return: 80
+            Memory\address\free(record_copy)
+            Memory\address\free(array_copy)
+            Memory\address\free(text_copy)
+            return: 0
+        ---
         # the namespace of system TYPEs, the absences, the name atom and the literal TYPEs
         system:
             @KernelLmx: int_type := spelled\system("int"), uchar_type := spelled\system("uchar")
@@ -427,6 +505,9 @@ PhysicalCheck:
             if: result != 0
                 return: result
             result := growth()
+            if: result != 0
+                return: result
+            result := stable()
             if: result != 0
                 return: result
             result := system()

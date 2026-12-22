@@ -953,7 +953,7 @@ layout:
         addressed :int
         # the TYPE that an open floating number below takes where the text of an operation writes it (OPEN-FLOAT-TEXT-1217); 0 where none is set (the number alone: ldouble)
         open_type :@KernelLmx
-        cells :@WalkType
+        cells :@@
         top :size_t, room :size_t
         form :@char
         # the rule of Typing that gave the last TYPE, in words (the node that was typed last is the root of the expression, whose rule this is)

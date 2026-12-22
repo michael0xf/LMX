@@ -1,0 +1,3 @@
+# Proposed rows for tools/lmx_dev/acceptance_cases.tsv (haiku, 22 December 2026). Each case ran once through the tool (translate) and exited 11 with the sentence's reason as its first message; see REFUSED-CASES-RESULTS-20261222.md. The lead merges the rows by hand after the judged cycle. The rows of refused_pointer_variable, refused_eq and refused_excess_argument wait for their run.
+refused_wrong_arity	refused_wrong_arity.lm2	RefusedArity\run	refused:11	a call with more actuals than the method has inputs is refused before the target runs (html/LMX_semantics.en.md:2644)
+refused_split_head	refused_split_head.lm2	RefusedSplitHead\run	refused:11	a space in [] @int splits the head, so the form is an error in a type description (html/LMX_grammar.en.md:913)

@@ -1,4 +1,4 @@
-# "The correspondence follows the operation's meaning: LMX `:=` matches C assignment `=`, and LMX `=` matches C equality `==`; `==` itself is not an LMX operation, and the translator refuses it." (html/LMX_semantics.en.md:517); expected refused:11 by the sentence
+# "The correspondence follows the operation's meaning: LMX `:=` matches C assignment `=`, and LMX `=` matches C equality `==`; `==` itself is not an LMX operation, and the translator refuses it." (html/LMX_semantics.en.md:517); expected refused:9: the tool refuses `==` at the Reader (exit 9, "an expression that the rules of the operations refuse"), and that meets the sentence
 RefusedEq:
     import: @layout
     return: int

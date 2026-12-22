@@ -1,10 +1,12 @@
-# "For a target with no inputs, one declaration is an excess argument and is rejected without running its initializer." (html/LMX_semantics.en.md:1188); expected refused:11 by the sentence
+# "For a target with no inputs, one declaration is an excess argument and is rejected without running its initializer." (html/LMX_semantics.en.md:1188; the declaration as an actual is written as at :1182); expected refused:11 by the sentence
 RefusedExcess:
     import: @layout
     return: int
+    producer:
+        return: 1
     take:
         return: int
         go:
             return: 1
     run:
-        return: take\go(x := 1)
+        return: take\go(x :int producer())

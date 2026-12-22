@@ -41,7 +41,7 @@ timed() {
   say "start $label load=$(cut -d' ' -f1-3 /proc/loadavg) available=$(avail) MiB"
   ( cd "$out" && ulimit -v $LIMIT && exec /usr/bin/time -f "%e %U %S %M %F %R %c %w" -o "$W/$label.time" timeout 900 "$tool" "$tree/recipe.lm2" "$tree" "$tree/tool-program.lm2" "$out" > "$W/$label.out" 2> "$W/$label.err" )
   code=$?
-  say "end $label exit=$code wall user sys maxrss_KiB majflt minflt invol_cs vol_cs=[$(cat "$W/$label.time" 2>/dev/null)] C=$(wc -c < "$out/lmx.c" 2>/dev/null) sha=$(sha256sum "$out/lmx.c" 2>/dev/null | cut -c1-16)"
+  say "end $label exit=$code wall user sys maxrss_KiB majflt minflt invol_cs vol_cs=[$(cat "$W/$label.time" 2>/dev/null)] C=$(wc -c < "$out/lmx.c" 2>/dev/null) sha=$(sha256sum "$out/lmx.c" 2>/dev/null | cut -c1-16) load=$(cut -d' ' -f1-3 /proc/loadavg)"
   return $code
 }
 

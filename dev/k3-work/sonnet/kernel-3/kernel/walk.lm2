@@ -88,11 +88,16 @@ Walk:
                 Memory\address\free(entry\masks)
                 Memory\address\free(entry\closure)
                 Memory\address\free(entry\flags)
-                Memory\address\free(entry\edges)
+                Memory\address\free(entry\first)
+                Memory\address\free(entry\targets)
+                Memory\address\free(entry\nexts)
+                Memory\address\free(entry\queue)
+                Memory\address\free(entry\seen)
                 at := at + 1U
             Memory\address\free(state\needs)
             state\needs := 0
             state\need_count := 0U
+            state\need_room := 0U
             return: 0
         # the method in state callee is put on the work list of the unit, once: the unit is the methods that the calls reach from its start, so that no method is written that no call names (flat mode); 0, 1 where
         # memory is short
@@ -2224,6 +2229,21 @@ Walk:
     # no place of the graph). «Операция получает те значения, которые действительно требуются её контракту» (html/LMX_semantics.ru.md:558): a group needs a place only where a method of it names the place,
     # or names a group or a method (below the same owner, found as the walk finds it, by the levels of its Structure) that needs it; every other group takes no formal for it, so that a method of it has the one
     # TYPE its signature says and its address is an ordinary function. The names of the cells are read once for each Structure met; the table lives in the state of the walk (needs) and is given back with it
+    # an array that grows with its count: a new one of wanted bytes with the used bytes of the old, the rest zero, the old one given back; 0 where memory is short, the old one as it was
+    address_size_to_ref:
+        old :@
+        used :size_t
+        wanted :size_t
+        return: @
+        wider:
+            made :@byte (cast: (@byte) Memory\count_size\allocate(wanted 1U))
+            if: made = 0
+                return: 0
+            if: used != 0U
+                Memory\destination_source_count\copy(made old used)
+            Memory\address\free(old)
+            return: made
+    ---
     state_owner_to_int:
         state :@WalkState
         owner :@KernelLmx
@@ -2234,11 +2254,6 @@ Walk:
         needed:
             if: state\flat = 0 || owner = 0 || group = 0 || place = 0
                 return: 1
-            if: state\needs = 0
-                state\needs := (cast: (@NeedTable) Memory\count_size\allocate(256U sizeof(NeedTable)))
-                state\need_count := 0U
-                if: state\needs = 0
-                    return: 1
             table :@NeedTable 0
             at :size_t 0U
             while: at < state\need_count && table = 0
@@ -2247,8 +2262,13 @@ Walk:
                     table := entry
                 at := at + 1U
             if: table = 0
-                if: state\need_count >= 256U
-                    return: 1
+                if: state\need_count >= state\need_room
+                    wider_room :size_t state\need_room * 2U + 64U
+                    widened :@ Walk\address_size_to_ref\wider((cast: (@) state\needs) state\need_count * sizeof(NeedTable) wider_room * sizeof(NeedTable))
+                    if: widened = 0
+                        return: 1
+                    state\needs := (cast: (@NeedTable) widened)
+                    state\need_room := wider_room
                 table := state\needs + state\need_count
                 state\need_count := state\need_count + 1U
                 table\owner := owner
@@ -2283,18 +2303,45 @@ Walk:
             while: node_at < table\node_count && (cast: (@byte) table\nodes[node_at]) != (cast: (@byte) group)
                 node_at := node_at + 1U
             if: node_at >= table\node_count
-                if: table\node_count >= 255U
+                if: Walk\state_table_to_int\more(state table 0U) != 0
                     table\overflow := 1
                     Walk\state_form_to_int\note(state "need_table_nodes")
                     return: 1
                 table\nodes[node_at] := (cast: (@) group)
-                table\node_count := table\node_count + 1U
             if: ((table\flags[node_at]) & 2) = 0
                 if: Walk\state_table_to_int\close(state table node_at) != 0
                     table\overflow := 1
                     Walk\state_form_to_int\note(state "need_table_closure")
                     return: 1
-            return: (cast: (int) (((table\closure[node_at]) >> place_at) & (cast: (size_t) 1U)))
+            return: (cast: (int) (((table\closure[node_at * table\words + place_at / 64U]) >> (place_at % 64U)) & (cast: (size_t) 1U)))
+    ---
+    state_table_size_to_int:
+        state :@WalkState
+        table :@NeedTable
+        node_at :size_t
+        target :size_t
+        return: int
+        # an edge from the node at node_at to the node at target, once; 0, or 1 where memory is short
+        edge:
+            e :size_t table\first[node_at]
+            while: e != 0U
+                if: table\targets[e - 1U] = target
+                    return: 0
+                e := table\nexts[e - 1U]
+            if: table\edge_count >= table\edge_room
+                room :size_t table\edge_room * 2U + 32U
+                targets :@ Walk\address_size_to_ref\wider((cast: (@) table\targets) table\edge_count * sizeof(size_t) room * sizeof(size_t))
+                nexts :@ Walk\address_size_to_ref\wider((cast: (@) table\nexts) table\edge_count * sizeof(size_t) room * sizeof(size_t))
+                if: targets = 0 || nexts = 0
+                    return: 1
+                table\targets := (cast: (@size_t) targets)
+                table\nexts := (cast: (@size_t) nexts)
+                table\edge_room := room
+            table\targets[table\edge_count] := target
+            table\nexts[table\edge_count] := table\first[node_at]
+            table\edge_count := table\edge_count + 1U
+            table\first[node_at] := table\edge_count
+            return: 0
     ---
     state_table_to_int:
         state :@WalkState
@@ -2305,29 +2352,57 @@ Walk:
         open:
             arena :@KernelArena state\arena
             owner :@KernelLmx table\owner
-            table\places := (cast: (@@) Memory\count_size\allocate(64U sizeof(size_t)))
-            table\nodes := (cast: (@@) Memory\count_size\allocate(256U sizeof(size_t)))
-            table\masks := (cast: (@size_t) Memory\count_size\allocate(256U sizeof(size_t)))
-            table\closure := (cast: (@size_t) Memory\count_size\allocate(256U sizeof(size_t)))
-            table\flags := (cast: (@char) Memory\count_size\allocate(256U 1U))
-            table\edges := (cast: (@char) Memory\count_size\allocate(65536U 1U))
-            if: table\places = 0 || table\nodes = 0 || table\masks = 0 || table\closure = 0 || table\flags = 0 || table\edges = 0
-                return: 1
-            index :size_t 0U
-            while: index < 64U
+            count :size_t 0U
+            while: count < (cast: (size_t) -1)
                 state\want_name := 0
                 state\want_on := 1
-                state\want_at := index
+                state\want_at := count
                 total :size_t 0U
                 Walk\state_container_cell_size_to_int\before(state owner 0 @total)
                 state\want_on := 0
                 if: state\want_name = 0
                     break
-                if: index >= 63U
-                    return: 1
+                count := count + 1U
+            table\places := (cast: (@@) Memory\count_size\allocate(count + 1U sizeof(size_t)))
+            if: table\places = 0
+                return: 1
+            index :size_t 0U
+            while: index < count
+                state\want_name := 0
+                state\want_on := 1
+                state\want_at := index
+                again :size_t 0U
+                Walk\state_container_cell_size_to_int\before(state owner 0 @again)
+                state\want_on := 0
                 table\places[index] := (cast: (@) state\want_name)
-                table\place_count := index + 1U
                 index := index + 1U
+            table\place_count := count
+            table\words := count / 64U + 1U
+            return: 0
+        # one more node: its arrays grow with the count; 0, or 1 where memory is short
+        more:
+            if: table\node_count >= table\node_room
+                room :size_t table\node_room * 2U + 16U
+                old :size_t table\node_count
+                words :size_t table\words
+                nodes :@ Walk\address_size_to_ref\wider((cast: (@) table\nodes) old * sizeof(size_t) room * sizeof(size_t))
+                masks :@ Walk\address_size_to_ref\wider((cast: (@) table\masks) old * words * sizeof(size_t) room * words * sizeof(size_t))
+                closure :@ Walk\address_size_to_ref\wider((cast: (@) table\closure) old * words * sizeof(size_t) room * words * sizeof(size_t))
+                flags :@ Walk\address_size_to_ref\wider((cast: (@) table\flags) old room)
+                first :@ Walk\address_size_to_ref\wider((cast: (@) table\first) old * sizeof(size_t) room * sizeof(size_t))
+                queue :@ Walk\address_size_to_ref\wider((cast: (@) table\queue) old * sizeof(size_t) room * sizeof(size_t))
+                seen :@ Walk\address_size_to_ref\wider((cast: (@) table\seen) old room)
+                if: nodes = 0 || masks = 0 || closure = 0 || flags = 0 || first = 0 || queue = 0 || seen = 0
+                    return: 1
+                table\nodes := (cast: (@@) nodes)
+                table\masks := (cast: (@size_t) masks)
+                table\closure := (cast: (@size_t) closure)
+                table\flags := (cast: (@char) flags)
+                table\first := (cast: (@size_t) first)
+                table\queue := (cast: (@size_t) queue)
+                table\seen := (cast: (@char) seen)
+                table\node_room := room
+            table\node_count := table\node_count + 1U
             return: 0
         # the names of the cells of the node at node_at, at any depth: a place of the owner sets its bit, a Structure that a name finds (by the levels from the node up to the owner) that is no part of the node
         # makes an edge to it; the node is read once. 0 where it is read, 1 where it cannot be (more than 255 nodes, a body deeper than 255 levels, memory short)
@@ -2336,8 +2411,9 @@ Walk:
             owner :@KernelLmx table\owner
             node :@KernelLmx (cast: (@KernelLmx) table\nodes[node_at])
             table\flags[node_at] := (table\flags[node_at]) | 1
-            stack :@@ (cast: (@@) Memory\count_size\allocate(256U sizeof(size_t)))
-            positions :@size_t (cast: (@size_t) Memory\count_size\allocate(256U sizeof(size_t)))
+            room :size_t 64U
+            stack :@@ (cast: (@@) Memory\count_size\allocate(room sizeof(size_t)))
+            positions :@size_t (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
             if: stack = 0 || positions = 0
                 Memory\address\free(stack)
                 Memory\address\free(positions)
@@ -2375,7 +2451,7 @@ Walk:
                             place_at :size_t 0U
                             while: place_at < table\place_count
                                 if: (cast: (@byte) table\places[place_at]) = (cast: (@byte) word)
-                                    table\masks[node_at] := table\masks[node_at] | ((cast: (size_t) 1U) << place_at)
+                                    table\masks[node_at * table\words + place_at / 64U] := table\masks[node_at * table\words + place_at / 64U] | ((cast: (size_t) 1U) << (place_at % 64U))
                                 place_at := place_at + 1U
                             # the Structure that the word names, as the walk finds the steps of a path: the first word by the levels from the node up to the root, each word after a `\` in the Structure the one before found
                             found :@KernelLmx 0
@@ -2409,27 +2485,39 @@ Walk:
                                             is_group := 1
                                         found_at := found_at + 1U
                                 if: step = 0 && below != 0 && inside = 0 && found\parent != 0 && (cast: (@byte) found\parent) = (cast: (@byte) owner) && is_group = 0
-                                    table\masks[node_at] := table\masks[node_at] | (((cast: (size_t) 1U) << table\place_count) - (cast: (size_t) 1U))
+                                    every :size_t 0U
+                                    while: every < table\place_count
+                                        table\masks[node_at * table\words + every / 64U] := table\masks[node_at * table\words + every / 64U] | ((cast: (size_t) 1U) << (every % 64U))
+                                        every := every + 1U
                                 if: below != 0 && inside = 0 && (cast: (@byte) found) != (cast: (@byte) owner)
                                     target :size_t 0U
                                     while: target < table\node_count && (cast: (@byte) table\nodes[target]) != (cast: (@byte) found)
                                         target := target + 1U
                                     if: target >= table\node_count
-                                        if: table\node_count >= 255U
+                                        if: Walk\state_table_to_int\more(state table 0U) != 0
                                             failed := 1
                                         else:
                                             table\nodes[target] := (cast: (@) found)
-                                            table\node_count := table\node_count + 1U
-                                    if: failed = 0
-                                        table\edges[node_at * 256U + target] := 1
+                                    if: failed = 0 && Walk\state_table_size_to_int\edge(state table node_at target) != 0
+                                        failed := 1
                                 found := found\parent
                                 step := step + 1
                         start := stop
                 field :int Printer\arena_place\field(arena here)
                 if: field = Printer\field\frame || field = Printer\field\group || field = Printer\field\square || field = Printer\field\declaration || field = Printer\field\disabled_group || field = Printer\field\disabled_square
-                    if: depth >= 255U
-                        failed := 1
-                    else:
+                    if: depth >= room
+                        deeper :@ Walk\address_size_to_ref\wider((cast: (@) stack) depth * sizeof(size_t) room * 2U * sizeof(size_t))
+                        if: deeper = 0
+                            failed := 1
+                        else:
+                            stack := (cast: (@@) deeper)
+                            further :@ Walk\address_size_to_ref\wider((cast: (@) positions) depth * sizeof(size_t) room * 2U * sizeof(size_t))
+                            if: further = 0
+                                failed := 1
+                            else:
+                                positions := (cast: (@size_t) further)
+                                room := room * 2U
+                    if: failed = 0
                         stack[depth] := (cast: (@) here@)
                         positions[depth] := 0U
                         depth := depth + 1U
@@ -2439,40 +2527,47 @@ Walk:
             return: failed
         # the places that the node at node_at needs together with every node it names, at any distance: the nodes are read as they are met. 0 where it is made, 1 where it cannot be
         close:
-            queue :@size_t (cast: (@size_t) Memory\count_size\allocate(256U sizeof(size_t)))
-            seen :@char (cast: (@char) Memory\count_size\allocate(256U 1U))
-            if: queue = 0 || seen = 0
-                Memory\address\free(queue)
-                Memory\address\free(seen)
+            words :size_t table\words
+            gathered :@size_t (cast: (@size_t) Memory\count_size\allocate(words sizeof(size_t)))
+            if: gathered = 0
                 return: 1
-            gathered :size_t 0U
+            # the marks of the nodes met by this closure, cleared first (the nodes that the reading below adds come with no mark)
+            clear :size_t 0U
+            while: clear < table\node_count
+                table\seen[clear] := 0
+                clear := clear + 1U
             failed :int 0
             head :size_t 0U
             tail :size_t 1U
-            queue[0] := node_at
-            seen[node_at] := 1
+            table\queue[0] := node_at
+            table\seen[node_at] := 1
             while: failed = 0 && head < tail
-                current :size_t queue[head]
+                current :size_t table\queue[head]
                 head := head + 1U
                 if: ((table\flags[current]) & 1) = 0
                     if: Walk\state_table_to_int\scan(state table current) != 0
                         failed := 1
                 if: failed = 0
-                    gathered := gathered | table\masks[current]
-                    target :size_t 0U
-                    while: target < table\node_count
-                        if: table\edges[current * 256U + target] != 0 && seen[target] = 0
-                            seen[target] := 1
-                            queue[tail] := target
+                    word :size_t 0U
+                    while: word < words
+                        gathered[word] := gathered[word] | table\masks[current * words + word]
+                        word := word + 1U
+                    at_edge :size_t table\first[current]
+                    while: at_edge != 0U
+                        target :size_t table\targets[at_edge - 1U]
+                        if: table\seen[target] = 0
+                            table\seen[target] := 1
+                            table\queue[tail] := target
                             tail := tail + 1U
-                        target := target + 1U
-            Memory\address\free(queue)
-            Memory\address\free(seen)
-            if: failed != 0
-                return: 1
-            table\closure[node_at] := gathered
-            table\flags[node_at] := (table\flags[node_at]) | 2
-            return: 0
+                        at_edge := table\nexts[at_edge - 1U]
+            if: failed = 0
+                out :size_t 0U
+                while: out < words
+                    table\closure[node_at * words + out] := gathered[out]
+                    out := out + 1U
+                table\flags[node_at] := (table\flags[node_at]) | 2
+            Memory\address\free(gathered)
+            return: failed
     ---
     # THE ENTRY OF A METHOD WITH HIDDEN FORMALS (fable_pc, 21 December: «lexical lookup can select a place in an active outer lexical owner … Without an active owner ordinary declaration sources and binding rules apply»,
     # html/LMX_semantics.en.md:1608, with :1604). A method reached by address has no active owner: the address is that of an entry with the public signature of its group, which makes each hidden place itself,
@@ -2937,7 +3032,7 @@ Walk:
         spelled:
             arena :@KernelArena state\arena
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
-            if: name = 0 || length(name) = 0U
+            if: name = 0 || Printer\arena_name\composite(arena name) != 0 || length(name) = 0U
                 return: 0
             first :int (cast: (int) (((cast: (@char) name\storage))@))
             if: first = 45 && length(name) > 1U
@@ -5017,7 +5112,7 @@ Walk:
             arena :@KernelArena state\arena
             holder :@KernelLmx (cast: (@KernelLmx) slot@)
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
-            if: name = 0 || length(name) < 2U || length(holder) != 1U || (cast: (@char) name\storage)[0] = '#'
+            if: name = 0 || Printer\arena_name\composite(arena name) != 0 || length(name) < 2U || length(holder) != 1U || (cast: (@char) name\storage)[0] = '#'
                 return: Walk\state_form_to_int\note(state "operand_square")
             base :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) name\storage) length(name) - 1U)
             if: base = 0

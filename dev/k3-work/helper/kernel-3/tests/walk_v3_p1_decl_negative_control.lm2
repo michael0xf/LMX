@@ -1,8 +1,6 @@
-# walk_v3_p1_decl_negative_control.lm2 (helper, 22 December 2026): the expected value is 11 where y holds 10; this file must FAIL
-# with exit 1. It shows that the pass of walk_v3_p1_decl.lm2 can fail.
-# walk_v3_p1_decl.lm2 (helper, 22 December 2026): family P1 as haiku's matrix probes it: a pointer declared to a field path,
-# pa :@longlong @V3Rec\y (the address of field y as the initial value). Written today: the run of 22 December 2026 returned 0,
-# that is pa@ read 10. The expected value is y of V3Rec, 10.
+# walk_v3_p1_decl_negative_control.lm2 (helper, 22 December 2026): the control of walk_v3_p1_decl.lm2, the same refused
+# declaration pa :@longlong @V3Rec\y. A refusal runs no program, so the expected answer is refused:11, as for its case. The
+# control of the passing form (expected exit 1) is walk_v3_p1_decl_paren_negative_control.lm2.
 WalkV3P1DeclControl:
     import: @layout
     return: int

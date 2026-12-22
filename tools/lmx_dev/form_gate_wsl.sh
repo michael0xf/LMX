@@ -9,10 +9,10 @@
 # tools/lmx_dev/form_gate/.
 #   wsl.exe -d Ubuntu --exec sh /mnt/c/<checkout>/tools/lmx_dev/form_gate_wsl.sh /mnt/c/<checkout> [<out folder>]
 # Usage (in the VM): sh tools/lmx_dev/form_gate_wsl.sh <the checkout> [<out folder: build/form_gate>]
-# Exit: 0 CLEAN (no finding anywhere); 1 FINDINGS (the table names them); 2 a step did not end as it
-# should (a translation or a build failed, or a run crashed). The reader's own refusals are reported
-# apart (rc=2 rows in the table): the reader of the day refuses forms that are not written yet, that is
-# not a row of 0.8. The gate source is lmx-dev/kernel-3/tests/form_gate.lm2; while the lead has not
+# Exit: 0 CLEAN (no finding anywhere, every file of the sources read); 1 FINDINGS, or a file of the kernel, the tool or the
+# tests that the Reader refuses (the table names them); 2 a step did not end as it should (a translation or a build failed,
+# or a run crashed). A refused sample of the battery is named and is no failure of the sources: it proves nothing of its row.
+# The gate source is lmx-dev/kernel-3/tests/form_gate.lm2; while the lead has not
 # promoted it there, the script takes it from dev/k3-work/helper/kernel-3/tests/form_gate.lm2.
 # Every step is bounded in time and in address space and is measured, as in generations_wsl.sh; the
 # command refuses to start with less than 900 MiB available.
@@ -100,10 +100,12 @@ TESTS="$OUT/tests.txt"
 : > "$FINDINGS"
 : > "$TESTS"
 : > "$OUT/judged.txt"
-clean=0; refused=0; findings=0; crashed=0; wrong=0; in_tests=0; test_files=0
+clean=0; refused=0; findings=0; crashed=0; wrong=0; in_tests=0; test_files=0; unread=0; unproved=0; battery=0
 # run_one <file> <tag> <fire|clean>: the battery's refused samples and p* probes must FIRE their row
 # (a clean answer there is a wrong answer of the gate); the kernel's sources and the accepted forms
-# must be CLEAN (a finding there is the verdict of the run). A reader refusal is reported apart
+# must be CLEAN (a finding there is the verdict of the run). A file of the kernel, the tool or the tests that the Reader refuses is
+# red: of a file it has not read the gate cannot say that it holds no form. A sample of the battery that is refused proves
+# nothing of its row; it is named and is no failure of the sources
 # 0 where every finding of the last run is a row 6 that the judgements name
 judged() {
     awk -F'\t' -v tag="$1" '
@@ -124,7 +126,11 @@ run_one() {
     first=$(grep -v '^$' "$OUT/last.out" | head -2 | tr '\n' ' ')
     if [ "$rc" = 2 ]; then
         refused=$((refused + 1)); printf '%s rc=2 %s\n' "$tag" "$first" >> "$TABLE"
-        printf 'REFUSED %s %s\n' "$tag" "$first" >> "$FINDINGS"
+        if [ "$battery" = 0 ]; then
+            unread=$((unread + 1)); printf 'UNREAD %s %s\n' "$tag" "$first" >> "$FINDINGS"
+        else
+            unproved=$((unproved + 1)); printf 'UNPROVED %s: the Reader refuses the sample, it proves nothing of its row; %s\n' "$tag" "$first" >> "$FINDINGS"
+        fi
         return
     fi
     # a finding in a test is listed whole, apart from the kernel's
@@ -187,6 +193,7 @@ else
     done
 fi
 # the battery: the samples of the rows, the accepted near forms, the per-line probes where they stand
+battery=1
 for f in "$CHECKOUT"/tools/lmx_dev/form_gate/samples/refused/*.lm2 "$CHECKOUT"/tools/lmx_dev/form_gate/samples/accepted/*.lm2 \
          "$CHECKOUT"/dev/k3-work/helper/probes/fg_probes/*.lm2; do
     [ -f "$f" ] || continue
@@ -208,8 +215,8 @@ for f in "$CHECKOUT"/tools/lmx_dev/form_gate/samples/refused/*.lm2 "$CHECKOUT"/t
 done
 
 cat "$TABLE"
-echo "--- clean $clean, refused $refused, findings $findings, wrong $wrong, crashed $crashed; of $test_files test files, $in_tests with findings (tests.txt)"
-echo "clean=$clean refused=$refused findings=$findings wrong=$wrong crashed=$crashed test_files=$test_files tests_with_findings=$in_tests" >> "$OUT/verdict.txt"
+echo "--- clean $clean, not read $unread, samples that prove nothing $unproved, findings $findings, wrong $wrong, crashed $crashed; of $test_files test files, $in_tests with findings (tests.txt)"
+echo "clean=$clean refused=$refused unread=$unread unproved=$unproved findings=$findings wrong=$wrong crashed=$crashed test_files=$test_files tests_with_findings=$in_tests" >> "$OUT/verdict.txt"
 if [ "$crashed" != 0 ]; then exit 2; fi
-if [ "$wrong" != 0 ] || [ "$in_tests" != 0 ]; then exit 1; fi
+if [ "$wrong" != 0 ] || [ "$in_tests" != 0 ] || [ "$unread" != 0 ]; then exit 1; fi
 exit 0

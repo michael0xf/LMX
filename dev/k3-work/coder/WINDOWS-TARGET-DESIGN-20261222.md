@@ -32,6 +32,10 @@ on Windows by steps 1 and 2.
   three threads. So the thread-local text the translator prints has no Windows form TinyCC compiles: it needs a `_WIN32`
   branch by `TlsAlloc`/`TlsGetValue` (`l1_receivers.lm2:253-290`), a step of its own before the whole `lmx.c` passes
   `-c`.
+- With that step (fable_pc, 22 December; not in step 1, which keeps the C unchanged): the thread-local text has two
+  forms, pthread keys and `TlsAlloc`, chosen by the platform's condition like every `os:` branch; the `#else` branch
+  (`__thread`, `_MSC_VER`) serves no compiler the project uses and leaves — a text that compiles and is wrong is worse
+  than one that is absent — and `-DLMX_USE_PTHREAD_TLS=1` leaves the row with it.
 - What leaves: the choice at `unit.lm2:132`; the walk's `state\target` (which nothing sets: today a method body takes
   `default:` even under a `win` target); `Target\target\name` as a chooser.
 - First to look at: `l1_platform.lm2:100-112` (`conditional\join`) already sets two texts under `#ifdef _WIN32`; no

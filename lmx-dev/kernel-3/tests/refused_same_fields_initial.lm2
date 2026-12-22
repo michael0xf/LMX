@@ -1,0 +1,14 @@
+# Same has the fields of Model: equal fields are one TYPE, so this is no missing route (11); the admission of it is not written yet (15)
+RefusedSameFieldsInitial:
+    import: @layout
+    Model:
+        n :int 7
+    Same:
+        n :int 7
+    Holder:
+        link :@Model 0
+    ---
+    return: int
+    run:
+        p :@Model @Same
+        return: p\n - 7

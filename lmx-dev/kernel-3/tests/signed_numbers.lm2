@@ -1,0 +1,57 @@
+include: "<stddef.h>"
+
+# The unary minus over a floating value, a variable, a field of a Structure, the result of a call, and over a floating number
+# written in an operand, which stays floating: a division by `-4.0` or by the fold of `2.0 + 2.0` divides as by `4.0`, one by
+# `-4` as integers. Returns 0, or the number of the first line that is wrong.
+SignedNumbersCheck:
+    import: @layout
+    return: int
+    Limits:
+        half :double 0.5
+    six:
+        return: double
+        run:
+            return: 6.5
+    check:
+        return: int
+        run:
+            n :int 9
+            a :double 6.5
+            f :float 2.5f
+            l :ldouble 1.5L
+            d :double -a
+            if: d != -6.5
+                return: 1
+            d := -SignedNumbersCheck\Limits\half
+            if: d != -0.5
+                return: 2
+            d := -SignedNumbersCheck\six\run()
+            if: d != -6.5 || d > 3.0 - 9.0
+                return: 3
+            g :float -f
+            if: g != -2.5f
+                return: 4
+            m :ldouble -l
+            if: m != -1.5L
+                return: 5
+            d := n / -4.0
+            if: d != -2.25
+                return: 6
+            d := n / -4
+            if: d != -2.0
+                return: 7
+            d := n / (2.0 + 2.0)
+            if: d != 2.25
+                return: 8
+            if: -a != -6.5 || n = -9 || -0.005 >= 0.0
+                return: 9
+            # far from the point, many figures, and a whole value: no length of a number is refused
+            d := 0.0
+            if: d <= -0.000000000000000000000000000000000000000000000000001
+                return: 10
+            if: d <= -0.0625 || d >= 1234567.000001 + 0.5 || d != d * -123456.789
+                return: 11
+            if: n / (0.0 - 4.0) != -2.25
+                return: 12
+            return: 0
+---

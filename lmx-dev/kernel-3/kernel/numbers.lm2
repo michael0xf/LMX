@@ -861,8 +861,16 @@ Numbers:
             even :int ((mantissa & 1ULL) = 0ULL)
             # below a power of two the neighbour is half as far
             near_below :int (mantissa = first && power > lowest)
-            @uint: whole := (cast: (@uint) Memory\count_size\allocate(1400U sizeof(uint))), below := (cast: (@uint) Memory\count_size\allocate(1400U sizeof(uint))), above := (cast: (@uint) Memory\count_size\allocate(1400U sizeof(uint)))
-            @char: digits := (cast: (@char) Memory\count_size\allocate(12600U 1U)), low_digits := (cast: (@char) Memory\count_size\allocate(12600U 1U)), high_digits := (cast: (@char) Memory\count_size\allocate(12600U 1U)), round := (cast: (@char) Memory\count_size\allocate(12600U 1U))
+            # the tables follow from the exponent: the whole numbers below are the mantissa times four (and two more or less) times
+            # 5 to the -(power - 2) or 2 to the (power - 2), at most 20 figures of the mantissa and 0.7 of a figure for every
+            # power of two, so fewer than |power - 2| / 12 + 8 limbs of nine figures, and nine figures a limb
+            reach :int power - 2
+            if: reach < 0
+                reach := 0 - reach
+            limbs :size_t (cast: (size_t) (reach / 12)) + 8U
+            size :size_t limbs * 9U + 2U
+            @uint: whole := (cast: (@uint) Memory\count_size\allocate(limbs sizeof(uint))), below := (cast: (@uint) Memory\count_size\allocate(limbs sizeof(uint))), above := (cast: (@uint) Memory\count_size\allocate(limbs sizeof(uint)))
+            @char: digits := (cast: (@char) Memory\count_size\allocate(size 1U)), low_digits := (cast: (@char) Memory\count_size\allocate(size 1U)), high_digits := (cast: (@char) Memory\count_size\allocate(size 1U)), round := (cast: (@char) Memory\count_size\allocate(size 1U))
             answer :int 0
             if: whole != 0 && below != 0 && above != 0 && digits != 0 && low_digits != 0 && high_digits != 0 && round != 0
                 size_t: whole_count := Numbers\limbs_count_value_to_size_t\take(whole 0U mantissa), below_count := 0U, above_count := 0U

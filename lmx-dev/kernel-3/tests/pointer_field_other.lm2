@@ -1,4 +1,4 @@
-# a store of another layout into a graph place `:@Model` is not written yet
+# a graph field `link :@Model 0` takes no address of a Structure with other fields: there is no conversion of it (11)
 PointerFieldOther:
     import: @layout
     Model:

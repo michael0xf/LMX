@@ -1,0 +1,319 @@
+include: "<stddef.h>"
+
+# THE INTERPRETER, slice 1 (dev/k3-work/fifth/INTERPRETER-SLICE1-20261222.md; LMX_semantics :1443, the `test` phase starts in the interpreter). One walk of a method's CODE.
+# The activation is an ordinary Structure of places: each slot a {type value} record that the table names, in the arena of the interpreter's Thread. What a cell is, is told
+# by Builder (the translator's walk asks the same); an operation by the sign's row, its value by Static. The graph is read and never written.
+# WRITTEN: an integer place declared with a value, the operations of one and of two operands on integers, `if:` without `else:`, `return:`. Every other form is refused by
+# its name, never passed over. No check stands but those of the operation on its own operands and a place or a TYPE that is not there (:1436-1437).
+Interpreter:
+    import: @layout
+    # what a step says: go on, the method returned, a refusal (its rule in the state), no memory
+    flows:
+        next :int 0
+        returned :int 1
+        refused :int 2
+        memory :int 3
+    ---
+    state_rule_to_int:
+        state :@InterpreterState
+        rule :@char
+        return: int
+        refuse:
+            state\rule := rule
+            return: Interpreter\flows\refused
+    ---
+    # THE STACK OF VALUES, one for the run: an operation puts the values of its operands there and takes them back, so a visit allocates nothing. It grows by a wider
+    # Array, so a place in it is told by its position, never by an address that a deeper step would outlive
+    state_to_int:
+        state :@InterpreterState
+        return: int
+        # room for two more, the position of the first in top before the call; 0, or 1 where memory is short
+        widened:
+            if: state\top + 2U <= state\room
+                return: 0
+            wider :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(state\room * 2U, sizeof(StaticValue)))
+            if: wider = 0
+                return: 1
+            Memory\destination_source_count\copy(wider state\values state\top * sizeof(StaticValue))
+            Memory\address\free(state\values)
+            state\values := wider
+            state\room := state\room * 2U
+            return: 0
+    ---
+    # the place of a name among the places of the activation: the address of its slot, 0 where there is none
+    state_name_to_ref_ref:
+        state :@InterpreterState
+        name :@KernelLmx
+        return: @@
+        place:
+            arena :@KernelArena state\arena
+            slots :@@ (cast: (@@) state\places\storage)
+            at :size_t 0U
+            while: at < state\used
+                if: Names\arena_slot\lookup(arena slots + at) = name
+                    return: slots + at
+                at := at + 1U
+            return: 0
+    ---
+    # a new place of the activation: the record takes the name and a slot; the places grow as they are reached
+    state_name_record_to_int:
+        state :@InterpreterState
+        name :@KernelLmx
+        record :@byte
+        return: int
+        declare:
+            arena :@KernelArena state\arena
+            if: Interpreter\state_name_to_ref_ref\place(state name) != 0
+                return: Interpreter\state_rule_to_int\refuse(state "a second place of one name in one method is not interpreted yet")
+            if: Names\arena_address_record\bind(arena record name) != 0
+                return: Interpreter\flows\memory
+            if: state\used = length(state\places)
+                wider :@KernelLmx Graph\arena_parent_count\create(arena 0 state\used * 2U)
+                if: wider = 0
+                    return: Interpreter\flows\memory
+                old :@@ (cast: (@@) state\places\storage)
+                fresh :@@ (cast: (@@) wider\storage)
+                at :size_t 0U
+                while: at < state\used
+                    fresh[at] := old[at]
+                    at := at + 1U
+                state\places := wider
+            slots :@@ (cast: (@@) state\places\storage)
+            slots[state\used] := record
+            state\used := state\used + 1U
+            return: Interpreter\flows\next
+    ---
+    # value converted into an integer TYPE, the low bits kept (:209), and put into its record; 0 where the TYPE takes no integer or memory is short
+    state_type_value_to_ref_byte:
+        state :@InterpreterState
+        type :@KernelLmx
+        value :@StaticValue
+        return: @byte
+        record:
+            arena :@KernelArena state\arena
+            if: type = 0 || Static\arena_type_to_int\scalar(arena type) = 0
+                return: 0
+            return: Types\arena_type_negative_magnitude_to_ref_byte\kept(arena type value\negative value\magnitude)
+    ---
+    state_slot_to_int:
+        state :@InterpreterState
+        slot :@@
+        return: int
+        # one cell of CODE
+        statement:
+            what :int Builder\list_place_to_int\cell(state\list slot)
+            if: what = Builder\cells\declaration
+                return: declared()
+            if: what = Builder\cells\word_if
+                return: branched()
+            if: what = Builder\cells\word_return
+                return: answered()
+            return: Interpreter\state_rule_to_int\refuse(state "a statement of this form is not interpreted yet")
+        # the integer of the expression at slot, in the state's answer
+        computed:
+            arena :@KernelArena state\arena
+            what :int Builder\list_place_to_int\cell(state\list slot)
+            if: what = Builder\cells\value
+                held :@byte (cast: (@byte) slot@)
+                answer :@StaticValue state\answer
+                if: Records\value\type_of(held) = Types\arena_to_ref_lmx\name(arena)
+                    found :@@ Interpreter\state_name_to_ref_ref\place(state Names\arena_slot\lookup(arena slot))
+                    if: found = 0
+                        return: Interpreter\state_rule_to_int\refuse(state "a name that no place of the method has is not interpreted yet")
+                    # a place is a record that bears the declared name: its TYPE and its number (a numeral of the graph, which bears its digits, is read as the builder reads it)
+                    answer\floating := 0
+                    answer\exponent := 0
+                    Static\arena_record_result_to_int\literal(arena (cast: (@byte) found@) answer)
+                else:
+                    Fold\list_slot_value_to_int\known(state\list slot answer)
+                if: answer\state != Static\states\known || answer\floating != 0
+                    return: Interpreter\state_rule_to_int\refuse(state "a value that is no integer is not interpreted yet")
+                return: Interpreter\flows\next
+            if: what = Builder\cells\block
+                group :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: length(group) != 1U
+                    return: Interpreter\state_rule_to_int\refuse(state "a group of several expressions has no one value")
+                return: Interpreter\state_slot_to_int\computed(state (cast: (@@) group\storage))
+            if: what = Builder\cells\operation
+                return: operated()
+            return: Interpreter\state_rule_to_int\refuse(state "an expression of this form is not interpreted yet")
+        # the operands are obtained and then the operation is made, in no order that the language promises; && and || do not read the right operand where the left one decides, as in C
+        operated:
+            arena :@KernelArena state\arena
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            cells :@@ (cast: (@@) holder\storage)
+            name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) holder))
+            code :int Static\arena_name_to_int\operator(arena name)
+            if: code = Static\operators\none || length(holder) > 2U
+                return: Interpreter\state_rule_to_int\refuse(state "an operation of this sign is not interpreted yet")
+            sign :@ExpressionSign Operations\list_name_to_ref_sign\row(state\list name)
+            if: Interpreter\state_to_int\widened(state) != 0
+                return: Interpreter\flows\memory
+            at :size_t state\top
+            state\top := at + 2U
+            flow :int Interpreter\state_slot_to_int\computed(state cells)
+            if: flow = Interpreter\flows\next
+                Memory\destination_source_count\copy(state\values + at, state\answer, sizeof(StaticValue))
+                left :@StaticValue state\values + at
+                decided :int 0
+                if: code = Static\operators\logical_and && left\magnitude = 0ULL
+                    decided := 1
+                if: code = Static\operators\logical_or && left\magnitude != 0ULL
+                    decided := 1
+                if: decided != 0
+                    value :@StaticValue state\answer
+                    value\state := Static\states\known
+                    value\negative := 0
+                    value\magnitude := (cast: (ulonglong) (left\magnitude != 0ULL))
+                    value\type := 0
+                    value\floating := 0
+                    value\exponent := 0
+                else:
+                    if: length(holder) = 2U
+                        flow := Interpreter\state_slot_to_int\computed(state cells + 1U)
+                        if: flow = Interpreter\flows\next
+                            Memory\destination_source_count\copy(state\values + at + 1U, state\answer, sizeof(StaticValue))
+                    if: flow = Interpreter\flows\next
+                        other :@StaticValue 0
+                        if: length(holder) = 2U
+                            other := state\values + at + 1U
+                        if: Static\arena_sign_left_right_result_to_int\applied(arena sign state\values + at, other, state\answer) != Static\outcomes\known
+                            flow := Interpreter\state_rule_to_int\refuse(state "an operation with no value")
+            state\top := at
+            return: flow
+        # a place declared with a value: a record the graph holds is its source, or the expression after the TYPE is; the place gets a record of its own
+        declared:
+            arena :@KernelArena state\arena
+            name :@KernelLmx 0
+            type :@KernelLmx 0
+            flow :int Interpreter\flows\next
+            if: Printer\arena_place\field(arena slot) = Printer\field\declaration
+                head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena slot @name)
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: head = 0 || length(holder) != 3U
+                    return: Interpreter\state_rule_to_int\refuse(state "a declaration of this form is not interpreted yet")
+                type := Types\arena_spelling\system(arena head)
+                flow := Interpreter\state_slot_to_int\computed(state (cast: (@@) holder\storage) + 2U)
+            else:
+                name := Names\arena_slot\lookup(arena slot)
+                type := Records\value\type_of((cast: (@byte) slot@))
+                answer :@StaticValue state\answer
+                answer\floating := 0
+                answer\exponent := 0
+                Static\arena_record_result_to_int\literal(arena (cast: (@byte) slot@) answer)
+                if: answer\state != Static\states\known || answer\floating != 0
+                    return: Interpreter\state_rule_to_int\refuse(state "a place with no integer value is not interpreted yet")
+            if: flow != Interpreter\flows\next
+                return: flow
+            record :@byte Interpreter\state_type_value_to_ref_byte\record(state type state\answer)
+            if: record = 0
+                return: Interpreter\state_rule_to_int\refuse(state "a place of this TYPE is not interpreted yet")
+            return: Interpreter\state_name_record_to_int\declare(state name record)
+        # `if:` — the condition is true where it is not zero; the block is the cell after it
+        branched:
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            if: length(holder) != 2U
+                return: Interpreter\state_rule_to_int\refuse(state "an if: of this form is not interpreted yet")
+            cells :@@ (cast: (@@) holder\storage)
+            flow :int Interpreter\state_slot_to_int\computed(state cells)
+            if: flow != Interpreter\flows\next
+                return: flow
+            answer :@StaticValue state\answer
+            if: answer\magnitude = 0ULL
+                return: flow
+            return: Interpreter\state_structure_to_int\walked(state (cast: (@KernelLmx) cells[1]))
+        # `return: x` — x converted into the TYPE the method's group describes
+        answered:
+            holder :@KernelLmx (cast: (@KernelLmx) slot@)
+            if: length(holder) != 1U
+                return: Interpreter\state_rule_to_int\refuse(state "a return: of this form is not interpreted yet")
+            flow :int Interpreter\state_slot_to_int\computed(state (cast: (@@) holder\storage))
+            if: flow != Interpreter\flows\next
+                return: flow
+            result :@StaticValue state\result
+            Memory\destination_source_count\copy(result state\answer sizeof(StaticValue))
+            ulonglong: bits := Static\arena_type_negative_magnitude_to_ulonglong\bits(state\arena state\type result\negative result\magnitude)
+            Static\arena_type_bits_result_to_int\stored(state\arena state\type bits result)
+            result\type := state\type
+            return: Interpreter\flows\returned
+    ---
+    state_structure_to_int:
+        state :@InterpreterState
+        code :@KernelLmx
+        return: int
+        # the statements of a block, in their order
+        walked:
+            cells :@@ (cast: (@@) code\storage)
+            at :size_t 0U
+            while: at < length(code)
+                flow :int Interpreter\state_slot_to_int\statement(state cells + at)
+                if: flow != Interpreter\flows\next
+                    return: flow
+                at := at + 1U
+            return: Interpreter\flows\next
+    ---
+    # the TYPE of the result that the group of the method describes, `return: int`; a group with inputs is not interpreted yet
+    state_group_to_int:
+        state :@InterpreterState
+        group :@KernelLmx
+        return: int
+        described:
+            cells :@@ (cast: (@@) group\storage)
+            at :size_t 0U
+            while: at < length(group)
+                what :int Builder\list_place_to_int\cell(state\list cells + at)
+                if: what = Builder\cells\declaration
+                    return: Interpreter\state_rule_to_int\refuse(state "a method with inputs is not interpreted yet")
+                if: what = Builder\cells\word_return
+                    holder :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+                    if: length(holder) = 1U
+                        state\type := Types\arena_spelling\system(state\arena Names\arena_slot\lookup(state\arena (cast: (@@) holder\storage)))
+                at := at + 1U
+            if: state\type = 0 || Static\arena_type_to_int\scalar(state\arena state\type) = 0
+                return: Interpreter\state_rule_to_int\refuse(state "a method whose group describes no integer result is not interpreted yet")
+            return: Interpreter\flows\next
+    ---
+    # THE ENTRY: the method `method` of the group `group` run without formals; its value in result, its refusal in rule
+    arena_group_method_result_rule_to_int:
+        arena :@KernelArena
+        @KernelLmx: group method
+        result :@StaticValue
+        rule :@@char
+        return: int
+        run:
+            rule@ := 0
+            state :@InterpreterState (cast: (@InterpreterState) Memory\count_size\allocate(1U sizeof(InterpreterState)))
+            if: state = 0
+                return: Interpreter\flows\memory
+            count :size_t 0U
+            signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @count)
+            state\arena := arena
+            state\result := result
+            state\places := Graph\arena_parent_count\create(arena 0 4U)
+            state\used := 0U
+            state\rule := 0
+            state\type := 0
+            state\list := 0
+            if: signs != 0
+                state\list := Operations\arena_signs_count_to_ref_list\open(arena signs count)
+            state\answer := (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            state\values := (cast: (@StaticValue) Memory\count_size\allocate(16U sizeof(StaticValue)))
+            state\room := 16U
+            state\top := 0U
+            flow :int Interpreter\flows\memory
+            if: state\list != 0 && state\places != 0 && state\answer != 0 && state\values != 0
+                flow := Interpreter\state_group_to_int\described(state group)
+                if: flow = Interpreter\flows\next
+                    flow := Interpreter\state_structure_to_int\walked(state method)
+                    if: flow = Interpreter\flows\next
+                        flow := Interpreter\state_rule_to_int\refuse(state "a method that ends without return: is not interpreted yet")
+            rule@ := state\rule
+            if: state\list != 0
+                Operations\list_to_int\release(state\list)
+            Memory\address\free(signs)
+            Memory\address\free(state\answer)
+            Memory\address\free(state\values)
+            Memory\address\free(state)
+            return: flow
+        ---
+end: Interpreter

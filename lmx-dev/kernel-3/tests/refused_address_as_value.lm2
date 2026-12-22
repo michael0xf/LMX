@@ -1,0 +1,9 @@
+# `@Rec\y` is the value of y, not its address (LMX_grammar, `@(S\p)` addresses the place): a longlong has no route into a pointer
+RefusedAddressAsValue:
+    import: @layout
+    return: int
+    Rec:
+        y :longlong 10
+    run:
+        pa :@longlong @Rec\y
+        return: 0

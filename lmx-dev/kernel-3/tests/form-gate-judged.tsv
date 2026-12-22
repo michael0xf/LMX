@@ -15,3 +15,4 @@ tests/parser_random.lm2	family_hits	the two fixed enumerations of the file: the 
 tests/parser_random.lm2	code_hits	one counter per code of the Reader, a code of 255 or more counted at place 255: no index leaves the table and none is dropped
 tests/parser_random.lm2	level	fifty levels are the depth of one generated source, chosen to test a deep nesting: a property of the input, no limit of what is read
 tests/parser_random.lm2	depth	how deep and wide the random generator draws its sources before it draws leaves only: a bound of the generated input, no limit of what is read
+tests/pair.lm2	check	the table of the places an index may pass, one per place, 4162 of them: its size is the count of those places, a property of the table, not a limit of what is read (haiku, for the next cycle)

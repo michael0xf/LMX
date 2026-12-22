@@ -554,6 +554,47 @@ L1EmitExpr:
     # back in its own TYPE (as the printer of toLmx writes a floating value: 1, 2, 3 significant digits on, until the C reading of the text is the value, which 17 do
     # for a double, 9 for a float and 21 for a long double), the point the digits lack (an integer constant would divide as an integer), and the suffix of its C TYPE
     # (f, none, L). 1 when the form is refused or the memory is out
+    exact_number:
+        value :@KernelLmx
+        return: int
+        # an exact decimal (a folded or negated fractional value that meets no declared TYPE, `if: d = -6.5`) written as a
+        # constant of C: its sign, its digits and its point; a value too far from the point for that takes an exponent
+        write:
+            negative :int 0
+            coefficient :ulonglong 0ULL
+            exponent :int 0
+            if: Numbers\arena_record_to_int\exact(arena (cast: (@byte) value) @negative @coefficient @exponent) != 1
+                return: refusal\refuse(rule\literal(), 0)
+            # the sign, at most 20 digits of the coefficient, at most 20 zeros, the point and the exponent of an int
+            buffer :@char (cast: (@char) Memory\count_size\allocate(64U 1U))
+            if: buffer = 0
+                return: refusal\refuse(rule\memory(), 0)
+            sign :@char ""
+            if: negative != 0
+                sign := "-"
+            out :int c.snprintf(buffer 64U "%s%llu" sign coefficient)
+            figures :int out
+            if: negative != 0
+                figures := out - 1
+            # only a fractional value stays an exact decimal (a whole one is an integer record), so a constant without a
+            # fraction still has its point: `-4.0` divides as `4.0` does
+            if: exponent >= 0 || exponent < -20
+                if: exponent = 0
+                    c.snprintf(buffer + out (cast: (size_t) (64 - out)) ".0")
+                else:
+                    c.snprintf(buffer + out (cast: (size_t) (64 - out)) "e%d" exponent)
+            else:
+                places :int 0 - exponent
+                if: places < figures
+                    # the point stands among the digits
+                    c.memmove(buffer + out - places + 1, buffer + out - places, (cast: (size_t) (places + 1)))
+                    buffer[out - places] := '.'
+                else:
+                    c.snprintf(buffer + (out - figures) (cast: (size_t) (64 - out + figures)) "0.%0*llu" places coefficient)
+            failed :int word\add(buffer)
+            Memory\address\free(buffer)
+            return: failed
+    ---
     floating_number:
         value :@KernelLmx
         return: int
@@ -674,6 +715,8 @@ L1EmitExpr:
             if: target = 0
                 return: refusal\refuse(rule\literal(), 0)
             # a decimal number of a floating TYPE is written as its value with the digits that read it back, a point, and the suffix of its C TYPE (H8)
+            if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\decimal(arena)
+                return: exact_number\write(value)
             if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\floating_class(arena)
                 return: floating_number\write(value)
             if: Types\item\bytes(target) < sizeof(int)
@@ -1361,6 +1404,9 @@ L1EmitExpr:
                 return: 0
             # an argument that starts with @ is a pointer TYPE, of the size and alignment of a pointer either way (L1 semantics is ours)
             if: (cast: (int) ((cast: (@byte) child_name\storage)[0])) = 64
+                return: 1
+            # a C struct tag that the platform gives is a TYPE, written with `struct` (`sizeof(c.timespec)`)
+            if: length(child_name) > 2U && ((cast: (@char) child_name\storage))[0] = 'c' && ((cast: (@char) child_name\storage))[1] = '.' && L1Text\struct_tag\is((cast: (@char) child_name\storage) + 2U length(child_name) - 2U) != 0
                 return: 1
             return: 0
         ---

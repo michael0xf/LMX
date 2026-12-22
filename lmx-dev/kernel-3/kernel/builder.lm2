@@ -939,6 +939,65 @@ Builder:
                 return: 0
             return: Builder\arena_name_to_int\coloned(arena Names\arena_slot\lookup(arena slot))
     ---
+    # WHAT A CELL OF CODE IS, told once for every walk of a method: the translator's and the interpreter's
+    cells:
+        value :int 0
+        declaration :int 1
+        block :int 2
+        operation :int 3
+        call :int 4
+        word_return :int 5
+        word_if :int 6
+        word_else :int 7
+        word_while :int 8
+        word_other :int 9
+    ---
+    arena_word_to_int:
+        arena :@KernelArena
+        name :@KernelLmx
+        return: int
+        # the word of a statement that a head is, 0 (Builder cells value) where it is none
+        statement:
+            if: name = 0
+                return: 0
+            if: Printer\arena_name_word\equals(arena name "return") != 0
+                return: Builder\cells\word_return
+            if: Printer\arena_name_word\equals(arena name "if") != 0
+                return: Builder\cells\word_if
+            if: Printer\arena_name_word\equals(arena name "else") != 0
+                return: Builder\cells\word_else
+            if: Printer\arena_name_word\equals(arena name "while") != 0
+                return: Builder\cells\word_while
+            if: Printer\arena_name_word\equals(arena name "until") != 0 || Printer\arena_name_word\equals(arena name "break") != 0 || Printer\arena_name_word\equals(arena name "continue") != 0 || Printer\arena_name_word\equals(arena name "os") != 0 || Printer\arena_name_word\equals(arena name "default") != 0
+                return: Builder\cells\word_other
+            return: 0
+    ---
+    list_place_to_int:
+        list :@OperationList
+        place :@@
+        return: int
+        # what the cell at place is: a declaration (one cell, or a record that bears a declared name), a block, a Frame of a statement's word, of a sign or a call, else a value
+        cell:
+            arena :@KernelArena list\arena
+            kind :int Printer\arena_place\field(arena place)
+            if: kind = Printer\field\declaration
+                return: Builder\cells\declaration
+            name :@KernelLmx Names\arena_slot\lookup(arena place)
+            if: kind = Printer\field\record && name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\characters(arena)
+                first :char ((cast: (@char) name\storage))@
+                if: first = '`' || Scan\character\is_word_start_byte(first) != 0
+                    return: Builder\cells\declaration
+            if: kind = Printer\field\group
+                return: Builder\cells\block
+            if: kind != Printer\field\frame
+                return: Builder\cells\value
+            word :int Builder\arena_word_to_int\statement(arena name)
+            if: word != 0
+                return: word
+            if: Operations\list_name_to_ref_sign\row(list name) != 0
+                return: Builder\cells\operation
+            return: Builder\cells\call
+    ---
     arena_name_to_int:
         arena :@KernelArena
         name :@KernelLmx

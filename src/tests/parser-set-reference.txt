@@ -2094,20 +2094,23 @@ tests/parser/current/t236_q06_c_at_in_brackets.lmxstructure fields=1
 tests/parser/current/t236_q07_c_arrow.lmxREFUSED 207 1:7
 == 256 48 15 0 0 0 0 0 0
 tests/parser/current/t236_q09_string_postfix.lmxREFUSED 18 1:9
-== 257 44 133 0 0 0 0 0 0
+== 257 44 192 0 0 0 0 0 0
 tests/parser/current/t236_g08_index_base.lmxstructure fields=1
   frame head="p" body=structure fields=3
-    atom ":@a"
-    Square structure fields=1
-      atom "1"
+    atom ":"
+    frame head="@" body=structure fields=1
+      frame head="a[" body=structure fields=1
+        atom "1"
     atom "x"
-== 258 49 160 0 0 0 0 0 0
+== 258 49 254 0 0 0 0 0 0
 tests/parser/current/t236_g09_path_index_base.lmxstructure fields=1
-  frame head="p" body=structure fields=4
-    atom ":@a"
-    atom "\"
-    frame head="b[" body=structure fields=1
-      atom "1"
+  frame head="p" body=structure fields=3
+    atom ":"
+    frame head="\" body=structure fields=2
+      frame head="@" body=structure fields=1
+        atom "a"
+      frame head="b[" body=structure fields=1
+        atom "1"
     atom "x"
 == 259 45 151 0 0 0 0 0 0
 tests/parser/current/t236_i03_sizeof_bare.lmxstructure fields=1
@@ -2841,11 +2844,8 @@ tests/parser/current/call_line_comment_after_call.lmxstructure fields=1
 tests/parser/current/call_line_unclosed_refused.lmxREFUSED 5 1:5
 == 307 65 14 0 0 0 0 0 0
 tests/parser/current/call_line_comment_swallows_close_refused.lmxREFUSED 5 1:5
-== 308 51 116 0 0 0 0 0 0
-tests/parser/current/call_line_empty_then_token.lmxstructure fields=1
-  frame head="y" body=structure fields=2
-    frame head="f" body=structure fields=0
-    atom "g"
+== 308 51 15 0 0 0 0 0 0
+tests/parser/current/call_line_empty_then_token.lmxREFUSED 18 1:7
 == 309 43 160 0 0 0 0 0 0
 tests/parser/current/call_line_in_group.lmxstructure fields=1
   frame head="y" body=structure fields=1

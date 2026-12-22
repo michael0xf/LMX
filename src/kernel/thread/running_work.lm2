@@ -99,7 +99,7 @@ RunningWork:
             if: handle = 0
                 return: 0
             bridge :@Bridge @(payload\begin)
-            callback :@ sys.c\callback(bridge item)
+            callback :@ Callback\carrier\make(arena bridge item)
             if: callback = 0
                 Memory\address\free(handle)
                 return: 0

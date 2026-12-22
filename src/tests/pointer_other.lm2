@@ -1,4 +1,5 @@
 # a target of another layout is not admitted by the first step: told as not written
+# written, run returns 0: n = 5 of the target Other is read through the pointer, which keeps its target's type (html/LMX_semantics.en.md:1823); a Structure with the used fields of compatible types fits the same Consumer (html/LMX_semantics.en.md:1476)
 PointerOther:
     import: @layout
     Model:

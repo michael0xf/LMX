@@ -225,3 +225,12 @@ Callback:
             return: 0
         ---
     ---
+    # the same routine for CreateThread, which answers a number: the Windows branch of the platform, built by no recipe yet
+    thread_entry_to_ulong:
+        argument :@
+        return: ulong
+        win32:
+            Callback\packet\run((cast: (@KernelLmx) argument))
+            return: 0U
+        ---
+    ---

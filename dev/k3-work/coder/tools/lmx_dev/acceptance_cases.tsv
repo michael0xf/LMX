@@ -124,3 +124,4 @@ held_bytes	held_bytes.lm2	HeldBytesCheck\all\run	0	the significant bytes of a va
 float_printer	float_printer.lm2	FloatPrinterCheck\all\run	0	the integer printer gives the digits of printf that read back, on Linux
 zeroed_object	zeroed_object.lm2	ZeroedObjectCheck\check\run	0	sys.c\zero gives a zeroed struct and union after a constant was read
 signed_numbers	signed_numbers.lm2	SignedNumbersCheck\check\run	0	unary minus over floating values and floating numbers written with a minus
+returned_cell	returned_cell.lm2	ReturnedCellCheck\run	0	the collector keeps a cell reached through a place of @int and drops an unreached one

@@ -37,3 +37,24 @@ what does the method return — the only honest end I see is `abort`, as the wat
 **Cases.** `losses_return_local`, `_input`, `_expression`, `_local_array`: PASS, and each reads the value after a second call
 (two cells, the first keeps its value); new: through `p :@int @x`, through `id(@x)`, a recursion (a cell a call);
 `losses_return_element` unchanged; helper's family P4 in the random methods.
+
+## Decided (fable_pc and Opus, 22 December, about 18:55)
+
+- Returned values only (a: yes). Native L2 checks nothing else.
+- **The rule of (1) is a superset by decision**: a place `x` of TYPE T of a method whose result can hold a `@T` (the result is
+  `@T`, or `@` with no TYPE, or a `@Model` with a field of `@T`, or an Array of such addresses), whenever the method takes
+  `@x` anywhere — never narrowed to the `@` written in the `return:`. The kernel's `@status`, `@count` handed to a callee in
+  methods that return `@KernelLmx` make no cell. Proof with the code: the list of kernel methods that get a cell, each looked
+  at; the self-translation's time and peak unchanged.
+- No memory (b): the method calls ONE method of the kernel for «the arena of this Thread cannot give a cell», which ends the
+  process with a line naming the cause and does not return. **Not written yet: a Thread ends alone on its memory.** A local
+  Array today does not look (a null arena answer is written through); it goes to the same method later.
+- A transparent input is the caller's place and gets no cell. `return: @(a + b)` makes its record at that line, once.
+- **Until the step lands, a known fault of the tree: `p :@T @x; return: p` returns a dead address with no word.**
+
+## The collector (proof done: `tests/returned_cell.lm2`, PASS)
+
+A cell whose address stands in a place of TYPE `@int` survives a collection and reads 5; blocks filled with cells nothing
+reaches are freed. The sweep frees whole blocks only, so a dead cell beside a live one stays. `collect` does nothing on a
+canonical arena and answers 0: `tests/array_commit.lm2` collects on such an arena, so its check of survival proves nothing.
+

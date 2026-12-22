@@ -2,9 +2,7 @@
 # A Mix mark outside a string is counted apart by the boundary of the base writer: the printer of the base writes no Mix, and Mix is a
 # superstructure on the base (the author, 20 December; LMX_blog, «надстройк»). The forms that the Reader answers 99 are counted by the rows of
 # tests/not-written.lm2: a row is counted, a 99 that names no row is red.
-#   4. a path after an atom, a\b, and a backslash spaced from its name (LMX_grammar.en.md:1083, 741); family 21 writes the spaced form
 #   5. a depth modifier .(d)op (LMX_grammar.en.md:206, 1.(2)+3)
-#   6. an index after a call or a square, f(a)[i] (LMX_grammar.en.md:991-993, 503)
 # Refusals the grammar gives (a glued binary sign, a?b:c, a sign after a short-form closer) are not written outside family 8.
 include: "<stddef.h>"
 # parser_random (author, 8 Dec: a generator of sources, not hand-made cases). Each source is written from the rules of the
@@ -103,12 +101,10 @@ ParserRandomCheck:
         ParserRandomCheck\sequence\hit_summary\lines(family_hits, code_hits)
         ParserRandomCheck\sequence\form_table\lines(list_arena, list_root, form_rows, form_count)
         Platform\text\line("valid forms this generator does not write yet (the list at the head of parser_random.lm2):")
-        Platform\text\line("  4. a path after an atom, a\\b, and a backslash spaced from its name (LMX_grammar.en.md:1083, 741); family 21 writes the spaced form")
         Platform\text\line("  5. a depth modifier .(d)op (LMX_grammar.en.md:206, 1.(2)+3)")
-        Platform\text\line("  6. an index after a call or a square, f(a)[i] (LMX_grammar.en.md:991-993, 503)")
         total_text :@char ParserRandomCheck\sequence\digits\make(failures)
-        # the families of the generator: current_family is 1U + case_index % 21U (families 1 to 21)
-        Platform\text\line("families of the generator: 21")
+        # the families of the generator: current_family is 1U + case_index % 22U (families 1 to 22)
+        Platform\text\line("families of the generator: 22")
         Platform\text\line("parser random: 16 seeds of 84 sources, mismatches:")
         Platform\text\line(total_text)
         Memory\address\free(total_text)
@@ -1542,6 +1538,92 @@ ParserRandomCheck:
                 name_table\dump(second_at)
                 dump_str\add("\"\n")
         ---
+        # family 22 (html/LMX_grammar.en.md, 5.5: «Successive suffixes index each result in turn»): an index after a call or a square, glued: `f(a)[i]`,
+        # `m[i][j]` and `f(a)[i][j]`. The shapes are those of tests/reader-own-reference.txt (index_on_call, index_chained_word, index_chained_call): the Frame
+        # `var[]` over the indexed expression and its index; a square head `m[` keeps its bracket. Written here from those records.
+        index_after:
+            run:
+                family_mark\add(22U)
+                which :size_t pick\value(3U)
+                callee :size_t pick\value(5U)
+                arg :size_t pick\value(5U)
+                first_index :size_t pick\value(5U)
+                second_index :size_t pick\value(5U)
+                if: which = 0U
+                    name_table\text(callee)
+                    text_str\add("(")
+                    name_table\text(arg)
+                    text_str\add(")[")
+                    name_table\text(first_index)
+                    text_str\add("]\n")
+                    dump_str\add("structure fields=1\n")
+                    dump_indent\add(1U)
+                    dump_str\add("frame head=\"var[]\" body=structure fields=2\n")
+                    dump_indent\add(2U)
+                    dump_str\add("frame head=\"")
+                    name_table\dump(callee)
+                    dump_str\add("\" body=structure fields=1\n")
+                    dump_indent\add(3U)
+                    dump_str\add("atom \"")
+                    name_table\dump(arg)
+                    dump_str\add("\"\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"")
+                    name_table\dump(first_index)
+                    dump_str\add("\"\n")
+                if: which = 1U
+                    name_table\text(callee)
+                    text_str\add("[")
+                    name_table\text(first_index)
+                    text_str\add("][")
+                    name_table\text(second_index)
+                    text_str\add("]\n")
+                    dump_str\add("structure fields=1\n")
+                    dump_indent\add(1U)
+                    dump_str\add("frame head=\"var[]\" body=structure fields=2\n")
+                    dump_indent\add(2U)
+                    dump_str\add("frame head=\"")
+                    name_table\dump(callee)
+                    dump_str\add("[\" body=structure fields=1\n")
+                    dump_indent\add(3U)
+                    dump_str\add("atom \"")
+                    name_table\dump(first_index)
+                    dump_str\add("\"\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"")
+                    name_table\dump(second_index)
+                    dump_str\add("\"\n")
+                if: which = 2U
+                    name_table\text(callee)
+                    text_str\add("(")
+                    name_table\text(arg)
+                    text_str\add(")[")
+                    name_table\text(first_index)
+                    text_str\add("][")
+                    name_table\text(second_index)
+                    text_str\add("]\n")
+                    dump_str\add("structure fields=1\n")
+                    dump_indent\add(1U)
+                    dump_str\add("frame head=\"var[]\" body=structure fields=2\n")
+                    dump_indent\add(2U)
+                    dump_str\add("frame head=\"var[]\" body=structure fields=2\n")
+                    dump_indent\add(3U)
+                    dump_str\add("frame head=\"")
+                    name_table\dump(callee)
+                    dump_str\add("\" body=structure fields=1\n")
+                    dump_indent\add(4U)
+                    dump_str\add("atom \"")
+                    name_table\dump(arg)
+                    dump_str\add("\"\n")
+                    dump_indent\add(3U)
+                    dump_str\add("atom \"")
+                    name_table\dump(first_index)
+                    dump_str\add("\"\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"")
+                    name_table\dump(second_index)
+                    dump_str\add("\"\n")
+        ---
         # Rule 01 section 11: no fields here; helpers write the active sequence frame.
         source_generation:
             return: size_t
@@ -1549,7 +1631,7 @@ ParserRandomCheck:
                 text_used := 0U
                 dump_used := 0U
                 st_top := 0U
-                current_family := 1U + case_index % 21U
+                current_family := 1U + case_index % 22U
                 expect_refused := 0U
                 after_group := 0U
                 wrapped := 0U
@@ -1607,6 +1689,9 @@ ParserRandomCheck:
                     return: text_used
                 if: current_family = 21U
                     spaced_scope\run()
+                    return: text_used
+                if: current_family = 22U
+                    index_after\run()
                     return: text_used
                 if: current_family = 9U
                     source_form\run(pick\value(6U))

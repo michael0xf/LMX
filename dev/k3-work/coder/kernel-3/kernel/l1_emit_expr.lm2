@@ -557,64 +557,41 @@ L1EmitExpr:
     exact_number:
         value :@KernelLmx
         return: int
-        # an exact decimal (a negated bare number that meets no declared TYPE, `if: d = -6.5`) written as a constant of C: its
-        # sign, its digits and, where it has a fraction, its point
+        # an exact decimal (a folded or negated fractional value that meets no declared TYPE, `if: d = -6.5`) written as a
+        # constant of C: its sign, its digits and its point; a value too far from the point for that takes an exponent
         write:
             negative :int 0
             coefficient :ulonglong 0ULL
             exponent :int 0
-            if: Numbers\arena_record_to_int\exact(arena (cast: (@byte) value) @negative @coefficient @exponent) != 1 || exponent > 19 || exponent < -40
+            if: Numbers\arena_record_to_int\exact(arena (cast: (@byte) value) @negative @coefficient @exponent) != 1
                 return: refusal\refuse(rule\literal(), 0)
-            buffer :@char (cast: (@char) Memory\count_size\allocate(96U 1U))
+            # the sign, at most 20 digits of the coefficient, at most 20 zeros, the point and the exponent of an int
+            buffer :@char (cast: (@char) Memory\count_size\allocate(64U 1U))
             if: buffer = 0
                 return: refusal\refuse(rule\memory(), 0)
-            figures :@char (cast: (@char) Memory\count_size\allocate(32U 1U))
-            if: figures = 0
-                Memory\address\free(buffer)
-                return: refusal\refuse(rule\memory(), 0)
-            count :int 0
-            rest :ulonglong coefficient
-            while: count = 0 || rest != 0ULL
-                figures[count] := (cast: (char) (48 + (cast: (int) (rest % 10ULL))))
-                rest := rest / 10ULL
-                count := count + 1
-            # the digits that stand before the point; none or fewer than none where the number is below one
-            whole :int count + exponent
-            out :size_t 0U
+            sign :@char ""
             if: negative != 0
-                buffer[out] := '-'
-                out := out + 1U
-            if: whole <= 0
-                buffer[out] := '0'
-                buffer[out + 1U] := '.'
-                out := out + 2U
-                zeros :int whole
-                while: zeros < 0
-                    buffer[out] := '0'
-                    out := out + 1U
-                    zeros := zeros + 1
-            at :int count - 1
-            while: at >= 0
-                if: whole > 0 && count - 1 - at = whole
-                    buffer[out] := '.'
-                    out := out + 1U
-                buffer[out] := figures[at]
-                out := out + 1U
-                at := at - 1
-            tail :int 0
-            while: tail < exponent
-                buffer[out] := '0'
-                out := out + 1U
-                tail := tail + 1
-            # only a fractional value stays an exact decimal (a whole one is an integer record), so a constant without a fraction
-            # still has its point: `-4.0` divides as `4.0` does
-            if: exponent >= 0
-                buffer[out] := '.'
-                buffer[out + 1U] := '0'
-                out := out + 2U
-            buffer[out] := 0
+                sign := "-"
+            out :int c.snprintf(buffer 64U "%s%llu" sign coefficient)
+            figures :int out
+            if: negative != 0
+                figures := out - 1
+            # only a fractional value stays an exact decimal (a whole one is an integer record), so a constant without a
+            # fraction still has its point: `-4.0` divides as `4.0` does
+            if: exponent >= 0 || exponent < -20
+                if: exponent = 0
+                    c.snprintf(buffer + out (cast: (size_t) (64 - out)) ".0")
+                else:
+                    c.snprintf(buffer + out (cast: (size_t) (64 - out)) "e%d" exponent)
+            else:
+                places :int 0 - exponent
+                if: places < figures
+                    # the point stands among the digits
+                    c.memmove(buffer + out - places + 1, buffer + out - places, (cast: (size_t) (places + 1)))
+                    buffer[out - places] := '.'
+                else:
+                    c.snprintf(buffer + (out - figures) (cast: (size_t) (64 - out + figures)) "0.%0*llu" places coefficient)
             failed :int word\add(buffer)
-            Memory\address\free(figures)
             Memory\address\free(buffer)
             return: failed
     ---

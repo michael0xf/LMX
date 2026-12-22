@@ -45,5 +45,13 @@ SignedNumbersCheck:
                 return: 8
             if: -a != -6.5 || n = -9 || -0.005 >= 0.0
                 return: 9
+            # far from the point, many figures, and a whole value: no length of a number is refused
+            d := 0.0
+            if: d <= -0.000000000000000000000000000000000000000000000000001
+                return: 10
+            if: d <= -0.0625 || d >= 1234567.000001 + 0.5 || d != d * -123456.789
+                return: 11
+            if: n / (0.0 - 4.0) != -2.25
+                return: 12
             return: 0
 ---

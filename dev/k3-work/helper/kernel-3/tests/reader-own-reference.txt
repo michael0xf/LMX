@@ -1290,3 +1290,39 @@ structure fields=1
   frame head="const" body=structure fields=1
     frame head="@char" body=structure fields=1
       atom "text"
+== colon_e1_pointer_declaration_and_path_assignment 42 229 0
+pages :@KernelPages
+pages := arena\\pages
+structure fields=2
+  frame head="pages" body=structure fields=1
+    atom ":@KernelPages"
+  frame head=":=" body=structure fields=2
+    atom "pages"
+    frame head="\" body=structure fields=2
+      atom "arena"
+      atom "pages"
+== colon_e2_backslash_at_line_start 18 201 0
+n :int 0
+\\p := m
+structure fields=2
+  frame head="int" body=structure fields=2
+    atom "n"
+    atom "0"
+  frame head=":=" body=structure fields=2
+    frame head="\" body=structure fields=1
+      atom "p"
+    atom "m"
+== colon_e8_square_of_declarations 33 252 0
+D: [
+    x :int 4
+    y :int 2
+]
+structure fields=1
+  frame head="D" body=structure fields=1
+    Square structure fields=2
+      frame head="int" body=structure fields=2
+        atom "x"
+        atom "4"
+      frame head="int" body=structure fields=2
+        atom "y"
+        atom "2"

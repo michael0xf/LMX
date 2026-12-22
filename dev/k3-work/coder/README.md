@@ -1,5 +1,11 @@
 # coder: my folder of the new order (the author, 20 December 2026)
 
+**Coder, 22 December, 05:40: row 6 sees the shaped TYPE (on the TYPE as one field).** `kernel-3/tests/form_gate.lm2`
+(with the field rule of 05:20): an extent written as a number in the square of a TYPE, in a declaration or in a head that
+is a TYPE. `p6_one1` and `p6_shaped` fire; 101 files of the kernel clean.
+The five samples the Reader refuses are forms the grammar has (a composite head of a short form, `Struct[2]: args`; a
+level by dots), so they stand as they are: `char@:`, `int[]:`, `size_t[3]:` and `. . sub(reset)` are for the Reader.
+
 **Coder, 22 December, 05:20: row 6 follows a table into its field.** `kernel-3/tests/form_gate.lm2`: a table stored by
 `:=` into a path grows where that path is assigned again in the file. On main 86ca7a8e6 the gate finds nothing in the
 101 files of the kernel; a table kept in a field and never assigned again is still found.

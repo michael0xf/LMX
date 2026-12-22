@@ -172,3 +172,101 @@ One thing beside it: `seed/linux/` still holds the former line's files next to `
    has its owners already.
 3. Keep the daily page and the gate's table in git, one file a day. Every «yes» above rests on a page that the next
    cleaning of `~/lmx-daily` removes.
+
+## The second judgement (22 December, main f4e597d37; asked by the lead)
+
+**What I looked at.** The tree at f4e597d37, the one page of the daily cycle that is in git
+(`dev/daily/2026-12-22.md`, commit adcaf3e44 of 04:00), and the messages of the kernel commits after it. **I ran
+nothing.** A fact that only a commit message carries is marked «message»; the page of tonight will be its receipt.
+
+| # | Condition | Signed | In one line |
+| --- | --- | --- | --- |
+| 1 | The form gate is zero | **No** | the only page is red; `src/` is older than the mends; tests have findings |
+| 2 | Generations 2 and 3 equal | **Yes** | the page: «the generations are equal» |
+| 3 | The five conditions | **Yes, the same reservation** | the former parser's sources still stand in the kernel |
+| 4 | The base self-checks | **Yes** | eight of eight: `stable` is in `tests/physical.lm2` and in the page's commit |
+| 5 | Tests from rules, in current forms | **No** | 21 + 14 not compared; one random mismatch; three expectations of `REFUSED 99`; one test on the former parser |
+| 6 | Call semantics in generations 1 and 2 | **Yes** | the three cases are named; four call cases PASS under product 1 and product 2 on one page |
+| 7 | No check passed over | **Yes, on tonight's page** | five cases of `test:` in the table; two were in the page's commit, three came after it |
+| 8 | The seed restores on a clean clone | **Yes** | the page: «the clean clone reproduces the seed, twice» |
+
+Five of eight signed, one more on its receipt. The first build is not accepted yet by 0.7: items 1 and 5.
+
+### 1. The form gate: not signed
+
+What is done: the gate reads all of `src/` (the page: «of 110 test files»), and its row 6 asks depths and tables.
+The walk's `state\room := 512U` is now a first size that `grown` doubles (`walk.lm2:294-309`), no limit.
+
+Why not: the only receipt is the page of 04:00, and it is red: «findings 30, wrong 8, refused 5», six findings of
+row 6 in kernel files, 13 test files with findings, and eight of the gate's own probes judged wrongly. The mends
+came after it (2d3f5a326 «four fixed limits are gone»; 4ffd0c67f «finds nothing in the kernel's 101 files»,
+message). And the item speaks of `src/`: «No file of `src/`». `src/` was laid at 03:51 from kernel 6c1449b40, before
+those mends, so the files of `src/` in git today still hold the limits.
+
+The shortest list:
+1. `src/` laid again from the accepted kernel;
+2. one page of the gate over that `src/` with 0 findings in the kernel's and the tool's files;
+3. the tests: `src/tests` is `src/`, and item 5 asks them «in the current forms only». Each finding in a test file
+   is mended in the test, or shown false and mended in the gate; «listed apart» is a list of work, not a pass;
+4. the gate's own probes: 0 wrong, and none refused by the Reader with 99 (a probe that is not read proves nothing
+   about its row).
+
+### 4. The base self-checks: signed
+
+`stable` (`tests/physical.lm2:240`, called at :510): a record, the storage of an Array and the spelling of a name
+keep their addresses and bytes while the arena opens new chunks, and the arena still owns each. It is in the commit
+of the page, and `physical` passes there (69 of 71, the one failure `parser_random`).
+
+### 5. Tests from rules: not signed, and what number I would accept
+
+The count (message of bd37c0e31): 1,081 records, 849 equal, 178 refused as expected, 33 not written yet, 21 not
+compared, 0 wrong; the stream 104, 23, 8, 14. Since my first judgement 185 «not compared» became 21, every one
+moved by a text written from the documents, and the Writer's check names what it only counted
+(`tests/printer-known.txt`).
+
+By the words of the item, «every expected result is derived from a rule of the documents, never fitted to a run»:
+
+- **Not compared: only zero.** A record on that list is one the Reader READS and whose graph differs from the text
+  beside it. That is a disagreement nobody has judged, and the judgement is what the sentence asks. 21 of the set
+  and 14 of the stream. They are few and named: the places of the conditional's refusals, the absent operand (ruled
+  today, so they leave), 415, the Mix records, seven imported `invalid_disabled_*`, the stream's commas.
+- **Not written yet: need not be zero.** The first build is not the whole language: the bootstrap translates «the
+  forms that the first build uses» (`CORE.md` :230), and «After the first build every extension stage is accepted by
+  the evidence table» (0.7, its last line). A record of a form outside those is no failed test of the first build,
+  on three conditions, each checkable:
+  1. its text in the reference is the rule's, so that `99` is never an EXPECTATION and never counted as a pass (the
+     count today is told apart; the three records of `reader-own-reference.txt` whose expected text is
+     `REFUSED 99 … not written yet` break this and have to carry the rule's graph or its refusal);
+  2. every such record stands under a named form with its sentence (READER-FORMS, the V and R lists), so that the
+     number is a list of forms and not a count;
+  3. no file of `src/` uses such a form, which the self-build shows by reading `src/`.
+  With those, 33 and 8 are acceptable and so is any number; without the second, no number is.
+- **`parser_random`: zero.** Its sources are of forms the Reader claims to read; one mismatch is a fault (fifth has
+  it), and the daily cycle is red by it.
+- **The former parser.** `tests/p0_colon.lm2` still drives it (`parse_begin`, `parse_append`); `parser_set.lm2` no
+  longer does. It leaves with the parser, which waits for the author's answer on a source read in portions.
+- **The current forms.** The gate's findings in 13 test files are this item's too (list of item 1, line 3).
+
+The shortest list: the 35 judged; the three `REFUSED 99` expectations; `parser_random` at 0; the list of «not
+written yet» by form; `p0_colon` with the parser's question; the tests clean under the gate.
+
+### 6. Call semantics: signed
+
+The three cases I had not found are named in `tests/places.lm2`: «an uninitialized source filled in the active
+frame» (:188), «independent calls» (:194), «the actual parent of a referenced body» (:198), all in the commit of
+the page. The page shows `places`, `places_graph`, `places_context` and `running` PASS under product 1 (the tool
+compiled from the seed) and product 2, side by side; the script makes the cycle red where one differs
+(`daily_wsl.sh:95-105`).
+
+### 7. No check passed over: signed on tonight's page
+
+Five cases in `acceptance_cases.tsv` (:74-78): `test:` in the DATA of a called method refused (15); with an
+expression beside its reference refused; a `test` Frame that cannot be told said aloud; a `test:` in a method that
+nothing calls is stored data; a group of data named `test` translates. The walk tells the form by a reference among
+its own fields (`walk.lm2:311-315`). Two of the five were in the commit of the page and passed there; three came at
+04:26, after it. I sign the item when the page that ran all five is in git.
+
+### 3. The reservation, unchanged
+
+`kernel/parser.lm2` and `kernel/source_document.lm2` still stand; `parse_begin` lives only in the second. They are
+no part of the product's one parse, and they leave with the author's answer.

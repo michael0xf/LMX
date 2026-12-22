@@ -1647,3 +1647,18 @@ structure fields=1
       atom "i"
     atom ":"
     atom "y"
+== disabled_structure_named_by_the_hash_alone 7 86 0
+#: a b
+structure fields=1
+  frame head="#" body=structure fields=2
+    atom "a"
+    atom "b"
+== disabled_structure_headed_by_a_call 8 85 0
+#f(a) y
+structure fields=2
+  frame head="#f" body=structure fields=1
+    atom "a"
+  atom "y"
+== disabled_group_with_a_colon_is_not_written_yet 10 66 0
+#(a b): c
+REFUSED 99 1:1 form not written yet: a hash glued to what follows

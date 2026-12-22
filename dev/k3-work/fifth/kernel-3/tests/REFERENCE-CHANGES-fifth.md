@@ -133,3 +133,10 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
 - A word with its square brackets and `:` glued behind it heads a Frame, outside square brackets and not where a `?` waits: `arr[i]: x`, `T[5]: args`, `int[]: values`,
   `a[i][j]: x`; on a path the body belongs to the last step (:987, :1083). Records 772, 819 read as their references; record 820 moved to the oracle's tree (`\` of
   `stack` and the Frame `items[i]`). The Writer writes such a head with its colon. Named in printer-known.lmx: a conditional inside such an index (a second `back:`).
+
+## V6: a Structure disabled by a glued `#` (LMX_grammar 2.7 :626-632)
+
+- `#(a b)`, `#f(a)`, `#a[i]`, `#:` read now (records 565, 566, 567, 776 equal their references); `#abc`, `#)`, `##x:` stay errors. A colon after a bracketed disabled head
+  is not written yet. The Writer writes the Structure named `#` alone as a call. Own cases: three. The walk's passing over disabled fields is not here (Sonnet).
+- `#a[i]: 1` heads `#a[i]` (the stream's off_composite). Open, sent to the lead and not rewritten: the stream's off_after_atom expects `x #(y + 1)` with `y`, `+`, `1` as
+  three fields; the Reader forms `+` over `y` and `1` there as everywhere, so reader_check is red on this one record.

@@ -1,5 +1,5 @@
 # Кукушка учит Мартышку программировать
-# Испытания без окна: Application\FlightTest\run() и Application\AlarmTest\run().
+# Синее перо обходит квадрат, рыжее — треугольник.
 # Анимация в мастерской: Application\Launch\start(environment). Остановка: Escape.
 Application:
     # В первых опытах мастерская даёт нам команду walk и готовое перо.
@@ -472,65 +472,3 @@ Application:
                         y := 0.0
                         color := 0xFF8800U
                     )
-    # Отдельный опыт Директории. Для него не нужны окно и перья.
-    Flight:
-        away :int 0
-        arrivals :size_t 0
-    Observation:
-        flight :@Flight
-        departure :int
-        atHome :int
-        record:
-            if: departure
-                flight\away := 1
-                return
-            if: atHome && flight\away
-                flight\arrivals += 1
-                flight\away := 0
-    FlightTest:
-        return: int
-        run:
-            flight :@Flight (merge(@Flight, ()))
-            for: (i :int 0) (i < 9) (i := i + 1)
-                Observation\record(flight 0 1)
-            if: flight\arrivals != 0
-                return: 0
-            Observation\record(flight 1 0)
-            for: (i :int 0) (i < 9) (i := i + 1)
-                Observation\record(flight 0 1)
-                Observation\record(flight 0 0)
-            if: flight\arrivals != 1
-                return: 0
-            Observation\record(flight 1 0)
-            Observation\record(flight 0 1)
-            return: flight\arrivals = 2
-    # Один заказ на побудку. Время до сближения получаем в секундах.
-    Alarm:
-        armed :int 1
-        Reading:
-            seconds :int
-            return: int
-            check:
-                if: Alarm\armed = 0
-                    return: 0
-                if: seconds > 1200
-                    return: 0
-                Alarm\armed := 0
-                return: 1
-    AlarmTest:
-        return: int
-        run:
-            Alarm\armed := 1
-            answer :int Alarm\Reading\check(1205)
-            if: answer != 0
-                return: 0
-            answer := Alarm\Reading\check(1200)
-            if: answer != 1
-                return: 0
-            answer := Alarm\Reading\check(1195)
-            if: answer != 0
-                return: 0
-            answer := Alarm\Reading\check(1190)
-            if: answer != 0
-                return: 0
-            return: Alarm\armed = 0

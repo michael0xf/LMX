@@ -1,9 +1,10 @@
 #!/bin/sh
 # The form gate of instruction 0.8 in ONE command, beside generations_wsl.sh: the kernel's own parser
 # reads one file and looks for the refused forms in the TREE; this script builds the gate program once
-# and runs it over every source of lmx-dev/kernel-3 (the kernel, the tool's program and the recipe),
-# then over the battery of the samples and the probes, and prints ONE table: per file its exit and the
-# first finding (row and path) or the reader's refusal. It runs before every commit into src/ and
+# and runs it over every source of src/ (the kernel by its components, the tool, the tests: «No file of
+# `src/`», CORE 0.7), or, in a checkout with no src/, of lmx-dev/kernel-3; then over the battery of the
+# samples and the probes, and prints ONE table: per file its exit and the first finding (row and path)
+# or the reader's refusal. The findings of the tests are counted apart and listed whole in tests.txt. It runs before every commit into src/ and
 # beside the generations; the old gate of lmx-dev/gate leaves with the bootstrap.
 #   wsl.exe -d Ubuntu --exec sh /mnt/c/<checkout>/tools/lmx_dev/form_gate_wsl.sh /mnt/c/<checkout> [<out folder>]
 # Usage (in the VM): sh tools/lmx_dev/form_gate_wsl.sh <the checkout> [<out folder: build/form_gate>]
@@ -17,7 +18,7 @@
 # THE GATE IS TRANSLATED BY THE TOOL (dev/k3-actors/fable/AFTER-THE-BOOTSTRAP-20261221.md, sections 1
 # and 2, step 3): the kernel of the checkout with the gate's source, the recipe `components: kernel test`
 # and a program file of one root line, FormGate\run(). The tool is the first named or there:
-# LMX_GATE_TOOL=<a binary with its text <binary>.lmx beside it>; the seed of the checkout (seed/linux),
+# LMX_GATE_TOOL=<a tool binary>; the seed of the checkout (seed/linux),
 # compiled; /home/mtk/k3-tool.
 set -u
 CHECKOUT="${1:-}"
@@ -56,11 +57,12 @@ TOOL="${LMX_GATE_TOOL:-}"
 if [ -z "$TOOL" ] && [ -f "$CHECKOUT/seed/linux/lmx.c" ]; then
     "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$BUILD/tool/lmx" "$CHECKOUT/seed/linux/lmx.c" "$ATOMIC" $LDFLAGS > "$OUT/tool.out" 2>&1 \
         || { echo "--- the seed's C is not built:"; head -5 "$OUT/tool.out"; exit 2; }
-    cp "$CHECKOUT/seed/linux/lmx.lmx" "$BUILD/tool/lmx.lmx" || exit 2
+    # a tool with its imprint reads no text: a seed may be lmx.c alone
+    [ ! -f "$CHECKOUT/seed/linux/lmx.lmx" ] || cp "$CHECKOUT/seed/linux/lmx.lmx" "$BUILD/tool/lmx.lmx" || exit 2
     TOOL="$BUILD/tool/lmx"
 fi
 [ -n "$TOOL" ] || TOOL=/home/mtk/k3-tool/lmx
-[ -x "$TOOL" ] && [ -f "$TOOL.lmx" ] || { echo "form gate: no tool at $TOOL (a binary with $TOOL.lmx beside it)" >&2; exit 2; }
+[ -x "$TOOL" ] || { echo "form gate: no tool at $TOOL" >&2; exit 2; }
 echo "--- the tool: $TOOL (sha256 $(sha256sum "$TOOL" | cut -c1-16)...)"
 echo "tool=$TOOL $(sha256sum "$TOOL" | cut -d' ' -f1)" >> "$OUT/verdict.txt"
 cp "$SOURCES"/kernel/*.lm2 "$BUILD/sources/kernel/" && cp "$GATE" "$BUILD/sources/test/form_gate.lm2" || exit 2
@@ -88,9 +90,11 @@ BANNED="$CHECKOUT/lmx-dev/gate/BANNED.txt"
 [ -f "$BANNED" ] || BANNED=""
 TABLE="$OUT/table.txt"
 FINDINGS="$OUT/findings.txt"
+TESTS="$OUT/tests.txt"
 : > "$TABLE"
 : > "$FINDINGS"
-clean=0; refused=0; findings=0; crashed=0; wrong=0
+: > "$TESTS"
+clean=0; refused=0; findings=0; crashed=0; wrong=0; in_tests=0; test_files=0
 # run_one <file> <tag> <fire|clean>: the battery's refused samples and p* probes must FIRE their row
 # (a clean answer there is a wrong answer of the gate); the kernel's sources and the accepted forms
 # must be CLEAN (a finding there is the verdict of the run). A reader refusal is reported apart
@@ -103,6 +107,17 @@ run_one() {
         refused=$((refused + 1)); printf '%s rc=2 %s\n' "$tag" "$first" >> "$TABLE"
         printf 'REFUSED %s %s\n' "$tag" "$first" >> "$FINDINGS"
         return
+    fi
+    # a finding in a test is listed whole, apart from the kernel's
+    if [ "$want" = "test" ]; then
+        test_files=$((test_files + 1))
+        if [ "$rc" = 0 ]; then clean=$((clean + 1)); return; fi
+        if [ "$rc" = 1 ]; then
+            in_tests=$((in_tests + 1))
+            printf '== %s\n' "$tag" >> "$TESTS"
+            grep -v '^$' "$OUT/last.out" >> "$TESTS"
+            return
+        fi
     fi
     if [ "$rc" = 1 ]; then
         findings=$((findings + 1))
@@ -128,11 +143,26 @@ run_one() {
     printf 'CRASH %s rc=%s\n' "$tag" "$rc" >> "$FINDINGS"
 }
 
-# the whole tree of the kernel: the kernel's own sources, the tool's program and the recipe
-for f in "$SOURCES"/kernel/*.lm2 "$SOURCES"/tool-program.lm2 "$SOURCES"/recipe.lm2; do
-    [ -f "$f" ] || continue
-    run_one "$f" "$(basename "$f")" clean
-done
+# every file of src/, or the flat tree where there is no src/
+if [ -d "$CHECKOUT/src/kernel" ]; then
+    for f in "$CHECKOUT"/src/kernel/*/*.lm2 "$CHECKOUT"/src/tool/*.lm2; do
+        [ -f "$f" ] || continue
+        run_one "$f" "${f#$CHECKOUT/src/}" clean
+    done
+    for f in "$CHECKOUT"/src/tests/*.lm2; do
+        [ -f "$f" ] || continue
+        run_one "$f" "${f#$CHECKOUT/src/}" test
+    done
+else
+    for f in "$SOURCES"/kernel/*.lm2 "$SOURCES"/tool-program.lm2 "$SOURCES"/recipe.lm2; do
+        [ -f "$f" ] || continue
+        run_one "$f" "$(basename "$f")" clean
+    done
+    for f in "$SOURCES"/tests/*.lm2; do
+        [ -f "$f" ] || continue
+        run_one "$f" "tests/$(basename "$f")" test
+    done
+fi
 # the battery: the samples of the rows, the accepted near forms, the per-line probes where they stand
 for f in "$CHECKOUT"/lmx-dev/gate/samples/refused/*.lm2 "$CHECKOUT"/lmx-dev/gate/samples/accepted/*.lm2 \
          "$CHECKOUT"/dev/k3-work/helper/probes/fg_probes/*.lm2; do
@@ -154,8 +184,8 @@ for f in "$CHECKOUT"/lmx-dev/gate/samples/refused/*.lm2 "$CHECKOUT"/lmx-dev/gate
 done
 
 cat "$TABLE"
-echo "--- clean $clean, refused $refused, findings $findings, wrong $wrong, crashed $crashed"
-echo "clean=$clean refused=$refused findings=$findings wrong=$wrong crashed=$crashed" >> "$OUT/verdict.txt"
+echo "--- clean $clean, refused $refused, findings $findings, wrong $wrong, crashed $crashed; of $test_files test files, $in_tests with findings (tests.txt)"
+echo "clean=$clean refused=$refused findings=$findings wrong=$wrong crashed=$crashed test_files=$test_files tests_with_findings=$in_tests" >> "$OUT/verdict.txt"
 if [ "$crashed" != 0 ]; then exit 2; fi
-if [ "$wrong" != 0 ]; then exit 1; fi
+if [ "$wrong" != 0 ] || [ "$in_tests" != 0 ]; then exit 1; fi
 exit 0

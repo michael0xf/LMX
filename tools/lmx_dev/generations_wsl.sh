@@ -16,7 +16,7 @@
 # Which tool is generation 1, the first that is named or there:
 #   LMX_GENERATIONS_FROM_BINARY=<a tool: a binary with its text <binary>.lmx beside it>
 #   LMX_GENERATIONS_BOOTSTRAP=1                              the Python bootstrap translates ToolEntry\run (the last commit removes it)
-#   LMX_GENERATIONS_SEED=<a folder with lmx.c and lmx.lmx>   else <the checkout>/seed/linux where it is there, else /home/mtk/k3-tool
+#   LMX_GENERATIONS_SEED=<a folder with lmx.c, and lmx.lmx where the tool reads a text>   else <the checkout>/seed/linux where it is there, else /home/mtk/k3-tool
 # LMX_GENERATIONS_BOUND=<seconds>: the bound of one run of the tool (1800).
 # Exit: 0 the fixed point holds; 1 it does not; 2 a step did not end as it should (what it said is printed, and kept in the out folder).
 set -u
@@ -120,11 +120,13 @@ elif [ "${LMX_GENERATIONS_BOOTSTRAP:-0}" = 1 ]; then
     [ "$code" = 0 ] && [ -f "$A/1/lmx.c" ] || { head -40 "$A/1/translate.out"; refuse "the bootstrap did not write the C of generation 1"; }
     build "$A/1/lmx.c" "$A/1/lmx" "$A/1" "generation 1"
 else
-    [ -f "$SEED/lmx.c" ] && [ -f "$SEED/lmx.lmx" ] || refuse "no seed at $SEED (lmx.c and lmx.lmx)"
-    echo "--- generation 1: the seed's tool, $SEED (C sha256 $(sha "$SEED/lmx.c"), text $(sha "$SEED/lmx.lmx"))"
-    echo "generation1=$SEED C $(sha "$SEED/lmx.c") text $(sha "$SEED/lmx.lmx")" >> "$OUT/verdict.txt"
+    # a tool with its imprint reads no text: a seed may be lmx.c alone
+    [ -f "$SEED/lmx.c" ] || refuse "no seed at $SEED (lmx.c)"
+    text=none; [ ! -f "$SEED/lmx.lmx" ] || text=$(sha "$SEED/lmx.lmx")
+    echo "--- generation 1: the seed's tool, $SEED (C sha256 $(sha "$SEED/lmx.c"), text $text)"
+    echo "generation1=$SEED C $(sha "$SEED/lmx.c") text $text" >> "$OUT/verdict.txt"
     build "$SEED/lmx.c" "$A/1/lmx" "$A/1" "generation 1"
-    cp "$SEED/lmx.lmx" "$A/1/lmx.lmx" || exit 2
+    [ ! -f "$SEED/lmx.lmx" ] || cp "$SEED/lmx.lmx" "$A/1/lmx.lmx" || exit 2
 fi
 
 # 2. the three products

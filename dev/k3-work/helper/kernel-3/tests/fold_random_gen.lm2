@@ -20,16 +20,20 @@
 #
 # No undefined result is generated: a divisor is (x | 1), never 0; a shift has an unsigned left operand and a count from
 # 0 to 7; a signed result is kept within 2^30 by the generator's own bound (leaves are 1 to 13), so no TYPE overflows.
-# Not in this version: double (0.1 is an exact decimal, not a double; later halves and quarters only), unary minus
-# (only the binary sign is written), and mixed TYPEs of long.
+# Unary minus is written (one of three prefix operators). Not in this version: double (0.1 is an exact decimal, not a
+# double; later halves and quarters only) and mixed TYPEs of long (its width depends on the host).
 #
 # The family of a conditional with locals (?: over locals) is switched by CONDITIONAL_LOCALS in gen\run below.
 # It is 0 in this version: the translator does not write a conditional with locals yet (sonnet). With 1, the generator
 # writes such pairs, and the translator refuses the program at the first one until sonnet's hash.
 #
-# Undefined family: 8 literal sources whose graph must keep the operation (LMX_semantics :190-191: an undefined result
-# cannot be assigned an invented value). The check reads the first field of the graph: a value (its TYPE family is
-# decimal or hex, as in numbers_pairs) is a folded undefined result. The program does not run these sources.
+# Undefined family, two kinds. EXACT (7): bare numbers beyond int are OPEN (LMX_semantics :181; fold.lm2): an operation of
+# them is computed exactly and the graph holds the value with the first TYPE that holds it; each one must give a single
+# record equal in TYPE and bytes to the value written. KEPT (8): an operation whose result is undefined for a chosen TYPE
+# (a constant under const, or a suffix; LMX_semantics :190), or a value beyond 2^64 - 1 that no TYPE holds (bigint is not
+# written): the graph keeps the operation, checked on the last field: an operation is a record of the structure or meta family
+# (as records.lm2 tells them); a value of any other family (open or typed) is a folded result.
+# The program does not run the kept sources.
 FoldRandomGen:
     import: @layout
     return: int
@@ -44,7 +48,7 @@ FoldRandomGen:
         size_t: obuf_used := 0U, obuf_room := 0U
         @size_t: nkind nop nleft nright ntype nvalue pool_type pool_value class_len class_list
         @ulonglong: nbound
-        size_t: ncount := 0U, cur_class := 0U, pair_total := 60U, undefined_total := 8U
+        size_t: ncount := 0U, cur_class := 0U, pair_total := 60U, exact_total := 7U, kept_total := 8U
         size_t: cond_gate := 0U
         run:
             state := seed
@@ -122,7 +126,8 @@ FoldRandomGen:
             emit2\add("# Seed 88172645463325252 (xorshift64, the stream of parser_random). Valid pairs: ", pair_total, ", four forms each: LB, LU, EU, EB.")
             emit\add("# Families: classes M (int, uint), L (int, long, longlong), U (int, uint, ulonglong), S (int, longlong); one class per pair.")
             emit2\add("# CONDITIONAL_LOCALS = ", cond_gate, " (0: the family ?: over locals is not written; 1: written, refused by the translator until sonnet's hash).")
-            emit2\add("# Undefined sources: ", undefined_total, ". Each graph must keep its operation (not one atom); the program does not run them.")
+            emit2\add("# Undefined family: ", exact_total, " bare numbers beyond int, each with its exact value (LMX_semantics :181).")
+            emit2\add("# ", kept_total, " sources stay operations: a chosen TYPE (const or a suffix), or a value beyond 2^64 - 1 (LMX_semantics :190).")
             emit\add("#")
             emit\add("FoldRandomCheck:")
             emit\add("    import: @layout")
@@ -176,18 +181,14 @@ FoldRandomGen:
                 form_lines\add(4U, 0U, 1U, tree_root)
                 call_line\add(pair_no, tree_root)
             size_t: u_index := 0U
-            while: u_index < undefined_total
-                obuf_used := 0U
-                put_text\add("        differs := differs + kept\\check(arena, \"")
-                put_undefined\add(u_index)
-                put_text\add("\")")
-                Platform\text\line(obuf)
+            while: u_index < exact_total + kept_total
+                put_undefined_line\add(u_index)
                 u_index := u_index + 1U
             @char: tail_text := """        Thread\item\make_current(0)
         if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
             return: 6
         if: differs = 0U
-            Platform\text\line("fold random: every valid pair gives the same value, width and signedness in its four forms, and every undefined source is kept")
+            Platform\text\line("fold random: every valid pair gives the same value, width and signedness in its four forms; every bare number gives its exact value; every undefined source stays an operation")
             return: 0
         Platform\text_code\line("fold random: pairs and sources that differ", (cast: (int) differs))
         return: 1
@@ -243,6 +244,37 @@ FoldRandomGen:
             Platform\text_code\line("  signed EU" (cast: (int) s3))
             Platform\text_code\line("  signed EB" (cast: (int) s4))
             return: 1U
+    exact:
+        arena :@KernelArena
+        source :@char
+        value :@char
+        return: size_t
+        check:
+            size_t: count_a := Memory\text\measure(source), count_b := Memory\text\measure(value)
+            graph_a :@KernelLmx sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena, source, count_a)))
+            graph_b :@KernelLmx sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena, value, count_b)))
+            if: graph_a = 0 || graph_b = 0
+                Platform\text\line("exact source refused by the Reader: MISMATCH")
+                Platform\text\line(source)
+                return: 1U
+            if: length(graph_a) != 1U || length(graph_b) != 1U
+                Platform\text\line("exact source is not one record: MISMATCH")
+                Platform\text\line(source)
+                return: 1U
+            slots_a :@@ (cast: (@@) graph_a\storage)
+            slots_b :@@ (cast: (@@) graph_b\storage)
+            atom_a :@byte (cast: (@byte) slots_a[0])
+            atom_b :@byte (cast: (@byte) slots_b[0])
+            type_a :@KernelLmx Records\value\type_of(atom_a)
+            type_b :@KernelLmx Records\value\type_of(atom_b)
+            size_t: length_a := Types\item\bytes(type_a), length_b := Types\item\bytes(type_b)
+            if: type_a = type_b && length_a = length_b && length_a != 0U
+                if: Memory\left_right_count\compare((cast: (@char) atom_a), (cast: (@char) atom_b), length_a) = 0
+                    return: 0U
+            Platform\text\line("exact source differs from its written value: MISMATCH")
+            Platform\text\line(source)
+            Platform\text\line(value)
+            return: 1U
     kept:
         arena :@KernelArena
         source :@char
@@ -254,12 +286,17 @@ FoldRandomGen:
                 Platform\text\line("undefined source refused by the Reader: MISMATCH")
                 Platform\text\line(source)
                 return: 1U
+            if: length(graph) = 0U
+                Platform\text\line("undefined source without a record: MISMATCH")
+                Platform\text\line(source)
+                return: 1U
             slots :@@ (cast: (@@) graph\storage)
-            field :@byte (cast: (@byte) slots[0])
+            size_t: last := length(graph) - 1U
+            field :@byte (cast: (@byte) slots[last])
             field_type :@KernelLmx Records\value\type_of(field)
             family :@KernelLmx (cast: (@KernelTypeFields) field_type\storage)\family
-            if: family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena)
-                Platform\text\line("undefined source folded into a value: MISMATCH")
+            if: family != Types\arena_to_ref_lmx\structure(arena) && family != Types\arena_to_ref_lmx\meta(arena)
+                Platform\text\line("undefined source is a value, not an operation: MISMATCH")
                 Platform\text\line(source)
                 return: 1U
             return: 0U
@@ -383,6 +420,8 @@ FoldRandomGen:
                     put_text\add("||")
                 if: op = 20U
                     put_text\add("!")
+                if: op = 19U
+                    put_text\add("-")
                 if: op = 21U
                     put_text\add("~")
         put_suffix:
@@ -436,25 +475,74 @@ FoldRandomGen:
                     put_text\add("g1")
                 if: k = 11U
                     put_text\add("g2")
-        put_undefined:
+        put_exact_source:
             k :size_t
             add:
                 if: k = 0U
-                    put_text\add("7 / 0")
-                if: k = 1U
-                    put_text\add("7 % 0")
-                if: k = 2U
                     put_text\add("7 << 40")
-                if: k = 3U
-                    put_text\add("7U >> 33")
-                if: k = 4U
+                if: k = 1U
                     put_text\add("2147483647 + 1")
-                if: k = 5U
+                if: k = 2U
                     put_text\add("7 << 31")
-                if: k = 6U
+                if: k = 3U
                     put_text\add("(2147483647 + 1) * 2")
+                if: k = 4U
+                    put_text\add("9223372036854775807 + 1")
+                if: k = 5U
+                    put_text\add("18446744073709551614 + 1")
+                if: k = 6U
+                    put_text\add("4294967295 + 1")
+        put_exact_value:
+            k :size_t
+            add:
+                if: k = 0U
+                    put_text\add("7696581394432")
+                if: k = 1U
+                    put_text\add("2147483648")
+                if: k = 2U
+                    put_text\add("15032385536")
+                if: k = 3U
+                    put_text\add("4294967296")
+                if: k = 4U
+                    put_text\add("9223372036854775808")
+                if: k = 5U
+                    put_text\add("18446744073709551615")
+                if: k = 6U
+                    put_text\add("4294967296")
+        put_kept_source:
+            k :size_t
+            add:
+                if: k = 0U
+                    put_text\add("18446744073709551615 + 1")
+                if: k = 1U
+                    put_text\add("const: a :int 2147483647\\na + 1")
+                if: k = 2U
+                    put_text\add("const: a :int 7\\nconst: s :int 40\\na << s")
+                if: k = 3U
+                    put_text\add("const: a :int 7\\na / (3 - 3)")
+                if: k = 4U
+                    put_text\add("7U >> 33")
+                if: k = 5U
+                    put_text\add("7LL << 64")
+                if: k = 6U
+                    put_text\add("7L << 64")
                 if: k = 7U
-                    put_text\add("7 / (3 - 3)")
+                    put_text\add("7ULL << 64")
+        put_undefined_line:
+            k :size_t
+            add:
+                obuf_used := 0U
+                if: k < 7U
+                    put_text\add("        differs := differs + exact\\check(arena, \"")
+                    put_exact_source\add(k)
+                    put_text\add("\", \"")
+                    put_exact_value\add(k)
+                    put_text\add("\")")
+                if: k >= 7U
+                    put_text\add("        differs := differs + kept\\check(arena, \"")
+                    put_kept_source\add(k - 7U)
+                    put_text\add("\")")
+                Platform\text\line(obuf)
         put_class:
             c :size_t
             add:
@@ -567,6 +655,11 @@ FoldRandomGen:
                     return: 0U
                 size_t: t := 0U
                 ulonglong: b := 1ULL
+                if: op = 19U
+                    t := ntype[child]
+                    b := 0ULL
+                    if: type_signed\value(t) = 1U
+                        b := nbound[child]
                 if: op = 21U
                     t := ntype[child]
                     b := 0ULL
@@ -649,13 +742,11 @@ FoldRandomGen:
             value:
                 if: depth = 0U || pick_below\value(100U) < 25U
                     return: build_leaf\value()
-                if: pick_below\value(100U) < 12U
+                if: pick_below\value(100U) < 20U
                     size_t: child := build_node\value(depth - 1U)
                     if: nkind[child] = 2U
                         return: child
-                    size_t: uop := 20U
-                    if: pick_below\value(2U) = 1U
-                        uop := 21U
+                    size_t: uop := 19U + pick_below\value(3U)
                     return: make_unary\value(uop, child)
                 if: cond_gate = 1U && pick_below\value(10U) = 0U
                     size_t: c0 := build_node\value(depth - 1U)

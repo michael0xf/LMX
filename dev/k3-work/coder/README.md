@@ -1,5 +1,14 @@
 # coder: my folder of the new order (the author, 20 December 2026)
 
+**Coder, 22 December, 06:40: a place declared without a value is read as nothing and never written** (fable_pc,
+WALK-NOTES section 13; LMX_semantics :125, :2287). `kernel/records.lm2`: the fill of a left-out input takes nothing from
+a record of no bytes. `kernel/walk.lm2`: a store by path into such a place (`:=`, the compound ones, `++`, `--`, a
+deeper path, a grouped one, inside an expression or an actual) is refused: «the place has no value to be written: it is
+declared without one». Cases `absent_places`, `absent_store`, `absent_step`. Proved on 7d4d2136d: generations equal,
+acceptance 82 of 84 (`parser_random`). `walk.lm2` is merged with 417cabcbd without a conflict; that merge is proved with
+the cut that follows. Not proved: the slot replacement `slots[n] := @record` over `[]@` (the walk does not write
+`slots :@[]@ @S` yet: «array_of_structure»). A raw address `@(S\novalue)` is still given and written through (native L2).
+
 **Coder, 22 December, 05:45: the full cut of the former parser, HELD: not to publish before the author answers
 `LMX_blog/q/current/source-in-portions-20261222.md`.** `patches/p0-full-cut.patch` (its head says the same), made by
 `patches/p0-full-cut.py` with `p0-full-cut-table.json` on main 86ca7a8e6; both apply to 4dc1ea7e1. 8 methods of P0 stay

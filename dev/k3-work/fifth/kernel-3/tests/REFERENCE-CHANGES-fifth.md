@@ -111,3 +111,8 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
 
 - `y: {` ... `}` a level deep was refused 17 (the mark measures its lines from column zero, so the closer found no column). Own cases: the three closers at the root and
   one level deep. A `}` left of its opener is measured from column zero as before (brace_mark_block_string_payload).
+
+## A sign line after a single declaration continues its value (LMX_grammar :424, :730)
+
+- `x :int 1` newline `+ a` broke the declaration (a stray field `x`, then `+` over the Frame `:int 1`); it is the graph of `x :int 1 + a` now. A glued sign, a comma, a
+  blank line or a new word still begin the next field. Own cases: three. No parser-set record moved.

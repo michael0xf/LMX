@@ -5180,7 +5180,12 @@ Walk:
                 held :@@ (cast: (@@) record)
                 digits := (cast: (@KernelLmx) held@)
             else:
+                # a numeral's name is its spelling only while it spells the value the record holds now (the check of the Printer, Printer\arena_value_name\matches;
+                # html/LMX_semantics.en.md:199, :201); a record changed since it was read is spelled from its value, as the Printer spells a record that has no name
                 digits := Names\arena_address\lookup(arena (cast: (@) record))
+                if: digits = 0 || Printer\arena_value_name\matches(arena record digits) = 0
+                    alone :@byte record
+                    digits := WalkText\arena_slot_to_lmx\item(arena (cast: (@@) @alone))
             if: digits = 0
                 return: 2
             # the name of a negative result of the fold (`-0.5`) holds its minus: the digits after it are read, negated (a number word has no sign)

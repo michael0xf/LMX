@@ -999,17 +999,17 @@ structure fields=2
   frame head="Published" body=structure fields=1
     frame head="title" body=structure fields=1
       atom ""First edition""
-== off_after_atom 21 169 0
+== off_after_atom 21 203 0
 #Draft: 1
 x #(y + 1)
 structure fields=3
   frame head="#Draft" body=structure fields=1
     atom "1"
   atom "x"
-  frame head="#" body=structure fields=3
-    atom "y"
-    atom "+"
-    atom "1"
+  frame head="#" body=structure fields=1
+    frame head="+" body=structure fields=2
+      atom "y"
+      atom "1"
 == off_composite 9 77 0
 #a[i]: 1
 structure fields=1

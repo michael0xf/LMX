@@ -494,6 +494,9 @@ Writer:
                 form\role := Writer\role\square
             if: kind = Printer\field\declaration
                 form\role := Writer\role\declaration
+            # the disabled Structure named # alone, `#(a b)` (LMX_grammar 2.7)
+            if: kind = Printer\field\disabled_group
+                form\role := Writer\role\call
             if: kind = Printer\field\frame
                 if: Writer\arena_name_to_int\disabled(arena name) != 0
                     # a disabled Structure is a head, on a line of its own: the Reader reads no # glued to a bracket

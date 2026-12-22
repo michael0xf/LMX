@@ -790,6 +790,9 @@ GraphDump:
                 i :size_t 0U
                 while: i < length(head)
                     name :@KernelLmx Names\arena_slot\lookup(arena @parts[i])
+                    # a part with no name is an atom of characters: the path step `\` is one, and its text is the characters of the atom
+                    if: name = 0 && Records\value\type_of((cast: (@byte) parts[i])) = Types\arena_to_ref_lmx\characters(arena)
+                        name := (cast: (@KernelLmx) parts[i])
                     words\add(name)
                     if: Records\value\type_of((cast: (@byte) parts[i])) = Types\arena_to_ref_lmx\structure(arena)
                         square :int name_text\bracket(name)

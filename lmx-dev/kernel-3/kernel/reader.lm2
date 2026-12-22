@@ -1660,19 +1660,30 @@ Reader:
             if: c != '.' && Text\value\is_sign(c) != 0
                 return: sign()
             return: piece()
-        # A disabled Structure (grammar 2.7): `#skip:` is the head of a Frame whose name keeps the hash, and the fields after it are its body, as for any head (`#block: a b` too).
-        # A hash glued to a bracket is not written yet; a hash with no colon after its word (`#abc`), or glued to no word or bracket (`#)`), is an error.
+        # A disabled Structure (LMX_grammar 2.7 :626-632): the `#` glued stays in its name, `#skip:` or `#block: a b` with the fields as for any head, `#(a b)` or just `#`,
+        # `#f(a)` a call, `#a[i]` an index. `#abc` with nothing that makes a Structure of it, and `#)`, are errors
         disabled:
             text :@char state\text
             if: at + 1U >= stop
                 return: Reader\state_code_at_message\refuse(state 6 at "unexpected character in field list")
-            if: text[at + 1U] = '(' || text[at + 1U] = '[' || text[at + 1U] = '{'
+            past :size_t at + 1U
+            if: text[past] = '[' || text[past] = '{'
                 return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a hash glued to what follows")
-            past :size_t Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text stop at + 1U)
-            # a call or an index as the head (`#f(a)`, `#g[1]`, `#a[i]: 1`) is a Structure too (grammar 2.7); its reading is not written yet
-            if: past > at + 1U && past < stop && (text[past] = '(' || text[past] = '[')
-                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a hash glued to what follows")
-            if: past <= at + 1U || past >= stop || text[past] != ':' || (past + 1U < stop && (text[past + 1U] = ':' || text[past + 1U] = '='))
+            if: text[past] != '(' && text[past] != ':'
+                past := Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text stop at + 1U)
+                if: past <= at + 1U || past >= stop
+                    return: Reader\state_code_at_message\refuse(state 6 at "unexpected character in field list")
+            if: text[past] = '('
+                shut :size_t Reader\state_at_stop_to_size_t\closer(state past stop)
+                if: shut + 1U < stop && text[shut + 1U] = ':'
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet: a hash glued to what follows")
+                return: Reader\state_at_past_to_int\bracketed(state at past)
+            if: text[past] = '['
+                indexed :size_t Reader\state_at_stop_to_size_t\indexes(state past stop)
+                if: indexed < stop && text[indexed] = ':' && (indexed + 1U >= stop || (text[indexed + 1U] != ':' && text[indexed + 1U] != '='))
+                    return: Reader\state_at_past_to_int\headed(state at indexed)
+                return: Reader\state_at_past_to_int\bracketed(state at past)
+            if: text[past] != ':' || (past + 1U < stop && (text[past + 1U] = ':' || text[past + 1U] = '='))
                 return: Reader\state_code_at_message\refuse(state 6 at "unexpected character in field list")
             head :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at past - at)
             if: head = 0
@@ -2934,8 +2945,12 @@ Reader:
                 while: at + m < past && text[at + m] = '@'
                     m := m + 1U
                 return: at + m
-            named :size_t Reader\state_at_stop_to_size_t\path_end(state at past)
-            if: named = at
+            # the word of a disabled head keeps its # (LMX_grammar :630)
+            lead :size_t 0U
+            if: text[at] = '#'
+                lead := 1U
+            named :size_t Reader\state_at_stop_to_size_t\path_end(state at + lead past)
+            if: named = at + lead
                 return: 0U
             return: named
     ---

@@ -37,14 +37,15 @@ Pair:
         if: arena = 0 || Types\arena_to_int\start(arena) != 0
             return: 2
         # the census of the run: the cells of the graphs by their kind, four counts said apart from 15, the four names of the comparer from 19,
-        # four counts more from 23; from 32 thirty-two places of two (a code and its count) for the codes of the Reader's refusals of a source;
-        # from 96 sixteen places of two for the codes of its refusals of a written text
-        census :@int (cast: (@int) Memory\count_size\allocate(128U sizeof(int)))
+        # the census: the counts (named in the methods below); then one table of pairs (a code and its count) for the codes of the Reader's refusals of a source, from 32, and one for the codes of its refusals of a written text, from 32 plus twice the capacity; each table has a pair for every source, since a source adds at most one code (CORE 0.1: sizes come from counts)
+        capacity :size_t 0U
+        capacity := Pair\sources_count\count(root)
+        census :@int (cast: (@int) Memory\count_size\allocate(capacity * 4U + 32U, sizeof(int)))
         rules :@int (cast: (@int) Memory\count_size\allocate(4U sizeof(int)))
         if: census = 0 || rules = 0
             return: 3
         rule :size_t 0U
-        while: rule < 128U
+        while: rule < capacity * 4U + 32U
             census[rule] := 0
             rule := rule + 1U
         rule := 0U
@@ -52,21 +53,21 @@ Pair:
             rules[rule] := 0
             rule := rule + 1U
         outcome :int 0
-        verdict :int Pair\arena_root_census_rules_path\file(arena root census rules "lmx-dev/kernel-3/tests/pair-sources.txt")
+        verdict :int Pair\arena_root_census_rules_path\file(arena root census rules "lmx-dev/kernel-3/tests/pair-sources.txt" capacity)
         if: verdict = 2 || verdict = 3
             return: verdict
         outcome := verdict
-        verdict := Pair\arena_root_census_rules_path\file(arena root census rules "lmx-dev/kernel-3/tests/pair-corpus.txt")
+        verdict := Pair\arena_root_census_rules_path\file(arena root census rules "lmx-dev/kernel-3/tests/pair-corpus.txt" capacity)
         if: verdict = 2 || verdict = 3
             return: verdict
         if: verdict != 0
             outcome := 1
-        verdict := Pair\arena_root_census\kernel(arena root census rules)
+        verdict := Pair\arena_root_census\kernel(arena root census rules capacity)
         if: verdict = 2 || verdict = 3
             return: verdict
         if: verdict != 0
             outcome := 1
-        Pair\census\say(census)
+        Pair\census\say(census capacity)
         if: outcome = 0
             Platform\text\line("kernel pair: PASS")
         return: outcome
@@ -80,6 +81,7 @@ Pair:
         return: int
         # a file of sources in the form of printer-sources.txt, its cases numbered from 1: 0 where every source is written and read back
         # into an equal graph or passed over and counted; 1 otherwise; 2 where there is no such file under the root; 3 where memory is short
+        capacity :size_t
         file:
             count :size_t 0U
             sources :@char TestFile\root_path_out_count\read(root path @count)
@@ -112,7 +114,7 @@ Pair:
                         Memory\destination_source_count\copy(source + size sources + at + 3U end - at - 3U)
                         size := size + end - at - 3U
                         at := end + 1U
-                    verdict := Pair\arena_source_number_census_rules\case(arena source size number census rules)
+                    verdict := Pair\arena_source_number_census_rules\case(arena source size number census rules capacity)
                     if: verdict = 3
                         Memory\address\free(source)
                         return: 3
@@ -133,6 +135,7 @@ Pair:
         # file a source read whole, the cases numbered from 1: 0 where every one is written and read back into an equal graph or passed
         # over and counted; 1 otherwise, and where the list names no file of the kernel; 2 where there is no such file under the root; 3
         # where memory is short. Without the list the files of the kernel are no cases here, and it is said
+        capacity :size_t
         kernel:
             modules :@char Platform\name\environment("LMX_KERNEL_TEST_MODULES")
             Platform\text\line("=== file")
@@ -157,7 +160,7 @@ Pair:
                     Memory\destination_source_count\copy(path modules + at end - at)
                     path[end - at] := 0
                     number := number + 1
-                    verdict := Pair\arena_root_path_number_census_rules\one(arena root path number census rules)
+                    verdict := Pair\arena_root_path_number_census_rules\one(arena root path number census rules capacity)
                     Memory\address\free(path)
                     if: verdict = 2 || verdict = 3
                         return: verdict
@@ -179,6 +182,7 @@ Pair:
         return: int
         # one file of the kernel as one source, read whole: what arena_source_number_census_rules\case says; 2 where there is no such file
         # under the root; 3 where memory is short
+        capacity :size_t
         one:
             count :size_t 0U
             sources :@char TestFile\root_path_out_count\read(root path @count)
@@ -186,7 +190,7 @@ Pair:
                 Platform\text\line("Pair: no file under the root:")
                 Platform\text\line(path)
                 return: 2
-            verdict :int Pair\arena_source_number_census_rules\case(arena sources count number census rules)
+            verdict :int Pair\arena_source_number_census_rules\case(arena sources count number census rules capacity)
             Memory\address\free(sources)
             return: verdict
     ---
@@ -259,6 +263,46 @@ Pair:
         Memory\address\free(rules)
         return: 0
     ---
+    sources_count:
+        root :@char
+        return: int
+        # the capacity of the census: a source is a mark "== " at the start of a line of one of the two lists, or one module of LMX_KERNEL_TEST_MODULES (plus one, so that no table is empty); a source adds at most one code to each table
+        count:
+            total :int 0
+            size_one :size_t 0U
+            text_one :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/pair-sources.txt" @size_one)
+            if: text_one != 0
+                total := total + Pair\sources_marks\count(text_one size_one)
+                Memory\address\free(text_one)
+            size_two :size_t 0U
+            text_two :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/pair-corpus.txt" @size_two)
+            if: text_two != 0
+                total := total + Pair\sources_marks\count(text_two size_two)
+                Memory\address\free(text_two)
+            modules :@char Platform\name\environment("LMX_KERNEL_TEST_MODULES")
+            if: modules != 0
+                at :size_t 0U
+                total := total + 1
+                while: modules[at] != 0
+                    if: modules[at] = ';'
+                        total := total + 1
+                    at := at + 1U
+            total := total + 1
+            return: total
+    ---
+    sources_marks:
+        text :@char
+        size :size_t
+        return: int
+        count:
+            at :size_t 0U
+            marks :int 0
+            while: size > at
+                if: Pair\reference_count_at_mark\marked(text size at "== ")
+                    marks := marks + 1
+                at := Pair\reference_count_at\line_end(text size at) + 1U
+            return: marks
+    ---
     arena_source_number_census_rules:
         arena :@KernelArena
         source :@char
@@ -266,11 +310,14 @@ Pair:
         number :int
         census :@int
         rules :@int
+        capacity :size_t
         return: int
         # one source: 0 where it is written and read back into an equal graph, or passed over and counted; 1 where the writer refuses it and the
         # refusal is not known, or its text is not read back into an equal graph; 3 where memory is short. The four counts of the comparer are
         # kept for this source in rules and added into the census from its nineteenth place
         case:
+            written_first :size_t 0U
+            written_first := capacity * 2U + 32U
             head :@LowerText LowerOut\to_ref_text\new()
             if: head = 0
                 return: 3
@@ -285,7 +332,7 @@ Pair:
             if: first\code != 0
                 census[25] := census[25] + 1
                 Platform\path_line_text_detail\report("--- the Reader refuses a source: passed over" first\line first\message "")
-                Pair\arena_int_int_size_size\kind(census (cast: (int) first\code) 32U 32U)
+                Pair\arena_int_int_size_size\kind(census (cast: (int) first\code) 32U capacity)
                 Document\document\close(first)
                 c.fflush(c.NULL)
                 return: 0
@@ -328,7 +375,7 @@ Pair:
             if: second\code != 0
                 census[26] := census[26] + 1
                 Platform\path_line_text_detail\report("--- the Reader refuses the written text: passed over" second\line second\message "")
-                Pair\arena_int_int_size_size\kind(census (cast: (int) second\code) 96U 16U)
+                Pair\arena_int_int_size_size\kind(census (cast: (int) second\code) written_first capacity)
                 Platform\text\line("--- source")
                 Platform\text_count\line(source count)
                 Document\document\close(second)
@@ -384,8 +431,11 @@ Pair:
     ---
     census:
         census :@int
+        capacity :size_t
         # the census on one line for every count that is not zero
         say:
+            written_first :size_t 0U
+            written_first := capacity * 2U + 32U
             line :@LowerText LowerOut\to_ref_text\new()
             if: line = 0
                 return
@@ -400,8 +450,8 @@ Pair:
                 at := at + 1U
             Platform\text_count\line(line\bytes line\used)
             LowerOut\text_to_int\release(line)
-            Pair\arena_census_size_size_label\kinds(census 32U 32U "  a source the Reader refuses, code")
-            Pair\arena_census_size_size_label\kinds(census 96U 16U "  a written text the Reader refuses, code")
+            Pair\arena_census_size_size_label\kinds(census 32U capacity "  a source the Reader refuses, code")
+            Pair\arena_census_size_size_label\kinds(census written_first capacity "  a written text the Reader refuses, code")
     ---
     census_number:
         number :int

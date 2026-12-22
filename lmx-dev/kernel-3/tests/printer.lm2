@@ -29,23 +29,23 @@ PrinterCheck:
             return: 2
         if: Types\arena_to_int\start(arena) != 0
             return: 2
-        # the census of the run: seven counts (alike, a mark of Mix outside a string, a name in quotes, a source the Reader refuses,
-        # a written text the Reader refuses, failed, marked as refused by the former parser), then 32 places of two (a code and its
-        # count) for the codes of the Reader's refusals of a source, then 16 places of two for the codes of its refusals of a written text
-        census :@int (cast: (@int) Memory\count_size\allocate(104U sizeof(int)))
+        # the census of the run: seven counts (alike, a mark of Mix outside a string, a name in quotes, a source the Reader refuses, a written text the Reader refuses, failed, marked as refused by the former parser), then the pairs of the Reader's refusals of a source from 8, and the pairs of its refusals of a written text from 8 plus twice the capacity; each table has a pair for every source (CORE 0.1: sizes come from counts)
+        capacity :size_t 0U
+        capacity := PrinterCheck\sources_count\count(root)
+        census :@int (cast: (@int) Memory\count_size\allocate(capacity * 4U + 8U, sizeof(int)))
         if: census = 0
             return: 3
         refused :@LowerText LowerOut\to_ref_text\new()
         if: refused = 0
             return: 3
-        result :int PrinterCheck\arena_root_census\forms(arena root census refused)
-        code :int PrinterCheck\arena_root_census\set(arena root census refused)
+        result :int PrinterCheck\arena_root_census\forms(arena root census refused capacity)
+        code :int PrinterCheck\arena_root_census\set(arena root census refused capacity)
         if: code != 0 && result = 0
             result := code
-        code := PrinterCheck\arena_root_census\stream(arena root census refused)
+        code := PrinterCheck\arena_root_census\stream(arena root census refused capacity)
         if: code != 0 && result = 0
             result := code
-        code := PrinterCheck\arena_root_census\cases(arena root census refused)
+        code := PrinterCheck\arena_root_census\cases(arena root census refused capacity)
         if: code != 0 && result = 0
             result := code
         code := PrinterCheck\arena_numeral\written(arena)
@@ -56,7 +56,7 @@ PrinterCheck:
             result := code
         if: code != 0 && result = 0
             result := code
-        PrinterCheck\arena_census\say(census)
+        PrinterCheck\arena_census\say(census capacity)
         code := PrinterCheck\text_root\known(refused root)
         if: code != 0 && result = 0
             result := code
@@ -65,11 +65,49 @@ PrinterCheck:
         Platform\text\line("kernel printer: PASS")
         return: 0
     ---
+    sources_count:
+        root :@char
+        return: int
+        # the capacity of the census: a source adds at most one code to each table, and a source is a trip of one line or more of the three lists (parser-set-reference.txt, parser-stream-reference.txt, printer-sources.txt), or one of the seven literal trips, with one more added as slack (CORE 0.1: sizes come from counts)
+        count:
+            total :int 0
+            size_set :size_t 0U
+            text_set :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/parser-set-reference.txt" @size_set)
+            if: text_set != 0
+                total := total + PrinterCheck\sources_lines\count(text_set size_set)
+                Memory\address\free(text_set)
+            size_stream :size_t 0U
+            text_stream :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/parser-stream-reference.txt" @size_stream)
+            if: text_stream != 0
+                total := total + PrinterCheck\sources_lines\count(text_stream size_stream)
+                Memory\address\free(text_stream)
+            size_cases :size_t 0U
+            text_cases :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/printer-sources.txt" @size_cases)
+            if: text_cases != 0
+                total := total + PrinterCheck\sources_lines\count(text_cases size_cases)
+                Memory\address\free(text_cases)
+            total := total + 8
+            return: total
+    ---
+    sources_lines:
+        text :@char
+        size :size_t
+        return: int
+        count:
+            at :size_t 0U
+            lines :int 1
+            while: size > at
+                if: text[at] = '\n'
+                    lines := lines + 1
+                at := at + 1U
+            return: lines
+    ---
     arena_root_census:
         arena :@KernelArena
         root :@char
         census :@int
         refused :@LowerText
+        capacity :size_t
         return: int
         # what the Reader and the Builder make of forms the sets do not hold, and the trips of their sources
         forms:
@@ -124,7 +162,7 @@ PrinterCheck:
                 if: Printer\arena_place\field(arena @row_places[row]) != wanted
                     return: 29
                 row := row + 1U
-            if: PrinterCheck\arena_source_count_label_census\trip(arena rows_source Memory\text\measure(rows_source) "rows" census) != 0
+            if: PrinterCheck\arena_source_count_label_census\trip(arena rows_source Memory\text\measure(rows_source) "rows" census capacity) != 0
                 return: 28
             # a group is an Array's initializer as [...] is: the first three are records, the last two are a declaration left as ONE cell
             grouped_source :@char "j :[]int (1 2)\nk :[][]int ((1 2) (3 -4))\nl :[]int (5)\nm :[]char (\"ab\")\nn :[][2]int ((1 2) (3))\n"
@@ -140,21 +178,21 @@ PrinterCheck:
                 if: Printer\arena_place\field(arena @group_places[row]) != wanted
                     return: 33
                 row := row + 1U
-            if: PrinterCheck\arena_source_count_label_census\trip(arena grouped_source Memory\text\measure(grouped_source) "a group as an initializer" census) != 0
+            if: PrinterCheck\arena_source_count_label_census\trip(arena grouped_source Memory\text\measure(grouped_source) "a group as an initializer" census capacity) != 0
                 return: 32
             # a series of @ takes a square no base follows, as a word does
-            if: PrinterCheck\arena_source_count_label_census\trip(arena "@[1] @@[b]\n" 11U "a series of @" census) != 0
+            if: PrinterCheck\arena_source_count_label_census\trip(arena "@[1] @@[b]\n" 11U "a series of @" census capacity) != 0
                 return: 31
             # the sources below go through sys\toLmx and the Reader: the text written must read back into an equal graph
             single :@char "x :int 5\ny :int (x + 1)\nb :@Point 0\np :@Point\nq :[2]Point\nw :ulong (total_count + 1U)\na :[2][2]int [1 2; 3 -4]\nt :[]char \"abc\"\nz :double -1.5\nf :int g(a b)\nh :int a + b\n"
-            if: PrinterCheck\arena_source_count_label_census\trip(arena single Memory\text\measure(single) "single declarations" census) != 0
+            if: PrinterCheck\arena_source_count_label_census\trip(arena single Memory\text\measure(single) "single declarations" census capacity) != 0
                 return: 44
             # inside a group, a Frame or a call: the ; that ends a declaration where a field follows, none where it is last
             inside :@char "g(x :int 5; y :int (a + 1); z :@Point; 3)\nh:\n    u :int 7\n    v :int (u + 1)\n    w :@Point 0\n"
-            if: PrinterCheck\arena_source_count_label_census\trip(arena inside Memory\text\measure(inside) "declarations inside" census) != 0
+            if: PrinterCheck\arena_source_count_label_census\trip(arena inside Memory\text\measure(inside) "declarations inside" census capacity) != 0
                 return: 45
             assigned :@char "double: a := -1.5\n[]int: values := [1 2 3]\n@char: text := \"abc\"\n"
-            if: PrinterCheck\arena_source_count_label_census\trip(arena assigned Memory\text\measure(assigned) "typed assignments" census) != 0
+            if: PrinterCheck\arena_source_count_label_census\trip(arena assigned Memory\text\measure(assigned) "typed assignments" census capacity) != 0
                 return: 40
             # no name is resolved: heads and words that nothing declares build their Structures as written, and so do the same
             # lines after declarations of those words
@@ -177,7 +215,7 @@ PrinterCheck:
                 return: 25
             # forms the sets do not hold: literals with suffixes, floats, hexadecimal and octal, escapes and declarations
             literals :@char "f(1.5f 100L 0x1FU 017 1.0e3 0x1p3 2.5L 'a' '\\'' '\\001' L'w' \"q\\\"\\n\\001{m}\" L\"w\\u0436\")\nx :float 0.1f\ny :double -2\nu :uint 5\nv :ulonglong 18446744073709551615U\nc :char 65\nn :int -2147483647\nm :[2][2]int [[1 -2] [3 4]]\ns :[]char \"ab\"\np :@char \"ab\"\nq :@ 4096\nz :int\nw :ldouble 2\nv :[2]ldouble [1.5L -3]\n"
-            return: PrinterCheck\arena_source_count_label_census\trip(arena literals Memory\text\measure(literals) "literals" census)
+            return: PrinterCheck\arena_source_count_label_census\trip(arena literals Memory\text\measure(literals) "literals" census capacity)
         # the sources the parser set reads
         set:
             count :size_t 0U
@@ -207,7 +245,7 @@ PrinterCheck:
                 if: source = 0
                     Platform\text\line(path)
                     return: 7
-                trip :int PrinterCheck\arena_source_count_label_census\trip(arena source size path census)
+                trip :int PrinterCheck\arena_source_count_label_census\trip(arena source size path census capacity)
                 if: trip = 0
                     equal := equal + 1U
                 if: trip = 1
@@ -248,7 +286,7 @@ PrinterCheck:
                     return: 10
                 size :size_t ParserStreamCheck\arena_reference_count\from_bytes_to\unescaped(reference + cursor, source_bytes, source)
                 reference[space] := 0
-                trip :int PrinterCheck\arena_source_count_label_census\trip(arena source size reference + at + 3U census)
+                trip :int PrinterCheck\arena_source_count_label_census\trip(arena source size reference + at + 3U census capacity)
                 if: trip = 0
                     equal := equal + 1U
                 if: trip = 1
@@ -296,7 +334,7 @@ PrinterCheck:
                     marked := 1
                     at := PrinterCheck\reference_count_at\line_end(reference count at) + 1U
                 source[size] := 0
-                trip :int PrinterCheck\arena_source_count_label_census\trip(arena source size source census)
+                trip :int PrinterCheck\arena_source_count_label_census\trip(arena source size source census capacity)
                 if: marked != 0
                     census[6] := census[6] + 1
                     if: trip = 0 || trip = 3 || trip = 5
@@ -583,6 +621,7 @@ PrinterCheck:
         count :size_t
         label :@char
         census :@int
+        capacity :size_t
         return: int
         # a source through sys\toLmx and the Reader: 0 where the text reads back into an equal graph; 1 where it does not; 2 where the
         # Reader refuses the source; 3 where the writer refuses a mark of Mix outside a string and 5 where it refuses a name in quotes;
@@ -595,7 +634,7 @@ PrinterCheck:
             while: rule < 4U
                 rules[rule] := 0
                 rule := rule + 1U
-            verdict :int PrinterCheck\arena_source_count_label_census_rules\go(arena source count label census rules)
+            verdict :int PrinterCheck\arena_source_count_label_census_rules\go(arena source count label census rules capacity)
             Memory\address\free(rules)
             return: verdict
     ---
@@ -606,8 +645,11 @@ PrinterCheck:
         label :@char
         census :@int
         rules :@int
+        capacity :size_t
         return: int
         go:
+            written_first :size_t 0U
+            written_first := capacity * 2U + 8U
             first :@P0Document Reader\arena_source_count\read(arena source count)
             if: first = 0
                 Platform\text\line(label)
@@ -625,7 +667,7 @@ PrinterCheck:
                 graph := first\root
             if: code != 0
                 census[3] := census[3] + 1
-                if: Pair\arena_int_int_size_size\kind(census code 8U 32U) != 0
+                if: Pair\arena_int_int_size_size\kind(census code 8U capacity) != 0
                     Platform\text_code\line("  the Reader refuses a source, code" code)
                     Platform\path_line_text_detail\report(label line message "")
                 Document\document\close(first)
@@ -669,7 +711,7 @@ PrinterCheck:
                 again := second\root
             if: code != 0
                 census[4] := census[4] + 1
-                if: Pair\arena_int_int_size_size\kind(census code 72U 16U) != 0
+                if: Pair\arena_int_int_size_size\kind(census code written_first capacity) != 0
                     Platform\text_code\line("  the Reader refuses a written text, code" code)
                     Platform\path_line_text_detail\report(label line message "")
                     Platform\text\line("the source:")
@@ -692,9 +734,12 @@ PrinterCheck:
     ---
     arena_census:
         census :@int
+        capacity :size_t
         return: int
         # the census of the run: the seven counts that are not zero, then the Reader's refusals by code
         say:
+            written_first :size_t 0U
+            written_first := capacity * 2U + 8U
             line :@LowerText LowerOut\to_ref_text\new()
             if: line = 0
                 return: 1
@@ -709,9 +754,9 @@ PrinterCheck:
                 at := at + 1U
             Platform\text_count\line(line\bytes line\used)
             LowerOut\text_to_int\release(line)
-            code :int Pair\arena_census_size_size_label\kinds(census 8U 32U "  a source the Reader refuses, code")
+            code :int Pair\arena_census_size_size_label\kinds(census 8U capacity "  a source the Reader refuses, code")
             if: code = 0
-                code := Pair\arena_census_size_size_label\kinds(census 72U 16U "  a written text the Reader refuses, code")
+                code := Pair\arena_census_size_size_label\kinds(census written_first capacity "  a written text the Reader refuses, code")
             return: code
     ---
     census_number:

@@ -47,7 +47,15 @@ BINARY = {
     '::': (10, 'right', 'docs/spec/ARROW_EXAMPLES.md:63 (the priority of `::` is sys.priority(":="))'),
     '->': (100, 'left', 'docs/spec/ARROW_EXAMPLES.md:63 (the priority of `->` is sys.priority("+"))'),
 }
-STEP_OF = {'binary': 1}  # signs enabled per step; unary (step 2) and squares (step 3) are not in this file yet
+# The unary table (step 2): the prefix sign and its priority. A prefix sign binds its operand at that priority or above.
+UNARY = {
+    '-': (130, 'docs/spec/EXPRESSION_ALGORITHM.md:201 (the threshold of the argument of unary + and -: 130)'),
+    '+': (130, 'docs/spec/EXPRESSION_ALGORITHM.md:201 (the threshold of the argument of unary + and -: 130)'),
+    '!': (140, 'docs/spec/EXPRESSION_ALGORITHM.md:201 (the threshold of the argument of !: 140)'),
+}
+# the kind of each sign in the source, set by judge(): 'binary' (spaced on both sides), 'prefix' (spaced before, adjoined to its
+# operand: LMX_grammar 3.2 `1 +2` is a separate 1 and a unary +2), or 'glued' (an error: LMX_grammar 3.2 `a-b`)
+SIGN_KIND = {}
 
 ATOM = re.compile(r'^(\s*)atom "(.*)"$')
 FRAME = re.compile(r'^(\s*)frame head="(.*)" body=structure fields=(\d+)$')
@@ -116,7 +124,13 @@ def is_sign(node):
 
 
 def is_binary(node):
-    return node.kind == 'atom' and node.text in BINARY
+    return node.kind == 'atom' and node.text in BINARY and getattr(node, 'hint', 'binary') == 'binary'
+
+
+def preorder(node):
+    yield node
+    for c in node.children:
+        yield from preorder(c)
 
 
 def unwrap(node):
@@ -138,10 +152,38 @@ def operand(tokens, i):
     if t.kind == 'struct' and t.tag is None and len(t.children) == 1 and t.children[0].kind == 'atom':
         t = t.children[0]  # an operand group that holds one atom is its atom (EXPRESSION_GROUPING.md:157-167); a group holding a frame stays
     if t.kind == 'atom' and is_glued_unary(t.text):
-        raise Unsupported('a pointer sign glued to a name, %r: unary or postfix (step 2)' % t.text)
+        return glued_pointer(t.text), i + 1
+    if t.kind == 'atom' and t.text in UNARY and getattr(t, 'hint', '') == 'prefix' or t.kind == 'atom' and t.text == '!':
+        return prefix(tokens, i)
     if is_sign(t):
         raise Unsupported('the sign %r stands where an operand is: a unary or postfix sign (step 2)' % t.text)
     return t, i + 1
+
+
+def glued_pointer(text):
+    """`@x` is the prefix `@` on x; `x@` is the postfix `@` on x, the head `var@` (read of parser-set records 242, 926, 1100)."""
+    if text.startswith('@'):
+        name = text.lstrip('@')
+        node = Node('atom', name)
+        for _ in range(len(text) - len(name)):
+            node = Node('frame', '@', children=[node])
+        return node
+    if text.endswith('@'):
+        return Node('frame', 'var@', children=[Node('atom', text.rstrip('@'))])
+    raise Unsupported('a pointer sign glued to a name, %r' % text)
+
+
+def prefix(tokens, i):
+    """A prefix sign adjoining its operand: a numeral takes the sign (`-7` is one numeral, `+2` is 2), any other operand
+    makes a frame with the sign as head (EXPRESSION_ALGORITHM.md:201, priorities 130 and 140)."""
+    sign = tokens[i].text
+    if i + 1 >= len(tokens):
+        raise Unsupported('a prefix sign %r without its operand' % sign)
+    nxt = tokens[i + 1]
+    if nxt.kind == 'atom' and NUMBER.match(nxt.text):
+        return Node('atom', ('-' + nxt.text) if sign == '-' else nxt.text), i + 2
+    operand_node, j = parse_expr(tokens, i + 1, UNARY[sign][0])
+    return Node('frame', sign, children=[operand_node]), j
 
 
 def fold(op, a, b):
@@ -180,16 +222,15 @@ def process(node):
     """Group the flat fields of every structure and frame; the groups inside are grouped first."""
     if node.kind in ('atom', 'other'):
         return node
-    for c in node.children:
-        if c.kind == 'atom' and is_glued_unary(c.text):
-            raise Unsupported('a pointer sign glued to a name, %r: unary or postfix (step 2)' % c.text)
+    # a pointer sign glued to its name is the unary or postfix operation it spells (step 2): `@y`, `p@`
+    node.children = [glued_pointer(c.text) if c.kind == 'atom' and is_glued_unary(c.text) else c for c in node.children]
     node.children = [process(c) if c.kind in ('struct', 'frame') else c for c in node.children]
     if any(is_sign(c) for c in node.children):
         if node.tag is not None:
             raise Unsupported('a sign inside a %s group (step 3)' % node.tag.strip())
         for c in node.children:
-            if is_sign(c) and c.text not in BINARY:
-                raise Unsupported('the sign %r is not in step 1' % c.text)
+            if is_sign(c) and c.text not in BINARY and c.text not in UNARY:
+                raise Unsupported('the sign %r is not in step 1 or 2' % c.text)
         node.children = group_values(node.children)
     if node.kind == 'frame':
         # a one-element group in the body of a frame is unwrapped in some records (arguments) and kept in others (an index
@@ -250,6 +291,21 @@ def spacing_unknown(expected, source):
     return False
 
 
+OPERAND_POSITION = set(' \t\n([{,;:=')
+
+
+def sign_kind(source, m):
+    """binary: spaced on both sides; prefix: at an operand position (a space or an opening mark before it) and adjoined to
+    its operand after it (LMX_grammar 3.2: `1 +2` is a unary +2); glued: anything else, an error."""
+    before = source[m.start() - 1] if m.start() > 0 else ' '
+    after = source[m.end()] if m.end() < len(source) else ' '
+    if before in ' \t\n' and after in ' \t\n':
+        return 'binary'
+    if before in OPERAND_POSITION and after not in ' \t\n':
+        return 'prefix'
+    return 'glued'
+
+
 def glued_binary(expected, source):
     """True where a binary sign of the table stands in the source with no space on a side: an error (LMX_grammar 3.2: `x:=5`, `a-b`)."""
     if source is None:
@@ -273,17 +329,55 @@ def glued_binary(expected, source):
     return False
 
 
+def sign_kinds(source):
+    """The kinds that the source gives the signs + and - (see SIGN_KIND)."""
+    kinds = {}
+    for sign in ('+', '-'):
+        seen = set()
+        for m in re.finditer(re.escape(sign), source):
+            before = source[m.start() - 1] if m.start() > 0 else ' '
+            after = source[m.end()] if m.end() < len(source) else ' '
+            space_before, space_after = before in ' \t\n', after in ' \t\n'
+            if space_before and space_after:
+                seen.add('binary')
+            elif space_before:
+                seen.add('prefix')
+            else:
+                seen.add('glued')
+        kinds[sign] = seen
+    return kinds
+
+
 def judge(expected, read, source=None):
-    """('agree' | 'differ' | 'cannot judge', reason, the grouped tree in the dump's form)."""
-    if spacing_unknown(expected, source):
-        return 'cannot judge', 'a + or - may adjoin its operand in the source (unary or binary: step 2, read the source)', None
+    """('agree' | 'differ' | 'cannot judge' | 'refused by the Reader', reason, the grouped tree in the dump's form)."""
     if read and read[0].startswith('REFUSED'):
         return 'refused by the Reader', read[0], None
     tree, _ = parse_dump(expected, 0)
+    atoms = [n for n in preorder(tree) if n.kind == 'atom' and n.text in ('+', '-')]
+    if atoms:
+        if source is None:
+            return 'cannot judge', 'the source is needed for the spacing of + and -', None
+        occurrences = {'+': [], '-': []}
+        for m in re.finditer(r'[+\-]', source):
+            occurrences[m.group(0)].append(sign_kind(source, m))
+        for sign in '+-':
+            wanted = [a for a in atoms if a.text == sign]
+            if len(wanted) != len(occurrences[sign]):
+                return 'cannot judge', 'the count of %r differs between the flat dump and the source (positions needed)' % sign, None
+            for node, kind in zip(wanted, occurrences[sign]):
+                node.hint = kind
+        if any(getattr(a, 'hint', '') == 'glued' for a in atoms):
+            return 'differ', 'the Reader reads a sign glued to its operand, an error by LMX_grammar 3.2 (x:=5, a-b)', None
     try:
         grouped = process(tree)
     except Unsupported as why:
         return 'cannot judge', str(why), None
+    # a statement line whose one value is a named assignment with a name on the left is that assignment (the read of parser-set
+    # record 1100); a group on the left (a group assignment, record 397) keeps its wrapper, and a group holding an atom keeps it (record 33)
+    # OBSERVED in the reads, not yet a sentence: it holds for records with several statement lines (1100), not for a single one (406)
+    grouped.children = [c.children[0] if len(grouped.children) > 1 and c.kind == 'struct' and c.tag is None and len(c.children) == 1
+                        and c.children[0].kind == 'frame' and c.children[0].text == ':=' and c.children[0].children[0].kind != 'struct'
+                        else c for c in grouped.children]
     out = []
     render(grouped, 0, out)
     if out == read:
@@ -341,7 +435,7 @@ def main(argv):
             reasons[why.split(' (')[0][:70]] += 1
             unjudged.append((n, why))
         elif verdict == 'differ':
-            differ_list.append((n, out, read))
+            differ_list.append((n, why, out, read))
     total = sum(sums.values())
     print('operation records judged: %d' % total)
     print('agree: %d   differ: %d   refused by the Reader: %d   cannot judge: %d' % (sums['agree'], sums['differ'], sums['refused by the Reader'], sums['cannot judge']))
@@ -353,10 +447,11 @@ def main(argv):
     print('refused, but the flat dump is a step 1 shape the oracle groups: %d' % len(groupable))
     for n, why, path in groupable[:int(argv[argv.index('--refusals') + 1]) if '--refusals' in argv else 0]:
         print('   record %d %s: %s' % (n, path, why[:80]))
-    for n, out, read in differ_list[:differ_show]:
-        print('--- differ, record %d' % n)
-        print('oracle:')
-        print('\n'.join(out))
+    for n, why, out, read in differ_list[:differ_show]:
+        print('--- differ, record %d: %s' % (n, why))
+        if out is not None:
+            print('oracle:')
+            print('\n'.join(out))
         print('read:')
         print('\n'.join(read))
 

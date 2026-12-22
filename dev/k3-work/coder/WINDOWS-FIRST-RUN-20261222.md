@@ -71,6 +71,21 @@ the generations nor the acceptance saw it. A probe copy with `= {0}` in those tw
 | `executor_mail` case | exit 0, PASS |
 | `callback` case | does not compile, the same `= 0` of the zeroed union: the mend (my folder, ccc303c64) is not in this seed |
 
+## Item 6 of the plan: what differs on Windows (18:44–18:48, the sources and seed of ce32a6b18)
+
+| what | cases | result |
+| --- | --- | --- |
+| the end of the executor | `executor_mail`; `executor`, `executor_close_deferred` (probe `{0}`) | exit 0, PASS |
+| the watchdog | `watchdog_deferred`; `watchdog_past` | exit 0; aborts as it must (exit 3 is `abort` there) |
+| the clocks | `deadline_expiry`; `running` (probe `{0}`) | aborts as it must; exit 0, PASS |
+| threads and their mail | `thread`, `thread_leave`, `running_message`; `callback` (probe `{0}`) | exit 0 |
+| the listing of folders | no case of its own | proven by the tool: it lists every component folder of a recipe, and `lmx.exe` gave the Linux tool's C byte for byte |
+
+"probe `{0}`": the zeroed union `LARGE_INTEGER x = 0;` of this seed replaced by `= {0}` in a copy of the C, not a fix (the
+mend is in my folder, ccc303c64). `tests/platform_file.lm2`, which is no case of the acceptance, the tool does not
+translate even on Linux (`name_type arena`): not a Windows matter. No program linked with a missing function or a warning,
+and none needed `-pthread` or `atomic` there.
+
 ## Not run
 
 The executor's end, clocks and the file listing: your word was «only if the three stand», and as they are they do not.

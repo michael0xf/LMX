@@ -295,3 +295,244 @@ quoted key (10) are heads the grammar gives. The own reference has none to mend.
 
 So after the two slices in hand, the kinds left are three: the address and the dereference fused with a word (28
 atoms, 3 heads), and the flat operators (271), which the oracle already owns. I found no fourth kind.
+
+## 9. V13. The arguments of a matrix operation (asked by the lead, 22 December)
+
+`G:` is `html/LMX_grammar.en.md`, `T:` is `docs/spec/TENSOR_EXPRESSIONS.md` (Russian; the quotations are mine in
+English). Paper: no record of `parser-set-reference.txt` holds a square operation with arguments (the sources stand
+in `tests/printer-sources.txt` and `tests/pair-sources.txt`, which carry no expected graph), so the texts are here;
+when records are made I put them into ORACLE-OPERATIONS by number.
+
+### What the sentences fix
+
+1. **The head is the name of the operation, `[*]`.** «`A [*] B` … the atom `[*]`: the operation without arguments»
+   (`G:1044`, the third column); «The configuration is kept apart from the canonical name. The exact name
+   `` `[*: 1:0]` `` stays a literal identifier» (`T:487`). So the arguments never enter the head.
+2. **A and B are its operands**, in order; the prefix form has one. «A square operation has a binary form, separated
+   from both operands … and a prefix form, which adjoins its operand» (`G:1054`). «`A [op: args] B`: `left`, `right`
+   and `args`; `[op: args]A`: `right` and `args`» (`T:344-345`).
+3. **The arguments are ONE input, `args`, held as the general parser built them.** «`args` is everything written
+   after the colon up to `]`, in the form in which the general parser built it. One common template method of LMX
+   reads it and builds the configuration» (`T:357`); the DATA of the template names the input: `right :@, args :@`
+   (`T:354`). So the clean graph holds no `axisRules`, no `contract`: the method makes those when it runs.
+4. **Inside `args` the signs are cells and no operations.** This is the list's own exception, and it has three
+   sentences: the table gives `A [/: 0=0] B` as «the atoms `0`, `=`, `0`» and `A [*: 1:0] B` as «the atoms `1`, `:`,
+   `0`» (`G:1047-1049`); «Spaces inside a configuration already recognised obey ITS grammar» (`T:410`); «The sign
+   inside a link describes coordinates and does not ask the kernel to be a multiplication» (`T:423`). So in the list
+   after `op:` nothing is grouped, nothing folded (`0 = 0` is not the number 1) and the spacing rule of a binary
+   sign is not asked. A GROUP inside the list has its ordinary context («Expressions of indices, sizes and parameters
+   are read by the general parser», `T:414`): `[*: (n + 1):0]` holds the addition as an operation in its group.
+5. **A setting is an ordinary named actual.** «`reduce := min` passes an ordinary reference to a method as a named
+   setting … Other options are the same ordinary named fields» (`T:464`). The table: «Frame `+`, then the setting
+   field» (`G:1048`): the semicolon closes the list, and what follows it in the square is an ordinary field, where
+   the usual expression rules hold (`G:915`).
+6. **No arguments and an empty list differ.** «An empty group `()` and an absent group are retained separately»
+   (`G:1074`); «The absence of `args` and the empty list differ» (`T:357`).
+7. **`[*(1:0)]` and `[op(1:0)]` are the colon form.** «the same as `A [*: 1:0] B`» (`G:1051`).
+
+### Where the table leaves the shape open: two proposals each, and my choice
+
+**Point 1. Where `args` stands in the operation.**
+- (a) A named actual after the operands: `args := (cells)`. It is how the operation would be called by name
+  (`` `[*]`(A B args := (1:0)) ``, as `T:491` writes `` `[/]`(A B) ``), and how the other service input goes:
+  «Explicit depth is passed as named `depth := value`; without a modifier the argument is not added»
+  (`docs/spec/OPERATOR_DEPTH.en.md` :28). Without arguments nothing is added, which is the accepted `A [*] B`.
+- (b) An unnamed third Structure. Then the prefix form with arguments, `[+]` of A and the list, is two cells as the
+  binary form without arguments is, and the left side would need a skipped position to tell them apart.
+- **My choice: (a).** No cell of the operation is ambiguous, a setting stands beside it in the same form, and
+  toLmx can tell the list from an operand by its name.
+
+**Point 2. How the list is held.**
+- (a) Its cells in a row, as the general parser built them: `1`, `:`, `0`; a comma between rules leaves nothing
+  (`G:412`: a comma ends an expression and adds no Structure around single fields).
+- (b) One Structure a rule. But a comma serves two things in a configuration: between rules (`0 = 0, 2:1`) and
+  between the positions of the output part (`-> 1,0`, `T:407`), so the builder would have to know the
+  configuration's grammar, which `T:357` gives to the method.
+- **My choice: (a).** It is the sentence. The cost, said plainly: with unary rules, `1:, 2:` and `1:2, :` are the
+  same cells. No form of the documents writes two unary rules; if one is needed, that is a question of the
+  configuration's grammar for the author, not of the graph.
+
+**Point 3. The empty list.** `[*: ()]` gives `args := (())`, the list holding the one cell `()` «as built»; `[*()]`
+would give `args := ()`. Both are «present and empty» after the common removal of single-element wrappers
+(`H:` 6.1). **My choice:** keep both as built; no special case in the builder.
+
+### The forms
+
+`A [*] B`: accepted today (`tests/parser_set.lm2` :418): the operation `[*]` of two, no third cell. toLmx writes `A [*] B`.
+
+```text
+structure fields=1
+  frame head="[*]" body=structure fields=2
+    atom "A"
+    atom "B"
+```
+
+`A [*: 1:0] B`: the pair is three cells. toLmx writes `A [*: 1 : 0] B`.
+
+```text
+structure fields=1
+  frame head="[*]" body=structure fields=3
+    atom "A"
+    atom "B"
+    frame head=":=" body=structure fields=2
+      atom "args"
+      structure fields=3
+        atom "1"
+        atom ":"
+        atom "0"
+```
+
+`A [*(1:0)] B`: «the same as `A [*: 1:0] B`» (the table); which bracket wrote a body is not kept (`G:987`). toLmx writes `A [*: 1 : 0] B`.
+
+```text
+structure fields=1
+  frame head="[*]" body=structure fields=3
+    atom "A"
+    atom "B"
+    frame head=":=" body=structure fields=2
+      atom "args"
+      structure fields=3
+        atom "1"
+        atom ":"
+        atom "0"
+```
+
+`A [*: ()] B`: the present empty list: the one cell `()`. toLmx writes `A [*: ()] B`.
+
+```text
+structure fields=1
+  frame head="[*]" body=structure fields=3
+    atom "A"
+    atom "B"
+    frame head=":=" body=structure fields=2
+      atom "args"
+      structure fields=1
+        structure fields=0
+```
+
+`A [*: -> 1 0] B`: the output part: the atom `->`, then the positions. toLmx writes `A [*: -> 1 0] B`.
+
+```text
+structure fields=1
+  frame head="[*]" body=structure fields=3
+    atom "A"
+    atom "B"
+    frame head=":=" body=structure fields=2
+      atom "args"
+      structure fields=3
+        atom "->"
+        atom "1"
+        atom "0"
+```
+
+`A [/: 0=0] B`: «the atoms `0`, `=`, `0`»; glued or spaced the same cells, nothing folded. toLmx writes `A [/: 0 = 0] B`.
+
+```text
+structure fields=1
+  frame head="[/]" body=structure fields=3
+    atom "A"
+    atom "B"
+    frame head=":=" body=structure fields=2
+      atom "args"
+      structure fields=3
+        atom "0"
+        atom "="
+        atom "0"
+```
+
+`A [+: 1:0; reduce := min] B`: the setting is an ordinary named actual beside `args`. toLmx writes `A [+: 1 : 0; reduce := min] B`.
+
+```text
+structure fields=1
+  frame head="[+]" body=structure fields=4
+    atom "A"
+    atom "B"
+    frame head=":=" body=structure fields=2
+      atom "args"
+      structure fields=3
+        atom "1"
+        atom ":"
+        atom "0"
+    frame head=":=" body=structure fields=2
+      atom "reduce"
+      atom "min"
+```
+
+`[+: 1:]A`: the prefix form: one operand; the omitted part of the pair is simply absent after its colon. toLmx writes `[+: 1 :]A`.
+
+```text
+structure fields=1
+  frame head="[+]" body=structure fields=2
+    atom "A"
+    frame head=":=" body=structure fields=2
+      atom "args"
+      structure fields=2
+        atom "1"
+        atom ":"
+```
+
+`A [lo(1:0)] B`: a name for a sign («with a name, `[op(1:0)]` is a Frame» for the general parser; the same operation in the clean graph). toLmx writes `A [lo: 1 : 0] B`.
+
+```text
+structure fields=1
+  frame head="[lo]" body=structure fields=3
+    atom "A"
+    atom "B"
+    frame head=":=" body=structure fields=2
+      atom "args"
+      structure fields=3
+        atom "1"
+        atom ":"
+        atom "0"
+```
+
+`A [*: a:b] B`: a colon right after a NAME heads a Frame (`G:1006`), so a pair of names is one cell. toLmx writes `A [*: a: b] B`.
+
+```text
+structure fields=1
+  frame head="[*]" body=structure fields=3
+    atom "A"
+    atom "B"
+    frame head=":=" body=structure fields=2
+      atom "args"
+      structure fields=1
+        frame head="a" body=structure fields=1
+          atom "b"
+```
+
+`A [*: 0=0, 2:1] B`: two rules: six cells in a row (the choice of point 2 below). toLmx writes `A [*: 0 = 0, 2 : 1] B`.
+
+```text
+structure fields=1
+  frame head="[*]" body=structure fields=3
+    atom "A"
+    atom "B"
+    frame head=":=" body=structure fields=2
+      atom "args"
+      structure fields=6
+        atom "0"
+        atom "="
+        atom "0"
+        atom "2"
+        atom ":"
+        atom "1"
+```
+
+### Not V13 forms
+
+- `x: [*: 1:0, 2:1]` (of Coder's list): the square stands alone, with no operand on either side. «A square
+  operation has a binary form … and a prefix form, which adjoins its operand» (`G:1054`): this is neither, so it is
+  no operation. It stays what the general parser gives, a Square holding the Frame `*` with its cells. Whether the
+  cells of that Frame are then read by the usual rules (and the glued `1:0` stays atoms only because a colon is no
+  binary sign) is the ordinary square; nothing of this section applies.
+- `A [*:` with nothing closing it, and a square operation under a depth modifier (`x: a .(0)[+] b`): the first is
+  the Reader's refusal of an unclosed bracket; the second is V1 over this form, `frame head="."` of the depth group
+  and the operation `[+]`.
+
+### What it touches beside the Reader
+
+The Builder (the pattern «operand, square that names an operation, operand» and the prefix one; `G:1072`: «Once the
+name is resolved, the matrix operator template reads the operation arguments»), the Writer (the compact form with
+the list after `op:` and the settings after `;`; a list is written with spaces between its cells, which reads back
+as the same cells), `tests/pair.lm2` for the proof of the pair, and the walk, which has nothing to compile here
+until the common template method exists: a note, «a matrix operation with arguments».

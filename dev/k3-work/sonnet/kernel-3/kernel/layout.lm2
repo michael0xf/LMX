@@ -902,6 +902,8 @@ layout:
         want_const :int, mod_const :int
         # whether the input found by want_at stands under `context:` (want_context), and while a modifier block is being read, whether it is the one (mod_context)
         want_context :int, mod_context :int
+        # the Structure whose cells hold the input found by want_at (the group, a modifier block or a block of a TYPE): where its graph path starts
+        want_holder :@KernelLmx
         # 1 where the declaration whose TYPE the walk could not tell is declared by a TYPE of C (a door: its TYPE is the adapter's), 0 where the TYPE word is none that the walk knows: kept_door is the answer of kept, unknown_door the one that find gives with its answer 2
         kept_door :int, unknown_door :int
         bind_required :@int

@@ -87,3 +87,8 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
 - Most of it was done by d1ae9480f. Left: a reopened index (`(x)[:3]`, `f()[::2]`, after a closer) did not take the mark of an index square. Own cases
   slice_colon_after_a_closed_group, slice_colons_after_a_call; index_then_path_step and slice_of_call pinned «a later batch» and read now. No parser-set record moved.
 - V3 mended: a lone dot before a comma, a `;` or a closer is an atom too (`(a, ., f(2))`, which the Writer writes, was refused back by V2: the printer check only counts such texts).
+
+## The printer check counts nothing it could judge
+
+- tests/printer-known.txt names every source whose graph the writer refuses (89 sources with a mark of Mix outside a string) and every one whose written text the Reader
+  refuses (`A [+: 1:0; reduce := min] B`), each kind with its form and sentence. Red (exit 15) for a refusal not named and for a named one that no longer happens.

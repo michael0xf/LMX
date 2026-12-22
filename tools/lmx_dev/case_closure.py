@@ -15,7 +15,7 @@ def closure(folder, first):
     defines = {}
     for name, text in files.items():
         for line in text.split("\n"):
-            found = re.match(r"^([A-Z][A-Za-z0-9]*):\s*$", line)
+            found = re.match(r"^([A-Z][A-Za-z0-9_]*):\s*$", line)
             if found:
                 defines.setdefault(found.group(1), name)
     seen, stack = {first}, [first]

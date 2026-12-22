@@ -884,7 +884,11 @@ Unit:
                 if: printed != 0
                     own_answer :int Walk\state_holder_text_to_int\own(state holder state\unit 8U)
                     if: own_answer != 0
-                        Unit\arena_refused_word_node_to_int\note(state\arena @(state\refused) "an input of the group has no TYPE text for the header of its functions" state\wanted)
+                        why :@char "an input of the group has no TYPE text for the header of its functions"
+                        # a refusal of the context input is told by its note (CONTEXT-INPUT-20261221.md, section 5)
+                        if: state\form != 0 && Memory\left_right_count\compare(state\form "context" 7U) = 0
+                            why := state\form
+                        Unit\arena_refused_word_node_to_int\note(state\arena @(state\refused) why state\wanted)
                         return: 1
                 # the places of the owners above the group are its hidden formals: `x :@int` for the `x :int 3` of the group x, which the method of a nested group writes through (the walk passes them, hidden)
                 up :@KernelLmx holder\parent
@@ -894,7 +898,11 @@ Unit:
                         above := Unit\state_holder_to_ref_lmx\printed(state up)
                     if: above != 0
                         if: Walk\state_holder_up_text_to_int\hidden(state holder up state\unit 8U) != 0
-                            Unit\arena_refused_word_node_to_int\note(state\arena @(state\refused) "a hidden place of an owner of the group has no TYPE text for the header of its functions" state\wanted)
+                            why :@char "a hidden place of an owner of the group has no TYPE text for the header of its functions"
+                            # a refusal of the context input is told by its note (CONTEXT-INPUT-20261221.md, section 5)
+                            if: state\form != 0 && Memory\left_right_count\compare(state\form "context" 7U) = 0
+                                why := state\form
+                            Unit\arena_refused_word_node_to_int\note(state\arena @(state\refused) why state\wanted)
                             return: 1
                     up := up\parent
             characters :@char 0

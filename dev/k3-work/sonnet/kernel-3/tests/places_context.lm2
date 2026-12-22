@@ -1,0 +1,58 @@
+include: "<stdio.h>"
+
+# The context: family of the call semantics (EXPECTED-E4-E6-20261218.md, row 2 of part 2): the caller fills
+# the input only under `context:`, and the callee's own default takes priority (semantics 17.3.2, sources 3
+# and 4; the example of semantics 17.2 at S:3510-3520). A module of its own because the bootstrap of the
+# first build translates no `context:` input (CORE 0.6); the route after the bootstrap runs it.
+PlacesContextCheck:
+    context_call:
+        return: int
+        run:
+            x :int 5
+            seen :int context_callee\work()
+            return: seen * 10 + x
+        run_own_default:
+            x :int 5
+            seen :int context_callee_default\work()
+            return: seen * 10 + x
+        # an explicit actual takes priority over the caller's place (CONTEXT-INPUT-20261221.md, case 2)
+        run_explicit:
+            x :int 5
+            seen :int context_callee\work(x := 3)
+            return: seen * 10 + x
+        # the caller's long is converted at reception (case 3)
+        run_converted:
+            x :long 5L
+            seen :int context_callee\work()
+            return: seen * 10 + (cast: (int) x)
+        # a caller with no x leaves the callee's own value (case 6)
+        run_absent:
+            seen :int context_callee_default\work()
+            return: seen
+    ---
+    context_callee:
+        context: x :int
+        return: int
+        work:
+            before :int x
+            x := 9
+            return: before
+    ---
+    context_callee_default:
+        context: x :int 7
+        return: int
+        work:
+            before :int x
+            x := 9
+            return: before
+    ---
+    return: int
+    run:
+        # the caller fills the input only under context:, and the callee's own default takes priority; the
+        # caller's x stays 5 in both (55 and 75).
+        if: context_call\run() != 55 || context_call\run_own_default() != 75
+            return: 18
+        if: context_call\run_explicit() != 35 || context_call\run_converted() != 55 || context_call\run_absent() != 7
+            return: 19
+        Platform\text\line("DATA places context: PASS")
+        return: 0

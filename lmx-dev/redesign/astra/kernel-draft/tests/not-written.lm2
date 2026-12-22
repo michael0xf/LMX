@@ -1,0 +1,20 @@
+# tests/not-written.lm2: the forms the Reader does not write yet (it answers code 99). CORE 0.7: a 99 whose form is not listed here is red.
+# An ordinary LMX source, read by the Reader like any other source; the check walks the graph of its table. Each row is one group `(…)`: one field of `rows`.
+# Each row is one form: its message, exactly as the Reader prints it after "form not written yet: ", and its sentence, which says why
+# the form is valid (dev/k3-actors/fable/READER-FORMS-20261222.md, by its label). The check prints the records under each form.
+not_written:
+    forms:
+        columns: message sentence
+        rows:
+            ("a hash glued to what follows" "V6 (READER-FORMS): a Structure disabled by a glued hash")
+            ("a question mark or a colon glued to what is next to it" "R4, V4, V5 (READER-FORMS): a question mark needs its own colon, both spaced; a group or an indexed head before a colon")
+            ("a word glued after a closing bracket" "R5, V7 (READER-FORMS): a word after a closing bracket is the occurrence selector of a path step")
+            ("a quoted text that does not close on its line" "R6, V8 (READER-FORMS): a quoted text closes on its line; a spliced line end is valid")
+            ("a depth dot before what is no operation or call" "V1, R1 (READER-FORMS): the depth modifier .(exp)op is a group and then an operation")
+            ("a declaration whose TYPE is not a plain word" "V10 (READER-FORMS): a TYPE whose base is an indexed item")
+            ("a declaration whose TYPE is a path that goes on in another form" "V10 (READER-FORMS): a colon declaration whose TYPE is a path")
+            ("a quoted text glued after a dot" "R8 (READER-FORMS): there are no historical dotted aliases; a dot glued to a quoted text is no form")
+            ("a word with an @ or a Mix mark inside it" "V9 (READER-FORMS): a Mix mark inside a word")
+            ("an @ glued on both sides" "R7 (READER-FORMS): an @ attached on both sides is no form")
+            ("an exact name that does not close on its line" "R9, V11 (READER-FORMS): the closing backtick is required; an exact name may run over several lines")
+            ("a byte that no form reads" "no form of READER-FORMS: a byte that no form reads")

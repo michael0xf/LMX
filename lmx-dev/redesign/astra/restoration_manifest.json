@@ -2569,7 +2569,7 @@
       "target": "lmx-dev/kernel-3/tests/parser-set-reference.txt",
       "sourceSha256": "61e103cfeb76105a9758c19e49e74c7cccc5b84a140fc3119de03ea8512eff32",
       "action": "copied_for_migration",
-      "activeSha256": "486c28d988d7875aa3009766ac2ab04b17d138c7f3d045b41a06d39ff9f9ac26",
+      "activeSha256": "3e18a444fa21a2205ebf91fc2743010d7ee4a426695407bd04f058538ae383b2",
       "activeDiffersFromArchive": true
     },
     {
@@ -2593,7 +2593,7 @@
       "target": "lmx-dev/kernel-3/tests/parser-stream-reference.txt",
       "sourceSha256": "97662d026ff487c2f874f9de4ecdb8ac9b67af79d15280201a6df73d21ed29d1",
       "action": "copied_for_migration",
-      "activeSha256": "685d4be91bba4a7f2451642cf3f5b86a1df07e5f1eeb3ddf69e7323d9f0b195e",
+      "activeSha256": "045c92f5a064f10c17ad3e06261dc5f9763b204a1310f650a9694e2c85c75358",
       "activeDiffersFromArchive": false
     },
     {
@@ -3689,7 +3689,7 @@
       "target": "lmx-dev/kernel-draft/tests/parser-set-reference.txt",
       "sourceSha256": "61e103cfeb76105a9758c19e49e74c7cccc5b84a140fc3119de03ea8512eff32",
       "action": "copied_for_migration",
-      "activeSha256": "486c28d988d7875aa3009766ac2ab04b17d138c7f3d045b41a06d39ff9f9ac26",
+      "activeSha256": "3e18a444fa21a2205ebf91fc2743010d7ee4a426695407bd04f058538ae383b2",
       "activeDiffersFromArchive": true
     },
     {
@@ -3713,7 +3713,7 @@
       "target": "lmx-dev/kernel-draft/tests/parser-stream-reference.txt",
       "sourceSha256": "91c84642a947dbf39d478e28832060c7800b44b04ff7f7ad61481f6ae6c5c7fb",
       "action": "copied_for_migration",
-      "activeSha256": "685d4be91bba4a7f2451642cf3f5b86a1df07e5f1eeb3ddf69e7323d9f0b195e",
+      "activeSha256": "045c92f5a064f10c17ad3e06261dc5f9763b204a1310f650a9694e2c85c75358",
       "activeDiffersFromArchive": true
     },
     {
@@ -4913,7 +4913,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/parser-set-reference.txt",
       "sourceSha256": "61e103cfeb76105a9758c19e49e74c7cccc5b84a140fc3119de03ea8512eff32",
       "action": "copied_for_migration",
-      "activeSha256": "486c28d988d7875aa3009766ac2ab04b17d138c7f3d045b41a06d39ff9f9ac26",
+      "activeSha256": "3e18a444fa21a2205ebf91fc2743010d7ee4a426695407bd04f058538ae383b2",
       "activeDiffersFromArchive": true
     },
     {
@@ -4937,7 +4937,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/parser-stream-reference.txt",
       "sourceSha256": "97662d026ff487c2f874f9de4ecdb8ac9b67af79d15280201a6df73d21ed29d1",
       "action": "copied_for_migration",
-      "activeSha256": "685d4be91bba4a7f2451642cf3f5b86a1df07e5f1eeb3ddf69e7323d9f0b195e",
+      "activeSha256": "045c92f5a064f10c17ad3e06261dc5f9763b204a1310f650a9694e2c85c75358",
       "activeDiffersFromArchive": false
     },
     {

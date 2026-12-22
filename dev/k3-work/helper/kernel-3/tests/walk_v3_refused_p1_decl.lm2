@@ -1,0 +1,13 @@
+# walk_v3_refused_p1_decl.lm2 (helper, 22 December 2026): family P1 as haiku's matrix probes it: a pointer declared to a field
+# path, pa :@longlong @V3Rec\y (the address of field y as the initial value). Not written yet: the matrix refuses it with
+# name Cell (probe P1_decl_path_head_cell). The case must answer 15 and is counted as refused, never as a pass.
+WalkV3RefusedP1Decl:
+    import: @layout
+    return: int
+    V3Rec:
+        y :longlong 10
+    run:
+        pa :@longlong @V3Rec\y
+        if: pa@ != 10LL
+            return: 1
+        return: 0

@@ -1,0 +1,16 @@
+# walk_v3_refused_p4_local.lm2 (helper, 22 December 2026): family P4 for a frame local, return: @x. LMX_semantics 1882 makes the
+# storage of a returned local the language's, but the translator does not build it yet: it refuses the form (return_local_address,
+# walk.lm2 frame_address). Not written yet; the case must answer 15 and is counted as refused, never as a pass.
+WalkV3RefusedP4Local:
+    import: @layout
+    return: int
+    keep:
+        return: @longlong
+        go:
+            x :longlong 5
+            return: @x
+    run:
+        r :@longlong keep\go()
+        if: r@ != 5LL
+            return: 1
+        return: 0

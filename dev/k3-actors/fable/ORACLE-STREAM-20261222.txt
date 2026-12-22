@@ -1,0 +1,155 @@
+== stars 7 87 0
+a
+** x
+structure fields=1
+  frame head="**" body=structure fields=2
+    atom "a"
+    atom "x"
+== dot_numbers 46 249 0
+x .5 .5e3
+(b, .713e12) f(.5,-.5)
+c:
+    .5 .5
+structure fields=6
+  atom "x"
+  atom ".5"
+  atom ".5e3"
+  structure fields=2
+    atom "b"
+    atom ".713e12"
+  frame head="f" body=structure fields=2
+    atom ".5"
+    atom "-0.5"
+  frame head="c" body=structure fields=2
+    atom ".5"
+    atom ".5"
+== depth_parts 35 15 0
+(a, .(2)) f(.(2), b) (a, .(2) + c)
+REFUSED 34 1:5
+== double_equals 5 16 0
+== x
+REFUSED 207 1:1
+== group_comma 16 146 0
+f(a + 1,
+    b)
+structure fields=1
+  frame head="f" body=structure fields=2
+    frame head="+" body=structure fields=2
+      atom "a"
+      atom "1"
+    atom "b"
+== comma_expressions 53 590 0
+f(a, -b)
+f(a + 1, b)
+f(a b - c, d)
+f(a b, c)
+f(a -b)
+structure fields=5
+  frame head="f" body=structure fields=2
+    atom "a"
+    frame head="-" body=structure fields=1
+      atom "b"
+  frame head="f" body=structure fields=2
+    frame head="+" body=structure fields=2
+      atom "a"
+      atom "1"
+    atom "b"
+  frame head="f" body=structure fields=3
+    atom "a"
+    frame head="-" body=structure fields=2
+      atom "b"
+      atom "c"
+    atom "d"
+  frame head="f" body=structure fields=3
+    atom "a"
+    atom "b"
+    atom "c"
+  frame head="f" body=structure fields=2
+    atom "a"
+    frame head="-" body=structure fields=1
+      atom "b"
+== comma_between 15 159 0
+f(a, b + c, d)
+structure fields=1
+  frame head="f" body=structure fields=3
+    atom "a"
+    frame head="+" body=structure fields=2
+      atom "b"
+      atom "c"
+    atom "d"
+== comma_body 55 393 0
+f:
+    int: n 1
+    x := y,
+    \\p := m
+    return: 0
+structure fields=1
+  frame head="f" body=structure fields=4
+    frame head="int" body=structure fields=2
+      atom "n"
+      atom "1"
+    frame head=":=" body=structure fields=2
+      atom "x"
+      atom "y"
+    frame head=":=" body=structure fields=2
+      frame head="\" body=structure fields=1
+        atom "p"
+      atom "m"
+    frame head="return" body=structure fields=1
+      atom "0"
+== comma_colon_frame 44 319 0
+f:
+    int: n 1
+    \\p := m,
+    return: 0
+structure fields=1
+  frame head="f" body=structure fields=3
+    frame head="int" body=structure fields=2
+      atom "n"
+      atom "1"
+    frame head=":=" body=structure fields=2
+      frame head="\" body=structure fields=1
+        atom "p"
+      atom "m"
+    frame head="return" body=structure fields=1
+      atom "0"
+== comma_segments 21 294 0
+f(a - b, c d; e - f)
+structure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=3
+      frame head="-" body=structure fields=2
+        atom "a"
+        atom "b"
+      atom "c"
+      atom "d"
+    structure fields=1
+      frame head="-" body=structure fields=2
+        atom "e"
+        atom "f"
+== comma_skipped 10 158 0
+f(a,, -b)
+structure fields=1
+  frame head="f" body=structure fields=3
+    atom "a"
+    PositionalSkip atom ""
+    frame head="-" body=structure fields=1
+      atom "b"
+== comma_trailing 10 133 0
+f(a - b,)
+structure fields=1
+  frame head="f" body=structure fields=1
+    frame head="-" body=structure fields=2
+      atom "a"
+      atom "b"
+== string_mark_faults 19 149 0
+x: "{(}{a ?}{z}" y
+structure fields=1
+  frame head="x" body=structure fields=2
+    atom ""{(}{a ?}{z}""
+      MIX at 8 structure fields=1
+        atom "z"
+    atom "y"
+== off_remainder 11 16 0
+x %(y + 1)
+REFUSED 207 1:3

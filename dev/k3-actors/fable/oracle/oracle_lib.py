@@ -51,3 +51,32 @@ def record(recs, n, tree):
     hdr, name = recs[n]; t = text(tree).encode("utf-8")
     return f"== {n} {hdr[0]} {len(t)} {' '.join(hdr[2:])}\n".encode() + name + t
 OPENCODE = "REFUSED ? ?:?\n"  # refused by a sentence; neither the code nor the place is fixed by an accepted record
+
+def AM(t, *marks):
+    """an atom (a string) with the marks kept inside it: each mark is (position, [cells])"""
+    return ("AM", t, list(marks))
+_lines_of = lines_of
+def lines_of(node, depth, out):
+    if node[0] == "AM":
+        ind = "  " * depth
+        out.append(f'{ind}atom "{node[1]}"')
+        for pos, cells in node[2]:
+            out.append(f'{ind}  MIX at {pos} structure fields={len(cells)}')
+            for c in cells: lines_of(c, depth + 2, out)
+        return
+    ind = "  " * depth; k = node[0]
+    if k == "A": out.append(f'{ind}atom "{node[1]}"')
+    elif k == "K": out.append(f'{ind}PositionalSkip atom ""')
+    elif k == "F":
+        out.append(f'{ind}frame head="{node[1]}" body=structure fields={len(node[2])}')
+        for c in node[2]: lines_of(c, depth + 1, out)
+    else:
+        word = {"S": "structure fields=", "SQ": "Square structure fields=", "C": "atom parts="}[k]
+        out.append(f'{ind}{word}{len(node[1])}')
+        for c in node[1]: lines_of(c, depth + 1, out)
+def text(tree):
+    if isinstance(tree, str): return tree
+    out = []; lines_of(tree, 0, out); return "\n".join(out) + "\n"
+def record(recs, n, tree):
+    hdr, name = recs[n]; t = text(tree).encode("utf-8")
+    return f"== {n} {hdr[0]} {len(t)} {' '.join(hdr[2:])}\n".encode() + name + t

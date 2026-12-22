@@ -1,0 +1,20 @@
+== bracket_with_a_word_glued_after_it_is_not_written_yet 5 85 0
+(1)x
+structure fields=1
+  atom parts=2
+    structure fields=1
+      atom "1"
+    atom "x"
+== square_with_a_word_glued_after_it_is_not_written_yet 6 14 0
+a[1]b
+REFUSED ? ?:?
+== path_with_a_group_and_a_word_glued_after_it_is_not_written_yet 13 162 0
+S\\(1)int\\x
+structure fields=1
+  frame head="\" body=structure fields=3
+    atom "S"
+    atom parts=2
+      structure fields=1
+        atom "1"
+      atom "int"
+    atom "x"

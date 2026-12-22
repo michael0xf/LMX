@@ -1171,3 +1171,148 @@ tests/parser/current/levels_semi_66f43934.lmxstructure fields=1
     structure fields=1
       structure fields=1
         atom "c"
+== 234 45 185 0 0 0 0 0 0
+tests/parser/current/t233_e11_two_indexes.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    frame head="var[]" body=structure fields=2
+      frame head="a[" body=structure fields=1
+        atom "i"
+      atom "j"
+== 328 50 176 0 0 0 0 0 0
+tests/parser/current/group_line_in_index_slice.lmxstructure fields=1
+  frame head="y" body=structure fields=1
+    frame head="x[" body=structure fields=3
+      structure fields=1
+        atom "a"
+      atom ":"
+      atom "b"
+== 414 55 190 0 0 0 0 0 0
+tests/parser/current/assign_kept_index_group_assign.lmxstructure fields=1
+  frame head="x[" body=structure fields=3
+    structure fields=1
+      frame head=":=" body=structure fields=2
+        atom "a"
+        atom "b"
+    atom ":"
+    atom "c"
+== 429 37 1097 1 0 0 0 0 0
+tests/parser/current/parts_tokens.lmxstructure fields=10
+  frame head="x" body=structure fields=1
+    atom "`a.b`"
+  frame head="y" body=structure fields=1
+    atom ""M🙂{a}""
+      MIX at 2 structure fields=1
+        atom "a"
+  frame head="c" body=structure fields=1
+    atom ""a\"b{d}e""
+      MIX at 3 structure fields=1
+        atom "d"
+  frame head="d" body=structure fields=1
+    atom "`a``b`"
+  frame head="e" body=structure fields=1
+    atom "'q'"
+  frame head="f" body=structure fields=1
+    atom "L"g""
+  frame head="g" body=structure fields=1
+    atom ""py ( ) [ ] string""
+  frame head="longText" body=structure fields=1
+    atom ""aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa(z)""
+  frame head="name" body=structure fields=1
+    atom "`aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb`"
+  frame head="h" body=structure fields=1
+    structure fields=2
+      atom "a"
+      atom "b"
+== 430 37 1097 1 0 0 0 0 0
+tests/parser/current/parts_tokens.lmxstructure fields=10
+  frame head="x" body=structure fields=1
+    atom "`a.b`"
+  frame head="y" body=structure fields=1
+    atom ""M🙂{a}""
+      MIX at 2 structure fields=1
+        atom "a"
+  frame head="c" body=structure fields=1
+    atom ""a\"b{d}e""
+      MIX at 3 structure fields=1
+        atom "d"
+  frame head="d" body=structure fields=1
+    atom "`a``b`"
+  frame head="e" body=structure fields=1
+    atom "'q'"
+  frame head="f" body=structure fields=1
+    atom "L"g""
+  frame head="g" body=structure fields=1
+    atom ""py ( ) [ ] string""
+  frame head="longText" body=structure fields=1
+    atom ""aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa(z)""
+  frame head="name" body=structure fields=1
+    atom "`aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb`"
+  frame head="h" body=structure fields=1
+    structure fields=2
+      atom "a"
+      atom "b"
+== 857 90 16 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_disabled_block_string_fence_too_long.lmxREFUSED 207 1:1
+== 858 80 16 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_disabled_block_string_hash.lmxREFUSED 207 1:1
+== 859 82 16 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_disabled_dash_fence_too_long.lmxREFUSED 207 1:1
+== 860 89 16 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_disabled_raw_comment_fence_too_long.lmxREFUSED 207 1:1
+== 861 79 16 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_disabled_raw_comment_hash.lmxREFUSED 207 1:1
+== 862 77 16 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_disabled_unclosed_paren.lmxREFUSED 207 1:1
+== 863 78 16 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_disabled_unclosed_string.lmxREFUSED 207 1:1
+== 877 61 211 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/multiline_paren.lmxstructure fields=2
+  frame head="calc" body=structure fields=1
+    frame head="value" body=structure fields=1
+      structure fields=1
+        atom "3"
+  frame head="end" body=structure fields=1
+    atom "calc"
+== 880 60 16 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/operator_atoms.lmxREFUSED 207 1:9
+== 881 55 17 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/p0_dotted.lmxREFUSED 207 1:11
+== 899 69 148 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/paren_bounded_multiline.lmxstructure fields=2
+  frame head="calc" body=structure fields=2
+    atom "v"
+    atom "6"
+  frame head="end" body=structure fields=1
+    atom "calc"
+== 900 70 249 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/paren_closer_owner_level.lmxstructure fields=3
+  frame head="call" body=structure fields=2
+    frame head="int" body=structure fields=2
+      atom "a"
+      atom "b"
+    frame head="ret" body=structure fields=1
+      atom "int"
+  atom "value"
+  structure fields=1
+    atom "2"
+== 973 50 87 1 0 0 0 0 0
+tests/parser/current/levels_mix_word_mark_path.lmxstructure fields=1
+  frame head="\" body=structure fields=2
+    atom "a"
+    atom "bc"
+== 1083 47 88 1 0 0 0 0 0
+tests/parser/current/levels_mix_word_number.lmxstructure fields=1
+  frame head=":=" body=structure fields=2
+    atom "x"
+    atom "12"
+== 1087 55 119 1 0 0 0 0 0
+tests/parser/current/levels_mix_word_path_two_marks.lmxstructure fields=1
+  frame head="\" body=structure fields=3
+    atom "Platform"
+    atom "name"
+    atom "environment"
+== 1089 54 120 1 0 0 0 0 0
+tests/parser/current/levels_mix_word_prefixed_head.lmxstructure fields=1
+  frame head="@" body=structure fields=1
+    frame head="for" body=structure fields=1
+      atom "x"

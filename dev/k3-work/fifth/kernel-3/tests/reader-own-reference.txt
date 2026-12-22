@@ -1673,20 +1673,26 @@ structure fields=2
 == disabled_group_with_a_colon_is_not_written_yet 10 66 0
 #(a b): c
 REFUSED 99 1:1 form not written yet: a hash glued to what follows
-== counted_step_is_one_composite_step 11 134 0
+== counted_step_is_one_composite_step 11 194 0
 a\\(i)b: y
 structure fields=1
   frame head="\" body=structure fields=2
     atom "a"
-    frame head="(i)b" body=structure fields=1
-      atom "y"
-== counted_step_call_in_the_middle_of_a_path 14 147 0
+    atom parts=2
+      structure fields=1
+        atom "i"
+      frame head="b" body=structure fields=1
+        atom "y"
+== counted_step_call_in_the_middle_of_a_path 14 207 0
 a\\(i)b(c)\\d
 structure fields=1
   frame head="\" body=structure fields=3
     atom "a"
-    frame head="(i)b" body=structure fields=1
-      atom "c"
+    atom parts=2
+      structure fields=1
+        atom "i"
+      frame head="b" body=structure fields=1
+        atom "c"
     atom "d"
 == counted_step_with_an_expression_for_its_number 12 215 0
 S\\(i + 1)f

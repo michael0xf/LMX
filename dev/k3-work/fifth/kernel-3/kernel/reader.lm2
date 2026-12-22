@@ -1644,10 +1644,8 @@ Reader:
                     counted :size_t Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(state\text stop counted_shut + 1U)
                     if: counted < stop && state\text[counted] = '['
                         return: Reader\state_code_at_message\refuse(state 99 counted "form not written yet: an index after a counted step of a path")
-                    if: counted < stop && state\text[counted] = '('
-                        return: Reader\state_at_past_to_int\step_call(state at counted)
-                    if: counted < stop && state\text[counted] = ':' && (counted + 1U >= stop || (state\text[counted + 1U] != ':' && state\text[counted + 1U] != '='))
-                        return: Reader\state_at_past_to_int\headed(state at counted)
+                    if: counted < stop && (state\text[counted] = '(' || (state\text[counted] = ':' && (counted + 1U >= stop || (state\text[counted + 1U] != ':' && state\text[counted + 1U] != '='))))
+                        return: Reader\state_at_past_to_int\counted_call(state at counted)
                     return: Reader\state_at_past_to_int\bare(state at counted)
             # a group that starts a field and has a colon glued behind it is that field's complete head (LMX_grammar :497); where a question mark waits the colon is the
             # conditional's
@@ -3390,16 +3388,39 @@ Reader:
             list\opened := group_at
             state\at := group_at + 1U
             return: 0
-        # a call whose head is composite, its bracket at `past` (a counted step of a path)
-        step_call:
-            made :@KernelLmx Reader\state_at_past_colon_to_ref_lmx\parts(state at past 0)
-            if: made = 0
+        # a counted step of a path with its call or its colon at `past`: the composite step holds the group and then the Frame of the word (LMX_grammar :1095, the head
+        # is retained «with the number expression and name or call inside»). The step takes the operand's place at once and the Frame closes into its second cell, as a
+        # call behind a depth group does in the Structure headed `.`
+        counted_call:
+            shut :size_t Reader\state_at_stop_to_size_t\closer(state at past)
+            step :@KernelLmx Graph\arena_parent_count\create(state\arena 0 2U)
+            head :@KernelLmx Names\arena_bytes_count\intern(state\arena state\text + shut + 1U past - shut - 1U)
+            if: step = 0 || head = 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            group :@KernelLmx Reader\state_at_past_to_ref_lmx\group(state at shut + 1U step)
+            if: group = 0
                 return: 1
-            list :@ReadList Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\bracket made state\column_count)
+            cells :@@ (cast: (@@) step\storage)
+            cells[0] := (cast: (@) group)
+            cells[1] := (cast: (@) state\hold)
+            if: Names\arena_address_record\bind(state\arena step step) != 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            if: Reader\state_list_value_to_int\append(state state\open (cast: (@byte) step)) != 0
+                return: 1
+            kind :int Reader\kind\body
+            level :size_t (state\open\level + 1U)
+            if: state\text[past] = '('
+                kind := Reader\kind\bracket
+                level := state\column_count
+            list :@ReadList Reader\state_kind_head_level_to_ref_list\start(state kind head level)
             if: list = 0
                 return: 1
-            list\closer := ')'
-            list\opened := past
+            if: state\text[past] = '('
+                list\closer := ')'
+                list\opened := past
+            list\pholder := step
+            list\pindex := 1U
+            state\open := list
             state\at := past + 1U
             return: 0
         # a TYPE where a value stands is ONE value: the Structure of its parts, the field's value, named by that very Structure as a word is named by itself (READER-FORMS-20261222

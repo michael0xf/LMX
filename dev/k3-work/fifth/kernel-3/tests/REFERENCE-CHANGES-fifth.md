@@ -143,5 +143,5 @@ The lexer hashes of the 14 files are recomputed by the lexer case itself (percen
 
 ## V7: the occurrence selector in a step of a path (LMX_grammar :1095)
 
-- `S\(number)field` is one composite step, the group and the word, with its call or its colon (record 774 moved to the oracle's tree). An index behind such a step is
+- `S\(number)field` is one composite step, the group and the word, with its call or its colon held inside it (ORACLE-PATH-CALLS; record 774 moved to the oracle's tree). An index behind such a step is
   not written yet. Own cases: four.

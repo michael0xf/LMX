@@ -448,8 +448,6 @@ immutable:
             changed :int
             why :int
             by :@size_t
-            # 1 where the copy is a child's and nothing is said of what it brought
-            quiet :int
         # the state of the code that builds a copy of a graph (kernel/graph_put.lm2): the arena, the table of the TYPE descriptions the code
         # holds, the objects the code numbered (the copy of the object of a number stands at that number; room one more than the greatest
         # number), the Structures open (a Structure and the number of the slot its next cell takes, the deepest first) and room for them, the

@@ -35,7 +35,7 @@ immutable:
                     return: 1
                 # the child is given a copy of the signs' rows, made in its arena, as the cell `signs` of the root of its graph: it reads nothing of its maker's
                 graph :@KernelLmx Graph\arena_parent_count\create(own 0 1U)
-                rows :@KernelLmx GraphPart\arena_lmx_to_ref_lmx\copied(own Operations\arena_to_ref_lmx\rows(own))
+                rows :@KernelLmx Operations\arena_lmx_to_ref_lmx\copied(own Operations\arena_to_ref_lmx\rows(own))
                 if: graph = 0 || rows = 0
                     Ownership\arena\release(own)
                     return: 1

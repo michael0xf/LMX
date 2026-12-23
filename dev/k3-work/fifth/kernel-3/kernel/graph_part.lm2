@@ -41,44 +41,6 @@ immutable:
                 GraphPart\state\close(state)
                 return: made
         ---
-        arena_lmx_to_ref_lmx:
-            arena :@KernelArena
-            source :@KernelLmx
-            return: @KernelLmx
-            # a copy of the Structure and of everything under it, made in arena by the same one map, with no parent: what a Thread is given at its making. 0 where
-            # memory is short or a reference of it leaves it
-            copied:
-                if: arena = 0 || source = 0
-                    return: 0
-                state :@GraphPartState GraphPart\arena_lmx\open(arena source)
-                if: state = 0
-                    return: 0
-                numbers :@size_t (cast: (@size_t) Memory\count_size\allocate(1U sizeof(size_t)))
-                starts :@size_t (cast: (@size_t) Memory\count_size\allocate(1U sizeof(size_t)))
-                lengths :@size_t (cast: (@size_t) Memory\count_size\allocate(1U sizeof(size_t)))
-                way :@size_t (cast: (@size_t) Memory\count_size\allocate(64U sizeof(size_t)))
-                made :@KernelLmx 0
-                if: numbers != 0 && starts != 0 && lengths != 0 && way != 0
-                    # one place of no number: the Structure itself, whole
-                    starts[0] := 0U
-                    lengths[0] := 0U
-                    state\numbers := numbers
-                    state\starts := starts
-                    state\lengths := lengths
-                    state\count := 1U
-                    state\way := way
-                    state\deepest := 64U
-                    state\quiet := 1
-                    made := GraphPart\state_to_ref_lmx\build(state)
-                Memory\address\free(numbers)
-                Memory\address\free(starts)
-                Memory\address\free(lengths)
-                Memory\address\free(way)
-                GraphPart\state\close(state)
-                if: made != 0
-                    made\parent := 0
-                return: made
-        ---
         arena_lmx:
             arena :@KernelArena
             root :@KernelLmx
@@ -123,9 +85,10 @@ immutable:
                 Memory\address\free(state\by)
                 Memory\address\free(state)
                 return: 0
-            # how many Structures each kind of reference brought into the part whole, said where any did
+            # how many Structures each kind of reference brought into the part whole, said where one came by more than a read: what a read obtains is the ordinary case (the
+            # rows of the signs in every program), and lines of it would stand before a refusal's own words
             told:
-                if: state\quiet = 0 && state\by[0] + state\by[1] + state\by[2] + state\by[3] + state\by[4] != 0U
+                if: state\by[1] + state\by[2] + state\by[3] + state\by[4] != 0U
                     Platform\text_code\line("the part of a graph: Structures whole for a read that obtains one" (cast: (int) state\by[0]))
                     Platform\text_code\line("the part of a graph: Structures whole for a TYPE that names one" (cast: (int) state\by[1]))
                     Platform\text_code\line("the part of a graph: Structures whole for a pointer that holds one" (cast: (int) state\by[2]))

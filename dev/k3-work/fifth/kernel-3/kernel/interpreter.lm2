@@ -918,7 +918,7 @@ immutable:
                 asker :@KernelLmx Thread\arena_graph_limit\create(home, Graph\arena_parent_count\create(home 0 0U), (cast: (ulong) -1))
                 # the interpreter's Thread is given a copy of the signs' rows as the cell `signs` of the root of its graph
                 graph :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
-                rows :@KernelLmx GraphPart\arena_lmx_to_ref_lmx\copied(arena Operations\arena_to_ref_lmx\rows(arena))
+                rows :@KernelLmx Operations\arena_lmx_to_ref_lmx\copied(arena Operations\arena_to_ref_lmx\rows(arena))
                 if: asker = 0 || graph = 0 || rows = 0
                     return: 3
                 cells :@@ (cast: (@@) graph\storage)

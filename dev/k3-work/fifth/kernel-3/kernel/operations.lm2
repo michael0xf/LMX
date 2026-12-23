@@ -200,6 +200,66 @@ immutable:
                     i := i + 1U
                 return: made
         ---
+        record_to_int:
+            record :@byte
+            return: int
+            # the number a record of the rows holds, read by the bytes of its carrier alone (the target of its TYPE, or the TYPE itself): the record may belong to another
+            # arena than the one that reads, whose TYPEs that one does not know; -1 where it holds no such number
+            number:
+                type :@KernelLmx Records\value\type_of(record)
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                carrier :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+                if: carrier = 0
+                    carrier := type
+                width :size_t Types\item\bytes(carrier)
+                if: width = 0U || width > 8U
+                    return: -1
+                held :ulonglong Types\byte_size_t_to_ulonglong\read(record width)
+                if: held > 1000000ULL
+                    return: -1
+                return: (cast: (int) held)
+        ---
+        arena_lmx_to_ref_lmx:
+            arena :@KernelArena
+            source :@KernelLmx
+            return: @KernelLmx
+            # a copy of the rows made in arena with that arena's own Structures, strings and numbers, with no parent: what a Thread is given at its making, so that it
+            # reads nothing of its maker's. 0 where memory is short or a row is not of its five cells
+            copied:
+                if: arena = 0 || source = 0
+                    return: 0
+                made :@KernelLmx Graph\arena_parent_count\create(arena 0 length(source))
+                if: made = 0
+                    return: 0
+                from :@@ (cast: (@@) source\storage)
+                into :@@ (cast: (@@) made\storage)
+                r :size_t 0U
+                while: r < length(source)
+                    row :@KernelLmx (cast: (@KernelLmx) from[r])
+                    if: row = 0 || length(row) != 5
+                        return: 0
+                    copy :@KernelLmx Graph\arena_parent_count\create(arena made 5U)
+                    if: copy = 0
+                        return: 0
+                    cells :@@ (cast: (@@) row\storage)
+                    filled :@@ (cast: (@@) copy\storage)
+                    text :@KernelLmx (cast: (@KernelLmx) cells[0])
+                    filled[0] := (cast: (@) Literal\arena_bytes_count\text(arena (cast: (@char) text\storage) length(text)))
+                    if: filled[0] = 0
+                        return: 0
+                    i :size_t 1U
+                    while: i < 5U
+                        value :int Operations\record_to_int\number((cast: (@byte) cells[i]))
+                        if: value < 0
+                            return: 0
+                        filled[i] := (cast: (@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\integer(arena) @value))
+                        if: filled[i] = 0
+                            return: 0
+                        i := i + 1U
+                    into[r] := (cast: (@) copy)
+                    r := r + 1U
+                return: made
+        ---
         arena_to_ref_lmx:
             arena :@KernelArena
             return: @KernelLmx
@@ -227,11 +287,9 @@ immutable:
                 failed :int 0
                 i :size_t 0U
                 while: i < 4U
-                    negative :int 0
-                    magnitude :ulonglong 0ULL
-                    if: Types\arena_record_to_int\integer(arena (cast: (@byte) cells[i + 1U]) @negative @magnitude) != 0 || negative != 0
+                    numbers[i] := Operations\record_to_int\number((cast: (@byte) cells[i + 1U]))
+                    if: numbers[i] < 0
                         failed := 1
-                    numbers[i] := (cast: (int) magnitude)
                     i := i + 1U
                 sign\uses := numbers[0]
                 sign\priority := numbers[1]

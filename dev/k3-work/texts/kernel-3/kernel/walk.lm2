@@ -300,6 +300,10 @@ immutable:
                 made :@WalkType (cast: (@WalkType) state\cells[state\top])
                 made\type := 0
                 made\sort := 0
+                made\path_cell := 0
+                made\path_owner := 0
+                made\method_ref := 0
+                made\container := 0
                 state\top := state\top + 1U
                 return: made
         ---
@@ -6248,6 +6252,10 @@ immutable:
                 out\integer := 0
                 out\magnitude := 0ULL
                 out\bare := 0
+                out\path_cell := 0
+                out\path_owner := 0
+                out\method_ref := 0
+                out\container := 0
                 field :int Printer\arena_place\field(arena slot)
                 if: field = Printer\field\literal || field = Printer\field\record
                     return: literal()
@@ -6507,11 +6515,11 @@ immutable:
                     if: ambiguous_group = 0 && state\named > 1
                         return: Walk\state_rule_to_int\refuse(state "the name is declared more than once at this level; write (i)name")
                     return: Walk\state_form_to_int\note(state "frame_nogroup")
-                state\container := state\group
+                out\container := state\group
                 if: sys_method != 0
-                    state\container := sys_method\parent
+                    out\container := sys_method\parent
                 state\pathtype := 0
-                outcome :int Walk\state_step_to_int\advance(state slot)
+                outcome :int Walk\state_step_out_to_int\advance(state slot out)
                 if: outcome = 0
                     out\sort := Operations\sorts\value
                     out\type := state\pathtype
@@ -6544,21 +6552,13 @@ immutable:
                 at :@WalkType Walk\state_to_ref_type\cell(state)
                 # the index is typed inside a path that is not finished: a path in it (`a\b[W\x\y]`) names places of its own, which must not stand for the outer path's (the outer one was
                 # written as the read of the last path of its index, the base, the field and the index gone, with no word from TinyCC)
-                kept_path_cell :@@ state\path_cell
-                kept_path_owner :@KernelLmx state\path_owner
                 kept_first_cell :@@ state\first_cell
                 kept_first_owner :@KernelLmx state\first_owner
-                kept_container :@KernelLmx state\container
-                kept_method_ref :@KernelLmx state\method_ref
                 kept_callee :@KernelLmx state\callee
                 outcome :int Walk\state_slot_out_to_int\type(state (cast: (@@) holder\storage) at)
                 state\top := state\top - 1U
-                state\path_cell := kept_path_cell
-                state\path_owner := kept_path_owner
                 state\first_cell := kept_first_cell
                 state\first_owner := kept_first_owner
-                state\container := kept_container
-                state\method_ref := kept_method_ref
                 state\callee := kept_callee
                 if: outcome != 0
                     return: outcome
@@ -6633,21 +6633,13 @@ immutable:
                     return: Walk\state_form_to_int\note(state "depth")
                 at :@WalkType Walk\state_to_ref_type\cell(state)
                 # the index is typed inside a path that is not finished: a path in it names places of its own, which must not stand for the outer path's
-                kept_path_cell :@@ state\path_cell
-                kept_path_owner :@KernelLmx state\path_owner
                 kept_first_cell :@@ state\first_cell
                 kept_first_owner :@KernelLmx state\first_owner
-                kept_container :@KernelLmx state\container
-                kept_method_ref :@KernelLmx state\method_ref
                 kept_callee :@KernelLmx state\callee
                 outcome :int Walk\state_slot_out_to_int\type(state (cast: (@@) holder\storage) at)
                 state\top := state\top - 1U
-                state\path_cell := kept_path_cell
-                state\path_owner := kept_path_owner
                 state\first_cell := kept_first_cell
                 state\first_owner := kept_first_owner
-                state\container := kept_container
-                state\method_ref := kept_method_ref
                 state\callee := kept_callee
                 if: outcome != 0
                     return: outcome
@@ -6731,7 +6723,7 @@ immutable:
             # walked (state structures): a word, the address or the dereference of one
             start:
                 arena :@KernelArena state\arena
-                state\container := 0
+                out\container := 0
                 state\pathtype := 0
                 # `@Cell\holder\fa` is `(@Cell)\holder\fa` (LMX_grammar :745, a prefix `@` binds before `\`): the address of a Structure named directly is that Structure, so the path begins at it
                 if: Printer\arena_place\field(arena slot) = Printer\field\frame
@@ -6746,7 +6738,7 @@ immutable:
                         if: inner_word != 0 && Printer\arena_place\field(arena (cast: (@@) addressed\storage)) = Printer\field\atom && Walk\state_to_int\find(state) = 0
                             named_node := Walk\state_name_to_ref_lmx\structure(state inner_word)
                         if: named_node != 0
-                            state\container := named_node
+                            out\container := named_node
                             out\type := 0
                             out\sort := Operations\sorts\value
                             return: 0
@@ -6755,10 +6747,10 @@ immutable:
                     state\wanted := label
                     state\found := 0
                     if: label != 0 && Walk\state_to_int\find(state) = 0
-                        state\container := Walk\state_name_to_ref_lmx\structure(state label)
+                        out\container := Walk\state_name_to_ref_lmx\structure(state label)
                         out\type := 0
                         out\sort := Operations\sorts\value
-                        if: state\container = 0
+                        if: out\container = 0
                             if: state\named > 1
                                 state\wanted := label
                                 return: Walk\state_rule_to_int\refuse(state "the name is declared more than once at this level; write (i)name")
@@ -6801,21 +6793,22 @@ immutable:
                         return: Walk\state_rule_to_int\refuse(state "a leading backslash selects the lexical scope above the running method, and there is none here")
                     if: Printer\arena_place\field(arena operands) != Printer\field\atom
                         return: Walk\state_form_to_int\note(state "a step after a leading backslash that is no name")
-                    state\container := state\method\parent
+                    out\container := state\method\parent
                     state\pathtype := 0
                     state\callee := 0
-                    if: Walk\state_step_modified_to_int\passed_over(state state\container operands) != 0
+                    if: Walk\state_step_modified_to_int\passed_over(state out\container operands) != 0
                         state\wanted := Names\arena_slot\lookup(arena operands)
                         return: Walk\state_rule_to_int\refuse(state "a step of a path takes a physical field: the field stands under a modifier, which the path has to name")
-                    outcome := Walk\state_step_to_int\advance(state operands)
+                    outcome := Walk\state_step_out_to_int\advance(state operands out)
                 else:
                     outcome := Walk\state_slot_out_to_int\start(state operands base)
+                    out\container := base\container
                 while: outcome = 0 && at < length(holder)
                     # «An explicit path … follows physical graph fields» (the guide :1287; LMX_semantics :945-951: `D\Inner` fails where Inner stands under `const`, `D\const\Inner` finds it)
-                    if: state\container != 0 && Walk\state_step_modified_to_int\passed_over(state state\container operands + at) != 0
+                    if: out\container != 0 && Walk\state_step_modified_to_int\passed_over(state out\container operands + at) != 0
                         state\wanted := Names\arena_slot\lookup(arena operands + at)
                         return: Walk\state_rule_to_int\refuse(state "a step of a path takes a physical field: the field stands under a modifier, which the path has to name")
-                    outcome := Walk\state_step_to_int\advance(state operands + at)
+                    outcome := Walk\state_step_out_to_int\advance(state operands + at out)
                     # a call in the middle of a path, `characters(arena)\storage`: the steps after it clear the method that was called; the last one that a step named is the callee of the path
                     if: state\callee != 0
                         kept_callee := state\callee
@@ -6823,10 +6816,10 @@ immutable:
                 if: outcome = 0 && state\callee = 0
                     state\callee := kept_callee
                 current :@KernelLmx state\pathtype
-                if: outcome = 0 && state\container != 0
+                if: outcome = 0 && out\container != 0
                     # a path that names a method and does not call it is a reference to it, written as the address of its C function (the TYPE of the reference is no TYPE of the walk's); a method whose owners above its group hold
                     # places it needs has hidden formals, which a TYPE of its own does not know: its address is that of its entry
-                    named_method :@KernelLmx state\container
+                    named_method :@KernelLmx out\container
                     if: state\flat != 0 && Walk\state_slot_to_int\callable(state (cast: (@@) @named_method)) != 0
                         owner_above :@KernelLmx named_method\parent\parent
                         hidden_places :int 0
@@ -6880,9 +6873,9 @@ immutable:
                             outcome := Walk\state_form_to_int\note(state "the address of a method whose input has a computed declared value: a reference does not pass the mask of the inputs left out yet")
                             refused_here := 1
                         if: refused_here = 0
-                            state\method_ref := named_method
+                            out\method_ref := named_method
                             state\method_ref_seen := 1
-                            state\container := 0
+                            out\container := 0
                             current := 0
                     else:
                         outcome := Walk\state_form_to_int\note(state "path_end")
@@ -8221,9 +8214,10 @@ immutable:
                 LowerOut\text_char_to_int\put(state\rows ';')
                 return: 0
         ---
-        state_step_to_int:
+        state_step_out_to_int:
             state :@WalkState
             step :@@
+            out :@WalkType
             return: int
             # the number of the counted step `(number)name`: -1 where it is not a literal
             counted_number:
@@ -8252,7 +8246,7 @@ immutable:
             counted:
                 arena :@KernelArena state\arena
                 composite :@KernelLmx Names\arena_slot\lookup(arena step)
-                if: composite = 0 || length(composite) != 2U || state\container = 0
+                if: composite = 0 || length(composite) != 2U || out\container = 0
                     return: Walk\state_form_to_int\note(state "a counted step of a value")
                 number :int counted_number()
                 if: number < 0
@@ -8264,7 +8258,7 @@ immutable:
                 state\wanted := member
                 holder :@KernelLmx 0
                 holder_at :size_t 0U
-                Walk\state_holder_name_to_size_t\occurrence(state state\container member (cast: (size_t) number) 0 0 @holder @holder_at)
+                Walk\state_holder_name_to_size_t\occurrence(state out\container member (cast: (size_t) number) 0 0 @holder @holder_at)
                 if: holder = 0
                     return: Walk\state_rule_to_int\refuse(state "the occurrence selects no field of that name")
                 cell :@@ (cast: (@@) holder\storage) + holder_at
@@ -8281,20 +8275,20 @@ immutable:
                         return: Walk\state_form_to_int\note(state "path_level")
                     state\pathtype := state\first
                     state\steptype := state\first
-                    state\path_cell := state\first_cell
-                    state\path_owner := state\first_owner
-                    state\container := 0
+                    out\path_cell := state\first_cell
+                    out\path_owner := state\first_owner
+                    out\container := 0
                     return: 0
                 if: Records\value\type_of((cast: (@byte) cell@)) != Types\arena_to_ref_lmx\structure(arena)
                     return: Walk\state_form_to_int\note(state "path_level")
-                state\container := (cast: (@KernelLmx) cell@)
+                out\container := (cast: (@KernelLmx) cell@)
                 return: 0
             # a computed step, `light\(choose(type(pixel)))\white()`: «A computed slot receives the current path Structure as its selection context. The operation name `choose` and names inside its arguments resolve
             # in the current frame» (LMX_semantics :2108). The TYPE of a declared operand is known here, so the branch is, and the path goes on from it with nothing in the C; the branch is chosen by
             # Modifiers arena_owner_types_count_found_to_int. A `choose` or a `type` of the program is a call that runs, and what is no `type(x)` has a TYPE that the run alone knows: not written yet
             computed:
                 arena :@KernelArena state\arena
-                owner :@KernelLmx state\container
+                owner :@KernelLmx out\container
                 if: owner = 0 || Printer\arena_place\field(arena step) != Printer\field\group || length((cast: (@KernelLmx) step@)) != 1U
                     return: Walk\state_form_to_int\note(state "path_noname")
                 chooser :@@ (cast: (@@) (cast: (@KernelLmx) step@)\storage)
@@ -8327,22 +8321,20 @@ immutable:
                 kept_structures :int state\structures
                 kept_first_cell :@@ state\first_cell
                 kept_first_owner :@KernelLmx state\first_owner
-                kept_method_ref :@KernelLmx state\method_ref
                 shown :@WalkType Walk\state_to_ref_type\cell(state)
                 outcome :int Walk\state_slot_out_to_int\type(state (cast: (@@) queried\storage) shown)
                 given :@ (cast: (@) shown\type)
                 unchosen :int (cast: (int) (shown\bare != 0 || shown\open != 0))
                 state\top := state\top - 1U
-                state\container := owner
+                out\container := owner
                 state\pathtype := kept_type
                 state\structures := kept_structures
                 state\first_cell := kept_first_cell
                 state\first_owner := kept_first_owner
-                state\method_ref := kept_method_ref
                 state\stepped := 0
                 state\steptype := 0
-                state\path_cell := 0
-                state\path_owner := 0
+                out\path_cell := 0
+                out\path_owner := 0
                 state\callee := 0
                 if: outcome != 0
                     return: outcome
@@ -8362,7 +8354,7 @@ immutable:
                     return: Walk\state_form_to_int\note(state "choose structure")
                 if: said != Modifiers\branches\chosen
                     return: Walk\state_form_to_int\note(state "choose pointer")
-                state\container := branch
+                out\container := branch
                 state\pathtype := 0
                 return: 0
             # where the step is a form not written yet, which state form says
@@ -8370,8 +8362,8 @@ immutable:
                 arena :@KernelArena state\arena
                 state\stepped := 0
                 state\steptype := 0
-                state\path_cell := 0
-                state\path_owner := 0
+                out\path_cell := 0
+                out\path_owner := 0
                 state\callee := 0
                 asked :c.CellAsked sys.c\zero(c.CellAsked)
                 Graph\cell_asked\fill(arena step @asked)
@@ -8387,7 +8379,7 @@ immutable:
                 if: field = Printer\field\composite
                     composite :@KernelLmx name
                     parts :@@ (cast: (@@) composite\storage)
-                    if: length(composite) != 2U || state\container = 0 || Printer\arena_place\field(arena parts + 1U) != Printer\field\frame
+                    if: length(composite) != 2U || out\container = 0 || Printer\arena_place\field(arena parts + 1U) != Printer\field\frame
                         return: counted()
                     number :int counted_number()
                     if: number < 0
@@ -8398,7 +8390,7 @@ immutable:
                     state\wanted := name
                     picked :@KernelLmx 0
                     picked_at :size_t 0U
-                    Walk\state_holder_name_to_size_t\occurrence(state state\container name (cast: (size_t) number) 0 0 @picked @picked_at)
+                    Walk\state_holder_name_to_size_t\occurrence(state out\container name (cast: (size_t) number) 0 0 @picked @picked_at)
                     if: picked = 0
                         return: Walk\state_rule_to_int\refuse(state "the occurrence selects no field of that name")
                     picked_cell :@@ (cast: (@@) picked\storage) + picked_at
@@ -8411,8 +8403,8 @@ immutable:
                     return: Walk\state_form_to_int\note(state "a counted step that is called")
                 state\wanted := name
                 if: field = Printer\field\atom
-                    if: state\container != 0
-                        inner :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(state state\container name)
+                    if: out\container != 0
+                        inner :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(state out\container name)
                         if: state\named != 1
                             # no Structure of that name in the one the path has reached: the step may be a record declared in it, a member that the path selects with the TYPE of its declaration
                             if: state\named = 0
@@ -8422,30 +8414,30 @@ immutable:
                                 state\block := 0
                                 state\found := 0
                                 state\first := 0
-                                Walk\state_container_limit_to_int\scan(state state\container (cast: (size_t) -1))
+                                Walk\state_container_limit_to_int\scan(state out\container (cast: (size_t) -1))
                                 if: state\hits = 1 && state\unknown = 0 && state\first != 0
                                     state\pathtype := state\first
                                     state\steptype := state\first
-                                    state\path_cell := state\first_cell
-                                    state\path_owner := state\first_owner
-                                    state\container := 0
+                                    out\path_cell := state\first_cell
+                                    out\path_owner := state\first_owner
+                                    out\container := 0
                                     Walk\state_name_place_to_int\row(state name 5)
                                     return: 0
                             if: state\hits > 1
                                 return: Walk\state_rule_to_int\refuse(state "the name is declared more than once at this level; write (i)name")
                             return: Walk\state_form_to_int\note(state "path_level")
-                        if: Walk\state_holder_name_to_size_t\occurrence(state state\container name (cast: (size_t) -1) 0 1 0 0) > 1U
+                        if: Walk\state_holder_name_to_size_t\occurrence(state out\container name (cast: (size_t) -1) 0 1 0 0) > 1U
                             return: Walk\state_rule_to_int\refuse(state "the name is declared more than once at this level; write (i)name")
-                        state\container := inner
+                        out\container := inner
                         return: 0
                     state\pathtype := Walk\state_type_slot_to_ref_lmx\step(state state\pathtype step)
                     state\steptype := state\pathtype
                     Walk\state_name_place_to_int\row(state name 5)
                     return: 0
-                if: (field = Printer\field\frame || field = Printer\field\square) && state\container = 0 && name != 0 && length(name) >= 2U && (cast: (@char) name\storage)[length(name) - 1U] = '['
+                if: (field = Printer\field\frame || field = Printer\field\square) && out\container = 0 && name != 0 && length(name) >= 2U && (cast: (@char) name\storage)[length(name) - 1U] = '['
                     return: indexed()
                 # a step with an index over a member of the Structure the path has reached that is a number: a Structure and an Array are indexed (docs/spec semantics :165-167), a scalar has no elements
-                if: field = Printer\field\square && state\container != 0 && name != 0 && length(name) >= 2U && ((cast: (@char) name\storage))[length(name) - 1U] = '['
+                if: field = Printer\field\square && out\container != 0 && name != 0 && length(name) >= 2U && ((cast: (@char) name\storage))[length(name) - 1U] = '['
                     base :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) name\storage) length(name) - 1U)
                     if: base != 0
                         state\wanted := base
@@ -8455,12 +8447,12 @@ immutable:
                         state\block := 0
                         state\found := 0
                         state\first := 0
-                        Walk\state_container_limit_to_int\scan(state state\container (cast: (size_t) -1))
+                        Walk\state_container_limit_to_int\scan(state out\container (cast: (size_t) -1))
                         if: state\hits = 1 && state\unknown = 0 && state\first != 0 && Walk\arena_type_to_int\number(arena state\first) != 0
                             return: Walk\state_rule_to_int\refuse(state "the item indexed is a scalar")
-                if: field != Printer\field\frame || state\container = 0
+                if: field != Printer\field\frame || out\container = 0
                     return: Walk\state_form_to_int\note(state "path_other")
-                group :@KernelLmx state\container
+                group :@KernelLmx out\container
                 state\wanted := name
                 callee :@KernelLmx chosen
                 if: chosen = 0
@@ -8549,9 +8541,9 @@ immutable:
                 if: outcome != 0
                     return: outcome
                 # the actuals were paths of their own (`Expression\forms\conditional`): the place of the last of them is no place of this call, which is no constant of the program
-                state\path_cell := 0
-                state\path_owner := 0
-                state\container := 0
+                out\path_cell := 0
+                out\path_owner := 0
+                out\container := 0
                 state\pathtype := result
                 state\steptype := result
                 state\callee := callee
@@ -8577,21 +8569,13 @@ immutable:
                     return: Walk\state_form_to_int\note(state "depth")
                 at :@WalkType Walk\state_to_ref_type\cell(state)
                 # the index is typed inside a path that is not finished: a path in it names places of its own, which must not stand for the outer path's
-                kept_path_cell :@@ state\path_cell
-                kept_path_owner :@KernelLmx state\path_owner
                 kept_first_cell :@@ state\first_cell
                 kept_first_owner :@KernelLmx state\first_owner
-                kept_container :@KernelLmx state\container
-                kept_method_ref :@KernelLmx state\method_ref
                 kept_callee :@KernelLmx state\callee
                 outcome :int Walk\state_slot_out_to_int\type(state (cast: (@@) holder\storage) at)
                 state\top := state\top - 1U
-                state\path_cell := kept_path_cell
-                state\path_owner := kept_path_owner
                 state\first_cell := kept_first_cell
                 state\first_owner := kept_first_owner
-                state\container := kept_container
-                state\method_ref := kept_method_ref
                 state\callee := kept_callee
                 if: outcome != 0
                     return: outcome
@@ -9325,19 +9309,16 @@ immutable:
                     return: Walk\state_form_to_int\note(state "depth")
                 state\byvalue := 0
                 state\byvalue_name := 0
-                state\method_ref := 0
-                state\path_cell := 0
                 graph_outcome :int Walk\state_slot_out_to_int\type(state slot graph_cell)
                 state\top := state\top - 1U
                 if: graph_outcome != 0
                     return: graph_outcome
-                if: state\method_ref != 0
-                    state\method_ref := 0
+                if: graph_cell\method_ref != 0
                     return: Walk\state_form_to_int\note(state "a method named after a leading backslash")
-                if: state\path_cell = 0
+                if: graph_cell\path_cell = 0
                     return: Walk\state_form_to_int\note(state "a leading backslash to what is no place")
                 state\graph_type := graph_cell\type
-                return: Walk\state_owner_leaf_text_to_int\graph_place(state state\path_owner state\path_cell text)
+                return: Walk\state_owner_leaf_text_to_int\graph_place(state graph_cell\path_owner graph_cell\path_cell text)
             # a call through a typed reference that names an actual: «Through a signature-constrained reference, `a` is the public label of that signature and maps to the candidate's position» (docs/spec semantics :1878).
             # The inputs are those of the Structure that the TYPE of the variable points to; the actuals take their places by the rule of a direct call (bind_write) and are written in the order of the signature.
             # Every input must be given: what fills an omitted one through a reference is not written
@@ -9974,13 +9955,15 @@ immutable:
                 cell :@WalkType Walk\state_to_ref_type\cell(state)
                 if: cell = 0
                     return: 0
-                state\path_cell := 0
                 outcome :int Walk\state_slot_out_to_int\type(state slot cell)
+                # the record goes back to the stack: its answer is taken first
+                place :@@ cell\path_cell
+                place_owner :@KernelLmx cell\path_owner
                 state\top := state\top - 1U
                 # «Protects the value through every reference» (LMX_semantics :1548): nothing is stored into a place under `immutable`
-                if: outcome = 0 && state\path_cell != 0 && Printer\arena_place\field(arena state\path_cell) = Printer\field\record && Walk\state_immutable_to_int\holds(state state\path_owner) != 0
+                if: outcome = 0 && place != 0 && Printer\arena_place\field(arena place) = Printer\field\record && Walk\state_immutable_to_int\holds(state place_owner) != 0
                     return: Walk\state_rule_to_int\refuse(state "the place is immutable: nothing writes it (LMX_semantics :1548)")
-                if: outcome != 0 || Walk\arena_place_to_int\unwritable(arena state\path_cell) = 0
+                if: outcome != 0 || Walk\arena_place_to_int\unwritable(arena place) = 0
                     return: 0
                 return: Walk\state_rule_to_int\refuse(state "the place has no value to be written: it is declared without one (LMX_semantics, frame and graph assignment)")
             # an address of a place under `immutable` would write it: refused; 0 where the operand is no such place
@@ -9991,11 +9974,12 @@ immutable:
                 cell :@WalkType Walk\state_to_ref_type\cell(state)
                 if: cell = 0
                     return: 0
-                state\path_cell := 0
-                state\path_owner := 0
                 outcome :int Walk\state_slot_out_to_int\type(state slot cell)
+                # the record goes back to the stack: its answer is taken first
+                place :@@ cell\path_cell
+                place_owner :@KernelLmx cell\path_owner
                 state\top := state\top - 1U
-                if: outcome != 0 || state\path_cell = 0 || Printer\arena_place\field(arena state\path_cell) != Printer\field\record || Walk\state_immutable_to_int\holds(state state\path_owner) = 0
+                if: outcome != 0 || place = 0 || Printer\arena_place\field(arena place) != Printer\field\record || Walk\state_immutable_to_int\holds(state place_owner) = 0
                     return: 0
                 return: Walk\state_rule_to_int\refuse(state "the place is immutable: no address of it is taken (LMX_semantics :1548)")
             # a path that names a constant of the program is the literal that constant was written with: «For `const: a :int 5` it can use `5` directly in a computation. No graph read is needed for `a` or its
@@ -10018,23 +10002,25 @@ immutable:
                     return: 0
                 # only the path typed here names the place: a branch of the typing that names none (the operator `sys.c\zero(c.T)`) must not be read as
                 # the constant that an earlier path named
-                state\path_cell := 0
                 outcome :int Walk\state_slot_out_to_int\type(state slot cell)
+                # the record goes back to the stack: its answer is taken first
+                place :@@ cell\path_cell
+                place_owner :@KernelLmx cell\path_owner
                 state\top := state\top - 1U
-                if: outcome != 0 || state\path_cell = 0
+                if: outcome != 0 || place = 0
                     return: 0
-                if: Walk\state_immutable_to_int\holds(state state\path_owner) = 0
+                if: Walk\state_immutable_to_int\holds(state place_owner) = 0
                     return: 0
                 # a place of a pointer is a variable even where its value is the literal 0 (`buffer :@char 0`): it is written, so its path is no constant of the program
                 # the record `{@Model 0}` of a graph field holds a pointer: it is written too
-                if: Printer\arena_place\field(arena state\path_cell) = Printer\field\record && Walk\state_model_to_ref_lmx\of_type(state WalkText\arena_slot_to_lmx\recorded(arena state\path_cell) 0) != 0
+                if: Printer\arena_place\field(arena place) = Printer\field\record && Walk\state_model_to_ref_lmx\of_type(state WalkText\arena_slot_to_lmx\recorded(arena place) 0) != 0
                     return: 0
                 constant_name :@KernelLmx 0
-                constant_head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena state\path_cell @constant_name)
+                constant_head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena place @constant_name)
                 if: constant_head != 0 && Builder\word\ats(constant_head) != 0U
                     # a place of a pointer holds a method reference written in its declaration (`answer :@Host @(P\lexical\answer)`): the address of a method is fixed by the program, a constant as a number is; its value is
                     # written as the declaration writes it (the address of the function); any other pointer place is a variable
-                    reference_body :@KernelLmx (cast: (@KernelLmx) (state\path_cell)@)
+                    reference_body :@KernelLmx (cast: (@KernelLmx) (place)@)
                     if: length(reference_body) < 3U
                         return: 0
                     reference_cells :@@ (cast: (@@) reference_body\storage)
@@ -10044,7 +10030,7 @@ immutable:
                     if: Walk\state_slot_text_to_int\node(state reference_cells + 2U text) != 0
                         return: 2
                     return: 1
-                if: WalkText\arena_slot_to_int\value_text(arena state\path_cell text) != 0
+                if: WalkText\arena_slot_to_int\value_text(arena place text) != 0
                     return: 2
                 return: 1
             path:
@@ -10127,12 +10113,10 @@ immutable:
                         return: Walk\state_form_to_int\note(state "depth")
                     state\byvalue := 0
                     state\byvalue_name := 0
-                    state\method_ref := 0
                     graph_outcome :int Walk\state_slot_out_to_int\type(state slot graph_cell)
                     state\top := state\top - 1U
-                    if: graph_outcome = 0 && state\method_ref != 0
-                        state\callee := state\method_ref
-                        state\method_ref := 0
+                    if: graph_outcome = 0 && graph_cell\method_ref != 0
+                        state\callee := graph_cell\method_ref
                         named_ref :int 0
                         if: Walk\state_entry_to_int\kept(state state\callee) != 0
                             # the method itself is on the work list too (the entry calls it)
@@ -10143,9 +10127,9 @@ immutable:
                             named_ref := Walk\state_slot_text_to_int\named_path(state 0 text)
                         state\callee := 0
                         return: named_ref
-                    if: graph_outcome = 0 && state\path_cell != 0
+                    if: graph_outcome = 0 && graph_cell\path_cell != 0
                         state\graph_type := graph_cell\type
-                        return: Walk\state_owner_leaf_text_to_int\graph_place(state state\path_owner state\path_cell text)
+                        return: Walk\state_owner_leaf_text_to_int\graph_place(state graph_cell\path_owner graph_cell\path_cell text)
                     element_value := state\byvalue
                     element_name := state\byvalue_name
                 # where a step follows an element of an array of records by value (`grouping\lists[0]\count`, `lists :@BindingList`), the address of the element is taken, `(@(grouping\lists[0]))\count`, so that every

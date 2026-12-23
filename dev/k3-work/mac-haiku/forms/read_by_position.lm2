@@ -1,0 +1,19 @@
+include: "<stddef.h>"
+
+# ReadByPosition: LMX_semantics.en.md:888, row of 7.2.1 for Model\read(5,8) (Model as in the block at :876): "Supply two values by position and return 8."
+Model:
+    x :int 5
+    x :int 8
+    return: int
+    read:
+        return: (1)x
+ReadByPosition:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        first :int Model\read(5,8)
+        if: first != 8
+            Platform\text_code\line("read_by_position Model read 5 8, book 8" (cast: (int) (first)))
+            differs := 1
+        return: differs

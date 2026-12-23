@@ -1,0 +1,27 @@
+# form context_sample: context: x :type(sample). Book: html/LMX_semantics.en.md:3504 (row of "When a name may come from the caller", anchor when-a-name-may-come-from-the-caller):
+# "Use the declared type of `sample` and allow the caller to supply the value."
+# Checks: the caller's x (21) fills the context input; an explicit actual (5) supplied by the caller is taken too.
+include: "<stddef.h>"
+
+ContextSampled:
+    return: int
+    sample :int 0
+    fromCaller:
+        context: x :type(sample)
+        return: x
+
+FormContextSample:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        x :int 21
+        got :int ContextSampled\fromCaller()
+        if: got != 21
+            Platform\text_code\line("form context_sample caller x, book 21" (cast: (int) (got)))
+            differs := 1
+        supplied :int ContextSampled\fromCaller(x := 5)
+        if: supplied != 5
+            Platform\text_code\line("form context_sample explicit, book 5" (cast: (int) (supplied)))
+            differs := 1
+        return: differs

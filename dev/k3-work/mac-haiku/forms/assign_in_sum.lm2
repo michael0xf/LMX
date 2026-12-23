@@ -1,0 +1,18 @@
+# Form: 1 + (v := 2) + 3. Book: html/LMX_semantics.en.md:562 (anchor obtain-each-needed-value-once, line 556), row «`1 + (v := 2) + 3` | 6 | 2» under «Expression | Expression result | New v» (line 560).
+# Checks: the expression gives 6, and v is 2 after it.
+include: "<stddef.h>"
+
+FormAssignInSum:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        v :int 0
+        got :int 1 + (v := 2) + 3
+        if: got != 6
+            Platform\text_code\line("1 + (v := 2) + 3 value, book 6" (cast: (int) (got)))
+            differs := 1
+        if: v != 2
+            Platform\text_code\line("1 + (v := 2) + 3 new v, book 2" (cast: (int) (v)))
+            differs := 1
+        return: differs

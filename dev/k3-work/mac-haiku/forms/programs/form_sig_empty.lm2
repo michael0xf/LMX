@@ -1,0 +1,26 @@
+# form sig_empty: int -> (). Book: html/LMX_semantics.en.md:1112 (row of "Describing the same signature in two forms", anchor describing-the-same-signature-in-two-forms):
+# "The present empty group supplies no final result TYPE; this is not the nullary form."
+# Check: the declaration is accepted and a call of a Structure with one int input (4) writes that input.
+# The probe does not name the signature; the outcome says whether the declaration translates and runs.
+include: "<stddef.h>"
+
+SigEmpty :: int -> ()
+
+SigEmptySeen:
+    got :int 0
+
+SigEmptyProbe:
+    int: a
+    run:
+        SigEmptySeen\got := a
+
+FORM_SIG_EMPTY:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        SigEmptyProbe\run(a := 4)
+        if: SigEmptySeen\got != 4
+            Platform\text_code\line("form sig_empty got, book 4" (cast: (int) (SigEmptySeen\got)))
+            differs := 1
+        return: differs

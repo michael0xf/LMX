@@ -1,0 +1,26 @@
+# form sig_nested: int -> ((int int)). Book: html/LMX_semantics.en.md:1113 (row of "Describing the same signature in two forms", anchor describing-the-same-signature-in-two-forms):
+# "The nested group is not recursively flattened into types; ordinary TYPE admission applies."
+# Check: the declaration is accepted and a call of a Structure with one int input (4) writes that input.
+# The probe does not name the signature and does not test the flattening; the outcome says whether the declaration translates and runs.
+include: "<stddef.h>"
+
+SigNested :: int -> ((int int))
+
+SigNestedSeen:
+    got :int 0
+
+SigNestedProbe:
+    int: a
+    run:
+        SigNestedSeen\got := a
+
+FormSigNested:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        SigNestedProbe\run(a := 4)
+        if: SigNestedSeen\got != 4
+            Platform\text_code\line("form sig_nested got, book 4" (cast: (int) (SigNestedSeen\got)))
+            differs := 1
+        return: differs

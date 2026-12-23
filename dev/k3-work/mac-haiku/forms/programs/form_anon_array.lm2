@@ -1,0 +1,22 @@
+# form anon_array: []T: [values]. Book: html/LMX_semantics.en.md:1918 (row of "Constructing an Array", anchor constructing-an-array):
+# "An anonymous initialized instance."
+# Check: the anonymous instance is the Array actual of a call; its length is 3 and its elements are 4, 5, 6,
+# so the total is 4 * 100 + 6 * 10 + 3 = 463.
+include: "<stddef.h>"
+
+AnonArrayProbe:
+    values :[]int
+    return: int
+    run:
+        return: values[0] * 100 + values[2] * 10 + length(values)
+
+FORM_ANON_ARRAY:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :int AnonArrayProbe\run(values := []int: [4 5 6])
+        if: got != 463
+            Platform\text_code\line("form anon_array total, book 463" (cast: (int) (got)))
+            differs := 1
+        return: differs

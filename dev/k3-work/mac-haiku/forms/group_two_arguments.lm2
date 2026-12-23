@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+# GroupTwoArguments: LMX_semantics.en.md:1145, row of 7.6.1 for f((1), (2)): "Two arguments: 1 and 2"
+# f takes inputs a and b in that order and returns 10 * a + b, so two arguments 1 and 2 give 12.
+GroupTwoArguments:
+    import: @layout
+    return: int
+    f:
+        a :int 0
+        b :int 0
+        return: a * 10 + b
+    run:
+        differs :int 0
+        got :int f((1), (2))
+        if: got != 12
+            Platform\text_code\line("group_two_arguments f with two arguments 1 and 2, book 12" (cast: (int) (got)))
+            differs := 1
+        return: differs

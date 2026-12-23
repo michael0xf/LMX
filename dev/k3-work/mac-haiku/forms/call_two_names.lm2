@@ -1,0 +1,20 @@
+include: "<stddef.h>"
+
+# CallTwoNames: LMX_semantics.en.md:900, row of 7.2.2 for call(@A @C): "C itself" runs with "A's supplied argument material".
+# LMX_semantics.en.md:906: "Named elements of that material are matched to the target's inputs in the ordinary way." A holds x 5, so C's input x is 5.
+A:
+    x :int 5
+C:
+    x :int 1
+    return: int
+    return: x
+CallTwoNames:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :int call(@A @C)
+        if: got != 5
+            Platform\text_code\line("call_two_names call of A and C, book 5" (cast: (int) (got)))
+            differs := 1
+        return: differs

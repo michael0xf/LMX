@@ -1,0 +1,18 @@
+# Form: A(x :int 1). Book: html/LMX_semantics.en.md:471 (anchor structures-and-variables, line 450), row «`A(x :int 1)` | The directly named primitive leaf `x`» under «Group boundaries remain intact:» (line 465).
+# Checks: A has one immediate element, and A\x reads 1 (x is named directly in A).
+include: "<stddef.h>"
+
+A(x :int 1)
+
+FormALeafDirect:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        if: length(A) != 1
+            Platform\text_code\line("A(x :int 1) elements, book 1" (cast: (int) (length(A))))
+            differs := 1
+        if: A\x != 1
+            Platform\text_code\line("A(x :int 1) leaf x, book 1" (cast: (int) (A\x)))
+            differs := 1
+        return: differs

@@ -1,0 +1,20 @@
+include: "<stddef.h>"
+
+# ReadNamedPositions: LMX_semantics.en.md:889, row of 7.2.1 for Model\read((0)x := 5, (1)x := 8): "Supply both values to explicitly selected named positions."
+# The row names no number; 8 is the (1)x that read returns, the value the row says goes to the second named position.
+Model:
+    x :int 5
+    x :int 8
+    return: int
+    read:
+        return: (1)x
+ReadNamedPositions:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        second :int Model\read((0)x := 5, (1)x := 8)
+        if: second != 8
+            Platform\text_code\line("read_named_positions Model read with named positions, book 8" (cast: (int) (second)))
+            differs := 1
+        return: differs

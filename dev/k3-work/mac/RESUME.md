@@ -7,6 +7,11 @@ Also his: no refusal of a wide numeral, in code or in a field (the written digit
 ldouble; a fold at the host's width is the one thing that must not happen); a case with three numerals of 25 digits,
 C texts of M1 and Linux compared. After it: initial values with no route between TYPEs (haiku's kp probes) refused 11.
 
+## FIRST after the restart (opus, after the pause began)
+`x :double 1.0 / 3.0` crashes the translator (139) on a707d4970; `7.0 / 2.0` is right: a quotient with no exact decimal
+form. Where the fold has no exact result the operation stays as written and C computes it. Cases: `1.0 / 3.0`,
+`1.0 / 3.0 * 3.0`, `2.0 / 7.0`. Not checked yet with the files below. opus waits for this before anything else.
+
 ## Files of this folder, not yet merged by the lead (overlay over lmx-dev/kernel-3, base: BASE)
 - `kernel-3/kernel/walk.lm2`: (1) `state_operands_which_assign_to_ref_lmx\type` answers 0 (ldouble) where the chosen
   TYPE is the carrier of the exact form; (2) in `open_text`, a literal_spelling numeral beside a non floating TYPE is

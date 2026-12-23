@@ -1,0 +1,8 @@
+P:
+    return: int
+    run:
+        b :[3]int
+        u :[]int [6 4]
+        b[0] := 6
+        u[1] := b[0] + u[0]
+        return: b[0]

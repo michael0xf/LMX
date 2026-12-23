@@ -663,6 +663,9 @@ immutable:
                         result := 10
                     else:
                         onto\length := items
+                # before the sources are read: the reader counts their constants
+                if: result = 0
+                    home\platforms := Tool\arena_targets_to_int\platforms(arena targets)
                 if: result = 0 && components != 0
                     result := Tool\arena_components_folder_path_whole_index_root\read(home arena components folders sources_folder program_path whole index 0 @settled @before @root_read)
                 if: result = 0 && components = 0
@@ -674,7 +677,6 @@ immutable:
                 # 3. THE PROGRAM COMPILED, once. Its graph at run time is the one graph, read from its text (the stub)
                 made_read :@ 0
                 if: result = 0
-                    home\platforms := Tool\arena_targets_to_int\platforms(arena targets)
                     result := Tool\arena_root_made\compile(home root unchanged @made_read)
                 made :@KernelLmx (cast: (@KernelLmx) made_read)
                 answer :@SysCompileFields 0

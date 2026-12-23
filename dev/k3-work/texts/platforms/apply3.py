@@ -20,6 +20,21 @@ lay('layout.lm2', [("            platforms :int\n",
 
 W = "Static\\arena_type_platform_to_size_t\\bytes(arena %s arena\\counting)"
 lay('static.lm2', [
+("        arena_type_platform_to_size_t:\n",
+"""        arena_to_platform:
+            arena :@KernelArena
+            return: int
+            # the platform that gives a written number its TYPE, one for the product whatever machine the tool runs on: where long has 8 bytes if there is such a one, else the one there is; 0 where the
+            # product is for this machine
+            foremost:
+                if: (arena\\platforms & platforms\\standard) != 0
+                    return: platforms\\standard
+                if: (arena\\platforms & platforms\\mac) != 0
+                    return: platforms\\mac
+                return: arena\\platforms
+        ---
+        arena_type_platform_to_size_t:
+"""),
 ("                return: Static\\arena_left_right_platform_to_ref_lmx\\arithmetic(arena left right 0)\n", "                return: Static\\arena_left_right_platform_to_ref_lmx\\arithmetic(arena left right arena\\counting)\n"),
 ("on two numbers, on the machine this tool runs on\n", "on two numbers, on the machine this tool runs on, or on the platform a constant is being counted for\n"),
 ("                width :size_t Types\\item\\bytes(type)\n", "                width :size_t " + W % "type" + "\n", 3),
@@ -73,4 +88,33 @@ lay('tool.lm2', [
 ("                    home\\platforms := Tool\\arena_targets_to_int\\platforms(arena targets)\n", ""),
 ("                if: result = 0 && components != 0\n                    result := Tool\\arena_components_folder_path_whole_index_root\\read(",
  "                # before the sources are read: the reader counts their constants\n                if: result = 0\n                    home\\platforms := Tool\\arena_targets_to_int\\platforms(arena targets)\n                if: result = 0 && components != 0\n                    result := Tool\\arena_components_folder_path_whole_index_root\\read("),
+])
+
+lay('literal.lm2', [
+("                        bytes :size_t Types\\item\\bytes(type)\n                        greatest", "                        bytes :size_t Static\\arena_type_platform_to_size_t\\bytes(arena type Static\\arena_to_platform\\foremost(arena))\n                        greatest"),
+("                type :@KernelLmx Literal\\arena_radix_value_suffix\\target(arena radix value suffix)\n                if: type = 0\n                    return: literal\n",
+"""                type :@KernelLmx Literal\\arena_radix_value_suffix\\target(arena radix value suffix)
+                if: type = 0
+                    return: literal
+                # a number that is a long on one platform of the product and a longlong on another, by its size: with its suffix it stays as it is written, and C reads it on each; an open one is held here by
+                # the first TYPE that has the room on this machine
+                if: Static\\arena_type_magnitude_to_int\\parted(arena type value) != 0
+                    if: suffix >= 2
+                        return: literal
+                    if: Types\\item\\bytes(type) < sizeof(ulonglong)
+                        type := Literal\\arena_spelled\\system(arena "longlong")
+                        if: value > 9223372036854775807ULL
+                            type := Literal\\arena_spelled\\system(arena "ulonglong")
+"""),
+])
+
+lay('l1_emit_expr.lm2', [
+("                if: marked != 0 || (digits_only != 0 && n > 1U && first = '0')\n                    return: 1\n",
+"""                if: marked != 0 || (digits_only != 0 && n > 1U && first = '0')
+                    return: 1
+                # a decimal number with the suffix of a long, too large for a long of 4 bytes, is left as it is written (Literal integer): C reads it on each platform
+                if: Records\\value\\type_of((cast: (@byte) value)) = Types\\arena_to_ref_lmx\\literal_spelling(arena) && (chars[n - 1U] = 'L' || chars[n - 1U] = 'l' || chars[n - 1U] = 'U' || chars[n - 1U] = 'u')
+                    return: 1
+"""),
+("                    if: Types\\item\\bytes(target) <= sizeof(int)\n", "                    # by the name of the TYPE and not by its width here: `1L - 2U` is another number than `1 - 2U` where long has 8 bytes\n                    if: Types\\item\\bytes(target) <= sizeof(int) && Static\\arena_type_to_int\\rank(arena target) != 2\n"),
 ])

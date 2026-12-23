@@ -11,6 +11,6 @@ grep -v '^#' tools/lmx_dev/acceptance_cases.tsv | awk -F'\t' -v i="$i" -v n="$n"
     for t in s l; do ( cd "$W/$t" && "$X/t$t/lmx" "$W/src/recipe.lm2" "$W/src" "$W/src/program.lm2" . > run.out 2> run.err; echo $? > code ); done
     a=$(cat "$W/s/code"); b=$(cat "$W/l/code"); d=0; [ -f "$W/s/lmx.c" ] && [ -f "$W/l/lmx.c" ] && d=$(diff "$W/s/lmx.c" "$W/l/lmx.c" | grep -c '^<')
     # a suffix alone is no difference: the constants are compared without it
-    if [ "$d" != 0 ]; then d=$(sed 's/\([0-9]\)[UL]*L\([^0-9A-Za-z]\)/\1\2/g' "$W/s/lmx.c" > "$W/s.n"; sed 's/\([0-9]\)[UL]*L\([^0-9A-Za-z]\)/\1\2/g' "$W/l/lmx.c" > "$W/l.n"; diff "$W/s.n" "$W/l.n" | grep -c '^<'); [ "$d" = 0 ] && k=suffix || k=text; else k=same; fi
+    if [ "$d" != 0 ]; then d=$(sed -E 's/([0-9])[UL]+([^0-9A-Za-z])/\1\2/g' "$W/s/lmx.c" > "$W/s.n"; sed -E 's/([0-9])[UL]+([^0-9A-Za-z])/\1\2/g' "$W/l/lmx.c" > "$W/l.n"; diff "$W/s.n" "$W/l.n" | grep -c '^<'); [ "$d" = 0 ] && k=suffix || k=text; else k=same; fi
     printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$name" "$expected" "$a" "$b" "$k" "$d" "$( [ "$a" = "$b" ] || grep -v 'bytes taken' "$W/l/run.out" "$W/l/run.err" -h | head -1 | cut -c1-150)" >> "$X/part$i.tsv"
 done

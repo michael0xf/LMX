@@ -26,7 +26,8 @@ of a constant. On the day something does, `default` is two profiles.
    keeps the low bits of the value and does not fail» (html/LMX_semantics.en.md:209). That is a value, and a value is the machine's. (My first plan refused it; fable_pc turned it by the author's text.)
    What may vary is the TYPE of a BARE numeral, by its size (`3000000000` with no place that names a TYPE; 5, `holding`, asked by `carrier`, static.lm2:967, and by fold.lm2): it goes under 2.
 4. **A constant that the translator counts** (6 to 10): counted in `long`, it may have another value on each. Where the values differ, the constant is not counted but left to C, as an operation is.
-5. **The spelling of a constant** (14 to 17): the suffix. `2L` and `2` in a `long` mean one thing. Left; the kernel's C must not move by a byte.
+5. **The spelling of a constant** (14 to 17): the suffix is that of the TYPE's NAME, `1L` for a long whatever its width. (I had called it harmless. It is not, once an operation is left to C: `1L - 2U` is -1
+   and `1 - 2U` is 4294967295 where long has 8 bytes. The test of the rule found it.) A decimal with the suffix of a long, too large for 4 bytes, stays as it is written, and C reads it on each platform.
 6. **Characters above 0xFFFF in a wide literal** (12): refused where some platform of the set has a `wchar_t` of 2 bytes. After the others, it is met by nobody yet.
 7. The interpreter (19, 20) runs on this machine, and a build test answers for it alone. Not touched; to be said where the tests of a build are described.
 
@@ -34,7 +35,7 @@ of a constant. On the day something does, `default` is two profiles.
 
 1. **Written and proved over e356eeb3c** (`apply.py`; three generations equal, main's C byte for byte, 43 of 43 cases), laid over d91c2a732. The set, the table, and `same` (1). Cases: `pointer_long` refused with no `targets`, taken with `mac` alone; `choose` of a `uint` before `ulong`.
 2. **Written and proved over d91c2a732** (`apply2.py`; three generations equal, main's C byte for byte, 51 of 51 cases). The TYPE of an operation and of a bare numeral: one or several (2, 3). Case: `choose(type(uint + long))`.
-3. Written, not built yet (`apply3.py`). The constants that the translator counts (4): fold.lm2 `computed`, the one place that decides (mac-finder, FOLD-SITES.md).
+3. **Written and proved over 0874be3b3** (`apply3.py`; three generations equal, main's C byte for byte, 51 of 51 cases; the four cases that parted before are the same byte for byte by both tools). The constants that the translator counts (4): fold.lm2 `computed`, the one place that decides (mac-finder, FOLD-SITES.md).
 
 **Proof for each:** the kernel's C byte for byte; the acceptance; the three programs; and the tool with a `long` of 4 bytes (`cases_by_machine.sh`) writes the same C as the plain one for every case: that is
 the rule itself, said as a test.
@@ -46,3 +47,9 @@ Every case translated by two tools, long of 8 and of 4 bytes (`../l1-and-c/cases
 `fold_bases` (a `longlong` that is -1, and 4294967295). So no case mixes `long` and `longlong` where it matters, and none has to name a platform in its recipe.
 
 What the trial cannot see: a pair that is one TYPE for both tools and two for a third set. By the profiles there is none.
+
+## Known and left
+
+- A plain number in a place, `x :long 3000000000`, is held in a record of the place's width: a tool that runs on Windows writes its low bits, one on the Mac or Linux the whole number. Compiled on one and
+  the same machine both give one value; a C written on Windows and compiled elsewhere would not. No case of the table has it.
+- Rows 12, 13 of the list (a wide character above 0xFFFF, the digits of a float by the width) are not touched.

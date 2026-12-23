@@ -4,7 +4,7 @@
  
  A noninteger or negative extent, contradictory rows, violated explicit extent, or nonexact division is invalid. For example, `[][3]int: [1 2 3 4 5]` cannot be repaired by padding or truncation.
  
-+When every extent is written, a flat list has to hold exactly as many elements as the extents do. `[2][3]int: [1 2 3 4 5 6]` fills both rows. A list of five or seven elements is an error for `[2][3]int`. An assigned Array follows the same rule.
++When every extent is written, a flat list must hold exactly as many elements as the extents give: six for `[2][3]int`. `[2][3]int: [1 2 3 4 5 6]` fills both rows. A list of five or seven elements is invalid for `[2][3]int`. An assigned flat Array follows the same rule.
 +
  An extent written in brackets is a value expression (VALUE) within a type requirement (TYPE). In `[2 * 3]int`, for example, the graph builder obtains 6 immediately and creates the same type as for `[6]int`.
  
@@ -24,7 +24,7 @@
  
  Нецелый или отрицательный размер, противоречащие друг другу строки, нарушение явного размера и деление с остатком недопустимы. Например, `[][3]int: [1 2 3 4 5]` нельзя исправить дополнением или усечением.
  
-+Если записаны все размеры, в плоском списке должно быть ровно столько элементов, сколько эти размеры вмещают. `[2][3]int: [1 2 3 4 5 6]` заполняет обе строки. Список из пяти или семи элементов для `[2][3]int` ошибочен. Присваиваемый Массив подчиняется тому же правилу.
++Если записаны все размеры, в плоском списке должно быть ровно столько элементов, сколько эти размеры вмещают: шесть для `[2][3]int`. `[2][3]int: [1 2 3 4 5 6]` заполняет обе строки. Список из пяти или семи элементов для `[2][3]int` ошибочен. Присваиваемый плоский Массив подчиняется тому же правилу.
 +
  Размер, записанный в скобках, — выражение со значением (VALUE) внутри требования к типу (TYPE). Например, в `[2 * 3]int` построитель графа сразу получает 6 и создаёт тот же тип, что для `[6]int`.
  

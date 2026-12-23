@@ -747,11 +747,11 @@ places; `.:` retains its separate selected-slice broadcasting contract.
 - A receiver of a fixed length takes an Array of exactly that length. Any other length, shorter or longer, is refused.
 - A receiver without a fixed length takes an Array of any length, and its length becomes the length of the source.
 - A receiver with several written extents takes a flat Array of exactly as many elements as they hold: `[2][3]int` takes six and refuses five and seven.
+- A source is taken where it corresponds to the receiver in exactly one way. An ambiguous correspondence is refused.
 
 These follow from the [rules of initialization](../../html/LMX_semantics.en.md#sized-array-requirements) and are not the author's words about assignment:
 
 - Every written extent has to hold exactly. An unspecified extent is found by exact division: `[][3]int` takes six elements and refuses five. Nothing is cut and nothing is filled up.
-- The axes of the source count as written rows do: `[3][2]int` goes neither into `[2][3]int` nor into `[][3]int`.
 - The change of length and backing is the one `sys.resize` makes; the descriptor stays the same.
 
 The translator refuses a wrong length where it knows both. L3 and the L2 interpreter check a length that is known only when the program runs. Compiled L2 keeps this check if it costs no more than 10% of an average operation ([the author, 23 December 2026](../../LMX_blog/2026-12-23-native-check-within-ten-percent.md)).

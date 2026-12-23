@@ -1,0 +1,21 @@
+# expect: 0 (ruling ARRAY-LENGTHS-AT-ASSIGNMENT-20261223 §2: a dynamic receiver of Structures takes the source's length and copies its elements; the copies are its own instances, html/LMX_semantics.en.md:1874)
+StructGrowEmpty:
+    import: @layout
+    Point:
+        x :int 0
+        y :int 0
+    ---
+    return: int
+    run:
+        xs :[]Point
+        ys :[3]Point
+        ys[0]\x := 1
+        ys[1]\x := 2
+        ys[2]\x := 3
+        xs := ys
+        if: length(xs) != 3U || xs[1]\x != 2
+            return: 1
+        ys[0]\x := 99
+        if: xs[0]\x != 1
+            return: 2
+        return: 0

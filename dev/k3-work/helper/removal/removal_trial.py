@@ -115,9 +115,34 @@ def main():
         T[(rel, b['start'])] = (rel, b)
     kept = []
 
+    # a method can be reached by a name built from text (graph_tool: the literal "real4" is joined to "GraphPut\\put_type_"):
+    # a string literal equal to the method's name is a reference to it (a longer message that contains a word is not)
+    lit = collections.defaultdict(list)
+    strlit = re.compile(r'"((?:[^"\\]|\\.)*)"')
+    for rel, lines in files.items():
+        for i, line in enumerate(lines):
+            if '"' not in line or is_comment(line):
+                continue
+            for m in strlit.finditer(line):
+                lit[m.group(1)].append((rel, i))
+
     def occurrences(rel, b):
-        return [o for o in idx.get((b['parent']['name'], b['name']), [])
-                if not (o[0] == rel and b['start'] <= o[1] < b['end'])]
+        """the references to a method: the pair `group\\method` outside its block, a call by the short name `method` inside
+        its own group (a call among the siblings is written without the group's prefix), and a string literal that names it"""
+        pairs = [o for o in idx.get((b['parent']['name'], b['name']), [])
+                 if not (o[0] == rel and b['start'] <= o[1] < b['end'])]
+        pairs += [o for o in lit.get(b['name'], [])
+                  if not (o[0] == rel and b['start'] <= o[1] < b['end']) and o not in pairs]
+        bare = []
+        if b['parent'] is not None:
+            pat = re.compile(r'(?<![A-Za-z0-9_\\])' + re.escape(b['name']) + r'(?![A-Za-z0-9_])')
+            lines = files[rel]
+            for i in range(b['parent']['start'] + 1, b['parent']['end']):
+                if b['start'] <= i < b['end'] or not is_code(lines[i]) or is_comment(lines[i]):
+                    continue
+                if pat.search(lines[i]):
+                    bare.append((rel, i))
+        return pairs + [o for o in bare if o not in pairs]
 
     def inside(o, R):
         for (r2, s2), (_, b2, _) in R.items():

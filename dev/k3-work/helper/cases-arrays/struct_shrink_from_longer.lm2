@@ -1,0 +1,26 @@
+# expect: 0 (ruling §2: a dynamic receiver of Structures holding five elements takes the shorter source's length, 3, and copies its elements)
+StructShrinkLonger:
+    import: @layout
+    Point:
+        x :int 0
+        y :int 0
+    ---
+    return: int
+    run:
+        xs :[]Point
+        w :[5]Point
+        w[4]\x := 5
+        xs := w
+        if: length(xs) != 5U || xs[4]\x != 5
+            return: 1
+        ys :[3]Point
+        ys[0]\x := 1
+        ys[1]\x := 2
+        ys[2]\x := 3
+        xs := ys
+        if: length(xs) != 3U || xs[1]\x != 2
+            return: 2
+        ys[0]\x := 99
+        if: xs[0]\x != 1
+            return: 3
+        return: 0

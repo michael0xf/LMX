@@ -1,0 +1,22 @@
+# expect: 0 (ruling §2 in a group: two dynamic receivers of Structures take their sources' lengths, 3 and 1, and copy the elements; each right value is held before the first store, #group-assign)
+StructGroupTwo:
+    import: @layout
+    Point:
+        x :int 0
+        y :int 0
+    ---
+    return: int
+    run:
+        xs :[]Point
+        ws :[]Point
+        ys :[3]Point
+        vs :[1]Point
+        ys[1]\x := 2
+        vs[0]\x := 9
+        (xs ws) := (ys vs)
+        if: length(xs) != 3U || length(ws) != 1U || xs[1]\x != 2 || ws[0]\x != 9
+            return: 1
+        ys[0]\x := 99
+        if: xs[0]\x != 0
+            return: 2
+        return: 0

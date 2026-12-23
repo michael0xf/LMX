@@ -20,3 +20,7 @@ len_group_fixed	len_group_fixed.lm2	LenGroupFixed\run	0	ruling §1 in a group: f
 len_group_fixed_from_longer	len_group_fixed_from_longer.lm2	LenGroupFixedFromLonger\run	refused:11	ruling §1 in a group: fixed 5 from 6
 len_group_dynamic	len_group_dynamic.lm2	LenGroupDynamic\run	0	ruling §2 in a group: one grows, one shrinks
 len_group_dynamic_from_empty	len_group_dynamic_from_empty.lm2	LenGroupDynamicFromEmpty\run	0	ruling §2 in a group: from empty
+struct_grow_from_empty	struct_grow_from_empty.lm2	StructGrowEmpty\run	0	ruling §2: dynamic Structures from empty; own instances
+struct_grow_from_shorter	struct_grow_from_shorter.lm2	StructGrowShorter\run	0	ruling §2: dynamic Structures from one element; grows
+struct_shrink_from_longer	struct_shrink_from_longer.lm2	StructShrinkLonger\run	0	ruling §2: dynamic Structures from five; shrinks to three
+struct_group_two_arrays	struct_group_two_arrays.lm2	StructGroupTwo\run	0	ruling §2 in a group: two dynamic Structure receivers

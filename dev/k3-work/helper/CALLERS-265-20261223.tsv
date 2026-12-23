@@ -1,34 +1,34 @@
 file	line	group	method	verified	catalogue_methods	callers	mark	page
-admission.lm2	563	arena_value_name	step	nobody	0	0	left over	
-array_commit.lm2	12	arena_item_to_int	valid	nobody	0	0	left over	
-array_commit.lm2	35	arena_item_count_to_int	storage	nobody	0	0	left over	
-arrays.lm2	310	rank_to_ref_lmx	axes	nobody	0	0	left over	
-arrays.lm2	336	extent_to_ref_byte	known	nobody	0	0	left over	
-arrays.lm2	344	to_ref_byte	open	nobody	0	0	left over	
+admission.lm2	563	arena_value_name	step	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+array_commit.lm2	12	arena_item_to_int	valid	nobody	0	0	has live caller (stricter search: code or test reference)	
+array_commit.lm2	35	arena_item_count_to_int	storage	nobody	0	0	has live caller (stricter search: code or test reference)	
+arrays.lm2	310	rank_to_ref_lmx	axes	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+arrays.lm2	336	extent_to_ref_byte	known	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+arrays.lm2	344	to_ref_byte	open	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
 arrays.lm2	357	structure_instances_axes_count_to_ref_lmx	array	nobody	0	0	left over	
 arrays.lm2	400	structure_fields_destination_source_to_int	copy	nobody	0	0	left over	
-arrays.lm2	429	elements_destination_source_to_int	copy	nobody	0	0	left over	
-arrays.lm2	461	structure_levels_axes_count_to_ref_lmx	array	nobody	0	0	left over	
-arrays.lm2	485	offset_levels_axes_count_to_ref_lmx	array	nobody	0	0	left over	
-builder.lm2	337	arena_head_status_to_int	classify	nobody	0	0	left over	
-builder.lm2	384	text_char_used_to_size_t	put	nobody	0	0	left over	
-builder.lm2	395	text_word_used_to_size_t	write	nobody	0	0	left over	
-builder.lm2	410	text_number_used_to_size_t	write	nobody	0	0	left over	
-builder.lm2	432	arena_head_status_template_to_ref_lmx	classify	nobody	0	0	left over	
-builder.lm2	820	arena_square_to_int	words	nobody	0	0	left over	
-callback.lm2	8	Callback	arguments	nobody	0	0	left over	
+arrays.lm2	429	elements_destination_source_to_int	copy	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+arrays.lm2	461	structure_levels_axes_count_to_ref_lmx	array	nobody	0	0	has live caller (stricter search: code or test reference)	
+arrays.lm2	485	offset_levels_axes_count_to_ref_lmx	array	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+builder.lm2	337	arena_head_status_to_int	classify	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+builder.lm2	384	text_char_used_to_size_t	put	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+builder.lm2	395	text_word_used_to_size_t	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+builder.lm2	410	text_number_used_to_size_t	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+builder.lm2	432	arena_head_status_template_to_ref_lmx	classify	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+builder.lm2	820	arena_square_to_int	words	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+callback.lm2	8	Callback	arguments	nobody	0	0	has live caller (stricter search: code or test reference)	
 calls.lm2	6	Calls	body_data	nobody	0	0	waits for a slice	UNIT-DECLARATIONS-20261218.md
 calls.lm2	11	Calls	host_data	nobody	0	0	waits for a slice	UNIT-DECLARATIONS-20261218.md
-cdoor_records.lm2	12	stdout	value	nobody	0	0	left over	
-cdoor_records.lm2	16	stderr	value	nobody	0	0	left over	
-clock.lm2	29	uint64_t	now	nobody	0	0	left over	
-clock.lm2	32	start	read	nobody	0	0	left over	
-collection.lm2	487	arena_address_count	find	nobody	0	0	left over	
-collection.lm2	508	state_index	keep	nobody	0	0	left over	
-conversion_index.lm2	130	head_index	rechain	nobody	0	0	left over	
-conversion_index.lm2	148	arena_head_index_row	adopt	nobody	0	0	left over	
-conversion_index.lm2	168	head_to_size_t	room	nobody	0	0	left over	
-deliver.lm2	186	postman	turn	nobody	0	0	left over	
+cdoor_records.lm2	12	stdout	value	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+cdoor_records.lm2	16	stderr	value	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+clock.lm2	29	uint64_t	now	nobody	0	0	has live caller (stricter search: code or test reference)	
+clock.lm2	32	start	read	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+collection.lm2	487	arena_address_count	find	nobody	0	0	has live caller (stricter search: code or test reference)	
+collection.lm2	508	state_index	keep	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+conversion_index.lm2	130	head_index	rechain	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+conversion_index.lm2	148	arena_head_index_row	adopt	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+conversion_index.lm2	168	head_to_size_t	room	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+deliver.lm2	186	postman	turn	nobody	0	0	has live caller (stricter search: code or test reference)	
 executor.lm2	34	parent_arena_arena	allocation	nobody	0	0	mail and Thread	
 executor.lm2	142	root_end	done	nobody	0	0	mail and Thread	
 executor.lm2	151	root_end	running	nobody	0	0	mail and Thread	
@@ -42,225 +42,225 @@ executor_mail.lm2	76	arena_sender_argc_argv_environment	create	nobody	0	0	mail a
 executor_mail.lm2	187	arena_item_count	structure	nobody	0	0	mail and Thread	
 executor_mail.lm2	211	arena_graph_sender	exit	nobody	0	0	mail and Thread	
 executor_mail.lm2	236	payload_out_err	write	nobody	0	0	mail and Thread	
-graph_put.lm2	30	arena_held_cells_depth	put	nobody	0	0	left over	
-graph_put.lm2	57	put	release	nobody	0	0	left over	
-graph_put.lm2	66	put	close	nobody	0	0	left over	
-graph_put.lm2	74	put	settle	nobody	0	0	left over	
-graph_put.lm2	89	put_number_to_ref_lmx	object	nobody	0	0	left over	
-graph_put.lm2	100	put_number	enter	nobody	0	0	left over	
-graph_put.lm2	115	arena_held_index	type	nobody	0	0	left over	
-graph_put.lm2	186	put_int	parent	nobody	0	0	left over	
-graph_put.lm2	201	put_above	met	nobody	0	0	left over	
-graph_put.lm2	207	put_above	under	nobody	0	0	left over	
-graph_put.lm2	217	put_object	number	nobody	0	0	left over	
+graph_put.lm2	30	arena_held_cells_depth	put	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	57	put	release	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+graph_put.lm2	66	put	close	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+graph_put.lm2	74	put	settle	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_put.lm2	89	put_number_to_ref_lmx	object	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_put.lm2	100	put_number	enter	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+graph_put.lm2	115	arena_held_index	type	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_put.lm2	186	put_int	parent	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_put.lm2	201	put_above	met	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+graph_put.lm2	207	put_above	under	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+graph_put.lm2	217	put_object	number	nobody	0	0	has live caller (stricter search: code or test reference)	
 graph_put.lm2	226	put_object	place	nobody	0	0	left over	
-graph_put.lm2	247	put_object	enter	nobody	0	0	left over	
-graph_put.lm2	262	put_object_text	name	nobody	0	0	left over	
-graph_put.lm2	277	put_object_text	cell	nobody	0	0	left over	
-graph_put.lm2	299	put_type_count_parent	make	nobody	0	0	left over	
-graph_put.lm2	320	put_count_name	open	nobody	0	0	left over	
-graph_put.lm2	335	put_count_name	kept	nobody	0	0	left over	
-graph_put.lm2	351	put_type_count_name	shaped	nobody	0	0	left over	
-graph_put.lm2	366	put_type_count_name	kept	nobody	0	0	left over	
-graph_put.lm2	383	put_int_type_count_name	origin	nobody	0	0	left over	
-graph_put.lm2	397	put_int_type_count_name	apart	nobody	0	0	left over	
-graph_put.lm2	410	put_name_text	words	nobody	0	0	left over	
-graph_put.lm2	456	put_name	word	nobody	0	0	left over	
-graph_put.lm2	460	put_name	words	nobody	0	0	left over	
-graph_put.lm2	482	put_name	null	nobody	0	0	left over	
-graph_put.lm2	492	put_type_name	empty	nobody	0	0	left over	
-graph_put.lm2	495	put_type_name	null	nobody	0	0	left over	
-graph_put.lm2	506	put_type_address_name	foreign	nobody	0	0	left over	
-graph_put.lm2	517	put_type_target_offset_name	pointer	nobody	0	0	left over	
-graph_put.lm2	532	put_type_target_storage_offset_name	pointer	nobody	0	0	left over	
-graph_put.lm2	546	put_chars_count	spelling	nobody	0	0	left over	
-graph_put.lm2	560	put_chars_count_name	text	nobody	0	0	left over	
-graph_put.lm2	579	put_target_offset_name	pointer	nobody	0	0	left over	
-graph_put.lm2	593	put_target_storage_offset_name	pointer	nobody	0	0	left over	
-graph_put.lm2	607	put_address_name	foreign	nobody	0	0	left over	
-graph_put.lm2	616	put_target	again	nobody	0	0	left over	
-graph_put.lm2	630	put_cell_name	bind	nobody	0	0	left over	
-graph_put.lm2	643	put_type_schar_name	write	nobody	0	0	left over	
-graph_put.lm2	653	put_type_uchar_name	write	nobody	0	0	left over	
-graph_put.lm2	663	put_type_short_name	write	nobody	0	0	left over	
-graph_put.lm2	673	put_type_ushort_name	write	nobody	0	0	left over	
-graph_put.lm2	683	put_type_int_name	write	nobody	0	0	left over	
-graph_put.lm2	693	put_type_uint_name	write	nobody	0	0	left over	
-graph_put.lm2	703	put_type_long_name	write	nobody	0	0	left over	
-graph_put.lm2	713	put_type_ulong_name	write	nobody	0	0	left over	
-graph_put.lm2	723	put_type_longlong_name	write	nobody	0	0	left over	
-graph_put.lm2	733	put_type_ulonglong_name	write	nobody	0	0	left over	
-graph_put.lm2	743	put_type_size_t_name	write	nobody	0	0	left over	
-graph_put.lm2	753	put_type_ptrdiff_t_name	write	nobody	0	0	left over	
-graph_put.lm2	763	put_type_intptr_t_name	write	nobody	0	0	left over	
-graph_put.lm2	773	put_type_uintptr_t_name	write	nobody	0	0	left over	
-graph_put.lm2	783	put_type_wchar_t_name	write	nobody	0	0	left over	
-graph_put.lm2	793	put_type_int8_t_name	write	nobody	0	0	left over	
-graph_put.lm2	803	put_type_uint8_t_name	write	nobody	0	0	left over	
-graph_put.lm2	813	put_type_int16_t_name	write	nobody	0	0	left over	
-graph_put.lm2	823	put_type_uint16_t_name	write	nobody	0	0	left over	
-graph_put.lm2	833	put_type_int32_t_name	write	nobody	0	0	left over	
-graph_put.lm2	843	put_type_uint32_t_name	write	nobody	0	0	left over	
-graph_put.lm2	853	put_type_int64_t_name	write	nobody	0	0	left over	
-graph_put.lm2	863	put_type_uint64_t_name	write	nobody	0	0	left over	
-graph_put.lm2	873	put_type_b0_b1_b2_b3_name	real4	nobody	0	0	left over	
-graph_put.lm2	893	put_type_b0_b1_b2_b3_b4_b5_b6_b7_name	real8	nobody	0	0	left over	
-graph_put.lm2	917	put_type_b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15_name	real16	nobody	0	0	left over	
-graph_put.lm2	951	put_type_count_capacity_reserved_name	array	nobody	0	0	left over	
-graph_put.lm2	976	put_number_count	zero	nobody	0	0	left over	
-graph_put.lm2	992	put_number_count_chars	piece	nobody	0	0	left over	
-graph_put.lm2	1010	put_number_count_b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15	bytes	nobody	0	0	left over	
-graph_put.lm2	1050	put_number_index	element	nobody	0	0	left over	
-graph_put.lm2	1071	put_number_index_address	element	nobody	0	0	left over	
-graph_put.lm2	1091	put_number_index_target_offset	element	nobody	0	0	left over	
-graph_put.lm2	1116	put_number_index_target_offset_storage	element	nobody	0	0	left over	
+graph_put.lm2	247	put_object	enter	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_put.lm2	262	put_object_text	name	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_put.lm2	277	put_object_text	cell	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_put.lm2	299	put_type_count_parent	make	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_put.lm2	320	put_count_name	open	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	335	put_count_name	kept	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	351	put_type_count_name	shaped	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	366	put_type_count_name	kept	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	383	put_int_type_count_name	origin	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+graph_put.lm2	397	put_int_type_count_name	apart	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+graph_put.lm2	410	put_name_text	words	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+graph_put.lm2	456	put_name	word	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+graph_put.lm2	460	put_name	words	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+graph_put.lm2	482	put_name	null	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	492	put_type_name	empty	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_put.lm2	495	put_type_name	null	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	506	put_type_address_name	foreign	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	517	put_type_target_offset_name	pointer	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	532	put_type_target_storage_offset_name	pointer	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	546	put_chars_count	spelling	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+graph_put.lm2	560	put_chars_count_name	text	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	579	put_target_offset_name	pointer	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	593	put_target_storage_offset_name	pointer	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	607	put_address_name	foreign	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	616	put_target	again	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+graph_put.lm2	630	put_cell_name	bind	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	643	put_type_schar_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	653	put_type_uchar_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	663	put_type_short_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	673	put_type_ushort_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	683	put_type_int_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	693	put_type_uint_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	703	put_type_long_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	713	put_type_ulong_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	723	put_type_longlong_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	733	put_type_ulonglong_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	743	put_type_size_t_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	753	put_type_ptrdiff_t_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	763	put_type_intptr_t_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	773	put_type_uintptr_t_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	783	put_type_wchar_t_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	793	put_type_int8_t_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	803	put_type_uint8_t_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	813	put_type_int16_t_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	823	put_type_uint16_t_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	833	put_type_int32_t_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	843	put_type_uint32_t_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	853	put_type_int64_t_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	863	put_type_uint64_t_name	write	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	873	put_type_b0_b1_b2_b3_name	real4	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	893	put_type_b0_b1_b2_b3_b4_b5_b6_b7_name	real8	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	917	put_type_b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15_name	real16	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	951	put_type_count_capacity_reserved_name	array	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	976	put_number_count	zero	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	992	put_number_count_chars	piece	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+graph_put.lm2	1010	put_number_count_b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15	bytes	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+graph_put.lm2	1050	put_number_index	element	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+graph_put.lm2	1071	put_number_index_address	element	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+graph_put.lm2	1091	put_number_index_target_offset	element	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+graph_put.lm2	1116	put_number_index_target_offset_storage	element	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
 graph_put.lm2	1142	arena_axes_size_t_size_t_int	axis	nobody	0	0	left over	
-graph_tool.lm2	58	state_release	close	nobody	0	0	left over	
-graph_tool.lm2	163	arena_item_type	family	nobody	0	0	left over	
-graph_tool.lm2	174	kind	command	nobody	0	0	left over	
-graph_tool.lm2	227	command	formal	nobody	0	0	left over	
-graph_tool.lm2	274	command	spelled	nobody	0	0	left over	
-graph_tool.lm2	326	text_longlong	signed	nobody	0	0	left over	
-graph_tool.lm2	341	text_address_width_int	value	nobody	0	0	left over	
-graph_tool.lm2	365	text_bytes_count	escaped	nobody	0	0	left over	
-graph_tool.lm2	372	text_bytes_count	shown	nobody	0	0	left over	
-graph_tool.lm2	401	text_bytes_count	listed	nobody	0	0	left over	
-graph_tool.lm2	418	text_int	given	nobody	0	0	left over	
+graph_tool.lm2	58	state_release	close	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	163	arena_item_type	family	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	174	kind	command	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	227	command	formal	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+graph_tool.lm2	274	command	spelled	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	326	text_longlong	signed	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	341	text_address_width_int	value	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	365	text_bytes_count	escaped	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	372	text_bytes_count	shown	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	401	text_bytes_count	listed	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	418	text_int	given	nobody	0	0	has live caller (stricter search: code or test reference)	
 graph_tool.lm2	432	state_type	index	nobody	0	0	left over	
-graph_tool.lm2	529	state_types	pointed	nobody	0	0	left over	
+graph_tool.lm2	529	state_types	pointed	nobody	0	0	has live caller (stricter search: code or test reference)	
 graph_tool.lm2	540	state_types	premade	nobody	0	0	has live caller	
-graph_tool.lm2	556	state_types_to_ref_lmx	targets	nobody	0	0	left over	
-graph_tool.lm2	597	state_type_text	expression	nobody	0	0	left over	
-graph_tool.lm2	624	text_end	end	nobody	0	0	left over	
-graph_tool.lm2	636	state_text_name	written	nobody	0	0	left over	
-graph_tool.lm2	652	state_under	place	nobody	0	0	left over	
-graph_tool.lm2	670	state_apart	taken	nobody	0	0	left over	
-graph_tool.lm2	686	state_number	named	nobody	0	0	left over	
-graph_tool.lm2	703	state_number	shaped	nobody	0	0	left over	
-graph_tool.lm2	717	state_parent	number	nobody	0	0	left over	
-graph_tool.lm2	729	state_cell	numbered	nobody	0	0	left over	
-graph_tool.lm2	741	state_open	open	nobody	0	0	left over	
-graph_tool.lm2	766	state_open	close	nobody	0	0	left over	
-graph_tool.lm2	784	state_method	next	nobody	0	0	left over	
-graph_tool.lm2	809	state_size_t	queue	nobody	0	0	left over	
+graph_tool.lm2	556	state_types_to_ref_lmx	targets	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	597	state_type_text	expression	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	624	text_end	end	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	636	state_text_name	written	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	652	state_under	place	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	670	state_apart	taken	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	686	state_number	named	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	703	state_number	shaped	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	717	state_parent	number	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	729	state_cell	numbered	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	741	state_open	open	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	766	state_open	close	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	784	state_method	next	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	809	state_size_t	queue	nobody	0	0	has live caller (stricter search: code or test reference)	
 graph_tool.lm2	825	state_size_t	elements	nobody	0	0	left over	
 graph_tool.lm2	912	state_size_t_size_t_size_t	element	nobody	0	0	left over	
-graph_tool.lm2	950	state_int_size_t	met	nobody	0	0	left over	
-graph_tool.lm2	964	state_index_count_size_t	floating	nobody	0	0	left over	
-graph_tool.lm2	1014	state_command_width_size_t	scalar	nobody	0	0	left over	
-graph_tool.lm2	1065	state_size_t_int_pointed	held	nobody	0	0	left over	
-graph_tool.lm2	1121	state_leaf	words	nobody	0	0	left over	
-graph_tool.lm2	1150	state_leaf	taken	nobody	0	0	left over	
-graph_tool.lm2	1200	state_word	first	nobody	0	0	left over	
-graph_tool.lm2	1222	state_word	row	nobody	0	0	left over	
-graph_tool.lm2	1273	structure_kind	number	nobody	0	0	left over	
+graph_tool.lm2	950	state_int_size_t	met	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	964	state_index_count_size_t	floating	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	1014	state_command_width_size_t	scalar	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	1065	state_size_t_int_pointed	held	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	1121	state_leaf	words	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	1150	state_leaf	taken	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	1200	state_word	first	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	1222	state_word	row	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	1273	structure_kind	number	nobody	0	0	has live caller (stricter search: code or test reference)	
 graph_tool.lm2	1283	state_text_index	head	nobody	0	0	left over	
-graph_tool.lm2	1307	state_size_t_int	written	nobody	0	0	left over	
-graph_tool.lm2	1316	state_size_t_int	structure	nobody	0	0	left over	
-graph_tool.lm2	1335	state_size_t_int	kept	nobody	0	0	left over	
-graph_tool.lm2	1349	state_size_t_int	characters	nobody	0	0	left over	
+graph_tool.lm2	1307	state_size_t_int	written	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	1316	state_size_t_int	structure	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	1335	state_size_t_int	kept	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	1349	state_size_t_int	characters	nobody	0	0	has live caller (stricter search: code or test reference)	
 graph_tool.lm2	1437	state_size_t_int	record	nobody	0	0	left over	
-graph_tool.lm2	1496	state_int	cell	nobody	0	0	left over	
-graph_tool.lm2	1512	state_pointed	resolve	nobody	0	0	left over	
-graph_tool.lm2	1537	state_address	meet	nobody	0	0	left over: with its callee state_byte\lonely (portion of its component)	
+graph_tool.lm2	1496	state_int	cell	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	1512	state_pointed	resolve	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	1537	state_address	meet	nobody	0	0	has live caller (stricter search: code or test reference)	
 graph_tool.lm2	1564	state_lmx	chain	nobody	0	0	left over	
-graph_tool.lm2	1617	state_lmx	kept	nobody	0	0	left over	
-graph_tool.lm2	1638	state_lmx_object	made	nobody	0	0	left over	
-graph_tool.lm2	1685	state_byte	lonely	nobody	0	0	left over: with its callers state_address\meet (portion of their component) ; with its callee state_byte_record\lonely (portion of its component)	
-graph_tool.lm2	1704	state_byte_record	lonely	nobody	0	0	left over: with its callers state_byte\lonely (portion of their component)	
+graph_tool.lm2	1617	state_lmx	kept	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	1638	state_lmx_object	made	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	1685	state_byte	lonely	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	1704	state_byte_record	lonely	nobody	0	0	has live caller (stricter search: code or test reference)	
 graph_tool.lm2	1721	state	fill	nobody	0	0	left over	
-graph_tool.lm2	1774	state_root	head	nobody	0	0	left over	
+graph_tool.lm2	1774	state_root	head	nobody	0	0	has live caller (stricter search: code or test reference)	
 graph_tool.lm2	1839	arena_structure_name_bound_out_refused_targets_found	emitted	nobody	0	0	left over	
 graph_tool.lm2	1971	state_out	tail	nobody	0	0	left over	
 graph_tool.lm2	2064	state_held	held	nobody	0	0	left over	
-graph_tool.lm2	2132	arena_pairs_left_right	same	nobody	0	0	left over	
-graph_tool.lm2	2158	arena_pairs_left_right	target	nobody	0	0	left over	
-graph_tool.lm2	2169	arena_pairs_left_right	axes	nobody	0	0	left over	
-graph_tool.lm2	2194	arena_pairs_left_right	pair	nobody	0	0	left over	
-graph_tool.lm2	2218	arena_pairs_object_object	objects	nobody	0	0	left over	
-graph_tool.lm2	2237	arena_pairs_object_object	named	nobody	0	0	left over	
-graph_tool.lm2	2261	arena_pairs_object_object	parents	nobody	0	0	left over	
+graph_tool.lm2	2132	arena_pairs_left_right	same	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	2158	arena_pairs_left_right	target	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	2169	arena_pairs_left_right	axes	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	2194	arena_pairs_left_right	pair	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	2218	arena_pairs_object_object	objects	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	2237	arena_pairs_object_object	named	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	2261	arena_pairs_object_object	parents	nobody	0	0	has live caller (stricter search: code or test reference)	
 graph_tool.lm2	2277	arena_pairs_object_object	cells	nobody	0	0	left over	
-graph_tool.lm2	2294	arena_pairs_object_object	storage	nobody	0	0	left over	
-graph_tool.lm2	2328	arena_pairs_address_address	pointed	nobody	0	0	left over	
-graph_tool.lm2	2367	arena_pairs_address_address	record	nobody	0	0	left over	
+graph_tool.lm2	2294	arena_pairs_object_object	storage	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	2328	arena_pairs_address_address	pointed	nobody	0	0	has live caller (stricter search: code or test reference)	
+graph_tool.lm2	2367	arena_pairs_address_address	record	nobody	0	0	has live caller (stricter search: code or test reference)	
 l1_emit_expr.lm2	1502	single_element	unwrap	nobody	0	0	left over	
-l1_headers.lm2	259	reset	run	nobody	0	0	left over	
-l1_platform.lm2	24	byte_at	value	nobody	0	0	left over	
-l1_state.lm2	276	child	get	nobody	0	0	left over	
-l1_text.lm2	298	char_add	add	nobody	0	0	left over	
-l1_text.lm2	317	ident	write	nobody	0	0	left over	
+l1_headers.lm2	259	reset	run	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+l1_platform.lm2	24	byte_at	value	nobody	0	0	has live caller (stricter search: code or test reference)	
+l1_state.lm2	276	child	get	nobody	0	0	has live caller (stricter search: code or test reference)	
+l1_text.lm2	298	char_add	add	nobody	0	0	has live caller (stricter search: code or test reference)	
+l1_text.lm2	317	ident	write	nobody	0	0	has live caller (stricter search: code or test reference)	
 l1_text.lm2	335	c99	write	nobody	0	0	left over	
-layout.lm2	15	layout	timespec	nobody	0	0	left over	
-layout.lm2	19	layout	time_t	nobody	0	0	left over	
-lower_text.lm2	152	text_text_start_bytes_indent_to_int	indented	nobody	0	0	left over	
-manager.lm2	61	item_owner	bind	nobody	0	0	left over	
-manager.lm2	72	item_schedule	add	nobody	0	0	left over	
-manager.lm2	81	item_schedule	remove	nobody	0	0	left over	
-memory.lm2	394	buffer_count_precision_value	hexadecimal	nobody	0	0	left over	
+layout.lm2	15	layout	timespec	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+layout.lm2	19	layout	time_t	nobody	0	0	has live caller (stricter search: code or test reference)	
+lower_text.lm2	152	text_text_start_bytes_indent_to_int	indented	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+manager.lm2	61	item_owner	bind	nobody	0	0	has live caller (stricter search: code or test reference)	
+manager.lm2	72	item_schedule	add	nobody	0	0	has live caller (stricter search: code or test reference)	
+manager.lm2	81	item_schedule	remove	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+memory.lm2	394	buffer_count_precision_value	hexadecimal	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
 memory.lm2	480	cell	load	nobody	0	0	left over	
 memory.lm2	556	cell	load	nobody	0	0	left over	
 message.lm2	78	arena_graph_view	plain	nobody	0	0	mail and Thread	
-modifiers.lm2	57	arena_head_children	mark	nobody	0	0	left over	
-numbers.lm2	654	buffer_count_value_to_int	machine	nobody	0	0	left over	
-operand.lm2	22	arena_slot_to_lmx	descriptor	nobody	0	0	left over	
-operand.lm2	34	arena_data_name_to_int	computed	nobody	0	0	left over	
-operand.lm2	57	row_to_int	allowed	nobody	0	0	left over	
-operand.lm2	78	left_right_allowed_to_int	usage	nobody	0	0	left over	
-orphan.lm2	29	ledger_to_ref_OrphanFields	fields	nobody	0	0	left over	
+modifiers.lm2	57	arena_head_children	mark	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+numbers.lm2	654	buffer_count_value_to_int	machine	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+operand.lm2	22	arena_slot_to_lmx	descriptor	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+operand.lm2	34	arena_data_name_to_int	computed	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+operand.lm2	57	row_to_int	allowed	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+operand.lm2	78	left_right_allowed_to_int	usage	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+orphan.lm2	29	ledger_to_ref_OrphanFields	fields	nobody	0	0	has live caller (stricter search: code or test reference)	
 parser_service.lm2	109	arena_service_request_home	reply	nobody	0	0	mail and Thread	
 parser_service.lm2	150	arena_service_graph_number_home	written	nobody	0	0	mail and Thread	
 parser_service.lm2	176	arena_service_number_count	headed	nobody	0	0	mail and Thread	
 parser_service.lm2	189	payload_count	whole	nobody	0	0	mail and Thread	
-platform.lm2	67	uint	maximum	nobody	0	0	left over	
-platform.lm2	96	stream_text	write	nobody	0	0	left over	
+platform.lm2	67	uint	maximum	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+platform.lm2	96	stream_text	write	nobody	0	0	has live caller (stricter search: code or test reference)	
 post.lm2	20	Post	owned_match	nobody	0	0	has live caller	
 post.lm2	631	arena_box_model_match_result	select_owned	nobody	0	0	waits for a slice	BOOTSTRAP-LEAVES-20261220.md
-post.lm2	698	source_destination	enter	nobody	0	0	left over	
-post.lm2	712	source_destination	leave	nobody	0	0	left over	
+post.lm2	698	source_destination	enter	nobody	0	0	has live caller (stricter search: code or test reference)	
+post.lm2	712	source_destination	leave	nobody	0	0	has live caller (stricter search: code or test reference)	
 post.lm2	724	source_arena_source_destination_arena_destination_index	send	nobody	0	0	left over	
-post.lm2	771	source_arena_cursor_destination_arena_destination	send	nobody	0	0	left over	
-post.lm2	786	box_queue_to_size_t	call	nobody	0	0	left over	
+post.lm2	771	source_arena_cursor_destination_arena_destination	send	nobody	0	0	has live caller (stricter search: code or test reference)	
+post.lm2	786	box_queue_to_size_t	call	nobody	0	0	has live caller (stricter search: code or test reference)	
 printer.lm2	879	arena_type	callable	nobody	0	0	waits for a slice	ONE-WRITER-20261222.md
 printer.lm2	901	arena_name	callable	nobody	0	0	waits for a slice	ONE-WRITER-20261222.md
 process_deadline.lm2	74	returned	expire	nobody	0	0	has live caller	
 process_deadline.lm2	78	payload	watch	nobody	0	0	has live caller	
-record_words.lm2	26	RecordWord	code	nobody	0	0	left over	
-records.lm2	171	owner_index_to_ref_ref	address	nobody	0	0	left over	
-records.lm2	258	arena_value_source	assign	nobody	0	0	left over	
-retention.lm2	241	arena_to_ref_KernelArena	open	nobody	0	0	left over	
-retention.lm2	255	arena_records	memory	nobody	0	0	left over	
-running_work.lm2	8	RunningWork	arguments	nobody	0	0	left over	
-service.lm2	106	service_index	at	nobody	0	0	left over	
-service.lm2	191	arena_service_target_target_arena	place	nobody	0	0	left over	
-service.lm2	301	letter_arena_to_int	release	nobody	0	0	left over	
-static.lm2	435	arena_type_result_to_int	sized	nobody	0	0	left over	
-static.lm2	446	arena_type_result_to_int	aligned	nobody	0	0	left over	
-static.lm2	635	arena_code_left_right_result_to_int	typed	nobody	0	0	left over	
-syntax_graph.lm2	73	arena_parent_type_name_names_count_source	group	nobody	0	0	left over	
+record_words.lm2	26	RecordWord	code	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+records.lm2	171	owner_index_to_ref_ref	address	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+records.lm2	258	arena_value_source	assign	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+retention.lm2	241	arena_to_ref_KernelArena	open	nobody	0	0	has live caller (stricter search: code or test reference)	
+retention.lm2	255	arena_records	memory	nobody	0	0	has live caller (stricter search: code or test reference)	
+running_work.lm2	8	RunningWork	arguments	nobody	0	0	has live caller (stricter search: code or test reference)	
+service.lm2	106	service_index	at	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+service.lm2	191	arena_service_target_target_arena	place	nobody	0	0	has live caller (stricter search: code or test reference)	
+service.lm2	301	letter_arena_to_int	release	nobody	0	0	has live caller (stricter search: code or test reference)	
+static.lm2	435	arena_type_result_to_int	sized	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+static.lm2	446	arena_type_result_to_int	aligned	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+static.lm2	635	arena_code_left_right_result_to_int	typed	nobody	0	0	has live caller (stricter search: code or test reference)	
+syntax_graph.lm2	73	arena_parent_type_name_names_count_source	group	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
 sys.lm2	33	sys	translate	nobody	0	0	waits for a slice	work_plan.md
-tables.lm2	53	head	lookup	nobody	0	0	left over	
-thread.lm2	75	item_to_ref_lmx	first	nobody	0	0	left over	
-thread.lm2	77	item_to_ref_lmx	next	nobody	0	0	left over	
-thread.lm2	171	arena_item_graph_mail_schedule	bind	nobody	0	0	left over	
-thread.lm2	615	returned	escape	nobody	0	0	left over	
-thread.lm2	622	returned	abort	nobody	0	0	left over	
-thread_mail.lm2	87	ThreadMail	admission	nobody	0	0	left over	
-tool.lm2	46	path	name	nobody	0	0	left over	
-translator.lm2	416	arena_entries_to_ref_lmx	translate	nobody	0	0	left over	
+tables.lm2	53	head	lookup	nobody	0	0	has live caller (stricter search: code or test reference)	
+thread.lm2	75	item_to_ref_lmx	first	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+thread.lm2	77	item_to_ref_lmx	next	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+thread.lm2	171	arena_item_graph_mail_schedule	bind	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+thread.lm2	615	returned	escape	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+thread.lm2	622	returned	abort	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+thread_mail.lm2	87	ThreadMail	admission	nobody	0	0	has live caller (stricter search: code or test reference)	
+tool.lm2	46	path	name	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+translator.lm2	416	arena_entries_to_ref_lmx	translate	nobody	0	0	has live caller (stricter search: code or test reference)	
 types.lm2	29	arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type_expression_size	build	nobody	1	1	has caller (leaves the list)	
-types.lm2	687	arena_word_lmx_to_int	test	nobody	0	0	left over	
-types.lm2	1019	arena_record_to_ref_lmx	characters	nobody	0	0	left over	
+types.lm2	687	arena_word_lmx_to_int	test	nobody	0	0	has live caller (stricter search: code or test reference)	
+types.lm2	1019	arena_record_to_ref_lmx	characters	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
 types.lm2	1423	arena_to_ref_lmx	message_pointer	nobody	0	0	has live caller	
-unit.lm2	357	state_root_to_int	reach	nobody	0	0	left over	
-unit.lm2	971	state_holder_key_to_int	bench	nobody	0	0	left over	
+unit.lm2	357	state_root_to_int	reach	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+unit.lm2	971	state_holder_key_to_int	bench	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
 unit.lm2	1036	state_holder_key_to_int	modules	nobody	0	0	waits for a slice	BUILD-TOOL-20261218.md
-unit.lm2	1105	state_holder_key_to_int	groups	nobody	0	0	left over	
+unit.lm2	1105	state_holder_key_to_int	groups	nobody	0	0	has live caller (stricter search: code or test reference)	
 unit.lm2	1184	state_holder_key_to_int	methods	nobody	0	0	left over	
-unit.lm2	1232	state_holder_to_int	depth	nobody	0	0	left over	
-unit.lm2	1325	state_slot_to_int	nested	nobody	0	0	left over	
-unit.lm2	1732	key_to_int	bars	nobody	0	0	left over	
-unit_check.lm2	15	text_count_to_int	undefined	nobody	0	0	left over	
-unit_text.lm2	17	unit_start_to_int	formals	nobody	0	0	left over	
-walk.lm2	2928	state_places_local	release	nobody	0	0	left over	
-walk_text.lm2	148	arena_slot_to_int	text_literal	nobody	0	0	left over	
+unit.lm2	1232	state_holder_to_int	depth	nobody	0	0	named only by a string literal equal to its name (stricter search: to check)	
+unit.lm2	1325	state_slot_to_int	nested	nobody	0	0	has live caller (stricter search: code or test reference)	
+unit.lm2	1732	key_to_int	bars	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+unit_check.lm2	15	text_count_to_int	undefined	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+unit_text.lm2	17	unit_start_to_int	formals	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+walk.lm2	2928	state_places_local	release	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	
+walk_text.lm2	148	arena_slot_to_int	text_literal	nobody	0	0	left over: removable by the stricter search (23 Dec, 6 proven in trial, this row in the list of 234)	

@@ -112,6 +112,18 @@ They were about the first 228 rows of tools/lmx_dev/acceptance_cases.tsv at d91c
 - Constant table of an L1 file: DONE, main 8289933db (l1_unit.lm2 `tables`, l1_emit_fn.lm2 skips the group; cases
   kernel-3/tests/const_table_*.lm2; contract text L1_SPEC-const-table.md sent to opus). Next: native rows and thunks in
   unit.lm2 (own method; mac-sonnet adds its sizeof table beside).
+- Native rows and thunks, design (23 December, ~20:40):
+  * unit.lm2 (own method): per method of the walk (node), its C name (L1CName of top\chain\node), appended in reach order to
+    a list that goes out beside declarations and methods; NativeRows\arena_method_number\bind(node, k) there once
+    mac-sonnet's group exists.
+  * new kernel/native_thunks.lm2: from the graph of the methods (translator.lm2 has it) and the list: signature of each
+    function (data of its group: formals and return:), machine shape (pointer to data = `@`, fnptr typedef one class,
+    every other TYPE its own), L1 text: fnptr typedefs and `struct: lm_native_row {entry :@; shape :int}` for the
+    declarations; a module of thunks `(actuals :@@; result :@; failure :@; entry :@) int` and
+    `const: lm_native_rows`, `lm_native_thunks`; a sentinel row where there is no method.
+  * L1Unit: an extra graph `natives` whose prototypes, tables and functions are added (methods read once, natives text
+    read apart). TinyCC -Werror and clang take a function name in a `void *` field (checked).
+  * L1 of a unit to look at: dev probe in the scratchpad (a debug print in translator.lm2, probe/one.sh with EXTRA).
 - Lengths: not mine (coder, sonnet).
 
 ### Order since 23 December, ~15:30 (opus)

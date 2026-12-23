@@ -42,3 +42,5 @@ reader_check changed, and lexer-reference.txt did not change.
   the Writer writes a composite head by its parts itself (part E of the Printer is gone), and the text reads back. `known:` is empty.
 
 - 23.12: the five tests of the emitter's text (forms case tls_places, l1_emit_fn, l1_emit_header with header-p0-expected.txt, l1_receivers, l1_unit) hold the mark lines of 6fb07d2e7; 12 texts, each equal to the old one byte for byte with its mark lines taken out (moved by marks_refs/move.py, the list in marks_refs/PROOF.txt). The five belong to the named cases of every change of the emitter.
+
+- 23.12: fold-reference.txt, three cases with a numeral of base 16 or 8 (fold_a_hexadecimal_integer, fold_an_octal_integer, static_open_bit_and_unsigned_wide_recomputed): the result has the TYPE C99 6.4.4.1 gives the numeral (4294967295U<uint>, 83<int>, 1U<uint>), no more an open record.

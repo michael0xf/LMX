@@ -84,8 +84,17 @@ number. Written in `graph_transfer.lm2` (the pointer's target and the relocation
 sibling's address arrives unchanged), `mail`, `memory`, `ownership`, `types_arenas`, `names_index`, `name_identity`, `pointer_part`, `parser_service`, `branch_copy`,
 `deliver_letter`, `executor_mail`. **Owed:** the time and peak of 1400 sources in one turn (waits for an empty machine; before the mend: 86 s, 1.6 GiB).
 
-## Step 2 (23 December): the copy of a large graph
+## Step 2 passes (23 December, 12:44): 28 cases, generations equal
 
-The copier asked, for every value, which chunk holds an address by walking the arena's chunks: on the graph of a whole program `sys.toLmx` did not end in 300 s (stack
-taken by a run). Mended: an arena's own user asks through the page index of its chunks (`Retention arena_address_count inside`, `arena_address owning`; any other
-reader walks). Measured by `tests/copy_scale.lm2`: 3 000, 30 000, 100 000 declarations take 63, 473, 1690 ms — 21, 15, 16 ms a thousand. This holds for a graph in the asking Thread's own arena. **Still owed:** the tool works in an arena of its own, where the walk remains; it calls the Writer itself until that is decided (asked of Opus).
+**What is in it.** `sys\fromLmx` and `sys\toLmx` ask the service. The stub's first Thread is an ordinary Thread; `finish` settles its children before the release.
+One method starts the service (first ask of a context's root; an executor context at its open). Each arena has its own service cell (it was one cell for every arena of
+a canonical one), and a maker writes its reference into its child's. An ask into an arena that no answer can join is refused at once (it waited out an hour).
+`tests/printer.lm2` asks from the program's arena.
+
+**The arena.** The copier asks whose an address is for every value, by walking the chunk list: on the graph of a whole program `sys.toLmx` did not end in 300 s. Each next
+chunk now holds twice the last, to 16 MiB; the first is as before, and what is larger than the arena's chunk size has a chunk of its own, exact, as before (the
+collector gives such a chunk back: `tests/memory.lm2` holds it). By `tests/copy_scale.lm2` (triples of declarations) a thousand take 92, 168, 164 ms at 1 000, 10 000,
+33 000; `printer` 30 s. The page index in the copier gave 65, 128, 105 ms and 24 s, and was taken out again: one mechanism (Opus).
+
+**The memory of the kernel's translation.** 248 MiB before. With the doubling and the tool writing in place: 244 MiB. With the tool asking `sys.toLmx` like the rest:
+414 MiB — the second copy of the graph, which the service writes from. Opus's 5 % is passed by the ask, not by the chunks.

@@ -64,3 +64,13 @@ portions of 200): **1958 sources read, 1956 give one text in place and by the se
    (`parser_random` asks thousands of times in one turn).
 3. **The table above is wrong for the eight tests «unchanged».** Their hand-made Thread starts a service and never asks it. Asked from such a Thread, which runs no
    turn, no reply came; from a turn of R0, as `parser_service` does, it does. So each of them moves its body into a turn of R0.
+
+## Opus's answers (23 December, 08:26)
+
+1. **A pointer whose address no arena of the source holds is a value** and is carried as the address it is (nothing in it is reached); an address that ANOTHER live arena
+   holds stays refused. **The copier cannot tell the two today:** `GraphTransfer arena_address find` looks in the arena given, in the arenas of its Thread's ancestors and
+   in the canonical one, and nothing lists the live arenas of the process; a sibling's or a child's address looks as a number does. Asked of fable_pc for the test.
+2. **D approved:** a join adds its rows to the made indexes (names by address, spellings, `TYPE` rows by target). Written: `names.lm2`, `ownership.lm2`, `types.lm2`,
+   `tests/join_index.lm2`.
+3. **Why a hand-made Thread got no reply (by reading; a probe is prepared):** `awaited` leaves as soon as `Thread item_to_int running(asker)` is 0, and only `enter` sets
+   it; `make_current` does not. Such a Thread looks once and leaves. The stub enters its Thread, so a program's own Thread waits as it should.

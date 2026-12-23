@@ -1,0 +1,1127 @@
+include: "<stddef.h>"
+
+# The table of the spellings of bare numbers (dev/k3-frames/sonnet/NUMBER-TABLE-1217.md; html/LMX_semantics.en.md #primitive-graph-values, «How the builder computes»): each spelling written without a suffix has
+# a row, and each row an automatically assigned type that holds the spelling exactly; the grouper computes by the standard conversion rules of those types, and the translator converts the assigned type to the type
+# the place requires. This module is the one place that tells which row a spelling is; the builder, the TYPE walk, the fold of the reader and the Printer ask it and no longer look at the digits themselves.
+#
+#   row  spelling                 examples                      carrier (the width of the value; the first that holds it exactly)
+#   1    decimal integer          0 123 2147483648              int, long, longlong, ulonglong; above 2^64 - 1 bigint (not written)
+#   2    octal integer            0123                          int, uint, long, ulong, longlong, ulonglong; above 2^64 - 1 bigint (not written)
+#   3    hexadecimal integer      0x7B 0xFFFFFFFF               as row 2
+#   4    decimal fraction         0.5 .25 1. 0.1                decimal — the exact value form in the record: a sign, a coefficient of at most 64 bits, a decimal exponent
+#   5    decimal exponent form    1e9 1.25e-3                   decimal as row 4; a power of ten beyond its exponent: real (not written)
+#   6    hexadecimal floating     0x1.8p+2 0x1p-4               decimal as row 4, family hex, where the exact form holds it; else nothing (nothing is rounded)
+#   7    character constant       'a' '\n' L'w'                 int (a character constant of C99), wchar_t for L'w'
+#   0    anything else            08 0x 1e abc                  none: it stays a spelling (08 and 0x are number words that name no number: the integer reader refuses them)
+#
+# A suffix (f F l L u ll ...) names a machine type, so a spelling with a suffix is typed and stays outside the table; the row says how the digits are written, the suffix is read by the callers that have one.
+#
+# The record of an automatic number (rows 1–7): its TYPE says how the number is written (the row's family:
+# {typeDecimal value}, {typeHex value}, …), the carrier is only the width of the value, and the value holds
+# the exact number itself — never `{int 4}` («только не путать с {int value} {long value} первое это КАК
+# написано число втексте а второе -- какой тип переменной объявлен ресивером»; «кладите их в {typeDecimal
+# value} (или typeHex value)», the author, 30 November). The record is made where the number is computed or where the reading already holds its exact form: the Reader makes it at once for a bare numeral the exact
+# form holds, bound to its canonical name — one name, not two, for a read `2` and a computed `2` are one record with the same name (formatting is not kept, the author, 7 Dec) — and the fold of the reader and the
+# settling of a place (Literal\arena_literal\typed) call the constructor for the rest; a numeral whose exact form no carrier holds, and one with a suffix, keep the spelling as written, a record of literal_spelling
+# that holds its digits (03-KERNEL-3-ARCHITECTURE #numeric-operand); rows 4–6 keep the exact number in the record's
+# 16 bytes — the sign at 0, the decimal exponent at 4, the coefficient at 8 — and nothing reads digits from
+# a name (03-KERNEL-3-ARCHITECTURE: «получение цифр из таблицы имён исключены»). The record of row 7 keeps
+# the shape the reader and the builder make today (the quoted family over the character TYPE, a wide one
+# over wchar_t); its int carrier of the table is another slice's work, with its own proof.
+immutable:
+    Numbers:
+        import: @layout
+        text_count_to_int:
+            const: text :@char
+            count :size_t
+            return: int
+            # the row of the table of the spelling, 0 where it is none
+            row:
+                if: count = 0U
+                    return: 0
+                if: Scan\text_end_index_start_to_int\number_at(text count 0U) = 0
+                    if: text[count - 1U] = '\''
+                        return: 7
+                    return: 0
+                hex :int (count > 1U && text[0] = '0' && (text[1] = 'x' || text[1] = 'X'))
+                if: Literal\text_count\floating_form(text count) != 0
+                    if: hex != 0
+                        return: 6
+                    at :size_t 0U
+                    while: at < count
+                        if: text[at] = 'e' || text[at] = 'E'
+                            return: 5
+                        at := at + 1U
+                    return: 4
+                if: hex != 0
+                    return: 3
+                if: count > 1U && text[0] = '0'
+                    return: 2
+                return: 1
+            # whether the spelling is a floating number, a row from 4 to 6
+            floating:
+                kind :int Numbers\text_count_to_int\row(text count)
+                return: (cast: (int) (kind >= 4 && kind <= 6))
+        ---
+        arena_text_count_to_ref_byte:
+            arena :@KernelArena
+            const: text :@char
+            count :size_t
+            return: @byte
+            # The record of a bare number, by the row of the table — the one constructor the Reader's reading of
+            # a numeral and the fold call. The TYPE of the record says how the number is written (the row's
+            # family), the carrier only the width of the value, and the value holds the exact number itself:
+            # rows 4–6 as a sign, a coefficient of at most 64 bits and a decimal exponent («кладите их в
+            # {typeDecimal value} (или typeHex value)»; «получение цифр из таблицы имён исключены»). A spelling
+            # with a suffix is typed and stays outside the table: 0 here. 0 also where the row is 0 or 7, or no
+            # carrier holds the value exactly — nothing is rounded, the spelling stays a spelling (the record of
+            # row 7 stays the one of the reader and of the builder, quoted over the character TYPE). The caller
+            # binds the name: the written spelling at a reading, the canonical spelling of the result at a
+            # computation
+            automatic:
+                kind :int Numbers\text_count_to_int\row(text count)
+                if: kind >= 1 && kind <= 3
+                    radix :uint 0U
+                    value :ulonglong 0ULL
+                    ending :int 0
+                    if: Literal\text_count_radix_value_suffix\integer(text count @radix @value @ending) != 1
+                        return: 0
+                    # a suffix names a TYPE: typed, outside the table
+                    if: ending != 0
+                        return: 0
+                    family :@KernelLmx Types\arena_to_ref_lmx\written_decimal(arena)
+                    if: radix = 8U
+                        family := Types\arena_to_ref_lmx\octal(arena)
+                    if: radix = 16U
+                        family := Types\arena_to_ref_lmx\hex(arena)
+                    # the carrier: the first TYPE of the row that holds the value exactly (row 1 takes the signed
+                    # ranks and the unsigned long long above them; rows 2 and 3 walk the unsigned ranks of one
+                    # radix too)
+                    carrier :@KernelLmx 0
+                    if: kind = 1
+                        carrier := Static\arena_negative_magnitude_to_ref_lmx\holding(arena 0 value)
+                    else:
+                        carrier := Literal\arena_radix_value_suffix\target(arena radix value 0)
+                    if: carrier = 0
+                        return: 0
+                    plain :@byte Types\arena_type_negative_magnitude_to_ref_byte\written(arena carrier 0 value)
+                    if: plain = 0
+                        return: 0
+                    return: Literal\arena_family_type_source\record(arena family carrier (cast: (@) plain))
+                if: kind >= 4 && kind <= 6
+                    below :int 0
+                    coefficient :ulonglong 0ULL
+                    exponent :int 0
+                    if: Numbers\text_count_exact_to_int\spelling(text count @below @coefficient @exponent) = 0
+                        return: 0
+                    family :@KernelLmx Types\arena_to_ref_lmx\written_decimal(arena)
+                    if: kind = 6
+                        family := Types\arena_to_ref_lmx\hex(arena)
+                    return: Numbers\arena_family_negative_magnitude_exponent_to_ref_byte\exact(arena family below coefficient exponent)
+                # row 7, a character constant, keeps the record of the reader and of the builder as it is today
+                # (the quoted family over the character TYPE, a wide one over wchar_t): the table's row says int,
+                # and the record of the one shape is another slice's work, with its own proof
+                return: 0
+        ---
+        arena_negative_magnitude_to_ref_byte:
+            arena :@KernelArena
+            negative :int
+            magnitude :ulonglong
+            return: @byte
+            # the record of an automatic integer that a computation made (the fold's entry of the one
+            # constructor): decimal, for the canonical digits are its writing, over the first carrier of row 1
+            # that holds the value exactly; 0 where no carrier does — nothing is rounded
+            automatic:
+                carrier :@KernelLmx Static\arena_negative_magnitude_to_ref_lmx\holding(arena negative magnitude)
+                if: carrier = 0
+                    return: 0
+                plain :@byte Types\arena_type_negative_magnitude_to_ref_byte\written(arena carrier negative magnitude)
+                if: plain = 0
+                    return: 0
+                return: Literal\arena_family_type_source\record(arena Types\arena_to_ref_lmx\written_decimal(arena) carrier (cast: (@) plain))
+        ---
+        arena_family_negative_magnitude_exponent_to_ref_byte:
+            arena :@KernelArena
+            family :@KernelLmx
+            negative :int
+            magnitude :ulonglong
+            exponent :int
+            return: @byte
+            # the record of an automatic decimal that a computation or a reading made: the decimal TYPE is the
+            # carrier of the value form, and the 16 bytes of the record hold it — the sign at 0, the decimal
+            # exponent at 4, the coefficient at 8 — so the exact number is in the value, and no digits are read
+            # from a name. The TYPE of the record is the row's family over that carrier, so the record says how
+            # the number is written (decimal, hex) as well. The caller binds the name
+            exact:
+                source :@int (cast: (@int) Memory\count_size\allocate(4U sizeof(int)))
+                if: source = 0
+                    return: 0
+                source@ := negative
+                (source + 1U)@ := exponent
+                (cast: (@ulonglong) (source + 2U))@ := magnitude
+                made :@byte Literal\arena_family_type_source\record(arena family Types\arena_to_ref_lmx\written_decimal(arena) (cast: (@) source))
+                Memory\address\free(source)
+                return: made
+        ---
+        arena_record_to_int:
+            arena :@KernelArena
+            record :@byte
+            negative :@int
+            coefficient :@ulonglong
+            exponent :@int
+            return: int
+            # the value form of an exact number: 1 where the record is one and the three parts were read, 0
+            # where it is none. A record of an exact number is a literal TYPE of the decimal or of the hex
+            # family whose carrier is the decimal TYPE itself; the machine writings (a suffix, a place) have
+            # the carrier of the TYPE that holds them instead
+            exact:
+                negative@ := 0
+                coefficient@ := 0ULL
+                exponent@ := 0
+                if: record = 0
+                    return: 0
+                family :@KernelLmx Types\value_to_ref_lmx\family(record)
+                if: family != Types\arena_to_ref_lmx\written_decimal(arena) && family != Types\arena_to_ref_lmx\hex(arena)
+                    return: 0
+                if: Types\arena_record_to_ref_lmx\numeric(arena record) != Types\arena_to_ref_lmx\written_decimal(arena)
+                    return: 0
+                head :@int (cast: (@int) record)
+                negative@ := head@
+                exponent@ := (head + 1U)@
+                tail :@ulonglong (cast: (@ulonglong) (record + 2U * sizeof(int)))
+                coefficient@ := tail@
+                return: 1
+        ---
+        arena_record_buffer_count_to_int:
+            arena :@KernelArena
+            record :@byte
+            buffer :@char
+            count :size_t
+            return: int
+            # the canonical spelling of a record of an exact number: the digits of its value form; a record of
+            # the hex family spells its value as a hexadecimal floating number, so that what is printed reads
+            # back to a record of the same family. 1 with the length written, 0 where the record is none or the
+            # buffer does not hold the digits
+            name:
+                exact_negative :int 0
+                exact_coefficient :ulonglong 0ULL
+                exact_exponent :int 0
+                if: Numbers\arena_record_to_int\exact(arena record @exact_negative @exact_coefficient @exact_exponent) = 1
+                    type :@KernelLmx Records\value\type_of(record)
+                    fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                    if: fields\family = Types\arena_to_ref_lmx\hex(arena)
+                        return: Numbers\buffer_count_to_int\hexadecimal(buffer count exact_negative exact_coefficient exact_exponent)
+                    return: Numbers\buffer_count_to_int\exact(buffer count exact_negative exact_coefficient exact_exponent)
+                # an integer record of the one table or of a computation (the rows from 1 to 3; a writing with
+                # a suffix keeps a spelling and never comes here): the value in the bytes of its TYPE, and the
+                # family says how the number is written — decimal digits, an octal `0` with its digits, a
+                # hexadecimal `0x` with its digits. No leading zeros; zero is `0`, `0x0`; a minus before the
+                # digits where the value of a signed TYPE is negative. 0 where the record is no such number
+                family :@KernelLmx Types\value_to_ref_lmx\family(record)
+                if: family != Types\arena_to_ref_lmx\written_decimal(arena) && family != Types\arena_to_ref_lmx\octal(arena) && family != Types\arena_to_ref_lmx\hex(arena)
+                    return: 0
+                target :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena record)
+                if: target = 0
+                    return: 0
+                kind :@KernelLmx Types\item_to_ref_lmx\numeric(target)
+                if: kind != Types\arena_to_ref_lmx\signed_class(arena) && kind != Types\arena_to_ref_lmx\unsigned_class(arena)
+                    return: 0
+                width :size_t Types\item\bytes(target)
+                if: width = 0U || width > 8U
+                    return: 0
+                value :ulonglong 0ULL
+                at :size_t 0U
+                while: at < width
+                    value := value | (cast: (ulonglong) (record[at])) << (8U * at)
+                    at := at + 1U
+                mask :ulonglong (cast: (ulonglong) -1)
+                if: width != 8U
+                    mask := (cast: (ulonglong) -1) >> (64U - 8U * width)
+                negative :int 0
+                if: kind = Types\arena_to_ref_lmx\signed_class(arena) && (value >> (8U * width - 1U)) != 0ULL
+                    negative := 1
+                    value := ((cast: (ulonglong) 0) - value) & mask
+                place :size_t 0U
+                if: negative != 0
+                    buffer[place] := '-'
+                    place := place + 1U
+                if: family != Types\arena_to_ref_lmx\written_decimal(arena)
+                    if: family = Types\arena_to_ref_lmx\hex(arena)
+                        buffer[place] := '0'
+                        buffer[place + 1U] := 'x'
+                        place := place + 2U
+                    else:
+                        buffer[place] := '0'
+                        place := place + 1U
+                radix :ulonglong 10ULL
+                if: family = Types\arena_to_ref_lmx\octal(arena)
+                    radix := 8ULL
+                if: family = Types\arena_to_ref_lmx\hex(arena)
+                    radix := 16ULL
+                digits :@char (cast: (@char) Memory\count_size\allocate(24U 1U))
+                if: digits = 0
+                    return: 0
+                written :size_t 0U
+                left :ulonglong value
+                # zero: the decimal digits `0`, a hexadecimal `0x0`; an octal `0` is the prefix alone, no
+                # significant digits follow it. The digit stands at the end of the scratch table, where the
+                # copy of the last written digits takes it
+                if: left = 0ULL && family != Types\arena_to_ref_lmx\octal(arena)
+                    digits[24U - 1U] := '0'
+                    written := 1U
+                while: left != 0ULL
+                    digit :ulonglong left % radix
+                    if: digit < 10ULL
+                        digits[23U - written] := (cast: (char) ('0' + (cast: (int) digit)))
+                    else:
+                        # the hexadecimal digits of a canonical name are the upper-case A to F, as the
+                        # references write them and as C99 spells the number (0x1F, the x stays lower)
+                        digits[23U - written] := (cast: (char) ('A' + (cast: (int) (digit - 10ULL))))
+                    written := written + 1U
+                    left := left / radix
+                if: place + written > count
+                    Memory\address\free(digits)
+                    return: 0
+                Memory\destination_source_count\copy(buffer + place digits + (24U - written) written)
+                Memory\address\free(digits)
+                return: (cast: (int) (place + written))
+        ---
+        text_count_exact_to_int:
+            const: text :@char
+            count :size_t
+            negative :@int
+            coefficient :@ulonglong
+            exponent :@int
+            return: int
+            # the exact value of a bare number of rows 4–6, in the form: a sign, a coefficient of at most 64
+            # bits whose last digit is no zero, and a decimal exponent (the value is ± coefficient × 10 to the
+            # exponent; zero is coefficient 0 and exponent 0). A suffix is a TYPE and stays outside the table: 0.
+            # 1 where the value was read exactly, 0 where it is not one of the rows, where the coefficient does
+            # not fit 64 bits or where no exact form holds the value — nothing is rounded
+            spelling:
+                kind :int Numbers\text_count_to_int\row(text count)
+                if: kind = 6
+                    return: Numbers\text_count_exact_to_int\hexadecimal(text count negative coefficient exponent)
+                if: kind != 4 && kind != 5
+                    return: 0
+                return: Numbers\text_count_exact_to_int\decimal(text count negative coefficient exponent)
+            # a decimal fraction or exponent form, exactly: the digits with a point or an exponent, a minus
+            # before them read too, for the value form of a result that a computation made negative
+            decimal:
+                negative@ := 0
+                coefficient@ := 0ULL
+                exponent@ := 0
+                at :size_t 0U
+                below :int 0
+                if: count > 0U && text[0] = '-'
+                    below := 1
+                    at := 1U
+                if: at >= count
+                    return: 0
+                if: count - at > 1U && text[at] = '0' && (text[at + 1U] = 'x' || text[at + 1U] = 'X')
+                    return: 0
+                ending :char text[count - 1U]
+                if: ending = 'f' || ending = 'F' || ending = 'l' || ending = 'L'
+                    return: 0
+                read :ulonglong 0ULL
+                pending :int 0
+                fraction :int 0
+                seen :int 0
+                pointed :int 0
+                while: at < count && text[at] != 'e' && text[at] != 'E'
+                    shown :char text[at]
+                    at := at + 1U
+                    if: shown = '.'
+                        if: pointed != 0
+                            return: 0
+                        pointed := 1
+                        continue
+                    if: shown < '0' || shown > '9'
+                        return: 0
+                    seen := seen + 1
+                    if: pointed != 0
+                        fraction := fraction + 1
+                    if: shown = '0'
+                        if: read != 0ULL
+                            pending := pending + 1
+                        continue
+                    while: pending > 0
+                        if: read > (cast: (ulonglong) -1) / 10ULL
+                            return: 0
+                        read := read * 10ULL
+                        pending := pending - 1
+                    step :ulonglong (cast: (ulonglong) (shown - '0'))
+                    if: read > ((cast: (ulonglong) -1) - step) / 10ULL
+                        return: 0
+                    read := read * 10ULL + step
+                if: seen = 0
+                    return: 0
+                shift :int 0
+                if: at < count
+                    at := at + 1U
+                    direction :int 1
+                    if: at < count && (text[at] = '+' || text[at] = '-')
+                        if: text[at] = '-'
+                            direction := -1
+                        at := at + 1U
+                    if: at >= count || count - at > 6U
+                        return: 0
+                    while: at < count
+                        if: text[at] < '0' || text[at] > '9'
+                            return: 0
+                        shift := shift * 10 + (cast: (int) (text[at] - '0'))
+                        at := at + 1U
+                    shift := shift * direction
+                negative@ := below
+                coefficient@ := read
+                exponent@ := shift - fraction + pending
+                Numbers\value_to_int\normalized(negative coefficient exponent)
+                return: 1
+            # a hexadecimal floating number, exactly: its mantissa and its binary exponent give the decimal form
+            # where the coefficient stays within 64 bits (m × 2^E is m shifted for E above zero, and m × 5^−E ×
+            # 10^E for E below one), and 0 where it does not — the row's «ldouble where it is exact, else real
+            # (not written)» is the exact form or nothing
+            hexadecimal:
+                negative@ := 0
+                coefficient@ := 0ULL
+                exponent@ := 0
+                at :size_t 0U
+                below :int 0
+                if: count > 0U && text[0] = '-'
+                    below := 1
+                    at := 1U
+                if: count - at <= 1U || text[at] != '0' || (text[at + 1U] != 'x' && text[at + 1U] != 'X')
+                    return: 0
+                at := at + 2U
+                mantissa :ulonglong 0ULL
+                digits :size_t 0U
+                seen :int 0
+                pointed :int 0
+                while: at < count && text[at] != 'p' && text[at] != 'P'
+                    shown :char text[at]
+                    at := at + 1U
+                    if: shown = '.'
+                        if: pointed != 0
+                            return: 0
+                        pointed := 1
+                        continue
+                    digit :int Literal\character_to_int\digit(shown)
+                    if: digit < 0 || digit > 15
+                        return: 0
+                    if: digits >= 16U
+                        return: 0
+                    if: mantissa > ((cast: (ulonglong) -1) >> 4U)
+                        return: 0
+                    mantissa := (mantissa << 4U) | (cast: (ulonglong) digit)
+                    digits := digits + 1U
+                    if: pointed != 0
+                        seen := seen + 1
+                if: seen = 0 || digits = 0U
+                    return: 0
+                power :int 0 - 4 * (cast: (int) seen)
+                if: at >= count
+                    return: 0
+                at := at + 1U
+                direction :int 1
+                if: at < count && (text[at] = '+' || text[at] = '-')
+                    if: text[at] = '-'
+                        direction := -1
+                    at := at + 1U
+                if: at >= count
+                    return: 0
+                while: at < count
+                    if: text[at] < '0' || text[at] > '9'
+                        return: 0
+                    power := power + direction * (cast: (int) (text[at] - '0'))
+                    if: power > 4096 || power < -4096
+                        return: 0
+                    at := at + 1U
+                negative@ := below
+                if: power >= 0
+                    shifted :ulonglong mantissa
+                    left :int power
+                    while: left > 0
+                        if: shifted > (cast: (ulonglong) -1) / 2ULL
+                            return: 0
+                        shifted := shifted * 2ULL
+                        left := left - 1
+                    coefficient@ := shifted
+                    exponent@ := 0
+                else:
+                    scaled :ulonglong mantissa
+                    fifth :int 0 - power
+                    factor :ulonglong 1ULL
+                    while: fifth > 0
+                        if: factor > (cast: (ulonglong) -1) / 5ULL
+                            return: 0
+                        factor := factor * 5ULL
+                        fifth := fifth - 1
+                    if: scaled > (cast: (ulonglong) -1) / factor
+                        return: 0
+                    coefficient@ := scaled * factor
+                    exponent@ := power
+                Numbers\value_to_int\normalized(negative coefficient exponent)
+                return: 1
+        ---
+        value_to_int:
+            negative :@int
+            coefficient :@ulonglong
+            exponent :@int
+            return: int
+            # the coefficient without its trailing zeros, which are the exponent's; zero is coefficient 0 and
+            # exponent 0, with no sign. 0
+            normalized:
+                if: coefficient@ = 0ULL
+                    exponent@ := 0
+                    negative@ := 0
+                    return: 0
+                while: coefficient@ % 10ULL = 0ULL
+                    coefficient@ := coefficient@ / 10ULL
+                    exponent@ := exponent@ + 1
+                return: 0
+        ---
+        buffer_count_to_int:
+            buffer :@char
+            count :size_t
+            negative :int
+            coefficient :ulonglong
+            exponent :int
+            return: int
+            # the digits of an exact number in the form, its canonical decimal: the digits of the coefficient
+            # with a point where the exponent puts one (`0.3`, `12.5`, `300.0`, `0.000125`) or with an exponent
+            # where the number is very large or very small (`1e30`, `2.5e-9`), a minus before them where it is
+            # negative. The length written, or 0 where the buffer does not hold it
+            exact:
+                digits :@char (cast: (@char) Memory\count_size\allocate(24U 1U))
+                if: digits = 0
+                    return: 0
+                at :size_t 0U
+                written :size_t 0U
+                left :ulonglong coefficient
+                while: left != 0ULL
+                    digits[23U - written] := (cast: (char) ('0' + (cast: (int) (left % 10ULL))))
+                    written := written + 1U
+                    left := left / 10ULL
+                first :@char digits + (24U - written)
+                point :int (cast: (int) written) + exponent
+                if: negative != 0 && coefficient != 0ULL
+                    buffer[at] := '-'
+                    at := at + 1U
+                if: coefficient = 0ULL
+                    buffer[at] := '0'
+                    buffer[at + 1U] := '.'
+                    buffer[at + 2U] := '0'
+                    at := at + 3U
+                else:
+                    if: exponent >= 0 && point <= 21
+                        Memory\destination_source_count\copy(buffer + at first written)
+                        at := at + written
+                        zeros :int exponent
+                        while: zeros > 0
+                            buffer[at] := '0'
+                            at := at + 1U
+                            zeros := zeros - 1
+                        buffer[at] := '.'
+                        buffer[at + 1U] := '0'
+                        at := at + 2U
+                    else:
+                        if: exponent < 0 && point > 0
+                            Memory\destination_source_count\copy(buffer + at first (cast: (size_t) point))
+                            at := at + (cast: (size_t) point)
+                            buffer[at] := '.'
+                            at := at + 1U
+                            Memory\destination_source_count\copy(buffer + at first + (cast: (size_t) point) written - (cast: (size_t) point))
+                            at := at + written - (cast: (size_t) point)
+                        else:
+                            if: point <= 0 && point > -6
+                                buffer[at] := '0'
+                                buffer[at + 1U] := '.'
+                                at := at + 2U
+                                leading :int 0 - point
+                                while: leading > 0
+                                    buffer[at] := '0'
+                                    at := at + 1U
+                                    leading := leading - 1
+                                Memory\destination_source_count\copy(buffer + at first written)
+                                at := at + written
+                            else:
+                                buffer[at] := first[0]
+                                at := at + 1U
+                                if: written > 1U
+                                    buffer[at] := '.'
+                                    at := at + 1U
+                                    Memory\destination_source_count\copy(buffer + at first + 1U written - 1U)
+                                    at := at + written - 1U
+                                buffer[at] := 'e'
+                                at := at + 1U
+                                ten :int point - 1
+                                if: ten < 0
+                                    buffer[at] := '-'
+                                    at := at + 1U
+                                    ten := 0 - ten
+                                tail :size_t 0U
+                                reversed :ulonglong (cast: (ulonglong) ten)
+                                while: reversed != 0ULL
+                                    digits[tail] := (cast: (char) ('0' + (cast: (int) (reversed % 10ULL))))
+                                    tail := tail + 1U
+                                    reversed := reversed / 10ULL
+                                while: tail != 0U
+                                    tail := tail - 1U
+                                    buffer[at] := digits[tail]
+                                    at := at + 1U
+                Memory\address\free(digits)
+                if: at > count
+                    return: 0
+                return: (cast: (int) at)
+            # the canonical hexadecimal floating spelling of a dyadic value in the form: `0x`, the mantissa in
+            # hex and `p` with its power of two, so that what is printed reads back to a record of the same
+            # family. 0 where the value is no dyadic number of a 64-bit mantissa — the decimal digits spell it
+            # then, and the family changes on the read back
+            hexadecimal:
+                mantissa :ulonglong coefficient
+                power :int exponent
+                steps :int 0
+                scale :ulonglong 1ULL
+                if: coefficient != 0ULL
+                    if: exponent >= 0
+                        steps := exponent
+                        while: steps > 0 && scale <= ((cast: (ulonglong) -1) / 5ULL)
+                            scale := scale * 5ULL
+                            steps := steps - 1
+                        if: steps != 0 || coefficient > ((cast: (ulonglong) -1) / scale)
+                            return: 0
+                        mantissa := coefficient * scale
+                    else:
+                        steps := 0 - exponent
+                        while: steps > 0
+                            if: mantissa % 5ULL != 0ULL
+                                return: 0
+                            mantissa := mantissa / 5ULL
+                            steps := steps - 1
+                    # the least mantissa: the factors of two join the power
+                    while: mantissa % 2ULL = 0ULL && mantissa != 0ULL
+                        mantissa := mantissa / 2ULL
+                        power := power + 1
+                at :size_t 0U
+                if: negative != 0 && coefficient != 0ULL
+                    buffer[at] := '-'
+                    at := at + 1U
+                buffer[at] := '0'
+                buffer[at + 1U] := 'x'
+                at := at + 2U
+                if: mantissa = 0ULL
+                    buffer[at] := '0'
+                    at := at + 1U
+                else:
+                    place :size_t 16U
+                    while: mantissa != 0ULL
+                        place := place - 1U
+                        glyph :size_t (cast: (size_t) (mantissa % 16ULL))
+                        if: glyph < 10U
+                            glyph := glyph + (cast: (size_t) '0')
+                        else:
+                            # the same upper-case A to F as the integer hexadecimal names above
+                            glyph := glyph + ((cast: (size_t) 'A') - 10U)
+                        buffer[at + place] := (cast: (char) glyph)
+                        mantissa := mantissa / 16ULL
+                    Memory\destination_source_count\copy(buffer + at buffer + at + place 16U - place)
+                    at := at + 16U - place
+                buffer[at] := 'p'
+                at := at + 1U
+                shown :int power
+                if: shown < 0
+                    buffer[at] := '-'
+                    at := at + 1U
+                    shown := 0 - shown
+                tens :size_t 1U
+                while: (cast: (ulonglong) shown) / (tens * 10ULL) != 0ULL
+                    tens := tens * 10ULL
+                while: tens != 0ULL
+                    buffer[at] := (cast: (char) ('0' + (cast: (int) (((cast: (ulonglong) shown) / tens) % 10ULL))))
+                    at := at + 1U
+                    tens := tens / 10ULL
+                if: at > count
+                    return: 0
+                return: (cast: (int) at)
+        ---
+        buffer_count_value_to_int:
+            buffer :@char
+            count :size_t
+            value :ldouble
+            return: int
+            # the fewest digits that read back as the machine value of ldouble, the rule the printer writes its floating records by
+            # (Printer\state_place_type_hex\floating). The length written, or 0 where the buffer does not hold it
+            machine:
+                return: Numbers\buffer_count_bits_value_to_int\shortest(buffer count Memory\ldouble_format\digits() value)
+        ---
+        # THE DIGITS OF A FLOATING VALUE, by integer arithmetic alone: no printf and no parse of the machine that writes, so one value is
+        # written the same on every machine (fable_pc, 22 December 2026). A number is taken apart into sign, mantissa and power of
+        # two; the exact decimal of the value and of the two middles to its neighbours are whole numbers in limbs of nine digits.
+        limbs_count_factor_to_size_t:
+            limbs :@uint
+            count :size_t
+            factor :ulonglong
+            return: size_t
+            # limbs times factor (at most 2^31); the new count
+            multiply:
+                carry :ulonglong 0ULL
+                i :size_t 0U
+                while: i < count
+                    product :ulonglong (cast: (ulonglong) limbs[i]) * factor + carry
+                    limbs[i] := (cast: (uint) (product % 1000000000ULL))
+                    carry := product / 1000000000ULL
+                    i := i + 1U
+                length :size_t count
+                while: carry != 0ULL
+                    limbs[length] := (cast: (uint) (carry % 1000000000ULL))
+                    carry := carry / 1000000000ULL
+                    length := length + 1U
+                return: length
+        ---
+        limbs_count_value_to_size_t:
+            limbs :@uint
+            count :size_t
+            value :ulonglong
+            return: size_t
+            # the limbs of value; the count
+            take:
+                length :size_t 0U
+                rest :ulonglong value
+                while: rest != 0ULL
+                    limbs[length] := (cast: (uint) (rest % 1000000000ULL))
+                    rest := rest / 1000000000ULL
+                    length := length + 1U
+                return: length
+            # limbs plus value (below 1000000000); the new count
+            add:
+                carry :ulonglong value
+                i :size_t 0U
+                while: carry != 0ULL && i < count
+                    sum :ulonglong (cast: (ulonglong) limbs[i]) + carry
+                    limbs[i] := (cast: (uint) (sum % 1000000000ULL))
+                    carry := sum / 1000000000ULL
+                    i := i + 1U
+                length :size_t count
+                if: carry != 0ULL
+                    limbs[length] := (cast: (uint) carry)
+                    length := length + 1U
+                return: length
+            # limbs minus value (value at most limbs, below 1000000000); the new count
+            subtract:
+                borrow :ulonglong value
+                i :size_t 0U
+                while: borrow != 0ULL && i < count
+                    held :ulonglong (cast: (ulonglong) limbs[i])
+                    if: held >= borrow
+                        limbs[i] := (cast: (uint) (held - borrow))
+                        borrow := 0ULL
+                    else:
+                        limbs[i] := (cast: (uint) (held + 1000000000ULL - borrow))
+                        borrow := 1ULL
+                    i := i + 1U
+                length :size_t count
+                while: length != 0U && limbs[length - 1U] = 0U
+                    length := length - 1U
+                return: length
+        ---
+        limbs_count_text_to_size_t:
+            limbs :@uint
+            count :size_t
+            text :@char
+            return: size_t
+            # the decimal digits of the whole number, the highest first; their count
+            written:
+                length :size_t 0U
+                i :size_t count
+                while: i != 0U
+                    i := i - 1U
+                    part :ulonglong (cast: (ulonglong) limbs[i])
+                    unit :ulonglong 100000000ULL
+                    while: unit != 0ULL
+                        digit :ulonglong (part / unit) % 10ULL
+                        if: length != 0U || digit != 0ULL
+                            text[length] := (cast: (char) (48 + (cast: (int) digit)))
+                            length := length + 1U
+                        unit := unit / 10ULL
+                return: length
+        ---
+        text_length_text_length_to_int:
+            left :@char
+            left_length :size_t
+            right :@char
+            right_length :size_t
+            return: int
+            # -1, 0 or 1 as the whole number of left digits is below, at or above that of right (no leading zeros)
+            compare:
+                if: left_length != right_length
+                    if: left_length < right_length
+                        return: -1
+                    return: 1
+                i :size_t 0U
+                while: i < left_length
+                    if: left[i] != right[i]
+                        if: left[i] < right[i]
+                            return: -1
+                        return: 1
+                    i := i + 1U
+                return: 0
+        ---
+        value_mantissa_power_to_int:
+            value :ldouble
+            mantissa :@ulonglong
+            power :@int
+            return: int
+            # value = sign * mantissa * 2^power: 0 written and positive, 1 written and negative, 2 an infinity, 3 no number
+            taken:
+                held :ldouble value
+                bytes :@uchar (cast: (@uchar) @held)
+                low :ulonglong 0ULL
+                i :size_t 8U
+                while: i != 0U
+                    i := i - 1U
+                    low := (low << 8U) | (cast: (ulonglong) bytes[i])
+                if: sizeof(ldouble) > 8U
+                    # the x87 extended format: 64 bits of mantissa with its first bit, 15 bits of exponent and the sign
+                    top :int (cast: (int) bytes[8]) + 256 * (cast: (int) bytes[9])
+                    field :int top & 32767
+                    sign :int top >> 15
+                    if: field = 32767
+                        if: low << 1U != 0ULL
+                            return: 3
+                        mantissa@ := 0ULL
+                        return: 2 + 2 * sign
+                    if: field = 0
+                        field := 1
+                    mantissa@ := low
+                    power@ := field - 16446
+                    return: sign
+                # ldouble is double
+                field_double :int (cast: (int) ((low >> 52U) & 2047ULL))
+                sign_double :int (cast: (int) (low >> 63U))
+                fraction :ulonglong low & 4503599627370495ULL
+                if: field_double = 2047
+                    if: fraction != 0ULL
+                        return: 3
+                    return: 2 + 2 * sign_double
+                if: field_double = 0
+                    mantissa@ := fraction
+                    power@ := -1074
+                    return: sign_double
+                mantissa@ := fraction | 4503599627370496ULL
+                power@ := field_double - 1075
+                return: sign_double
+        ---
+        buffer_count_bits_value_to_int:
+            buffer :@char
+            count :size_t
+            bits :int
+            value :ldouble
+            return: int
+            # the fewest digits that read back as value at a mantissa of `bits` bits (24, 53 or 64), in the form of C's %g at that
+            # number of digits; the length written, or 0 where the buffer does not hold it or memory is out
+            shortest:
+                mantissa :ulonglong 0ULL
+                power :int 0
+                kind :int Numbers\value_mantissa_power_to_int\taken(value @mantissa @power)
+                if: count < 48U
+                    return: 0
+                if: kind = 3
+                    buffer[0] := 'n'
+                    buffer[1] := 'a'
+                    buffer[2] := 'n'
+                    buffer[3] := 0
+                    return: 3
+                out :size_t 0U
+                if: (kind & 1) != 0 || kind = 4
+                    buffer[0] := '-'
+                    out := 1U
+                if: kind = 2 || kind = 4
+                    buffer[out] := 'i'
+                    buffer[out + 1U] := 'n'
+                    buffer[out + 2U] := 'f'
+                    buffer[out + 3U] := 0
+                    return: (cast: (int) out) + 3
+                if: mantissa = 0ULL
+                    buffer[out] := '0'
+                    buffer[out + 1U] := 0
+                    return: (cast: (int) out) + 1
+                lowest :int -16445
+                if: bits = 24
+                    lowest := -149
+                if: bits = 53
+                    lowest := -1074
+                # the mantissa at its width: the step to the neighbour is then one unit of the last place
+                first :ulonglong 1ULL << (cast: (uint) (bits - 1))
+                # a subnormal value comes normalized from the wider format: its power goes back up to the lowest of the width first
+                while: (power < lowest || (mantissa >> (cast: (uint) (bits - 1))) > 1ULL) && (mantissa & 1ULL) = 0ULL
+                    mantissa := mantissa >> 1U
+                    power := power + 1
+                while: mantissa < first && power > lowest
+                    mantissa := mantissa << 1U
+                    power := power - 1
+                even :int ((mantissa & 1ULL) = 0ULL)
+                # below a power of two the neighbour is half as far
+                near_below :int (mantissa = first && power > lowest)
+                # the tables follow from the exponent: the whole numbers below are the mantissa times four (and two more or less) times
+                # 5 to the -(power - 2) or 2 to the (power - 2), at most 20 figures of the mantissa and 0.7 of a figure for every
+                # power of two, so fewer than |power - 2| / 12 + 8 limbs of nine figures, and nine figures a limb
+                reach :int power - 2
+                if: reach < 0
+                    reach := 0 - reach
+                limbs :size_t (cast: (size_t) (reach / 12)) + 8U
+                size :size_t limbs * 9U + 2U
+                @uint: whole := (cast: (@uint) Memory\count_size\allocate(limbs sizeof(uint))), below := (cast: (@uint) Memory\count_size\allocate(limbs sizeof(uint))), above := (cast: (@uint) Memory\count_size\allocate(limbs sizeof(uint)))
+                @char: digits := (cast: (@char) Memory\count_size\allocate(size 1U)), low_digits := (cast: (@char) Memory\count_size\allocate(size 1U)), high_digits := (cast: (@char) Memory\count_size\allocate(size 1U)), round := (cast: (@char) Memory\count_size\allocate(size 1U))
+                answer :int 0
+                if: whole != 0 && below != 0 && above != 0 && digits != 0 && low_digits != 0 && high_digits != 0 && round != 0
+                    size_t: whole_count := Numbers\limbs_count_value_to_size_t\take(whole 0U mantissa), below_count := 0U, above_count := 0U
+                    whole_count := Numbers\limbs_count_factor_to_size_t\multiply(whole whole_count 4ULL)
+                    below_count := Numbers\limbs_count_value_to_size_t\take(below 0U mantissa)
+                    below_count := Numbers\limbs_count_factor_to_size_t\multiply(below below_count 4ULL)
+                    if: near_below != 0
+                        below_count := Numbers\limbs_count_value_to_size_t\subtract(below below_count 1ULL)
+                    else:
+                        below_count := Numbers\limbs_count_value_to_size_t\subtract(below below_count 2ULL)
+                    above_count := Numbers\limbs_count_value_to_size_t\take(above 0U mantissa)
+                    above_count := Numbers\limbs_count_factor_to_size_t\multiply(above above_count 4ULL)
+                    above_count := Numbers\limbs_count_value_to_size_t\add(above above_count 2ULL)
+                    # to whole numbers of one decimal exponent
+                    binary :int power - 2
+                    scale :int 0
+                    ulonglong: factor := 536870912ULL, one := 2ULL
+                    step :int 29
+                    turns :int binary
+                    if: binary < 0
+                        factor := 1220703125ULL
+                        one := 5ULL
+                        step := 13
+                        turns := 0 - binary
+                        scale := binary
+                    while: turns > 0
+                        by :ulonglong factor
+                        if: turns < step
+                            by := 1ULL
+                            k :int 0
+                            while: k < turns
+                                by := by * one
+                                k := k + 1
+                        whole_count := Numbers\limbs_count_factor_to_size_t\multiply(whole whole_count by)
+                        below_count := Numbers\limbs_count_factor_to_size_t\multiply(below below_count by)
+                        above_count := Numbers\limbs_count_factor_to_size_t\multiply(above above_count by)
+                        turns := turns - step
+                    length :size_t Numbers\limbs_count_text_to_size_t\written(whole whole_count digits)
+                    low_length :size_t Numbers\limbs_count_text_to_size_t\written(below below_count low_digits)
+                    high_length :size_t Numbers\limbs_count_text_to_size_t\written(above above_count high_digits)
+                    places :int 1
+                    while: places <= 40 && answer = 0
+                        size_t: kept := (cast: (size_t) places), full := length, i := 0U
+                        if: kept > length
+                            kept := length
+                        Memory\destination_source_count\copy(round digits kept)
+                        # to even where the rest is a half
+                        up :int 0
+                        if: kept < length
+                            next :int (cast: (int) digits[kept]) - 48
+                            if: next > 5
+                                up := 1
+                            if: next = 5
+                                tail :size_t kept + 1U
+                                while: tail < length && digits[tail] = '0'
+                                    tail := tail + 1U
+                                if: tail < length || (((cast: (int) digits[kept - 1U]) - 48) & 1) != 0
+                                    up := 1
+                        lead :int (cast: (int) length) + scale - 1
+                        if: up != 0
+                            i := kept
+                            while: i != 0U && round[i - 1U] = '9'
+                                round[i - 1U] := '0'
+                                i := i - 1U
+                            if: i = 0U
+                                round[0] := '1'
+                                lead := lead + 1
+                                full := length + 1U
+                            else:
+                                round[i - 1U] := (cast: (char) ((cast: (int) round[i - 1U]) + 1))
+                        i := kept
+                        while: i < full
+                            round[i] := '0'
+                            i := i + 1U
+                        lower :int Numbers\text_length_text_length_to_int\compare(round full low_digits low_length)
+                        upper :int Numbers\text_length_text_length_to_int\compare(round full high_digits high_length)
+                        if: (lower > 0 || (lower = 0 && even != 0)) && (upper < 0 || (upper = 0 && even != 0))
+                            answer := Numbers\buffer_count_digits_to_int\general(buffer out round kept places lead)
+                        places := places + 1
+                Memory\address\free(whole)
+                Memory\address\free(below)
+                Memory\address\free(above)
+                Memory\address\free(digits)
+                Memory\address\free(low_digits)
+                Memory\address\free(high_digits)
+                Memory\address\free(round)
+                return: answer
+        ---
+        buffer_count_digits_to_int:
+            buffer :@char
+            count :size_t
+            digits :@char
+            length :size_t
+            places :int
+            lead :int
+            return: int
+            # C's %g of the digits, whose first stands at 10^lead, at `places` significant digits, after the count bytes already
+            # written; trailing zeros are left out. The length of the whole
+            general:
+                size_t: out := count, kept := length
+                while: kept > 1U && digits[kept - 1U] = '0'
+                    kept := kept - 1U
+                i :size_t 0U
+                if: lead < -4 || lead >= places
+                    buffer[out] := digits[0]
+                    out := out + 1U
+                    if: kept > 1U
+                        buffer[out] := '.'
+                        out := out + 1U
+                        i := 1U
+                        while: i < kept
+                            buffer[out] := digits[i]
+                            out := out + 1U
+                            i := i + 1U
+                    buffer[out] := 'e'
+                    out := out + 1U
+                    exponent :int lead
+                    buffer[out] := '+'
+                    if: exponent < 0
+                        buffer[out] := '-'
+                        exponent := 0 - exponent
+                    out := out + 1U
+                    unit :int 10
+                    while: exponent / unit >= 10
+                        unit := unit * 10
+                    while: unit != 0
+                        buffer[out] := (cast: (char) (48 + (exponent / unit) % 10))
+                        out := out + 1U
+                        unit := unit / 10
+                else:
+                    if: lead >= 0
+                        while: i <= (cast: (size_t) lead)
+                            if: i < kept
+                                buffer[out] := digits[i]
+                            else:
+                                buffer[out] := '0'
+                            out := out + 1U
+                            i := i + 1U
+                        if: i < kept
+                            buffer[out] := '.'
+                            out := out + 1U
+                            while: i < kept
+                                buffer[out] := digits[i]
+                                out := out + 1U
+                                i := i + 1U
+                    else:
+                        buffer[out] := '0'
+                        buffer[out + 1U] := '.'
+                        out := out + 2U
+                        zeros :int lead + 1
+                        while: zeros < 0
+                            buffer[out] := '0'
+                            out := out + 1U
+                            zeros := zeros + 1
+                        while: i < kept
+                            buffer[out] := digits[i]
+                            out := out + 1U
+                            i := i + 1U
+                buffer[out] := 0
+                return: (cast: (int) out)
+        ---
+        buffer_value_to_int:
+            buffer :@char
+            value :ldouble
+            return: int
+            # the hexadecimal form of value as C's %La writes it for the x87 format: the four highest bits of 64, a point, the rest
+            # without trailing zeros, and the power of two of the first digit's last bit; at least 40 bytes of buffer
+            hexadecimal:
+                mantissa :ulonglong 0ULL
+                power :int 0
+                kind :int Numbers\value_mantissa_power_to_int\taken(value @mantissa @power)
+                if: kind >= 2
+                    return: Numbers\buffer_count_bits_value_to_int\shortest(buffer 64U 64 value)
+                out :size_t 0U
+                if: kind = 1
+                    buffer[0] := '-'
+                    out := 1U
+                buffer[out] := '0'
+                buffer[out + 1U] := 'x'
+                out := out + 2U
+                exponent :int 0
+                if: mantissa != 0ULL
+                    while: (mantissa >> 63U) = 0ULL && power > -16445
+                        mantissa := mantissa << 1U
+                        power := power - 1
+                    exponent := power + 60
+                @char: hex := "0123456789abcdef"
+                buffer[out] := hex[(cast: (size_t) (mantissa >> 60U))]
+                out := out + 1U
+                rest :ulonglong mantissa << 4U
+                if: rest != 0ULL
+                    buffer[out] := '.'
+                    out := out + 1U
+                    while: rest != 0ULL
+                        buffer[out] := hex[(cast: (size_t) (rest >> 60U))]
+                        out := out + 1U
+                        rest := rest << 4U
+                buffer[out] := 'p'
+                out := out + 1U
+                buffer[out] := '+'
+                if: exponent < 0
+                    buffer[out] := '-'
+                    exponent := 0 - exponent
+                out := out + 1U
+                unit :int 1
+                while: exponent / unit >= 10
+                    unit := unit * 10
+                while: unit != 0
+                    buffer[out] := (cast: (char) (48 + (exponent / unit) % 10))
+                    out := out + 1U
+                    unit := unit / 10
+                buffer[out] := 0
+                return: (cast: (int) out)
+        ---
+        arena_type_negative_coefficient_exponent_to_int:
+            arena :@KernelArena
+            type :@KernelLmx
+            negative :int
+            coefficient :ulonglong
+            exponent :int
+            value :@ldouble
+            return: int
+            # an exact number converted at the precision of the place that asks: the digits of the form read
+            # with the precision of the place — one rounding, the same on every host (the declared-place rule).
+            # 1 where the value was read, 0 where the place is no machine floating TYPE or the value does not
+            # fit it
+            place:
+                value@ := 0
+                precision :int 2
+                kind :@KernelLmx Types\item_to_ref_lmx\numeric(type)
+                if: kind = 0 || kind != Types\arena_to_ref_lmx\floating_class(arena)
+                    return: 0
+                width :size_t Types\item\bytes(type)
+                if: width = sizeof(float)
+                    precision := 0
+                if: width = sizeof(double)
+                    precision := 1
+                buffer :@char (cast: (@char) Memory\count_size\allocate(96U 1U))
+                if: buffer = 0
+                    return: 0
+                length :int Numbers\buffer_count_to_int\exact(buffer 96U negative coefficient exponent)
+                read :int 0
+                if: length != 0
+                    read := Literal\text_count_precision_value\floating(buffer (cast: (size_t) length) precision value)
+                Memory\address\free(buffer)
+                if: read != 1
+                    return: 0
+                # the digits carry the sign already (buffer_count_to_int\exact writes a minus where the
+                # number is negative): nothing negates here again, or a negative exact number would land
+                # in the place as its magnitude (`y :double -2.0` would hold 2.0 — the round-trip of the
+                # printer's literals showed it, 20 December)
+                return: 1
+    end: Numbers

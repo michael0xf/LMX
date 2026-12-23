@@ -89,15 +89,15 @@ The first has no initial address. The second has an explicit null address. The t
 An **Array descriptor** describes an instance and its storage. It appears under ordinary place filling; a supplied actual skips its own default, and a computed type is evaluated in the current frame. A missing required value source is an error. An explicitly empty Array is a value with a descriptor. [Array storage](LMX_semantics.en.md#arrays).
 
 <a id="links-and-arrays"></a>
-### 1.3 Structures, links and element storage
+### 1.3 Structures, pointers to them and element storage
 
-Every LMX Structure is represented by an Array; the type `lmx` is a link to that Array. Its value is that Structure's address. Suppose Model names an existing Structure:
+Every LMX Structure is represented by an Array; the type `lmx` means a pointer to any Structure. Its value is that Structure's address. Suppose Model names an existing Structure:
 
 ```lmx
-link :lmx @Model
+ptr :lmx @Model
 ```
 
-link stores Model's address; its parent, length and storage belong to one shared target. §6.1 explains how lmx differs from an ordinary pointer.
+ptr stores Model's address. The parent, length and storage it reaches are Model's own: nothing is copied. §6.1 explains the address of a variable and the address of a Structure.
 
 Ordinary Arrays store their declared elements directly:
 
@@ -105,12 +105,12 @@ Ordinary Arrays store their declared elements directly:
 | --- | --- |
 | `[]int` | Values of type int |
 | `[]@` | Raw void-pointer addresses |
-| `[]lmx` | lmx link values |
+| `[]lmx` | Pointers to Structures |
 | `[]` without an element type | Storage with implied element size `sizeof(unsigned char)`, one C byte |
 
 Arbitrary flat data can be copied into untyped `[]` bytewise. Its storage unit is one C byte. Length and allocation follow the ordinary Array rules.
 
-Where an array of addresses `[]@` is required, an lmx reference can provide its Structure's storage. This compatibility is directional: an arbitrary `[]@` does not by itself guarantee the layout of an lmx Structure. The use of lmx in expressions follows after the source forms.
+Where an array of addresses `[]@` is required, a value of type `lmx` can provide its Structure's storage. This compatibility is directional: an arbitrary `[]@` does not by itself guarantee the layout of an lmx Structure. The use of lmx in expressions follows after the source forms.
 
 <a id="guide-forms"></a>
 <a id="source-and-execution"></a>
@@ -436,7 +436,7 @@ The first `state()` calls `closed` and the second calls `opened`. Target selecti
 
 Here `state` is a CODE local. Assignment changes it in the current frame. If the parent structure publishes a single field `state :@ @closed` or `state :lmx @closed`, its explicit graph path is `\state`. A type-group head belongs on the path only for a grouped declaration. A graph write leaves the value already received by a frame variable of the same name unchanged.
 
-For an ordinary pointer, `@state` addresses the pointer’s own place. For an `lmx` link, `@` addresses the target structure. Taking an address does not extend its lifetime.
+For a pointer variable, `@state` is the address of the variable's own place, whatever its type, `lmx` included. For a link, the mention of a Structure by its name, `@Struct` is the address of the Structure. Taking an address does not extend a lifetime.
 
 <a id="argument-sequences"></a>
 <a id="whole-arguments"></a>
@@ -916,7 +916,7 @@ For a typed pointer, `satisfies` checks address 16384 and the type of the value 
 
 The right side is obtained once. If `satisfies` rejects the address, assignment fails; it does not attempt to write a value through that address. To write a scalar target, explicitly select its dereferenced place. An Array right side through a pointer-to-Array instead copies elements into that existing target's storage under the Array assignment contract.
 
-Variables follow one address-taking rule: `@link` and `@p` denote their respective variable places. `@Struct` denotes a directly named Structure itself. Postfix `@` dereferences: `@link@` returns link’s value and `@p@` returns p’s value. An already prepared pointer is passed by value under the ordinary contract.
+Variables follow one address-taking rule: `@ptr`, where `ptr :lmx @Struct`, and `@p` denote their respective variable places. `@Struct` denotes a directly named Structure itself. Postfix `@` dereferences: `@ptr@` returns ptr’s value and `@p@` returns p’s value. An already prepared pointer is passed by value under the ordinary contract.
 
 For a graph field `x :int 1` write `@(\x)` for its address. In a declaration `ptr :@` introduces a pointer variable. In an expression `@(expression)` can give the address of a computed result.
 
@@ -1092,7 +1092,7 @@ The header of an Array or lmx Structure contains **parent**, its parent; **lengt
 
 All five no-argument forms select the current call’s DATA, including inside control bodies. To query CODE, supply it explicitly. These queries neither compile nor invoke native code.
 
-`D\length` selects the user field named length in D, while `length()` returns the current DATA’s element count. All lmx links to one Structure refer to its same header.
+`D\length` selects the user field named length in D, while `length()` returns the current DATA’s element count. All pointers of type `lmx` to one Structure point to the same header.
 
 <a id="get-descriptor"></a>
 For an Array or Structure S, `sys.descriptor(S)` returns a Structure containing the addresses of parent, length and storage, in that order. Omitting S selects current DATA. These are the actual header fields’ addresses, through which their values can be read or changed. [Full contract](LMX_semantics.en.md#get-descriptor)

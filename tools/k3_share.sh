@@ -29,7 +29,7 @@ done
 H=$(git rev-parse HEAD)
 git diff --name-only HEAD | sort > "$T.here"
 # a file changed here AND on main keeps its form of the disk: a later commit of it would take the others' new lines out
-git diff --name-only --no-renames "$H" "$C" | sort | comm -12 - "$T.here" > "$T.both"
+git diff --name-only --no-renames "$H" "$C" | sort | comm -12 - "$T.here" | grep -v "^$D/" > "$T.both"
 [ -s "$T.both" ] && { echo "CHANGED HERE AND ON MAIN, merge before you commit them:"; sed 's/^/  /' "$T.both"; }
 git diff --name-only --no-renames "$H" "$C" | sort | comm -23 - "$T.here" > "$T.take"
 g reset -q --mixed "$C"

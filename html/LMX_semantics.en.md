@@ -94,7 +94,7 @@ A **primitive** is a direct value such as an integer, a floating-point number or
 
 A **place** is a storage cell for a value. A type description specifies the expected properties, such as an Array’s element type and dimensions or a method’s inputs and result. **`satisfies`** checks compatibility. **Consumer** is the expression using the supplied fields; those are the fields checked. The conversion table determines primitive compatibility. A **signature** specifies input and result types in order. The full algorithm is described under [`satisfies`](#admission).
 
-A reference keeps the identity of its target. The special **lmx link** refers to the Array representing a Structure. In an evaluated expression, its contents are grouped within their own region; the receiving method obtains a value or reads fields under its contract. An ordinary **pointer** has separate target-passing and assignment rules. `@link` explicitly produces the ordinary target pointer. The full [link and pointer rules](#lmx-link) follow after calls.
+A reference keeps the identity of its target. A **link** is a mention of a Structure by its name, the atom `Struct` in the text; it has no cell of its own. In an evaluated expression the contents of the Structure are grouped within their own region; the receiving method obtains a value or reads fields under its contract. `@Struct` is the address of the Structure. A variable of type **`lmx`** is a typed pointer to any Structure, `ptr :lmx @Struct`, and not a link: it has a place of its own, and `@ptr` is the address of that place. The full [rules for links and pointers](#lmx-link) follow after calls.
 
 ### 2.1. Values and type descriptions
 
@@ -1461,7 +1461,7 @@ DATA comes from the parent of the selected method. A named signature maps public
 test: op @checkIncrement
 ```
 
-Here `op` is associated with the checking Structure `checkIncrement`. After checking used fields, `satisfies` passes the candidate to that Structure. An entire Structure is passed by the pointer `@link`; the checking method receives an ordinary argument under its contract.
+Here `op` is associated with the checking Structure `checkIncrement`. After checking used fields, `satisfies` passes the candidate to that Structure. An entire Structure is passed by its address, `@Struct`; the checking method receives an ordinary argument under its contract.
 
 `test` belongs to Consumer, or to `requirement` when Consumer is omitted. Multiple tests run in order. The first 0 stops the check; success requires every test to return 1. Expected failures use `catch`; an uncaught failure does not become a successful check. The checking method must also have access to the fields it uses.
 
@@ -1797,22 +1797,27 @@ A value and the place holding it are different objects of an operation. Reading 
 
 Prefix `@` takes the selected place address of a variable of any pointer type, including `lmx`. For a directly named Structure, `@Struct` gives the Structure’s address. Adjacent postfix `@` dereferences, so `@ptr@` gives ptr’s value and `@int_value@` gives int_value’s value. Address taking binds before dereferencing, which binds before a `\` transition.
 
-### 11.1. The `lmx` link
+### 11.1. A link and a pointer of type `lmx`
 
-The type `lmx` is a link to the Array that represents an LMX Structure. It is distinct both from that Array and from an ordinary pointer type. In its `{type value}` record, `type` refers to the `lmx` description and `value` contains the target address. Copying an admitted link copies that address and preserves the target's parent. It creates neither another target header nor an extra level of indirection. `x :lmx @S` is checked link initialization, not a general cast from any address.
+A **link** is a mention of a Structure in the text: its name, the atom `Struct`. A link has no cell of its own. So `@Struct` is the address of the Structure itself.
+
+A variable of type `lmx` is a typed pointer, not a link: `ptr :lmx @Struct`. It has a place of its own: `@ptr` is the address of that place, and `@ptr@` is the value kept there, the address of `Struct`.
+
+The type `lmx` means a pointer to any Structure. It is written without `@` because `@` cannot say this: `@Point` points only to a `Point`, and a single `@` is a void pointer.
+
+In the `{type value}` record of such a variable, `type` refers to the `lmx` description and `value` holds the target address. Copying the value copies that address and keeps the target's parent; no second header of the target and no extra level of indirection appear. `x :lmx @S` is a checked initialization of the pointer, not a general cast from any address.
 
 The distinction matters when passing a structure to an expression:
 
 | Form | Meaning |
 | --- | --- |
-| Bare `link`, or an expression returning `lmx` | An operator follows its template; the linked Array's contents are grouped within their own region, with the ordinary simplification of single-element Expression wrappers. |
-| `@link` | The link variable’s place address, with no special lmx exception. |
-| `@Struct` | The directly named Structure’s address. |
-| `@p`, where `p` is an ordinary pointer variable | The address of `p`'s selected pointer cell. |
+| A link (the bare `Struct`), or an expression returning `lmx` | An operator follows its template; the Structure's contents are grouped within their own region, with the ordinary simplification of single-element Expression wrappers. |
+| `@Struct` | The address of the directly named Structure. |
+| `@ptr`, for a pointer variable of any type, `lmx` included | The address of the variable's place. |
 
-The link value and its place address are distinct. A directly supplied pointer retains its value; `@link` passes the place address, and `@link@` returns the link stored there. `p := link` consumes its right side under the ordinary contract; adding `@` does not silently replace the value’s meaning.
+The value of a variable and the address of its place are distinct. A directly supplied pointer retains its value; `@ptr` passes the place address, and `@ptr@` returns the pointer stored there. `p := ptr` consumes its right side under the ordinary contract; adding `@` does not silently replace the value’s meaning.
 
-A bare visible Structure name denotes an `lmx` link; obtaining it does not invoke the Structure. In DATA, `S: Other` retains the reference to `Other` with its original parent. A whole-object consumer can follow it according to its own contract. Named and anonymous groups are LMX Arrays. During evaluation, the grouper removes single-element Expression wrappers while retaining an empty or multi-field group as one occurrence. Adjacent expressions do not join, and the link's target and source graph stay unchanged. In every evaluated expression, a bare name of a declared Structure stands for the group of its contents, and a member that is again a bare name of a declared Structure is expanded in turn.
+A bare visible name of a Structure is a link; obtaining it does not invoke the Structure. In DATA, `S: Other` retains the reference to `Other` with its original parent. A whole-object consumer can follow it according to its own contract. Named and anonymous groups are LMX Arrays. During evaluation, the grouper removes single-element Expression wrappers while retaining an empty or multi-field group as one occurrence. Adjacent expressions do not join, and the link's target and source graph stay unchanged. In every evaluated expression, a bare name of a declared Structure stands for the group of its contents, and a member that is again a bare name of a declared Structure is expanded in turn.
 
 Pointer depth counts successive pointer levels; Array rank counts its axes. A pointer to a pointer has depth two. A matrix has rank two whether it is accessed directly or through a pointer. These counts describe different relationships.
 
@@ -1831,8 +1836,8 @@ An assignment first resolves its destination and obtains the required right-hand
 
 | Destination and right-hand side | Effect |
 | --- | --- |
-| Ordinary pointer place and ordinary pointer value, including `@link` | Store the admitted address in the pointer place. |
-| Ordinary pointer place and a number | Check the number as an address candidate for the receiving pointer type. |
+| Pointer place and pointer value, including `@Struct` | Store the admitted address in the pointer place. |
+| Pointer place and a number | Check the number as an address candidate for the receiving pointer type. |
 | Pointer to Array and Array value | Copy elements into the target Array's existing storage. |
 | Array place and Array value | Copy elements into its existing storage. Preserve its descriptor, parent, TypeRef, length, and storage pointer. |
 
@@ -1900,7 +1905,7 @@ An Array has a stable descriptor and separate element storage. Its type specifie
 
 An Array has a stable instance descriptor with `parent`, `length`, and `storage`. Its elements occupy one contiguous block. A rectangular multidimensional Array does not allocate a separate graph object for each row. For shape `[d0, …, dN−1]`, its total length is the product of the extents, with the last index varying fastest.
 
-An ordinary `[]T` stores values of T directly. `[]@` instead stores raw void-pointer addresses; those addresses do not automatically designate typed graph records. An `lmx` link can be admitted to the raw structural-address view, while an arbitrary `[]@` is not implicitly narrowed to `lmx`. Copying an lmx value retains its target address and does not copy the target's header. `@link` gives the link variable’s place address.
+An ordinary `[]T` stores values of T directly. `[]@` instead stores raw void-pointer addresses; those addresses do not automatically designate typed graph records. A value of type `lmx` can be admitted to the raw structural-address view, while an arbitrary `[]@` is not implicitly narrowed to `lmx`. Copying an lmx value retains its target address and does not copy the target's header. `@ptr`, where `ptr :lmx @Struct`, gives the variable’s place address.
 
 #### 12.1.1. Constructing an Array
 

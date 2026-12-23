@@ -1,0 +1,4 @@
+window: starts after 0 s
+rows 1966; signatures by TYPE 830; machine shapes 275
+without: 1421616 bytes; with rows and shape thunks: 1511008 bytes, +89392 (6.3 %)
+window: over, exit 0, peak 0 MiB

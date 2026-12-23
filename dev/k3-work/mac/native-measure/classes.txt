@@ -1,0 +1,13 @@
+window: starts after 0 s
+rows 1966; signatures by TYPE 830; by C class 257
+records by value: none
+without the table: 1421616 bytes
+rows {entry, thunk}: 1510448 bytes, +88832 (6.2 %)
+rows with a chain of 3: 1652688 bytes, +231072 (16.3 %)
+rows with a chain of 5: 1685552 bytes, +263936 (18.6 %)
+class thunks alone (and one pointer to each): +72384 (5.1 %)
+window: over, exit 0, peak 0 MiB
+integers of one class, function pointers as pointers: 182 classes
+every input and result one machine word (no float in them), by arity and result/none: 33 classes
+arities: 0 to 27 ; distinct arities: 27
+signatures with a floating input or result: 10

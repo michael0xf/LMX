@@ -39,4 +39,11 @@ NumbersOperatorBranches:
             return: 1
         if: Less\case\decimal\less(a b) != 1 || Less\case\decimal\less(b a) != 0
             return: 2
+        # the book's call: `choose` takes the branch of the TYPE of a
+        picked :decimal Add\(choose(type(a)))\add(a b)
+        c.decQuadToString((cast: (@c.decQuad) @picked) @text[0])
+        if: c.strcmp(@text[0] "0.30") != 0
+            return: 3
+        if: Less\(choose(type(a)))\less(a b) != 1
+            return: 4
         return: 0

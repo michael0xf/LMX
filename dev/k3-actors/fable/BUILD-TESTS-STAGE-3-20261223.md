@@ -88,3 +88,22 @@ not ready (D, mine).
 - Removed journal, a direction the page already follows: the interpreter «стартует на чистом графе … все проверки
   делает по ходу выполнения» and builds nothing before it starts (2026-11-18.md:333).
 The book's lines after 11.1 have moved by 5 since this page was written: :3774 is now :3779, :3802 is :3807.
+
+## The candidate of a check, and the pair that is kept (23 Dec, on Astra's review, section 2; D, mine)
+
+Astra's probes on `test_in_data`: declared 3 and passed 0 passes (tool 0, program 0); declared 0 and passed 3 stops
+the build (16). Both are wrong the same way: the check is run on the declared value whatever the call gives.
+The book: «**Consumer** is the expression using the supplied value» (:1322); «`satisfies` passes the candidate to that
+Structure … the checking method receives an ordinary argument under its contract» (:1462); «Compilation | Check the
+affected calls and their data; cache `satisfies` results» (:1428); «Compiled L2 | No subsequent automatic `satisfies`
+call» (:1429).
+So:
+- **The candidate belongs to the CALL**: the actual where the call gives one; the declared value only where the call
+  leaves the input out.
+- **The pair that is kept is the form with the candidate's cell**, not the form alone: two calls of one method with
+  different actuals are two checks; the same form with the same cell is asked once.
+- **A candidate known when the program is translated** (a constant actual, or the constant declared value of a
+  left-out input) is checked in the build-test phase. **One known only when the code runs** is not checked by the
+  build; compiled L2 then checks nothing by itself (:1429) and the interpreter checks when it reaches the call.
+- By this `testoverride` (declared 3, passed 0) stops the build and `testoverrev` (declared 0, passed 3) passes.
+Simple parts: the two probes as cases, and a third with two calls of one method, one passing and one not.

@@ -1,0 +1,155 @@
+# The one check of an Array's shape, for initialization and for assignment (fable_pc, 23 December 2026)
+
+A design the author asked of me. Sources: finder, `dev/k3-work/finder/ARRAY-SHAPE-CHECK.md`; mac-finder,
+`dev/k3-work/mac-finder/AXES-LIMITS-20261223.md`; html/LMX_semantics.en.md 6.4, 12.1, 13 (:699, :1902-2017, :2346),
+read by me; `kernel/admission.lm2:156-347`, read by me; LMX_blog of 29 Nov, 1, 2 and 23 Dec; Astra's review,
+`lmx-dev/review/astra/23-Dec-2026/findings.md`, section 3. **Nothing run by me.** D marks what is mine.
+
+**A mechanism the author did not name:** none. The check exists: it is the book's check of an initializer, which the
+kernel has in `admission.lm2`. It becomes the check of every assignment, with his limits in it.
+
+## His words
+
+- The task, 23 Dec: «изначально обговаривали именно такую странноватую проверку для инициализации и она целиком
+  должна уйти в присваивание. Пускай fable разработает алгоритм -- суть его в том что более "свободное" присваивание
+  должно быть однозначным , все неоднозначности отвергаются, _но если есть однозначное соответствие то надо
+  принимать_, и заодно проверьте что не пропала проверка на число осей и их максимальный размер (там были строгие
+  формулы зависимости от size_t)».
+- 23 Dec, on the cases, after it: «да всё так потому что это общее правило (почему интересно [][3] принимает 6 а
+  [2][3] не принимает. А вот [3][2] уже не принимает [2][3] -- все логично и в общем виде»; «ну а как он может
+  принять если явно указаны другие разщмеры? Я же сказал что любые неоднозначности отверагются».
+- 23 Dec: «присваивание это не какой-то merge. В данном случае длина меняется»; «невозможно присвоить массиву с
+  фиксированной длиной массив с другой длиной (любой другой)»; «как раз плоский из шести он должен принять, из 7 --
+  нет, из 5 нет»; «"запись с ;" -- это там просто способ помечать безымянные структуры».
+- 29 Nov: «`[2][3]int` это одномерный массив в памяти, какие проблемы?».
+- The limits, LMX_blog/2026-12-23-array-axes-and-size-limits.md: the largest number of axes is
+  `sizeof(size_t) * CHAR_BIT - 1`; the product of the extents is at most `SIZE_MAX / sizeof(T)`, tested before each
+  multiplication by division; «Ось нулевой длины даёт массив из нуля элементов».
+- The book, 12.1.2: «Written row boundaries check rectangular input and flatten it»; «One missing extent can be
+  derived by exact division … Multiple missing extents remain unknown»; «only an operation needing unknown axes
+  diagnoses missing shape»; «A noninteger or negative extent, contradictory rows, violated explicit extent, or
+  nonexact division is invalid».
+
+## The rule, in general form
+
+**The elements always go in the order of memory** (the book :1906, the last index fastest). **What is checked is that
+the source's own grouping does not contradict the receiver's written extents.** A source that says nothing of its
+grouping contradicts nothing: the receiver's extents part its elements, if they divide them exactly. A source that
+says «three groups» to a receiver that says «two» has sizes written on both sides that differ, and is refused.
+
+The grouping of a source is: for a written list, its nested groups (rows by «;» or by `[…]`: the same thing); for a
+typed Array, its axes. So a `[3][2]int` value is checked exactly as the list `[1 2; 3 4; 5 6]` is. No case below is
+a rule of its own: all come out of these two sentences.
+
+## The steps, in order
+
+Receiver: axes r1 … rn, each WRITTEN or OPEN. Source: levels s1 … sm (the number of groups at each level, the same in
+every group of a level), and its count N.
+
+0. **The limits** (below), before any multiplication.
+1. **The source is rectangular:** groups of one level are as many as each other; a group holds groups alone or
+   elements alone. Else refused («contradictory rows»). A typed Array is rectangular by its TYPE.
+2. **Level by level from the outside, while the source has groups and the receiver is above its last axis:** a
+   written rd must equal sd, else refused («violated explicit extent»); an open rd takes any.
+3. **Where either runs out of levels** (the source has elements alone, or the receiver is at its last axis; deeper
+   groups of the source then only part the stream): let C be the elements of one group at this level and K the
+   product of the receiver's written extents from here on. All of them written: C = K, else refused. Some open:
+   K > 0 and C divisible by K with no remainder, else refused; K = 0 needs C = 0.
+4. **An extent of the source that is not known** (a source with two or more open axes) is not guessed: the source
+   is taken where steps 2-3 ask nothing of it (a receiver of one axis; open axes at those levels) and refused where
+   they do (:1941, «an operation needing unknown axes»).
+5. **The elements are admitted** by the two element TYPES, by the same table as a single value (the book :699
+   «Ordinary Array expressions reuse scalar operations element by element … assignment `:=`», :1975 «copies admitted
+   elements»). The same TYPE: a copy of the block. Another TYPE with a row in the conversion table: each element
+   converted as a single value is. No row: refused at translation. Never the bytes of one TYPE read as another.
+6. **All of 0-5 for every pair of a group assignment before the first store** (:2346, :1975).
+7. **Taken.** The receiver's TYPE does not change. With an open axis its length becomes the source's, by the method
+   `sys.resize` uses, the descriptor being the same record; a refused resize stops the assignment. Nothing is cut
+   and nothing is filled. One open extent is derived by the division; several stay unknown.
+
+**When it is decided.** What is constant on both sides: at translation, with the level and the two numbers named.
+What is known only when the code runs (the length of a source with an open axis, an evaluated extent `[n]`): the same
+comparisons once, when the assignment runs: always in the interpreter and L3; in compiled L2 if the measure keeps it
+within his ten per cent; a failure there is the implicit `interpreter`; compilation gives the book's `warning`
+(:1979). Never per element.
+
+**One method, four places.** Plain assignment, group assignment, a declaration from an Array, and an input of a call
+ask the same method «taken, and with which length». Astra's twelve probes show that today they go apart.
+
+## The cases (the names in brackets are Astra's probes)
+
+| Receiver | Source | Answer | Why |
+| --- | --- | --- | --- |
+| `[3]int` | `[3]int` (`pairOK`) | taken | C = K |
+| `[2]int`, `[4]int` | `[3]int` (`pairS`, `pairG`, `shortSingle`, `pairREV`, `shortDecl`) | refused at translation | another count |
+| `[3]int` | `[]int` holding 3 (`inputThree`) | taken, compared when it runs | his «такой же длины»; the book :1979 |
+| `[3]int` | `[]int` holding 2 (`inputTwo`, `shortInput`) | failure when it runs | another count |
+| `[]int` | `[3]int`, `[]int` (`pairD`, `dynamic_group`, `growFromEmpty`, `shrinkElements`) | taken, the source's length | his «длина меняется» |
+| `[]int`, `[6]int` | `[2][3]int` | taken | at the last axis groups only part the stream |
+| `[2][3]int` | `[6]int`, a flat list of 6 (`sixFlat`) | taken | his 23 Dec |
+| `[2][3]int` | a flat 5, a flat 7 | refused | C ≠ K |
+| `[2][3]int` | `[2][3]int`, `[1 2 3; 4 5 6]` | taken | 2 = 2, then 3 = 3 |
+| `[2][3]int` | `[3][2]int`, `[1 2; 3 4; 5 6]` (`axis`) | refused | 3 against a written 2; his 23 Dec |
+| `[][3]int` | `[6]int`, a flat 6 (`sixOpen`) | taken, outer extent 2 | exact division |
+| `[][3]int` | a flat 5 (`fiveOpen`) | refused at translation | a remainder |
+| `[][3]int` | `[3][2]int` (`axesOpen`) | refused | groups of 2 against a written 3 |
+| `[][3]int` | `[]int` holding 6, holding 5 | taken; failure when it runs | the count known only then |
+| `[][]int` | anything rectangular | taken, extents unknown | nothing is asked; none guessed |
+| `[2][3]int` | `[][]int` | refused | asks an extent the source does not know |
+| `[2][2][2]int` | `[2][4]int` | taken (D) | 2 = 2; four elements fill `[2][2]` |
+| `[2][3]int` | `[2][3][1]int` | taken (D) | 2 = 2; 3 = 3; nothing written differs |
+| `[n]int` | `[m]int`, evaluated | taken when n = m, compared when it runs | :2004 |
+| `[2]int` | `[2]double` (`type`) | taken, each element converted | step 5 |
+| any | `[1 2; 3]` | refused | not rectangular |
+
+A scalar at the right (`number_array`) is not a source of this check. The book names it apart, :2346: «Filling with a
+scalar and assigning a one-element Array are different operations»: every element that exists gets the value,
+converted by the table; the length does not change. Until it is written in native code the translator says «not
+written yet»; it must not reach the C compiler.
+
+## The limits
+
+1. **The number of axes** is at most `sizeof(size_t) * CHAR_BIT - 1`: 63 or 31. Every axis counts, written or open,
+   whatever its extent (D): the description of a TYPE must not depend on values. Asked where the description is
+   made: at translation for a constant head; when the frame evaluates `[](N)T` or `[](sizes)T`, before anything is
+   allocated. **Missing in kernel-3.** Our docs/spec/LMX_semantics :340 and TYPE_DECLARATION_FORMS :153 («no fixed
+   limit») give way for the axes; pointer depth is not touched.
+2. **Each extent** is a whole number, not negative, and fits `size_t`; anything else is refused, not rounded.
+3. **The count:** with `max = SIZE_MAX / sizeof(T)`, before each `total *= d`: `d > max / total` refuses. **A zero
+   extent is looked for first** (D): with one the count is 0 and nothing is multiplied. Otherwise the answer depends
+   on the order of the axes, as today: `arrays.lm2` takes `[2^40][2^40][0]T`, `admission.lm2:335-345` refuses it;
+   and his two lines as written would divide by a `total` of 0. One method for both files.
+4. **An open axis:** the same bound when a length is set: construction, `sys.resize`, assignment (present:
+   arrays.lm2:108, :137, :221).
+No test covers 1 or 3 today.
+
+## Where his earlier word and today's differ
+
+On 1 Dec, of `u :[]int [1 2 3]`, `b :[3]int [0 0 0]`, he answered «только "u := b"»: `b := u` was refused by the
+TYPES. Today's rule is the freer one («если есть однозначное соответствие то надо принимать»; «массив с другой
+длиной» is what a fixed receiver refuses), and the book's :1979 says the same: `b := u` is taken when the length is
+3, compared when it runs. I follow today's.
+
+## What this changes in what stands
+
+- Elements of another TYPE are converted or refused, never copied raw (today `[2]int := [2]double` copies bytes).
+- The kernel's copy by the shorter length (arrays.lm2:432) goes; a group assignment gets the check it lacks
+  (walk.lm2:1200); the ignored answer of a failed resize (coder's arrays.lm2:486) is an error of the assignment.
+- Today's kernel refuses a receiver with more than one open axis (array_commit.lm2:23); the book takes it.
+- The book's :2346 («The destination extent and descriptor remain unchanged») is true of a fixed Array and of a
+  slice; for a whole Array with an open axis it refers to 12.1.3. mac-opus words it.
+- The acceptance row `array_input_shorter` splits in two, as Astra says: the input and the declaration.
+
+## The simple parts (to pass down at once: haiku, helper, mac-haiku)
+
+- The table above as cases, one program a row, the value or the refusal known beforehand; Astra's probes are ready
+  sources (`results.json`).
+- The cases of the limits: 64 axes refused and 63 taken; a product that overflows; `[2^40][2^40][0]T` in both orders.
+- The measure of the check in compiled L2, repeated inside one process (below).
+Not simple: the one method for the four places; the conversion of elements; the limit where a description is made.
+
+## The measure so far
+
+haiku, tree j150, five rounds, user time, with the check against without: medians 0 %, −3 %, 0 %, +14 %, +1.5 % for
+1, 2, 4, 16, 256 elements; one program varies up to twice between rounds, so the numbers decide nothing. The measure
+must loop the assignment inside the program until a run takes a second or more, and compare those.

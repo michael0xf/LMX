@@ -120,3 +120,10 @@ measure and its own word of the author.
   and from five elements (length 5); `[][3]int` from six (extent 2) and from five (invalid).
 - The sentence and the example the book lacks on a flat six into `[2][3]int` (mac-opus prepares the text).
 Not simple: the check and the copy in the emitter, the shared method with `sys.resize`, and the failure's path.
+
+## Superseded in part (23 Dec, later)
+
+The rule of SHAPE is now in ARRAY-SHAPE-ALGORITHM-20261223.md, written on the author's order: one check for
+initialization and assignment, the limits by `size_t`, elements of another TYPE. Where the two pages differ, that one
+stands. What stays from this page: the native check once per assignment and its measure, the failed check as the
+implicit `interpreter`.

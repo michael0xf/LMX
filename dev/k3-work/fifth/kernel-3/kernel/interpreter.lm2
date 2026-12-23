@@ -195,10 +195,27 @@ immutable:
                     return: Interpreter\state_rule_to_int\refuse(state "a path of one step is not interpreted yet")
                 start :@KernelLmx Names\arena_slot\lookup(arena steps)
                 base :@KernelLmx 0
-                over :@KernelLmx state\frame\group
-                while: over != 0 && base = 0
-                    base := Interpreter\structure_name_to_ref_lmx\field(arena over start)
-                    over := over\parent
+                placed :@@ Interpreter\state_name_to_ref_ref\visible(state start)
+                if: placed = 0
+                    base := Interpreter\state_name_to_ref_lmx\modeled(state start)
+                else:
+                    ready :int Interpreter\state_from_found_to_int\needed(state state\frame placed)
+                    if: ready != Interpreter\flows\next
+                        return: ready
+                    held :int Interpreter\state_record_value_to_int\loaded(state (cast: (@byte) placed@) state\answer)
+                    if: held != Interpreter\flows\next
+                        return: held
+                    pointing :@StaticValue state\answer
+                    if: Interpreter\state_type_to_int\pointered(state pointing\type) = 0
+                        return: Interpreter\state_rule_to_int\refuse(state "a path through a place that holds no pointer is not interpreted yet")
+                    if: pointing\magnitude = 0ULL
+                        return: Interpreter\state_rule_to_int\refuse(state "a dereference of a null pointer")
+                    pointee :@byte (cast: (@byte) (cast: (uintptr_t) pointing\magnitude))
+                    if: Arena\arena_address\held_value(arena pointee) = 0
+                        return: Interpreter\state_rule_to_int\refuse(state "a pointer to what the interpreter holds no record of")
+                    if: Records\value\type_of(pointee) != Types\arena_to_ref_lmx\structure(arena)
+                        return: Interpreter\state_rule_to_int\refuse(state "a path through a pointer to no Structure is not interpreted yet")
+                    base := (cast: (@KernelLmx) pointee)
                 i :size_t 1U
                 while: base != 0 && i + 1U < length(holder)
                     base := Interpreter\structure_name_to_ref_lmx\field(arena base Names\arena_slot\lookup(arena steps + i))
@@ -282,7 +299,20 @@ immutable:
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
                 return: (cast: (int) (fields\family = Types\arena_to_ref_lmx\pointer(state\arena)))
         ---
-        # the TYPE that a head word spells: a system TYPE, or pointers to one as often as the word has marks; 0 for any other
+        # the Structure of that name met from the group of the activation upwards, 0 where none is
+        state_name_to_ref_lmx:
+            state :@InterpreterState
+            name :@KernelLmx
+            return: @KernelLmx
+            modeled:
+                over :@KernelLmx state\frame\group
+                found :@KernelLmx 0
+                while: over != 0 && found = 0
+                    found := Interpreter\structure_name_to_ref_lmx\field(state\arena over name)
+                    over := over\parent
+                return: found
+        ---
+        # the TYPE that a head word spells: a system TYPE or a Structure, which is its own TYPE, or pointers to one as often as the word has marks; 0 for any other
         state_word_to_ref_lmx:
             state :@InterpreterState
             word :@KernelLmx
@@ -300,6 +330,8 @@ immutable:
                 if: named = 0
                     return: 0
                 base :@KernelLmx Types\arena_spelling\system(arena named)
+                if: base = 0 && state\frame != 0
+                    base := Interpreter\state_name_to_ref_lmx\modeled(state named)
                 if: base = 0
                     return: 0
                 return: Builder\arena_type_count\pointers(arena base ats 0)
@@ -725,7 +757,21 @@ immutable:
                     return: Interpreter\state_rule_to_int\refuse(state "an address of this form is not interpreted yet")
                 found :@@ Interpreter\state_name_to_ref_ref\visible(state Names\arena_slot\lookup(arena (cast: (@@) holder\storage)))
                 if: found = 0
-                    return: Interpreter\state_rule_to_int\refuse(state "the address of what is no place of an activation is not interpreted yet")
+                    # no place bears the name: a Structure does, and its address is a pointer to it, its own TYPE
+                    model :@KernelLmx Interpreter\state_name_to_ref_lmx\modeled(state Names\arena_slot\lookup(arena (cast: (@@) holder\storage)))
+                    if: model = 0
+                        return: Interpreter\state_rule_to_int\refuse(state "the address of what is no place of an activation is not interpreted yet")
+                    aimed :@KernelLmx Builder\arena_type_count\pointers(arena model 1U 0)
+                    if: aimed = 0
+                        return: Interpreter\flows\memory
+                    pointed :@StaticValue state\answer
+                    pointed\state := Static\states\known
+                    pointed\negative := 0
+                    pointed\floating := 0
+                    pointed\exponent := 0
+                    pointed\type := aimed
+                    pointed\magnitude := (cast: (ulonglong) (cast: (uintptr_t) model))
+                    return: Interpreter\flows\next
                 # a place whose address is taken holds its value from here on: a pointer reads it without its name
                 ready :int Interpreter\state_from_found_to_int\needed(state state\frame found)
                 if: ready != Interpreter\flows\next
@@ -1018,7 +1064,8 @@ immutable:
                 label :@KernelLmx 0
                 head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(state\arena slot @label)
                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
-                if: head = 0 || length(holder) != 3U
+                # two cells are the colon and the TYPE: an input declared without a value, as one of a Structure's pointer TYPE is
+                if: head = 0 || (length(holder) != 3U && length(holder) != 2U)
                     return: Interpreter\state_rule_to_int\refuse(state "a declaration of this form is not interpreted yet")
                 kind :@KernelLmx Interpreter\state_word_to_ref_lmx\typed(state head)
                 given :@StaticValue state\answer
@@ -1040,6 +1087,8 @@ immutable:
                             return: read
                         ---
                     else:
+                        if: length(holder) = 2U
+                            return: Interpreter\state_rule_to_int\refuse(state "an input with no value is not interpreted yet")
                         waits := 1
                         given\state := Static\states\known
                         given\negative := 0

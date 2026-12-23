@@ -595,6 +595,9 @@ immutable:
             names :@WalkState
             # the record that a write or a dereference found
             target :@byte
+            # the TYPE of the record at target where the record itself does not say it: an element of an Array stands inside the Array's storage, with no TYPE of its own
+            # before it. 0 where the record's own TYPE is meant
+            aimed_type :@KernelLmx
             # the name of the failure that is on its way to its handler
             thrown :@KernelLmx
             # the values it carries, in their order
@@ -848,6 +851,9 @@ immutable:
             # once, in the order met: a Structure of the check, its group, its method and its arguments
             tests_wanted :int
             tests :@@, test_count :size_t, test_room :size_t
+            # the call whose checks are being listed (kernel/walk.lm2, state_holder_cell_to_int\listed): the names of the inputs, the cell of each actual, 0 where the call
+            # leaves the input out, their count and the Frame of the call. 0 where a check is listed for no call
+            check_names :@@, check_values :@@, check_count :size_t, check_call :@KernelLmx
             # 1 where the form kept is a rule's refusal (Walk state_rule_to_int refuse), whose diagnostic goes to `errors`; a note («not written yet») goes to `unwritten` (WALK-NOTES-20261222.md)
             ruled :int
             unwritten :@KernelLmx
@@ -910,9 +916,11 @@ immutable:
             # the methods under the look of «what does it read», and how many: a ring is not looked at twice
             reads_ring :@@
             reads_depth :size_t
+            reads_room :size_t
             # the locals of the method declared with no value that nothing has given one yet, and how many
             unset_names :@@
             unset_count :@size_t
+            unset_room :size_t
             # 1 where the last search of a level met a second entry of the name
             twice :int
             # the registries of C (`layout:`), the kernel's and a program's, found once: their aliases are C function TYPEs

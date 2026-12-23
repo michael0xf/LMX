@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+# a path reads a place of the graph: one declared without a value holds nothing to read
+Plain:
+    int: a
+RefusedValuelessPath:
+    import: @layout
+    return: int
+    run:
+        return: Plain\a

@@ -1,0 +1,20 @@
+# refused_test_two_calls.lm2 (haiku, 23 December 2026, for fifth; the cases ruled by fable_pc, dev/k3-actors/fable/BUILD-TESTS-STAGE-3-20261223.md)
+# A `test:` checks THE CANDIDATE OF THE CALL: the actual the call gives, and the declared value only where the call leaves the input out.
+# one method called twice: with 3 (passes) and with 0 (refused); expected refused:16 by the rule.
+CheckPositive:
+    import: @layout
+    positive:
+        x :int
+        return: int
+        run:
+            return: x > 0
+    counted:
+        value :int 3
+        test: value @CheckPositive\positive\run
+        return: int
+        take:
+            return: value
+    return: int
+    run:
+        first :int counted\take(3)
+        return: counted\take(0)

@@ -1,6 +1,7 @@
 include: "<stdio.h>"
 
 PlacesCheck:
+    import: @layout
     a:
         a :int
         return: int
@@ -189,7 +190,23 @@ PlacesCheck:
         # and the frame write is not published into the graph
         if: later\fill() != 70011
             return: 21
-        if: PlacesCheck\later\value = 70011
+        # the graph's record of `value`, declared without one, is read as data: it still holds no value (an ordinary read of it is refused, LMX_semantics :3657); `i` of g, written in the graph, is the
+        # control that the look sees a value where there is one
+        graph_arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        live :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+        checks_slot :@@ Walk\arena_named_to_ref_ref\found(graph_arena live Names\arena_bytes_count\intern(graph_arena "PlacesCheck" 11U))
+        if: checks_slot = 0
+            return: 22
+        checks :@KernelLmx (cast: (@KernelLmx) checks_slot@)
+        later_slot :@@ Walk\arena_named_to_ref_ref\found(graph_arena checks Names\arena_bytes_count\intern(graph_arena "later" 5U))
+        given_slot :@@ Walk\arena_named_to_ref_ref\found(graph_arena checks Names\arena_bytes_count\intern(graph_arena "g" 1U))
+        if: later_slot = 0 || given_slot = 0
+            return: 22
+        later_node :@KernelLmx (cast: (@KernelLmx) later_slot@)
+        given_node :@KernelLmx (cast: (@KernelLmx) given_slot@)
+        later_record :@byte Printer\arena_slot_to_ref_byte\recorded(graph_arena (cast: (@@) later_node\storage))
+        given_record :@byte Printer\arena_slot_to_ref_byte\recorded(graph_arena (cast: (@@) given_node\storage))
+        if: later_record = 0 || given_record = 0 || Printer\arena_value_to_int\written(graph_arena later_record) != 0 || Printer\arena_value_to_int\written(graph_arena given_record) = 0
             return: 22
         # independent calls: while f runs, its sibling reads f's own place of i; after that activation ends, a later call
         # takes new places from the ordinary sources

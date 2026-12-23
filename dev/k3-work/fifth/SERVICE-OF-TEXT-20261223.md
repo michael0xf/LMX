@@ -84,3 +84,11 @@ number. Written in `graph_transfer.lm2` (the pointer's target and the relocation
 sibling's address arrives unchanged), `mail`, `memory`, `ownership`, `types_arenas`, `names_index`, `name_identity`, `pointer_part`, `parser_service`, `branch_copy`,
 `deliver_letter`, `executor_mail`. **Owed:** the time and peak of 1400 sources in one turn (waits for an empty machine; before the mend: 86 s, 1.6 GiB).
 
+## Step 2 (23 December): owed
+
+**The copier is quadratic in the size of the source graph** (by a run, stack taken): `GraphTransfer context_value copy` → `Arena arena_address_to_ref_KernelOwned read`
+→ `head_address_count_to_ref_KernelChunk find`, a walk of the chunk list, for every value; `Retention owner_value read` walks it too. The graph of a whole program lies in
+thousands of 4 KiB chunks: `sys.toLmx` through the service did not end in 300 s where the Writer in place takes seconds. So the tool calls the Writer itself for now.
+**Before it asks like the rest** (Opus: the next thing after step 2): «which chunk holds this address» goes through the arena's own page index, one method for both
+questions; measured on graphs of 10, 100 and 300 thousand cells, the time per cell the same.
+

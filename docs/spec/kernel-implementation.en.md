@@ -164,7 +164,7 @@ mail uses the common graph allocation and ownership mechanisms. Constant propert
 ordinary namespace operation; its results do not replace source receivers.
 
 The common P0 closing mechanism recognizes a blank physical line outside escaped content as a
-complete close to the current document root, at virtual level −1. It closes open vertical and
+complete close to the current document root, and the level becomes 0. It closes open vertical and
 short forms immediately, resets continuation to that root, and creates no field, call, or return.
 A whitespace-only line has the same effect regardless of indentation; a comment-only line is
 not reclassified as physically empty. Repeated complete closes are idempotent. LF, CRLF, and

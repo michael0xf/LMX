@@ -1264,8 +1264,8 @@ immutable:
                     if: Walk\state_route_into_to_int\filling(state place_type value) != 0
                         return: Walk\state_form_to_int\note(state "an Array filled with one value")
                     return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the value to the TYPE of the place")
-                if: Walk\arena_type_to_int\array(arena shown\type) != 0 && Walk\arena_type_to_int\pointer(arena shown\type) = 0
-                    fields :@KernelTypeFields (cast: (@KernelTypeFields) shown\type\storage)
+                if: Walk\arena_type_to_int\array(arena place_type) != 0 && Walk\arena_type_to_int\pointer(arena place_type) = 0
+                    fields :@KernelTypeFields (cast: (@KernelTypeFields) place_type\storage)
                     element :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
                     if: element != 0 && Walk\arena_type_to_int\structure(arena element) != 0 && Walk\arena_type_to_int\pointer(arena element) = 0
                         return: Walk\state_form_to_int\note(state "group_place_type")
@@ -1285,7 +1285,7 @@ immutable:
                     if: LowerOut\text_word_to_int\add(text ")\n") != 0
                         return: 2
                     return: 3
-                base :@KernelLmx shown\type
+                base :@KernelLmx place_type
                 levels :size_t 0U
                 while: base != 0 && Walk\arena_type_to_int\pointer(arena base) != 0
                     base := Walk\arena_type_to_ref_lmx\target(arena base)
@@ -1293,17 +1293,24 @@ immutable:
                 word :@KernelLmx 0
                 if: base != 0
                     word := Types\arena_type_to_ref_lmx\system_name(arena base)
-                if: word = 0
+                # a pointer to what has no system name (`@KernelLmx`, the address of a Structure) is declared by the C spelling of the place's own TYPE, as a local of it is
+                if: word = 0 && levels = 0U && base != Types\arena_to_ref_lmx\structure(arena)
                     return: Walk\state_form_to_int\note(state "group_place_type")
                 LowerOut\text_count_to_int\spaces(text indent)
                 if: LowerOut\text_word_to_int\add(text "lm_g") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_word_to_int\add(text " :") != 0
                     return: 2
-                level :size_t 0U
-                while: level < levels
-                    if: LowerOut\text_char_to_int\put(text '@') != 0
+                if: word = 0
+                    if: Walk\state_model_text_to_int\spelled(state place_type text) != 0
                         return: 2
-                    level := level + 1U
-                if: LowerOut\text_lmx_to_int\add(text word) != 0 || LowerOut\text_char_to_int\put(text ' ') != 0
+                else:
+                    level :size_t 0U
+                    while: level < levels
+                        if: LowerOut\text_char_to_int\put(text '@') != 0
+                            return: 2
+                        level := level + 1U
+                    if: LowerOut\text_lmx_to_int\add(text word) != 0
+                        return: 2
+                if: LowerOut\text_char_to_int\put(text ' ') != 0
                     return: 2
                 valued :int Walk\state_slot_indent_text_to_int\expression(state value indent text)
                 if: valued != 0

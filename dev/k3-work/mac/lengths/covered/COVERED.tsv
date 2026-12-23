@@ -1,0 +1,8 @@
+program	question	helper case that answers it	helper answer	mine (author's rule)	same question
+len_decl_3_from_2	declared [3]int from [2]int: refused	arrays-len/dl_02_fixed_shorter	refused:11	refused	yes, same numbers
+len_assign_3_from_2	assigned [3]int from [2]int: refused	cases-arrays/len_fixed_from_shorter (its numbers: [5] := [3])	refused:11	refused	same question, other numbers
+len_decl_1_from_2	declared [1]int from [2]int: refused (receiver shorter)	arrays-len/dl_03_fixed_longer (its numbers: [3] from [4])	refused:11	refused	same question, other numbers
+len_decl_open_from_2	declared []int from [2]int: taken, length 2	arrays-len/dl_08_dyn_shorter	0 (length 2)	taken, length 2	yes, same numbers
+len_flat_5_into_2x3	[2][3]int from a flat five: refused	arrays-len/dl_14_2d_flat_five (also cases-arrays/len_2x3_from_flat_five)	refused:11	refused	yes
+len_flat_7_into_2x3	[2][3]int from a flat seven: refused	arrays-len/dl_15_2d_flat_seven (also cases-arrays/len_2x3_from_flat_seven)	refused:11	refused	yes
+len_flat_6_into_2x3	[2][3]int from a flat six: taken	arrays-len/dl_13_2d_flat_six (checks x[1][0] = 4; mine checks [1][2] = 6)	0	taken	same question, other element

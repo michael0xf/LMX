@@ -1,0 +1,19 @@
+include: "<stddef.h>"
+
+# tests/group_pointer_takes_array.lm2 (mac, 23 December 2026): in a group assignment a pointer place that takes an Array
+# keeps its address, as the single `h := x` does; it does not copy elements into what it points to. The check of the route
+# took the cell of the place's TYPE, and the element test read the TYPE of the VALUE: `(h n) := (x 5)` copied x into h = 0.
+# run returns 0; 1 where h did not take the address; 2 where n did not take its value.
+GroupPointerTakesArray:
+    import: @layout
+    return: int
+    run:
+        x :[2]int [1 2]
+        h :@KernelLmx 0
+        n :int 0
+        (h n) := (x 5)
+        if: h = 0
+            return: 1
+        if: n != 5
+            return: 2
+        return: 0

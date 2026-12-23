@@ -1,0 +1,1 @@
+group_pointer_takes_array	group_pointer_takes_array.lm2	GroupPointerTakesArray\run	0	a pointer place of a group assignment keeps the address of an Array, as a single assignment does

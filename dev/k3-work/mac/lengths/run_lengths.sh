@@ -13,5 +13,4 @@ if [ ! -f "$T/lmx.lmx" ]; then
     mkdir -p "$T" && cp "$ROOT/build/mac/genA/3/lmx" "$ROOT/build/mac/genA/3/lmx.lmx" "$T/" && cp -R "$ROOT/build/mac/genA/sources" "$T/sources" || exit 2
 fi
 LMX_PROGRAMS="$ROOT/dev/k3-work/mac/lengths" LMX_TOOL="$T" sh dev/k3-work/examples/run_examples.sh "$W" \
-    len_decl_3_from_2 len_assign_3_from_2 len_decl_1_from_2 len_decl_open_from_2 \
-    len_flat_5_into_2x3 len_flat_7_into_2x3 len_flat_6_into_2x3 len_axes_3x2_from_2x3
+    len_axes_3x2_from_2x3

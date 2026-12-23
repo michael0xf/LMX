@@ -1,0 +1,2 @@
+program	what	expected	observed today
+len_axes_3x2_from_2x3	[3][2]int declared from a [2][3]int: refused (the axes are written on both sides and differ)	refused (the author's rule; no code given)	pending: the run on build/mac/genA waits in the window queue

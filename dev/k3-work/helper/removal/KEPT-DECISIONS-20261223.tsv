@@ -1,0 +1,8 @@
+file	line	group	method	decision	callers
+graph_tool.lm2	540	state_types	premade	live caller	graph_tool.lm2:1872 GraphTool\arena_structure_name_bound_out_refused_targets_found [not in table]
+graph_tool.lm2	1685	state_byte	lonely	portion	graph_tool.lm2:1556 state_address\meet [left over]
+graph_tool.lm2	1704	state_byte_record	lonely	portion	graph_tool.lm2:1691 state_byte\lonely [portion]
+post.lm2	20	Post	owned_match	live caller	layout.lm2:8 ?\? [not in table]
+process_deadline.lm2	78	payload	watch	live caller	process_deadline.lm2:29 arena_deadline\arm [not in table]
+process_deadline.lm2	74	returned	expire	live caller	process_deadline.lm2:98 payload\watch [live caller]
+types.lm2	1423	arena_to_ref_lmx	message_pointer	live caller	executor_mail.lm2:55 arena_sender_payload\create [not in table]; graph_put.lm2:150 arena_held_index\type [left over]

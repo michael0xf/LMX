@@ -128,7 +128,7 @@ graph_tool.lm2	401	text_bytes_count	listed	nobody	0	0	left over
 graph_tool.lm2	418	text_int	given	nobody	0	0	left over	
 graph_tool.lm2	432	state_type	index	nobody	0	0	left over	
 graph_tool.lm2	529	state_types	pointed	nobody	0	0	left over	
-graph_tool.lm2	540	state_types	premade	nobody	0	0	left over	
+graph_tool.lm2	540	state_types	premade	nobody	0	0	has live caller	
 graph_tool.lm2	556	state_types_to_ref_lmx	targets	nobody	0	0	left over	
 graph_tool.lm2	597	state_type_text	expression	nobody	0	0	left over	
 graph_tool.lm2	624	text_end	end	nobody	0	0	left over	
@@ -162,12 +162,12 @@ graph_tool.lm2	1349	state_size_t_int	characters	nobody	0	0	left over
 graph_tool.lm2	1437	state_size_t_int	record	nobody	0	0	left over	
 graph_tool.lm2	1496	state_int	cell	nobody	0	0	left over	
 graph_tool.lm2	1512	state_pointed	resolve	nobody	0	0	left over	
-graph_tool.lm2	1537	state_address	meet	nobody	0	0	left over	
+graph_tool.lm2	1537	state_address	meet	nobody	0	0	left over: with its callee state_byte\lonely (portion of its component)	
 graph_tool.lm2	1564	state_lmx	chain	nobody	0	0	left over	
 graph_tool.lm2	1617	state_lmx	kept	nobody	0	0	left over	
 graph_tool.lm2	1638	state_lmx_object	made	nobody	0	0	left over	
-graph_tool.lm2	1685	state_byte	lonely	nobody	0	0	left over	
-graph_tool.lm2	1704	state_byte_record	lonely	nobody	0	0	left over	
+graph_tool.lm2	1685	state_byte	lonely	nobody	0	0	left over: with its callers state_address\meet (portion of their component) ; with its callee state_byte_record\lonely (portion of its component)	
+graph_tool.lm2	1704	state_byte_record	lonely	nobody	0	0	left over: with its callers state_byte\lonely (portion of their component)	
 graph_tool.lm2	1721	state	fill	nobody	0	0	left over	
 graph_tool.lm2	1774	state_root	head	nobody	0	0	left over	
 graph_tool.lm2	1839	arena_structure_name_bound_out_refused_targets_found	emitted	nobody	0	0	left over	
@@ -214,7 +214,7 @@ parser_service.lm2	176	arena_service_number_count	headed	nobody	0	0	mail and Thr
 parser_service.lm2	189	payload_count	whole	nobody	0	0	mail and Thread	
 platform.lm2	67	uint	maximum	nobody	0	0	left over	
 platform.lm2	96	stream_text	write	nobody	0	0	left over	
-post.lm2	20	Post	owned_match	nobody	0	0	left over	
+post.lm2	20	Post	owned_match	nobody	0	0	has live caller	
 post.lm2	631	arena_box_model_match_result	select_owned	nobody	0	0	waits for a slice	BOOTSTRAP-LEAVES-20261220.md
 post.lm2	698	source_destination	enter	nobody	0	0	left over	
 post.lm2	712	source_destination	leave	nobody	0	0	left over	
@@ -223,8 +223,8 @@ post.lm2	771	source_arena_cursor_destination_arena_destination	send	nobody	0	0	l
 post.lm2	786	box_queue_to_size_t	call	nobody	0	0	left over	
 printer.lm2	879	arena_type	callable	nobody	0	0	waits for a slice	ONE-WRITER-20261222.md
 printer.lm2	901	arena_name	callable	nobody	0	0	waits for a slice	ONE-WRITER-20261222.md
-process_deadline.lm2	74	returned	expire	nobody	0	0	left over	
-process_deadline.lm2	78	payload	watch	nobody	0	0	left over	
+process_deadline.lm2	74	returned	expire	nobody	0	0	has live caller	
+process_deadline.lm2	78	payload	watch	nobody	0	0	has live caller	
 record_words.lm2	26	RecordWord	code	nobody	0	0	left over	
 records.lm2	171	owner_index_to_ref_ref	address	nobody	0	0	left over	
 records.lm2	258	arena_value_source	assign	nobody	0	0	left over	
@@ -251,7 +251,7 @@ translator.lm2	416	arena_entries_to_ref_lmx	translate	nobody	0	0	left over
 types.lm2	29	arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type_expression_size	build	nobody	1	1	has caller (leaves the list)	
 types.lm2	687	arena_word_lmx_to_int	test	nobody	0	0	left over	
 types.lm2	1019	arena_record_to_ref_lmx	characters	nobody	0	0	left over	
-types.lm2	1423	arena_to_ref_lmx	message_pointer	nobody	0	0	left over	
+types.lm2	1423	arena_to_ref_lmx	message_pointer	nobody	0	0	has live caller	
 unit.lm2	357	state_root_to_int	reach	nobody	0	0	left over	
 unit.lm2	971	state_holder_key_to_int	bench	nobody	0	0	left over	
 unit.lm2	1036	state_holder_key_to_int	modules	nobody	0	0	waits for a slice	BUILD-TOOL-20261218.md

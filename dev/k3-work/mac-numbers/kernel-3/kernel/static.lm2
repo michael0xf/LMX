@@ -192,6 +192,49 @@ immutable:
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
                 return: (cast: (int) (Types\item_to_ref_lmx\numeric(type) != 0 || fields\family = Types\arena_to_ref_lmx\pointer(arena)))
         ---
+        # the platforms of `os:` that have a profile, a bit for each. `standard` is the row `default`: Linux, on x86 and on ARM. The two differ in the sign of `char`, which no decision of the walk
+        # asks today; on the day one does, `standard` is two profiles
+        platforms:
+            standard :int 1
+            win :int 2
+            mac :int 4
+            every :int 7
+        arena_type_platform_to_size_t:
+            arena :@KernelArena
+            type :@KernelLmx
+            platform :int
+            return: size_t
+            # the bytes of a system TYPE on a platform, measured on each (dev/k3-work/mac-haiku/profile): four TYPEs differ, every other has the bytes it has here
+            bytes:
+                if: type = Literal\arena_spelled\system(arena "long") || type = Literal\arena_spelled\system(arena "ulong")
+                    if: platform = platforms\win
+                        return: 4U
+                    return: 8U
+                if: type = Literal\arena_spelled\system(arena "wchar_t")
+                    if: platform = platforms\win
+                        return: 2U
+                    return: 4U
+                if: type = Literal\arena_spelled\system(arena "ldouble")
+                    if: platform = platforms\standard
+                        return: 16U
+                    return: 8U
+                return: Types\item\bytes(type)
+        ---
+        arena_type_other_to_int:
+            arena :@KernelArena
+            @KernelLmx: type other
+            return: int
+            # whether two system TYPEs have as many bytes on every platform of the product
+            as_wide:
+                if: arena\platforms = 0
+                    return: (cast: (int) (Types\item\bytes(type) = Types\item\bytes(other)))
+                platform :int 1
+                while: platform < platforms\every
+                    if: (arena\platforms & platform) != 0 && arena_type_platform_to_size_t\bytes(arena type platform) != arena_type_platform_to_size_t\bytes(arena other platform)
+                        return: 0
+                    platform := platform * 2
+                return: 1
+        ---
         arena_type_negative_magnitude_to_int:
             arena :@KernelArena
             type :@KernelLmx

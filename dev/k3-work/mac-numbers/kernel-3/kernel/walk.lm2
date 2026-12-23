@@ -1308,7 +1308,8 @@ immutable:
                     return: 0
                 if: Types\arena_type_to_ref_lmx\system_name(arena to_element) = 0 || Types\arena_type_to_ref_lmx\system_name(arena from_element) = 0
                     return: 0
-                return: ConversionTable\admits\allowed(arena from_element to_element)
+                # the same question a single value of that TYPE is asked for a place of this one
+                return: Admission\arena_into_from_to_int\admitted(arena to_element from_element)
             # the call that sizes the receiver, then the loop; the source is the value of cell `value`, or the temporary lm_g<serial> where value is 0
             written:
                 arena :@KernelArena state\arena
@@ -1350,14 +1351,14 @@ immutable:
                 if: LowerOut\text_word_to_int\add(text "\\length\n") != 0
                     return: 2
                 LowerOut\text_count_to_int\spaces(text indent + 4U)
-                if: LowerOut\text_word_to_int\add(text "((cast: (") != 0 || Walk\state_model_text_to_int\spelled(state to_pointer text) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0
+                if: LowerOut\text_word_to_int\add(text "((cast: (") != 0 || LowerOut\text_char_to_int\put(text '@') != 0 || LowerOut\text_lmx_to_int\add(text Types\arena_type_to_ref_lmx\system_name(arena to_element)) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0
                     return: 2
                 fourth :int Walk\state_slot_indent_text_to_int\expression(state place indent text)
                 if: fourth != 0
                     return: fourth
                 if: LowerOut\text_word_to_int\add(text "\\storage))[lm_i") != 0 || LowerOut\text_number_to_int\write(text counter) != 0 || LowerOut\text_word_to_int\add(text "] := (cast: (") != 0
                     return: 2
-                if: Walk\state_model_text_to_int\spelled(state to_element text) != 0 || LowerOut\text_word_to_int\add(text ") ((cast: (") != 0 || Walk\state_model_text_to_int\spelled(state from_pointer text) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0
+                if: Walk\state_model_text_to_int\spelled(state to_element text) != 0 || LowerOut\text_word_to_int\add(text ") ((cast: (") != 0 || LowerOut\text_char_to_int\put(text '@') != 0 || LowerOut\text_lmx_to_int\add(text Types\arena_type_to_ref_lmx\system_name(arena from_element)) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0
                     return: 2
                 fifth :int source_text()
                 if: fifth != 0
@@ -1409,7 +1410,7 @@ immutable:
                 third :int Walk\state_slot_indent_text_to_int\expression(state place indent text)
                 if: third != 0
                     return: third
-                if: LowerOut\text_word_to_int\add(text "\\length * sizeof(") != 0 || Walk\state_model_text_to_int\spelled(state element text) != 0 || LowerOut\text_word_to_int\add(text "))\n") != 0
+                if: LowerOut\text_word_to_int\add(text "\\length * sizeof(") != 0 || LowerOut\text_lmx_to_int\add(text Types\arena_type_to_ref_lmx\system_name(arena element)) != 0 || LowerOut\text_word_to_int\add(text "))\n") != 0
                     return: 2
                 return: 0
         ---
@@ -1441,7 +1442,7 @@ immutable:
                 if: Walk\state_route_into_to_int\routed_into(state element value) = 0
                     return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the value to the TYPE of the elements")
                 LowerOut\text_count_to_int\spaces(text indent)
-                if: LowerOut\text_word_to_int\add(text "lm_g") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_word_to_int\add(text " :") != 0 || Walk\state_model_text_to_int\spelled(state element text) != 0 || LowerOut\text_char_to_int\put(text ' ') != 0
+                if: LowerOut\text_word_to_int\add(text "lm_g") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_word_to_int\add(text " :") != 0 || LowerOut\text_lmx_to_int\add(text Types\arena_type_to_ref_lmx\system_name(arena element)) != 0 || LowerOut\text_char_to_int\put(text ' ') != 0
                     return: 2
                 valued :int Walk\state_slot_indent_text_to_int\expression(state value indent text)
                 if: valued != 0
@@ -1470,7 +1471,7 @@ immutable:
                 if: LowerOut\text_word_to_int\add(text "\\length\n") != 0
                     return: 2
                 LowerOut\text_count_to_int\spaces(text indent + 4U)
-                if: LowerOut\text_word_to_int\add(text "((cast: (") != 0 || Walk\state_model_text_to_int\spelled(state pointer text) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0
+                if: LowerOut\text_word_to_int\add(text "((cast: (") != 0 || LowerOut\text_char_to_int\put(text '@') != 0 || LowerOut\text_lmx_to_int\add(text Types\arena_type_to_ref_lmx\system_name(arena element)) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0
                     return: 2
                 second :int Walk\state_slot_indent_text_to_int\expression(state place indent text)
                 if: second != 0

@@ -1,0 +1,4 @@
+SLJIT 0.95, Simplified BSD licence (LICENSE).
+Copied byte for byte from the author's copy lingvamyxa/third_party/sljit.zip
+SHA-256 ac818c4b95812c7473d663f29dd1c5951c53ace098912527a4c419f059f4deb5
+Taken: sljit_src, LICENSE, README.md; nothing else of the archive. No file of the library is changed.

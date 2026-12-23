@@ -133,8 +133,8 @@
     },
     {
       "path": "INTERPRETER_AND_NATIVE.md",
-      "bytes": 33159,
-      "sha256": "9f744c2e6fec0dff54a7b8381af650e5e62aa4bba7922efbab481e5d51105a41"
+      "bytes": 26963,
+      "sha256": "e94ee397a5fe1aab9b63ca28bcfb9a0a0bf99230943c9cc9b1c6a6df1f571fb9"
     },
     {
       "path": "L1_spec_en.md",

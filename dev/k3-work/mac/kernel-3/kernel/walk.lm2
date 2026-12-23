@@ -3815,10 +3815,21 @@ immutable:
                     if: Printer\arena_place\field(arena members + at) = Printer\field\frame
                         pair :@KernelLmx (cast: (@KernelLmx) (members + at)@)
                         LowerOut\text_char_to_int\put(text ' ')
+                        # a declared value in a block is a declared value: the same one method for its cast
+                        declared_as :@KernelLmx 0
+                        if: type != 0 && status = 0
+                            declared_as := Builder\arena_type_count\pointers(arena type levels 0)
+                        closes :int Walk\state_into_value_text_to_int\opening(state declared_as (cast: (@@) pair\storage) + 1U text)
+                        if: closes < 0
+                            state\index := state\index - 1U
+                            return: 2
                         valued :int Walk\state_slot_indent_text_to_int\expression(state (cast: (@@) pair\storage) + 1U indent text)
                         if: valued != 0
                             state\index := state\index - 1U
                             return: valued
+                        while: closes > 0
+                            LowerOut\text_char_to_int\put(text ')')
+                            closes := closes - 1
                     if: LowerOut\text_char_to_int\put(text '\n') != 0
                         state\index := state\index - 1U
                         return: 2

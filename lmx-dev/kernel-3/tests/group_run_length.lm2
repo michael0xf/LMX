@@ -1,0 +1,11 @@
+# a pair of a group whose count is short at run ends the run before a store
+GroupRunLength:
+    import: @layout
+    return: int
+    run:
+        a :[2]int [1 2]
+        c :[3]int [0 0 0]
+        u :[]int [1 2]
+        n :int 5
+        (a c n) := (a u 6)
+        return: 0

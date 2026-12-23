@@ -190,11 +190,6 @@ immutable:
                     return: 0
                 Memory\destination_source_count\copy(made\storage stored offset)
                 Memory\destination_source_count\copy((cast: (@char) made\storage) + offset rest\storage length(rest))
-                said :@LowerText LowerOut\to_ref_text\new()
-                if: said != 0
-                    if: LowerOut\text_word_to_int\add(said "tool: text: ") = 0 && LowerOut\text_number_to_int\write(said offset) = 0 && LowerOut\text_word_to_int\add(said " bytes taken as stored, ") = 0 && LowerOut\text_number_to_int\write(said length(rest)) = 0 && LowerOut\text_word_to_int\add(said " written") = 0
-                        Platform\text_count\line(said\bytes said\used)
-                    LowerOut\text_to_int\release(said)
                 return: made
         ---
         text_count_start_to_size_t_item:

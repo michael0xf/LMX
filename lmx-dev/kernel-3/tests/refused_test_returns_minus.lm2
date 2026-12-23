@@ -1,0 +1,17 @@
+# a check succeeds by 1 alone (LMX_semantics :1466): -1 is no success, though its magnitude is 1
+CheckMinus:
+    import: @layout
+    positive:
+        x :int
+        return: int
+        run:
+            return: x - 4
+    counted:
+        value :int 3
+        test: value @CheckMinus\positive\run
+        return: int
+        take:
+            return: value
+    return: int
+    run:
+        return: counted\take()

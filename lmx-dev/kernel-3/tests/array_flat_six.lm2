@@ -1,0 +1,11 @@
+# a written [2][3] takes a flat Array of six
+ArrayFlatSix:
+    import: @layout
+    return: int
+    run:
+        a :[2][3]int
+        b :[6]int [1 2 3 4 5 6]
+        a := b
+        if: length(a) != 6
+            return: 1
+        return: 0

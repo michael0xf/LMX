@@ -1,0 +1,515 @@
+include: "<string.h>"
+
+immutable:
+    Arrays:
+        import: @layout
+        arena_description_product_unknown:
+            arena :@KernelArena
+            description :@KernelLmx
+            @size_t: product unknown
+            return: int
+            read:
+                if: description = 0 || product = 0 || unknown = 0
+                    return: 1
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
+                if: fields\family != Types\arena_to_ref_lmx\characters(arena)
+                    return: 1
+                shape :@KernelLmx (cast: (@KernelLmx) (fields\axes)@)
+                if: shape = 0 || length(shape) = 0U
+                    return: 1
+                size_t: factor := 1U, missing := 0U
+                zero :int 0
+                i :size_t 0U
+                while: i < length(shape)
+                    value :@byte (cast: (@byte) Records\owner_index_to_ref\read(shape i))
+                    actual :@KernelLmx Records\value\type_of(value)
+                    if: actual = Types\arena_to_ref_lmx\absent_size(arena) || actual = Types\arena_to_ref_lmx\expression_size(arena)
+                        missing += 1U
+                    else:
+                        if: actual != Types\arena_to_ref_lmx\size(arena)
+                            return: 1
+                        extent :@size_t (cast: (@size_t) value)
+                        if: extent@ = 0U
+                            zero := 1
+                    ---
+                    i += 1U
+                ---
+                if: zero != 0
+                    factor := 0U
+                else:
+                    i := 0U
+                    while: i < length(shape)
+                        value :@byte (cast: (@byte) Records\owner_index_to_ref\read(shape i))
+                        if: Records\value\type_of(value) = Types\arena_to_ref_lmx\size(arena)
+                            extent :@size_t (cast: (@size_t) value)
+                            if: factor > (cast: (size_t) -1) / extent@
+                                return: 1
+                            factor := factor * extent@
+                        ---
+                        i += 1U
+                ---
+                product@ := factor,
+                unknown@ := missing
+                return: 0
+        ---
+        arena_description_count:
+            arena :@KernelArena
+            description :@KernelLmx
+            count :size_t
+            return: int
+            admits:
+                size_t: product := 0U, unknown := 0U
+                if: arena_description_product_unknown\read(arena description @product @unknown) != 0
+                    return: 0
+                if: unknown = 0U || product = 0U
+                    return: count = product
+                return: count % product = 0U
+        ---
+        arena_description:
+            arena :@KernelArena
+            description :@KernelLmx
+            return: @KernelLmx
+            dense:
+                type_fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
+                target :@KernelLmx (cast: (@KernelLmx) (type_fields\target)@)
+                if: target = 0
+                    return: 0
+                if: Types\arena_type_to_int\scalar(arena target) != 0
+                    return: target
+                target_fields :@KernelTypeFields (cast: (@KernelTypeFields) target\storage)
+                if: target_fields\family = Types\arena_to_ref_lmx\pointer(arena)
+                    return: target
+                return: 0
+        ---
+        arena_description_parent_count_source:
+            arena :@KernelArena
+            @KernelLmx: description parent
+            count :size_t
+            source :@
+            return: @KernelLmx
+            create:
+                if: arena_description_count\admits(arena description count) = 0
+                    return: 0
+                target :@KernelLmx arena_description\dense(arena description)
+                if: target = 0
+                    return: 0
+                size_t:
+                    item_size := Types\item\bytes(target)
+                    alignment := Types\item\alignment(target)
+                    product := 0U
+                    unknown := 0U
+                if: arena_description_product_unknown\read(arena description @product @unknown) != 0
+                    return: 0
+                capacity :size_t count
+                type_fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
+                shape :@KernelLmx (cast: (@KernelLmx) (type_fields\axes)@)
+                if: unknown != 0U && unknown < length(shape) && capacity < product
+                    capacity := product
+                if: item_size = 0U || capacity > (cast: (size_t) -1) / item_size
+                    return: 0
+                item :@KernelLmx Records\arena_description_parent_count\create(arena description parent capacity)
+                if: item = 0
+                    return: 0
+                item\length := count
+                if: count != 0U && source != 0
+                    if: Records\arena_description_place_source_count\put(arena target item\storage source count) != 0
+                        return: 0
+                if: unknown != 0U && capacity > count
+                    if: arena_item_capacity_count\put(arena item capacity count) != 0
+                        return: 0
+                ---
+                return: item
+        ---
+        arena_destination_source:
+            arena :@KernelArena
+            @KernelLmx: destination source
+            return: int
+            assign:
+                if: arena = 0 || destination = 0 || source = 0 || length(destination) != length(source) || Arena\arena_address\held_value(arena, (cast: (@byte) destination)) = 0
+                    return: 1
+                description :@KernelLmx Records\value\type_of((cast: (@byte) destination))
+                if: description != Records\value\type_of((cast: (@byte) source)) || arena_description_count\admits(arena description length(destination)) = 0
+                    return: 1
+                target :@KernelLmx arena_description\dense(arena description)
+                if: target = 0
+                    return: 1
+                item_size :size_t Types\item\bytes(target)
+                if: item_size = 0U || length(destination) > (cast: (size_t) -1) / item_size
+                    return: 1
+                if: Types\arena_item_to_size_t\held(arena target) > item_size
+                    return: 1
+                if: length(destination) != 0U
+                    Memory\destination_source_count\move(destination\storage, source\storage, length(destination) * item_size)
+                return: 0
+        ---
+        arena_item_result:
+            arena :@KernelArena
+            item :@KernelLmx
+            result :@size_t
+            return: int
+            read:
+                if: item = 0 || result = 0
+                    return: 1
+                description :@KernelLmx Records\value\type_of((cast: (@byte) item))
+                size_t: product := 0U, unknown := 0U
+                if: arena_description_product_unknown\read(arena description @product @unknown) != 0 || unknown = 0U
+                    return: 1
+                place :@size_t arena_item\find(arena item)
+                if: place = 0
+                    result@ := length(item)
+                else:
+                    result@ := place@
+                return: 0
+        ---
+        arena_item_axis_result:
+            arena :@KernelArena
+            item :@KernelLmx
+            axis :size_t
+            result :@size_t
+            return: int
+            read:
+                if: item = 0 || result = 0
+                    return: 1
+                description :@KernelLmx Records\value\type_of((cast: (@byte) item))
+                size_t: product := 0U, unknown := 0U
+                if: arena_description_product_unknown\read(arena description @product @unknown) != 0
+                    return: 1
+                type_fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
+                shape :@KernelLmx (cast: (@KernelLmx) (type_fields\axes)@)
+                if: axis >= length(shape)
+                    return: 1
+                value :@byte (cast: (@byte) Records\owner_index_to_ref\read(shape axis))
+                if: Records\value\type_of(value) = Types\arena_to_ref_lmx\size(arena)
+                    extent :@size_t (cast: (@size_t) value)
+                    result@ := extent@
+                    return: 0
+                ---
+                if: unknown != 1U || product = 0U || length(item) % product != 0U
+                    return: 1
+                result@ := length(item) / product
+                return: 0
+        ---
+        arena_item_count:
+            arena :@KernelArena
+            item :@KernelLmx
+            count :size_t
+            return: int
+            reserve:
+                # sys\reserve(S, n): the capacity of a dynamic Array becomes at least count; its length and its elements stay
+                if: arena = 0 || item = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) item)) = 0
+                    return: 1
+                description :@KernelLmx Records\value\type_of((cast: (@byte) item))
+                size_t: product := 0U, unknown := 0U
+                if: arena_description_product_unknown\read(arena description @product @unknown) != 0 || unknown = 0U
+                    return: 1
+                target :@KernelLmx arena_description\dense(arena description)
+                if: target = 0
+                    return: 1
+                size_t: item_size := Types\item\bytes(target), old_capacity := 0U
+                if: arena_item_result\read(arena item @old_capacity) != 0
+                    return: 1
+                if: count <= old_capacity
+                    return: 0
+                new_capacity :size_t count
+                if: old_capacity <= (cast: (size_t) -1) / 2U && new_capacity < old_capacity * 2U
+                    new_capacity := old_capacity * 2U
+                if: product != 0U && new_capacity % product != 0U
+                    padding :size_t (product - new_capacity % product)
+                    if: new_capacity > (cast: (size_t) -1) - padding
+                        return: 1
+                    new_capacity += padding
+                if: item_size = 0U || new_capacity > (cast: (size_t) -1) / item_size
+                    return: 1
+                backing :@byte Arena\arena_count_alignment_owner\allocate(arena, new_capacity * item_size, Types\item\alignment(target), item)
+                if: backing = 0
+                    return: 1
+                if: length(item) != 0U
+                    Memory\destination_source_count\copy(backing, item\storage, length(item) * item_size)
+                # the module path: inside this group the bare name reserve is this method, not the group of the capacity entries
+                if: Arrays\arena_item_capacity_count\put(arena item new_capacity length(item)) != 0
+                    return: 1
+                item\storage := backing
+                return: 0
+            resize:
+                if: arena = 0 || item = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) item)) = 0
+                    return: 1
+                description :@KernelLmx Records\value\type_of((cast: (@byte) item))
+                size_t: product := 0U, unknown := 0U
+                if: arena_description_product_unknown\read(arena description @product @unknown) != 0 || unknown = 0U || arena_description_count\admits(arena description count) = 0
+                    return: 1
+                old_capacity :size_t 0U
+                if: arena_item_result\read(arena item @old_capacity) != 0
+                    return: 1
+                # growth reserves the capacity first (the length stays); the new length follows inside the capacity
+                if: count > old_capacity && reserve() != 0
+                    return: 1
+                new_capacity :size_t 0U
+                if: arena_item_result\read(arena item @new_capacity) != 0
+                    return: 1
+                if: Arrays\arena_item_capacity_count\put(arena item new_capacity count) != 0
+                    return: 1
+                item\length := count
+                return: 0
+        ---
+        arena_item:
+            arena :@KernelArena
+            item :@KernelLmx
+            return: @size_t
+            find:
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                row :@KernelLmx (cast: (@KernelLmx) (roots\reserves)@)
+                while: row != 0
+                    fields :@KernelReserveFields (cast: (@KernelReserveFields) row\storage)
+                    if: (fields\key)@ = item
+                        return: fields\capacity
+                    row := (cast: (@KernelLmx) (fields\next)@)
+                return: 0
+            ---
+        arena_item_capacity_count:
+            arena :@KernelArena
+            item :@KernelLmx
+            size_t: capacity count
+            return: int
+            put:
+                if: arena = 0 || item = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) item)) = 0
+                    return: 1
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                previous :@@ roots\reserves
+                row :@KernelLmx (cast: (@KernelLmx) previous@)
+                while: row != 0
+                    fields :@KernelReserveFields (cast: (@KernelReserveFields) row\storage)
+                    if: (fields\key)@ = item
+                        if: capacity <= count
+                            previous@ := (fields\next)@
+                        else:
+                            (fields\capacity)@ := capacity
+                        return: 0
+                    previous := fields\next
+                    row := (cast: (@KernelLmx) previous@)
+                if: capacity <= count
+                    return: 0
+                row := Records\arena_description_parent_count\create(arena, Types\arena_to_ref_lmx\structure(arena), arena\root, sizeof(KernelReserveFields) / sizeof(@))
+                if: row = 0
+                    return: 1
+                fields :@KernelReserveFields (cast: (@KernelReserveFields) row\storage)
+                @: head := (roots\reserves)@, address := item
+                fields\key := (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @address))
+                fields\capacity := (cast: (@size_t) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @capacity))
+                fields\next := (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @head))
+                if: fields\key = 0 || fields\capacity = 0 || fields\next = 0
+                    return: 1
+                (roots\reserves)@ := row
+                return: 0
+        ---
+        # the pieces that a local Array of the language is made of (the walk writes the calls, one rule for the axes and for the elements, any rank): the record of the
+        # axes of a given rank, each extent stored through a pointer in written order, then the Array of its element TYPE (the translator gave its offset among the
+        # system TYPEs and its levels of pointers) and of those axes, in the arena of the current Thread
+        rank_to_ref_lmx:
+            rank :size_t
+            return: @KernelLmx
+            axes:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0 || rank = 0U
+                    return: 0
+                return: Graph\arena_parent_count\create(arena 0 rank)
+        ---
+        local_cell:
+            spelled :@char
+            levels :size_t
+            return: @byte
+            # a cell for a returned local: a record of the system TYPE `spelled` behind `levels` pointers, in the arena of this Thread
+            new:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0
+                    return: 0
+                type :@KernelLmx Literal\arena_spelled\system(arena spelled)
+                if: type != 0 && levels != 0U
+                    type := Builder\arena_type_count\pointers(arena type levels 0)
+                if: type = 0
+                    return: 0
+                zero :ldouble 0
+                return: (cast: (@byte) Records\arena_description_source\write(arena type @zero))
+        ---
+        extent_to_ref_byte:
+            extent :size_t
+            return: @byte
+            known:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0
+                    return: 0
+                return: (cast: (@byte) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @extent))
+        ---
+        to_ref_byte:
+            return: @byte
+            open:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0
+                    return: 0
+                return: Records\arena_description\fresh(arena Types\arena_to_ref_lmx\absent_size(arena))
+        ---
+        # an Array of Structures held by value: every element is an instance of its own, the places of the Model copied with their values and their names, the Array its parent; the storage holds the
+        # addresses of the instances, as that of `[]@Model` does
+        structure_instances_axes_count_to_ref_lmx:
+            structure :@KernelLmx
+            axes :@KernelLmx
+            count :size_t
+            return: @KernelLmx
+            array:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0 || structure = 0 || axes = 0
+                    return: 0
+                made :@KernelLmx Arrays\structure_levels_axes_count_to_ref_lmx\array(structure := structure, levels := 1U, axes := axes, count := count)
+                if: made = 0
+                    return: 0
+                elements :@@ (cast: (@@) made\storage)
+                fields :@@ (cast: (@@) structure\storage)
+                at :size_t 0U
+                while: at < count
+                    instance :@KernelLmx Records\arena_description_parent_count\create(arena Records\value\type_of((cast: (@byte) structure)) made length(structure))
+                    if: instance = 0
+                        return: 0
+                    instance\length := length(structure)
+                    into :@@ (cast: (@@) instance\storage)
+                    index :size_t 0U
+                    while: index < length(structure)
+                        child :@byte (cast: (@byte) fields[index])
+                        if: child = 0
+                            into[index] := 0
+                        else:
+                            kind :@KernelLmx Records\value\type_of(child)
+                            if: Types\item\bytes(kind) = 0U
+                                into[index] := Records\arena_description\fresh(arena kind)
+                            else:
+                                into[index] := Records\arena_description_source\write(arena kind child)
+                            if: into[index] = 0
+                                return: 0
+                        named :@KernelLmx Names\arena_slot\lookup(arena @fields[index])
+                        if: named != 0 && Names\arena_slot_record\bind(arena @into[index] named) != 0
+                            return: 0
+                        index := index + 1U
+                    elements[at] := instance
+                    at := at + 1U
+                return: made
+        ---
+        # `xs[k] := m`: the fields of the source are written into the element by position (LMX_semantics #pointer-assignment, «A declared Structure name on either side | Its fields are assigned by
+        # position»). The element keeps its identity, its parent and its names; a field that is a Structure of its own takes the source's fields the same way
+        structure_fields_destination_source_to_int:
+            destination :@KernelLmx
+            source :@KernelLmx
+            return: int
+            copy:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0 || destination = 0 || source = 0
+                    return: 1
+                into :@@ (cast: (@@) destination\storage)
+                from :@@ (cast: (@@) source\storage)
+                index :size_t 0U
+                while: index < length(destination) && index < length(source)
+                    target :@byte (cast: (@byte) into[index])
+                    held :@byte (cast: (@byte) from[index])
+                    if: target != 0 && held != 0
+                        kind :@KernelLmx Records\value\type_of(target)
+                        if: Records\value\type_of(held) = kind
+                            bytes :size_t Types\item\bytes(kind)
+                            if: bytes != 0U
+                                Memory\destination_source_count\copy(target held bytes)
+                            else:
+                                if: kind = Types\arena_to_ref_lmx\structure(arena) && target != held
+                                    Arrays\structure_fields_destination_source_to_int\copy((cast: (@KernelLmx) target) (cast: (@KernelLmx) held))
+                    index := index + 1U
+                return: 0
+        ---
+        # a new Array of the description of source with its elements: the value of a group assignment held before the first store (html #group-assign); 0 where memory is short
+        duplicate_source_to_ref_lmx:
+            source :@KernelLmx
+            return: @KernelLmx
+            made:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0 || source = 0
+                    return: 0
+                return: Arrays\arena_description_parent_count_source\create(arena Records\value\type_of((cast: (@byte) source)) 0 length(source) source\storage)
+        ---
+        # `u := b` of two Arrays: the elements of the source are copied into the storage of the destination, as many as both have; `instances` != 0 = the elements are Structures held by value,
+        # whose fields are copied instance by instance
+        elements_destination_source_to_int:
+            destination :@KernelLmx
+            source :@KernelLmx
+            instances :int
+            return: int
+            copy:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0 || destination = 0 || source = 0
+                    return: 1
+                if: destination = source
+                    return: 0
+                count :size_t length(destination)
+                if: length(source) < count
+                    count := length(source)
+                if: instances != 0
+                    into :@@ (cast: (@@) destination\storage)
+                    from :@@ (cast: (@@) source\storage)
+                    index :size_t 0U
+                    while: index < count
+                        Arrays\structure_fields_destination_source_to_int\copy((cast: (@KernelLmx) into[index]) (cast: (@KernelLmx) from[index]))
+                        index := index + 1U
+                    return: 0
+                element :@KernelLmx Arrays\arena_description\dense(arena Records\value\type_of((cast: (@byte) destination)))
+                if: element = 0
+                    return: 1
+                if: count != 0U && destination\storage != source\storage
+                    Memory\destination_source_count\copy((cast: (@byte) destination\storage) (cast: (@byte) source\storage) count * Types\item\bytes(element))
+                return: 0
+        ---
+        structure_levels_axes_count_to_ref_lmx:
+            structure :@KernelLmx
+            levels :size_t
+            axes :@KernelLmx
+            count :size_t
+            return: @KernelLmx
+            # an Array whose element is a pointer, `levels` of them, to a Structure of the source: `structure` is its node, read from the graph of the program by the code that makes the Array (the walk writes the
+            # path). The element TYPE is the description of that Structure (the family of lmx whose target is the Structure), then the pointers over it; the axes and the count are as in the other
+            array:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+                if: arena = 0 || canonical = 0 || structure = 0 || axes = 0
+                    return: 0
+                element :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\structure(arena) sizeof(KernelLmx) sys.alignof(KernelLmx) structure 0 0 0 0)
+                if: element = 0
+                    return: 0
+                depth :size_t 0U
+                while: depth < levels
+                    element := Types\arena_item\pointer(arena element)
+                    if: element = 0
+                        return: 0
+                    depth += 1U
+                description :@KernelLmx Types\arena_element_axes\intern(arena element axes)
+                if: description = 0
+                    return: 0
+                return: Arrays\arena_description_parent_count_source\create(arena description 0 count 0)
+        ---
+        offset_levels_axes_count_to_ref_lmx:
+            size_t: offset levels
+            axes :@KernelLmx
+            count :size_t
+            return: @KernelLmx
+            array:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+                if: arena = 0 || canonical = 0 || axes = 0
+                    return: 0
+                roots :@KernelRootFields (cast: (@KernelRootFields) canonical\root\storage)
+                element :@KernelLmx roots\pointer
+                if: offset != length(roots\types)
+                    element := Types\system_types_offset\description(roots\types offset)
+                    if: element = 0
+                        return: 0
+                depth :size_t 0U
+                while: depth < levels
+                    element := Types\arena_item\pointer(arena element)
+                    if: element = 0
+                        return: 0
+                    depth += 1U
+                description :@KernelLmx Types\arena_element_axes\intern(arena element axes)
+                if: description = 0
+                    return: 0
+                return: Arrays\arena_description_parent_count_source\create(arena description 0 count 0)

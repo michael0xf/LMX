@@ -1,7 +1,7 @@
 # The translator asks the platforms of the product, not its own machine: the plan (texts, 23 December 2026)
 
 The rule: `dev/k3-actors/fable/ONE-TEXT-MANY-MACHINES-20261223.md` (fable_pc). The trial and the programs: `../l1-and-c/ONE-TEXT-MANY-MACHINES.md`. The places: `dev/k3-work/mac-finder/ASKS-THE-MACHINE.md`,
-24 of them. Read, not written yet.
+24 of them. Read, not written yet. fable_pc has read this plan and turned decision 3.
 
 ## What differs between the platforms we have
 
@@ -20,9 +20,11 @@ of a constant. On the day something does, `default` is two profiles.
 1. **Two TYPEs are one** (`Admission\...\same`, 24): one on every platform of the set, else two. It decides a pointer's target, a branch of `choose`, the two sides of `?:`. A difference is a refusal
    by the rule that stands there already.
 2. **The TYPE of an operation** (`Static` `promoted`, `arithmetic`; `walk` `promoted` for `wchar_t`: 1, 2, 3). **An operation by itself decides nothing:** `a + b` is `a + b` in the C on every machine. The
-   kernel itself adds `size_t` and `ulong`, whose sum has another NAME of TYPE on Windows. So the walk keeps the TYPE of this machine and marks it as VARYING, and only who takes a decision by the TYPE
-   refuses it: `choose(type(…))`, a place whose TYPE is taken from the value, `same`, a TYPE written into the C for a temporary.
-3. **A number and its TYPE** (4, 5, 11, 23): `x :long 3000000000` holds here and not where `long` has 4 bytes. It must fit on every platform.
+   kernel itself adds `size_t` and `ulong`, whose sum has another NAME of TYPE on Windows. So the TYPE of an operation over the set is one TYPE or SEVERAL, and only who takes a decision by the TYPE
+   refuses «several»: `choose(type(…))`, a place whose TYPE is taken from the value, `same`, a TYPE written into the C for a temporary.
+3. **A number in a place is never refused by its range.** `x :long 3000000000` is taken on every platform and keeps its low bits where `long` has 4 bytes: «The built-in conversion between integer types
+   keeps the low bits of the value and does not fail» (html/LMX_semantics.en.md:209). That is a value, and a value is the machine's. (My first plan refused it; fable_pc turned it by the author's text.)
+   What may vary is the TYPE of a BARE numeral, by its size (`3000000000` with no place that names a TYPE; 5, `holding`, asked by `carrier`, static.lm2:967, and by fold.lm2): it goes under 2.
 4. **A constant that the translator counts** (6 to 10): counted in `long`, it may have another value on each. Where the values differ, the constant is not counted but left to C, as an operation is.
 5. **The spelling of a constant** (14 to 17): the suffix. `2L` and `2` in a `long` mean one thing. Left; the kernel's C must not move by a byte.
 6. **Characters above 0xFFFF in a wide literal** (12): refused where some platform of the set has a `wchar_t` of 2 bytes. After the others, it is met by nobody yet.
@@ -31,8 +33,8 @@ of a constant. On the day something does, `default` is two profiles.
 ## Slices
 
 1. The set, the table, and `same` (1). Cases: `pointer_long` refused with no `targets`, taken with `mac` alone; `choose` of a `uint` before `ulong`.
-2. VARYING (2). Case: `choose(type(uint + long))`.
-3. Numbers and constants (3, 4).
+2. The TYPE of an operation and of a bare numeral: one or several (2, 3). Case: `choose(type(uint + long))`.
+3. The constants that the translator counts (4).
 
 **Proof for each:** the kernel's C byte for byte; the acceptance; the three programs; and the tool with a `long` of 4 bytes (`cases_by_machine.sh`) writes the same C as the plain one for every case: that is
 the rule itself, said as a test.

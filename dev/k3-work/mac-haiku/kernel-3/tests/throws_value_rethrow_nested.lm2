@@ -1,0 +1,43 @@
+include: "<stddef.h>"
+# tests/throws_value_rethrow_nested.lm2: the form of tests/throws_value_rethrow.lm2 with NestedRethrowRelay nested in NestedThrowsValueRethrow, beside its run, as a pair of its own (mac-opus, 23 December 2026: a group beside run is worth a test). The Structures have names of their own, so that the two files lie in one folder without refusing each other.
+# Expected from the rule: the caller's place holds 6 (the 5 of the first throw plus 1), and the inner handler runs once (innerHandled is 1), as in throws_value_rethrow.lm2.
+# The caller's catch stands after its call, in the same block (S 10.3.2: a handler before a call that always fails would be reached again).
+# run returns 0 when both hold; 1 if innerHandled is not 1, 2 if got is not 6.
+
+NestedRethrowSource:
+    return: int
+    step:
+        throws: Bad
+        throw: Bad(5)
+
+NestedRethrowSeen:
+    innerHandled :int 0
+
+NestedThrowsValueRethrow:
+    NestedRethrowRelay:
+        return: int
+        forward:
+            throws: Bad
+            ---
+                NestedRethrowSource\step()
+                catch:
+                    badValue :int
+                    Bad:
+                        NestedRethrowSeen\innerHandled := NestedRethrowSeen\innerHandled + 1
+                        throw: Bad(badValue + 1)
+            ---
+    return: int
+    run:
+        got :int 0
+        ---
+            NestedRethrowRelay\forward()
+            catch:
+                value :int
+                Bad:
+                    got := value
+        ---
+        if: NestedRethrowSeen\innerHandled != 1
+            return: 1
+        if: got != 6
+            return: 2
+        return: 0

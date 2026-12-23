@@ -22,3 +22,5 @@ throws_in_two_control	throws_in_two_control.lm2	ThrowsInTwoControl\run	0	control
 throws_in_condition	throws_in_condition.lm2	ThrowsInCondition\run	0	if: read() > 2 with an else:: a failing read runs neither branch and the handler runs once
 throws_in_condition_control	throws_in_condition_control.lm2	ThrowsInConditionControl\run	0	control of throws_in_condition: the if: runs only when the call did not give the marker
 refused_throws_while	refused_throws_while.lm2	ThrowsWhile\run	refused:15	while: read() > 0 stays refused with 15 for now (the design, 4-THROWS-CATCH.md, Slices)
+throws_value_rethrow_nested	throws_value_rethrow_nested.lm2	NestedThrowsValueRethrow\run	0	the form of throws_value_rethrow with NestedRethrowRelay beside run in its Structure: a pair of its own
+throws_value_rethrow_control_nested	throws_value_rethrow_control_nested.lm2	NestedThrowsValueRethrowControl\run	0	the control of throws_value_rethrow_nested: markers, NestedRethrowControlRelay beside run

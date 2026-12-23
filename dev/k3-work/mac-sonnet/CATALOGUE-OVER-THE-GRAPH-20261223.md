@@ -14,7 +14,7 @@ Python stores its rows and answers queries. No second reader of LMX.
 | `references(name)` | the atoms that spell the name | the declaration each resolves to |
 | callers, callees | the heads written as calls | the call that is one, and its target |
 | `symbol(cName)` | — | the translator's C names |
-| `ledger` | — | the former ledger of `kernel-draft`: I propose to drop it |
+| `ledger` | — | neither: its file, `module-ledger.json` of `kernel-draft`, is gone; I propose to drop the query |
 
 **The walk knows only what a unit reaches from its start** (`unit.lm2`: the methods the calls reach). So its facts belong to
 an ENTRY, not to a file, and a method that nothing calls has none. The first slice takes no walk fact at all.

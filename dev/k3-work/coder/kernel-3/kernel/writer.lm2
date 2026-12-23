@@ -26,6 +26,8 @@ immutable:
             declaration :int 7
             # a Frame whose head is read before a colon only, where it does not stand alone: the head, a colon and its cells on the line
             grouped :int 8
+            # a node of Mix, a mark (LMX_grammar 2.8): its cells as a document of their own between braces
+            mark :int 9
         # the use of an operation, as Operations list_node_to_int usage tells it
         use:
             two :int 1
@@ -240,6 +242,10 @@ immutable:
                 form :@WriterForm state\forms + (state\count - 1U)
                 at :size_t form\written
                 role :int form\role
+                if: role = Writer\role\mark
+                    if: at != 0U
+                        Printer\state_column\newline(state\page 0U)
+                    return
                 if: role = Writer\role\document
                     # a field of the root that begins with a dot standing alone would start its line as a level: after an atom or a literal before it, it follows that
                     # field on the same line, after a comma (the Reader reads the fields of one form so); after a head or a comment it keeps its line
@@ -359,6 +365,12 @@ immutable:
                 if: (form\flags & Writer\flag\lines) != 0
                     Writer\form\comma(state form)
                     Printer\state_column\newline(state\page form\column)
+                if: form\role = Writer\role\mark
+                    # a comment that is the last cell of a mark ends at the mark's brace, on its line: before a line break the Reader drops the blanks at its end
+                    if: state\page\broken != 0 && length(form\node) != 0U && Writer\arena_slot_to_int\lined(state\page\arena (cast: (@@) form\node\storage) + (length(form\node) - 1U)) != 0
+                        state\page\broken := 0
+                    Printer\state_word\write(state\page "}")
+                    state\page\column := form\column
                 if: form\role = Writer\role\call || (form\role = Writer\role\group && (form\flags & Writer\flag\unbracketed) = 0)
                     Printer\state_word\write(state\page ")")
                 if: form\role = Writer\role\square
@@ -402,6 +414,20 @@ immutable:
             return: int
             # whether the cell at slot is a Frame whose head is read before a colon only: a composite head that begins with a group (LMX_grammar :497), or a word with its
             # indexes (:343-345)
+            # 1 where the cell at slot is a comment that is written behind its `#` on one line (LMX_grammar 2.7), 0 otherwise
+            lined:
+                if: Printer\arena_place\field(arena slot) != Printer\field\comment
+                    return: 0
+                text :@KernelLmx (cast: (@KernelLmx) slot@)
+                bytes :@char (cast: (@char) text\storage)
+                if: length(text) != 0U && bytes[0] != ' ' && bytes[0] != '\t'
+                    return: 0
+                at :size_t 0U
+                while: at < length(text)
+                    if: bytes[at] = '\n' || bytes[at] = '\r'
+                        return: 0
+                    at := at + 1U
+                return: 1
             colon_headed:
                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
                     return: 0
@@ -541,6 +567,9 @@ immutable:
                 # the disabled square `#[a]` (LMX_grammar 2.7)
                 if: kind = Printer\field\disabled_square
                     form\role := Writer\role\square
+                # a node of Mix is written as every node: whatever its marks mean is no matter of the base
+                if: kind = Printer\field\mark || kind = Printer\field\disabled_mark
+                    form\role := Writer\role\mark
                 if: kind = Printer\field\declaration
                     form\role := Writer\role\declaration
                 # the disabled Structure named # alone, `#(a b)` (LMX_grammar 2.7)
@@ -603,6 +632,13 @@ immutable:
                 role :int form\role
                 if: role = Writer\role\group && (form\flags & Writer\flag\unbracketed) = 0
                     Printer\state_word\write(state\page "(")
+                if: role = Writer\role\mark
+                    if: state\walk\kind = Printer\field\disabled_mark
+                        Printer\state_word\write(state\page "#")
+                    Printer\state_word\write(state\page "{")
+                    # «Levels inside braces begin at zero» and are measured from column zero (LMX_grammar 2.8.1)
+                    state\page\column := 0U
+                    return
                 if: role = Writer\role\grouped
                     Writer\state_name\written(state name)
                     if: state\page\failed != 0
@@ -687,7 +723,7 @@ immutable:
             # whether a comment or a record may stand in the form: on a line of its own, in the lines form, or as the last on the line of any form but an operation
             holds:
                 role :int form\role
-                if: role = Writer\role\document
+                if: role = Writer\role\document || role = Writer\role\mark
                     return: 1
                 if: (form\flags & Writer\flag\lines) != 0
                     return: 1
@@ -814,7 +850,7 @@ immutable:
             # whether a cell of the form stands on a line of its own
             alone:
                 role :int parent\role
-                if: role = Writer\role\document
+                if: role = Writer\role\document || role = Writer\role\mark
                     return: 1
                 if: (parent\flags & Writer\flag\lines) != 0
                     return: 1

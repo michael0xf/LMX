@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# expect: translate, exit 0 (ARRAY-LENGTHS-AT-ASSIGNMENT-20261223.md simple parts and section 1: an input [][3]int takes six elements in a row; its open extent is 2 by exact division; the caller gets a[1][2] = 6)
+TakeOpenSix:
+    a :[][3]int
+    return: int
+    calc:
+        return: a[1][2]
+InOpenSix:
+    import: @layout
+    return: int
+    run:
+        b :[6]int [1 2 3 4 5 6]
+        if: TakeOpenSix\calc(a := b) != 6
+            return: 1
+        return: 0
+end: InOpenSix

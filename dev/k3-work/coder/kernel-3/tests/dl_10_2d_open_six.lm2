@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# expect: translate, exit 0 (ARRAY-LENGTHS-AT-ASSIGNMENT-20261223.md simple parts: [][3]int from six takes them: the open extent is 2 by exact division, the length stays 6; LMX_semantics.en.md:1940)
+DeclTwoDOpenSix:
+    import: @layout
+    return: int
+    run:
+        ys :[6]int [1 2 3 4 5 6]
+        x :[][3]int ys
+        if: length(x) != 6 || x[1][2] != 6
+            return: 1
+        return: 0
+end: DeclTwoDOpenSix

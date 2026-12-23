@@ -6,3 +6,7 @@ array_longlong_from_long	array_longlong_from_long.lm2	ArrayLonglongFromLong\run	
 dl_07_dyn_longer	dl_07_dyn_longer.lm2	DeclDynLonger\run	0	open Array declared from another
 dl_08_dyn_shorter	dl_08_dyn_shorter.lm2	DeclDynShorter\run	0	open Array declared from another
 dl_09_dyn_empty	dl_09_dyn_empty.lm2	DeclDynEmpty\run	0	open Array declared from another
+dl_10_2d_open_six	dl_10_2d_open_six.lm2	DeclTwoDOpenSix\run	0	two axes indexed
+dl_13_2d_flat_six	dl_13_2d_flat_six.lm2	DeclTwoDFlatSix\run	0	two axes indexed
+in_08_2d_flat_six	in_08_2d_flat_six.lm2	InTwoDFlatSix\run	0	two axes indexed
+in_15_open_2d_from_six	in_15_open_2d_from_six.lm2	InOpenSix\run	0	two axes indexed

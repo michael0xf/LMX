@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# expect: translate, exit 0 (ARRAY-LENGTHS-AT-ASSIGNMENT-20261223.md section 1 and the simple parts, author 23 Dec: a fixed [2][3]int takes a flat Array of exactly six, the elements in order; m[1][0] is the fourth element)
+TakeTwoDFlatSix:
+    m :[2][3]int
+    return: int
+    calc:
+        return: m[1][0]
+InTwoDFlatSix:
+    import: @layout
+    return: int
+    run:
+        b :[6]int [1 2 3 4 5 6]
+        if: TakeTwoDFlatSix\calc(m := b) != 4
+            return: 1
+        return: 0
+end: InTwoDFlatSix

@@ -124,7 +124,7 @@ immutable:
             arena :@KernelArena
             @KernelLmx: left right
             return: @KernelLmx
-            # the usual arithmetic conversions of C99 (6.3.1.8) on two numbers: the wider floating one, else the wider integer one after
+            # the usual arithmetic conversions of C99 (6.3.1.8) on two numbers: the floating one of the higher rank, else the wider integer one after
             # the promotions, the unsigned one where both are as wide; none where one is no number
             arithmetic:
                 if: left = 0 || right = 0 || Types\item_to_ref_lmx\numeric(left) = 0 || Types\item_to_ref_lmx\numeric(right) = 0
@@ -138,7 +138,8 @@ immutable:
                         return: right
                     if: right_floating = 0
                         return: left
-                    if: Types\item\bytes(right) > Types\item\bytes(left)
+                    # by the rank and not by the width: ldouble is above double where both are as wide (C99 6.3.1.8)
+                    if: Static\arena_type_to_int\rank(arena right) > Static\arena_type_to_int\rank(arena left)
                         return: right
                     return: left
                 @KernelLmx:
@@ -171,9 +172,13 @@ immutable:
             arena :@KernelArena
             type :@KernelLmx
             return: int
-            # the rank of an integer TYPE among those of one width and sign, as C orders them: an int, a long, a long long; any other TYPE
-            # keeps that of an int
+            # the rank of an integer TYPE among those of one width and sign, as C orders them: an int, a long, a long long; of a floating
+            # TYPE among the three: a float, a double, a long double. Any other TYPE keeps the rank of an int
             rank:
+                if: type = Literal\arena_spelled\system(arena "double")
+                    return: 2
+                if: type = Literal\arena_spelled\system(arena "ldouble")
+                    return: 3
                 if: type = Literal\arena_spelled\system(arena "long") || type = Literal\arena_spelled\system(arena "ulong")
                     return: 2
                 if: type = Literal\arena_spelled\system(arena "longlong") || type = Literal\arena_spelled\system(arena "ulonglong")
@@ -418,7 +423,8 @@ immutable:
                 ending :int 0
                 if: Literal\text_count_radix_value_suffix\integer(text + at count - at @radix @digits @ending) != 1
                     return: 0
-                return: (cast: (int) (ending = 0))
+                # a number written in base 8 or 16 has the TYPE of its base (C99 6.4.4.1) and is not open; the lone `0` is the zero
+                return: (cast: (int) (ending = 0 && (radix = 10U || count - at = 1U)))
         ---
         arena_type_result_to_int:
             arena :@KernelArena

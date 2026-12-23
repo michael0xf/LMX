@@ -128,6 +128,58 @@ immutable:
                     at := at + 1U
                 return: found
         ---
+        # the Structure that one step of a path reaches in base: by its name; a computed step `(choose(type(x)))` by the TYPE of the place x, the branch being told by the one question that the walk
+        # asks too (Modifiers arena_owner_types_count_found_to_int branch). 0 where there is none, and for a computed step of another form, which is not interpreted yet
+        state_base_step_to_ref_lmx:
+            state :@InterpreterState
+            base :@KernelLmx
+            step :@@
+            return: @KernelLmx
+            reached:
+                arena :@KernelArena state\arena
+                if: Printer\arena_place\field(arena step) != Printer\field\group
+                    return: Interpreter\structure_name_to_ref_lmx\field(arena base Names\arena_slot\lookup(arena step))
+                chooser :@@ Interpreter\state_slot_word_to_ref_ref\operand(state step "")
+                if: chooser = 0
+                    return: 0
+                query :@@ Interpreter\state_slot_word_to_ref_ref\operand(state chooser "choose")
+                if: query = 0
+                    return: 0
+                asked :@@ Interpreter\state_slot_word_to_ref_ref\operand(state query "type")
+                if: asked = 0 || Printer\arena_place\field(arena asked) != Printer\field\atom
+                    return: 0
+                name :@KernelLmx Names\arena_slot\lookup(arena asked)
+                found :@@ Interpreter\state_name_to_ref_ref\visible(state name)
+                if: found = 0
+                    found := Interpreter\state_name_to_ref_ref\declared_in_graph(state name)
+                if: found = 0
+                    return: 0
+                type :@ (cast: (@) Printer\arena_value\head(arena (cast: (@byte) found@)))
+                branch :@KernelLmx 0
+                if: Modifiers\arena_owner_types_count_found_to_int\branch(arena base @type 1U @branch) != Modifiers\branches\chosen
+                    return: 0
+                return: branch
+        ---
+        # the one operand of the Frame at slot whose word is given and is no method of the program («the operation name `choose` … resolve in the current frame», LMX_semantics :2108), or with no word
+        # the one expression of a group; 0 where the cell is no such thing
+        state_slot_word_to_ref_ref:
+            state :@InterpreterState
+            slot :@@
+            word :@char
+            return: @@
+            operand:
+                arena :@KernelArena state\arena
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: word[0] != 0
+                    label :@KernelLmx Names\arena_slot\lookup(arena slot)
+                    if: label = 0 || Printer\arena_place\field(arena slot) != Printer\field\frame || Printer\arena_name_word\equals(arena label word) = 0
+                        return: 0
+                    if: Interpreter\state_name_to_ref_lmx\modeled(state label) != 0
+                        return: 0
+                if: length(holder) != 1U
+                    return: 0
+                return: (cast: (@@) holder\storage)
+        ---
         # A PLACE OF A FRAME. A declared value that is an expression and that the call did not supply is computed in the method's frame AT THE CALL, where the method's
         # text reads the place (the author, 23 December: «Вы при трансляции просто вставляете необходимые вызовы в началае нативного метода»), in the order of the
         # declarations, the inputs all declared first; one the method does not read is not computed at all. Its mark in the frame: 0 the place holds its value, 1 a
@@ -222,7 +274,7 @@ immutable:
                     base := (cast: (@KernelLmx) pointee)
                 i :size_t 1U
                 while: base != 0 && i + 1U < length(holder)
-                    base := Interpreter\structure_name_to_ref_lmx\field(arena base Names\arena_slot\lookup(arena steps + i))
+                    base := Interpreter\state_base_step_to_ref_lmx\reached(state base steps + i)
                     i := i + 1U
                 if: base = 0
                     return: Interpreter\state_rule_to_int\refuse(state "a path whose Structure is not found is not interpreted yet")
@@ -701,7 +753,7 @@ immutable:
                     base :@KernelLmx Interpreter\state_name_to_ref_lmx\modeled(state start)
                     i :size_t 1U
                     while: base != 0 && i + 1U < length(holder)
-                        base := Interpreter\structure_name_to_ref_lmx\field(arena base Names\arena_slot\lookup(arena steps + i))
+                        base := Interpreter\state_base_step_to_ref_lmx\reached(state base steps + i)
                         i := i + 1U
                     actuals := (cast: (@KernelLmx) steps[length(holder) - 1U])
                     if: base != 0
@@ -1634,7 +1686,7 @@ immutable:
                     base :@KernelLmx Interpreter\state_name_to_ref_lmx\modeled(state Names\arena_slot\lookup(arena cells))
                     step :size_t 1U
                     while: base != 0 && step < length(holder)
-                        base := Interpreter\structure_name_to_ref_lmx\field(arena base Names\arena_slot\lookup(arena cells + step))
+                        base := Interpreter\state_base_step_to_ref_lmx\reached(state base cells + step)
                         step := step + 1U
                     callee := base
                 # a method nested in the group of the frame reads the group's inputs: it is gone through once

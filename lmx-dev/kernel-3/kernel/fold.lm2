@@ -308,8 +308,8 @@ immutable:
                     ending :int 0
                     if: Literal\text_count_radix_value_suffix\integer(text count @radix @read @ending) != 1
                         return: value\state
-                    # a number with no suffix is open, of no TYPE; one with a suffix has the TYPE its suffix and radix give (C99 6.4.4.1)
-                    if: ending != 0
+                    # a decimal number with no suffix is open, of no TYPE, and computed exactly; one with a suffix, and one written in base 8 or 16, has the TYPE its suffix and radix give (C99 6.4.4.1)
+                    if: ending != 0 || (radix != 10U && count != 1U)
                         value\type := Literal\arena_radix_value_suffix\target(arena radix read ending)
                         if: value\type = 0
                             return: value\state
@@ -340,11 +340,12 @@ immutable:
                     Static\arena_record_result_to_int\literal(arena held value)
                     if: value\state != Static\states\known
                         return: value\state
-                    # a record of a family of the one table (decimal, octal, hex) is an open number that the
-                    # reading or an operation made, and a character constant is a number as it is written: all
-                    # are open; a wide character constant is not read
+                    # a record of the decimal family is an open number that the reading or an operation made, and a
+                    # character constant is a number as it is written: both are open; a record of the octal or the
+                    # hex family keeps the TYPE of its carrier, which C99 6.4.4.1 gave the numeral as written; a
+                    # wide character constant is not read
                     family :@KernelLmx Types\value_to_ref_lmx\family(held)
-                    if: family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\octal(arena) || family = Types\arena_to_ref_lmx\hex(arena)
+                    if: family = Types\arena_to_ref_lmx\decimal(arena)
                         value\type := 0
                     if: family = Types\arena_to_ref_lmx\quoted(arena)
                         if: value\type = Literal\arena_spelled\system(arena "wchar_t")

@@ -3138,7 +3138,7 @@ probe:
         a - p
 list code
   (- a<int> p<@int>)<?>
-== dereference 583 33
+== lexical_path 583 34
 Rec:
     m :int 1
     wide :long 2L
@@ -3180,8 +3180,8 @@ probe:
     run:
         \p
 list code
-  (pre \ p<@int>)<int>
-== dereference_twice_apart 584 36
+  (pre \ p<@int>)<@int>
+== lexical_path_of_two_levels 584 37
 Rec:
     m :int 1
     wide :long 2L
@@ -3223,8 +3223,8 @@ probe:
     run:
         \pp
 list code
-  (pre \ pp<@@int>)<@int>
-== dereference_char 585 37
+  (pre \ pp<@@int>)<@@int>
+== lexical_path_char 585 38
 Rec:
     m :int 1
     wide :long 2L
@@ -3266,8 +3266,8 @@ probe:
     run:
         \str
 list code
-  (pre \ str<@char>)<char>
-== dereference_of_a_number_is_none 583 30
+  (pre \ str<@char>)<@char>
+== lexical_path_number 583 32
 Rec:
     m :int 1
     wide :long 2L
@@ -3309,7 +3309,7 @@ probe:
     run:
         \a
 list code
-  (pre \ a<int>)<?>
+  (pre \ a<int>)<int>
 == path_member 584 36
 Rec:
     m :int 1
@@ -7833,7 +7833,7 @@ probe:
         c.errno := 0
 list code
   (:= c.errno<?> 0<int>)<?>
-== take_dereference_as_a_place 588 50
+== lexical_path_as_a_place 588 55
 Rec:
     m :int 1
     wide :long 2L
@@ -7875,7 +7875,7 @@ probe:
     run:
         \p := 3
 list code
-  (:= (pre \ p<@int>)<int> 3<int>)<int>
+  (:= (pre \ p<@int>)<@int> 3<size_t>)<@int>
 == take_member_as_a_place 589 53
 Rec:
     m :int 1

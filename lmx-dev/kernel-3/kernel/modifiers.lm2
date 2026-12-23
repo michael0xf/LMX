@@ -76,3 +76,55 @@ immutable:
                 if: Printer\arena_name_word\equals(arena name "required") != 0 || Printer\arena_name_word\equals(arena name "immutable") != 0
                     return: 1
                 return: (cast: (int) (Printer\arena_name_word\equals(arena name "independent") != 0 || Printer\arena_name_word\equals(arena name "uninit") != 0))
+        ---
+        # what a choice of a branch says (arena_owner_types_count_found_to_int branch)
+        branches:
+            chosen :int 0
+            no_case :int 1
+            no_branch :int 2
+            structure :int 3
+            compound :int 4
+            several :int 5
+        ---
+        arena_owner_types_count_found_to_int:
+            arena :@KernelArena
+            owner :@KernelLmx
+            types :@@
+            count :size_t
+            found :@@KernelLmx
+            return: int
+            # WHICH BRANCH OF THE OWNER HAS THIS TYPE: «It considers only direct `case` branches and returns a pointer to the first match: `satisfies` for Structures, base-type agreement for
+            # primitives» (LMX_grammar :1114). The Structures `case` that stand directly in the owner are gone through in order, and their direct children in order; the head of a child is read as a
+            # TYPE. The translator's walk and the interpreter ask this one question. types holds the descriptions of the operands in their order: one today, more (`choose(type(a b))`) are told as
+            # `several`; a Structure and a pointer or an Array have words of their own, for no rule of them is written yet. One of `branches`, the branch in found
+            branch:
+                found@ := 0
+                if: count != 1U
+                    return: Modifiers\branches\several
+                type :@KernelLmx (cast: (@KernelLmx) types@)
+                if: Types\item_to_ref_lmx\numeric(type) = 0
+                    fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                    if: fields\family = Types\arena_to_ref_lmx\structure(arena)
+                        return: Modifiers\branches\structure
+                    return: Modifiers\branches\compound
+                cells :@@ (cast: (@@) owner\storage)
+                cases :size_t 0U
+                at :size_t 0U
+                while: at < length(owner)
+                    label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: label != 0 && Printer\arena_name_word\equals(arena label "case") != 0 && Printer\arena_place\field(arena cells + at) = Printer\field\frame
+                        cases := cases + 1U
+                        holder :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+                        inner :@@ (cast: (@@) holder\storage)
+                        child :size_t 0U
+                        while: child < length(holder)
+                            if: Printer\arena_place\field(arena inner + child) = Printer\field\frame
+                                headed :@KernelLmx Types\arena_spelling\system(arena Names\arena_slot\lookup(arena inner + child))
+                                if: headed != 0 && Admission\arena_left_right_to_int\same(arena headed type) != 0
+                                    found@ := (cast: (@KernelLmx) (inner + child)@)
+                                    return: Modifiers\branches\chosen
+                            child := child + 1U
+                    at := at + 1U
+                if: cases = 0U
+                    return: Modifiers\branches\no_case
+                return: Modifiers\branches\no_branch

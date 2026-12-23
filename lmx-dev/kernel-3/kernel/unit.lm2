@@ -958,7 +958,7 @@ immutable:
                 if: Walk\lmx_text_to_int\among(name "return const required dynamic immutable independent uninit import") != 0
                     return: 1
                 status :int 0
-                return: (cast: (int) (Builder\arena_head_status_to_ref_lmx\classify(arena name @status 0 0) != 0))
+                return: (cast: (int) (Builder\arena_head_status_to_ref_lmx\classify(arena name @status 0 0 0) != 0))
         ---
         state_holder_key_to_int:
             state :@WalkState
@@ -995,7 +995,7 @@ immutable:
                             if: op = 4U
                                 sink := sink + (cast: (size_t) Modifiers\arena_name_to_int\modifier(arena Names\arena_slot\lookup(arena cell)))
                             if: op = 5U
-                                sink := sink + (cast: (size_t) Builder\arena_head_status_to_ref_lmx\classify(arena Names\arena_slot\lookup(arena cell) @benchstatus 0 0))
+                                sink := sink + (cast: (size_t) Builder\arena_head_status_to_ref_lmx\classify(arena Names\arena_slot\lookup(arena cell) @benchstatus 0 0 0))
                             if: op = 6U
                                 sink := sink + (cast: (size_t) Types\arena_spelling\system(arena Names\arena_slot\lookup(arena cell)))
                             if: op = 7U
@@ -1495,7 +1495,7 @@ immutable:
                 if: levels != 0U
                     return: 1
                 status :int 0
-                return: (cast: (int) (Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0) != 0))
+                return: (cast: (int) (Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0 0) != 0))
             # a block that declares: its atoms are the names it declares and no expression; the value of an assignment of it is an expression of the old Lowerer (a root), its head a name that the
             # declaration puts in a field of a frame; any other cell is a statement. 0, or 1 where memory is short
             declared:
@@ -1635,6 +1635,17 @@ immutable:
                 outcome :int Walk\state_slot_indent_text_to_int\cells(state slot 4U body_text)
                 if: outcome = 0
                     outcome := prologued
+                # a method with a result whose body does not end in `return` ends without a value
+                if: outcome = 0 && state\group != 0 && state\method != 0 && state\method\parent = state\group
+                    stepped_end :int state\stepped
+                    owed :@KernelLmx Walk\state_group_to_ref_lmx\result(state state\group)
+                    state\stepped := stepped_end
+                    ended :@KernelLmx (cast: (@KernelLmx) slot@)
+                    final_word :@KernelLmx 0
+                    if: length(ended) != 0U
+                        final_word := Names\arena_slot\lookup(arena (cast: (@@) ended\storage) + (length(ended) - 1U))
+                    if: owed != 0 && (final_word = 0 || Printer\arena_name_word\equals(arena final_word "return") = 0)
+                        outcome := Walk\state_type_indent_text_to_int\returned(state owed 4U body_text)
                 if: state\heads != 0
                     LowerOut\text_bytes_count_to_int\add(made state\heads\bytes state\heads\used)
                     LowerOut\text_to_int\release(state\heads)

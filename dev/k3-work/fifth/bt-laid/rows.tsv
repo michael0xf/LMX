@@ -2,3 +2,8 @@ test_in_code	test_in_code.lm2	CheckInCode\run	3	a check among the statements is 
 refused_test_in_code	refused_test_in_code.lm2	CheckInCodeZero\run	refused:16	a check among the statements that returns 0 stops the build
 refused_test_throws	refused_test_throws.lm2	CheckThrows\run	refused:16	a check that throws stops the build
 test_unknown_candidate	test_unknown_candidate.lm2	CheckUnknown\run	3	a check of a value the build does not have is not run, and said
+refused_test_returns_two	refused_test_returns_two.lm2	CheckTwo\run	refused:16	a check that returns 2 stops the build
+refused_test_returns_minus	refused_test_returns_minus.lm2	CheckMinus\run	refused:16	a check that returns -1 stops the build
+refused_test_requirement_two	refused_test_requirement_two.lm2	RequirementTwo\run	refused:16	a check of a requirement that returns 2 stops the build
+refused_test_requirement_minus	refused_test_requirement_minus.lm2	RequirementMinus\run	refused:16	a check of a requirement that returns -1 stops the build
+refused_test_second	refused_test_second.lm2	CheckSecond\run	refused:16	the second of two checks fails and stops the build

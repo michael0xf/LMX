@@ -1,0 +1,36 @@
+include: "<stddef.h>"
+
+# the address of a named Structure is one value in every spelling: returned, assigned, held. It goes into a place `@KernelLmx` whatever the fields
+DfltCall:
+    import: @layout
+    Data:
+        rows:
+            ("+" 3)
+            ("*" 1)
+        ---
+        own:
+            return: @KernelLmx
+            table:
+                return: @(rows)
+        ---
+        kept:
+            return: @KernelLmx
+            give:
+                held :@KernelLmx 0
+                held := @(rows)
+                return: held
+    taken:
+        given :@KernelLmx Data\own\table()
+        return: int
+        count:
+            return: (cast: (int) length(given))
+    return: int
+    run:
+        if: taken\count() != 2
+            return: 1
+        if: taken\count(Data\own\table()) != 2
+            return: 2
+        # the same value kept in a place and returned from it
+        if: taken\count(Data\kept\give()) != 2
+            return: 3
+        return: 0

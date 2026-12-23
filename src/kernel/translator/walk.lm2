@@ -843,12 +843,40 @@ immutable:
             # the data Structure that the word at slot names, where no variable has the name: what `@Model` gives the address of; 0 otherwise
             node:
                 arena :@KernelArena state\arena
-                if: Printer\arena_place\field(arena slot) != Printer\field\atom
+                # the parentheses of one element are passed, `@(F\Data\rows)`; a path of names names its Structure as one name does
+                word :@@ slot
+                holder :@KernelLmx (cast: (@KernelLmx) word@)
+                while: Printer\arena_place\field(arena word) = Printer\field\group && length(holder) = 1U
+                    word := (cast: (@@) holder\storage)
+                    holder := (cast: (@KernelLmx) word@)
+                name :@KernelLmx 0
+                first :@KernelLmx 0
+                steps :size_t 0U
+                if: Printer\arena_place\field(arena word) = Printer\field\atom
+                    name := Names\arena_slot\lookup(arena word)
+                    first := name
+                else:
+                    if: Printer\arena_place\field(arena word) != Printer\field\frame || Operations\list_node_to_int\usage(state\ops holder) != 5 || length(holder) < 2U
+                        return: 0
+                    cells :@@ (cast: (@@) holder\storage)
+                    spelled :@LowerText LowerOut\to_ref_text\new()
+                    if: spelled = 0
+                        return: 0
+                    while: steps < length(holder)
+                        step_name :@KernelLmx 0
+                        if: Printer\arena_place\field(arena cells + steps) = Printer\field\atom
+                            step_name := Names\arena_slot\lookup(arena cells + steps)
+                        if: step_name = 0 || (steps != 0U && LowerOut\text_char_to_int\put(spelled '\\') != 0) || LowerOut\text_lmx_to_int\add(spelled step_name) != 0
+                            LowerOut\text_to_int\release(spelled)
+                            return: 0
+                        if: steps = 0U
+                            first := step_name
+                        steps := steps + 1U
+                    name := Names\arena_bytes_count\intern(arena spelled\bytes spelled\used)
+                    LowerOut\text_to_int\release(spelled)
+                if: name = 0 || first = 0
                     return: 0
-                name :@KernelLmx Names\arena_slot\lookup(arena slot)
-                if: name = 0
-                    return: 0
-                state\wanted := name
+                state\wanted := first
                 state\found := 0
                 if: Walk\state_to_int\find(state) != 0
                     return: 0
@@ -857,6 +885,14 @@ immutable:
                 found :@KernelLmx Walk\state_name_to_ref_lmx\structure(state name)
                 if: found = 0 || state\named != 1 || found\parent = 0 || Walk\state_group_to_int\declares_result(state found) != 0 || UnitDeclarations\arena_holder_to_int\holds_methods(arena found) != 0
                     return: 0
+                if: steps != 0U
+                    held_cells :@@ (cast: (@@) found\storage)
+                    held_at :size_t 0U
+                    while: held_at < length(found)
+                        kind :int Printer\arena_place\field(arena held_cells + held_at)
+                        if: kind != Printer\field\record && kind != Printer\field\declaration && UnitDeclarations\arena_slot_to_int\is_data(arena held_cells + held_at) = 0
+                            return: 0
+                        held_at := held_at + 1U
                 above :@KernelLmx Names\arena_address\lookup(arena (cast: (@) found\parent))
                 if: above != 0 && Printer\arena_name_word\equals(arena above "layout") != 0
                     return: 0
@@ -944,6 +980,11 @@ immutable:
                         pointee_fields :@KernelTypeFields (cast: (@KernelTypeFields) pointee\storage)
                         if: pointee_fields\family = Types\arena_to_ref_lmx\structure(arena)
                             return: (cast: (int) (Walk\state_layout_to_int\differs(state required (cast: (@KernelLmx) (pointee_fields\target)@)) = 0))
+                # every Structure is held by `@KernelLmx`, the TYPE of a Structure's header: the address of a Structure of the source, or a pointer to its Model, goes
+                # into that place whatever its fields. Another TYPE of the C layouts takes none of them
+                if: given\family = Types\arena_to_ref_lmx\pointer(arena) && Walk\state_model_to_ref_lmx\of_type(state from 0) != 0
+                    if: into = Walk\state_head_to_ref_lmx\pointed(state Names\arena_bytes_count\intern(arena "@KernelLmx" 10U))
+                        return: 1
                 if: Types\item_to_ref_lmx\numeric(into) != 0 && given\family = Types\arena_to_ref_lmx\characters(arena)
                     return: 0
                 # an Array is no primitive: an Array of the same elements goes into a place of an Array, the table is not asked
@@ -3101,6 +3142,10 @@ immutable:
                 if: body_cells = 3U
                     declared_status :int 0
                     declared_into :@KernelLmx Walk\state_view_to_ref_lmx\classify(state head @declared_status 0 0 Walk\state_head_to_ref_lmx\base(state head))
+                    # a TYPE that the view does not give (a struct of the C layouts, `@KernelArena`): its record as written, so that the initial value asks the one
+                    # route check as the assignment of the same value does
+                    if: declared_status = 0 && declared_into = 0
+                        declared_into := Walk\state_head_to_ref_lmx\pointed(state head)
                     if: declared_status = 0 && declared_into != 0
                         declared_fields :@KernelTypeFields (cast: (@KernelTypeFields) declared_into\storage)
                         if: declared_fields\family != Types\arena_to_ref_lmx\characters(arena) && Walk\state_route_into_to_int\routed_into(state declared_into inner + 2U) = 0
@@ -3456,14 +3501,13 @@ immutable:
                                 return: 1
                             atom_at := atom_at + 1U
                     block_at := block_at + 1U
+                places_list :@PlaceList Walk\state_places_ensure\ensure(state holder)
+                if: places_list = 0
+                    return: 1
                 index :size_t 0U
-                while: index < (cast: (size_t) -1)
-                    state\want_name := 0
-                    state\want_on := 1
+                while: index < places_list\count
                     state\want_at := index
-                    total :size_t 0U
-                    Walk\state_container_cell_size_to_int\before(state holder 0 @total)
-                    state\want_on := 0
+                    Walk\state_places_restore\restore(state places_list index)
                     if: state\want_name = 0
                         break
                     # a name that is a system TYPE too cannot be told from the TYPE where the unit's text reads it: not written yet (html/LMX_grammar :146 refuses only what really prevents compilation)
@@ -5651,13 +5695,38 @@ immutable:
                 cells :@@ (cast: (@@) owner\storage)
                 # «a direct reference atom can resolve backward and upward»: the first Structure of the name that the import exposes ends the search
                 first :@KernelLmx 0
-                count :size_t 0U
-                while: count < length(owner)
-                    if: Names\arena_slot\lookup(arena cells + count) = name && Printer\arena_place\field(arena cells + count) = Printer\field\frame
-                        state\named := state\named + 1
-                        if: first = 0
-                            first := (cast: (@KernelLmx) (cells + count)@)
-                    count := count + 1U
+                # the cells of owner that are frames of the name, from the index of its names (kind 1, the same one level reads): an entry
+                # of the bucket of name is checked as the scan checks its cell (the name, a frame), each cell once, and the lowest is the first.
+                # Where the index is not there, the scan stands as it was
+                index :@ScopeIndex Walk\state_container_to_ref_index\get(state owner 1)
+                if: index = 0
+                    count :size_t 0U
+                    while: count < length(owner)
+                        if: Names\arena_slot\lookup(arena cells + count) = name && Printer\arena_place\field(arena cells + count) = Printer\field\frame
+                            state\named := state\named + 1
+                            if: first = 0
+                                first := (cast: (@KernelLmx) (cells + count)@)
+                        count := count + 1U
+                    return: first
+                lowest :size_t (cast: (size_t) -1)
+                bucket :size_t ((cast: (size_t) (cast: (uintptr_t) name)) >> 4U) & (index\buckets - 1U)
+                entry :size_t index\heads[bucket]
+                while: entry != 0U
+                    if: index\keys[entry - 1U] = (cast: (@) name)
+                        at :size_t index\cells[entry - 1U]
+                        again :int 0
+                        probe :size_t index\heads[bucket]
+                        while: probe != entry
+                            if: index\keys[probe - 1U] = (cast: (@) name) && index\cells[probe - 1U] = at
+                                again := 1
+                            probe := index\next[probe - 1U]
+                        if: again = 0 && Names\arena_slot\lookup(arena cells + at) = name && Printer\arena_place\field(arena cells + at) = Printer\field\frame
+                            state\named := state\named + 1
+                            if: at < lowest
+                                lowest := at
+                    entry := index\next[entry - 1U]
+                if: lowest != (cast: (size_t) -1)
+                    first := (cast: (@KernelLmx) (cells + lowest)@)
                 return: first
         ---
         state_frame_to_int:

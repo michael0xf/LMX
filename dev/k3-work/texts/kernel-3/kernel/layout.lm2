@@ -870,6 +870,9 @@ immutable:
             held_elements :int
             # 1 while a word is asked for as a TYPE: what only points at it declares nothing
             type_asked :int
+            # the methods under the look of «what does it read», and how many: a ring is not looked at twice
+            reads_ring :@@
+            reads_depth :size_t
             # 1 where the last search of a level met a second entry of the name
             twice :int
             # the registries of C (`layout:`), the kernel's and a program's, found once: their aliases are C function TYPEs

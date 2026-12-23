@@ -106,3 +106,16 @@ descriptions first (`held[i] := intern(… target …)`), before any Structure i
 failed in its last step and said «memory is short»; it now says the reason (refusal `target`), and the tool prints it. To write it, the class must have the target Structure
 before that TYPE: (a) `GraphPut` makes the empty shells of the target Structures first, then fills the TYPEs, then puts the cells into them; (b) the TYPE of such a record
 is made by a command after the Structure and set on the record. Not covered by the closure rule, which chooses the part; this is the writer of its class.
+
+## The order of the class, mend of the three «not made» (a, fable_pc's widening; Opus: mine), before the code
+
+Today the class: (1) `types\fill(arena held)` interns every held description; (2) `GraphPut … put` makes the state; (3) `part_N` methods of commands, one walk, in which a
+Structure command MAKES the Structure and its cells follow; objects are numbered in the order of making.
+The new order: (1) the state; (2) walk one: one command per Structure of the part that only makes it (cell count), numbered in walk order, parents by number or set when
+made (`put_above`); (3) `fill`, which now takes the state, interns the held descriptions, and may name as a target the object of a number; (4) walk two, today's commands, in
+which a Structure command OPENS the made Structure of its number and fills it; records, Arrays and strings are numbered after all Structures. The writer runs its walk twice
+with a mode, so no class of «targets» is computed.
+**Dearer than «a sweep moved», in three places** (fable_pc asked): the writer numbers objects as it writes their commands, so the numbering must be walk one's and walk two
+must find it again; a row of words and a Structure of words only are ONE command that both makes and fills, which walk one must split (make) and walk two (fill) — one command
+more for each such Structure; and every product's C changes, so the proof by Opus is: the seed reproduces on a clean clone, generations equal, the imprint forced on every
+case. The TYPE's refusal stays for what is still not nameable, told at the place.

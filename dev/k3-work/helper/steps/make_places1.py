@@ -76,7 +76,10 @@ LAYOUT_STATE_FIELDS = r'''        # the lists of the places of the containers, o
         places :@@
         places_room :size_t
         places_count :size_t
-        # 0 not asked yet, 1 the environment does not ask for the check, 2 the check build of the places (LMX_PLACES_CHECK)
+'''
+
+# the fields that only the check build has (the product, shared for main, has none of them)
+LAYOUT_CHECK_FIELDS = r'''        # 0 not asked yet, 1 the environment does not ask for the check, 2 the check build of the places (LMX_PLACES_CHECK)
         places_mode :int
         # the counts of the check build, one summary line per translation (state_places_summary\print): the asks compared, the
         # containers whose names were compared with the local index and those skipped, the differences of answers, of names
@@ -756,8 +759,9 @@ def main():
     walk = insert_once(walk, GROUP_ANCHOR, groups, True, 'groups of the places')
     layout = load(layout_path)
     layout = insert_once(layout, ENTRY_ANCHOR, LAYOUT_RECORDS, False, 'records of the places, after ScopeIndex')
+    layout = insert_once(layout, STATE_ANCHOR, LAYOUT_STATE_FIELDS, False, 'state fields of the places')
     if not product:
-        layout = insert_once(layout, STATE_ANCHOR, LAYOUT_STATE_FIELDS, False, 'state fields of the places')
+        layout = insert_once(layout, STATE_ANCHOR, LAYOUT_CHECK_FIELDS, False, 'state fields of the check build')
     target = os.path.join(out, 'kernel-3', 'kernel')
     os.makedirs(target, exist_ok=True)
     with open(os.path.join(target, 'walk.lm2'), 'wb') as f:

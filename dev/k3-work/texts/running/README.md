@@ -25,3 +25,16 @@ W and the weights: thread.lm2, group `poll`. The recipe of a case with `program:
 - a loop that ends by itself: its answer unchanged; the kernel's C unchanged but for poll().
 
 Later: a counted loop with a small known number of turns is charged once before it starts (slice 3); the entry of a method on a cycle of calls (slice 4).
+
+## The cost, first measure (haiku, 23 December, by opus's letter)
+
+10^9 turns, the start taken off, j154 with the check against j153 without it, so the products differ in more than the check:
+
+| Loop | with | without | |
+| --- | --- | --- | --- |
+| empty | 0.80 s | 0.52 s | +54 % |
+| three operations | 1.24 s | 1.04 s | +19 % |
+| nested | 1.09 s | 1.08 s | +1 % |
+| with a call | 2.29 s | 3.12 s | faster: another cause |
+
+About a quarter of a nanosecond a turn. A pure pair on one product follows at night. Slice 3 of the stop (a counted loop charged once) is not written, by opus's word; W 10000 and `nested` 8 stay till the pair.

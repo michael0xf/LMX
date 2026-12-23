@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# DriverBatchCheck (examples batch Check, 23 December 2026): the programs of the batch one after another. Each prints its name
+# and the number its run returns (0 holds, anything else differs); the driver returns how many of them differ.
+DriverBatchCheck:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        code :int 0
+        code := E064\run()
+        Platform\text_code\line("e064 " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        return: differs

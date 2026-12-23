@@ -1,0 +1,275 @@
+#!/usr/bin/env python3
+"""The acceptance cases whose expected exit is 0, through the interpreter wrapper (acceptance_run.lm2), in one process (mac-haiku).
+
+    python3 -B dev/k3-work/mac-haiku/acceptance/run_cases.py WRAPPER RUNS TABLE [--limit N] [--timeout S]
+    python3 -B dev/k3-work/mac-haiku/acceptance/run_cases.py WRAPPER RUNS TABLE --replay
+
+Run from the root of the checkout. WRAPPER is the acceptance-run product of build_wrapper.sh; RUNS is the folder that receives the output of each
+process (the caller deletes it after reading); TABLE is written at the end. The cases are the rows of tools/lmx_dev/acceptance_cases.tsv whose expected
+exit is 0. The list goes to the wrapper as triples (case, case file, entry) in one process. The process prints `begin <case>` before each case and one
+outcome line after it. A case that is open when the process ends is a crash; a case that passes its time (--timeout, 20 s) is a hang: the process is
+killed, and the next process starts from the next case. Outcomes: same, note, different, crash, hang, not-run.
+--replay classifies the output saved in RUNS again, with the rules of this file; the wrapper is not run.
+"""
+import argparse
+import os
+import re
+import resource
+import select
+import signal
+import subprocess
+import sys
+import time
+from collections import Counter
+from pathlib import Path
+
+TSV = Path("tools/lmx_dev/acceptance_cases.tsv")
+TESTS = Path("lmx-dev/kernel-3/tests")
+HEADER = "# case\ttest file\tentry\texpected exit\tnote"
+WORDS = ["same", "note", "different", "crash", "hang", "not-run"]
+ORDER = {word: number for number, word in enumerate(["different", "crash", "hang", "note", "not-run", "same"])}
+FLOWS = {0: "next", 2: "refused with no words", 3: "memory", 4: "broken", 5: "continued", 6: "thrown", 7: "leaving"}
+# Static\states in lmx-dev/kernel-3/kernel/static.lm2: none 0, known 1, undefined 2. A returned value is a known value only in state known.
+KNOWN = 1
+STATES = {0: "none", 2: "undefined"}
+
+
+def rows_with_exit_zero(root):
+    lines = (root / TSV).read_text(encoding="utf-8").splitlines()
+    if not lines or lines[0] != HEADER:
+        sys.exit(f"the header of {TSV} is not the one expected: {lines[:1]}")
+    rows = []
+    for line in lines:
+        fields = line.split("\t")
+        if line.startswith("#") or len(fields) < 4 or fields[3] != "0":
+            continue
+        rows.append({"case": fields[0], "file": fields[1], "entry": fields[2]})
+    repeated = sorted(name for name, count in Counter(row["case"] for row in rows).items() if count > 1)
+    if repeated:
+        sys.exit(f"case names repeat in {TSV}: {repeated}")
+    return rows
+
+
+def limit_memory():
+    try:
+        resource.setrlimit(resource.RLIMIT_AS, (1212 * 1024 * 1024, resource.RLIM_INFINITY))
+    except (ValueError, OSError):
+        pass
+
+
+def describe_exit(code):
+    if code < 0:
+        try:
+            name = signal.Signals(-code).name
+        except ValueError:
+            name = "unknown"
+        return f"signal {-code} ({name})"
+    return f"exit {code}"
+
+
+def classify(kind, rest):
+    """The outcome and its words (or value) of one outcome line, after its case name."""
+    if kind == "NOT-RUN":
+        return ("not-run", rest)
+    value = re.fullmatch(r"value state=(-?\d+) negative=(-?\d+) magnitude=(\d+)", rest)
+    if value:
+        state, negative, magnitude = (int(part) for part in value.groups())
+        if state != KNOWN:
+            return ("note", f"returned with no known value: state {STATES.get(state, state)}, negative={negative}, magnitude={magnitude}")
+        number = -magnitude if negative else magnitude
+        return ("same", "0") if number == 0 else ("different", str(number))
+    refused = re.fullmatch(r"refused(?: (.*))?", rest)
+    if refused:
+        return ("note", refused.group(1) or "")
+    flow = re.fullmatch(r"flow (-?\d+)", rest)
+    if flow:
+        number = int(flow.group(1))
+        return ("note", f"flow {number} ({FLOWS.get(number, 'unnamed')})")
+    return ("crash", f"outcome line not understood: {rest}")
+
+
+def take(text, state):
+    """One line of a process's output. A begin line opens its case, the outcome line of the open case closes it, any other line is an anomaly.
+    Returns `begin`, `outcome`, or None."""
+    begin = re.fullmatch(r"begin (\S+)", text)
+    outcome = re.fullmatch(r"(RESULT|NOT-RUN) (\S+)(?: (.*))?", text)
+    if begin:
+        if state["open"] is not None:
+            state["outcomes"][state["open"]] = ("crash", "a begin line came before the outcome line of this case")
+        state["open"] = begin.group(1)
+        state["began"].append(state["open"])
+        return "begin"
+    if outcome and outcome.group(2) == state["open"]:
+        state["outcomes"][state["open"]] = classify(outcome.group(1), outcome.group(3) or "")
+        state["open"] = None
+        return "outcome"
+    if outcome or text:
+        state["anomalies"].append(text[:200])
+    return None
+
+
+def stretch(wrapper, root, pending, runs, number, timeout):
+    """One process over the pending rows. Returns the outcomes of the cases it began, those cases, how it ended, and anomalies."""
+    argv = [str(wrapper)]
+    for row in pending:
+        argv += [row["case"], str((root / TESTS / row["file"]).resolve()), row["entry"]]
+    state = {"open": None, "outcomes": {}, "began": [], "anomalies": []}
+    deadline, hung, raw, buf = None, False, bytearray(), b""
+    stderr_path = runs / f"process-{number:02d}.err"
+    with open(stderr_path, "wb") as stderr:
+        proc = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=stderr, cwd=str(root), preexec_fn=limit_memory)
+        fd = proc.stdout.fileno()
+        while True:
+            wait = None if deadline is None else max(0.0, deadline - time.monotonic())
+            ready, _, _ = select.select([fd], [], [], wait)
+            if not ready:
+                hung = True
+                proc.kill()
+                break
+            chunk = os.read(fd, 65536)
+            if not chunk:
+                break
+            raw += chunk
+            buf += chunk
+            while b"\n" in buf:
+                line, buf = buf.split(b"\n", 1)
+                event = take(line.decode("utf-8", "replace").rstrip("\r"), state)
+                if event == "begin":
+                    deadline = time.monotonic() + timeout
+                elif event == "outcome":
+                    deadline = None
+        proc.stdout.close()
+        code = proc.wait()
+        if hung:
+            how = f"killed after {timeout:g} s with the case open"
+            if state["open"] is not None:
+                state["outcomes"][state["open"]] = ("hang", f"no outcome line within {timeout:g} s")
+        else:
+            how = describe_exit(code)
+            if state["open"] is not None:
+                last = [line for line in stderr_path.read_text(encoding="utf-8", errors="replace").splitlines() if line.strip()]
+                tail = f"; stderr: {last[-1][:200]}" if last else ""
+                state["outcomes"][state["open"]] = ("crash", f"the process ended with the case open: {how}{tail}")
+            elif code != 0:
+                state["anomalies"].append(f"ended with {how} after its last outcome line; no case was open")
+    (runs / f"process-{number:02d}.out").write_bytes(bytes(raw))
+    (runs / f"process-{number:02d}.exit").write_text(how + "\n", encoding="utf-8")
+    return state["outcomes"], state["began"], how, [f"process {number}: {text}" for text in state["anomalies"]]
+
+
+def run_list(wrapper, root, rows, runs, timeout):
+    results, anomalies, ended, number = {}, [], [], 0
+    while True:
+        pending = [row for row in rows if row["case"] not in results]
+        if not pending:
+            break
+        number += 1
+        outcomes, began, how, notes = stretch(wrapper, root, pending, runs, number, timeout)
+        results.update(outcomes)
+        anomalies += notes
+        if not began:
+            results[pending[0]["case"]] = ("crash", f"no begin line for the case: the process ended with {how}")
+        ended.append((number, len(began), how))
+    return results, anomalies, ended
+
+
+def replay(runs, rows):
+    """The outcomes of the processes saved in RUNS, classified again; no process is started."""
+    results, anomalies, ended = {}, [], []
+    for path in sorted(runs.glob("process-*.out")):
+        number = int(path.stem.split("-")[1])
+        state = {"open": None, "outcomes": {}, "began": [], "anomalies": []}
+        for line in path.read_bytes().split(b"\n"):
+            take(line.decode("utf-8", "replace").rstrip("\r"), state)
+        if state["open"] is not None:
+            state["outcomes"][state["open"]] = ("crash", "the saved output ends with the case open")
+        exit_path = runs / f"process-{number:02d}.exit"
+        how = exit_path.read_text(encoding="utf-8").strip() if exit_path.exists() else "exit not recorded in the saved output"
+        results.update(state["outcomes"])
+        anomalies += [f"process {number}: {text}" for text in state["anomalies"]]
+        ended.append((number, len(state["began"]), how))
+    missing = [row["case"] for row in rows if row["case"] not in results]
+    if missing:
+        sys.exit(f"no outcome in the saved output for {len(missing)} cases, the first: {missing[:5]}")
+    return results, anomalies, ended
+
+
+def code(text):
+    text = " ".join(text.split("\n")) or "(empty)"
+    if "`" in text:
+        return "`` " + text.replace("|", "\\|") + " ``"
+    return "`" + text.replace("|", "\\|") + "`"
+
+
+def write_table(table, rows, results, anomalies, ended, meta):
+    counts = Counter(results[row["case"]][0] for row in rows)
+    notes = Counter(results[row["case"]][1] for row in rows if results[row["case"]][0] == "note")
+    reasons = Counter(results[row["case"]][1] for row in rows if results[row["case"]][0] == "not-run")
+    out = ["# Acceptance cases with expected exit 0, through the interpreter", ""]
+    out += meta + ["", "## Counts", ""]
+    out += [f"- {word}: {counts.get(word, 0)}" for word in WORDS]
+    out += [f"- total: {len(rows)}", "", "## Note words, by count", ""]
+    out += [f"- {count} x {code(words)}" for words, count in sorted(notes.items(), key=lambda item: (-item[1], item[0]))] or ["- none"]
+    out += ["", "## Not-run reasons, by count", ""]
+    out += [f"- {count} x {code(words)}" for words, count in sorted(reasons.items(), key=lambda item: (-item[1], item[0]))] or ["- none"]
+    out += ["", "## Processes", ""]
+    out += [f"- process {number}: {began} cases begun, ended by {how}" for number, began, how in ended]
+    if anomalies:
+        out += ["", "## Anomalies", ""] + [f"- {text}" for text in anomalies]
+    out += ["", "## Rows", "", "| case | entry | outcome | words or value |", "| --- | --- | --- | --- |"]
+
+    def key(row):
+        outcome, words = results[row["case"]]
+        return (ORDER[outcome], words if outcome in ("note", "not-run") else "", row["case"])
+    for row in sorted(rows, key=key):
+        outcome, words = results[row["case"]]
+        out.append(f"| {row['case']} | {code(row['entry'])} | {outcome} | {code(words)} |")
+    table.write_text("\n".join(out) + "\n", encoding="utf-8")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("wrapper", type=Path)
+    parser.add_argument("runs", type=Path)
+    parser.add_argument("table", type=Path)
+    parser.add_argument("--limit", type=int, default=0, help="only the first N cases (a check of the wrapper)")
+    parser.add_argument("--timeout", type=float, default=20.0, help="seconds a case may stay open before it is a hang")
+    parser.add_argument("--replay", action="store_true", help="classify the output saved in RUNS again; the wrapper is not run")
+    args = parser.parse_args()
+    root = Path.cwd()
+    rows = rows_with_exit_zero(root)
+    if args.limit:
+        rows = rows[: args.limit]
+    started = time.monotonic()
+    if args.replay:
+        results, anomalies, ended = replay(args.runs.resolve(), rows)
+        basis = "The outcomes are classified again from the output saved in RUNS by the run; no case was run again."
+        timing = ""
+    else:
+        wrapper = args.wrapper.resolve()
+        if not os.access(wrapper, os.X_OK):
+            sys.exit(f"no executable wrapper: {wrapper}")
+        args.runs.mkdir(parents=True, exist_ok=True)
+        results, anomalies, ended = run_list(wrapper, root, rows, args.runs.resolve(), args.timeout)
+        basis = (f"One process for the list (triples: case, case file, entry); each case in its own arena. A case open when its process ends is a crash; "
+                 f"one that passes {args.timeout:g} s is a hang, the process is killed, and the next process starts from the next case.")
+        timing = f" Run time: {time.monotonic() - started:.0f} s."
+    meta = [
+        f"The cases: the {len(rows)} rows of `{TSV}` whose expected exit is 0.",
+        "The wrapper: `dev/k3-work/mac-haiku/acceptance/acceptance_run.lm2`, built by `build_wrapper.sh` with generation 3 of "
+        "`dev/k3-work/mac-sonnet/interpreter_generations.sh` (texts `f1d382f05` and mac-sonnet's files).",
+        basis,
+        "A value is known where the state of the returned StaticValue is `Static\\states\\known` (1; none is 0, undefined is 2). The number is the value "
+        "the method returns; the acceptance compares the native's exit status, so a value that is a multiple of 256 would be the same there and "
+        "`different` here.",
+        "The graph of a case is its case file alone (the wrapper reads no other file): a call of a method outside it is refused with the interpreter's words.",
+        f"Processes: {len(ended)}.{timing}",
+    ]
+    write_table(args.table, rows, results, anomalies, ended, meta)
+    counts = Counter(outcome for outcome, _ in results.values())
+    print("=== " + ", ".join(f"{word} {counts.get(word, 0)}" for word in WORDS))
+    print(f"=== {len(rows)} cases, {len(ended)} processes, table {args.table}")
+
+
+if __name__ == "__main__":
+    main()

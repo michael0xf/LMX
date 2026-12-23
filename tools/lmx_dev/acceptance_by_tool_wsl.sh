@@ -48,6 +48,8 @@ case "$OUT" in
 esac
 [ -x "$TOOL" ] || { echo "no executable: $TOOL" >&2; exit 2; }
 SOURCES="$CHECKOUT/lmx-dev/kernel-3"
+# the folder of the libraries, for a case that names C files of them (`sources:`): the caller's, never a recipe's
+export LMX_LIBRARIES="${LMX_LIBRARIES:-$CHECKOUT/third_party/lmx_c99_compact/vendor}"
 # A checkout that holds only src/ (a clean clone: src/kernel/<component>/, src/tool/, src/tests/): the tests name their files under
 # lmx-dev/kernel-3/, so the run makes that view of src/ in its out folder, below, and runs in it
 LAID=
@@ -86,7 +88,7 @@ export ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
 # the switches and libraries: the lmx.build beside the tool, of the product that built it
 . "$HERE/target_row.sh"
 lmx_target "$(dirname "$TOOL")/lmx.build" "$ATOMIC"
-export CFLAGS LIBS
+export CFLAGS LIBS LMX_CSOURCES HERE
 
 # one case: arguments name file entry expected
 cat > "$OUT/one.sh" <<'SH'
@@ -95,6 +97,12 @@ name="$1"; file="$2"; entry="$3"; expected="$4"
 folder="$OUT/$name"
 mkdir -p "$folder/sources" "$folder/product" || exit 2
 result() { printf '%s\t%s\n' "$name" "$1" > "$folder/result.tsv"; }
+# a case whose own recipe names C files of libraries (`sources:`) takes the row of its product; the others keep the row of the tool
+own_row() {
+    grep -q '\.sources=' "$1/lmx.build" 2> /dev/null || return 0
+    . "$HERE/target_row.sh"
+    lmx_target "$1/lmx.build" "$ATOMIC"
+}
 if [ "$expected" = "n/a" ]; then result "N/A the case cannot run under the pinned TinyCC (see the table)"; exit 0; fi
 # path:<expected> - the product is started by its name through PATH from another folder, as a program found on a machine is: its text is beside it, not beside the run
 by_path=""
@@ -128,7 +136,8 @@ if [ "$told" != 0 ] || [ ! -f "$folder/product/lmx.c" ]; then
     result "REFUSED the tool's exit $told: $said"
     exit 0
 fi
-( ulimit -v $((1212 * 1024)) && exec timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$folder/product/lmx" "$folder/product/lmx.c" $LIBS > "$folder/compile.out" 2>&1 )
+own_row "$folder/product"
+( ulimit -v $((1212 * 1024)) && exec timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$folder/product/lmx" "$folder/product/lmx.c" $LMX_CSOURCES $LIBS > "$folder/compile.out" 2>&1 )
 built=$?
 # cc:refused - the C of the product must not compile: a check the translator writes into it does not hold (a foreign scalar stated wrongly)
 if [ "$expected" = "cc:refused" ]; then
@@ -169,7 +178,8 @@ case "$expected" in
         ( cd "$folder" && ulimit -v $((1212 * 1024)) && exec timeout 900 "$TOOL" "$folder/second/sources/recipe.lm2" "$folder/second/sources" "$folder/second/sources/program.lm2" "$folder/second/product" > "$folder/second/tool.out" 2>&1 )
         second_told=$?
         if [ "$second_told" != 0 ]; then result "REFUSED the second build: the tool's exit $second_told: $(grep -v '^[[:space:]]*$' "$folder/second/tool.out" | head -n 1 | cut -c1-160)"; exit 0; fi
-        ( ulimit -v $((1212 * 1024)) && exec timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$folder/second/product/lmx" "$folder/second/product/lmx.c" $LIBS > "$folder/second/compile.out" 2>&1 ) || { result "TCC the second build: $(grep -m1 -v '^[[:space:]]*$' "$folder/second/compile.out" | cut -c1-160)"; exit 0; }
+        own_row "$folder/second/product"
+        ( ulimit -v $((1212 * 1024)) && exec timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$folder/second/product/lmx" "$folder/second/product/lmx.c" $LMX_CSOURCES $LIBS > "$folder/second/compile.out" 2>&1 ) || { result "TCC the second build: $(grep -m1 -v '^[[:space:]]*$' "$folder/second/compile.out" | cut -c1-160)"; exit 0; }
         ( cd "$CHECKOUT" && ulimit -v $((1212 * 1024)) && exec timeout 120 "$folder/second/product/lmx" > "$folder/second/run.out" 2> "$folder/second/run.err" )
         ran=$?
         if [ "$ran" = "$want" ]; then result "PASS"; else result "FAIL the second build's program exit $ran, expected $want"; fi ;;

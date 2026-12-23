@@ -1,5 +1,6 @@
 """The files of a folder that a case needs: the file of its entry, and every file of the folder that defines a module that a file
-taken names (comment lines are no use). usage: case_closure.py <the folder> <the first file's name>"""
+taken names (comment lines are no use). usage: case_closure.py <the folder> <the first file's name> [<the folder of a library, whose modules it takes too>]"""
+import os
 import pathlib
 import re
 import sys
@@ -13,8 +14,11 @@ def code(path):
     return "\n".join(line for line in text.split("\n") if not line.lstrip().startswith("#"))
 
 
-def closure(folder, first):
+def closure(folder, first, library=None):
     files = {path.name: code(path) for path in pathlib.Path(folder).glob("*.lm2")}
+    if library:
+        # a file of the library is named from the folder of the case, `../<name>`; the case's own files come first
+        files.update({os.path.relpath(path, folder): code(path) for path in pathlib.Path(library).glob("*.lm2")})
     defines = {}
     own = {name: set() for name in files}  # the modules each file defines itself
     for name, text in files.items():
@@ -42,4 +46,4 @@ def closure(folder, first):
 
 
 if __name__ == "__main__":
-    print("\n".join(closure(sys.argv[1], sys.argv[2])))
+    print("\n".join(closure(*sys.argv[1:4])))

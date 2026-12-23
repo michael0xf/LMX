@@ -83,6 +83,23 @@ immutable:
                     at := at + 1U
                 return: found
         ---
+        # the place that the cell at slot declared under the name in one frame, 0 where it declared none there. An input left out in a call takes its value from the active
+        # frame of its group by this: a block of that frame may shadow the name, and the input is meant
+        frame_slot_name_to_ref_ref:
+            frame :@InterpreterFrame
+            slot :@@
+            arena :@KernelArena
+            name :@KernelLmx
+            return: @@
+            declared:
+                slots :@@ (cast: (@@) frame\places\storage)
+                at :size_t 0U
+                while: at < frame\used
+                    if: frame\declarers[at] = (cast: (@) slot) && Names\arena_slot\lookup(arena slots + at) = name
+                        return: slots + at
+                    at := at + 1U
+                return: 0
+        ---
         # the place of a name among the frames that the activation sees: its own, then those of its lexical owners; never a caller's (:1169)
         state_name_to_ref_ref:
             state :@InterpreterState
@@ -1913,7 +1930,7 @@ immutable:
                 else:
                     held :@@ 0
                     if: same != 0
-                        held := Interpreter\frame_name_to_ref_ref\place(arena same name)
+                        held := Interpreter\frame_slot_name_to_ref_ref\declared(same slot arena name)
                     if: held = 0
                         if: Printer\arena_place\field(arena slot) = Printer\field\atom
                             return: Interpreter\state_rule_to_int\refuse(state "an input with no value is not interpreted yet")
@@ -1973,7 +1990,7 @@ immutable:
                     Memory\destination_source_count\copy(answer state\values + from + position, sizeof(StaticValue))
                 else:
                     if: same != 0
-                        active :@@ Interpreter\frame_name_to_ref_ref\place(arena same name)
+                        active :@@ Interpreter\frame_slot_name_to_ref_ref\declared(same slot arena name)
                         if: active != 0
                             ready :int Interpreter\state_from_found_to_int\needed(state same active)
                             if: ready != Interpreter\flows\next
@@ -2007,7 +2024,7 @@ immutable:
                 else:
                     held :@@ 0
                     if: same != 0
-                        held := Interpreter\frame_name_to_ref_ref\place(state\arena same label)
+                        held := Interpreter\frame_slot_name_to_ref_ref\declared(same slot state\arena label)
                     if: held != 0
                         ready :int Interpreter\state_from_found_to_int\needed(state same held)
                         if: ready != Interpreter\flows\next
@@ -2229,7 +2246,8 @@ immutable:
                     if: flow = Interpreter\flows\next
                         flow := Interpreter\state_frame_method_to_int\at_call(state frame method)
                     if: flow = Interpreter\flows\next
-                        flow := Interpreter\state_structure_to_int\walked(state method)
+                        # the method's own list and the DATA of its group are ONE level, as to the translator: no block of its own; a nested block is the first that shadows
+                        flow := Interpreter\state_structure_to_int\statements(state method)
                         if: flow = Interpreter\flows\leaving
                             flow := Interpreter\flows\thrown
                         if: flow = Interpreter\flows\next && frame\procedure != 0

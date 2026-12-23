@@ -25,7 +25,8 @@ InterpreterCheck:
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 2\n        i :int 0\n        s :int 0\n        while: i < 3\n            x :int i * 10\n            s += x\n            i++\n        return: s * 10 + x" 302 0 "" 0 0)
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("p :@int 0\n        i :int 0\n        s :int 0\n        while: i < 3\n            t :int i * 10 + 3\n            if: i = 0\n                p := @t\n            s := p@\n            i++\n        return: s" 23 0 "" 0 0)
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: x * 100 + 1" 701 0 "    x :int\n" 1 7)
-        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 2\n        return: x" 2 0 "    x :int\n" 1 7)
+        # the method's own list and the DATA of its group are one level: an input and a local of the list with one name are two places there; a nested block shadows the input
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 2\n        return: x" 0 "a name declared more than once at one level is ambiguous without an occurrence (B5)" "    x :int\n" 1 7)
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("s :int 0\n        if: 1\n            x :int 2\n            s := x\n        return: s * 10 + x" 27 0 "    x :int\n" 1 7)
         # two places at one level: both declarations are allowed, the bare name is refused where it is selected after the second
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1\n        x :int 2\n        y :int 5\n        return: y" 5 0 "" 0 0)
@@ -229,6 +230,8 @@ InterpreterCheck:
         # a string is a pointer to its characters
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("s :@char \"abc\"\n        t :@char s\n        if: t = s && s != 0\n            return: 1\n        return: 2" 1 0 "" 0 0)
         failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    s :@char\n    return: int\n    has:\n        if: s != 0\n            return: 4\n        return: 5\nmain:\n    return: int\n    run:\n        return: r\\has(\"x\")\n" 4 0)
+        # an input left out takes the value of the group's active input, not the place of a block that shadows its name
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("OmittedUnderShadow:\n    x :int\n    deep :int\n    return: int\n    ask:\n        if: deep = 0\n            return: x\n        if: deep = 1\n            x :int 3\n            return: ask(deep := 0) * 10 + x\n        return: 0\nmain:\n    return: int\n    run:\n        return: OmittedUnderShadow\\ask(7 1)\n" 73 0)
         # a comment in CODE is no statement; a local with no value; a block headed by a TYPE
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1\n        # a note\n        return: x" 1 0 "" 0 0)
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("n :int\n        n := 4\n        return: n" 4 0 "" 0 0)

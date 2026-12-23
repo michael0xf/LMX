@@ -48,24 +48,6 @@ immutable:
         # THE STACK OF VALUES, one for the run: an operation puts the values of its operands there and takes them back, and a call its arguments, so a visit allocates
         # nothing. It grows by a wider Array, so a place in it is told by its position, never by an address that a deeper step would outlive
         state_to_int:
-            # «the current Thread is the Thread whose turn you run» (SLJIT-RUNTIME-BACKEND page, fable_pc on the doors): the place of C behind the door
-            # `c.lmx_thread_current` is answered by the interpreter itself, a pointer to that Thread's record
-            current_thread:
-                arena :@KernelArena state\arena
-                thread :@KernelLmx Thread\ref_lmx\current()
-                type :@KernelLmx Interpreter\state_word_to_ref_lmx\typed(state Names\arena_bytes_count\intern(arena "KernelLmx" 9U))
-                if: type != 0
-                    type := Builder\arena_type_count\pointers(arena type 1U 0)
-                if: type = 0
-                    return: Interpreter\state_rule_to_int\refuse(state "the current Thread has no TYPE in this graph")
-                answer :@StaticValue state\answer
-                answer\state := Static\states\known
-                answer\negative := 0
-                answer\floating := 0
-                answer\exponent := 0
-                answer\type := type
-                answer\magnitude := (cast: (ulonglong) (cast: (size_t) thread))
-                return: Interpreter\flows\next
             state :@InterpreterState
             return: int
             # room for two more above top; 0, or 1 where memory is short
@@ -1292,7 +1274,20 @@ immutable:
                         if: found = 0
                             found := Interpreter\state_name_to_ref_ref\declared_in_graph(state named)
                         if: found = 0 && Printer\arena_name_word\equals(arena named "c.lmx_thread_current") != 0
-                            return: Interpreter\state_to_int\current_thread()
+                            # «the current Thread is the Thread whose turn you run» (fable_pc on the two doors): the interpreter answers the place of C behind the door itself
+                            current :@KernelLmx Thread\ref_lmx\current()
+                            current_type :@KernelLmx Interpreter\state_word_to_ref_lmx\typed(state Names\arena_bytes_count\intern(arena "KernelLmx" 9U))
+                            if: current_type != 0
+                                current_type := Builder\arena_type_count\pointers(arena current_type 1U 0)
+                            if: current_type = 0
+                                return: Interpreter\state_rule_to_int\refuse(state "the current Thread has no TYPE in this graph")
+                            answer\state := Static\states\known
+                            answer\negative := 0
+                            answer\floating := 0
+                            answer\exponent := 0
+                            answer\type := current_type
+                            answer\magnitude := (cast: (ulonglong) (cast: (uintptr_t) current))
+                            return: Interpreter\flows\next
                         if: found = 0
                             return: Interpreter\state_rule_to_int\refuse(state "a name that no place of the method has is not interpreted yet")
                         ready :int Interpreter\state_from_found_to_int\needed(state state\frame found)

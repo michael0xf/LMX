@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+Holder:
+    f :int
+PIntField:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 2)
+        x :int 300
+        h :Holder
+        h\f := x
+        e :int 300
+        if: h\f != e
+            Platform\text_code\line("differs", 2)
+        return: 0
+end: PIntField

@@ -1,0 +1,19 @@
+include: "<stddef.h>"
+Take:
+    a :@int
+    return: @int
+    calc:
+        return: a
+PPtrInName:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 24)
+        v :int 5
+        x :@int @v
+        r :@int Take\calc(a := x)
+        e :int 5
+        if: r@ != e
+            Platform\text_code\line("differs", 24)
+        return: 0
+end: PPtrInName

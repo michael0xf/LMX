@@ -1,0 +1,26 @@
+program	status	translation	native_value	check	detail
+F01	ran	0	275	same as reference	run exit 0
+F02	ran	0	100000000	DIFFERS from reference 100000001	run exit 0
+F03	ran	0	100000000	same as reference	run exit 0
+F04	ran	0	100000000	same as reference	run exit 0
+F05	ran	0	100000001	same as reference	run exit 0
+F06	ran	0	100000000	DIFFERS from reference 100000001	run exit 0
+F07	ran	0	70	same as reference	run exit 0
+F08	ran	0	70	same as reference	run exit 0
+F09	ran	0	16777216	same as reference	run exit 0
+F10	ran	0	0	same as reference	run exit 0
+F11	ran	0	375	same as reference	run exit 0
+F12	ran	0	35	same as reference	run exit 0
+F13	CRASH (translation exit 139)	139			timeout: the monitored command dumped core 
+F14	ran	0	300000000	DIFFERS from reference 300000011	run exit 0
+F15	ran	0	300000000	same as reference	run exit 0
+F16	ran	0	-25	same as reference	run exit 0
+F17	ran	0	-25	same as reference	run exit 0
+F18	ran	0	35	same as reference	run exit 0
+F19	ran	0	3	same as reference	run exit 0
+F20	ran	0	6	same as reference	run exit 0
+F21	ran	0	2	same as reference	run exit 0
+F22	ran	0	-2	same as reference	run exit 0
+F23	ran	0	70	same as reference	run exit 0
+F24	ran	0	100000000	DIFFERS from reference 100000001	run exit 0
+F25	ran	0	16777216	same as reference	run exit 0

@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+Take:
+    a :int
+    return: int
+    calc:
+        return: a
+PIntInName:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 4)
+        x :int 300
+        r :int Take\calc(a := x)
+        e :int 300
+        if: r != e
+            Platform\text_code\line("differs", 4)
+        return: 0
+end: PIntInName

@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+F09:
+    import: @layout
+    return: int
+    run:
+        i :int 16777217
+        y :float i
+        Platform\text_code\line("value", (cast: (int) y))
+        return: 0
+end: F09

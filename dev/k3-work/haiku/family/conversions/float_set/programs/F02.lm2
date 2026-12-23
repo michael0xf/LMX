@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+F02:
+    import: @layout
+    return: int
+    run:
+        x :float 0.1
+        Platform\text_code\line("value", (cast: (int) (x * 1000000000.0)))
+        return: 0
+end: F02

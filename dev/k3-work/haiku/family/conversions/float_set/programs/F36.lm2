@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+F36:
+    import: @layout
+    return: int
+    run:
+        b :bool 1 = 1
+        i :int b + 1
+        Platform\text_code\line("value", i)
+        return: 0
+end: F36

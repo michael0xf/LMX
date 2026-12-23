@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+Model:
+    n :int 3
+PStrElem:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 47)
+        m :Model
+        arr :[2]Model
+        arr[1] := m
+        e :int 3
+        if: arr[1]\n != e
+            Platform\text_code\line("differs", 47)
+        return: 0
+end: PStrElem

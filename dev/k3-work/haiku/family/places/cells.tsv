@@ -1,0 +1,51 @@
+id	kind	place	cell	value_literal	readback	expected	form_note
+1	Int	Local	PIntLocal	300	y	e :int 300	template
+2	Int	Field	PIntField	300	h\f	e :int 300	template
+3	Int	InPos	PIntInPos	300	r	e :int 300	template
+4	Int	InName	PIntInName	300	r	e :int 300	template
+5	Int	InFrame	PIntInFrame	300	r	e :int 300	template
+6	Int	Result	PIntResult	300	r	e :int 300	template
+7	Int	Elem	PIntElem	300	arr[1]	e :int 300	template
+8	Int	Path	PIntPath	300	s\f	e :int 300	template
+9	Int	Ptr	PIntPtr	300	p\f	e :int 300	template
+10	Int	Group	PIntGroup	300	gb	e :int 300	template
+11	Dbl	Local	PDblLocal	2.75	y	e :double 2.75	template
+12	Dbl	Field	PDblField	2.75	h\f	e :double 2.75	template
+13	Dbl	InPos	PDblInPos	2.75	r	e :double 2.75	template
+14	Dbl	InName	PDblInName	2.75	r	e :double 2.75	template
+15	Dbl	InFrame	PDblInFrame	2.75	r	e :double 2.75	template
+16	Dbl	Result	PDblResult	2.75	r	e :double 2.75	template
+17	Dbl	Elem	PDblElem	2.75	arr[1]	e :double 2.75	template
+18	Dbl	Path	PDblPath	2.75	s\f	e :double 2.75	template
+19	Dbl	Ptr	PDblPtr	2.75	p\f	e :double 2.75	template
+20	Dbl	Group	PDblGroup	2.75	gb	e :double 2.75	template
+21	Ptr	Local	PPtrLocal	@v (v :int 5)	y@	e :int 5	template
+22	Ptr	Field	PPtrField	@v (v :int 5)	h\f@	e :int 5	template
+23	Ptr	InPos	PPtrInPos	@v (v :int 5)	r@	e :int 5	template
+24	Ptr	InName	PPtrInName	@v (v :int 5)	r@	e :int 5	template
+25	Ptr	InFrame	PPtrInFrame	@v (v :int 5)	r@	e :int 5	template
+26	Ptr	Result	PPtrResult	@v (v :int 5)	r@	e :int 5	closest: no pointer literal; calc declares w and returns @w (the mk/f case of interpreter_check.lm2)
+27	Ptr	Elem	PPtrElem	@v (v :int 5)	arr[1]@	e :int 5	template
+28	Ptr	Path	PPtrPath	@v (v :int 5)	s\f@	e :int 5	template
+29	Ptr	Ptr	PPtrPtr	@v (v :int 5)	p\f@	e :int 5	template
+30	Ptr	Group	PPtrGroup	@v (v :int 5)	gb@	e :int 5	template
+31	Arr	Local	PArrLocal	[1 2]	y[1]	e :int 2	template
+32	Arr	Field	PArrField	[1 2]	h\f[1]	e :int 2	template
+33	Arr	InPos	PArrInPos	[1 2]	r[1]	e :int 2	template
+34	Arr	InName	PArrInName	[1 2]	r[1]	e :int 2	template
+35	Arr	InFrame	PArrInFrame	[1 2]	r[1]	e :int 2	template
+36	Arr	Result	PArrResult	[1 2]	r[1]	e :int 2	template
+37	Arr	Elem	PArrElem	[1 2]	arr[1][1]	e :int 2	template
+38	Arr	Path	PArrPath	[1 2]	s\f[1]	e :int 2	template
+39	Arr	Ptr	PArrPtr	[1 2]	p\f[1]	e :int 2	template
+40	Arr	Group	PArrGroup	[1 2]	gb[1]	e :int 2	template
+41	Str	Local	PStrLocal	m :Model (n = 3)	y\n	e :int 3	attempt: Str form not written in this slice; expected refusal
+42	Str	Field	PStrField	m :Model (n = 3)	h\f\n	e :int 3	attempt: Str form not written in this slice; expected refusal
+43	Str	InPos	PStrInPos	m :Model (n = 3)	r\n	e :int 3	attempt: Str form not written in this slice; expected refusal
+44	Str	InName	PStrInName	m :Model (n = 3)	r\n	e :int 3	attempt: Str form not written in this slice; expected refusal
+45	Str	InFrame	PStrInFrame	m :Model (n = 3)	r\n	e :int 3	attempt: Str form not written in this slice; expected refusal
+46	Str	Result	PStrResult	m :Model (n = 3)	r	e :int 3	attempt: Str form not written in this slice; expected refusal; closest: Make returns the field n of an inner Model; return: int, readback without suffix
+47	Str	Elem	PStrElem	m :Model (n = 3)	arr[1]\n	e :int 3	attempt: Str form not written in this slice; expected refusal
+48	Str	Path	PStrPath	m :Model (n = 3)	s\f\n	e :int 3	attempt: Str form not written in this slice; expected refusal
+49	Str	Ptr	PStrPtr	m :Model (n = 3)	p\f\n	e :int 3	attempt: Str form not written in this slice; expected refusal
+50	Str	Group	PStrGroup	m :Model (n = 3)	gb\n	e :int 3	attempt: Str form not written in this slice; expected refusal

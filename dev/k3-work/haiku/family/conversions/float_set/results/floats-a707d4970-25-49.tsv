@@ -1,0 +1,25 @@
+program	status	translation	native_value	check	detail
+F26	ran	0	1	same as reference	run exit 0
+F27	ran	0	1	same as reference	run exit 0
+F28	ran	0	1	same as reference	run exit 0
+F29	ran	0	0	same as reference	run exit 0
+F30	ran	0	1	same as reference	run exit 0
+F31	ran	0	1	same as reference	run exit 0
+F32	ran	0	1	same as reference	run exit 0
+F33	ran	0	0	same as reference	run exit 0
+F34	ran	0	0	same as reference	run exit 0
+F35	ran	0	1	same as reference	run exit 0
+F36	ran	0	2	same as reference	run exit 0
+F37	ran	0	0	same as reference	run exit 0
+F38	ran	0	1	same as reference	run exit 0
+F39	ran	0	5	same as reference	run exit 0
+F40	ran	0	100000000	DIFFERS from reference 100000001	run exit 0
+F41	ran	0	325	same as reference	run exit 0
+F42	ran	0	60	same as reference	run exit 0
+F43	ran	0	375	same as reference	run exit 0
+F44	refused	11			the conversion table has no route from the TYPE of the initial value to the declared TYPE y in F44\run 
+F45	ran	0	1	same as reference	run exit 0
+F46	ran	0	100000001	same as reference	run exit 0
+F47	ran	0	100000001	same as reference	run exit 0
+F48	CRASH (translation exit 139)	139			timeout: the monitored command dumped core 
+F49	ran	0	9000000	same as reference	run exit 0

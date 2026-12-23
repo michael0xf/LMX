@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+PIntLocal:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 1)
+        x :int 300
+        y :int x
+        e :int 300
+        if: y != e
+            Platform\text_code\line("differs", 1)
+        return: 0
+end: PIntLocal

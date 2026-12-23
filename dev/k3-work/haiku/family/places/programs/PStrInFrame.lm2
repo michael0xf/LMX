@@ -1,0 +1,21 @@
+include: "<stddef.h>"
+Model:
+    n :int 3
+Take:
+    a :Model
+    return: Model
+    calc:
+        return: a
+PStrInFrame:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 45)
+        m :Model
+        a :Model m
+        r :Model Take\calc()
+        e :int 3
+        if: r\n != e
+            Platform\text_code\line("differs", 45)
+        return: 0
+end: PStrInFrame

@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+F17:
+    import: @layout
+    return: int
+    run:
+        x :double 2.5
+        y :double -x
+        Platform\text_code\line("value", (cast: (int) (y * 10.0)))
+        return: 0
+end: F17

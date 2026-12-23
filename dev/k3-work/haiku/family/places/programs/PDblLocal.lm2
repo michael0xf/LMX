@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+PDblLocal:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 11)
+        x :double 2.75
+        y :double x
+        e :double 2.75
+        if: y != e
+            Platform\text_code\line("differs", 11)
+        return: 0
+end: PDblLocal

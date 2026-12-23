@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+F19:
+    import: @layout
+    return: int
+    run:
+        i :int 7 / 2
+        Platform\text_code\line("value", i)
+        return: 0
+end: F19

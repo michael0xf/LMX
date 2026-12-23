@@ -1,0 +1,19 @@
+include: "<stddef.h>"
+Take:
+    a :[2]int
+    return: [2]int
+    calc:
+        return: a
+PArrInFrame:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 35)
+        x :[2]int [1 2]
+        a :[2]int x
+        r :[2]int Take\calc()
+        e :int 2
+        if: r[1] != e
+            Platform\text_code\line("differs", 35)
+        return: 0
+end: PArrInFrame

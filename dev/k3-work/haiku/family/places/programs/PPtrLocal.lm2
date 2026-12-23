@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+PPtrLocal:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 21)
+        v :int 5
+        x :@int @v
+        y :@int x
+        e :int 5
+        if: y@ != e
+            Platform\text_code\line("differs", 21)
+        return: 0
+end: PPtrLocal

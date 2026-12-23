@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+F29:
+    import: @layout
+    return: int
+    run:
+        f :float 0.1
+        d :double 0.1
+        b :bool f = d
+        Platform\text_code\line("value", (cast: (int) b))
+        return: 0
+end: F29

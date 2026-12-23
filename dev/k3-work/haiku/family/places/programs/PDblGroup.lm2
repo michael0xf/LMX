@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+PDblGroup:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 20)
+        x :double 2.75
+        ga :double
+        gb :double
+        (ga; gb) := (x; x)
+        e :double 2.75
+        if: gb != e
+            Platform\text_code\line("differs", 20)
+        return: 0
+end: PDblGroup

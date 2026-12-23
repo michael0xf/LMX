@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+Make:
+    return: @int
+    calc:
+        w :int 5
+        return: @w
+PPtrResult:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 26)
+        r :@int Make\calc()
+        e :int 5
+        if: r@ != e
+            Platform\text_code\line("differs", 26)
+        return: 0
+end: PPtrResult

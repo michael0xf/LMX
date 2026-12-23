@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+Holder:
+    f :@int
+PPtrPath:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 28)
+        v :int 5
+        x :@int @v
+        s :Holder
+        s\f := x
+        e :int 5
+        if: s\f@ != e
+            Platform\text_code\line("differs", 28)
+        return: 0
+end: PPtrPath

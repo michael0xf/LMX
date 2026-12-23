@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+PArrLocal:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 31)
+        x :[2]int [1 2]
+        y :[2]int x
+        e :int 2
+        if: y[1] != e
+            Platform\text_code\line("differs", 31)
+        return: 0
+end: PArrLocal

@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+Holder:
+    f :double
+PDblPath:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 18)
+        x :double 2.75
+        s :Holder
+        s\f := x
+        e :double 2.75
+        if: s\f != e
+            Platform\text_code\line("differs", 18)
+        return: 0
+end: PDblPath

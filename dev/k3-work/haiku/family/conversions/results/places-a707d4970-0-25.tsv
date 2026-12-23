@@ -1,0 +1,26 @@
+program	status	translation	detail	differs
+PArrElem	refused	15	a form is not written yet: square 1 in PArrElem\run 	
+PArrField	refused	15	a form is not written yet: name_type h in PArrField\run 	
+PArrGroup	refused	15	a form is not written yet: group_place_type 40 in PArrGroup\run 	
+PArrInFrame	ran, values differ: differs 35	0	run exit 0, markers 1	differs 35
+PArrInName	ran, values differ: differs 34	0	run exit 0, markers 1	differs 34
+PArrInPos	ran, values differ: differs 33	0	run exit 0, markers 1	differs 33
+PArrLocal	ran, values as expected	0	run exit 0, markers 1	
+PArrPath	refused	15	a form is not written yet: name_type s in PArrPath\run 	
+PArrPtr	refused	15	a form is not written yet: name_type s in PArrPtr\run 	
+PArrResult	ran, values differ: differs 36	0	run exit 0, markers 1	differs 36
+PDblElem	ran, values as expected	0	run exit 0, markers 1	
+PDblField	refused	15	a form is not written yet: name_type h in PDblField\run 	
+PDblGroup	ran, values as expected	0	run exit 0, markers 1	
+PDblInFrame	refused	11	the call leaves out an input that the method reads and that has no value a in PDblInFrame\run 	
+PDblInName	ran, values as expected	0	run exit 0, markers 1	
+PDblInPos	ran, values as expected	0	run exit 0, markers 1	
+PDblLocal	ran, values as expected	0	run exit 0, markers 1	
+PDblPath	refused	15	a form is not written yet: name_type s in PDblPath\run 	
+PDblPtr	refused	15	a form is not written yet: name_type s in PDblPtr\run 	
+PDblResult	ran, values as expected	0	run exit 0, markers 1	
+PIntElem	ran, values as expected	0	run exit 0, markers 1	
+PIntField	refused	15	a form is not written yet: name_type h in PIntField\run 	
+PIntGroup	ran, values as expected	0	run exit 0, markers 1	
+PIntInFrame	refused	11	the call leaves out an input that the method reads and that has no value a in PIntInFrame\run 	
+PIntInName	ran, values as expected	0	run exit 0, markers 1	

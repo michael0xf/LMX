@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+PPtrElem:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 27)
+        v :int 5
+        x :@int @v
+        arr :[2]@int
+        arr[1] := x
+        e :int 5
+        if: arr[1]@ != e
+            Platform\text_code\line("differs", 27)
+        return: 0
+end: PPtrElem

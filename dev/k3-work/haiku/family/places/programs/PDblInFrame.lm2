@@ -1,0 +1,19 @@
+include: "<stddef.h>"
+Take:
+    a :double
+    return: double
+    calc:
+        return: a
+PDblInFrame:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 15)
+        x :double 2.75
+        a :double x
+        r :double Take\calc()
+        e :double 2.75
+        if: r != e
+            Platform\text_code\line("differs", 15)
+        return: 0
+end: PDblInFrame

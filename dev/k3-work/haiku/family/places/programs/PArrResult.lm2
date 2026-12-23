@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+Make:
+    return: [2]int
+    calc:
+        return: [1 2]
+PArrResult:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 36)
+        r :[2]int Make\calc()
+        e :int 2
+        if: r[1] != e
+            Platform\text_code\line("differs", 36)
+        return: 0
+end: PArrResult

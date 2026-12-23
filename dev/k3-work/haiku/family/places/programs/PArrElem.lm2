@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+PArrElem:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 37)
+        x :[2]int [1 2]
+        arr :[2][2]int
+        arr[1] := x
+        e :int 2
+        if: arr[1][1] != e
+            Platform\text_code\line("differs", 37)
+        return: 0
+end: PArrElem

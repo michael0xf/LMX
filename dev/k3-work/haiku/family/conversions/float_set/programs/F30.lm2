@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+F30:
+    import: @layout
+    return: int
+    run:
+        i :int 2
+        b :bool i < 2.5
+        Platform\text_code\line("value", (cast: (int) b))
+        return: 0
+end: F30

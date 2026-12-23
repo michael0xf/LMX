@@ -1,0 +1,19 @@
+include: "<stddef.h>"
+Model:
+    n :int 3
+Holder:
+    f :Model
+PStrPtr:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("cell", 49)
+        m :Model
+        s :Holder
+        p :@Holder @s
+        p\f := m
+        e :int 3
+        if: p\f\n != e
+            Platform\text_code\line("differs", 49)
+        return: 0
+end: PStrPtr

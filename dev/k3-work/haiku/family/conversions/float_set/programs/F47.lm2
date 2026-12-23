@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+F47:
+    import: @layout
+    return: int
+    run:
+        x :float 0.1
+        d :double 1000000000.0
+        Platform\text_code\line("value", (cast: (int) (x * d)))
+        return: 0
+end: F47

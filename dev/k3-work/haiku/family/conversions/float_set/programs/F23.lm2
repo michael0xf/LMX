@@ -1,0 +1,8 @@
+include: "<stddef.h>"
+F23:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("value", (cast: (int) ((cast: (double) 7) * 10.0)))
+        return: 0
+end: F23

@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+F45:
+    import: @layout
+    return: int
+    run:
+        x :ldouble 0.5
+        b :bool x > 0.25
+        Platform\text_code\line("value", (cast: (int) b))
+        return: 0
+end: F45

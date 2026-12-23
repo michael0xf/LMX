@@ -1,0 +1,8 @@
+include: "<stddef.h>"
+F21:
+    import: @layout
+    return: int
+    run:
+        Platform\text_code\line("value", (cast: (int) 2.75))
+        return: 0
+end: F21

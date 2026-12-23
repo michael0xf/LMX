@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+F20:
+    import: @layout
+    return: int
+    run:
+        f :float 1.5
+        g :double f * 4
+        Platform\text_code\line("value", (cast: (int) g))
+        return: 0
+end: F20

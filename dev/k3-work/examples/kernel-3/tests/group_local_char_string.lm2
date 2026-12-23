@@ -1,0 +1,10 @@
+# group_local_char_string.lm2 (examples' request, 23 December 2026; written by mac-haiku; a LOCAL group, read by its bare member names as the kernel reads them): a method declares the string groups `@char: text := "abc", word := "xy"` (as numbers.lm2 writes its `hex`) and reads text[1] (is 'b') and word[0] (is 'x'). run returns 1 or 2 at the first wrong check, 0 where both hold.
+GroupLocalCharString:
+    return: int
+    run:
+        @char: text := "abc", word := "xy"
+        if: text[1] != 'b'
+            return: 1
+        if: word[0] != 'x'
+            return: 2
+        return: 0

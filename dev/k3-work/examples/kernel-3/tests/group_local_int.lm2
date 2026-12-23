@@ -1,0 +1,15 @@
+# group_local_int.lm2 (examples' request, 23 December 2026; written by mac-haiku; a LOCAL group, read by its bare member names as the kernel reads them): a method declares `int: a := 7, b := 8`, reads both, writes b := 3, reads again. run returns the number of the first check that fails, and 0 where all hold.
+GroupLocalInt:
+    return: int
+    run:
+        int: a := 7, b := 8
+        if: a != 7
+            return: 1
+        if: b != 8
+            return: 2
+        b := 3
+        if: a != 7
+            return: 3
+        if: b != 3
+            return: 4
+        return: 0

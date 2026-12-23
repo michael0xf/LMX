@@ -1,0 +1,1 @@
+group_local_size_t_while	group_local_size_t_while.lm2	GroupLocalSizeTWhile\run	0	a size_t group inside while: it starts again on each pass of the loop

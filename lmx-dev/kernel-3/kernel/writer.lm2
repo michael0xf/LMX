@@ -3,7 +3,7 @@ include: "<stddef.h>"
 # sys\toLmx: the text of a graph in the base grammar, which sys\fromLmx reads into the same graph. The walk (kernel/graph_walk.lm2) says which cell comes next and
 # writes nothing; this file is the writer of a form: lines, brackets, commas, the short form. A bracket stands exactly where the graph holds a group and nowhere else.
 # An operation is written plainly, and the table of the signs (Operations) says where a cell written plainly would be read back as another tree: there, and only there,
-# the cell gets a bracket of one element. A record, a literal, a TYPE and a comment are written by the spellers of kernel/printer.lm2. A Mix mark inside a string
+# the cell gets a bracket of one element. A literal, a TYPE, a value and a comment are spelled by kernel/printer.lm2, on the page of the writer. A Mix mark inside a string
 # stays in the text of its literal, which is written as an ordinary string with its braces as they are; the cells the Reader made of it are passed over, and reading
 # the text makes them again.
 immutable:
@@ -66,23 +66,53 @@ immutable:
             head :@KernelLmx
             return: @KernelLmx
             # the canonical text of a head written as a Structure of parts, as every head is written, its parts side by side: the name of a TYPE with a template
-            # is the head as it was written, its raw expression graph is its own description. A Structure's storage is slots, never text, so the text is made by a printer
-            # of its own; the []char of the text, or 0 where the head is no Structure of parts or the memory is short
+            # is the head as it was written, its raw expression graph is its own description. A Structure's storage is slots, never text; the []char of the text,
+            # or 0 where the head is no Structure of parts or the memory is short
             text:
                 if: arena = 0 || head = 0 || Printer\arena_name\composite(arena head) = 0
                     return: 0
-                state :@PrinterState (cast: (@PrinterState) Memory\count_size\allocate(1U sizeof(PrinterState)))
-                if: state = 0
+                return: Writer\arena_name_colon_to_ref_lmx\text(arena head 0)
+        ---
+        arena_name_colon_to_ref_lmx:
+            arena :@KernelArena
+            name :@KernelLmx
+            colon :int
+            return: @KernelLmx
+            # a name by itself, with the colon that stands before its TYPE where colon says so (`name :`); 0 where memory is short or a part has no spelling
+            text:
+                if: arena = 0 || name = 0
                     return: 0
-                state\arena := arena
-                state\digits := (cast: (@char) Memory\count_size\allocate(96U 1U))
+                signs_count :size_t 0U
+                signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @signs_count)
+                if: signs = 0
+                    return: 0
+                list :@OperationList Operations\arena_signs_count_to_ref_list\open(arena signs signs_count)
+                state :@WriterState (cast: (@WriterState) Memory\count_size\allocate(1U sizeof(WriterState)))
                 made :@KernelLmx 0
-                if: state\digits != 0
-                    Printer\state_name_column\written(state head 0U)
-                    Printer\state\run(state)
-                    if: state\failed = 0
-                        made := (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena state\out state\used))
+                if: list != 0 && state != 0
+                    state\signs := list
+                    state\page := (cast: (@PrinterState) Memory\count_size\allocate(1U sizeof(PrinterState)))
+                    if: state\page != 0
+                        state\page\arena := arena
+                        state\page\digits := (cast: (@char) Memory\count_size\allocate(96U 1U))
+                        if: state\page\digits != 0
+                            Writer\state_name\spelled(state name)
+                            if: colon != 0
+                                Printer\state\space(state\page)
+                                Printer\state_word\write(state\page ":")
+                            if: state\page\failed = 0
+                                made := (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena state\page\out state\page\used))
+                            ---
+                        Memory\address\free(state\page\digits)
+                        Memory\address\free(state\page\out)
+                        Memory\address\free(state\page)
                     ---
+                if: list != 0
+                    Operations\list_to_int\release(list)
+                Memory\address\free(state)
+                Memory\address\free(signs)
+                return: made
+        ---
         arena_structure:
             arena :@KernelArena
             structure :@KernelLmx
@@ -168,7 +198,6 @@ immutable:
                 if: state\page != 0
                     Memory\address\free(state\page\digits)
                     Memory\address\free(state\page\out)
-                    Memory\address\free(state\page\jobs)
                     Memory\address\free(state\page)
                 Memory\address\free(state\forms)
                 Memory\address\free(state)
@@ -512,6 +541,34 @@ immutable:
                     count := count - 1U
                 Printer\state_word\write(state\page ".")
                 Printer\state_bytes_count\write(state\page bytes count)
+            ---
+            # a record: by itself the single form `name :TYPE value`, the value after a space where one is written; a typed assignment, the record inside the
+            # Frame of its TYPE, is the group the source wrote, `TYPE: name := value`
+            record:
+                arena :@KernelArena state\page\arena
+                entry :@@ slot
+                value :@byte (cast: (@byte) slot@)
+                if: Records\value\type_of(value) != Types\arena_to_ref_lmx\structure(arena)
+                    Writer\state_name\spelled(state Names\arena_slot\lookup(arena entry))
+                    Printer\state\space(state\page)
+                    Printer\state_word\write(state\page ":")
+                    Printer\state_value\type(state\page, (cast: (@byte) Printer\arena_value\head(arena value)))
+                    if: Printer\arena_value_to_int\written(arena value) != 0
+                        Printer\state\space(state\page)
+                        Printer\state_value\declared(state\page value)
+                    return
+                body :@KernelLmx (cast: (@KernelLmx) value)
+                entry := (cast: (@@) body\storage)
+                value := (cast: (@byte) entry@)
+                Printer\state_value\type(state\page, (cast: (@byte) Printer\arena_value\head(arena value)))
+                Printer\state_word\write(state\page ":")
+                Printer\state\space(state\page)
+                Writer\state_name\spelled(state Names\arena_slot\lookup(arena entry))
+                if: Printer\arena_value_to_int\written(arena value) != 0
+                    if: entry != slot
+                        Printer\state_word\write(state\page " :=")
+                    Printer\state\space(state\page)
+                    Printer\state_value\declared(state\page value)
         ---
         state_form:
             state :@WriterState
@@ -1025,38 +1082,10 @@ immutable:
         state_name:
             state :@WriterState
             name :@KernelLmx
-            # the name of a cell as the Reader reads it back: a composite one by its parts side by side, by the job of parts of the printer on the page of the writer
+            # the name of a cell as the Reader reads it back: a composite one by its parts side by side
             written:
                 if: Printer\arena_name\composite(state\page\arena name) != 0
-                    # a composite that holds a matrix operation with arguments is written by the parts, each by the Writer: the Printer knows no arguments
-                    if: Writer\arena_list_to_int\argued_within(state\page\arena name) > 0 || Writer\arena_name_to_int\framed(state\page\arena name) != 0
-                        parts :@@ (cast: (@@) name\storage)
-                        k :size_t 0U
-                        while: k < length(name)
-                            kind :int Printer\arena_place\field(state\page\arena parts + k)
-                            if: kind = Printer\field\atom || kind = Printer\field\literal
-                                word :@KernelLmx Names\arena_slot\lookup(state\page\arena parts + k)
-                                Printer\state_bytes_count\write(state\page (cast: (@char) word\storage) length(word))
-                            else:
-                                if: kind = Printer\field\frame && Writer\arena_slot_list_to_int\operation(state\page\arena parts + k state\signs) = 0
-                                    # a call that is the head of another is written as a call: `f(x)(y)`, its own head by this method, its cells each by itself
-                                    called :@KernelLmx (cast: (@KernelLmx) parts[k])
-                                    Writer\state_name\written(state Names\arena_slot\lookup(state\page\arena parts + k))
-                                    Printer\state_word\write(state\page "(")
-                                    held :@@ (cast: (@@) called\storage)
-                                    h :size_t 0U
-                                    while: h < length(called)
-                                        if: h != 0U
-                                            Printer\state_word\write(state\page ", ")
-                                        Writer\state_slot_to_int_part\part(state held + h)
-                                        h := h + 1U
-                                    Printer\state_word\write(state\page ")")
-                                else:
-                                    Writer\state_slot_to_int_part\part(state parts + k)
-                            k := k + 1U
-                        return
-                    Printer\state_name_column\written(state\page name state\page\column)
-                    Printer\state\run(state\page)
+                    Writer\state_name\spelled(state name)
                     return
                 if: Writer\arena_name_to_int\plain(state\page\arena name) = 0 && Writer\arena_name_to_int\kept(state\page\arena name) = 0
                     # a sign heads a Frame before its colon (LMX_grammar :1056), and is written there
@@ -1064,6 +1093,53 @@ immutable:
                         state\page\failed := Writer\failure\name
                         return
                 Printer\state_bytes_count\write(state\page (cast: (@char) name\storage) length(name))
+            ---
+            # a name as it stands, with no question of what may head it: a composite one by its parts side by side, each as the Writer writes it, a call that
+            # heads a call with its cells after commas; the # of a disabled head, which one part holds, stands before them all
+            spelled:
+                arena :@KernelArena state\page\arena
+                if: Printer\arena_name\composite(arena name) = 0
+                    Printer\state_bytes_count\write(state\page (cast: (@char) name\storage) length(name))
+                    return
+                parts :@@ (cast: (@@) name\storage)
+                hashed :@KernelLmx 0
+                k :size_t 0U
+                while: k < length(name) && hashed = 0
+                    first :@KernelLmx Names\arena_slot\lookup(arena parts + k)
+                    if: first != 0 && Printer\arena_name\composite(arena first) = 0 && length(first) != 0U && ((cast: (@char) first\storage))@ = '#'
+                        Printer\state_word\write(state\page "#")
+                        hashed := first
+                    k := k + 1U
+                k := 0U
+                while: k < length(name) && state\page\failed = 0
+                    kind :int Printer\arena_place\field(arena parts + k)
+                    word :@KernelLmx Names\arena_slot\lookup(arena parts + k)
+                    if: kind = Printer\field\atom || kind = Printer\field\composite
+                        if: Printer\arena_name\composite(arena word) != 0
+                            Writer\state_name\spelled(state word)
+                        else:
+                            from :size_t 0U
+                            if: word = hashed
+                                from := 1U
+                                hashed := 0
+                            Printer\state_bytes_count\write(state\page, (cast: (@char) word\storage) + from, length(word) - from)
+                    else:
+                        if: kind = Printer\field\frame && Writer\arena_slot_list_to_int\operation(arena parts + k state\signs) = 0
+                            # a call that is the head of another is written as a call: `f(x)(y)`, its own head by this method, its cells each by itself
+                            called :@KernelLmx (cast: (@KernelLmx) parts[k])
+                            Writer\state_name\written(state word)
+                            Printer\state_word\write(state\page "(")
+                            held :@@ (cast: (@@) called\storage)
+                            h :size_t 0U
+                            while: h < length(called)
+                                if: h != 0U
+                                    Printer\state_word\write(state\page ", ")
+                                Writer\state_slot_to_int_part\part(state held + h)
+                                h := h + 1U
+                            Printer\state_word\write(state\page ")")
+                        else:
+                            Writer\state_slot_to_int_part\part(state parts + k)
+                    k := k + 1U
         ---
         state_cell:
             state :@WriterState
@@ -1083,8 +1159,7 @@ immutable:
                         if: form\written = 1U
                             # the head of the TYPE of a declaration, as the graph holds it: its word with the colon, or its parts side by side
                             if: Printer\arena_name\composite(state\page\arena state\walk\name) != 0
-                                Printer\state_name_column\written(state\page state\walk\name state\page\column)
-                                Printer\state\run(state\page)
+                                Writer\state_name\spelled(state state\walk\name)
                                 return
                             Printer\state_bytes_count\write(state\page (cast: (@char) state\walk\name\storage) length(state\walk\name))
                             return
@@ -1171,7 +1246,7 @@ immutable:
                     if: Writer\state_form_to_int\holds(state form) = 0
                         state\page\failed := Writer\failure\alone
                         return
-                    Printer\state_place_colon\record(state\page slot 1)
+                    Writer\state_slot\record(state slot)
                     return
                 if: kind = Printer\field\skip
                     # a skip is an empty cell between two separators (LMX_grammar: repeated separators preserve a skipped position, a leading separator skips the
@@ -1344,22 +1419,6 @@ immutable:
                     if: step = GraphWalk\step\begin && (walk\kind = Printer\field\string_mark || walk\kind = Printer\field\mark || walk\kind = Printer\field\disabled_mark)
                         # the tree of a mark, of a node or inside a string, is no comment of the form: a comment there ends at the mark's brace
                         GraphWalk\walk\skip(walk)
-                    step := GraphWalk\walk_to_int\step(walk)
-                if: step = GraphWalk\step\short
-                    answer := -1
-                GraphWalk\walk\close(walk)
-                return: answer
-            # 1 where a matrix operation with arguments stands in a Structure or under it; -1 where memory is short
-            argued_within:
-                walk :@GraphWalkState GraphWalk\arena_structure\open(arena list)
-                if: walk = 0
-                    return: -1
-                answer :int 0
-                step :int GraphWalk\walk_to_int\step(walk)
-                while: step != GraphWalk\step\over && step != GraphWalk\step\short
-                    if: step = GraphWalk\step\begin && walk\kind = Printer\field\frame && Writer\arena_node_name_to_int\argued(arena walk\place walk\name) != 0
-                        answer := 1
-                        break
                     step := GraphWalk\walk_to_int\step(walk)
                 if: step = GraphWalk\step\short
                     answer := -1

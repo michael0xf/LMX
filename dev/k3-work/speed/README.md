@@ -5,9 +5,34 @@ program under 1.5 s (3.6 s), with the C byte for byte the same: that is the proo
 seconds for the kernel (LMX_blog/2026-12-16-graph-is-data-not-code.md). A cause is mended at its root: no cache beside the
 graph with a life of its own. `walk.lm2` last and in small shares; `arena.lm2`, `ownership.lm2` are fifth's.
 
-## State
+## State (23 December, paused for the move of the sessions into the app; nothing of mine runs)
 
-The two questions are answered below and sent to Opus and fable_pc. No kernel file is changed.
+**Done**
+- The two questions below, sent to Opus and fable_pc. Opus took the order; fable_pc opened the second step:
+  `dev/k3-actors/fable/PROGRAM-INTO-THE-TOOLS-GRAPH-20261223.md`, accepted by Opus, the piece is mine.
+- Fix 1, the quadratic read of the root's groups: `kernel-3/kernel/{walk,unit,unit_declarations}.lm2`, BASE 5cebab2d6,
+  on main since 3b722a785, **waiting for Opus to merge**. `group_at` and `left...below` are gone: `groups(arena body
+  @count)` lists the slots in one pass, in the arena. Generations equal (C 7827a854e54c3f73, product 1 = product 2, so
+  the translator writes the same C); 13 of 13 named cases. The whole acceptance is not run.
+  Counts on one input, old tool -> new: modifier tests 15 219 763 -> 8 550 666, `name_word_equals` 124 434 190 ->
+  86 183 882, `value_type_of` 386 976 658 -> 345 120 813, name by address 108 923 481 -> 101 372 902. No time measured
+  (the machine was not quiet). `win32: RED` of that run is `strtof`/`strtold` not linked: not from this change.
+- Row 0 of the second step, **YES**: after a whole translation the tool's own graph written by `sys.toLmx` is its
+  `lmx.lmx` byte for byte. Kernel self-translation (products 2 and 3), and data_rows, callback, running, layout_alias,
+  signature_aliases. A refused translation (os_branch_signature 15, address_other_layout_refused 11) ends before the
+  probe's line, so nothing is said of those. The probe is `probe/kernel-3/kernel/tool.lm2`, not for the kernel.
+
+**Next, in Opus's order**
+1. The second step: `continue this owner with this text`, one method in `builder.lm2`, used by the tool with its root
+   (fable_pc's page: proved on five unlike cases, then the table; then the tool's short way and the request without
+   `components:`; `lmx.c` and `lmx.lmx` equal both ways).
+2. Modifier words compared by the address of their spelling.
+3. One `toLmx` (tell fifth in one line before touching tool.lm2: fifth's change there is waiting). Falls out of step 1.
+4. One fact asked, one fact filled in the printer and the graph.
+5. `aliased`: the holder's `::` lines read once when the walk opens the holder.
+
+**Runs in WSL:** `/tmp/k3-speed-row0` (the probe tree), `/tmp/k3-coder-fast-speed-row0` (its generations; the probe tool
+in `generations/b/3`). The other run folders are read and removed.
 
 ## Measured (23 December, tool of a707d4970, load 12-13: shares, not quiet times)
 
@@ -61,4 +86,6 @@ and each counts from the first cell: 17 806 calls make 899 084 of `left…below`
 
 - `measure.sh RUN small|kernel` (in WSL): one profile of the shared tool.
 - `counts.sh RUN small|kernel`: exact calls, after `measure.sh`.
+- `tree.sh RUN [probe]`: a check tree of BASE with my files; `compare.sh RUN OLD NEW`: calls of two tools on it;
+  `row0.sh RUN TOOL`: the probe tool on unlike cases.
 - `deep.c`: helper's sampler with the whole call chain; `report.py` (call tree, self time, askers), `incl.py`.

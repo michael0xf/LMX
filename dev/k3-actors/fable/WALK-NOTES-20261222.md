@@ -604,3 +604,26 @@ The rule, by TYPE and not by the table of the machine that writes: int by its ba
 least value of long and of longlong always `(-max - 1)` with `L` or `LL`; every other value by its numeral with
 its suffix. The text is carried between machines, and long is 32 bits on Windows, where its least value written
 bare would build int.
+
+## 20. A reference to a method in a graph place (Opus's question, night)
+
+Sonnet asked what a table that is not immutable keeps for `first :@Op @(M\add_one)`; Opus answered: the address
+of the method's node, never a C address. Confirmed from `html/LMX_semantics.en.md`: «The body address identifies
+the Structure and retains its native descriptor» (:2232); `sys.native(@C)` «obtains its descriptor from the
+Structure-address-to-native-descriptor table» (:3384); «a dynamic call selects a suitable existing variant»
+(:3382); «old machine addresses are not copied» (:2847); «Two pointers holding the same C address use the same
+parent» (:869).
+
+**D, where the two representations meet.**
+
+1. The node is needed for the call itself: a call through a reference gives the target its lexical reference,
+   `parent` of the Structure the body is bound to, and a bare C address has lost the Structure. With the node as
+   the value, the refusal of `GRAPH-POINTER-20261221.md`, section 3, second row, goes.
+2. One representation by TYPE, in the frame as in the graph: a pointer to a callable of LMX is the node's
+   address. A compiled call through it is the dynamic call (descriptor, entry, `parent(node)`); a direct C call
+   where the target is known is the optimisation, not another value.
+3. C addresses live in the descriptors of the call tables and in values of C's own TYPEs. Node to entry is the
+   explicit query; there is no way back, so the two TYPEs do not convert silently.
+4. Owed on sonnet's page: by which TYPE the walk tells an LMX callable from the kernel's entry TYPE (the alias of
+   a signature is a C function pointer today, and the kernel passes `@(…serve)` to `Calls\arena_graph_body\put`
+   as one), with the count of each kind in the kernel.

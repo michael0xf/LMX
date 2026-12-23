@@ -2,12 +2,13 @@
 # The acceptance by the tool on macOS: tools/lmx_dev/acceptance_by_tool_wsl.sh itself, with only what is Linux's replaced
 # in a copy made for the run: no `ulimit -v` (macOS refuses it), `timeout` and `sha256sum` given from the run's own bin,
 # TinyCC of this Mac without libatomic, any out folder, and no cross check of win32.
+# A case that passed leaves only its result.tsv: the trees of a whole table are gigabytes.
 #   sh dev/k3-work/mac/mac_acceptance.sh <a folder of mac_generations.sh> <out folder, not there yet> [--jobs N] [<case> …]
 # Run from the root of the checkout. The tool is product 2 of the generations; the kernel and the tests are its sources.
 set -u
 GEN=${1:-}
 OUT=${2:-}
-[ -x "$GEN/3/lmx" ] && [ -d "$GEN/sources/tests" ] && [ -n "$OUT" ] || { sed -n '5,6p' "$0"; exit 2; }
+[ -x "$GEN/3/lmx" ] && [ -d "$GEN/sources/tests" ] && [ -n "$OUT" ] || { sed -n '6,7p' "$0"; exit 2; }
 shift 2
 [ -e "$OUT" ] || [ -e "$OUT.work" ] && { echo "the out folder is there already: $OUT"; exit 2; }
 TCC=${TCC:-$HOME/.local/opt/lmx-tcc-mac/bin/tcc}
@@ -34,5 +35,6 @@ sed -e 's/ulimit -v \$((1212 \* 1024)) && //g' \
     -e "s|^export CFLAGS LIBS\$|LIBS=; export CFLAGS LIBS|" \
     -e '/^sh "\$HERE\/win32_check\.sh"/,/"held_bytes=/c\
 true' \
+    -e '/^result() {/s/; }$/; [ "$1" != PASS ] || find "$folder" -mindepth 1 -maxdepth 1 ! -name result.tsv -exec rm -rf {} +; }/' \
     "$ROOT/tools/lmx_dev/acceptance_by_tool_wsl.sh" > "$WORK/driver.sh" || exit 2
 PATH="$WORK/bin:$PATH" exec bash "$WORK/driver.sh" "$WORK/checkout" "$GEN/3/lmx" "$OUT" "$@"

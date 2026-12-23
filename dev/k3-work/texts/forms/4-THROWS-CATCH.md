@@ -9,11 +9,13 @@ Blocks 96 and 98. 77 and 78 stop at the same word, but they need the matrix oper
 ## His sentences
 
 - S:1673 «`throws` lists failure names, not exception types. For each declared name a caller provides a `catch` or declares outward propagation in its own `throws`; otherwise the call is rejected.»
+- His own words on the same: «ЕСЛИ У B НЕТ throws и нет catch то это просто ошибка трансляции» (the journal removed on 2 December, 2026-11-01.md:19; found by mac-sonnet, whose check of this page is
+  `dev/k3-work/mac-sonnet/THROWS-CATCH-quotes-20261223.md`: no sentence of his against it).
 - S:1686 «The copied fields become its failure description; the written `copy` record remains in the graph.» S:1690 «Every selected operation exposes its finite list of recoverable failures at `target\throws`».
 - S:1694 the arguments of `throw` «are evaluated before the current activation is exited under the cleanup rules. The call does not return its ordinary result. The selected catch container receives the payload in its DATA
   with the same argument mapping and checks used by an ordinary call.»
-- S:1696 «Its named handler bodies are skipped on the initial straight-line pass. A delivered failure selects only the corresponding body; normal completion then continues after the entire catch container.» So a handler
-  written before the call leads to the call again.
+- S:1696 «Its named handler bodies are skipped on the initial straight-line pass. A delivered failure selects only the corresponding body; normal completion then continues after the entire catch container.» S:1700 «A
+  handler before a call continues into the following region, so that call can be reached again as a new activation.»
 - S:1703 «A block's handler covers calls in its nested statement bodies … it may be written after the call. … Automatic delivery has one handler for a given name at a block level, including across separate catch containers.»
 - S:1705 «throwing the same name again from the selected handler proceeds to the enclosing calling context instead of re-entering that handler.»
 - S:1723 delivery «enters the selected handler point without adding an ordinary call activation, preserving the surrounding `return`, `break`, and `continue` targets.»

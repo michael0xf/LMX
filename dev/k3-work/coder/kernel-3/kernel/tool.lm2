@@ -570,10 +570,39 @@ immutable:
                 if: result = 0
                     answer := (cast: (@SysCompileFields) made\storage)
                 # 4. THE PRODUCT
+                # the first line of the C says which text the product is written with and how many cells of its root are not the program file's (kernel/splice.lm2)
+                said :@KernelLmx 0
                 if: result = 0
                     c :@KernelLmx answer\c
-                    if: c = 0 || Platform\folder_name_bytes_count\write(product_folder product (cast: (@char) c\storage) length(c)) != 0
+                    said := sys.toLmx(arena root)
+                    program_count :size_t 0U
+                    program_text :@char Platform\path_out_count\read(program_path @program_count)
+                    program_refusal :@P0Document 0
+                    program_root :@KernelLmx 0
+                    if: program_text != 0
+                        program_root := L1Graph\arena_bytes_count_refusal\read(arena program_text program_count @program_refusal)
+                    head :@char 0
+                    program_said :@KernelLmx 0
+                    if: program_root != 0
+                        program_said := sys.toLmx(arena program_root)
+                    if: said != 0 && program_said != 0
+                        whole :size_t Splice\text_count_to_size_t\counted((cast: (@char) said\storage) length(said))
+                        last :size_t Splice\text_count_to_size_t\counted((cast: (@char) program_said\storage) length(program_said))
+                        if: whole >= last
+                            head := Splice\text_count_items_to_ref_char\headline((cast: (@char) said\storage) length(said) whole - last)
+                    headed :@LowerText LowerOut\to_ref_text\new()
+                    if: c = 0 || headed = 0
                         result := 12
+                    if: result = 0 && head != 0 && LowerOut\text_word_to_int\add(headed head) != 0
+                        result := 3
+                    if: result = 0 && LowerOut\text_bytes_count_to_int\add(headed (cast: (@char) c\storage) length(c)) != 0
+                        result := 3
+                    if: result = 0 && Platform\folder_name_bytes_count\write(product_folder product headed\bytes headed\used) != 0
+                        result := 12
+                    if: headed != 0
+                        LowerOut\text_to_int\release(headed)
+                    Memory\address\free(head)
+                    Memory\address\free(program_text)
                 # what a C compiler needs beside the C, from the rows of the recipe's `targets`: lmx.build
                 if: result = 0 && targets != 0
                     rows :@LowerText LowerOut\to_ref_text\new()
@@ -590,7 +619,7 @@ immutable:
                 # binary): what sys.toLmx answers of the graph that was translated, under the name of the product with the ending changed to `.lmx` (`lmx.c` gives `lmx.lmx`),
                 # which is the name the stub reads beside the binary (Stub\program_bytes_count\name: the same rule). A graph that has no spelling is no program: the tool says so
                 if: result = 0
-                    text :@KernelLmx sys.toLmx(arena root)
+                    text :@KernelLmx said
                     text_name :@char Stub\program_bytes_count\name((cast: (@char) product\storage) length(product))
                     named :@KernelLmx 0
                     if: text_name != 0

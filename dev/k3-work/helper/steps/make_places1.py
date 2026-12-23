@@ -76,6 +76,9 @@ LAYOUT_STATE_FIELDS = r'''        # the lists of the places of the containers, o
         places :@@
         places_room :size_t
         places_count :size_t
+        # 1 once a list of the places could not be made for want of memory: reached answers 1 from then on, as it does where memory
+        # is short, and the unit stops with 2 (the translation is not written); the line on the error output names the container
+        places_short :int
 '''
 
 # the fields that only the check build has (the product, shared for main, has none of them)
@@ -282,7 +285,7 @@ GROUPS = r'''    state_places_get:
         ensure:
             list :@PlaceList Walk\state_places_get\get(state container)
             if: list = 0
-                Walk\state_places_memory\print(state container)
+                Walk\state_places_memory\note(state container)
                 return: 0
             if: list\built != 0
                 return: list
@@ -294,7 +297,7 @@ GROUPS = r'''    state_places_get:
             state\rule := saved_rule
             state\ambiguous := saved_ambiguous
             if: status_built != 0
-                Walk\state_places_memory\print(state container)
+                Walk\state_places_memory\note(state container)
                 return: 0
             list\built := 1
             return: list
@@ -707,8 +710,9 @@ GROUPS = r'''    state_places_get:
         container :@KernelLmx
         return: int
         # one line on the error output when the list of the places of a container cannot be made for want of memory: the product
-        # too, so that a refusal of memory of the walk is told from every other one (fable_pc, 22 December)
-        print:
+        # too, so that a refusal of memory of the walk is told from every other one (fable_pc, 22 December). It also sets places_short
+        note:
+            state\places_short := 1
             arena :@KernelArena state\arena
             text :@LowerText LowerOut\to_ref_text\new()
             if: text = 0
@@ -783,11 +787,21 @@ def drop_groups(text, names):
     return '\n'.join(out)
 
 
+# the unit asks reached after each method: a list that could not be made (places_short) makes it answer 1, the memory answer of the walk
+REACHED_OLD = ("        reached:\n"
+               "            if: state\\flat = 0 || state\\callee = 0\n")
+REACHED_NEW = ("        reached:\n"
+               "            if: state\\places_short != 0\n"
+               "                return: 1\n"
+               "            if: state\\flat = 0 || state\\callee = 0\n")
+
+
 def main():
     takers, layout_path, out = sys.argv[1], sys.argv[2], sys.argv[3]
     product = len(sys.argv) > 4 and sys.argv[4] == '--product'
     walk = load(takers)
     walk = replace_once(walk, RELEASE_OLD, RELEASE_NEW, 'release of the places')
+    walk = replace_once(walk, REACHED_OLD, REACHED_NEW, 'reached answers 1 after a short list')
     groups = GROUPS
     if product:
         groups = replace_once(drop_groups(GROUPS, CHECK_GROUPS), SUMMARY_CALL, '', 'summary call of the check')

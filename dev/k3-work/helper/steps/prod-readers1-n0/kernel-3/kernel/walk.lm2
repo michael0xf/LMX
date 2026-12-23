@@ -138,6 +138,8 @@ Walk:
         # the method in state callee is put on the work list of the unit, once: the unit is the methods that the calls reach from its start, so that no method is written that no call names (flat mode); 0, 1 where
         # memory is short
         reached:
+            if: state\places_short != 0
+                return: 1
             if: state\flat = 0 || state\callee = 0
                 return: 0
             # the table of the list: found by the address of the method, its probe linear (the table is at most half full)
@@ -2149,7 +2151,7 @@ Walk:
         ensure:
             list :@PlaceList Walk\state_places_get\get(state container)
             if: list = 0
-                Walk\state_places_memory\print(state container)
+                Walk\state_places_memory\note(state container)
                 return: 0
             if: list\built != 0
                 return: list
@@ -2161,7 +2163,7 @@ Walk:
             state\rule := saved_rule
             state\ambiguous := saved_ambiguous
             if: status_built != 0
-                Walk\state_places_memory\print(state container)
+                Walk\state_places_memory\note(state container)
                 return: 0
             list\built := 1
             return: list
@@ -2203,8 +2205,9 @@ Walk:
         container :@KernelLmx
         return: int
         # one line on the error output when the list of the places of a container cannot be made for want of memory: the product
-        # too, so that a refusal of memory of the walk is told from every other one (fable_pc, 22 December)
-        print:
+        # too, so that a refusal of memory of the walk is told from every other one (fable_pc, 22 December). It also sets places_short
+        note:
+            state\places_short := 1
             arena :@KernelArena state\arena
             text :@LowerText LowerOut\to_ref_text\new()
             if: text = 0

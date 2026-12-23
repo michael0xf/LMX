@@ -1,0 +1,2 @@
+case	file	entry	expected
+float_printer_mended	float_printer.lm2	FloatPrinterCheck\all\run	0

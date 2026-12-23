@@ -1,0 +1,11 @@
+--- a/lmx-dev/kernel-3/kernel/l1_text.lm2
++++ b/lmx-dev/kernel-3/kernel/l1_text.lm2
+@@ -40,7 +40,7 @@
+             reserved_text:
+                 return: @char
+                 words:
+-                    return: "auto break case char const continue default do double else enum extern float for goto if inline int long register restrict return short signed sizeof static struct switch typedef union unsigned void volatile while _Bool _Complex _Imaginary"
++                    return: "auto break case char const continue default do double else enum extern float for goto if inline int long register restrict return short signed sizeof static struct switch typedef union unsigned void volatile while _Bool _Complex _Imaginary iswalnum iswalpha iswascii iswcntrl iswdigit iswgraph iswlower iswprint iswpunct iswspace iswupper iswxdigit setjmp timerclear timercmp timerisset assert diskfree_t errno gai_strerror getwc getwchar isgreater isgreaterequal isleadbyte isless islessequal islessgreater isunordered lstrcat lstrcmp lstrcmpi lstrcpy lstrcpyn lstrlen max min putwc putwchar stderr stdin stdout swprintf vswprintf wcswcs wpopen wsprintf wvsprintf abnormal_termination access alloca and and_eq bitand bitor cdecl compl environ exception_code exception_info far fpclassify h_addr h_errno in_addr6 interface isascii iscsym iscsymf isfinite isinf isnan isnormal matherr memcpy mingw_getsp near not not_eq onexit_t or or_eq pascal pclose popen s6_addr s6_bytes s6_words s_addr s_host s_imp s_impno s_lh s_net setjmpex signbit snprintf static_assert sys_errlist sys_nerr toascii vsnprintf xor xor_eq"
+             ---
+         ---
+         # whether a door name, without its door c., is a C struct tag the platform gives (the documented facts of the bootstrap: c.timespec

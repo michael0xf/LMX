@@ -1,0 +1,9 @@
+axes_63_declared	axes_63_declared.lm2	LimAxes63\run	0	63 axes taken
+axes_64_declared	axes_64_declared.lm2	LimAxes64\run	refused:11	64 axes refused
+overflow_declared	overflow_declared.lm2	LimOverflow\run	refused:11	product overflow refused
+zero_last_declared	zero_last_declared.lm2	LimZeroLast\run	0	zero extent last: zero elements
+zero_first_declared	zero_first_declared.lm2	LimZeroFirst\run	0	zero extent first: zero elements
+at_limit_declared	at_limit_declared.lm2	LimAtLimit\run	134	translation accepted; at run time the declaration needs 16 EB, a named failure (134); the largest product taken, SIZE_MAX / 4
+over_limit_declared	over_limit_declared.lm2	LimOverLimit\run	refused:11	one over the limit refused
+zero_last_value	zero_last_value.lm2	LimZeroLastValue\run	0	value, zero last (walk of rows; form of the empty list to confirm)
+zero_first_value	zero_first_value.lm2	LimZeroFirstValue\run	0	value, zero first

@@ -1,0 +1,39 @@
+--- a/lmx-dev/kernel-3/kernel/types.lm2
++++ b/lmx-dev/kernel-3/kernel/types.lm2
+@@ -1546,6 +1546,36 @@
+             @KernelLmx: element axes
+             return: @KernelLmx
+             intern:
++                # the limits of the book (LMX_blog/2026-12-23-array-axes-and-size-limits.md): at most sizeof(size_t) * CHAR_BIT - 1
++                # axes, and at most SIZE_MAX / sizeof(element) elements, tested before each multiplication by division; a zero
++                # extent gives zero elements, and then nothing is multiplied
++                if: axes != 0 && length(axes) > sizeof(size_t) * c.CHAR_BIT - 1U
++                    return: 0
++                if: axes != 0 && element != 0
++                    width :size_t Types\item\bytes(element)
++                    if: width = 0U
++                        width := 1U
++                    bound :size_t (cast: (size_t) -1) / width
++                    count :size_t 1U
++                    zero :int 0
++                    i :size_t 0U
++                    while: i < length(axes)
++                        value :@byte (cast: (@byte) Records\owner_index_to_ref\read(axes i))
++                        if: Records\value\type_of(value) = Types\arena_to_ref_lmx\size(arena)
++                            extent :@size_t (cast: (@size_t) value)
++                            if: extent@ = 0U
++                                zero := 1
++                        i += 1U
++                    if: zero = 0
++                        i := 0U
++                        while: i < length(axes)
++                            value :@byte (cast: (@byte) Records\owner_index_to_ref\read(axes i))
++                            if: Records\value\type_of(value) = Types\arena_to_ref_lmx\size(arena)
++                                extent :@size_t (cast: (@size_t) value)
++                                if: count > bound / extent@
++                                    return: 0
++                                count := count * extent@
++                            i += 1U
+                 return: arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena arena_to_ref_lmx\characters(arena) sizeof(KernelLmx) sys.alignof(KernelLmx) element axes 0 0 0)
+             ---
+         arena_type_index:

@@ -1,0 +1,40 @@
+--- a/lmx-dev/kernel-3/kernel/walk.lm2
++++ b/lmx-dev/kernel-3/kernel/walk.lm2
+@@ -5308,6 +5308,37 @@
+                     if: array_call = 0
+                         LowerOut\text_to_int\release(element_text)
+                         return: Walk\state_form_to_int\note(state "array_library_array")
++                # the limits of the book (LMX_blog/2026-12-23-array-axes-and-size-limits.md), refused at translation, not at the run: at most
++                # sizeof(size_t) * CHAR_BIT - 1 axes; the written size extents multiply to at most SIZE_MAX / the width of an element, tested
++                # before each multiplication by division; a zero extent gives zero elements, and then nothing is multiplied
++                if: length(shape) > sizeof(size_t) * c.CHAR_BIT - 1U
++                    LowerOut\text_to_int\release(element_text)
++                    return: Walk\state_rule_to_int\refuse(state "an Array has more axes than a size can count: at most sizeof(size_t) * CHAR_BIT - 1")
++                limit_width :size_t Types\item\bytes(element)
++                if: limit_width = 0U
++                    limit_width := 1U
++                limit_bound :size_t (cast: (size_t) -1) / limit_width
++                limit_count :size_t 1U
++                limit_zero :int 0
++                limit_axis :size_t 0U
++                while: limit_axis < length(shape)
++                    limit_value :@byte (cast: (@byte) Records\owner_index_to_ref\read(shape limit_axis))
++                    if: Records\value\type_of(limit_value) = Types\arena_to_ref_lmx\size(arena)
++                        limit_extent :@size_t (cast: (@size_t) limit_value)
++                        if: limit_extent@ = 0U
++                            limit_zero := 1
++                    limit_axis += 1U
++                if: limit_zero = 0
++                    limit_axis := 0U
++                    while: limit_axis < length(shape)
++                        limit_value :@byte (cast: (@byte) Records\owner_index_to_ref\read(shape limit_axis))
++                        if: Records\value\type_of(limit_value) = Types\arena_to_ref_lmx\size(arena)
++                            limit_extent :@size_t (cast: (@size_t) limit_value)
++                            if: limit_count > limit_bound / limit_extent@
++                                LowerOut\text_to_int\release(element_text)
++                                return: Walk\state_rule_to_int\refuse(state "the written extents of an Array multiply to more elements than a size can count")
++                            limit_count := limit_count * limit_extent@
++                        limit_axis += 1U
+                 # the count of the instance: the elements written, or the product of the written extents where there is no initializer and every extent is known
+                 count :size_t elements
+                 size_t: product := 0U, unknown := 0U

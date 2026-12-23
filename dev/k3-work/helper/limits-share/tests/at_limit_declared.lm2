@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+# expect: xlate 0 (the product 2^62 - 1 is SIZE_MAX / 4, the largest taken; translation only: the declaration would need 16 EB at run time)
+LimAtLimit:
+    import: @layout
+    return: int
+    run:
+        a :[2147483647][2147483649]int
+        return: 0

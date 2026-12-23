@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+# expect: xlate 0 (the zero first, with the value: zero elements, nothing multiplied; the same empty list as zero_last_value)
+LimZeroFirstValue:
+    import: @layout
+    return: int
+    run:
+        a :[0][1099511627776][1099511627776]int []
+        return: 0

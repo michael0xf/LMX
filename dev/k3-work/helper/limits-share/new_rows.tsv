@@ -1,0 +1,7 @@
+b4_array_input_emitter	b4_array_input_emitter.lm2	B4\run	0	an element of an Array written by calc and read by run; no verdict, translation, build and run only
+c4_unit_reader_refused	c4_unit_reader_refused.lm2	C4\run	0	a length computed in a method and read by C4; no verdict, translation, build and run only
+conversion_memory	conversion_memory.lm2	ConversionMemoryCheck\run	0	kernel conversions of memory; the verdict is the return code (0, 1 or 2)
+orphan_carry	orphan_carry.lm2	OrphanCarryCheck\run	0	a carried orphan: 0 retired (carried), 2 not retired
+orphan_print_after_adopt	orphan_print_after_adopt.lm2	OrphanPrintAfterAdoptCheck\run	0	the print after an adopt; the return is the last statement
+p6_address_dump	p6_address_dump.lm2	P6AddressDump\run	0	prints each tree of the address dump and returns 0
+immutable_frame_copy	immutable_frame_copy.lm2	ImmutableFrameCopy\run	83	an immutable frame copied; returns 83, the program value v * 10 + Lib\value (8 and 3)

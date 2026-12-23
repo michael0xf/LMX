@@ -1124,6 +1124,10 @@ immutable:
             head:
                 if: Records\value\type_of((cast: (@byte) place@)) != Types\arena_to_ref_lmx\structure(arena)
                     return: 0
+                return: Builder\arena_place_named_declared_to_ref_lmx\head_known(arena place name declared)
+            # the same reader without its TYPE test: a caller that holds the record of the cell has the TYPE of its value there (graph.lm2, the fill), and asks
+            # no second time; the result is the same as head's wherever the value is a Structure, and head gives 0 where it is not
+            head_known:
                 if: name = 0 || length(name) = 0U || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
                     return: 0
                 first :char ((cast: (@char) name\storage))@

@@ -391,6 +391,34 @@ immutable:
                     at := at + 1U
                 return: made
         ---
+        # `xs[k] := m`: the fields of the source are written into the element by position (LMX_semantics #pointer-assignment, «A declared Structure name on either side | Its fields are assigned by
+        # position»). The element keeps its identity, its parent and its names; a field that is a Structure of its own takes the source's fields the same way
+        structure_fields_destination_source_to_int:
+            destination :@KernelLmx
+            source :@KernelLmx
+            return: int
+            copy:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0 || destination = 0 || source = 0
+                    return: 1
+                into :@@ (cast: (@@) destination\storage)
+                from :@@ (cast: (@@) source\storage)
+                index :size_t 0U
+                while: index < length(destination) && index < length(source)
+                    target :@byte (cast: (@byte) into[index])
+                    held :@byte (cast: (@byte) from[index])
+                    if: target != 0 && held != 0
+                        kind :@KernelLmx Records\value\type_of(target)
+                        if: Records\value\type_of(held) = kind
+                            bytes :size_t Types\item\bytes(kind)
+                            if: bytes != 0U
+                                Memory\destination_source_count\copy(target held bytes)
+                            else:
+                                if: kind = Types\arena_to_ref_lmx\structure(arena) && target != held
+                                    Arrays\structure_fields_destination_source_to_int\copy((cast: (@KernelLmx) target) (cast: (@KernelLmx) held))
+                    index := index + 1U
+                return: 0
+        ---
         structure_levels_axes_count_to_ref_lmx:
             structure :@KernelLmx
             levels :size_t

@@ -1,0 +1,24 @@
+# a copy into an element of an Array of Structures held by value writes the source's fields into the element: the element keeps its identity, the source is not aliased
+ElementCopy:
+    import: @layout
+    Model:
+        n :int 7
+        m :int 1
+    ---
+    return: int
+    run:
+        xs :[2]Model
+        xs[1]\n := 9
+        xs[0] := xs[1]
+        if: xs[0]\n != 9
+            return: 1
+        xs[1]\m := 5
+        if: xs[0]\m != 1
+            return: 2
+        p :@Model @xs[0]
+        xs[0] := Model
+        if: p\n != 7
+            return: 3
+        if: xs[1]\n != 9 || Model\n != 7
+            return: 4
+        return: 0

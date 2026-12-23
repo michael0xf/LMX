@@ -214,7 +214,7 @@ P0RightTailCheck:
         graph :@KernelLmx
         return: int
         roundtrip:
-            text :@KernelLmx Printer\arena_structure\text(arena graph)
+            text :@KernelLmx Writer\arena_structure\text(arena graph)
             if: text = 0
                 return: 30
             second :@P0Document Reader\arena_source_count\read(arena, (cast: (@char) text\storage), length(text))

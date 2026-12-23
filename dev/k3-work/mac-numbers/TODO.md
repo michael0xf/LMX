@@ -15,3 +15,11 @@ Waiting for mac-opus's hash of D in `walk.lm2` (no `walk.lm2` of mine is shared 
 
 Seen and left: `d :decimal 1` is refused by the L1 writer (11, «a literal is not written in this slice»), not by name;
 `**` on `decimal` says «sign 0».
+
+## After `decimal` (opus, 23 December): the words of a refusal in the acceptance
+
+Astra's section 5 (`lmx-dev/review/astra/23-Dec-2026/findings.md`): a case `refused:N` is compared by the code alone.
+Add an optional expectation to a row, a few words that must stand in the FIRST refusal the tool prints (the operand or
+the rule, not the sentence); a row without it stays as today; the driver prints how many refused rows have none.
+mac-haiku fills the words from the present outputs; every filled row is read by eye, a wrong reason is a find.
+Base the change on speed's `acceptance_by_tool_wsl.sh` (38d663e45, `LMX_CASE_WAY=short`), not on my copy.

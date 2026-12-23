@@ -35,17 +35,33 @@ take any of the three over as it is.
 
 ## What the book says
 
-Read by me so far (the rest comes from mac-finder):
+All places, verbatim with their lines: [mac-finder's page](../mac-finder/OWN-TYPE-PLACES.md). Those that bear on the
+decision, checked by me in `html/LMX_semantics.en.md`:
 
-- :148 «An application can express additional requirements on a primitive as an ordinary Structure and supply that model
-  explicitly. One primitive can be checked against several models. Its TypeRef continues to identify the canonical
-  primitive description.»
-- :150 «A description distinguishes **meaning** from **machine representation**. … Representation specifies width,
-  signedness, range, and target spelling.»
-- :152 «A profile describes these properties with fields such as `cell`, `semantic`, `numeric`, `integer`, `floating`,
-  `reference`, `opaque`, `width`, `signed`, `range`, `spelling`, and `convert`. The profile chooses the names.»
-- :211 «Descriptions can be composed with ordinary `merge`. … Fields describing width, range, or spelling do not create
-  arithmetic operations by themselves: those operations are callable expressions.»
+**Against a new primitive made by a program:**
 
-:148 speaks of a model OVER a primitive, which keeps the primitive's TypeRef. In what I have read, no sentence says that
-a Structure of the program makes a NEW primitive cell; that is the thing `decimal` would need.
+- :221 «The translator and interpreter run in separate L3 Threads and use the process-wide type tables. They prepare
+  canonical descriptions for primitives, pointers and Arrays.»
+- :223 «A user Structure serves as its own type in its graph. **It has no entry in the process-wide type table.**»
+- :148 a program's requirements on a primitive are a model OVER it, whose «TypeRef continues to identify the canonical
+  primitive description».
+
+**For what a program may add:**
+
+- :1534 «#### 9.2.13. Add a converter. Add a primitive conversion to the actor's table.» (the subject is not said)
+- :225, :229 «Each actor has its own conversion policy. A child inherits it.» «To convert a primitive, a method uses a
+  permitted route from its actor's conversion table.»
+- :152 profile fields (`cell`, `numeric`, `width`, `convert`, …), «The profile chooses the names».
+- The author, 22 December (`LMX_blog/2026-12-22-table-is-ordinary-lmx.md`): «Таблица у нас и есть обычный LMX …»,
+  «У вас же нет отдельного парсера для LMX таблиц? (должен быть только разборщик готового граф)».
+
+**Not found:** a sentence that a program makes a NEW primitive TYPE; a sentence that the translator reads a table of the
+program's graph before execution; words of the author about a program's own primitive TYPE.
+
+## What follows, as I read it (mine, not a decision)
+
+The author's words let a table of rows be ordinary LMX that the kernel walks. They do not give a library a new primitive:
+`decimal` as a cell of `decQuad` has a canonical description in the process-wide type tables (:221), and a program's
+Structure has no entry there (:223). So for `decimal`, `real`, `bigint`, which the author names as types of the language,
+I see the kernel making the TYPE; their rows may still be data that the kernel walks. A TYPE that a USER's program makes
+new needs the author's word: no sentence found asks for it.

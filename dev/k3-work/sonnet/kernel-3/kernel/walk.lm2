@@ -1122,6 +1122,29 @@ immutable:
                     state\ruled := 1
                 return: 1
         ---
+        # whether the TYPE word at head, after its `@`, is one plain word that names nothing; a TYPE of C told by a dot, a square or a path is no such word. 1 with state wanted that word, else 0
+        state_type_word_to_int:
+            state :@WalkState
+            head :@KernelLmx
+            return: int
+            names_nothing:
+                arena :@KernelArena state\arena
+                if: head = 0 || length(head) = 0U || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\characters(arena)
+                    return: 0
+                bytes :@char (cast: (@char) head\storage)
+                at :size_t 0U
+                while: at < length(head) && bytes[at] = '@'
+                    at := at + 1U
+                stop :size_t at
+                while: stop < length(head) && ((bytes[stop] >= 'a' && bytes[stop] <= 'z') || (bytes[stop] >= 'A' && bytes[stop] <= 'Z') || bytes[stop] = '_' || (stop != at && bytes[stop] >= '0' && bytes[stop] <= '9'))
+                    stop := stop + 1U
+                if: stop = at || stop != length(head)
+                    return: 0
+                word :@KernelLmx Names\arena_bytes_count\intern(arena bytes + at stop - at)
+                if: word = 0
+                    return: 0
+                return: Walk\state_word_to_int\undeclared(state word)
+        ---
         state_unknown_to_int:
             state :@WalkState
             return: int
@@ -3549,6 +3572,12 @@ immutable:
                     if: state\want_name = 0
                         break
                     # a name that is a system TYPE too cannot be told from the TYPE where the unit's text reads it: not written yet (html/LMX_grammar :146 refuses only what really prevents compilation)
+                    # an input whose TYPE word names nothing is refused before its header is written
+                    input_name :@KernelLmx 0
+                    if: state\want_cell != 0 && state\want_head = 0 && (Printer\arena_place\field(arena state\want_cell) = Printer\field\declaration || Printer\arena_place\field(arena state\want_cell) = Printer\field\record)
+                        input_head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena state\want_cell @input_name)
+                        if: Walk\state_type_word_to_int\names_nothing(state input_head) != 0
+                            return: Walk\state_rule_to_int\refuse(state "the TYPE of the place names nothing")
                     if: Walk\state_label_to_int\word(state state\want_name) != 0
                         state\wanted := state\want_name
                         Walk\state_form_to_int\note(state "local_is_a_word")

@@ -1,0 +1,29 @@
+include: "<stddef.h>"
+
+# expect: 0 (the right side is a declared Structure of the same shape by name, Point, and then an element of an Array of such Structures,
+# xs[1]; the fields are assigned by position in both cases)
+NestFromNameElement:
+    import: @layout
+    Point:
+        x :int 1
+        y :int 2
+    ---
+    Pair:
+        left:
+            x :int 0
+            y :int 0
+        ---
+    ---
+    return: int
+    run:
+        xs :[2]Point
+        xs[1]\x := 7
+        xs[1]\y := 8
+        Pair\left := Point
+        if: Pair\left\x != 1 || Pair\left\y != 2
+            return: 1
+        Pair\left := xs[1]
+        if: Pair\left\x != 7 || Pair\left\y != 8
+            return: 2
+        return: 0
+end: NestFromNameElement

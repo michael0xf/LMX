@@ -1,0 +1,23 @@
+include: "<stddef.h>"
+
+# expect: 0 (a group assignment of two nested Structures: (Pair\left Pair\right) := (Pair\right Pair\left) swaps their fields by position;
+# each right value is held before the first store, as the group assignment requires)
+NestGroupSwap:
+    import: @layout
+    Pair:
+        left:
+            x :int 1
+            y :int 2
+        ---
+        right:
+            x :int 3
+            y :int 4
+        ---
+    ---
+    return: int
+    run:
+        (Pair\left Pair\right) := (Pair\right Pair\left)
+        if: Pair\left\x != 3 || Pair\left\y != 4 || Pair\right\x != 1 || Pair\right\y != 2
+            return: 1
+        return: 0
+end: NestGroupSwap

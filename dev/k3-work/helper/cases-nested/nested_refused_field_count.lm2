@@ -1,0 +1,22 @@
+include: "<stddef.h>"
+
+# expect: refused 11 (the book, 11.3: a declared Structure name on either side assigns by position; Pair\left has two fields and Triple
+# has three, so the assignment is refused at translation, before any write)
+NestRefusedCount:
+    import: @layout
+    Pair:
+        left:
+            x :int 0
+            y :int 0
+        ---
+    ---
+    Triple:
+        x :int 1
+        y :int 2
+        z :int 3
+    ---
+    return: int
+    run:
+        Pair\left := Triple
+        return: 0
+end: NestRefusedCount

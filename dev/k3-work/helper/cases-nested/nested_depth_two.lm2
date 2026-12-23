@@ -1,0 +1,28 @@
+include: "<stddef.h>"
+
+# expect: 0 (the path A\b\c goes two levels below A; a declared Structure of the same shape by name, Point, assigns its fields by position)
+NestDepthTwo:
+    import: @layout
+    A:
+        b:
+            c:
+                x :int 0
+                y :int 0
+            ---
+        ---
+    ---
+    Point:
+        x :int 1
+        y :int 2
+    ---
+    return: int
+    run:
+        A\b\c\x := 7
+        A\b\c\y := 8
+        if: A\b\c\x != 7 || A\b\c\y != 8
+            return: 1
+        A\b\c := Point
+        if: A\b\c\x != 1 || A\b\c\y != 2
+            return: 2
+        return: 0
+end: NestDepthTwo

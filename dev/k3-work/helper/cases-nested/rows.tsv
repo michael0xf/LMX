@@ -1,0 +1,8 @@
+case	file	entry	expected	note
+nested_pair_by_position	nested_pair_by_position.lm2	NestPairPosition\run	0	by position; own instances stay own
+nested_depth_two	nested_depth_two.lm2	NestDepthTwo\run	0	path A\b\c; a declared Structure of one shape by name
+nested_from_name_and_element	nested_from_name_and_element.lm2	NestFromNameElement\run	0	right side: by name, then the element xs[1]
+nested_refused_field_count	nested_refused_field_count.lm2	NestRefusedCount\run	refused:11	different number of fields: refused before the first write
+nested_refused_field_path	nested_refused_field_path.lm2	NestRefusedPath\run	refused:11	a field without a conversion path (pointer to int): refused before the first write
+nested_pointer_to_field	nested_pointer_to_field.lm2	NestPointerField\run	0	p :@Point @(Pair\left) and a write through p
+nested_group_swap	nested_group_swap.lm2	NestGroupSwap\run	0	group assignment of two nested Structures

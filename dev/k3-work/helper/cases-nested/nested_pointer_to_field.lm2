@@ -1,0 +1,25 @@
+include: "<stddef.h>"
+
+# expect: 0 (the book, 11.3: a pointer to a declared Structure, here p :@Point, takes the address of the nested Pair\left as its target;
+# a write through p changes Pair\left)
+NestPointerField:
+    import: @layout
+    Point:
+        x :int 0
+        y :int 0
+    ---
+    Pair:
+        left:
+            x :int 0
+            y :int 0
+        ---
+    ---
+    return: int
+    run:
+        p :@Point @(Pair\left)
+        p\x := 21
+        p\y := 22
+        if: Pair\left\x != 21 || Pair\left\y != 22
+            return: 1
+        return: 0
+end: NestPointerField

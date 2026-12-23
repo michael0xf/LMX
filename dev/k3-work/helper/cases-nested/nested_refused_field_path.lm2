@@ -1,0 +1,25 @@
+include: "<stddef.h>"
+
+# expect: refused 11 (the same two fields in number, but Odd.x is a pointer to a Structure and Pair\left\x an int: no conversion path, so the
+# assignment is refused at translation, before any write)
+NestRefusedPath:
+    import: @layout
+    Point:
+        x :int 1
+        y :int 2
+    ---
+    Odd:
+        x :@Point
+        y :int 0
+    ---
+    Pair:
+        left:
+            x :int 0
+            y :int 0
+        ---
+    ---
+    return: int
+    run:
+        Pair\left := Odd
+        return: 0
+end: NestRefusedPath

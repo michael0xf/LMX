@@ -1,0 +1,71 @@
+include: "<stddef.h>"
+
+# DriverBatch5 (examples batch 5, 23 December 2026): the programs of the batch one after another. Each prints its name
+# and the number its run returns (0 holds, anything else differs); the driver returns how many of them differ.
+DriverBatch5:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        code :int 0
+        code := E100\run()
+        Platform\text_code\line("e100 " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := E115\run()
+        Platform\text_code\line("e115 " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := G012\run()
+        Platform\text_code\line("g012 " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := G016\run()
+        Platform\text_code\line("g016 " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := G030\run()
+        Platform\text_code\line("g030 " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := G042\run()
+        Platform\text_code\line("g042 " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := G049\run()
+        Platform\text_code\line("g049 " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := G063\run()
+        Platform\text_code\line("g063 " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := P_E072_ALONE\run()
+        Platform\text_code\line("p_e072_alone " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := P_E099_NOTHROWS\run()
+        Platform\text_code\line("p_e099_nothrows " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := P_E112_ALONE\run()
+        Platform\text_code\line("p_e112_alone " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := P_E122_GIVEN\run()
+        Platform\text_code\line("p_e122_given " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := P_G047_VALUES\run()
+        Platform\text_code\line("p_g047_values " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := R075_USE\run()
+        Platform\text_code\line("r075_use " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := R124_G\run()
+        Platform\text_code\line("r124_g " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        return: differs

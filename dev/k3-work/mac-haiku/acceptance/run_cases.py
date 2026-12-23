@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""The acceptance cases whose expected exit is 0, through the interpreter wrapper (acceptance_run.lm2), in one process (mac-haiku).
+"""The acceptance cases whose expected exit is 0, through the interpreter wrapper (acceptance_run.lm2), one process per part of the list (mac-haiku).
 
-    python3 -B dev/k3-work/mac-haiku/acceptance/run_cases.py WRAPPER RUNS TABLE [--limit N] [--timeout S]
+    python3 -B dev/k3-work/mac-haiku/acceptance/run_cases.py WRAPPER RUNS TABLE [--part FROM TO] [--limit N] [--timeout S]
     python3 -B dev/k3-work/mac-haiku/acceptance/run_cases.py WRAPPER RUNS TABLE --replay
 
 Run from the root of the checkout. WRAPPER is the acceptance-run product of build_wrapper.sh; RUNS is the folder that receives the output of each
 process (the caller deletes it after reading); TABLE is written at the end. The cases are the rows of tools/lmx_dev/acceptance_cases.tsv whose expected
-exit is 0. The list goes to the wrapper as triples (case, case file, entry) in one process. The process prints `begin <case>` before each case and one
-outcome line after it. A case that is open when the process ends is a crash; a case that passes its time (--timeout, 20 s) is a hang: the process is
-killed, and the next process starts from the next case. Outcomes: same, note, different, crash, hang, not-run.
---replay classifies the output saved in RUNS again, with the rules of this file; the wrapper is not run.
+exit is 0 (--part FROM TO takes the rows FROM up to TO, counted from 0). Each case has a folder of its own (cases/<case>): its recipe (components kernel
+and test), its program file (the entry as one root line), and its sources: the kernel of generation 3, linked, and the case's file as the component test.
+The process gets quintuples (case, recipe, sources, program, entry) and prints `begin <case>` before each case and one outcome line after it. A case that
+is open when the process ends is a crash; a case that passes its time (--timeout, 20 s) is a hang: the process is killed, and the next process starts from
+the next case. Outcomes: same, note, different, crash, hang, not-run.
+--replay classifies the output saved in RUNS again, with the rules of this file, over all the parts that RUNS holds; the wrapper is not run.
 """
 import argparse
 import os
@@ -52,11 +54,13 @@ def rows_with_exit_zero(root):
 
 
 def prepare_case(root, gen_kernel, cases, row):
-    """The folder of one case: the recipe (components kernel and test), the program file (the entry as its one root line), and the sources: the
-    kernel of generation 3, linked rather than copied, and the case's file as the component test. Sets the paths in the row."""
+    """The folder of one case: the recipe (components kernel and test), the program file (the entry as its one root line), and the sources: the kernel
+    of generation 3, linked rather than copied, and the case's file as the component test. Sets the paths in the row."""
     folder = cases / row["case"]
+    if folder.exists():
+        shutil.rmtree(folder)
     test = folder / "sources" / "test"
-    test.mkdir(parents=True, exist_ok=True)
+    test.mkdir(parents=True)
     shutil.copytree(gen_kernel, folder / "sources" / "kernel", copy_function=os.link)
     source = root / TESTS / row["file"]
     if source.exists():
@@ -124,16 +128,16 @@ def take(text, state):
     return None
 
 
-def stretch(wrapper, root, pending, runs, number, timeout):
+def stretch(wrapper, pending, runs, label, timeout):
     """One process over the pending rows. Returns the outcomes of the cases it began, those cases, how it ended, and anomalies."""
     argv = [str(wrapper)]
     for row in pending:
         argv += [row["case"], str(row["recipe"]), str(row["sources"]), str(row["program"]), row["entry"]]
     state = {"open": None, "outcomes": {}, "began": [], "anomalies": []}
     deadline, hung, raw, buf = None, False, bytearray(), b""
-    stderr_path = runs / f"process-{number:02d}.err"
+    stderr_path = runs / f"process-{label}.err"
     with open(stderr_path, "wb") as stderr:
-        proc = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=stderr, cwd=str(root), preexec_fn=limit_memory)
+        proc = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=stderr, cwd=str(Path.cwd()), preexec_fn=limit_memory)
         fd = proc.stdout.fileno()
         while True:
             wait = None if deadline is None else max(0.0, deadline - time.monotonic())
@@ -168,24 +172,25 @@ def stretch(wrapper, root, pending, runs, number, timeout):
                 state["outcomes"][state["open"]] = ("crash", f"the process ended with the case open: {how}{tail}")
             elif code != 0:
                 state["anomalies"].append(f"ended with {how} after its last outcome line; no case was open")
-    (runs / f"process-{number:02d}.out").write_bytes(bytes(raw))
-    (runs / f"process-{number:02d}.exit").write_text(how + "\n", encoding="utf-8")
-    return state["outcomes"], state["began"], how, [f"process {number}: {text}" for text in state["anomalies"]]
+    (runs / f"process-{label}.out").write_bytes(bytes(raw))
+    (runs / f"process-{label}.exit").write_text(how + "\n", encoding="utf-8")
+    return state["outcomes"], state["began"], how, [f"process {label}: {text}" for text in state["anomalies"]]
 
 
-def run_list(wrapper, root, rows, runs, timeout):
+def run_list(wrapper, rows, runs, timeout, base):
     results, anomalies, ended, number = {}, [], [], 0
     while True:
         pending = [row for row in rows if row["case"] not in results]
         if not pending:
             break
         number += 1
-        outcomes, began, how, notes = stretch(wrapper, root, pending, runs, number, timeout)
+        label = f"{base}-{number:02d}"
+        outcomes, began, how, notes = stretch(wrapper, pending, runs, label, timeout)
         results.update(outcomes)
         anomalies += notes
         if not began:
             results[pending[0]["case"]] = ("crash", f"no begin line for the case: the process ended with {how}")
-        ended.append((number, len(began), how))
+        ended.append((label, len(began), how))
     return results, anomalies, ended
 
 
@@ -193,17 +198,17 @@ def replay(runs, rows):
     """The outcomes of the processes saved in RUNS, classified again; no process is started."""
     results, anomalies, ended = {}, [], []
     for path in sorted(runs.glob("process-*.out")):
-        number = int(path.stem.split("-")[1])
+        label = path.stem[len("process-"):]
         state = {"open": None, "outcomes": {}, "began": [], "anomalies": []}
         for line in path.read_bytes().split(b"\n"):
             take(line.decode("utf-8", "replace").rstrip("\r"), state)
         if state["open"] is not None:
             state["outcomes"][state["open"]] = ("crash", "the saved output ends with the case open")
-        exit_path = runs / f"process-{number:02d}.exit"
+        exit_path = runs / f"process-{label}.exit"
         how = exit_path.read_text(encoding="utf-8").strip() if exit_path.exists() else "exit not recorded in the saved output"
         results.update(state["outcomes"])
-        anomalies += [f"process {number}: {text}" for text in state["anomalies"]]
-        ended.append((number, len(state["began"]), how))
+        anomalies += [f"process {label}: {text}" for text in state["anomalies"]]
+        ended.append((label, len(state["began"]), how))
     missing = [row["case"] for row in rows if row["case"] not in results]
     if missing:
         sys.exit(f"no outcome in the saved output for {len(missing)} cases, the first: {missing[:5]}")
@@ -229,7 +234,7 @@ def write_table(table, rows, results, anomalies, ended, meta):
     out += ["", "## Not-run reasons, by count", ""]
     out += [f"- {count} x {code(words)}" for words, count in sorted(reasons.items(), key=lambda item: (-item[1], item[0]))] or ["- none"]
     out += ["", "## Processes", ""]
-    out += [f"- process {number}: {began} cases begun, ended by {how}" for number, began, how in ended]
+    out += [f"- process {label}: {began} cases begun, ended by {how}" for label, began, how in ended]
     if anomalies:
         out += ["", "## Anomalies", ""] + [f"- {text}" for text in anomalies]
     out += ["", "## Rows", "", "| case | entry | outcome | words or value |", "| --- | --- | --- | --- |"]
@@ -248,6 +253,7 @@ def main():
     parser.add_argument("wrapper", type=Path)
     parser.add_argument("runs", type=Path)
     parser.add_argument("table", type=Path)
+    parser.add_argument("--part", type=int, nargs=2, metavar=("FROM", "TO"), help="only the rows FROM up to TO, counted from 0")
     parser.add_argument("--limit", type=int, default=0, help="only the first N cases (a check of the wrapper)")
     parser.add_argument("--timeout", type=float, default=20.0, help="seconds a case may stay open before it is a hang")
     parser.add_argument("--replay", action="store_true", help="classify the output saved in RUNS again; the wrapper is not run")
@@ -259,25 +265,32 @@ def main():
     rows = rows_with_exit_zero(root)
     if args.limit:
         rows = rows[: args.limit]
+    base = "000"
+    if args.part:
+        start, end = args.part
+        rows = rows[start:end]
+        base = f"{start:03d}"
     started = time.monotonic()
     if args.replay:
         results, anomalies, ended = replay(args.runs.resolve(), rows)
-        basis = "The outcomes are classified again from the output saved in RUNS by the run; no case was run again."
+        basis = "The outcomes are classified again from the output saved in RUNS by the runs; no case was run again."
         timing = ""
     else:
         wrapper = args.wrapper.resolve()
         if not os.access(wrapper, os.X_OK):
             sys.exit(f"no executable wrapper: {wrapper}")
         args.runs.mkdir(parents=True, exist_ok=True)
-        shutil.rmtree(args.cases.resolve(), ignore_errors=True)
+        cases = args.cases.resolve()
+        cases.mkdir(parents=True, exist_ok=True)
         for row in rows:
-            prepare_case(root, args.gen_sources.resolve() / "kernel", args.cases.resolve(), row)
-        results, anomalies, ended = run_list(wrapper, root, rows, args.runs.resolve(), args.timeout)
-        basis = (f"One process for the list (triples: case, case file, entry); each case in its own arena. A case open when its process ends is a crash; "
-                 f"one that passes {args.timeout:g} s is a hang, the process is killed, and the next process starts from the next case.")
+            prepare_case(root, args.gen_sources.resolve() / "kernel", cases, row)
+        results, anomalies, ended = run_list(wrapper, rows, args.runs.resolve(), args.timeout, base)
+        basis = (f"Each process gets quintuples: case, recipe, sources, program, entry; each case in its own arena. A case open when its process ends is a "
+                 f"crash; one that passes {args.timeout:g} s is a hang, the process is killed, and the next process starts from the next case.")
         timing = f" Run time: {time.monotonic() - started:.0f} s."
     meta = [
-        f"The cases: the {len(rows)} rows of `{TSV}` whose expected exit is 0.",
+        f"The cases: the {len(rows)} rows of `{TSV}` whose expected exit is 0"
+        + (f" (rows {args.part[0]} to {args.part[1] - 1})." if args.part else "."),
         "The wrapper: `dev/k3-work/mac-haiku/acceptance/acceptance_run.lm2`, built by `build_wrapper.sh` with generation 3 of "
         "`dev/k3-work/mac-sonnet/interpreter_generations.sh` (texts `f1d382f05` and mac-sonnet's files).",
         basis,

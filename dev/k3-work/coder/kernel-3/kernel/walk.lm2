@@ -118,19 +118,6 @@ immutable:
                 state\need_room := 0U
                 return: 0
             # the call of the method in state reached_number by the method whose text is written: 0, or 1 where memory is short
-            # the method whose text is written reads the graph: 0, or 1 where memory is short
-            reading:
-                if: state\writing = 0U
-                    return: 0
-                if: state\writing >= state\reads_graph_room
-                    wide :size_t state\writing * 2U + 256U
-                    bytes_made :@ Walk\address_size_to_ref\wider((cast: (@) state\reads_graph) state\reads_graph_room wide)
-                    if: bytes_made = 0
-                        return: 1
-                    state\reads_graph := (cast: (@char) bytes_made)
-                    state\reads_graph_room := wide
-                state\reads_graph[state\writing] := 1
-                return: 0
             calls:
                 if: state\call_count >= state\call_room
                     room :size_t state\call_room * 2U + 256U
@@ -8648,26 +8635,9 @@ immutable:
                 LowerOut\text_to_int\release(scratch)
                 if: c_name = 0
                     return: 2
-                # a method the running program's C holds is not walked: its name is written as any, and where it takes the graph, the pointer is asked for at once (kernel/splice.lm2)
-                held :size_t 0U
-                if: state\taken_count != 0U
-                    held := Splice\text_table_count_name_length_to_size_t\found(state\taken state\taken_table state\taken_count c_name Memory\text\measure(c_name))
-                    # the root's code is the product's own, and walked
-                    if: held != 0U && Splice\text_row_to_int\own(state\taken state\taken_table + (held - 1U) * (cast: (size_t) Splice\word\width)) != 0
-                        held := 0U
                 added :int LowerOut\text_word_to_int\add(text c_name)
                 Memory\address\free(c_name)
-                if: added != 0
-                    return: 2
-                if: held != 0U
-                    held_row :@size_t state\taken_table + (held - 1U) * (cast: (size_t) Splice\word\width)
-                    if: state\holes != 0 && state\flat != 0 && held_row[Splice\word\graph] != 0U
-                        if: LowerOut\text_char_to_int\put(text '\001') != 0 || LowerOut\text_char_to_int\put(text 'T') != 0 || LowerOut\text_char_to_int\put(text '\001') != 0
-                            return: 2
-                        if: Walk\state_to_int\reading(state) != 0
-                            return: 2
-                    return: 0
-                if: Walk\state_to_int\reached(state) != 0
+                if: added != 0 || Walk\state_to_int\reached(state) != 0
                     return: 2
                 if: state\holes != 0 && state\flat != 0
                     # THE HOLE after the name: the mark, the callee's number, the mark. The assembly of the unit fills it: the pointer to the graph is given to the call where the callee's group needs it

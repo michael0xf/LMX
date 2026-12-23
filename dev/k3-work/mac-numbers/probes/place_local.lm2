@@ -1,0 +1,19 @@
+include: "<stddef.h>"
+include: "<time.h>"
+
+# numbers, probe (c), 1 of 4: a place of a TYPE of C by value as a LOCAL. timespec is a struct of 16 bytes on LP64.
+# Exit 0 where the size is 16 and a declaration and `:=` copy the value and not the place.
+NumbersPlaceLocal:
+    return: int
+    check:
+        return: int
+        run:
+            c.timespec: a := sys.c\zero(c.timespec)
+            a\tv_sec := 7
+            b :c.timespec a
+            a\tv_sec := 9
+            wrong :int sizeof(c.timespec) != 16U
+            wrong := wrong + (cast: (int) (b\tv_sec != 7))
+            b := a
+            wrong := wrong + (cast: (int) (b\tv_sec != 9))
+            return: wrong

@@ -1,0 +1,34 @@
+include: "<stddef.h>"
+include: "<string.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+
+# numbers, probes (b) and (c): as place_dec, but the sum goes out through a pointer, since a C TYPE as the result of a
+# method is not translated. The two inputs are decQuad by value. The C sources of the library are named in the recipe
+# (run_dec.sh). Exit 0 where 0.10 + 0.20 prints 0.30.
+NumbersPlaceDecPtr:
+    return: int
+    added:
+        out :@c.decQuad
+        left :c.decQuad
+        right :c.decQuad
+        return: int
+        make:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            c.decQuadAdd(out @left @right @set)
+            return: 0
+    check:
+        return: int
+        run:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            a :c.decQuad sys.c\zero(c.decQuad)
+            c.decQuadFromString(@a "0.10" @set)
+            b :c.decQuad sys.c\zero(c.decQuad)
+            c.decQuadFromString(@b "0.20" @set)
+            s :c.decQuad sys.c\zero(c.decQuad)
+            done :int NumbersPlaceDecPtr\added\make(@s a b)
+            text :[64]char
+            c.decQuadToString(@s @text[0])
+            return: done + (cast: (int) (c.strcmp(@text[0] "0.30") != 0))

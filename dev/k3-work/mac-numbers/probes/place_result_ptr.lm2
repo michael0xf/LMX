@@ -1,0 +1,19 @@
+include: "<stddef.h>"
+include: "<time.h>"
+
+# numbers, probe (c): a POINTER to a place of a TYPE of C as a RESULT, beside place_result, whose result is the value.
+# Exit 0 where the method gives back the address it was told.
+NumbersPlaceResultPtr:
+    return: int
+    same:
+        given :@c.timespec
+        return: @c.timespec
+        take:
+            return: given
+    check:
+        return: int
+        run:
+            a :c.timespec sys.c\zero(c.timespec)
+            a\tv_sec := 7
+            back :@c.timespec NumbersPlaceResultPtr\same\take(@a)
+            return: (cast: (int) (back\tv_sec != 7))

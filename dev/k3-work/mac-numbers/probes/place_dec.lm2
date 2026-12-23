@@ -1,0 +1,32 @@
+include: "<stddef.h>"
+include: "<string.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+
+# numbers, probes (b) and (c), 4 of 4: the fixed 128-bit decimal of decNumber as a local, two inputs and a result.
+# The C sources of the library stand beside the program's C (run_place.sh). Exit 0 where 0.10 + 0.20 prints 0.30.
+NumbersPlaceDec:
+    return: int
+    added:
+        left :c.decQuad
+        right :c.decQuad
+        return: c.decQuad
+        make:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            sum :c.decQuad sys.c\zero(c.decQuad)
+            c.decQuadAdd(@sum @left @right @set)
+            return: sum
+    check:
+        return: int
+        run:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            a :c.decQuad sys.c\zero(c.decQuad)
+            c.decQuadFromString(@a "0.10" @set)
+            b :c.decQuad sys.c\zero(c.decQuad)
+            c.decQuadFromString(@b "0.20" @set)
+            s :c.decQuad NumbersPlaceDec\added\make(a b)
+            text :[64]char
+            c.decQuadToString(@s text)
+            return: (cast: (int) (c.strcmp(text "0.30") != 0))

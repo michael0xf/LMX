@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+include: "<string.h>"
+
+# numbers, a find beside probe (c), and the form a library's to_text will need: what a `c.` function gets from a local
+# `[8]char` written bare. Exit 0 where it gets the bytes.
+NumbersArrayToC:
+    return: int
+    check:
+        return: int
+        run:
+            text :[8]char "abc"
+            return: (cast: (int) (c.strcmp(text "abc") != 0))

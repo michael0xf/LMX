@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+
+# numbers, probe (c): what an operator does with two places of a TYPE of C that C gives no `+` (a struct). No exit is
+# expected: the question is who refuses, the translator or the C compiler, and by which words.
+NumbersPlaceSum:
+    return: int
+    check:
+        return: int
+        run:
+            a :c.decQuad sys.c\zero(c.decQuad)
+            b :c.decQuad sys.c\zero(c.decQuad)
+            s :c.decQuad a + b
+            return: (cast: (int) sizeof(s))

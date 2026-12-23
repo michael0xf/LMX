@@ -1,0 +1,23 @@
+include: "<stddef.h>"
+include: "<time.h>"
+
+# numbers, probe (c), 3 of 4: a place of a TYPE of C by value as a RESULT.
+# Exit 0 where the result is received by a declaration and by `:=`.
+NumbersPlaceResult:
+    return: int
+    made:
+        seconds :int
+        return: c.timespec
+        make:
+            t :c.timespec sys.c\zero(c.timespec)
+            t\tv_sec := seconds
+            return: t
+    check:
+        return: int
+        run:
+            a :c.timespec NumbersPlaceResult\made\make(7)
+            b :c.timespec sys.c\zero(c.timespec)
+            b := NumbersPlaceResult\made\make(9)
+            wrong :int a\tv_sec != 7
+            wrong := wrong + (cast: (int) (b\tv_sec != 9))
+            return: wrong

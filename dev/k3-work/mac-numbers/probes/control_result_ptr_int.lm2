@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# numbers, the control of probe (c): the same form as place_result_ptr with `int` for the TYPE of C, to tell a gap of the
+# C TYPES from a gap of pointer results. Exit 0 where the method gives back the address it was told.
+NumbersControlPtrInt:
+    return: int
+    same:
+        given :@int
+        return: @int
+        take:
+            return: given
+    check:
+        return: int
+        run:
+            a :int 7
+            back :@int NumbersControlPtrInt\same\take(@a)
+            return: (cast: (int) (back@ != 7))

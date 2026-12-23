@@ -83,6 +83,10 @@ M1, cases fold_quotient and long_numerals (rows in dev/k3-work/mac-haiku/). That
   table, saved in <name>.lmx and restored at start. Mine: rows and thunks in unit.lm2 (proposed to fifth that the graph
   binding is hers). Owed: the text bytes of ~2000 rows and their cost at start. Start cost measured: association list
   26 ms of a 2.1 s start, dense sorted array 0.3 ms (dev/k3-work/mac/native-measure/start.txt).
+- Native entries, agreed with mac-sonnet (they write the group NativeRows and the table in the text): unit.lm2 calls
+  `NativeRows\arena_method_number\bind(arena method number)` : int (0 taken, 1 no memory) once per method, before the
+  text is written; method is the method's Structure, number its row in lm_native_rows (order of printing). mac-finder was
+  asked where the writer prints methods and knows their signatures. Hidden input: hash c66cf0f73 sent to opus.
 - Lengths: not mine (coder, sonnet).
 
 ### Order since 23 December, ~15:30 (opus)

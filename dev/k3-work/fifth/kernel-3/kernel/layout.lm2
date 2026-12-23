@@ -112,8 +112,6 @@ immutable:
         # and the refusal, kept as a code, the place it was found at and its words (the line and the column are counted from the place once, when it is reported)
         ReadState:
             text :@char, end :size_t
-            # the rows of the signs' table the reading took its table from, for the readings it starts inside the text
-            rows :@KernelLmx
             at :size_t, line :size_t
             arena :@KernelArena, scratch :@KernelArena
             open :@ReadList
@@ -233,9 +231,13 @@ immutable:
         TransferFields:
             source :@@, destination :@@, scratch :@@, pairs :@@, eternal_roots :@@, eternal_records :@@
             error :@int, external :@int, materialize :@int
+            # the map by address of one copy (GraphToolTable, kernel/graph_tool.lm2) and the row of each address met, at its number
+            map :@@, places :@@
         TransferPairFields:
             source :@@, value :@@, description :@@
             bytes :@size_t
+            # 1 while the copy of a Structure is a link of a chain of ancestors: its cells are not copied with it
+            linked :@int
         NativeEntryFields:
             body :@@
         MessageFields:
@@ -352,30 +354,19 @@ immutable:
         ExecutorExitFields:
             code :@int
             standard_output :@KernelLmx, standard_error :@KernelLmx
-        # the printer: its text, the jobs still to do, and where its lines go
+        # the page of a writer: its text, and where its lines go
         PrinterState:
             arena :@KernelArena
             out :@char
             used :size_t, room :size_t
-            jobs :@PrinterJob
-            count :size_t, capacity :size_t
             # the column of the current line, and that of the line after a comment, which ends its own
             column :size_t, resume :size_t
             broken :int
-            # what stands on the line of a list of lines takes the rest of it
-            closed :int, failed :int
-            # the part that holds the # of the disabled head being written, which stands before the head already
-            hashed :@KernelLmx
+            failed :int
             # the string about to be written has marks of its own
             marked :int
             # scratch bytes for a number
             digits :@char
-        # a job of the printer: the fields of list from at, in the layout of kind, or a text
-        PrinterJob:
-            kind :int, flags :int
-            list :@KernelLmx
-            at :size_t, column :size_t
-            text :@char
         # the walk of a graph for a writer (kernel/graph_walk.lm2): the Structures open, the outermost first, with the index of the next cell of each; the addresses met, in
         # the order of their first meeting, and the table that finds one (the number of an address and one; 0 an empty place); what the last step stopped at
         GraphWalkState:

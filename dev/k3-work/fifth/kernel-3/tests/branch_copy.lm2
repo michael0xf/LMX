@@ -1,0 +1,103 @@
+include: "<stddef.h>"
+
+# A BRANCH COPIED BETWEEN ARENAS (fifth, 23 December; html/LMX_semantics :2422 «Merge copies the complete used graph, including required references and lexical chains to a
+# zero parent. One shared map covers all sources and fields … Required copied ancestors do not become extra visible result fields»). An ancestor is copied as a link of the
+# chain: what the copied material refers to stands at its place, every other cell of it is absent, and a reference to the ancestor itself brings it whole. Its own codes:
+# 2 to 9 the branch of the program's graph, 11 to 18 the branch built here, 21 to 24 the ancestor referred to.
+BranchCopy:
+    import: @layout
+    signs:
+        ("+" 3)
+        ("*" 1)
+    ---
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        other :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
+        rows :@KernelLmx @(signs)
+        if: other = 0 || rows = 0 || rows\parent = 0
+            return: 2
+        # two rows out of a program's graph: nothing but the rows and the links above them
+        copied :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(arena other rows 0)
+        if: copied = 0
+            return: 3
+        if: copied = rows || length(copied) != 2U || copied\parent = 0 || copied\parent = rows\parent
+            return: 4
+        under :@KernelLmx copied
+        above :@KernelLmx copied\parent
+        while: above != 0
+            if: BranchCopy\arena_lmx_lmx_to_int\others(other above under) != 0
+                return: 5
+            under := above
+            above := above\parent
+        # a root of its own: [branch, shared, unrelated]; the branch: [shared, twice, twice]
+        root :@KernelLmx Graph\arena_parent_count\create(arena 0 3U)
+        branch :@KernelLmx Graph\arena_parent_count\create(arena root 3U)
+        twice :@KernelLmx Graph\arena_parent_count\create(arena branch 0U)
+        shared :@int RuntimeRecords\arena_value_to_ref_int\make(arena 41)
+        unrelated :@int RuntimeRecords\arena_value_to_ref_int\make(arena 42)
+        if: root = 0 || branch = 0 || twice = 0 || shared = 0 || unrelated = 0
+            return: 11
+        @@:
+            top := (cast: (@@) root\storage)
+            held := (cast: (@@) branch\storage)
+        top[0] := branch
+        top[1] := shared
+        top[2] := unrelated
+        held[0] := shared
+        held[1] := twice
+        held[2] := twice
+        second :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(arena other branch 0)
+        if: second = 0 || second = branch || second\parent = 0 || second\parent = root
+            return: 12
+        @@:
+            over := (cast: (@@) second\parent\storage)
+            inner := (cast: (@@) second\storage)
+        # the way down, and the one value the branch refers to, at its place and by one copy
+        if: over[0] != second
+            return: 13
+        if: inner[0] = shared || over[1] != inner[0] || (cast: (@int) inner[0])@ != 41
+            return: 14
+        # two fields that refer to one Structure give one copy
+        if: inner[1] != inner[2] || inner[1] = twice
+            return: 15
+        # the ancestor's unrelated cell is absent
+        if: over[2] != 0
+            if: Types\item\bytes(Records\value\type_of((cast: (@byte) over[2]))) != 0U
+                return: 16
+            ---
+        if: second\parent\parent != 0
+            return: 18
+        # a reference to the ancestor itself: it is used, and is copied whole
+        held[1] := root
+        third :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(arena other branch 0)
+        if: third = 0 || third\parent = 0
+            return: 21
+        @@:
+            whole := (cast: (@@) third\parent\storage)
+            within := (cast: (@@) third\storage)
+        if: within[1] != third\parent
+            return: 22
+        if: whole[0] != third || whole[2] = unrelated || (cast: (@int) whole[2])@ != 42
+            return: 23
+        Platform\text\line("branch copy: PASS")
+        if: Ownership\arena\release(other) != 0
+            return: 24
+        return: 0
+    arena_lmx_lmx_to_int:
+        arena :@KernelArena
+        @KernelLmx: link under
+        return: int
+        # how many cells of a link, the one that leads down apart, hold anything
+        others:
+            cells :@@ (cast: (@@) link\storage)
+            count :int 0
+            at :size_t 0U
+            while: at < length(link)
+                if: cells[at] != 0 && cells[at] != under
+                    if: Types\item\bytes(Records\value\type_of((cast: (@byte) cells[at]))) != 0U
+                        count := count + 1
+                    ---
+                at := at + 1U
+            return: count
+end: BranchCopy

@@ -6,6 +6,10 @@ include: "<stddef.h>"
 # position, the cell the Reader makes for `a,,c` (html/LMX_grammar.en.md:410), so that a later field keeps its position, sys.toLmx
 # prints the part and sys.fromLmx reads it back. A Structure at the end of a path has its length and only skips, unless a longer path
 # goes into it. The copy stands in the arena of the graph; the graph is not written to.
+# It is NOT the copier of kernel/graph_transfer.lm2 (between arenas), with which it shares one rule, an ancestor held as a link of the chain. They differ in four things:
+# here what is copied is what static PATHS name, chosen before copying, there what a value reaches; here is one arena and a TYPE naming a copied Structure is interned
+# again, there are two and a TYPE the destination owns is kept; here a reference that leaves the part is an error, there it is followed or shared; here no native body is
+# carried, there it is.
 immutable:
     GraphPart:
         import: @layout
@@ -85,10 +89,9 @@ immutable:
                 Memory\address\free(state\by)
                 Memory\address\free(state)
                 return: 0
-            # how many Structures each kind of reference brought into the part whole, said where one came by more than a read: what a read obtains is the ordinary case (the
-            # rows of the signs in every program), and lines of it would stand before a refusal's own words
+            # how many Structures each kind of reference brought into the part whole, said where any did
             told:
-                if: state\by[1] + state\by[2] + state\by[3] + state\by[4] != 0U
+                if: state\by[0] + state\by[1] + state\by[2] + state\by[3] + state\by[4] != 0U
                     Platform\text_code\line("the part of a graph: Structures whole for a read that obtains one" (cast: (int) state\by[0]))
                     Platform\text_code\line("the part of a graph: Structures whole for a TYPE that names one" (cast: (int) state\by[1]))
                     Platform\text_code\line("the part of a graph: Structures whole for a pointer that holds one" (cast: (int) state\by[2]))

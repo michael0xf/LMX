@@ -1074,6 +1074,69 @@ immutable:
                     return: 2
                 return: 0
         ---
+        state_through_size_to_int:
+            state :@WalkState
+            holder :@KernelLmx
+            text :@LowerText
+            return: int
+            # -1 where no step of the path goes through a pointer field of a Structure, else what writing the path answers
+            pointer:
+                arena :@KernelArena state\arena
+                operands :@@ (cast: (@@) holder\storage)
+                if: Printer\arena_place\field(arena operands) != Printer\field\atom
+                    return: -1
+                structure :@KernelLmx Walk\state_name_to_ref_lmx\structure(state Names\arena_slot\lookup(arena operands))
+                i :size_t 1U
+                while: structure != 0 && i + 1U < length(holder)
+                    if: Printer\arena_place\field(arena operands + i) != Printer\field\atom
+                        return: -1
+                    step :@KernelLmx Names\arena_slot\lookup(arena operands + i)
+                    cells :@@ (cast: (@@) structure\storage)
+                    member :@@ 0
+                    k :size_t 0U
+                    while: member = 0 && k < length(structure)
+                        asked :c.CellAsked sys.c\zero(c.CellAsked)
+                        Graph\cell_asked\fill(arena cells + k @asked)
+                        if: asked\name = step
+                            member := cells + k
+                        k := k + 1U
+                    if: member = 0
+                        return: -1
+                    if: Printer\arena_place\field(arena member) = Printer\field\declaration
+                        typed :@KernelLmx Walk\state_slot_at_to_ref_lmx\written(state member 1U)
+                        valued :@KernelLmx Walk\state_slot_at_to_ref_lmx\written(state member 2U)
+                        if: typed = 0 || length(typed) < 2U || ((cast: (@char) typed\storage))[0] != '@'
+                            return: -1
+                        if: valued = 0 || length(valued) != length(typed) || Memory\left_right_count\compare((cast: (@char) valued\storage) (cast: (@char) typed\storage) length(typed)) != 0
+                            return: Walk\state_form_to_int\note(state "a path through a pointer field whose value is not the Structure of its TYPE")
+                        target :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) typed\storage) + 1U length(typed) - 1U)
+                        made :@LowerText LowerOut\to_ref_text\new()
+                        if: made = 0 || target = 0 || LowerOut\text_lmx_to_int\add(made target) != 0
+                            return: 2
+                        at :size_t i + 1U
+                        while: at < length(holder)
+                            if: Printer\arena_place\field(arena operands + at) != Printer\field\atom
+                                return: Walk\state_form_to_int\note(state "a path through a pointer field with a step that is no name")
+                            if: LowerOut\text_char_to_int\put(made '\\') != 0 || LowerOut\text_lmx_to_int\add(made Names\arena_slot\lookup(arena operands + at)) != 0
+                                return: 2
+                            at := at + 1U
+                        graph :@KernelLmx 0
+                        detail :@char 0
+                        if: LowerOut\text_char_to_int\put(made '\n') != 0
+                            return: 2
+                        if: Translator\arena_bytes_count_name_out_out_to_int\read(arena made\bytes made\used "through" @graph @detail) != 0
+                            graph := 0
+                        Memory\address\free(detail)
+                        LowerOut\text_to_int\release(made)
+                        if: graph = 0 || length(graph) = 0U
+                            return: 2
+                        return: Walk\state_slot_text_to_int\node(state (cast: (@@) graph\storage) text)
+                    if: Printer\arena_place\field(arena member) != Printer\field\frame
+                        return: -1
+                    structure := (cast: (@KernelLmx) member@)
+                    i := i + 1U
+                return: -1
+        ---
         # A declared value of an input that is COMPUTED, not a written literal, is computed in the CALLEE's frame when the call leaves the input out (the author, 23 December: «Да, вычисляется в
         # кадре при вызове»): the methods of the group take the mask lm_absent of the inputs left out, and their first statements compute them in the order of their declaration
         state_default_to_ref:
@@ -9508,6 +9571,13 @@ immutable:
                     if: LowerOut\text_char_to_int\put(text ')') != 0
                         return: 2
                     return: 0
+                # a step THROUGH a pointer field of a Structure, `Holder\model\a` with `model :@Model @Model` (html 5.5.1): such a field is read and stored by no explicit path (a declaration that is not one
+                # record), so what it holds is its declared value, and the path is written from the Structure that value names, `Model\a`, as a method of Holder reads its own `model\a`; a field whose value is
+                # not told to be that Structure is a form that is not written yet, and no path through it goes into the C as names
+                if: state\flat != 0 && length(holder) > 2U
+                    through :int Walk\state_through_size_to_int\pointer(state holder text)
+                    if: through != -1
+                        return: through
                 # a field of the Structure that a pointer of requirement `@Model` holds: the Model's index in the target (POINTER-TO-STRUCTURE.md)
                 if: state\flat != 0 && length(holder) = 2U && Printer\arena_place\field(arena operands + 1U) = Printer\field\atom
                     base_name :@KernelLmx Walk\state_path_to_ref_lmx\pointer_word(state operands)

@@ -596,6 +596,8 @@ immutable:
             top :size_t
             taken :int
             margin :size_t
+            # the slot of the place the last target named, 0 where the target was reached through a pointer
+            aimed_at :@@
             # the record that a write or a dereference found
             target :@byte
         # one activation: its group, its places (an ordinary Structure, each slot a {type value} record named in the table) and how many are filled, for each the cell that
@@ -607,6 +609,8 @@ immutable:
             declarers :@@
             type :@KernelLmx
             parent :@InterpreterFrame
+            # at the number of a place: 0 it holds its value, 1 its initial value is not made yet, 2 it is being made
+            unmade :@byte
         # a sign of the language: its word, its built-in syntactic uses, its priority where it takes two arguments or one
         # before it, whether it binds to the right, the priority an argument of its prefix form must have at least, and the kind it types
         # as (Operations kinds)

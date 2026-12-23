@@ -128,6 +128,60 @@ immutable:
                     at := at + 1U
                 return: found
         ---
+        # A PLACE OF A FRAME whose initial value is made when it is needed (html/LMX_semantics :865 «the method evaluates it only when the initial value is needed», :1167-1169
+        # «It runs in the frame if the initial value of j is needed»): found is the address of the place's slot, met among the frames from `from` upwards
+        state_from_found_to_int:
+            state :@InterpreterState
+            from :@InterpreterFrame
+            found :@@
+            return: int
+            # the value the place holds is read: where its initial value is not made, the expression of its declaration runs now, in the frame of the place
+            needed:
+                owner :@InterpreterFrame from
+                position :size_t 0U
+                met :int 0
+                while: owner != 0 && met = 0
+                    slots :@@ (cast: (@@) owner\places\storage)
+                    position := 0U
+                    while: position < owner\used && met = 0
+                        if: slots + position = found
+                            met := 1
+                        else:
+                            position := position + 1U
+                    if: met = 0
+                        owner := owner\parent
+                if: met = 0
+                    return: Interpreter\flows\next
+                if: owner\unmade[position] = 0
+                    return: Interpreter\flows\next
+                if: owner\unmade[position] != 1
+                    return: Interpreter\state_rule_to_int\refuse(state "an initial value that needs itself")
+                if: Interpreter\state_to_size_t\spent(state) != 0
+                    return: Interpreter\state_rule_to_int\refuse(state "the stack of the interpreter's Thread is at its end")
+                owner\unmade[position] := 2
+                declaring :@@ (cast: (@@) owner\declarers[position])
+                holder :@KernelLmx (cast: (@KernelLmx) declaring@)
+                caller :@InterpreterFrame state\frame
+                state\frame := owner
+                flow :int Interpreter\state_slot_to_int\computed(state (cast: (@@) holder\storage) + 2U)
+                state\frame := caller
+                if: flow != Interpreter\flows\next
+                    return: flow
+                owner\unmade[position] := 0
+                return: Interpreter\state_record_value_to_int\stored(state (cast: (@byte) found@) state\answer)
+            # the place is written: its initial value is never made
+            written:
+                holds :@InterpreterFrame from
+                while: holds != 0
+                    cells :@@ (cast: (@@) holds\places\storage)
+                    at :size_t 0U
+                    while: at < holds\used
+                        if: cells + at = found
+                            holds\unmade[at] := 0
+                        at := at + 1U
+                    holds := holds\parent
+                return: Interpreter\flows\next
+        ---
         # a new place of the activation, declared by the cell at slot: the record takes the name and a slot; the places grow as they are reached. A declaration that is
         # reached again (the body of a loop) fills its own place again, whose address stays
         state_slot_name_record_to_int:
@@ -155,21 +209,27 @@ immutable:
                 if: frame\used = length(frame\places)
                     wider :@KernelLmx Graph\arena_parent_count\create(arena 0 frame\used * 2U)
                     more :@@ (cast: (@@) Memory\count_size\allocate(frame\used * 2U, sizeof(@)))
-                    if: wider = 0 || more = 0
+                    marks :@byte (cast: (@byte) Memory\count_size\allocate(frame\used * 2U, 1U))
+                    if: wider = 0 || more = 0 || marks = 0
                         Memory\address\free(more)
+                        Memory\address\free(marks)
                         return: Interpreter\flows\memory
                     fresh :@@ (cast: (@@) wider\storage)
                     at :size_t 0U
                     while: at < frame\used
                         fresh[at] := old[at]
                         more[at] := frame\declarers[at]
+                        marks[at] := frame\unmade[at]
                         at := at + 1U
+                    Memory\address\free(frame\unmade)
+                    frame\unmade := marks
                     Memory\address\free(frame\declarers)
                     frame\declarers := more
                     frame\places := wider
                 slots :@@ (cast: (@@) frame\places\storage)
                 slots[frame\used] := record
                 frame\declarers[frame\used] := (cast: (@) slot)
+                frame\unmade[frame\used] := 0
                 frame\used := frame\used + 1U
                 return: Interpreter\flows\next
         ---
@@ -373,6 +433,9 @@ immutable:
                             found := Interpreter\state_name_to_ref_ref\declared_in_graph(state named)
                         if: found = 0
                             return: Interpreter\state_rule_to_int\refuse(state "a name that no place of the method has is not interpreted yet")
+                        ready :int Interpreter\state_from_found_to_int\needed(state state\frame found)
+                        if: ready != Interpreter\flows\next
+                            return: ready
                         # a place is a record that bears the declared name: its TYPE and its number (a numeral of the graph, which bears its digits, is read as the builder reads it)
                         return: Interpreter\state_record_value_to_int\loaded(state (cast: (@byte) found@) answer)
                     else:
@@ -588,7 +651,9 @@ immutable:
                     if: found = 0
                         return: Interpreter\state_rule_to_int\refuse(state "a write to what is no place of an activation is not interpreted yet")
                     state\target := (cast: (@byte) found@)
+                    state\aimed_at := found
                     return: Interpreter\flows\next
+                state\aimed_at := 0
                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
                 if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "var@") = 0 || length(holder) != 1U
                     return: Interpreter\state_rule_to_int\refuse(state "a target of this form is not interpreted yet")
@@ -615,6 +680,10 @@ immutable:
                 found :@@ Interpreter\state_name_to_ref_ref\visible(state Names\arena_slot\lookup(arena (cast: (@@) holder\storage)))
                 if: found = 0
                     return: Interpreter\state_rule_to_int\refuse(state "the address of what is no place of an activation is not interpreted yet")
+                # a place whose address is taken holds its value from here on: a pointer reads it without its name
+                ready :int Interpreter\state_from_found_to_int\needed(state state\frame found)
+                if: ready != Interpreter\flows\next
+                    return: ready
                 record :@byte (cast: (@byte) found@)
                 type :@KernelLmx Builder\arena_type_count\pointers(arena Records\value\type_of(record) 1U 0)
                 if: type = 0
@@ -639,6 +708,12 @@ immutable:
                 if: aimed != Interpreter\flows\next
                     return: aimed
                 record :@byte state\target
+                named :@@ state\aimed_at
+                if: named != 0 && Printer\arena_name_word\equals(arena word ":=") = 0
+                    ready :int Interpreter\state_from_found_to_int\needed(state state\frame named)
+                    if: ready != Interpreter\flows\next
+                        return: ready
+                    ---
                 flow :int Interpreter\state_slot_to_int\computed(state cells + 1U)
                 if: flow != Interpreter\flows\next
                     return: flow
@@ -661,6 +736,8 @@ immutable:
                     Memory\destination_source_count\copy(state\values + at + 1U, state\answer, sizeof(StaticValue))
                     if: Static\arena_sign_left_right_result_to_int\applied(arena sign left state\values + at + 1U, state\answer) != Static\outcomes\known
                         return: Interpreter\state_rule_to_int\refuse(state "an operation with no value")
+                if: named != 0
+                    Interpreter\state_from_found_to_int\written(state state\frame named)
                 return: Interpreter\state_record_value_to_int\stored(state record state\answer)
             # `x++`, `--x`: one more or one less, in the bits of the place
             stepped:
@@ -673,6 +750,11 @@ immutable:
                 if: aimed != Interpreter\flows\next
                     return: aimed
                 record :@byte state\target
+                if: state\aimed_at != 0
+                    ready :int Interpreter\state_from_found_to_int\needed(state state\frame state\aimed_at)
+                    if: ready != Interpreter\flows\next
+                        return: ready
+                    ---
                 if: Interpreter\state_type_to_int\pointered(state Records\value\type_of(record)) != 0
                     return: Interpreter\state_rule_to_int\refuse(state "arithmetic on a pointer is not interpreted yet")
                 answer :@StaticValue state\answer
@@ -853,7 +935,7 @@ immutable:
             filled:
                 arena :@KernelArena state\arena
                 if: Printer\arena_place\field(arena slot) = Printer\field\declaration
-                    return: Interpreter\state_rule_to_int\refuse(state "an input whose source is computed is not interpreted yet")
+                    return: computed_source()
                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
                 source :@byte (cast: (@byte) slot@)
                 type :@KernelLmx Records\value\type_of(source)
@@ -871,6 +953,9 @@ immutable:
                     if: same != 0
                         active :@@ Interpreter\frame_name_to_ref_ref\place(arena same name)
                         if: active != 0
+                            ready :int Interpreter\state_from_found_to_int\needed(state same active)
+                            if: ready != Interpreter\flows\next
+                                return: ready
                             source := (cast: (@byte) active@)
                     if: source = 0
                         return: Interpreter\state_rule_to_int\refuse(state "an input with no value is not interpreted yet")
@@ -881,6 +966,48 @@ immutable:
                 if: record = 0
                     return: Interpreter\state_rule_to_int\refuse(state "a place of this TYPE is not interpreted yet")
                 return: Interpreter\state_slot_name_record_to_int\declare(state slot name record)
+            # an input declared with an expression (`b :int a * 2`, `j :int f()`): the argument, else the place of the same group's active frame, else a place whose
+            # initial value is made in this frame when it is needed, and never where nothing needs it
+            computed_source:
+                label :@KernelLmx 0
+                head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(state\arena slot @label)
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: head = 0 || length(holder) != 3U
+                    return: Interpreter\state_rule_to_int\refuse(state "a declaration of this form is not interpreted yet")
+                kind :@KernelLmx Interpreter\state_word_to_ref_lmx\typed(state head)
+                given :@StaticValue state\answer
+                given\floating := 0
+                given\exponent := 0
+                waits :int 0
+                if: position < count
+                    Memory\destination_source_count\copy(given state\values + from + position, sizeof(StaticValue))
+                else:
+                    held :@@ 0
+                    if: same != 0
+                        held := Interpreter\frame_name_to_ref_ref\place(state\arena same label)
+                    if: held != 0
+                        ready :int Interpreter\state_from_found_to_int\needed(state same held)
+                        if: ready != Interpreter\flows\next
+                            return: ready
+                        read :int Interpreter\state_record_value_to_int\loaded(state (cast: (@byte) held@) given)
+                        if: read != Interpreter\flows\next
+                            return: read
+                        ---
+                    else:
+                        waits := 1
+                        given\state := Static\states\known
+                        given\negative := 0
+                        given\magnitude := 0ULL
+                        given\type := 0
+                        ---
+                    ---
+                made :@byte Interpreter\state_type_value_to_ref_byte\record(state kind given)
+                if: made = 0
+                    return: Interpreter\state_rule_to_int\refuse(state "a place of this TYPE is not interpreted yet")
+                set_down :int Interpreter\state_slot_name_record_to_int\declare(state slot label made)
+                if: set_down = Interpreter\flows\next && waits != 0
+                    state\frame\unmade[state\frame\used - 1U] := 1
+                return: set_down
         ---
         # ONE ACTIVATION: the frame of the method of a group, its inputs from the values [from, from + count) of the stack, its CODE walked, the frame left. The frame of
         # the group's lexical owner is carried by the call
@@ -900,13 +1027,14 @@ immutable:
                 frame\places := Graph\arena_parent_count\create(state\arena 0 4U)
                 frame\used := 0U
                 frame\declarers := (cast: (@@) Memory\count_size\allocate(4U sizeof(@)))
+                frame\unmade := (cast: (@byte) Memory\count_size\allocate(4U 1U))
                 frame\type := 0
                 frame\parent := Interpreter\state_group_to_ref_InterpreterFrame\active(state group\parent)
                 same :@InterpreterFrame Interpreter\state_group_to_ref_InterpreterFrame\active(state group)
                 caller :@InterpreterFrame state\frame
                 state\frame := frame
                 flow :int Interpreter\flows\memory
-                if: frame\places != 0 && frame\declarers != 0
+                if: frame\places != 0 && frame\declarers != 0 && frame\unmade != 0
                     flow := Interpreter\state_group_same_from_count_to_int\described(state group same from count present)
                     if: flow = Interpreter\flows\next
                         flow := Interpreter\state_structure_to_int\walked(state method)
@@ -914,6 +1042,7 @@ immutable:
                             flow := Interpreter\state_rule_to_int\refuse(state "a method that ends without return: is not interpreted yet")
                 state\frame := caller
                 Memory\address\free(frame\declarers)
+                Memory\address\free(frame\unmade)
                 Memory\address\free(frame)
                 return: flow
         ---

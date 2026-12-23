@@ -320,3 +320,25 @@ group_structure_count	group_structure_count.lm2	GroupStructureCount\run	refused:
 type_of_name	type_of_name.lm2	TypeOfName\run	0	type(name) as the TYPE head of an input, of a pointer and of a result
 number_to_pointer	number_to_pointer.lm2	NumberToPointer\run	0	a number received by a pointer place is written with the cast of the place
 sized_literals	sized_literals.lm2	SizedLiterals\run	0	a numeral takes every integer TYPE: a local, a field, an actual, beside an operator
+lmx_places	lmx_places.lm2	LmxPlaces\run	0	a place of the TYPE lmx is a pointer to any Structure and is not unfolded
+group_pointer	group_pointer.lm2	GroupPointer\run	0	a pointer to a written group, read and written through
+throws_depth	throws_depth.lm2	ThrowsDepth\run	0	throws, throw and catch without values
+throws_depth_control	throws_depth_control.lm2	ThrowsDepth\run	0	throws, throw and catch without values
+throws_propagate	throws_propagate.lm2	ThrowsPropagate\run	0	throws, throw and catch without values
+throws_propagate_control	throws_propagate_control.lm2	ThrowsPropagateControl\run	0	throws, throw and catch without values
+catch_after_call	catch_after_call.lm2	CatchAfterCall\run	0	throws, throw and catch without values
+catch_after_call_control	catch_after_call_control.lm2	CatchAfterCallControl\run	0	throws, throw and catch without values
+catch_before_call	catch_before_call.lm2	CatchBeforeCall\run	0	throws, throw and catch without values
+catch_before_call_control	catch_before_call_control.lm2	CatchBeforeCallControl\run	0	throws, throw and catch without values
+catch_break	catch_break.lm2	CatchBreak\run	0	throws, throw and catch without values
+catch_break_control	catch_break_control.lm2	CatchBreak\run	0	throws, throw and catch without values
+catch_nested_blocks	catch_nested_blocks.lm2	CatchNestedBlocks\run	0	throws, throw and catch without values
+catch_nested_blocks_control	catch_nested_blocks_control.lm2	CatchNestedBlocks\run	0	throws, throw and catch without values
+catch_rethrow	catch_rethrow.lm2	CatchRethrow\run	0	throws, throw and catch without values
+catch_rethrow_control	catch_rethrow_control.lm2	CatchRethrow\run	0	throws, throw and catch without values
+refused_throw_undeclared	refused_throw_undeclared.lm2	RefusedThrowUndeclared\run	refused:11	throws, throw and catch without values
+refused_throws_expression	refused_throws_expression.lm2	RefusedThrowsExpression\run	refused:15	throws, throw and catch without values
+refused_throws_unhandled	refused_throws_unhandled.lm2	RefusedThrowsUnhandled\run	refused:11	throws, throw and catch without values
+refused_catch_twice	refused_catch_twice.lm2	RefusedCatchTwice\run	refused:11	throws, throw and catch without values
+context_type_block	context_type_block.lm2	ContextTypeBlock\run	0	a block of a TYPE under context: takes the values of the caller
+number_in_record	number_in_record.lm2	NumberInRecord\run	0	a number held by a record of a pointer TYPE is written as a number, not read as a string

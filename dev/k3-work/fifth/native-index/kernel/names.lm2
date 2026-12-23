@@ -602,6 +602,7 @@ immutable:
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 (roots\names_index)@ := 0
                 (roots\spellings_index)@ := 0
+                (roots\native_index)@ := 0
                 (roots\root_marks)@ := 0
                 return: 0
         ---

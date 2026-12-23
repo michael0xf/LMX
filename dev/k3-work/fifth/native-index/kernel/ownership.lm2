@@ -68,6 +68,8 @@ immutable:
                 # the rows that joined go into the tables that are made: a table is not made again for each arena that joins (an arena that takes many letters in one
                 # turn would build it as often, each time in storage that stays until a collection). The marks of the prepared roots are dropped as before
                 Names\arena_row_to_int\joined(destination incoming)
+                # the joined native rows are not in the index: it is made again at the next lookup
+                (into\native_index)@ := 0
                 (into\root_marks)@ := 0
                 destination_source\append_chains(into\native from\native)
                 destination_source\append_reserves(into\reserves from\reserves)

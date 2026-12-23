@@ -46,7 +46,23 @@ immutable:
                 if: arena = 0 || arena\root = 0
                     return: 0
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                return: Tables\head_key\find(roots\native key)
+                # by the index of the addresses, as a name is found by its address (kernel/names.lm2): made from the rows where its cell is 0; the walk of the rows
+                # where no table could be made
+                table :@KernelNameIndex (cast: (@KernelNameIndex) (roots\native_index)@)
+                if: table = 0 && (roots\native)@ != 0 && key != 0
+                    table := Names\arena_slots_to_ref_name_index\create_pairs(arena Names\size_t_to_size_t\room(Names\head_to_size_t\rows(roots\native)))
+                    if: table != 0
+                        row :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
+                        while: row != 0 && table != 0
+                            if: Names\name_index_row\put_address(arena table row) != 0
+                                table := 0
+                            else:
+                                fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                                row := (cast: (@KernelLmx) (fields\next)@)
+                        (roots\native_index)@ := (cast: (@) table)
+                if: table = 0 || key = 0
+                    return: Tables\head_key\find(roots\native key)
+                return: Names\name_index_address\find(table key)
             head:
                 head :@@
                 return: @KernelLmx
@@ -67,7 +83,17 @@ immutable:
                 if: arena = 0 || arena\root = 0
                     return: 1
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                return: head\install(roots\native)
+                first :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
+                if: head\install(roots\native) != 0
+                    return: 1
+                # a new row enters the index where one is made and has room, else the index is dropped; a row whose value was written over is the same row
+                table :@KernelNameIndex (cast: (@KernelNameIndex) (roots\native_index)@)
+                added :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
+                if: table != 0 && added != first
+                    if: (table\count + 1U) * 4U > (table\mask + 1U) * 3U || Names\name_index_row\put_address(arena table added) != 0
+                        (roots\native_index)@ := 0
+                    ---
+                return: 0
             head:
                 head :@@
                 return: int

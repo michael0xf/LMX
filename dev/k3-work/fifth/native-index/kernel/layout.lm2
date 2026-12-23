@@ -79,6 +79,8 @@ immutable:
             # address) and the spelling table (the spelling of a text). They only find a row faster and never answer what a walk of the rows from the
             # newest would not; Names makes them again after a revert, a collection or a join dropped them
             names_index :@@, spellings_index :@@
+            # the index by address of the native table below, made by the same methods as names_index at the first lookup, dropped where the rows change
+            native_index :@@
             # the derived index of the TYPE rows of a root by their target: the cell of a KernelTypeIndex, 0 until Types makes it; a walk of the list from the newest answers the same
             type_index :@@
             # the marks of the roots that were prepared (OperatorRegistry): the cell of the newest KernelRootMark, 0 while no root was prepared; dropped as the indexes are

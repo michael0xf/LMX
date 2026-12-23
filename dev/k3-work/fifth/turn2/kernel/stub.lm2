@@ -54,6 +54,9 @@ immutable:
                         return: 0
                     ---
                 while: Memory\cell\acquire(slot\runner) != 0
+                    # a root that is stopped waits no more (its `running` is 0): the program ends
+                    if: Thread\item_to_int\running(thread) = 0
+                        return: 0
                     Platform\ms\milliseconds(1U)
                 return: 1
         ---

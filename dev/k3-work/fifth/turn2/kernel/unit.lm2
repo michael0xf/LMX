@@ -73,17 +73,23 @@ immutable:
                         if: top = entry
                             # the root itself: the code of the root, R0
                             state\r0 := 1
+                            state\code_root := top
                         else:
-                            state\callee := entry
-                            if: Walk\state_to_int\reached(state) != 0
-                                outcome := 2
+                            # a Structure with no name of its own that stands in a graph is a source the parser read (sys.translate): its own code of the root is looked at, and what that code calls
+                            if: Names\arena_address\lookup(arena (cast: (@) entry)) = 0
+                                state\r0 := 1
+                                state\code_root := entry
+                            else:
+                                state\callee := entry
+                                if: Walk\state_to_int\reached(state) != 0
+                                    outcome := 2
                     at := at + 1U
                 state\callee := 0
                 # what of this graph the running program's C holds already is not walked (kernel/splice.lm2 held)
-                if: outcome = 0 && root != 0 && Splice\arena_root_text_size_table_count_to_int\held(arena root @(state\taken) @(state\taken_size) @(state\taken_table) @(state\taken_count) @(state\compared_text) unchanged) != 0
+                if: outcome = 0 && root != 0 && state\code_root = root && Splice\arena_root_text_size_table_count_to_int\held(arena root @(state\taken) @(state\taken_size) @(state\taken_table) @(state\taken_count) @(state\compared_text) unchanged) != 0
                     outcome := 2
                 main_text :@LowerText 0
-                if: outcome = 0 && state\r0 != 0
+                if: outcome = 0 && state\r0 != 0 && state\code_root = root
                     # THE ENTRY of the program is written BEFORE the walk writes the unit: its calls reach the methods of the stub (kernel/stub.lm2),
                     # which the walk then writes like every method; the text itself stands at the end of the unit
                     main_text := LowerOut\to_ref_text\new()
@@ -418,7 +424,7 @@ immutable:
             from:
                 arena :@KernelArena state\arena
                 final :@LowerText state\unit
-                if: (start = 0 && state\r0 = 0) || final = 0
+                if: final = 0
                     return: 1
                 # the start methods
                 at :size_t 0U
@@ -462,10 +468,10 @@ immutable:
                     if: r0sink = 0 || r0made = 0 || one = 0
                         return: 1
                     held :@@ (cast: (@@) one\storage)
-                    held[0] := (cast: (@) root)
+                    held[0] := (cast: (@) state\code_root)
                     LowerOut\text_word_to_int\add(r0made "R0:\n")
                     # the root is the method and no group: its own level is the cells of the root, once (a group as well would hold them a second time, and a name would be ambiguous, B5)
-                    state\method := root
+                    state\method := state\code_root
                     state\group := 0
                     # R0 has no DATA and no user arguments, and the pointer to the graph is its local (CORE.md:66, :71): the graph of the Thread that its entry gives
                     state\callee := Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "item_to_ref_lmx" "graph")
@@ -1149,7 +1155,7 @@ immutable:
                             return: 1
                     # the places of the owners above the group are its hidden formals: `x :@int` for the `x :int 3` of the group x, which the method of a nested group writes through (the walk passes them, hidden)
                     up :@KernelLmx holder\parent
-                    while: up != 0 && up\parent != 0
+                    while: up != 0 && up\parent != 0 && up != state\code_root
                         above :@KernelLmx 0
                         if: Walk\state_node_to_int\os_level(state up) = 0
                             above := Unit\state_holder_to_ref_lmx\printed(state up)

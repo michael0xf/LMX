@@ -129,6 +129,8 @@ immutable:
                     return: "ptrdiff_t"
                 if: L1Text\words\equals\text(name count "lmx") != 0
                     return: "Lmx"
+                if: L1Text\words\equals\text(name count "decimal") != 0
+                    return: "LmxDecimal"
                 return: 0
         ---
         # The paths of imports and includes, as texts with their counts: a bare name, the extensions .lm1 and .h.lm1 (ASCII

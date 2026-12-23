@@ -95,6 +95,9 @@ immutable:
                 i :size_t 0U
                 while: i < length(roots\types)
                     if: Types\system_types_offset\description(roots\types i) = item
+                        # the 34th name, `decimal`, has the number 62: 33 and after are the primaries', which do not move
+                        if: i = 33U
+                            return: 62
                         return: (cast: (int) i)
                     i := i + 1U
                 if: item = roots\meta
@@ -135,7 +138,7 @@ immutable:
                     return: 50
                 if: item = roots\name
                     return: 51
-                if: item = roots\decimal
+                if: item = roots\written_decimal
                     return: 52
                 if: item = roots\hex
                     return: 53
@@ -153,6 +156,8 @@ immutable:
                     return: 59
                 if: item = roots\floating_class
                     return: 60
+                if: item = roots\decimal_class
+                    return: 63
                 return: -1
             ---
         arena_item_type:

@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# tests/route_scalar_into_array.lm2 (mac-haiku, for mac, 23 December 2026): a number at the right of a declaration of an Array,
+# `y :[2]int x` with x an int, is refused as a route; the acceptance row is ACCEPTANCE-ROW-route_scalar_into_array.tsv beside the folder.
+RouteScalarIntoArray:
+    import: @layout
+    return: int
+    run:
+        x :int 5
+        y :[2]int x
+        return: 0

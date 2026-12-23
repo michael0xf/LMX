@@ -129,6 +129,13 @@ include: "<stddef.h>"
 # source is refused on its way to C: the operator has reported the place. 12 the product cannot be written. 14 the translator wrote a
 # unit that its own reader refuses: a fault of the translator, not a refusal of the program (the acceptance counts it apart). A refusal of a text prints its place first (Platform\path_line_text_detail), and the tool
 # says its exit code once.
+# What the tool keeps across a turn of its own that it lends (kernel/interpreter.lm2 runs the build's checks in it): a place of the graph, written by path. It stands
+# outside `immutable:`, for it is written; the graph is the tool's Thread's own
+ToolBuild:
+    build:
+        stage :int 0
+        verdict :int 0
+
 immutable:
     Tool:
         import: @layout
@@ -163,6 +170,11 @@ immutable:
             return: int
             # the launch values as C texts, then the work; the texts are given back whatever the work answers
             run:
+                # the turn after the one that was lent to the checks: the graph says where the build stands, and the verdict is its end
+                if: ToolBuild\build\stage = 1
+                    if: ToolBuild\build\verdict != 0
+                        Platform\text_code\line("tool: exit", ToolBuild\build\verdict)
+                    return: ToolBuild\build\verdict
                 if: arena = 0 || launch = 0
                     return: 2
                 settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) launch\storage)
@@ -594,6 +606,28 @@ immutable:
                 root_out@ := root
                 return: 0
         ---
+        arena_targets_to_int:
+            arena :@KernelArena
+            targets :@KernelLmx
+            return: int
+            # the platforms the product is written for, the bits of Static platforms: the rows of `targets` by their names, which are the branches of `os:`; a recipe without rows is for every one
+            platforms:
+                if: targets = 0 || L1Graph\slots\count(targets) = 0U
+                    return: Static\platforms\every
+                named :int 0
+                at :size_t 0U
+                while: at < L1Graph\slots\count(targets)
+                    name :@KernelLmx L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(targets at))
+                    if: name != 0
+                        platform :int Static\platforms\standard
+                        if: Printer\arena_name_word\equals(arena name "win") != 0
+                            platform := Static\platforms\win
+                        if: Printer\arena_name_word\equals(arena name "mac") != 0
+                            platform := Static\platforms\mac
+                        named := named | platform
+                    at := at + 1U
+                return: named
+        ---
         # the lines of lmx.build: `row.field=values` for every field of every row of `targets`, in the recipe's order, the values of
         # a field spaced; 0 written, 1 where a row, a field or a value has another shape, or memory is short
         arena_targets_text_to_int:
@@ -735,6 +769,9 @@ immutable:
                         result := 10
                     else:
                         onto\length := items
+                # before the sources are read: the reader counts their constants
+                if: result = 0
+                    home\platforms := Tool\arena_targets_to_int\platforms(arena targets)
                 if: result = 0 && components != 0
                     result := Tool\arena_components_folder_path_whole_index_root\read(home arena components folders sources_folder program_path whole index 0 @settled @before @root_read)
                 if: result = 0 && components = 0
@@ -824,8 +861,34 @@ immutable:
                     # the checks run in a Thread of the interpreter made on the program's arena, and an arena takes one owner: without `components` the program stands
                     # in the arena of the tool's own Thread
                     if: components = 0
-                        Platform\text\line("tool: the checks of the build do not run for a recipe without `components`: the program stands in the arena of the tool's own Thread; name the components")
+                        # THE SHORT WAY: the program stands in the arena of the tool's own Thread, so the tool lends its turn to the interpreter's Thread, which stands
+                        # on an arena of its own, under a Thread made for it; the checks and the verdict are that turn, and the tool's next turn reads the verdict
+                        lender :@KernelLmx Thread\ref_lmx\current()
+                        lender_arena :@KernelArena Thread\item_to_ref_KernelArena\arena(lender)
+                        above :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(lender_arena), lender_arena\chunk_size)
+                        side :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(lender_arena), lender_arena\chunk_size)
+                        donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(lender_arena), lender_arena\chunk_size)
                         result := 3
+                        if: above != 0 && side != 0 && donor != 0
+                            parent_thread :@KernelLmx Thread\arena_graph_limit\create(above, Graph\arena_parent_count\create(above 0 0U), (cast: (ulong) -1))
+                            served :@KernelLmx Graph\arena_parent_count\create(side 0 0U)
+                            service :@KernelLmx Thread\arena_graph_limit\create(side, served, (cast: (ulong) -1))
+                            request :@KernelLmx Graph\arena_parent_count\create(donor 0 3U)
+                            verdict_at :@int @(ToolBuild\build\verdict)
+                            verdict_address :size_t (cast: (size_t) (cast: (uintptr_t) verdict_at))
+                            held :@byte Records\arena_description_source\write(donor, Types\arena_to_ref_lmx\size(donor), @verdict_address)
+                            if: parent_thread != 0 && served != 0 && service != 0 && request != 0 && held != 0
+                                cells :@@ (cast: (@@) request\storage)
+                                cells[0] := lender
+                                cells[1] := answer\tests
+                                cells[2] := held
+                                letter :@KernelLmx Deliver\arena_destination_payload\create(donor lender request)
+                                if: letter != 0 && Calls\arena_graph_body\put(side served @(Interpreter\arena_lexical_result\serve)) = 0 && Thread\arena_parent_child\add(above parent_thread service) = Thread\status\ok
+                                    schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(service)
+                                    if: Schedule\item_now\wait(schedule Clock\ulong\now()) = 0 && RunningLane\arena_schedule\start(side schedule) = 0 && Schedule\item_runner_letter_donor\lend(Thread\item_to_ref_lmx\schedule(lender) service letter donor) = 0
+                                        ToolBuild\build\stage := 1
+                                        sys.endturn()
+                        Platform\text\line("tool: the checks of the build could not run: the interpreter's Thread could not be made")
                     else:
                         result := Interpreter\arena_tests_to_int\checked(home answer\tests)
                         if: result = 3

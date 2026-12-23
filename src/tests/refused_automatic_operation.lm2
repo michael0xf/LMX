@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# the TYPE of the actual chooses the instance of the method: uint + long is another TYPE where long has 4 bytes
+AutomaticIdentity:
+    T :lmx
+    arg :T
+    return: T
+    identity:
+        return: arg
+RefusedAutomaticOperation:
+    return: int
+    run:
+        a :uint 1U
+        b :long 2
+        got :longlong AutomaticIdentity\identity(a + b)
+        return: (cast: (int) (got != 3))
+end: RefusedAutomaticOperation

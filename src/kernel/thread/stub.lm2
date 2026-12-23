@@ -26,6 +26,40 @@ immutable:
             set:
                 return: Thread\item_landing_to_int\set(thread point)
             ---
+        # ANOTHER TURN OF THE ROOT (PROGRAM-INTO-THE-TOOLS-GRAPH-20261223.md, the last section): the written `main` asks after each turn of R0. 0 where the turn was not
+        # lent: the program ends as ever. Else the letter goes to the runner, the turn is waited for until the runner gives it back, and 1: R0 starts again at its entry
+        # and reads from its own graph where it stands
+        another:
+            thread :@KernelLmx
+            return: int
+            turn:
+                schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(thread)
+                if: schedule = 0
+                    return: 0
+                slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
+                if: slot = 0
+                    return: 0
+                runner :@KernelLmx (cast: (@KernelLmx) Memory\cell\acquire(slot\runner))
+                if: runner = 0
+                    return: 0
+                letter :@KernelLmx (cast: (@KernelLmx) (slot\letter)@)
+                if: letter != 0
+                    donor :@KernelArena (cast: (@KernelArena) (slot\donor)@)
+                    (slot\letter)@ := 0,
+                    (slot\donor)@ := 0
+                    if: ThreadMail\arena_item_target_donor_queue\accept(Thread\item_to_ref_KernelArena\arena(runner), runner, letter, donor, Post\lane\inbox) != Post\status\ok
+                        Ownership\arena\release(donor)
+                        Memory\cell_value\release(slot\runner 0)
+                        Platform\text\line("the lent turn of the program could not be sent to its runner: the program ends")
+                        return: 0
+                    ---
+                while: Memory\cell\acquire(slot\runner) != 0
+                    # a root that is stopped waits no more (its `running` is 0): the program ends
+                    if: Thread\item_to_int\running(thread) = 0
+                        return: 0
+                    Platform\ms\milliseconds(1U)
+                return: 1
+        ---
         finish:
             thread :@KernelLmx
             result :int
@@ -159,6 +193,9 @@ immutable:
                 if: arena = 0
                     return: 0
                 canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+                # the platforms of the program, which main said to this arena: from the canonical one every arena of its Threads takes them (message.lm2)
+                if: canonical != 0
+                    canonical\platforms := arena\platforms
                 if: root = 0
                     Ownership\arena\release(arena)
                     Ownership\arena\release(canonical)

@@ -109,6 +109,9 @@ immutable:
                     roots\spellings_index := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
                     if: roots\spellings_index = 0
                         return: 0
+                    roots\native_index := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
+                    if: roots\native_index = 0
+                        return: 0
                     # the cell of the marks of the prepared roots, empty
                     roots\root_marks := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
                     if: roots\root_marks = 0
@@ -325,20 +328,20 @@ immutable:
                 # ресивером»; the author, 30 November). The machine records of a decimal writing keep the carrier of their
                 # suffix (float, double, ldouble) beside the decimal family, so the TYPE tells a form record from a
                 # machine one and nothing reads digits from a name
-                roots\decimal := Types\arena_bytes_alignment\primary(arena 16U 8U)
-                decimal_fields :@KernelTypeFields (cast: (@KernelTypeFields) roots\decimal\storage)
-                (decimal_fields\numeric)@ := roots\decimal
+                roots\written_decimal := Types\arena_bytes_alignment\primary(arena 16U 8U)
+                decimal_fields :@KernelTypeFields (cast: (@KernelTypeFields) roots\written_decimal\storage)
+                (decimal_fields\numeric)@ := roots\written_decimal
                 roots\hex := Types\arena_bytes_alignment\primary(arena 0U 1U)
                 roots\octal := Types\arena_bytes_alignment\primary(arena 0U 1U)
                 roots\quoted := Types\arena_bytes_alignment\primary(arena 0U 1U)
-                if: roots\name = 0 || roots\decimal = 0 || roots\hex = 0 || roots\octal = 0 || roots\quoted = 0
+                if: roots\name = 0 || roots\written_decimal = 0 || roots\hex = 0 || roots\octal = 0 || roots\quoted = 0
                     return: 1
-                roots\types := RuntimeRecords\arena_parent_count\create_shape(arena arena\root 33U)
+                roots\types := RuntimeRecords\arena_parent_count\create_shape(arena arena\root 34U)
                 if: roots\types = 0
                     return: 1
                 slots :@@ (cast: (@@) roots\types\storage)
                 i :size_t 0U
-                while: i < 33U
+                while: i < 34U
                     spelled :@char spelling_at\of(i)
                     # The namespace keeps one named reference value per spelling. Aliases share the descriptor.
                     slots[i] := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
@@ -378,9 +381,10 @@ immutable:
                 spelled_other\alias("sbyte" "schar")
                 spelled_other\alias("ssize_t" "ptrdiff_t")
                 spelled_description\put("lmx" roots\structure)
+                spelled_bytes_alignment\own("decimal" 16U 8U)
                 # every name of the set holds its description
                 i := 0U
-                while: i < 33U
+                while: i < 34U
                     description :@KernelLmx Types\system_types_offset\description(roots\types i)
                     if: Records\value\type_of((cast: (@byte) description)) != roots\meta
                         return: 1
@@ -393,7 +397,8 @@ immutable:
                 roots\floating_class := Types\arena_bytes_alignment\primary(arena 0U 1U)
                 # the class of opaque handles, which a TYPE does not carry as a number
                 roots\opaque_class := Types\arena_bytes_alignment\primary(arena 0U 1U)
-                if: roots\signed_class = 0 || roots\unsigned_class = 0 || roots\logical_class = 0 || roots\floating_class = 0 || roots\opaque_class = 0
+                roots\decimal_class := Types\arena_bytes_alignment\primary(arena 0U 1U)
+                if: roots\signed_class = 0 || roots\unsigned_class = 0 || roots\logical_class = 0 || roots\floating_class = 0 || roots\opaque_class = 0 || roots\decimal_class = 0
                     return: 1
                 # the numeric classes of the names, written one call each: the Array machinery is not used by the start of the TYPEs
                 spelled_numeric\mark("schar" roots\signed_class 0)
@@ -422,6 +427,7 @@ immutable:
                 spelled_numeric\mark("double" roots\floating_class 128)
                 spelled_numeric\mark("ldouble" roots\floating_class 160)
                 spelled_numeric\mark("bool" roots\logical_class 1)
+                spelled_numeric\mark("decimal" roots\decimal_class 0)
                 char_class :@KernelLmx roots\unsigned_class
                 if: (cast: (int) (cast: (char) -1)) < 0
                     char_class := roots\signed_class
@@ -433,7 +439,11 @@ immutable:
                 # the conversion table is read once the spellings and classes above exist
                 if: ConversionTable\build\authored(arena) != 0
                     return: 1
-                return: Literal\arena_to_int\descriptors(arena)
+                if: Literal\arena_to_int\descriptors(arena) != 0
+                    return: 1
+                # the roots named the system TYPEs above; no source was read yet
+                roots\decimal_written := 0
+                return: 0
             # The spellings of the closed set of system TYPEs, in canonical offset order.
             spelling_at:
                 index :size_t
@@ -505,6 +515,8 @@ immutable:
                         return: "ssize_t"
                     if: index = 32U
                         return: "lmx"
+                    if: index = 33U
+                        return: "decimal"
                     return: 0
             ---
             spelled_numeric:
@@ -992,6 +1004,11 @@ immutable:
                     return: 0
                 numeric :@KernelLmx Types\item_to_ref_lmx\numeric(type)
                 return: (cast: (int) (numeric != 0 && (numeric = Types\arena_to_ref_lmx\signed_class(arena) || numeric = Types\arena_to_ref_lmx\unsigned_class(arena))))
+            # whether the TYPE is the system TYPE `decimal`, by its numeric class: no sign of C is for it
+            decimal_cell:
+                if: type = 0
+                    return: 0
+                return: (cast: (int) (Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\decimal_class(arena)))
             # a scalar holds its value in its bytes: a primary of its own family, neither a Structure family nor a pointer;
             # name, void and the literal families have no bytes
             scalar:
@@ -1331,6 +1348,9 @@ immutable:
                 into\spellings_index := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys.alignof(@) @empty))
                 if: into\spellings_index = 0
                     return: 1
+                into\native_index := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys.alignof(@) @empty))
+                if: into\native_index = 0
+                    return: 1
                 into\root_marks := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys.alignof(@) @empty))
                 if: into\root_marks = 0
                     return: 1
@@ -1442,7 +1462,7 @@ immutable:
             # (LMX_blog/2026-11-30-data-and-assignment.md), never the TYPE `decimal` that a place is declared with
             written_decimal:
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                return: roots\decimal
+                return: roots\written_decimal
             hex:
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 return: roots\hex
@@ -1470,6 +1490,9 @@ immutable:
             opaque_class:
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 return: roots\opaque_class
+            decimal_class:
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                return: roots\decimal_class
             ---
         # the numeric class of a description: signed, unsigned, logical or floating, or 0
         item_to_ref_lmx:

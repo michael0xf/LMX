@@ -302,7 +302,7 @@ immutable:
                         while: i < length(shape)
                             Printer\state_word\write(state "[")
                             if: Records\value\type_of((cast: (@byte) axes[i])) = Types\arena_to_ref_lmx\size(arena)
-                                Printer\state_number\decimal(state, (cast: (ulonglong) (cast: (@size_t) axes[i])@))
+                                Printer\state_number\base_ten(state, (cast: (ulonglong) (cast: (@size_t) axes[i])@))
                             Printer\state_word\write(state "]")
                             i := i + 1U
                         current := (cast: (@KernelLmx) (fields\target)@)
@@ -417,13 +417,13 @@ immutable:
                             magnitude :ulonglong (((cast: (ulonglong) 0) - number) & ((cast: (ulonglong) -1) >> (64U - 8U * width)))
                             if: magnitude = ((cast: (ulonglong) 1) << (8U * width - 1U))
                                 Printer\state_word\write(state "(-")
-                                Printer\state_number\decimal(state magnitude - 1ULL)
+                                Printer\state_number\base_ten(state magnitude - 1ULL)
                                 Printer\state_value\suffix(state, (cast: (@byte) target))
                                 Printer\state_word\write(state " - 1)")
                                 return
                             Printer\state_word\write(state "-")
                             number := magnitude
-                        Printer\state_number\decimal(state number)
+                        Printer\state_number\base_ten(state number)
                     ---
                 Printer\state_value\suffix(state, (cast: (@byte) target))
             # the suffix of an integer TYPE; value is the TYPE
@@ -472,7 +472,7 @@ immutable:
                     all :ulonglong ((cast: (ulonglong) -1) >> (64U - 8U * width))
                     number := ((cast: (ulonglong) 0) - number) & all
                     Printer\state_word\write(state "-")
-                Printer\state_number\decimal(state number)
+                Printer\state_number\base_ten(state number)
                 if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\unsigned_class(arena)
                     Printer\state_word\write(state "U")
                 ---
@@ -715,7 +715,7 @@ immutable:
         state_number:
             state :@PrinterState
             number :ulonglong
-            decimal:
+            base_ten:
                 Printer\state_number_base\radix(state number 10ULL)
         ---
         state_number_base:

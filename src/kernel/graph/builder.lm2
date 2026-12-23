@@ -37,6 +37,7 @@ immutable:
                 steps[0]\structure := root
                 steps[0]\next := 0U
                 steps[0]\declaring := 0
+                steps[0]\declares := 0
                 count :size_t 1U
                 failed :int 0
                 while: count != 0U && failed = 0
@@ -47,6 +48,7 @@ immutable:
                         built :int (cast: (int) (declaring = 2 || (count = 1U && step\next < from)))
                         slot :@@ ((cast: (@@) at\storage) + step\next)
                         step\next := step\next + 1U
+                        parent :size_t count - 1U
                         if: count + 2U > capacity
                             grown :@BuilderStep (cast: (@BuilderStep) Memory\count_size\allocate(2U * capacity, sizeof(BuilderStep)))
                             if: grown = 0
@@ -63,6 +65,7 @@ immutable:
                                 steps[count]\structure := name
                                 steps[count]\next := 0U
                                 steps[count]\declaring := 2 * built
+                                steps[count]\declares := 0
                                 count := count + 1U
                             else:
                                 # a spelling the parser service read is this context's from here on
@@ -76,18 +79,25 @@ immutable:
                         # the literals in the body of `name :T value` stay as written: the declaration reads their digits for the TYPE of its place
                         if: Records\value\type_of((cast: (@byte) slot@)) = Types\arena_to_ref_lmx\literal_spelling(arena) && declaring = 0 && built = 0
                             failed := Builder\arena_structure_slot\literal(arena at slot)
+                        # a cell this pass does not build may declare: it is not asked here
+                        if: built != 0
+                            steps[parent]\declares := 1
                         if: Records\value\type_of((cast: (@byte) slot@)) = Types\arena_to_ref_lmx\structure(arena)
                             steps[count]\structure := (cast: (@KernelLmx) slot@)
                             steps[count]\next := 0U
+                            steps[count]\declares := 0
                             if: built != 0
                                 steps[count]\declaring := 2
                             else:
                                 # whether it declares is told by its name, which this step has looked up already (the cell is a Structure here)
                                 steps[count]\declaring := Builder\arena_name_to_int\coloned(arena name)
+                                if: steps[count]\declaring != 0
+                                    steps[parent]\declares := 1
                             count := count + 1U
                         continue
                     count := count - 1U
-                    if: step\declaring != 2
+                    # settle reads the pairs only at a cell that declares: where the walk met none, it is not asked to look at every cell a second time
+                    if: step\declaring != 2 && step\declares != 0
                         failed := Builder\arena_structure\settle(arena at)
                     # the graph is whole here: a declaration `name :@Model 0` whose Model it holds takes its value record
                     declared_at :size_t 0U
@@ -1027,23 +1037,46 @@ immutable:
         # block, which the asker holds
         arena_member_to_ref_ref:
             arena :@KernelArena
-            member :@@
+            block :@KernelLmx
+            at :size_t
             name :@@KernelLmx
+            held :@@
             return: @@
-            # the cell member of the block: an atom declares its own name and has no value; `a := v` declares a, whose value stands in the slot returned; any other cell declares none. Through name the
-            # name declared, 0 where the cell declares none; returns the slot of the value, 0 where there is none
+            # the member at of the group block: block is the Frame of a block that declares, whose cells are its members, or the dense Array record that stands for a group of literals, whose elements are
+            # its members and whose names are bound to their addresses. An atom declares its own name and has no value; `a := v` declares a, whose value stands in the slot returned; an element of the
+            # record has its name and its value, which is written into the slot held as a record of the element's TYPE (where held is 0 no record is made and 0 is returned). Through name the name
+            # declared, 0 where the cell declares none or the left of `:=` is no word
             value:
                 name@ := 0
+                if: Records\value\type_of((cast: (@byte) block)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: element()
+                member :@@ (cast: (@@) block\storage) + at
                 field :int Printer\arena_place\field(arena member)
                 if: field = Printer\field\atom
                     name@ := Names\arena_slot\lookup(arena member)
                     return: 0
                 if: field = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena member) ":=") != 0
                     operation :@KernelLmx (cast: (@KernelLmx) member@)
-                    if: length(operation) = 2U && Printer\arena_place\field(arena (cast: (@@) operation\storage)) = Printer\field\atom
-                        name@ := Names\arena_slot\lookup(arena (cast: (@@) operation\storage))
+                    if: length(operation) = 2U
+                        # a left that is no word declares no name; its value stands all the same
+                        if: Printer\arena_place\field(arena (cast: (@@) operation\storage)) = Printer\field\atom
+                            name@ := Names\arena_slot\lookup(arena (cast: (@@) operation\storage))
                         return: (cast: (@@) operation\storage) + 1U
                 return: 0
+            # the element at of a dense Array record; 0 where the record is no dense Array or memory is short
+            element:
+                target :@KernelLmx Arrays\arena_description\dense(arena Records\value\type_of((cast: (@byte) block)))
+                if: target = 0
+                    return: 0
+                place :@byte (cast: (@byte) block\storage) + at * Types\item\bytes(target)
+                name@ := Names\arena_address\lookup(arena (cast: (@) place))
+                if: held = 0
+                    return: 0
+                record :@byte Records\arena_description_source\write(arena target place)
+                if: record = 0
+                    return: 0
+                held@ := (cast: (@) record)
+                return: held
         ---
         arena_slot_to_int:
             arena :@KernelArena
@@ -1054,6 +1087,19 @@ immutable:
                 if: Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\structure(arena)
                     return: 0
                 return: Builder\arena_name_to_int\coloned(arena Names\arena_slot\lookup(arena slot))
+            # 1 where the slot holds the dense Array record of a type group, `int: a := 7, b := 8` laid as one Array: its elements have their names at their addresses (the author: «его элементы именованы в
+            # address->name для транслятора и интерпретатора»). An Array of the language has none, whether it is named as a whole or made while the program ran. A gate that takes a Frame as a type group
+            # asks this beside it; the members are read by arena_member_to_ref_ref
+            dense_group:
+                kind :@KernelLmx Records\value\type_of((cast: (@byte) slot@))
+                if: kind = Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                if: Walk\arena_type_to_int\array(arena kind) = 0 || Walk\arena_type_to_int\pointer(arena kind) != 0
+                    return: 0
+                record :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: length(record) = 0U || record\storage = 0
+                    return: 0
+                return: (cast: (int) (Names\arena_address\lookup(arena (cast: (@) record\storage)) != 0))
         ---
         # WHAT A CELL OF CODE IS, told once for every walk of a method: the translator's and the interpreter's
         cells:

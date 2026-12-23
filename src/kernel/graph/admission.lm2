@@ -18,6 +18,9 @@ immutable:
             record:
                 type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
                 pointer :int (type_fields\family = Types\arena_to_ref_lmx\pointer(arena))
+                # no written number or string is a `decimal`: that is a conversion, and it has no row yet, so the declaration stays its tree and every path asks the table
+                if: Types\arena_type_to_int\decimal_cell(arena type) != 0
+                    return: 0
                 if: Admission\arena_value\string(arena literal) != 0
                     if: negate != 0
                         return: 0
@@ -658,8 +661,8 @@ immutable:
             # whether two descriptions are one TYPE, decided over their fields, not by the spelling that names them or the address of the
             # description (the book, admission): the same description; two pointers that point to one TYPE; two numbers of one kind (signed,
             # unsigned, logical or floating, a character, a wide character), of one width. So uint and uint32_t are one TYPE, as are float
-            # and a 32-bit float spelled another way, and size_t and uint64_t where both are 64 bits; int and long are one on a target whose
-            # long is 32 bits and two where it is 64, char and schar are two TYPES, as in C99 (the identity is one thing, the conversion between
+            # and a 32-bit float spelled another way, and size_t and uint64_t where both are 64 bits; int and long are one in a product for targets whose
+            # long is 32 bits and two where one of its targets has 64 (the product's targets, not the machine of this tool: KernelArena platforms), char and schar are two TYPES, as in C99 (the identity is one thing, the conversion between
             # them another: they convert by the built-in conversion), uint and size_t are two
             same:
                 @KernelLmx: one := left, other := right
@@ -675,7 +678,7 @@ immutable:
                         continue
                     if: Types\item_to_ref_lmx\numeric(one) = 0 || Types\item_to_ref_lmx\numeric(one) != Types\item_to_ref_lmx\numeric(other)
                         return: 0
-                    if: Types\item\bytes(one) != Types\item\bytes(other)
+                    if: Static\arena_type_other_to_int\as_wide(arena one other) = 0
                         return: 0
                     @KernelLmx:
                         character := Types\arena_to_ref_lmx\character(arena)

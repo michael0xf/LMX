@@ -1,0 +1,23 @@
+# nested Structures written in place, assigned whole by a path: the fields go by position, and the two stay two
+NestedWhole:
+    import: @layout
+    Pair:
+        left:
+            x :int 0
+            y :int 0
+        ---
+        right:
+            x :int 0
+            y :int 0
+    ---
+    return: int
+    run:
+        Pair\right\x := 3
+        Pair\right\y := 4
+        Pair\left := Pair\right
+        if: Pair\left\x != 3 || Pair\left\y != 4
+            return: 1
+        Pair\right\x := 9
+        if: Pair\left\x != 3
+            return: 2
+        return: 0

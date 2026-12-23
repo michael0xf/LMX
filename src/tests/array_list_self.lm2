@@ -1,0 +1,10 @@
+# a list that reads the Array it assigns is held before the first store
+ArrayListSelf:
+    import: @layout
+    return: int
+    run:
+        u :[]int [1 2 3]
+        u := [u[2] u[0]]
+        if: length(u) != 2 || u[0] != 3 || u[1] != 1
+            return: 1
+        return: 0

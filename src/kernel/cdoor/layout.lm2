@@ -22,6 +22,10 @@ immutable:
             parent :@KernelLmx
             length :size_t
             storage :@
+        # the cell of the system TYPE `decimal`: 16 bytes at alignment 8, opaque. The kernel prints it itself, and what the bytes hold is the business of the library
+        # that computes with them (LMX_semantics :826 «A backend library is an implementation choice»; the author, 6 December: the system TYPEs are the arena's)
+        LmxDecimal:
+            first :ulonglong, second :ulonglong
         KernelTypeFields:
             family :@KernelLmx
             bytes :@size_t, alignment :@size_t
@@ -55,7 +59,7 @@ immutable:
             absent_pointer :@KernelLmx
             pointer_array :@KernelLmx
             name :@KernelLmx
-            decimal :@KernelLmx
+            written_decimal :@KernelLmx
             hex :@KernelLmx
             octal :@KernelLmx
             quoted :@KernelLmx
@@ -79,10 +83,17 @@ immutable:
             # address) and the spelling table (the spelling of a text). They only find a row faster and never answer what a walk of the rows from the
             # newest would not; Names makes them again after a revert, a collection or a join dropped them
             names_index :@@, spellings_index :@@
+            # the index by address of the native table below, made by the same methods as names_index at the first lookup, dropped where the rows change
+            native_index :@@
             # the derived index of the TYPE rows of a root by their target: the cell of a KernelTypeIndex, 0 until Types makes it; a walk of the list from the newest answers the same
             type_index :@@
             # the marks of the roots that were prepared (OperatorRegistry): the cell of the newest KernelRootMark, 0 while no root was prepared; dropped as the indexes are
             root_marks :@@
+            # the numeric class of the system TYPE `decimal`: a number that no sign of C computes and that a conversion reaches only by a row of the table
+            decimal_class :@KernelLmx
+            # 0 until the name `decimal` is met, then decimal_class: a value of that TYPE cannot exist where the word was never written, so a walk asks about one only then
+            # (a pointer, as every cell of the roots is read)
+            decimal_written :@KernelLmx
         KernelLinkFields:
             value :@KernelLmx
             next :@@
@@ -192,6 +203,11 @@ immutable:
             # how many cells of the root of the program compiled in this arena, from the first, are the system's: what `components` of its recipe gave (kernel/tool.lm2). 0: nobody told it, and no
             # loop carries the check of `running`
             system_end :size_t
+            # the platforms the product compiled in this arena is written for, the bits of Static platforms (the rows of `targets` of its recipe; without them every one): a decision that a size
+            # takes part in is taken from them, not from the machine this tool runs on. 0: nobody told it, and the product is for this machine
+            platforms :int
+            # the one of them that a constant is being counted for (Fold agreed): the widths of the operation are that platform's. 0 at every other time: this machine's
+            counting :int
             # the capacity of the last chunk of the arena's own size that was taken from the heap, 0 before the first: what the next one doubles (kernel/arena.lm2). A
             # chunk made for one large object does not count, nor does a joined chunk
             grown :size_t
@@ -570,6 +586,8 @@ immutable:
             # 1 where the Structure is the body of a Frame the colon names (`:int`): the literals written in it are read as written by the declaration
             # whose tail it is, and take their records only if that declaration does not
             declaring :int
+            # 0 while the walk has met no cell of the Structure that may declare: nothing is there to settle
+            declares :int
         # a static integer (Static): whether it is one (Static states: none, known or undefined), its sign and its magnitude, and the integer
         # or logical TYPE it is a value of
         StaticValue:
@@ -677,6 +695,9 @@ immutable:
             # 1 where the cell holds an integer that no TYPE has chosen (OPEN-NUMBER-1217): a number written with no suffix, or a result of the fold of the reader that is named by its digits alone; the place
             # that receives it gives it its TYPE (the right side of an assignment), as the operation that takes it gives it the first TYPE that holds its value
             bare :int
+            # 1 where the TYPE is that of an operation and is another TYPE on another platform of the product (uint + long is a long, and a ulong where long has 4 bytes): the operation is written as it
+            # stands, and only who decides by the TYPE refuses it (Walk state_cell_type_to_int several)
+            several :int
             # the place that the path ends at, where the expression is a path: the cell of the field and the Structure that holds it, or the method that its last step names without calling it; 0 for
             # none of these. container: the Structure the walk of THIS path has reached. They are part of the answer of one walk, so that a path in an index or in an actual, which has a record of its
             # own, does not touch those of the path around it (WALK-STATE-IN-THE-FRAME, B)
@@ -853,6 +874,8 @@ immutable:
             # unit is written: a call then carries a hole for its callee's number, which the assembly fills; writing is the number of the method whose text is written, its place in reach from 1 (0 for R0 and an
             # entry); reads_graph a byte for each method number; call_from and call_to the calls
             holes :int
+            # the inputs of the method being written that a nested block hides and a call leaves out, a bit each: their places are taken at its head (Walk state_own_inputs_text_to_int)
+            own_mask :size_t
             writing :size_t, reached_number :size_t
             reads_graph :@char, reads_graph_room :size_t
             call_from :@size_t, call_to :@size_t, call_count :size_t, call_room :size_t
@@ -891,6 +914,8 @@ immutable:
             r0 :int
             # the Structure whose code is the code of the root: the program's root, or the parsed source sys.translate looks at (it stands in the program's graph, so it has a parent)
             code_root :@KernelLmx
+            # the prototype lines of the program's methods a selected Structure calls; 0 in the translation of a whole program
+            protos :@LowerText
             # the methods whose form the walk does not write: an Array (the seam opens it empty) that each such method is recorded in, the walk going on; 0 where none is kept
             refused :@KernelLmx
             # the branch of an `os:` Structure that the unit is built for (the interned name `win` or `linux`'s `default` where 0): the walk reads the cells of that branch as the cells of the level that holds the `os:`

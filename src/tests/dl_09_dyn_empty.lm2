@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# expect: translate, exit 0 (ARRAY-LENGTHS-AT-ASSIGNMENT-20261223.md section 1, "filling a place": a receiver without a fixed length takes an empty source's length, here 0; a zero extent is allowed by LMX_semantics.en.md:2010, the form of the empty source is not on the page)
+DeclDynEmpty:
+    import: @layout
+    return: int
+    run:
+        ys :[0]int
+        x :[]int ys
+        if: length(x) != 0
+            return: 1
+        return: 0
+end: DeclDynEmpty

@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# expect: translate, exit 0 (ARRAY-LENGTHS-AT-ASSIGNMENT-20261223.md simple parts: u :[]int [1 2 3] then u := [7 8] gives length 2 and the elements 7 8; section 1: a receiver without a fixed length takes the source's length)
+DeclDynAssignTwo:
+    import: @layout
+    return: int
+    run:
+        u :[]int [1 2 3]
+        u := [7 8]
+        if: length(u) != 2 || u[0] != 7 || u[1] != 8
+            return: 1
+        return: 0
+end: DeclDynAssignTwo

@@ -22,8 +22,14 @@ immutable:
                 return: is_field_space() || is_field_separator() || value = '(' || value = ')' || value = '#'
             is_decimal_digit:
                 return: value >= '0' && value <= '9'
+            # an ASCII letter, a digit or `_`: it stands in neither list below, so the two readers of the lists answer it first, without walking them (most bytes of a
+            # source are of these). It is no list of the bytes a word may hold: every other byte is still judged by the two lists
+            is_letter_digit_or_low_line:
+                return: (value >= 'a' && value <= 'z') || (value >= 'A' && value <= 'Z') || (value >= '0' && value <= '9') || value = '_'
             # a sign of the data grammar: no word holds one, and each reads as an atom of its own
             is_sign:
+                if: is_letter_digit_or_low_line() != 0
+                    return: 0
                 signs :@char "=:.\\?+-*/%!<>&|^~"
                 i :size_t 0U
                 while: signs[i] != 0
@@ -34,6 +40,8 @@ immutable:
             # a byte of a bare word: any byte that is no sign and none of the grammar's structure; these two lists are the
             # parser's only ones, and it keeps none of allowed bytes (grammar, identifiers)
             is_word_byte:
+                if: is_letter_digit_or_low_line() != 0
+                    return: 1
                 structure :@char " \t\r\n,;()[]{}#`\"'"
                 i :size_t 0U
                 while: structure[i] != 0

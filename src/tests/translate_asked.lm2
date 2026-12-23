@@ -19,7 +19,7 @@ TranslateAsked:
             if: made = 0 || graph\parent != 0
                 return: 0
             answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
-            if: answer\l1 != 0 || length(answer\errors) != rows
+            if: length(answer\errors) != rows || (rows = 0U && answer\l1 = 0) || (rows != 0U && answer\l1 != 0)
                 return: 0
             if: rows != 0U
                 slots :@@ (cast: (@@) answer\errors\storage)
@@ -39,8 +39,11 @@ TranslateAsked:
         # a refusal by a rule: a place read before anything gives it a value
         if: TranslateAsked\one\ask("Probe:\n    return: int\n    run:\n        a :int\n        return: a\nProbe\\run()\n", 1U, 11) != 1
             return: 3
-        # not written yet: an Array of an open extent declared from another Array
-        if: TranslateAsked\one\ask("Probe:\n    return: int\n    run:\n        b :[2]int [1 2]\n        u :[]int b\n        return: u[0]\nProbe\\run()\n", 1U, 15) != 1
+        # not written yet: a written list for an Array of Structures held by value
+        if: TranslateAsked\one\ask("Probe:\n    Model:\n        n :int 7\n    return: int\n    run:\n        xs :[2]Model [0 0]\n        return: 0\nProbe\\run()\n", 1U, 15) != 1
             return: 4
+        # refused by the printer of C, not by the walk: a sys operation it does not write
+        if: TranslateAsked\one\ask("Probe:\n    return: int\n    calc:\n        arr :[]int [6 4 3]\n        sys.resize(arr,5)\n        return: length(arr)\nProbe\\calc()\n", 1U, 11) != 1
+            return: 5
         return: 0
 end: TranslateAsked

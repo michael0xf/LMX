@@ -1,0 +1,33 @@
+include: "<stddef.h>"
+
+# the TYPE of an operation of two system TYPEs is one on every platform of the product or not (Static parted), whatever machine the tool runs on
+PlatformsOperation:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        if: arena = 0
+            return: 1
+        kept :int arena\platforms
+        result :int 0
+        if: names_to_int\parted("uint" "long" Static\platforms\every) != 1 || names_to_int\parted("ulong" "longlong" Static\platforms\every) != 1 || names_to_int\parted("size_t" "ulong" Static\platforms\every) != 1
+            result := 2
+        if: names_to_int\parted("uint" "long" Static\platforms\win) != 0 || names_to_int\parted("uint" "long" Static\platforms\mac) != 0 || names_to_int\parted("uint" "long" Static\platforms\mac + Static\platforms\standard) != 0
+            result := 3
+        if: names_to_int\parted("int" "long" Static\platforms\every) != 0 || names_to_int\parted("uint" "longlong" Static\platforms\every) != 0 || names_to_int\parted("long" "double" Static\platforms\every) != 0
+            result := 4
+        arena\platforms := Static\platforms\every
+        long_type :@KernelLmx Literal\arena_spelled\system(arena "long")
+        if: Static\arena_type_magnitude_to_int\parted(arena long_type 2147483647ULL) != 0 || Static\arena_type_magnitude_to_int\parted(arena long_type 2147483648ULL) != 1
+            result := 5
+        arena\platforms := kept
+        return: result
+    names_to_int:
+        @char: left right
+        platforms :int
+        return: int
+        parted:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            arena\platforms := platforms
+            return: Static\arena_type_other_to_int\parted(arena Literal\arena_spelled\system(arena left) Literal\arena_spelled\system(arena right))
+end: PlatformsOperation

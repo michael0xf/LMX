@@ -257,6 +257,7 @@ immutable:
                 Memory\address\free(c_name)
                 Memory\address\free(text_name)
                 if: c = 0 || stored = 0
+                    Platform\text\line("every method is walked, for: the program has no C and text of its own beside it")
                     Memory\address\free(c)
                     Memory\address\free(stored)
                     return: 0

@@ -63,6 +63,12 @@ cases, the stored 3 099 050 bytes taken in each. User seconds long/short, machin
 11.6/5.9. Peak of the kernel's own translation on this tree 409-419 MiB (the rise is main's, not this change). Not run:
 the whole table by both ways (haiku's script); the case that forces the full write (haiku's).
 
+**Cases prepared the short way** (`tools/lmx_dev/prepare_case.sh` over mac-numbers' 90b9421f6: `LMX_CASE_WAY=short`, long by
+default; `acceptance_by_tool_wsl.sh` sets short). To go in when haiku's both-ways run over the table is equal. 8 named cases
+pass so prepared. **Where the small program's time is now** (data_rows, short way, 1105 samples): the start, reading
+`lmx.lmx` into the graph, **72 %** (Reader 58 %, Builder 13 %); `continued` 7 %; compile 12 %. By self time, names by
+address lead (15.6 % `name_index_address_find`).
+
 ## Measured (23 December, tool of a707d4970, load 12-13: shares, not quiet times)
 
 `measure.sh` + `counts.sh` + helper's `instrument_edges.py`; every sampled, counted and edged product equals the plain one.

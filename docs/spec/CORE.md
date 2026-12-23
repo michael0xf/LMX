@@ -757,10 +757,13 @@ at a later step. A control cell belongs to the Message mechanism and is not a lo
 ([one owner, one active turn](../../html/LMX_semantics.en.md#messages)). Kernel code does not wait for an OS
 thread with a join.
 
-No separate wake-up mechanism exists beside the mail. A child marks its control cell at the parent
-periodically and cannot sleep long: at the end of its turn it sleeps only briefly, so nobody needs to wake it.
-Faster exchange of information will use other means
-([the author's words, 17 December 2026](../../LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md)).
+A Thread that waits for a letter waits with an upper limit: the wait ends at the letter or at the limit, whichever comes
+first. The one that posts wakes the one that waits; the limit is there because a child marks its control cell at the
+parent periodically and cannot sleep long. This belongs to the mail and is not a lock. A Thread whose box is not empty
+does not sleep between its turns. The author's words of 23 December 2026, «Если есть ходв с ввигрышем -- делайте именно
+их» ([the page](../../LMX_blog/2026-12-23-waiting-take-the-way-that-gains.md)), replace the short sleep without waking of
+[17 December](../../LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md). The kernel still looks and sleeps a
+millisecond until the wait is built.
 
 *Sources of this paragraph.* The cell is the source book's `handoff_safe`
 (`provenance/semantics-sources/l1.txt`, `struct LmxMsg`; the book records that the author confirmed the flag on

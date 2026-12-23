@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# THE TIME OF sys\toLmx BY THE SIZE OF THE GRAPH: sources of 3 000, 30 000 and 100 000 declarations are read, and each graph is written by the service, from its copy.
+# THE TIME OF sys\toLmx BY THE SIZE OF THE GRAPH: sources of 1 000, 10 000 and 33 000 triples of declarations (a number, a string, a pointer) are read, and each graph is written by the service, from its copy.
 # The time of each is printed with the time of a thousand declarations: it is one number where the work grows as the graph does. Exit 0 where each graph is written.
 immutable:
     CopyScaleCheck:
@@ -8,7 +8,7 @@ immutable:
         return: int
         run:
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
-            lines :[]size_t [3000U 30000U 100000U]
+            lines :[]size_t [1000U 10000U 33000U]
             size :size_t 0U
             while: size < 3U
                 source :@LowerText LowerOut\to_ref_text\new()
@@ -16,7 +16,7 @@ immutable:
                     return: 3
                 i :size_t 0U
                 while: i < lines[size]
-                    if: LowerOut\text_word_to_int\add(source "x") != 0 || LowerOut\text_number_to_int\write(source i) != 0 || LowerOut\text_word_to_int\add(source " :int 7\n") != 0
+                    if: LowerOut\text_word_to_int\add(source "x") != 0 || LowerOut\text_number_to_int\write(source i) != 0 || LowerOut\text_word_to_int\add(source " :int 7\nc") != 0 || LowerOut\text_number_to_int\write(source i) != 0 || LowerOut\text_word_to_int\add(source " :[]char \"abc\"\np") != 0 || LowerOut\text_number_to_int\write(source i) != 0 || LowerOut\text_word_to_int\add(source " :@@int\n") != 0
                         return: 3
                     i := i + 1U
                 graph :@KernelLmx sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena, source\bytes, source\used)))

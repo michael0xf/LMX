@@ -88,4 +88,4 @@ sibling's address arrives unchanged), `mail`, `memory`, `ownership`, `types_aren
 
 The copier asked, for every value, which chunk holds an address by walking the arena's chunks: on the graph of a whole program `sys.toLmx` did not end in 300 s (stack
 taken by a run). Mended: an arena's own user asks through the page index of its chunks (`Retention arena_address_count inside`, `arena_address owning`; any other
-reader walks). Measured by `tests/copy_scale.lm2`: 3 000, 30 000, 100 000 declarations take 63, 473, 1690 ms — 21, 15, 16 ms a thousand. The tool asks like the rest.
+reader walks). Measured by `tests/copy_scale.lm2`: 3 000, 30 000, 100 000 declarations take 63, 473, 1690 ms — 21, 15, 16 ms a thousand. This holds for a graph in the asking Thread's own arena. **Still owed:** the tool works in an arena of its own, where the walk remains; it calls the Writer itself until that is decided (asked of Opus).

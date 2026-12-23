@@ -853,6 +853,10 @@ immutable:
             # 1 while the expression walked holds a reference to a method (@(M)): it has no TYPE of the walk's, and is written as the address of its C function
             # the element the path reads through is held by value: its address is the one in the Array's storage
             held_elements :int
+            # the registries of C (`layout:`), the kernel's and a program's, found once: their aliases are C function TYPEs
+            registries_known :int
+            registry_first :@KernelLmx
+            registry_second :@KernelLmx
             method_ref_seen :int
             # the head of the typed block that declares the input found by want_at, and the number of the @ over it (`@KernelLmx: a b` is the head KernelLmx and 1): 0 for a record or a declaration, which holds its own TYPE
             want_head :@KernelLmx
@@ -874,8 +878,6 @@ immutable:
             want_holder :@KernelLmx
             # the stand-in of the imprint where the asker names it (a module among the entries): its methods are written last, after its class takes its place; 0 none
             stand_in :@KernelLmx
-            # 1 where the whole graph is given to the tool: the root named again after the stand-in, and the part is all of it
-            given :int
             # 1 where the declaration whose TYPE the walk could not tell is declared by a TYPE of C (a door: its TYPE is the adapter's), 0 where the TYPE word is none that the walk knows: kept_door is the answer of kept, unknown_door the one that find gives with its answer 2
             kept_door :int, unknown_door :int
             # the TYPE word of that declaration, carried beside the two

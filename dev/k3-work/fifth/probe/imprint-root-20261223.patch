@@ -1,0 +1,149 @@
+--- a/lmx-dev/kernel-3/kernel/tool.lm2
++++ b/lmx-dev/kernel-3/kernel/tool.lm2
+@@ -530,6 +530,7 @@
+             root :@KernelLmx
+             stand_in :@KernelLmx
+             made_out :@@
++            given :int
+             return: int
+             # THE PROGRAM COMPILED BY THE OPERATOR: one call, with the address of the root of the one graph in an Array of one (its code
+             # is R0). The operator answers an ordinary Structure and prints nothing: a refused source is told by its `errors`, which are
+@@ -537,7 +538,7 @@
+             compile:
+                 count :size_t 1U
+                 if: stand_in != 0
+-                    count := 2U
++                    count := 2U + (cast: (size_t) given)
+                 entries :@KernelLmx RuntimeRecords\arena_parent_count\create_array(arena, 0, count)
+                 if: entries = 0
+                     return: 10
+@@ -545,6 +546,9 @@
+                 slots[0] := root
+                 if: stand_in != 0
+                     slots[1] := stand_in
++                    # the root named again, after the stand-in: the whole graph is given
++                    if: given != 0
++                        slots[2] := root
+                 made :@KernelLmx sys.compile(arena entries)
+                 if: made = 0
+                     return: 10
+@@ -660,10 +664,17 @@
+                 # 2. THE SOURCES, read into one graph
+                 root_read :@ 0
+                 replaced :int 0
+-                # the recipe's line: the part stands alone and no text is read. The binary knows it from the module `Carried` (carried.lm2), in whose file's place this one stands
++                # the recipe's line: the part stands alone and no text is read. The binary knows it from the module `Carried` (carried.lm2), in whose file's place this one stands.
++                # The line names the graph given: "root" the whole one; the file of the stand-in, or nothing, the part that starts the binary, which its C's reads make
+                 alone :@LowerText 0
++                given :int 0
+                 if: result = 0 && imprint != 0
+-                    if: Records\value\type_of((cast: (@byte) imprint)) != Types\arena_to_ref_lmx\characters(arena)
++                    words :int (cast: (int) (Records\value\type_of((cast: (@byte) imprint)) = Types\arena_to_ref_lmx\characters(arena)))
++                    if: words != 0 && length(imprint) = 4U
++                        if: Memory\left_right_count\compare(imprint\storage "root" 4U) = 0
++                            given := 1
++                        ---
++                    if: words = 0 && length(imprint) != 0U
+                         result := 6
+                     else:
+                         alone := LowerOut\to_ref_text\new()
+@@ -691,7 +702,7 @@
+                         result := 14
+                 made_read :@ 0
+                 if: result = 0
+-                    result := Tool\arena_root_made\compile(arena root stand_in @made_read)
++                    result := Tool\arena_root_made\compile(arena root stand_in @made_read given)
+                 made :@KernelLmx (cast: (@KernelLmx) made_read)
+                 answer :@SysCompileFields 0
+                 if: result = 0
+--- a/lmx-dev/kernel-3/kernel/unit.lm2
++++ b/lmx-dev/kernel-3/kernel/unit.lm2
+@@ -80,6 +80,10 @@
+                         if: top = entry
+                             # the root itself: the code of the root, R0
+                             state\r0 := 1
++                            # named again after the stand-in it is the graph GIVEN to the tool (the author, 20 December: «тулзу которая принимает готовый LMX граф»),
++                            # whose part is the whole of it
++                            if: state\stand_in != 0
++                                state\given := 1
+                         else:
+                             if: Printer\arena_name_word\equals(arena Names\arena_address\lookup(arena (cast: (@) entry)) "Imprint") != 0
+                                 # THE STAND-IN OF THE IMPRINT: no method of the unit; the class of the part of the graph takes its place when the rest is written
+@@ -323,12 +327,19 @@
+                 if: state\stand_in = 0
+                     return: 0
+                 arena :@KernelArena state\arena
+-                listed :@KernelLmx RuntimeRecords\arena_parent_count\create_array(arena 0 state\read_count)
++                # the places of the part: every read the C makes, and where the whole graph is given one place of no number, the root
++                listed :@KernelLmx RuntimeRecords\arena_parent_count\create_array(arena 0 state\read_count + (cast: (size_t) state\given))
+                 built :@LowerText LowerOut\to_ref_text\new()
+                 if: listed = 0 || built = 0
+                     return: 1
+                 if: state\read_count != 0U
+                     Memory\destination_source_count\copy((cast: (@byte) listed\storage) (cast: (@byte) state\reads) state\read_count * sizeof(@))
++                if: state\given != 0
++                    rooted :@KernelLmx RuntimeRecords\arena_parent_count\create_array(arena 0 0U)
++                    if: rooted = 0
++                        return: 1
++                    places :@@ (cast: (@@) listed\storage)
++                    places[state\read_count] := rooted
+                 if: Tool\arena_root_reads_out\builder(arena root listed built) != 0
+                     Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "the part of the graph or its class is not made" state\stand_in)
+                     return: 1
+--- a/tools/lmx_dev/acceptance_by_tool_wsl.sh
++++ b/tools/lmx_dev/acceptance_by_tool_wsl.sh
+@@ -101,6 +101,8 @@
+ imprint=""
+ case "$expected" in
+     imprint:*) imprint=imprint; expected="${expected#imprint:}" ;;
++    # imprint-root:<expected> - the same with the whole graph given
++    imprint-root:*) imprint=root; expected="${expected#imprint-root:}" ;;
+ esac
+ if [ ! -f "$SOURCES/tests/$file" ]; then result "REFUSED no file tests/$file in the checkout"; exit 0; fi
+ # the folder the tool translates: the one preparation of this table and of the service's static and translate (prepare_case.sh)
+--- a/tools/lmx_dev/prepare_case.sh
++++ b/tools/lmx_dev/prepare_case.sh
+@@ -2,7 +2,7 @@
+ # The folder the tool translates for one file: the kernel of <kernel-3>, the file with the files of its folder whose modules it
+ # names, the recipe and the program file. The one preparation of the acceptance table and of the service's static and translate.
+ #   sh prepare_case.sh <the kernel-3 folder> <the folder of sources, to make> <the source file> [<entry> [imprint]]
+-# With `imprint` the recipe names the stand-in, and the binary carries the part of its graph that its C reads.
++# With `imprint` the recipe names the stand-in, and the binary carries the part of its graph that its C reads; with `root`, the whole graph.
+ # With an entry the program file is one root line, `<entry>()`. Without one the file is the program itself, and it needs root code
+ # of its own (a line at column 0 that is a call). Exit: 0 prepared; 20 nothing to translate (no entry, no root code); 2 cannot.
+ set -u
+@@ -33,7 +33,7 @@
+ fi
+ {
+     printf 'recipe:\n    components: %s\n    product: "lmx.c"\n' "$components" &&
+-    { [ -z "$IMPRINT" ] || printf '    imprint: "imprint.lm2"\n'; } &&
++    { [ -z "$IMPRINT" ] || { [ "$IMPRINT" = root ] && printf '    imprint: "root"\n'; } || printf '    imprint: "imprint.lm2"\n'; } &&
+     printf '    checks:\n'
+ } > "$SOURCES/recipe.lm2" || exit 2
+ if [ -n "$ENTRY" ]; then
+--- a/lmx-dev/kernel-3/tests/climbed_parent.lm2
++++ b/lmx-dev/kernel-3/tests/climbed_parent.lm2
+@@ -1,7 +1,9 @@
+ include: "<stddef.h>"
+ 
+-# A STRUCTURE CLIMBED TO BY `parent` from a graph reference (fifth, 23 December; fable_pc: a witness for what is not written yet). The number beside the Structure
+-# is read through the climb alone: a part of the graph made for the reads does not hold it, so this case is red where the binary carries only its part.
++# A STRUCTURE CLIMBED TO BY `parent` from a graph reference (fifth, 23 December). The number beside the Structure is read through the climb alone, which no path shows: a part of
++# the graph computed from the reads does not hold it, and a product that carries only such a part answers about the graph it has. The row that carries the program's graph
++# gives the tool the root (`imprint: "root"`). Both rows write the climbed-to Structure and compare it with the same bytes, those of the run that reads its text: the graph
++# built by commands is in memory no other than the graph fromLmx gives.
+ ClimbedParent:
+     import: @layout
+     Outer:
+@@ -20,5 +22,11 @@
+         cells :@@ (cast: (@@) over\storage)
+         if: (cast: (@int) cells[0])@ != 7
+             return: 1
++        written :@KernelLmx sys.toLmx(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) over)
++        expected :@char "mark :int 7\nInner: (\"x\", 1)"
++        if: written = 0 || length(written) != Memory\text\measure(expected)
++            return: 4
++        if: Memory\left_right_count\compare(written\storage expected length(written)) != 0
++            return: 5
+         return: 0
+ end: ClimbedParent

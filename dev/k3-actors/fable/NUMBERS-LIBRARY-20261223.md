@@ -144,3 +144,11 @@ an input yes; a RESULT no. So slice 1 waits for one general form of the kernel, 
 included header, by value»; no face with an out pointer is written meanwhile. Two programs were accepted and their C
 refused by TinyCC (`a + b` on two decimal places; a bare `[8]char` to `c.strcmp`): faults of the translator, sent to
 Opus.
+
+## Corrected by DECIMAL-IS-A-SYSTEM-TYPE-20261223.md (23 Dec, after the probes)
+
+Section 1 said «in C the cell is the library's 16-byte type», and probe (c) asked for a place of a C type by value.
+Both are replaced: **`decimal` is a system TYPE of the kernel with a cell the kernel prints itself (16 bytes,
+alignment 8, opaque); the library's methods return `decimal` and hand the address of a place to the backend.** It is
+not the descriptor the kernel calls `decimal` today, which is the form of a written number. Section 3's tables are
+data read by the translator from the graph; their written form is decided once, with `sys.operators`.

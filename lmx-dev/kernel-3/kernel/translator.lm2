@@ -68,6 +68,8 @@ immutable:
             errors :@KernelLmx
             declarations :@LowerText
             methods :@LowerText
+            taken :@char
+            taken_size :size_t
             return: @KernelLmx
             answer:
                 made :@KernelLmx 0
@@ -110,7 +112,7 @@ immutable:
                 if: first\l1 = 0
                     return: 0
                 if: phase = 1
-                    return: Translator\arena_made_declarations_methods_to_ref_lmx\compiled(arena made declarations methods)
+                    return: Translator\arena_made_declarations_methods_to_ref_lmx\compiled(arena made declarations methods taken taken_size)
                 return: made
         ---
         # THE NEXT PHASE: the two texts read by the Reader into this arena, and the unit printed. A text the Reader refuses, or a
@@ -120,6 +122,8 @@ immutable:
             made :@KernelLmx
             declarations :@LowerText
             methods :@LowerText
+            taken :@char
+            taken_size :size_t
             return: @KernelLmx
             compiled:
                 detail :@char 0
@@ -144,6 +148,23 @@ immutable:
                     if: detail != 0
                         return: Translator\arena_made_rule_node_to_ref_lmx\refused(arena made detail culprit)
                     return: Translator\arena_made_rule_node_to_ref_lmx\refused(arena made "the unit is refused and names no rule" 0)
+                # the methods taken as written stand in the running program's C: they are joined in before the check of what the unit calls (kernel/splice.lm2)
+                if: taken_size != 0U
+                    joined :@LowerText LowerOut\to_ref_text\new()
+                    if: joined = 0
+                        Memory\address\free(printed)
+                        return: 0
+                    if: Splice\taken_count_product_count_out_to_int\join(taken taken_size printed Memory\text\measure(printed) joined) != 0
+                        LowerOut\text_to_int\release(joined)
+                        Memory\address\free(printed)
+                        return: Translator\arena_made_rule_node_to_ref_lmx\refused(arena made "the C of the unit and the C of the running program are not joined" 0)
+                    Memory\address\free(printed)
+                    printed := (cast: (@char) Memory\count_size\allocate(joined\used + 1U 1U))
+                    if: printed = 0
+                        LowerOut\text_to_int\release(joined)
+                        return: 0
+                    Memory\destination_source_count\copy(printed joined\bytes joined\used)
+                    LowerOut\text_to_int\release(joined)
                 # the methods that the C calls and does not declare (the lead, 20 December: a method that is called in the unit and not written is a refusal with its name, whatever the cause): the translator
                 # refuses it here, so that sys.compile says it and not only the tool
                 lost_first :size_t 0U
@@ -360,7 +381,9 @@ immutable:
                 asked :@@KernelLmx 0
                 if: phase = 1
                     asked := @tests
-                walked :int Unit\arena_entries_declarations_methods_errors_to_int\write(arena entries declarations methods @errors @unwritten asked)
+                taken :@char 0
+                taken_size :size_t 0U
+                walked :int Unit\arena_entries_declarations_methods_errors_to_int\write(arena entries declarations methods @errors @unwritten asked @taken @taken_size)
                 answer :@KernelLmx 0
                 if: walked = 0 || walked = 1
                     pending :int (cast: (int) (unwritten != 0 && length(unwritten) != 0U))
@@ -379,13 +402,14 @@ immutable:
                             empty_fields\c := 0
                             empty_fields\tests := 0
                     else:
-                        answer := Translator\arena_phase_errors_declarations_methods_to_ref_lmx\answer(arena phase errors declarations methods)
+                        answer := Translator\arena_phase_errors_declarations_methods_to_ref_lmx\answer(arena phase errors declarations methods taken taken_size)
                     if: answer != 0 && phase = 1
                         with_unwritten :@SysCompileFields (cast: (@SysCompileFields) answer\storage)
                         with_unwritten\unwritten := unwritten
                 if: answer != 0 && phase = 1
                     with_tests :@SysCompileFields (cast: (@SysCompileFields) answer\storage)
                     with_tests\tests := tests
+                Memory\address\free(taken)
                 LowerOut\text_to_int\release(declarations)
                 LowerOut\text_to_int\release(methods)
                 return: answer

@@ -1020,6 +1020,29 @@ immutable:
                     return: Types\arena_type_negative_magnitude_to_ref_byte\kept(arena type negative magnitude)
                 return: Types\arena_type_negative_magnitude_to_ref_byte\written(arena type negative magnitude)
         ---
+        # THE MEMBERS OF A TYPE GROUP, `int: a := 7, b`: one method answers for a cell of a block that declares the name it declares and the place of its value; no Structure is made (opus, 23 December:
+        # the readers of a group ask it and look into no `:=` cell themselves, so that the dense Array record can come to stand under the same question). The TYPE of a member is that of the head of its
+        # block, which the asker holds
+        arena_member_to_ref_ref:
+            arena :@KernelArena
+            member :@@
+            name :@@KernelLmx
+            return: @@
+            # the cell member of the block: an atom declares its own name and has no value; `a := v` declares a, whose value stands in the slot returned; any other cell declares none. Through name the
+            # name declared, 0 where the cell declares none; returns the slot of the value, 0 where there is none
+            value:
+                name@ := 0
+                field :int Printer\arena_place\field(arena member)
+                if: field = Printer\field\atom
+                    name@ := Names\arena_slot\lookup(arena member)
+                    return: 0
+                if: field = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena member) ":=") != 0
+                    operation :@KernelLmx (cast: (@KernelLmx) member@)
+                    if: length(operation) = 2U && Printer\arena_place\field(arena (cast: (@@) operation\storage)) = Printer\field\atom
+                        name@ := Names\arena_slot\lookup(arena (cast: (@@) operation\storage))
+                        return: (cast: (@@) operation\storage) + 1U
+                return: 0
+        ---
         arena_slot_to_int:
             arena :@KernelArena
             slot :@@

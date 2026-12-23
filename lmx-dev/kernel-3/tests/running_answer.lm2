@@ -1,0 +1,21 @@
+include: "<stddef.h>"
+
+# loops that end by themselves answer as before, past many readings of the flag
+RunningAnswer:
+    import: @layout
+    return: int
+    run:
+        sum :ulong 0U
+        i :ulong 0U
+        while: i < 300000U
+            i := i + 1U
+            if: i % 3U = 0U
+                continue
+            k :ulong 0U
+            while: 1 = 1
+                k := k + 1U
+                if: k = 4U
+                    break
+            sum := sum + k
+        return: (cast: (int) (sum != 800000U))
+end: RunningAnswer

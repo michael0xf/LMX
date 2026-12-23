@@ -407,6 +407,7 @@ immutable:
             arena :@KernelArena
             listed :@KernelArena
             components :@KernelLmx
+            folders :@KernelLmx
             @char: sources_folder program_path
             @LowerText: whole index
             onto :@KernelLmx
@@ -422,24 +423,46 @@ immutable:
             # else the tool's exit, its place said
             read:
                 count :size_t 0U
-                at :size_t 0U
-                # a request without components may name no folder at all: its program file alone
-                while: components != 0 && at < length(components)
-                    gathered :int Tool\folder_name_text_index\sources(sources_folder, Names\arena_slot\lookup(listed, (cast: (@@) components\storage) + at), whole, index)
-                    if: gathered != 0
-                        return: gathered
-                    at := at + 1U
                 refusal :@P0Document 0
                 root :@KernelLmx onto
-                if: onto = 0
-                    root := L1Graph\arena_bytes_count_refusal\read(arena whole\bytes whole\used @refusal)
-                else:
-                    # the graph is there already: the text continues it, cell for cell as one text read whole (Builder\arena_root_bytes_count_refusal\continued)
-                    if: whole\used != 0U && Builder\arena_root_bytes_count_refusal\continued(arena onto whole\bytes whole\used @refusal settled_out) = 1
+                # `components` is what the system of the product is made of, however many folders the kernel is laid out in, and it is read first, as one text; where the graph is there already,
+                # its cells are the system: they are this tool's own. `program` names the folders of the program, and they continue the root, cell for cell as one text read whole
+                # (Builder\arena_root_bytes_count_refusal\continued). Where the system ends is kept with the arena (KernelArena system_end): the loops of what comes after it carry the check
+                # of `running` (kernel/walk.lm2)
+                part :int 0
+                while: part < 2
+                    named :@KernelLmx components
+                    if: part = 1
+                        arena\system_end := 0U
+                        if: root != 0
+                            arena\system_end := length(root)
+                        named := folders
+                    part := part + 1
+                    started :size_t whole\used
+                    at :size_t 0U
+                    # a request without folders names its program file alone
+                    while: named != 0 && at < length(named)
+                        gathered :int Tool\folder_name_text_index\sources(sources_folder, Names\arena_slot\lookup(listed, (cast: (@@) named\storage) + at), whole, index)
+                        if: gathered != 0
+                            return: gathered
+                        at := at + 1U
+                    if: root = 0
+                        root := L1Graph\arena_bytes_count_refusal\read(arena whole\bytes + started whole\used - started @refusal)
+                    else:
+                        settled_part :size_t 0U
+                        if: whole\used != started && Builder\arena_root_bytes_count_refusal\continued(arena root whole\bytes + started whole\used - started @refusal @settled_part) = 1
+                            return: 3
+                        settled_out@ := settled_out@ + settled_part
+                    if: root = 0 && refusal = 0
                         return: 3
-                if: root = 0 && refusal = 0
-                    return: 3
-                if: refusal != 0
+                    if: refusal = 0
+                        continue
+                    # the line of the refusal is told in the one text, as the index of the files counts
+                    counted :size_t 0U
+                    while: counted < started
+                        if: whole\bytes[counted] = '\n'
+                            refusal\line := refusal\line + 1U
+                        counted := counted + 1U
                     refused :@P0Document refusal
                     # the place of the refusal: the file among the sources and the line inside it; the folder and the line of the
                     # one text where the index does not hold the line
@@ -619,9 +642,9 @@ immutable:
                     else:
                         onto\length := items
                 if: result = 0 && components != 0
-                    result := Tool\arena_components_folder_path_whole_index_root\read(home arena components sources_folder program_path whole index 0 @settled @before @root_read)
+                    result := Tool\arena_components_folder_path_whole_index_root\read(home arena components folders sources_folder program_path whole index 0 @settled @before @root_read)
                 if: result = 0 && components = 0
-                    result := Tool\arena_components_folder_path_whole_index_root\read(home arena folders sources_folder program_path whole index onto @settled @before @root_read)
+                    result := Tool\arena_components_folder_path_whole_index_root\read(home arena 0 folders sources_folder program_path whole index onto @settled @before @root_read)
                     # the tool's own cells keep their stored text where the new text changed none of them
                     if: result = 0 && settled = 0U
                         unchanged := items
@@ -704,7 +727,15 @@ immutable:
                 # THE BUILD'S CHECKS, after everything of the product is written (a check may write the graph): the program's arena goes to the interpreter's Thread, and the
                 # tool touches nothing of it any more
                 if: result = 0 && answer\tests != 0
-                    result := Interpreter\arena_tests_to_int\checked(home answer\tests)
+                    # the checks run in a Thread of the interpreter made on the program's arena, and an arena takes one owner: without `components` the program stands
+                    # in the arena of the tool's own Thread
+                    if: components = 0
+                        Platform\text\line("tool: the checks of the build do not run for a recipe without `components`: the program stands in the arena of the tool's own Thread; name the components")
+                        result := 3
+                    else:
+                        result := Interpreter\arena_tests_to_int\checked(home answer\tests)
+                        if: result = 3
+                            Platform\text\line("tool: the checks of the build could not run: the interpreter's Thread could not be made or gave no answer")
                 # the tool says its exit code itself once: the place of a refused text was printed above, by the step that found it
                 if: result != 0
                     Platform\text_code\line("tool: exit", result)

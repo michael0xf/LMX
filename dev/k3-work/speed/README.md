@@ -55,6 +55,14 @@ reused text of the kernel is the one a fresh write gave); 6 named cases pass; bo
 machine not quiet (other runs beside): data_rows long 5.4, short 4.1; running 6.0, 3.9. No before/after on a quiet machine
 yet. Not run: the whole table.
 
+**The kernel's text is not written again** (fable_pc; on 97f9f1ea9). The method beneath `sys.compile`
+(`Translator\arena_entries_size_t_to_ref_lmx\compile`) takes the count of the tool's unchanged root items; `Splice...held`
+takes their bytes from the stored text and writes the rest; `continued` says how many old cells took a record (0 = take).
+The tool prints `tool: text: N bytes taken as stored, M written`. Generations equal; 6 cases pass; both ways equal on 6
+cases, the stored 3 099 050 bytes taken in each. User seconds long/short, machine not quiet: data_rows 10.1/4.6, running
+11.6/5.9. Peak of the kernel's own translation on this tree 409-419 MiB (the rise is main's, not this change). Not run:
+the whole table by both ways (haiku's script); the case that forces the full write (haiku's).
+
 ## Measured (23 December, tool of a707d4970, load 12-13: shares, not quiet times)
 
 `measure.sh` + `counts.sh` + helper's `instrument_edges.py`; every sampled, counted and edged product equals the plain one.

@@ -415,14 +415,25 @@ immutable:
             entries :@KernelLmx
             return: @KernelLmx
             translate:
-                return: Translator\arena_entries_phase_to_ref_lmx\run(arena entries 0)
+                return: Translator\arena_entries_phase_to_ref_lmx\run(arena entries 0 0U)
             compile:
-                return: Translator\arena_entries_phase_to_ref_lmx\run(arena entries 1)
+                return: Translator\arena_entries_phase_to_ref_lmx\run(arena entries 1 0U)
+        ---
+        # the method beneath sys.compile for a caller that knows how many items of the root, from the first, are the running program's own and unchanged since it
+        # was started: their text stands beside the binary and is not written again (kernel/splice.lm2 held); 0 is sys.compile's way
+        arena_entries_size_t_to_ref_lmx:
+            arena :@KernelArena
+            entries :@KernelLmx
+            unchanged :size_t
+            return: @KernelLmx
+            compile:
+                return: Translator\arena_entries_phase_to_ref_lmx\run(arena entries 1 unchanged)
         ---
         arena_entries_phase_to_ref_lmx:
             arena :@KernelArena
             entries :@KernelLmx
             phase :int
+            unchanged :size_t
             return: @KernelLmx
             run:
                 @LowerText: declarations := LowerOut\to_ref_text\new(), methods := LowerOut\to_ref_text\new()
@@ -442,7 +453,7 @@ immutable:
                 taken :@char 0
                 taken_size :size_t 0U
                 compared_text :@KernelLmx 0
-                walked :int Unit\arena_entries_declarations_methods_errors_to_int\write(arena entries declarations methods @errors @unwritten asked @taken @taken_size @compared_text)
+                walked :int Unit\arena_entries_declarations_methods_errors_to_int\write(arena entries declarations methods @errors @unwritten asked @taken @taken_size @compared_text unchanged)
                 answer :@KernelLmx 0
                 if: walked = 0 || walked = 1
                     pending :int (cast: (int) (unwritten != 0 && length(unwritten) != 0U))

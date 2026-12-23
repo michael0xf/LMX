@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# Pair [2]int -> [2]int. Place: declaration with an initial value, y :[2]int x. Expected element 0 is 1, element 1 is 2.
+RouteControlArrArrDecl:
+    import: @layout
+    return: int
+    run:
+        x :[2]int [1 2]
+        y :[2]int x
+        if: y[0] != 1
+            return: 1
+        if: y[1] != 2
+            return: 2
+        return: 0

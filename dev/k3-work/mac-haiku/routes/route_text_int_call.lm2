@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# Pair text -> int. Place: actual of a call to method take, whose input has type int. No value is defined for this pair: transfer, then return 0.
+RouteTextIntTake:
+    arg :int
+    return: int
+    take:
+        return: 0
+RouteTextIntCall:
+    import: @layout
+    return: int
+    run:
+        x :[8]char "abc"
+        code :int RouteTextIntTake\take(x)
+        return: 0

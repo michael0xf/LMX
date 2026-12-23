@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# Pair int -> [2]int. Place: assignment after a declaration, y :[2]int then y := x. Expected each element 300.
+RouteIntArrAssign:
+    import: @layout
+    return: int
+    run:
+        x :int 300
+        y :[2]int
+        y := x
+        if: y[0] != 300
+            return: 1
+        if: y[1] != 300
+            return: 2
+        return: 0

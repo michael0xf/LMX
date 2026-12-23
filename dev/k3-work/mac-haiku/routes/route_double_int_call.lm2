@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# Pair double -> int. Place: actual of a call to method take, whose input has type int. Expected 2 (truncation).
+RouteDoubleIntTake:
+    arg :int
+    return: int
+    take:
+        if: arg != 2
+            return: 1
+        return: 0
+RouteDoubleIntCall:
+    import: @layout
+    return: int
+    run:
+        x :double 2.5
+        code :int RouteDoubleIntTake\take(x)
+        return: code

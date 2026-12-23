@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# Pair text -> double. Place: return from method give, declared return: double, body return: x. No value is defined for this pair: transfer, then return 0.
+RouteTextDoubleGive:
+    x :[8]char
+    return: double
+    give:
+        return: x
+RouteTextDoubleReturn:
+    import: @layout
+    return: int
+    run:
+        x :[8]char "abc"
+        got :double RouteTextDoubleGive\give(x)
+        return: 0

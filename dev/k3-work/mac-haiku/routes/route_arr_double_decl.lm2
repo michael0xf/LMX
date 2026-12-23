@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+# Pair [2]int -> double. Place: declaration with an initial value, y :double x. No value is defined for this pair: transfer, then return 0.
+RouteArrDoubleDecl:
+    import: @layout
+    return: int
+    run:
+        x :[2]int [1 2]
+        y :double x
+        return: 0

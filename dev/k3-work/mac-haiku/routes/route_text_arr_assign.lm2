@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# Pair text -> [2]int. Place: assignment after a declaration, y :[2]int then y := x. No value is defined for this pair: transfer, then return 0.
+RouteTextArrAssign:
+    import: @layout
+    return: int
+    run:
+        x :[8]char "abc"
+        y :[2]int
+        y := x
+        return: 0

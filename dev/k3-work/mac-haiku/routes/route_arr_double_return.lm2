@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# Pair [2]int -> double. Place: return from method give, declared return: double, body return: x. No value is defined for this pair: transfer, then return 0.
+RouteArrDoubleGive:
+    x :[2]int
+    return: double
+    give:
+        return: x
+RouteArrDoubleReturn:
+    import: @layout
+    return: int
+    run:
+        x :[2]int [1 2]
+        got :double RouteArrDoubleGive\give(x)
+        return: 0

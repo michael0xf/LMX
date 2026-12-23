@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# Pair text -> double. Place: actual of a call to method take, whose input has type double. No value is defined for this pair: transfer, then return 0.
+RouteTextDoubleTake:
+    arg :double
+    return: int
+    take:
+        return: 0
+RouteTextDoubleCall:
+    import: @layout
+    return: int
+    run:
+        x :[8]char "abc"
+        code :int RouteTextDoubleTake\take(x)
+        return: 0

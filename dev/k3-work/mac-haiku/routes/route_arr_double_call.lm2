@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# Pair [2]int -> double. Place: actual of a call to method take, whose input has type double. No value is defined for this pair: transfer, then return 0.
+RouteArrDoubleTake:
+    arg :double
+    return: int
+    take:
+        return: 0
+RouteArrDoubleCall:
+    import: @layout
+    return: int
+    run:
+        x :[2]int [1 2]
+        code :int RouteArrDoubleTake\take(x)
+        return: 0

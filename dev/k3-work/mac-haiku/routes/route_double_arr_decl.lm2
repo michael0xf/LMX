@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# Pair double -> [2]int. Place: declaration with an initial value, y :[2]int x. Expected each element 2.
+RouteDoubleArrDecl:
+    import: @layout
+    return: int
+    run:
+        x :double 2.5
+        y :[2]int x
+        if: y[0] != 2
+            return: 1
+        if: y[1] != 2
+            return: 2
+        return: 0

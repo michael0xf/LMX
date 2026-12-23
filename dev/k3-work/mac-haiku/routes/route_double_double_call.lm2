@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# Pair double -> double. Place: actual of a call to method take, whose input has type double. Expected 2.5.
+RouteDoubleDoubleTake:
+    arg :double
+    return: int
+    take:
+        if: arg != 2.5
+            return: 1
+        return: 0
+RouteDoubleDoubleCall:
+    import: @layout
+    return: int
+    run:
+        x :double 2.5
+        code :int RouteDoubleDoubleTake\take(x)
+        return: code

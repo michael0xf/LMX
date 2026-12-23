@@ -1,0 +1,19 @@
+include: "<stddef.h>"
+
+# Pair double -> [2]int. Place: return from method give, declared return: [2]int, body return: x. Expected each element 2.
+RouteDoubleArrGive:
+    x :double
+    return: [2]int
+    give:
+        return: x
+RouteDoubleArrReturn:
+    import: @layout
+    return: int
+    run:
+        x :double 2.5
+        got :[2]int RouteDoubleArrGive\give(x)
+        if: got[0] != 2
+            return: 1
+        if: got[1] != 2
+            return: 2
+        return: 0

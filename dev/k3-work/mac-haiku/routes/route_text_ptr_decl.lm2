@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+# Pair text -> @int. Place: declaration with an initial value, y :@int x. No value is defined for this pair: transfer, then return 0.
+RouteTextPtrDecl:
+    import: @layout
+    return: int
+    run:
+        x :[8]char "abc"
+        y :@int x
+        return: 0

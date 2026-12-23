@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# Pair double -> double. Place: assignment after a declaration, y :double then y := x. Expected 2.5.
+RouteDoubleDoubleAssign:
+    import: @layout
+    return: int
+    run:
+        x :double 2.5
+        y :double
+        y := x
+        if: y != 2.5
+            return: 1
+        return: 0

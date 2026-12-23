@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# Pair text -> [2]int. Place: return from method give, declared return: [2]int, body return: x. No value is defined for this pair: transfer, then return 0.
+RouteTextArrGive:
+    x :[8]char
+    return: [2]int
+    give:
+        return: x
+RouteTextArrReturn:
+    import: @layout
+    return: int
+    run:
+        x :[8]char "abc"
+        got :[2]int RouteTextArrGive\give(x)
+        return: 0

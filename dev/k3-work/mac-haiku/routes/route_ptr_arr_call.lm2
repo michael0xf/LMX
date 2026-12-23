@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+# Pair @int -> [2]int. Place: actual of a call to method take, whose input has type [2]int. No value is defined for this pair: transfer, then return 0.
+RoutePtrArrTake:
+    arg :[2]int
+    return: int
+    take:
+        return: 0
+RoutePtrArrCall:
+    import: @layout
+    return: int
+    run:
+        v :int 5
+        x :@int @v
+        code :int RoutePtrArrTake\take(x)
+        return: 0

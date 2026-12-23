@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# Pair @int -> [2]int. Place: assignment after a declaration, y :[2]int then y := x. No value is defined for this pair: transfer, then return 0.
+RoutePtrArrAssign:
+    import: @layout
+    return: int
+    run:
+        v :int 5
+        x :@int @v
+        y :[2]int
+        y := x
+        return: 0

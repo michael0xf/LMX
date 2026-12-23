@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# Pair @int -> int. Place: declaration with an initial value, y :int x. No value is defined for this pair: transfer, then return 0.
+RoutePtrIntDecl:
+    import: @layout
+    return: int
+    run:
+        v :int 5
+        x :@int @v
+        y :int x
+        return: 0

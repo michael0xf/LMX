@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# Pair double -> int. Place: return from method give, declared return: int, body return: x. Expected 2 (truncation).
+RouteDoubleIntGive:
+    x :double
+    return: int
+    give:
+        return: x
+RouteDoubleIntReturn:
+    import: @layout
+    return: int
+    run:
+        x :double 2.5
+        got :int RouteDoubleIntGive\give(x)
+        if: got != 2
+            return: 1
+        return: 0

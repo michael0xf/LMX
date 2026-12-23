@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# Pair double -> double. Place: return from method give, declared return: double, body return: x. Expected 2.5.
+RouteDoubleDoubleGive:
+    x :double
+    return: double
+    give:
+        return: x
+RouteDoubleDoubleReturn:
+    import: @layout
+    return: int
+    run:
+        x :double 2.5
+        got :double RouteDoubleDoubleGive\give(x)
+        if: got != 2.5
+            return: 1
+        return: 0

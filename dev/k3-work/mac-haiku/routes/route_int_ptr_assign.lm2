@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# Pair int -> @int. Place: assignment after a declaration, y :@int then y := x. No value is defined for this pair: transfer, then return 0.
+RouteIntPtrAssign:
+    import: @layout
+    return: int
+    run:
+        x :int 300
+        y :@int
+        y := x
+        return: 0

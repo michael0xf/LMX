@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# Pair int -> double. Place: declaration with an initial value, y :double x. Expected 300.0.
+RouteIntDoubleDecl:
+    import: @layout
+    return: int
+    run:
+        x :int 300
+        y :double x
+        if: y != 300.0
+            return: 1
+        return: 0

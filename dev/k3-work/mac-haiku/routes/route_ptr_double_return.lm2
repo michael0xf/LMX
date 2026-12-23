@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+# Pair @int -> double. Place: return from method give, declared return: double, body return: x. No value is defined for this pair: transfer, then return 0.
+RoutePtrDoubleGive:
+    x :@int
+    return: double
+    give:
+        return: x
+RoutePtrDoubleReturn:
+    import: @layout
+    return: int
+    run:
+        v :int 5
+        x :@int @v
+        got :double RoutePtrDoubleGive\give(x)
+        return: 0

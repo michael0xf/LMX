@@ -1,0 +1,19 @@
+include: "<stddef.h>"
+
+# Pair int -> [2]int. Place: actual of a call to method take, whose input has type [2]int. Expected each element 300.
+RouteIntArrTake:
+    arg :[2]int
+    return: int
+    take:
+        if: arg[0] != 300
+            return: 1
+        if: arg[1] != 300
+            return: 2
+        return: 0
+RouteIntArrCall:
+    import: @layout
+    return: int
+    run:
+        x :int 300
+        code :int RouteIntArrTake\take(x)
+        return: code

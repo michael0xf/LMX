@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# Pair @int -> @int. Place: declaration with an initial value, y :@int x. Expected the pointee, read with p@, is 5.
+RoutePtrPtrDecl:
+    import: @layout
+    return: int
+    run:
+        v :int 5
+        x :@int @v
+        y :@int x
+        if: y@ != 5
+            return: 1
+        return: 0

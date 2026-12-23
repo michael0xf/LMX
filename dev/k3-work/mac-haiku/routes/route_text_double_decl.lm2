@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+# Pair text -> double. Place: declaration with an initial value, y :double x. No value is defined for this pair: transfer, then return 0.
+RouteTextDoubleDecl:
+    import: @layout
+    return: int
+    run:
+        x :[8]char "abc"
+        y :double x
+        return: 0

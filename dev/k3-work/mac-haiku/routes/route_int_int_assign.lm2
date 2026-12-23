@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# Pair int -> int. Place: assignment after a declaration, y :int then y := x. Expected 300.
+RouteIntIntAssign:
+    import: @layout
+    return: int
+    run:
+        x :int 300
+        y :int
+        y := x
+        if: y != 300
+            return: 1
+        return: 0

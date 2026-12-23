@@ -231,6 +231,7 @@ immutable:
                         fields\axes := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
                         fields\requirements := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
                         fields\numeric := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
+                        fields\width_rank := 0
                         fill_template :@ 0
                         fields\template := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @fill_template))
                         fields\rank := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
@@ -397,41 +398,41 @@ immutable:
                 if: roots\signed_class = 0 || roots\unsigned_class = 0 || roots\logical_class = 0 || roots\floating_class = 0 || roots\opaque_class = 0 || roots\decimal_class = 0
                     return: 1
                 # the numeric classes of the names, written one call each: the Array machinery is not used by the start of the TYPEs
-                spelled_numeric\mark("schar" roots\signed_class)
-                spelled_numeric\mark("short" roots\signed_class)
-                spelled_numeric\mark("int" roots\signed_class)
-                spelled_numeric\mark("long" roots\signed_class)
-                spelled_numeric\mark("longlong" roots\signed_class)
-                spelled_numeric\mark("ptrdiff_t" roots\signed_class)
-                spelled_numeric\mark("intptr_t" roots\signed_class)
-                spelled_numeric\mark("int8_t" roots\signed_class)
-                spelled_numeric\mark("int16_t" roots\signed_class)
-                spelled_numeric\mark("int32_t" roots\signed_class)
-                spelled_numeric\mark("int64_t" roots\signed_class)
-                spelled_numeric\mark("uchar" roots\unsigned_class)
-                spelled_numeric\mark("ushort" roots\unsigned_class)
-                spelled_numeric\mark("uint" roots\unsigned_class)
-                spelled_numeric\mark("ulong" roots\unsigned_class)
-                spelled_numeric\mark("ulonglong" roots\unsigned_class)
-                spelled_numeric\mark("size_t" roots\unsigned_class)
-                spelled_numeric\mark("uintptr_t" roots\unsigned_class)
-                spelled_numeric\mark("uint8_t" roots\unsigned_class)
-                spelled_numeric\mark("uint16_t" roots\unsigned_class)
-                spelled_numeric\mark("uint32_t" roots\unsigned_class)
-                spelled_numeric\mark("uint64_t" roots\unsigned_class)
-                spelled_numeric\mark("float" roots\floating_class)
-                spelled_numeric\mark("double" roots\floating_class)
-                spelled_numeric\mark("ldouble" roots\floating_class)
-                spelled_numeric\mark("bool" roots\logical_class)
-                spelled_numeric\mark("decimal" roots\decimal_class)
+                spelled_numeric\mark("schar" roots\signed_class 0)
+                spelled_numeric\mark("short" roots\signed_class 32)
+                spelled_numeric\mark("int" roots\signed_class 64)
+                spelled_numeric\mark("long" roots\signed_class 128)
+                spelled_numeric\mark("longlong" roots\signed_class 0)
+                spelled_numeric\mark("ptrdiff_t" roots\signed_class 127)
+                spelled_numeric\mark("intptr_t" roots\signed_class 0)
+                spelled_numeric\mark("int8_t" roots\signed_class 16)
+                spelled_numeric\mark("int16_t" roots\signed_class 32)
+                spelled_numeric\mark("int32_t" roots\signed_class 64)
+                spelled_numeric\mark("int64_t" roots\signed_class 128)
+                spelled_numeric\mark("uchar" roots\unsigned_class 0)
+                spelled_numeric\mark("ushort" roots\unsigned_class 0)
+                spelled_numeric\mark("uint" roots\unsigned_class 64)
+                spelled_numeric\mark("ulong" roots\unsigned_class 128)
+                spelled_numeric\mark("ulonglong" roots\unsigned_class 0)
+                spelled_numeric\mark("size_t" roots\unsigned_class 127)
+                spelled_numeric\mark("uintptr_t" roots\unsigned_class 0)
+                spelled_numeric\mark("uint8_t" roots\unsigned_class 16)
+                spelled_numeric\mark("uint16_t" roots\unsigned_class 32)
+                spelled_numeric\mark("uint32_t" roots\unsigned_class 64)
+                spelled_numeric\mark("uint64_t" roots\unsigned_class 128)
+                spelled_numeric\mark("float" roots\floating_class 64)
+                spelled_numeric\mark("double" roots\floating_class 128)
+                spelled_numeric\mark("ldouble" roots\floating_class 160)
+                spelled_numeric\mark("bool" roots\logical_class 1)
+                spelled_numeric\mark("decimal" roots\decimal_class 0)
                 char_class :@KernelLmx roots\unsigned_class
                 if: (cast: (int) (cast: (char) -1)) < 0
                     char_class := roots\signed_class
-                spelled_numeric\mark("char" char_class)
+                spelled_numeric\mark("char" char_class 16)
                 wide_class :@KernelLmx roots\unsigned_class
                 if: (cast: (longlong) (cast: (wchar_t) -1)) < 0
                     wide_class := roots\signed_class
-                spelled_numeric\mark("wchar_t" wide_class)
+                spelled_numeric\mark("wchar_t" wide_class 0)
                 # the conversion table is read once the spellings and classes above exist
                 if: ConversionTable\build\authored(arena) != 0
                     return: 1
@@ -514,12 +515,16 @@ immutable:
             spelled_numeric:
                 spelled :@char
                 numeric :@KernelLmx
+                width_rank :int
                 mark:
                     slot :@@ Types\arena_spelled\slot(arena spelled)
                     if: slot != 0
                         description :@KernelLmx (cast: (@KernelLmx) slot@)
                         fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
                         (fields\numeric)@ := numeric
+                        if: width_rank != 0
+                            int_type :@KernelLmx Types\arena_to_ref_lmx\integer(arena)
+                            fields\width_rank := (cast: (@int) Records\arena_description_source\write(arena int_type @width_rank))
             ---
             spelled_bytes_alignment:
                 spelled :@char
@@ -582,6 +587,7 @@ immutable:
                 requirements_address :@ requirements
                 fields\requirements := (cast: (@@) Records\arena_description_source\write(arena pointer_type @requirements_address))
                 fields\numeric := (cast: (@@) Records\arena_description_source\write(arena pointer_type @empty))
+                fields\width_rank := 0
                 template_address :@ template
                 fields\template := (cast: (@@) Records\arena_description_source\write(arena pointer_type @template_address))
                 # the rank of a TYPE is the number of its axes, or the marker expression_size where the rank is computed

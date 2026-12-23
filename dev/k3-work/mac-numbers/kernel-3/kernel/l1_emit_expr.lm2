@@ -1263,6 +1263,9 @@ immutable:
                 # a name with a value that is no stream and no literal is no form of an expression
                 if: value = 0 || Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\name(arena)
                     return: atom\classify(name was_deref was_sys)
+                # a numeral that no exact form holds stands in the graph as its spelling and keeps its name: an operand of the C as written
+                if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\literal_spelling(arena) && spelled_number\is(value) != 0
+                    return: literal_number\write(value was_deref)
                 return: refusal\refuse(rule\operator_missing(), name)
         ---
         # the text of a TYPE as C spells it (section 7r; L1_spec section 19): each leading @ is a star, a bare @ is void, a system TYPE

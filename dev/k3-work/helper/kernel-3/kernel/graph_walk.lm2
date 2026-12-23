@@ -1,0 +1,174 @@
+include: "<stddef.h>"
+
+# The walk of a graph for a writer: the cells of a Structure in their order, every Structure between its cells, on a stack of the walk's own, so that no depth of the
+# graph takes depth of the C stack. For every cell it says its place, its kind, its name, its TYPE, its value, the number of its address and whether that address was
+# met before. It writes nothing: the writer of the base grammar (kernel/writer.lm2) asks it for the next cell, and so does the tool that writes a graph as commands.
+immutable:
+    GraphWalk:
+        import: @layout
+        step:
+            over :int 0
+            begin :int 1
+            leaf :int 2
+            end :int 3
+            short :int -1
+        ---
+        arena_structure:
+            arena :@KernelArena
+            structure :@KernelLmx
+            return: @GraphWalkState
+            # a walk of the cells of a Structure; 0 where memory is short
+            open:
+                if: arena = 0 || structure = 0
+                    return: 0
+                walk :@GraphWalkState (cast: (@GraphWalkState) Memory\count_size\allocate(1U sizeof(GraphWalkState)))
+                if: walk = 0
+                    return: 0
+                walk\arena := arena
+                walk\structure := Types\arena_to_ref_lmx\structure(arena)
+                if: GraphWalk\walk_count_structure\push(walk 16U structure) = 0
+                    Memory\address\free(walk)
+                    return: 0
+                return: walk
+        ---
+        walk_count_structure:
+            walk :@GraphWalkState
+            room :size_t
+            structure :@KernelLmx
+            return: int
+            # the Structure goes on the stack of the open ones, its first cell the next; room more places are made where they are short; 0 where memory is short
+            push:
+                if: walk\count = walk\room
+                    wider :size_t 2U * walk\room + room
+                    open :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+                    next :@size_t (cast: (@size_t) Memory\count_size\allocate(wider sizeof(size_t)))
+                    if: open = 0 || next = 0
+                        Memory\address\free(open)
+                        Memory\address\free(next)
+                        return: 0
+                    if: walk\count != 0U
+                        Memory\destination_source_count\copy(open walk\open walk\count * sizeof(@))
+                        Memory\destination_source_count\copy(next walk\next walk\count * sizeof(size_t))
+                    Memory\address\free(walk\open)
+                    Memory\address\free(walk\next)
+                    walk\open := open
+                    walk\next := next
+                    walk\room := wider
+                walk\open[walk\count] := structure
+                walk\next[walk\count] := 0U
+                walk\count := walk\count + 1U
+                return: 1
+        ---
+        walk_room_size_t:
+            walk :@GraphWalkState
+            room :size_t
+            return: int
+            # the table of the addresses met is made anew with room places (a power of two) and every address met is put back; 0 where memory is short, the table as it was
+            table:
+                table :@size_t (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
+                if: table = 0
+                    return: 0
+                met :@@ walk\met
+                i :size_t 0U
+                while: i < walk\met_count
+                    at :size_t (((cast: (size_t) met[i]) >> 3U) * 2654435761U) & (room - 1U)
+                    while: table[at] != 0U
+                        at := at + 1U
+                        if: at = room
+                            at := 0U
+                    table[at] := i + 1U
+                    i := i + 1U
+                Memory\address\free(walk\table)
+                walk\table := table
+                walk\table_room := room
+                return: 1
+        ---
+        walk_address:
+            walk :@GraphWalkState
+            address :@KernelLmx
+            return: int
+            # the address among those met: met before, it keeps the number of its first meeting and walk\again says so; met the first time, it takes the next number and
+            # walk\again is 0; 0 where memory is short
+            met:
+                walk\again := 0
+                if: walk\table_room = 0U || 2U * (walk\met_count + 1U) > walk\table_room
+                    room :size_t 1024U
+                    if: walk\table_room != 0U
+                        room := 2U * walk\table_room
+                    if: GraphWalk\walk_room_size_t\table(walk room) = 0
+                        return: 0
+                if: walk\met_count = walk\met_room
+                    wider :size_t 2U * walk\met_room + 1024U
+                    grown :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+                    if: grown = 0
+                        return: 0
+                    if: walk\met_count != 0U
+                        Memory\destination_source_count\copy(grown walk\met walk\met_count * sizeof(@))
+                    Memory\address\free(walk\met)
+                    walk\met := grown
+                    walk\met_room := wider
+                mask :size_t walk\table_room - 1U
+                at :size_t (((cast: (size_t) address) >> 3U) * 2654435761U) & mask
+                while: walk\table[at] != 0U
+                    if: walk\met[walk\table[at] - 1U] = address
+                        walk\number := walk\table[at] - 1U
+                        walk\again := 1
+                        return: 1
+                    at := at + 1U
+                    if: at = walk\table_room
+                        at := 0U
+                walk\met[walk\met_count] := address
+                walk\number := walk\met_count
+                walk\met_count := walk\met_count + 1U
+                walk\table[at] := walk\number + 1U
+                return: 1
+        ---
+        walk:
+            walk :@GraphWalkState
+            # the walk is over: its memory is given back
+            close:
+                Memory\address\free(walk\open)
+                Memory\address\free(walk\next)
+                Memory\address\free(walk\met)
+                Memory\address\free(walk\table)
+                Memory\address\free(walk)
+            # the Structure that began is not walked: the next step is the one after it; its cells are written by the one that asked for it
+            skip:
+                walk\count := walk\count - 1U
+        ---
+        walk_to_int:
+            walk :@GraphWalkState
+            return: int
+            # the next step: over; begin, a Structure at the place walk\slot; leaf, a cell that is no Structure; end, the Structure that closed (walk\place); short, where
+            # memory is short. For a cell the walk says its place, kind, name, TYPE and value, the number of its address and whether that address was met before
+            step:
+                while: walk\count != 0U
+                    top :size_t walk\count - 1U
+                    node :@KernelLmx walk\open[top]
+                    at :size_t walk\next[top]
+                    if: at = length(node)
+                        walk\count := top
+                        walk\place := node
+                        return: GraphWalk\step\end
+                    cells :@@ (cast: (@@) node\storage)
+                    walk\next[top] := at + 1U
+                    cell :@KernelLmx (cast: (@KernelLmx) cells[at])
+                    if: cell = 0
+                        return: GraphWalk\step\short
+                    walk\slot := cells + at
+                    walk\place := cell
+                    # the record of the cell, filled once for this visit: its kind, its name and its TYPE are what the fill reads
+                    asked :c.CellAsked sys.c\zero(c.CellAsked)
+                    Graph\cell_asked\fill(walk\arena walk\slot @asked)
+                    walk\kind := asked\kind
+                    walk\name := asked\name
+                    walk\value := (cast: (@byte) cell)
+                    walk\type := asked\type
+                    if: GraphWalk\walk_address\met(walk cell) = 0
+                        return: GraphWalk\step\short
+                    if: walk\type != walk\structure
+                        return: GraphWalk\step\leaf
+                    if: GraphWalk\walk_count_structure\push(walk 16U cell) = 0
+                        return: GraphWalk\step\short
+                    return: GraphWalk\step\begin
+                return: GraphWalk\step\over

@@ -9,6 +9,7 @@ For each target: its calls and the calls per cell; its five biggest callers by c
 each of those callers, its own five biggest callers (the second level), by count and per cell.
 """
 import collections
+import os
 import sys
 
 
@@ -32,7 +33,8 @@ def main():
         rows = sorted(by_callee.get(t, []), reverse=True)
         total = sum(count for count, _ in rows)
         print("%s: calls %d, per cell %.2f" % (t, total, total / cells))
-        for count, caller in rows[:5]:
+        top = int(os.environ.get("TOP", "5"))
+        for count, caller in rows[:top]:
             print("    from %s: %d (%.1f %%), per cell %.2f" % (caller, count, 100.0 * count / total, count / cells))
             for count2, caller2 in sorted(by_callee.get(caller, []), reverse=True)[:5]:
                 print("        from %s: %d, per cell %.2f" % (caller2, count2, count2 / cells))

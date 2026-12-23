@@ -4289,7 +4289,7 @@ binding ([autofill](#binding-autofill), [caller place](#binding-caller-place),
 
 1. An explicit actual fills the chosen place and suppresses the original initializer. Its incompatibility is not cured by substituting a default.
 2. If the actual is absent, the own ready value or the description of a computed default remains. A same-name variable of the caller does not replace it.
-3. If there is no initializer of its own, autofill is allowed only by the visible receiving `context` declaration, using the ordinary permitted context of the current call.
+3. If there is no initializer of its own, the binding to active lexical DATA fills the place; an input marked `context` may then obtain a value from the caller of the current call.
 4. The method permits contextual lookup; an unmarked receiving declaration remains lexical and does not auto-fill. Source fields require no modifier for reading or own-place filling. Direct contextual writes require `context` on the selected source field and ordinary lexical write conditions. Explicit passing is preserved.
 5. If no permitted filling exists, `uninit:T` remains; the mere existence of an optional input does not mean that reading its value is mandatory.
 

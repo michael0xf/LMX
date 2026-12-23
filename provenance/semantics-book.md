@@ -7593,7 +7593,7 @@ List — обычная последовательность ссылок, оп�
 
 1. Явный актуал заполняет выбранное место и подавляет исходный initializer. Его несовместимость не лечится подстановкой значения по умолчанию.
 2. При отсутствии актуала остаётся собственное готовое значение или описание вычисляемого значения по умолчанию. Одноимённая переменная вызывающего его не заменяет.
-3. Если собственного initializer нет, допускается обычное автозаполнение из разрешённого контекста текущего вызова.
+3. Если собственного initializer нет, место заполняет привязка к активной лексической DATA; вход с `context` может затем получить значение от вызывающего текущего вызова.
 4. Контекстный поиск разрешает получатель; непомеченное принимающее объявление лексическое и не автозаполняется. Поля источника не требуют модификатора для чтения/заполнения. Непосредственная контекстная запись требует `context` у выбранного исходного поля и обычных условий лексической записи. Явная передача сохраняется.
 5. При отсутствии допустимого заполнения остаётся `uninit:T`; само наличие необязательного входа не означает обязательного чтения его значения.
 
@@ -8202,7 +8202,7 @@ binding ([autofill](#binding-autofill), [caller place](#binding-caller-place),
 
 1. An explicit actual fills the chosen place and suppresses the original initializer. Its incompatibility is not cured by substituting a default.
 2. If the actual is absent, the own ready value or the description of a computed default remains. A same-name variable of the caller does not replace it.
-3. If there is no initializer of its own, autofill is allowed only by the visible receiving `context` declaration, using the ordinary permitted context of the current call.
+3. If there is no initializer of its own, the binding to active lexical DATA fills the place; an input marked `context` may then obtain a value from the caller of the current call.
 4. The method permits contextual lookup; an unmarked receiving declaration remains lexical and does not auto-fill. Source fields require no modifier for reading or own-place filling. Direct contextual writes require `context` on the selected source field and ordinary lexical write conditions. Explicit passing is preserved.
 5. If no permitted filling exists, `uninit:T` remains; the mere existence of an optional input does not mean that reading its value is mandatory.
 

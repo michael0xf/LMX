@@ -1268,6 +1268,75 @@ immutable:
                     return: 2
                 return: 0
         ---
+        state_array_fill_to_int:
+            state :@WalkState
+            into :@KernelLmx
+            place :@@
+            value :@@
+            serial :size_t
+            indent :size_t
+            text :@LowerText
+            return: int
+            # a single value at the right of an Array fills it (LMX_semantics :2346): the value is held once, converted by the table as into one element, and every element that exists takes it; the
+            # length does not change. 0 written; a note or a refusal; 2 where memory is short
+            # `a := 1` alone
+            assigned:
+                state\array_serial := state\array_serial + 1U
+                taken :size_t state\array_serial
+                kept :int Walk\state_array_fill_to_int\held(state into place value taken indent text)
+                if: kept != 0
+                    return: kept
+                return: Walk\state_array_fill_to_int\filled(state into place value taken indent text)
+            held:
+                arena :@KernelArena state\arena
+                to_fields :@KernelTypeFields (cast: (@KernelTypeFields) into\storage)
+                element :@KernelLmx (cast: (@KernelLmx) (to_fields\target)@)
+                if: element = 0 || Walk\arena_type_to_int\pointer(arena element) != 0 || Walk\arena_type_to_int\structure(arena element) != 0 || Types\arena_type_to_ref_lmx\system_name(arena element) = 0
+                    return: Walk\state_form_to_int\note(state "a value at the right of an Array fills it")
+                if: Walk\state_route_into_to_int\routed_into(state element value) = 0
+                    return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the value to the TYPE of the elements")
+                LowerOut\text_count_to_int\spaces(text indent)
+                if: LowerOut\text_word_to_int\add(text "lm_g") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_word_to_int\add(text " :") != 0 || Walk\state_model_text_to_int\spelled(state element text) != 0 || LowerOut\text_char_to_int\put(text ' ') != 0
+                    return: 2
+                valued :int Walk\state_slot_indent_text_to_int\expression(state value indent text)
+                if: valued != 0
+                    return: valued
+                if: LowerOut\text_char_to_int\put(text '\n') != 0
+                    return: 2
+                return: 0
+            filled:
+                arena :@KernelArena state\arena
+                to_fields :@KernelTypeFields (cast: (@KernelTypeFields) into\storage)
+                element :@KernelLmx (cast: (@KernelLmx) (to_fields\target)@)
+                pointer :@KernelLmx Builder\arena_type_count\pointers(arena element 1U 0)
+                if: pointer = 0
+                    return: 2
+                state\array_serial := state\array_serial + 1U
+                counter :size_t state\array_serial
+                LowerOut\text_count_to_int\spaces(text indent)
+                if: LowerOut\text_word_to_int\add(text "lm_i") != 0 || LowerOut\text_number_to_int\write(text counter) != 0 || LowerOut\text_word_to_int\add(text " :size_t 0U\n") != 0
+                    return: 2
+                LowerOut\text_count_to_int\spaces(text indent)
+                if: LowerOut\text_word_to_int\add(text "while: lm_i") != 0 || LowerOut\text_number_to_int\write(text counter) != 0 || LowerOut\text_word_to_int\add(text " < ") != 0
+                    return: 2
+                first :int Walk\state_slot_indent_text_to_int\expression(state place indent text)
+                if: first != 0
+                    return: first
+                if: LowerOut\text_word_to_int\add(text "\\length\n") != 0
+                    return: 2
+                LowerOut\text_count_to_int\spaces(text indent + 4U)
+                if: LowerOut\text_word_to_int\add(text "((cast: (") != 0 || Walk\state_model_text_to_int\spelled(state pointer text) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0
+                    return: 2
+                second :int Walk\state_slot_indent_text_to_int\expression(state place indent text)
+                if: second != 0
+                    return: second
+                if: LowerOut\text_word_to_int\add(text "\\storage))[lm_i") != 0 || LowerOut\text_number_to_int\write(text counter) != 0 || LowerOut\text_word_to_int\add(text "] := lm_g") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_char_to_int\put(text '\n') != 0
+                    return: 2
+                LowerOut\text_count_to_int\spaces(text indent + 4U)
+                if: LowerOut\text_word_to_int\add(text "lm_i") != 0 || LowerOut\text_number_to_int\write(text counter) != 0 || LowerOut\text_word_to_int\add(text " := lm_i") != 0 || LowerOut\text_number_to_int\write(text counter) != 0 || LowerOut\text_word_to_int\add(text " + 1U\n") != 0
+                    return: 2
+                return: 0
+        ---
         state_array_scalar_to_int:
             state :@WalkState
             cell :@@
@@ -1287,6 +1356,27 @@ immutable:
                 if: first >= '0' && first <= '9'
                     return: 1
                 return: 0
+            # 1 where the value of cell, a number as written or an expression, is one value of a system TYPE and no Array
+            valued:
+                arena :@KernelArena state\arena
+                if: Printer\arena_place\field(arena cell) = Printer\field\literal
+                    return: Walk\state_array_scalar_to_int\written(state cell 0)
+                shown :@WalkType Walk\state_to_ref_type\cell(state)
+                if: shown = 0
+                    return: 0
+                kept_callee :@KernelLmx state\callee
+                kept_wanted :@KernelLmx state\wanted
+                outcome :int Walk\state_slot_out_to_int\type(state cell shown)
+                state\top := state\top - 1U
+                state\callee := kept_callee
+                state\wanted := kept_wanted
+                if: outcome != 0
+                    return: 0
+                if: shown\integer != 0 || shown\bare != 0 || shown\open != 0
+                    return: 1
+                if: shown\type != 0 && Walk\arena_type_to_int\array(arena shown\type) = 0 && Walk\arena_type_to_int\pointer(arena shown\type) = 0 && Types\arena_type_to_ref_lmx\system_name(arena shown\type) != 0
+                    return: 1
+                return: 0
         ---
         state_array_text_to_int:
             state :@WalkState
@@ -1298,7 +1388,7 @@ immutable:
             copied:
                 arena :@KernelArena state\arena
                 right :@@ cell + 1U
-                if: Printer\arena_place\field(arena cell) = Printer\field\atom && Printer\arena_place\field(arena right) = Printer\field\literal && Walk\state_array_scalar_to_int\written(state right 0) != 0
+                if: Printer\arena_place\field(arena cell) = Printer\field\atom && Printer\arena_place\field(arena right) != Printer\field\atom
                     left_wanted :@KernelLmx state\wanted
                     left_found :@KernelLmx state\found
                     left_type :@KernelLmx 0
@@ -1308,8 +1398,8 @@ immutable:
                         left_type := state\found
                     state\wanted := left_wanted
                     state\found := left_found
-                    if: left_type != 0 && Walk\arena_type_to_int\array(arena left_type) != 0 && Walk\arena_type_to_int\pointer(arena left_type) = 0
-                        return: Walk\state_form_to_int\note(state "a value at the right of an Array fills it")
+                    if: left_type != 0 && Walk\arena_type_to_int\array(arena left_type) != 0 && Walk\arena_type_to_int\pointer(arena left_type) = 0 && Walk\state_array_scalar_to_int\valued(state right) != 0
+                        return: Walk\state_array_fill_to_int\assigned(state left_type cell cell + 1U 0U indent text)
                 if: Printer\arena_place\field(arena cell) != Printer\field\atom || Printer\arena_place\field(arena right) != Printer\field\atom
                     return: -1
                 kept_wanted :@KernelLmx state\wanted
@@ -1329,7 +1419,7 @@ immutable:
                 if: into != 0 && Walk\arena_type_to_int\pointer(arena into) != 0
                     into := Walk\arena_type_to_ref_lmx\target(arena into)
                 if: into != 0 && Walk\arena_type_to_int\array(arena into) != 0 && Walk\state_array_scalar_to_int\written(state right from) != 0
-                    return: Walk\state_form_to_int\note(state "a value at the right of an Array fills it")
+                    return: Walk\state_array_fill_to_int\assigned(state into cell cell + 1U 0U indent text)
                 if: into = 0 || from = 0 || Walk\arena_type_to_int\array(arena into) = 0 || Walk\arena_type_to_int\array(arena from) = 0 || Walk\arena_type_to_int\pointer(arena from) != 0
                     return: -1
                 # an Array of Structures held by value copies the fields of every instance, any other one the bytes of its elements

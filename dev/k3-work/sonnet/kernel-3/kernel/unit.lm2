@@ -901,10 +901,12 @@ immutable:
             return: int
             prototypes:
                 bytes :@char sink\bytes
+                # the head of the group begins with its first line eight places in: the lines above it name the group
                 head :size_t 0U
-                while: head < sink\used && bytes[head] != '\n'
+                while: head + 8U < sink\used && Memory\left_right_count\compare(bytes + head "        " 8U) != 0
+                    while: head < sink\used && bytes[head] != '\n'
+                        head := head + 1U
                     head := head + 1U
-                head := head + 1U
                 stop :size_t head
                 while: stop < sink\used && bytes[stop] != '\002'
                     stop := stop + 1U

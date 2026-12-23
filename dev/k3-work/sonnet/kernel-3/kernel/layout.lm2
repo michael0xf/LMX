@@ -5,7 +5,6 @@ immutable:
     layout:
         # the C TYPE of a callback's entry, a method signature (CORE: a pointer to a signature is the function TYPE; in this registry the alias names it)
         Callback_Entry :: @(Callback\arguments)
-        Post_OwnedMatch :: @(Post\owned_match)
         ProcessDeadline_Entry :: @(ProcessDeadline\payload)
         RunningWork_Call :: @(RunningWork\arguments)
         RunningWork_Bridge :: @(RunningWork\payload)
@@ -296,6 +295,9 @@ immutable:
             started :@ulong, limit :@ulong
             state :@int
             lane :@@, body :@@
+            # A TURN LENT (PROGRAM-INTO-THE-TOOLS-GRAPH-20261223.md, the last section): the Thread named to run this Thread's next turn, the letter that says what it
+            # runs and the arena the letter stands in. All 0 while the Thread runs its own turns
+            runner :@@, letter :@@, donor :@@
         ManagerFields:
             owner :@@
             cursor :@size_t
@@ -312,6 +314,8 @@ immutable:
         PostCursorFields:
             box :@@
             index :@size_t
+            # the letter shown last: its number in the queue moves when an earlier letter leaves the box while the cursor is open
+            shown :@@
             has_current :@int, open :@int
         ServiceFields:
             entries :@@

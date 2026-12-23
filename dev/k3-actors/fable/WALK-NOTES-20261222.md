@@ -901,3 +901,15 @@ immutable какие-то части -- делайте, нельзя --не де
 
 **Lesson.** The author's blog is searched for the SUBJECT (fromLmx, toLmx, services) before a question goes to him.
 I searched the site and my notes and not `LMX_blog/`.
+
+## 18q. The copier and an address no arena of the source holds (answer to fifth, 23 Dec)
+
+Opus's order: such a pointer is a value, carried as it is; an address ANOTHER live arena holds stays refused. Fifth:
+the copier cannot tell them apart; `GraphTransfer arena_address find` looks in the given arena, the ancestors' arenas
+and the canonical one. Ruling (D, mine), fifth's D: no test beyond `find`. One question of a pointer cell, three
+answers: the material being copied holds the target (it comes too); an arena the destination may read holds it (the
+reference is kept); neither (a number, carried unchanged: `q :@ 4096`, `x :@int 5`).
+No refusal in the third: it cannot be told without reading the chunk lists of running Threads (the author, 6 Dec; no
+locks but mail); carrying is not reading, and the limit of checks is on the operation that uses the pointer (html
+:1436-1438); and a service's Thread reference given to a child (:2862) is lawfully an address of another live arena.
+Condition: the choice is by `find` alone, never by the cell's TYPE or the look of the number.

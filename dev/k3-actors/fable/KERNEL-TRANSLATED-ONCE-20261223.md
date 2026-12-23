@@ -142,3 +142,15 @@ piece: its kind, its C name, and the word for «takes `lm0_graph`»; the splice 
 read out of C. A mark carries identity and kind, no reads, callees or positions. A C without marks or with a gap: the
 whole walk, one line. The kinds stand in one place, written from and read by.
 Coder's count by reading: about a dozen sites in l1_emit_header.lm2 (8), l1_emit_fn.lm2 (3), l1_receivers.lm2 (3).
+
+## How the unit learns what is taken (answer to coder; marks in at 6fb07d2e7)
+
+Coder proposed one more entry in `entries`, a Structure named `Taken` (C names with the word `graph`), read by the unit
+as the `Imprint` stand-in is. Refused (D, mine): `entries` is what is to be translated; `Taken` is a fact about the
+tool that runs, recognised by a name any program may give a module, and it would make every caller of `sys.compile`
+know what the running kernel has.
+Ruling: «which methods have a body already» is a fact of the running kernel, the C-stage form of the native
+descriptor of a Structure. The unit ASKS Splice once, with the graph it was given; `sys.compile(@S)` stays as the
+site has it (html/LMX_semantics.en.md:3770). All the driver's conditions live in that answer (the `text` line, the
+root guard, not the tool itself, «stands on its part» as `Carried` says); tool.lm2 holds none. A taken method is not
+put on the work list; nothing is written in order to be dropped.

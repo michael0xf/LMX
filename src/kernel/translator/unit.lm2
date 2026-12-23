@@ -25,6 +25,7 @@ immutable:
             methods :@LowerText
             tests :@@KernelLmx
             lines :int
+            unchanged :size_t
             key_out :@@LowerText
             root_out :@@KernelLmx
             main_out :@@LowerText
@@ -79,7 +80,7 @@ immutable:
                     at := at + 1U
                 state\callee := 0
                 # what of this graph the running program's C holds already is not walked (kernel/splice.lm2 held)
-                if: outcome = 0 && root != 0 && Splice\arena_root_text_size_table_count_to_int\held(arena root @(state\taken) @(state\taken_size) @(state\taken_table) @(state\taken_count)) != 0
+                if: outcome = 0 && root != 0 && Splice\arena_root_text_size_table_count_to_int\held(arena root @(state\taken) @(state\taken_size) @(state\taken_table) @(state\taken_count) @(state\compared_text) unchanged) != 0
                     outcome := 2
                 main_text :@LowerText 0
                 if: outcome = 0 && state\r0 != 0
@@ -120,17 +121,20 @@ immutable:
             tests :@@KernelLmx
             taken :@@char
             taken_size :@size_t
+            compared_text :@@KernelLmx
+            unchanged :size_t
             return: int
             write:
                 taken@ := 0
                 taken_size@ := 0U
+                compared_text@ := 0
                 errors@ := 0
                 unwritten@ := 0
                 key :@LowerText 0
                 root :@KernelLmx 0
                 main_text :@LowerText 0
                 outcome :int 0
-                state :@WalkState Unit\arena_entries_methods_tests_lines_to_ref_state\ready(arena entries methods tests 0 @key @root @main_text @outcome)
+                state :@WalkState Unit\arena_entries_methods_tests_lines_to_ref_state\ready(arena entries methods tests 0 unchanged @key @root @main_text @outcome)
                 if: state = 0
                     return: 2
                 if: outcome = 0
@@ -222,6 +226,7 @@ immutable:
                 if: outcome = 0
                     taken@ := state\taken
                     taken_size@ := state\taken_size
+                    compared_text@ := state\compared_text
                 else:
                     Memory\address\free(state\taken)
                 Memory\address\free(state\taken_table)
@@ -1040,7 +1045,7 @@ immutable:
                                 sink := sink + (cast: (size_t) (Names\arena_slot\lookup(arena cell) != 0))
                             if: op = 2U
                                 state\wanted := 0
-                                sink := sink + (cast: (size_t) Walk\state_slot_limit_to_int\headed(state cell (cast: (size_t) -1)))
+                                sink := sink + (cast: (size_t) Walk\state_slot_limit_into_to_int\headed(state cell (cast: (size_t) -1) 0))
                             if: op = 3U
                                 sink := sink + (cast: (size_t) Records\value\type_of((cast: (@byte) cell@)))
                             if: op = 4U

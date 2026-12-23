@@ -323,11 +323,15 @@ MemoryCheck:
                     chunk := chunk\next
                 return: result
             fill:
+                # by pieces of the arena's own size at most: a larger request is a large object, which takes a chunk of its own and leaves the open one as it was
                 available :size_t (arena\last\capacity - arena\last\used)
-                if: available != 0U
-                    if: Arena\arena_count_alignment\allocate(arena available sys.alignof(byte)) = 0
+                while: available != 0U
+                    piece :size_t available
+                    if: piece > arena\chunk_size
+                        piece := arena\chunk_size
+                    if: Arena\arena_count_alignment\allocate(arena piece sys.alignof(byte)) = 0
                         return: 1U
-                    ---
+                    available := available - piece
                 return: 0U
             ---
         all:

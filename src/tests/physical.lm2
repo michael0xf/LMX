@@ -166,10 +166,19 @@ PhysicalCheck:
             tiny :@KernelArena Arena\chunk_size\create(2U * sizeof(@))
             if: tiny = 0 || Types\arena_canonical\start(tiny arena) != 0
                 return: 58
-            @byte:
-                padding := Arena\arena_count_alignment\allocate(tiny sizeof(@) sys.alignof(@))
-                boundary := Records\arena_description_source\write(tiny absent_int 0)
+            padding :@byte Arena\arena_count_alignment\allocate(tiny sizeof(@) sys.alignof(@))
+            if: padding = 0
+                return: 59
+            # the last chunk is filled until the room in it is the prefix of one record and no Array's entry stands at its end: the empty record then ends where the
+            # chunk ends. The room is asked of the arena: the chunks of an arena grow, and a fresh one is larger than the arena's own size
             ending :@KernelChunk tiny\last
+            while: ending\owned != 0U || ending\capacity - ending\used != sizeof(@)
+                padding := Arena\arena_count_alignment\allocate(tiny sizeof(@) sys.alignof(@))
+                if: padding = 0
+                    return: 59
+                ending := tiny\last
+            boundary :@byte Records\arena_description_source\write(tiny absent_int 0)
+            ending := tiny\last
             if: padding = 0 || boundary = 0 || boundary != ending\bytes + ending\capacity || ending\used != ending\capacity
                 return: 59
             if: Arena\arena_address\owns_address(tiny boundary) != 0 || Arena\arena_address\owns_value(tiny boundary) != 1 || Records\value\type_of(boundary) != absent_int
@@ -239,7 +248,8 @@ PhysicalCheck:
                 return: 66
             return: 0
         # FIRST-BUILD item 4 (fable_pc, 22 December): a record, the storage of an Array and the spelling of a name keep their addresses
-        # and their bytes when the arena opens new chunks (16 blocks of 30000 bytes: several 65536-byte chunks); the arena still owns each one
+        # and their bytes when the arena opens new chunks (blocks of 30000 bytes until it has opened three: chunks grow, so their number is asked of the arena); the
+        # arena still owns each one
         stable:
             chunk :@KernelChunk arena\first
             @byte:
@@ -282,16 +292,17 @@ PhysicalCheck:
             while: chunk != 0
                 chunks_before += 1U
                 chunk := chunk\next
-            while: k < 16U
+            while: k < 200U && chunks_after < chunks_before + 3U
                 @byte:
                     grown := Arena\arena_count_alignment\allocate(arena, 30000U, 8U)
                 if: grown = 0
                     return: 75
                 k += 1U
-            chunk := arena\first
-            while: chunk != 0
-                chunks_after += 1U
-                chunk := chunk\next
+                chunks_after := 0U
+                chunk := arena\first
+                while: chunk != 0
+                    chunks_after += 1U
+                    chunk := chunk\next
             if: chunks_after < chunks_before + 3U
                 return: 76
             i := 0U

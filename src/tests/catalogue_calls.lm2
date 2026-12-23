@@ -60,7 +60,8 @@ CatalogueCalls:
             if: whole = 0 || index = 0
                 return: 3
             root_read :@ 0
-            result :int Tool\arena_components_folder_path_whole_index_root\read(arena arena components sources_folder program_path whole index 0 @root_read)
+            settled :size_t 0U
+            result :int Tool\arena_components_folder_path_whole_index_root\read(arena arena components sources_folder program_path whole index 0 @settled @root_read)
             if: result != 0
                 return: result
             root :@KernelLmx (cast: (@KernelLmx) root_read)
@@ -134,7 +135,7 @@ CatalogueCalls:
             main_text :@LowerText 0
             checks :@KernelLmx 0
             outcome :int 0
-            state :@WalkState Unit\arena_entries_methods_tests_lines_to_ref_state\ready(arena entries methods @checks 1 @key @root @main_text @outcome)
+            state :@WalkState Unit\arena_entries_methods_tests_lines_to_ref_state\ready(arena entries methods @checks 1 0U @key @root @main_text @outcome)
             if: state = 0
                 return: 3
             if: outcome = 0

@@ -187,8 +187,12 @@ immutable:
             context :@KernelContext
             scratch :@KernelArena
             mark :@KernelChunk
+            mark_first :@KernelChunk
             mark_used :size_t, mark_owned :size_t
             pages :@KernelPages
+            # the capacity of the last chunk of the arena's own size that was taken from the heap, 0 before the first: what the next one doubles (kernel/arena.lm2). A
+            # chunk made for one large object does not count, nor does a joined chunk
+            grown :size_t
         # The chunks of an arena by the 4 KiB pages their bytes cover, built and read by its one user: linear probing,
         # at least half of the slots empty
         KernelPages:
@@ -312,7 +316,7 @@ immutable:
         DeliverServiceFields:
             postman :@@, registry :@@
         CheckpointFields:
-            arena :@@, last :@@
+            arena :@@, last :@@, first :@@
             used :@size_t, owned :@size_t
             root :@@
             ready :@int
@@ -364,6 +368,8 @@ immutable:
             l1 :@KernelLmx, errors :@KernelLmx
         SysCompileFields:
             l1 :@KernelLmx, errors :@KernelLmx, c :@KernelLmx, unwritten :@KernelLmx, tests :@KernelLmx
+            # the text of the graph that was compiled, as sys.toLmx writes it, where the compilation wrote it to compare the kernel (kernel/splice.lm2); 0 elsewhere
+            compared_text :@KernelLmx
         ExecutorSettingsFields:
             mainArgs :@KernelLmx, environment :@KernelLmx
         ExecutorEnvironmentFields:
@@ -752,11 +758,26 @@ immutable:
         # the binding of the actuals of ONE call as it is written: a local of the method that writes the call, given by address, so that a call among the actuals has its own (WALK-STATE-IN-THE-FRAME, A).
         # The names and the cells of the inputs of the actual parent of the method in the order of their declaration, the cell of the actual that each took (0 where none), whether each is `required`
         # (and 2 more where it is `context`): four buffers of count entries; the group of the call
-        # the names of the failures that a method declares, in the order of its `throws:` (Walk state_method_faults_to_int); depth is the lists that are being read
+        # THE ANSWER OF ONE LOOKUP OF A NAME, a local of the method that asks (Walk state_into_to_int find; WALK-STATE-IN-THE-FRAME, D): the first declaration met at the nearest level that has one: its TYPE (0 where
+        # the walk knows none), where it stands (1 in a list of the CODE of the method, a local; 2 in the DATA of a group), the Structure that holds it, its slot there (the slot the name denotes), and whether it is one
+        # of the names of a block that declares (`int: a b`). A lookup made while another is in use has a record of its own
+        NameHit:
+            type :@KernelLmx
+            place :int
+            owner :@KernelLmx
+            cell :@@
+            block :int
+            # the level that is searched (what place says of a hit there), how many declarations of the name it holds, and 1 where the first of them has a TYPE that the walk does not know
+            level :int, hits :int, unknown :int
+        # a method that is being looked at, a local of the look, and the one it was reached from: a look that meets a method of its own chain has gone round a ring
+        FailureVisit:
+            method :@KernelLmx
+            above :@FailureVisit
+        # the names of the failures that a method declares, in the order of its `throws:` (Walk state_method_faults_to_int); visits are the methods whose lists are being read
         FailureList:
             names :@@
             count :size_t, room :size_t
-            depth :int
+            visits :@FailureVisit
         # the values that the failures of a group carry: for each the name of its failure, its number among the values of that failure, from 0, and its TYPE (Walk state_group_values_to_int); each is a hidden
         # formal lm_f_<n> of every method of the group
         FailureValues:
@@ -778,21 +799,10 @@ immutable:
             index :size_t
             method :@KernelLmx, group :@KernelLmx
             wanted :@KernelLmx, found :@KernelLmx
-            # where the name wanted was found: 1 in a list of the CODE of the method (a local), 2 in the group that holds it (a place of its DATA)
-            place :int
-            # the level that is searched (1 a list of the CODE, 2 the DATA of the group), how many declarations of the name wanted it holds, whether the first of them has a TYPE the walk does not know,
-            # and the TYPE and the level of the first
-            level :int, hits :int, unknown :int
-            first :@KernelLmx
-            first_place :int
-            # the Structure that the declaration of the first hit stands in (the one scan read), and the text a trace of the rows of names is written into (0 where none is asked: tests/walk_shadow.lm2,
+            # the Structure that scan reads, and the text a trace of the rows of names is written into (0 where none is asked: tests/walk_shadow.lm2,
             # `R` lines, ONE-PASS-DESIGN section 13, step R)
-            scanned :@KernelLmx, first_owner :@KernelLmx
-            # the slot that the declaration of the hit stands at, and that of the first hit (the row of a name: the slot it denotes)
-            cell :@@, first_cell :@@
+            scanned :@KernelLmx
             rows :@LowerText
-            # whether the declaration that is searched is one of a block that declares (an atom or the left of an assignment of `int: a b`), and whether the first one found was
-            block :int, first_block :int
             # how many Structures of the name that a TYPE head names the level last searched holds (Walk state_holder_name_to_ref_lmx level)
             named :int
             # the measure of the walk (a count of the searches of names, of the cells they read in the lists of the CODE and the DATA, of the cells the level search of a Structure reads): printed by the shadow per module
@@ -925,8 +935,8 @@ immutable:
             # it has the formal lm_f, and its answer
             fault_value :@@, fault_callee :@KernelLmx
             fault_holder :@KernelLmx, fault_answer :int
-            # the serial of the locals lm_q<serial>_<n> that take the values of the failures of that call, 0 where none was made, and how deep the search for the TYPE of a value has gone
-            fault_serial :size_t, fault_depth :int
+            # the serial of the locals lm_q<serial>_<n> that take the values of the failures of that call, 0 where none was made, and the methods through which the search for the TYPE of a value has gone
+            fault_serial :size_t, fault_visits :@FailureVisit
             # 1 where the statement just refused has a call that can fail inside a larger expression: it is written again, with the call in a statement of its own before it; the calls taken out so, each the cell
             # it stood in and the number of the local lm_v<n> that holds its value, and the number given last
             fault_inner :int
@@ -944,6 +954,7 @@ immutable:
             stand_in :@KernelLmx
             # the C of the running program where its methods are taken as written (kernel/splice.lm2 held): the text, its bytes, the table of its pieces and their number
             taken :@char
+            compared_text :@KernelLmx
             taken_size :size_t
             taken_table :@size_t
             taken_count :size_t

@@ -1,0 +1,18 @@
+# two lists that copy each other have no end: refused by name, and the look for them ends
+RingFirst:
+    return: int
+    go:
+        throws: copy(@(RingSecond\go\throws))
+        return: 1
+
+RingSecond:
+    return: int
+    go:
+        throws: copy(@(RingFirst\go\throws))
+        return: 2
+
+RefusedThrowsRing:
+    import: @layout
+    return: int
+    run:
+        return: RingFirst\go()

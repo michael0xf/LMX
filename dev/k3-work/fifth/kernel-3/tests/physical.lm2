@@ -532,6 +532,51 @@ PhysicalCheck:
                 return: result
             return: conversions()
     ---
+    large:
+        return: int
+        check:
+            # a large object (more than the size of a chunk) gets a chunk of its own at the head of the chain, and the open chunk
+            # stays the last one: a small object after it lands in that open chunk (fifth's arena, a6234d11c). A checkpoint and a
+            # rewind of a scratch arena free the large chunk again and leave the head as it was at their point.
+            canonical :@KernelArena Message\chunk_size\open(1024U)
+            if: canonical = 0
+                return: 200
+            arena :@KernelArena Message\canonical_chunk_size\open(canonical 1024U)
+            scratch :@KernelArena Message\canonical_chunk_size\open(canonical 1024U)
+            if: arena = 0 || scratch = 0
+                return: 201
+            small :@byte Arena\arena_count_alignment\allocate(arena 16U sys.alignof(@))
+            if: small = 0
+                return: 202
+            openchunk :@KernelChunk arena\last
+            large :@byte Arena\arena_count_alignment\allocate(arena 8192U sys.alignof(@))
+            if: large = 0 || arena\last != openchunk || arena\first = openchunk || Arena\arena_address\held_address(arena large) != 1
+                return: 203
+            used_before :size_t openchunk\used
+            small_after :@byte Arena\arena_count_alignment\allocate(arena 16U sys.alignof(@))
+            if: small_after = 0 || arena\last != openchunk || (cast: (size_t) small_after) < (cast: (size_t) openchunk\bytes) + used_before || (cast: (size_t) small_after) >= (cast: (size_t) openchunk\bytes) + openchunk\capacity
+                return: 204
+            first_before :@KernelChunk arena\first
+            point :@KernelLmx Checkpoint\scratch_arena\mark(scratch arena)
+            if: point = 0
+                return: 205
+            big :@byte Arena\arena_count_alignment\allocate(arena 8192U sys.alignof(@))
+            if: big = 0 || arena\first = first_before || Arena\arena_address\held_address(arena big) != 1
+                return: 206
+            if: Checkpoint\arena_point\revert(arena point) != 0
+                return: 207
+            if: arena\first != first_before || Arena\arena_address\held_address(arena big) != 0
+                return: 208
+            scratch_small :@byte Arena\arena_count_alignment\allocate(scratch 16U sys.alignof(@))
+            if: scratch_small = 0 || Arena\arena\mark(scratch) != 0
+                return: 209
+            first_scratch :@KernelChunk scratch\first
+            scratch_big :@byte Arena\arena_count_alignment\allocate(scratch 8192U sys.alignof(@))
+            if: scratch_big = 0 || scratch\first = first_scratch || Arena\arena_address\held_address(scratch scratch_big) != 1
+                return: 210
+            if: Arena\arena\rewind(scratch) != 0 || scratch\first != first_scratch || Arena\arena_address\held_address(scratch scratch_big) != 0
+                return: 211
+            return: 0
     order:
         return: int
         check:
@@ -604,6 +649,11 @@ PhysicalCheck:
         if: order_result != 0
             Platform\text_code\line("physical order: FAIL" order_result)
             return: order_result
+        large_result :int PhysicalCheck\large\check()
+        if: large_result != 0
+            Platform\text_code\line("physical large: FAIL" large_result)
+            return: large_result
+        Platform\text\line("physical large: PASS")
         arena :@KernelArena
         arena := Arena\chunk_size\create(65536U)
         if: arena = 0

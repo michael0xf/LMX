@@ -12,7 +12,9 @@ python3 -B tools/lmx_dev/entry.py status
 python3 -B tools/lmx_dev/entry.py serve
 ```
 
-Репозиторный [mcp.json](mcp.json) запускает `sh tools/lmx_dev/start.sh` из корня репозитория. В Windows нужен `sh.exe` из Git for Windows в `PATH`. Скрипт использует `LMX_DEV_PYTHON`, если он задан, затем ищет Python своей платформы в `.venv/lmx-dev`. Если окружение отсутствует, он запускает `python` в Windows и `python3` в Linux.
+Запись проекта стоит в корне репозитория: [.mcp.json](../../.mcp.json). По ней сессия Claude Code, открытая в корне checkout, сама получает сервер `lmx-dev`; приложение один раз спрашивает, доверять ли серверу проекта, и отвечает на это автор. Запись пользователя с тем же именем идёт раньше записи проекта. Чтобы работала запись проекта, свою убирают: `claude mcp remove lmx-dev -s local` там, где её заводили с `--scope local`, и `claude mcp remove lmx-dev -s user` там, где она общая для пользователя. Файл [mcp.json](mcp.json) в этой папке — точная копия: за ним сервер следит, чтобы сказать `stale`, и его берут клиенты с `--mcp-config`. Меняют оба вместе, это проверяет `tests/test_project_entry.py`.
+
+Запись запускает `sh tools/lmx_dev/start.sh` из корня репозитория. В Windows нужен `sh.exe` из Git for Windows в `PATH`. Скрипт использует `LMX_DEV_PYTHON`, если он задан, затем ищет Python своей платформы в `.venv/lmx-dev`. Если окружение отсутствует, он запускает `python` в Windows и `python3` в Linux.
 
 Для клиента без `sh` или с другим рабочим каталогом команда `mcp-config` выдаёт JSON с абсолютными путями. В Windows выполните `python -B tools/lmx_dev/entry.py mcp-config`. Для прямого запуска сервера в Windows также доступен `tools\lmx_dev\start.bat`.
 

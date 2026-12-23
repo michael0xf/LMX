@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "lmx-dev": {
+      "type": "stdio",
+      "command": "sh",
+      "args": ["tools/lmx_dev/start.sh"]
+    }
+  }
+}

@@ -1,15 +1,13 @@
-"""The graph tools of the service: catalogue_build, query_catalogue, graph_diff.
+"""The graph tools of the service: catalogue_build and query_catalogue.
 
-The first two stand on the kernel's own graph (catalogue.py): the producer reads a file and prints its rows, the service
-stores and queries them. What needs the walk of an entry is not there yet and says so; graph_diff is the next slice.
+They stand on the kernel's own graph (catalogue.py): the producer reads a file and prints its rows, the service
+stores and queries them. What needs the walk of an entry is not there yet and says so.
 """
 from __future__ import annotations
 
 from pathlib import Path
 
 from . import catalogue
-
-NEXT_SLICE = "unavailable: graph_diff over the catalogue's rows is not written yet"
 
 
 class GraphTools:
@@ -40,6 +38,3 @@ class GraphTools:
     def query_catalogue(self, query="", parameters=None, sql="", offset=0, limit=100, timeout_ms=1000,
                         tree_root="lmx-dev/kernel-3") -> dict:
         return self._answer("query_catalogue", lambda: catalogue.query(self.root, query, parameters, sql, offset, limit, timeout_ms))
-
-    def graph_diff(self, *arguments) -> dict:
-        return {"operation": "graph_diff", "execution": "unavailable", "result": "notRun", "message": NEXT_SLICE}

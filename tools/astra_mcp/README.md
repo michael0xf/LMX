@@ -67,7 +67,7 @@ python3 -E -s -S -B -X utf8 /absolute/path/LMX/tools/astra_mcp/entry.py
 Баннеров и служебного текста в stdout нет; диагностика и перехваченный stderr worker
 идут в stderr. Максимальный входной объект — 8 MiB, одновременно допускается 16 вызовов.
 
-`tools/list` объявляет девять существующих инструментов с прежними параметрами:
+`tools/list` объявляет восемь существующих инструментов с прежними параметрами:
 
 | Инструмент | Маршрут |
 | --- | --- |
@@ -78,7 +78,6 @@ python3 -E -s -S -B -X utf8 /absolute/path/LMX/tools/astra_mcp/entry.py
 | `catalogue_build` | `graph` → `catalogue_build` |
 | `query_catalogue` | `query` → `query_catalogue` |
 | `check_doc_examples` | LMX-блоки Markdown / исходники → текущий JS |
-| `graph_diff` | `graph` → `graph_diff` |
 | `service_status` | `status` → `Runner.status` |
 
 `bootstrap` выполняется только по явному вызову этого инструмента. Адаптер не открывает

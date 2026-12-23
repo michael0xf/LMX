@@ -114,13 +114,12 @@ class CheckRoutesTest(unittest.TestCase):
         declared = asyncio.run(server_state.declared_tools(facade))
         self.assertEqual([tool["name"] for tool in declared], [
             "catalogue_build", "check_doc_examples", "check_docs_edit", "check_file", "get_spec_rule",
-            "graph_diff", "query_catalogue", "service_status"])
+            "query_catalogue", "service_status"])
         by_name = {tool["name"]: tool["parameters"] for tool in declared}
         self.assertEqual(by_name["check_file"], ["closure", "entry", "file", "phase"])
         self.assertEqual(by_name["check_doc_examples"], ["files", "limit", "offset"])
         self.assertEqual(by_name["catalogue_build"], ["entry", "limit", "offset", "phase", "scope", "tree_root"])
         self.assertEqual(by_name["query_catalogue"], ["limit", "offset", "parameters", "query", "sql", "timeout_ms", "tree_root"])
-        self.assertEqual(by_name["graph_diff"], ["files", "limit", "offset", "revA", "revB"])
         self.assertEqual(by_name["get_spec_rule"], ["include_history", "max_chars", "topic"])
         self.assertEqual(by_name["check_docs_edit"], ["budget", "files", "limit", "offset", "report_id"])
         self.assertEqual(by_name["service_status"], [])

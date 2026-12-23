@@ -23,7 +23,7 @@ async def verify(root: Path, rules: list[str]) -> dict:
     async with Client(root) as client:
         tools = {tool["name"] for tool in await client.list_tools()}
         assert tools == {"get_spec_rule", "check_file", "service_status", "check_docs_edit",
-                         "catalogue_build", "query_catalogue", "check_doc_examples", "graph_diff"}, tools
+                         "catalogue_build", "query_catalogue", "check_doc_examples"}, tools
         status = await client.call_tool("service_status", {})
         for name in chosen:
             # Verifying the catalogue also verifies deliberately historical

@@ -1,4 +1,4 @@
-"""Transport declarations and argument routing for the existing nine backend tools.
+"""Transport declarations and argument routing for the existing eight backend tools.
 
 The worker owns all source checks, parser selection, locks, permissions and
 receipts. These declarations intentionally contain no language semantics.
@@ -59,10 +59,6 @@ TOOLS = [
          "independent of lmx-dev/old. Report source structure, spelling errors and unsupported forms separately. "
          "Nearby negative-example prose is marked for review, not hidden. No execution or semantic proof.",
          {"files": deepcopy(FILES), **PAGE}, ["files"]),
-    tool("graph_diff", "Compare source graphs from two Git revisions through the existing backend, without "
-         "checkout or program execution. Uses its parser and shared lock; source hashes and diagnostics are retained.",
-         {"revA": field("string", required=True), "revB": field("string", required=True),
-          "files": deepcopy(FILES), **PAGE}, ["revA", "revB", "files"]),
     tool("service_status", "Read the real backend coverage, compiler window, locks and worker identity. "
          "Adds the shared stdlib transport identity and its freshness. Does not open a compiler "
          "window, run a parser/build or claim this adapter is a language reference.", {}),
@@ -115,6 +111,5 @@ def route(name, values):
         return "run", {"operation": "check:" + values["phase"], "file": values["file"],
                        "closure": values["closure"], "entry": values["entry"]}
     order = {"catalogue_build": ("scope", "phase", "entry", "offset", "limit", "tree_root"),
-             "check_doc_examples": ("files", "offset", "limit"),
-             "graph_diff": ("revA", "revB", "files", "offset", "limit")}
+             "check_doc_examples": ("files", "offset", "limit")}
     return "graph", {"name": name, "arguments": [values[key] for key in order[name]]}

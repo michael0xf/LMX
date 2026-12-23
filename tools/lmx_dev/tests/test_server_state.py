@@ -130,7 +130,7 @@ class ServerIdentity(unittest.IsolatedAsyncioTestCase):
             tools = await client.list_tools()
             before = await client.call_tool("service_status", {})
             self.assertFalse(before["server"]["stale"])
-            self.assertEqual(len(before["server"]["tools"]), 8)
+            self.assertEqual(len(before["server"]["tools"]), 7)
             declared = {row["name"]: row for row in before["server"]["tools"]}
             for tool in tools:
                 self.assertEqual(declared[tool["name"]]["descriptionSha256"],

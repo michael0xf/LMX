@@ -7,7 +7,9 @@ printed in build/lmx_dev/catalogue/catalogue.sqlite and answers from those rows,
 
 What a row is true of: the clean graph of one file. It keeps no line or column (a `diag` row does: the Reader names them
 for a refusal). The walk's facts (what a use resolves to, what a method calls) belong to an entry and are not rows yet, so
-`definition` answers what is declared under a name and `references` the atoms that spell it, each row with resolved=false.
+`definition` answers what declares a name and `references` the other places that spell it, each row with resolved=false.
+The graph does not mark CODE from DATA: a block that holds a declaration or a `return` declares for sure; a block without
+one may be a call, and its row comes last in its file and says so.
 """
 from __future__ import annotations
 
@@ -28,7 +30,10 @@ SUFFIXES = (".lm2", ".lm3", ".lmx")
 BATCH = 100
 TIMEOUT = 600.0
 NEEDS_WALK = "needs the walk of an entry: its facts are not rows of the catalogue yet"
-DECLARING = ("record", "declaration", "frame")
+DECLARING = ("record", "declaration")  # `name :TYPE` declares wherever it stands; a `frame` (`name:`) only by its place
+OPERANDS = ("if", "while", "return")  # heads whose own list is an expression, not statements; so is an operator's
+STATEMENTS = ("return", "if", "while", "else")  # no argument of a call is one of these: what holds one is a body
+UNSURE = "a call or a declaration: the graph alone does not tell"
 FORMAT = 1  # the number of the tables below (PRAGMA user_version): change it with them
 
 SCHEMA = """
@@ -77,16 +82,13 @@ def connect(root: Path, write: bool = True) -> sqlite3.Connection:
     return connection
 
 
-def sources(root: Path, scope, tree_root: str) -> tuple[list[Path], list[Path]]:
-    """The files of a scope and the folders it names. A name is taken from the project, else from the tree."""
+def sources(root: Path, scope) -> tuple[list[Path], list[Path]]:
+    """The files of a scope and the folders it names. A name is a path from the root of the repository."""
     files, folders = set(), []
     for item in [scope] if isinstance(scope, str) else list(scope or []):
-        for base in (root, root / tree_root):
-            found = (base / item).resolve()
-            if found.exists():
-                break
+        found = (root / item).resolve()
         if not found.exists() or not found.is_relative_to(root):
-            raise ValueError(f"not a file or folder of the project: {item}")
+            raise ValueError(f"not a file or folder of the repository (a path from its root): {item}")
         if found.is_dir():
             folders.append(found)
             files.update(path for path in found.rglob("*") if path.suffix.lower() in SUFFIXES and path.is_file())
@@ -138,7 +140,7 @@ def parse(text: str, count: int) -> list[dict]:
 def build(root: Path, scope, tree_root: str, runner=subprocess.run, config: Path | None = None) -> dict:
     """Read what changed of the scope and store its rows. Rows of another producer are removed: two are never answered."""
     started = time.monotonic()
-    files, folders = sources(root, scope, tree_root)
+    files, folders = sources(root, scope)
     made = product()
     state = native_syntax.ensure(root, runner, made)
     if state["state"] != "fresh":
@@ -216,11 +218,8 @@ def _named(query: str, parameters: dict) -> tuple[str, list]:
         return ("SELECT f.path, d.line, d.col, d.message FROM diag d JOIN file f ON f.id = d.file WHERE " + " AND ".join(where)
                 + " ORDER BY f.path, d.line", values)
     join = ""
-    if query == "definition":
-        where += ["n.name = ?", f"n.kind IN ({','.join('?' * len(DECLARING))})"]
-        values += [parameters["name"], *DECLARING]
-    elif query == "references":
-        where += ["n.name = ?", "n.kind = 'atom'"]
+    if query in ("definition", "references"):
+        where += ["n.name = ?", "n.kind IN ('record', 'declaration', 'frame', 'atom')"]
         values += [parameters["name"]]
     else:
         where.append("n.name = ?")
@@ -233,8 +232,61 @@ def _named(query: str, parameters: dict) -> tuple[str, list]:
             join += " JOIN node s ON s.file = n.file AND s.parent = n.parent AND s.idx = n.idx - 1"
             where.append("s.name = ?")
             values.append(parameters["prevSiblingHead"])
-    return (f"SELECT f.path, n.file, n.id, n.kind, n.name, n.type, n.value FROM node n JOIN file f ON f.id = n.file{join} WHERE "
+    return (f"SELECT f.path, n.file, n.id, n.kind, n.name, n.type, n.value, n.parent FROM node n JOIN file f ON f.id = n.file{join} WHERE "
             + " AND ".join(where) + " ORDER BY f.path, n.id", values)
+
+
+def _holds_declaration(connection, file: int, node: int) -> bool:
+    """A declaration or a statement somewhere under this cell: the arguments of a call hold neither, so it is a body."""
+    below = [node]
+    while below:
+        at = below.pop()
+        for key, kind, name in connection.execute("SELECT id, kind, name FROM node WHERE file = ? AND parent = ?", (file, at)):
+            if kind in DECLARING or (kind == "frame" and name in STATEMENTS):
+                return True
+            below.append(key)
+    return False
+
+
+def _is_expression(connection, file: int, parent: int, index: int) -> bool:
+    """Whether what stands at `index` of the cell `parent` is inside an expression and not a member of a list of statements.
+    A `group` is the body of an `if` or a `while`, after its condition; anywhere else it is parentheses."""
+    if not parent:
+        return False
+    kind, head, above, at = connection.execute("SELECT kind, name, parent, idx FROM node WHERE file = ? AND id = ?",
+                                               (file, parent)).fetchone()
+    if kind == "group":
+        holder = connection.execute("SELECT kind, name FROM node WHERE file = ? AND id = ?", (file, above)).fetchone()
+        return not (holder and holder[0] == "frame" and holder[1] in ("if", "while") and at > 0)
+    if kind != "frame":
+        return True  # the value of a declaration or an index
+    if head in ("if", "while"):
+        return index == 0  # the condition; what follows it is the body
+    return head in OPERANDS or not any(one.isalnum() or one == "_" for one in head)
+
+
+def place(connection, file: int, node: int, kind: str, parent: int) -> str:
+    """What a row that spells a name is: "declares", "unsure" or "spells"."""
+    if kind in DECLARING:
+        return "declares"
+    if kind == "atom":
+        return "spells"
+    index = connection.execute("SELECT idx FROM node WHERE file = ? AND id = ?", (file, node)).fetchone()[0]
+    if _is_expression(connection, file, parent, index):
+        return "spells"  # a step of a path, an operand, a condition, a returned value, the value of a declaration
+    return "declares" if _holds_declaration(connection, file, node) else "unsure"
+
+
+def chosen(connection, query: str, rows: list) -> list:
+    """The rows of `definition` or `references` with their place; a file's unsure declarations after its sure ones, each
+    group in the order of the source."""
+    kept = []
+    for row in rows:
+        path, file, node, kind, _, _, _, parent = row
+        what = place(connection, file, node, kind, parent)
+        if (what == "spells") == (query == "references"):
+            kept.append((path, what == "unsure", node, row[:7], what))
+    return [(row, what) for *_, row, what in sorted(kept)]
 
 
 WORDS = {"definition": "declared under this name", "references": "atoms that spell this name",
@@ -279,9 +331,13 @@ def query(root: Path, name: str, parameters: dict | None, sql: str, offset: int,
             items = [dict(zip(columns, row)) for row in rows[:limit]]
         else:
             text, values = _named(name, dict(parameters or {}))
-            rows = connection.execute(text + " LIMIT ? OFFSET ?", [producer, *values, limit + 1, offset]).fetchall()
+            if name in ("definition", "references"):
+                rows = chosen(connection, name, connection.execute(text, [producer, *values]).fetchall())[offset:offset + limit + 1]
+            else:
+                rows = [(row[:7], "") for row in
+                        connection.execute(text + " LIMIT ? OFFSET ?", [producer, *values, limit + 1, offset]).fetchall()]
             items, cache = [], {}
-            for row in rows[:limit]:
+            for row, what in rows[:limit]:
                 if name == "diagnostics":
                     items.append(dict(zip(("file", "line", "column", "message"), row)))
                     continue
@@ -290,6 +346,8 @@ def query(root: Path, name: str, parameters: dict | None, sql: str, offset: int,
                 item = {"file": file, "path": path, "places": places, "kind": kind, "name": cell, "type": type_, "value": value}
                 if name in ("definition", "references"):
                     item["resolved"] = False  # by the graph alone: which use means which declaration needs the walk
+                if what == "unsure":
+                    item["unsure"] = UNSURE
                 items.append(item)
     except sqlite3.DatabaseError as error:
         return {"execution": "completed", "result": "refused", "message": str(error)}

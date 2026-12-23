@@ -131,17 +131,16 @@ class ProtocolTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.messages[-1]["result"]["structuredContent"]["message"], "existing backend refusal")
         self.assertTrue(self.messages[-1]["result"]["isError"])
 
-    async def test_actual_tool_schema_defaults_and_all_nine_routes(self):
+    async def test_actual_tool_schema_defaults_and_all_eight_routes(self):
         self.ready()
         self.server.accept({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
         tools = self.messages[-1]["result"]["tools"]
-        self.assertEqual(len(tools), 9)
+        self.assertEqual(len(tools), 8)
         self.assertEqual({item["name"] for item in tools}, set(BY_NAME))
         cases = {"get_spec_rule": {"topic": "types.admission"}, "service_status": {},
                  "check_file": {"file": "probe.lm2"}, "bootstrap": {}, "check_docs_edit": {},
                  "catalogue_build": {"scope": ["probe.lm2"]}, "query_catalogue": {},
-                 "check_doc_examples": {"files": ["README.md"]},
-                 "graph_diff": {"revA": "A", "revB": "B", "files": ["probe.lm2"]}}
+                 "check_doc_examples": {"files": ["README.md"]}}
         for index, (name, supplied) in enumerate(cases.items(), 3):
             expected = route(name, arguments(name, supplied))
             self.call(name, supplied, index)

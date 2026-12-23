@@ -167,15 +167,6 @@ def create_server(runner) -> FastMCP:
         return await graph_operation("check_doc_examples", files, offset, limit)
 
     @mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
-    async def graph_diff(revA: str, revB: str, files: list[str], offset: int = 0, limit: int = 100) -> dict:
-        """Compare parsed source graphs from two Git revisions without checkout or program execution.
-
-        Reports added, removed and moved nodes and changed leaves, including changed parents.
-        Not written yet over the catalogue's rows: answers unavailable.
-        """
-        return await graph_operation("graph_diff", revA, revB, files, offset, limit)
-
-    @mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
     async def service_status() -> dict:
         """Show coverage, locks and the identity of this running server against current source files.
 

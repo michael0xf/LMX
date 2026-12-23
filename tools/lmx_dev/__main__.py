@@ -48,11 +48,7 @@ def main() -> int:
     query.add_argument("--tree-root", default="lmx-dev/kernel-3")
     examples = sub.add_parser("check-doc-examples", aliases=["check_doc_examples"], help="Parse Markdown code fences")
     examples.add_argument("files", nargs="+")
-    difference = sub.add_parser("graph-diff", aliases=["graph_diff"], help="Compare graphs from two Git revisions")
-    difference.add_argument("revA")
-    difference.add_argument("revB")
-    difference.add_argument("files", nargs="+")
-    for command in (docs, catalogue, query, examples, difference):
+    for command in (docs, catalogue, query, examples):
         command.add_argument("--offset", type=int, default=0)
         command.add_argument("--limit", type=int, default=100)
     args = parser.parse_args()
@@ -84,19 +80,17 @@ def main() -> int:
             # of lmx-dev/js-parser is the highlighter of the site and answers nothing here.
             from .doc_examples import check as check_examples
             result = check_examples(root, args.files, args.offset, args.limit)
-        elif args.command in {"catalogue-build", "query-catalogue", "graph-diff"}:
+        elif args.command in {"catalogue-build", "query-catalogue"}:
             from .graph_tools import GraphTools
             graph = GraphTools(root, config)
             if args.command == "catalogue-build":
                 result = graph.catalogue_build(args.scope, args.phase, args.entry, args.offset, args.limit, args.tree_root)
-            elif args.command == "query-catalogue":
+            else:
                 parameters = json.loads(args.parameters)
                 if not isinstance(parameters, dict):
                     raise ValueError("Named query parameters must be a JSON object")
                 result = graph.query_catalogue(args.query, parameters, args.sql, args.offset,
                                                args.limit, args.timeout_ms, args.tree_root)
-            else:
-                result = graph.graph_diff(args.revA, args.revB, args.files, args.offset, args.limit)
         elif args.command == "rebuild-syntax":
             from .native_syntax import rebuild
             result = rebuild(runner.root)

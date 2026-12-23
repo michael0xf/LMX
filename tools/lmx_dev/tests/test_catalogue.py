@@ -87,6 +87,35 @@ class CatalogueCase(unittest.TestCase):
         self.assertEqual(spelled["answers"], "atoms that spell this name")
         self.assertEqual([(i["path"], i["resolved"]) for i in spelled["items"]], [(["A", "return", "x"], False)])
 
+    def test_definition_is_only_what_declares_the_name_in_the_order_of_the_source(self):
+        # M: ( outcome \\ f: 1 ; f: 2 ; v :int (f: ; (f:)) ; f: (a :int) ; if: f: (f: (if:)) ; f: (return:) )
+        tree = ("frame", "M", [("frame", "\\\\", [("atom", "outcome", []), ("frame", "f", [("literal", "1", [])])]),
+                              ("frame", "f", [("literal", "2", [])]),
+                              ("declaration", "v", [("frame", "f", []), ("group", "", [("frame", "f", [])])]),
+                              ("frame", "f", [("record", "a", [])]),
+                              ("frame", "if", [("frame", "f", []), ("group", "", [("frame", "f", [("frame", "if", [])])])]),
+                              ("frame", "f", [("frame", "return", [])])])
+        cells = []
+        def walk(cell, parent, index):
+            number = len(cells) + 1  # the order of the source
+            cells.append((number, parent, index, cell[0], number, 0, cell[1], "", ""))
+            for at, below in enumerate(cell[2]):
+                walk(below, number, at)
+        walk(tree, 0, 0)
+        with mock.patch(f"{__name__}.CELLS", cells):
+            self.build("src/a.lm2")
+        declared = self.query("definition", {"name": "f"})["items"]
+        self.assertEqual([(i["places"], "unsure" in i) for i in declared], [([0, 3], False), ([0, 4, 1, 0], False), ([0, 5], False), ([0, 1], True)])
+        self.assertEqual([i["places"] for i in self.query("references", {"name": "f"})["items"]], [[0, 0, 1], [0, 2, 0], [0, 2, 1, 0], [0, 4, 0]])
+        page = self.query("definition", {"name": "f"}, limit=2)
+        self.assertEqual((len(page["items"]), page["nextOffset"]), (2, 2))
+        self.assertIn("unsure", self.query("definition", {"name": "f"}, offset=3)["items"][0])
+
+    def test_a_scope_is_a_path_from_the_root(self):
+        self.write("tree/kernel/c.lm2", "C:\n")
+        self.assertRaises(ValueError, catalogue.build, self.root, "kernel", "tree", runner=self.producer)
+        self.assertEqual(self.build("tree/kernel")["files"], 1)
+
     def test_forms_by_the_heads_around_and_an_escaped_name(self):
         self.build("src/a.lm2")
         self.assertEqual(len(self.query("forms", {"head": "return", "parentHead": "A", "prevSiblingHead": "x"})["items"]), 1)
@@ -131,7 +160,6 @@ class CatalogueCase(unittest.TestCase):
         tools = GraphTools(self.root)
         self.assertEqual(tools.query_catalogue("definition", {"name": "x"})["execution"], "unavailable")
         self.assertEqual(tools.catalogue_build("src", phase="static")["message"], catalogue.NEEDS_WALK)
-        self.assertEqual(tools.graph_diff("a", "b", [])["execution"], "unavailable")
         self.build("src/a.lm2")
         self.assertIn("C names", tools.query_catalogue("symbol", {"cName": "x"})["message"])
         for wrong in (tools.query_catalogue("ledger"), tools.query_catalogue("definition"), tools.query_catalogue(),

@@ -114,3 +114,9 @@ rewritten in the shape of tests/holder_field.lm2.
 with 11 (the two sentences above); the only-declared one not run yet. So with 4 or 1 kernel declarations of the name
 the product still gave the right value, and with 197 the translation is refused. Whether the kernel's own C differed
 in the three that passed was not compared; with the mend in, it no longer matters.
+
+**The AFTER** (haiku, the tree and tool of j150 with speed's mend; not run by me): all six programs translate, build
+and give 7: `Plain`, `LowerText`, `NeedTable`, `WriterForm`, `KernelLmx`, and the one that only declares `KernelLmx`.
+Outside the program's own functions the C differs from the control's in 4 lines (6 for the only-declared one): the
+lines of the text and of the owner's index, which follow the program's own text. **The ruling is proved by a run:
+before, a root Structure named `KernelLmx` was refused with 11; after, it is the program's own Structure.**

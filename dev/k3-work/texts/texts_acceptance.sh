@@ -23,6 +23,7 @@ cp -R "$GEN/sources" "$WORK/checkout/lmx-dev/kernel-3" || exit 2
 ln -s "$ROOT/tests" "$WORK/checkout/tests" || exit 2
 ln -s "$ROOT/html" "$WORK/checkout/html" || exit 2
 ln -s "$ROOT/docs" "$WORK/checkout/docs" || exit 2
+ln -s "$ROOT/third_party" "$WORK/checkout/third_party" || exit 2
 # timeout: the alarm lives through exec; a case that runs past it ends by SIGALRM, exit 142 where Linux says 124
 printf '#!/bin/sh\nexec perl -e '"'"'alarm shift; exec @ARGV or exit 127'"'"' "$@"\n' > "$WORK/bin/timeout"
 printf '#!/bin/sh\nexec shasum -a 256 "$@"\n' > "$WORK/bin/sha256sum"

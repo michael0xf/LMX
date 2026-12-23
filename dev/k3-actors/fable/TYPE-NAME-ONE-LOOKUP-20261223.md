@@ -62,3 +62,38 @@ sources and the cases do today; nothing here depends on it, and both ways stay e
 - For the question left beside: a list of the DATA declarations in the kernel's sources and the tests whose TYPE name
   is declared after them (finder).
 Not simple: the lookup in `owed` itself.
+
+## The question beside, after finder's list (`dev/k3-work/finder/FORWARD-REFERENCE.md`, 9f44674e5; read, nothing run)
+
+**What the kernel's own text does** (99 files joined in the byte order of their names, tool.lm2:134-150):
+- 39 files write `import: @layout` BEFORE `layout:` is declared, only because `layout.lm2` stands in the middle of
+  the alphabet; about 1695 names of its records are used through those imports.
+- 16 fields inside the `layout:` registry name a C record declared further down in it (`arena :@KernelArena` at
+  :112, the record at :180; `OperationList`, `LowerText`, `WalkState` …).
+- The other 25 of the script are false alarms: locals in code, and heads of paths (`L1Headers\cells\nth(…)`).
+- In the tests, each a text of its own: none.
+
+**What the text says** (the author's and the book's; finder found no sentence that permits a forward name):
+the author, 29 Nov: «чистый граф позволяет непосредственные ссылки-атомы только по лексическому дереву назад и
+вверх. То есть этим не парсер занимается, а транслятор- интерпретатор. Но проверяет»; the book :853 «A method
+described earlier in DATA can use a later sibling after that DATA has been completed before the method's
+execution. This does not permit an earlier direct DATA atom to refer forward to a declaration not yet visible»;
+:856 «An unresolved word does not retroactively become a reference because a matching declaration later appears».
+
+**My reading (D).** Two kinds. What a method uses (its signature, its locals, its calls) is read once the DATA
+around it is complete, and may be a later sibling: the 228 locals and every input are of this kind. What is bound
+while DATA is being built, in order, may not look forward: a direct atom, and the value record the Builder's `owed`
+makes for a DATA field `p :@Model 0`. By the letter `import: @layout` written before `layout:` is such an atom too.
+**So the kernel is more lenient than the rule in two places, and neither gives a wrong product today:** the
+translator does not CHECK «назад и вверх» («Но проверяет» is owed), and `owed` binds a DATA field to a Model
+written after it.
+
+**Decision: nothing of the kernel changes now.** The rule is not in question, so nothing is asked of the author; but
+the mend touches the kernel's own 39 files and its registry, so by his word of 20 Dec it is told to him and not
+hurried. When it is taken, in this order: (1) the kernel's text in the order of dependence, the registry first, as
+`src/` has it by components, so that the 39 become backward; finder's script on that order should then give 16;
+(2) the 16: the records put in order, and a pair that points both ways written by a path from the registry, the
+book's own way (:856 «An explicit path starting from an already available object can reach a later field of that
+object»); (3) only then the translator's check and `owed` not binding a DATA field forward, with speed's case 3
+restated. Simple parts: finder's script on another order; the reordering of the registry (mechanical, the C byte
+for byte apart from order).

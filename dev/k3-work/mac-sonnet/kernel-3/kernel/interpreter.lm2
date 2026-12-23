@@ -897,12 +897,14 @@ immutable:
                 if: value\state = Static\states\none
                     return: Interpreter\state_rule_to_int\refuse(state "the call of a method whose group describes no result gives no value")
                 if: Interpreter\state_type_to_int\pointered(state type) != 0
-                    if: Interpreter\state_type_type_to_int\passes(state type value\type) = 0 && (value\type != 0 || value\magnitude != 0ULL)
+                    # a pointer of the TYPE of the place, or a number as an address candidate (LMX_semantics 11.3): a dereference checks what it is used for
+                    if: value\floating != 0 || (Interpreter\state_type_to_int\pointered(state value\type) != 0 && Interpreter\state_type_type_to_int\passes(state type value\type) = 0 && value\magnitude != 0ULL)
                         return: Interpreter\state_rule_to_int\refuse(state "a pointer place takes a pointer of its TYPE or 0")
                     address :uintptr_t (cast: (uintptr_t) value\magnitude)
                     Memory\destination_source_count\copy(record, (cast: (@byte) @address), sizeof(@))
                     return: Interpreter\flows\next
-                if: Interpreter\state_type_to_int\pointered(state value\type) != 0 || Static\arena_type_to_int\scalar(arena type) = 0
+                # an integer place takes the address of a pointer as its number, as the compiled program casts it
+                if: Static\arena_type_to_int\scalar(arena type) = 0 || (Interpreter\state_type_to_int\pointered(state value\type) != 0 && Interpreter\state_type_to_int\floating(state type) != 0)
                     return: Interpreter\state_rule_to_int\refuse(state "a write into a place of this TYPE is not interpreted yet")
                 if: Interpreter\state_type_to_int\floating(state type) != 0
                     if: Interpreter\state_value_type_to_int\placed(state value type) = 0
@@ -1099,11 +1101,11 @@ immutable:
                 if: type = 0
                     return: 0
                 if: Interpreter\state_type_to_int\pointered(state type) != 0
-                    if: Interpreter\state_type_type_to_int\passes(state type value\type) = 0 && (value\type != 0 || value\magnitude != 0ULL)
+                    if: value\floating != 0 || (Interpreter\state_type_to_int\pointered(state value\type) != 0 && Interpreter\state_type_type_to_int\passes(state type value\type) = 0 && value\magnitude != 0ULL)
                         return: 0
                     address :uintptr_t (cast: (uintptr_t) value\magnitude)
                     return: Records\arena_description_source\write(arena type @address)
-                if: Interpreter\state_type_to_int\pointered(state value\type) != 0 || Static\arena_type_to_int\scalar(arena type) = 0
+                if: Static\arena_type_to_int\scalar(arena type) = 0 || (Interpreter\state_type_to_int\pointered(state value\type) != 0 && Interpreter\state_type_to_int\floating(state type) != 0)
                     return: 0
                 if: Interpreter\state_type_to_int\floating(state type) != 0
                     if: Interpreter\state_value_type_to_int\placed(state value type) = 0
@@ -1965,10 +1967,26 @@ immutable:
                         if: built != Interpreter\flows\next
                             return: built
                         return: Interpreter\state_destination_source_to_int\assigned(state record state\target)
-                    source :@byte Interpreter\state_slot_to_ref_byte\arrayed(state cells + 1U)
-                    if: source = 0 || Printer\arena_name_word\equals(arena word ":=") = 0
+                    if: Printer\arena_name_word\equals(arena word ":=") = 0
                         return: Interpreter\state_rule_to_int\refuse(state "an assignment to an Array of this form is not interpreted yet")
-                    return: Interpreter\state_destination_source_to_int\assigned(state record source)
+                    source :@byte Interpreter\state_slot_to_ref_byte\arrayed(state cells + 1U)
+                    if: source != 0
+                        return: Interpreter\state_destination_source_to_int\assigned(state record source)
+                    # one value: it fills every element that exists
+                    valued :int Interpreter\state_slot_to_int\computed(state cells + 1U)
+                    if: valued != Interpreter\flows\next
+                        return: valued
+                    items :@KernelLmx (cast: (@KernelLmx) record)
+                    each :@KernelLmx Interpreter\state_type_to_ref_lmx\element(state of_record)
+                    base :@byte (cast: (@byte) items\storage)
+                    width :size_t Types\item\bytes(each)
+                    i :size_t 0U
+                    while: i < length(items)
+                        put :int Interpreter\state_type_record_value_to_int\stored(state each base + i * width state\answer)
+                        if: put != Interpreter\flows\next
+                            return: put
+                        i := i + 1U
+                    return: Interpreter\flows\next
                 if: named != 0 && Printer\arena_name_word\equals(arena word ":=") = 0
                     ready :int Interpreter\state_from_found_to_int\needed(state state\frame named)
                     if: ready != Interpreter\flows\next
@@ -2429,7 +2447,8 @@ immutable:
                         held := Interpreter\frame_slot_name_to_ref_ref\declared(same slot arena name)
                     if: held = 0
                         if: Printer\arena_place\field(arena slot) = Printer\field\atom
-                            return: Interpreter\state_rule_to_int\refuse(state "an input with no value is not interpreted yet")
+                            # left out and declared with no value: the place holds none, and a read of it is refused
+                            return: Interpreter\state_slot_type_name_to_int\bare(state slot kind name)
                         # `name := value` in the block: computed at the call, as the value of a declaration with an expression is
                         if: kind = 0
                             return: Interpreter\state_rule_to_int\refuse(state "a place of this TYPE is not interpreted yet")
@@ -2493,7 +2512,7 @@ immutable:
                                 return: ready
                             source := (cast: (@byte) active@)
                     if: source = 0
-                        return: Interpreter\state_rule_to_int\refuse(state "an input with no value is not interpreted yet")
+                        return: Interpreter\state_slot_type_name_to_int\bare(state slot type name)
                     read :int Interpreter\state_record_value_to_int\loaded(state source answer)
                     if: read != Interpreter\flows\next
                         return: read
@@ -2531,7 +2550,7 @@ immutable:
                         ---
                     else:
                         if: length(holder) = 2U
-                            return: Interpreter\state_rule_to_int\refuse(state "an input with no value is not interpreted yet")
+                            return: Interpreter\state_slot_type_name_to_int\bare(state slot kind label)
                         waits := 1
                         given\state := Static\states\known
                         given\negative := 0

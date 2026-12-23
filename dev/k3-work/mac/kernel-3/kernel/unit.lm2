@@ -1315,6 +1315,10 @@ immutable:
                 if: field = Printer\field\comment || field = Printer\field\skip
                     return: 0
                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                # a block of a modifier that holds no method (`context: x :int`) is DATA of its holder: left out of it, a module of nothing else printed no DATA at all, its method was written
+                # `(void)` and the call passed the input (LMX_semantics 17.3.2)
+                if: field = Printer\field\frame && name != 0 && Modifiers\arena_name_to_int\modifier(arena name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0
+                    return: 1
                 if: field = Printer\field\frame && name != 0 && Unit\state_slot_to_int\member(state slot) != 0
                     return: 0
                 return: 1
@@ -1631,6 +1635,17 @@ immutable:
                 outcome :int Walk\state_slot_indent_text_to_int\cells(state slot 4U body_text)
                 if: outcome = 0
                     outcome := prologued
+                # a method with a result whose body does not end in `return` ends without a value
+                if: outcome = 0 && state\group != 0 && state\method != 0 && state\method\parent = state\group
+                    stepped_end :int state\stepped
+                    owed :@KernelLmx Walk\state_group_to_ref_lmx\result(state state\group)
+                    state\stepped := stepped_end
+                    ended :@KernelLmx (cast: (@KernelLmx) slot@)
+                    final_word :@KernelLmx 0
+                    if: length(ended) != 0U
+                        final_word := Names\arena_slot\lookup(arena (cast: (@@) ended\storage) + (length(ended) - 1U))
+                    if: owed != 0 && (final_word = 0 || Printer\arena_name_word\equals(arena final_word "return") = 0)
+                        outcome := Walk\state_type_indent_text_to_int\returned(state owed 4U body_text)
                 if: state\heads != 0
                     LowerOut\text_bytes_count_to_int\add(made state\heads\bytes state\heads\used)
                     LowerOut\text_to_int\release(state\heads)

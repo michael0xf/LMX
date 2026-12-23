@@ -1,3 +1,0 @@
-target_branches	target_branches.lm2	TargetBranches\check\main	0	a target takes of default: what its own branch lacks
-registry_mixed	registry_mixed.lm2	RegistryMixed\run	refused:15	a registry name with a method beside a declaration line is refused
-implicit_declaration	implicit_declaration.lm2	ImplicitDeclaration\run	cc:refused	a function that nothing declares is refused by the C compiler

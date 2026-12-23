@@ -1,0 +1,69 @@
+include: "<stddef.h>"
+
+# tests/lexical_path.lm2: a leading backslash selects the lexical scope above the running method (html/LMX_semantics.en.md :2179: «A leading `\` selects the lexical scope above the running method: `\field`. It
+# remains the same throughout the call, including nested control bodies»): `\x` reads and writes the field x of that Structure of the graph (:2183: «An explicit path `\field := value` changes the selected graph
+# place under the operation's contract. Filling or changing an ordinary local frame does not publish it into the graph»). The values of `reads` are those of the book's example (:1295)
+Area:
+    seen :int 0
+    count :int 3
+    reads :int 0
+    d:
+        v :int 7
+    return: int
+    read:
+        return: \count
+    write:
+        \seen := 9
+    through:
+        Area\write()
+    nested:
+        at :int 0
+        while: at < 3
+            if: at = 1
+                \count += 10
+            at := at + 1
+        return: \count
+    local:
+        count += 1
+        \count := \count + 1
+        return: count * 1000 + \count
+    deep:
+        \d\v := \d\v + 1
+        return: \d\v
+    next:
+        \reads += 1
+        if: \reads <= 3
+            return: \reads * 5
+        return: -1
+LexicalPath:
+    import: @layout
+    return: int
+    run:
+        read_first :int Area\read()
+        if: read_first != 3
+            return: 1
+        Area\write()
+        if: Area\seen != 9
+            return: 2
+        Area\seen := 0
+        Area\through()
+        if: Area\seen != 9
+            return: 3
+        in_loop :int Area\nested()
+        if: in_loop != 13 || Area\count != 13
+            return: 4
+        both :int Area\local(count := 100)
+        if: both != 101014 || Area\count != 14
+            return: 5
+        below :int Area\deep()
+        if: below != 8 || Area\d\v != 8
+            return: 6
+        a :int Area\next()
+        b :int Area\next()
+        c :int Area\next()
+        d :int Area\next()
+        if: a != 5 || b != 10 || c != 15 || d != -1
+            return: 7
+        if: Area\reads != 4
+            return: 8
+        return: 0

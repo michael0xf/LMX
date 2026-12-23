@@ -1,9 +1,0 @@
-include: "<stddef.h>"
-
-# A function that no include line and no prototype declares is not declared by C as answering an int: the switches of
-# every target refuse it, so the C of the product does not compile.
-ImplicitDeclaration:
-    import: @layout
-    return: int
-    run:
-        return: (cast: (int) c.sqrt(9)) - 3

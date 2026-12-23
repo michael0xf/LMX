@@ -95,3 +95,25 @@ Not simple: tightening L1; the emitter; descriptors for calls out.
 Whether the walk hands L1 as a graph without its text (the two routes of L1 reading: Opus's). Registers against the
 stack for locals: the emitter's. The adapters' drafts under docs/core_catalog/bindings (`base_sljit`, 1 694 lines):
 read when slice 1 starts.
+
+## The descriptors: one table for the interpreter and for SLJIT (23 Dec, on fifth's question; nothing run)
+
+The fact (finder, `dev/k3-work/finder/NATIVE-ENTRY-FOR-INTERPRETER.md`): the build leaves NO native entry for the
+methods of the graph. Rows exist only at run time, for the bodies of services, and their call has no actuals. So
+the interpreter has nothing to call and walks INTO kernel methods until it meets a C door: 9 of fifth's 11 refused
+programs stop so (`c.lmx_thread_current` 8, `c.lmx_stack_low` 1).
+His words, 18 Dec: «все равно интерпретатору придется потом реализовывать нативные вызовы … тем более он сам native»;
+«нативная часть не должна как-то подстраиваться поод какие-то будущие расширения».
+**Meant (D): the book's native descriptor, left by the build, the same rows for both consumers.**
+- **Who makes them:** the writer of a unit, where it prints a method's C function: there the C signature is known.
+  A constant table beside the functions: no code runs for it at a start, no method changes, and native code calls
+  native code directly as today. That is how the native part does not adapt.
+- **Which methods:** every method printed as a function of its own, the kernel's and the program's; and a row for
+  each C door that the PROGRAM's code uses (interpreted L2 meets those; doors inside kernel methods are never met,
+  since those methods are called and not walked). The size is measured before it is built.
+- **What a row holds:** the real entry (SLJIT calls it by the platform's ABI) and a thunk of ONE uniform signature
+  for the interpreter (the places of the actuals, the place of the result, the place of a failure). A thunk for
+  each distinct C signature, not for each method.
+- **Two doors the interpreter answers itself, now and after:** `c.lmx_thread_current` and `c.lmx_stack_low` ask
+  about the execution, and the execution of interpreted code is the interpreter's: the Thread whose turn it runs,
+  and its own depth. This is not a way to serve doors in general.

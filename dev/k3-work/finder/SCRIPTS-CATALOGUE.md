@@ -27,33 +27,33 @@
 
 ## Что вызывают ключевые инструменты (остальное — в CALLS.tsv)
 
-| скрипт | строк | называет | вызывает | кто запускает (называет) |
-|---|---|---|---|---|
-| `tools/lmx_dev/fast_check_wsl.sh` | 16 | — | `mkdir` (остальное через `sh`, `bash`, `lmx`, `nohup`) | `lmx-dev` MCP-док (`tools/lmx_dev/USAGE.md`) |
-| `tools/lmx_dev/acceptance_by_tool_wsl.sh` | 226 | — | `awk`, `sed`, `sh`, `sha256sum`, `ulimit`, `wc`, `cp`, `mkdir`, `chmod` | приёмка (`tools/lmx_dev`) |
-| `tools/lmx_dev/daily_wsl.sh` | 283 | — | `git`, `tcc`, `cc`, `python3`, `tar`, `sha256sum`, `ulimit`, `free`, `diff`, `tee`, `mv`, `awk`, `sh`, `bash` | ежедневная самосборка на WSL |
-| `tools/lmx_dev/generations_wsl.sh` | 149 | — | `tcc`, `timeout`, `diff`, `free`, `bash`, `tee`, `awk`, `cp`, `rm` | поколения самосборки |
-| `tools/lmx_dev/form_gate_wsl.sh` | 227 | — | `tcc`, `ulimit`, `sha256sum`, `awk`, `cp`, `rm` | ворота формы |
-| `tools/lmx_dev/syntax_build_wsl.sh` | 79 | — | `tcc`, `cp`, `mv`, `sed`, `grep`, `mkdir` | сборка синтаксиса |
-| `tools/lmx_dev/tool_check_wsl.sh` | 64 | — | `tcc`, `sh`, `xargs`, `find`, `cp`, `mv` | проверка инструмента |
-| `tools/build_from_seed.sh` | 107 | — | `cc`, `cp`, `mkdir` | чистый клон из `seed/linux` |
-| `tools/k3_share.sh` | 42 | — | `git`, `sed`, `grep` | общая отправка агентов на `main` (см. правило в `AGENTS.md`) |
-| `tools/k3_work.sh` | 141 | — | `git`, `wsl`, `tar`, `find`, `cat`, `sed`, `rm`, `mkdir`, `cp` | рабочая папка агента |
-| `tools/sync_lmx_mirrors.sh` | 393 | — | `git`, `python3`, `find`, `rm`, `sed`, `grep` | зеркала |
-| `tools/lmx_dev/start.sh` | 19 | — | `uname` | запуск службы |
+| скрипт | строк | вызывает (эвристика) | кто его называет (из столбца `starter`) |
+|---|---|---|---|
+| `tools/lmx_dev/fast_check_wsl.sh` | 16 | `mkdir` (по тексту ещё `sh`, `bash`, `lmx`, `nohup`) | 10 живых файлов: docs x6, other x3, script x1 (`AGENTS.md`, `AGENT_RULES.md`, `dev/k3-actors/fable/AFTER-REMOVAL-20261222.md`) |
+| `tools/lmx_dev/acceptance_by_tool_wsl.sh` | 226 | `awk`, `sed`, `sh`, `sha256sum`, `ulimit`, `wc`, `cp`, `mkdir`, `chmod` | 51 живой файл: script x30, other x13, docs x4, tool x4 |
+| `tools/lmx_dev/daily_wsl.sh` | 283 | `git`, `tcc`, `cc`, `python3`, `tar`, `sha256sum`, `ulimit`, `free`, `diff`, `tee`, `mv`, `awk`, `sh`, `bash` | 11 живых: other x9, docs x1, script x1 (`dev/daily/2026-12-23-midday.md`, `dev/k3-actors/fable/FIRST-BUILD-20261222.md`) |
+| `tools/lmx_dev/generations_wsl.sh` | 149 | `tcc`, `timeout`, `diff`, `free`, `bash`, `tee`, `awk`, `cp`, `rm` | 31 живой: script x14, other x9, docs x5, tool x3 |
+| `tools/lmx_dev/form_gate_wsl.sh` | 227 | `tcc`, `ulimit`, `sha256sum`, `awk`, `cp`, `rm` | 26 живых: other x20, docs x3, script x2, tool x1 |
+| `tools/lmx_dev/syntax_build_wsl.sh` | 79 | `tcc`, `cp`, `mv`, `sed`, `grep`, `mkdir` | 12 живых: other x7, tool x3, docs x1, script x1 |
+| `tools/lmx_dev/tool_check_wsl.sh` | 64 | `tcc`, `sh`, `xargs`, `find`, `cp`, `mv` | 8 живых: other x3, docs x2, tool x2, script x1 |
+| `tools/build_from_seed.sh` | 107 | `cc`, `cp`, `mkdir` | 47 живых: other x33, docs x7, script x5, site/docs x1, tool x1 (`AGENTS.md`, `AGENT_RULES.md`) |
+| `tools/k3_share.sh` | 42 | `git`, `sed`, `grep` | 18 живых: other x13, docs x5 (`AGENTS.md`, `AGENT_RULES.md`) |
+| `tools/k3_work.sh` | 141 | `git`, `wsl`, `tar`, `find`, `cat`, `sed`, `rm`, `mkdir`, `cp` | 8 живых: other x3, docs x2, script x2, tool x1 |
+| `tools/sync_lmx_mirrors.sh` | 393 | `git`, `python3`, `find`, `rm`, `sed`, `grep` | 4 живых: other x4 (`HISTORY_REWRITE_PLAN_2026-12.md`, `dev/archive/branches/cursor__lmx-mirror-sync-7a3e.patch`) |
+| `tools/lmx_dev/start.sh` | 19 | `uname` | 14 живых: other x8, tool x2, script x2, docs x2 (`.mcp.json`) |
 
-Все `.sh`-скрипты инструментов Windows-пути через `WSL` (`wsl`, `/mnt/c`) не вызывают; это Bash на WSL, то есть «shell → WSL» — отдельный путь переноса.
+Вызовы WSL из скриптов (столбец `programs called` содержит `wsl`): `tools/k3_work.sh` и `tools/lmx_dev/install.ps1` (`test-path`, `wsl`). Остальные `.sh` работают на WSL уже изнутри (их запускают в WSL), поэтому `wsl` в них не вызывается.
 
 ## Группы «то же самое»
 
 **По набору программ (размер группы ≥ 2):**
-- `git` (17 скриптов `.py`): `docs/core_catalog/tools/argument_documentation.py`, `…/argument_semantics.py`, `…/import_khronos_arguments.py`, `…/method_help.py`, `…/source_implementations.py`, `…/write_package_change_log.py`, `docs/spec/patterns/too…`. Все называют `git` через `subprocess`: один и тот же шаблон «прочитать историю через git».
+- `git` (17 скриптов `.py`, полный список — в CALLS.tsv по строкам с `git`): в том числе `docs/core_catalog/tools/argument_documentation.py`, `…/argument_semantics.py`, `…/import_khronos_arguments.py`, `…/method_help.py`, `…/source_implementations.py`, `…/write_package_change_log.py`. Это один шаблон: вызов `git` через `subprocess`.
 - `gcc` (2 `.py`): `docs/core_catalog/tools/argument_round2_khronos_graphics.py`, `…/extract_inventory.py`.
 - `git, tar` (2 `.py`): `lmx-dev/redesign/haiku/old-p0-check/old_p0_check.py`, `…/old_p0_closers.py`.
 - `node` (2 `.py`): `lmx-dev/redesign/astra/check_restored_tools.py`, `tools/astra_mcp/documentation_backend.py`.
 - `python` (2 `.bat`): `claude/fable_chat.bat`, `claude_chat/attach.bat` — оба запускают Python из `.bat`.
 - `sh` (2 `.py`): `lmx-dev/review/astra/23-Dec-2026/replay.py`, `tools/lmx_dev/tests/test_host.py`.
-- Windows `ps1` (2 и 2): `tests/parser/imported/02-lingvamyxa/…/run_parser.ps1` и `…/03-l1/…/run_parser.ps1` (одинаковые, копии); `run_legacy_p0.ps1` в тех же двух папках.
+- `ps1` (2 пары): `run_parser.ps1` в `tests/parser/imported/02-lingvamyxa/tests/l1/` и `…/03-l1/tests/l1/` (одинаковые по набору вызовов); `run_legacy_p0.ps1` в тех же двух папках.
 
 **По имени (размер группы ≥ 2):**
 - `rebuild` (4): `docs/spec/comparision/{SBCL,haskell,julia,perl}_comparison/tools/rebuild.py`.

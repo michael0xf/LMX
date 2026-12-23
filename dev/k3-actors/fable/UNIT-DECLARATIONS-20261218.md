@@ -1,5 +1,10 @@
 # The declarations of the tool's one C unit (fable_pc, 18 December 2026)
 
+**A record of 18-19 December 2026, not a contract** (head added on 23 December by texts, at Opus's word; the text below is unchanged). What of it is in the kernel now, by reading:
+the records of a unit written as the root of its declarations — `kernel/unit_declarations.lm2` (item 2, section 5); the atomics as prototype records —
+`kernel/atomic_doors.lm2` (6.1); a typedef from a signature — `fnptr:` in `kernel/walk.lm2` (6.3); `counts.lm2` and `lower_unit.lm2` are gone, and `arena.lm2` names no
+callback (6.5, 7.5). Not as decided in 6.5: the registry `tls:` stands, with the current Thread and the lowest address of the stack (`kernel/thread_tls.lm2`). The paths `lmx-dev/bootstrap/…` are gone.
+
 Ordered by Opus: item 2 of [the order](FIRST-SELF-TRANSLATION-20261218.md), on paper, so that it can be written
 without a second reading. No code. I read the methods and the lines named here and ran nothing. **D** marks a
 derivation of mine; **silent** means that no document sentence decides the point. The cells that waited for an

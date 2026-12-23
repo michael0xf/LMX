@@ -153,13 +153,13 @@
     },
     {
       "path": "L2_spec_en.md",
-      "bytes": 111006,
-      "sha256": "8fff4387938b4115d587ef9dcbccfe30de6e9840bde6ebe9d6b929a29395892c"
+      "bytes": 111273,
+      "sha256": "e3dae90fc777f599fb948db6d59f0268605f7839616a78a79c77a41af52e1fa1"
     },
     {
       "path": "L2_spec_ru.md",
-      "bytes": 185319,
-      "sha256": "16afd9e40bdd7c22c323f0059ca0b5b3c123cbd3a13043f79c4f8f4d302bafbc"
+      "bytes": 185809,
+      "sha256": "4c0ad73f6fc1bad06db7e9a75aeb2061753b672c30619ae2886020d4cd7adc33"
     },
     {
       "path": "LMX_dynamic_binding_revision_2026-11-29.md",

@@ -709,6 +709,8 @@ sys.endturn() ends the current turn through the common exit mechanism. Registere
 
 Ordinary turn-boundary processing follows cleanup. The receiver itself changes neither running nor success and does not complete the Message; a subsequent turn starts at its ordinary entry.
 
+The turn of R0 follows the same rule. A program that ends by `sys.endturn()` in R0 answers 0, unless the program has set a failure or an unhandled failure is under way: then that decides. A call reached where no turn runs ends the program by name; it never goes on.
+
 Before the `endturn` boundary, edit-application timing may differ between the interpreter Thread and native code. After successful explicit compilation and endturn the next entry uses the prepared update.
 
 Endturn alone detects no changes, compiles nothing, and publishes no locals; it is not flush. Old machine code is not released while its frames and finally cleanups are still executing. [Norm](LMX_semantics.en.md#endturn-receiver).

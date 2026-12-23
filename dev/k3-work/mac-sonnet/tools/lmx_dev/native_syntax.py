@@ -31,6 +31,7 @@ import re
 import subprocess
 import time
 import uuid
+from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
 from . import host
@@ -76,6 +77,25 @@ BINARY = _TOOLCHAIN["binary"]
 _VERIFIED: dict[str, bool] = {}
 
 
+@dataclass(frozen=True)
+class Product:
+    """A native program of the kernel's test folder that the service builds and trusts by a pin: the checker of syntax, and the
+    producer of the catalogue's rows (catalogue.py). `program` is the one root line that starts it."""
+    entry: str
+    entry_name: str
+    program: str
+    producer: str
+    binary: str
+    pin: str
+    requests: str
+    lock: str
+
+
+def checker() -> Product:
+    """The syntax checker, by the constants of this module as they are now."""
+    return Product(ENTRY, ENTRY_NAME, "", PRODUCER, BINARY, PIN, REQUEST_DIR, "syntax-build.lock.d")
+
+
 def applies(file: str) -> bool:
     """True for the sources the native route answers: every .lm2, .lm3 and .lmx file named inside the repository, wherever it
     lies. An absolute name or one that leaves the repository is not a source of it: the runner refuses it by its own rule."""
@@ -108,14 +128,14 @@ def translator_hash(root: Path) -> str:
     return hashlib.sha256((_sha(seed / "lmx.c") + (_sha(text) if text.is_file() else "")).encode("ascii")).hexdigest()
 
 
-def input_paths(root: Path) -> list[str]:
+def input_paths(root: Path, entry: str = ENTRY) -> list[str]:
     """The repository-relative source files of the translation: every .lm2 of the kernel's folder, its component folders with it, and
-    the checker's program.
+    the program (the checker's, unless another is named).
     Sorted. A missing folder or program is an error, not an empty list."""
     kernel = root / KERNEL_DIR
-    if not kernel.is_dir() or not (root / ENTRY).is_file():
-        raise ValueError(f"the sources of the checker are not there: {KERNEL_DIR}, {ENTRY}")
-    return sorted([path.relative_to(root).as_posix() for path in kernel.rglob("*.lm2")] + [ENTRY])
+    if not kernel.is_dir() or not (root / entry).is_file():
+        raise ValueError(f"the sources of the checker are not there: {KERNEL_DIR}, {entry}")
+    return sorted([path.relative_to(root).as_posix() for path in kernel.rglob("*.lm2")] + [entry])
 
 
 def fingerprint(root: Path, inputs: list[str], translator: str) -> str:
@@ -140,26 +160,28 @@ def _unavailable(state: str, reason: str) -> dict:
     return {"state": state, "producer": NATIVE_UNAVAILABLE, "reason": reason}
 
 
-def _binary_matches(pin: dict, runner) -> bool:
-    expected = (pin.get("binarySha256", ""), pin.get("textSha256", ""))
+def _binary_matches(pin: dict, runner, binary: str | None = None) -> bool:
+    binary = binary or BINARY
+    expected = (binary, pin.get("binarySha256", ""), pin.get("textSha256", ""))
     if expected not in _VERIFIED:
         try:
-            done = runner(host.sha256_command(BINARY, BINARY + ".lmx"), capture_output=True, text=True, timeout=60, check=False)
+            done = runner(host.sha256_command(binary, binary + ".lmx"), capture_output=True, text=True, timeout=60, check=False)
         except OSError:
             return False  # this machine has not what starts it: nothing is verified, and the build says why
         found = [line.split()[0] for line in _text(done.stdout).splitlines() if line.split()] if done.returncode == 0 else []
-        _VERIFIED[expected] = found == list(expected)
+        _VERIFIED[expected] = found == list(expected[1:])
     return _VERIFIED[expected]
 
 
-def status(root: Path, runner=subprocess.run) -> dict:
+def status(root: Path, runner=subprocess.run, product: Product | None = None) -> dict:
     """The state of the native route: fresh, stale or missing.
 
     The promise of a fresh pin: no input of the translation (a file of the kernel or the checker's program: added, removed,
     renamed or changed) and no seed changed since the build, and the binary and its text in the VM are the pinned ones. The
     checker reads text exactly as the sources say.
     """
-    pin_path = root / BUILD_DIR / PIN
+    product = product or checker()
+    pin_path = root / BUILD_DIR / product.pin
     if not pin_path.is_file():
         return _unavailable("missing", "no pin: the checker has not been built")
     try:
@@ -167,7 +189,7 @@ def status(root: Path, runner=subprocess.run) -> dict:
         if pin.get("format") != PIN_FORMAT:
             return _unavailable("stale", "the pin is of an older format")
         try:
-            inputs = input_paths(root)
+            inputs = input_paths(root, product.entry)
         except ValueError as error:
             return _unavailable("stale", str(error))
         if inputs != sorted(pin["inputs"]):
@@ -177,23 +199,23 @@ def status(root: Path, runner=subprocess.run) -> dict:
         return _unavailable("stale", "the pin or an input cannot be read")
     if current != pin.get("fingerprint"):
         return _unavailable("stale", "a source or the seed changed after the build")
-    if not _binary_matches(pin, runner):
+    if not _binary_matches(pin, runner, product.binary):
         return _unavailable("stale", "the binary or its text in the VM does not have the SHA-256 of the pin")
-    return {"state": "fresh", "producer": PRODUCER, "binary": BINARY, "binarySha256": pin["binarySha256"],
+    return {"state": "fresh", "producer": product.producer, "binary": product.binary, "binarySha256": pin["binarySha256"],
             "sourceCommit": pin.get("sourceCommit"), "builtAt": pin.get("built"), "runId": pin.get("runId")}
 
 
-def ensure(root: Path, runner=subprocess.run) -> dict:
+def ensure(root: Path, runner=subprocess.run, product: Product | None = None) -> dict:
     """The fresh state, building the checker where the pin is missing or stale. Where the build fails, the state it was in,
     with the reason."""
-    state = status(root, runner)
+    state = status(root, runner, product)
     if state["state"] == "fresh":
         return state
     try:
-        rebuild(root, runner)
+        rebuild(root, runner, product=product)
     except Exception as error:  # a failed build is an answer, not a crash of the check
         return _unavailable(state["state"], f"{state['reason']}; the checker could not be built: {str(error)[-400:]}")
-    return status(root, runner)
+    return status(root, runner, product)
 
 
 def pin_status(root: Path) -> dict:
@@ -344,22 +366,25 @@ def check_many(root: Path, files: list[Path], state: dict, runner=subprocess.run
     return answer
 
 
-def write_request(root: Path, commit: str) -> dict:
+def write_request(root: Path, commit: str, product: Product | None = None) -> dict:
     """Phase 1 (Windows): the request for the WSL build, and the fields the pin will record."""
+    product = product or checker()
     translator = translator_hash(root)
     request_id = uuid.uuid4().hex
-    directory = root / BUILD_DIR / REQUEST_DIR
+    directory = root / BUILD_DIR / product.requests
     directory.mkdir(parents=True, exist_ok=True)
     (directory / "result.txt").unlink(missing_ok=True)
     seed = seed_of(root)
-    env = {"request_id": request_id, "source_commit": commit, "binary": BINARY,
+    env = {"request_id": request_id, "source_commit": commit, "binary": product.binary,
            "sources": host.path(root / "lmx-dev/kernel-3"), "seed": host.path(seed) if seed else "", "tool": TOOL,
            "tcc": TCC, "tcc_sha256": TCC_SHA256, "tcc_libdir": TCC_LIBDIR, "libatomic": LIBATOMIC,
            "libatomic_sha256": LIBATOMIC_SHA256, "cflags": CFLAGS, "ldflags": LDFLAGS}
+    if product.program:  # the checker's request stays as it was: the script knows its program
+        env.update(entry_file=product.entry.rsplit("/", 1)[1], program=product.program)
     (directory / "request.env").write_text("".join(f"{key}={value}\n" for key, value in env.items()),
                                            encoding="utf-8", newline="\n")
-    inputs = input_paths(root)
-    record = {"requestId": request_id, "entry": ENTRY, "entryName": ENTRY_NAME, "inputs": inputs,
+    inputs = input_paths(root, product.entry)
+    record = {"requestId": request_id, "entry": product.entry, "entryName": product.entry_name, "inputs": inputs,
               "translator": translator, "fingerprint": fingerprint(root, inputs, translator), "sourceCommit": commit,
               "created": time.strftime("%Y-%m-%dT%H:%M:%S")}
     (directory / "request.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8", newline="\n")
@@ -367,29 +392,31 @@ def write_request(root: Path, commit: str) -> dict:
             "wslCommand": host.command("sh", host.path(root / WSL_BUILD_SCRIPT), host.path(directory))}
 
 
-def rebuild(root: Path, runner=subprocess.run, markers: list[Path] | None = None) -> dict:
+def rebuild(root: Path, runner=subprocess.run, markers: list[Path] | None = None, product: Product | None = None) -> dict:
     """The whole build: the request, the WSL phase, the pin. The binary is one for the whole machine, so the lock of its build
     is one for the machine too: it lies in the directory of the slots, whatever root asks. A builder that finds the pin fresh
     when it has the lock builds nothing. Nothing is compiled on Windows."""
     from . import slots
     from .runner import machine_lock
 
+    product = product or checker()
     (root / BUILD_DIR).mkdir(parents=True, exist_ok=True)
-    with machine_lock(slots.settings({})["directory"] / "syntax-build.lock.d", markers or [], wait=600.0):
-        if status(root, runner)["state"] == "fresh":
+    with machine_lock(slots.settings({})["directory"] / product.lock, markers or [], wait=600.0):
+        if status(root, runner, product)["state"] == "fresh":
             return {"built": False, "phase": "fresh already"}
-        request = write_request(root, source_commit(root))
+        request = write_request(root, source_commit(root), product)
         done = runner(request["wslCommand"], capture_output=True, timeout=900, check=False)
         if done.returncode != 0:
             raise RuntimeError((_text(done.stderr).strip() or _text(done.stdout).strip())[-600:] or f"exit {done.returncode}")
         _VERIFIED.clear()
-        return finish(root)
+        return finish(root, product)
 
 
-def finish(root: Path) -> dict:
+def finish(root: Path, product: Product | None = None) -> dict:
     """Phase 3: write the pin from the WSL result, after checking that the result belongs to the request and that the sources
     and the translator are still the ones the request names."""
-    directory = root / BUILD_DIR / REQUEST_DIR
+    product = product or checker()
+    directory = root / BUILD_DIR / product.requests
     record = json.loads((directory / "request.json").read_text(encoding="utf-8"))
     result = {}
     for line in (directory / "result.txt").read_text(encoding="utf-8").splitlines():
@@ -404,11 +431,12 @@ def finish(root: Path) -> dict:
             raise RuntimeError(f"the WSL result has no {key}")
     if translator_hash(root) != record["translator"]:
         raise RuntimeError("the seed changed after the request: rerun rebuild-syntax")
-    if input_paths(root) != sorted(record["inputs"]):
+    if input_paths(root, product.entry) != sorted(record["inputs"]):
         raise RuntimeError("the input list changed after the request: rerun rebuild-syntax")
     if fingerprint(root, record["inputs"], record["translator"]) != record["fingerprint"]:
         raise RuntimeError("a source changed after the request: rerun rebuild-syntax")
-    pin = {"format": PIN_FORMAT, "entry": ENTRY, "entryName": ENTRY_NAME, "producer": PRODUCER, "binary": BINARY,
+    pin = {"format": PIN_FORMAT, "entry": product.entry, "entryName": product.entry_name, "producer": product.producer,
+           "binary": product.binary,
            "binarySha256": result["binary_sha256"], "textSha256": result["text_sha256"], "toolSha256": result["tool_sha256"],
            "compiler": TCC, "compilerSha256": TCC_SHA256,
            "libatomic": LIBATOMIC, "libatomicSha256": LIBATOMIC_SHA256, "flags": {"cflags": CFLAGS, "ldflags": LDFLAGS},
@@ -416,8 +444,8 @@ def finish(root: Path) -> dict:
            "translator": record["translator"], "fingerprint": record["fingerprint"],
            "built": time.strftime("%Y-%m-%dT%H:%M:%S")}
     build = root / BUILD_DIR
-    tmp = build / (PIN + ".tmp")
+    tmp = build / (product.pin + ".tmp")
     tmp.write_text(json.dumps(pin, indent=2) + "\n", encoding="utf-8", newline="\n")
-    os.replace(tmp, build / PIN)
-    return {"built": True, "producer": PRODUCER, "binary": BINARY, "binarySha256": result["binary_sha256"],
-            "pin": str(build / PIN), "inputFiles": len(record["inputs"]), "runId": record["requestId"]}
+    os.replace(tmp, build / product.pin)
+    return {"built": True, "producer": product.producer, "binary": product.binary, "binarySha256": result["binary_sha256"],
+            "pin": str(build / product.pin), "inputFiles": len(record["inputs"]), "runId": record["requestId"]}

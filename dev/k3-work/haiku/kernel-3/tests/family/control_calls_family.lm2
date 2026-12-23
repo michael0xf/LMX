@@ -62,8 +62,8 @@ ControlCalls:
         return: int
         step:
             n := n + 1
+            until: n > 2
             return: n
-        until: n > 2
     ---
     Dupin:
         a :int 1

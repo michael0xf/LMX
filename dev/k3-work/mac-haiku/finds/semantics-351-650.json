@@ -1,0 +1,748 @@
+{
+  "file": "semantics",
+  "range": [351, 650],
+  "pairs_read": 300,
+  "pairs_not_read": [],
+  "finds": [
+    {
+      "pair": "P0352",
+      "en_lines": "923-923",
+      "ru_lines": "897-897",
+      "en_quote": "lexical bindings",
+      "ru_quote": "лексические связи",
+      "difference": "The English term 'lexical bindings' is rendered 'лексические связи' (lexical links), so the technical term 'binding' is not carried over.",
+      "category": "borderline",
+      "book": "html/LMX_semantics.en.md:447: A computed description preserves its source expressions and lexical bindings."
+    },
+    {
+      "pair": "P0358",
+      "en_lines": "953-953",
+      "ru_lines": "927-927",
+      "en_quote": "Separate computed path steps",
+      "ru_quote": "Последовательные вычисляемые шаги пути",
+      "difference": "'Separate' (distinct, individually written steps) is rendered 'Последовательные' (successive steps), a different notion of separateness and order.",
+      "category": "borderline",
+      "book": "html/LMX_semantics.en.md:2155: Separate computed path steps and one call with an array are not substituted for each other during parsing."
+    },
+    {
+      "pair": "P0365",
+      "en_lines": "969-969",
+      "ru_lines": "943-943",
+      "en_quote": "is another place",
+      "ru_quote": "создаёт отдельную декларацию",
+      "difference": "EN says the second declaration of x is another place; RU says it creates a separate declaration, so the term 'place' is replaced by 'declaration'.",
+      "category": "term",
+      "book": "html/LMX_semantics.en.md:851: `(0)x` and `(1)x` then select different places, while bare x is ambiguous."
+    },
+    {
+      "pair": "P0365",
+      "en_lines": "969-969",
+      "ru_lines": "943-943",
+      "en_quote": "",
+      "ru_quote": "а не ошибку",
+      "difference": "RU adds 'not an error' (а не ошибку), a clause the EN does not state.",
+      "category": "clause",
+      "book": ""
+    },
+    {
+      "pair": "P0365",
+      "en_lines": "969-969",
+      "ru_lines": "943-943",
+      "en_quote": "When both are in the considered set",
+      "ru_quote": "Если таких имён несколько",
+      "difference": "EN limits the ambiguity to the case where both declarations are in the considered set; RU says 'several such names' with no considered-set condition.",
+      "category": "clause",
+      "book": ""
+    },
+    {
+      "pair": "P0365",
+      "en_lines": "969-969",
+      "ru_lines": "943-943",
+      "en_quote": "explicit `(i)` selects one",
+      "ru_quote": "после явного выбора",
+      "difference": "The English explicit (i) selection is rendered in RU only as 'after explicit selection', dropping the (i) notation.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0365",
+      "en_lines": "969-969",
+      "ru_lines": "943-943",
+      "en_quote": "Assignment changes the selected existing place",
+      "ru_quote": "для изменения выбранного места",
+      "difference": "EN says assignment changes an existing place; RU drops 'existing' and names the operator ':=' instead.",
+      "category": "clause",
+      "book": ""
+    },
+    {
+      "pair": "P0367",
+      "en_lines": "973-973",
+      "ru_lines": "947-947",
+      "en_quote": "[Filling from another namespace](#binding-autofill)",
+      "ru_quote": "[поиска в ином пространстве](#binding-autofill)",
+      "difference": "Link text only: 'Filling from another namespace' (autofill) is rendered 'поиска в ином пространстве' (search in another namespace), so the term 'filling' becomes 'search'.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0383",
+      "en_lines": "1007-1007",
+      "ru_lines": "981-981",
+      "en_quote": "refer to each other",
+      "ru_quote": "должны ссылаться друг на друга",
+      "difference": "EN describes a state ('If fields A and B ... refer to each other'); RU adds the modal 'должны' (must, are to refer), turning the description into a requirement.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0383",
+      "en_lines": "1007-1007",
+      "ru_lines": "981-981",
+      "en_quote": "Writing `A: B` before the declaration of `B`",
+      "ru_quote": "Голая запись `A: B` до объявления `B`",
+      "difference": "RU adds 'Голая' (bare) to 'Writing A: B', a qualifier the EN does not have.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0386",
+      "en_lines": "1018-1018",
+      "ru_lines": "992-992",
+      "en_quote": "visibility does not add a type level to the path",
+      "ru_quote": "видимость имени не требует нового уровня типа в пути",
+      "difference": "EN says visibility does not add a type level to the path; RU says it does not require a new type level, a different claim (requirement instead of addition).",
+      "category": "meaning",
+      "book": ""
+    },
+    {
+      "pair": "P0388",
+      "en_lines": "1022-1022",
+      "ru_lines": "996-996",
+      "en_quote": "Same-level declarations in a call remain distinct",
+      "ru_quote": "Повторные объявления переменных допустимы",
+      "difference": "EN says same-level declarations in a call remain distinct; RU says only that repeated declarations are permitted, dropping 'remain distinct' and 'in a call'.",
+      "category": "meaning",
+      "book": "html/LMX_semantics.en.md:2194: Different declarations at the same level remain distinct occurrences."
+    },
+    {
+      "pair": "P0388",
+      "en_lines": "1022-1022",
+      "ru_lines": "996-996",
+      "en_quote": "requires explicit occurrence selection",
+      "ru_quote": "требует явного выбора при неоднозначности",
+      "difference": "RU adds the condition 'при неоднозначности' (when ambiguous) to the EN requirement of explicit occurrence selection.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0388",
+      "en_lines": "1022-1022",
+      "ru_lines": "996-996",
+      "en_quote": "while positional actuals can supply separate formals",
+      "ru_quote": "",
+      "difference": "The EN clause that positional actuals can supply separate formals has no RU counterpart.",
+      "category": "clause",
+      "book": ""
+    },
+    {
+      "pair": "P0388",
+      "en_lines": "1022-1022",
+      "ru_lines": "996-996",
+      "en_quote": "a same-named read or named actual is ambiguous",
+      "ru_quote": "запись по имени при нескольких совпадениях требует `(i)`",
+      "difference": "EN 'a same-named read or named actual' becomes RU 'запись по имени' (a by-name entry): 'read' becomes 'запись' and 'named actual' is dropped, and the ambiguity is restated as a requirement for (i).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0388",
+      "en_lines": "1022-1022",
+      "ru_lines": "996-996",
+      "en_quote": "not a declaration or assignment",
+      "ru_quote": "",
+      "difference": "EN states that the CODE form is 'not a declaration or assignment'; RU only says it keeps its ordinary call roles, without the explicit negation.",
+      "category": "clause",
+      "book": ""
+    },
+    {
+      "pair": "P0394",
+      "en_lines": "1034-1034",
+      "ru_lines": "1008-1008",
+      "en_quote": "call the selected target",
+      "ru_quote": "вызывают найденную цель",
+      "difference": "EN 'the selected target' (chosen by path or index selection, cf. 'selected Structure' in the same pair) is rendered 'найденную' (found) here but 'выбранную' (selected) in the next sentence.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0403",
+      "en_lines": "1051-1051",
+      "ru_lines": "1025-1025",
+      "en_quote": "",
+      "ru_quote": "Обычную Structure в коде запускает и запись с её именем в голове — `A()` и `A(args)`; это самостоятельная запись, а не форма метода, и её аргументы подаются по общим правилам",
+      "difference": "This sentence ends RU P0403, but the EN has it at the start of P0404, so the sentence is displaced across the pair boundary.",
+      "category": "order",
+      "book": ""
+    },
+    {
+      "pair": "P0404",
+      "en_lines": "1053-1053",
+      "ru_lines": "1027-1027",
+      "en_quote": "An ordinary Structure in code is launched also by a form with its name as the head -- `A()` and `A(args)`; this is a form of its own, not a form of a method, and its arguments are supplied by the general rules",
+      "ru_quote": "",
+      "difference": "The EN sentence starts P0404, but RU P0404 lacks it: the RU has it at the end of P0403 instead.",
+      "category": "order",
+      "book": ""
+    },
+    {
+      "pair": "P0404",
+      "en_lines": "1053-1053",
+      "ru_lines": "1027-1027",
+      "en_quote": "Bare atom `data` has no reserved launch meaning.",
+      "ru_quote": "ничего не вызывает, в том числе когда на его месте ссылка на метод",
+      "difference": "EN says the bare atom 'data' has no reserved launch meaning; RU says any bare atom calls nothing, including when a method reference stands in its place, a general claim the EN does not make.",
+      "category": "meaning",
+      "book": ""
+    },
+    {
+      "pair": "P0407",
+      "en_lines": "1066-1066",
+      "ru_lines": "1040-1040",
+      "en_quote": "alone does not mean the tree is lost or unexecutable",
+      "ru_quote": "не делает дерево потерянным или неисполняемым",
+      "difference": "EN's 'alone' makes absence insufficient by itself; RU drops 'alone' and states that absence never makes the tree lost or unexecutable.",
+      "category": "clause",
+      "book": ""
+    },
+    {
+      "pair": "P0417",
+      "en_lines": "1095-1095",
+      "ru_lines": "1069-1069",
+      "en_quote": "copies held addresses into distinct receiving slots",
+      "ru_quote": "переносит хранимые адреса в отдельные принимающие слоты",
+      "difference": "EN 'copies held addresses' (the copy operation) is rendered 'переносит' (transfers, carries over), a different verb that suggests a move.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0417",
+      "en_lines": "1095-1095",
+      "ru_lines": "1069-1069",
+      "en_quote": "retains its own group in subsequent processing",
+      "ru_quote": "после получения сохраняет собственную группу при дальнейшей обработке",
+      "difference": "RU adds the temporal condition 'после получения' (after receipt), which the EN does not state.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0418",
+      "en_lines": "1097-1097",
+      "ru_lines": "1071-1071",
+      "en_quote": "preserves its target group",
+      "ru_quote": "сохраняет границу целевой группы",
+      "difference": "RU adds 'граница' (boundary): EN says the link preserves its target group, RU says it preserves the boundary of the target group.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0420",
+      "en_lines": "1102-1102",
+      "ru_lines": "1076-1076",
+      "en_quote": "under the existing pointer contract",
+      "ru_quote": "по прежнему указательному договору",
+      "difference": "EN 'existing' (in force now) is rendered 'прежнему' (former) here, while the same pair renders 'existing requirement' as 'существующему требованию'.",
+      "category": "term",
+      "book": ""
+    },
+    {
+      "pair": "P0420",
+      "en_lines": "1102-1102",
+      "ru_lines": "1076-1076",
+      "en_quote": "if both are candidates",
+      "ru_quote": "при нескольких совпадениях",
+      "difference": "EN 'both are candidates' (exactly two) is rendered 'при нескольких совпадениях' (several matches), a change of quantity.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0422",
+      "en_lines": "1106-1106",
+      "ru_lines": "1080-1080",
+      "en_quote": "A returned address follows the [lifetime rule](#returned-local-storage)",
+      "ru_quote": "Для возвращаемого адреса действует [гарантия хранения](#returned-local-storage)",
+      "difference": "Link text only: 'lifetime rule' is rendered 'гарантия хранения' (storage guarantee) for the same anchor, so the term and the kind of rule differ.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0424",
+      "en_lines": "1110-1110",
+      "ru_lines": "1084-1084",
+      "en_quote": "it does not silently return the object address held in that variable",
+      "ru_quote": "он не возвращает вместо неё адрес хранимого объекта",
+      "difference": "RU drops 'silently' from 'does not silently return the object address'.",
+      "category": "clause",
+      "book": ""
+    },
+    {
+      "pair": "P0426",
+      "en_lines": "1114-1114",
+      "ru_lines": "1088-1088",
+      "en_quote": "an inline producer follows the",
+      "ru_quote": "inline Expression производителя следует",
+      "difference": "EN 'an inline producer' is rendered 'inline Expression производителя' (an inline Expression of the producer), so RU names the producer as an Expression; the link text 'CODE Expression and method contract' is also rendered differently.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0431",
+      "en_lines": "1124-1124",
+      "ru_lines": "1098-1098",
+      "en_quote": "A write through a [transparent binding](#binding-caller-place)",
+      "ru_quote": "Запись через [прозрачную связь](#binding-caller-place)",
+      "difference": "The term 'binding' is rendered 'связь' (link) here, while elsewhere the RU renders 'former binding' as 'прежнее связывание' (binding).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0433",
+      "en_lines": "1129-1129",
+      "ru_lines": "1103-1103",
+      "en_quote": "`i: 6` cannot update a numeric variable.",
+      "ru_quote": "`i: 6` не обновляет числовую переменную.",
+      "difference": "EN 'cannot update' (is not able to update) is rendered 'не обновляет' (does not update), dropping the modal of capability.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0436",
+      "en_lines": "1135-1135",
+      "ru_lines": "1109-1109",
+      "en_quote": "later access requires",
+      "ru_quote": "последующее чтение требует",
+      "difference": "EN 'later access' (any read or write) is rendered 'последующее чтение' (later read), narrowing access to reading.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0438",
+      "en_lines": "1140-1140",
+      "ru_lines": "1114-1114",
+      "en_quote": "### Expressions, assignment and demand",
+      "ru_quote": "### Выражения, присваивание и запрос",
+      "difference": "EN 'demand' (on-demand evaluation) is rendered 'запрос' (request, query) in the heading, while P0468 renders the same term as 'по требованию' (on demand).",
+      "category": "borderline",
+      "book": "html/LMX_semantics.en.md:641: The producer runs on demand and is not called in an unused branch."
+    },
+    {
+      "pair": "P0463",
+      "en_lines": "1178-1178",
+      "ru_lines": "1152-1152",
+      "en_quote": "`=` is comparison, corresponding to C `==`; `:=` is assignment.",
+      "ru_quote": "",
+      "difference": "The EN last sentence of P0463 is missing from RU P0463; the RU has it at the start of P0464 instead.",
+      "category": "order",
+      "book": ""
+    },
+    {
+      "pair": "P0464",
+      "en_lines": "1180-1180",
+      "ru_lines": "1154-1154",
+      "en_quote": "",
+      "ru_quote": "`=` — это сравнение, соответствующее C `==`; `:=` — это присваивание.",
+      "difference": "This RU sentence starts P0464, but the EN has it at the end of P0463.",
+      "category": "order",
+      "book": ""
+    },
+    {
+      "pair": "P0464",
+      "en_lines": "1180-1180",
+      "ru_lines": "1154-1154",
+      "en_quote": "This asymmetric rule cannot be replaced by the single line «power is above all unary operations»; existing relations for other unary operations are retained.",
+      "ru_quote": "",
+      "difference": "The EN last sentence of P0464 is missing from RU P0464; the RU has it at the start of P0465.",
+      "category": "order",
+      "book": ""
+    },
+    {
+      "pair": "P0465",
+      "en_lines": "1182-1182",
+      "ru_lines": "1156-1156",
+      "en_quote": "",
+      "ru_quote": "Это асимметричное правило нельзя заменить одной строкой «степень выше всех унарных операций»; существующие отношения остальных унарных операций сохраняются.",
+      "difference": "This RU sentence starts P0465, but the EN has it at the end of P0464.",
+      "category": "order",
+      "book": ""
+    },
+    {
+      "pair": "P0482",
+      "en_lines": "1233-1233",
+      "ru_lines": "1207-1207",
+      "en_quote": "including contextual literal conversion",
+      "ru_quote": "включая приведение литералов",
+      "difference": "RU drops 'contextual' from 'contextual literal conversion'.",
+      "category": "clause",
+      "book": "html/LMX_semantics.en.md:607: The common type is determined from available operands by the ordinary rules, including contextual literal conversion."
+    },
+    {
+      "pair": "P0484",
+      "en_lines": "1237-1237",
+      "ru_lines": "1211-1211",
+      "en_quote": "These are uses after registration, not a new spelling for the registration API.",
+      "ru_quote": "",
+      "difference": "The EN sentence that these are uses after registration, not a new spelling, has no RU counterpart in P0484.",
+      "category": "clause",
+      "book": "html/LMX_semantics.en.md:611: These are uses after registration, not a new spelling for the registration API."
+    },
+    {
+      "pair": "P0484",
+      "en_lines": "1237-1237",
+      "ru_lines": "1211-1211",
+      "en_quote": "",
+      "ru_quote": "эти имена являются примером библиотеки, а не зарезервированными словами языка",
+      "difference": "RU adds two sentences about the library helpers FxOperatorTemplates and FxRegisterOperator and states that the names are an example, not reserved words; the EN has no such content.",
+      "category": "clause",
+      "book": ""
+    },
+    {
+      "pair": "P0486",
+      "en_lines": "1242-1246",
+      "ru_lines": "1216-1220",
+      "en_quote": "Preserve the written graph and the identity of its occurrences",
+      "ru_quote": "Сохраняются исходный граф и идентичность его вхождений",
+      "difference": "EN 'written graph' is rendered 'исходный граф' (source graph), a different term; the EN uses 'source graph' elsewhere.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0489",
+      "en_lines": "1253-1253",
+      "ru_lines": "1227-1227",
+      "en_quote": "The `prefix` and `infix` notation switches have been removed",
+      "ru_quote": "Операторы выбора нотации `prefix` и `infix` отменены",
+      "difference": "EN 'notation switches' is rendered 'Операторы выбора нотации' (notation selection operators), a different term.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0494",
+      "en_lines": "1268-1268",
+      "ru_lines": "1242-1242",
+      "en_quote": "A lmx in a branch that is never consumed",
+      "ru_quote": "Значение из непотребляемой ветви",
+      "difference": "EN's 'lmx' (the lmx type) is rendered as the generic 'Значение' (a value), losing the type term.",
+      "category": "term",
+      "book": ""
+    },
+    {
+      "pair": "P0495",
+      "en_lines": "1270-1270",
+      "ru_lines": "1244-1244",
+      "en_quote": "lexical parent and the identities of its fields",
+      "ru_quote": "сохраняет исходный parent цели",
+      "difference": "EN 'lexical parent' (the defined term) is rendered 'исходный parent' (source parent), dropping 'lexical'.",
+      "category": "term",
+      "book": "html/LMX_semantics.en.md:47: The **lexical parent** (`parent`) of a nested Structure is the Structure in which it is written."
+    },
+    {
+      "pair": "P0497",
+      "en_lines": "1274-1274",
+      "ru_lines": "1248-1248",
+      "en_quote": "0 means maximum traversal",
+      "ru_quote": "0 означает максимальную глубину",
+      "difference": "EN 'maximum traversal' is rendered 'максимальную глубину' (maximum depth), changing the term.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0500",
+      "en_lines": "1281-1281",
+      "ru_lines": "1255-1255",
+      "en_quote": "It does not read a variable",
+      "ru_quote": "Значение переменной, её инициализатор и одноимённый метод не исполняются.",
+      "difference": "EN says the call does not READ the variable's value; RU says the value is not EXECUTED (исполняются), a different verb with a different meaning.",
+      "category": "meaning",
+      "book": ""
+    },
+    {
+      "pair": "P0506",
+      "en_lines": "1294-1294",
+      "ru_lines": "1268-1268",
+      "en_quote": "Missing, unsuitable or ambiguous operands produce ordinary resolution/contract diagnostics; no priority is invented.",
+      "ru_quote": "",
+      "difference": "The EN sentence on missing, unsuitable or ambiguous operands ends P0506, but the RU lacks it there; the RU has it at the start of P0507.",
+      "category": "order",
+      "book": ""
+    },
+    {
+      "pair": "P0507",
+      "en_lines": "1296-1296",
+      "ru_lines": "1270-1270",
+      "en_quote": "",
+      "ru_quote": "Отсутствующие, непригодные или неоднозначные операнды дают обычные диагностики разрешения/контракта; приоритет не выдумывается.",
+      "difference": "This RU sentence starts P0507, but the EN has it at the end of P0506.",
+      "category": "order",
+      "book": ""
+    },
+    {
+      "pair": "P0510",
+      "en_lines": "1303-1303",
+      "ru_lines": "1277-1277",
+      "en_quote": "not claims of a completed runtime run",
+      "ru_quote": "о состоявшемся запуске ядра",
+      "difference": "EN 'runtime run' is rendered 'запуске ядра' (run of the kernel), narrowing the run to the kernel.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0515",
+      "en_lines": "1310-1310",
+      "ru_lines": "1284-1284",
+      "en_quote": "the consumer determines element use",
+      "ru_quote": "потребление элементов определяет операция",
+      "difference": "EN 'the consumer' (the term used for the consuming contract) is rendered 'операция' (the operation) here, a different term.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0521",
+      "en_lines": "1316-1316",
+      "ru_lines": "1290-1290",
+      "en_quote": "under its type contract",
+      "ru_quote": "без раскрытия ссылки",
+      "difference": "EN says the whole pointer is passed under its type contract; RU drops that and adds 'without expanding the reference', which the EN does not state.",
+      "category": "clause",
+      "book": ""
+    },
+    {
+      "pair": "P0524",
+      "en_lines": "1319-1319",
+      "ru_lines": "1293-1293",
+      "en_quote": "A retained DATA signature contains",
+      "ru_quote": "DATA сигнатуры содержит",
+      "difference": "EN qualifies the signature as 'retained'; RU drops 'retained' (сохранённая).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0527",
+      "en_lines": "1322-1322",
+      "ru_lines": "1296-1296",
+      "en_quote": "Same-named structures",
+      "ru_quote": "Одноимённые поля и одинаковые литералы в чистом графе",
+      "difference": "The row's case differs: EN 'Same-named structures' vs RU 'same-named fields and identical literals in the clean graph'; the RU also changes the selector notation from n to index.",
+      "category": "meaning",
+      "book": ""
+    },
+    {
+      "pair": "P0530",
+      "en_lines": "1328-1328",
+      "ru_lines": "1302-1302",
+      "en_quote": "In CODE the RHS follows [expression precedence and demand]",
+      "ru_quote": "В CODE правая часть вычисляется по [правилам приоритета и востребования]",
+      "difference": "The link text renders 'demand' as 'востребования' (need), a third rendering of the same term next to 'запрос' (P0438) and 'по требованию' (P0468).",
+      "category": "borderline",
+      "book": "html/LMX_semantics.en.md:641: The producer runs on demand and is not called in an unused branch."
+    },
+    {
+      "pair": "P0532",
+      "en_lines": "1332-1332",
+      "ru_lines": "1306-1306",
+      "en_quote": "A nested declaration may create an own place.",
+      "ru_quote": "Вложенное объявление создаёт собственное место и затеняет внешнее.",
+      "difference": "EN 'may create' (possibility) becomes the definitive RU 'создаёт ... и затеняет внешнее' (creates and shadows the outer one), which also adds the shadowing clause.",
+      "category": "modal",
+      "book": "html/LMX_semantics.en.md:849: A nested declaration can shadow an outer one."
+    },
+    {
+      "pair": "P0532",
+      "en_lines": "1332-1332",
+      "ru_lines": "1306-1306",
+      "en_quote": "bare-name use is ambiguous",
+      "ru_quote": "",
+      "difference": "RU drops the EN statement that bare-name use is ambiguous and keeps only the requirement for (i).",
+      "category": "clause",
+      "book": "html/LMX_semantics.en.md:851: `(0)x` and `(1)x` then select different places, while bare x is ambiguous."
+    },
+    {
+      "pair": "P0532",
+      "en_lines": "1332-1332",
+      "ru_lines": "1306-1306",
+      "en_quote": "creates a separate place",
+      "ru_quote": "сохраняется как отдельное место",
+      "difference": "EN 'creates a separate place' is rendered 'сохраняется как отдельное место' (is kept as a separate place), changing creation into preservation.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0536",
+      "en_lines": "1342-1342",
+      "ru_lines": "1316-1316",
+      "en_quote": "under its existing null-reset contract",
+      "ru_quote": "по обычному адресному допуску",
+      "difference": "EN ties the nullable pointer field's receipt of null to its 'existing null-reset contract'; RU ties it to 'обычному адресному допуску' (ordinary address admission), a different contract.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0536",
+      "en_lines": "1342-1342",
+      "ru_lines": "1316-1316",
+      "en_quote": "under that written const record",
+      "ru_quote": "под записанной const-структурой",
+      "difference": "EN 'const record' is rendered 'const-структурой' (a const Structure), changing the term from record to Structure.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0565",
+      "en_lines": "1442-1442",
+      "ru_lines": "1399-1399",
+      "en_quote": "These writes target already selected places",
+      "ru_quote": "Присваивание меняет существующие места",
+      "difference": "EN 'already selected places' (chosen by an explicit selector) is rendered 'существующие места' (existing places), dropping 'selected'.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0566",
+      "en_lines": "1444-1444",
+      "ru_lines": "1401-1401",
+      "en_quote": "preserves its established shape and preflight rules",
+      "ru_quote": "сохраняет прежние правила формы и предварительной проверки",
+      "difference": "EN 'established' (in force, set up) is rendered 'прежние' (former), the same kind of error as 'existing' rendered 'прежний'; the book uses 'established' for an existing Array.",
+      "category": "term",
+      "book": "html/LMX_semantics.en.md:1981: Constructing an Array for the new call differs from assigning to an established Array."
+    },
+    {
+      "pair": "P0610",
+      "en_lines": "1534-1534",
+      "ru_lines": "1491-1491",
+      "en_quote": "the declaration `x :int 7` introduces `x`",
+      "ru_quote": "имя `x` вводит объявление `x :int 7`",
+      "difference": "EN says the declaration introduces the name x; RU says the name x introduces the declaration, reversing subject and object.",
+      "category": "meaning",
+      "book": "html/LMX_semantics.en.md:847: A declaration introduces a name"
+    },
+    {
+      "pair": "P0614",
+      "en_lines": "1542-1542",
+      "ru_lines": "1499-1499",
+      "en_quote": "",
+      "ru_quote": "Далее CODE выполняется по порядку с обычными переходами управления.",
+      "difference": "RU adds a sentence that CODE executes in order with ordinary control transfers; the EN has no such sentence in this pair.",
+      "category": "clause",
+      "book": ""
+    },
+    {
+      "pair": "P0614",
+      "en_lines": "1542-1542",
+      "ru_lines": "1499-1499",
+      "en_quote": "when its considered set contains more than one",
+      "ru_quote": "имя без номера тогда неоднозначно",
+      "difference": "EN's condition 'when its considered set contains more than one' is rendered 'тогда' (then, in that case), tied to same-level declarations, so the condition is restated.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0614",
+      "en_lines": "1542-1542",
+      "ru_lines": "1499-1499",
+      "en_quote": "Reexecuting one original declaration retains its ordinary evaluation, admission and place effects",
+      "ru_quote": "Повторное исполнение одного исходного объявления обращается к его локальному месту.",
+      "difference": "EN says re-execution retains ordinary evaluation, admission and place effects; RU says re-execution addresses its local place, and the statement that the effects are retained is not made.",
+      "category": "meaning",
+      "book": ""
+    },
+    {
+      "pair": "P0614",
+      "en_lines": "1542-1542",
+      "ru_lines": "1499-1499",
+      "en_quote": "",
+      "ru_quote": "Переданная правая часть вычисляется, проверяется и присваивается.",
+      "difference": "RU adds a sentence that the passed right-hand side is evaluated, checked and assigned; the EN has no counterpart in this pair.",
+      "category": "clause",
+      "book": ""
+    },
+    {
+      "pair": "P0623",
+      "en_lines": "1562-1562",
+      "ru_lines": "1519-1519",
+      "en_quote": "Same-named ordinary Structure definitions retain distinct indexed occurrences",
+      "ru_quote": "После вычисления готовых значений одинаковые структуры и одинаковые литералы сохраняют отдельные вхождения",
+      "difference": "EN 'same-named' is rendered 'одинаковые' (identical), 'indexed' is dropped, and RU adds 'after computing ready values' and 'identical literals', neither stated in the EN.",
+      "category": "meaning",
+      "book": ""
+    },
+    {
+      "pair": "P0623",
+      "en_lines": "1562-1562",
+      "ru_lines": "1519-1519",
+      "en_quote": "a bare-name use is ambiguous when its considered set contains more than one",
+      "ru_quote": "при нескольких одноимённых выбор по имени требует явного номера",
+      "difference": "RU drops the statement that a bare-name use is ambiguous and restates the condition as 'выбор по имени требует явного номера' (choice by name requires an explicit number).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0628",
+      "en_lines": "1572-1572",
+      "ru_lines": "1529-1529",
+      "en_quote": "[the same binding rules](#retained-data-frame)",
+      "ru_quote": "[тот же порядок связывания](#retained-data-frame)",
+      "difference": "Link text only: 'rules' is rendered 'порядок' (order), so 'the same binding rules' becomes 'the same binding order'.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0634",
+      "en_lines": "1584-1584",
+      "ru_lines": "1541-1541",
+      "en_quote": "Merge constructs distinct used graph records and remaps their parent links through its shared map",
+      "ru_quote": "Копирование графа сохраняет эти связи или перенаправляет их через своё отображение",
+      "difference": "RU attributes the map-based redirection of parent links to copy and has no merge sentence, while the EN attributes the shared-map remapping to merge.",
+      "category": "meaning",
+      "book": "html/LMX_semantics.en.md:869: Merge constructs copied graph records with corresponding parent links through its common map."
+    },
+    {
+      "pair": "P0634",
+      "en_lines": "1584-1584",
+      "ru_lines": "1541-1541",
+      "en_quote": "neither operation mutates the original parent merely by collecting output",
+      "ru_quote": "",
+      "difference": "EN says neither operation mutates the original parent by collecting output; the RU has no counterpart.",
+      "category": "clause",
+      "book": ""
+    },
+    {
+      "pair": "P0635",
+      "en_lines": "1586-1586",
+      "ru_lines": "1543-1543",
+      "en_quote": "edit-application timing before endturn is unspecified",
+      "ru_quote": "для правок кода до endturn момент применения не гарантируется",
+      "difference": "EN 'is unspecified' (the spec does not define it) is rendered 'не гарантируется' (is not guaranteed), a different term of art.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P0636",
+      "en_lines": "1588-1588",
+      "ru_lines": "1545-1545",
+      "en_quote": "The DATA description supplies inputs under its explicit stream contracts.",
+      "ru_quote": "",
+      "difference": "The EN last sentence of P0636 is missing from RU P0636; the RU has it at the start of P0637.",
+      "category": "order",
+      "book": ""
+    },
+    {
+      "pair": "P0637",
+      "en_lines": "1590-1590",
+      "ru_lines": "1547-1547",
+      "en_quote": "",
+      "ru_quote": "Входы берутся из описания DATA по явным контрактам потоков.",
+      "difference": "This RU sentence starts P0637, but the EN has it at the end of P0636.",
+      "category": "order",
+      "book": ""
+    }
+  ]
+}

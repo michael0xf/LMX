@@ -21,10 +21,8 @@ Read so far: 300 of 2184 (P0001–P0300, all of LMX_semantics up to line 737 in 
 - RU: "Это правило сохраняет одно вхождение и для вычисленного результата, и для RHS присваивания."
 - Difference: the EN keeps the occurrence "as an actual" and does not mention assignment, while the RU names the assignment RHS as one of the cases.
 
-### P0059 · EN 169 · RU 169 · the term "lmx link"
-- EN: "A bare reference to a visible Structure is an lmx link, not an implicit call."
-- RU: "Голая ссылка на видимую структуру — link, не неявный вызов."
-- Difference: the RU has dropped "lmx" (an uncommitted edit in the working copy; HEAD has «lmx-link»), so EN and RU name the term differently now.
+### P0059 · EN 169 · RU 169 · the term "lmx link" — withdrawn
+- Commit 0eebfd5f3 changed EN 169 to "A bare reference to a visible Structure is a link, not an implicit call.", which now matches RU 169. Not counted.
 
 ### P0062 · EN 176 · RU 176 · "existing" rendered as "прежняя"
 - EN: "Existing conversion-table and `satisfies` contracts determine admission"
@@ -160,5 +158,25 @@ Read so far: 300 of 2184 (P0001–P0300, all of LMX_semantics up to line 737 in 
 - EN: "Ordinary indentation and explicit structural boundaries close forms according to the grammar."
 - RU: "Обычные отступы и явные хвосты закрывают формы в соответствии с грамматикой."
 - Difference: the RU renders «structural boundaries» as «хвосты» (trailers), while the same RU file uses «структурные границы» elsewhere (lines 1493 and 1806).
+
+### P0310 · EN 770 · RU 762 · the scope of the statement about the flag
+- EN: "No separate argument-passing flag participates in operator matching."
+- RU: "Отдельного флага передачи аргументов в шаблоне нет."
+- Difference: the EN limits the statement to operator matching (a flag may exist but takes no part in it), while the RU says there is no such flag in the template at all.
+
+### P0335 · EN 850 · RU 824 · "reference variable" rendered as "переменную-указатель"
+- EN: "`ptr :@ @KnownStruct` declares a reference variable"
+- RU: "`ptr :@ @KnownStruct` объявляет переменную-указатель"
+- Difference: the RU now says «переменную-указатель» (commit 0eebfd5f3; HEAD had «переменную-ссылку»), while the EN still says "reference variable", so the two books name the same declaration differently.
+
+### P0335 · EN 850 · RU 824 · "reference-variable places" narrowed to "переменных"
+- EN: "An assignment updates resolved primitive or reference-variable places."
+- RU: "Присваивание обновляет разрешённые места примитивов или переменных."
+- Difference: the RU drops the qualifier «reference-» and speaks of variables in general, while the EN limits the places to reference variables.
+
+### P0056 · EN 163 · RU 163 · a clause only in the RU (new text, commit 0eebfd5f3)
+- EN: (no counterpart in this paragraph)
+- RU: "Переменная типа `lmx` читается как любая переменная-указатель: её значение — адрес, который в ней лежит."
+- Difference: the RU adds «читается как любая переменная-указатель» (read like any pointer variable), which this EN paragraph does not say; the same words stand in EN 191 (P0071), and `html/LMX_semantics.en.md` has no such sentence (searched «read like», «address it holds»).
 
 <!-- finds are added above this line -->

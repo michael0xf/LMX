@@ -1,0 +1,968 @@
+{
+  "file": "semantics",
+  "range": [1251, 1550],
+  "pairs_read": 300,
+  "pairs_not_read": [],
+  "finds": [
+    {
+      "pair": "P1253",
+      "en_lines": "3127-3127",
+      "ru_lines": "3090-3090",
+      "en_quote": "This section describes merge.",
+      "ru_quote": "Этот подраздел определяет merge.",
+      "difference": "EN says the section describes merge, while RU says it defines merge (определяет), a normative verb that the EN does not use.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1256",
+      "en_lines": "3133-3133",
+      "ru_lines": "3096-3096",
+      "en_quote": "Source admission retains the distinction between validated LMX graph pointers and raw []@ pointer arrays; arbitrary addresses are not silently treated as graph records.",
+      "ru_quote": "Источники Structure и reference Array сохраняют свою существующую общую область; новое ограничение на одну категорию контейнера не добавляется.",
+      "difference": "The EN final sentence says source admission keeps validated graph pointers apart from raw []@ pointer arrays and never treats arbitrary addresses as graph records, but the RU final sentence says sources keep their existing common scope and no one-category restriction is added, so the EN claim has no RU counterpart.",
+      "category": "meaning",
+      "book": ""
+    },
+    {
+      "pair": "P1263",
+      "en_lines": "3148-3148",
+      "ru_lines": "3111-3111",
+      "en_quote": "under the existing body/ABI contract",
+      "ru_quote": "по прежнему договору тела/ABI",
+      "difference": "EN 'existing' (in force now) is rendered 'прежнему' (former).",
+      "category": "term",
+      "book": ""
+    },
+    {
+      "pair": "P1263",
+      "en_lines": "3148-3148",
+      "ru_lines": "3111-3111",
+      "en_quote": "change context binding policy",
+      "ru_quote": "не меняют политику",
+      "difference": "RU drops the qualifier 'context binding' and says only 'политику' (policy), which widens the claim.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1265",
+      "en_lines": "3152-3152",
+      "ru_lines": "3115-3115",
+      "en_quote": "a bare-name use is ambiguous when its considered set contains more than one",
+      "ru_quote": "имя без номера тогда неоднозначно",
+      "difference": "EN gives the ambiguity condition as 'its considered set contains more than one', while RU replaces it with 'тогда' (in that case), which points back to same-name declarations at one lexical level.",
+      "category": "clause",
+      "book": ""
+    },
+    {
+      "pair": "P1269",
+      "en_lines": "3160-3160",
+      "ru_lines": "3123-3123",
+      "en_quote": "The field takes the name of the newly addressed record",
+      "ru_quote": "Поле выбирает имя новой адресуемой записи",
+      "difference": "EN 'takes the name' (the field acquires the record's name) is rendered 'выбирает имя' (the field chooses a name).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1270",
+      "en_lines": "3161-3161",
+      "ru_lines": "3124-3124",
+      "en_quote": "through an admitted named place",
+      "ru_quote": "через имя",
+      "difference": "EN 'named place' is rendered only as 'имя' (name), dropping 'place', which the RU renders as 'место' elsewhere (P1262).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1273",
+      "en_lines": "3164-3164",
+      "ru_lines": "3127-3127",
+      "en_quote": "A copied method is called",
+      "ru_quote": "Вызов скопированного указателя на метод",
+      "difference": "EN row names a copied method as the thing called, while RU names a copied pointer to a method, a different object.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1276",
+      "en_lines": "3167-3167",
+      "ru_lines": "3130-3130",
+      "en_quote": "after the existing preflight",
+      "ru_quote": "После прежней предпроверки",
+      "difference": "EN 'existing' (in force now) is rendered 'прежней' (former).",
+      "category": "term",
+      "book": ""
+    },
+    {
+      "pair": "P1276",
+      "en_lines": "3167-3167",
+      "ru_lines": "3130-3130",
+      "en_quote": "Preserve its original physical reference",
+      "ru_quote": "сохраняется исходный физический адрес",
+      "difference": "EN 'physical reference' is rendered 'физический адрес' (physical address), while P1258 renders the same phrase as 'физическую ссылку' (physical reference).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1278",
+      "en_lines": "3169-3169",
+      "ru_lines": "3132-3132",
+      "en_quote": "replaces a compatible model field",
+      "ru_quote": "заменяет совместимое поле",
+      "difference": "The EN case says 'compatible model field' and the RU case drops 'model', leaving 'совместимое поле' (compatible field).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1279",
+      "en_lines": "3170-3170",
+      "ru_lines": "3133-3133",
+      "en_quote": "If the considered set has several same-named declarations",
+      "ru_quote": "Если рассматриваемая область содержит несколько одноимённых объявлений",
+      "difference": "EN 'considered set' is rendered 'рассматриваемая область' (considered area or scope), while P1302 renders the same phrase as 'рассматриваемом наборе' (set).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1280",
+      "en_lines": "3171-3171",
+      "ru_lines": "3134-3134",
+      "en_quote": "Process the obtained group within its own boundary",
+      "ru_quote": "Обработка полученной группы в её собственной области",
+      "difference": "EN 'boundary' is rendered 'области' (area), while P1301 renders 'boundary' as 'границы' (boundaries).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1281",
+      "en_lines": "3172-3172",
+      "ru_lines": "3135-3135",
+      "en_quote": "Copy has zero or multiple admitted sources",
+      "ru_quote": "У copy ноль или несколько источников",
+      "difference": "EN counts only admitted sources, but the RU drops 'admitted', so the arity rule may count sources that are not admitted.",
+      "category": "clause",
+      "book": ""
+    },
+    {
+      "pair": "P1282",
+      "en_lines": "3173-3173",
+      "ru_lines": "3136-3136",
+      "en_quote": "Import supplies one ordinary Structure declaration",
+      "ru_quote": "Import обычного определения структуры",
+      "difference": "EN 'Structure declaration' is rendered 'определения' (definition), while P1291 renders 'declaration' as 'объявление'.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1283",
+      "en_lines": "3175-3175",
+      "ru_lines": "3138-3138",
+      "en_quote": "These are acceptance targets.",
+      "ru_quote": "Это условия приёмки.",
+      "difference": "EN 'acceptance targets' (items the acceptance checks aim at) is rendered 'условия приёмки' (acceptance conditions).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1298",
+      "en_lines": "3235-3235",
+      "ru_lines": "3198-3198",
+      "en_quote": "The ordinary reference variable `selected` is not imported",
+      "ru_quote": "Обычная переменная `selected` не импортируется",
+      "difference": "The EN qualifier 'reference' in 'reference variable' is dropped in RU, so the RU claim covers all ordinary variables.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1302",
+      "en_lines": "3243-3243",
+      "ru_lines": "3206-3206",
+      "en_quote": "Repeated ordinary Structure names remain indexed occurrences.",
+      "ru_quote": "Повторяющиеся вхождения сохраняются раздельно.",
+      "difference": "EN says repeated Structure names remain indexed occurrences (addressable by index), while RU says only that repeated occurrences are kept separate, dropping 'indexed' and the Structure-name subject.",
+      "category": "clause",
+      "book": ""
+    },
+    {
+      "pair": "P1302",
+      "en_lines": "3243-3243",
+      "ru_lines": "3206-3206",
+      "en_quote": "Same-level declarations are allowed and remain separate",
+      "ru_quote": "Одноимённые объявления на одном уровне допустимы",
+      "difference": "EN states that same-level declarations remain separate, while RU says only that they are allowed and moves 'separate' to the sentence about repeated occurrences.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1302",
+      "en_lines": "3243-3243",
+      "ru_lines": "3206-3206",
+      "en_quote": "no merge model-slot overlay",
+      "ru_quote": "наложения model-элементов при merge",
+      "difference": "EN 'model-slot' is rendered 'model-элементов' (model elements), while P1279 renders 'model-slot' as 'слота модели' (slot).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1321",
+      "en_lines": "3283-3283",
+      "ru_lines": "3246-3246",
+      "en_quote": "This specification does not yet define that module's unload operation",
+      "ru_quote": "Выгрузка такого модуля и срок жизни его диапазонов здесь не определены.",
+      "difference": "EN 'does not yet define' marks an open item, while RU 'здесь не определены' drops 'yet' and states the absence without a temporal qualifier.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1321",
+      "en_lines": "3283-3283",
+      "ru_lines": "3246-3246",
+      "en_quote": "translation-known physical references",
+      "ru_quote": "заранее известные физические ссылки",
+      "difference": "EN 'translation-known' (known to the translator; P1314 renders it 'известный трансляции') becomes 'заранее известные' (known in advance).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1322",
+      "en_lines": "3285-3285",
+      "ru_lines": "3248-3248",
+      "en_quote": "qualification does not make an arbitrary reference to reclaimable storage eternal",
+      "ru_quote": "квалификация не делает случайную ссылку на освобождаемую память вечной",
+      "difference": "EN 'an arbitrary reference' (any reference) is rendered 'случайную ссылку' (an accidental or random reference), a narrower reading.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1331",
+      "en_lines": "3304-3304",
+      "ru_lines": "3267-3267",
+      "en_quote": "Mail admission and designated single-cell control protocols",
+      "ru_quote": "Исключение приёма почты и специальные одноячеечные протоколы управления",
+      "difference": "EN 'Mail admission' (the admission of mail) is rendered 'Исключение приёма почты' (the exception of mail receipt), which asserts an exception the EN does not state.",
+      "category": "meaning",
+      "book": ""
+    },
+    {
+      "pair": "P1337",
+      "en_lines": "3318-3318",
+      "ru_lines": "3281-3281",
+      "en_quote": "Organization scale must not be confused with language profile L3.",
+      "ru_quote": "Масштаб организации не следует смешивать с профилем языка L3.",
+      "difference": "EN 'must not be confused' (a requirement) is rendered 'не следует смешивать' (one should not mix), a recommendation; elsewhere 'must' is rendered 'должен'.",
+      "category": "modal",
+      "book": ""
+    },
+    {
+      "pair": "P1339",
+      "en_lines": "3322-3322",
+      "ru_lines": "3285-3285",
+      "en_quote": "transfer its storage ownership to the method",
+      "ru_quote": "передавать владение его хранилищем получателю",
+      "difference": "EN 'the method' is rendered 'получателю' (the recipient); the same rendering recurs in P1341, P1350, P1358, P1428 and P1510, and it matches the EN only if 'the method' is the recipient's own code.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1340",
+      "en_lines": "3324-3324",
+      "ru_lines": "3287-3287",
+      "en_quote": "retain their permitted references under the same qualified-branch exception",
+      "ru_quote": "сохраняют разрешённые адреса по тому же исключению квалифицированной ветви",
+      "difference": "EN 'permitted references' is rendered 'разрешённые адреса' (permitted addresses), while the RU elsewhere uses 'ссылка' for 'reference', so the concept may change.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1341",
+      "en_lines": "3326-3326",
+      "ru_lines": "3289-3289",
+      "en_quote": "as the method begins waiting",
+      "ru_quote": "при переходе получателя в ожидание",
+      "difference": "EN 'the method' is rendered 'получателя' (the recipient), the same pattern as in P1339.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1345",
+      "en_lines": "3335-3335",
+      "ru_lines": "3298-3298",
+      "en_quote": "retained failure state",
+      "ru_quote": "сохранение результата отказа",
+      "difference": "The EN heading 'retained failure state' is rendered 'сохранение результата отказа' (retention of the failure result), so 'state' becomes 'результата' (result).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1346",
+      "en_lines": "3337-3337",
+      "ru_lines": "3300-3300",
+      "en_quote": "not inferred from one flag",
+      "ru_quote": "не угадывается по одному флагу",
+      "difference": "EN 'inferred' (deduced) is rendered 'угадывается' (guessed), a different epistemic verb.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1350",
+      "en_lines": "3346-3346",
+      "ru_lines": "3309-3309",
+      "en_quote": "new children created from adopted content belong to the method",
+      "ru_quote": "новые дети из принятого содержимого принадлежат уже получателю",
+      "difference": "EN 'the method' is rendered 'получателю' (the recipient), the same pattern as in P1339.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1351",
+      "en_lines": "3348-3348",
+      "ru_lines": "3311-3311",
+      "en_quote": "Transfer requires a stopped, handoff-safe source with no native users.",
+      "ru_quote": "Передача требует остановленного, безопасного для передачи состояния и отсутствия нативных пользователей.",
+      "difference": "EN requires a stopped, handoff-safe source (the object), while RU requires a stopped, handoff-safe state (a condition).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1356",
+      "en_lines": "3359-3359",
+      "ru_lines": "3322-3322",
+      "en_quote": "authenticated ingress facts",
+      "ru_quote": "установленные на входе факты",
+      "difference": "EN 'authenticated' (verified by authentication) is rendered 'установленные' (established), losing the authentication sense.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1357",
+      "en_lines": "3361-3361",
+      "ru_lines": "3324-3324",
+      "en_quote": "The executor follows the retained reference.",
+      "ru_quote": "Исполнитель следует зафиксированной ссылке.",
+      "difference": "EN 'retained' (kept by the plan) is rendered 'зафиксированной' (fixed or recorded), while 'retained' is rendered 'удерживаемый' or 'сохранённый' elsewhere (P1306).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1358",
+      "en_lines": "3363-3363",
+      "ru_lines": "3326-3326",
+      "en_quote": "Work executes in the method's serial turn",
+      "ru_quote": "Работа выполняется в последовательном такте получателя",
+      "difference": "EN 'the method' is rendered 'получателя' (the recipient), the same pattern as in P1339.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1361",
+      "en_lines": "3370-3370",
+      "ru_lines": "3333-3333",
+      "en_quote": "A no-result call creates neither a synthetic reply nor an application ACK.",
+      "ru_quote": "Вызов без результата не создаёт синтетический ответ или пользовательский ACK.",
+      "difference": "EN 'application ACK' is rendered 'пользовательский ACK' (user ACK), while P1368 renders the same term as 'прикладной ACK' (application ACK).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1363",
+      "en_lines": "3374-3374",
+      "ru_lines": "3337-3337",
+      "en_quote": "Pending replies belong to the sender",
+      "ru_quote": "Ожидания принадлежат отправителю",
+      "difference": "EN 'Pending replies' (replies still awaited) is rendered 'Ожидания' (waits), a different object from the reply record.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1365",
+      "en_lines": "3378-3378",
+      "ru_lines": "3341-3341",
+      "en_quote": "from a method that never ran",
+      "ru_quote": "ещё не исполнявшегося метода",
+      "difference": "EN 'never ran' (permanently not run) becomes RU 'ещё не исполнявшегося' (not yet run), a temporal modal change.",
+      "category": "modal",
+      "book": ""
+    },
+    {
+      "pair": "P1368",
+      "en_lines": "3384-3384",
+      "ru_lines": "3347-3347",
+      "en_quote": "A call with no result contract is not deemed unanswered",
+      "ru_quote": "Письмо без контракта результата не считается неответившим",
+      "difference": "EN makes 'A call' the subject of 'deemed unanswered', while RU makes 'Письмо' (letter) the subject.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1376",
+      "en_lines": "3401-3401",
+      "ru_lines": "3364-3364",
+      "en_quote": "Fixture",
+      "ru_quote": "Проверка",
+      "difference": "The table column header 'Fixture' (the test setup) is rendered 'Проверка' (check or test).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1378",
+      "en_lines": "3404-3404",
+      "ru_lines": "3367-3367",
+      "en_quote": "including any result-type distinction permitted by ordinary LMX",
+      "ru_quote": "включая различия по результату, допускаемые обычным LMX",
+      "difference": "EN 'result-type distinction' (distinction by return type) is rendered 'различия по результату' (differences by result), dropping 'type'.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1400",
+      "en_lines": "3426-3426",
+      "ru_lines": "3389-3389",
+      "en_quote": "stepped/dedicated-thread execution supported by the live tree",
+      "ru_quote": "пошаговые/поточные исполнения",
+      "difference": "EN 'dedicated-thread' execution (an own OS thread) is rendered 'поточные' (threaded), losing 'dedicated'.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1401",
+      "en_lines": "3427-3427",
+      "ru_lines": "3390-3390",
+      "en_quote": "the elementary grouped-source example",
+      "ru_quote": "примера с явно сгруппированными отправками",
+      "difference": "EN 'grouped-source' (a grouped source) is rendered 'явно сгруппированными отправками' (explicitly grouped sends), and 'elementary' is dropped.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1405",
+      "en_lines": "3435-3435",
+      "ru_lines": "3398-3398",
+      "en_quote": "a document consumer projects them into the active overlay",
+      "ru_quote": "документный потребитель строит по ним активный слой",
+      "difference": "EN verb 'projects' (projection, which the RU renders 'проекция' elsewhere) is rendered 'строит' (builds).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1413",
+      "en_lines": "3458-3458",
+      "ru_lines": "3421-3421",
+      "en_quote": "A cell may hold a word, buffer or value reference.",
+      "ru_quote": "Размер ячейки может соответствовать слову, буферу или ссылке на значение.",
+      "difference": "EN says what a cell may hold (its content), while RU says the size of a cell may correspond to a word, buffer or reference (its size).",
+      "category": "meaning",
+      "book": ""
+    },
+    {
+      "pair": "P1413",
+      "en_lines": "3458-3458",
+      "ru_lines": "3421-3421",
+      "en_quote": "mixed-width fields",
+      "ru_quote": "цепочка полей разной ширины",
+      "difference": "RU adds 'цепочка' (chain), which the EN does not state.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1422",
+      "en_lines": "3477-3477",
+      "ru_lines": "3440-3440",
+      "en_quote": "A coordinator record alone does not enforce every write path.",
+      "ru_quote": "Наличие записи у координатора само по себе ещё не обеспечивает соблюдение всеми путями записи.",
+      "difference": "EN states a general limit, while RU adds 'ещё не' (not yet), a temporal qualifier the EN lacks.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1428",
+      "en_lines": "3490-3490",
+      "ru_lines": "3453-3453",
+      "en_quote": "The method resolves the local route in an explicit Table.",
+      "ru_quote": "Получатель разрешает локальный маршрут в явно заданной таблице.",
+      "difference": "EN 'The method' is rendered 'Получатель' (the recipient), the same pattern as in P1339.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1431",
+      "en_lines": "3496-3496",
+      "ru_lines": "3459-3459",
+      "en_quote": "Its address, authority and lifetime belong to the receiving expression's contract.",
+      "ru_quote": "Его адрес, права и срок жизни входят в контракт принимающего выражения.",
+      "difference": "EN 'authority' is rendered 'права' (rights) here, while P1432 renders 'authority' as 'Полномочия' (authority).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1436",
+      "en_lines": "3532-3532",
+      "ru_lines": "3495-3495",
+      "en_quote": "Authentication, authority and evidence",
+      "ru_quote": "Идентификация, полномочия и свидетельства",
+      "difference": "The heading 'Authentication' (verifying identity) is rendered 'Идентификация' (identification), a different concept.",
+      "category": "term",
+      "book": ""
+    },
+    {
+      "pair": "P1437",
+      "en_lines": "3534-3534",
+      "ru_lines": "3497-3497",
+      "en_quote": "not automatic authority for every action",
+      "ru_quote": "не автоматическое право на все действия",
+      "difference": "EN 'authority' is rendered 'право' (a right) here, while the first sentence of the same paragraph renders 'authority' as 'полномочия'.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1437",
+      "en_lines": "3534-3534",
+      "ru_lines": "3497-3497",
+      "en_quote": "A protected verifier checks a primary credential",
+      "ru_quote": "Защищённый verifier позволяет проверить первичный credential",
+      "difference": "EN says the verifier performs the check, while RU says the verifier enables a check, which changes the subject of the action.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1440",
+      "en_lines": "3540-3540",
+      "ru_lines": "3503-3503",
+      "en_quote": "with permitted operations and expiry",
+      "ru_quote": "с операциями и сроком действия",
+      "difference": "EN 'permitted operations' is rendered 'с операциями' (with operations), dropping 'permitted' from the ticket's scope.",
+      "category": "clause",
+      "book": ""
+    },
+    {
+      "pair": "P1440",
+      "en_lines": "3540-3540",
+      "ru_lines": "3503-3503",
+      "en_quote": "Changing/resetting the primary verifier invalidates dependent tickets",
+      "ru_quote": "Изменение или сброс исходного verifier инвалидирует зависимые tickets",
+      "difference": "EN 'primary verifier' is rendered 'исходного verifier' (original verifier), while 'primary' is rendered 'первичный' elsewhere in the same paragraph.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1440",
+      "en_lines": "3540-3540",
+      "ru_lines": "3503-3503",
+      "en_quote": "nor gain authority from language level L2/L3",
+      "ru_quote": "не получают власть из номера уровня L2/L3",
+      "difference": "EN 'authority' is rendered 'власть' (power), a different word from 'полномочия' used elsewhere.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1443",
+      "en_lines": "3547-3547",
+      "ru_lines": "3510-3510",
+      "en_quote": "The principal namespace may be shared",
+      "ru_quote": "Пространство пользователей может быть общим",
+      "difference": "EN 'principal' (an authenticable entity) is rendered 'пользователей' (users).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1444",
+      "en_lines": "3549-3549",
+      "ru_lines": "3512-3512",
+      "en_quote": "nor grants authority to unlock it",
+      "ru_quote": "не даёт права его открыть",
+      "difference": "EN 'authority' is rendered 'права' (rights), not 'полномочия' as used elsewhere.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1446",
+      "en_lines": "3553-3553",
+      "ru_lines": "3516-3516",
+      "en_quote": "The default realm should make ordinary local work boring.",
+      "ru_quote": "Default realm должен делать обычную локальную работу спокойной.",
+      "difference": "EN 'should' (a recommendation) is rendered 'должен' (must), which strengthens the modal.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1448",
+      "en_lines": "3557-3557",
+      "ru_lines": "3520-3520",
+      "en_quote": "Encrypted data should belong to its own protection realm:",
+      "ru_quote": "Encrypted data должны принадлежать собственному protection realm:",
+      "difference": "EN 'should' is rendered 'должны' (must), which strengthens the modal.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1450",
+      "en_lines": "3569-3569",
+      "ru_lines": "3532-3532",
+      "en_quote": "If it is unlocked, too much may be unlocked.",
+      "ru_quote": "Если он unlocked, слишком многое оказывается unlocked.",
+      "difference": "EN 'may be unlocked' (a possibility) is rendered 'оказывается unlocked' (is unlocked), turning a possibility into a fact.",
+      "category": "modal",
+      "book": ""
+    },
+    {
+      "pair": "P1451",
+      "en_lines": "3571-3571",
+      "ru_lines": "3534-3534",
+      "en_quote": "Lingvamyxa protection should keep recovery and secrecy separate:",
+      "ru_quote": "Lingvamyxa protection должна разделять recovery и secrecy:",
+      "difference": "EN 'should keep' is rendered 'должна разделять' (must separate), which strengthens the modal.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1453",
+      "en_lines": "3581-3581",
+      "ru_lines": "3544-3544",
+      "en_quote": "Forgetting the default password should not destroy the computer.",
+      "ru_quote": "Забытый default password не должен уничтожать компьютер.",
+      "difference": "EN 'should not destroy' is rendered 'не должен уничтожать' (must not destroy), which strengthens the modal.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1462",
+      "en_lines": "3601-3601",
+      "ru_lines": "3564-3564",
+      "en_quote": "and relevant parameters",
+      "ru_quote": "существенные параметры",
+      "difference": "EN 'relevant' parameters is rendered 'существенные' (essential), which narrows the set.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1466",
+      "en_lines": "3609-3609",
+      "ru_lines": "3572-3572",
+      "en_quote": "The portable default is provider/runtime locality",
+      "ru_quote": "Переносимый исходный вариант — локальность провайдеру/runtime",
+      "difference": "EN 'default' (the default behaviour) is rendered 'исходный вариант' (original variant).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1468",
+      "en_lines": "3613-3613",
+      "ru_lines": "3576-3576",
+      "en_quote": "Decryption for use does not automatically publish a plaintext graph to every holder of the ordinary public interface.",
+      "ru_quote": "",
+      "difference": "The EN sentence opens P1468, but its RU counterpart sits at the end of P1467 (RU line 3574), so the RU places it one pair earlier.",
+      "category": "order",
+      "book": ""
+    },
+    {
+      "pair": "P1469",
+      "en_lines": "3615-3615",
+      "ru_lines": "3578-3578",
+      "en_quote": "Direct calls, service Messages and asynchronous adapters",
+      "ru_quote": "Синхронный вызов, сервисное сообщение и асинхронный адаптер",
+      "difference": "EN 'Direct calls' is rendered 'Синхронный вызов' (synchronous call), a different qualifier.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1471",
+      "en_lines": "3620-3620",
+      "ru_lines": "3583-3583",
+      "en_quote": "provider-private key representation stays hidden",
+      "ru_quote": "непереносимое устройство ключа скрыто провайдером",
+      "difference": "EN 'provider-private' (private to the provider) is rendered 'непереносимое' (non-portable), a different property.",
+      "category": "term",
+      "book": ""
+    },
+    {
+      "pair": "P1471",
+      "en_lines": "3620-3620",
+      "ru_lines": "3583-3583",
+      "en_quote": "The following signatures specify semantic inputs/results",
+      "ru_quote": "Следующие сигнатуры описывают смысл входов и результатов",
+      "difference": "EN 'specify' (a normative definition) is rendered 'описывают' (describe).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1474",
+      "en_lines": "3625-3625",
+      "ru_lines": "3588-3588",
+      "en_quote": "Claimed timing contract for equal lengths",
+      "ru_quote": "Для равной длины соблюдается заявленный timing-контракт",
+      "difference": "EN describes a claimed contract, while RU says the claimed contract is observed (соблюдается), an affirmative statement the EN does not make.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1479",
+      "en_lines": "3630-3630",
+      "ru_lines": "3593-3593",
+      "en_quote": "password is not persistent verifier state",
+      "ru_quote": "пароль не становится постоянным verifier",
+      "difference": "EN says the password is not persistent verifier state, while RU says it does not become a persistent verifier, a different object.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1484",
+      "en_lines": "3635-3635",
+      "ru_lines": "3598-3598",
+      "en_quote": "Signing never exposes private bytes",
+      "ru_quote": "Подпись не раскрывает приватный ключ",
+      "difference": "EN 'private bytes' (the key's bytes) is rendered 'приватный ключ' (private key), a broader object.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1489",
+      "en_lines": "3642-3642",
+      "ru_lines": "3605-3605",
+      "en_quote": "but a profile may require deterministic disposal",
+      "ru_quote": "но профиль вправе требовать детерминированное завершение",
+      "difference": "EN 'disposal' (release or destruction of the resource) is rendered 'завершение' (completion).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1495",
+      "en_lines": "3655-3655",
+      "ru_lines": "3618-3618",
+      "en_quote": "for inspecting, extending, copying and stepping a live LMX application",
+      "ru_quote": "просмотра, вставки, копирования и пошагового исполнения работающего приложения LMX",
+      "difference": "EN 'extending' is rendered 'вставки' (insertion), a narrower operation.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1497",
+      "en_lines": "3661-3661",
+      "ru_lines": "3624-3624",
+      "en_quote": "The MCP binding",
+      "ru_quote": "Вход MCP",
+      "difference": "EN 'binding' (the interface mapping) is rendered 'Вход' (entry point).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1497",
+      "en_lines": "3661-3661",
+      "ru_lines": "3624-3624",
+      "en_quote": "Constructing the graph suffices for inspection and cataloguing.",
+      "ru_quote": "Получения графа достаточно для просмотра и каталогизации.",
+      "difference": "EN 'Constructing the graph' (building it) is rendered 'Получения графа' (receiving the graph), a different operation.",
+      "category": "term",
+      "book": ""
+    },
+    {
+      "pair": "P1498",
+      "en_lines": "3663-3663",
+      "ru_lines": "3626-3626",
+      "en_quote": "The next selection obtains the new handler.",
+      "ru_quote": "Следующий вызов выбирает новый обработчик",
+      "difference": "EN 'selection' (choosing the handler) is rendered 'вызов' (call).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1498",
+      "en_lines": "3663-3663",
+      "ru_lines": "3626-3626",
+      "en_quote": "Already selected CODE and active frames retain their targets.",
+      "ru_quote": "уже выбранный CODE и его кадр сохраняются",
+      "difference": "EN says the already selected CODE and active frames retain their targets, while RU drops 'their targets' and says only that they are kept.",
+      "category": "clause",
+      "book": ""
+    },
+    {
+      "pair": "P1498",
+      "en_lines": "3663-3663",
+      "ru_lines": "3626-3626",
+      "en_quote": "observed receipts",
+      "ru_quote": "фактические расписки",
+      "difference": "EN 'observed' receipts (seen) is rendered 'фактические' (actual) receipts.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1498",
+      "en_lines": "3663-3663",
+      "ru_lines": "3626-3626",
+      "en_quote": "Truncated documents are rejected before execution.",
+      "ru_quote": "Усечённый документ не исполняется.",
+      "difference": "EN says truncated documents are rejected (refused) before execution, while RU says only that they are not executed.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1500",
+      "en_lines": "3668-3668",
+      "ru_lines": "3631-3631",
+      "en_quote": "carry their own evidence",
+      "ru_quote": "имеют отдельные основания",
+      "difference": "EN 'evidence' is rendered 'основания' (grounds), while 'evidence' is rendered 'свидетельство' elsewhere.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1501",
+      "en_lines": "3670-3670",
+      "ru_lines": "3633-3633",
+      "en_quote": "the owner publishes its prepared catalogue",
+      "ru_quote": "Кандидат каталога успешной компиляции публикуется",
+      "difference": "EN 'prepared catalogue' (a ready catalogue) is rendered 'Кандидат каталога' (catalogue candidate).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1501",
+      "en_lines": "3670-3670",
+      "ru_lines": "3633-3633",
+      "en_quote": "Current graph state can be inspected independently of the last publication.",
+      "ru_quote": "Текущее состояние графа читается независимо от последней публикации.",
+      "difference": "EN 'can be inspected' (a possibility) is rendered 'читается' (is read), a statement of fact.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1501",
+      "en_lines": "3670-3670",
+      "ru_lines": "3633-3633",
+      "en_quote": "A live operation resolves an actual reference or PLACE under ordinary admission.",
+      "ru_quote": "Живая операция заново получает действительную ссылку или PLACE с обычным допуском.",
+      "difference": "EN 'resolves' is rendered 'заново получает' (re-obtains), adding 'again' that the EN does not state.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1508",
+      "en_lines": "3687-3687",
+      "ru_lines": "3650-3650",
+      "en_quote": "Same-named ordinary Structures are selected by",
+      "ru_quote": "Одноимённые поля графа выбираются путём",
+      "difference": "EN subject 'Same-named ordinary Structures' is rendered 'Одноимённые поля графа' (same-named fields of the graph), changing the selected object from Structures to fields.",
+      "category": "term",
+      "book": ""
+    },
+    {
+      "pair": "P1508",
+      "en_lines": "3687-3687",
+      "ru_lines": "3650-3650",
+      "en_quote": "Same-level declarations are allowed and remain separate",
+      "ru_quote": "Повторные объявления на одном уровне допустимы",
+      "difference": "EN 'remain separate' is dropped in RU, and 'Same-level declarations' is rendered 'Повторные объявления' (repeated declarations).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1510",
+      "en_lines": "3692-3692",
+      "ru_lines": "3655-3655",
+      "en_quote": "The command method parses and prepares the document",
+      "ru_quote": "Получатель команд разбирает и подготавливает документ",
+      "difference": "EN 'The command method' is rendered 'Получатель команд' (command recipient), the same pattern as in P1339.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1512",
+      "en_lines": "3697-3697",
+      "ru_lines": "3660-3660",
+      "en_quote": "The model's next answer uses that evidence.",
+      "ru_quote": "Следующий ответ модели опирается на этот результат.",
+      "difference": "EN 'evidence' is rendered 'результат' (result), while 'evidence' is rendered 'свидетельство' elsewhere.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1516",
+      "en_lines": "3707-3707",
+      "ru_lines": "3670-3670",
+      "en_quote": "Code, current values, and activation state must not be conflated",
+      "ru_quote": "Код, текущие значения и состояние активации не смешиваются",
+      "difference": "EN 'must not be conflated' (a prohibition) is rendered 'не смешиваются' (are not mixed), a descriptive statement.",
+      "category": "modal",
+      "book": ""
+    },
+    {
+      "pair": "P1524",
+      "en_lines": "3731-3731",
+      "ru_lines": "3694-3694",
+      "en_quote": "It copies addresses held in source slots into receiving slots",
+      "ru_quote": "Адреса из слотов источника переносятся в принимающие слоты",
+      "difference": "EN 'copies' (the copy operation) is rendered 'переносятся' (are moved or transferred), a different operation from copying.",
+      "category": "term",
+      "book": ""
+    },
+    {
+      "pair": "P1524",
+      "en_lines": "3731-3731",
+      "ru_lines": "3694-3694",
+      "en_quote": "P0 and mere inspection execute no source computations",
+      "ru_quote": "P0 и один просмотр не исполняют вычисления источника",
+      "difference": "EN 'mere inspection' (inspection alone) is rendered 'один просмотр' (one inspection), adding a count.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1525",
+      "en_lines": "3733-3733",
+      "ru_lines": "3696-3696",
+      "en_quote": "namespace reception alone does not replace source syntax",
+      "ru_quote": "приём в namespace сам по себе не заменяет исходную запись",
+      "difference": "EN 'source syntax' is rendered 'исходную запись' (source record).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1530",
+      "en_lines": "3754-3756",
+      "ru_lines": "3717-3719",
+      "en_quote": "clean-graph construction/checking",
+      "ru_quote": "чистый граф/проверки",
+      "difference": "The chain step 'clean-graph construction/checking' is rendered 'чистый граф/проверки' (clean graph/checks), losing 'construction'.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1531",
+      "en_lines": "3758-3761",
+      "ru_lines": "3721-3724",
+      "en_quote": "executable edit timing is unspecified",
+      "ru_quote": "время применения правок исполняемого графа не гарантировано",
+      "difference": "EN 'unspecified' (the specification does not define it) is rendered 'не гарантировано' (not guaranteed).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1538",
+      "en_lines": "3784-3784",
+      "ru_lines": "3747-3747",
+      "en_quote": "does not set `success` by itself",
+      "ru_quote": "не меняет `success` сама по себе",
+      "difference": "EN 'does not set' success is rendered 'не меняет' (does not change), a broader prohibition.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1544",
+      "en_lines": "3799-3799",
+      "ru_lines": "3762-3762",
+      "en_quote": "the adapter must not hide requested content by guesswork",
+      "ru_quote": "запрошенное содержимое не скрывается по догадке адаптера",
+      "difference": "EN prohibition 'must not hide' is rendered 'не скрывается' (is not hidden), a descriptive statement.",
+      "category": "modal",
+      "book": ""
+    },
+    {
+      "pair": "P1546",
+      "en_lines": "3804-3804",
+      "ru_lines": "3767-3767",
+      "en_quote": "HTTP, JSON, SDK, credentials, model, and price",
+      "ru_quote": "HTTP, JSON, SDK, ключи, модель и цена",
+      "difference": "EN 'credentials' (учётные данные, as used in P1437) is rendered 'ключи' (keys), a different concept.",
+      "category": "term",
+      "book": ""
+    }
+  ]
+}

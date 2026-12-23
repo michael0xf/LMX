@@ -1,0 +1,42 @@
+# throws_propagate: the book's section 10.1 example (LMX_semantics.en.md:1641-1655) under a catch of NotChosen, with condition 1 (value 42, handler not run) and with condition 0 (handler runs once, the call gives no value)
+ThrowsPropagate:
+    Unselected:
+        return: int
+        fail:
+            throws: NotChosen
+            throw: NotChosen()
+    LazyConditional:
+        return: int
+        run:
+            throws: copy(@(Unselected\fail\throws))
+            return: 1 ? 42 : Unselected\fail()
+    Chosen:
+        return: int
+        run:
+            throws: copy(@(Unselected\fail\throws))
+            return: 0 ? 42 : Unselected\fail()
+    return: int
+    run:
+        int: got := -1, handled := 0
+        ---
+            got := LazyConditional\run()
+            catch:
+                NotChosen:
+                    handled := handled + 1
+        ---
+        if: got != 42
+            return: 1
+        if: handled != 0
+            return: 2
+        int: chosenGot := -1, chosenHandled := 0
+        ---
+            chosenGot := Chosen\run()
+            catch:
+                NotChosen:
+                    chosenHandled := chosenHandled + 1
+        ---
+        if: chosenHandled != 1
+            return: 3
+        if: chosenGot != -1
+            return: 4
+        return: 0

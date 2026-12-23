@@ -1,0 +1,34 @@
+# Control of catch_before_call.lm2: the same methods and the same caller, with the throws, throw and catch lines taken out.
+# The throw line is replaced by return: -1 inside the existing if: value = 0; the catch container is replaced by an ordinary if: in the caller that runs the same handler body and reaches the call again.
+# Expected, the value of the ordinary way: the same as the positive program: calls = 2, handled = 1, result = 41; run returns 0 when all hold (1, 2, 3 as in the positive program).
+CatchBeforeCallControl:
+    import: @layout
+    Checked:
+        calls :int 0
+        value :int
+        return: int
+        checkedValue:
+            calls := calls + 1
+            if: value = 0
+                return: -1
+            return: value + 40
+    ---
+    return: int
+    run:
+        given :int 0
+        result :int 0
+        handled :int 0
+        ---
+            result := Checked\checkedValue(given)
+            if: result = -1
+                handled := handled + 1
+                given := 1
+                result := Checked\checkedValue(given)
+        ---
+        if: Checked\calls != 2
+            return: 1
+        if: handled != 1
+            return: 2
+        if: result != 41
+            return: 3
+        return: 0

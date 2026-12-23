@@ -1,0 +1,258 @@
+{
+  "file": "semantics",
+  "range": [1551, 1866],
+  "pairs_read": 316,
+  "pairs_not_read": [],
+  "finds": [
+    {
+      "pair": "P1556",
+      "en_lines": "3838",
+      "ru_lines": "3801",
+      "en_quote": "Non-goals",
+      "ru_quote": "Не входит в контракт",
+      "difference": "The English heading names deliberate non-goals, whereas the Russian heading says the list is not part of the contract, a different framing of the same list.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1557",
+      "en_lines": "3840",
+      "ru_lines": "3803",
+      "en_quote": "or provider-specific command language is implied.",
+      "ru_quote": "или особого языка команд провайдера.",
+      "difference": "EN says that none of these items is implied by the contract ('is implied'), while RU 'Нет ...' states flatly that there is no such item and drops the implication qualifier.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1570",
+      "en_lines": "3906-3908",
+      "ru_lines": "3830",
+      "en_quote": "For a primitive the retained record must survive its producer under the ordinary lifetime rules",
+      "ru_quote": "Запись примитива сохраняется после порождающей активации по обычным правилам времени жизни",
+      "difference": "EN states a requirement ('must survive its producer'), whereas RU states a present fact ('сохраняется', is retained), so the modal force differs.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1594",
+      "en_lines": "4005-4010",
+      "ru_lines": "3898-3903",
+      "en_quote": "the leading occurrence of `->` has TYPE demand",
+      "ru_quote": "вхождение `->` потребляется как TYPE",
+      "difference": "EN says the leading occurrence of `->` has a TYPE demand (it requires a TYPE), whereas RU says it is consumed as a TYPE, so the relation between the occurrence and TYPE is rendered differently.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1603",
+      "en_lines": "4055",
+      "ru_lines": "3924",
+      "en_quote": "In this section `TypeRef` denotes a direct reference to a type description.",
+      "ru_quote": "Далее `TypeRef` обозначает прямую ссылку на описание типа.",
+      "difference": "EN limits the meaning of TypeRef to this section, whereas RU 'Далее' (from here on) does not limit it and can be read as applying to the rest of the document.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1606",
+      "en_lines": "4060",
+      "ru_lines": "3929",
+      "en_quote": "physical canonical name pointers; anonymous entries retain `uninit:@[]char`",
+      "ru_quote": "физические канонические имена; анонимные элементы сохраняют типизированное отсутствие",
+      "difference": "EN says the names are physical canonical name pointers and that anonymous entries retain the exact type `uninit:@[]char`, whereas RU drops 'pointers' and replaces the exact type with the generic 'типизированное отсутствие' (typed absence).",
+      "category": "meaning",
+      "book": ""
+    },
+    {
+      "pair": "P1616",
+      "en_lines": "4070",
+      "ru_lines": "3939",
+      "en_quote": "Return arg directly with declared type T",
+      "ru_quote": "Возвращает `arg` типа `T`.",
+      "difference": "EN says the argument is returned directly (without further processing), while RU 'Возвращает arg типа T' omits 'directly'.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1723",
+      "en_lines": "4177",
+      "ru_lines": "4046",
+      "en_quote": "optional `same=0` selects scalar/default recursive comparison through one range algorithm",
+      "ru_quote": "необязательное `same=0` выбирает скалярное рекурсивное сравнение по умолчанию через один алгоритм диапазона",
+      "difference": "EN 'scalar/default' can be read as two alternatives (scalar or default), whereas RU fixes one comparison, 'скалярное рекурсивное сравнение по умолчанию' (scalar recursive comparison by default).",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1738",
+      "en_lines": "4241",
+      "ru_lines": "4073",
+      "en_quote": "The selected method determines when to evaluate each operand.",
+      "ru_quote": "Порядок и момент вычисления операндов задаёт выбранный метод.",
+      "difference": "RU adds 'порядок' (order): it says the selected method fixes the order of operand evaluation as well as its timing, while EN states only when each operand is evaluated.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1739",
+      "en_lines": "4243-4247",
+      "ru_lines": "4075",
+      "en_quote": "explicit structural boundaries",
+      "ru_quote": "явные отсекатели хвоста",
+      "difference": "EN 'explicit structural boundaries' is rendered as 'явные отсекатели хвоста' (explicit tail cutters), a different concept from structural boundaries in general.",
+      "category": "term",
+      "book": ""
+    },
+    {
+      "pair": "P1744",
+      "en_lines": "4275-4281",
+      "ru_lines": "4086",
+      "en_quote": "by the earlier rules",
+      "ru_quote": "по прежним правилам",
+      "difference": "EN 'by the earlier rules' refers to rules stated earlier that remain in force, whereas RU 'по прежним правилам' uses 'прежним' (former), which reads as rules no longer in force.",
+      "category": "term",
+      "book": ""
+    },
+    {
+      "pair": "P1744",
+      "en_lines": "4275-4281",
+      "ru_lines": "4086",
+      "en_quote": "arbitrary `pN` of a generator",
+      "ru_quote": "случайные `pN` генератора",
+      "difference": "EN 'arbitrary' (произвольный, the word this document uses elsewhere) is rendered as RU 'случайные' (random), a different word for the same labels.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1746",
+      "en_lines": "4292-4296",
+      "ru_lines": "4090-4094",
+      "en_quote": "The method permits contextual lookup;",
+      "ru_quote": "Контекстный поиск разрешает получатель;",
+      "difference": "EN says the method (the receiving declaration) permits contextual lookup, whereas RU says the contextual lookup permits the receiver, which reverses subject and object.",
+      "category": "meaning",
+      "book": "html/LMX_semantics.en.md:3552: \"If that declaration permits contextual lookup, it can select an available caller place directly.\""
+    },
+    {
+      "pair": "P1752",
+      "en_lines": "4341-4347",
+      "ru_lines": "4106",
+      "en_quote": "is subject to the [general optimization rule](#binding-fallback)",
+      "ru_quote": "применяется [общее условие оптимизации](#binding-fallback)",
+      "difference": "EN 'rule' (a norm) is rendered as RU 'условие' (a condition), which changes the kind of statement the sentence makes.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1766",
+      "en_lines": "4386-4391",
+      "ru_lines": "4128",
+      "en_quote": "the reading of the key is not declared \"free\"",
+      "ru_quote": "нельзя объявлять чтение ключа «бесплатным»",
+      "difference": "EN states passively that the key reading is not declared free (the document makes no such claim), whereas RU turns it into a prohibition ('нельзя объявлять', one must not declare), so the modal force differs.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1795",
+      "en_lines": "4491",
+      "ru_lines": "4178",
+      "en_quote": "A default uses `\\`/a nested Structure",
+      "ru_quote": "Default использует `\\` и вложенную структуру",
+      "difference": "EN separates the two items with a slash, which this table uses for 'or' (as in 'Plain/`context`'), whereas RU joins them with 'и' (and), turning the case into a conjunction.",
+      "category": "clause",
+      "book": ""
+    },
+    {
+      "pair": "P1815",
+      "en_lines": "4515",
+      "ru_lines": "4202",
+      "en_quote": "no special mark \"created by our library\" is needed",
+      "ru_quote": "приватный признак «создано нашей библиотекой» не требуется",
+      "difference": "EN 'special mark' is rendered as RU 'приватный признак' (private mark), which adds the sense of a hidden or access-restricted marker.",
+      "category": "term",
+      "book": ""
+    },
+    {
+      "pair": "P1818",
+      "en_lines": "4520",
+      "ru_lines": "4207",
+      "en_quote": "Continuing the chain requires an admissible call of the next stage.",
+      "ru_quote": "Для продолжения цепочки достаточно допустимого вызова следующей ступени.",
+      "difference": "EN says an admissible call of the next stage is required for continuing (a necessary condition), whereas RU says it is sufficient ('достаточно'), so the statement changes from necessity to sufficiency.",
+      "category": "modal",
+      "book": ""
+    },
+    {
+      "pair": "P1831",
+      "en_lines": "4548",
+      "ru_lines": "4235",
+      "en_quote": "Text `replace` keeps its existing meaning.",
+      "ru_quote": "Текстовый `replace` сохраняет прежний смысл.",
+      "difference": "EN 'existing' (the meaning in force now) is rendered by RU 'прежний' (former), which says the meaning is an old one.",
+      "category": "term",
+      "book": ""
+    },
+    {
+      "pair": "P1843",
+      "en_lines": "4581",
+      "ru_lines": "4255",
+      "en_quote": "",
+      "ru_quote": "Литеральные вхождения слов по-прежнему используют единственный канонический адрес написания.",
+      "difference": "The RU has this sentence at the end of P1843, while the EN has its counterpart 'Literal word occurrences still use their one canonical spelling address.' as the first sentence of P1844 (order).",
+      "category": "order",
+      "book": ""
+    },
+    {
+      "pair": "P1844",
+      "en_lines": "4583",
+      "ru_lines": "4257",
+      "en_quote": "Literal word occurrences still use their one canonical spelling address.",
+      "ru_quote": "",
+      "difference": "The EN has this sentence at the start of P1844, while the RU has its counterpart at the end of the preceding pair P1843 (order).",
+      "category": "order",
+      "book": ""
+    },
+    {
+      "pair": "P1850",
+      "en_lines": "4597",
+      "ru_lines": "4271",
+      "en_quote": "A folded subexpression contributes its finished value.",
+      "ru_quote": "Для свёрнутого подвыражения доступно готовое значение.",
+      "difference": "EN says the folded subexpression contributes (supplies) its finished value to the output, whereas RU says only that a finished value is available for it.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1858",
+      "en_lines": "4614",
+      "ru_lines": "4288",
+      "en_quote": "The interpreter checks reached operations and calls under their contracts.",
+      "ru_quote": "Интерпретатор проверяет только достигнутые операции и вызовы по их договорам.",
+      "difference": "RU adds 'только' (only), limiting the interpreter's checks to reached operations and calls, a restriction the EN does not state.",
+      "category": "modal",
+      "book": ""
+    },
+    {
+      "pair": "P1863",
+      "en_lines": "4624",
+      "ru_lines": "4298",
+      "en_quote": "Restoring types and arrays",
+      "ru_quote": "Уточнение о восстановлении типов и массивов",
+      "difference": "The RU heading adds 'Уточнение о' (a clarification about), presenting the section as a refinement of earlier text, which the neutral EN heading does not say.",
+      "category": "borderline",
+      "book": ""
+    },
+    {
+      "pair": "P1865",
+      "en_lines": "4628",
+      "ru_lines": "4302",
+      "en_quote": "or preserve a larger valid reserve",
+      "ru_quote": "либо сохранённый больший резерв",
+      "difference": "EN requires the preserved reserve to be a larger valid reserve, whereas RU 'сохранённый больший резерв' drops the qualifier 'valid' (допустимый).",
+      "category": "borderline",
+      "book": ""
+    }
+  ]
+}

@@ -1,0 +1,591 @@
+{
+ "file": "semantics",
+ "range": [
+  951,
+  1250
+ ],
+ "pairs_read": 300,
+ "pairs_not_read": [],
+ "finds": [
+  {
+   "pair": "P0955",
+   "en_lines": "2329-2329",
+   "ru_lines": "2288-2288",
+   "en_quote": "`context` controls contextual override",
+   "ru_quote": "`context` разрешает контекстную подмену",
+   "difference": "EN says context 'controls' contextual override (governs it), while RU says it 'разрешает' (permits) it, a narrower modal claim; unsure whether the change is intended.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P0962",
+   "en_lines": "2336-2336",
+   "ru_lines": "2295-2295",
+   "en_quote": "an ambiguous name needs an occurrence prefix",
+   "ru_quote": "неоднозначному имени нужен номер вхождения",
+   "difference": "EN requires an occurrence 'prefix' (the book's term, written as (1) before the name), while RU says 'номер вхождения' (occurrence number); unsure whether the RU term denotes the same syntactic form.",
+   "category": "borderline",
+   "book": "html/LMX_semantics.en.md:1123: An ambiguous target name needs an occurrence prefix, as in `S\\(1)func()`."
+  },
+  {
+   "pair": "P0972",
+   "en_lines": "2351-2351",
+   "ru_lines": "2310-2310",
+   "en_quote": "gets 5 through retained fallback",
+   "ru_quote": "получает 5 запасным путём",
+   "difference": "EN says the fallback is 'retained' (kept from the earlier rules), while RU 'запасным путём' drops the 'retained' status; unsure whether the qualifier matters here.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P0990",
+   "en_lines": "2369-2369",
+   "ru_lines": "2328-2328",
+   "en_quote": "B aliases A.x with permission to write through `context`",
+   "ru_quote": "B ссылается на A.x с правом записи через `context`",
+   "difference": "EN says B is an 'alias' of A.x (the term 'alias' is kept in English elsewhere, as in pair P0977), while RU renders it 'ссылается на' (refers to); unsure whether alias and reference are the same concept here.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P0991",
+   "en_lines": "2370-2370",
+   "ru_lines": "2329-2329",
+   "en_quote": "Own default wins; explicit actual may replace it",
+   "ru_quote": "Сохраняется собственный default; явный actual может его заменить",
+   "difference": "EN says the own default 'wins' over the caller's same-named field (a precedence claim), while RU says only that the own default is 'сохраняется' (retained); the precedence relation is not stated in RU; unsure.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P0996",
+   "en_lines": "2375-2375",
+   "ru_lines": "2334-2334",
+   "en_quote": "Source graph contains `context`/required method records",
+   "ru_quote": "В исходном графе есть формы методов `context`/required",
+   "difference": "EN says the source graph contains 'method records', while RU says 'формы методов' (method forms) in the condition and 'записи' (records) in the result column of the same row; unsure which term is intended.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P0997",
+   "en_lines": "2377-2377",
+   "ru_lines": "2336-2336",
+   "en_quote": "Compare two variants of the same task.",
+   "ru_quote": "Проверить это можно на двух вариантах одной задачи.",
+   "difference": "EN is a directive ('Compare two variants'), while RU says the check 'можно' (can be done) on two variants, a weaker permissive form; unsure whether the modal shift matters.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P1004",
+   "en_lines": "2418-2418",
+   "ru_lines": "2377-2377",
+   "en_quote": "A DATA value or computed initializer",
+   "ru_quote": "Собственное значение или вычисляемый инициализатор DATA",
+   "difference": "EN names 'a DATA value' (the value declared in DATA), while RU renders it 'Собственное значение' (own value), a different and possibly broader term; unsure whether the two cover the same values.",
+   "category": "borderline",
+   "book": "html/LMX_semantics.en.md:3695: A DATA value or computed initializer, a retained active-frame value, lexical binding, dynamic filling, and a preceding assignment do not substitute for that supply."
+  },
+  {
+   "pair": "P1004",
+   "en_lines": "2418-2418",
+   "ru_lines": "2377-2377",
+   "en_quote": "contextual filling",
+   "ru_quote": "контекстное заполнение",
+   "difference": "EN pair and RU agree on 'contextual filling', but the author's book (which decides the English side) says 'dynamic filling' at the same place, so the pair's English conflicts with the book.",
+   "category": "term",
+   "book": "html/LMX_semantics.en.md:3695: A DATA value or computed initializer, a retained active-frame value, lexical binding, dynamic filling, and a preceding assignment do not substitute for that supply."
+  },
+  {
+   "pair": "P1006",
+   "en_lines": "2422-2422",
+   "ru_lines": "2381-2381",
+   "en_quote": "An assignment, reading a default, or permitted binding before this line does not substitute for supply.",
+   "ru_quote": "Запись в место, чтение default или разрешённое связывание перед этой строкой не заменяют подачу.",
+   "difference": "EN's first item is 'An assignment', while RU renders it 'Запись в место' (a write into the place), although the same pair family renders assignment as 'присваивание' (P1004, P1006); unsure whether 'write' and 'assignment' differ here.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P1018",
+   "en_lines": "2455-2455",
+   "ru_lines": "2414-2414",
+   "en_quote": "Call frames without write-back",
+   "ru_quote": "Кадр вызова без обратной публикации",
+   "difference": "EN term 'write-back' (copying back to the caller) is rendered 'обратной публикации' (back-publication) in RU, while the body of P1025 renders the same idea as 'записывается обратно'; unsure whether the RU term denotes the same concept.",
+   "category": "borderline",
+   "book": "html/LMX_semantics.en.md:3824: `return`, `throw`, `finally`, `retry` and `yield` add no write-back."
+  },
+  {
+   "pair": "P1021",
+   "en_lines": "2461-2461",
+   "ru_lines": "2420-2420",
+   "en_quote": "An admitted actual fills that selected place and suppresses its original initializer.",
+   "ru_quote": "",
+   "difference": "EN states that an admitted actual suppresses the original initializer of the selected place, but the RU pair has no counterpart for this first sentence.",
+   "category": "clause",
+   "book": ""
+  },
+  {
+   "pair": "P1022",
+   "en_lines": "2463-2463",
+   "ru_lines": "2422-2422",
+   "en_quote": "[Autofill](#binding-autofill) belongs to argument binding",
+   "ru_quote": "[Автозаполнение](#binding-autofill) относится к заполнению аргументов",
+   "difference": "EN says autofill belongs to 'argument binding' (the book's binding term), while RU replaces 'binding' with 'заполнение' (filling), a different term.",
+   "category": "term",
+   "book": ""
+  },
+  {
+   "pair": "P1023",
+   "en_lines": "2465-2465",
+   "ru_lines": "2424-2424",
+   "en_quote": "The complete axis requirements select fixed or dynamic storage for the constructed value.",
+   "ru_quote": "",
+   "difference": "EN's last sentence (complete axis requirements select fixed or dynamic storage) has no counterpart in the RU pair, which ends after the Array sentence.",
+   "category": "clause",
+   "book": ""
+  },
+  {
+   "pair": "P1024",
+   "en_lines": "2467-2467",
+   "ru_lines": "2426-2426",
+   "en_quote": "When `x` is unique or explicitly selected, `x` and `@x` refer to the logical place",
+   "ru_quote": "Голое `x` и `@x` относятся к логическому месту",
+   "difference": "EN gives a condition ('When x is unique or explicitly selected'), while RU states the bare-name reference without any condition, so the condition is dropped.",
+   "category": "clause",
+   "book": ""
+  },
+  {
+   "pair": "P1025",
+   "en_lines": "2469-2469",
+   "ru_lines": "2428-2428",
+   "en_quote": "",
+   "ru_quote": "Явный путь от Structure данных, `D\\x`, обращается к исходному графу",
+   "difference": "The RU pair ends with the sentence on the explicit path from the data Structure to its field and on the former write path, which the EN places at the start of the next pair P1026, so the sentence stands in the neighbouring paragraph on one side only.",
+   "category": "order",
+   "book": ""
+  },
+  {
+   "pair": "P1026",
+   "en_lines": "2471-2471",
+   "ru_lines": "2430-2430",
+   "en_quote": "Removing local-frame publication does not require recomputation on every read",
+   "ru_quote": "Снятие dirty-публикации не требует повторного вычисления при каждом чтении",
+   "difference": "EN names 'local-frame publication', while RU names 'dirty-публикация' (dirty publication), a term the EN sentence does not contain; unsure whether it denotes the same mechanism.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P1027",
+   "en_lines": "2473-2473",
+   "ru_lines": "2432-2432",
+   "en_quote": "selects the retained named record without running `f()`",
+   "ru_quote": "выбирает исходную именованную запись без запуска `f()`",
+   "difference": "EN says the explicit path selects the 'retained' named record, while RU says 'исходную' (original, source) named record, so the 'retained' status is not rendered; unsure.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P1027",
+   "en_lines": "2473-2473",
+   "ru_lines": "2432-2432",
+   "en_quote": "the expression `fptr(\"hello world\")` first runs `getFuncPtr()`",
+   "ru_quote": "запись `fptr(\"hello world\")` сначала выполняет `getFuncPtr()`",
+   "difference": "EN calls the call form an 'expression', while RU calls it a 'запись' (record, entry), a word the book uses for graph records; unsure whether this is a term mismatch or a loose rendering.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P1034",
+   "en_lines": "2489-2489",
+   "ru_lines": "2448-2448",
+   "en_quote": "not a separate implementation task or a request for a C-like prohibition",
+   "ru_quote": "не отдельной задачей реализации или запрета по аналогии с C",
+   "difference": "EN disclaims 'a request for a C-like prohibition', while RU disclaims only 'запрета по аналогии с C' (a prohibition by analogy with C), dropping 'a request for'; unsure whether the disclaimer has the same scope.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P1035",
+   "en_lines": "2491-2491",
+   "ru_lines": "2450-2450",
+   "en_quote": "selected local namespace values/descriptions remain independent",
+   "ru_quote": "неизменность выбранных локальных значений/описаний namespace этим не отменяется",
+   "difference": "EN says the selected local values remain 'independent' of later graph changes, while RU says their 'неизменность' (unchangedness) is not cancelled, which is a different claim; unsure.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P1043",
+   "en_lines": "2509-2509",
+   "ru_lines": "2468-2468",
+   "en_quote": "An array variable of the appropriate type can be supplied as `sys.compile(entries)`",
+   "ru_quote": "Переменную-массив подходящего типа передают по её значению, например `sys.compile(entries)`",
+   "difference": "EN says an array variable 'can be supplied' (a permission), while RU states as a fact that it is passed 'по её значению' (by its value), adding a passing mode the EN does not state.",
+   "category": "modal",
+   "book": ""
+  },
+  {
+   "pair": "P1043",
+   "en_lines": "2509-2509",
+   "ru_lines": "2468-2468",
+   "en_quote": "A DATA field declared `entries :lmx` holds a pointer to the source Array.",
+   "ru_quote": "У поля DATA `entries :lmx` сохраняется ссылка на исходный массив.",
+   "difference": "EN says the DATA field 'holds a pointer', while RU says a 'ссылка' (reference) is kept; 'pointer' is rendered 'указатель' elsewhere in this file (pair P1028), so the term changes.",
+   "category": "term",
+   "book": ""
+  },
+  {
+   "pair": "P1051",
+   "en_lines": "2529-2529",
+   "ru_lines": "2488-2488",
+   "en_quote": "L1/C paths are present when the chosen generation route produces those files.",
+   "ru_quote": "Пути к L1/C присутствуют, когда соответствующий способ генерации создаёт такие файлы.",
+   "difference": "EN says the 'chosen' generation route (selected by the user), while RU says 'соответствующий' (corresponding), so the notion of choice is lost; unsure whether it matters.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P1069",
+   "en_lines": "2566-2566",
+   "ru_lines": "2525-2525",
+   "en_quote": "Call lifetimes",
+   "ru_quote": "Области жизни вызовов",
+   "difference": "EN heading 'Call lifetimes' is rendered 'Области жизни вызовов' (areas of life) in RU, a different word than 'время жизни' used for lifetime elsewhere; unsure.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P1084",
+   "en_lines": "2597-2597",
+   "ru_lines": "2556-2556",
+   "en_quote": "Initialization runs once; condition checking, body and step then repeat.",
+   "ru_quote": "Инициализация выполняется один раз; затем следуют проверка, тело и шаг.",
+   "difference": "EN says condition checking, body and step repeat, while RU says they 'follow' (следуют) once in sequence and does not state repetition.",
+   "category": "clause",
+   "book": ""
+  },
+  {
+   "pair": "P1119",
+   "en_lines": "2675-2675",
+   "ru_lines": "2634-2634",
+   "en_quote": "and lexical autofill apply",
+   "ru_quote": "и получение значения из активного лексического кадра",
+   "difference": "EN names 'lexical autofill', while RU describes it as 'получение значения из активного лексического кадра' (obtaining a value from the active lexical frame), a different term; unsure whether it is the same mechanism.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P1120",
+   "en_lines": "2677-2677",
+   "ru_lines": "2636-2636",
+   "en_quote": "placing `catch` inside outer CODE preserves access to already reached free names in the active lexical frame",
+   "ru_quote": "локалы внешнего CODE не становятся лексически захваченным окружением только из-за расположения `catch`",
+   "difference": "EN says placing catch inside outer CODE preserves access to already reached free names and creates no separate hidden environment, while RU only says the outer locals do not become a captured environment, omitting the preserved access.",
+   "category": "clause",
+   "book": ""
+  },
+  {
+   "pair": "P1121",
+   "en_lines": "2679-2679",
+   "ru_lines": "2638-2638",
+   "en_quote": "This entry preserves the existing `return`, `break`, and `continue` targets",
+   "ru_quote": "Этот вход сохраняет прежние цели `return`, `break` и `continue`",
+   "difference": "EN 'the existing targets' (in force now) is rendered 'прежние цели' (former targets), which reads as targets that no longer apply.",
+   "category": "term",
+   "book": ""
+  },
+  {
+   "pair": "P1133",
+   "en_lines": "2739-2739",
+   "ru_lines": "2698-2698",
+   "en_quote": "Before a restart, the scopes being left run their [cleanup actions](#exits).",
+   "ru_quote": "Перед повтором выполняются [завершающие действия](#exits) покидаемых областей.",
+   "difference": "EN term 'cleanup actions' is rendered 'завершающие действия' (final actions) in RU, while this section renders cleanups as 'очистка' elsewhere (pairs P1096-P1099).",
+   "category": "term",
+   "book": "html/LMX_semantics.en.md:1785: Before a restart, the scopes being left run their [cleanup actions](#exits)."
+  },
+  {
+   "pair": "P1136",
+   "en_lines": "2745-2745",
+   "ru_lines": "2704-2704",
+   "en_quote": "A later `next` caller does not replace them with its own dynamic context.",
+   "ru_quote": "Следующий вызывающий `next` не заменяет их своим контекстом.",
+   "difference": "EN says 'its own dynamic context', while RU drops the qualifier 'dynamic' and says 'своим контекстом' (its own context).",
+   "category": "clause",
+   "book": "html/LMX_semantics.en.md:1791: A later caller of `next` does not replace them with its own dynamic context."
+  },
+  {
+   "pair": "P1141",
+   "en_lines": "2756-2756",
+   "ru_lines": "2715-2715",
+   "en_quote": "A computed description retains the complete source expression and its lexical context",
+   "ru_quote": "Вычисляемый тип сохраняет исходное структурное выражение",
+   "difference": "EN says the computed description keeps the complete source expression and its lexical context, while RU keeps only 'исходное структурное выражение', dropping 'complete' and 'its lexical context'.",
+   "category": "clause",
+   "book": "html/LMX_semantics.en.md:1854: A computed description retains the complete source expression and its lexical context"
+  },
+  {
+   "pair": "P1141",
+   "en_lines": "2756-2756",
+   "ru_lines": "2715-2715",
+   "en_quote": "Ready static primitive, pointer and Array descriptions are shared across the process.",
+   "ru_quote": "Готовые примитивы, указатели и массивы используют общие описания типов, доступные до компиляции.",
+   "difference": "EN says 'static' descriptions, while RU renders them with an added gloss 'доступные до компиляции' (available before compilation) that the EN does not state; unsure whether the gloss is intended.",
+   "category": "borderline",
+   "book": "html/LMX_semantics.en.md:1854: Ready static primitive, pointer and Array descriptions are shared across the process."
+  },
+  {
+   "pair": "P1142",
+   "en_lines": "2758-2758",
+   "ru_lines": "2717-2717",
+   "en_quote": "An Array RHS must satisfy the existing exact-shape contract",
+   "ru_quote": "Для Array справа действует прежнее точное совпадение форм",
+   "difference": "EN 'the existing exact-shape contract' (in force now) is rendered 'прежнее точное совпадение форм' (the former exact-shape match), which reads as an outdated rule.",
+   "category": "term",
+   "book": ""
+  },
+  {
+   "pair": "P1146",
+   "en_lines": "2768-2774",
+   "ru_lines": "2727-2733",
+   "en_quote": "This is the same",
+   "ru_quote": "Это прежнее плоское семейство",
+   "difference": "EN says the storage family is 'the same' (as the existing one), while RU says 'прежнее' (the former one); unsure whether the continuity claim is the same.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P1153",
+   "en_lines": "2815-2815",
+   "ru_lines": "2775-2775",
+   "en_quote": "even when another frame computed equal extents",
+   "ru_quote": "",
+   "difference": "EN adds that the description is created 'even when another frame computed equal extents', a clause with no counterpart in the RU pair.",
+   "category": "clause",
+   "book": ""
+  },
+  {
+   "pair": "P1156",
+   "en_lines": "2825-2828",
+   "ru_lines": "2786-2790",
+   "en_quote": "Its description is local to the frame, so equal requirements need not have equal TypeRef addresses.",
+   "ru_quote": "Если `sizes :[]int [2 2 3 3]`, то `[](sizes)T` и `[2][2][3][3]T` дают одну",
+   "difference": "EN says a frame-local description need not share a TypeRef address with an equal requirement, while RU says `[](sizes)T` and `[2][2][3][3]T` give one TypeRef, contradicting the EN and the RU of pair P1205.",
+   "category": "meaning",
+   "book": "html/LMX_semantics.en.md:1854: equal computed extents do not require equal local-description addresses."
+  },
+  {
+   "pair": "P1156",
+   "en_lines": "2825-2828",
+   "ru_lines": "2786-2790",
+   "en_quote": "",
+   "ru_quote": "Каноническое описание сохраняет сами размеры.",
+   "difference": "The RU sentence 'the canonical description keeps the sizes themselves' has no counterpart in this EN pair; the nearest EN statement is in pair P1206.",
+   "category": "order",
+   "book": ""
+  },
+  {
+   "pair": "P1172",
+   "en_lines": "2874-2874",
+   "ru_lines": "2836-2836",
+   "en_quote": "Compatibility remains the existing directed admission between complete descriptions.",
+   "ru_quote": "Совместимость остаётся прежним направленным допуском между полными описаниями.",
+   "difference": "EN 'the existing directed admission' (in force now) is rendered 'прежним направленным допуском' (the former admission), the same 'existing' to 'прежний' pattern; unsure whether it misleads here.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P1176",
+   "en_lines": "2891-2891",
+   "ru_lines": "2853-2853",
+   "en_quote": "Raw storage addresses retain their ordinary relocation limitations",
+   "ru_quote": "сырые адреса storage сохраняют обычные ограничения времени жизни",
+   "difference": "EN says the raw storage addresses keep their ordinary relocation limitations, while RU says 'ограничения времени жизни' (lifetime limitations), a different kind of limitation.",
+   "category": "meaning",
+   "book": "html/LMX_semantics.en.md:2013: Raw addresses into backing retain ordinary relocation limitations after a resize."
+  },
+  {
+   "pair": "P1184",
+   "en_lines": "2920-2920",
+   "ru_lines": "2882-2882",
+   "en_quote": "The resulting graph field",
+   "ru_quote": "Имя последующего графового поля",
+   "difference": "EN 'the resulting graph field' (the field the operation yields) is rendered 'последующего графового поля' (the subsequent field), and 'resulting' and 'subsequent' are not the same; unsure.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P1191",
+   "en_lines": "2943-2946",
+   "ru_lines": "2905-2908",
+   "en_quote": "produces the established no-type outcome",
+   "ru_quote": "даёт прежний исход отсутствия типа",
+   "difference": "EN 'the established no-type outcome' (already defined) is rendered 'прежний исход' (the former outcome), the same 'established' or 'existing' to 'прежний' pattern; unsure.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P1192",
+   "en_lines": "2948-2955",
+   "ru_lines": "2910-2917",
+   "en_quote": "",
+   "ru_quote": "вычисляемое описание принадлежит локальному дескриптору типов кадра.",
+   "difference": "The RU pair adds the sentence that computed descriptions belong to the frame local type descriptor, a claim the EN states in pair P1178 and not in this pair, so it stands in another paragraph on one side only.",
+   "category": "order",
+   "book": ""
+  },
+  {
+   "pair": "P1192",
+   "en_lines": "2948-2955",
+   "ru_lines": "2910-2917",
+   "en_quote": "Their type is obtained through the existing",
+   "ru_quote": "по прежнему договору места/элемента",
+   "difference": "EN 'the existing place/element contract' (in force now) is rendered 'по прежнему договору места/элемента' (by the former contract), the same 'existing' to 'прежний' pattern.",
+   "category": "term",
+   "book": ""
+  },
+  {
+   "pair": "P1194",
+   "en_lines": "2960-2960",
+   "ru_lines": "2922-2922",
+   "en_quote": "",
+   "ru_quote": "Нужные размеры осей берутся из канонического TYPE слева либо однозначно выводятся из его ограничений и текущей length",
+   "difference": "The RU pair carries the sentence on required dimensions, whose EN counterpart is the first sentence of the next pair P1195, so the sentence stands in the neighbouring paragraph on one side only.",
+   "category": "order",
+   "book": ""
+  },
+  {
+   "pair": "P1196",
+   "en_lines": "2964-2964",
+   "ru_lines": "2926",
+   "en_quote": "address one flat Array using strides known from its description",
+   "ru_quote": "адресуют один ровный массив",
+   "difference": "EN 'flat Array' is rendered 'ровный массив' (even, level array) in RU, while the same family renders 'flat' as 'плоский' (pair P1194); unsure.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P1206",
+   "en_lines": "2995-2995",
+   "ru_lines": "2957-2957",
+   "en_quote": "with those two extents",
+   "ru_quote": "с этими двумя фиксированными размерами",
+   "difference": "EN says 'those two extents', while RU adds 'фиксированными' (fixed), a technical term of the book (fixed Array) that the EN does not use here; unsure whether it is intended.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P1207",
+   "en_lines": "2997-3003",
+   "ru_lines": "2959-2965",
+   "en_quote": "a digits-only",
+   "ru_quote": "числовой токен лексера",
+   "difference": "EN says 'a digits-only lexer token', while RU says 'числовой токен лексера' (numeric lexer token), which is a broader class; unsure.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P1210",
+   "en_lines": "3013-3013",
+   "ru_lines": "2975-2975",
+   "en_quote": "in `[N]type` the axis extent is computed",
+   "ru_quote": "в `[N]type` — длина оси",
+   "difference": "EN says the 'axis extent' is computed, while RU says 'длина оси' (axis length), and 'length' is a separate term for the current element count in the book; unsure whether the RU conflates them.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P1211",
+   "en_lines": "3015-3015",
+   "ru_lines": "2977-2977",
+   "en_quote": "An axis extent in `[]type` may remain unspecified",
+   "ru_quote": "Неопределённой может оставаться длина оси в `[]type`",
+   "difference": "Same as P1210: EN 'axis extent' is rendered 'длина оси' (axis length) in RU, while 'length' is a separate term in the book; unsure.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P1216",
+   "en_lines": "3028-3028",
+   "ru_lines": "2991-2991",
+   "en_quote": "ordinary receiving roles",
+   "ru_quote": "обычные роли потребления",
+   "difference": "EN 'receiving roles' (the book's receiving-role term, rendered 'роль получателя' in pair P1208) is rendered 'роли потребления' (consumption roles) in RU; unsure whether the term changed.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P1220",
+   "en_lines": "3037-3037",
+   "ru_lines": "3000-3000",
+   "en_quote": "A copied VALUE slice keeps its current copying contract.",
+   "ru_quote": "Копирующий VALUE-срез сохраняет прежний договор копирования.",
+   "difference": "EN 'its current copying contract' (in force now) is rendered 'прежний договор копирования' (the former copying contract), the same 'current' or 'existing' to 'прежний' pattern.",
+   "category": "term",
+   "book": ""
+  },
+  {
+   "pair": "P1226",
+   "en_lines": "3050-3050",
+   "ru_lines": "3013-3013",
+   "en_quote": "Effectful operations remain valid high-level methods",
+   "ru_quote": "Эффектные операции остаются допустимыми высокоуровневыми принимающими выражениями",
+   "difference": "EN says 'high-level methods', while RU says 'высокоуровневыми принимающими выражениями' (high-level receiving expressions), changing the kind of thing described; RU renders 'method' as 'метод' elsewhere (pair P1146); unsure.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P1228",
+   "en_lines": "3054-3054",
+   "ru_lines": "3017-3017",
+   "en_quote": "Exact context method names remain profile-specific.",
+   "ru_quote": "Конкретные имена принимающих выражений контекста остаются профильными.",
+   "difference": "EN 'exact context method names' is rendered 'имена принимающих выражений контекста' (names of receiving expressions of the context), dropping 'method'; unsure.",
+   "category": "borderline",
+   "book": ""
+  },
+  {
+   "pair": "P1243",
+   "en_lines": "3091-3091",
+   "ru_lines": "3054-3054",
+   "en_quote": "Existing destination fields are never an implicit source/model",
+   "ru_quote": "Предыдущие поля назначения не становятся неявной моделью",
+   "difference": "EN says 'Existing destination fields', while RU says 'Предыдущие поля назначения' (previous destination fields), and the book keeps 'Existing destination fields'.",
+   "category": "term",
+   "book": "html/LMX_semantics.en.md:2420: Existing destination fields are never an implicit source or model."
+  },
+  {
+   "pair": "P1244",
+   "en_lines": "3093-3093",
+   "ru_lines": "3056-3056",
+   "en_quote": "Same-named ordinary Structure definitions remain distinct indexed occurrences.",
+   "ru_quote": "одинаковые структуры и одинаковые литералы сохраняют отдельные вхождения.",
+   "difference": "EN says 'same-named' Structure definitions remain distinct occurrences, while RU says 'identical' structures and literals keep distinct occurrences, replacing name identity with content identity and adding 'literals'.",
+   "category": "meaning",
+   "book": ""
+  },
+  {
+   "pair": "P1246",
+   "en_lines": "3098-3098",
+   "ru_lines": "3061-3061",
+   "en_quote": "Input source count is independent of output field count",
+   "ru_quote": "Число источников не равно числу выходных полей",
+   "difference": "EN says the input source count is independent of the output field count, while RU says only that they are not equal ('не равно'), a weaker claim.",
+   "category": "meaning",
+   "book": "html/LMX_semantics.en.md:2420: Source arity and output field count are independent"
+  },
+  {
+   "pair": "P1250",
+   "en_lines": "3112-3116",
+   "ru_lines": "3075-3079",
+   "en_quote": "remain visible through their aliases",
+   "ru_quote": "видно через все её ссылки",
+   "difference": "EN 'aliases' is rendered 'ссылки' (references) in RU, while the term 'alias' is kept in English elsewhere (pair P0977); unsure whether the two terms are the same here.",
+   "category": "borderline",
+   "book": ""
+  }
+ ]
+}

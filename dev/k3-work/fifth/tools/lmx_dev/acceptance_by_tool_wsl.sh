@@ -136,11 +136,27 @@ for candidate in /opt/apps/LMX/tests /mnt/c/Nyasha_Planet/LMX/tests; do
     if [ -z "$TESTS_SRC" ] && [ -d "$candidate/parser" ]; then TESTS_SRC="$candidate"; fi
 done
 if [ ! -e "$CHECKOUT/tests" ] && [ -n "$TESTS_SRC" ]; then ln -s "$TESTS_SRC" "$CHECKOUT/tests"; fi
+# two:<file>:<entry>:<exit> — a case of two builds: the first program writes sources into the folder LMX_KERNEL_TEST_OUT and ends with 0; the second, <file> of
+# tests/ with what was written beside it, is translated by the same tool, built and run, and ends with <exit>
+mkdir -p "$folder/built"
 MODULES=$(cd "$CHECKOUT" && ls lmx-dev/kernel-3/kernel/*.lm2 lmx-dev/kernel-3/tests/*.lm2 | tr '\n' ';' | sed 's/;$//')
-( cd "$CHECKOUT" && ulimit -v $((1212 * 1024)) && exec env LMX_KERNEL_TEST_ROOT="$CHECKOUT" LMX_KERNEL_TEST_MODULES="$MODULES" LMX_KERNEL_TEST_CASE="$name" timeout 120 "$folder/product/lmx" > "$folder/run.out" 2> "$folder/run.err" )
+( cd "$CHECKOUT" && ulimit -v $((1212 * 1024)) && exec env LMX_KERNEL_TEST_ROOT="$CHECKOUT" LMX_KERNEL_TEST_MODULES="$MODULES" LMX_KERNEL_TEST_CASE="$name" LMX_KERNEL_TEST_OUT="$folder/built" timeout 120 "$folder/product/lmx" > "$folder/run.out" 2> "$folder/run.err" )
 ran=$?
 # known:N — the exit of today is N and the rule asks 0: it is told apart, never as a pass (docs/spec/CORE.md 0.7, item 5)
 case "$expected" in
+    two:*)
+        if [ "$ran" != 0 ]; then result "FAIL the first build's program exit $ran"; exit 0; fi
+        rest=${expected#two:}; second_file=${rest%%:*}; rest=${rest#*:}; second_entry=${rest%%:*}; want=${rest##*:}
+        mkdir -p "$folder/second/product"
+        cp "$SOURCES/tests/$second_file" "$folder/built/" || exit 2
+        sh "$PREPARE" "$SOURCES" "$folder/second/sources" "$folder/built/$second_file" "$second_entry" || exit 2
+        ( cd "$folder" && ulimit -v $((1212 * 1024)) && exec timeout 900 "$TOOL" "$folder/second/sources/recipe.lm2" "$folder/second/sources" "$folder/second/sources/program.lm2" "$folder/second/product" > "$folder/second/tool.out" 2>&1 )
+        second_told=$?
+        if [ "$second_told" != 0 ]; then result "REFUSED the second build: the tool's exit $second_told: $(grep -v '^[[:space:]]*$' "$folder/second/tool.out" | head -n 1 | cut -c1-160)"; exit 0; fi
+        ( ulimit -v $((1212 * 1024)) && exec timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$folder/second/product/lmx" "$folder/second/product/lmx.c" $LIBS > "$folder/second/compile.out" 2>&1 ) || { result "TCC the second build: $(grep -m1 -v '^[[:space:]]*$' "$folder/second/compile.out" | cut -c1-160)"; exit 0; }
+        ( cd "$CHECKOUT" && ulimit -v $((1212 * 1024)) && exec timeout 120 "$folder/second/product/lmx" > "$folder/second/run.out" 2> "$folder/second/run.err" )
+        ran=$?
+        if [ "$ran" = "$want" ]; then result "PASS"; else result "FAIL the second build's program exit $ran, expected $want"; fi ;;
     known:*)
         if [ "$ran" = 0 ]; then result "PASS (the table still calls it known: mend the table)"
         elif [ "$ran" = "${expected#known:}" ]; then result "KNOWN RED exit $ran, the rule asks 0 (see the table)"

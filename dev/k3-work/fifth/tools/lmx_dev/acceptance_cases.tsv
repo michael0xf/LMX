@@ -254,3 +254,4 @@ refused_unknown_type_pointer	refused_unknown_type_pointer.lm2	RefusedUnknownType
 splice_check	splice_check.lm2	SpliceCheck\check\run	0	the join of two marked C texts
 join_index	join_index.lm2	JoinIndexCheck\run	0	a join adds its rows to the made indexes of names and TYPE rows, which are not made again
 copy_address	copy_address.lm2	CopyAddressCheck\run	0	an address the copier does not place is carried as a number
+graph_copy_bytes	graph_copy_make.lm2	GraphCopyMake\run	two:graph_copy_run.lm2:GraphCopyRun\run:0	a graph built from its text and built by the tool's commands print the same bytes by toLmx

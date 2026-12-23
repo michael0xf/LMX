@@ -98,3 +98,11 @@ prints a registry alias by its own name; the uses then change text only:
 Code in the unit: the records writer of the registry passes over `::`; the alias writer and `typedef` take a registry alias's own
 name. One thing that may move bytes and will be measured: the unit prints the typedefs in the order of the modules, and a
 registry stands in another place than the module the alias leaves.
+
+## Owed: the mask of the inputs left out (23 December)
+
+A method whose group has an input with a computed declared value takes one more C formal, `lm_absent`, the mask of the inputs the caller
+left out (bit i = the input i of the declaration order), and computes those values as its first statements. A direct call writes the mask.
+A reference does not yet, so taking the ADDRESS of such a method is refused 15 (case `refused_computed_default_address`). This is owed and no
+rule of the language: once a reference is the NODE and its call goes through the descriptor, the entry passes the mask and the refusal goes.
+

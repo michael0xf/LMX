@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+# (0) the start of a program with no loop: the empty start that the measure subtracts (haiku, for the cost of running in loops)
+LoopStart:
+    import: @layout
+    return: int
+    run:
+        return: 0
+end: LoopStart

@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# (2) three operations on int in the body of a loop of 10^9 turns; a and n stay below 2^31, and a ends equal to n, so the answer is 0 (haiku, for the measure)
+LoopThreeOps:
+    import: @layout
+    return: int
+    run:
+        n :int 0
+        a :int 0
+        while: n < 1000000000
+            a := a + 2
+            a := a - 1
+            n := n + 1
+        return: a - n
+end: LoopThreeOps

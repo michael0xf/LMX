@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# (3) a body that calls a method, 10^9 turns: the callee adds one and returns it; the answer is 0 (haiku, for the measure)
+LoopCallStep:
+    x :int
+    return: int
+    run:
+        return: x + 1
+LoopCall:
+    import: @layout
+    return: int
+    run:
+        n :int 0
+        while: n < 1000000000
+            n := LoopCallStep\run(n)
+        return: n - 1000000000
+end: LoopCall

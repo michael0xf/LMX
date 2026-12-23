@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+# (4) a loop in a loop: 1000 outer turns of 10^6 inner turns, 10^9 in all; the answer is 0 (haiku, for the measure)
+LoopNested:
+    import: @layout
+    return: int
+    run:
+        outer :int 0
+        inner :int 0
+        total :int 0
+        while: outer < 1000
+            inner := 0
+            while: inner < 1000000
+                total := total + 1
+                inner := inner + 1
+            outer := outer + 1
+        return: total - 1000000000
+end: LoopNested

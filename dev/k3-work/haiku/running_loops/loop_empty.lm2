@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# (1) an empty loop of 10^9 turns: the body holds only the count that ends it, so the check of running is the whole cost (haiku, for the measure)
+LoopEmpty:
+    import: @layout
+    return: int
+    run:
+        n :long 0L
+        while: n < 1000000000L
+            n := n + 1L
+        return: 0
+end: LoopEmpty

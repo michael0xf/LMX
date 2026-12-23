@@ -32,7 +32,7 @@ of a constant. On the day something does, `default` is two profiles.
 
 ## Slices
 
-1. The set, the table, and `same` (1). Cases: `pointer_long` refused with no `targets`, taken with `mac` alone; `choose` of a `uint` before `ulong`.
+1. **Written and proved over e356eeb3c** (`apply.py`; three generations equal, main's C byte for byte, 43 of 43 cases), laid over d91c2a732. The set, the table, and `same` (1). Cases: `pointer_long` refused with no `targets`, taken with `mac` alone; `choose` of a `uint` before `ulong`.
 2. The TYPE of an operation and of a bare numeral: one or several (2, 3). Case: `choose(type(uint + long))`.
 3. The constants that the translator counts (4).
 

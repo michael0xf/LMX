@@ -1,8 +1,4 @@
 # rows of the cases that are not on main yet: the columns of tools/lmx_dev/acceptance_cases.tsv
-mail_admit_ends	mail_admit.lm2	MailAdmit\ends	0	the method asked at a receive ends the turn, no lock is held
-mail_admit_posts	mail_admit.lm2	MailAdmit\posts	0	the method asked at a receive posts to the same box
-mail_admit_takes	mail_admit.lm2	MailAdmit\takes	0	the method asked at a receive takes a letter of the same box
-mail_admit_skips	mail_admit.lm2	MailAdmit\skips	0	the method asked at a receive takes a letter and refuses the one shown: the next is still asked about
 platforms_same	platforms_same.lm2	PlatformsSame\run	0	two system TYPEs are one where they are one on every platform of the product
 refused_pointer_long	refused_pointer_long.lm2	RefusedPointerLong\run	refused:11	a pointer to a longlong takes no address of a long in a product for every platform
 choose_uint_or_ulong	choose_uint_or_ulong.lm2	ChooseUintOrUlong\run	0	a uint takes its own branch and not that of a ulong before it

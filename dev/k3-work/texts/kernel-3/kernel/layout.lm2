@@ -5,7 +5,6 @@ immutable:
     layout:
         # the C TYPE of a callback's entry, a method signature (CORE: a pointer to a signature is the function TYPE; in this registry the alias names it)
         Callback_Entry :: @(Callback\arguments)
-        Post_OwnedMatch :: @(Post\owned_match)
         ProcessDeadline_Entry :: @(ProcessDeadline\payload)
         RunningWork_Call :: @(RunningWork\arguments)
         RunningWork_Bridge :: @(RunningWork\payload)
@@ -299,6 +298,9 @@ immutable:
             started :@ulong, limit :@ulong
             state :@int
             lane :@@, body :@@
+            # A TURN LENT (PROGRAM-INTO-THE-TOOLS-GRAPH-20261223.md, the last section): the Thread named to run this Thread's next turn, the letter that says what it
+            # runs and the arena the letter stands in. All 0 while the Thread runs its own turns
+            runner :@@, letter :@@, donor :@@
         ManagerFields:
             owner :@@
             cursor :@size_t
@@ -315,6 +317,8 @@ immutable:
         PostCursorFields:
             box :@@
             index :@size_t
+            # the letter shown last: its number in the queue moves when an earlier letter leaves the box while the cursor is open
+            shown :@@
             has_current :@int, open :@int
         ServiceFields:
             entries :@@
@@ -888,6 +892,8 @@ immutable:
             # the code of the root of the program (R0): 1 where the unit starts with it: all cells of the root, in order, as the CODE of a procedure with no DATA («it starts as a procedure without DATA or user
             # arguments … and runs from its beginning as CODE», semantics, root-entry)
             r0 :int
+            # the Structure whose code is the code of the root: the program's root, or the parsed source sys.translate looks at (it stands in the program's graph, so it has a parent)
+            code_root :@KernelLmx
             # the methods whose form the walk does not write: an Array (the seam opens it empty) that each such method is recorded in, the walk going on; 0 where none is kept
             refused :@KernelLmx
             # the branch of an `os:` Structure that the unit is built for (the interned name `win` or `linux`'s `default` where 0): the walk reads the cells of that branch as the cells of the level that holds the `os:`

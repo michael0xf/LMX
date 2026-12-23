@@ -751,6 +751,8 @@ immutable:
             # the indexes of the names that the lists of the CODE declare (Walk state_container_to_ref_index): a few, the lists the walk is in and those that hold it; scope_age says which was used last
             scopes :@ScopeIndex
             scope_age :size_t
+            # the entries of the scope cache by the hash of their container: 128 slots, each the index of an entry plus one, 0 empty
+            scope_table :@size_t
             # the lists of the places of the containers, one row for each container asked about (PlaceList), found by the address
             # of the container in a table of row addresses (open addressing; the rows never move; the table doubles when half full)
             places :@@

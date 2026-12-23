@@ -2257,17 +2257,28 @@ immutable:
                     state\scopes := (cast: (@ScopeIndex) Memory\count_size\allocate(64U sizeof(ScopeIndex)))
                     if: state\scopes = 0
                         return: 0
+                if: state\scope_table = 0
+                    state\scope_table := (cast: (@size_t) Memory\count_size\allocate(128U sizeof(size_t)))
+                    if: state\scope_table = 0
+                        return: 0
+                    Memory\destination_value_count\fill(state\scope_table, 0, 128U * sizeof(size_t))
                 state\scope_age := state\scope_age + 1U
+                # the entry of this container and kind is found through the table of the entries by the hash of the container: one probe, not a scan of the 64 entries
+                slot :size_t Names\address_to_size_t\hash((cast: (@) container)) & 127U
+                while: state\scope_table[slot] != 0U
+                    hit :@ScopeIndex (state\scopes + (state\scope_table[slot] - 1U))
+                    if: hit\container = container && hit\kind = kind
+                        hit\age := state\scope_age
+                        if: hit\ready = 0
+                            return: 0
+                        return: hit
+                    slot := (slot + 1U) & 127U
+                # a miss: the victim is chosen as before, an empty entry or else the oldest
                 victim :size_t 0U
                 oldest :size_t (cast: (size_t) -1)
                 at :size_t 0U
                 while: at < 64U
                     entry :@ScopeIndex (state\scopes + at)
-                    if: entry\container = container && entry\kind = kind
-                        entry\age := state\scope_age
-                        if: entry\ready = 0
-                            return: 0
-                        return: entry
                     if: entry\container = 0
                         victim := at
                         oldest := 0U
@@ -2293,6 +2304,17 @@ immutable:
                 made\kind := kind
                 made\container := container
                 made\age := state\scope_age
+                # the table is made again from the entries, the made one among them, before its fill: a call that the fill makes finds it too
+                Memory\destination_value_count\fill(state\scope_table, 0, 128U * sizeof(size_t))
+                at := 0U
+                while: at < 64U
+                    listed :@ScopeIndex (state\scopes + at)
+                    if: listed\container != 0
+                        place :size_t Names\address_to_size_t\hash((cast: (@) listed\container)) & 127U
+                        while: state\scope_table[place] != 0U
+                            place := (place + 1U) & 127U
+                        state\scope_table[place] := at + 1U
+                    at := at + 1U
                 made\ready := 0
                 if: Walk\state_index_to_int\fill(state made 0U) != 0
                     return: 0

@@ -104,13 +104,21 @@ recorded. fable_pc: the call counts as a read of the root only where it is reach
 kernel method calls that accessor today (two comments in walk.lm2); thread.lm2 reads the field itself (`:194`, `:802-824`); the walk keeps `call_from`/`call_to`; whether
 it also reaches a method by its reference alone is not yet checked.
 
-## Two gaps of the part, named and not mended (fable_pc, 23 Dec; closure accepted)
+## What a part promises (fable_pc, 23 Dec; the two former «gaps» are not gaps)
 
-1. **`running`** (the red of the forced run): it obtains its Thread's root through `Thread\item_to_ref_lmx\graph`, which the translator does not see. The door rule lands
-   only with the reach distinction («called from R0» against «its reference is taken»). The day a service's entry calls that method, by the form settled for the signs,
-   the distinction is no longer optional. `thread.lm2` `:194` and `:802-824` read the field directly, inside the door's own module.
-2. **A Structure climbed to by `parent`** from a graph reference is not seen: **not written yet**. Witness `tests/climbed_parent.lm2`: passes with the text, exit 1 where
-   the binary carries only its part.
+A product that carries the part of its graph and never reads its text has that graph and no other: a reach past the paths (the Thread's root, `parent`) gets true answers
+about the graph that exists. There is nothing to detect and nothing to refuse, and no static rule is owed. The part is «та же самая часть которая необходима для старта
+бинарника» (the author, 21 December); the rest of a graph stands up from the text by fromLmx: «обычную программу поднимает уже работающее ядро через fromLmx», the commands
+are used «в ядре только для запуска самого бинарника ядра».
+
+- `running_imprint` leaves the table (the plain row `running` checks the same program with the text).
+- `climbed_parent_imprint` is the row of the tool's general case («принимает готовый LMX граф … и создает LMX код который уже строит точную копию исходного графа»): known red
+  until the recipe line can name a Structure (`ClimbedParent\Outer`), which then goes straight to the writer; the test keeps the compare of
+  `probe/imprint-root-20261223.patch`. One condition: a path and a file name do not share one field told apart by a guess. When: Opus's order, not before the interpreter.
+- The ROOT line is withdrawn: a test program's whole graph is the whole kernel's, 325,628 cells, a 15 MB class that did not translate in 600 s (a finding for Opus, no row's
+  condition).
+- The part refuses a non-null pointer that names no Structure (`name :@char "abc"`) also inside a Structure a path reads (`graph_part` `cell` → `closed`): a hole for
+  ordinary data, seen by reading and by the whole-root run; not mended.
 
 ## `independent`: the cut is written, and the translator cannot yet live with it (fifth, 23 Dec)
 

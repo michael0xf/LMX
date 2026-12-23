@@ -25,6 +25,10 @@ immutable:
             if: arena = 0 || operand = 0
                 return: 0
             return: Writer\arena_structure\text(arena operand)
+        # The end of the current turn (html/LMX_semantics 17.7): exits to the ordinary boundary of the turn through every nested call; no `catch` meets it, and the call does not return to its site.
+        endturn:
+            Thread\turn_to_int\end()
+            return: 0
         # The L1 text of the unit of the entries and its diagnostics: an ordinary Structure with `l1` and `errors`
         # (kernel-implementation.en.md:1100-1101). The operand is the Array of the addresses of the entries in a graph that is
         # read already (docs/spec/CORE.md:844); the operator keeps no count of them. A refused source is told by `errors`, never

@@ -279,15 +279,6 @@ immutable:
             value :@byte
             source :@
             return: int
-            # a graph write into a record of a scalar or pointer TYPE: the bytes of the TYPE from source
-            assign:
-                if: arena = 0 || value = 0 || source = 0 || Arena\arena_address\held_value(arena value) = 0
-                    return: 1
-                description :@KernelLmx Records\value\type_of(value)
-                fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
-                if: fields\family != Types\arena_to_ref_lmx\pointer(arena) && Types\arena_type_to_int\scalar(arena description) = 0
-                    return: 1
-                return: Records\arena_description_place_source_count\put(arena description value source 1U)
         ---
         value_destination_capacity:
             value :@byte

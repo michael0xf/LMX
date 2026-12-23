@@ -10,10 +10,6 @@ immutable:
             text :@char
             count :size_t
             return: int
-            # how many calls of the text name a function that is declared at no line start; the first of them is told by its offset (state of the caller: first and width). The names are looked up by a
-            # 64-bit hash in a table of open addressing sized by the names found; no recursion
-            undefined:
-                return: UnitCheck\text_count_first_width_to_int\find(text count 0 0)
         ---
         text_count_first_width_to_int:
             text :@char

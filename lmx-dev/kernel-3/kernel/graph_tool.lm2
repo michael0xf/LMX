@@ -223,53 +223,6 @@ immutable:
         command:
             command :int
             return: @char
-            # the end of the name of the group of that command and its label: the name of its value formal, value and the label put
-            formal:
-                if: command = 1
-                    return: "schar_value\\put"
-                if: command = 2
-                    return: "uchar_value\\put"
-                if: command = 3
-                    return: "short_value\\put"
-                if: command = 4
-                    return: "ushort_value\\put"
-                if: command = 5
-                    return: "int_value\\put"
-                if: command = 6
-                    return: "uint_value\\put"
-                if: command = 7
-                    return: "long_value\\put"
-                if: command = 8
-                    return: "ulong_value\\put"
-                if: command = 9
-                    return: "longlong_value\\put"
-                if: command = 10
-                    return: "ulonglong_value\\put"
-                if: command = 11
-                    return: "size_value\\put"
-                if: command = 12
-                    return: "ptrdiff_value\\put"
-                if: command = 13
-                    return: "intptr_value\\put"
-                if: command = 14
-                    return: "uintptr_value\\put"
-                if: command = 15
-                    return: "wchar_value\\put"
-                if: command = 16
-                    return: "int8_value\\put"
-                if: command = 17
-                    return: "uint8_value\\put"
-                if: command = 18
-                    return: "int16_value\\put"
-                if: command = 19
-                    return: "uint16_value\\put"
-                if: command = 20
-                    return: "int32_value\\put"
-                if: command = 21
-                    return: "uint32_value\\put"
-                if: command = 22
-                    return: "int64_value\\put"
-                return: "uint64_value\\put"
             # the C type of the value formal of that command, as the cast of the value is written
             spelled:
                 if: command = 1

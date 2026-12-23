@@ -278,6 +278,8 @@ immutable:
             requests :@size_t
             # the Thread that was current when this Thread was entered: leave gives it back, so no arena is released under a current Thread
             entered_from :@@
+            # the landing point of the turn that runs (a jmp_buf of the method that entered it), which sys.endturn leaps to; 0 between turns
+            landing :@@
             # the launch record of the first build (ExecutorSettingsFields: the arguments and the environment), which the stub sets
             # before it calls R0 and R0 reads. It is a runtime value, not an argument of the program and not a field of its graph:
             # when mail exists the same record comes as an ordinary Message and the field goes. The Thread may keep it to its end:

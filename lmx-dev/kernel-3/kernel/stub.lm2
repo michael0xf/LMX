@@ -18,6 +18,14 @@ include: "<stddef.h>"
 immutable:
     Stub:
         import: @layout
+        # the landing point of the turn of R0, set by the written `main` before it calls R0 (sys.endturn leaps to it); 0 where it is set
+        landing:
+            thread :@KernelLmx
+            point :@
+            return: int
+            set:
+                return: Thread\item_landing_to_int\set(thread point)
+            ---
         finish:
             thread :@KernelLmx
             result :int

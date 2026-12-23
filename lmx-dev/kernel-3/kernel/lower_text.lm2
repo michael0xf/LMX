@@ -147,19 +147,4 @@ immutable:
             @LowerText: text other
             size_t: start bytes indent
             return: int
-            # the bytes of other from start, with indent spaces put before each of its lines that holds something: 0 written, 1 where
-            # memory is short
-            indented:
-                at :size_t start
-                fresh :int 1
-                while: at < start + bytes
-                    here :char other\bytes[at]
-                    if: fresh != 0 && here != '\n'
-                        if: LowerOut\text_count_to_int\spaces(text indent) != 0
-                            return: 1
-                    fresh := (cast: (int) (here = '\n'))
-                    if: LowerOut\text_char_to_int\put(text here) != 0
-                        return: 1
-                    at := at + 1U
-                return: 0
         ---

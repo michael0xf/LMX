@@ -1175,6 +1175,14 @@ immutable:
                         word :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena to_element)
                         if: word = 0 || word != Types\arena_type_to_ref_lmx\system_name(arena from_element)
                             return: 3
+                return: shaped()
+            # the shape part, the elements not asked
+            shaped:
+                arena :@KernelArena state\arena
+                if: receiver = 0 || source = 0 || Walk\arena_type_to_int\array(arena receiver) = 0 || Walk\arena_type_to_int\array(arena source) = 0
+                    return: 0
+                to_fields :@KernelTypeFields (cast: (@KernelTypeFields) receiver\storage)
+                from_fields :@KernelTypeFields (cast: (@KernelTypeFields) source\storage)
                 to_shape :@KernelLmx (cast: (@KernelLmx) (to_fields\axes)@)
                 from_shape :@KernelLmx (cast: (@KernelLmx) (from_fields\axes)@)
                 if: to_shape = 0 || from_shape = 0 || length(to_shape) = 0U || length(from_shape) = 0U
@@ -1229,6 +1237,96 @@ immutable:
                     if: gaps != 0U && ((product != 0U && group % product != 0U) || (product = 0U && group != 0U))
                         return: 1
                 if: open != 0U && written != 0U
+                    return: 2
+                return: 0
+        ---
+        state_array_convert_to_int:
+            state :@WalkState
+            into :@KernelLmx
+            from :@KernelLmx
+            place :@@
+            value :@@
+            serial :size_t
+            indent :size_t
+            text :@LowerText
+            return: int
+            # the elements of another TYPE are converted one by one as a single value is, where the table has the row (the book: assignment `:=` reuses the scalar operation element by element)
+            converts:
+                arena :@KernelArena state\arena
+                if: into = 0 || from = 0 || Walk\arena_type_to_int\array(arena into) = 0 || Walk\arena_type_to_int\array(arena from) = 0
+                    return: 0
+                to_fields :@KernelTypeFields (cast: (@KernelTypeFields) into\storage)
+                from_fields :@KernelTypeFields (cast: (@KernelTypeFields) from\storage)
+                to_element :@KernelLmx (cast: (@KernelLmx) (to_fields\target)@)
+                from_element :@KernelLmx (cast: (@KernelLmx) (from_fields\target)@)
+                if: to_element = 0 || from_element = 0 || Walk\arena_type_to_int\pointer(arena to_element) != 0 || Walk\arena_type_to_int\pointer(arena from_element) != 0 || Walk\arena_type_to_int\structure(arena to_element) != 0 || Walk\arena_type_to_int\structure(arena from_element) != 0
+                    return: 0
+                if: Types\arena_type_to_ref_lmx\system_name(arena to_element) = 0 || Types\arena_type_to_ref_lmx\system_name(arena from_element) = 0
+                    return: 0
+                return: ConversionTable\admits\allowed(arena from_element to_element)
+            # the call that sizes the receiver, then the loop; the source is the value of cell `value`, or the temporary lm_g<serial> where value is 0
+            written:
+                arena :@KernelArena state\arena
+                to_fields :@KernelTypeFields (cast: (@KernelTypeFields) into\storage)
+                from_fields :@KernelTypeFields (cast: (@KernelTypeFields) from\storage)
+                to_element :@KernelLmx (cast: (@KernelLmx) (to_fields\target)@)
+                from_element :@KernelLmx (cast: (@KernelLmx) (from_fields\target)@)
+                size_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "sized_destination_source_to_int")
+                from_pointer :@KernelLmx Builder\arena_type_count\pointers(arena from_element 1U 0)
+                to_pointer :@KernelLmx Builder\arena_type_count\pointers(arena to_element 1U 0)
+                if: size_call = 0 || from_pointer = 0 || to_pointer = 0
+                    return: Walk\state_form_to_int\note(state "array_library_array")
+                state\array_serial := state\array_serial + 1U
+                counter :size_t state\array_serial
+                LowerOut\text_count_to_int\spaces(text indent)
+                state\callee := size_call
+                if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+                    return: 2
+                state\callee := 0
+                first :int Walk\state_slot_indent_text_to_int\expression(state place indent text)
+                if: first != 0
+                    return: first
+                if: LowerOut\text_word_to_int\add(text ", ") != 0
+                    return: 2
+                second :int source_text()
+                if: second != 0
+                    return: second
+                if: LowerOut\text_word_to_int\add(text ")\n") != 0
+                    return: 2
+                LowerOut\text_count_to_int\spaces(text indent)
+                if: LowerOut\text_word_to_int\add(text "lm_i") != 0 || LowerOut\text_number_to_int\write(text counter) != 0 || LowerOut\text_word_to_int\add(text " :size_t 0U\n") != 0
+                    return: 2
+                LowerOut\text_count_to_int\spaces(text indent)
+                if: LowerOut\text_word_to_int\add(text "while: lm_i") != 0 || LowerOut\text_number_to_int\write(text counter) != 0 || LowerOut\text_word_to_int\add(text " < ") != 0
+                    return: 2
+                third :int Walk\state_slot_indent_text_to_int\expression(state place indent text)
+                if: third != 0
+                    return: third
+                if: LowerOut\text_word_to_int\add(text "\\length\n") != 0
+                    return: 2
+                LowerOut\text_count_to_int\spaces(text indent + 4U)
+                if: LowerOut\text_word_to_int\add(text "((cast: (") != 0 || Walk\state_model_text_to_int\spelled(state to_pointer text) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0
+                    return: 2
+                fourth :int Walk\state_slot_indent_text_to_int\expression(state place indent text)
+                if: fourth != 0
+                    return: fourth
+                if: LowerOut\text_word_to_int\add(text "\\storage))[lm_i") != 0 || LowerOut\text_number_to_int\write(text counter) != 0 || LowerOut\text_word_to_int\add(text "] := (cast: (") != 0
+                    return: 2
+                if: Walk\state_model_text_to_int\spelled(state to_element text) != 0 || LowerOut\text_word_to_int\add(text ") ((cast: (") != 0 || Walk\state_model_text_to_int\spelled(state from_pointer text) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0
+                    return: 2
+                fifth :int source_text()
+                if: fifth != 0
+                    return: fifth
+                if: LowerOut\text_word_to_int\add(text "\\storage))[lm_i") != 0 || LowerOut\text_number_to_int\write(text counter) != 0 || LowerOut\text_word_to_int\add(text "])\n") != 0
+                    return: 2
+                LowerOut\text_count_to_int\spaces(text indent + 4U)
+                if: LowerOut\text_word_to_int\add(text "lm_i") != 0 || LowerOut\text_number_to_int\write(text counter) != 0 || LowerOut\text_word_to_int\add(text " := lm_i") != 0 || LowerOut\text_number_to_int\write(text counter) != 0 || LowerOut\text_word_to_int\add(text " + 1U\n") != 0
+                    return: 2
+                return: 0
+            source_text:
+                if: value != 0
+                    return: Walk\state_slot_indent_text_to_int\expression(state value indent text)
+                if: LowerOut\text_word_to_int\add(text "lm_g") != 0 || LowerOut\text_number_to_int\write(text serial) != 0
                     return: 2
                 return: 0
         ---
@@ -1305,7 +1403,11 @@ immutable:
                 if: admitted = 1
                     return: Walk\state_rule_to_int\refuse(state "the Array does not take that shape: its written extents and the source's differ")
                 if: admitted = 3
-                    return: Walk\state_form_to_int\note(state "an Array source of another element TYPE")
+                    if: Walk\state_array_convert_to_int\converts(state into from cell right 0U indent text) = 0
+                        return: Walk\state_rule_to_int\refuse(state "the conversion table has no route between the elements of the two Arrays")
+                    if: Walk\state_array_lengths_to_int\shaped(state into from) = 1
+                        return: Walk\state_rule_to_int\refuse(state "the Array does not take that shape: its written extents and the source's differ")
+                    return: Walk\state_array_convert_to_int\written(state into from cell right 0U indent text)
                 copy_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "elements_destination_source_to_int")
                 if: copy_call = 0
                     return: Walk\state_form_to_int\note(state "array_library_array")
@@ -1410,9 +1512,30 @@ immutable:
                     if: done = 4
                         arrays[i] := 2
                         done := 0
+                    if: done = 5
+                        arrays[i] := 3
+                        done := 0
                     i := i + 1U
                 i := 0U
                 while: i < places && done = 0
+                    if: arrays[i] = 3
+                        kept_found :@KernelLmx state\found
+                        kept_wanted :@KernelLmx state\wanted
+                        taking :@KernelLmx 0
+                        giving :@KernelLmx 0
+                        state\wanted := Names\arena_slot\lookup(state\arena (cast: (@@) slots[i]))
+                        state\found := 0
+                        if: state\wanted != 0 && Walk\state_to_int\find(state) = 1
+                            taking := state\found
+                        state\wanted := Names\arena_slot\lookup(state\arena (cast: (@@) slots[places + i]))
+                        state\found := 0
+                        if: state\wanted != 0 && Walk\state_to_int\find(state) = 1
+                            giving := state\found
+                        state\wanted := kept_wanted
+                        state\found := kept_found
+                        done := Walk\state_array_convert_to_int\written(state taking giving (cast: (@@) slots[i]) (cast: (@@) 0) base + i + 1U indent text)
+                        i := i + 1U
+                        continue
                     LowerOut\text_count_to_int\spaces(text indent)
                     if: arrays[i] != 0
                         copy_name :@char "elements_destination_source_to_int"
@@ -1487,6 +1610,7 @@ immutable:
                         if: Walk\state_array_scalar_to_int\written(state value value_type) != 0
                             return: Walk\state_form_to_int\note(state "a value at the right of an Array fills it")
                     asked :int 0
+                    converted :int 0
                     # the lengths are of the DECLARED TYPEs of the two names
                     if: Printer\arena_place\field(arena place) = Printer\field\atom && Printer\arena_place\field(arena value) = Printer\field\atom
                         kept_found :@KernelLmx state\found
@@ -1508,7 +1632,14 @@ immutable:
                         if: admitted = 1
                             return: Walk\state_rule_to_int\refuse(state "the Array does not take that shape: its written extents and the source's differ")
                         if: admitted = 3
-                            return: Walk\state_form_to_int\note(state "an Array source of another element TYPE")
+                            if: Walk\state_array_convert_to_int\converts(state taking giving place value 0U indent text) = 0
+                                return: Walk\state_rule_to_int\refuse(state "the conversion table has no route between the elements of the two Arrays")
+                            converted := 1
+                            admitted := Walk\state_array_lengths_to_int\shaped(state taking giving)
+                            if: admitted = 1
+                                return: Walk\state_rule_to_int\refuse(state "the Array does not take that shape: its written extents and the source's differ")
+                            if: admitted = 2
+                                asked := 1
                     duplicate :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "duplicate_source_to_ref_lmx")
                     if: duplicate = 0
                         return: Walk\state_form_to_int\note(state "group_place_type")
@@ -1538,6 +1669,8 @@ immutable:
                             return: of_place
                         if: LowerOut\text_word_to_int\add(text ", lm_g") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_word_to_int\add(text ")\n") != 0
                             return: 2
+                    if: converted != 0
+                        return: 5
                     return: 3
                 element_model :@KernelLmx Walk\state_element_to_ref_lmx\model(state place)
                 if: element_model != 0

@@ -391,8 +391,6 @@ immutable:
             return: int
             digits:
                 return: c.snprintf(buffer count "%.*Lg" precision value)
-            hexadecimal:
-                return: c.snprintf(buffer count "%La" value)
             ---
         count_size:
             size_t: count size

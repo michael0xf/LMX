@@ -64,8 +64,6 @@ immutable:
             ---
         uint:
             return: uint
-            maximum:
-                return: (cast: (uint) c.UINT_MAX)
             ---
         path_mode:
             @char: path mode

@@ -3,3 +3,5 @@ refused_throws_expression	refused_throws_expression.lm2	RefusedThrowsExpression\
 refused_throws_unsure	refused_throws_unsure.lm2	RefusedThrowsUnsure\run	refused:15	a call that can fail on the right of ||
 refused_throws_missing	refused_throws_missing.lm2	RefusedThrowsMissing\run	refused:11	a handler reads a place the failure gives no value to
 throws_values	throws_values.lm2	ThrowsValues\run	0	failures that carry values: block 98, two TYPEs, through a method that only declares
+throws_chain	throws_chain.lm2	ThrowsChain\run	0	a failure and its value through 80 methods that only declare it
+refused_throws_ring	refused_throws_ring.lm2	RefusedThrowsRing\run	refused:15	two lists of failures that copy each other

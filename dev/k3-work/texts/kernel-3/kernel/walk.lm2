@@ -11132,6 +11132,19 @@ immutable:
                 faults\count := faults\count + 1U
                 return: 0
         ---
+        visits_method_to_int:
+            visits :@FailureVisit
+            method :@KernelLmx
+            return: int
+            # whether the method stands in the chain of those that are being looked at
+            met:
+                at :@FailureVisit visits
+                while: at != 0
+                    if: at\method = method
+                        return: 1
+                    at := at\above
+                return: 0
+        ---
         state_method_faults_to_int:
             state :@WalkState
             method :@KernelLmx
@@ -11139,10 +11152,17 @@ immutable:
             return: int
             # the finite list of the failures a method declares: the names under its `throws:`, and in the place of `copy(@X)` those of X. 0; the note of the refusal, or 2 where memory is short
             listed:
-                arena :@KernelArena state\arena
-                faults\depth := faults\depth + 1
-                if: faults\depth > 64
+                if: Walk\visits_method_to_int\met(faults\visits method) != 0
                     return: Walk\state_form_to_int\note(state "throws list (a list that copies itself)")
+                here :c.FailureVisit sys.c\zero(c.FailureVisit)
+                here\method := method
+                here\above := faults\visits
+                faults\visits := @here
+                outcome :int Walk\state_method_faults_to_int\read_list(state method faults)
+                faults\visits := here\above
+                return: outcome
+            read_list:
+                arena :@KernelArena state\arena
                 word :@KernelLmx Names\arena_bytes_count\intern(arena "throws" 6U)
                 cells :@@ (cast: (@@) method\storage)
                 at :size_t 0U
@@ -11183,7 +11203,6 @@ immutable:
                                         return: Walk\state_form_to_int\note(state "throws list")
                             i := i + 1U
                     at := at + 1U
-                faults\depth := faults\depth - 1
                 return: 0
         ---
         state_name_list_to_ref_lmx:
@@ -11386,17 +11405,21 @@ immutable:
             return: @KernelLmx
             # the TYPE of the value of that number that the failure name carries out of method: of the argument in its first `throw:` of the name, or of what the failure carries out of a method it calls. 0 none
             carried:
-                if: state\fault_depth > 32
+                # a call that leads back to a method of the chain brings no value that the chain does not have
+                if: Walk\visits_method_to_int\met(state\fault_visits method) != 0
                     return: 0
+                here :c.FailureVisit sys.c\zero(c.FailureVisit)
+                here\method := method
+                here\above := state\fault_visits
                 kept_group :@KernelLmx state\group
                 kept_method :@KernelLmx state\method
                 kept_list :@KernelLmx state\list
                 kept_index :size_t state\index
-                state\fault_depth := state\fault_depth + 1
+                state\fault_visits := @here
                 state\group := method\parent
                 state\method := method
                 type :@KernelLmx Walk\state_method_name_number_to_ref_lmx\thrown(state method name number)
-                state\fault_depth := state\fault_depth - 1
+                state\fault_visits := here\above
                 state\group := kept_group
                 state\method := kept_method
                 state\list := kept_list

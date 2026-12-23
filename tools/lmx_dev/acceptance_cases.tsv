@@ -276,3 +276,5 @@ arrays_growth_pointer_m14	single/arrays_growth_pointer_m14.lm2	Cell\run	refused:
 arrays_growth_structure_m20	single/arrays_growth_structure_m20.lm2	Cell\run	refused:11	sys.resize is not written in native code yet
 arrays_pointer_depth_m11	single/arrays_pointer_depth_m11.lm2	Cell\run	refused:15	a pointer of depth 2 to int declared by a count, not written yet
 prototype_result	prototype_result.lm2	PrototypeResult\run	0	a prototype line that declares a result is written into the C
+thread_stack	thread_stack.lm2	ThreadStackCheck\run	0	a Thread goes as deep as the main one: the kernel asks for its stack itself
+start_by_path	holder_field.lm2	HolderField\run	path:0	the product started through PATH from another folder finds its text beside its binary

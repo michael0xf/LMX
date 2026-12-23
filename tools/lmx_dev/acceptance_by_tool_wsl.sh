@@ -96,6 +96,11 @@ folder="$OUT/$name"
 mkdir -p "$folder/sources" "$folder/product" || exit 2
 result() { printf '%s\t%s\n' "$name" "$1" > "$folder/result.tsv"; }
 if [ "$expected" = "n/a" ]; then result "N/A the case cannot run under the pinned TinyCC (see the table)"; exit 0; fi
+# path:<expected> - the product is started by its name through PATH from another folder, as a program found on a machine is: its text is beside it, not beside the run
+by_path=""
+case "$expected" in
+    path:*) by_path=1; expected="${expected#path:}" ;;
+esac
 if [ ! -f "$SOURCES/tests/$file" ]; then result "REFUSED no file tests/$file in the checkout"; exit 0; fi
 # the folder the tool translates: the one preparation of this table and of the service's static and translate (prepare_case.sh)
 sh "$PREPARE" "$SOURCES" "$folder/sources" "$SOURCES/tests/$file" "$entry" || exit 2
@@ -140,7 +145,12 @@ if [ ! -e "$CHECKOUT/tests" ] && [ -n "$TESTS_SRC" ]; then ln -s "$TESTS_SRC" "$
 # tests/ with what was written beside it, is translated by the same tool, built and run, and ends with <exit>
 mkdir -p "$folder/built"
 MODULES=$(cd "$CHECKOUT" && ls lmx-dev/kernel-3/kernel/*.lm2 lmx-dev/kernel-3/tests/*.lm2 | tr '\n' ';' | sed 's/;$//')
-( cd "$CHECKOUT" && ulimit -v $((1212 * 1024)) && exec env LMX_KERNEL_TEST_ROOT="$CHECKOUT" LMX_KERNEL_TEST_MODULES="$MODULES" LMX_KERNEL_TEST_CASE="$name" LMX_KERNEL_TEST_OUT="$folder/built" timeout 120 "$folder/product/lmx" > "$folder/run.out" 2> "$folder/run.err" )
+if [ -n "$by_path" ]; then
+    mkdir -p "$folder/elsewhere"
+    ( cd "$folder/elsewhere" && ulimit -v $((1212 * 1024)) && exec env PATH="$folder/product:$PATH" timeout 120 lmx > "$folder/run.out" 2> "$folder/run.err" )
+else
+    ( cd "$CHECKOUT" && ulimit -v $((1212 * 1024)) && exec env LMX_KERNEL_TEST_ROOT="$CHECKOUT" LMX_KERNEL_TEST_MODULES="$MODULES" LMX_KERNEL_TEST_CASE="$name" LMX_KERNEL_TEST_OUT="$folder/built" timeout 120 "$folder/product/lmx" > "$folder/run.out" 2> "$folder/run.err" )
+fi
 ran=$?
 # known:N — the exit of today is N and the rule asks 0: it is told apart, never as a pass (docs/spec/CORE.md 0.7, item 5)
 case "$expected" in

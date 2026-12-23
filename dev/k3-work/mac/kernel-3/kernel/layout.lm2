@@ -857,7 +857,7 @@ immutable:
             # entry); reads_graph a byte for each method number; call_from and call_to the calls
             holes :int
             # the inputs of the method being written that a nested block hides and a call leaves out, a bit each: their places are taken at its head (Walk state_own_inputs_text_to_int)
-            own_mask :size_t
+            own_mask :ulonglong
             writing :size_t, reached_number :size_t
             reads_graph :@char, reads_graph_room :size_t
             call_from :@size_t, call_to :@size_t, call_count :size_t, call_room :size_t

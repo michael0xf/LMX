@@ -2410,7 +2410,7 @@ immutable:
             return: int
             taken:
                 # nearly every method has none: the call that wrote `lm_own_<name>@` set the bit of its input, and nothing is asked or searched where there is none
-                if: state\own_mask = 0U
+                if: state\own_mask = 0ULL
                     return: 0
                 arena :@KernelArena state\arena
                 places_list :@PlaceList Walk\state_places_ensure\ensure(state holder)
@@ -2430,7 +2430,7 @@ immutable:
                     state\want_on := 0
                     state\want_name := 0
                     index := index + 1U
-                    if: input_cell = 0 || index > 64U || (state\own_mask & ((cast: (size_t) 1) << (index - 1U))) = 0U
+                    if: input_cell = 0 || index > 64U || (state\own_mask & ((cast: (ulonglong) 1) << (index - 1U))) = 0ULL
                         continue
                     listed :@KernelLmx Walk\state_formal_to_ref_lmx\declared(state input_cell)
                     if: listed = 0
@@ -12677,7 +12677,7 @@ immutable:
                                 if: at < 64U && hidden_type != 0 && Walk\arena_type_to_int\array(arena hidden_type) = 0
                                     hidden := 1
                         if: hidden != 0
-                            state\own_mask := state\own_mask | ((cast: (size_t) 1) << at)
+                            state\own_mask := state\own_mask | ((cast: (ulonglong) 1) << at)
                             if: LowerOut\text_word_to_int\add(text "lm_own_") != 0 || LowerOut\text_lmx_to_int\add(text formal_name) != 0 || LowerOut\text_char_to_int\put(text '@') != 0
                                 return: 2
                         # an input under `context:` with no value of its own has no third source: no place of the graph holds it («`uninit:T` remains», LMX_semantics.en.md:2169); the fourth is the caller's place of the

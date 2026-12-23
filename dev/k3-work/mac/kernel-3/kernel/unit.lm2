@@ -1639,7 +1639,7 @@ immutable:
                 state\array_serial := 0U
                 state\heads := 0
                 state\cell_count := 0U
-                state\own_mask := 0U
+                state\own_mask := 0ULL
                 # the Array formals of the group are the method's own Arrays, the given elements copied into them
                 arrayed :int 0
                 if: state\group != 0 && state\method != 0 && state\method\parent = state\group

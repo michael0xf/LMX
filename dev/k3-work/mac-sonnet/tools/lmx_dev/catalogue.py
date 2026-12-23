@@ -1,0 +1,485 @@
+"""The catalogue of source graphs: the rows the kernel prints, stored and queried.
+
+The producer is one native program of the kernel, lmx-dev/kernel-3/tests/catalogue_rows.lm2: the Reader reads a file, the
+Builder's pass makes the graph clean, graph_walk gives the cells and the Printer writes names, TYPEs and values. It is built
+and trusted as the syntax checker is (native_syntax.py). This module reads no LMX: it runs the producer, stores what it
+printed in build/lmx_dev/catalogue/catalogue.sqlite and answers from those rows, comparing strings and numbers only.
+
+The calls are a second producer, lmx-dev/kernel-3/tests/catalogue_calls.lm2: it runs the kernel's walk by reach over the one
+graph of a program and prints the methods the walk reached and who calls whom. They belong to an entry, not to a file.
+
+What a row is true of: the clean graph of one file. It keeps no line or column (a `diag` row does: the Reader names them
+for a refusal). What a use resolves to is not a row yet, so
+`definition` answers what declares a name and `references` the other places that spell it, each row with resolved=false.
+The graph does not mark CODE from DATA: a block that holds a declaration or a `return` declares for sure; a block without
+one may be a call, and its row comes last in its file and says so.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import sqlite3
+import subprocess
+import time
+from pathlib import Path
+
+from . import host, native_syntax, new_sources
+
+ENTRY = "lmx-dev/kernel-3/tests/catalogue_rows.lm2"
+PROGRAM = "CatalogueRows\\launched\\run(Thread\\item_to_ref_lmx\\launch(Thread\\ref_lmx\\current()))"
+PRODUCER = "kernel-3 reader, builder and printer (native)"
+CALLS_ENTRY = "lmx-dev/kernel-3/tests/catalogue_calls.lm2"
+CALLS_PROGRAM = ("CatalogueCalls\\launched\\run(Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current()) "
+                 "Thread\\item_to_ref_lmx\\launch(Thread\\ref_lmx\\current()))")
+CALLS_PRODUCER = "kernel-3 walk by reach (native)"
+PROGRAM_FILE, RECIPE_FILE = "tool-program.lm2", "recipe.lm2"  # of a tree: the entry of the kernel itself, as the generations have it
+CALL_QUERIES = ("callers", "callees")
+CALLS_LIMITS = ("the walk records no call by the code of the root of a program or by an entry's own stub, and counts an address "
+                "taken as a call; only what the entries reach is walked")
+DATABASE = "build/lmx_dev/catalogue/catalogue.sqlite"
+SUFFIXES = (".lm2", ".lm3", ".lmx")
+BATCH = 100
+TIMEOUT = 600.0
+NEEDS_WALK = "phase is syntax (the rows of files) or static (those and the calls of an entry); entry goes with static"
+DECLARING = ("record", "declaration")  # `name :TYPE` declares wherever it stands; a `frame` (`name:`) only by its place
+OPERANDS = ("if", "while", "return")  # heads whose own list is an expression, not statements; so is an operator's
+STATEMENTS = ("return", "if", "while", "else")  # no argument of a call is one of these: what holds one is a body
+UNSURE = "a call or a declaration: the graph alone does not tell"
+FORMAT = 2  # the number of the tables below (PRAGMA user_version): change it with them
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS file(id INTEGER PRIMARY KEY, path TEXT NOT NULL UNIQUE, sha256 TEXT NOT NULL, producer TEXT NOT NULL,
+    code INTEGER NOT NULL, nodes INTEGER NOT NULL, indexedAt TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS node(file INTEGER NOT NULL REFERENCES file(id) ON DELETE CASCADE, id INTEGER NOT NULL,
+    parent INTEGER NOT NULL, idx INTEGER NOT NULL, kind TEXT NOT NULL, number INTEGER NOT NULL, ref INTEGER NOT NULL,
+    name TEXT NOT NULL, type TEXT NOT NULL, value TEXT NOT NULL, PRIMARY KEY(file, id));
+CREATE TABLE IF NOT EXISTS diag(file INTEGER NOT NULL REFERENCES file(id) ON DELETE CASCADE, line INTEGER NOT NULL,
+    col INTEGER NOT NULL, message TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS node_name ON node(name, kind);
+CREATE INDEX IF NOT EXISTS node_parent ON node(file, parent, idx);
+CREATE TABLE IF NOT EXISTS walk(id INTEGER PRIMARY KEY CHECK(id = 1), tree TEXT NOT NULL, producer TEXT NOT NULL, sha256 TEXT NOT NULL,
+    entries TEXT NOT NULL, outcome INTEGER NOT NULL, errors INTEGER NOT NULL, unwritten INTEGER NOT NULL, unknown TEXT NOT NULL,
+    indexedAt TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS method(number INTEGER PRIMARY KEY, path TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS call(caller INTEGER NOT NULL, callee INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS method_path ON method(path);
+CREATE INDEX IF NOT EXISTS call_callee ON call(callee);
+CREATE INDEX IF NOT EXISTS call_caller ON call(caller);
+"""
+
+
+def product() -> native_syntax.Product:
+    folder = native_syntax.BINARY.rsplit("/", 1)[0]
+    return native_syntax.Product(ENTRY, "CatalogueRows\\run", PROGRAM, PRODUCER, folder + "/catalogue_rows_kernel3",
+                                 "catalogue_rows_kernel3.pin.json", "catalogue-build", "catalogue-rows-build.lock.d")
+
+
+def calls_product() -> native_syntax.Product:
+    folder = native_syntax.BINARY.rsplit("/", 1)[0]
+    return native_syntax.Product(CALLS_ENTRY, "CatalogueCalls\\run", CALLS_PROGRAM, CALLS_PRODUCER, folder + "/catalogue_calls_kernel3",
+                                 "catalogue_calls_kernel3.pin.json", "catalogue-calls-build", "catalogue-calls-build.lock.d")
+
+
+def database(root: Path) -> Path:
+    return root / DATABASE
+
+
+def format_of(connection) -> int:
+    return connection.execute("PRAGMA user_version").fetchone()[0]
+
+
+def connect(root: Path, write: bool = True) -> sqlite3.Connection:
+    """To write: a database with tables and another number, or none, is made anew; it is only build output."""
+    path = database(root)
+    if write:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        connection = sqlite3.connect(path, timeout=30)
+        if format_of(connection) != FORMAT:
+            if connection.execute("SELECT count(*) FROM sqlite_master").fetchone()[0]:
+                connection.close()
+                for suffix in ("", "-wal", "-shm", "-journal"):  # a journal of the old file must not reach the new one
+                    path.with_name(path.name + suffix).unlink(missing_ok=True)
+                connection = sqlite3.connect(path, timeout=30)
+            connection.executescript(SCHEMA + f"PRAGMA user_version = {FORMAT};")
+    else:
+        connection = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True, timeout=5)
+    connection.execute("PRAGMA foreign_keys=ON")
+    return connection
+
+
+def sources(root: Path, scope) -> tuple[list[Path], list[Path]]:
+    """The files of a scope and the folders it names. A name is a path from the root of the repository."""
+    files, folders = set(), []
+    for item in [scope] if isinstance(scope, str) else list(scope or []):
+        found = (root / item).resolve()
+        if not found.exists() or not found.is_relative_to(root):
+            raise ValueError(f"not a file or folder of the repository (a path from its root): {item}")
+        if found.is_dir():
+            folders.append(found)
+            files.update(path for path in found.rglob("*") if path.suffix.lower() in SUFFIXES and path.is_file())
+        elif found.suffix.lower() in SUFFIXES:
+            files.add(found)
+        else:
+            raise ValueError(f"the producer reads .lm2, .lm3 and .lmx sources only: {item}")
+    if not files:
+        raise ValueError("the scope names no source")
+    return sorted(files), folders
+
+
+def unescape(field: str) -> str:
+    if "\\" not in field:
+        return field
+    out, at = [], 0
+    while at < len(field):
+        if field[at] == "\\" and at + 1 < len(field):
+            out.append({"t": "\t", "n": "\n", "r": "\r"}.get(field[at + 1], field[at + 1]))
+            at += 2
+        else:
+            out.append(field[at])
+            at += 1
+    return "".join(out)
+
+
+def parse(text: str, count: int) -> list[dict]:
+    """What the producer printed for `count` files, in their order. A file without its F line, or without its end, raises."""
+    files = [None] * count
+    for line in text.split("\n"):
+        if line.startswith("F "):
+            _, number, code = line.split()
+            files[int(number) - 1] = {"code": int(code), "nodes": [], "diag": []}
+        elif line.startswith(("N\t", "D\t")):
+            fields = line.split("\t")
+            file = files[int(fields[1]) - 1]
+            if line.startswith("N\t"):
+                if len(fields) != 11:
+                    raise ValueError(f"a row of the producer has {len(fields)} fields: {line[:200]}")
+                file["nodes"].append((int(fields[2]), int(fields[3]), int(fields[4]), fields[5], int(fields[6]), int(fields[7]),
+                                      unescape(fields[8]), unescape(fields[9]), unescape(fields[10])))
+            else:
+                file["diag"].append((int(fields[2]), int(fields[3]), unescape("\t".join(fields[4:]))))
+    if any(file is None for file in files):
+        raise ValueError(f"the producer answered for {sum(1 for file in files if file)} of {count} files")
+    return files
+
+
+def build(root: Path, scope, tree_root: str, runner=subprocess.run, config: Path | None = None) -> dict:
+    """Read what changed of the scope and store its rows. Rows of another producer are removed: two are never answered."""
+    started = time.monotonic()
+    files, folders = sources(root, scope)
+    made = product()
+    state = native_syntax.ensure(root, runner, made)
+    if state["state"] != "fresh":
+        return {"execution": "unavailable", "result": "notRun", "message": f"the producer is not there ({state['state']}): {state['reason']}"}
+    producer = state["binarySha256"]
+    hashes = {path: hashlib.sha256(path.read_bytes()).hexdigest() for path in files}
+    with new_sources.native_slot(config or root / "build/lmx_dev/config.json", root, "catalogue_build", f"{len(files)} files"):
+        connection = connect(root)
+        try:
+            with connection:
+                connection.execute("DELETE FROM file WHERE producer != ?", (producer,))
+                for folder in folders:  # what left a folder of the scope leaves the catalogue
+                    prefix = folder.relative_to(root).as_posix() + "/"
+                    present = {path.relative_to(root).as_posix() for path in files}
+                    for (name,) in connection.execute("SELECT path FROM file WHERE substr(path, 1, ?) = ?", (len(prefix), prefix)).fetchall():
+                        if name not in present:
+                            connection.execute("DELETE FROM file WHERE path = ?", (name,))
+            known = dict(connection.execute("SELECT path, sha256 FROM file"))
+            changed = [path for path in files if known.get(path.relative_to(root).as_posix()) != hashes[path]]
+            for at in range(0, len(changed), BATCH):
+                batch = changed[at:at + BATCH]
+                argv = host.command(made.binary, *[host.path(path) for path in batch])
+                done = runner(argv, capture_output=True, timeout=TIMEOUT, check=False)
+                output = native_syntax._text(done.stdout)
+                if done.returncode != 0:
+                    raise RuntimeError(f"the producer ended with {done.returncode}: {(native_syntax._text(done.stderr) or output)[-400:]}")
+                with connection:
+                    for path, rows in zip(batch, parse(output, len(batch))):
+                        name = path.relative_to(root).as_posix()
+                        connection.execute("DELETE FROM file WHERE path = ?", (name,))
+                        key = connection.execute("INSERT INTO file(path, sha256, producer, code, nodes, indexedAt) VALUES(?,?,?,?,?,?)",
+                                                 (name, hashes[path], producer, rows["code"], len(rows["nodes"]),
+                                                  time.strftime("%Y-%m-%dT%H:%M:%S"))).lastrowid
+                        connection.executemany("INSERT INTO node VALUES(?,?,?,?,?,?,?,?,?,?)", [(key, *row) for row in rows["nodes"]])
+                        connection.executemany("INSERT INTO diag VALUES(?,?,?,?)", [(key, *row) for row in rows["diag"]])
+            names = [path.relative_to(root).as_posix() for path in files]
+            refused, nodes = [], 0
+            for name in names:
+                code, count = connection.execute("SELECT code, nodes FROM file WHERE path = ?", (name,)).fetchone()
+                nodes += count
+                if code:
+                    refused.append({"file": name, "code": code})
+        finally:
+            connection.close()
+    return {"execution": "completed", "result": "passed", "producer": PRODUCER, "producerSha256": producer, "files": len(files),
+            "read": len(changed), "unchanged": len(files) - len(changed), "nodes": nodes, "refused": refused,
+            "database": DATABASE, "executesProgram": False, "durationSeconds": round(time.monotonic() - started, 3)}
+
+
+def tree_digest(root: Path, tree: str) -> str:
+    """One hash of the sources a walk of a tree reads: every source under it but its tests, with the names."""
+    top, total = root / tree, hashlib.sha256()
+    for path in sorted(top.rglob("*")):
+        name = path.relative_to(top).as_posix()
+        if path.suffix.lower() in SUFFIXES and path.is_file() and not name.startswith("tests/"):
+            total.update(f"{name}\0{hashlib.sha256(path.read_bytes()).hexdigest()}\n".encode("utf-8"))
+    return total.hexdigest()
+
+
+def parse_walk(text: str) -> dict:
+    """The tabbed rows of the calls producer among the lines the walk prints of itself. No R row, no answer."""
+    found = {"methods": [], "calls": [], "unknown": [], "end": None}
+    for line in text.split("\n"):
+        fields = line.split("\t")
+        if fields[0] == "Q" and len(fields) == 3:
+            found["methods"].append((int(fields[1]), fields[2]))
+        elif fields[0] == "C" and len(fields) == 3:
+            found["calls"].append((int(fields[1]), int(fields[2])))
+        elif fields[0] == "E" and len(fields) == 2:
+            found["unknown"].append(fields[1])
+        elif fields[0] == "R" and len(fields) == 6:
+            found["end"] = [int(value) for value in fields[1:]]
+    end = found["end"]
+    if end is None or (end[3], end[4]) != (len(found["methods"]), len(found["calls"])):
+        raise ValueError("the walk did not end with the rows it counts")
+    return found
+
+
+def build_calls(root: Path, tree_root: str, entry: str = "", runner=subprocess.run, config: Path | None = None) -> dict:
+    """The calls of the program of a tree from its root and from the methods `entry` names (`Group\\method`, spaced). One walk is
+    kept: the last one. The same tree, entries and producer are not walked again."""
+    started = time.monotonic()
+    top = (root / tree_root).resolve()
+    if not top.is_relative_to(root) or not all((top / name).is_file() for name in (RECIPE_FILE, PROGRAM_FILE)):
+        raise ValueError(f"not a tree with {RECIPE_FILE} and {PROGRAM_FILE} (a path from the root of the repository): {tree_root}")
+    tree = top.relative_to(root).as_posix()
+    made = calls_product()
+    state = native_syntax.ensure(root, runner, made)
+    if state["state"] != "fresh":
+        return {"execution": "unavailable", "result": "notRun", "message": f"the producer of calls is not there ({state['state']}): {state['reason']}"}
+    producer, entries, digest = state["binarySha256"], " ".join(sorted(set(entry.split()))), tree_digest(root, tree)
+    with new_sources.native_slot(config or root / "build/lmx_dev/config.json", root, "catalogue_build", f"walk of {tree}"):
+        connection = connect(root)
+        try:
+            known = connection.execute("SELECT tree, producer, sha256, entries FROM walk").fetchone()
+            walked = known != (tree, producer, digest, entries)
+            if walked:
+                argv = host.command(made.binary, host.path(top / RECIPE_FILE), host.path(top), host.path(top / PROGRAM_FILE), *entries.split())
+                done = runner(argv, capture_output=True, timeout=TIMEOUT, check=False)
+                output = native_syntax._text(done.stdout)
+                if done.returncode != 0:
+                    raise RuntimeError(f"the producer of calls ended with {done.returncode}: {(native_syntax._text(done.stderr) or output)[-400:]}")
+                rows = parse_walk(output)
+                with connection:
+                    for table in ("walk", "method", "call"):
+                        connection.execute(f"DELETE FROM {table}")
+                    connection.execute("INSERT INTO walk VALUES(1,?,?,?,?,?,?,?,?,?)",
+                                       (tree, producer, digest, entries, *rows["end"][:3], " ".join(rows["unknown"]),
+                                        time.strftime("%Y-%m-%dT%H:%M:%S")))
+                    connection.executemany("INSERT INTO method VALUES(?,?)", rows["methods"])
+                    connection.executemany("INSERT INTO call VALUES(?,?)", rows["calls"])
+            outcome, errors, unwritten, unknown = connection.execute("SELECT outcome, errors, unwritten, unknown FROM walk").fetchone()
+            methods = connection.execute("SELECT count(*) FROM method").fetchone()[0]
+            calls = connection.execute("SELECT count(*) FROM call").fetchone()[0]
+        finally:
+            connection.close()
+    return {"tree": tree, "entries": entries.split(), "unknownEntries": unknown.split(), "walked": walked, "methods": methods,
+            "calls": calls, "outcome": outcome, "refusedByWalk": errors + unwritten, "producerSha256": producer,
+            "durationSeconds": round(time.monotonic() - started, 3)}
+
+
+def query_calls(root: Path, connection, name: str, parameters: dict, offset: int, limit: int) -> dict:
+    """callers or callees of the methods whose path is `name` or ends with its names."""
+    if set(parameters) != {"name"} or not parameters["name"]:
+        raise ValueError(f"{name} takes ['name']: a method, or its path `Group\\method`")
+    pin = root / native_syntax.BUILD_DIR / calls_product().pin
+    known = connection.execute("SELECT tree, producer, sha256, entries, errors + unwritten FROM walk").fetchone()
+    if not known or not pin.is_file() or json.loads(pin.read_text(encoding="utf-8"))["binarySha256"] != known[1]:
+        return {"execution": "unavailable", "result": "notRun", "message": "there are no calls of this producer yet: run catalogue_build with phase=static"}
+    tree, producer, digest, entries, refused = known
+    wanted = parameters["name"]
+    matched = [path for (path,) in connection.execute("SELECT DISTINCT path FROM method ORDER BY path")
+               if path == wanted or path.endswith("\\" + wanted)]
+    mine, other, word = ("callee", "caller", "caller") if name == "callers" else ("caller", "callee", "callee")
+    items = []
+    if matched:
+        marks = ",".join("?" * len(matched))
+        items = [{"method": own, word: path, "sites": sites} for own, path, sites in connection.execute(
+            f"SELECT m.path, o.path, count(*) FROM call c JOIN method m ON m.number = c.{mine} JOIN method o ON o.number = c.{other} "
+            f"WHERE m.path IN ({marks}) GROUP BY m.path, o.path ORDER BY m.path, o.path LIMIT ? OFFSET ?", [*matched, limit + 1, offset])]
+    return {"execution": "completed", "result": "passed", "answers": WORDS[name], "producerSha256": producer, "tree": tree,
+            "entries": entries.split(), "stale": tree_digest(root, tree) != digest, "refusedByWalk": refused, "matched": matched,
+            "limits": CALLS_LIMITS, "items": items[:limit], "offset": offset,
+            "nextOffset": offset + limit if len(items) > limit else None}
+
+
+def _path(connection, cache: dict, file: int, node: int) -> tuple[list[str], list[int]]:
+    """The names of the cells from the root of the file to this one, and their places: a `node` row is found by them. A list,
+    not one string: a name may itself hold a backslash. A cell with no name stands as its kind in brackets."""
+    names, places = [], []
+    while node:
+        if (file, node) not in cache:
+            cache[(file, node)] = connection.execute("SELECT parent, idx, name, kind FROM node WHERE file = ? AND id = ?", (file, node)).fetchone()
+        parent, index, name, kind = cache[(file, node)]
+        names.append(name or f"({kind})")
+        places.append(index)
+        node = parent
+    return names[::-1], places[::-1]
+
+
+def _named(query: str, parameters: dict) -> tuple[str, list]:
+    wanted = {"definition": ({"name"}, {"file"}), "references": ({"name"}, {"file"}),
+              "forms": ({"head"}, {"parentHead", "prevSiblingHead", "file"}), "diagnostics": (set(), {"file"})}[query]
+    missing, unknown = wanted[0] - set(parameters), set(parameters) - wanted[0] - wanted[1]
+    if missing or unknown:
+        raise ValueError(f"{query} takes {sorted(wanted[0])} and may take {sorted(wanted[1])}")
+    where, values = ["f.producer = ?"], []
+    if parameters.get("file"):
+        where.append("f.path = ?")
+        values.append(parameters["file"])
+    if query == "diagnostics":
+        return ("SELECT f.path, d.line, d.col, d.message FROM diag d JOIN file f ON f.id = d.file WHERE " + " AND ".join(where)
+                + " ORDER BY f.path, d.line", values)
+    join = ""
+    if query in ("definition", "references"):
+        where += ["n.name = ?", "n.kind IN ('record', 'declaration', 'frame', 'atom')"]
+        values += [parameters["name"]]
+    else:
+        where.append("n.name = ?")
+        values.append(parameters["head"])
+        if parameters.get("parentHead") is not None:
+            join += " JOIN node p ON p.file = n.file AND p.id = n.parent"
+            where.append("p.name = ?")
+            values.append(parameters["parentHead"])
+        if parameters.get("prevSiblingHead") is not None:
+            join += " JOIN node s ON s.file = n.file AND s.parent = n.parent AND s.idx = n.idx - 1"
+            where.append("s.name = ?")
+            values.append(parameters["prevSiblingHead"])
+    return (f"SELECT f.path, n.file, n.id, n.kind, n.name, n.type, n.value, n.parent FROM node n JOIN file f ON f.id = n.file{join} WHERE "
+            + " AND ".join(where) + " ORDER BY f.path, n.id", values)
+
+
+def _holds_declaration(connection, file: int, node: int) -> bool:
+    """A declaration or a statement somewhere under this cell: the arguments of a call hold neither, so it is a body."""
+    below = [node]
+    while below:
+        at = below.pop()
+        for key, kind, name in connection.execute("SELECT id, kind, name FROM node WHERE file = ? AND parent = ?", (file, at)):
+            if kind in DECLARING or (kind == "frame" and name in STATEMENTS):
+                return True
+            below.append(key)
+    return False
+
+
+def _is_expression(connection, file: int, parent: int, index: int) -> bool:
+    """Whether what stands at `index` of the cell `parent` is inside an expression and not a member of a list of statements.
+    A `group` is the body of an `if` or a `while`, after its condition; anywhere else it is parentheses."""
+    if not parent:
+        return False
+    kind, head, above, at = connection.execute("SELECT kind, name, parent, idx FROM node WHERE file = ? AND id = ?",
+                                               (file, parent)).fetchone()
+    if kind == "group":
+        holder = connection.execute("SELECT kind, name FROM node WHERE file = ? AND id = ?", (file, above)).fetchone()
+        return not (holder and holder[0] == "frame" and holder[1] in ("if", "while") and at > 0)
+    if kind != "frame":
+        return True  # the value of a declaration or an index
+    if head in ("if", "while"):
+        return index == 0  # the condition; what follows it is the body
+    return head in OPERANDS or not any(one.isalnum() or one == "_" for one in head)
+
+
+def place(connection, file: int, node: int, kind: str, parent: int) -> str:
+    """What a row that spells a name is: "declares", "unsure" or "spells"."""
+    if kind in DECLARING:
+        return "declares"
+    if kind == "atom":
+        return "spells"
+    index = connection.execute("SELECT idx FROM node WHERE file = ? AND id = ?", (file, node)).fetchone()[0]
+    if _is_expression(connection, file, parent, index):
+        return "spells"  # a step of a path, an operand, a condition, a returned value, the value of a declaration
+    return "declares" if _holds_declaration(connection, file, node) else "unsure"
+
+
+def chosen(connection, query: str, rows: list) -> list:
+    """The rows of `definition` or `references` with their place; a file's unsure declarations after its sure ones, each
+    group in the order of the source."""
+    kept = []
+    for row in rows:
+        path, file, node, kind, _, _, _, parent = row
+        what = place(connection, file, node, kind, parent)
+        if (what == "spells") == (query == "references"):
+            kept.append((path, what == "unsure", node, row[:7], what))
+    return [(row, what) for *_, row, what in sorted(kept)]
+
+
+WORDS = {"definition": "declared under this name", "references": "atoms that spell this name",
+         "forms": "cells with this name where it stands", "diagnostics": "what the Reader refused",
+         "callers": "methods whose walked text calls the name", "callees": "methods the walked text of the name calls"}
+
+
+def stale_files(root: Path, connection, producer: str) -> int:
+    stale = 0
+    for name, sha in connection.execute("SELECT path, sha256 FROM file WHERE producer = ?", (producer,)):
+        path = root / name
+        stale += not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != sha
+    return stale
+
+
+def query(root: Path, name: str, parameters: dict | None, sql: str, offset: int, limit: int, timeout_ms: int) -> dict:
+    """A named query or one SELECT over the rows of the producer the pin names now."""
+    if bool(name) == bool(sql):
+        raise ValueError("give a named query or sql, one of the two")
+    if type(offset) is not int or type(limit) is not int or offset < 0 or not 1 <= limit <= 1000:
+        raise ValueError("offset is at least 0 and limit from 1 to 1000")
+    pin = root / native_syntax.BUILD_DIR / product().pin
+    if not database(root).is_file() or not pin.is_file():
+        return {"execution": "unavailable", "result": "notRun", "message": "there is no catalogue yet: run catalogue_build"}
+    producer = json.loads(pin.read_text(encoding="utf-8"))["binarySha256"]
+    if name == "symbol":
+        return {"execution": "unavailable", "result": "notRun", "message": "needs the translator's C names: they are not rows of the catalogue"}
+    if name and name not in WORDS:
+        raise ValueError(f"the named queries are {', '.join(WORDS)}")
+    connection = connect(root, write=False)
+    try:
+        if format_of(connection) != FORMAT:
+            return {"execution": "unavailable", "result": "notRun", "message": "the database is of another format: run catalogue_build"}
+        if name in CALL_QUERIES:
+            return query_calls(root, connection, name, dict(parameters or {}), offset, limit)
+        stale = stale_files(root, connection, producer)
+        deadline = time.monotonic() + max(1, min(timeout_ms, 30000)) / 1000
+        connection.set_progress_handler(lambda: int(time.monotonic() > deadline), 1000)
+        if sql:
+            allowed = (sqlite3.SQLITE_SELECT, sqlite3.SQLITE_READ, sqlite3.SQLITE_FUNCTION, sqlite3.SQLITE_RECURSIVE)
+            connection.set_authorizer(lambda action, *rest: sqlite3.SQLITE_OK if action in allowed else sqlite3.SQLITE_DENY)
+            cursor = connection.execute(sql)
+            columns = [column[0] for column in cursor.description or []]
+            rows = cursor.fetchmany(offset + limit + 1)[offset:]
+            items = [dict(zip(columns, row)) for row in rows[:limit]]
+        else:
+            text, values = _named(name, dict(parameters or {}))
+            if name in ("definition", "references"):
+                rows = chosen(connection, name, connection.execute(text, [producer, *values]).fetchall())[offset:offset + limit + 1]
+            else:
+                rows = [(row[:7], "") for row in
+                        connection.execute(text + " LIMIT ? OFFSET ?", [producer, *values, limit + 1, offset]).fetchall()]
+            items, cache = [], {}
+            for row, what in rows[:limit]:
+                if name == "diagnostics":
+                    items.append(dict(zip(("file", "line", "column", "message"), row)))
+                    continue
+                file, key, node, kind, cell, type_, value = row
+                path, places = _path(connection, cache, key, node)
+                item = {"file": file, "path": path, "places": places, "kind": kind, "name": cell, "type": type_, "value": value}
+                if name in ("definition", "references"):
+                    item["resolved"] = False  # by the graph alone: which use means which declaration needs the walk
+                if what == "unsure":
+                    item["unsure"] = UNSURE
+                items.append(item)
+    except sqlite3.DatabaseError as error:
+        return {"execution": "completed", "result": "refused", "message": str(error)}
+    finally:
+        connection.close()
+    answer = {"execution": "completed", "result": "passed", "producerSha256": producer, "staleFiles": stale, "items": items,
+              "offset": offset, "nextOffset": offset + limit if len(rows) > limit else None}
+    if name:
+        answer["answers"] = WORDS[name]
+    return answer

@@ -1167,6 +1167,9 @@ immutable:
                 word :@KernelLmx Names\arena_bytes_count\intern(arena bytes + at stop - at)
                 if: word = 0
                     return: 0
+                # for a local declaration an alias of a signature is asked too (`Body :: @Shape`): it names a TYPE and declares no place
+                if: state\type_asked != 0 && Walk\state_name_to_ref_lmx\aliased(state word) != 0
+                    return: 0
                 return: Walk\state_word_to_int\undeclared(state word)
         ---
         state_unknown_to_int:
@@ -1233,6 +1236,9 @@ immutable:
                         status :int 0
                         if: node_head != 0 && length(node_head) != 0U && Walk\state_view_to_ref_lmx\classify(state node_head @status 0 0 Walk\state_head_to_ref_lmx\base(state node_head)) != 0
                             typed := 1
+                        # asked for a TYPE word, the sign `@` before a word declares nothing: a TYPE is not declared by being pointed at (`:@Widget` would declare Widget by the very place that names it)
+                        if: typed != 0 && state\type_asked != 0 && Operations\list_node_to_int\usage(state\ops node) = 2
+                            typed := 0
                         cells :@@ (cast: (@@) node\storage)
                         at :size_t 0U
                         while: found = 0 && at < length(node)
@@ -3321,6 +3327,7 @@ immutable:
                 # declarations of the unit (the one level of the alias: semantics, the fourth example of the signatures, «S :: @SumData … passes a reference to the whole Structure»), so the word is written as S
                 if: local_model != 0
                     word := Names\arena_bytes_count\intern(arena "@KernelLmx" 10U)
+                plain_word :@KernelLmx word
                 word_ats :size_t Builder\word\ats(word)
                 if: word_ats != 0U && word_ats < length(word)
                     alias_tail :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) + word_ats length(word) - word_ats)
@@ -3333,6 +3340,22 @@ immutable:
                         while: word_ats > 0U
                             LowerOut\text_char_to_int\put(text '@')
                             word_ats := word_ats - 1U
+                # a TYPE word that names nothing is refused by the name, not left to the C compiler (`p :@Widget 0`)
+                if: local_model = 0 && word = plain_word
+                    # the question leaves the walk's own fields as they were
+                    kept_wanted :@KernelLmx state\wanted
+                    kept_found :@KernelLmx state\found
+                    kept_named :int state\named
+                    kept_alias :@KernelLmx state\alias_owner
+                    state\type_asked := 1
+                    nothing :int Walk\state_type_word_to_int\names_nothing(state word)
+                    state\type_asked := 0
+                    if: nothing != 0
+                        return: Walk\state_rule_to_int\refuse(state "the TYPE of the place names nothing")
+                    state\wanted := kept_wanted
+                    state\found := kept_found
+                    state\named := kept_named
+                    state\alias_owner := kept_alias
                 LowerOut\text_lmx_to_int\add(text word)
                 if: body_cells = 3U
                     LowerOut\text_char_to_int\put(text ' ')
@@ -4480,6 +4503,9 @@ immutable:
                 state\method := method
                 state\list := method
                 state\want_at := count
+                # the temporaries of a method's C are its own locals: numbered from the start in each method
+                state\heads_serial := 0U
+                state\array_serial := 0U
                 state\heads := 0
                 outcome :int Walk\state_slot_text_to_int\hidden(state 0 call)
                 state\want_at := 0U

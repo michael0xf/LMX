@@ -520,6 +520,9 @@ immutable:
                     r0body :@LowerText LowerOut\to_ref_text\new()
                     if: r0body = 0
                         return: 1
+                    # the temporaries of a method's C are its own locals: numbered from the start in each method
+                    state\heads_serial := 0U
+                    state\array_serial := 0U
                     state\heads := 0
                     r0outcome :int Walk\state_slot_indent_text_to_int\cells(state held 4U r0body)
                     if: state\heads != 0
@@ -1684,6 +1687,9 @@ immutable:
                 body_text :@LowerText LowerOut\to_ref_text\new()
                 if: body_text = 0
                     return: 1
+                # the temporaries of a method's C are its own locals: numbered from the start in each method
+                state\heads_serial := 0U
+                state\array_serial := 0U
                 state\heads := 0
                 state\cell_count := 0U
                 outcome :int Walk\state_slot_indent_text_to_int\cells(state slot 4U body_text)

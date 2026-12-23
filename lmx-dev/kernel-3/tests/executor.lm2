@@ -31,7 +31,7 @@ immutable:
                 return: 17
             ---
         R0:
-            launch :@KernelLmx Executor\chunk_size_turn_limit_close_limit\open(8192U 1000U 10000U)
+            launch :@KernelLmx Executor\opener_chunk_size_turn_limit_close_limit\open(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) 8192U 1000U 10000U)
             if: launch = 0
                 Platform\code\exit(201)
             fields :@ExecutorFields Executor\item_to_ref_ExecutorFields\fields(launch)
@@ -166,7 +166,7 @@ immutable:
         tree:
             # R0 -> child -> grandchild without own lanes: the grandchild gets turns in the ordinary work of the tree, and its parent
             # settles it when it has finished, before the tree is closed
-            launch :@KernelLmx Executor\chunk_size_turn_limit_close_limit\open(8192U 100000U 10000U)
+            launch :@KernelLmx Executor\opener_chunk_size_turn_limit_close_limit\open(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) 8192U 100000U 10000U)
             if: launch = 0
                 Platform\code\exit(101)
             fields :@ExecutorFields Executor\item_to_ref_ExecutorFields\fields(launch)
@@ -216,7 +216,7 @@ immutable:
         orphaned:
             # an orphan held by a child of R0 is served in that child's step: the orphan's limit stops it, the stop gives it back (ready, still
             # held by its owner), and the owner reclaims it at a later step (the timeline is checked below)
-            launch :@KernelLmx Executor\chunk_size_turn_limit_close_limit\open(8192U 100000U 10000U)
+            launch :@KernelLmx Executor\opener_chunk_size_turn_limit_close_limit\open(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) 8192U 100000U 10000U)
             if: launch = 0
                 Platform\code\exit(111)
             fields :@ExecutorFields Executor\item_to_ref_ExecutorFields\fields(launch)
@@ -309,7 +309,7 @@ immutable:
             ---
         unanswered:
             # R0 leaves its mark at each turn; no stub step answers it here, so after its limit R0 stops itself
-            launch :@KernelLmx Executor\chunk_size_turn_limit_close_limit\open(8192U 1000U 10000U)
+            launch :@KernelLmx Executor\opener_chunk_size_turn_limit_close_limit\open(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) 8192U 1000U 10000U)
             if: launch = 0
                 Platform\code\exit(122)
             fields :@ExecutorFields Executor\item_to_ref_ExecutorFields\fields(launch)
@@ -333,7 +333,7 @@ immutable:
         driven:
             # run drives R0 to completion, one step a millisecond slot: R0 waits 50 ms, so a paced run makes at most one turn a
             # millisecond, and a tight loop would make thousands
-            launch :@KernelLmx Executor\chunk_size_turn_limit_close_limit\open(8192U 100000U 10000U)
+            launch :@KernelLmx Executor\opener_chunk_size_turn_limit_close_limit\open(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) 8192U 100000U 10000U)
             if: launch = 0
                 Platform\code\exit(126)
             fields :@ExecutorFields Executor\item_to_ref_ExecutorFields\fields(launch)
@@ -354,7 +354,7 @@ immutable:
             ---
         refused:
             # a body that refuses fails the turn of R0, and run answers with the refusal after that one turn
-            launch :@KernelLmx Executor\chunk_size_turn_limit_close_limit\open(8192U 100000U 10000U)
+            launch :@KernelLmx Executor\opener_chunk_size_turn_limit_close_limit\open(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) 8192U 100000U 10000U)
             if: launch = 0
                 Platform\code\exit(130)
             fields :@ExecutorFields Executor\item_to_ref_ExecutorFields\fields(launch)
@@ -376,7 +376,7 @@ immutable:
             ---
         renewed:
             # renew starts the wait of R0 again at the reading it is given; it refuses an executor that is not opened, as run does
-            launch :@KernelLmx Executor\chunk_size_turn_limit_close_limit\open(8192U 1000U 10000U)
+            launch :@KernelLmx Executor\opener_chunk_size_turn_limit_close_limit\open(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) 8192U 1000U 10000U)
             if: launch = 0
                 Platform\code\exit(134)
             fields :@ExecutorFields Executor\item_to_ref_ExecutorFields\fields(launch)
@@ -411,7 +411,7 @@ immutable:
             return: int
             run:
                 limit :size_t 10000U
-                launch :@KernelLmx Executor\chunk_size_turn_limit_close_limit\open(8192U 100000U limit)
+                launch :@KernelLmx Executor\opener_chunk_size_turn_limit_close_limit\open(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) 8192U 100000U limit)
                 if: launch = 0
                     return: 1
                 fields :@ExecutorFields Executor\item_to_ref_ExecutorFields\fields(launch)

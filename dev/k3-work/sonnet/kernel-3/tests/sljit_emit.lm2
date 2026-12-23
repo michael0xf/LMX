@@ -3,7 +3,7 @@ include: "<sljitLir.c>"
 # SLJIT slice 1 (plan 20; dev/k3-actors/fable/SLJIT-RUNTIME-BACKEND-20261223.md): machine code of one method over int, taken from the graph of its L1 text as the C printers take it.
 # The module stands beside the kernel: only the test that names it includes it, with third_party/sljit. It writes: up to four formals int, a result int, a body that is one `return:` of
 # one expression: decimal literals, the formals, + - * , the minus of one operand, parentheses. The order of the operators is the one the Reader settled in the graph; no table of
-# precedence stands here. Everything else is 15, a form not written yet, and no code. The memory of the code is the library's own allocator, used by one Thread.
+# precedence stands here. An expression deeper than 32 (each operation that holds a left operand takes 8 bytes of the frame, 256 in all) is 15, as everything else is 15, a form not written yet, and no code. The memory of the code is the library's own allocator, used by one Thread.
 SljitEmit:
     import: @layout
     # the Frame of node whose head is word, 0 where there is none

@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# RefusalsH: 13 rows of the table that expect a refusal (refused:N), each test file as the whole source text with its entry called at the
+# RefusalsH: 15 rows of the table that expect a refusal (refused:N), each test file as the whole source text with its entry called at the
 # end, asked of sys.translate by first\ask: at least one error, and the number of the FIRST error is the table's N (the count of error
 # lines is printed, not compared). Printed per row: the case and its N, then the count of errors, the first error's number and its rule.
 # The result is the number of rows that do not answer so (0 = all match). Nothing is adjusted to a result.
@@ -79,6 +79,12 @@ RefusalsH:
             bad := bad + 1
         Platform\text_code\line("refused_valueless_path_declared", 11)
         if: RefusalsH\first\ask("include: \"<stddef.h>\"\n\n# a path reads a place of the graph: one declared without a value holds nothing to read\nPlain:\n    a :int\nRefusedValuelessPathDeclared:\n    import: @layout\n    return: int\n    run:\n        return: Plain\\a\nRefusedValuelessPathDeclared\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("route_scalar_into_array", 11)
+        if: RefusalsH\first\ask("include: \"<stddef.h>\"\n\n# tests/route_scalar_into_array.lm2 (mac-haiku, for mac, 23 December 2026): a number at the right of a declaration of an Array,\n# `y :[2]int x` with x an int, is refused as a route; the acceptance row is ACCEPTANCE-ROW-route_scalar_into_array.tsv beside the folder.\nRouteScalarIntoArray:\n    import: @layout\n    return: int\n    run:\n        x :int 5\n        y :[2]int x\n        return: 0\nRouteScalarIntoArray\\run()\n", 11) != 1
+            bad := bad + 1
+        Platform\text_code\line("route_array_as_pointer", 11)
+        if: RefusalsH\first\ask("include: \"<stddef.h>\"\n\n# tests/route_array_as_pointer.lm2 (mac-haiku, for mac, 23 December 2026): an Array named bare where a pointer to its element is wanted,\n# `y :@int x` with x :[2]int, is refused as a route; the acceptance row is ACCEPTANCE-ROW-route_array_as_pointer.tsv beside the folder.\nRouteArrayAsPointer:\n    import: @layout\n    return: int\n    run:\n        x :[2]int [1 2]\n        y :@int x\n        return: 0\nRouteArrayAsPointer\\run()\n", 11) != 1
             bad := bad + 1
         return: bad
 end: RefusalsH

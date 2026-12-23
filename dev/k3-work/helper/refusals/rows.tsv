@@ -6,4 +6,5 @@ refusals_d	refusals_d.lm2	RefusalsD\run	0	the refused rows of the table, 15 rows
 refusals_e	refusals_e.lm2	RefusalsE\run	0	the refused rows of the table, 15 rows, asked of sys.translate by first\ask
 refusals_f	refusals_f.lm2	RefusalsF\run	0	the refused rows of the table, 15 rows, asked of sys.translate by first\ask
 refusals_g	refusals_g.lm2	RefusalsG\run	0	the refused rows of the table, 15 rows, asked of sys.translate by first\ask
-refusals_h	refusals_h.lm2	RefusalsH\run	0	the refused rows of the table, 13 rows, asked of sys.translate by first\ask
+refusals_h	refusals_h.lm2	RefusalsH\run	0	the refused rows of the table, 15 rows, asked of sys.translate by first\ask
+refusals_i	refusals_i.lm2	RefusalsI\run	0	the refused rows of the table, 1 rows, asked of sys.translate by first\ask

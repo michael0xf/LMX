@@ -1,0 +1,48 @@
+include: "<stddef.h>"
+
+# RefusalsI: 1 rows of the table that expect a refusal (refused:N), each test file as the whole source text with its entry called at the
+# end, asked of sys.translate by first\ask: at least one error, and the number of the FIRST error is the table's N (the count of error
+# lines is printed, not compared). Printed per row: the case and its N, then the count of errors, the first error's number and its rule.
+# The result is the number of rows that do not answer so (0 = all match). Nothing is adjusted to a result.
+RefusalsI:
+    import: @layout
+    first:
+        source :@char
+        number :int
+        return: int
+        ask:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0
+                Platform\text_code\line("  no graph", 0)
+                return: 0
+            made :@KernelLmx sys.translate(graph)
+            if: made = 0 || graph\parent != 0
+                Platform\text_code\line("  no translation", 0)
+                return: 0
+            answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+            if: answer\l1 != 0
+                Platform\text_code\line("  l1 not zero", 0)
+                return: 0
+            count :size_t length(answer\errors)
+            Platform\text_code\line("  errors", (cast: (int) count))
+            if: count = 0U
+                return: 0
+            slots :@@ (cast: (@@) answer\errors\storage)
+            first_error :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[0])\storage)
+            Platform\text_code\line("  first number", (cast: (int) first_error\fault))
+            Platform\text_code\line("  first rule", (cast: (int) first_error\rule))
+            if: first_error\fault != number || first_error\rule = 0
+                return: 0
+            return: 1
+    ---
+    return: int
+    run:
+        bad :int 0
+
+        Platform\text_code\line("refused_pointer_long", 11)
+        if: RefusalsI\first\ask("include: \"<stddef.h>\"\n\n# a pointer to a longlong given the address of a long: one width on the Mac and on Linux, two on Windows. The recipe names no platform, so the product is for every one, and the two are two TYPEs\nRefusedPointerLong:\n    return: int\n    run:\n        a :long 5\n        p :@longlong @a\n        return: (cast: (int) p@)\nend: RefusedPointerLong\nRefusedPointerLong\\run()\n", 11) != 1
+            bad := bad + 1
+        return: bad
+end: RefusalsI

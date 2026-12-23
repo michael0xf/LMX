@@ -10,7 +10,7 @@ GraphCopyRun:
         arena :@KernelArena Arena\chunk_size\create(4096U)
         if: arena = 0 || Types\arena_to_int\start(arena) != 0 || Names\arena\own_spellings(arena) != 0
             return: 2
-        source :@char "k :int 5\nn :int -2147483647\nu :uint 5\nv :ulonglong 18446744073709551615U\nf :float 0.1f\nd :double -2\nw :ldouble 2\nc :char 65\ns :[]char \"ab\"\np :@char \"ab\"\nq :@ 4096\nz :int\nm :[2][2]int [[1 -2] [3 4]]\nbox:\n    x :int 4\n    deep:\n        y :int 6\nr:\n    a :int\n    return: int\n    sub:\n        if: a = 0\n            return: 1\n        return: a + 2\n# a comment\nlist: 1 2 3\nA [*] B\n"
+        source :@char "k :int 5\nn :int -2147483647\nu :uint 5\nv :ulonglong 18446744073709551615U\nf :float 0.1f\nd :double -2\nw :ldouble 2\nc :char 65\ns :[]char \"ab\"\np :@char \"ab\"\nq :@ 4096\nz :int\nm :[2][2]int [[1 -2] [3 4]]\nbox:\n    x :int 4\n    deep:\n        y :int 6\nr:\n    a :int\n    return: int\n    sub:\n        if: a = 0\n            return: 1\n        return: a + 2\n# a comment\nlist: 1 2 3\nA [*] B\nt :bool 1\nh :int 0x1F\no :int 017\nch :char 'a'\nwide :[]wchar_t L\"w\\u0436\"\nPoint:\n    x :int 1\npp :@Point 0\nf(1.5f 100L 0x1FU 017 1.0e3 2.5L 'a' L'w' \"q\\n\")\n"
         graph :@KernelLmx L1Graph\arena_bytes_count\read(arena source Memory\text\measure(source))
         if: graph = 0
             return: 2

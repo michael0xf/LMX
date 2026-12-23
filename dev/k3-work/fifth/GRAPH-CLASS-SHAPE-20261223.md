@@ -49,3 +49,25 @@ commands, not the data.** The split by kind of command needs a count (one run of
 «Built from the text and built from the commands print the same bytes by toLmx»: **no case does that today once the `graph_part` cases go.** `tests/graph_part.lm2` (a
 trial, no row of the table) compared printed text. `tests/graph_tool.lm2` makes the two builds and compares them with the tool's own comparer, not by bytes, and is no
 row either; the one row, `graph_tool_types`, tests that comparer. A two-build case that prints both by toLmx is to be written.
+
+## fable_pc's two questions (by reading)
+
+**Can a text produce the cell of a refusal?** The builder's plain walk of a text is meant (no template walk).
+
+| refusal | a text produces it? |
+| --- | --- |
+| name | no: a name is a spelling or a Structure |
+| type (template, requirements, rank) | no: such a row is made only where a counter is a word, on the walk that has a marker (`builder.lm2` :260-270, `if: marker = 0` returns) |
+| parent, wide, pointer | no: the builder sets parents to Structures, records have their TYPE's bytes, a text writes a pointer as a number and the builder's pointers aim at records or Array storage |
+| empty | none found: an empty place (`a,,c`) is an absent record, not 0 |
+| array | no by reading: the builder makes Array records of system TYPEs only, so no `Array` of Structures stands in a built graph; arrays of arrays of int are written (the proof) |
+| value | **not settled by reading** for every family: the proof's text is where it is measured |
+| target | no: a pointer to a Structure of the source is handled by trying the targets first |
+
+**Where the text road binds a method's native entry:** nowhere for a program's methods: they call each other by their C names. The only bindings are the three services
+putting their own Thread's body: `deliver.lm2:237`, `interpreter.lm2:1603`, `parser_service.lm2:42` (`Calls arena_graph_body put`). So there is one place for each, on
+either road.
+
+**The proof case is written and passes** (`graph_copy_bytes`, the row word `two:`): a text of scalars of seven TYPEs, strings, a pointer to a number, nested Arrays and
+Structures, a method with CODE, a comment and a list gives the same bytes from the text and from the commands.
+

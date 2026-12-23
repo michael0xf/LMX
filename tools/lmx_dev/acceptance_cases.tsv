@@ -260,3 +260,4 @@ test_of_requirement	test_of_requirement.lm2	TestOfRequirement\run	3	a check of a
 pointer_part	pointer_part.lm2	PointerPart\run	0	a Structure read by its path holds a string pointer: the part brings its target
 pointer_part_imprint	pointer_part.lm2	PointerPart\run	imprint:0	the same case, the binary carrying only the part of its graph it reads
 refused_unknown_type_pointer	refused_unknown_type_pointer.lm2	RefusedUnknownTypePointer\run	refused:11	an unknown TYPE of a pointer local is refused by the name
+splice_check	splice_check.lm2	SpliceCheck\check\run	0	the join of two marked C texts

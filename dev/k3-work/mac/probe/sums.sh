@@ -17,7 +17,7 @@ for line in "$@"; do
         ( cd "$T/p" && "$G/3/lmx" "$T/src/recipe.lm2" "$T/src" "$T/src/program.lm2" "$T/p" > out 2>&1 )
         code=$?
         got=
-        [ ! -f "$T/p/lmx.c" ] || got=$(awk '/^static int l_Sums_Sums_run_[a-z0-9]*\(void\)$/{p=1} p{print} p&&/^}/{exit}' "$T/p/lmx.c" | grep -E ' := | = ' | tr '\n' ' ' | sed 's/0\.1234567890123456789012345/N/g; s/12345678901234567890123\.0/M/g')
+        [ ! -f "$T/p/lmx.c" ] || got=$(awk '/^static int l_Sums_Sums_run_[a-z0-9]*\(void\)$/{p=1} p{print} p&&/^}/{exit}' "$T/p/lmx.c" | { [ -n "${FULL:-}" ] && cat || grep -E ' := | = '; } | tr '\n' ' ' | sed 's/0\.1234567890123456789012345/N/g; s/12345678901234567890123\.0/M/g')
         echo "$line => exit $code $got$([ "$code" = 0 ] || head -2 "$T/p/out" | tr '\n' ' ' | cut -c1-160)"
     fi
     rm -rf "$S"/s1.??????

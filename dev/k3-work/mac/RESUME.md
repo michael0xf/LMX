@@ -46,6 +46,25 @@ M1, cases fold_quotient and long_numerals (rows in dev/k3-work/mac-haiku/). That
   ldouble name). The names are bound, but the field gets a COPY of the record at another address, so the .lmx is printed
   from the value. mac-finder was asked where that copy is made.
 
+### Order since 23 December, ~15:30 (opus)
+(b) the code digits as a share of its own on the main that has `written_decimal` (row: dev/k3-work/mac-haiku/
+ACCEPTANCE-ROW-long_digits.tsv, on 4afea35a1; the message says a field is still rounded); then (a) the field, agreed by
+fable_pc: the field keeps the spelling record under its declared TYPE, ONE code for float, double and ldouble, no machine
+value in the graph and none computed on the translating machine (today l1_emit_expr.lm2 ~:579 "shortest digits that read
+back" is computed there), toLmx writes the numeral as written; slices by READER (walk, Printer, emitter, toLmx/fromLmx);
+proof: lmx.c and lmx.lmx byte for byte the same on the Mac and on Linux (haiku runs Linux) plus generations, and the
+count of changed lines of the kernel's own C in the message. A fold that holds no exact numeral: a refusal "not written
+yet" naming the numeral, tell fable_pc if met. Cases and the line count go to mac-haiku. Then values without a route.
+
+### Values without a route: found so far (23 December)
+- `y :[2]int x` (x int, double, @int) and `y :[2]int 7` are accepted and the value is LOST (the Array is filled with 0):
+  walk.lm2 declaration path skips the route check for an Array (`declared_fields\family != characters`, ~:4525).
+  `y := x` of an int into an Array writes C `y = x;`. Array from Array copies the elements (right).
+- `y :@int x` with x :[2]int writes `int * y = x;` — x is the header `KernelLmx *`, not the elements: wrong. The book:
+  html/LMX_semantics.en.md:1841-1842.
+- `y :int p` (p :@int) and `y := @x` cast the address: the conversion table has the rows @ -> int and @ -> size_t.
+- mac-haiku writes the matrix of programs (5 sources x 4 receivers x 4 places) in dev/k3-work/mac-haiku/routes/.
+
 ### 2. Smaller: `[1.5 + 2]int` exits 9 (not looked at); `s :float 1.0 / 3.0` waits for the ldouble to float route (haiku).
 
 ### 2b. decQuad (opus, mac-numbers): `s :c.decQuad a + b` is accepted and TinyCC refuses

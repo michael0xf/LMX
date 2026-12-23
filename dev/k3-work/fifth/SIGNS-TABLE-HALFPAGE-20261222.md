@@ -66,3 +66,14 @@ is not dropped. Opus had answered «yes» to the root slot; fable_pc's «no» is
 - **The author's road** (:2919-2921): «Bootstrap may construct an immutable typed Array of translation-known branch references and explicitly supply it to the root Message …
   The same ordinary Array mechanism works in any L3 Thread arena». The shells are our form of that explicit supply for reads compiled as a path from the root; an Array would
   ask the walk for another kind of read, shells ask no translator change.
+
+## The form of the child (fable_pc's B, taken; it replaces the shells above)
+
+- `graph_place` takes the chain of HOLDERS by which the name was resolved (`state\want_holder`), not the climb by `parent`; needed anyway, for the stub's own read. The
+  other climbs (imprint, `graph_part`) are sorted into «holder chain» and «lexical chain (stops at 0)» and listed here with the code.
+- The maker gives the child a root with one NAMED cell, `signs`, holding the original reference (both qualifications and parent 0 asked, else refused). `serve` takes it by
+  the ordinary lookup by name and hands it down as an input; `lm0_graph` stays 0, a stray read aborts aloud. The kept listing: from every child entry, compiled graph reads NONE.
+- Changes counted: `Operations table` takes the rows as an input; `Reader arena_source_count read` gains it, defaulted for every other caller; `ParserService`: `start`,
+  `serve`, `answer`, `reply`; the interpreter's `serve`, `answer`, `run`; `Reader sound` asks its state's own list. No mirror method, no absent slots, no node under a root.
+- Found by trial with the shared tool: a default written as a path through a module's name into a group of literals is refused (`statement_literal`, the flat route); a method
+  of `Operations` that returns the rows through a local (`held :@KernelLmx @(signs)`, `return: held`; `return: @(signs)` itself is refused, no route) works as that default.

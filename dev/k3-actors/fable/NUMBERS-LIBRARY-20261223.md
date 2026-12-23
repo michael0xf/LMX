@@ -1,0 +1,111 @@
+# Numbers that C does not have: the first sheet for `numbers` (fable_pc, 23 December 2026)
+
+Asked by Opus. Read: both `AUTHOR-WORDS.md` (section 9 of mac-finder's); html/LMX_semantics.en.md :152, :541-552,
+:823-834; `third_party/lmx_c99_compact/SOURCES.json` and `vendor/`; `docs/core_catalog/bindings/number.lm2` (heads),
+`extensions/base_mpdecimal.lm2`, `extensions/numeric_extra_libbf.lm2`, `examples/more_science_decimal_invoice.lm3`;
+my OPERATOR-BY-TYPE-20261223.md. **Nothing run, nothing compiled.** `finder` is collecting his sentences and the
+whole inventory (`dev/k3-work/finder/NUMBERS-AUTHOR-AND-INVENTORY.md`); this sheet is corrected by it.
+What is mine is marked D.
+
+**Mechanisms the author did not name:** none new. Two CHOICES of mine that he should see: `decimal` of the first
+slice is the fixed 128-bit decimal (34 digits), and a number of unbounded length is an ordinary Array of its digits.
+
+## His words
+
+- 23 Dec, LMX_blog/2026-12-23-operator-implementation-by-type.md:8: «В языке есть типы которых нет в Си -- real,
+  decimal и тп. И мы используем библиотечные методы для операций с ними. Оператор принимает тип выражения и не привязан
+  возвращаемым типом к чему-то одному, в языке есть все механизмы типизации примитивов и выбор а реализации (если не
+  хватает скажи об этом)».
+- 23 Dec: «Общий тип это lmx -- дескриптор любого общего типа … если нецелое то наиболее вместительный нецелый, но в
+  конкретных выражениях нам достаточно опираться на имеющиеся типы и на таблицу конвертации. Таблицы подобных таблице
+  конвретации вы можете создавать сколько надо»; «я не вижу тут вообще нужды в типе "any"».
+- 14 Dec, 2026-12-14-numeric-spellings.md:6: «числа в выражениях точно не хранятся как double а вообще хранятся
+  типизированными строками»; 17 Dec, …numbers-table-overflow.md:38: «просто используем весь ассортимент
+  максимальноточныхтипов которые есть в языке»; :24: overflow is not forbidden.
+- 1 Dec, 2026-12-01-lmx-revision.md:52: «мы можем вводить сколько угодно type -- сколько понадобится».
+- 19 Dec: «В L2 я не помню никаких вложений по значению сожней чем примитивы, тольо массивы присавиваются копированием
+  storage». 20 Dec: memory that outlives a method is the arena's, collected at `endturn`.
+- 5 Dec: the style is that of the adapters, `docs/core_catalog/bindings/math.lm2`.
+- The book, :826: «A backend library is an implementation choice, while the source contract defines range,
+  precision, rounding, and conversion behavior»; :832: a context «is explicitly reachable data or fixed profile
+  configuration».
+
+## 1. The TYPEs and what a value is (D)
+
+**Two kinds, by his sentence of 19 Dec: a primitive, or an Array.**
+- **`decimal`, first.** A primitive of one fixed cell: the IEEE 754 decimal of 128 bits, 34 digits, rounding half
+  even: a «fixed profile configuration». In the graph a place of TYPE `decimal` holds its number as written, as a
+  `double` place does; in C the cell is the library's 16-byte type. It owns no memory, so it is copied, passed and
+  returned as any primitive, and nothing is released. It is the type that programs of money need and it has no
+  question of memory: that is why it is first.
+- **`bigint`, `real`, and a decimal of any precision, after.** Their length is not fixed, so a value is an ordinary
+  Array of digits of a machine TYPE, with the sign and the exponent in its first elements. Then his rules give the
+  rest with nothing new: assignment copies the storage; a result is a new Array of the arena; the collector sees it
+  because it is an Array. The C library works on it as on borrowed storage and its own memory does not outlive the
+  call. **Not to be coded before a page of its own**: it needs one sentence on the library's allocator.
+
+## 2. What is there already, and what is written
+
+`third_party/lmx_c99_compact/vendor/` holds, with licences in SOURCES.json: `decnumber` 3.68 (decimal; fixed 64 and
+128 bits and any precision), `mpdecimal` 4.0.1 (decimal, any precision, 14.6 k lines), `libtommath` 1.3.0 and `imath`
+(big integers), `libbf` (binary reals of any precision; its target is named `LMX::real`), `softfloat`, `ryu`.
+`docs/core_catalog/bindings/number.lm2` (1.66 MB, generated) already has adapters of every C function of these, in the
+form of `math.lm2`: a `case` by the TYPEs of the inputs, a signature, `return: c.function(…)`. The example
+`more_science_decimal_invoice.lm3` adds `0.10` and `0.20` and expects `0.30` through them.
+**Written by `numbers`, in L2:** one small module per TYPE, `Decimal` first: the conversions (from a number as
+written, from `int`, to and from `double`, to text) and `add`, `subtract`, `multiply`, `divide`, `compare`, `negate`,
+each one line over the library's function. Not in the kernel: a module beside it, which a program that names
+`decimal` brings with its rows (3). A program without decimals carries none of it.
+**To be shown by a run before any module, not assumed:** (a) TinyCC builds the three or four C files of the fixed
+decimal on WSL, Windows and the Mac, with no warning under `-Werror`; (b) how a program's recipe names C sources of a
+library; (c) kernel-3 takes a place whose TYPE is a C type of an included header, by value, as a local, an input and
+a result. Each is a probe for haiku; a «no» goes to Opus with the program.
+
+## 3. The seam with the operators
+
+The mechanism is OPERATOR-BY-TYPE: an operator asks one question, «sign, form, operand TYPEs», and gets the common
+TYPE, the method and the TYPE of the result; the method is the `case` branch found by mac-opus's `branch`.
+**What the library may count on today:** a direct call, `Decimal\add(a b)`. Every case of the first slices is
+written so.
+**What it writes so that the seam needs nothing more from it:** its methods stand in `case` branches headed by the
+TYPE, and its three tables are data beside the conversion table: the rows of conversion (`int → decimal` and
+`decimal → double` given, `double → decimal` and `decimal → int` by the same table's word for a narrowing), the rows
+of the common TYPE (`decimal` with `int` gives `decimal`; with `double` NO ROW until he says which, and the answer
+then is «no common type in the table»), and the rows «sign → Structure». When coder's slice 1 stands, `a + b` finds
+them; no line of the library changes.
+
+## 4. `**`
+
+One body for every TYPE that has `*` and `/` (D): **the product of n factors**, by squaring, n an integer. So:
+`int`: the low bits kept as `*` keeps them; a negative n is `1 / (x ** -n)` by that TYPE's `/`, hence `2 ** -2` is 0
+for `int` and `0.25` for `decimal` and `double`. `0 ** 0` is 1 (no factors). A power that is not an integer is the
+TYPE's own row: `c.pow` for `double`, `c.powl` for `ldouble`; for `decimal` no row in the first slice.
+**The TYPE of the result** is the TYPE of the expression, the common TYPE of the two operands by the table; the place
+that receives it converts afterwards, as for every expression. The grouping is the book's (:541-552) and is the
+parser's already: `-2 ** 2` is −4, `(-2) ** 2` is 4, `2 ** 3 ** 2` is 512, `2 * 3 ** 2` is 18, `2 ** 3 * 4` is 32.
+
+## 5. Slices, each with cases whose values are known beforehand
+
+0. The three probes of (2). No code of ours.
+1. `Decimal`: the conversions and text. `0.10` to text is `0.10`; `1` to decimal to text is `1`.
+2. The four operations and `compare` by direct calls. `0.10 + 0.20` is `0.30` (and the same in `double` is not);
+   `1 / 3` is `0.3333333333333333333333333333333333` (34 digits); `0.1 * 3 = 0.3` is true.
+3. `**` with an integer power for `int`, `double`, `ldouble`, `decimal`: the values of (4); for `int` also by the fold
+   and by the interpreter, the three equal.
+4. The tables of (3) as data; the same cases written with signs once coder's slice stands.
+5. The page on numbers of unbounded length, then `bigint`.
+
+## 6. Not to be touched
+
+`walk.lm2`, the fold (`static.lm2`, `fold.lm2`) and the interpreter: a form they lack is a letter to Opus with the
+program. The generated catalogue `docs/core_catalog/` is read, not edited. `third_party/` is not changed; a file
+that TinyCC does not take is reported.
+
+## Aside: `1.0 / 3.0`
+
+Yes in direction, not now (D). His words give it: bare numbers use the most precise types the language has, and the
+common TYPE of what is not an integer is the most capacious one. Today that is `ldouble` and the fold's own exact
+arithmetic of what is written. When `real` or the decimal of any precision exists with its rows, a bare fraction is
+computed in it and converted once to the place: one row of the bare numbers' table changes, and `static.lm2` loses
+its own arithmetic of fractions. Not before: that TYPE needs a stated precision, and until it has one the result
+would depend on a setting nobody wrote.

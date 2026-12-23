@@ -1,0 +1,847 @@
+where	file	line	text
+kernel-3	lmx-dev/kernel-3/kernel/admission.lm2	81	        # the exact value of a decimal record, where it is whole, without rounding
+kernel-3	lmx-dev/kernel-3/kernel/admission.lm2	131	                if: source_numeric = Types\arena_to_ref_lmx\decimal(arena)
+kernel-3	lmx-dev/kernel-3/kernel/admission.lm2	266	                    # a number that the reader keeps as written (an element is no operand of an operation) is read from its digits for the TYPE of the place that takes it, as `x :ldouble 0.1`
+kernel-3	lmx-dev/kernel-3/kernel/admission.lm2	267	                    # is (03, numeric operand: an element of a known TYPE in dense storage is filled the same way): a floating number with no suffix is read in the precision of the element. The
+kernel-3	lmx-dev/kernel-3/kernel/admission.lm2	278	                                # floating text is read directly at the element precision, once. Every other
+kernel-3	lmx-dev/kernel-3/kernel/admission.lm2	497	                if: family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena) || family = Types\arena_to_ref_lmx\quoted(arena)
+kernel-3	lmx-dev/kernel-3/kernel/arrays.lm2	330	                zero :ldouble 0
+kernel-3	lmx-dev/kernel-3/kernel/builder.lm2	377	        # a character, a word or a number in decimal written into a text at used: the length written, or 255 where it does
+kernel-3	lmx-dev/kernel-3/kernel/builder.lm2	645	                if: literal != 0 && Types\item_to_ref_lmx\numeric(literal) = Types\arena_to_ref_lmx\decimal(arena)
+kernel-3	lmx-dev/kernel-3/kernel/builder.lm2	692	            # sys.priority or sizeof is a runtime extent; a floating or a decimal number keeps its extent for the run (12.1.2)
+kernel-3	lmx-dev/kernel-3/kernel/builder.lm2	702	                    if: literal != 0 && Types\item_to_ref_lmx\numeric(literal) = Types\arena_to_ref_lmx\decimal(arena)
+kernel-3	lmx-dev/kernel-3/kernel/builder.lm2	915	                if: source_numeric = Types\arena_to_ref_lmx\decimal(arena)
+kernel-3	lmx-dev/kernel-3/kernel/conversion_table.lm2	3	# (Text, DecimalText, Address, FILE, bigint, decimal, real, categoryFlag, None) is not authored, and a pair is written once. A row
+kernel-3	lmx-dev/kernel-3/kernel/fold.lm2	15	# declared). An operation of open numbers only is computed EXACTLY (Static exact: the sign and the 64-bit magnitude, no width), and its result is open: a record of the decimal family over the
+kernel-3	lmx-dev/kernel-3/kernel/fold.lm2	25	# folded here. FLOAT-FOLD-1217: a floating number written without a suffix is open as an integer is, and an operation of open numbers one of which is floating is computed EXACTLY as a decimal (a sign, a coefficient
+kernel-3	lmx-dev/kernel-3/kernel/fold.lm2	26	# of at most 64 bits, a decimal exponent), not in the long double of the host, which is not the same on every compiler that builds the kernel (the author, 14 December: «просто брать самое большое и �
+kernel-3	lmx-dev/kernel-3/kernel/fold.lm2	27	# вычислять»): `+ - * /`, the prefix `+ -`, the six comparisons and `! && ||`. Its result is open: a record of the decimal family over ldouble, named by the exact decimal (`0.3`, `3.0`, `1e30`), whose value is that
+kernel-3	lmx-dev/kernel-3/kernel/fold.lm2	28	# spelling read at ldouble precision; a place reads the digits of the name at its own precision (Types arena_type_record_negate). A division by zero, a quotient that is no finite decimal (`1 / 3.0`), a coefficient beyond
+kernel-3	lmx-dev/kernel-3/kernel/fold.lm2	29	# 64 bits, a number that does not fit an ldouble, `% << >> & ^ | ~` of a floating number, and every operand with a suffix or a TYPE stay as read (C evaluates float and double in the precision of the target). A conditional
+kernel-3	lmx-dev/kernel-3/kernel/fold.lm2	73	                    # a group goes where what it wraps was folded: a number that an operation made, an open one (a record of the decimal family) or a typed one (a record of its numeric TYPE), not a number that
+kernel-3	lmx-dev/kernel-3/kernel/fold.lm2	200	                        Static\value_to_int\decimal(taken)
+kernel-3	lmx-dev/kernel-3/kernel/fold.lm2	271	            # number of the rows from 4 to 6 as its exact form (a sign, a coefficient, a decimal exponent, the floating flag) — and one with a suffix has the TYPE that C99 6.4.4.1 gives it; the
+kernel-3	lmx-dev/kernel-3/kernel/fold.lm2	294	                        # of at most 64 bits, a decimal exponent — from the one parse of the table (numbers.lm2)
+kernel-3	lmx-dev/kernel-3/kernel/fold.lm2	311	                    # a decimal number with no suffix is open, of no TYPE, and computed exactly; one with a suffix, and one written in base 8 or 16, has the TYPE its suffix and radix give (C99 6.4.4.1)
+kernel-3	lmx-dev/kernel-3/kernel/fold.lm2	321	                    # its value form — a sign, a coefficient, a decimal exponent — is read from the record
+kernel-3	lmx-dev/kernel-3/kernel/fold.lm2	333	                    # a floating number that an operation made is a record of the decimal family over ldouble, named by its exact decimal; any other floating record has its TYPE chosen and is not known
+kernel-3	lmx-dev/kernel-3/kernel/fold.lm2	337	                        if: Types\value_to_ref_lmx\family(held) != Types\arena_to_ref_lmx\decimal(arena) || named = 0
+kernel-3	lmx-dev/kernel-3/kernel/fold.lm2	339	                        return: Fold\text_count_value_to_int\real((cast: (@char) named\storage) length(named) value)
+kernel-3	lmx-dev/kernel-3/kernel/fold.lm2	343	                    # a record of the decimal family is an open number that the reading or an operation made, and a
+kernel-3	lmx-dev/kernel-3/kernel/fold.lm2	348	                    if: family = Types\arena_to_ref_lmx\decimal(arena)
+kernel-3	lmx-dev/kernel-3/kernel/fold.lm2	368	            # a floating number as written without a suffix, exactly (FLOAT-FOLD-1217): the decimal digits with a point or an exponent, as a sign, a coefficient of at most 64 bits whose last digit is no zero, and a decimal
+kernel-3	lmx-dev/kernel-3/kernel/fold.lm2	371	            real:
+kernel-3	lmx-dev/kernel-3/kernel/fold.lm2	452	            # constructor (numbers.lm2): the decimal family, which says how a number is written, over the first TYPE that holds its value, the value the number in the bytes of that TYPE, named by its
+kernel-3	lmx-dev/kernel-3/kernel/fold.lm2	456	                    return: real()
+kernel-3	lmx-dev/kernel-3/kernel/fold.lm2	471	            # decimal TYPE as the carrier of the form, a sign, a coefficient of at most 64 bits and a decimal
+kernel-3	lmx-dev/kernel-3/kernel/fold.lm2	472	            # exponent, the row's decimal family over it — named by its canonical spelling; 0 where the exact
+kernel-3	lmx-dev/kernel-3/kernel/fold.lm2	474	            real:
+kernel-3	lmx-dev/kernel-3/kernel/fold.lm2	478	                made :@byte Numbers\arena_family_negative_magnitude_exponent_to_ref_byte\exact(arena Types\arena_to_ref_lmx\decimal(arena) value\negative value\magnitude value\exponent)
+kernel-3	lmx-dev/kernel-3/kernel/fold.lm2	528	            # the canonical name of an exact number that no TYPE has chosen: its exact decimal, the digits of the
+kernel-3	lmx-dev/kernel-3/kernel/graph_put.lm2	136	                    return: Types\arena_to_ref_lmx\real(arena)
+kernel-3	lmx-dev/kernel-3/kernel/graph_put.lm2	158	                    return: Types\arena_to_ref_lmx\decimal(arena)
+kernel-3	lmx-dev/kernel-3/kernel/graph_put.lm2	872	            # a real of 4 bytes given one by one, the least significant first, into a record that holds as many: the bytes of a real are all that a text of the language may not spell; named by the text
+kernel-3	lmx-dev/kernel-3/kernel/graph_put.lm2	892	            # a real of 8 bytes given one by one, the least significant first, into a record that holds as many: the bytes of a real are all that a text of the language may not spell; named by the text
+kernel-3	lmx-dev/kernel-3/kernel/graph_put.lm2	916	            # a real of 16 bytes given one by one, the least significant first, into a record that holds as many: the bytes of a real are all that a text of the language may not spell; named by the text
+kernel-3	lmx-dev/kernel-3/kernel/graph_tool.lm2	116	                if: item = roots\real
+kernel-3	lmx-dev/kernel-3/kernel/graph_tool.lm2	138	                if: item = roots\decimal
+kernel-3	lmx-dev/kernel-3/kernel/graph_tool.lm2	963	            # a record of count bytes (4, 8 or 16): its bytes one by one, the least significant first, into a record of its TYPE; a real, or a record of an exact number
+kernel-3	lmx-dev/kernel-3/kernel/graph_tool.lm2	971	                real :@char 0
+kernel-3	lmx-dev/kernel-3/kernel/graph_tool.lm2	974	                    real := "real4"
+kernel-3	lmx-dev/kernel-3/kernel/graph_tool.lm2	977	                    real := "real8"
+kernel-3	lmx-dev/kernel-3/kernel/graph_tool.lm2	980	                    real := "real16"
+kernel-3	lmx-dev/kernel-3/kernel/graph_tool.lm2	987	                if: LowerOut\text_word_to_int\add(text real) != 0 || LowerOut\text_word_to_int\add(text "(put ") != 0
+kernel-3	lmx-dev/kernel-3/kernel/graph_tool.lm2	991	                # the bytes past the significant ones are padding of no value (6 of the 16 of the x87 ldouble): they are written as
+kernel-3	lmx-dev/kernel-3/kernel/graph_tool.lm2	1436	            # a record: a word; a real by its bytes; a pointer by what it points at; an integer by its value; a literal by what it holds
+kernel-3	lmx-dev/kernel-3/kernel/graph_tool.lm2	1475	                # a real by its bytes; a record of an exact number too (kernel/numbers.lm2): a literal of the decimal or of the hex family
+kernel-3	lmx-dev/kernel-3/kernel/graph_tool.lm2	1476	                # whose carrier is the decimal TYPE, 16 bytes that hold the sign, the exponent and the coefficient
+kernel-3	lmx-dev/kernel-3/kernel/graph_tool.lm2	2408	                # the numbers, the ones the tool writes by their value or their bytes: the integers, float, double, ldouble, real, a decimal
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_decl.lm2	58	                return: "an enumerator value is not a decimal, hex or octal literal of an integer type within int (C99 6.7.2.2)"
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_decl.lm2	480	        # the digits of a number as one text: a decimal digit is one byte of it, and the hexadecimal letters follow the decimal ones
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_decl.lm2	487	        # a non-negative number in decimal at the end of the buffer, from its highest place down
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_decl.lm2	502	        # the value of an enumerator: a number literal (decimal, hex or octal) of an integer TYPE whose value is representable as
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_decl.lm2	503	        # int (C99 6.7.2.2), written in decimal; any other value is refused by the enumeration that holds it
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_decl.lm2	515	                if: literal\family != Types\arena_to_ref_lmx\decimal(arena) && literal\family != Types\arena_to_ref_lmx\hex(arena) && literal\family != Types\arena_to_ref_lmx\octal(arena)
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	8	# " == "); a group, a call, a square and a cast with the brackets the graph writes, a cast as ((T)operand); a decimal integer
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	55	                return: "a number of this TYPE is not written in this slice: only decimal integers of the C integer TYPEs"
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	531	        # a number of an integer TYPE of the decimal family, written as its digits and the suffix of its C TYPE, in an operand
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	578	        # a number of a floating TYPE of the decimal family (2.5, 0.0f, 0.1, 18446744073709551616.0), written at the end of the text: the fewest digits that read the value
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	585	            # an exact decimal (a folded or negated fractional value that meets no declared TYPE, `if: d = -6.5`) written as a
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	604	                # only a fractional value stays an exact decimal (a whole one is an integer record), so a constant without a
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	629	                # a decimal number has its target TYPE; a typed value of a floating TYPE is a number of its own TYPE
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	631	                if: fields\family = Types\arena_to_ref_lmx\decimal(arena)
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	634	                number :ldouble (cast: (ldouble) 0)
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	636	                # the TYPE tells which floating TYPE it is, not its size: ldouble is double on some machines. The digits read back
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	639	                if: target = Literal\arena_spelled\system(arena "ldouble")
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	640	                    longest :@ldouble (cast: (@ldouble) value)
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	647	                        number := (cast: (ldouble) single@)
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	652	                        number := (cast: (ldouble) twice@)
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	675	        # the digits of a number of the decimal family and the suffix of its C TYPE, written at the end of the text (section 7n); a
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	703	                # a decimal literal has its target TYPE; a typed value of an integer TYPE is a number of its own TYPE; a size value is
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	704	                # written with U, which a C99 decimal constant takes as the first unsigned type that fits it (section 7n)
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	714	                if: fields\family = Types\arena_to_ref_lmx\decimal(arena) || fields\family = Types\arena_to_ref_lmx\hex(arena) || fields\family = Types\arena_to_ref_lmx\octal(arena)
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	720	                        # a typed value of a floating TYPE is a number of its own TYPE, whatever the family its description has (double shares the root real; float and
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	742	                # a decimal number of a floating TYPE is written as its value with the digits that read it back, a point, and the suffix of its C TYPE (H8)
+kernel-3	lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	743	                if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\decimal(arena)
+kernel-3	lmx-dev/kernel-3/kernel/l1_text.lm2	96	                if: L1Text\words\equals\text(name count "ldouble") != 0
+kernel-3	lmx-dev/kernel-3/kernel/layout.lm2	45	            real :@KernelLmx
+kernel-3	lmx-dev/kernel-3/kernel/layout.lm2	58	            decimal :@KernelLmx
+kernel-3	lmx-dev/kernel-3/kernel/layout.lm2	565	            # a floating number that no TYPE has chosen, held exactly as a decimal (FLOAT-FOLD-1217): where floating is 1 the value is ± magnitude × 10 to the exponent, the magnitude with no trailing zero; an
+kernel-3	lmx-dev/kernel-3/kernel/layout.lm2	641	            # 1 where the cell holds a floating number as written with no suffix, whose precision the operation that takes it gives (it stands as ldouble, the widest, until then)
+kernel-3	lmx-dev/kernel-3/kernel/layout.lm2	939	            # the TYPE that an open floating number below takes where the text of an operation writes it (OPEN-FLOAT-TEXT-1217); 0 where none is set (the number alone: ldouble)
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	7	# string is its []char at once. The builder types a spelling: a number {decimal T}, {hex T} or {octal T} with T by its
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	45	            value :@ldouble
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	51	                precision :int 1
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	53	                    precision := 0
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	55	                    precision := 2
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	56	                return: Literal\text_count_precision_value\floating(text count precision value)
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	61	            precision :int
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	62	            value :@ldouble
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	64	            # a floating number as written, read with the precision of a float (0), a double (1) or an ldouble (2), the ranks
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	87	                read :ldouble 0
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	88	                if: precision = 0
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	89	                    read := (cast: (ldouble) Memory\text_end_to_float\parse(copy @end))
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	91	                    if: precision = 2
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	94	                        read := (cast: (ldouble) Memory\text_end_to_double\parse(copy @end))
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	275	                # a signed TYPE and its unsigned one at each rank; a decimal without u takes the signed ones only
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	305	                family :@KernelLmx Types\arena_to_ref_lmx\decimal(arena)
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	319	                value :ldouble 0
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	336	                        type := Literal\arena_spelled\system(arena "ldouble")
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	341	                family :@KernelLmx Types\arena_to_ref_lmx\decimal(arena)
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	345	            # a floating number that writes no suffix, kept as the widest TYPE, ldouble, for a place that is no floating TYPE: its digits are read with the precision of an ldouble (2: text_count_precision_value
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	348	                value :ldouble 0
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	354	                family :@KernelLmx Types\arena_to_ref_lmx\decimal(arena)
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	357	                return: Literal\arena_family_type_source\record(arena family Literal\arena_spelled\system(arena "ldouble") @value)
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	391	            # `x :ldouble 0.1`; 0 where the word is no number, no TYPE of its kind takes the value or memory is short, which
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	392	            # keeps the tree. A floating number that writes no suffix is read with the precision of the place, so that no
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	393	            # double stands between its digits and a float or an ldouble. A written suffix names the TYPE of the literal and the
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	399	                real :int Numbers\text_count_to_int\floating(text count)
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	401	                if: real != 0 && Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\floating_class(arena) && suffix != 'f' && suffix != 'F' && suffix != 'l' && suffix != 'L'
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	404	                if: real != 0 && suffix != 'f' && suffix != 'F' && suffix != 'l' && suffix != 'L'
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	405	                    # a floating number that writes no suffix goes to a place that is no floating TYPE (an integer, a pointer) as the widest, ldouble, whose mantissa holds every digit that the exact admission
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	409	                    if: real != 0
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	416	            # the digits read with the precision of the place, its rank the one of floating_spelling, the value finite
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	418	                precision :int 2
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	421	                    precision := 0
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	423	                    precision := 1
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	424	                value :ldouble 0
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	425	                if: Literal\text_count_precision_value\floating(text count precision @value) != 1
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	429	                if: precision = 0
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	432	                if: precision = 1
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	618	                    return: "ldouble"
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	628	                    decimal := Types\arena_to_ref_lmx\decimal(arena)
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	638	                    missing := missing || Types\arena_family_target\literal(arena decimal whole) = 0 || Types\arena_family_target\literal(arena hex whole) = 0 || Types\arena_family_target\literal(arena octal whole) = 0
+kernel-3	lmx-dev/kernel-3/kernel/literal.lm2	643	                    missing := missing || Types\arena_family_target\literal(arena decimal floating) = 0 || Types\arena_family_target\literal(arena hex floating) = 0
+kernel-3	lmx-dev/kernel-3/kernel/lower_text.lm2	124	            # the decimal digits of a number
+kernel-3	lmx-dev/kernel-3/kernel/memory.lm2	66	            # the float nearest to the spelling, a tie to even, and no rounding twice: the double nearest to it is rounded to float,
+kernel-3	lmx-dev/kernel-3/kernel/memory.lm2	91	            return: ldouble
+kernel-3	lmx-dev/kernel-3/kernel/memory.lm2	101	                    return: ldouble
+kernel-3	lmx-dev/kernel-3/kernel/memory.lm2	109	                    return: ldouble
+kernel-3	lmx-dev/kernel-3/kernel/memory.lm2	169	                return: Memory\text_mantissa_scale_to_int\decimal(text + at mantissa scale)
+kernel-3	lmx-dev/kernel-3/kernel/memory.lm2	176	            # the spelling is decimal: the exact decimal digits of mantissa * 2^scale stand against its digits
+kernel-3	lmx-dev/kernel-3/kernel/memory.lm2	177	            decimal:
+kernel-3	lmx-dev/kernel-3/kernel/memory.lm2	369	        # the digits of the mantissa of ldouble, measured and not read from float.h, which a compiler may have wrong (TinyCC on
+kernel-3	lmx-dev/kernel-3/kernel/memory.lm2	370	        # arm64 macOS says 113 where ldouble is a double): 64 in the x87 extended format, which holds a value in 10 of its
+kernel-3	lmx-dev/kernel-3/kernel/memory.lm2	371	        # bytes, 53 where ldouble is double. One is halved until one and it are one
+kernel-3	lmx-dev/kernel-3/kernel/memory.lm2	375	                one :ldouble (cast: (ldouble) 1)
+kernel-3	lmx-dev/kernel-3/kernel/memory.lm2	376	                step :ldouble one
+kernel-3	lmx-dev/kernel-3/kernel/memory.lm2	377	                sum :ldouble one + step
+kernel-3	lmx-dev/kernel-3/kernel/memory.lm2	380	                    step := step / (cast: (ldouble) 2)
+kernel-3	lmx-dev/kernel-3/kernel/memory.lm2	385	        # a floating value written into buffer with precision significant digits, or in hexadecimal
+kernel-3	lmx-dev/kernel-3/kernel/memory.lm2	389	            precision :int
+kernel-3	lmx-dev/kernel-3/kernel/memory.lm2	390	            value :ldouble
+kernel-3	lmx-dev/kernel-3/kernel/memory.lm2	393	                return: c.snprintf(buffer count "%.*Lg" precision value)
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	8	#   1    decimal integer          0 123 2147483648              int, long, longlong, ulonglong; above 2^64 - 1 bigint (not written)
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	9	#   2    octal integer            0123                          int, uint, long, ulong, longlong, ulonglong; above 2^64 - 1 bigint (not written)
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	11	#   4    decimal fraction         0.5 .25 1. 0.1                decimal — the exact value form in the record: a sign, a coefficient of at most 64 bits, a decimal exponent
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	12	#   5    decimal exponent form    1e9 1.25e-3                   decimal as row 4; a power of ten beyond its exponent: real (not written)
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	13	#   6    hexadecimal floating     0x1.8p+2 0x1p-4               decimal as row 4, family hex, where the exact form holds it; else nothing (nothing is rounded)
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	27	# 16 bytes — the sign at 0, the decimal exponent at 4, the coefficient at 8 — and nothing reads digits from
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	74	            # rows 4–6 as a sign, a coefficient of at most 64 bits and a decimal exponent («кладите их в
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	92	                    family :@KernelLmx Types\arena_to_ref_lmx\decimal(arena)
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	117	                    family :@KernelLmx Types\arena_to_ref_lmx\decimal(arena)
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	132	            # constructor): decimal, for the canonical digits are its writing, over the first carrier of row 1
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	141	                return: Literal\arena_family_type_source\record(arena Types\arena_to_ref_lmx\decimal(arena) carrier (cast: (@) plain))
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	150	            # the record of an automatic decimal that a computation or a reading made: the decimal TYPE is the
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	151	            # carrier of the value form, and the 16 bytes of the record hold it — the sign at 0, the decimal
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	154	            # the number is written (decimal, hex) as well. The caller binds the name
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	162	                made :@byte Literal\arena_family_type_source\record(arena family Types\arena_to_ref_lmx\decimal(arena) (cast: (@) source))
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	174	            # where it is none. A record of an exact number is a literal TYPE of the decimal or of the hex
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	175	            # family whose carrier is the decimal TYPE itself; the machine writings (a suffix, a place) have
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	184	                if: family != Types\arena_to_ref_lmx\decimal(arena) && family != Types\arena_to_ref_lmx\hex(arena)
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	186	                if: Types\arena_record_to_ref_lmx\numeric(arena record) != Types\arena_to_ref_lmx\decimal(arena)
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	217	                # family says how the number is written — decimal digits, an octal `0` with its digits, a
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	221	                if: family != Types\arena_to_ref_lmx\decimal(arena) && family != Types\arena_to_ref_lmx\octal(arena) && family != Types\arena_to_ref_lmx\hex(arena)
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	248	                if: family != Types\arena_to_ref_lmx\decimal(arena)
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	266	                # zero: the decimal digits `0`, a hexadecimal `0x0`; an octal `0` is the prefix alone, no
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	297	            # bits whose last digit is no zero, and a decimal exponent (the value is ± coefficient × 10 to the
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	307	                return: Numbers\text_count_exact_to_int\decimal(text count negative coefficient exponent)
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	308	            # a decimal fraction or exponent form, exactly: the digits with a point or an exponent, a minus
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	310	            decimal:
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	380	            # a hexadecimal floating number, exactly: its mantissa and its binary exponent give the decimal form
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	382	            # 10^E for E below one), and 0 where it does not — the row's «ldouble where it is exact, else real
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	490	            # the digits of an exact number in the form, its canonical decimal: the digits of the coefficient
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	578	            # family. 0 where the value is no dyadic number of a 64-bit mantissa — the decimal digits spell it
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	650	            value :ldouble
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	652	            # the fewest digits that read back as the machine value of ldouble, the rule the printer writes its floating records by
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	659	        # two; the exact decimal of the value and of the two middles to its neighbours are whole numbers in limbs of nine digits.
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	732	            # the decimal digits of the whole number, the highest first; their count
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	770	            value :ldouble
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	776	                held :ldouble value
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	783	                if: sizeof(ldouble) > 8U
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	798	                # ldouble is double
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	818	            value :ldouble
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	888	                    # to whole numbers of one decimal exponent
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	1038	            value :ldouble
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	1095	            value :@ldouble
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	1097	            # an exact number converted at the precision of the place that asks: the digits of the form read
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	1098	            # with the precision of the place — one rounding, the same on every host (the declared-place rule).
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	1103	                precision :int 2
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	1109	                    precision := 0
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	1111	                    precision := 1
+kernel-3	lmx-dev/kernel-3/kernel/numbers.lm2	1118	                    read := Literal\text_count_precision_value\floating(buffer (cast: (size_t) length) precision value)
+kernel-3	lmx-dev/kernel-3/kernel/printer.lm2	305	                                Printer\state_number\decimal(state, (cast: (ulonglong) (cast: (@size_t) axes[i])@))
+kernel-3	lmx-dev/kernel-3/kernel/printer.lm2	360	                # a record of an exact number (the rows from 4 to 6 of the one table of bare numbers): the decimal
+kernel-3	lmx-dev/kernel-3/kernel/printer.lm2	361	                # TYPE is the carrier of its value form, a sign, a coefficient and a decimal exponent, and the record
+kernel-3	lmx-dev/kernel-3/kernel/printer.lm2	391	                    # a floating number that an operation of the reader made is a record of the decimal family over ldouble named by its exact decimal: it is written as its name, with no suffix, so that it is open
+kernel-3	lmx-dev/kernel-3/kernel/printer.lm2	393	                    if: family = Types\arena_to_ref_lmx\decimal(arena) && target = Literal\arena_spelled\system(arena "ldouble")
+kernel-3	lmx-dev/kernel-3/kernel/printer.lm2	420	                                Printer\state_number\decimal(state magnitude - 1ULL)
+kernel-3	lmx-dev/kernel-3/kernel/printer.lm2	426	                        Printer\state_number\decimal(state number)
+kernel-3	lmx-dev/kernel-3/kernel/printer.lm2	475	                Printer\state_number\decimal(state number)
+kernel-3	lmx-dev/kernel-3/kernel/printer.lm2	490	                    longer := type = Literal\arena_spelled\system(arena "ldouble")
+kernel-3	lmx-dev/kernel-3/kernel/printer.lm2	491	                number :ldouble 0
+kernel-3	lmx-dev/kernel-3/kernel/printer.lm2	493	                    number := (cast: (ldouble) (cast: (@float) place)@)
+kernel-3	lmx-dev/kernel-3/kernel/printer.lm2	496	                        number := (cast: (@ldouble) place)@
+kernel-3	lmx-dev/kernel-3/kernel/printer.lm2	498	                        number := (cast: (ldouble) (cast: (@double) place)@)
+kernel-3	lmx-dev/kernel-3/kernel/printer.lm2	718	            decimal:
+kernel-3	lmx-dev/kernel-3/kernel/printer.lm2	758	                # decimal exponent — is the form the record holds; a minus before the digits is the name's own
+kernel-3	lmx-dev/kernel-3/kernel/printer.lm2	759	                if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\decimal(arena)
+kernel-3	lmx-dev/kernel-3/kernel/printer.lm2	780	                    read :ldouble 0
+kernel-3	lmx-dev/kernel-3/kernel/printer.lm2	785	                        return: target = Literal\arena_spelled\system(arena "float") && read = (cast: (ldouble) (cast: (@float) value)@)
+kernel-3	lmx-dev/kernel-3/kernel/printer.lm2	787	                        return: target = Literal\arena_spelled\system(arena "ldouble") && read = (cast: (@ldouble) value)@
+kernel-3	lmx-dev/kernel-3/kernel/printer.lm2	788	                    return: target = Literal\arena_spelled\system(arena "double") && read = (cast: (ldouble) (cast: (@double) value)@)
+kernel-3	lmx-dev/kernel-3/kernel/reader.lm2	4016	            # its TYPE is the operation's or the place's to give, so that a precision that only the operation can choose is not lost (01-LMX-rules 3, "a number in an expression and the ready field";
+kernel-3	lmx-dev/kernel-3/kernel/scan.lm2	274	        # numbers as C writes them, with their suffix letters: decimal with fraction and exponent, hexadecimal with a binary
+kernel-3	lmx-dev/kernel-3/kernel/source_document.lm2	96	            # a number in decimal at the end of the diagnostic message
+kernel-3	lmx-dev/kernel-3/kernel/static.lm2	141	                    # by the rank and not by the width: ldouble is above double where both are as wide (C99 6.3.1.8)
+kernel-3	lmx-dev/kernel-3/kernel/static.lm2	180	                if: type = Literal\arena_spelled\system(arena "ldouble")
+kernel-3	lmx-dev/kernel-3/kernel/static.lm2	972	                Static\value_to_int\decimal(left)
+kernel-3	lmx-dev/kernel-3/kernel/static.lm2	983	                    Static\value_to_int\decimal(right)
+kernel-3	lmx-dev/kernel-3/kernel/static.lm2	984	                    Static\code_left_right_result_to_int\real(code left right result)
+kernel-3	lmx-dev/kernel-3/kernel/static.lm2	1001	            decimal:
+kernel-3	lmx-dev/kernel-3/kernel/static.lm2	1036	            # the value of an operation of two floating numbers, exactly: each is a sign, a coefficient and a decimal exponent (an integer was made one by Fold value_to_int decimal). result is a floating number for + - *
+kernel-3	lmx-dev/kernel-3/kernel/static.lm2	1037	            # an open integer, 0 or 1, for a comparison and for && ||. Its state is none where the operation stays (a division by zero, a quotient that is no finite decimal, a coefficient beyond 64 bits, an operation tha
+kernel-3	lmx-dev/kernel-3/kernel/static.lm2	1039	            real:
+kernel-3	lmx-dev/kernel-3/kernel/static.lm2	1123	            # /: the quotient of the coefficients, with the common factor gone, is a finite decimal where what is left of the divisor is made of 2 and 5 only; its digits are those of the dividend times 2 and 5 to the
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	22	                    real
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	46	                    if: item_family_bytes_alignment_target\fill(real real sizeof(double) sys.alignof(double) 0) != 0
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	83	                    roots\real := real
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	84	                    sys.changeParent(real root)
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	183	                            item := real
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	269	                real :@KernelLmx (cast: (@KernelLmx) Records\arena_description_bytes_alignment_source\write(arena 0 sizeof(KernelLmx) sys.alignof(KernelLmx) 0))
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	270	                if: real = 0
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	287	                root :@KernelLmx arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type_expression_size\build(arena meta size pointer structure cha
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	320	                # the decimal TYPE is also the carrier of the exact number: its record holds the value form, a sign, a
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	321	                # coefficient of at most 64 bits and a decimal exponent (16 bytes), and its numeric class is itself — the
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	322	                # record of an automatic `4.0` is `{decimal …}`, never `{int …}` («только не путать с {int value}
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	324	                # ресивером»; the author, 30 November). The machine records of a decimal writing keep the carrier of their
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	325	                # suffix (float, double, ldouble) beside the decimal family, so the TYPE tells a form record from a
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	327	                roots\decimal := Types\arena_bytes_alignment\primary(arena 16U 8U)
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	328	                decimal_fields :@KernelTypeFields (cast: (@KernelTypeFields) roots\decimal\storage)
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	329	                (decimal_fields\numeric)@ := roots\decimal
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	333	                if: roots\name = 0 || roots\decimal = 0 || roots\hex = 0 || roots\octal = 0 || roots\quoted = 0
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	361	                spelled_description\put("double" roots\real)
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	362	                spelled_bytes_alignment\own("ldouble" sizeof(ldouble) sys.alignof(ldouble))
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	422	                spelled_numeric\mark("ldouble" roots\floating_class)
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	472	                        return: "ldouble"
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	998	        # negated where negate: exactly in an integer or logical TYPE (Р137: no inexact result), by the C rounding in a
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1010	                # the carrier of a machine writing (a suffix, a place): the family's target. The decimal TYPE
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1013	                if: (source_fields\family = Types\arena_to_ref_lmx\decimal(arena) || source_fields\family = Types\arena_to_ref_lmx\hex(arena) || source_fields\family = Types\arena_to_ref_lmx\octal(arena) || source_fields\
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1054	                # an exact number (the decimal TYPE, the value form: sign, coefficient, exponent) is no plain integer
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1055	                if: Types\item_to_ref_lmx\numeric(source) = Types\arena_to_ref_lmx\decimal(arena)
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1145	                # reading); a floating place reads its digits at the place's own precision, one rounding
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1146	                # (FLOAT-FOLD-1217, html 2.1: «the initializer is read directly at ldouble precision»). The
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1162	                    precision :int 2
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1164	                        precision := 0
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1167	                            precision := 1
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1168	                    digits :ldouble 0
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1169	                    if: Literal\text_count_precision_value\floating(text + skip count - skip precision @digits) != 1
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1178	                # an exact number: the value form in the record (a sign, a coefficient, a decimal exponent) is
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1179	                # converted at the place's precision, one rounding, from the value itself; no digits are read from
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1181	                if: Types\item_to_ref_lmx\numeric(source) = Types\arena_to_ref_lmx\decimal(arena)
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1187	                    held :ldouble 0
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1209	                    held :ldouble width_to_ldouble\read(width)
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1221	                return: ldouble
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1224	                        return: (cast: (ldouble) (cast: (@float) record)@)
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1226	                        return: (cast: (ldouble) (cast: (@double) record)@)
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1227	                    return: (cast: (@ldouble) record)@
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1236	                        value :ldouble (cast: (ldouble) magnitude)
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1245	                value :ldouble
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1262	                number :ldouble
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1272	                    positive :ldouble number
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1279	                    if: (cast: (ldouble) magnitude) != positive
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1283	        # a literal TYPE: how a number or a character is written (decimal, hex, octal, quoted) over its C type
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1402	            real:
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1404	                return: roots\real
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1435	            decimal:
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1437	                return: roots\decimal
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1488	            # the bytes of a value of item that hold it: all of its size, but the 10 of the x87 extended format of ldouble,
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1492	                # the significant bytes are never more than sizeof: a header may say 64 bits of mantissa for an ldouble of 8 bytes
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1493	                # (TinyCC's float.h chooses them by the processor, and on win32 ldouble is double)
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1494	                if: bytes != sizeof(ldouble) || bytes < 10U || Memory\ldouble_format\digits() != 64
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1498	                if: fields\family = Types\arena_to_ref_lmx\decimal(arena) || fields\family = Types\arena_to_ref_lmx\hex(arena)
+kernel-3	lmx-dev/kernel-3/kernel/types.lm2	1793	                    literal :int (family = arena_to_ref_lmx\decimal(arena) || family = arena_to_ref_lmx\hex(arena) || family = arena_to_ref_lmx\octal(arena) || family = arena_to_ref_lmx\quoted(arena))
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	2385	                        state\rule := "the operand of ++ and -- has a real or a pointer TYPE (C99 6.5.3.1)"
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	2405	                    state\rule := "the operand of ++ and -- has a real or a pointer TYPE (C99 6.5.2.4)"
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	2524	            # присвоенный тип автоматически же приводится к реально требуемому»): the TYPE of a floating operand beside it, float, double or ldouble, and double bes
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	2525	            # fraction (the standard conversion of the primitive types, as C99 does); two such numbers, or one alone, stand as the widest, ldouble. 0
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	2532	            # the right operand of an assignment `:=` goes to a place, and the place gives the precision: a floating number as written with no suffix is read in the precision of a floating place (03, numeric
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	2534	            # ldouble, and no double rounds its digits first (FABLE-WALK-READ-4-1217). 0
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	2582	                if: levels = 0U && Builder\word\ats(head) = 0U && Walk\lmx_text_to_int\among(head "const context required immutable independent uninit") = 0 && Walk\lmx_text_to_int\among(head "void bool char schar uchar sh
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	3362	                if: levels = 0U && Builder\word\ats(head) = 0U && Walk\lmx_text_to_int\among(head "const context required immutable independent uninit") = 0 && Walk\lmx_text_to_int\among(head "void bool char schar uchar sh
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	6071	            # whether the cell at slot holds a floating number as written with no suffix, whose precision is the operation's to give
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	6087	            # whether the cell at slot holds a floating result of the fold of the reader: a record, not a spelling, of the decimal family whose carrier is the exact form (the one constructor: a sign, a coefficient, a
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	6088	            # decimal exponent) or, in a graph of the former road, over ldouble — named by its exact decimal, which ends in a digit (the criterion of Types arena_type_record_negate and of the Printer); a number typed
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	6096	                # a record of the one constructor: the exact form (the decimal or the hex family over the
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	6097	                # decimal TYPE) or an integer record of the table's families; a spelling is not one
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	6101	                if: family != Types\arena_to_ref_lmx\decimal(arena) && family != Types\arena_to_ref_lmx\hex(arena) && family != Types\arena_to_ref_lmx\octal(arena)
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	6104	                if: numeric != Literal\arena_spelled\system(arena "ldouble") && numeric != Types\arena_to_ref_lmx\decimal(arena)
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	6325	                    # a floating result of the fold (a record of the decimal family over ldouble, named by its exact decimal) is an open floating number as one written without a suffix is (FLOAT-FOLD-1217): the operation
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	6326	                    # or the place that takes it gives it its precision
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	6331	                    # numeral (the families of the one table: decimal, octal, hex) is an integer as one written
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	6333	                    if: family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\octal(arena) || family = Types\arena_to_ref_lmx\hex(arena)
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	6346	            # value (C99 6.4.4.1); a floating number is float with the suffix f, ldouble with the suffix l (C99 6.4.4.2), and without a suffix it is open: it stands as the widest, ldouble, and the operation that
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	6362	                    big :ldouble 0
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	6367	                    out\type := Literal\arena_spelled\system(arena "ldouble")
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	6368	                    state\rule := "a floating number as written with no suffix stands as the widest, ldouble, until the operation that takes it chooses (C99 6.4.4.2)"
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	6374	                        state\rule := "the suffix l makes a floating number ldouble (C99 6.4.4.2)"
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	7644	                # words spelled_prefix), and a word of the closed set that C does not know (`real`) is an ordinary name
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	8801	            # the TYPE walk of the operation, decide, or placed at `:=` (assign); 0 where the walk gives none, which the caller takes as ldouble, the widest
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	8886	            # an open floating number written as the TYPE that its operation or its place gave it (state open_type; ldouble where none is set, the number alone): its digits, the spelling or the name of a fold
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	8887	            # result, are read ONCE at the precision of that TYPE, as a declaration of that TYPE reads them, and the record is written by the Printer, as a record is: `0.5` for a double, `0.5f`, `0.5L`
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	8892	                    type := Literal\arena_spelled\system(arena "ldouble")
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	8915	                # the machine that translates, so the C holds the written digits whatever the ldouble of that machine is
+kernel-3	lmx-dev/kernel-3/kernel/walk.lm2	8920	                    if: type = Literal\arena_spelled\system(arena "ldouble")
+kernel-3	lmx-dev/kernel-3/kernel/writer.lm2	1481	                if: numbers = Types\arena_to_ref_lmx\decimal(arena) || numbers = Types\arena_to_ref_lmx\floating_class(arena)
+kernel-3-power	lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	1152	                        # a pointer type is its base name with one star for each leading @ (L1_spec section 19): (T *), (T **); the Frames @ that wrapped the base are stars too
+kernel-3-power	lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	1160	                        # the bare @ is the pointer of no TYPE: (@) is void *, (@@) is void ** (L1_spec section 19), a base of no bytes after the stars (H9)
+kernel-3-power	lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	1168	                        # a function pointer type the unit declares is cast to by its name: by value, the cast of a raw address to a callable (H10), and with stars over it as over any declared TYPE, `ThreadCheck_Ho
+kernel-3-power	lmx-dev/kernel-3/kernel/l1_graph.lm2	259	        # a head of parts that is only leading @ signs is a complete TYPE, the untyped pointer (`@` is void *, `@@` is void **, and so on for any count of marks): the group after it is the
+kernel-3-power	lmx-dev/kernel-3/kernel/operations.lm2	145	                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count ":= .: += -= *= /= %= <<= >>= &= |= ^= **= ::" Operand\uses\infix 10 1 0)
+kernel-3-power	lmx-dev/kernel-3/kernel/operations.lm2	159	                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "**" Operand\uses\infix 131 1 0)
+kernel-3-power	lmx-dev/kernel-3/kernel/operations.lm2	166	                # so its row is the row of op: `[*]`, `[/]`, `[%]` as `*`; `[+]` and `[-]` as `+ -` (prefix `[-]A`); `[**]` as `**` (LMX_grammar 5.7)
+kernel-3-power	lmx-dev/kernel-3/kernel/operations.lm2	169	                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "[**]" Operand\uses\infix 131 1 0)
+kernel-3-power	lmx-dev/kernel-3/kernel/printer.lm2	151	        # a comment, which ends its line: # and its text where # may take it, else the *** block that gives that text
+kernel-3-power	lmx-dev/kernel-3/kernel/reader.lm2	2116	            # A sign: the token that the old scanner reads (`:=`, `**`, `->`, `<<=` whole), and its use told by the characters around it (grammar 3.2: a unary operation adjoins its
+kernel-3-power	lmx-dev/kernel-3/kernel/scan.lm2	24	            # one operator or punctuation sign: := :: .: ** -> and the compound assignments are read whole (html/LMX_grammar.en.md#operators, "3.2 Operator tokens");
+kernel-3-power	lmx-dev/kernel-3/kernel/scan.lm2	161	            # past a token a mark passes whole: a *** or === block, a string, a character, an exact name, or a comment up to
+kernel-3-power	lmx-dev/kernel-3/kernel/scan.lm2	212	            # past a *** or === block whose fence line starts at start, or start where no fence line stands there; end_index
+kernel-3-power	lmx-dev/kernel-3/kernel/scan.lm2	352	        # The lines of a source (P0-SCOPE step 3): the layout line, the *** and === blocks, the dash fence. A scan whose
+kernel-3-power	lmx-dev/kernel-3/kernel/walk.lm2	2251	                if: Walk\lmx_text_to_int\among(name ":= .: += -= *= /= %= <<= >>= &= |= ^= **=") != 0
+kernel-3-power	lmx-dev/kernel-3/kernel/walk.lm2	2269	                if: Walk\lmx_text_to_int\among(name "?: : -> ** ::") != 0
+kernel-3-power	lmx-dev/kernel-3/kernel/walk.lm2	6947	                    # under the rules of :=; C99 6.5.16.2): the slice assignment, the power and the signature are forms not written yet, as ** is
+kernel-3-power	lmx-dev/kernel-3/kernel/walk.lm2	6949	                        if: Walk\lmx_text_to_int\among(name ".: **= ::") != 0
+kernel-3-power	lmx-dev/kernel-3/kernel/writer.lm2	1218	                    # line breaks, is written as the raw comment *** (2.7). Its fences stand at column zero and it takes the level of the line after it («A comment line stands at its
+src	src/kernel/arena/memory.lm2	66	            # the float nearest to the spelling, a tie to even, and no rounding twice: the double nearest to it is rounded to float,
+src	src/kernel/arena/memory.lm2	91	            return: ldouble
+src	src/kernel/arena/memory.lm2	101	                    return: ldouble
+src	src/kernel/arena/memory.lm2	109	                    return: ldouble
+src	src/kernel/arena/memory.lm2	169	                return: Memory\text_mantissa_scale_to_int\decimal(text + at mantissa scale)
+src	src/kernel/arena/memory.lm2	176	            # the spelling is decimal: the exact decimal digits of mantissa * 2^scale stand against its digits
+src	src/kernel/arena/memory.lm2	177	            decimal:
+src	src/kernel/arena/memory.lm2	369	        # the digits of the mantissa of ldouble, measured and not read from float.h, which a compiler may have wrong (TinyCC on
+src	src/kernel/arena/memory.lm2	370	        # arm64 macOS says 113 where ldouble is a double): 64 in the x87 extended format, which holds a value in 10 of its
+src	src/kernel/arena/memory.lm2	371	        # bytes, 53 where ldouble is double. One is halved until one and it are one
+src	src/kernel/arena/memory.lm2	375	                one :ldouble (cast: (ldouble) 1)
+src	src/kernel/arena/memory.lm2	376	                step :ldouble one
+src	src/kernel/arena/memory.lm2	377	                sum :ldouble one + step
+src	src/kernel/arena/memory.lm2	380	                    step := step / (cast: (ldouble) 2)
+src	src/kernel/arena/memory.lm2	385	        # a floating value written into buffer with precision significant digits, or in hexadecimal
+src	src/kernel/arena/memory.lm2	389	            precision :int
+src	src/kernel/arena/memory.lm2	390	            value :ldouble
+src	src/kernel/arena/memory.lm2	393	                return: c.snprintf(buffer count "%.*Lg" precision value)
+src	src/kernel/cdoor/layout.lm2	45	            real :@KernelLmx
+src	src/kernel/cdoor/layout.lm2	58	            decimal :@KernelLmx
+src	src/kernel/cdoor/layout.lm2	565	            # a floating number that no TYPE has chosen, held exactly as a decimal (FLOAT-FOLD-1217): where floating is 1 the value is ± magnitude × 10 to the exponent, the magnitude with no trailing zero; an
+src	src/kernel/cdoor/layout.lm2	641	            # 1 where the cell holds a floating number as written with no suffix, whose precision the operation that takes it gives (it stands as ldouble, the widest, until then)
+src	src/kernel/cdoor/layout.lm2	935	            # the TYPE that an open floating number below takes where the text of an operation writes it (OPEN-FLOAT-TEXT-1217); 0 where none is set (the number alone: ldouble)
+src	src/kernel/expression/static.lm2	141	                    # by the rank and not by the width: ldouble is above double where both are as wide (C99 6.3.1.8)
+src	src/kernel/expression/static.lm2	180	                if: type = Literal\arena_spelled\system(arena "ldouble")
+src	src/kernel/expression/static.lm2	972	                Static\value_to_int\decimal(left)
+src	src/kernel/expression/static.lm2	983	                    Static\value_to_int\decimal(right)
+src	src/kernel/expression/static.lm2	984	                    Static\code_left_right_result_to_int\real(code left right result)
+src	src/kernel/expression/static.lm2	1001	            decimal:
+src	src/kernel/expression/static.lm2	1036	            # the value of an operation of two floating numbers, exactly: each is a sign, a coefficient and a decimal exponent (an integer was made one by Fold value_to_int decimal). result is a floating number for + - * /
+src	src/kernel/expression/static.lm2	1037	            # an open integer, 0 or 1, for a comparison and for && ||. Its state is none where the operation stays (a division by zero, a quotient that is no finite decimal, a coefficient beyond 64 bits, an operation that 
+src	src/kernel/expression/static.lm2	1039	            real:
+src	src/kernel/expression/static.lm2	1123	            # /: the quotient of the coefficients, with the common factor gone, is a finite decimal where what is left of the divisor is made of 2 and 5 only; its digits are those of the dividend times 2 and 5 to the
+src	src/kernel/graph/admission.lm2	81	        # the exact value of a decimal record, where it is whole, without rounding
+src	src/kernel/graph/admission.lm2	131	                if: source_numeric = Types\arena_to_ref_lmx\decimal(arena)
+src	src/kernel/graph/admission.lm2	266	                    # a number that the reader keeps as written (an element is no operand of an operation) is read from its digits for the TYPE of the place that takes it, as `x :ldouble 0.1`
+src	src/kernel/graph/admission.lm2	267	                    # is (03, numeric operand: an element of a known TYPE in dense storage is filled the same way): a floating number with no suffix is read in the precision of the element. The
+src	src/kernel/graph/admission.lm2	278	                                # floating text is read directly at the element precision, once. Every other
+src	src/kernel/graph/admission.lm2	497	                if: family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena) || family = Types\arena_to_ref_lmx\quoted(arena)
+src	src/kernel/graph/builder.lm2	377	        # a character, a word or a number in decimal written into a text at used: the length written, or 255 where it does
+src	src/kernel/graph/builder.lm2	645	                if: literal != 0 && Types\item_to_ref_lmx\numeric(literal) = Types\arena_to_ref_lmx\decimal(arena)
+src	src/kernel/graph/builder.lm2	692	            # sys.priority or sizeof is a runtime extent; a floating or a decimal number keeps its extent for the run (12.1.2)
+src	src/kernel/graph/builder.lm2	702	                    if: literal != 0 && Types\item_to_ref_lmx\numeric(literal) = Types\arena_to_ref_lmx\decimal(arena)
+src	src/kernel/graph/builder.lm2	915	                if: source_numeric = Types\arena_to_ref_lmx\decimal(arena)
+src	src/kernel/graph/fold.lm2	15	# declared). An operation of open numbers only is computed EXACTLY (Static exact: the sign and the 64-bit magnitude, no width), and its result is open: a record of the decimal family over the
+src	src/kernel/graph/fold.lm2	25	# folded here. FLOAT-FOLD-1217: a floating number written without a suffix is open as an integer is, and an operation of open numbers one of which is floating is computed EXACTLY as a decimal (a sign, a coefficient
+src	src/kernel/graph/fold.lm2	26	# of at most 64 bits, a decimal exponent), not in the long double of the host, which is not the same on every compiler that builds the kernel (the author, 14 December: «просто брать самое большое и точн
+src	src/kernel/graph/fold.lm2	27	# вычислять»): `+ - * /`, the prefix `+ -`, the six comparisons and `! && ||`. Its result is open: a record of the decimal family over ldouble, named by the exact decimal (`0.3`, `3.0`, `1e30`), whose value is that
+src	src/kernel/graph/fold.lm2	28	# spelling read at ldouble precision; a place reads the digits of the name at its own precision (Types arena_type_record_negate). A division by zero, a quotient that is no finite decimal (`1 / 3.0`), a coefficient beyond
+src	src/kernel/graph/fold.lm2	29	# 64 bits, a number that does not fit an ldouble, `% << >> & ^ | ~` of a floating number, and every operand with a suffix or a TYPE stay as read (C evaluates float and double in the precision of the target). A conditional
+src	src/kernel/graph/fold.lm2	73	                    # a group goes where what it wraps was folded: a number that an operation made, an open one (a record of the decimal family) or a typed one (a record of its numeric TYPE), not a number that
+src	src/kernel/graph/fold.lm2	200	                        Static\value_to_int\decimal(taken)
+src	src/kernel/graph/fold.lm2	271	            # number of the rows from 4 to 6 as its exact form (a sign, a coefficient, a decimal exponent, the floating flag) — and one with a suffix has the TYPE that C99 6.4.4.1 gives it; the
+src	src/kernel/graph/fold.lm2	294	                        # of at most 64 bits, a decimal exponent — from the one parse of the table (numbers.lm2)
+src	src/kernel/graph/fold.lm2	311	                    # a decimal number with no suffix is open, of no TYPE, and computed exactly; one with a suffix, and one written in base 8 or 16, has the TYPE its suffix and radix give (C99 6.4.4.1)
+src	src/kernel/graph/fold.lm2	321	                    # its value form — a sign, a coefficient, a decimal exponent — is read from the record
+src	src/kernel/graph/fold.lm2	333	                    # a floating number that an operation made is a record of the decimal family over ldouble, named by its exact decimal; any other floating record has its TYPE chosen and is not known
+src	src/kernel/graph/fold.lm2	337	                        if: Types\value_to_ref_lmx\family(held) != Types\arena_to_ref_lmx\decimal(arena) || named = 0
+src	src/kernel/graph/fold.lm2	339	                        return: Fold\text_count_value_to_int\real((cast: (@char) named\storage) length(named) value)
+src	src/kernel/graph/fold.lm2	343	                    # a record of the decimal family is an open number that the reading or an operation made, and a
+src	src/kernel/graph/fold.lm2	348	                    if: family = Types\arena_to_ref_lmx\decimal(arena)
+src	src/kernel/graph/fold.lm2	368	            # a floating number as written without a suffix, exactly (FLOAT-FOLD-1217): the decimal digits with a point or an exponent, as a sign, a coefficient of at most 64 bits whose last digit is no zero, and a decimal
+src	src/kernel/graph/fold.lm2	371	            real:
+src	src/kernel/graph/fold.lm2	452	            # constructor (numbers.lm2): the decimal family, which says how a number is written, over the first TYPE that holds its value, the value the number in the bytes of that TYPE, named by its
+src	src/kernel/graph/fold.lm2	456	                    return: real()
+src	src/kernel/graph/fold.lm2	471	            # decimal TYPE as the carrier of the form, a sign, a coefficient of at most 64 bits and a decimal
+src	src/kernel/graph/fold.lm2	472	            # exponent, the row's decimal family over it — named by its canonical spelling; 0 where the exact
+src	src/kernel/graph/fold.lm2	474	            real:
+src	src/kernel/graph/fold.lm2	478	                made :@byte Numbers\arena_family_negative_magnitude_exponent_to_ref_byte\exact(arena Types\arena_to_ref_lmx\decimal(arena) value\negative value\magnitude value\exponent)
+src	src/kernel/graph/fold.lm2	528	            # the canonical name of an exact number that no TYPE has chosen: its exact decimal, the digits of the
+src	src/kernel/graph/graph_put.lm2	136	                    return: Types\arena_to_ref_lmx\real(arena)
+src	src/kernel/graph/graph_put.lm2	158	                    return: Types\arena_to_ref_lmx\decimal(arena)
+src	src/kernel/graph/graph_put.lm2	872	            # a real of 4 bytes given one by one, the least significant first, into a record that holds as many: the bytes of a real are all that a text of the language may not spell; named by the text
+src	src/kernel/graph/graph_put.lm2	892	            # a real of 8 bytes given one by one, the least significant first, into a record that holds as many: the bytes of a real are all that a text of the language may not spell; named by the text
+src	src/kernel/graph/graph_put.lm2	916	            # a real of 16 bytes given one by one, the least significant first, into a record that holds as many: the bytes of a real are all that a text of the language may not spell; named by the text
+src	src/kernel/graph/graph_tool.lm2	116	                if: item = roots\real
+src	src/kernel/graph/graph_tool.lm2	138	                if: item = roots\decimal
+src	src/kernel/graph/graph_tool.lm2	963	            # a record of count bytes (4, 8 or 16): its bytes one by one, the least significant first, into a record of its TYPE; a real, or a record of an exact number
+src	src/kernel/graph/graph_tool.lm2	971	                real :@char 0
+src	src/kernel/graph/graph_tool.lm2	974	                    real := "real4"
+src	src/kernel/graph/graph_tool.lm2	977	                    real := "real8"
+src	src/kernel/graph/graph_tool.lm2	980	                    real := "real16"
+src	src/kernel/graph/graph_tool.lm2	987	                if: LowerOut\text_word_to_int\add(text real) != 0 || LowerOut\text_word_to_int\add(text "(put ") != 0
+src	src/kernel/graph/graph_tool.lm2	991	                # the bytes past the significant ones are padding of no value (6 of the 16 of the x87 ldouble): they are written as
+src	src/kernel/graph/graph_tool.lm2	1436	            # a record: a word; a real by its bytes; a pointer by what it points at; an integer by its value; a literal by what it holds
+src	src/kernel/graph/graph_tool.lm2	1475	                # a real by its bytes; a record of an exact number too (kernel/numbers.lm2): a literal of the decimal or of the hex family
+src	src/kernel/graph/graph_tool.lm2	1476	                # whose carrier is the decimal TYPE, 16 bytes that hold the sign, the exponent and the coefficient
+src	src/kernel/graph/graph_tool.lm2	2408	                # the numbers, the ones the tool writes by their value or their bytes: the integers, float, double, ldouble, real, a decimal
+src	src/kernel/graph/printer.lm2	305	                                Printer\state_number\decimal(state, (cast: (ulonglong) (cast: (@size_t) axes[i])@))
+src	src/kernel/graph/printer.lm2	360	                # a record of an exact number (the rows from 4 to 6 of the one table of bare numbers): the decimal
+src	src/kernel/graph/printer.lm2	361	                # TYPE is the carrier of its value form, a sign, a coefficient and a decimal exponent, and the record
+src	src/kernel/graph/printer.lm2	391	                    # a floating number that an operation of the reader made is a record of the decimal family over ldouble named by its exact decimal: it is written as its name, with no suffix, so that it is open
+src	src/kernel/graph/printer.lm2	393	                    if: family = Types\arena_to_ref_lmx\decimal(arena) && target = Literal\arena_spelled\system(arena "ldouble")
+src	src/kernel/graph/printer.lm2	420	                                Printer\state_number\decimal(state magnitude - 1ULL)
+src	src/kernel/graph/printer.lm2	426	                        Printer\state_number\decimal(state number)
+src	src/kernel/graph/printer.lm2	475	                Printer\state_number\decimal(state number)
+src	src/kernel/graph/printer.lm2	490	                    longer := type = Literal\arena_spelled\system(arena "ldouble")
+src	src/kernel/graph/printer.lm2	491	                number :ldouble 0
+src	src/kernel/graph/printer.lm2	493	                    number := (cast: (ldouble) (cast: (@float) place)@)
+src	src/kernel/graph/printer.lm2	496	                        number := (cast: (@ldouble) place)@
+src	src/kernel/graph/printer.lm2	498	                        number := (cast: (ldouble) (cast: (@double) place)@)
+src	src/kernel/graph/printer.lm2	718	            decimal:
+src	src/kernel/graph/printer.lm2	758	                # decimal exponent — is the form the record holds; a minus before the digits is the name's own
+src	src/kernel/graph/printer.lm2	759	                if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\decimal(arena)
+src	src/kernel/graph/printer.lm2	780	                    read :ldouble 0
+src	src/kernel/graph/printer.lm2	785	                        return: target = Literal\arena_spelled\system(arena "float") && read = (cast: (ldouble) (cast: (@float) value)@)
+src	src/kernel/graph/printer.lm2	787	                        return: target = Literal\arena_spelled\system(arena "ldouble") && read = (cast: (@ldouble) value)@
+src	src/kernel/graph/printer.lm2	788	                    return: target = Literal\arena_spelled\system(arena "double") && read = (cast: (ldouble) (cast: (@double) value)@)
+src	src/kernel/graph/writer.lm2	1481	                if: numbers = Types\arena_to_ref_lmx\decimal(arena) || numbers = Types\arena_to_ref_lmx\floating_class(arena)
+src	src/kernel/l1/l1_emit_decl.lm2	58	                return: "an enumerator value is not a decimal, hex or octal literal of an integer type within int (C99 6.7.2.2)"
+src	src/kernel/l1/l1_emit_decl.lm2	480	        # the digits of a number as one text: a decimal digit is one byte of it, and the hexadecimal letters follow the decimal ones
+src	src/kernel/l1/l1_emit_decl.lm2	487	        # a non-negative number in decimal at the end of the buffer, from its highest place down
+src	src/kernel/l1/l1_emit_decl.lm2	502	        # the value of an enumerator: a number literal (decimal, hex or octal) of an integer TYPE whose value is representable as
+src	src/kernel/l1/l1_emit_decl.lm2	503	        # int (C99 6.7.2.2), written in decimal; any other value is refused by the enumeration that holds it
+src	src/kernel/l1/l1_emit_decl.lm2	515	                if: literal\family != Types\arena_to_ref_lmx\decimal(arena) && literal\family != Types\arena_to_ref_lmx\hex(arena) && literal\family != Types\arena_to_ref_lmx\octal(arena)
+src	src/kernel/l1/l1_emit_expr.lm2	8	# " == "); a group, a call, a square and a cast with the brackets the graph writes, a cast as ((T)operand); a decimal integer
+src	src/kernel/l1/l1_emit_expr.lm2	55	                return: "a number of this TYPE is not written in this slice: only decimal integers of the C integer TYPEs"
+src	src/kernel/l1/l1_emit_expr.lm2	531	        # a number of an integer TYPE of the decimal family, written as its digits and the suffix of its C TYPE, in an operand
+src	src/kernel/l1/l1_emit_expr.lm2	578	        # a number of a floating TYPE of the decimal family (2.5, 0.0f, 0.1, 18446744073709551616.0), written at the end of the text: the fewest digits that read the value
+src	src/kernel/l1/l1_emit_expr.lm2	585	            # an exact decimal (a folded or negated fractional value that meets no declared TYPE, `if: d = -6.5`) written as a
+src	src/kernel/l1/l1_emit_expr.lm2	604	                # only a fractional value stays an exact decimal (a whole one is an integer record), so a constant without a
+src	src/kernel/l1/l1_emit_expr.lm2	629	                # a decimal number has its target TYPE; a typed value of a floating TYPE is a number of its own TYPE
+src	src/kernel/l1/l1_emit_expr.lm2	631	                if: fields\family = Types\arena_to_ref_lmx\decimal(arena)
+src	src/kernel/l1/l1_emit_expr.lm2	634	                number :ldouble (cast: (ldouble) 0)
+src	src/kernel/l1/l1_emit_expr.lm2	636	                # the TYPE tells which floating TYPE it is, not its size: ldouble is double on some machines. The digits read back
+src	src/kernel/l1/l1_emit_expr.lm2	639	                if: target = Literal\arena_spelled\system(arena "ldouble")
+src	src/kernel/l1/l1_emit_expr.lm2	640	                    longest :@ldouble (cast: (@ldouble) value)
+src	src/kernel/l1/l1_emit_expr.lm2	647	                        number := (cast: (ldouble) single@)
+src	src/kernel/l1/l1_emit_expr.lm2	652	                        number := (cast: (ldouble) twice@)
+src	src/kernel/l1/l1_emit_expr.lm2	675	        # the digits of a number of the decimal family and the suffix of its C TYPE, written at the end of the text (section 7n); a
+src	src/kernel/l1/l1_emit_expr.lm2	703	                # a decimal literal has its target TYPE; a typed value of an integer TYPE is a number of its own TYPE; a size value is
+src	src/kernel/l1/l1_emit_expr.lm2	704	                # written with U, which a C99 decimal constant takes as the first unsigned type that fits it (section 7n)
+src	src/kernel/l1/l1_emit_expr.lm2	714	                if: fields\family = Types\arena_to_ref_lmx\decimal(arena) || fields\family = Types\arena_to_ref_lmx\hex(arena) || fields\family = Types\arena_to_ref_lmx\octal(arena)
+src	src/kernel/l1/l1_emit_expr.lm2	720	                        # a typed value of a floating TYPE is a number of its own TYPE, whatever the family its description has (double shares the root real; float and
+src	src/kernel/l1/l1_emit_expr.lm2	742	                # a decimal number of a floating TYPE is written as its value with the digits that read it back, a point, and the suffix of its C TYPE (H8)
+src	src/kernel/l1/l1_emit_expr.lm2	743	                if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\decimal(arena)
+src	src/kernel/l1/l1_text.lm2	96	                if: L1Text\words\equals\text(name count "ldouble") != 0
+src	src/kernel/parser/literal.lm2	7	# string is its []char at once. The builder types a spelling: a number {decimal T}, {hex T} or {octal T} with T by its
+src	src/kernel/parser/literal.lm2	45	            value :@ldouble
+src	src/kernel/parser/literal.lm2	51	                precision :int 1
+src	src/kernel/parser/literal.lm2	53	                    precision := 0
+src	src/kernel/parser/literal.lm2	55	                    precision := 2
+src	src/kernel/parser/literal.lm2	56	                return: Literal\text_count_precision_value\floating(text count precision value)
+src	src/kernel/parser/literal.lm2	61	            precision :int
+src	src/kernel/parser/literal.lm2	62	            value :@ldouble
+src	src/kernel/parser/literal.lm2	64	            # a floating number as written, read with the precision of a float (0), a double (1) or an ldouble (2), the ranks
+src	src/kernel/parser/literal.lm2	87	                read :ldouble 0
+src	src/kernel/parser/literal.lm2	88	                if: precision = 0
+src	src/kernel/parser/literal.lm2	89	                    read := (cast: (ldouble) Memory\text_end_to_float\parse(copy @end))
+src	src/kernel/parser/literal.lm2	91	                    if: precision = 2
+src	src/kernel/parser/literal.lm2	94	                        read := (cast: (ldouble) Memory\text_end_to_double\parse(copy @end))
+src	src/kernel/parser/literal.lm2	275	                # a signed TYPE and its unsigned one at each rank; a decimal without u takes the signed ones only
+src	src/kernel/parser/literal.lm2	305	                family :@KernelLmx Types\arena_to_ref_lmx\decimal(arena)
+src	src/kernel/parser/literal.lm2	319	                value :ldouble 0
+src	src/kernel/parser/literal.lm2	336	                        type := Literal\arena_spelled\system(arena "ldouble")
+src	src/kernel/parser/literal.lm2	341	                family :@KernelLmx Types\arena_to_ref_lmx\decimal(arena)
+src	src/kernel/parser/literal.lm2	345	            # a floating number that writes no suffix, kept as the widest TYPE, ldouble, for a place that is no floating TYPE: its digits are read with the precision of an ldouble (2: text_count_precision_value
+src	src/kernel/parser/literal.lm2	348	                value :ldouble 0
+src	src/kernel/parser/literal.lm2	354	                family :@KernelLmx Types\arena_to_ref_lmx\decimal(arena)
+src	src/kernel/parser/literal.lm2	357	                return: Literal\arena_family_type_source\record(arena family Literal\arena_spelled\system(arena "ldouble") @value)
+src	src/kernel/parser/literal.lm2	391	            # `x :ldouble 0.1`; 0 where the word is no number, no TYPE of its kind takes the value or memory is short, which
+src	src/kernel/parser/literal.lm2	392	            # keeps the tree. A floating number that writes no suffix is read with the precision of the place, so that no
+src	src/kernel/parser/literal.lm2	393	            # double stands between its digits and a float or an ldouble. A written suffix names the TYPE of the literal and the
+src	src/kernel/parser/literal.lm2	399	                real :int Numbers\text_count_to_int\floating(text count)
+src	src/kernel/parser/literal.lm2	401	                if: real != 0 && Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\floating_class(arena) && suffix != 'f' && suffix != 'F' && suffix != 'l' && suffix != 'L'
+src	src/kernel/parser/literal.lm2	404	                if: real != 0 && suffix != 'f' && suffix != 'F' && suffix != 'l' && suffix != 'L'
+src	src/kernel/parser/literal.lm2	405	                    # a floating number that writes no suffix goes to a place that is no floating TYPE (an integer, a pointer) as the widest, ldouble, whose mantissa holds every digit that the exact admission
+src	src/kernel/parser/literal.lm2	409	                    if: real != 0
+src	src/kernel/parser/literal.lm2	416	            # the digits read with the precision of the place, its rank the one of floating_spelling, the value finite
+src	src/kernel/parser/literal.lm2	418	                precision :int 2
+src	src/kernel/parser/literal.lm2	421	                    precision := 0
+src	src/kernel/parser/literal.lm2	423	                    precision := 1
+src	src/kernel/parser/literal.lm2	424	                value :ldouble 0
+src	src/kernel/parser/literal.lm2	425	                if: Literal\text_count_precision_value\floating(text count precision @value) != 1
+src	src/kernel/parser/literal.lm2	429	                if: precision = 0
+src	src/kernel/parser/literal.lm2	432	                if: precision = 1
+src	src/kernel/parser/literal.lm2	618	                    return: "ldouble"
+src	src/kernel/parser/literal.lm2	628	                    decimal := Types\arena_to_ref_lmx\decimal(arena)
+src	src/kernel/parser/literal.lm2	638	                    missing := missing || Types\arena_family_target\literal(arena decimal whole) = 0 || Types\arena_family_target\literal(arena hex whole) = 0 || Types\arena_family_target\literal(arena octal whole) = 0
+src	src/kernel/parser/literal.lm2	643	                    missing := missing || Types\arena_family_target\literal(arena decimal floating) = 0 || Types\arena_family_target\literal(arena hex floating) = 0
+src	src/kernel/parser/numbers.lm2	8	#   1    decimal integer          0 123 2147483648              int, long, longlong, ulonglong; above 2^64 - 1 bigint (not written)
+src	src/kernel/parser/numbers.lm2	9	#   2    octal integer            0123                          int, uint, long, ulong, longlong, ulonglong; above 2^64 - 1 bigint (not written)
+src	src/kernel/parser/numbers.lm2	11	#   4    decimal fraction         0.5 .25 1. 0.1                decimal — the exact value form in the record: a sign, a coefficient of at most 64 bits, a decimal exponent
+src	src/kernel/parser/numbers.lm2	12	#   5    decimal exponent form    1e9 1.25e-3                   decimal as row 4; a power of ten beyond its exponent: real (not written)
+src	src/kernel/parser/numbers.lm2	13	#   6    hexadecimal floating     0x1.8p+2 0x1p-4               decimal as row 4, family hex, where the exact form holds it; else nothing (nothing is rounded)
+src	src/kernel/parser/numbers.lm2	27	# 16 bytes — the sign at 0, the decimal exponent at 4, the coefficient at 8 — and nothing reads digits from
+src	src/kernel/parser/numbers.lm2	74	            # rows 4–6 as a sign, a coefficient of at most 64 bits and a decimal exponent («кладите их в
+src	src/kernel/parser/numbers.lm2	92	                    family :@KernelLmx Types\arena_to_ref_lmx\decimal(arena)
+src	src/kernel/parser/numbers.lm2	117	                    family :@KernelLmx Types\arena_to_ref_lmx\decimal(arena)
+src	src/kernel/parser/numbers.lm2	132	            # constructor): decimal, for the canonical digits are its writing, over the first carrier of row 1
+src	src/kernel/parser/numbers.lm2	141	                return: Literal\arena_family_type_source\record(arena Types\arena_to_ref_lmx\decimal(arena) carrier (cast: (@) plain))
+src	src/kernel/parser/numbers.lm2	150	            # the record of an automatic decimal that a computation or a reading made: the decimal TYPE is the
+src	src/kernel/parser/numbers.lm2	151	            # carrier of the value form, and the 16 bytes of the record hold it — the sign at 0, the decimal
+src	src/kernel/parser/numbers.lm2	154	            # the number is written (decimal, hex) as well. The caller binds the name
+src	src/kernel/parser/numbers.lm2	162	                made :@byte Literal\arena_family_type_source\record(arena family Types\arena_to_ref_lmx\decimal(arena) (cast: (@) source))
+src	src/kernel/parser/numbers.lm2	174	            # where it is none. A record of an exact number is a literal TYPE of the decimal or of the hex
+src	src/kernel/parser/numbers.lm2	175	            # family whose carrier is the decimal TYPE itself; the machine writings (a suffix, a place) have
+src	src/kernel/parser/numbers.lm2	184	                if: family != Types\arena_to_ref_lmx\decimal(arena) && family != Types\arena_to_ref_lmx\hex(arena)
+src	src/kernel/parser/numbers.lm2	186	                if: Types\arena_record_to_ref_lmx\numeric(arena record) != Types\arena_to_ref_lmx\decimal(arena)
+src	src/kernel/parser/numbers.lm2	217	                # family says how the number is written — decimal digits, an octal `0` with its digits, a
+src	src/kernel/parser/numbers.lm2	221	                if: family != Types\arena_to_ref_lmx\decimal(arena) && family != Types\arena_to_ref_lmx\octal(arena) && family != Types\arena_to_ref_lmx\hex(arena)
+src	src/kernel/parser/numbers.lm2	248	                if: family != Types\arena_to_ref_lmx\decimal(arena)
+src	src/kernel/parser/numbers.lm2	266	                # zero: the decimal digits `0`, a hexadecimal `0x0`; an octal `0` is the prefix alone, no
+src	src/kernel/parser/numbers.lm2	297	            # bits whose last digit is no zero, and a decimal exponent (the value is ± coefficient × 10 to the
+src	src/kernel/parser/numbers.lm2	307	                return: Numbers\text_count_exact_to_int\decimal(text count negative coefficient exponent)
+src	src/kernel/parser/numbers.lm2	308	            # a decimal fraction or exponent form, exactly: the digits with a point or an exponent, a minus
+src	src/kernel/parser/numbers.lm2	310	            decimal:
+src	src/kernel/parser/numbers.lm2	380	            # a hexadecimal floating number, exactly: its mantissa and its binary exponent give the decimal form
+src	src/kernel/parser/numbers.lm2	382	            # 10^E for E below one), and 0 where it does not — the row's «ldouble where it is exact, else real
+src	src/kernel/parser/numbers.lm2	490	            # the digits of an exact number in the form, its canonical decimal: the digits of the coefficient
+src	src/kernel/parser/numbers.lm2	578	            # family. 0 where the value is no dyadic number of a 64-bit mantissa — the decimal digits spell it
+src	src/kernel/parser/numbers.lm2	650	            value :ldouble
+src	src/kernel/parser/numbers.lm2	652	            # the fewest digits that read back as the machine value of ldouble, the rule the printer writes its floating records by
+src	src/kernel/parser/numbers.lm2	659	        # two; the exact decimal of the value and of the two middles to its neighbours are whole numbers in limbs of nine digits.
+src	src/kernel/parser/numbers.lm2	732	            # the decimal digits of the whole number, the highest first; their count
+src	src/kernel/parser/numbers.lm2	770	            value :ldouble
+src	src/kernel/parser/numbers.lm2	776	                held :ldouble value
+src	src/kernel/parser/numbers.lm2	783	                if: sizeof(ldouble) > 8U
+src	src/kernel/parser/numbers.lm2	798	                # ldouble is double
+src	src/kernel/parser/numbers.lm2	818	            value :ldouble
+src	src/kernel/parser/numbers.lm2	888	                    # to whole numbers of one decimal exponent
+src	src/kernel/parser/numbers.lm2	1038	            value :ldouble
+src	src/kernel/parser/numbers.lm2	1095	            value :@ldouble
+src	src/kernel/parser/numbers.lm2	1097	            # an exact number converted at the precision of the place that asks: the digits of the form read
+src	src/kernel/parser/numbers.lm2	1098	            # with the precision of the place — one rounding, the same on every host (the declared-place rule).
+src	src/kernel/parser/numbers.lm2	1103	                precision :int 2
+src	src/kernel/parser/numbers.lm2	1109	                    precision := 0
+src	src/kernel/parser/numbers.lm2	1111	                    precision := 1
+src	src/kernel/parser/numbers.lm2	1118	                    read := Literal\text_count_precision_value\floating(buffer (cast: (size_t) length) precision value)
+src	src/kernel/parser/reader.lm2	4016	            # its TYPE is the operation's or the place's to give, so that a precision that only the operation can choose is not lost (01-LMX-rules 3, "a number in an expression and the ready field";
+src	src/kernel/parser/scan.lm2	274	        # numbers as C writes them, with their suffix letters: decimal with fraction and exponent, hexadecimal with a binary
+src	src/kernel/parser/source_document.lm2	96	            # a number in decimal at the end of the diagnostic message
+src	src/kernel/records/arrays.lm2	330	                zero :ldouble 0
+src	src/kernel/translator/lower_text.lm2	124	            # the decimal digits of a number
+src	src/kernel/translator/walk.lm2	2379	                        state\rule := "the operand of ++ and -- has a real or a pointer TYPE (C99 6.5.3.1)"
+src	src/kernel/translator/walk.lm2	2399	                    state\rule := "the operand of ++ and -- has a real or a pointer TYPE (C99 6.5.2.4)"
+src	src/kernel/translator/walk.lm2	2518	            # присвоенный тип автоматически же приводится к реально требуемому»): the TYPE of a floating operand beside it, float, double or ldouble, and double besid
+src	src/kernel/translator/walk.lm2	2519	            # fraction (the standard conversion of the primitive types, as C99 does); two such numbers, or one alone, stand as the widest, ldouble. 0
+src	src/kernel/translator/walk.lm2	2526	            # the right operand of an assignment `:=` goes to a place, and the place gives the precision: a floating number as written with no suffix is read in the precision of a floating place (03, numeric
+src	src/kernel/translator/walk.lm2	2528	            # ldouble, and no double rounds its digits first (FABLE-WALK-READ-4-1217). 0
+src	src/kernel/translator/walk.lm2	2576	                if: levels = 0U && Builder\word\ats(head) = 0U && Walk\lmx_text_to_int\among(head "const context required immutable independent uninit") = 0 && Walk\lmx_text_to_int\among(head "void bool char schar uchar shor
+src	src/kernel/translator/walk.lm2	3356	                if: levels = 0U && Builder\word\ats(head) = 0U && Walk\lmx_text_to_int\among(head "const context required immutable independent uninit") = 0 && Walk\lmx_text_to_int\among(head "void bool char schar uchar shor
+src	src/kernel/translator/walk.lm2	6067	            # whether the cell at slot holds a floating number as written with no suffix, whose precision is the operation's to give
+src	src/kernel/translator/walk.lm2	6083	            # whether the cell at slot holds a floating result of the fold of the reader: a record, not a spelling, of the decimal family whose carrier is the exact form (the one constructor: a sign, a coefficient, a
+src	src/kernel/translator/walk.lm2	6084	            # decimal exponent) or, in a graph of the former road, over ldouble — named by its exact decimal, which ends in a digit (the criterion of Types arena_type_record_negate and of the Printer); a number typed
+src	src/kernel/translator/walk.lm2	6092	                # a record of the one constructor: the exact form (the decimal or the hex family over the
+src	src/kernel/translator/walk.lm2	6093	                # decimal TYPE) or an integer record of the table's families; a spelling is not one
+src	src/kernel/translator/walk.lm2	6097	                if: family != Types\arena_to_ref_lmx\decimal(arena) && family != Types\arena_to_ref_lmx\hex(arena) && family != Types\arena_to_ref_lmx\octal(arena)
+src	src/kernel/translator/walk.lm2	6100	                if: numeric != Literal\arena_spelled\system(arena "ldouble") && numeric != Types\arena_to_ref_lmx\decimal(arena)
+src	src/kernel/translator/walk.lm2	6321	                    # a floating result of the fold (a record of the decimal family over ldouble, named by its exact decimal) is an open floating number as one written without a suffix is (FLOAT-FOLD-1217): the operation
+src	src/kernel/translator/walk.lm2	6322	                    # or the place that takes it gives it its precision
+src	src/kernel/translator/walk.lm2	6327	                    # numeral (the families of the one table: decimal, octal, hex) is an integer as one written
+src	src/kernel/translator/walk.lm2	6329	                    if: family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\octal(arena) || family = Types\arena_to_ref_lmx\hex(arena)
+src	src/kernel/translator/walk.lm2	6342	            # value (C99 6.4.4.1); a floating number is float with the suffix f, ldouble with the suffix l (C99 6.4.4.2), and without a suffix it is open: it stands as the widest, ldouble, and the operation that
+src	src/kernel/translator/walk.lm2	6358	                    big :ldouble 0
+src	src/kernel/translator/walk.lm2	6363	                    out\type := Literal\arena_spelled\system(arena "ldouble")
+src	src/kernel/translator/walk.lm2	6364	                    state\rule := "a floating number as written with no suffix stands as the widest, ldouble, until the operation that takes it chooses (C99 6.4.4.2)"
+src	src/kernel/translator/walk.lm2	6370	                        state\rule := "the suffix l makes a floating number ldouble (C99 6.4.4.2)"
+src	src/kernel/translator/walk.lm2	7640	                # words spelled_prefix), and a word of the closed set that C does not know (`real`) is an ordinary name
+src	src/kernel/translator/walk.lm2	8797	            # the TYPE walk of the operation, decide, or placed at `:=` (assign); 0 where the walk gives none, which the caller takes as ldouble, the widest
+src	src/kernel/translator/walk.lm2	8882	            # an open floating number written as the TYPE that its operation or its place gave it (state open_type; ldouble where none is set, the number alone): its digits, the spelling or the name of a fold
+src	src/kernel/translator/walk.lm2	8883	            # result, are read ONCE at the precision of that TYPE, as a declaration of that TYPE reads them, and the record is written by the Printer, as a record is: `0.5` for a double, `0.5f`, `0.5L`
+src	src/kernel/translator/walk.lm2	8888	                    type := Literal\arena_spelled\system(arena "ldouble")
+src	src/kernel/translator/walk.lm2	8911	                # the machine that translates, so the C holds the written digits whatever the ldouble of that machine is
+src	src/kernel/translator/walk.lm2	8916	                    if: type = Literal\arena_spelled\system(arena "ldouble")
+src	src/kernel/types/conversion_table.lm2	3	# (Text, DecimalText, Address, FILE, bigint, decimal, real, categoryFlag, None) is not authored, and a pair is written once. A row
+src	src/kernel/types/types.lm2	22	                    real
+src	src/kernel/types/types.lm2	46	                    if: item_family_bytes_alignment_target\fill(real real sizeof(double) sys.alignof(double) 0) != 0
+src	src/kernel/types/types.lm2	83	                    roots\real := real
+src	src/kernel/types/types.lm2	84	                    sys.changeParent(real root)
+src	src/kernel/types/types.lm2	183	                            item := real
+src	src/kernel/types/types.lm2	269	                real :@KernelLmx (cast: (@KernelLmx) Records\arena_description_bytes_alignment_source\write(arena 0 sizeof(KernelLmx) sys.alignof(KernelLmx) 0))
+src	src/kernel/types/types.lm2	270	                if: real = 0
+src	src/kernel/types/types.lm2	287	                root :@KernelLmx arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type_expression_size\build(arena meta size pointer structure character 
+src	src/kernel/types/types.lm2	320	                # the decimal TYPE is also the carrier of the exact number: its record holds the value form, a sign, a
+src	src/kernel/types/types.lm2	321	                # coefficient of at most 64 bits and a decimal exponent (16 bytes), and its numeric class is itself — the
+src	src/kernel/types/types.lm2	322	                # record of an automatic `4.0` is `{decimal …}`, never `{int …}` («только не путать с {int value}
+src	src/kernel/types/types.lm2	324	                # ресивером»; the author, 30 November). The machine records of a decimal writing keep the carrier of their
+src	src/kernel/types/types.lm2	325	                # suffix (float, double, ldouble) beside the decimal family, so the TYPE tells a form record from a
+src	src/kernel/types/types.lm2	327	                roots\decimal := Types\arena_bytes_alignment\primary(arena 16U 8U)
+src	src/kernel/types/types.lm2	328	                decimal_fields :@KernelTypeFields (cast: (@KernelTypeFields) roots\decimal\storage)
+src	src/kernel/types/types.lm2	329	                (decimal_fields\numeric)@ := roots\decimal
+src	src/kernel/types/types.lm2	333	                if: roots\name = 0 || roots\decimal = 0 || roots\hex = 0 || roots\octal = 0 || roots\quoted = 0
+src	src/kernel/types/types.lm2	361	                spelled_description\put("double" roots\real)
+src	src/kernel/types/types.lm2	362	                spelled_bytes_alignment\own("ldouble" sizeof(ldouble) sys.alignof(ldouble))
+src	src/kernel/types/types.lm2	422	                spelled_numeric\mark("ldouble" roots\floating_class)
+src	src/kernel/types/types.lm2	472	                        return: "ldouble"
+src	src/kernel/types/types.lm2	998	        # negated where negate: exactly in an integer or logical TYPE (Р137: no inexact result), by the C rounding in a
+src	src/kernel/types/types.lm2	1010	                # the carrier of a machine writing (a suffix, a place): the family's target. The decimal TYPE
+src	src/kernel/types/types.lm2	1013	                if: (source_fields\family = Types\arena_to_ref_lmx\decimal(arena) || source_fields\family = Types\arena_to_ref_lmx\hex(arena) || source_fields\family = Types\arena_to_ref_lmx\octal(arena) || source_fields\family 
+src	src/kernel/types/types.lm2	1054	                # an exact number (the decimal TYPE, the value form: sign, coefficient, exponent) is no plain integer
+src	src/kernel/types/types.lm2	1055	                if: Types\item_to_ref_lmx\numeric(source) = Types\arena_to_ref_lmx\decimal(arena)
+src	src/kernel/types/types.lm2	1145	                # reading); a floating place reads its digits at the place's own precision, one rounding
+src	src/kernel/types/types.lm2	1146	                # (FLOAT-FOLD-1217, html 2.1: «the initializer is read directly at ldouble precision»). The
+src	src/kernel/types/types.lm2	1162	                    precision :int 2
+src	src/kernel/types/types.lm2	1164	                        precision := 0
+src	src/kernel/types/types.lm2	1167	                            precision := 1
+src	src/kernel/types/types.lm2	1168	                    digits :ldouble 0
+src	src/kernel/types/types.lm2	1169	                    if: Literal\text_count_precision_value\floating(text + skip count - skip precision @digits) != 1
+src	src/kernel/types/types.lm2	1178	                # an exact number: the value form in the record (a sign, a coefficient, a decimal exponent) is
+src	src/kernel/types/types.lm2	1179	                # converted at the place's precision, one rounding, from the value itself; no digits are read from
+src	src/kernel/types/types.lm2	1181	                if: Types\item_to_ref_lmx\numeric(source) = Types\arena_to_ref_lmx\decimal(arena)
+src	src/kernel/types/types.lm2	1187	                    held :ldouble 0
+src	src/kernel/types/types.lm2	1209	                    held :ldouble width_to_ldouble\read(width)
+src	src/kernel/types/types.lm2	1221	                return: ldouble
+src	src/kernel/types/types.lm2	1224	                        return: (cast: (ldouble) (cast: (@float) record)@)
+src	src/kernel/types/types.lm2	1226	                        return: (cast: (ldouble) (cast: (@double) record)@)
+src	src/kernel/types/types.lm2	1227	                    return: (cast: (@ldouble) record)@
+src	src/kernel/types/types.lm2	1236	                        value :ldouble (cast: (ldouble) magnitude)
+src	src/kernel/types/types.lm2	1245	                value :ldouble
+src	src/kernel/types/types.lm2	1262	                number :ldouble
+src	src/kernel/types/types.lm2	1272	                    positive :ldouble number
+src	src/kernel/types/types.lm2	1279	                    if: (cast: (ldouble) magnitude) != positive
+src	src/kernel/types/types.lm2	1283	        # a literal TYPE: how a number or a character is written (decimal, hex, octal, quoted) over its C type
+src	src/kernel/types/types.lm2	1402	            real:
+src	src/kernel/types/types.lm2	1404	                return: roots\real
+src	src/kernel/types/types.lm2	1435	            decimal:
+src	src/kernel/types/types.lm2	1437	                return: roots\decimal
+src	src/kernel/types/types.lm2	1488	            # the bytes of a value of item that hold it: all of its size, but the 10 of the x87 extended format of ldouble,
+src	src/kernel/types/types.lm2	1492	                # the significant bytes are never more than sizeof: a header may say 64 bits of mantissa for an ldouble of 8 bytes
+src	src/kernel/types/types.lm2	1493	                # (TinyCC's float.h chooses them by the processor, and on win32 ldouble is double)
+src	src/kernel/types/types.lm2	1494	                if: bytes != sizeof(ldouble) || bytes < 10U || Memory\ldouble_format\digits() != 64
+src	src/kernel/types/types.lm2	1498	                if: fields\family = Types\arena_to_ref_lmx\decimal(arena) || fields\family = Types\arena_to_ref_lmx\hex(arena)
+src	src/kernel/types/types.lm2	1793	                    literal :int (family = arena_to_ref_lmx\decimal(arena) || family = arena_to_ref_lmx\hex(arena) || family = arena_to_ref_lmx\octal(arena) || family = arena_to_ref_lmx\quoted(arena))
+56:The parser first identifies names, numbers, signs and groups. It reads each operator in the grammar as one **atom**, an indivisible part of the notation. This includes compound signs such as `:=`, `**` and `<<=`. The parser does not evaluate expressions.
+95:A **place** is a storage cell for a value. A type description specifies the expected properties, such as an Array’s element type and dimensions or a method’s inputs and result. **`satisfies`** checks compatibility. **Consumer** is the expression using the supplied fields; those are the fields checked. The conversion table determines primitive compatibility. A **signature** specifies input and result types in order. The full algorithm is described under [`satisfies`](#admission).
+97:A reference keeps the identity of its target. A **link** is a mention of a Structure by its name, the atom `Struct` in the text; it has no cell of its own. In an evaluated expression the contents of the Structure are grouped within their own region; the receiving method obtains a value or reads fields under its contract. `@Struct` is the address of the Structure. A variable of type **`lmx`** is a typed pointer to any Structure, `ptr :lmx @Struct`, and not a link: it has a place of its own, and `@ptr` is the address of that place. The full [rules for links and pointers](#lmx-link) follow after calls.
+150:A description distinguishes **meaning** from **machine representation**. Meaning can be a count, integer, rational number, profile-precision number, complex number, atom, address, opaque resource, or absence of content. Representation specifies width, signedness, range, and target spelling. Equal storage does not imply equal contracts: Boolean and int8 can use the same representation while allowing different values.
+154:The numeric contract chain is flag → nonnegative integer → integer → rational → profile-precision number → complex number. Nonnegative integers include zero. Addresses, atoms, and opaque resources have separate contracts. `unit` is an empty Structure; `void` means no cell content. A machine floating-point type does not represent the mathematical set of all real numbers.
+156:Text, images, decimal notation and machine words become graph values when the appropriate method recognizes or decodes them. A format name specifies a representation without adding a fundamental value category.
+161:`double` is the primitive profile-precision floating-point type. Its representation and machine arithmetic are those of C99 `double` on the target platform. Ordinary declarations and type forms apply:
+172:The [C99 rules](LMX_grammar.en.md#numbers) govern the spelling of numbers. A source numeral retains its typed spelling until the representation of its value is selected. In `x :ldouble 0.1`, the declaration supplies the representation, so the initializer is read directly at `ldouble` precision. A suffix such as `f` or `L` specifies the precision of the literal itself. A later conversion follows the usual admission rules.
+181:**How the builder computes.** The builder computes an expression with the same grouper and the same operation rules as the interpreter. Its result is the one that the same expression gives after translation, compiled as C99, not as copied text. The TYPE of a result is therefore the TYPE the expression gives, and no separate choice of a representation is made for it. No universal type exists for every numeric spelling. A table of bare-number spellings, as complete as possible, gives each spelling written without a suffix an automatically assigned type that holds it exactly, among the machine integers and floating-point types, `bigint`, `decimal` and `real` ([numeric types](#mathematics)). The grouper computes the groups that can be computed by the standard conversion rules of these primitive types. At translation the translator calls the grouper again and checks more, against variables and user methods: an automatically assigned type is automatically converted to the type actually required.
+207:A **converter** is a callable selected from type descriptions and their composition. Checking its availability does not run the conversion. Calling it performs the conversion and checks the specified range, representation, precision and other conditions.
+209:The built-in conversion between integer types keeps the low bits of the value and does not fail, as on the JVM: `u16(255) → u8` gives 255, and `u16(256) → u8` gives 0. A converter that the program supplies can check the range and refuse. Converting `1.5 → i32`, or accepting an in-range loss of precision, requires an explicit numeric-profile rule. Proven range inclusion may avoid a redundant machine instruction without weakening the semantic requirement.
+346:A simple head is looked up by name. A composite head is evaluated as an expression. This selects both user methods and operations such as `for`, `=`, `**`, `::` and `merge`. A number or a null pointer cannot be a call target.
+541:`**` has priority 131 on the common scale, with a right-hand minimum of 131. Multiplication is 110, and prefix plus/minus use argument threshold 130; the existing `!` threshold is 140. The equal power threshold on the right makes power right-associative. This applies equally to `.(depth)**` and `[**]`; `**=` stays at assignment priority.
+547:| `-2 ** 2` | `-(2 ** 2)`, giving −4 |
+548:| `(-2) ** 2` | 4 |
+549:| `2 ** -2` | `2 ** (-2)`; admissibility follows the numeric type contract |
+550:| `2 ** 3 ** 2` | `2 ** (3 ** 2)`, giving 512 |
+551:| `2 * 3 ** 2` | 18 |
+552:| `2 ** 3 * 4` | 32 |
+659:**Grouping selects arguments. The operation performs the calculation.** In `2 + 3 * 4`, for example, the grouper selects `3` and `4` for multiplication. In a numeric initializer the graph builder can apply both built-in operations and store `14`. Replacing `4` with a variable makes the result depend on its value in the frame.
+670:**Depth belongs to one operation or call.** In `1 + .(2) myFunc(a b)` it goes to `myFunc`. This is equivalent to `1 + myFunc(a b, depth := 2)`. The addition is unchanged. A method without a `depth` input rejects this call.
+703:In the [slice notation](LMX_grammar.en.md#array-slices) `source[start:stop:step]`, start and stop refer to the order of traversal. **The step determines the direction. The start bound is inclusive and the stop bound is exclusive. Omitting a bound leaves that side unrestricted.**
+747:| `A [**] p` | Raise a square matrix to the integer power p |
+800:`[**]` applies matrix multiplication to a square matrix. Power zero produces the identity matrix:
+806:        throws: copy(@`[**]`\throws)
+808:        return: (a [**] 0, a [**] 1, a [**] 2, a [**] 3, a [**] 5)
+826:Numeric types and operations are selected through ordinary constructors, descriptions, and callable values. They include machine integers and floating-point types, `bigint`, `real`, and `decimal`; this is not a closed list of all possible language types. A backend library is an implementation choice, while the source contract defines range, precision, rounding, and conversion behavior.
+828:An explicitly pure expression profile accepts only operations declared pure. General expressions also admit reached assignments and effectful calls. The selected method contract defines purity for arithmetic, `sqrt`, `sin`, `cos`, `pow`, `abs`, `gcd`, and rounding. An effectful method retains its effects inside an Expression. L3 itself permits effects and does not derive authority from the level number.
+832:A `real` context can state precision, rounding, status, traps, and required exactness. A `decimal` context additionally specifies exponent limits and quantization. Context is explicitly reachable data or fixed profile configuration, with method names chosen by that profile. A deterministic profile excludes unspecified platform settings.
+988:**Fourth example: a description in a separate Structure.** This is another way to write the first example:
+1077:Signature matching transfers no defaults, requiredness, throws or execution policy from the template. A template default 1 does not replace a candidate default 2. A compatible candidate can still reject an omitted required input; hidden autofill does not rescue that selection. After explicit supply, implicit binding uses the candidate's real names and policies, not the signature labels. A positive match neither equates algorithms nor proves every future actual set admissible.
+1127:**Argument names are optional as long as arguments follow declaration order. Once an argument breaks that order, all remaining arguments in the call must be named.** Unnamed arguments fill successive inputs starting with the first. Naming the next input preserves the order. Skipping an input breaks it.
+1435:**The limit of automatic checks.** Native L2 checks nothing automatically. Interpreted L2 and L3 check no more than the JVM does; this is the maximum.
+1448:**Native L2.** The translator resolves names, applies declaration modifiers and checks known requirements before emitting code. Once compiled, L2 operates on addresses, offsets and ready values. It performs no runtime name lookup, modifier handling or automatic checks. For `const: a :int 5` it can use `5` directly in a computation. No graph read is needed for `a` or its `const` modifier.
+1874:`ArrayCopyProbe\run()` returns the group **`(8 99 99)`**. After `destination := source`, both Arrays contain `[8 13 21]` in their own storage. Writing through `reference` changes the first element of `source` to 99; the first element of `destination` remains 8.
+2002:**Materialization.** Dense storage appears under the ordinary place-filling rules after the type and required values are known. A supplied actual skips its own default. A missing required value source gives the ordinary argument error. The local description is not automatically interned into the shared table, even if another frame obtained equal extents; the description is itself a Structure subject to `satisfies`.
+2004:**Compatibility.** Equal TypeRefs identify one type; different local-description addresses do not prove incompatibility. `satisfies` checks the complete receiving requirement. An input `[5]int` admits an evaluated `[n]int` when `n = 5` and rejects it when `n = 6`.
+2008:**Storage and capacity.** Once the counts are known, the storage policy depends on whether any extent was left unspecified.
+2217:For an ordinary Array/Structure `S`, `sys.descriptor(S)` returns a Structure holding addresses of S's three actual header fields, in the order `parent`, `length`, `storage`. Their machine address types are `Lmx **`, `size_t *`, and `void **`. The colon spelling has the same contract; omission selects current DATA.
+2315:The compound operations are `+=`, `-=`, `*=`, `/=`, `%=`, `<<=`, `>>=`, `&=`, `^=`, `|=` and `**=`. Each computes with the old value and RHS, then stores to the same destination under `:=`'s rules. `a += b` has the value behavior of `a := a + b`, but that description is not a textual macro that repeats destination effects. `^` remains bitwise XOR; power uses `**`.
+2317:Numeric typing applies to all numeric types. The interpreter and L3 do not check an integer operation for overflow, as the JVM does not: the result keeps the low bits, so with `a :int 2147483647` the sum `a + 1` is `-2147483648`. Native L2 uses its machine contract. Powers, negative or fractional exponents, `0 ** 0`, numerical failures and write atomicity follow the selected numeric and write contracts.
+2466:The source group `fun\const` contains constant export declarations. Kernel preparation includes them through ordinary namespace composition, preserving each callable's actual owner and DATA. A collision can use its real qualified path through const. Explicit imports of other example groups remain ordinary namespace composition.
+2694:An empty partial identical to F uses F as its reference behavior and may reduce to F when its interface permits. Other wrappers specify their real binding point. They cannot pretend an A→B→C chain is a direct A→C call when B created no transparent link and ordinary fallback gives C its own value. Captures obey existing lifetime rules; hidden copying cannot repair an ended activation. Collecting requirements in advance is subject to the [general optimization rule](#binding-fallback). The adapter keeps no global environment snapshot.
+2751:| A default records an event | Construction, reflection, satisfies, and an unread branch do not start it. A real read uses the ordinary count/order; explicit actual suppresses it. |
+3079:An address is a root-to-cell sequence of nonnegative integers. Neither branch depth nor index size has a language-defined finite maximum; an implementation checks real resource limits instead of overflowing its representation. Leading textual zeros have no effect: `03.17` equals `3.17`. A prefix selects a subtree; shortening the path reaches an ancestor.
+3125:The model adapter exchanges text, the command method parses and prepares it, the graph owner performs admitted changes on its lane, and the interpreter driver controls a real continuation. An application may combine these roles within existing objects and processes.
+3132:A source reference, receiving place, execution target, and observation root can denote different objects. Preparation resolves textual names in the supplied context. Mutation requires a real PLACE and its owner, not a global object ID or a portable interpretation of a raw RAM address.
+3587:`independent` cuts an external lexical parent according to its own contract. It does not add `context` declarations. Copying and merging preserve the applicable declaration policy and real parent relationships. Each consumer determines its own contextual lookup; an intermediate call cannot invent another place's write permission.
+tests	lmx-dev/kernel-3/tests/c_words.lm2	36	        real :int 1
+tests	lmx-dev/kernel-3/tests/c_words.lm2	37	        decimal :int 2
+tests	lmx-dev/kernel-3/tests/c_words.lm2	38	        if: real + decimal != 3
+tests	lmx-dev/kernel-3/tests/catalogue_rows.lm2	141	            Printer\state_number\decimal(line (cast: (ulonglong) value))
+tests	lmx-dev/kernel-3/tests/catalogue_rows.lm2	183	                Printer\state_number\decimal(field (cast: (ulonglong) value))
+tests	lmx-dev/kernel-3/tests/conversion_table.lm2	91	        @KernelLmx: literal_type := Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\decimal(arena) int_type)
+tests	lmx-dev/kernel-3/tests/executor.lm2	47	            # R0's wait starts at open on the real clock; every reading of this test is counted from that stamp
+tests	lmx-dev/kernel-3/tests/float_midpoint.lm2	6	# at the top of the range and among the subnormals, decimal and hexadecimal. The platform of the run is Linux, whose strtof is
+tests	lmx-dev/kernel-3/tests/float_printer.lm2	22	            precision :int 1
+tests	lmx-dev/kernel-3/tests/float_printer.lm2	24	            while: precision <= 36 && found = 0
+tests	lmx-dev/kernel-3/tests/float_printer.lm2	25	                c.snprintf(theirs 96U "%.*Lg" precision value)
+tests	lmx-dev/kernel-3/tests/float_printer.lm2	33	                precision := precision + 1
+tests	lmx-dev/kernel-3/tests/fold.lm2	125	            if: family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena) || family = Types\arena_to_ref_lmx\quoted(arena)
+tests	lmx-dev/kernel-3/tests/fold.lm2	147	            if: family = Types\arena_to_ref_lmx\decimal(arena)
+tests	lmx-dev/kernel-3/tests/fold.lm2	148	                return: FoldCheck\written_used_text\add(written used "decimal")
+tests	lmx-dev/kernel-3/tests/fold.lm2	187	            if: type = Types\arena_to_ref_lmx\decimal(arena)
+tests	lmx-dev/kernel-3/tests/fold.lm2	188	                return: FoldCheck\written_used_text\add(written used "decimal")
+tests	lmx-dev/kernel-3/tests/fold_bases.lm2	4	# long, long long, unsigned long long that holds it), so a computed result keeps the low bits of the common TYPE. A decimal numeral with no suffix has no TYPE and is computed in the most capacious one
+tests	lmx-dev/kernel-3/tests/fold_bases.lm2	41	            Platform\text\line("fold_bases h: a decimal sum is exact")
+tests	lmx-dev/kernel-3/tests/fold_random_gen.lm2	23	# Unary minus is written (one of three prefix operators). Not in this version: double (0.1 is an exact decimal, not a
+tests	lmx-dev/kernel-3/tests/fold_random_gen.lm2	33	# (a constant under const, or a suffix; LMX_semantics :190), or a value beyond 2^64 - 1 that no TYPE holds (bigint is not
+tests	lmx-dev/kernel-3/tests/form_gate.lm2	890	        # 5 decimal, 6 hex, 7 quoted, 8 absent_size, 9 anything else
+tests	lmx-dev/kernel-3/tests/form_gate.lm2	902	            if: Records\value\type_of(value) = Types\arena_to_ref_lmx\decimal(arena)
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	39	            decimal\add((cast: (ulonglong) counted\fields(structure)))
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	133	        decimal:
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	134	            decimal :ulonglong
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	136	                value_radix\digits(decimal 10)
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	234	                    decimal\add((cast: (ulonglong) counted\fields(tree)))
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	252	                    decimal\add((cast: (ulonglong) counted\fields(bare)))
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	273	                    decimal\add((cast: (ulonglong) counted\fields(body)))
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	300	                decimal\add((cast: (ulonglong) (1U + atoms)))
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	397	                    decimal\add((cast: (ulonglong) extents[0]))
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	399	                    decimal\add((cast: (ulonglong) array_first_count\printed(array 0U length(array))))
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	411	                                decimal\add((cast: (ulonglong) extents[d]))
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	413	                                decimal\add((cast: (ulonglong) array_first_count\printed(array i block)))
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	468	        # without its minus, an address in decimal
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	494	                decimal\add(magnitude)
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	519	            # a floating value as the Printer writes it (Printer state_place_type_hex floating): the fewest digits that read back as the value at the precision of its TYPE, a point or an exponent that keeps it
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	536	                precision :int 1
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	538	                while: exact = 0 && precision <= 36
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	539	                    Memory\buffer_count_precision_value\digits(buffer 96U precision number)
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	548	                    precision := precision + 1
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	593	        # a literal as it is written: decimal, hexadecimal and octal with their suffixes, quoted characters, strings, and a
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	628	                # decimal TYPE is the carrier of its value form, a sign, a coefficient and a decimal exponent,
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	658	                    # a floating number that an operation of the reader made is a record of the decimal family over ldouble named by its exact decimal: it is written as its name says (`0.3`, `4.0`,
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	659	                    # `1e21`), as an integer of the decimal family that has a name is (suffix below); a number typed from its text has no name, and a suffix `L` ends its name in a letter
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	660	                    if: family = Types\arena_to_ref_lmx\decimal(arena) && target = Literal\arena_spelled\system(arena "ldouble")
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	684	                        decimal\add(value)
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	693	                # a number of the decimal family that has a name is written as its name says: the fold of the reader names an open result by its digits (`2147483648`), and C gives such digits the first TYPE of int,
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	695	                if: type_fields\family = Types\arena_to_ref_lmx\decimal(arena)
+tests	lmx-dev/kernel-3/tests/graph_dump.lm2	758	                                decimal\add((cast: (ulonglong) (cast: (@size_t) axes[i])@))
+tests	lmx-dev/kernel-3/tests/graph_tool.lm2	30	        # the bound: the digits of GT_BOUND, decimal
+tests	lmx-dev/kernel-3/tests/l1_emit_decl.lm2	141	            real_unit :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "enum: Real\n    A 1.5\n"))
+tests	lmx-dev/kernel-3/tests/literal_typed.lm2	17	        # the chosen reader: the same digits for three places, each read with the precision of its own place
+tests	lmx-dev/kernel-3/tests/numbers_pairs.lm2	4	# of the value. A sum past 2^64 - 1 needs bigint, which the table lists as not written: that pair is two records by its reason,
+tests	lmx-dev/kernel-3/tests/numbers_pairs.lm2	5	# and the test turns red the day bigint is written. The expectations are the Reader's verdicts of the documents, not of the code.
+tests	lmx-dev/kernel-3/tests/numbers_pairs.lm2	26	        failures := failures + pair\check(arena "18446744073709551616" "18446744073709551615 + 1" 2U "bigint is not written: the sum past 2^64 - 1 is two records until it is")
+tests	lmx-dev/kernel-3/tests/numbers_pairs.lm2	66	            if: family = Types\arena_to_ref_lmx\decimal(arena)
+tests	lmx-dev/kernel-3/tests/numbers_pairs.lm2	71	                Platform\text\line("  TYPE of the family decimal (typeDecimal)")
+tests	lmx-dev/kernel-3/tests/pair.lm2	303	        # 1 where the decimal text of value is the count bytes of expected; 0 where it is not; 3 where memory is short
+tests	lmx-dev/kernel-3/tests/pair.lm2	322	        # the index of the row of a table of the list whose first value is the decimal text of value: -1 where no row has it; -2 where the list does not walk; -3 where memory is short
+tests	lmx-dev/kernel-3/tests/pair.lm2	744	            Pair\line_count_words\one(line rules[1] " of the Reader: a real computed")
+tests	lmx-dev/kernel-3/tests/pair.lm2	927	            if: fields\family != Types\arena_to_ref_lmx\decimal(arena)
+tests	lmx-dev/kernel-3/tests/pair.lm2	944	        # name: 1 a real computed (decimal over the open number of 16 bytes; the name gives decimal over real of 8 bytes: `1.5 + 2.5`, written `4.0`); 2 an open
+tests	lmx-dev/kernel-3/tests/pair.lm2	945	        # integer computed (decimal over the open number of 8 bytes; the name is a spelling with no record: `1 << 63`, written `9223372036854775808`); 3 the
+tests	lmx-dev/kernel-3/tests/pair.lm2	955	            if: fields\family = Types\arena_to_ref_lmx\decimal(arena)
+tests	lmx-dev/kernel-3/tests/pair.lm2	1131	            if: type = Types\arena_to_ref_lmx\real(arena)
+tests	lmx-dev/kernel-3/tests/pair.lm2	1132	                return: "real"
+tests	lmx-dev/kernel-3/tests/pair.lm2	1133	            if: type = Types\arena_to_ref_lmx\decimal(arena)
+tests	lmx-dev/kernel-3/tests/pair.lm2	1134	                return: "decimal"
+tests	lmx-dev/kernel-3/tests/pair.lm2	1471	            if: family = Types\arena_to_ref_lmx\quoted(arena) || family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena)
+tests	lmx-dev/kernel-3/tests/parser_random.lm2	2496	                #   decimal integer: its decimal digits, then the suffix of its TYPE (U, UL, LL, ULL; none for int);
+tests	lmx-dev/kernel-3/tests/parser_random.lm2	2680	                # 1.3: 1.+2 begins with the number 1., a decimal number with a point and no digits after it
+tests	lmx-dev/kernel-3/tests/parser_random.lm2	2928	                    real := 2U + pick\value(2U)
+tests	lmx-dev/kernel-3/tests/parser_random.lm2	2930	                    segs := real
+tests	lmx-dev/kernel-3/tests/parser_random.lm2	2932	                    segs := real + 1U
+tests	lmx-dev/kernel-3/tests/parser_random.lm2	2939	                while: s < real
+tests	lmx-dev/kernel-3/tests/parser_random.lm2	2957	                    if: s + 1U < real
+tests	lmx-dev/kernel-3/tests/parser_random.lm2	3905	        # the decimal digits of a value, as a new text
+tests	lmx-dev/kernel-3/tests/parser_set.lm2	10	# Numbers in this set: a decimal is printed as its exact value with the fewest digits and at least one after the point, as the
+tests	lmx-dev/kernel-3/tests/physical.lm2	21	            if: Types\item\bytes(Types\arena_to_ref_lmx\integer(arena)) != sizeof(int) || Types\item\bytes(Types\arena_to_ref_lmx\real(arena)) != sizeof(double)
+tests	lmx-dev/kernel-3/tests/physical.lm2	35	            primary :[]@KernelLmx [roots\meta roots\size roots\pointer roots\structure roots\character roots\integer roots\unsigned_integer roots\long_integer roots\real roots\characters roots\absent_size roots\message ro
+tests	lmx-dev/kernel-3/tests/physical.lm2	67	                double_type := Types\arena_to_ref_lmx\real(arena)
+tests	lmx-dev/kernel-3/tests/physical.lm2	107	            real :@byte
+tests	lmx-dev/kernel-3/tests/physical.lm2	108	            real := Records\arena_description_source\write(arena double_type @expected_real)
+tests	lmx-dev/kernel-3/tests/physical.lm2	109	            if: real = 0 || Records\value\type_of(real) != double_type || arena\last != chunk
+tests	lmx-dev/kernel-3/tests/physical.lm2	111	            if: real + sizeof(double) != chunk\bytes + chunk\used
+tests	lmx-dev/kernel-3/tests/physical.lm2	120	            if: ((cast: (uintptr_t) integer) % sys.alignof(int)) != 0U || ((cast: (uintptr_t) real) % sys.alignof(double)) != 0U || ((cast: (uintptr_t) pointer) % pointer_alignment) != 0U
+tests	lmx-dev/kernel-3/tests/physical.lm2	122	            if: ((cast: (uintptr_t) (integer - sizeof(@))) % pointer_alignment) != 0U || ((cast: (uintptr_t) (real - sizeof(@))) % pointer_alignment) != 0U
+tests	lmx-dev/kernel-3/tests/physical.lm2	129	            if: Records\value_destination_capacity\read(real @restored_real sizeof(double)) != 0 || restored_real != expected_real
+tests	lmx-dev/kernel-3/tests/physical.lm2	207	                real_type := Types\arena_to_ref_lmx\real(arena)
+tests	lmx-dev/kernel-3/tests/physical.lm2	342	                decimal_family := Types\arena_to_ref_lmx\decimal(arena)
+tests	lmx-dev/kernel-3/tests/physical.lm2	360	            real :@byte
+tests	lmx-dev/kernel-3/tests/physical.lm2	361	            real := Records\arena_description_source\write(child float_type @tenth)
+tests	lmx-dev/kernel-3/tests/physical.lm2	366	            if: graph = 0 || real = 0 || literal = 0 || named = 0 || Graph\arena_owner_index_value\put(child graph 0U real) != 0 || Graph\arena_owner_index_value\put(child graph 1U literal) != 0 || Graph\arena_owner_inde
+tests	lmx-dev/kernel-3/tests/physical.lm2	371	            if: Arena\arena_address\owns_value(child, real) = 0 || Arena\arena_address\owns_value(child, literal) = 0 || Arena\arena_address\owns_value(child, named) = 0 || (cast: (@int) literal)@ != 5
+tests	lmx-dev/kernel-3/tests/physical.lm2	410	        # the record of an integer literal written in decimal over int
+tests	lmx-dev/kernel-3/tests/physical.lm2	415	                type :@KernelLmx Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\decimal(arena) Types\arena_to_ref_lmx\integer(arena))
+tests	lmx-dev/kernel-3/tests/physical.lm2	418	        real:
+tests	lmx-dev/kernel-3/tests/physical.lm2	419	            real :double
+tests	lmx-dev/kernel-3/tests/physical.lm2	422	                type :@KernelLmx Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\decimal(arena) Types\arena_to_ref_lmx\real(arena))
+tests	lmx-dev/kernel-3/tests/physical.lm2	423	                return: Records\arena_description_source\write(arena type @real)
+tests	lmx-dev/kernel-3/tests/physical.lm2	454	                tenth := real\literal(0.1)
+tests	lmx-dev/kernel-3/tests/physical.lm2	455	                half := real\literal(1.5)
+tests	lmx-dev/kernel-3/tests/physical.lm2	456	                even := real\literal(2.0)
+tests	lmx-dev/kernel-3/tests/physical.lm2	457	                huge := real\literal(1.0e39)
+tests	lmx-dev/kernel-3/tests/physical.lm2	465	            wide_literal :@KernelLmx Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\decimal(arena) spelled\system("ulonglong"))
+tests	lmx-dev/kernel-3/tests/physical.lm2	477	            # a floating place reads the digits of a spelling at its own precision, one rounding (FLOAT-FOLD-1217): the exact decimal 1.0000000596046447753906251 is above the middle between 1 and the next float, and
+tests	lmx-dev/kernel-3/tests/physical.lm2	542	            primary :[]@KernelLmx [roots\meta roots\size roots\pointer roots\structure roots\character roots\integer roots\unsigned_integer roots\long_integer roots\real roots\characters roots\absent_size roots\message r
+tests	lmx-dev/kernel-3/tests/physical.lm2	577	            after :[]@KernelLmx [grown\meta grown\size grown\pointer grown\structure grown\character grown\integer grown\unsigned_integer grown\long_integer grown\real grown\characters grown\absent_size grown\message gro
+tests	lmx-dev/kernel-3/tests/printer.lm2	901	            if: family = Types\arena_to_ref_lmx\quoted(arena) || family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena)
+tests	lmx-dev/kernel-3/tests/reader_check.lm2	345	        # the decimal text of value, written into out (capacity bytes, no NUL): its count; 0 when out is too small
+tests	lmx-dev/kernel-3/tests/reference_text.lm2	98	                    # the decimal TYPE, the carrier of the value form of an exact number, carries no
+tests	lmx-dev/kernel-3/tests/reference_text.lm2	100	                    if: current = Types\arena_to_ref_lmx\decimal(arena)
+tests	lmx-dev/kernel-3/tests/reference_text.lm2	101	                        return: ReferenceText\written_used_text\add(written used "decimal")
+tests	lmx-dev/kernel-3/tests/splice_check.lm2	12	            # with SPLICE_TAKEN, SPLICE_PRODUCT and SPLICE_OUT (a folder) named, the join of two files into <folder>/joined.c, for a measure on real texts
+tests	lmx-dev/kernel-3/tests/syntax_check.lm2	118	            Printer\state_number\decimal(state (cast: (ulonglong) document\line))
+tests	lmx-dev/kernel-3/tests/syntax_check.lm2	120	            Printer\state_number\decimal(state (cast: (ulonglong) document\column))
+tests	lmx-dev/kernel-3/tests/terra_arena_page_index.lm2	5	# handed to Arena\arena\release: their storage and records are released explicitly. The real arena check then forces
+tests	lmx-dev/kernel-3/tests/terra_arena_page_index.lm2	67	        real :@KernelArena Arena\chunk_size\create(1024U)
+tests	lmx-dev/kernel-3/tests/terra_arena_page_index.lm2	68	        if: real = 0
+tests	lmx-dev/kernel-3/tests/terra_arena_page_index.lm2	70	        early :@byte Arena\arena_count_alignment\allocate(real 8192U 1U)
+tests	lmx-dev/kernel-3/tests/terra_arena_page_index.lm2	73	        held :@KernelChunk Arena\arena_address_count_to_ref_KernelChunk\probe(real early 1U)
+tests	lmx-dev/kernel-3/tests/terra_arena_page_index.lm2	74	        if: held = 0 || real\pages = 0
+tests	lmx-dev/kernel-3/tests/terra_arena_page_index.lm2	76	        before :size_t real\pages\mask
+tests	lmx-dev/kernel-3/tests/terra_arena_page_index.lm2	79	            more :@byte Arena\arena_count_alignment\allocate(real 8192U 1U)
+tests	lmx-dev/kernel-3/tests/terra_arena_page_index.lm2	80	            if: more = 0 || Arena\arena_address_count_to_ref_KernelChunk\probe(real more 1U) = 0
+tests	lmx-dev/kernel-3/tests/terra_arena_page_index.lm2	83	        if: real\pages\mask <= before
+tests	lmx-dev/kernel-3/tests/terra_arena_page_index.lm2	85	        if: Arena\arena_address_count_to_ref_KernelChunk\probe(real early 1U) != held
+tests	lmx-dev/kernel-3/tests/terra_arena_page_index.lm2	88	        if: Arena\arena_address_count_to_ref_KernelChunk\probe(real (cast: (@byte) @foreign) 1U) != 0
+tests	lmx-dev/kernel-3/tests/terra_arena_page_index.lm2	90	        if: Arena\arena\release(real) != 0

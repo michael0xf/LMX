@@ -154,3 +154,19 @@ inside the index: all run and give the expected value. A3 dropped (the template 
 So no live sibling of the nested-walk fault was found by these six forms. The page
 WALK-STATE-IN-THE-FRAME-20261223.md stands as the removal of the shape (111 restores), not as the mend of a known
 wrong value. Programs: `dev/k3-work/haiku/family/audit/walk/`.
+
+## Rule 3, as it came out (helper, tree 8eee933fc; no change of the common walk.lm2)
+
+My word «visit» was wrong for the translator: the bodies are written by the `state_*` methods of walk.lm2, not by
+GraphWalk. What stands:
+- **A writer** is a method handed a cell (by slot, or by node) and the text it writes into: 79 by that sign.
+- **Taken**: a writer returned 0 for the cell. Two form writers write parts themselves: `block` (the element, its
+  name, the head of the TYPE) and `named_path` (the segments of a call's path); four marks for those.
+- **The kernel's named methods:** code cells 9016, taken 9016, unaccounted 0.
+- **The root** is not closed: 644 cells. Fields of layout records and the places of an owner written by `hidden` are
+  in the output through readers the sign does not see (the sign is widened, a rule of the count, written out);
+  `include` and `end` are passed over by a rule; 103 unnamed literals are not sorted yet.
+- **Where it lives (decided with helper):** a count made by the acceptance on the tool's C, a column «cells neither
+  taken nor noted», expected 0. No line of it in the kernel's sources. The marks are anchored by function name; a
+  lost anchor fails the count with its own word.
+- **What it does not prove:** that what was written is right. The cases do that.

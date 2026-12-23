@@ -37,7 +37,7 @@ ConstTableSumCheck:
             declarations :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "fnptr: Answer () int\nstruct: Row\n    number :int 0\n    callee :Answer 0\n"))
             if: declarations = 0
                 return: 10
-            methods :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "const:\n    numbers :[]Row [[1 0] [2 0] [3 0]]\nConstTable:\n    total:\n        return: int\n        run:\n            sum :int 0\n            index :size_t 0U\n            while: index < 3U\n                sum := sum + numbers[index]\\number\n                index := index + 1U\n            if: sum = 6\n                return: 0\n            return: 1\n"))
+            methods :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "const:\n    numbers :[]Row [[1 0] [2 0] [3 0]]\nConstTable:\n    total:\n        return: int\n        run:\n            sum :int 0\n            index :size_t 0U\n            while: index < 3U\n                sum := sum + (@numbers[index])\\number\n                index := index + 1U\n            if: sum = 6\n                return: 0\n            return: 1\n"))
             if: methods = 0
                 return: 11
             text :@char L1Unit\write(arena := arena, declarations := declarations, methods := methods, source := "const_table_sum.lm2", every := 1)

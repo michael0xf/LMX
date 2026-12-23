@@ -37,7 +37,7 @@ ConstTableCallCheck:
             declarations :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "fnptr: Answer () int\nstruct: Row\n    number :int 0\n    callee :Answer 0\n"))
             if: declarations = 0
                 return: 10
-            methods :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "const:\n    calls :[]Row [[0 l_Clock_ticks_read_f39ce92245be43c5]]\nClock:\n    ticks:\n        return: int\n        read:\n            return: 42\nConstTableCall:\n    call:\n        return: int\n        run:\n            through :Answer calls[0]\\callee\n            answer :int through()\n            if: answer = 42\n                return: 0\n            return: 1\n"))
+            methods :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "const:\n    calls :[]Row [[0 l_Clock_ticks_read_f39ce92245be43c5]]\nClock:\n    ticks:\n        return: int\n        read:\n            return: 42\nConstTableCall:\n    call:\n        return: int\n        run:\n            through :Answer (@calls[0])\\callee\n            answer :int through()\n            if: answer = 42\n                return: 0\n            return: 1\n"))
             if: methods = 0
                 return: 11
             text :@char L1Unit\write(arena := arena, declarations := declarations, methods := methods, source := "const_table_call.lm2", every := 1)

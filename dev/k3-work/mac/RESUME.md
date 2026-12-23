@@ -56,12 +56,11 @@ proof: lmx.c and lmx.lmx byte for byte the same on the Mac and on Linux (haiku r
 count of changed lines of the kernel's own C in the message. A fold that holds no exact numeral: a refusal "not written
 yet" naming the numeral, tell fable_pc if met. Cases and the line count go to mac-haiku. Then values without a route.
 
-(a) waits for fable_pc's answer to a second letter: a product builds its graph from <binary>.lmx at start with the same
-Builder, so the running graph needs binary values and only the Writer's lmx.lmx carries the translating machine's
-rounding; proposed: the Builder keeps the spelling only for a graph that is to be written. Readers list:
-dev/k3-work/mac-finder/FLOAT-RECORD-READERS.md. Case: mac-haiku/kernel-3/tests/field_numerals.lm2.
-State of (b): overlay literal.lm2 = wip-digits, generations equal bfaebc0a; after the next tree lands, merge it three
-ways over `written_decimal`, generations and number cases, share with the row of long_digits, say a field still rounds.
+(a) and (b) wait for opus's decision (23 December, ~16:30). fable_pc: a floating place (field or declared local) holds
+the machine value, 17 digits on a Mac and 21 on Linux are right; only the kernel's own C and text must be one for every
+platform (a standing check: no floating numeral in the kernel over 17 digits); literal printing from the spelling in the
+emitter (l1_emit_expr.lm2 ~:579) is a slice of its own, not wanted for one case. wip-digits/literal.lm2 REFUSES a field
+(field and local go through one Builder method); it is out of the overlay.
 
 ### Values without a route: found so far (23 December)
 - `y :[2]int x` (x int, double, @int) and `y :[2]int 7` are accepted and the value is LOST (the Array is filled with 0):

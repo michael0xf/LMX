@@ -300,4 +300,19 @@ refused_unresolved_length	refused_unresolved_length.lm2	RefusedUnresolvedLength\
 path_through_root	path_through_root.lm2	PathThroughRoot\run	refused:15	a path through a pointer field of the graph (html/LMX_semantics 5.5.1): the read is not written yet
 unread_default	unread_default.lm2	UnreadDefault\run	0	only the initial values that the method reads are computed
 cast_places	cast_places.lm2	CastPlaces\run	0	a number into a pointer and an address into a number carry their cast at every receiving place
+lexical_path	lexical_path.lm2	LexicalPath\run	0	a leading backslash reads and writes the graph place of the lexical scope (html/LMX_semantics 13.2)
+choose_type	choose_type.lm2	ChooseType\run	0	a computed step (choose(type(x))) takes the first case branch of the TYPE; a path names case
+refused_choose_branch	refused_choose_branch.lm2	RefusedChooseBranch\run	refused:11	no branch of the case has the TYPE
+refused_choose_no_case	refused_choose_no_case.lm2	RefusedChooseNoCase\run	refused:11	choose considers only case branches
+refused_step_over_case	refused_step_over_case.lm2	RefusedStepOverCase\run	refused:11	a path that leaves out case is refused
+fold_bases	fold_bases.lm2	FoldBases\run	0	a numeral in base 16 or 8 has its TYPE in the fold; a decimal one is exact
+refused_left_out_no_value	refused_left_out_no_value.lm2	RefusedLeftOutNoValue\run	refused:11	an input left out that is read and has no value is refused by its name
+left_out_unread	left_out_unread.lm2	LeftOutUnread\run	0	an input with no value that is not read may be left out
+refused_left_out_pointer	refused_left_out_pointer.lm2	RefusedLeftOutPointer\run	refused:11	a pointer input left out that is read and has no value is refused
 array_declared_from_array	array_declared_from_array.lm2	ArrayDeclaredFromArray\run	0	an Array declared from another Array copies its elements
+signature_aliases	signature_aliases.lm2	SignatureAliases\run	0	any number of signature declarations at the root of a file, a name declared twice among them
+end_without_value	end_without_value.lm2	EndWithoutValue\run	0	a method with a result whose body ends without a return gives none (html/LMX_semantics :1265)
+left_out_from_frame	left_out_from_frame.lm2	LeftOutFromFrame\run	0	an input left out takes the value of the active frame of its group
+refused_unset_local	refused_unset_local.lm2	RefusedUnsetLocal\run	refused:11	a local read before anything gives it a value is refused
+refused_unset_group	refused_unset_group.lm2	RefusedUnsetGroup\run	refused:11	a name of a type block with no value, read, is refused
+unset_then_written	unset_then_written.lm2	UnsetThenWritten\run	0	a local written before its read is left alone

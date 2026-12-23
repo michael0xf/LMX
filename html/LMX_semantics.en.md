@@ -862,7 +862,7 @@ A **callable** is an ordinary Structure selected for execution. The call execute
 
 A named positional signature is a separate requirement. It describes the contract a callable reference must meet; it creates no implementation and cannot replace the selected callable's actual DATA.
 
-Call preparation reads root DATA declarations under the usual namespace and explicit field-stream rules. A [ready value](#primitive-declaration-is-the-element) comes directly from the graph. If the graph holds an expression with a variable, a call or a user-defined operator, the method evaluates it only when the initial value is needed.
+Call preparation reads root DATA declarations under the usual namespace and explicit field-stream rules. A [ready value](#primitive-declaration-is-the-element) comes directly from the graph. If the graph holds an expression with a variable, a call or a user-defined operator, the method evaluates it in its frame at the call when the call does not supply the value.
 
 Each call has its own CODE locals. A free name may select an already reached place in an active lexical DATA or CODE owner; no hidden snapshot of locals is created. The source graph stays intact. The selected occurrence keeps its identity, physical parent and lexical scope regardless of the path used to reach it or the address of a shared native function.
 
@@ -1164,7 +1164,7 @@ An admitted explicit argument sets the input value; its original initializer is 
 
 Omission follows the [frame filling rules](#retained-data-frame). A value from an active lexical frame is available even if the source declaration lacks an initializer.
 
-The selected implementation supplies the initial value for a new place of its own. For example, `i :int (2 * 3)` already holds `6` by the time of the call. In `j :int f()` the graph retains the call `f()`. Entering the method does not trigger it. It runs in the frame if the initial value of `j` is needed.
+The selected implementation supplies the initial value for a new place of its own. For example, `i :int (2 * 3)` already holds `6` by the time of the call. In `j :int f()` the graph retains the call `f()`. If the call does not supply `j`, `f()` runs in the method's frame at the call.
 
 The caller’s locals do not override this source. When the place has neither a ready value nor an initializer, dynamic filling may be available if permitted. Without an admissible source the place remains uninitialized.
 

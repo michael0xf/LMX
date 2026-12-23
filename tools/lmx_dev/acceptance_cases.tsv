@@ -420,7 +420,6 @@ array_run_length_same	array_run_length_same.lm2	ArrayRunLengthSame\run	0	a sourc
 array_run_length_short	array_run_length_short.lm2	ArrayRunLengthShort\run	134	a source known short only at run time: the run ends, named
 array_grown	array_grown.lm2	ArrayGrown\run	0	grown Structure elements are instances of their own
 group_elements	group_elements.lm2	GroupElements\run	0	two Structure elements exchange by a group
-array_other_type	array_other_type.lm2	ArrayOtherType\run	refused:15	elements of another TYPE are not copied raw
 array_scalar	array_scalar.lm2	ArrayScalar\run	refused:15	a value at the right of an Array fills it, not written yet
 array_shape_parted	array_shape_parted.lm2	ArrayShapeParted\run	0	an open outer axis takes a flat six, and a flat receiver takes two axes
 array_shape_contradicts	array_shape_contradicts.lm2	ArrayShapeContradicts\run	refused:11	groups of two against a written three
@@ -441,3 +440,7 @@ refused_test_two_calls	refused_test_two_calls.lm2	CheckPositive\run	refused:16	o
 refused_valueless_path	refused_valueless_path.lm2	RefusedValuelessPath\run	refused:11	a path does not read a place declared without a value
 refused_valueless_path_declared	refused_valueless_path_declared.lm2	RefusedValuelessPathDeclared\run	refused:11	the same for the declaration form
 valued_path_read	valued_path_read.lm2	ValuedPathRead\run	0	a place with a value is read by its path
+endturn_deep	endturn_deep.lm2	EndturnDeep\run	0	sys.endturn three calls deep ends the turn, no statement after the calls is reached
+endturn_past_catch	endturn_past_catch.lm2	EndturnPastCatch\run	0	an ordinary catch does not meet sys.endturn
+endturn_not_reached	endturn_not_reached.lm2	EndturnNotReached\run	9	a method that does not reach its sys.endturn answers as any other
+array_other_type	array_other_type.lm2	ArrayOtherType\run	0	elements of another TYPE are converted one by one

@@ -2,7 +2,7 @@
 
 ## Repair contract, 14 December 2026
 
-The [current decision map](../../lmx-dev/redesign/astra/01-LMX-rules.ru.md) governs declarations, paths, types and operators. `lmx-dev/old/` preserves the previous implementation; this text does not claim it has already been rebuilt.
+The [current decision map](../../lmx-dev/redesign/astra/01-LMX-rules.ru.md) governs declarations, paths, types and operators. `lmx-dev/old/` preserves the previous implementation.
 
 A single declaration `x :int 5` creates a direct named leaf addressed as `S\x`. A group `int: a := 1, b := 2` is a dense `[2]int` addressed through `S\int\a`. An ordinary user Structure does not declare variables of its own type. CODE reaches declarations in order; a duplicate name requires an occurrence selector from the point of ambiguity. An actual argument suppresses default evaluation.
 
@@ -28,13 +28,11 @@ Every build excludes `third_party` until kernel acceptance. Full runtime SLJIT f
 
 **Shared implementation requirement, 2026-11-27.** The target has one main LMX parser, which reads the square brackets as ordinary structure together with every expression and `{...}` region. Semantic analysis resolves each square Structure when the clean graph is built, by its position and content, operation first ([bracket contract](BRACKET_SUBPARSER.en.md)). After parsing, every Expression consumer calls one shared implementation of semantic grouping. Duplicate parsers, independent binding algorithms and their tables are removed; independent scale adapters do not satisfy this requirement. Backend emission and actual preparation consume the common grouping result. [Architecture contract](EXPRESSION_ALGORITHM.md#single-parser-and-grouper).
 
-**Current extension:** [types, universal sequences, generic patterns, and callable adapters](CORE_SEQUENCES_REGEX.en.md). The root specifications of this uploaded archive govern this edition; old contradictory spellings are superseded.
+**Current extension:** [types, universal sequences, generic patterns, and callable adapters](CORE_SEQUENCES_REGEX.en.md).
 
-This is the implementation target for the standalone Fable acceptance package, reconciled through
-2026-11-21. It describes required observable behavior and preserves the established machine,
-arena, ABI, ownership, and explicit-compilation contracts. It is not a report that a particular
-repository build implements or has passed these requirements. Dated implementation receipts are
-kept separately in [implementation notes](implementation-notes.en.md).
+This document states required observable behavior and preserves the established machine,
+arena, ABI, ownership, and explicit-compilation contracts. The state of the work is in
+[work_plan.md](../../work_plan.md).
 
 The language contracts are the [semantics](LMX_semantics.en.md), [grammar](LMX_grammar.en.md),
 and [L2 specification](L2_spec_en.md). They have priority for complete source representation, the graph-plus-method-binary program model,
@@ -247,8 +245,6 @@ Type-sensitive readers, `type`, admission, copying and GC follow the value's typ
 A computed description retains its source expression and becomes a local concrete descriptor in its evaluating frame, each time anew. It is not globally interned under a normalized LEFT or a numbered head. Type descriptions are ordinary Structures and obey `satisfies`. A ready value is not retagged merely because another requirement accepts it. Keep a description alive for as long as values or compiled entries actually depend on it.
 
 The [TypeRef migration](../../projects/kernel-runtime.md#type-layout) lists old int-code sources.
-Existing C teaching-runtime/native receipts are prior-ABI evidence only; production
-implementation and acceptance of this pointer-prefix contract are **NOT_RUN**.
 
 ### 2.1. Chunks, ownership, and attachment
 
@@ -349,8 +345,7 @@ backing addresses still require valid ownership/lifetime after a permitted move.
 
 An L3 Array-element reference retains the descriptor and index, deriving the
 current element address from them. An L2 pointer remains a raw address. Neither
-representation adds per-element TYPE prefixes to dense storage. Production
-P0/translator/runtime acceptance of this revision remains **NOT_RUN**.
+representation adds per-element TYPE prefixes to dense storage.
 
 <a id="collection"></a>
 ### 2.4. Collection
@@ -450,8 +445,7 @@ length when it is absent. Fixed Arrays have no capacity. Missing dimensions stay
 current length determines them.
 Saved TypeRefs remain valid and immutable; reserve/resize does not change them.
 The ordinary object overload and no-argument DATA default remain intact.
-[Normative TYPE contract](ARRAY_STORAGE.en.md#type-descriptor),
-**DOC_SPEC_ADDITION_ONLY**, production acceptance **NOT_RUN**.
+[Normative TYPE contract](ARRAY_STORAGE.en.md#type-descriptor).
 
 <a id="header-receivers"></a>
 ### 3.1.2. Header and service queries
@@ -1216,8 +1210,7 @@ accepted as this codec merely because its text is readable.
 <a id="audit"></a>
 ## 9. Legacy representation audit
 
-This table records what an implementation must reconcile if those older carriers still exist.
-It does not assert that the standalone packet inspected a current checkout. Existing storage
+This table records what an implementation must reconcile if those older carriers still exist. Existing storage
 or metadata with another required purpose must be retained for that purpose.
 
 | Legacy carrier or mechanism | Required replacement or retained boundary |
@@ -1287,9 +1280,9 @@ preserve the written source and groups.
 ## 11. Acceptance and implementation integration
 
 Acceptance of this documentation means the common model and the following distinguishing cases
-are unambiguous. It does not require or claim a repository rebuild. When implementing it, use the
+are unambiguous. When implementing it, use the
 one existing L2/L3 → L1 → C pipeline, carry changes through its shared mechanisms, and report
-only checks actually run. Historical receipts do not prove this edition's behavior.
+only checks actually run.
 
 | Area | Evidence an implementation must eventually provide |
 |---|---|
@@ -1458,7 +1451,6 @@ No second runtime-name registry or exact-name string parser is introduced.
 Pointwise `:=` and slice-broadcast `.:` share snapshot/admission/write through
 FxArrayAssignPrepared, with distinct prepared RHS maps. Minimum fuse accepts
 Scalar/Map with a fresh result; unsupported plans are diagnostics.
-The bracket notation `[op` is described in [BRACKET_SUBPARSER](BRACKET_SUBPARSER.en.md);
-its production implementation is not part of this documentation archive.
+The bracket notation `[op` is described in [BRACKET_SUBPARSER](BRACKET_SUBPARSER.en.md).
 See [TENSOR_EXPRESSIONS](TENSOR_EXPRESSIONS.md), [traversal depth](OPERATOR_DEPTH.en.md)
 and [provider PD01](patterns/LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md#pd01).

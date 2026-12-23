@@ -475,9 +475,6 @@ immutable:
                 cell:
                     cell :@
                     return: @
-                    load:
-                        held :@@ (cast: (@@) cell)
-                        return: held@
                     acquire:
                         held :@@ (cast: (@@) cell)
                         return: held@
@@ -551,8 +548,6 @@ immutable:
                 cell:
                     cell :@
                     return: @
-                    load:
-                        return: (cast: (@) (cast: (uintptr_t) Memory\size_place_order\load(sizeof(@) cell orders\relaxed)))
                     acquire:
                         return: (cast: (@) (cast: (uintptr_t) Memory\size_place_order\load(sizeof(@) cell orders\acquire)))
                     ---

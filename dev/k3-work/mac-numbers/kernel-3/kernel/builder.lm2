@@ -189,11 +189,12 @@ immutable:
                 slot :@@ (cast: (@@) structure\storage) + at
                 if: Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\structure(arena)
                     return: 0
-                declared :@KernelLmx 0
-                if: Builder\arena_place_declared_to_ref_lmx\head(arena slot @declared) = 0
-                    return: 0
+                # the number of the cells first: a declaration that waits has three, and the name of a cell is looked up only for such a one
                 body :@KernelLmx (cast: (@KernelLmx) slot@)
                 if: length(body) != 3U
+                    return: 0
+                declared :@KernelLmx 0
+                if: Builder\arena_place_declared_to_ref_lmx\head(arena slot @declared) = 0
                     return: 0
                 cells :@@ (cast: (@@) body\storage)
                 marks :size_t 0U
@@ -309,8 +310,9 @@ immutable:
                 slots :@@ (cast: (@@) structure\storage)
                 i :size_t 0U
                 while: i < length(structure)
-                    # the TYPE of the cell is asked first: only a Structure may be the Frame of a pair, and only its name is looked up
-                    if: Records\value\type_of((cast: (@byte) slots[i])) != Types\arena_to_ref_lmx\structure(arena) || Names\arena_slot\lookup(arena @slots[i]) = 0
+                    # the TYPE of the cell is asked first: only a Structure may be the Frame of a pair, and only its name is looked up, once: a cell whose name carries no
+                    # colon declares nothing, and the pair is not read at it
+                    if: Records\value\type_of((cast: (@byte) slots[i])) != Types\arena_to_ref_lmx\structure(arena) || Builder\arena_name_to_int\coloned(arena Names\arena_slot\lookup(arena @slots[i])) = 0
                         i := i + 1U
                         continue
                     # the single declaration `name :T value`: the Frame the colon names, read with the field before it

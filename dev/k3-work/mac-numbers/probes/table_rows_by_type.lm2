@@ -1,0 +1,48 @@
+include: "<stddef.h>"
+
+# numbers, for opus: rows of the conversion table laid by DESCRIPTORS, without a spelling, for a TYPE the program makes
+# itself (16 bytes, aligned at 8, as a decQuad), through ConversionTable\arena_source_target_forbidden_to_int\stored, and
+# whether the admission (Admission\arena_into_from_to_int\admitted) then consults them. What is expected was read in
+# admission.lm2: a TYPE with no numeric class is no number there, so its pairs are taken without the table. The exit is the
+# number of the first check that does not hold, 0 where all hold.
+NumbersTableByType:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(128U)
+        if: arena = 0
+            return: 1
+        if: Types\arena_to_int\start(arena) != 0
+            return: 2
+        @KernelLmx:
+            int_type := Types\arena_spelled_description\get(arena "int")
+            double_type := Types\arena_spelled_description\get(arena "double")
+            long_type := Types\arena_spelled_description\get(arena "long")
+            own := Types\arena_bytes_alignment\primary(arena 16U 8U)
+        if: int_type = 0 || double_type = 0 || long_type = 0 || own = 0
+            return: 3
+        # before a row the table names no pair of the new TYPE
+        if: ConversionTable\admits\allowed(arena int_type own) != 0
+            return: 4
+        refused :int ConversionTable\arena_source_target_forbidden_to_int\stored(arena int_type own 0)
+        refused := refused + ConversionTable\arena_source_target_forbidden_to_int\stored(arena own int_type 0)
+        refused := refused + ConversionTable\arena_source_target_forbidden_to_int\stored(arena own double_type 0)
+        refused := refused + ConversionTable\arena_source_target_forbidden_to_int\stored(arena double_type own 0)
+        if: refused != 0
+            return: 5
+        if: ConversionTable\admits\allowed(arena int_type own) != 1 || ConversionTable\admits\allowed(arena own int_type) != 1 || ConversionTable\admits\allowed(arena own double_type) != 1 || ConversionTable\admits\allowed(arena double_type own) != 1
+            return: 6
+        # a pair no row names
+        if: ConversionTable\admits\allowed(arena own long_type) != 0 || ConversionTable\admits\allowed(arena long_type own) != 0
+            return: 7
+        # with no numeric class the admission takes a long into the new TYPE though no row names the pair
+        if: Admission\arena_into_from_to_int\admitted(arena own long_type) != 1
+            return: 8
+        own_fields :@KernelTypeFields (cast: (@KernelTypeFields) own\storage)
+        (own_fields\numeric)@ := own
+        # as a number it asks the table: the named pair is taken, the other refused
+        if: Admission\arena_into_from_to_int\admitted(arena own int_type) != 1 || Admission\arena_into_from_to_int\admitted(arena int_type own) != 1
+            return: 9
+        if: Admission\arena_into_from_to_int\admitted(arena own long_type) != 0
+            return: 10
+        return: 0

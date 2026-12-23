@@ -14,8 +14,26 @@ Source: [fable_pc's sheet, 3](../../k3-actors/fable/NUMBERS-LIBRARY-20261223.md)
        sh dev/k3-work/mac-numbers/lmx-dev/libraries/numbers/tests/run.sh \
        dev/k3-work/mac-numbers/probes/table_decimal_row.lm2 NumbersTableDecimal build/mac-numbers/table
    ```
-2. **A table of common TYPEs** is not in `kernel/` (step 6 of
-   [OPERATION-QUESTION](../texts/forms/OPERATION-QUESTION.md)); `sys.operators` is not there either.
+2. **A table of common TYPEs** is not in `kernel/` (coder's slice 1, not begun, says opus); `sys.operators` is not
+   there either.
+
+### Rows by descriptor (opus's question)
+
+[probes/table_rows_by_type.lm2](probes/table_rows_by_type.lm2), run on the Mac on e6216bb1b, **exit 0**, ten checks: a
+program makes a TYPE of its own (`Types\arena_bytes_alignment\primary(arena 16U 8U)`), lays four rows with
+`ConversionTable\arena_source_target_forbidden_to_int\stored`, and the table then admits those pairs and no other. The
+admission (`Admission\arena_into_from_to_int\admitted`) asks the table only where the TYPE has a numeric class: without
+one it takes a `long` into the new TYPE though no row names the pair.
+
+**Enough at run time, not enough for the translator** (read, not proven by a run):
+
+- *What descriptor:* one the program makes in its own arena. The translator knows nothing of it, and a `c.decQuad` place
+  has no TYPE in the walk, so the table is never asked about it. The kernel's own `decimal` descriptor
+  (`Types\arena_to_ref_lmx\decimal`) is another thing: the record of a written number, 16 bytes of sign, 64-bit
+  coefficient and exponent, not the 34 digits of `decQuad`.
+- *When:* before the first expression of the program is translated.
+- *Who calls it:* only the kernel. The tool makes its arena and TYPEs (`Message\chunk_size\open` →
+  `Types\arena_to_int\start` → `ConversionTable\build`) and runs no code of the program it translates.
 
 ## The form (fable_pc, marked D, his)
 

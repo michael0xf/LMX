@@ -42,10 +42,19 @@ Today: clean graph → the walk (13 660 lines, where every decision of meaning i
 **the path is one as far as L1; then one of two last modules: the printers of C, or the emitter of SLJIT.** SLJIT
 takes the graph of L1, not its text.
 - Not from the walk: a second set of writers there would decide the meaning of every form twice.
-- L1 is ours («семантику L1 вы выбираете сами»), made for the step to C. For the second module it must say itself
-  what the C compiler supplied in silence: the size and offset of every field (the target profile the kernel
-  already holds), every conversion written out, the callee of every call as a Structure with a descriptor.
-  Where L1 leaves one of these to C today, L1 is tightened; the C printers lose nothing by it.
+- **L1 is not changed** (turned on mac-opus's reading of the code, `dev/k3-work/texts/l1-and-c/README.md`; I had
+  written that L1 must be «tightened»). What C supplies in silence, the second module supplies itself:
+  - *the TYPE of an operation and its conversions:* the module types L1 by the same two methods the walk asks
+    (`Static` `promoted` and `arithmetic`); L1 holds every declaration. The rule is not written twice and the C
+    path stays byte for byte. The other way, every conversion written as a cast, would put about 1400 casts into
+    the kernel's C for a reader that the C path does not have.
+  - *the offset of a field:* a Structure of the graph needs none: its field is a call by index, with four actuals.
+    A record of the kernel's layout is asked of C by name today and nobody holds its offsets; they can be counted
+    from the sizes and alignments of TYPES by C's rule, and proved once against C. Needed only when code of the
+    kernel, or a program that imports the layout, is compiled at run time: not before.
+  - *the callee of a call out of the unit:* the walk holds the Structure and writes a name; the module needs the
+    pair from one place (`named_path`).
+- **For slice 1, a method over `int`, nothing of this is needed.**
 - Evaluation order is the emitter's own, as C's is (his rule: none beyond C).
 
 ## 2. What it compiles, and what it calls (D)
@@ -65,9 +74,11 @@ takes the graph of L1, not its text.
 - **In:** code that exists calls a compiled method as a C function. SLJIT's own entry gives the platform's C ABI
   for up to four machine arguments (word, 32-bit, pointer, double) and one such result.
 - **Out:** the same, for a call of a native method.
-- **Not given by SLJIT, so not in the first slices:** more than four machine arguments (hidden ones counted: the
-  place of a failure); an aggregate by value (`decimal`, 16 bytes); a C function of variable arguments; `ldouble`.
-  Each is «not written yet» for this module by name, and stays behind a native method until its slice.
+- **Not given by SLJIT:** more than four machine arguments (in the kernel's C 304 of 2004 functions and 1199 of
+  14 070 calls, up to 27); an aggregate by value (`decimal`); a function of variable arguments; `ldouble`.
+  **A call OUT with any of these goes through the row's thunk** (the last section): its one signature is three
+  pointers, which SLJIT can always call. Inside the unit the module passes arguments as it likes. Coming IN, native
+  code enters new code only by the Thread's body, one signature.
 - **The leap of `sys.endturn`** passes its frames with nothing asked: `longjmp` needs no tables.
 - **Memory that may be executed** is the platform's rule (write or execute, not both; a mark for such memory on
   arm64 macOS): SLJIT's allocator has it. A platform that forbids making code interprets.
@@ -117,3 +128,11 @@ His words, 18 Dec: «все равно интерпретатору придет
 - **Two doors the interpreter answers itself, now and after:** `c.lmx_thread_current` and `c.lmx_stack_low` ask
   about the execution, and the execution of interpreted code is the interpreter's: the Thread whose turn it runs,
   and its own depth. This is not a way to serve doors in general.
+
+## Where three paths have no one answer (mac-opus's reading; for the cases of slice 1)
+
+`int` overflow, a shift by the width or more and division by zero are left open by C: an x86 traps on a division by
+zero and an arm64 answers 0. The cases that compare C, the interpreter and SLJIT keep away from them until each is
+decided. And two facts that are not SLJIT's but came out with it: plain `char` has the sign of the machine (signed
+on x86 and Apple's arm64, unsigned on Linux ARM, so on Android), and `long` is 4 bytes on Windows; the kernel has
+154 comparisons `<`, `>` of a `char`. Which of them may see a byte above 127 is a list to make.

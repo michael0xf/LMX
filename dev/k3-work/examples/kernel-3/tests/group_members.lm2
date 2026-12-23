@@ -1,0 +1,110 @@
+include: "<stddef.h>"
+
+# group_members.lm2 (examples, 23 December 2026; rewritten for the member method that learns the Array record, examples' step 2 at main
+# f63dd9021 with the examples' builder.lm2, unit.lm2 and walk.lm2 laid over it): the hand-built case of a dense group of int, as the members of
+# `int: a := 7, b := 8` would stand. An Array record of int [2] holding 7 and 8 is made by Arrays arena_description_parent_count_source create,
+# from a description of one axis of 2 over int (the way arrays.lm2 offset_levels_axes_count_to_ref_lmx builds a description). The addresses of
+# its two elements, storage and storage + sizeof(int), are bound to the names a and b by Names arena_address_record bind. The member method
+# Builder arena_member_to_ref_ref value (arena block at name held) is asked for element 0 and for element 1: it writes the name bound to the
+# element's address into name, and a record of the value into the slot held, and it returns the slot held. run returns 0, or the number of the
+# first wrong check: 1 the names the method gives are a and b, 2 the values read through held are 7 and 8, 3 the length of the record is 2, 4 the
+# next element's address is the first one plus sizeof(int). 5 and 6 are set-up failures. 7 to 9 are the method's other answers: the slot it
+# returns holds the record, no name is written where no slot is asked for, and the name alone comes with held at 0.
+GroupMembers:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(512U)
+        if: arena = 0
+            Platform\text\line("group_members: no arena")
+            return: 5
+        if: Types\arena_to_int\start(arena) != 0
+            Arena\arena\release(arena)
+            Platform\text\line("group_members: the types of the arena did not start")
+            return: 5
+        source :[]int [7 8]
+        integer :@KernelLmx Types\arena_to_ref_lmx\integer(arena)
+        axes :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+        if: integer = 0 || axes = 0
+            Arena\arena\release(arena)
+            Platform\text\line("group_members: no int and no shape")
+            return: 6
+        two :size_t 2U
+        fields :@@ (cast: (@@) axes\storage)
+        fields[0] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @two)
+        if: fields[0] = 0
+            Arena\arena\release(arena)
+            Platform\text\line("group_members: no size for the axis")
+            return: 6
+        description :@KernelLmx Types\arena_element_axes\intern(arena integer axes)
+        record :@KernelLmx Arrays\arena_description_parent_count_source\create(arena description 0 2U @source[0])
+        if: description = 0 || record = 0
+            Arena\arena\release(arena)
+            Platform\text\line("group_members: the Array record was not made")
+            return: 6
+        first_address :@byte (cast: (@byte) record\storage)
+        second_address :@byte (cast: (@byte) record\storage) + sizeof(int)
+        name_a :@KernelLmx Names\arena_bytes_count\intern(arena "a" 1U)
+        name_b :@KernelLmx Names\arena_bytes_count\intern(arena "b" 1U)
+        if: name_a = 0 || name_b = 0 || Names\arena_address_record\bind(arena first_address name_a) != 0 || Names\arena_address_record\bind(arena second_address name_b) != 0
+            Arena\arena\release(arena)
+            Platform\text\line("group_members: the names were not bound")
+            return: 6
+        # the member method, asked for element 0 and for element 1 of the record
+        name_0 :@KernelLmx 0
+        held_0 :@ 0
+        place_0 :@@ Builder\arena_member_to_ref_ref\value(arena record 0U @name_0 @held_0)
+        name_1 :@KernelLmx 0
+        held_1 :@ 0
+        place_1 :@@ Builder\arena_member_to_ref_ref\value(arena record 1U @name_1 @held_1)
+        # 1. the names the method gives are the two bound
+        if: place_0 = 0 || place_1 = 0 || name_0 != name_a || name_1 != name_b
+            Arena\arena\release(arena)
+            Platform\text\line("group_members: the names the method gives are not the two bound")
+            return: 1
+        # 2. the values held through the two slots are 7 and 8
+        if: held_0 = 0 || held_1 = 0
+            Arena\arena\release(arena)
+            Platform\text\line("group_members: the method wrote no record of the value")
+            return: 2
+        value_0 :@int (cast: (@int) held_0)
+        value_1 :@int (cast: (@int) held_1)
+        if: value_0@ != 7 || value_1@ != 8
+            Arena\arena\release(arena)
+            Platform\text\line("group_members: the values held are not 7 and 8")
+            return: 2
+        # 3. the record has two elements
+        if: length(record) != 2U
+            Arena\arena\release(arena)
+            Platform\text\line("group_members: the length is not 2")
+            return: 3
+        # 4. the next element's address is the first one plus sizeof(int)
+        if: (cast: (size_t) ((cast: (@byte) second_address) - (cast: (@byte) first_address))) != sizeof(int)
+            Arena\arena\release(arena)
+            Platform\text\line("group_members: the next address is not the first plus sizeof(int)")
+            return: 4
+        # 7 to 9: the method's other answers, for each element in turn
+        k :size_t 0U
+        wanted :int 7
+        while: k < 2U
+            name :@KernelLmx 0
+            held :@ 0
+            place :@@ Builder\arena_member_to_ref_ref\value(arena record k @name @held)
+            if: place = 0 || held = 0 || place@ != held || (k = 0U && name != name_a) || (k = 1U && name != name_b)
+                Arena\arena\release(arena)
+                Platform\text\line("group_members: the method does not name the element or gives no value")
+                return: 7
+            read :@int (cast: (@int) held)
+            if: read@ != wanted
+                Arena\arena\release(arena)
+                Platform\text\line("group_members: the value the method gives is not the element's")
+                return: 8
+            name := 0
+            if: Builder\arena_member_to_ref_ref\value(arena record k @name 0) != 0 || name = 0
+                Arena\arena\release(arena)
+                Platform\text\line("group_members: asked for the name alone, the method gave a slot or no name")
+                return: 9
+            wanted := wanted + 1
+            k := k + 1U
+        Arena\arena\release(arena)
+        return: 0

@@ -1,0 +1,1 @@
+group_members	group_members.lm2	GroupMembers\run	0	dense group of int, hand-built: Array record of int [2] = 7, 8 from Arrays create; names a and b bound to the element addresses (Names bind and lookup); held 7 and 8, length 2, step sizeof(int); Builder value not called

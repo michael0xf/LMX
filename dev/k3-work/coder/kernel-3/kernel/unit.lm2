@@ -586,7 +586,8 @@ immutable:
                 # that it may put methods on the work list, which are written before the next entry
                 # the methods of the stand-in wait until everything else is written: the class that takes its place is made from the reads of the graph, and they are all
                 # noted by then. waiting holds their numbers on the work list, which stay theirs
-                waiting :@size_t (cast: (@size_t) Memory\count_size\allocate(8U sizeof(size_t)))
+                waiting_room :size_t 8U
+                waiting :@size_t (cast: (@size_t) Memory\count_size\allocate(waiting_room sizeof(size_t)))
                 if: waiting = 0
                     return: 1
                 size_t: waits := 0U, waited := 0U, reads_then := 0U
@@ -636,8 +637,14 @@ immutable:
                         done := done + 1U
                         number_now := done
                         if: state\stand_in != 0 && grafted = 0 && Unit\arena_lmx_lmx_to_int\under(arena (cast: (@KernelLmx) state\reach[done - 1U]) state\stand_in) != 0
-                            if: waits = 8U
-                                return: 1
+                            # the table grows with the methods that wait (CORE 0.1 row 7)
+                            if: waits >= waiting_room
+                                wider_waiting :size_t waiting_room * 2U
+                                waiting_made :@ Walk\address_size_to_ref\wider((cast: (@) waiting) waits * sizeof(size_t) wider_waiting * sizeof(size_t))
+                                if: waiting_made = 0
+                                    return: 1
+                                waiting := (cast: (@size_t) waiting_made)
+                                waiting_room := wider_waiting
                             waiting[waits] := done
                             waits := waits + 1U
                             continue

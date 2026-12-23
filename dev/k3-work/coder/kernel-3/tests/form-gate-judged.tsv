@@ -2,9 +2,12 @@
 # the place as the gate says them, the reason. tools/lmx_dev/form_gate_wsl.sh reads it.
 fold.lm2	values	three fixed roles, the two operands and the result of one operation, reached as values, values + 1, values + 2
 numbers.lm2	source	the layout of one record: two ints and a ulonglong, written at fixed places
-tests/graph_part_cases.lm2	numbers	a path of one step, given with the count 1
-tests/graph_part_cases.lm2	starts	one place, given with the count 1
-tests/graph_part_cases.lm2	way	a walk of depth 1, given with that bound
+graph_part.lm2	state by	one counter for each of the five kinds of a reference that takes a Structure whole; why, the index, is set by the five constants 0 to 4 only
+walk.lm2	state scope_table	the hash table over the cache of the indexes of 64 containers: made again at each miss, so at most 64 of its 128 places are taken, and every index is masked by 127; the oldest container is evicted, none is refused
+tests/graph_part_cases.lm2	numbers	the steps of the paths the checks give to the select: one path of one step, or four places with their steps, each table written whole at fixed places
+tests/graph_part_cases.lm2	starts	where each given path begins: one place or four, written at fixed places and given with that count
+tests/graph_part_cases.lm2	lengths	the length of each given path: one place or four, written at fixed places and given with that count
+tests/graph_part_cases.lm2	way	the walk way of a check, given to the select with its bound
 tests/kernel_lines_check.lm2	stats	one place for each counter the test names and prints (haiku)
 tests/terra_arena_page_index.lm2	pages keys	the sixteen slots are the index the test lays by hand to look at probing: no data of the test needs more (haiku)
 tests/terra_arena_page_index.lm2	pages chunks	the same index, its other half (haiku)

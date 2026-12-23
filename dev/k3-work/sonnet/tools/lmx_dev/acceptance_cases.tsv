@@ -463,5 +463,21 @@ route_array_as_pointer	route_array_as_pointer.lm2	RouteArrayAsPointer\run	refuse
 choose_uint_or_ulong	choose_uint_or_ulong.lm2	ChooseUintOrUlong\run	0	a uint takes its own branch and not that of a ulong before it
 platforms_same	platforms_same.lm2	PlatformsSame\run	0	two system TYPEs are one where they are one on every platform of the product
 refused_pointer_long	refused_pointer_long.lm2	RefusedPointerLong\run	refused:11	a pointer to a longlong takes no address of a long in a product for every platform
+omitted_under_shadow	omitted_under_shadow.lm2	ProbeOmittedUnderShadow\run	0	an input left out in a call from a block that shadows its name takes the value of the active frame input
+turn_lent_root	turn_lent_root.lm2	TurnLentRoot\run	0	a lent turn of the root: R0 lends its turn to the runner, the written main gives it back, and the second turn of R0 ends the program with 0 (program with root code, no entry)
+platforms_operation	platforms_operation.lm2	PlatformsOperation\run	0	the TYPE of an operation is one on every platform of the product, or not
+choose_operation	choose_operation.lm2	ChooseOperation\run	0	the operations whose TYPE is one everywhere, and a cast
+refused_choose_operation	refused_choose_operation.lm2	RefusedChooseOperation\run	refused:11	a choice by the TYPE of uint + long in a product for every platform
+refused_automatic_operation	refused_automatic_operation.lm2	RefusedAutomaticOperation\run	refused:11	an input of the automatic TYPE given uint + long
+dl_07_dyn_longer	dl_07_dyn_longer.lm2	DeclDynLonger\run	0	open Array declared from another
+dl_08_dyn_shorter	dl_08_dyn_shorter.lm2	DeclDynShorter\run	0	open Array declared from another
+dl_09_dyn_empty	dl_09_dyn_empty.lm2	DeclDynEmpty\run	0	open Array declared from another
+dl_10_2d_open_six	dl_10_2d_open_six.lm2	DeclTwoDOpenSix\run	0	two axes indexed
+dl_13_2d_flat_six	dl_13_2d_flat_six.lm2	DeclTwoDFlatSix\run	0	two axes indexed
+in_08_2d_flat_six	in_08_2d_flat_six.lm2	InTwoDFlatSix\run	0	two axes indexed
+in_15_open_2d_from_six	in_15_open_2d_from_six.lm2	InOpenSix\run	0	two axes indexed
+dl_12_2d_same	dl_12_2d_same.lm2	DeclTwoDSame\run	0	nested rows and a written list
+dl_17_dyn_assign_two	dl_17_dyn_assign_two.lm2	DeclDynAssignTwo\run	0	nested rows and a written list
+dl_18_dyn_assign_five	dl_18_dyn_assign_five.lm2	DeclDynAssignFive\run	0	nested rows and a written list
+in_07_2d_same	in_07_2d_same.lm2	InTwoDSame\run	0	nested rows and a written list
 sljit_int	sljit_int.lm2	SljitInt\run	0	SLJIT slice 1: a method over int from the graph of its L1, three answers (C, interpreter, SLJIT)
-

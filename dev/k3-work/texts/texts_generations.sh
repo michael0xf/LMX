@@ -14,6 +14,8 @@ MINE=dev/k3-work/texts
 TCC=${TCC:-$HOME/.local/opt/lmx-tcc-mac/bin/tcc}
 [ -n "$OUT" ] && [ -d lmx-dev/kernel-3 ] && [ -f "$SEED/lmx.c" ] && [ -x "$TCC" ] || { sed -n '7,8p' "$0"; exit 2; }
 [ -e "$OUT" ] && { echo "the out folder is there already: $OUT"; exit 2; }
+# the kernel of the checkout may have moved on while this build waited for its place: files laid over another kernel do not build
+git diff --quiet "$(cat "$MINE/BASE")" HEAD -- lmx-dev/kernel-3/kernel || { echo "the kernel of main is no longer that of $MINE/BASE: lay the files again"; exit 2; }
 mkdir -p "$OUT/sources" "$OUT/1" "$OUT/2" "$OUT/3" "$OUT/4" || exit 2
 OUT=$(cd "$OUT" && pwd)
 SHIM=$(pwd)/dev/k3-work/mac/mac_shim.h

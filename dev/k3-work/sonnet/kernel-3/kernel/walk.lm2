@@ -980,6 +980,11 @@ immutable:
                         pointee_fields :@KernelTypeFields (cast: (@KernelTypeFields) pointee\storage)
                         if: pointee_fields\family = Types\arena_to_ref_lmx\structure(arena)
                             return: (cast: (int) (Walk\state_layout_to_int\differs(state required (cast: (@KernelLmx) (pointee_fields\target)@)) = 0))
+                # every Structure is held by `@KernelLmx`, the TYPE of a Structure's header: the address of a Structure of the source, or a pointer to its Model, goes
+                # into that place whatever its fields. Another TYPE of the C layouts takes none of them
+                if: given\family = Types\arena_to_ref_lmx\pointer(arena) && Walk\state_model_to_ref_lmx\of_type(state from 0) != 0
+                    if: into = Walk\state_head_to_ref_lmx\pointed(state Names\arena_bytes_count\intern(arena "@KernelLmx" 10U))
+                        return: 1
                 if: Types\item_to_ref_lmx\numeric(into) != 0 && given\family = Types\arena_to_ref_lmx\characters(arena)
                     return: 0
                 # an Array is no primitive: an Array of the same elements goes into a place of an Array, the table is not asked
@@ -2611,11 +2616,18 @@ immutable:
                                     return: Walk\state_form_to_int\note(state "array_element")
                                 elements := elements + 1U
                 # an Array of Structures held by value is not written yet: its maker gives no instances of the Structure for the elements and the program ends at the declaration
-                if: structure_base != 0 && levels = 0U
+                # an Array of Structures held by value: its elements are instances made with it (LMX_semantics 12.1); a written list of them, and an open count, are not written yet
+                by_value :int (cast: (int) (structure_base != 0 && levels = 0U))
+                if: by_value != 0 && (elements != 0U || listed != 0)
                     LowerOut\text_to_int\release(element_text)
                     if: element_cells != 0
                         Memory\address\free(element_cells)
-                    return: Walk\state_form_to_int\note(state "an Array of Structures held by value")
+                    return: Walk\state_form_to_int\note(state "a written list of Structures held by value")
+                if: by_value != 0
+                    array_call := Walk\state_text_text_to_ref_lmx\library(state "Arrays" "structure_instances_axes_count_to_ref_lmx")
+                    if: array_call = 0
+                        LowerOut\text_to_int\release(element_text)
+                        return: Walk\state_form_to_int\note(state "array_library_array")
                 # the count of the instance: the elements written, or the product of the written extents where there is no initializer and every extent is known
                 count :size_t elements
                 size_t: product := 0U, unknown := 0U
@@ -2676,7 +2688,7 @@ immutable:
                     if: graph_written != 0
                         LowerOut\text_to_int\release(element_text)
                         return: graph_written
-                    if: LowerOut\text_word_to_int\add(text ", ") != 0 || LowerOut\text_number_to_int\write(text levels) != 0 || LowerOut\text_word_to_int\add(text "U, lm_a") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_word_to_int\add(text ", ") != 0 || LowerOut\text_number_to_int\write(text count) != 0 || LowerOut\text_word_to_int\add(text "U)\n") != 0
+                    if: LowerOut\text_word_to_int\add(text ", ") != 0 || (by_value = 0 && (LowerOut\text_number_to_int\write(text levels) != 0 || LowerOut\text_word_to_int\add(text "U, ") != 0)) || LowerOut\text_word_to_int\add(text "lm_a") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_word_to_int\add(text ", ") != 0 || LowerOut\text_number_to_int\write(text count) != 0 || LowerOut\text_word_to_int\add(text "U)\n") != 0
                         LowerOut\text_to_int\release(element_text)
                         return: 2
                 else:
@@ -3502,14 +3514,13 @@ immutable:
                                 return: 1
                             atom_at := atom_at + 1U
                     block_at := block_at + 1U
+                places_list :@PlaceList Walk\state_places_ensure\ensure(state holder)
+                if: places_list = 0
+                    return: 1
                 index :size_t 0U
-                while: index < (cast: (size_t) -1)
-                    state\want_name := 0
-                    state\want_on := 1
+                while: index < places_list\count
                     state\want_at := index
-                    total :size_t 0U
-                    Walk\state_container_cell_size_to_int\before(state holder 0 @total)
-                    state\want_on := 0
+                    Walk\state_places_restore\restore(state places_list index)
                     if: state\want_name = 0
                         break
                     # a name that is a system TYPE too cannot be told from the TYPE where the unit's text reads it: not written yet (html/LMX_grammar :146 refuses only what really prevents compilation)
@@ -7327,6 +7338,9 @@ immutable:
                     if: held_shape = 0 || length(held_shape) != 1U
                         return: Walk\state_form_to_int\note(state "square")
                     held_element :@KernelLmx (cast: (@KernelLmx) (held_fields\target)@)
+                    # an element held by value is read and written by its fields alone: its value as a whole, its address and a copy into it are not written yet
+                    if: held_element != 0 && Walk\arena_type_to_int\structure(arena held_element) != 0 && Walk\arena_type_to_int\pointer(arena held_element) = 0 && ((cast: (@KernelTypeFields) held_element\storage))\target != 0
+                        return: Walk\state_form_to_int\note(state "a whole element of an Array of Structures held by value")
                     held_pointer :@KernelLmx Builder\arena_type_count\pointers(arena held_element 1U 0)
                     if: held_pointer = 0
                         return: 2
@@ -7712,12 +7726,24 @@ immutable:
                     return: 2
                 state\callee := 0
                 base_word :@KernelLmx Walk\state_path_to_ref_lmx\pointer_word(state operands)
-                if: base_word != 0 && LowerOut\text_lmx_to_int\add(text base_word) != 0
-                    return: 2
-                if: base_word = 0
-                    base_written :int Walk\state_slot_text_to_int\node(state operands text)
-                    if: base_written != 0
-                        return: base_written
+                if: state\held_elements != 0
+                    state\held_elements := 0
+                    element_name :@KernelLmx Names\arena_slot\lookup(arena operands)
+                    index_body :@KernelLmx (cast: (@KernelLmx) operands@)
+                    if: LowerOut\text_word_to_int\add(text "((cast: (@@KernelLmx) ") != 0 || LowerOut\text_bytes_count_to_int\add(text (cast: (@char) element_name\storage) length(element_name) - 1U) != 0 || LowerOut\text_word_to_int\add(text "\\storage))[") != 0
+                        return: 2
+                    index_written :int Walk\state_slot_text_to_int\node(state (cast: (@@) index_body\storage) text)
+                    if: index_written != 0
+                        return: index_written
+                    if: LowerOut\text_char_to_int\put(text ']') != 0
+                        return: 2
+                else:
+                    if: base_word != 0 && LowerOut\text_lmx_to_int\add(text base_word) != 0
+                        return: 2
+                    if: base_word = 0
+                        base_written :int Walk\state_slot_text_to_int\node(state operands text)
+                        if: base_written != 0
+                            return: base_written
                 if: LowerOut\text_word_to_int\add(text ", ") != 0 || LowerOut\text_number_to_int\write(text number) != 0 || LowerOut\text_word_to_int\add(text "U, ") != 0
                     return: 2
                 kept_callee_of :@KernelLmx state\bind_callee
@@ -8710,14 +8736,19 @@ immutable:
                             return: pointed_field()
                     # `xs[k]\field` of an Array of pointers to a Structure of the source reads through the address the element holds
                     indexed_word :@KernelLmx Names\arena_slot\lookup(arena operands)
-                    if: base_name = 0 && indexed_word != 0 && (Printer\arena_place\field(arena operands) = Printer\field\frame || Printer\arena_place\field(arena operands) = Printer\field\square) && length(indexed_word) > 1U && ((cast: (@char) indexed_word\storage))[length(indexed_word) - 1U] = '['
+                    if: indexed_word != 0 && (Printer\arena_place\field(arena operands) = Printer\field\frame || Printer\arena_place\field(arena operands) = Printer\field\square) && length(indexed_word) > 1U && ((cast: (@char) indexed_word\storage))[length(indexed_word) - 1U] = '['
                         state\wanted := Names\arena_bytes_count\intern(arena (cast: (@char) indexed_word\storage) length(indexed_word) - 1U)
                         state\found := 0
                         if: state\wanted != 0 && Walk\state_to_int\find(state) = 1 && state\found != 0 && Walk\arena_type_to_int\array(arena state\found) != 0
                             array_fields :@KernelTypeFields (cast: (@KernelTypeFields) state\found\storage)
-                            element_model :@KernelLmx Walk\state_model_to_ref_lmx\of_type(state (cast: (@KernelLmx) (array_fields\target)@) 0)
+                            element_type :@KernelLmx (cast: (@KernelLmx) (array_fields\target)@)
+                            element_model :@KernelLmx Walk\state_model_to_ref_lmx\of_type(state element_type 0)
+                            if: element_model = 0 && element_type != 0 && Walk\arena_type_to_int\structure(arena element_type) != 0 && Walk\arena_type_to_int\pointer(arena element_type) = 0
+                                element_fields :@KernelTypeFields (cast: (@KernelTypeFields) element_type\storage)
+                                element_model := (cast: (@KernelLmx) (element_fields\target)@)
                             if: element_model != 0
                                 state\path_owner := element_model
+                                state\held_elements := 1
                                 return: pointed_field()
                 if: state\flat != 0 && Walk\state_slot_part_to_ref_ref\call_part(state operands + (length(holder) - 1U)) != 0
                     return: Walk\state_slot_text_to_int\called(state slot text)

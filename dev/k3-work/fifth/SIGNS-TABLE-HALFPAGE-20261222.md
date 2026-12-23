@@ -98,3 +98,11 @@ is not dropped. Opus had answered «yes» to the root slot; fable_pc's «no» is
   their graph; a binary without a text keeps the first gap.
 - **Cost, `data_rows`:** C 716540 → 776708 bytes (+8%), TinyCC 22 → 23 ms, the part's class 693 lines: 673 commands, 669 of them empty slots.
 **So before the table:** the 3 are mended in the imprint (every product will carry the part); the gap of a field read through an address is mended or told at build.
+
+## The three «not made»: one cause, a second one beside the closure rule (fifth)
+
+`holder_field`, `pointer_field`, `pointer_field_zero`: a graph place `:@Model` has a TYPE whose target is the Structure `Model` itself. The class fills its TYPE
+descriptions first (`held[i] := intern(… target …)`), before any Structure is made, and can name as a target only a system TYPE or a description already held. The writer
+failed in its last step and said «memory is short»; it now says the reason (refusal `target`), and the tool prints it. To write it, the class must have the target Structure
+before that TYPE: (a) `GraphPut` makes the empty shells of the target Structures first, then fills the TYPEs, then puts the cells into them; (b) the TYPE of such a record
+is made by a command after the Structure and set on the record. Not covered by the closure rule, which chooses the part; this is the writer of its class.

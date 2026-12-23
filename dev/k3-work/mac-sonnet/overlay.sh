@@ -12,7 +12,7 @@ for f in "$R"/tools/*; do [ "${f##*/}" = lmx_dev ] || ln -s "$f" "$O/tools/"; do
 for f in "$R"/tools/lmx_dev/*; do ln -s "$f" "$O/tools/lmx_dev/"; done
 for n in catalogue graph_tools server; do ln -sfn "$M/tools/lmx_dev/$n.py" "$O/tools/lmx_dev/$n.py"; done
 for f in "$R"/lmx-dev/kernel-3/kernel/*.lm2; do ln -s "$f" "$O/lmx-dev/kernel-3/kernel/"; done
-ln -sfn "$M/kernel-3/kernel/unit.lm2" "$O/lmx-dev/kernel-3/kernel/unit.lm2"
+for f in "$M"/kernel-3/kernel/*.lm2; do [ ! -e "$f" ] || ln -sfn "$f" "$O/lmx-dev/kernel-3/kernel/${f##*/}"; done
 ln -s "$R/lmx-dev/kernel-3/recipe.lm2" "$R/lmx-dev/kernel-3/tool-program.lm2" "$O/lmx-dev/kernel-3/"
 ln -s "$R/lmx-dev/kernel-3/tests/catalogue_rows.lm2" "$O/lmx-dev/kernel-3/tests/"
 # a real file: a scope of catalogue_build must lie inside the root it is asked in

@@ -13,6 +13,8 @@ SHIM=$(pwd)/dev/k3-work/mac/mac_shim.h
 mkdir -p "$OUT/sources" "$OUT/main" "$OUT/1" "$OUT/2" "$OUT/3" "$OUT/4" "$OUT/same-main" "$OUT/same-mine" "$OUT/check" || exit 2
 OUT=$(cd "$OUT" && pwd)
 cp -R lmx-dev/kernel-3/. "$OUT/main/" && cp -R lmx-dev/kernel-3/. "$OUT/sources/" || exit 2
+# OVER=<a folder like kernel-3>: files of another share this one is to stand on, laid before mine
+[ -z "${OVER:-}" ] || cp -R "$OVER/." "$OUT/sources/" || exit 2
 [ ! -d "$M/kernel-3" ] || cp -R "$M/kernel-3/." "$OUT/sources/" || exit 2
 
 build() {  # <the C> <the binary>

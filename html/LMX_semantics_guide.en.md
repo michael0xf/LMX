@@ -663,7 +663,7 @@ sumPtr(b := 3, a := 2)
 SumContext\sum(rhs := 3, lhs := 2)
 ```
 
-Both calls return 5. Through sumPtr, public name b selects the second position, rhs, and a selects the first, lhs. Right-hand sides are evaluated once each in source order: first for b, then for a. This matters when computations with side effects replace the numbers. This name mapping does not rename sum itself or make lhs and rhs additional names for calls through sumPtr.
+Both calls return 5. Through sumPtr, public name b selects the second position, rhs, and a selects the first, lhs. Each right-hand side is evaluated once; the order between them is not defined, as in C. This name mapping does not rename sum itself or make lhs and rhs additional names for calls through sumPtr.
 
 Order is significant even when names match:
 

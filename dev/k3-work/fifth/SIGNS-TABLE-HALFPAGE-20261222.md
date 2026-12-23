@@ -132,3 +132,12 @@ the graph it is about to build. Source held: `probe/operations-table-20261223.lm
 - **D, to be decided:** the graph must exist before the text is read, as the page's «the part, then the text»: (1) every product carries its part, `imprint:` in the recipe or
   not; (2) `main` builds the part first and declares the graph pointer it then hands to `start`, as R0 declares its own; a child keeps passing its copy as an input. Without
   (1) and (2) the table stays built by calls.
+
+## The table stands for the main Thread; the children wait on GraphTransfer (fifth, 23 Dec, ~03:50)
+
+main 4b944d58a, NOT to merge. By translation: 23 of 24 cases (rows as data, explicit rows to the Reader, both services' children given a copy). fable_pc's rulings: a direct
+Reader call in a Thread not given the rows aborts rightly (`tests/parser_service` changes, not the kernel); the copy of the rows made by `Operations` leaves, the general copy
+is used. That one cannot: `graph_transfer.lm2` `context_value` copies `parent(old)` and with it every Structure above, and `context_source find` scans all pairs; a
+two-row group did not finish in 120 s (run). Filed to Opus: a copy of a branch cut at its root.
+**graph_part's copier and GraphTransfer** (fable_pc's line 6): the closure copier takes one arena and tells a Structure by that arena's TYPE, so called across arenas it
+copies nothing; GraphTransfer takes two arenas. One of the two being the other with one arena is a later step.

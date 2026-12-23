@@ -5,7 +5,7 @@ UnsureSource:
         throws: Lost
         throw: Lost()
 
-RefusedThrowsExpression:
+RefusedThrowsUnsure:
     import: @layout
     return: int
     run:

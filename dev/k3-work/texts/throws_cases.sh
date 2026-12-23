@@ -10,7 +10,9 @@ for f in $T/*throw*.lm2 $T/*catch*.lm2 dev/k3-work/texts/kernel-3/tests/*throws*
     # where cases are named, only their files go into the folder: two tests may bear one name of a Structure
     [ $# -lt 2 ] || case " $* " in *" $b "*) ;; *) continue;; esac
     cp "$f" "$F/sources/tests/"; m=$(cat dev/k3-work/mac-haiku/ACCEPTANCE-ROWS-throws*.tsv tools/lmx_dev/acceptance_cases.tsv 2>/dev/null | awk -F'\t' -v b="$b" '$1==b{sub(/\\run$/,"",$3); print $3; exit}'); [ -n "$m" ] || m=$(awk '/^[A-Z][A-Za-z0-9]*:/{n=$1} /^    run:/{m=n} END{sub(/:/,"",m); print m}' "$f")
-    case $b in refused_throws_expression) e=refused:15;; refused_*) e=refused:11;; *) e=0;; esac
+    case $b in refused_throws_unsure) e=refused:15;; refused_*) e=refused:11;; *) e=0;; esac
+    # the row of the test decides where it has one
+    r=$(cat dev/k3-work/mac-haiku/ACCEPTANCE-ROWS-throws*.tsv 2>/dev/null | awk -F'\t' -v b="$b" '$1==b{print $4; exit}'); [ -z "$r" ] || e=$r
     printf '%s\t%s.lm2\t%s\\run\t%s\tthrows\n' "$b" "$b" "$m" "$e" >> "$F/table.tsv"; N="$N $b"
 done
 J=${JOBS:-4}; shift; [ $# -eq 0 ] || N="$*"

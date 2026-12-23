@@ -1,8 +1,11 @@
 #!/bin/sh
 # accept_parts.sh NAME [PARTS=4]: the whole acceptance on the build build/texts/NAME in parts that run at the same time, each with 2 places of its own
 # asked of window.py (a part waits for its places, so the machine is never given more than its 8). Every case of the table is in exactly one part.
-cd "$(git rev-parse --show-toplevel)" || exit 2; B=$PWD/build/texts; N=${1:?}; P=${2:-4}; T=tools/lmx_dev/acceptance_cases.tsv
+cd "$(git rev-parse --show-toplevel)" || exit 2; B=$PWD/build/texts; N=${1:?}; P=${2:-4}; T=$B/$N.table.tsv
+# the table of main, with my rows in place of those of the same name and after them the new ones
+awk -F'\t' 'NR==FNR{if($0 !~ /^#/ && NF){r[$1]=$0; k[++n]=$1} next} /^#/{print; next} ($1 in r){print r[$1]; d[$1]=1; next} {print} END{for(i=1;i<=n;i++) if(!(k[i] in d)) print r[k[i]]}' dev/k3-work/texts/ACCEPTANCE-ROWS.tsv tools/lmx_dev/acceptance_cases.tsv > "$T"
 [ -x "$B/$N/gen/3/lmx" ] || { echo "no build $N"; exit 2; }
+while python3 dev/k3-work/texts/window/window.py list | grep 'texts: acceptance of' | grep -qv "of $N,"; do sleep 10; done
 i=0
 while [ $i -lt $P ]; do
     O="$B/$N.part$i"; rm -rf "${B:?}/${N:?}.part$i" "${B:?}/${N:?}.part$i.work"

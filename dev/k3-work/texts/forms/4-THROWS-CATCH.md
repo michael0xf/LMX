@@ -105,3 +105,7 @@ a place the failure gives no value to («`required` and actual use determine the
 `lm_v1 :T read(@lm_c)` and its questions, and `lm_v1` stands in its place; calls inside its arguments go out before it. This covers every operand that is always computed: the right side of `:=`, of a declaration and of `return:`, an argument, the condition of an `if:`.
 Still 15 after it: the right side of `&&` and `||`, an arm of a `?:` inside a larger expression (each needs an `if` around the call), and the condition of a `while:` (it is computed again on every round).
 The tests of both slices: `4-THROWS-VALUES-TESTS.md`.
+
+**Slice 4 as written** (23 December): the statement is written as before; only where a call that can fail is met inside a larger expression, what was written is taken back, the call goes out (`Walk\state_root_slot_unsure_indent_text_to_int\taken_out`, those of its arguments first) and the statement is written again with `lm_v<n>` in its place. A program without such a call costs nothing.
+`refused_throws_expression` of main (`return: 1 + Failing\fail()`, neither caught nor declared) is refused with 11 now, by his sentence S:1673, and no longer with 15: the row changes. The interpreter needed nothing: its flow leaves an expression by itself.
+Known gap of the interpreter, not of the failures: two places of one name in sibling blocks of one method («a second place of one name in one method is not interpreted yet»); native code takes them.

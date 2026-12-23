@@ -913,6 +913,11 @@ immutable:
             fault_holder :@KernelLmx, fault_answer :int
             # the serial of the locals lm_q<serial>_<n> that take the values of the failures of that call, 0 where none was made, and how deep the search for the TYPE of a value has gone
             fault_serial :size_t, fault_depth :int
+            # 1 where the statement just refused has a call that can fail inside a larger expression: it is written again, with the call in a statement of its own before it; the calls taken out so, each the cell
+            # it stood in and the number of the local lm_v<n> that holds its value, and the number given last
+            fault_inner :int
+            held_slots :@@, held_serials :@size_t
+            held_count :size_t, held_room :size_t, held_serial :size_t
             # whether the input found by want_at stands under `required:` (want_required), and while a modifier block is being read, whether it is the one (mod_required)
             want_required :int, mod_required :int
             # the same for a `const:` block: the input is a constant, which is its own number (html LMX_semantics, const)

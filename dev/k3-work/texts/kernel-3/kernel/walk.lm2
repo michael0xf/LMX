@@ -65,6 +65,8 @@ immutable:
                 Memory\address\free(state\tests)
                 Memory\address\free(state\entries)
                 Memory\address\free(state\reach)
+                Memory\address\free(state\held_slots)
+                Memory\address\free(state\held_serials)
                 Memory\address\free(state\reach_table)
                 Memory\address\free(state\signs)
                 # the cells stand in blocks: the first of 512, then each of the size of all before it (state_size_to_int grown)
@@ -4041,8 +4043,42 @@ immutable:
                         return: made
                     child := child + 1U
                 return: 0
-            # a statement at `indent`
+            # a statement at `indent`. Where a call that can fail stands inside a larger expression of it, what was written is taken back and the statement is written again after that call (fault_inner)
             statement:
+                state\fault_inner := 0
+                from :size_t text\used
+                heads_used :size_t 0U
+                if: state\heads != 0
+                    heads_used := state\heads\used
+                serial :size_t state\array_serial
+                held :size_t state\held_count
+                list :@KernelLmx state\list
+                index :size_t state\index
+                outcome :int Walk\state_slot_indent_text_to_int\statement_once(state slot indent text)
+                if: outcome = 0 || state\fault_inner = 0
+                    return: outcome
+                text\used := from
+                if: state\heads != 0
+                    state\heads\used := heads_used
+                state\array_serial := serial
+                state\list := list
+                state\index := index
+                state\form := 0
+                state\ruled := 0
+                state\top := 0U
+                state\fault_callee := 0
+                state\fault_value := 0
+                state\fault_serial := 0U
+                outcome := Walk\state_root_slot_unsure_indent_text_to_int\statement_calls(state := state, root := 0, slot := slot, unsure := 0, indent := indent, text := text)
+                state\fault_callee := 0
+                state\fault_value := 0
+                state\fault_serial := 0U
+                if: outcome = 0
+                    outcome := Walk\state_slot_indent_text_to_int\statement_once(state slot indent text)
+                state\held_count := held
+                state\fault_inner := 0
+                return: outcome
+            statement_once:
                 arena :@KernelArena state\arena
                 state\statement_cell := slot
                 if: Walk\state_slot_to_int\disabled(state slot) != 0
@@ -9020,6 +9056,14 @@ immutable:
                 return: node()
             # a node of the expression, written
             node:
+                # a call that was taken out before the statement: its value is held in a local
+                taken :size_t 0U
+                while: taken < state\held_count
+                    if: state\held_slots[taken] = (cast: (@) slot)
+                        if: LowerOut\text_word_to_int\add(text "lm_v") != 0 || LowerOut\text_number_to_int\write(text state\held_serials[taken]) != 0
+                            return: 2
+                        return: 0
+                    taken := taken + 1U
                 arena :@KernelArena state\arena
                 field :int Printer\arena_place\field(arena slot)
                 if: field = Printer\field\literal || field = Printer\field\record
@@ -11758,6 +11802,147 @@ immutable:
                 Walk\state_values_to_int\release(state @values)
                 return: outcome
         ---
+        state_slot_serial_to_int:
+            state :@WalkState
+            slot :@@
+            serial :size_t
+            return: int
+            # the call at slot was taken out into the local lm_v<serial>. 0, or 2 where memory is short
+            hold:
+                if: state\held_count = state\held_room
+                    wider :size_t state\held_room * 2U + 8U
+                    slots :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+                    serials :@size_t (cast: (@size_t) Memory\count_size\allocate(wider sizeof(size_t)))
+                    if: slots = 0 || serials = 0
+                        Memory\address\free(slots)
+                        Memory\address\free(serials)
+                        return: 2
+                    at :size_t 0U
+                    while: at < state\held_count
+                        slots[at] := state\held_slots[at]
+                        serials[at] := state\held_serials[at]
+                        at := at + 1U
+                    Memory\address\free(state\held_slots)
+                    Memory\address\free(state\held_serials)
+                    state\held_slots := slots
+                    state\held_serials := serials
+                    state\held_room := wider
+                state\held_slots[state\held_count] := (cast: (@) slot)
+                state\held_serials[state\held_count] := serial
+                state\held_count := state\held_count + 1U
+                return: 0
+        ---
+        state_root_slot_unsure_indent_text_to_int:
+            state :@WalkState
+            root :@@
+            slot :@@
+            unsure :int
+            indent :size_t
+            text :@LowerText
+            return: int
+            # THE CALLS THAT CAN FAIL INSIDE THE EXPRESSION AT SLOT, each written into a statement of its own before the one that holds it, those of its arguments first: a call that fails «does not return its
+            # ordinary result» (html LMX_semantics, 10.3.2), so nothing after it may be computed with it. C gives the operands no order and the language asks for none beyond C (the author, 20 December), so a
+            # call may go before the others. unsure is 1 where C may leave the expression uncomputed: a call there is not written yet. root is the value of the statement: a call that is the whole of it stays
+            taken_out:
+                arena :@KernelArena state\arena
+                field :int Printer\arena_place\field(arena slot)
+                if: field != Printer\field\frame && field != Printer\field\group && field != Printer\field\square
+                    return: 0
+                name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: field = Printer\field\frame && name != 0 && Walk\lmx_text_to_int\among(name "sizeof type length sys.alignof satisfies") != 0
+                    return: 0
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                cells :@@ (cast: (@@) holder\storage)
+                is_path :int 0
+                shorts :int 0
+                chooses :int 0
+                if: field = Printer\field\frame && name != 0
+                    is_path := Printer\arena_name_word\equals(arena name "\\")
+                    shorts := (cast: (int) (Printer\arena_name_word\equals(arena name "&&") != 0 || Printer\arena_name_word\equals(arena name "||") != 0))
+                    chooses := Printer\arena_name_word\equals(arena name "?:")
+                called_name :@KernelLmx name
+                at :size_t 0U
+                while: at < length(holder)
+                    later :int unsure
+                    if: (shorts != 0 || chooses != 0) && at != 0U
+                        later := 1
+                    outcome :int 0
+                    if: is_path != 0 && at + 1U = length(holder)
+                        # the last step of a path is the call itself: what stands in it are its arguments
+                        called_name := Names\arena_slot\lookup(arena cells + at)
+                        if: Printer\arena_place\field(arena cells + at) = Printer\field\frame
+                            step :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+                            given :@@ (cast: (@@) step\storage)
+                            i :size_t 0U
+                            while: i < length(step) && outcome = 0
+                                outcome := Walk\state_root_slot_unsure_indent_text_to_int\taken_out(state root given + i later indent text)
+                                i := i + 1U
+                    else:
+                        outcome := Walk\state_root_slot_unsure_indent_text_to_int\taken_out(state root cells + at later indent text)
+                    if: outcome != 0
+                        return: outcome
+                    at := at + 1U
+                if: field != Printer\field\frame || name = 0 || (is_path = 0 && Operations\list_name_to_ref_sign\row(state\ops name) != 0)
+                    return: 0
+                callee :@KernelLmx 0
+                type :@KernelLmx Walk\state_slot_method_to_ref_lmx\asked(state slot @callee)
+                if: callee = 0 || Names\arena_address\lookup(arena (cast: (@) callee)) != called_name || Walk\state_holder_to_int_faults\declares(state callee) = 0
+                    return: 0
+                if: root != 0 && Walk\state_value_call_to_int\whole(state root slot) != 0
+                    return: 0
+                if: unsure != 0
+                    state\wanted := called_name
+                    return: Walk\state_form_to_int\note(state "throws expression (a call that can fail where the expression may leave it uncomputed)")
+                from :size_t text\used
+                if: LowerOut\text_count_to_int\spaces(text indent) != 0
+                    return: 2
+                value_from :size_t text\used
+                state\fault_callee := 0
+                state\fault_serial := 0U
+                state\fault_value := slot
+                written_call :int Walk\state_slot_indent_text_to_int\expression(state slot indent text)
+                if: written_call = 0 && LowerOut\text_char_to_int\put(text '\n') != 0
+                    written_call := 2
+                if: written_call = 0
+                    written_call := Walk\state_from_value_type_indent_text_to_int\asked(state from value_from type indent text)
+                if: written_call != 0
+                    return: written_call
+                # what follows the questions is the statement that stood there, the name of the local alone: it goes
+                digits :size_t 1U
+                rest :size_t state\held_serial
+                while: rest > 9U
+                    rest := rest / 10U
+                    digits := digits + 1U
+                text\used := text\used - (indent + 5U + digits)
+                return: Walk\state_slot_serial_to_int\hold(state slot state\held_serial)
+            # the same for the statement at slot: its value, the place it goes into, the condition of an `if:`
+            statement_calls:
+                arena :@KernelArena state\arena
+                field :int Printer\arena_place\field(arena slot)
+                if: field != Printer\field\frame && field != Printer\field\declaration
+                    return: 0
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                cells :@@ (cast: (@@) holder\storage)
+                if: field = Printer\field\declaration
+                    if: length(holder) < 3U
+                        return: 0
+                    return: Walk\state_root_slot_unsure_indent_text_to_int\taken_out(state cells + 2U cells + 2U 0 indent text)
+                name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                said :int Builder\arena_word_to_int\statement(arena name)
+                if: said = Builder\cells\word_if && length(holder) != 0U
+                    return: Walk\state_root_slot_unsure_indent_text_to_int\taken_out(state 0 cells 0 indent text)
+                if: said = Builder\cells\word_return && length(holder) = 1U
+                    return: Walk\state_root_slot_unsure_indent_text_to_int\taken_out(state cells cells 0 indent text)
+                if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(holder) = 2U
+                    target :int Walk\state_root_slot_unsure_indent_text_to_int\taken_out(state 0 cells 0 indent text)
+                    if: target != 0
+                        return: target
+                    return: Walk\state_root_slot_unsure_indent_text_to_int\taken_out(state cells + 1U cells + 1U 0 indent text)
+                if: said != 0
+                    state\wanted := name
+                    return: Walk\state_form_to_int\note(state "throws expression (a call that can fail in the condition of a loop)")
+                return: Walk\state_root_slot_unsure_indent_text_to_int\taken_out(state slot slot 0 indent text)
+        ---
         state_slot_passed_text_to_int:
             state :@WalkState
             slot :@@
@@ -11779,6 +11964,7 @@ immutable:
                 if: slot = 0
                     return: Walk\state_form_to_int\note(state "throws entry (a method that declares failures as an entry of the unit)")
                 if: state\fault_value = 0 || Walk\state_value_call_to_int\whole(state state\fault_value slot) = 0
+                    state\fault_inner := 1
                     return: Walk\state_form_to_int\note(state "throws expression (a call that can fail inside a larger expression)")
                 if: state\fault_callee != 0 && state\fault_callee != callee
                     return: Walk\state_form_to_int\note(state "throws expression (two calls that can fail in one value)")
@@ -11858,6 +12044,7 @@ immutable:
                         return: Walk\state_form_to_int\note(state "throws expression (a value whose TYPE is not told)")
                     state\array_serial := state\array_serial + 1U
                     serial := state\array_serial
+                    state\held_serial := serial
                     if: LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_word_to_int\add(text "lm_v") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_word_to_int\add(text " :") != 0
                         return: 2
                     if: Walk\state_model_text_to_int\spelled(state type text) != 0 || LowerOut\text_char_to_int\put(text ' ') != 0

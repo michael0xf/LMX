@@ -201,3 +201,28 @@ mac-numbers', not coder's, so «coder's slice 1» above reads «mac-numbers' ste
 nested Structure, and how a library names its C files. `decimal` through the interpreter is a case of the two
 slices in hand (sizes in the TYPE's description, mac-sonnet; the native call, mac and fifth): mac-numbers writes
 the row, red with its reason until both are in. mac has the shape «a `decimal` by value» from me.
+
+## How the C of a library reaches a product (23 Dec, late; on coder's question; turned by Opus's build)
+
+**First: one unit, by `include:`.** The module includes one C file of the library, and that file brings the
+library's C in; no step is added to the build. SLJIT is taken so. For `decimal` it goes after all (Opus, built and
+run by our TinyCC, `0.10 + 0.20` is `0.30`; not mine): `decContext.c` and `decQuad.c` stand in one unit with one
+small C file beside them, which lifts the guard `DECNUMBERLOC` between the two and renames the one struct typedef,
+`bcdnum`, for the second. So the module writes one `include:`, and a program's recipe and a test name nothing.
+coder has it.
+
+**Where a library cannot be one unit: the recipe of its folder (D). Not built until there is such a library.**
+No new form and no word in the language. The recipe is «the input file of the build tool», and its `targets` rows
+already say, for each platform branch, what a C compiler needs beside the product's C: `switches`, `libraries`,
+`sources` (`lmx-dev/kernel-3/recipe.lm2`; `tools/lmx_dev/target_row.sh` reads `<row>.sources=`). So:
+- a folder of sources may hold a recipe of its own, with `targets` rows only, its rows naming the C files from the
+  folder of the libraries;
+- its rows are joined to the product's rows when the product holds a method of a module of that folder: row by
+  row by the branch's name, a library's `default` where it has no row for the branch; `sources`, `switches` and
+  `libraries` appended, each once;
+- the module's text is unchanged.
+Not taken: a Structure with a special name inside the module that the translator would look for (a name searched
+by the tool is a rule for one case), and a new word beside `include:`.
+
+My answer 3 above («the library's own module names them, beside its door») is met by the first way: the door is
+the one `include:`.

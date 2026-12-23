@@ -35,7 +35,7 @@ TCC_SHA256=fb07d3c3d5d2ee7fbc5821dbe870c7651aea8f41dc38c089c5dcbb266f62ba89
 TCC_LIBDIR=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc
 ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
 ATOMIC_SHA256=d4a3c900a38ad280bb34003fbf8326fff53229d4bc4fc368bd48783b74680a36
-RUN_BOUND="${LMX_GENERATIONS_BOUND:-1800}"
+RUN_BOUND="${LMX_GENERATIONS_BOUND:-300}"
 
 # git of the checkout: the VM's own, or Windows' for a checkout of its disk. A tree with no .git, or a run folder (.k3-work), has
 # none to ask: git.exe on a \\wsl.localhost path of such a tree can hang for minutes. Each call of it is bounded.

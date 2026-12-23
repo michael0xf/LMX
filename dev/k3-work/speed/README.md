@@ -69,6 +69,12 @@ pass so prepared. **Where the small program's time is now** (data_rows, short wa
 `lmx.lmx` into the graph, **72 %** (Reader 58 %, Builder 13 %); `continued` 7 %; compile 12 %. By self time, names by
 address lead (15.6 % `name_index_address_find`).
 
+**The program file is read once** (Astra's finding 1; `tool.lm2`): the sources are read, the root's length is the boundary,
+then the program's file continues the root; the head of the C comes from that length, no second parse or print. Generations
+equal (product 1 = product 2); places_graph and data_rows open `program.lm2` once by both ways, and the head's length is that
+of `lmx.lmx`; both ways equal on 5 cases. Astra's replace/delete variants not run: with one open they cannot differ.
+Keep in this folder only files with something of mine pending: layout.lm2 and unit.lm2 had gone stale here and were removed.
+
 ## Measured (23 December, tool of a707d4970, load 12-13: shares, not quiet times)
 
 `measure.sh` + `counts.sh` + helper's `instrument_edges.py`; every sampled, counted and edged product equals the plain one.

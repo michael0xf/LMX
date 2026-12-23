@@ -136,3 +136,17 @@ zero and an arm64 answers 0. The cases that compare C, the interpreter and SLJIT
 decided. And two facts that are not SLJIT's but came out with it: plain `char` has the sign of the machine (signed
 on x86 and Apple's arm64, unsigned on Linux ARM, so on Android), and `long` is 4 bytes on Windows; the kernel has
 154 comparisons `<`, `>` of a `char`. Which of them may see a byte above 127 is a list to make.
+
+## The table's size, measured, and what is cut (23 Dec; mac's measure, `dev/k3-work/mac/native-measure/`; not mine)
+
+A constant table of {entry, thunk} for every method adds 192 688 bytes to any product on the Mac, 13.6 % of
+1 421 728: 1967 rows, **830 distinct C signatures**; the thunks are about 161 KB of it, the rows about 31 KB.
+- **The rows stay for every method (D).** «Rows only for what interpreted code can reach» has no fact to stand on:
+  a command of an agent may name any method, and that door is in every application.
+- **The thunks are cut:** 830 signatures are distinct mostly by the TYPE a pointer points to, and a thunk does not
+  need that. One thunk for each MACHINE SHAPE of a signature: every pointer TYPE is one class, every other TYPE its
+  own C name. The count of shapes is taken before anything is written; tens are expected. A call of a function
+  through a pointer of another pointee TYPE rests on the platforms' ABIs and not on C99: said in the slice's text
+  and proved by cases on each system.
+- A row then holds the entry and the number of its shape.
+- Later, where SLJIT is in the kernel, a thunk can be made at need and the constant ones leave. Not now.

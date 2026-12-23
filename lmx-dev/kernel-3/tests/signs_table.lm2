@@ -1,0 +1,88 @@
+include: "<stddef.h>"
+
+# The table of the signs, asked sign by sign as every reading asks it (Operations row): what each answered while the table stood as calls with texts, so that the table as
+# rows of data answers the same. A row: the sign, its uses, its priority, its direction (1: rightward), the threshold of its prefix use. Exit 0, or 1 with the signs said
+SignsTable:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 2
+        count :size_t 0U
+        signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @count)
+        if: signs = 0
+            return: 3
+        list :@OperationList Operations\arena_signs_count_to_ref_list\open(arena signs count)
+        if: list = 0
+            return: 3
+        failed :int 0
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list ":=" 1 10 1 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list ".:" 1 10 1 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "+=" 1 10 1 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "-=" 1 10 1 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "*=" 1 10 1 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "/=" 1 10 1 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "%=" 1 10 1 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "<<=" 1 10 1 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list ">>=" 1 10 1 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "&=" 1 10 1 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "|=" 1 10 1 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "^=" 1 10 1 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "**=" 1 10 1 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "::" 1 10 1 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "?:" 1 15 1 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list ":" 0 15 0 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "||" 1 20 0 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "&&" 1 30 0 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "|" 1 40 0 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "^" 1 50 0 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "&" 1 60 0 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "=" 1 70 0 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "!=" 1 70 0 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "<" 1 80 0 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "<=" 1 80 0 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list ">" 1 80 0 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list ">=" 1 80 0 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "<<" 1 90 0 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list ">>" 1 90 0 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "->" 1 100 0 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "+" 3 100 0 130)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "-" 3 100 0 130)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "*" 1 110 0 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "/" 1 110 0 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "%" 1 110 0 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "**" 1 131 1 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "~" 2 0 0 130)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "!" 2 0 0 140)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "@" 6 155 0 160)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "\\" 3 150 0 140)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "++" 6 150 0 140)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "--" 6 150 0 140)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "[*]" 1 110 0 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "[/]" 1 110 0 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "[%]" 1 110 0 0)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "[+]" 3 100 0 130)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "[-]" 3 100 0 130)
+        failed := failed + SignsTable\list_text_uses_priority_rightward_threshold_to_int\asked(list "[**]" 1 131 1 0)
+        if: count != 48U
+            Platform\text_code\line("signs in the table:" (cast: (int) count))
+            failed := failed + 1
+        Platform\text_code\line("signs table: failed " failed)
+        if: failed != 0
+            return: 1
+        return: 0
+    ---
+    list_text_uses_priority_rightward_threshold_to_int:
+        list :@OperationList
+        text :@char
+        int: uses priority rightward threshold
+        return: int
+        asked:
+            name :@KernelLmx Names\arena_bytes_count\intern(list\arena text Memory\text\measure(text))
+            row :@ExpressionSign Operations\list_name_to_ref_sign\row(list name)
+            if: row != 0 && row\uses = uses && row\priority = priority && row\rightward = rightward && row\threshold = threshold
+                return: 0
+            Platform\text\line("this sign answers otherwise:")
+            Platform\text\line(text)
+            return: 1

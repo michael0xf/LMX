@@ -601,9 +601,13 @@ immutable:
                 Memory\address\free(lengths)
                 Memory\address\free(way)
                 if: made = 0
+                    Platform\text\line("tool: the imprint: the part of the graph is not made: a read's path does not stand in the graph, or memory is short")
                     return: 1
                 refused :@ 0
-                if: GraphTool\arena_structure_name_bound_out_refused_counts_first\write(arena made "Imprint" 1000U out @refused 0 0) != 0
+                written :int GraphTool\arena_structure_name_bound_out_refused_counts_first\write(arena made "Imprint" 1000U out @refused 0 0)
+                if: written != 0
+                    Platform\text\line("tool: the imprint: the class of the part is not written:")
+                    Platform\text\line(GraphTool\refusal_to_ref_char\word(written))
                     return: 1
                 return: 0
         ---

@@ -26,6 +26,11 @@ LossesTypeGroups:
         noted:
             total := 2
     ---
+    # a group named by a TYPE word whose only method holds a call alone: no word of a statement stands anywhere in it
+    int:
+        say:
+            Platform\text\line("said")
+    ---
     return: int
     run:
         if: size_t\once() != 7U
@@ -33,5 +38,6 @@ LossesTypeGroups:
         if: ulong\twice() != 14UL
             return: 2
         ushort\set()
+        int\say()
         Platform\text\line("type groups: PASS")
         return: 0

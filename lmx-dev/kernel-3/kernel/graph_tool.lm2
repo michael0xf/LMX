@@ -24,6 +24,7 @@ immutable:
             pointer :int 7
             value :int 8
             wide :int 9
+            target :int 10
         ---
         refusal_to_ref_char:
             refusal :int
@@ -46,6 +47,8 @@ immutable:
                     return: "a record of a TYPE the tool does not write"
                 if: refusal = GraphTool\refusal\wide
                     return: "a record that holds other bytes than its TYPE says"
+                if: refusal = GraphTool\refusal\target
+                    return: "a TYPE points at a Structure of the graph (`:@Model`), which the class cannot name yet: it makes its TYPEs before any Structure"
                 return: "memory is short"
             ---
         table_room:
@@ -588,6 +591,21 @@ immutable:
                     i := i + 1U
                 return: 1
             ---
+        # 1 where a description the class holds points at what is no TYPE: a Structure of the graph
+        state_types:
+            state :@GraphToolState
+            return: int
+            pointed:
+                i :size_t 0U
+                while: i < state\held\met_count
+                    type :@KernelLmx (cast: (@KernelLmx) state\held\met[i])
+                    fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                    target :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+                    if: target != 0 && GraphTool\arena_item\kind(state\arena target) < 0 && GraphTool\table_address\find(state\held target) < 0
+                        return: 1
+                    i := i + 1U
+                return: 0
+        ---
         state_type_text:
             state :@GraphToolState
             type :@KernelLmx
@@ -1963,7 +1981,10 @@ immutable:
                     written := 1
                 if: written != 0
                     if: GraphTool\state_out\tail(state out) != 0
+                        # a text that did not fail stopped at a TYPE that no expression of the class names
                         state\refused := GraphTool\refusal\memory
+                        if: out\failed = 0 && GraphTool\state_types\pointed(state) != 0
+                            state\refused := GraphTool\refusal\target
                 if: refused != 0
                     refused@ := (cast: (@) state\refused_at)
                 answer :int state\refused

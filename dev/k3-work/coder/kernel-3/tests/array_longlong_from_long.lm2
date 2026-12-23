@@ -1,0 +1,15 @@
+# an element of long goes into an element of longlong as a single value does (mac-opus)
+ArrayLonglongFromLong:
+    import: @layout
+    return: int
+    run:
+        a :[3]long [1 2 3]
+        b :[3]longlong [0 0 0]
+        b := a
+        if: b[2] != 3
+            return: 1
+        a := 5
+        b := 7
+        if: a[0] != 5 || b[1] != 7
+            return: 2
+        return: 0

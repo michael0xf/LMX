@@ -278,3 +278,13 @@ arrays_pointer_depth_m11	single/arrays_pointer_depth_m11.lm2	Cell\run	refused:15
 prototype_result	prototype_result.lm2	PrototypeResult\run	0	a prototype line that declares a result is written into the C
 thread_stack	thread_stack.lm2	ThreadStackCheck\run	0	a Thread goes as deep as the main one: the kernel asks for its stack itself
 start_by_path	holder_field.lm2	HolderField\run	path:0	the product started through PATH from another folder finds its text beside its binary
+service_text	service_text.lm2	ServiceTextCheck\run	0	the service of text writes and reads as the place does, every source of the pair and of the printer
+control_calls_family	family/control_calls_family.lm2	ControlCalls\run	0	the matrix of control and calls: branches, loops, recursion, arguments, declared values (haiku)
+control_calls_control	control/control_calls_control.lm2	ControlCalls\run	1	its control: one expected value changed
+control_calls_c04	single/control_calls_single_c04.lm2	ControlCalls\run	refused:15	an anonymous until section in CODE: not written yet
+control_calls_c09	single/control_calls_single_c09.lm2	ControlCalls\run	refused:15	a nested method called from its owner's CODE: not written yet
+control_calls_c18	single/control_calls_single_c18.lm2	ControlCalls\run	refused:15	a call through a pointer to a method: not written yet
+control_calls_c19	single/control_calls_single_c19.lm2	ControlCalls\run	refused:15	the same after a new assignment: not written yet
+control_calls_c20	single/control_calls_single_c20.lm2	ControlCalls\run	refused:15	until in a named method: not written yet
+control_calls_c21	single/control_calls_single_c21.lm2	ControlCalls\run	refused:15	continue in an until loop: not written yet
+control_calls_c22	single/control_calls_single_c22.lm2	ControlCalls\run	refused:15	a named actual with an occurrence, (1)a := 9: not written yet

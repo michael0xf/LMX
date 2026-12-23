@@ -7,6 +7,8 @@ cp dev/k3-work/texts/kernel-3/tests/interpreter_check.lm2 "$F/sources/tests/"
 T=dev/k3-work/mac-haiku/kernel-3/tests; grep '^interpreter_check	' tools/lmx_dev/acceptance_cases.tsv > "$F/table.tsv"; N=interpreter_check
 for f in $T/*throw*.lm2 $T/*catch*.lm2 dev/k3-work/texts/kernel-3/tests/*throws*.lm2; do
     b=$(basename "$f" .lm2); [ -s "$f" ] || continue; case " $N " in *" $b "*) continue;; esac
+    # where cases are named, only their files go into the folder: two tests may bear one name of a Structure
+    [ $# -lt 2 ] || case " $* " in *" $b "*) ;; *) continue;; esac
     cp "$f" "$F/sources/tests/"; m=$(awk '/^[A-Z][A-Za-z0-9]*:/{n=$1} /^    import: @layout/{print n; exit}' "$f" | tr -d ':'); [ -n "$m" ] || m=$(grep -m1 -o '^[A-Z][A-Za-z]*' "$f")
     case $b in refused_throws_expression) e=refused:15;; refused_*) e=refused:11;; *) e=0;; esac
     printf '%s\t%s.lm2\t%s\\run\t%s\tthrows\n' "$b" "$b" "$m" "$e" >> "$F/table.tsv"; N="$N $b"

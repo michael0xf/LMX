@@ -13,13 +13,16 @@ ENTRY=${4:?entry}
 M=${LMX_TOOL:?LMX_TOOL: the tool folder}
 TCC=${TCC:-$HOME/.local/opt/lmx-tcc-mac/bin/tcc}
 R=$PWD
+# pinned as in rows/run_rows.sh: the preparer of blob 8efba364 and the shim of blob 0b3f6adb
+PREP=${LMX_PREPARE:-$R/dev/k3-work/mac-haiku/tools/lmx_dev_pinned/prepare_case.sh}
+SHIM=${LMX_SHIM:-$R/dev/k3-work/mac-haiku/tools/lmx_dev_pinned/mac_shim.h}
 done_with() {
     echo "$1" > "$WORK/status"
     echo "$1"
 }
 rm -rf "$WORK"
 mkdir -p "$WORK/product" "$WORK/out" || exit 2
-if ! sh tools/lmx_dev/prepare_case.sh "$M/sources" "$WORK/sources" "$SRC/$DRIVER" "$ENTRY" > "$WORK/prep.out" 2>&1; then
+if ! sh "$PREP" "$M/sources" "$WORK/sources" "$SRC/$DRIVER" "$ENTRY" > "$WORK/prep.out" 2>&1; then
     done_with "PREP: $(head -n 1 "$WORK/prep.out")"
     exit 0
 fi
@@ -29,7 +32,7 @@ if [ "$told" != 0 ] || [ ! -f "$WORK/product/lmx.c" ]; then
     done_with "REFUSED $told"
     exit 0
 fi
-if ! "$TCC" -pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror -include "$R/dev/k3-work/mac/mac_shim.h" -o "$WORK/product/lmx" "$WORK/product/lmx.c" > "$WORK/cc.out" 2>&1; then
+if ! "$TCC" -pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror -include "$SHIM" -o "$WORK/product/lmx" "$WORK/product/lmx.c" > "$WORK/cc.out" 2>&1; then
     done_with "TCC"
     exit 0
 fi

@@ -1,0 +1,4 @@
+base: origin/main 6de49b188 (git show 6de49b188:tools/lmx_dev/<name> is the original of each file here)
+files: syntax_build_wsl.sh, natives_by_tool_wsl.sh, form_gate_wsl.sh
+change: the hand-written recipe of each script, components: kernel test -> components: kernel, then program: test (the test component is copied unconditionally in all three); form_gate_wsl.sh also changes its header comment line 20
+proof: dev/k3-work/mac-haiku/tools/recipe_proof.sh (one recipe per script, the C byte for byte)

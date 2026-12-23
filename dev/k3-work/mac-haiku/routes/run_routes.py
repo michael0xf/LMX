@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # dev/k3-work/mac-haiku/routes/run_routes.py (mac-haiku, 23 December 2026, for mac's route matrix): runs the route programs of
 # make_route_batches.py on one tool through the window and writes what the tool gives for each program.
-#   python3 -B dev/k3-work/mac-haiku/routes/run_routes.py <before|after> <batches folder, absolute> <results folder, absolute>
-# From the root of the checkout. The tool is the pinned copy build/mac-haiku/routes-tool/<tool>/ (lmx, lmx.lmx and sources, copied
-# from mac's build; the checksum of lmx goes to log.txt). Every attempt is examples-batch/run_batch.sh with LMX_TOOL on that folder,
+#   python3 -B dev/k3-work/mac-haiku/routes/run_routes.py n539 <batches folder, absolute> <results folder, absolute>
+# From the root of the checkout. The tool is the copy build/mac-haiku/routes-tool/n539/ (lmx, lmx.lmx and sources: a copy of
+# build/mac-haiku/tool539/b, the tool of kernel 539cefe6e; the checksum of lmx goes to log.txt). The run on the old tools of mac's build
+# (before, after) is not made: a run begun after 539cefe6e uses that commit's tool only. Every attempt is examples-batch/run_batch.sh with LMX_TOOL on that folder,
 # one window job at a time. A refused program is dropped from its batch and the rest run again; a batch with a TinyCC error, or a
 # refusal that names no program of the batch, is split in halves; a program with no line in the run's output runs alone. Before the
 # batches, three programs with known answers run alone and in one batch, and the two must agree; if they do not, nothing else runs.
@@ -72,7 +73,7 @@ class Runner:
 
     def window_run(self, tag, src, driver, entry):
         work = RUNS / self.tool / tag
-        command = ["python3", "-B", str(WINDOW), "run", "--jobs", "1", "--minutes", "5", "--mib", "400",
+        command = ["python3", "-B", str(WINDOW), "run", "--jobs", "1", "--minutes", "10", "--mib", "400",
                    f"mac-haiku: routes {self.tool} {tag}", "--",
                    "env", f"LMX_TOOL={TOOLS / self.tool}", "sh", str(RUN_BATCH), str(work), str(src), driver, entry]
         done = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
@@ -215,6 +216,6 @@ class Runner:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 4 or sys.argv[1] not in ("before", "after"):
-        raise SystemExit("usage: run_routes.py <before|after> <batches folder, absolute> <results folder, absolute>")
+    if len(sys.argv) != 4 or sys.argv[1] not in ("n539", "walk"):
+        raise SystemExit("usage: run_routes.py <n539|walk> <batches folder, absolute> <results folder, absolute>")
     Runner(sys.argv[1], pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3])).run()

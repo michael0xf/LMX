@@ -909,6 +909,11 @@ immutable:
             want_holder :@KernelLmx
             # the stand-in of the imprint where the asker names it (a module among the entries): its methods are written last, after its class takes its place; 0 none
             stand_in :@KernelLmx
+            # the C of the running program where its methods are taken as written (kernel/splice.lm2 held): the text, its bytes, the table of its pieces and their number
+            taken :@char
+            taken_size :size_t
+            taken_table :@size_t
+            taken_count :size_t
             # 1 where the declaration whose TYPE the walk could not tell is declared by a TYPE of C (a door: its TYPE is the adapter's), 0 where the TYPE word is none that the walk knows: kept_door is the answer of kept, unknown_door the one that find gives with its answer 2
             kept_door :int, unknown_door :int
             # the TYPE word of that declaration, carried beside the two

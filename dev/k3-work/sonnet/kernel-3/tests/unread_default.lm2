@@ -1,0 +1,43 @@
+include: "<stddef.h>"
+
+# an initial value that the method does not read is not computed (the author, 23 December): a later value that reads it makes it needed, a plain write first makes it unread
+Lib:
+    import: @layout
+    mark:
+        n :@int
+        return: int
+        count:
+            n@ := n@ + 1
+            return: 2
+    ---
+    rows:
+        calls :@int
+        a :int Lib\mark\count(calls)
+        b :int a * 2
+        c :int Lib\mark\count(calls)
+        d :int Lib\mark\count(calls)
+        return: int
+        only_b:
+            return: b
+        writes_c_first:
+            c := 7
+            return: c
+        reads_d_in_branch:
+            if: a < 0
+                return: d
+            return: 0
+    ---
+UnreadDefault:
+    import: @layout
+    return: int
+    run:
+        n :int 0
+        if: Lib\rows\only_b(@n) != 4 || n != 1
+            return: 1
+        n := 0
+        if: Lib\rows\writes_c_first(@n) != 7 || n != 0
+            return: 2
+        n := 0
+        if: Lib\rows\reads_d_in_branch(@n) != 0 || n != 2
+            return: 3
+        return: 0

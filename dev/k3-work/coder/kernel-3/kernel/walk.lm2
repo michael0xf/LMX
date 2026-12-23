@@ -4456,6 +4456,9 @@ immutable:
                 state\method := method
                 state\list := method
                 state\want_at := count
+                # the temporaries of a method's C are its own locals: numbered from the start in each method
+                state\heads_serial := 0U
+                state\array_serial := 0U
                 state\heads := 0
                 outcome :int Walk\state_slot_text_to_int\hidden(state 0 call)
                 state\want_at := 0U

@@ -57,3 +57,13 @@ product's START, not only of its translation.
 Over five products three kernel methods differ from the tool's C by the numbers of the temporaries `lm_h…`, `lm_d…` only: a
 counter that outlives the method it names locals for. It is mended first and by itself, whatever becomes of the driver.
 Proof: the three functions the same bytes in the products and in the tool's C; generations equal; no other function changes.
+
+## A second dependency, found with step 0: the positions of the root's cells
+
+With the temporaries numbered per method, two functions of `walk_check` still differ from the tool's C, and only in a position:
+`Walk state_slot_text_to_int named_path` and `Walk state_entry_text_to_int name` read the root cell **191** in the tool and
+**194** in the product (helper's section 7 showed their first difference, the numbers of the temporaries). The cause: the tool
+is built with `imprint`, and the text `tool.lm2` puts in place of `carried.lm2` has neither the file's `include` nor its two
+comment lines, three cells of the root, so every module after `Carried` stands three places earlier in the tool's graph than in
+a product without `imprint`. A taken method would read the wrong cell. So before the driver: **`carried.lm2` and its substitute
+are to have the same cells at the root** (mend: the file is the `immutable:` block alone, its comment inside the module).

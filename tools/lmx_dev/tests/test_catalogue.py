@@ -1,6 +1,7 @@
 """The catalogue: what the producer prints is stored and queried. The producer is a stand-in that prints rows; no VM, no kernel."""
 import json
 from pathlib import Path
+import sqlite3
 import tempfile
 import unittest
 from unittest import mock
@@ -114,6 +115,17 @@ class CatalogueCase(unittest.TestCase):
                 self.assertEqual(self.query(sql=statement)["result"], "refused")
         page = self.query(sql="SELECT id FROM node ORDER BY id", limit=2)
         self.assertEqual((page["items"], page["nextOffset"]), ([{"id": 1}, {"id": 2}], 2))
+
+    def test_a_database_of_another_format_is_made_anew(self):
+        path = catalogue.database(self.root)
+        path.parent.mkdir(parents=True)
+        old = sqlite3.connect(path)
+        old.executescript("CREATE TABLE node(id INTEGER, label TEXT); CREATE TABLE ledger(x); INSERT INTO node VALUES(1, 'old');")
+        old.close()
+        self.assertIn("another format", GraphTools(self.root).query_catalogue("definition", {"name": "x"})["message"])
+        self.assertEqual(self.build("src/a.lm2")["nodes"], 5)
+        self.assertEqual([i["name"] for i in self.query("definition", {"name": "x"})["items"]], ["x"])
+        self.assertEqual(self.query(sql="SELECT name FROM sqlite_master WHERE name = 'ledger'")["items"], [])
 
     def test_what_is_not_there_says_so(self):
         tools = GraphTools(self.root)

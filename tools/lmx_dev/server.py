@@ -133,18 +133,23 @@ def create_server(runner) -> FastMCP:
     async def catalogue_build(scope: list[str] | str, phase: Literal["syntax", "static", "translate"] = "syntax",
                               entry: str = "", offset: int = 0, limit: int = 100,
                               tree_root: str = "lmx-dev/kernel-3") -> dict:
-        """Index source graphs. No producer since the temporary bootstrap left: answers unavailable."""
+        """Read sources by the kernel's own Reader and Builder and store the rows of their clean graphs.
+
+        scope is files or folders of the project; only changed files are read again. phase syntax only, with no entry: what
+        needs the walk of an entry is not there yet and answers unavailable. Nothing of a source is executed.
+        """
         return await graph_operation("catalogue_build", scope, phase, entry, offset, limit, tree_root)
 
     @mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
     async def query_catalogue(query: str = "", parameters: dict | None = None, sql: str = "",
                               offset: int = 0, limit: int = 100, timeout_ms: int = 1000,
                               tree_root: str = "lmx-dev/kernel-3") -> dict:
-        """Read current source graph facts with a named query or a bounded read-only SELECT.
+        """Query the rows of the clean graphs: definition and references are by spelling (resolved=false), never a resolution.
 
-        Named queries: definition, references, forms, diagnostics, symbol, ledger. SQL runs on a
-        read-only connection with a read authorizer and a time limit. INSERT, ATTACH and PRAGMA are
-        refused. Results report stale-file counts and explicit pagination.
+        Named queries: definition(name, file?) what is declared under a name; references(name, file?) the atoms that spell
+        it; forms(head, parentHead?, prevSiblingHead?, file?); diagnostics(file?). Or one SELECT over file, node, diag on
+        a read-only connection with a time limit. Results report stale-file counts and explicit pagination; run
+        catalogue_build first.
         """
         return await worker("query", {"query": query, "parameters": parameters, "sql": sql, "offset": offset,
                                       "limit": limit, "timeout_ms": timeout_ms, "tree_root": tree_root})
@@ -166,7 +171,7 @@ def create_server(runner) -> FastMCP:
         """Compare parsed source graphs from two Git revisions without checkout or program execution.
 
         Reports added, removed and moved nodes and changed leaves, including changed parents.
-        No producer since the temporary bootstrap left: answers unavailable.
+        Not written yet over the catalogue's rows: answers unavailable.
         """
         return await graph_operation("graph_diff", revA, revB, files, offset, limit)
 

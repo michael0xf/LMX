@@ -29,6 +29,7 @@ BATCH = 100
 TIMEOUT = 600.0
 NEEDS_WALK = "needs the walk of an entry: its facts are not rows of the catalogue yet"
 DECLARING = ("record", "declaration", "frame")
+FORMAT = 1  # the number of the tables below (PRAGMA user_version): change it with them
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS file(id INTEGER PRIMARY KEY, path TEXT NOT NULL UNIQUE, sha256 TEXT NOT NULL, producer TEXT NOT NULL,
@@ -53,12 +54,23 @@ def database(root: Path) -> Path:
     return root / DATABASE
 
 
+def format_of(connection) -> int:
+    return connection.execute("PRAGMA user_version").fetchone()[0]
+
+
 def connect(root: Path, write: bool = True) -> sqlite3.Connection:
+    """To write: a database with tables and another number, or none, is made anew; it is only build output."""
     path = database(root)
     if write:
         path.parent.mkdir(parents=True, exist_ok=True)
         connection = sqlite3.connect(path, timeout=30)
-        connection.executescript(SCHEMA)
+        if format_of(connection) != FORMAT:
+            if connection.execute("SELECT count(*) FROM sqlite_master").fetchone()[0]:
+                connection.close()
+                for suffix in ("", "-wal", "-shm", "-journal"):  # a journal of the old file must not reach the new one
+                    path.with_name(path.name + suffix).unlink(missing_ok=True)
+                connection = sqlite3.connect(path, timeout=30)
+            connection.executescript(SCHEMA + f"PRAGMA user_version = {FORMAT};")
     else:
         connection = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True, timeout=5)
     connection.execute("PRAGMA foreign_keys=ON")
@@ -253,6 +265,8 @@ def query(root: Path, name: str, parameters: dict | None, sql: str, offset: int,
         raise ValueError(f"the named queries are {', '.join(WORDS)}")
     connection = connect(root, write=False)
     try:
+        if format_of(connection) != FORMAT:
+            return {"execution": "unavailable", "result": "notRun", "message": "the database is of another format: run catalogue_build"}
         stale = stale_files(root, connection, producer)
         deadline = time.monotonic() + max(1, min(timeout_ms, 30000)) / 1000
         connection.set_progress_handler(lambda: int(time.monotonic() > deadline), 1000)

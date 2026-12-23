@@ -19,6 +19,11 @@ BIN=$(value binary)
 SOURCES=$(value sources)
 SEED=$(value seed)
 TOOL=$(value tool)
+# the program built: the syntax checker, unless the request names another of the kernel's test folder
+ENTRY_FILE=$(value entry_file)
+ENTRY_FILE=${ENTRY_FILE:-syntax_check.lm2}
+PROGRAM=$(value program)
+[ -n "$PROGRAM" ] || PROGRAM='SyntaxCheck\launched\run(Thread\item_to_ref_lmx\launch(Thread\ref_lmx\current()))'
 if [ ! -x "$TCC" ]; then
     echo "no TinyCC at $TCC" >&2
     exit 3
@@ -39,9 +44,9 @@ W=$(mktemp -d /tmp/lmx-syntax-build.XXXXXX)
 trap 'rm -rf "$W"' EXIT
 mkdir -p "$W/sources/kernel" "$W/sources/test" "$W/product"
 cp "$SOURCES"/kernel/*.lm2 "$W/sources/kernel/"
-cp "$SOURCES/tests/syntax_check.lm2" "$W/sources/test/"
+cp "$SOURCES/tests/$ENTRY_FILE" "$W/sources/test/"
 printf 'recipe:\n    components: kernel test\n    product: "lmx.c"\n    checks:\n' > "$W/sources/recipe.lm2"
-printf 'SyntaxCheck\\launched\\run(Thread\\item_to_ref_lmx\\launch(Thread\\ref_lmx\\current()))\n' > "$W/sources/program.lm2"
+printf '%s\n' "$PROGRAM" > "$W/sources/program.lm2"
 if [ -n "$SEED" ]; then
     compile "$SEED/lmx.c" "$W/tool"
     # the tool reads its graph at its start from the text beside it

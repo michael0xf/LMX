@@ -1,0 +1,467 @@
+arena.lm2:320 [chunk_address_to_ref_KernelOwned:]                     probe :@KernelOwned (end - (middle + 1U))
+builder.lm2:200 [arena_structure_at_to_int:]                 word :@KernelLmx Builder\arena_slot_depth_to_ref_lmx\pointed(arena cells + 1U @marks)
+builder.lm2:233 [arena_structure_at_to_int:]                 record :@byte Admission\arena_type_literal_negate\record(arena type (cast: (@byte) cells[2]) 0)
+builder.lm2:375 [arena_head_status_to_ref_lmx:]                         if: Printer\arena_place\field(arena slots + i) = Printer\field\frame
+builder.lm2:396 [arena_head_status_to_ref_lmx:]                         if: Printer\arena_place\field(arena @slots[i - 2U]) = Printer\field\atom && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @sl
+builder.lm2:496 [arena_head_status_to_int:]                     if: Printer\arena_place\field(arena slots + i) = Printer\field\frame && Builder\arena_slot_depth_to_ref_lmx\pointed(arena slots + i @marks) != 0
+builder.lm2:625 [arena_slot_to_ref_lmx:]                 word :@KernelLmx Builder\arena_slot_to_ref_lmx\marked(arena cells + 1U)
+builder.lm2:634 [arena_slot_to_ref_lmx:]                 made_cells[1] := value
+builder.lm2:649 [arena_slot_depth_to_ref_lmx:]                 while: asked\kind = Printer\field\frame
+builder.lm2:656 [arena_slot_depth_to_ref_lmx:]                 if: depth@ = 0U || asked\kind != Printer\field\atom
+builder.lm2:866 [arena_square_refusal:]                 if: Printer\arena_place\field(arena only) != Printer\field\frame
+builder.lm2:914 [arena_square_names:]                         if: kind = Printer\field\frame
+builder.lm2:929 [arena_square_names:]                             if: kind != Printer\field\atom
+builder.lm2:1143 [list_place_to_int:]                 if: kind != Printer\field\frame
+builder.lm2:1301 [arena_place_named_declared_to_ref_lmx:]                 written :@KernelLmx Names\arena_slot\lookup(arena @cells[1])
+builder.lm2:1302 [arena_place_named_declared_to_ref_lmx:]                 if: Records\value\type_of((cast: (@byte) cells[1])) = Types\arena_to_ref_lmx\name(arena) || (cast: (@) written) = cells[1]
+builder.lm2:1305 [arena_place_named_declared_to_ref_lmx:]                 marked_word :@KernelLmx Builder\arena_slot_to_ref_lmx\marked(arena @cells[1])
+builder.lm2:1312 [arena_place_named_declared_to_ref_lmx:]                 held[0] := cells[1]
+collection.lm2:207 [arena_thread:]                                     entry :@KernelOwned (end - (i + 1U))
+fold.lm2:138 [list_values_slot_operand_to_int:]                         nocall :int Fold\list_slot_to_int\callfree(list cells + 1U)
+fold.lm2:149 [list_values_slot_operand_to_int:]                         if: Fold\list_slot_value_to_int\known(list cells + 1U second) != Static\states\known
+graph.lm2:101 [cell_asked:]                     return: Printer\field\atom
+graph.lm2:120 [cell_asked:]                     return: Printer\field\frame
+graph.lm2:124 [cell_asked:]                     return: Printer\field\frame
+graph.lm2:142 [cell_asked:]                 return: Printer\field\frame
+graph_put.lm2:34 [arena_held_cells_depth:]                 made\objects := (cast: (@@) Memory\count_size\allocate((cells + 1U) sizeof(@)))
+graph_put.lm2:43 [arena_held_cells_depth:]                 made\room := cells + 1U
+graph_put.lm2:243 [put_object:]                 put\stack[top + 1U] := (cast: (@) (slot + 1U))
+interpreter.lm2:203 [state_base_step_to_ref_lmx:]                 if: asked = 0 || Printer\arena_place\field(arena asked) != Printer\field\atom
+interpreter.lm2:232 [state_slot_word_to_ref_ref:]                     if: label = 0 || Printer\arena_place\field(arena slot) != Printer\field\frame || Printer\arena_name_word\equals(arena label word) = 0
+interpreter.lm2:759 [state_slot_to_ref_lmx:]                 if: Printer\arena_place\field(arena slot) != Printer\field\frame || Printer\arena_name_word\equals(arena word "@") = 0
+interpreter.lm2:1026 [state_slot_to_ref_byte:]                 if: named = 0 || (Printer\arena_place\field(arena slot) != Printer\field\atom && (Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\n
+interpreter.lm2:1045 [state_slot_to_int:]                 if: field != Printer\field\square && field != Printer\field\frame
+interpreter.lm2:1097 [state_slot_to_int:]                 if: word != 0 && Printer\arena_place\field(arena slot) = Printer\field\atom && Printer\arena_name_word\equals(arena word "return") != 0 && state\frame\pro
+interpreter.lm2:1101 [state_slot_to_int:]                 if: word != 0 && Printer\arena_place\field(arena slot) = Printer\field\frame && (Printer\arena_name_word\equals(arena word "throws") != 0 || Printer\arena
+interpreter.lm2:1103 [state_slot_to_int:]                 if: word != 0 && Printer\arena_place\field(arena slot) = Printer\field\frame && Printer\arena_name_word\equals(arena word "throw") != 0
+interpreter.lm2:1106 [state_slot_to_int:]                     if: length(failing) != 1U || Printer\arena_place\field(arena failure) != Printer\field\frame
+interpreter.lm2:1137 [state_slot_to_int:]                 if: word != 0 && Printer\arena_place\field(arena slot) = Printer\field\frame && (Printer\arena_name_word\equals(arena word "@") != 0 || Types\arena_spelli
+interpreter.lm2:1242 [state_slot_to_int:]                             flow := Interpreter\state_slot_to_int\computed(state cells + 1U)
+interpreter.lm2:1288 [state_slot_to_int:]                     if: Printer\arena_place\field(arena steps + length(holder) - 1U) != Printer\field\frame
+interpreter.lm2:1333 [state_slot_to_int:]                     if: given != 0 && Printer\arena_name_word\equals(arena given ":=") != 0
+interpreter.lm2:1335 [state_slot_to_int:]                         if: length(pair) != 2U || Printer\arena_place\field(arena (cast: (@@) pair\storage)) != Printer\field\atom
+interpreter.lm2:1421 [state_slot_to_int:]                 flow :int Interpreter\state_slot_to_int\computed(state cells + 1U)
+interpreter.lm2:1521 [state_slot_to_int:]                         if: field = Printer\field\atom && given != 0
+interpreter.lm2:1525 [state_slot_to_int:]                             if: given != 0 && Printer\arena_name_word\equals(arena given ":=") != 0
+interpreter.lm2:1527 [state_slot_to_int:]                             if: pair = 0 || length(pair) != 2U || Printer\arena_place\field(arena (cast: (@@) pair\storage)) != Printer\field\atom
+interpreter.lm2:1551 [state_slot_to_int:]                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
+interpreter.lm2:1605 [state_slot_to_int:]                 if: length(holder) = 1U && Printer\arena_place\field(arena (cast: (@@) holder\storage)) = Printer\field\frame && Printer\arena_name_word\equals(arena Name
+interpreter.lm2:1607 [state_slot_to_int:]                 if: length(holder) != 1U || Printer\arena_place\field(arena (cast: (@@) holder\storage)) = Printer\field\frame
+interpreter.lm2:1706 [state_slot_to_int:]                     source :@byte Interpreter\state_slot_to_ref_byte\arrayed(state cells + 1U)
+interpreter.lm2:1707 [state_slot_to_int:]                     if: source = 0 || Printer\arena_name_word\equals(arena word ":=") = 0
+interpreter.lm2:1710 [state_slot_to_int:]                 if: named != 0 && Printer\arena_name_word\equals(arena word ":=") = 0
+interpreter.lm2:1715 [state_slot_to_int:]                 flow :int Interpreter\state_slot_to_int\computed(state cells + 1U)
+interpreter.lm2:1718 [state_slot_to_int:]                 if: Printer\arena_name_word\equals(arena word ":=") = 0
+interpreter.lm2:1789 [state_slot_to_int:]                 flow := Interpreter\state_structure_to_int\walked(state (cast: (@KernelLmx) cells[1]))
+interpreter.lm2:1804 [state_slot_to_int:]                     flow := Interpreter\state_structure_to_int\walked(state (cast: (@KernelLmx) cells[1]))
+interpreter.lm2:1981 [state_structure_name_at_to_ref_lmx:]                     if: word != 0 && Printer\arena_place\field(arena cells + over) = Printer\field\frame && Printer\arena_name_word\equals(arena word "catch") != 0
+interpreter.lm2:1986 [state_structure_name_at_to_ref_lmx:]                             if: Printer\arena_place\field(arena bodies + in_it) = Printer\field\frame && Names\arena_slot\lookup(arena bodies + in_it) = name
+interpreter.lm2:2036 [state_block_to_ref_lmx:]                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
+interpreter.lm2:2043 [state_block_to_ref_lmx:]                     if: length(holder) = 1U && Printer\arena_place\field(arena (cast: (@@) holder\storage)) = Printer\field\frame
+interpreter.lm2:2053 [state_block_to_ref_lmx:]                 if: what = Printer\field\atom
+interpreter.lm2:2055 [state_block_to_ref_lmx:]                 if: what != Printer\field\frame || word = 0 || Printer\arena_name_word\equals(arena word ":=") = 0
+interpreter.lm2:2166 [state_slot_kind_same_position_from_count_to_int:]                         if: Printer\arena_place\field(arena slot) = Printer\field\atom
+interpreter.lm2:2369 [state_slot_name_seen_to_int:]                 if: word = 0 || Printer\arena_name_word\equals(arena word ":=") = 0
+interpreter.lm2:2375 [state_slot_name_seen_to_int:]                 if: Printer\arena_place\field(arena cells) != Printer\field\atom || Names\arena_slot\lookup(arena cells) != name
+interpreter.lm2:2377 [state_slot_name_seen_to_int:]                 return: (cast: (int) (Interpreter\state_slot_name_seen_to_int\reads(state cells + 1U name seen) = 0))
+interpreter.lm2:2390 [state_slot_name_seen_to_int:]                 if: field = Printer\field\atom || field = Printer\field\record
+interpreter.lm2:2406 [state_slot_name_seen_to_int:]                     if: Printer\arena_name_word\equals(arena word ":=") != 0 && length(holder) = 2U && Printer\arena_place\field(arena cells) = Printer\field\atom
+interpreter.lm2:2413 [state_slot_name_seen_to_int:]                         if: Printer\arena_place\field(arena cells + first) != Printer\field\frame
+l1_emit_expr.lm2:1127 [one:]                             if: Printer\arena_place\field(arena parts + k) = Printer\field\frame
+l1_emit_stmt.lm2:244 [assign_at:]                     if: name_is\check(name ":=") != 0
+l1_emit_stmt.lm2:720 [statement_at:]                 if: name != 0 && name_is\check(name ":=") != 0
+l1_emit_stmt.lm2:735 [statement_at:]                 if: name != 0 && name_is\check(name ":=") != 0 && L1Graph\operation_use\use(arena operations cell) != 0
+l1_graph.lm2:273 [pointer_head:]                     if: Printer\arena_place\field(arena @parts[at]) != Printer\field\atom
+l1_graph.lm2:328 [assign_sign:]                 if: sign_name = 0 || L1Graph\head_equals\same(arena sign_name ":=") = 0
+l1_headers.lm2:220 [types:]                             return: (cast: (@KernelLmx) cells[1])
+l1_headers.lm2:221 [types:]                         item := (cast: (@KernelLmx) cells[2])
+l1_headers.lm2:249 [types:]                     cells[1] := (cast: (@) kind)
+l1_headers.lm2:250 [types:]                     cells[2] := heads[2]
+l1_headers.lm2:287 [emitted:]                         item := (cast: (@KernelLmx) cells[1])
+l1_headers.lm2:306 [emitted:]                     cells[1] := heads[3]
+l1_headers.lm2:356 [loaded:]                     cells[1] := (cast: (@) root)
+l1_headers.lm2:357 [loaded:]                     cells[2] := heads[4]
+l1_headers.lm2:378 [loaded:]                             return: (cast: (@KernelLmx) cells[1])
+l1_headers.lm2:379 [loaded:]                         item := (cast: (@KernelLmx) cells[2])
+l1_state.lm2:129 [imports:]                     cells[1] := heads[list]
+l1_state.lm2:154 [imports:]                         item := (cast: (@KernelLmx) cells[1])
+l1_state.lm2:169 [imports:]                     heads[0] := cells[1]
+l1_state.lm2:241 [methods:]                             return: (cast: (@KernelLmx) cells[1])
+l1_state.lm2:242 [methods:]                         item := (cast: (@KernelLmx) cells[2])
+l1_state.lm2:264 [methods:]                     cells[1] := (cast: (@) target)
+l1_state.lm2:265 [methods:]                     cells[2] := heads[5]
+literal.lm2:81 [text_count_precision_value:]                 copy :@char (cast: (@char) Memory\bytes\allocate(stop + 1U))
+modifiers.lm2:115 [arena_owner_types_count_found_to_int:]                     if: label != 0 && Printer\arena_name_word\equals(arena label "case") != 0 && Printer\arena_place\field(arena cells + at) = Printer\field\frame
+modifiers.lm2:121 [arena_owner_types_count_found_to_int:]                             if: Printer\arena_place\field(arena inner + child) = Printer\field\frame
+operand.lm2:44 [arena_data_name_to_int:]                     if: Printer\arena_place\field(arena slots + at) = Printer\field\frame
+operations.lm2:477 [list_node_to_int:]                 cells[1] := (cast: (@) node)
+operations.lm2:629 [list_item_to_int:]                 cells[1] := item
+printer.lm2:840 [arena_place:]                 if: field() != Printer\field\atom
+reader.lm2:2289 [state_at_stop_to_int:]                 alone :@byte Reader\state_at_past_to_ref_byte\atom(state at at + 1U)
+reader.lm2:3350 [state_at_past_to_ref_byte:]                 return: Reader\state_at_past_to_ref_byte\atom(state at past)
+reader.lm2:3383 [state_at_past_colon_to_ref_lmx:]                     cells := cells + 1U
+reader.lm2:3393 [state_at_past_colon_to_ref_lmx:]                     alone :@byte Reader\state_at_past_to_ref_byte\atom(state at - 1U from)
+reader.lm2:3420 [state_at_past_colon_to_ref_lmx:]                                 piece :@byte Reader\state_at_past_to_ref_byte\atom(state i part_past)
+reader.lm2:3943 [state_at_past_to_int:]                 cells[1] := (cast: (@) state\hold)
+tool.lm2:492 [arena_targets_text_to_int:]                     if: Printer\arena_place\field(arena row_cell) != Printer\field\frame
+tool.lm2:502 [arena_targets_text_to_int:]                         if: Printer\arena_place\field(arena field_cell) != Printer\field\frame
+unit.lm2:218 [arena_entries_declarations_methods_errors_to_int:]                                 if: Printer\arena_place\field(arena one) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena one) 
+unit.lm2:271 [arena_state_root_to_out:]                     if: Printer\arena_place\field(arena module) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena module) "Stub"
+unit.lm2:277 [arena_state_root_to_out:]                             if: Printer\arena_place\field(arena one) = Printer\field\frame
+unit.lm2:426 [state_root_key_to_int:]                             if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + cell) piece\bytes) != 0 && Printer\arena_place\field(arena cell
+unit.lm2:606 [state_root_key_to_int:]                             if: Printer\arena_place\field(arena others + other_at) = Printer\field\frame && (cast: (@byte) others[other_at]) != (cast: (@byte) branch_held
+unit.lm2:792 [arena_lmx_to_ref_lmx:]                     if: Printer\arena_place\field(arena slots + i) = Printer\field\frame
+unit.lm2:829 [arena_holder_name_to_ref_lmx:]                     if: Names\arena_slot\lookup(arena slots + i) = name && Printer\arena_place\field(arena slots + i) = Printer\field\frame
+unit.lm2:1098 [state_holder_key_to_int:]                     if: Printer\arena_place\field(arena slots + at) = Printer\field\frame && name != 0 && Printer\arena_name_word\equals(arena name "include") = 0 && Prin
+unit.lm2:1355 [state_slot_to_int:]                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
+unit.lm2:1368 [state_slot_to_int:]                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
+unit.lm2:1384 [state_slot_to_int:]                 if: field = Printer\field\frame && name != 0 && Modifiers\arena_name_to_int\modifier(arena name) != 0 && Unit\state_slot_to_int\holds_method(state slot) =
+unit.lm2:1386 [state_slot_to_int:]                 if: field = Printer\field\frame && name != 0 && Unit\state_slot_to_int\member(state slot) != 0
+unit.lm2:1391 [state_slot_to_int:]                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
+unit.lm2:1408 [state_slot_to_int:]                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
+unit.lm2:1422 [state_slot_to_int:]                     if: kind = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena members + j) "if else while until return break continue os 
+unit.lm2:1493 [state_list_key_at_to_int:]                 if: field = Printer\field\frame
+unit.lm2:1507 [state_list_key_at_to_int:]                             if: Walk\lmx_text_to_int\among(name ":=") = 0 && Unit\state_slot_key_to_int\root(state operands key) != 0
+unit.lm2:1523 [state_list_key_at_to_int:]                 if: field = Printer\field\atom && name != 0 && Walk\lmx_text_to_int\among(name "break continue return until end else") != 0
+unit.lm2:1525 [state_list_key_at_to_int:]                 if: field = Printer\field\atom || field = Printer\field\literal || (field = Printer\field\record && Walk\state_slot_to_int\spelled(state slot) != 0)
+unit.lm2:1537 [state_slot_key_to_int:]                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
+unit.lm2:1550 [state_slot_key_to_int:]                 while: Printer\arena_place\field(arena above) = Printer\field\frame && Names\arena_slot\lookup(arena above) = state\ops\address && length(block) = 1U
+unit.lm2:1554 [state_slot_key_to_int:]                 if: Printer\arena_place\field(arena above) != Printer\field\frame
+unit.lm2:1569 [state_slot_key_to_int:]                 while: Printer\arena_place\field(arena above) = Printer\field\frame && Names\arena_slot\lookup(arena above) = state\ops\address && length(block) = 1U
+unit.lm2:1578 [state_slot_key_to_int:]                     if: Printer\arena_place\field(arena member) != Printer\field\atom
+unit.lm2:1580 [state_slot_key_to_int:]                         if: Printer\arena_place\field(arena member) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena member) ":=") != 0 &
+unit_declarations.lm2:447 [arena_slot_to_int:]                 if: kind != Printer\field\frame && kind != Printer\field\group
+walk.lm2:378 [state_cell_check_to_int:]                 if: Printer\arena_place\field(arena cell) != Printer\field\frame
+walk.lm2:401 [state_cell_check_to_int:]                     if: field = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena cells + at) "if else while until return break continue os 
+walk.lm2:414 [state_cell_check_to_int:]                 if: field = Printer\field\atom
+walk.lm2:416 [state_cell_check_to_int:]                 if: field != Printer\field\frame
+walk.lm2:426 [state_cell_check_to_int:]                 if: Printer\arena_name_word\equals(arena word "@") != 0 && length(inner) = 1U && (Printer\arena_place\field(arena steps) = Printer\field\atom || Printer\a
+walk.lm2:428 [state_cell_check_to_int:]                 if: Printer\arena_name_word\equals(arena word "\\") != 0 && ((Printer\arena_place\field(arena steps) = Printer\field\atom && Builder\word\ats(first_step) 
+walk.lm2:499 [state_holder_cell_to_int:]                                 if: Printer\arena_place\field(arena given_here) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(aren
+walk.lm2:505 [state_holder_cell_to_int:]                                 if: Printer\arena_place\field(arena written_at) = Printer\field\atom || Printer\arena_place\field(arena written_at) = Printer\field\litera
+walk.lm2:533 [state_holder_cell_to_int:]                             if: named = 0 || Printer\arena_place\field(arena fields + at) != Printer\field\atom
+walk.lm2:581 [state_slot_to_ref_lmx:]                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
+walk.lm2:684 [state_path_to_ref_lmx:]                 if: field = Printer\field\atom
+walk.lm2:687 [state_path_to_ref_lmx:]                 if: field != Printer\field\frame && field != Printer\field\square
+walk.lm2:695 [state_path_to_ref_lmx:]                     if: Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops name) "++ --") != 0 || Printer\arena_place\field(arena inner) != Printer
+walk.lm2:742 [state_modified_to_ref_lmx:]                     if: label != 0 && Printer\arena_place\field(arena cells + at) = Printer\field\frame
+walk.lm2:768 [state_modified_to_int:]                     if: label = 0 || kind != Printer\field\frame
+walk.lm2:801 [state_index_modified_to_int:]                     if: label != 0 && Printer\arena_place\field(arena cells + k) = Printer\field\frame
+walk.lm2:827 [state_step_modified_to_int:]                     if: label != 0 && Modifiers\arena_name_to_int\modifier(arena label) != 0 && Printer\arena_place\field(arena cells + at) = Printer\field\frame
+walk.lm2:831 [state_step_modified_to_int:]                     if: label != 0 && length(label) = 4U && Printer\arena_name_word\equals(arena label "case") != 0 && Printer\arena_place\field(arena cells + at) = Print
+walk.lm2:843 [state_step_modified_to_int:]                     if: Names\arena_slot\lookup(arena cells + at) = name && Printer\arena_place\field(arena cells + at) = Printer\field\frame
+walk.lm2:857 [state_step_modified_to_int:]                     if: label != 0 && Modifiers\arena_name_to_int\modifier(arena label) != 0 && Printer\arena_place\field(arena cells + at) = Printer\field\frame
+walk.lm2:925 [arena_rooted_slots_to_size_t:]                     if: label != 0 && Modifiers\arena_name_to_int\modifier(arena label) != 0 && Printer\arena_place\field(arena slot) = Printer\field\frame
+walk.lm2:949 [arena_named_to_ref_ref:]                     if: asked\kind = Printer\field\frame
+walk.lm2:1006 [state_element_to_ref_lmx:]                 if: field != Printer\field\square && field != Printer\field\frame
+walk.lm2:1087 [state_source_text_to_int:]                     if: declared != 0 && Printer\arena_place\field(arena cell) = Printer\field\atom
+walk.lm2:1265 [state_array_text_to_int:]                 if: Printer\arena_place\field(arena cell) = Printer\field\atom && Printer\arena_place\field(arena right) = Printer\field\literal && Walk\state_array_scala
+walk.lm2:1278 [state_array_text_to_int:]                 if: Printer\arena_place\field(arena cell) != Printer\field\atom || (right_field != Printer\field\atom && right_field != Printer\field\frame)
+walk.lm2:1337 [state_through_to_int:]                 if: Printer\arena_place\field(arena operands) != Printer\field\atom
+walk.lm2:1342 [state_through_to_int:]                     if: Printer\arena_place\field(arena operands + i) != Printer\field\atom
+walk.lm2:1359 [state_through_to_int:]                     if: Printer\arena_place\field(arena member) != Printer\field\frame
+walk.lm2:1478 [state_many_size_text_to_int:]                     if: Printer\arena_place\field(arena value) = Printer\field\atom
+walk.lm2:1491 [state_many_size_text_to_int:]                     if: Printer\arena_place\field(arena place) = Printer\field\atom && Printer\arena_place\field(arena value) = Printer\field\atom
+walk.lm2:1642 [state_many_to_ref_lmx:]                 if: Printer\arena_place\field(state\arena slot) != Printer\field\atom
+walk.lm2:1840 [state_default_to_ref:]                 if: field = Printer\field\frame
+walk.lm2:1851 [state_default_to_ref:]                             written_cells := written_cells + 1U
+walk.lm2:1861 [state_default_to_ref:]                 if: kind = Printer\field\atom && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena last) "true false null NULL 0") != 0
+walk.lm2:1920 [state_reads_to_int:]                 if: field = Printer\field\atom
+walk.lm2:1924 [state_reads_to_int:]                 if: label != 0 && Walk\lmx_text_to_int\among(label ":=") != 0 && length(held) = 2U && Printer\arena_place\field(arena cells) = Printer\field\atom && Names
+walk.lm2:1925 [state_reads_to_int:]                     return: Walk\state_reads_to_int\cell(state (cells + 1U) name depth)
+walk.lm2:1935 [state_reads_to_int:]                         if: Printer\arena_place\field(arena cells + at) != Printer\field\atom
+walk.lm2:1949 [state_reads_to_int:]                 if: field = Printer\field\frame && label != 0 && state\group != 0
+walk.lm2:1992 [state_method_reads_to_int:]                     if: Printer\arena_place\field(arena cells + at) = Printer\field\frame
+walk.lm2:1996 [state_method_reads_to_int:]                         if: label != 0 && Printer\arena_name\composite(arena label) = 0 && Walk\lmx_text_to_int\among(label ":=") != 0 && length(held) = 2U && Printer\are
+walk.lm2:2190 [state_unset_to_int:]                 if: field = Printer\field\atom
+walk.lm2:2228 [state_unset_to_int:]                 if: field != Printer\field\frame && field != Printer\field\group && field != Printer\field\square && field != Printer\field\declaration && field != Printe
+walk.lm2:2270 [state_unset_to_int:]                                 if: step_field = Printer\field\frame || step_field = Printer\field\square || step_field = Printer\field\group
+walk.lm2:2281 [state_unset_to_int:]                     if: Walk\lmx_text_to_int\among(label ":=") != 0 && length(holder) = 2U && actual != 0
+walk.lm2:2282 [state_unset_to_int:]                         return: Walk\state_unset_to_int\cell(state (cells + 1U) count 1)
+walk.lm2:2283 [state_unset_to_int:]                     if: Walk\lmx_text_to_int\among(label ":=") != 0 && length(holder) = 2U
+walk.lm2:2284 [state_unset_to_int:]                         value_answer :int Walk\state_unset_to_int\cell(state (cells + 1U) count 1)
+walk.lm2:2293 [state_unset_to_int:]                     if: actual = 0 && field = Printer\field\frame && Walk\lmx_text_to_int\among(label "catch") != 0
+walk.lm2:2298 [state_unset_to_int:]                             if: caught_field = Printer\field\frame
+walk.lm2:2316 [state_unset_to_int:]                     if: actual = 0 && field = Printer\field\frame
+walk.lm2:2335 [state_unset_to_int:]                     if: actual = 0 && field = Printer\field\frame
+walk.lm2:2342 [state_unset_to_int:]                                 if: Printer\arena_place\field(arena cells + member) = Printer\field\atom && member_name != 0
+walk.lm2:2410 [state_unset_to_int:]                 if: field != Printer\field\atom
+walk.lm2:2411 [state_unset_to_int:]                     if: field != Printer\field\frame && field != Printer\field\group && field != Printer\field\square && field != Printer\field\depth
+walk.lm2:2446 [state_array_of_to_ref_lmx:]                 if: field = Printer\field\atom
+walk.lm2:2451 [state_array_of_to_ref_lmx:]                 if: field = Printer\field\frame
+walk.lm2:2489 [state_data_to_ref_lmx:]                 if: Printer\arena_place\field(arena word) = Printer\field\atom
+walk.lm2:2493 [state_data_to_ref_lmx:]                     if: Printer\arena_place\field(arena word) != Printer\field\frame || Operations\list_node_to_int\usage(state\ops holder) != 5 || length(holder) < 2U
+walk.lm2:2501 [state_data_to_ref_lmx:]                         if: Printer\arena_place\field(arena cells + steps) = Printer\field\atom
+walk.lm2:2806 [state_admission_to_int:]                 if: word != 0 && length(word) = 1U && Printer\arena_name_word\equals(arena word "0") != 0 && Printer\arena_place\field(arena value) != Printer\field\frame
+walk.lm2:2980 [state_word_to_int:]                                 if: field = Printer\field\record || field = Printer\field\declaration || field = Printer\field\frame || (field = Printer\field\atom && typ
+walk.lm2:3073 [state_holder_name_to_size_t:]                             if: entry\kind = Printer\field\frame
+walk.lm2:3138 [state_slot_part_to_ref_ref:]                 if: field = Printer\field\frame
+walk.lm2:3144 [state_slot_part_to_ref_ref:]                         if: Printer\arena_place\field(arena parts + 1U) = Printer\field\frame
+walk.lm2:3549 [state_slot_kind_to_int:]                 while: Names\arena_slot\lookup(arena above) = state\ops\address && Printer\arena_place\field(arena above) = Printer\field\frame && length(block) = 1U
+walk.lm2:3558 [state_slot_kind_to_int:]                 if: Printer\arena_place\field(arena above) != Printer\field\frame
+walk.lm2:3575 [state_container_cell_into_to_int:]                 state\scanned_cells := state\scanned_cells + 1U
+walk.lm2:3590 [state_container_cell_into_to_int:]                     if: structured != 0 && (named != state\wanted || field = Printer\field\frame)
+walk.lm2:3662 [state_index_to_int:]                         while: kind != 0 && Names\arena_slot\lookup(arena above) = state\ops\address && Printer\arena_place\field(arena above) = Printer\field\frame && le
+walk.lm2:3695 [state_index_to_int:]                 if: named = 0 || Printer\arena_place\field(arena slots + at) != Printer\field\frame
+walk.lm2:3983 [state_places_names_collect:]                     if: field = Printer\field\frame
+walk.lm2:3987 [state_places_names_collect:]                         while: asked\kind = Printer\field\frame && asked\name = state\ops\address && length(block) = 1U
+walk.lm2:3993 [state_places_names_collect:]                         if: asked\kind = Printer\field\frame
+walk.lm2:4043 [state_places_names_scan:]                         if: named != 0 && here_asked\kind = Printer\field\frame && Modifiers\arena_name_to_int\modifier(arena named) != 0
+walk.lm2:4335 [state_slot_limit_into_to_int:]                 while: asked\name = state\ops\address && asked\kind = Printer\field\frame && length(block) = 1U
+walk.lm2:4347 [state_slot_limit_into_to_int:]                 if: asked\kind != Printer\field\frame
+walk.lm2:4362 [state_slot_limit_into_to_int:]                     state\member_cells := state\member_cells + 1U
+walk.lm2:4488 [state_slot_indent_text_to_int:]                     if: root_code != 0 && at + 1U = length(body) && Printer\arena_place\field(arena inner + at) = Printer\field\frame
+walk.lm2:4494 [state_slot_indent_text_to_int:]                     if: Printer\arena_place\field(arena inner + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena inner + at
+walk.lm2:4714 [state_slot_indent_text_to_int:]                     if: given_parts = 3U && given_last != 0 && (Printer\arena_place\field(arena given_last) = Printer\field\atom || Printer\arena_place\field(arena given_
+walk.lm2:4726 [state_slot_indent_text_to_int:]                     if: source_cell = 0 && given_parts = 3U && given_last != 0 && (Printer\arena_place\field(arena given_last) = Printer\field\frame || Printer\arena_plac
+walk.lm2:4957 [state_slot_indent_text_to_int:]                     if: Printer\arena_place\field(arena pair_cell) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena pair_cell)
+walk.lm2:5022 [state_slot_indent_text_to_int:]                 if: field = Printer\field\atom
+walk.lm2:5084 [state_slot_indent_text_to_int:]                 if: field != Printer\field\frame || name = 0
+walk.lm2:5097 [state_slot_indent_text_to_int:]                 if: field = Printer\field\frame && name != 0 && Printer\arena_name\composite(arena name) != 0
+walk.lm2:5252 [state_slot_indent_text_to_int:]                 if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U
+walk.lm2:5258 [state_slot_indent_text_to_int:]                 if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U
+walk.lm2:5265 [state_slot_indent_text_to_int:]                 if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U
+walk.lm2:5277 [state_slot_indent_text_to_int:]                 if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U && Printer\arena_place\field(arena inner) != Printer\field\atom
+walk.lm2:5290 [state_slot_indent_text_to_int:]                 if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U && Printer\arena_place\field(arena inner) = Printer\field\atom
+walk.lm2:5299 [state_slot_indent_text_to_int:]                 if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U
+walk.lm2:5366 [state_slot_indent_text_to_int:]                 while: Printer\arena_place\field(arena above) = Printer\field\frame && Names\arena_slot\lookup(arena above) = state\ops\address && length(block) = 1U
+walk.lm2:5371 [state_slot_indent_text_to_int:]                 if: Printer\arena_place\field(arena above) != Printer\field\frame
+walk.lm2:5377 [state_slot_indent_text_to_int:]                 if: before != 0 && Walk\lmx_text_to_int\among(head ":=") != 0
+walk.lm2:5407 [state_slot_indent_text_to_int:]                     if: Printer\arena_place\field(arena members + at) = Printer\field\frame
+walk.lm2:5441 [state_slot_indent_text_to_int:]                 if: Printer\arena_place\field(arena taken) != Printer\field\frame || sign = 0 || Printer\arena_name_word\equals(arena sign "@") = 0
+walk.lm2:5444 [state_slot_indent_text_to_int:]                 if: length(under) != 1U || Printer\arena_place\field(arena (cast: (@@) under\storage)) != Printer\field\atom
+walk.lm2:5492 [state_slot_indent_text_to_int:]                         body_cells := body_cells + 1U
+walk.lm2:5673 [state_head_text_to_int:]                 while: Printer\arena_place\field(arena cursor) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cursor) "@") !=
+walk.lm2:5678 [state_head_text_to_int:]                 if: Printer\arena_place\field(arena cursor) = Printer\field\frame
+walk.lm2:5685 [state_head_text_to_int:]                         while: Printer\arena_place\field(arena first_cell) = Printer\field\frame && length((cast: (@KernelLmx) first_cell@)) = 1U && Printer\arena_name_wo
+walk.lm2:5688 [state_head_text_to_int:]                         if: Printer\arena_place\field(arena first_cell) = Printer\field\atom && Printer\arena_place\field(arena step_cells + 1U) = Printer\field\atom
+walk.lm2:5691 [state_head_text_to_int:]                                 cursor := step_cells + 1U
+walk.lm2:5692 [state_head_text_to_int:]                 if: stars != 0 && Printer\arena_place\field(arena cursor) = Printer\field\atom
+walk.lm2:5720 [state_member_to_ref_lmx:]                 if: Printer\arena_place\field(arena member) = Printer\field\atom
+walk.lm2:5722 [state_member_to_ref_lmx:]                 if: Printer\arena_place\field(arena member) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena member) ":=") != 0
+walk.lm2:5724 [state_member_to_ref_lmx:]                     if: length(operation) = 2U && Printer\arena_place\field(arena (cast: (@@) operation\storage)) = Printer\field\atom
+walk.lm2:5920 [state_holder_text_to_int:]                     if: head != 0 && Printer\arena_name_word\equals(arena head "context") != 0 && Printer\arena_place\field(arena owned + block_at) = Printer\field\frame
+walk.lm2:5925 [state_holder_text_to_int:]                             if: Printer\arena_place\field(arena inner + atom_at) = Printer\field\atom
+walk.lm2:6056 [state_holder_text_to_int:]                     if: Printer\arena_place\field(arena cells + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at
+walk.lm2:6069 [state_holder_text_to_int:]                             while: Printer\arena_place\field(arena result_cell) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(aren
+walk.lm2:6120 [state_holder_text_to_int:]                     if: Printer\arena_place\field(arena module_cell) = Printer\field\frame
+walk.lm2:6125 [state_holder_text_to_int:]                             if: Printer\arena_place\field(arena cells + at) = Printer\field\frame && Names\arena_slot\lookup(arena cells + at) = colons
+walk.lm2:6130 [state_holder_text_to_int:]                                     while: Printer\arena_place\field(arena given) = Printer\field\frame && Names\arena_slot\lookup(arena given) = stars
+walk.lm2:6139 [state_holder_text_to_int:]                                         if: Printer\arena_place\field(arena cells + look) = Printer\field\frame && Names\arena_slot\lookup(arena cells + look) = shape_nam
+walk.lm2:6143 [state_holder_text_to_int:]                                     if: shape = 0 && shape_name != 0 && length(shape_name) = 1U && ((cast: (@char) shape_name\storage))[0] = '\\' && Printer\arena_place\f
+walk.lm2:6156 [state_holder_text_to_int:]                                         if: other_at != at && Printer\arena_place\field(arena cells + other_at) = Printer\field\frame && Names\arena_slot\lookup(arena cel
+walk.lm2:6219 [state_holder_text_to_int:]                     if: Printer\arena_place\field(arena cells + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at
+walk.lm2:6232 [state_holder_text_to_int:]                             while: Printer\arena_place\field(arena result_cell) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(aren
+walk.lm2:6307 [state_cell_to_int:]                 if: field = Printer\field\atom
+walk.lm2:6681 [state_table_to_int:]                     if: field = Printer\field\frame || field = Printer\field\group || field = Printer\field\square || field = Printer\field\declaration || field = Printer
+walk.lm2:7008 [arena_slot_to_int:]                 if: field != Printer\field\frame
+walk.lm2:7042 [state_slot_to_int:]                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
+walk.lm2:7051 [state_slot_to_int:]                 if: kind = Printer\field\atom
+walk.lm2:7054 [state_slot_to_int:]                 if: kind = Printer\field\frame
+walk.lm2:7062 [state_slot_to_int:]                         if: inside_kind = Printer\field\atom
+walk.lm2:7066 [state_slot_to_int:]                             if: inside_kind = Printer\field\frame
+walk.lm2:7115 [state_slot_to_int:]                     if: item_field = Printer\field\atom && item_name != 0 && length(item_name) != 0U
+walk.lm2:7120 [state_slot_to_int:]                     if: item_field = Printer\field\frame || item_field = Printer\field\group || item_field = Printer\field\square || item_field = Printer\field\declaratio
+walk.lm2:7192 [state_slot_to_int:]                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
+walk.lm2:7206 [state_slot_to_int:]                     if: kind = Printer\field\frame && length(holder) > 1U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands) "@") != 0
+walk.lm2:7213 [state_slot_to_int:]                 if: use = 2 && length(holder) = 1U && Printer\arena_place\field(arena operands) = Printer\field\atom && writes = 0
+walk.lm2:7220 [state_slot_to_int:]                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
+walk.lm2:7249 [state_slot_to_int:]                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
+walk.lm2:7312 [state_slot_to_int:]                 if: field = Printer\field\frame
+walk.lm2:7325 [state_slot_to_int:]                 if: field = Printer\field\atom
+walk.lm2:7332 [state_slot_to_int:]                 if: field != Printer\field\frame
+walk.lm2:7360 [state_slot_to_int:]                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
+walk.lm2:7382 [state_slot_to_int:]                 if: field = Printer\field\atom
+walk.lm2:7389 [state_slot_to_int:]                 if: field != Printer\field\frame && field != Printer\field\square
+walk.lm2:7395 [state_slot_to_int:]                 if: field != Printer\field\frame
+walk.lm2:7410 [state_slot_to_int:]                 while: Printer\arena_place\field(arena described) = Printer\field\frame && length((cast: (@KernelLmx) described@)) = 1U && Names\arena_slot\lookup(arena d
+walk.lm2:7413 [state_slot_to_int:]                 if: Printer\arena_place\field(arena described) != Printer\field\frame
+walk.lm2:7426 [state_slot_to_int:]                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
+walk.lm2:7455 [state_slot_out_to_int:]                 if: field = Printer\field\atom
+walk.lm2:7459 [state_slot_out_to_int:]                 if: field = Printer\field\frame
+walk.lm2:7795 [state_slot_out_to_int:]                 outcome := Walk\state_slot_out_to_int\type(state cells + 1U at)
+walk.lm2:7862 [state_slot_out_to_int:]                     if: outcome = 0 && Printer\arena_place\field(arena actuals + i) = Printer\field\atom && Walk\lmx_system_to_int\c_function(callee_word arena) != 0
+walk.lm2:7900 [state_slot_out_to_int:]                 while: Printer\arena_place\field(arena head_cell) = Printer\field\frame && length((cast: (@KernelLmx) head_cell@)) = 1U && Printer\arena_name_word\equals(
+walk.lm2:7927 [state_slot_out_to_int:]                 if: Printer\arena_place\field(arena slot) = Printer\field\frame
+walk.lm2:7936 [state_slot_out_to_int:]                         if: inner_word != 0 && Printer\arena_place\field(arena (cast: (@@) addressed\storage)) = Printer\field\atom && Walk\state_to_int\find(state) = 0
+walk.lm2:7943 [state_slot_out_to_int:]                 if: Printer\arena_place\field(arena slot) = Printer\field\atom
+walk.lm2:7973 [state_slot_out_to_int:]                 if: length(holder) = 2U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands) "sys.c") != 0 && Printer\arena_place\field(arena operands + 
+walk.lm2:7985 [state_slot_out_to_int:]                     if: Printer\arena_place\field(arena operands) = Printer\field\frame
+walk.lm2:7992 [state_slot_out_to_int:]                     if: Printer\arena_place\field(arena operands) != Printer\field\atom
+walk.lm2:8120 [state_slot_out_to_int:]                     if: Walk\lmx_text_to_int\among(name ":=") != 0
+walk.lm2:8141 [state_slot_out_to_int:]                     if: kind = Operations\kinds\assignment && Walk\lmx_text_to_int\among(name ":=") = 0
+walk.lm2:8185 [state_slot_out_to_int:]                     if: kind = Operations\kinds\address && Printer\arena_place\field(arena (cast: (@@) holder\storage)) = Printer\field\atom
+walk.lm2:8306 [state_slot_name_to_ref_lmx:]                 if: Printer\arena_place\field(arena slot) = Printer\field\frame && source != 0 && Printer\arena_name_word\equals(arena source "@") != 0
+walk.lm2:8312 [state_slot_name_to_ref_lmx:]                     if: Printer\arena_place\field(arena slot) != Printer\field\atom || source = 0
+walk.lm2:8332 [state_slot_name_to_ref_lmx:]                         if: Names\arena_slot\lookup(arena slot_here) = source && Printer\arena_place\field(arena slot_here) = Printer\field\frame
+walk.lm2:8348 [state_slot_name_to_ref_lmx:]                         if: Names\arena_slot\lookup(arena cells + count) = name && Printer\arena_place\field(arena cells + count) = Printer\field\frame
+walk.lm2:8366 [state_slot_name_to_ref_lmx:]                         if: again = 0 && Names\arena_slot\lookup(arena cells + at) = name && Printer\arena_place\field(arena cells + at) = Printer\field\frame
+walk.lm2:8393 [state_frame_to_int:]                     if: Printer\arena_place\field(arena cells + at) = Printer\field\frame && member != 0 && Printer\arena_name_word\equals(arena member "return") = 0 && P
+walk.lm2:8484 [state_holder_at_to_int:]                 state\level_cells := state\level_cells + 1U
+walk.lm2:8489 [state_holder_at_to_int:]                 if: label != 0 && length(label) = 2U && Printer\arena_name_word\equals(arena label "os") != 0 && Printer\arena_place\field(arena slots + at) = Printer\fie
+walk.lm2:8500 [state_holder_at_to_int:]                         if: branch_name != 0 && asked\kind = Printer\field\frame
+walk.lm2:8515 [state_holder_at_to_int:]                             if: Names\arena_slot\lookup(arena chosen_cells + chosen_at) = name && Printer\arena_place\field(arena chosen_cells + chosen_at) = Printer\fiel
+walk.lm2:8525 [state_holder_at_to_int:]                 if: label != 0 && (label = name || length(label) = 6U) && Printer\arena_place\field(arena slots + at) = Printer\field\frame
+walk.lm2:8532 [state_holder_at_to_int:]                 if: label != 0 && label != name && Modifiers\arena_name_to_int\modifier(arena label) != 0 && Printer\arena_place\field(arena slots + at) = Printer\field\f
+walk.lm2:8543 [state_holder_at_to_int:]                 state\level_cells := state\level_cells + 1U
+walk.lm2:8545 [state_holder_at_to_int:]                 if: import_label != 0 && length(import_label) = 6U && Printer\arena_place\field(arena slots + at) = Printer\field\frame && Printer\arena_name_word\equals(
+walk.lm2:8574 [state_holder_import_to_int:]                 if: label = 0 || label = name || length(label) != 6U || Printer\arena_place\field(arena slots + position) != Printer\field\frame
+walk.lm2:8763 [state_auto_holder_to_int:]                     if: kind = Printer\field\frame
+walk.lm2:8766 [state_auto_holder_to_int:]                         while: Printer\arena_place\field(arena head_cell) = Printer\field\frame && length(block) = 1U && Printer\arena_name_word\equals(arena Names\arena_
+walk.lm2:8976 [state_name_to_ref_lmx:]                         if: asked\kind = Printer\field\frame && asked\name = colons
+walk.lm2:8983 [state_name_to_ref_lmx:]                                     if: Printer\arena_place\field(arena cells + later_at) = Printer\field\frame && Names\arena_slot\lookup(arena cells + later_at) = colon
+walk.lm2:8993 [state_name_to_ref_lmx:]                                 while: asked\kind = Printer\field\frame && asked\name = stars
+walk.lm2:9001 [state_name_to_ref_lmx:]                                 if: asked\kind = Printer\field\frame && word != 0 && length(word) = 1U && ((cast: (@char) word\storage))[0] = '\\'
+walk.lm2:9011 [state_name_to_ref_lmx:]                                         if: step_name = 0 || Printer\arena_place\field(arena path_cells + step_at) != Printer\field\atom
+walk.lm2:9049 [state_name_to_ref_lmx:]                                 if: Printer\arena_place\field(arena registry_cell) = Printer\field\frame && registry_name != 0 && Printer\arena_name_word\equals(arena reg
+walk.lm2:9081 [state_met_to_int:]                         if: Records\value\type_of((cast: (@byte) (slots + at)@)) = Types\arena_to_ref_lmx\structure(arena) && Printer\arena_place\field(arena slots + at) 
+walk.lm2:9110 [state_sys_to_ref_lmx:]                     if: Names\arena_slot\lookup(arena slot_here) = module_name && Printer\arena_place\field(arena slot_here) = Printer\field\frame
+walk.lm2:9115 [state_sys_to_ref_lmx:]                             if: Names\arena_slot\lookup(arena members + member) = tail && Printer\arena_place\field(arena members + member) = Printer\field\frame
+walk.lm2:9291 [state_slot_to_int_cells:]                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
+walk.lm2:9294 [state_slot_to_int_cells:]                 if: length(holder) != 1U || Printer\arena_place\field(arena (cast: (@@) holder\storage)) != Printer\field\atom
+walk.lm2:9316 [state_slot_indent_text_to_int_cells:]                 if: kind = Printer\field\atom
+walk.lm2:9320 [state_slot_indent_text_to_int_cells:]                     if: length(inside_holder) = 1U && Printer\arena_place\field(arena (cast: (@@) inside_holder\storage)) = Printer\field\atom
+walk.lm2:9442 [state_text_text_to_ref_lmx:]                     if: Printer\arena_place\field(arena slot_here) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot_here) 
+walk.lm2:9447 [state_text_text_to_ref_lmx:]                             if: Printer\arena_place\field(arena members + member) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(ar
+walk.lm2:9469 [state_text_text_text_to_ref_lmx:]                     if: Printer\arena_place\field(arena slot_here) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot_here) 
+walk.lm2:9474 [state_text_text_text_to_ref_lmx:]                             if: Printer\arena_place\field(arena members + member) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(ar
+walk.lm2:9479 [state_text_text_text_to_ref_lmx:]                                     if: Printer\arena_place\field(arena inner + inside) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\loo
+walk.lm2:9523 [state_block_to_int:]                     if: Printer\arena_place\field(arena members + member) != Printer\field\frame || Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena members + mem
+walk.lm2:9548 [state_door_to_ref_lmx:]                     if: Names\arena_slot\lookup(arena slot_here) = registry && Printer\arena_place\field(arena slot_here) = Printer\field\frame
+walk.lm2:9553 [state_door_to_ref_lmx:]                             if: Names\arena_slot\lookup(arena records + member) = tail && Printer\arena_place\field(arena records + member) = Printer\field\frame
+walk.lm2:9666 [state_group_to_int:]                     if: Printer\arena_place\field(arena slots + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + at
+walk.lm2:9685 [state_group_to_ref_lmx:]                     if: Printer\arena_place\field(arena slots + at) = Printer\field\frame
+walk.lm2:9697 [state_group_to_ref_lmx:]                                 while: Printer\arena_place\field(arena described) = Printer\field\frame && length((cast: (@KernelLmx) described@)) = 1U && Names\arena_slo
+walk.lm2:9699 [state_group_to_ref_lmx:]                                 if: Printer\arena_place\field(arena described) = Printer\field\atom && CDoor\arena_name_to_int\door(arena Names\arena_slot\lookup(arena de
+walk.lm2:9807 [state_step_out_to_int:]                 if: chooser_word = 0 || Printer\arena_place\field(arena chooser) != Printer\field\frame || Walk\lmx_text_to_int\among(chooser_word "choose") = 0
+walk.lm2:9820 [state_step_out_to_int:]                 if: query_word = 0 || Printer\arena_place\field(arena query) != Printer\field\frame || Walk\lmx_text_to_int\among(query_word "type") = 0
+walk.lm2:9889 [state_step_out_to_int:]                     if: length(composite) != 2U || out\container = 0 || Printer\arena_place\field(arena parts + 1U) != Printer\field\frame
+walk.lm2:9904 [state_step_out_to_int:]                     if: Printer\arena_place\field(arena picked_cell) != Printer\field\frame || Walk\state_slot_to_int\callable(state picked_cell) = 0
+walk.lm2:9908 [state_step_out_to_int:]                     field := Printer\field\frame
+walk.lm2:9909 [state_step_out_to_int:]                 if: field = Printer\field\frame && Printer\arena_name\composite(arena name) != 0
+walk.lm2:9912 [state_step_out_to_int:]                 if: field = Printer\field\atom
+walk.lm2:9942 [state_step_out_to_int:]                 if: (field = Printer\field\frame || field = Printer\field\square) && out\container = 0 && name != 0 && length(name) >= 2U && (cast: (@char) name\storage)[
+walk.lm2:9955 [state_step_out_to_int:]                 if: field != Printer\field\frame || out\container = 0
+walk.lm2:9993 [state_step_out_to_int:]                     if: held_field = Printer\field\atom
+walk.lm2:10203 [state_slot_group_to_int:]                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
+walk.lm2:10206 [state_slot_group_to_int:]                 if: sign = 0 || Walk\lmx_text_to_int\among(sign ":=") = 0
+walk.lm2:10209 [state_slot_group_to_int:]                 if: length(pair) != 2U || Printer\arena_place\field(arena (cast: (@@) pair\storage)) != Printer\field\atom
+walk.lm2:10230 [state_slot_origin_to_ref_lmx:]                 while: Printer\arena_place\field(arena described) = Printer\field\frame && length((cast: (@KernelLmx) described@)) = 1U && Names\arena_slot\lookup(arena d
+walk.lm2:10237 [state_slot_origin_to_ref_lmx:]                 if: Printer\arena_place\field(arena described) = Printer\field\frame
+walk.lm2:10242 [state_slot_origin_to_ref_lmx:]                         if: Printer\arena_place\field(arena asked_cell) != Printer\field\atom
+walk.lm2:10248 [state_slot_origin_to_ref_lmx:]                 if: Printer\arena_place\field(arena described) = Printer\field\frame
+walk.lm2:10257 [state_slot_origin_to_ref_lmx:]                     while: Printer\arena_place\field(arena first_cell) = Printer\field\frame && length((cast: (@KernelLmx) first_cell@)) = 1U && Printer\arena_name_word\e
+walk.lm2:10260 [state_slot_origin_to_ref_lmx:]                     if: Printer\arena_place\field(arena first_cell) != Printer\field\atom || Printer\arena_place\field(arena path_cells + 1U) != Printer\field\atom
+walk.lm2:10265 [state_slot_origin_to_ref_lmx:]                     described := path_cells + 1U
+walk.lm2:10267 [state_slot_origin_to_ref_lmx:]                 if: Printer\arena_place\field(arena described) != Printer\field\atom && Printer\arena_place\field(arena described) != Printer\field\composite
+walk.lm2:10452 [state_slot_text_to_int:]                 if: field = Printer\field\atom
+walk.lm2:10456 [state_slot_text_to_int:]                 if: field = Printer\field\frame
+walk.lm2:10651 [state_slot_text_to_int:]                 outcome := Walk\state_slot_text_to_int\node(state cells + 1U text)
+walk.lm2:10731 [state_slot_text_to_int:]                             while: Printer\arena_place\field(arena door_cell) = Printer\field\frame && length((cast: (@KernelLmx) door_cell@)) = 1U && Printer\arena_name_
+walk.lm2:10760 [state_slot_text_to_int:]                             if: bare != 0 && Builder\word\ats(bare) = length(bare) && Printer\arena_place\field(arena (cast: (@@) wrapped\storage)) = Printer\field\atom
+walk.lm2:10831 [state_slot_text_to_int:]                                 if: Printer\arena_place\field(arena probe_cells + probe_at) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(ar
+walk.lm2:10954 [state_slot_text_to_int:]                     if: Printer\arena_place\field(arena actuals + k) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena actuals + k) ":=") 
+walk.lm2:10956 [state_slot_text_to_int:]                         if: length(pair) = 2U && Printer\arena_place\field(arena (cast: (@@) pair\storage)) = Printer\field\atom
+walk.lm2:11013 [state_slot_text_to_int:]                 if: Printer\arena_place\field(arena slot) = Printer\field\frame && Operations\list_node_to_int\usage(state\ops holder) = 5
+walk.lm2:11046 [state_slot_text_to_int:]                         if: Printer\arena_place\field(arena result_cells + result_find) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\loo
+walk.lm2:11056 [state_slot_text_to_int:]                                     if: Printer\arena_place\field(arena result_slot) = Printer\field\frame && length(result_holder) = 1U && Printer\arena_name_word\equals
+walk.lm2:11060 [state_slot_text_to_int:]                                 if: Printer\arena_place\field(arena result_slot) = Printer\field\atom
+walk.lm2:11287 [state_slot_text_to_int:]                     if: named = 0 && (kind = Printer\field\frame || kind = Printer\field\group || kind = Printer\field\square || kind = Printer\field\declaration || kind 
+walk.lm2:11360 [state_slot_text_to_int:]                 if: field = Printer\field\atom
+walk.lm2:11364 [state_slot_text_to_int:]                 if: field = Printer\field\frame
+walk.lm2:11385 [state_slot_text_to_int:]                             counted_cells := counted_cells + 1U
+walk.lm2:11411 [state_slot_text_to_int:]                 if: door_field = Printer\field\atom && door_name != 0 && length(door_name) != 0U
+walk.lm2:11424 [state_slot_text_to_int:]                 if: door_field = Printer\field\frame || door_field = Printer\field\group
+walk.lm2:11633 [state_slot_text_to_int:]                     if: Printer\arena_place\field(arena reference_cells + 2U) != Printer\field\frame || reference_head = 0 || length(reference_head) != 1U || ((cast: (@ch
+walk.lm2:11649 [state_slot_text_to_int:]                 if: length(holder) = 2U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands) "sys.c") != 0 && Printer\arena_place\field(arena operands + 
+walk.lm2:11670 [state_slot_text_to_int:]                 if: state\flat != 0 && length(holder) = 2U && Printer\arena_name\composite(arena Names\arena_slot\lookup(arena operands + 1U)) != 0
+walk.lm2:11675 [state_slot_text_to_int:]                 if: state\flat != 0 && length(holder) = 2U && Printer\arena_place\field(arena operands + 1U) = Printer\field\atom
+walk.lm2:11685 [state_slot_text_to_int:]                     if: indexed_word != 0 && (Printer\arena_place\field(arena operands) = Printer\field\frame || Printer\arena_place\field(arena operands) = Printer\field
+walk.lm2:11711 [state_slot_text_to_int:]                         if: Printer\arena_place\field(arena operands + look) != Printer\field\atom
+walk.lm2:11775 [state_slot_text_to_int:]                 if: Printer\arena_place\field(arena operands) = Printer\field\atom
+walk.lm2:11790 [state_slot_text_to_int:]                     if: (Printer\arena_place\field(arena operands + at) = Printer\field\frame || Printer\field\square = Printer\arena_place\field(arena operands + at)) &&
+walk.lm2:11805 [state_slot_text_to_int:]                     if: Printer\arena_place\field(arena operands + at) != Printer\field\atom
+walk.lm2:11829 [state_slot_text_to_int:]                     if: state\flat != 0 && state\callee != 0 && Printer\arena_place\field(state\arena slot) = Printer\field\frame
+walk.lm2:11835 [state_slot_text_to_int:]                     if: state\flat != 0 && (Walk\state_slot_text_to_int\door_inside(state slot text) != 0 || (Printer\arena_place\field(state\arena slot) = Printer\field\
+walk.lm2:11862 [state_slot_text_to_int:]                 if: left_word != 0 && Printer\arena_name_word\equals(arena left_word "@") != 0 && Printer\arena_place\field(arena operands) = Printer\field\frame
+walk.lm2:11868 [state_slot_text_to_int:]                 assigning :int Walk\lmx_text_to_int\among(name ":=")
+walk.lm2:11936 [state_slot_text_to_int:]                 bare :int (cast: (int) (Printer\arena_place\field(arena above) = Printer\field\atom))
+walk.lm2:11938 [state_slot_text_to_int:]                 if: bare = 0 && Printer\arena_place\field(arena above) = Printer\field\frame && Operations\list_node_to_int\usage(state\ops (cast: (@KernelLmx) above@)) =
+walk.lm2:11985 [state_slot_binding_text_to_int:]                     if: Printer\arena_place\field(arena actuals + k) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena actuals + k) ":=") 
+walk.lm2:11987 [state_slot_binding_text_to_int:]                         if: length(pair) = 2U && Printer\arena_place\field(arena (cast: (@@) pair\storage)) = Printer\field\atom
+walk.lm2:12068 [state_slot_binding_text_to_int:]                             if: Printer\arena_place\field(arena given_slot) = Printer\field\atom || Printer\arena_place\field(arena given_slot) = Printer\field\frame
+walk.lm2:12494 [state_holder_to_int_faults:]                     if: Printer\arena_place\field(arena cells + at) = Printer\field\frame && Names\arena_slot\lookup(arena cells + at) = word
+walk.lm2:12509 [state_holder_to_int_faults:]                     if: Printer\arena_place\field(arena cells + at) = Printer\field\frame
+walk.lm2:12532 [state_method_slot_whole_to_ref_lmx:]                 if: field != Printer\field\frame || name = 0 || Printer\arena_name_word\equals(arena name "@") = 0 || length((cast: (@KernelLmx) place@)) != 1U
+walk.lm2:12540 [state_method_slot_whole_to_ref_lmx:]                 if: field = Printer\field\frame
+walk.lm2:12547 [state_method_slot_whole_to_ref_lmx:]                 if: count = 0U || Printer\arena_place\field(arena steps) != Printer\field\atom
+walk.lm2:12559 [state_method_slot_whole_to_ref_lmx:]                     if: Printer\arena_place\field(arena steps + at) != Printer\field\atom || step = 0
+walk.lm2:12580 [state_faults_name_to_int:]                         return: (cast: (int) (at + 1U))
+walk.lm2:12639 [state_method_faults_to_int:]                     if: Printer\arena_place\field(arena cells + at) = Printer\field\frame && Names\arena_slot\lookup(arena cells + at) = word
+walk.lm2:12646 [state_method_faults_to_int:]                             if: field = Printer\field\atom
+walk.lm2:12650 [state_method_faults_to_int:]                                 if: field = Printer\field\frame && name != 0 && Printer\arena_name_word\equals(arena name "copy") != 0 && length((cast: (@KernelLmx) (name
+walk.lm2:12666 [state_method_faults_to_int:]                                             if: (kind = Printer\field\atom || kind = Printer\field\frame) && Walk\state_faults_name_to_int\add(state faults Names\arena_sl
+walk.lm2:12695 [state_name_list_to_ref_lmx:]                             if: Printer\arena_place\field(arena cells + at) = Printer\field\frame && Names\arena_slot\lookup(arena cells + at) = word
+walk.lm2:12700 [state_name_list_to_ref_lmx:]                                     if: Printer\arena_place\field(arena bodies + i) = Printer\field\frame && Names\arena_slot\lookup(arena bodies + i) = name
+walk.lm2:12729 [state_list_target_count_to_int:]                     if: field = Printer\field\frame || field = Printer\field\group
+walk.lm2:12731 [state_list_target_count_to_int:]                         if: own != 0 && field = Printer\field\frame
+walk.lm2:12753 [state_value_call_to_int:]                     if: field != Printer\field\group && field != Printer\field\frame
+walk.lm2:12766 [state_value_call_to_int:]                         if: Walk\state_value_call_to_int\whole(state cells + 1U call) != 0
+walk.lm2:12905 [state_method_name_number_to_ref_lmx:]                     if: field = Printer\field\frame || field = Printer\field\group || field = Printer\field\declaration
+walk.lm2:12910 [state_method_name_number_to_ref_lmx:]                         if: field = Printer\field\frame && label = word
+walk.lm2:12912 [state_method_name_number_to_ref_lmx:]                             if: length(held) = 1U && Printer\arena_place\field(arena failure) = Printer\field\frame && Names\arena_slot\lookup(arena failure) = name
+walk.lm2:12919 [state_method_name_number_to_ref_lmx:]                             if: field = Printer\field\frame && label != 0 && Builder\arena_word_to_int\statement(arena label) = 0
+walk.lm2:12952 [state_group_values_to_int:]                     if: Printer\arena_place\field(arena cells + at) = Printer\field\frame
+walk.lm2:13091 [state_list_name_to_int:]                     if: field = Printer\field\frame || field = Printer\field\group || field = Printer\field\square || field = Printer\field\declaration
+walk.lm2:13248 [state_name_given_indent_text_to_int:]                     if: into = 0U || (Printer\arena_place\field(arena cells + at) = Printer\field\frame && label != 0 && Printer\arena_name_word\equals(arena label ":=") 
+walk.lm2:13311 [state_root_slot_unsure_indent_text_to_int:]                 if: field != Printer\field\frame && field != Printer\field\group && field != Printer\field\square
+walk.lm2:13314 [state_root_slot_unsure_indent_text_to_int:]                 if: field = Printer\field\frame && name != 0 && Walk\lmx_text_to_int\among(name "sizeof type length sys.alignof satisfies") != 0
+walk.lm2:13321 [state_root_slot_unsure_indent_text_to_int:]                 if: field = Printer\field\frame && name != 0
+walk.lm2:13335 [state_root_slot_unsure_indent_text_to_int:]                         if: Printer\arena_place\field(arena cells + at) = Printer\field\frame
+walk.lm2:13347 [state_root_slot_unsure_indent_text_to_int:]                 if: field != Printer\field\frame || name = 0 || (is_path = 0 && Operations\list_name_to_ref_sign\row(state\ops name) != 0)
+walk.lm2:13384 [state_root_slot_unsure_indent_text_to_int:]                 if: field != Printer\field\frame && field != Printer\field\declaration
+walk.lm2:13398 [state_root_slot_unsure_indent_text_to_int:]                 if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(holder) = 2U
+walk.lm2:13402 [state_root_slot_unsure_indent_text_to_int:]                     return: Walk\state_root_slot_unsure_indent_text_to_int\taken_out(state cells + 1U cells + 1U 0 indent text)
+walk.lm2:13580 [state_slot_indent_text_to_int_faults:]                 if: field != Printer\field\frame || name = 0
+walk.lm2:13616 [state_slot_indent_text_to_int_faults:]                     if: field != Printer\field\frame || name = 0 || Builder\arena_word_to_int\statement(arena name) != 0 || Types\arena_spelling\system(arena name) != 0
+walk_text.lm2:40 [arena_slot_to_lmx:]                 if: Printer\arena_place\field(arena slot) = Printer\field\frame
+walk_text.lm2:101 [arena_slot_array_to_int:]                 if: field = Printer\field\frame
+walk_text.lm2:126 [arena_slot_to_int:]                 if: Printer\arena_place\field(arena slot) = Printer\field\frame
+walk_text.lm2:157 [arena_slot_to_int:]                 if: Printer\arena_place\field(arena slot) = Printer\field\frame
+walk_text.lm2:284 [arena_place_to_int:]                 if: kind != Printer\field\frame
+writer.lm2:225 [state:]                     if: step = GraphWalk\step\begin && state\walk\kind = Printer\field\frame && Writer\arena_node_name_to_int\argued(state\page\arena state\walk\place sta
+writer.lm2:252 [state:]                 inner :@KernelLmx (cast: (@KernelLmx) cells[1])
+writer.lm2:253 [state:]                 walk\slot := cells + 1U
+writer.lm2:260 [state:]                 if: walk\kind != Printer\field\frame || Writer\arena_slot_list_to_int\operation(arena cells + 1U state\signs) = Writer\use\path || Writer\arena_node_name_
+writer.lm2:264 [state:]                 if: walk\kind != Printer\field\frame || walk\type != walk\structure || GraphWalk\walk_count_structure\push(walk 16U inner) = 0
+writer.lm2:283 [state:]                         if: (Printer\arena_place\field(state\page\arena (cast: (@@) form\node\storage) + (at - 1U)) = Printer\field\atom || Printer\arena_place\field(stat
+writer.lm2:461 [arena_slot_to_int:]                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
+writer.lm2:472 [arena_slot_to_int:]                 if: length(name) > 1U && Printer\arena_place\field(arena parts) = Printer\field\atom && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena
+writer.lm2:477 [arena_slot_to_int:]                 return: (cast: (int) (length(name) > 1U && Printer\arena_place\field(arena parts) = Printer\field\atom && Printer\arena_place\field(arena parts + (length(
+writer.lm2:516 [state_form_at:]                 if: at < last && Printer\arena_place\field(state\page\arena cells + (at + 1U)) != Printer\field\comment
+writer.lm2:569 [state_slot:]                         Printer\state_word\write(state\page " :=")
+writer.lm2:635 [state_form:]                 if: kind = Printer\field\frame
+writer.lm2:641 [state_form:]                         if: Printer\arena_place\field(arena cells_of + 0U) = Printer\field\atom
+writer.lm2:816 [state_form_to_int:]                     if: kind != Printer\field\frame && kind != Printer\field\group && kind != Printer\field\square
+writer.lm2:936 [state_parent_at:]                 if: kind = Printer\field\frame
+writer.lm2:992 [arena_node_name_to_int:]                     if: Printer\arena_place\field(arena cells + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at
+writer.lm2:1036 [state_node_name:]                     Writer\state_slot_to_int_part\part(state cells + 1U)
+writer.lm2:1048 [state_slot_to_int_part:]                 if: Printer\arena_place\field(state\page\arena slot) = Printer\field\atom
+writer.lm2:1117 [state_name:]                     if: kind = Printer\field\atom || kind = Printer\field\composite
+writer.lm2:1127 [state_name:]                         if: kind = Printer\field\frame && Writer\arena_slot_list_to_int\operation(arena parts + k state\signs) = 0
+writer.lm2:1152 [state_cell:]                 if: kind = Printer\field\atom
+writer.lm2:1176 [state_cell:]                 if: kind = Printer\field\frame && Writer\arena_node_name_to_int\argued(arena state\walk\place state\walk\name) != 0
+writer.lm2:1282 [arena_name_to_int:]                     if: Printer\arena_place\field(arena parts + at) = Printer\field\frame
+writer.lm2:1395 [state_to_int:]                 if: state\walk\kind != Printer\field\atom || state\walk\name = 0
+writer.lm2:1415 [arena_list_to_int:]                         if: step = GraphWalk\step\begin && walk\kind = Printer\field\frame && Writer\arena_name_to_int\disabled(arena walk\name) != 0
+writer.lm2:1455 [arena_list_to_size_t:]                     if: kind = Printer\field\atom || kind = Printer\field\literal || kind = Printer\field\skip || kind = Printer\field\composite
+writer.lm2:1458 [arena_list_to_size_t:]                     if: kind != Printer\field\group && kind != Printer\field\square && kind != Printer\field\frame && kind != Printer\field\depth
+writer.lm2:1460 [arena_list_to_size_t:]                     if: kind = Printer\field\frame && Printer\arena_wrapper\assigned(arena cells + at) != 0
+writer.lm2:1518 [arena_slot_list_to_int_side:]                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
+writer.lm2:1535 [first_lone_dot:]                 while: Printer\arena_place\field(arena cur) = Printer\field\frame
+writer.lm2:1540 [first_lone_dot:]                 if: Printer\arena_place\field(arena cur) != Printer\field\atom
+writer.lm2:1606 [arena_node_use_row_to_int:]                         current := (cast: (@KernelLmx) cells[1])
+writer.lm2:1609 [arena_node_use_row_to_int:]                             current := (cast: (@KernelLmx) cells[2])
+writer.lm2:1696 [arena_place_place_stopped_to_int:]                             inners[count] := (cast: (@KernelLmx) cells[1])
+writer.lm2:1699 [arena_place_place_stopped_to_int:]                             inners[count + 1U] := (cast: (@KernelLmx) cells[2])
+writer.lm2:1705 [arena_place_place_stopped_to_int:]                                 inners[count] := (cast: (@KernelLmx) cells[1])

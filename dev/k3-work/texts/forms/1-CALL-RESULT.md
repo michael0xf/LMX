@@ -26,8 +26,9 @@ double l_Identity_identity__double_<hash>(double arg);  /* x :double 2.5, then I
 What grows is the number of signatures the calls ask for, not the graph. No rule of his is against it: «Я не вводил ограничение на число генерируемых Си функций из метода LMX»
 (`LMX_blog/2026-12-20-kernel-graph-built-by-commands.md:34`).
 
-The name, by `kernel/l1_cname.lm2` (`l_`, the readable part of the path, `_`, the hash of the whole path): the path given to `L1CName\name` is the path of the method, and after it, only where the method
-has an automatic T, a space and the canonical spelling of the description T, `Identity\identity :int`: of the description, not of the word in the source, so that two spellings of one description give one function. The hash is of the whole, so two T give two names, and one pair has one name wherever it is written. Every other method keeps the
+The name, by `kernel/l1_cname.lm2` (`l_`, the readable part of the path, `_`, the hash of the whole path). **As written by examples (7d7b2508e), in place of what this page said first:** the group stands in the path as `lmw_<TYPE>_<name>`, `lmw_int_Identity`, `lmw_ptr_char_Identity`, `ptr_` for each `@`. The definition is named by the writer of L1
+from the path in the unit's own text, where a space cannot stand, so the call and the definition hash one and the same path. The TYPE is the description's system name, not the word of the source, so two spellings of one description give one function. Two pairs never meet: T is a machine TYPE or pointers to one, and no system name begins with another one and `_`.
+**When T may be a pointer to a Structure of the source** (15 today), this has to be looked at again: `@A` with the group `B_C` and `@A_B` with the group `C` would both be `lmw_ptr_A_B_C`, and two Structures of one name in two modules would be one. Every other method keeps the
 name it has, so what is taken from the kernel by name (`splice.lm2`) does not change.
 
 ## What is known at translation

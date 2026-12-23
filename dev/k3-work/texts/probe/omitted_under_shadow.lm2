@@ -1,4 +1,4 @@
-# an input left out in a call from a block that shadows its name: the value is that of the active frame's input (7), not the block's place (3)
+# an input left out in a call from a block that shadows its name: the value is that of the active frame for the same declaration, the input (7), not the place of the block (3): html/LMX_semantics.en.md 17.3.2, #binding-autofill, source 2
 OmittedUnderShadow:
     x :int
     deep :int

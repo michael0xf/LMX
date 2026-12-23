@@ -45,7 +45,7 @@ trap 'rm -rf "$W"' EXIT
 mkdir -p "$W/sources/kernel" "$W/sources/test" "$W/product"
 cp "$SOURCES"/kernel/*.lm2 "$W/sources/kernel/"
 cp "$SOURCES/tests/$ENTRY_FILE" "$W/sources/test/"
-printf 'recipe:\n    components: kernel test\n    product: "lmx.c"\n    checks:\n' > "$W/sources/recipe.lm2"
+printf 'recipe:\n    components: kernel\n    program: test\n    product: "lmx.c"\n    checks:\n' > "$W/sources/recipe.lm2"
 printf '%s\n' "$PROGRAM" > "$W/sources/program.lm2"
 if [ -n "$SEED" ]; then
     compile "$SEED/lmx.c" "$W/tool"

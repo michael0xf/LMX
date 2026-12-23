@@ -17,7 +17,7 @@
 # Every step is bounded in time and in address space and is measured, as in generations_wsl.sh; the
 # command refuses to start with less than 900 MiB available.
 # THE GATE IS TRANSLATED BY THE TOOL (dev/k3-actors/fable/AFTER-THE-BOOTSTRAP-20261221.md, sections 1
-# and 2, step 3): the kernel of the checkout with the gate's source, the recipe `components: kernel test`
+# and 2, step 3): the kernel of the checkout with the gate's source, the recipe `components: kernel`, the line `program: test` after it,
 # and a program file of one root line, FormGate\run(). The tool is the first named or there:
 # LMX_GATE_TOOL=<a tool binary>; the seed of the checkout (seed/linux),
 # compiled; /home/mtk/k3-tool.
@@ -67,7 +67,7 @@ fi
 echo "--- the tool: $TOOL (sha256 $(sha256sum "$TOOL" | cut -c1-16)...)"
 echo "tool=$TOOL $(sha256sum "$TOOL" | cut -d' ' -f1)" >> "$OUT/verdict.txt"
 cp "$SOURCES"/kernel/*.lm2 "$BUILD/sources/kernel/" && cp "$GATE" "$BUILD/sources/test/form_gate.lm2" || exit 2
-printf 'recipe:\n    components: kernel test\n    product: "lmx.c"\n    checks:\n' > "$BUILD/sources/recipe.lm2"
+printf 'recipe:\n    components: kernel\n    program: test\n    product: "lmx.c"\n    checks:\n' > "$BUILD/sources/recipe.lm2"
 printf 'FormGate\\run()\n' > "$BUILD/sources/program.lm2"
 ( cd "$BUILD" && ulimit -v $((1212 * 1024)) && exec /usr/bin/time -f "%M %e" -o "$OUT/translate.time" timeout 900 \
     "$TOOL" "$BUILD/sources/recipe.lm2" "$BUILD/sources" "$BUILD/sources/program.lm2" "$BUILD/product" > "$OUT/translate.out" 2>&1 )

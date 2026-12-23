@@ -87,7 +87,7 @@ for case in "$@"; do
     mkdir -p "$folder/sources/kernel" "$folder/sources/test" "$folder/product" || exit 2
     cp "$OUT/kernel/"*.lm2 "$folder/sources/kernel/" || exit 2
     cp "$SOURCES/tests/$file" "$folder/sources/test/$file" || exit 2
-    printf 'recipe:\n    components: kernel test\n    product: "lmx.c"\n    checks:\n' > "$folder/sources/recipe.lm2"
+    printf 'recipe:\n    components: kernel\n    program: test\n    product: "lmx.c"\n    checks:\n' > "$folder/sources/recipe.lm2"
     printf '%s()\n' "$entry" > "$folder/sources/program.lm2"
     ( cd "$folder" && ulimit -v $((1212 * 1024)) && exec /usr/bin/time -f "%M %e" -o "$folder/tool.time" timeout 900 "$TOOL" \
         "$folder/sources/recipe.lm2" "$folder/sources" "$folder/sources/program.lm2" "$folder/product" > "$folder/tool.out" 2> "$folder/tool.err" )

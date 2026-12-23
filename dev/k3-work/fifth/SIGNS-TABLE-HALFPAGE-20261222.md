@@ -27,11 +27,15 @@ with as many fields as the maker's, `signs` at its own number as the original `i
 One method walks the maker's own graph along the path and builds it; the parser's service calls it.
 (1) Today a general entry computes `lm0_graph = Calls\lexical_graph\root(lexical)`, and `lexical` is the parent of the node the body is bound to
 (`Calls arena_graph_result invoke`); `ParserService start` binds `serve` to a root, so the pointer is 0. **D**: the maker makes the child's graph as a node UNDER the shell
-root and binds the body to it: `lexical` is the shell root, and so is `lm0_graph`. The stub's R0 reads its Thread's graph directly and needs nothing. The interpreter's
-Thread stands in the program's own arena and owns the whole graph: its node goes under the program's root, no shell.
+root and binds the body to it: `lexical` is the shell root, and so is `lm0_graph`. The stub's R0 reads its Thread's graph directly and needs nothing. The node is the child's
+own by its `parent` link only, not a cell of the shell root, so it takes no number a compiled path could mean.
+**Two graphs, two roles:** the graph a Thread STANDS IN is the kernel's part its compiled methods are a projection of; a program's graph that the interpreter runs is DATA,
+handed to it by addresses. So the interpreter's Thread is given the kernel's part as the parser's is, from the tool's own graph, never the program's root as `lm0_graph`:
+its listing is not empty (it opens the signs' list, `Operations table`), and the interpreted program already reaches it as an argument (the request's list of checks).
 (2) A read of a place not given ends aloud with the input and the method (`Records owner_index_method_input_to_ref`: no such field, or a skipped position); a slot holding 0
 would answer null, so the shell's other slots hold the absence record, as the part of a graph does already. The completeness proof is cheap: a script over a product's C
-follows from the entry of `serve` every function that takes `lm0_graph` and lists the field-number paths it reads; the list must be `signs` alone. It runs beside the form gate.
+follows from each service's entry (the parser's, the interpreter's) every function that takes `lm0_graph` and lists the field-number paths it reads; the expected set is
+written down, `Operations\signs` and nothing else today, and the check runs with the acceptance, so a graph read added later is named there and not by an abort in a child.
 
 **The imprint.** A property of the product: the tool writes the class whether the recipe has the line or not. One rule: the part the C reads, the table in it, then the
 text where the recipe names none. After the text is read, Threads made from then on are given the branch of the new graph; the first part is released when no Thread made

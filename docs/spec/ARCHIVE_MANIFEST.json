@@ -43,13 +43,13 @@
     },
     {
       "path": "ARRAY_STORAGE.en.md",
-      "bytes": 55713,
-      "sha256": "bb1e0febb575ff446641f8c5272a086e49a6a966c3f5731787b3009ec6431e42"
+      "bytes": 55844,
+      "sha256": "e55e995b60e43a92270fd58a782e4349f5cd21ead78b52d335082af50de7ffcd"
     },
     {
       "path": "ARRAY_STORAGE.ru.md",
-      "bytes": 91606,
-      "sha256": "d41a8e1af30910e773fcc137c9afe6b92d0d9ae9d85f5dd8837ad6cdf05681fa"
+      "bytes": 91801,
+      "sha256": "a562fb38a593923427e2d66c75589b2287f7f44a83cc016d8dfa10a6becca6e3"
     },
     {
       "path": "ARROW_EXAMPLES.md",

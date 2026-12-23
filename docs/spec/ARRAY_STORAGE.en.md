@@ -747,6 +747,7 @@ places; `.:` retains its separate selected-slice broadcasting contract.
 - A receiver of a fixed length takes an Array of exactly that length. Any other length, shorter or longer, is refused.
 - A receiver without a fixed length takes an Array of any length, and its length becomes the length of the source.
 - A receiver with several written extents takes a flat Array of exactly as many elements as they hold: `[2][3]int` takes six and refuses five and seven.
+- Axes that are written on both sides have to be the same: `[3][2]int` does not take `[2][3]int`, though the count is six in both.
 - A source is taken where it corresponds to the receiver in exactly one way. An ambiguous correspondence is refused.
 
 These follow from the [rules of initialization](../../html/LMX_semantics.en.md#sized-array-requirements) and are not the author's words about assignment:

@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# expect: 0 (ruling §2 in a group: a dynamic receiver takes an empty source's length, 0; the second takes its source of length 2)
+# expect: 0 (ruling ARRAY-LENGTHS-AT-ASSIGNMENT-20261223, second edition §1 in a group: a dynamic receiver takes an empty source's length, 0; the second takes its source of length 2)
 LenGroupDynamicFromEmpty:
     import: @layout
     return: int

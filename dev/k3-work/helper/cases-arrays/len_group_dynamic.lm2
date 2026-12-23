@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# expect: 0 (ruling §2 in a group: one dynamic receiver grows from 2 to 4, the other shrinks from 4 to 1)
+# expect: 0 (ruling ARRAY-LENGTHS-AT-ASSIGNMENT-20261223, second edition §1 in a group: one dynamic receiver grows from 2 to 4, the other shrinks from 4 to 1)
 LenGroupDynamic:
     import: @layout
     return: int

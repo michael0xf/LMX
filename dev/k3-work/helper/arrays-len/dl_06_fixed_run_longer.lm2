@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# expect: translate, exit 134 (run time: the named failure; ARRAY-LENGTHS-AT-ASSIGNMENT-20261223.md simple parts: [3]int from a []int of 4 at run time is the failure, named; section 3: it takes the stub's path, which answers 134 - the number is inferred, not written for the check)
+DeclFixedRunLonger:
+    import: @layout
+    return: int
+    run:
+        u :[]int [1 2 3 4]
+        x :[3]int u
+        return: 0
+end: DeclFixedRunLonger

@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# expect: refused 11 (ARRAY-LENGTHS-AT-ASSIGNMENT-20261223.md section 1 and the simple parts: a fixed [3]int takes exactly 3; a source of 2, both lengths known at translation, is refused)
+TakeFixedShorter:
+    a :[3]int
+    return: int
+    calc:
+        return: a[0]
+InFixedShorter:
+    import: @layout
+    return: int
+    run:
+        b :[2]int [1 2]
+        if: TakeFixedShorter\calc(a := b) != 1
+            return: 1
+        return: 0
+end: InFixedShorter

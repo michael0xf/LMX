@@ -18,7 +18,8 @@ import sys
 
 BLOCK = re.compile(r'^([A-Za-z_][A-Za-z0-9_]*):\s*$')
 # every pair `a\b` starting at an identifier (overlapping: in `M\g\m` both `M\g` and `g\m` are found)
-PAIR = re.compile(r'(?<![A-Za-z0-9_])(?=([A-Za-z_][A-Za-z0-9_]*)\\([A-Za-z_][A-Za-z0-9_]*))')
+# (one or two backslashes: a path written inside a string of generated text is `GraphPut\\put\\release`, with two)
+PAIR = re.compile(r'(?<![A-Za-z0-9_])(?=([A-Za-z_][A-Za-z0-9_]*)\\{1,2}([A-Za-z_][A-Za-z0-9_]*))')
 KERNEL = 'lmx-dev/kernel-3/kernel/'
 
 

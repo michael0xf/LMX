@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# expect: translate, exit 0 (ARRAY-LENGTHS-AT-ASSIGNMENT-20261223.md section 1: a receiver without a fixed length takes an Array of any length, here 0; a zero extent is allowed by LMX_semantics.en.md:2010, the form of the empty source is not on the page)
+TakeDynEmpty:
+    a :[]int
+    return: int
+    calc:
+        return: cast: (int) length(a)
+InDynEmpty:
+    import: @layout
+    return: int
+    run:
+        b :[0]int
+        if: TakeDynEmpty\calc(a := b) != 0
+            return: 1
+        return: 0
+end: InDynEmpty

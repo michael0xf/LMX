@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# expect: refused 11 (ARRAY-LENGTHS-AT-ASSIGNMENT-20261223.md section 1 and the simple parts: a declaration of [3]int with a source of 2 is refused at translation, both lengths known)
+DeclFixedShorter:
+    import: @layout
+    return: int
+    run:
+        ys :[2]int [1 2]
+        x :[3]int ys
+        return: 0
+end: DeclFixedShorter

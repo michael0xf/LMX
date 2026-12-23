@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# expect: 0 (ruling ARRAY-LENGTHS-AT-ASSIGNMENT-20261223, second edition §1 and its list of simple parts: the same u, then a source of five elements: length 5)
+LenDynamicThreeThenFive:
+    import: @layout
+    return: int
+    run:
+        u :[]int [1 2 3]
+        u := [7 8 9 10 11]
+        if: length(u) != 5U || u[0] != 7 || u[4] != 11
+            return: 1
+        return: 0
+end: LenDynamicThreeThenFive

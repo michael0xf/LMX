@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# expect: 0 (ruling §1: fixed 5 from fixed 3 — the first three change, the last two stay)
+# expect: refused 11 (ruling ARRAY-LENGTHS-AT-ASSIGNMENT-20261223, second edition §1: a source of another count is not admitted, fewer or more; both lengths known at translation: fixed 5 from fixed 3)
 LenFixedFromShorter:
     import: @layout
     return: int
@@ -8,7 +8,5 @@ LenFixedFromShorter:
         a :[5]int [1 2 3 4 5]
         b :[3]int [6 7 8]
         a := b
-        if: a[0] != 6 || a[2] != 8 || a[3] != 4 || a[4] != 5
-            return: 1
         return: 0
 end: LenFixedFromShorter

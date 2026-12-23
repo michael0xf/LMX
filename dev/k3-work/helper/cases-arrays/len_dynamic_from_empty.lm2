@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# expect: 0 (ruling §2: a dynamic receiver takes an empty source's length: it becomes 0)
+# expect: 0 (ruling ARRAY-LENGTHS-AT-ASSIGNMENT-20261223, second edition §1: a dynamic receiver takes an empty source's length: it becomes 0)
 LenDynamicFromEmpty:
     import: @layout
     return: int

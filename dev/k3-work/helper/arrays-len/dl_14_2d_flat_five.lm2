@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# expect: refused 11 (ARRAY-LENGTHS-AT-ASSIGNMENT-20261223.md simple parts, author 23 Dec: a declaration of [2][3]int from a flat Array of five is not admitted)
+DeclTwoDFlatFive:
+    import: @layout
+    return: int
+    run:
+        ys :[5]int [1 2 3 4 5]
+        x :[2][3]int ys
+        return: 0
+end: DeclTwoDFlatFive

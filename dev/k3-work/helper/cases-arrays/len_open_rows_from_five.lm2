@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# expect: refused 11 (ruling ARRAY-LENGTHS-AT-ASSIGNMENT-20261223, second edition §1 and :1946: five elements into [][3]int have no exact division by 3, so they are invalid; both lengths known at translation; 11 as for the other shape refusals, the page names no code)
+LenOpenRowsFromFive:
+    import: @layout
+    return: int
+    run:
+        m :[][3]int
+        f :[5]int [1 2 3 4 5]
+        m := f
+        return: 0
+end: LenOpenRowsFromFive

@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# expect: not written yet, exit 15 (ARRAY-LENGTHS-AT-ASSIGNMENT-20261223.md simple parts: a declaration of [2][3]int from [3][2]int is "not written yet"; the source has axes of its own that differ, and section 1 leaves that case open)
+DeclTwoDFrom3x2:
+    import: @layout
+    return: int
+    run:
+        ys :[3][2]int [[1 2] [3 4] [5 6]]
+        x :[2][3]int ys
+        return: 0
+end: DeclTwoDFrom3x2

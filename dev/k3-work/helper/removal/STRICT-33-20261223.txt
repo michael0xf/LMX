@@ -1,0 +1,236 @@
+# trial removal over 06613c4ca (helper, 23 December 2026): not applied to main
+NOT REMOVED structure_instances_axes_count_to_ref_lmx\array: 0 definitions at base
+NOT REMOVED structure_fields_destination_source_to_int\copy: 0 definitions at base
+NOT REMOVED put_object\place: 0 definitions at base
+NOT REMOVED arena_axes_size_t_size_t_int\axis: 0 definitions at base
+NOT REMOVED state_type\index: 0 definitions at base
+NOT REMOVED state_size_t\elements: 0 definitions at base
+NOT REMOVED state_size_t_size_t_size_t\element: 0 definitions at base
+NOT REMOVED state_text_index\head: 0 definitions at base
+NOT REMOVED state_size_t_int\record: 0 definitions at base
+NOT REMOVED state_lmx\chain: 0 definitions at base
+NOT REMOVED state\fill: 0 definitions at base
+NOT REMOVED arena_structure_name_bound_out_refused_targets_found\emitted: 0 definitions at base
+NOT REMOVED state_out\tail: 0 definitions at base
+NOT REMOVED state_held\held: 0 definitions at base
+NOT REMOVED arena_pairs_object_object\cells: 0 definitions at base
+NOT REMOVED single_element\unwrap: 0 definitions at base
+NOT REMOVED c99\write: 0 definitions at base
+NOT REMOVED cell\load: 2 definitions at base
+NOT REMOVED cell\load: 2 definitions at base
+NOT REMOVED source_arena_source_destination_arena_destination_index\send: 0 definitions at base
+NOT REMOVED state_holder_key_to_int\methods: 0 definitions at base
+kept	lmx-dev/kernel-3/kernel/admission.lm2	563	arena_value_name	step	referenced outside the removal at lmx-dev/kernel-3/tests/parser-set-reference.txt:1611, lmx-dev/kernel-3/tests/parser-set-reference.txt:1622, lmx-dev/kernel-3/tests/parser-set-reference.txt:1695, lmx-dev/kernel-3/tests/parser-set-reference.txt:1717
+kept	lmx-dev/kernel-3/kernel/array_commit.lm2	12	arena_item_to_int	valid	referenced outside the removal at lmx-dev/kernel-3/kernel/array_commit.lm2:54, lmx-dev/kernel-3/kernel/array_commit.lm2:54, tools/lmx_dev/tests/test_doc_examples.py:18, tools/lmx_dev/tests/test_doc_examples.py:62
+kept	lmx-dev/kernel-3/kernel/array_commit.lm2	35	arena_item_count_to_int	storage	referenced outside the removal at lmx-dev/kernel-3/kernel/array_commit.lm2:68, lmx-dev/kernel-3/kernel/array_commit.lm2:68, lmx-dev/kernel-3/tests/reader-own-reference.txt:773
+kept	lmx-dev/kernel-3/kernel/arrays.lm2	336	extent_to_ref_byte	known	referenced outside the removal at lmx-dev/kernel-3/tests/printer.lm2:428
+kept	lmx-dev/kernel-3/kernel/arrays.lm2	344	to_ref_byte	open	referenced outside the removal at lmx-dev/kernel-3/kernel/unit.lm2:278, tools/lmx_dev/tests/test_doc_examples.py:137, tools/lmx_dev/tests/test_doc_examples.py:140
+kept	lmx-dev/kernel-3/kernel/arrays.lm2	439	elements_destination_source_to_int	copy	referenced outside the removal at lmx-dev/kernel-3/kernel/walk.lm2:12279, lmx-dev/kernel-3/tests/parser-set-reference.txt:1129, lmx-dev/kernel-3/tests/parser-set-reference.txt:1138, lmx-dev/kernel-3/tests/parser-set-reference.txt:1938
+kept	lmx-dev/kernel-3/kernel/arrays.lm2	481	structure_levels_axes_count_to_ref_lmx	array	referenced outside the removal at lmx-dev/kernel-3/kernel/arrays.lm2:361, lmx-dev/kernel-3/kernel/walk.lm2:7766, lmx-dev/kernel-3/kernel/walk.lm2:7833, lmx-dev/kernel-3/kernel/walk.lm2:7863
+kept	lmx-dev/kernel-3/kernel/arrays.lm2	505	offset_levels_axes_count_to_ref_lmx	array	referenced outside the removal at lmx-dev/kernel-3/kernel/walk.lm2:7766, lmx-dev/kernel-3/kernel/walk.lm2:7833, lmx-dev/kernel-3/kernel/walk.lm2:7863, lmx-dev/kernel-3/kernel/walk.lm2:7889
+kept	lmx-dev/kernel-3/kernel/builder.lm2	529	text_char_used_to_size_t	put	referenced outside the removal at tools/lmx_dev/tests/test_catalogue.py:359, tools/lmx_dev/tests/test_catalogue.py:428, tools/lmx_dev/tests/test_catalogue.py:429, tools/lmx_dev/tests/test_catalogue.py:455
+kept	lmx-dev/kernel-3/kernel/callback.lm2	8	Callback	arguments	referenced outside the removal at lmx-dev/kernel-3/kernel/layout.lm2:7, tools/lmx_dev/server.py:130, tools/lmx_dev/stdio_client.py:69, tools/lmx_dev/worker.py:72
+kept	lmx-dev/kernel-3/kernel/cdoor_records.lm2	12	stdout	value	referenced outside the removal at lmx-dev/kernel-3/tests/parser-set-reference.txt:2395, lmx-dev/kernel-3/tests/parser-set-reference.txt:2405, lmx-dev/kernel-3/tests/parser-set-reference.txt:2419, lmx-dev/kernel-3/tests/parser-set-reference.txt:2431
+kept	lmx-dev/kernel-3/kernel/cdoor_records.lm2	16	stderr	value	referenced outside the removal at lmx-dev/kernel-3/tests/parser-set-reference.txt:2395, lmx-dev/kernel-3/tests/parser-set-reference.txt:2405, lmx-dev/kernel-3/tests/parser-set-reference.txt:2419, lmx-dev/kernel-3/tests/parser-set-reference.txt:2431
+kept	lmx-dev/kernel-3/kernel/clock.lm2	32	start	read	referenced outside the removal at lmx-dev/kernel-3/tests/kernel_lines_check.lm2:81, lmx-dev/kernel-3/tests/parser-set-reference.txt:1116, lmx-dev/kernel-3/tests/parser-set-reference.txt:1151, tools/lmx_dev/catalogue.py:219
+kept	lmx-dev/kernel-3/kernel/clock.lm2	29	uint64_t	now	referenced outside the removal at lmx-dev/kernel-3/kernel/clock.lm2:33
+kept	lmx-dev/kernel-3/kernel/collection.lm2	487	arena_address_count	find	referenced outside the removal at lmx-dev/kernel-3/kernel/executor_mail.lm2:194, lmx-dev/kernel-3/kernel/executor_mail.lm2:209
+kept	lmx-dev/kernel-3/kernel/collection.lm2	508	state_index	keep	referenced outside the removal at tools/lmx_dev/tests/test_machine_lock.py:84
+kept	lmx-dev/kernel-3/kernel/deliver.lm2	186	postman	turn	referenced outside the removal at lmx-dev/kernel-3/kernel/deliver.lm2:181, lmx-dev/kernel-3/kernel/deliver.lm2:253
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	30	arena_held_cells_depth	put	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1982, lmx-dev/kernel-3/kernel/graph_tool.lm2:1986, tools/lmx_dev/tests/test_catalogue.py:359, tools/lmx_dev/tests/test_catalogue.py:428
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	57	put	release	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:2008
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	100	put_number	enter	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1729
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	74	put	settle	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_put.lm2:106
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	115	arena_held_index	type	referenced outside the removal at lmx-dev/kernel-3/kernel/interpreter.lm2:202, lmx-dev/kernel-3/kernel/interpreter.lm2:2171, lmx-dev/kernel-3/kernel/l1_emit_header.lm2:302, lmx-dev/kernel-3/kernel/l1_headers.lm2:239
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	186	put_int	parent	referenced outside the removal at lmx-dev/kernel-3/kernel/walk.lm2:7354, lmx-dev/kernel-3/tests/reader-own-reference.txt:622, tools/lmx_dev/process.py:82
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	217	put_object	number	referenced outside the removal at tools/lmx_dev/native_syntax.py:354, tools/lmx_dev/native_syntax.py:357, tools/lmx_dev/site_examples.py:134, tools/lmx_dev/site_examples.py:138
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	247	put_object	enter	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_put.lm2:104
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	262	put_object_text	name	referenced outside the removal at lmx-dev/kernel-3/kernel/unit.lm2:1607, lmx-dev/kernel-3/kernel/unit.lm2:1751, lmx-dev/kernel-3/kernel/walk.lm2:7246, lmx-dev/kernel-3/kernel/walk.lm2:7284
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	277	put_object_text	cell	referenced outside the removal at lmx-dev/kernel-3/tests/parser-set-reference.txt:2063
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	320	put_count_name	open	referenced outside the removal at lmx-dev/kernel-3/kernel/unit.lm2:278, tools/lmx_dev/tests/test_doc_examples.py:137, tools/lmx_dev/tests/test_doc_examples.py:140
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	299	put_type_count_parent	make	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_put.lm2:326
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	456	put_name	word	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1458
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	482	put_name	null	referenced outside the removal at tools/lmx_dev/previous-lmx-implementation/data.lm2:289
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	492	put_type_name	empty	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1461, lmx-dev/kernel-3/tests/parser-set-reference.txt:1939
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	495	put_type_name	null	referenced outside the removal at tools/lmx_dev/previous-lmx-implementation/data.lm2:289
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	506	put_type_address_name	foreign	referenced outside the removal at lmx-dev/kernel-3/kernel/l1_headers.lm2:328, lmx-dev/kernel-3/kernel/l1_headers.lm2:569, lmx-dev/kernel-3/kernel/unit_declarations.lm2:22, lmx-dev/kernel-3/kernel/unit_declarations.lm2:28
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	517	put_type_target_offset_name	pointer	referenced outside the removal at lmx-dev/kernel-3/tests/pair.lm2:1122, lmx-dev/kernel-3/tests/reader-own-reference.txt:1238
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	532	put_type_target_storage_offset_name	pointer	referenced outside the removal at lmx-dev/kernel-3/tests/pair.lm2:1122, lmx-dev/kernel-3/tests/reader-own-reference.txt:1238
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	560	put_chars_count_name	text	referenced outside the removal at lmx-dev/kernel-3/kernel/splice.lm2:41, lmx-dev/kernel-3/tests/pair-corpus.txt:303, lmx-dev/kernel-3/tests/pair-corpus.txt:565, lmx-dev/kernel-3/tests/parser-set-reference.txt:791
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	579	put_target_offset_name	pointer	referenced outside the removal at lmx-dev/kernel-3/tests/pair.lm2:1122, lmx-dev/kernel-3/tests/reader-own-reference.txt:1238
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	593	put_target_storage_offset_name	pointer	referenced outside the removal at lmx-dev/kernel-3/tests/pair.lm2:1122, lmx-dev/kernel-3/tests/reader-own-reference.txt:1238
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	607	put_address_name	foreign	referenced outside the removal at lmx-dev/kernel-3/kernel/l1_headers.lm2:328, lmx-dev/kernel-3/kernel/l1_headers.lm2:569, lmx-dev/kernel-3/kernel/unit_declarations.lm2:22, lmx-dev/kernel-3/kernel/unit_declarations.lm2:28
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	630	put_cell_name	bind	referenced outside the removal at tools/lmx_dev/catalogue.json:433, tools/lmx_dev/tests/test_services.py:29
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	951	put_type_count_capacity_reserved_name	array	referenced outside the removal at lmx-dev/kernel-3/kernel/walk.lm2:7766, lmx-dev/kernel-3/kernel/walk.lm2:7833, lmx-dev/kernel-3/kernel/walk.lm2:7863, lmx-dev/kernel-3/kernel/walk.lm2:7889
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	976	put_number_count	zero	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:861, lmx-dev/kernel-3/kernel/l1_emit_expr.lm2:1098, lmx-dev/kernel-3/kernel/l1_emit_expr.lm2:1390, lmx-dev/kernel-3/kernel/l1_emit_expr.lm2:1405
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	89	put_number_to_ref_lmx	object	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_put.lm2:977
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	992	put_number_count_chars	piece	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:869
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	1010	put_number_count_b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15	bytes	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:883, lmx-dev/kernel-3/tests/graph_tool.lm2:94, tools/lmx_dev/docs_audit.py:174, tools/lmx_dev/docs_audit.py:237
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	58	state_release	close	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1961
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	163	arena_item_type	family	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:476, lmx-dev/kernel-3/kernel/graph_tool.lm2:500, lmx-dev/kernel-3/kernel/graph_tool.lm2:1442, lmx-dev/kernel-3/kernel/graph_tool.lm2:1450
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	174	kind	command	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1470, tools/lmx_dev/docs_audit.py:119, tools/lmx_dev/mcp.json:5, tools/lmx_dev/__main__.py:15
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	341	text_address_width_int	value	referenced outside the removal at lmx-dev/kernel-3/tests/parser-set-reference.txt:2395, lmx-dev/kernel-3/tests/parser-set-reference.txt:2405, lmx-dev/kernel-3/tests/parser-set-reference.txt:2419, lmx-dev/kernel-3/tests/parser-set-reference.txt:2431
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	326	text_longlong	signed	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:344, lmx-dev/kernel-3/kernel/graph_tool.lm2:348, lmx-dev/kernel-3/kernel/graph_tool.lm2:352, lmx-dev/kernel-3/kernel/graph_tool.lm2:355
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	365	text_bytes_count	escaped	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:875
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	372	text_bytes_count	shown	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:368
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	401	text_bytes_count	listed	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:891
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	529	state_types	pointed	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1954
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	556	state_types_to_ref_lmx	targets	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1957, lmx-dev/kernel-3/kernel/recipe.lm2:50
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	597	state_type_text	expression	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:2103, lmx-dev/kernel-3/kernel/graph_tool.lm2:2111, lmx-dev/kernel-3/tests/reader-own-reference.txt:1326
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	624	text_end	end	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:867, lmx-dev/kernel-3/kernel/graph_tool.lm2:877, lmx-dev/kernel-3/kernel/graph_tool.lm2:900, lmx-dev/kernel-3/kernel/graph_tool.lm2:939
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	636	state_text_name	written	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1298, lmx-dev/kernel-3/kernel/graph_tool.lm2:1465, lmx-dev/kernel-3/tests/graph_tool.lm2:91
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	652	state_under	place	referenced outside the removal at tools/lmx_dev/tool_checks.py:67, tools/lmx_dev/tool_checks.py:68, tools/lmx_dev/tests/test_tool_checks.py:79
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	207	put_above	under	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:658
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	418	text_int	given	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:660
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	670	state_apart	taken	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1455, tools/lmx_dev/tests/slot_fixture.py:6, tools/lmx_dev/tests/slot_fixture.py:6, tools/lmx_dev/tests/slot_fixture.py:31
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	201	put_above	met	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:674
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	703	state_number	shaped	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:2033
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	717	state_parent	number	referenced outside the removal at tools/lmx_dev/native_syntax.py:354, tools/lmx_dev/native_syntax.py:357, tools/lmx_dev/site_examples.py:134, tools/lmx_dev/site_examples.py:138
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	729	state_cell	numbered	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1469, lmx-dev/kernel-3/kernel/graph_tool.lm2:1474, lmx-dev/kernel-3/kernel/graph_tool.lm2:1480, lmx-dev/kernel-3/kernel/graph_tool.lm2:1485
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	686	state_number	named	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:734
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	741	state_open	open	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1735, lmx-dev/kernel-3/kernel/unit.lm2:278, tools/lmx_dev/tests/test_doc_examples.py:137, tools/lmx_dev/tests/test_doc_examples.py:140
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	766	state_open	close	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1764, lmx-dev/kernel-3/kernel/graph_tool.lm2:1881
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	66	put	close	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:772
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	784	state_method	next	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1726, lmx-dev/kernel-3/kernel/graph_tool.lm2:1740, lmx-dev/kernel-3/kernel/graph_tool.lm2:1885, lmx-dev/kernel-3/tests/parser-set-reference.txt:31
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	950	state_int_size_t	met	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1751, lmx-dev/kernel-3/kernel/graph_tool.lm2:1895
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	616	put_target	again	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:952
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	964	state_index_count_size_t	floating	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1478
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	873	put_type_b0_b1_b2_b3_name	real4	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:974
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	893	put_type_b0_b1_b2_b3_b4_b5_b6_b7_name	real8	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:977
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	917	put_type_b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15_name	real16	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:980
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	1014	state_command_width_size_t	scalar	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1472, lmx-dev/kernel-3/kernel/l1_headers.lm2:574, lmx-dev/kernel-3/kernel/l1_receivers.lm2:286, lmx-dev/kernel-3/kernel/l1_receivers.lm2:291
+kept	lmx-dev/kernel-3/kernel/builder.lm2	540	text_word_used_to_size_t	write	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/builder.lm2	555	text_number_used_to_size_t	write	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	643	put_type_schar_name	write	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	653	put_type_uchar_name	write	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	663	put_type_short_name	write	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	673	put_type_ushort_name	write	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	683	put_type_int_name	write	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	693	put_type_uint_name	write	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	703	put_type_long_name	write	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	713	put_type_ulong_name	write	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	723	put_type_longlong_name	write	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	733	put_type_ulonglong_name	write	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	743	put_type_size_t_name	write	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	753	put_type_ptrdiff_t_name	write	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	763	put_type_intptr_t_name	write	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	773	put_type_uintptr_t_name	write	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	783	put_type_wchar_t_name	write	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	793	put_type_int8_t_name	write	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	803	put_type_uint8_t_name	write	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	813	put_type_int16_t_name	write	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	823	put_type_uint16_t_name	write	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	833	put_type_int32_t_name	write	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	843	put_type_uint32_t_name	write	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	853	put_type_int64_t_name	write	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	863	put_type_uint64_t_name	write	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	274	command	spelled	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1020
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	1065	state_size_t_int_pointed	held	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1483, tools/lmx_dev/tests/test_slots.py:227
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	1121	state_leaf	words	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1909
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	1150	state_leaf	taken	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1912, tools/lmx_dev/tests/slot_fixture.py:6, tools/lmx_dev/tests/slot_fixture.py:6, tools/lmx_dev/tests/slot_fixture.py:31
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	410	put_name_text	words	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1158
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	1200	state_word	first	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1903, lmx-dev/kernel-3/tests/parser-set-reference.txt:1160, lmx-dev/kernel-3/tests/parser-set-reference.txt:1176, lmx-dev/kernel-3/tests/parser-set-reference.txt:1592
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	1222	state_word	row	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1905, lmx-dev/kernel-3/tests/form_gate.lm2:227, lmx-dev/kernel-3/tests/form_gate.lm2:234, lmx-dev/kernel-3/tests/form_gate.lm2:257
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	460	put_name	words	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1253
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	1273	structure_kind	number	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1285, lmx-dev/kernel-3/kernel/graph_tool.lm2:1293, tools/lmx_dev/native_syntax.py:354, tools/lmx_dev/native_syntax.py:357
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	1307	state_size_t_int	written	referenced outside the removal at lmx-dev/kernel-3/tests/graph_tool.lm2:91
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	1316	state_size_t_int	structure	referenced outside the removal at lmx-dev/kernel-3/kernel/walk.lm2:7739, lmx-dev/kernel-3/tests/pair.lm2:1114
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	351	put_type_count_name	shaped	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1325
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	1335	state_size_t_int	kept	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1310
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	335	put_count_name	kept	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1342
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	366	put_type_count_name	kept	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1342
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	809	state_size_t	queue	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1346
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	1349	state_size_t_int	characters	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1312, lmx-dev/kernel-3/tests/pair.lm2:1118, tools/lmx_dev/previous-lmx-implementation/spec.lm2:669, tools/lmx_dev/tests/test_docs_audit.py:102
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	546	put_chars_count	spelling	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1356
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	1496	state_int	cell	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1758, lmx-dev/kernel-3/kernel/graph_tool.lm2:1920, lmx-dev/kernel-3/tests/parser-set-reference.txt:2063
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	1512	state_pointed	resolve	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:913, lmx-dev/kernel-3/kernel/graph_tool.lm2:1066
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	1537	state_address	meet	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:502, lmx-dev/kernel-3/kernel/graph_tool.lm2:692, lmx-dev/kernel-3/kernel/graph_tool.lm2:1526
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	1617	state_lmx	kept	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1553, lmx-dev/kernel-3/kernel/graph_tool.lm2:1555, lmx-dev/kernel-3/kernel/graph_tool.lm2:1607, lmx-dev/kernel-3/kernel/graph_tool.lm2:1614
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	1638	state_lmx_object	made	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1623
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	397	put_int_type_count_name	apart	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1653
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	1685	state_byte	lonely	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1556
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	1704	state_byte_record	lonely	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1691
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	1774	state_root	head	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1869, lmx-dev/kernel-3/tests/parser-set-reference.txt:6401, lmx-dev/kernel-3/tests/parser-set-reference.txt:6420, lmx-dev/kernel-3/tests/reader-own-reference.txt:175
+kept	lmx-dev/kernel-3/kernel/graph_put.lm2	383	put_int_type_count_name	origin	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:1785
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	2158	arena_pairs_left_right	target	referenced outside the removal at lmx-dev/kernel-3/tests/reader-own-reference.txt:980, tools/lmx_dev/docs_audit.py:180, tools/lmx_dev/docs_audit.py:322
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	2132	arena_pairs_left_right	same	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:2164, lmx-dev/kernel-3/kernel/graph_tool.lm2:2166
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	2169	arena_pairs_left_right	axes	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:2155
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	2194	arena_pairs_left_right	pair	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:2167, lmx-dev/kernel-3/kernel/graph_tool.lm2:2443, lmx-dev/kernel-3/tests/numbers_pairs.lm2:86
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	2218	arena_pairs_object_object	objects	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:2446
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	2237	arena_pairs_object_object	named	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:2219
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	2261	arena_pairs_object_object	parents	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:2230
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	2294	arena_pairs_object_object	storage	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:2234, lmx-dev/kernel-3/tests/reader-own-reference.txt:773
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	2328	arena_pairs_address_address	pointed	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:2316
+kept	lmx-dev/kernel-3/kernel/graph_tool.lm2	2367	arena_pairs_address_address	record	referenced outside the removal at lmx-dev/kernel-3/kernel/graph_tool.lm2:2235, lmx-dev/kernel-3/kernel/graph_tool.lm2:2289, lmx-dev/kernel-3/tests/catalogue_rows.lm2:159, lmx-dev/kernel-3/tests/parser-set-reference.txt:6354
+kept	lmx-dev/kernel-3/kernel/l1_headers.lm2	259	reset	run	referenced outside the removal at lmx-dev/kernel-3/kernel/unit.lm2:1838, lmx-dev/kernel-3/tests/extents.lm2:144, lmx-dev/kernel-3/tests/interpreter_check.lm2:312, lmx-dev/kernel-3/tests/interpreter_check.lm2:372
+kept	lmx-dev/kernel-3/kernel/l1_platform.lm2	24	byte_at	value	referenced outside the removal at lmx-dev/kernel-3/kernel/l1_platform.lm2:46, lmx-dev/kernel-3/kernel/l1_platform.lm2:48, lmx-dev/kernel-3/kernel/l1_platform.lm2:48, lmx-dev/kernel-3/kernel/l1_platform.lm2:48
+kept	lmx-dev/kernel-3/kernel/l1_state.lm2	276	child	get	referenced outside the removal at lmx-dev/kernel-3/kernel/l1_state.lm2:313
+kept	lmx-dev/kernel-3/kernel/l1_text.lm2	298	char_add	add	referenced outside the removal at lmx-dev/kernel-3/kernel/l1_text.lm2:360, lmx-dev/kernel-3/kernel/l1_text.lm2:360, lmx-dev/kernel-3/kernel/l1_text.lm2:360, lmx-dev/kernel-3/kernel/l1_text.lm2:360
+kept	lmx-dev/kernel-3/kernel/l1_text.lm2	317	ident	write	referenced outside the removal at lmx-dev/kernel-3/kernel/l1_text.lm2:372, lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/layout.lm2	15	layout	timespec	referenced outside the removal at lmx-dev/kernel-3/kernel/l1_text.lm2:53
+kept	lmx-dev/kernel-3/kernel/layout.lm2	19	layout	time_t	referenced outside the removal at lmx-dev/kernel-3/kernel/layout.lm2:17
+kept	lmx-dev/kernel-3/kernel/manager.lm2	61	item_owner	bind	referenced outside the removal at tools/lmx_dev/catalogue.json:433, tools/lmx_dev/tests/test_services.py:29
+kept	lmx-dev/kernel-3/kernel/manager.lm2	72	item_schedule	add	referenced outside the removal at lmx-dev/kernel-3/kernel/orphan.lm2:97, tools/lmx_dev/tests/test_subprocess_stdin.py:25
+kept	lmx-dev/kernel-3/kernel/modifiers.lm2	57	arena_head_children	mark	referenced outside the removal at lmx-dev/kernel-3/tests/catalogue_rows.lm2:165, lmx-dev/kernel-3/tests/parser-set-reference.txt:794, lmx-dev/kernel-3/tests/parser-set-reference.txt:808, lmx-dev/kernel-3/tests/parser-set-reference.txt:7211
+kept	lmx-dev/kernel-3/kernel/operand.lm2	78	left_right_allowed_to_int	usage	referenced outside the removal at tools/lmx_dev/process.py:80, tools/lmx_dev/tests/test_native_syntax.py:200, tools/lmx_dev/tests/test_native_syntax.py:200
+kept	lmx-dev/kernel-3/kernel/orphan.lm2	29	ledger_to_ref_OrphanFields	fields	referenced outside the removal at lmx-dev/kernel-3/kernel/orphan.lm2:38, lmx-dev/kernel-3/kernel/orphan.lm2:52, lmx-dev/kernel-3/kernel/orphan.lm2:62, lmx-dev/kernel-3/kernel/orphan.lm2:203
+kept	lmx-dev/kernel-3/kernel/platform.lm2	96	stream_text	write	referenced outside the removal at lmx-dev/kernel-3/kernel/executor_mail.lm2:283, lmx-dev/kernel-3/kernel/executor_mail.lm2:287, lmx-dev/kernel-3/kernel/graph_tool.lm2:1033
+kept	lmx-dev/kernel-3/kernel/post.lm2	698	source_destination	enter	referenced outside the removal at lmx-dev/kernel-3/kernel/post.lm2:725
+kept	lmx-dev/kernel-3/kernel/post.lm2	712	source_destination	leave	referenced outside the removal at lmx-dev/kernel-3/kernel/post.lm2:730, lmx-dev/kernel-3/kernel/post.lm2:739, lmx-dev/kernel-3/kernel/post.lm2:743, lmx-dev/kernel-3/kernel/post.lm2:768
+kept	lmx-dev/kernel-3/kernel/post.lm2	771	source_arena_cursor_destination_arena_destination	send	referenced outside the removal at lmx-dev/kernel-3/kernel/deliver.lm2:215, lmx-dev/kernel-3/kernel/post.lm2:724
+kept	lmx-dev/kernel-3/kernel/post.lm2	786	box_queue_to_size_t	call	referenced outside the removal at lmx-dev/kernel-3/kernel/thread_mail.lm2:49, lmx-dev/kernel-3/kernel/unit.lm2:1751, lmx-dev/kernel-3/tests/form_gate.lm2:684, lmx-dev/kernel-3/tests/parser-set-reference.txt:460
+kept	lmx-dev/kernel-3/kernel/record_words.lm2	26	RecordWord	code	referenced outside the removal at tools/lmx_dev/catalogue.py:154, tools/lmx_dev/catalogue.py:205, tools/lmx_dev/catalogue.py:215, tools/lmx_dev/docs_audit.py:304
+kept	lmx-dev/kernel-3/kernel/records.lm2	171	owner_index_to_ref_ref	address	referenced outside the removal at lmx-dev/kernel-3/kernel/walk.lm2:10090
+kept	lmx-dev/kernel-3/kernel/retention.lm2	241	arena_to_ref_KernelArena	open	referenced outside the removal at lmx-dev/kernel-3/kernel/retention.lm2:274, lmx-dev/kernel-3/kernel/graph_tool.lm2:1323, lmx-dev/kernel-3/kernel/unit.lm2:278, tools/lmx_dev/tests/test_doc_examples.py:137
+kept	lmx-dev/kernel-3/kernel/retention.lm2	255	arena_records	memory	referenced outside the removal at lmx-dev/kernel-3/kernel/retention.lm2:279, tools/lmx_dev/tests/test_tool_checks.py:34
+kept	lmx-dev/kernel-3/kernel/running_work.lm2	8	RunningWork	arguments	referenced outside the removal at lmx-dev/kernel-3/kernel/layout.lm2:10, tools/lmx_dev/server.py:130, tools/lmx_dev/stdio_client.py:69, tools/lmx_dev/worker.py:72
+kept	lmx-dev/kernel-3/kernel/service.lm2	191	arena_service_target_target_arena	place	referenced outside the removal at tools/lmx_dev/tool_checks.py:67, tools/lmx_dev/tool_checks.py:68, tools/lmx_dev/tests/test_tool_checks.py:79, lmx-dev/kernel-3/kernel/service.lm2:206
+kept	lmx-dev/kernel-3/kernel/service.lm2	301	letter_arena_to_int	release	referenced outside the removal at lmx-dev/kernel-3/kernel/service.lm2:311, lmx-dev/kernel-3/kernel/service.lm2:316, lmx-dev/kernel-3/kernel/service.lm2:319
+kept	lmx-dev/kernel-3/kernel/static.lm2	635	arena_code_left_right_result_to_int	typed	referenced outside the removal at lmx-dev/kernel-3/kernel/static.lm2:632
+kept	lmx-dev/kernel-3/kernel/syntax_graph.lm2	73	arena_parent_type_name_names_count_source	group	referenced outside the removal at lmx-dev/kernel-3/kernel/walk.lm2:1397, lmx-dev/kernel-3/tests/catalogue_rows.lm2:161, tools/lmx_dev/catalogue.py:38, tools/lmx_dev/catalogue.py:361
+kept	lmx-dev/kernel-3/kernel/tables.lm2	53	head	lookup	referenced outside the removal at lmx-dev/kernel-3/kernel/tables.lm2:44
+kept	lmx-dev/kernel-3/kernel/thread.lm2	75	item_to_ref_lmx	first	referenced outside the removal at lmx-dev/kernel-3/tests/parser-set-reference.txt:1160, lmx-dev/kernel-3/tests/parser-set-reference.txt:1176, lmx-dev/kernel-3/tests/parser-set-reference.txt:1592
+kept	lmx-dev/kernel-3/kernel/thread.lm2	77	item_to_ref_lmx	next	referenced outside the removal at lmx-dev/kernel-3/tests/parser-set-reference.txt:31, lmx-dev/kernel-3/tests/parser-set-reference.txt:1692, lmx-dev/kernel-3/tests/parser-set-reference.txt:1714, lmx-dev/kernel-3/tests/parser-set-reference.txt:6174
+kept	lmx-dev/kernel-3/kernel/thread.lm2	171	arena_item_graph_mail_schedule	bind	referenced outside the removal at tools/lmx_dev/catalogue.json:433, tools/lmx_dev/tests/test_services.py:29
+kept	lmx-dev/kernel-3/kernel/thread_mail.lm2	87	ThreadMail	admission	referenced outside the removal at lmx-dev/kernel-3/kernel/layout.lm2:12, tools/lmx_dev/previous-lmx-implementation/status.lm2:300, lmx-dev/kernel-3/kernel/thread_mail.lm2:71, lmx-dev/kernel-3/kernel/thread_mail.lm2:72
+kept	lmx-dev/kernel-3/kernel/tool.lm2	46	path	name	referenced outside the removal at lmx-dev/kernel-3/kernel/unit.lm2:1607, lmx-dev/kernel-3/kernel/unit.lm2:1751, lmx-dev/kernel-3/kernel/walk.lm2:7246, lmx-dev/kernel-3/kernel/walk.lm2:7284
+kept	lmx-dev/kernel-3/kernel/translator.lm2	417	arena_entries_to_ref_lmx	translate	referenced outside the removal at lmx-dev/kernel-3/kernel/sys.lm2:36, tools/lmx_dev/server.py:98, tools/lmx_dev/server.py:133, tools/lmx_dev/tool_checks.py:24
+kept	lmx-dev/kernel-3/kernel/types.lm2	693	arena_word_lmx_to_int	test	referenced outside the removal at lmx-dev/kernel-3/kernel/walk.lm2:368, tools/lmx_dev/form_gate_wsl.sh:123, tools/lmx_dev/form_gate_wsl.sh:131, tools/lmx_dev/form_gate_wsl.sh:142
+kept	lmx-dev/kernel-3/kernel/types.lm2	1025	arena_record_to_ref_lmx	characters	referenced outside the removal at lmx-dev/kernel-3/tests/pair.lm2:1118, tools/lmx_dev/previous-lmx-implementation/spec.lm2:669, tools/lmx_dev/tests/test_docs_audit.py:102, tools/lmx_dev/tests/test_docs_audit.py:119
+kept	lmx-dev/kernel-3/kernel/unit.lm2	1161	state_holder_key_to_int	groups	referenced outside the removal at lmx-dev/kernel-3/kernel/unit.lm2:1118, lmx-dev/kernel-3/tests/pair.lm2:692
+kept	lmx-dev/kernel-3/kernel/unit.lm2	1296	state_holder_to_int	depth	referenced outside the removal at lmx-dev/kernel-3/kernel/walk.lm2:4138, lmx-dev/kernel-3/kernel/walk.lm2:7403, lmx-dev/kernel-3/kernel/walk.lm2:7442, lmx-dev/kernel-3/kernel/walk.lm2:7481
+kept	lmx-dev/kernel-3/kernel/unit.lm2	1389	state_slot_to_int	nested	referenced outside the removal at lmx-dev/kernel-3/kernel/unit.lm2:1257, lmx-dev/kernel-3/tests/parser-set-reference.txt:809, lmx-dev/kernel-3/tests/parser-set-reference.txt:2222, lmx-dev/kernel-3/tests/parser-set-reference.txt:2688
+method	lmx-dev/kernel-3/kernel/arrays.lm2	310	rank_to_ref_lmx	axes	target
+method	lmx-dev/kernel-3/kernel/builder.lm2	482	arena_head_status_to_int	classify	target
+method	lmx-dev/kernel-3/kernel/builder.lm2	577	arena_head_status_template_to_ref_lmx	classify	target
+method	lmx-dev/kernel-3/kernel/builder.lm2	965	arena_square_to_int	words	target
+method	lmx-dev/kernel-3/kernel/conversion_index.lm2	130	head_index	rechain	target
+method	lmx-dev/kernel-3/kernel/conversion_index.lm2	148	arena_head_index_row	adopt	target
+method	lmx-dev/kernel-3/kernel/conversion_index.lm2	168	head_to_size_t	room	target
+method	lmx-dev/kernel-3/kernel/graph_put.lm2	1050	put_number_index	element	target
+method	lmx-dev/kernel-3/kernel/graph_put.lm2	1071	put_number_index_address	element	target
+method	lmx-dev/kernel-3/kernel/graph_put.lm2	1091	put_number_index_target_offset	element	target
+method	lmx-dev/kernel-3/kernel/graph_put.lm2	1116	put_number_index_target_offset_storage	element	target
+method	lmx-dev/kernel-3/kernel/graph_tool.lm2	227	command	formal	target
+method	lmx-dev/kernel-3/kernel/lower_text.lm2	152	text_text_start_bytes_indent_to_int	indented	target
+method	lmx-dev/kernel-3/kernel/manager.lm2	81	item_schedule	remove	target
+method	lmx-dev/kernel-3/kernel/memory.lm2	394	buffer_count_precision_value	hexadecimal	target
+method	lmx-dev/kernel-3/kernel/numbers.lm2	654	buffer_count_value_to_int	machine	target
+method	lmx-dev/kernel-3/kernel/operand.lm2	22	arena_slot_to_lmx	descriptor	target
+method	lmx-dev/kernel-3/kernel/operand.lm2	34	arena_data_name_to_int	computed	target
+method	lmx-dev/kernel-3/kernel/operand.lm2	57	row_to_int	allowed	target
+method	lmx-dev/kernel-3/kernel/platform.lm2	67	uint	maximum	target
+method	lmx-dev/kernel-3/kernel/records.lm2	283	arena_value_source	assign	target
+method	lmx-dev/kernel-3/kernel/service.lm2	106	service_index	at	target
+method	lmx-dev/kernel-3/kernel/static.lm2	435	arena_type_result_to_int	sized	target
+method	lmx-dev/kernel-3/kernel/static.lm2	446	arena_type_result_to_int	aligned	target
+method	lmx-dev/kernel-3/kernel/thread.lm2	615	returned	escape	target
+method	lmx-dev/kernel-3/kernel/thread.lm2	622	returned	abort	target
+method	lmx-dev/kernel-3/kernel/unit.lm2	396	state_root_to_int	reach	target
+method	lmx-dev/kernel-3/kernel/unit.lm2	1027	state_holder_key_to_int	bench	target
+method	lmx-dev/kernel-3/kernel/unit.lm2	1804	key_to_int	bars	target
+method	lmx-dev/kernel-3/kernel/unit_check.lm2	15	text_count_to_int	undefined	target
+method	lmx-dev/kernel-3/kernel/unit_text.lm2	17	unit_start_to_int	formals	target
+method	lmx-dev/kernel-3/kernel/walk.lm2	3585	state_places_local	release	target
+method	lmx-dev/kernel-3/kernel/walk_text.lm2	148	arena_slot_to_int	text_literal	target
+total lines removed: 456 in 20 files; methods: 33; groups: 0; kept: 180

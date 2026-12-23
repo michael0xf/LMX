@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# expect: 0 if the form allows an empty fixed Array; a refusal 15 (not written yet) is data, not a failure of this file
+# expect: 0 (ruling ARRAY-LENGTHS-AT-ASSIGNMENT-20261223, second edition §1: a fixed receiver takes exactly the count its extents make, zero included; :1946 names only a noninteger or negative extent as invalid)
 GroupEmptyLength:
     import: @layout
     return: int

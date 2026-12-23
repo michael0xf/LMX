@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# expect: 0 (ruling ARRAY-LENGTHS-AT-ASSIGNMENT-20261223, second edition §1 and its list of simple parts: one open axis beside a written one takes its extent by exact division; six elements into [][3]int give two rows)
+LenOpenRowsFromSix:
+    import: @layout
+    return: int
+    run:
+        m :[][3]int
+        f :[6]int [1 2 3 4 5 6]
+        m := f
+        if: m[0][0] != 1 || m[1][2] != 6
+            return: 1
+        return: 0
+end: LenOpenRowsFromSix

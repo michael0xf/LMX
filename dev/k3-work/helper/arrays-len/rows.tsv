@@ -1,0 +1,37 @@
+case	file	entry	expected	note
+in_01_fixed_same	in_01_fixed_same.lm2	InFixedSame\run	0	fixed [3]int from [3]int; the copy keeps the caller values (sec 1)
+in_02_fixed_shorter	in_02_fixed_shorter.lm2	InFixedShorter\run	refused:11	fixed [3]int from [2]int is refused at translation (sec 1; simple parts)
+in_03_fixed_longer	in_03_fixed_longer.lm2	InFixedLonger\run	refused:11	fixed [3]int from [4]int is refused at translation (sec 1; simple parts)
+in_04_dyn_longer	in_04_dyn_longer.lm2	InDynLonger\run	0	dynamic input from [5]int: its length becomes 5 (sec 1)
+in_05_dyn_shorter	in_05_dyn_shorter.lm2	InDynShorter\run	0	dynamic input from [2]int: its length becomes 2 (sec 1)
+in_06_dyn_empty	in_06_dyn_empty.lm2	InDynEmpty\run	0	dynamic input from [0]int: length 0; the form [0]int is not on the page, zero extents are allowed (LMX_semantics.en.md:2010)
+in_07_2d_same	in_07_2d_same.lm2	InTwoDSame\run	0	fixed [2][3]int from [2][3]int, same shape (sec 1 and the mac-opus table; not in the simple parts)
+in_08_2d_flat_six	in_08_2d_flat_six.lm2	InTwoDFlatSix\run	0	fixed [2][3]int from a flat [6]int is admitted; m[1][0] is 4 (simple parts; author 23 Dec)
+in_09_2d_flat_five	in_09_2d_flat_five.lm2	InTwoDFlatFive\run	refused:11	fixed [2][3]int from a flat [5]int is refused (simple parts; author 23 Dec)
+in_10_2d_flat_seven	in_10_2d_flat_seven.lm2	InTwoDFlatSeven\run	refused:11	fixed [2][3]int from a flat [7]int is refused (simple parts; author 23 Dec)
+in_11_2d_from_3x2	in_11_2d_from_3x2.lm2	InTwoDFrom3x2\run	15	fixed [2][3]int from [3][2]int: not written yet (simple parts; sec 1 open case)
+in_12_fixed_run_same	in_12_fixed_run_same.lm2	InFixedRunSame\run	0	fixed [3]int from a []int of 3 at run time: accepted, warning at compilation (simple parts; LMX_semantics.en.md:1975-1979)
+in_13_fixed_run_shorter	in_13_fixed_run_shorter.lm2	InFixedRunShorter\run	run:134	fixed [3]int from a []int of 2 at run time: run-time failure, named; 134 inferred from sec 3, not stated for the check
+in_14_fixed_run_longer	in_14_fixed_run_longer.lm2	InFixedRunLonger\run	run:134	fixed [3]int from a []int of 4 at run time: run-time failure, named; 134 inferred from sec 3, not stated for the check
+in_15_open_2d_from_six	in_15_open_2d_from_six.lm2	InOpenSix\run	0	input [][3]int from a [6]int: extent 2 by exact division, a[1][2] is 6 (sec 1; simple parts)
+in_16_open_2d_from_five	in_16_open_2d_from_five.lm2	InOpenFive\run	refused:11	input [][3]int from a [5]int is invalid (LMX_semantics.en.md:1946); code 11 inferred, the page gives none
+in_17_open_2d_from_3x2	in_17_open_2d_from_3x2.lm2	InOpenFrom3x2\run	15	input [][3]int from [3][2]int: not written yet (sec 1, not decided; the translator's named answer)
+dl_01_fixed_same	dl_01_fixed_same.lm2	DeclFixedSame\run	0	declaration [3]int from [3]int (sec 1, filling a place; simple parts)
+dl_02_fixed_shorter	dl_02_fixed_shorter.lm2	DeclFixedShorter\run	refused:11	declaration [3]int from [2]int is refused at translation (sec 1; simple parts)
+dl_03_fixed_longer	dl_03_fixed_longer.lm2	DeclFixedLonger\run	refused:11	declaration [3]int from [4]int is refused at translation (sec 1; simple parts)
+dl_04_fixed_run_same	dl_04_fixed_run_same.lm2	DeclFixedRunSame\run	0	declaration [3]int from a []int of 3 at run time: accepted, warning at compilation (simple parts)
+dl_05_fixed_run_shorter	dl_05_fixed_run_shorter.lm2	DeclFixedRunShorter\run	run:134	declaration [3]int from a []int of 2 at run time: run-time failure, named; 134 inferred from sec 3
+dl_06_fixed_run_longer	dl_06_fixed_run_longer.lm2	DeclFixedRunLonger\run	run:134	declaration [3]int from a []int of 4 at run time: run-time failure, named; 134 inferred from sec 3
+dl_07_dyn_longer	dl_07_dyn_longer.lm2	DeclDynLonger\run	0	declaration []int from [5]int: length 5 (sec 1, filling a place)
+dl_08_dyn_shorter	dl_08_dyn_shorter.lm2	DeclDynShorter\run	0	declaration []int from [2]int: length 2 (sec 1, filling a place)
+dl_09_dyn_empty	dl_09_dyn_empty.lm2	DeclDynEmpty\run	0	declaration []int from [0]int: length 0; the form is not on the page, zero extents are allowed (LMX_semantics.en.md:2010)
+dl_10_2d_open_six	dl_10_2d_open_six.lm2	DeclTwoDOpenSix\run	0	declaration [][3]int from [6]int: extent 2 by exact division, length 6 (simple parts; LMX_semantics.en.md:1940)
+dl_11_2d_open_five	dl_11_2d_open_five.lm2	DeclTwoDOpenFive\run	refused:11	declaration [][3]int from [5]int is invalid (LMX_semantics.en.md:1946); the page gives no code, 11 is inferred
+dl_12_2d_same	dl_12_2d_same.lm2	DeclTwoDSame\run	0	declaration [2][3]int from [2][3]int, same shape (sec 1 and the mac-opus table; not in the simple parts)
+dl_13_2d_flat_six	dl_13_2d_flat_six.lm2	DeclTwoDFlatSix\run	0	declaration [2][3]int from a flat [6]int is admitted; x[1][0] is 4 (simple parts; author 23 Dec)
+dl_14_2d_flat_five	dl_14_2d_flat_five.lm2	DeclTwoDFlatFive\run	refused:11	declaration [2][3]int from a flat [5]int is not admitted (simple parts; author 23 Dec)
+dl_15_2d_flat_seven	dl_15_2d_flat_seven.lm2	DeclTwoDFlatSeven\run	refused:11	declaration [2][3]int from a flat [7]int is not admitted (simple parts; author 23 Dec)
+dl_16_2d_from_3x2	dl_16_2d_from_3x2.lm2	DeclTwoDFrom3x2\run	15	declaration [2][3]int from [3][2]int: not written yet (simple parts)
+dl_17_dyn_assign_two	dl_17_dyn_assign_two.lm2	DeclDynAssignTwo\run	0	u :[]int [1 2 3] then u := [7 8]: length 2, elements 7 8 (simple parts)
+dl_18_dyn_assign_five	dl_18_dyn_assign_five.lm2	DeclDynAssignFive\run	0	u :[]int [1 2 3] then u := [9 8 7 6 5]: length 5 (simple parts)
+dl_19_open_2d_from_3x2	dl_19_open_2d_from_3x2.lm2	DeclOpenFrom3x2\run	15	declaration [][3]int from [3][2]int: not written yet (sec 1, not decided)

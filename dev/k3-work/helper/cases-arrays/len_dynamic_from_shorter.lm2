@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# expect: 0 (ruling §2: a dynamic receiver takes a shorter source's length: it shrinks from 4 to 2)
+# expect: 0 (ruling ARRAY-LENGTHS-AT-ASSIGNMENT-20261223, second edition §1: a dynamic receiver takes a shorter source's length: it shrinks from 4 to 2)
 LenDynamicFromShorter:
     import: @layout
     return: int

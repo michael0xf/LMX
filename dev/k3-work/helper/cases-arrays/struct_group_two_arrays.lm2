@@ -1,4 +1,4 @@
-# expect: 0 (ruling §2 in a group: two dynamic receivers of Structures take their sources' lengths, 3 and 1, and copy the elements; each right value is held before the first store, #group-assign)
+# expect: 0 (ruling ARRAY-LENGTHS-AT-ASSIGNMENT-20261223, second edition §1 in a group: two dynamic receivers of Structures take their sources' lengths, 3 and 1, and copy the elements; each right value is held before the first store, #group-assign)
 StructGroupTwo:
     import: @layout
     Point:

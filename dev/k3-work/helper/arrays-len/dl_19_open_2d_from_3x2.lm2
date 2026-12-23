@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# expect: not written yet, exit 15 (ARRAY-LENGTHS-AT-ASSIGNMENT-20261223.md section 1: a [3][2]int source into a declared [][3]int is not decided, and the translator answers "not written yet" for this one case)
+DeclOpenFrom3x2:
+    import: @layout
+    return: int
+    run:
+        ys :[3][2]int [[1 2] [3 4] [5 6]]
+        x :[][3]int ys
+        return: 0
+end: DeclOpenFrom3x2

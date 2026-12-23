@@ -1,4 +1,4 @@
-# expect: 0 (ruling ARRAY-LENGTHS-AT-ASSIGNMENT-20261223 §2: a dynamic receiver of Structures takes the source's length and copies its elements; the copies are its own instances, html/LMX_semantics.en.md:1874)
+# expect: 0 (ruling ARRAY-LENGTHS-AT-ASSIGNMENT-20261223, second edition §1: a dynamic receiver of Structures takes the source's length and copies its elements; the copies are its own instances, html/LMX_semantics.en.md:1874)
 StructGrowEmpty:
     import: @layout
     Point:

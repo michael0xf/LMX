@@ -1,4 +1,4 @@
-# expect: 0 (ruling §2: a dynamic receiver of Structures holding five elements takes the shorter source's length, 3, and copies its elements)
+# expect: 0 (ruling ARRAY-LENGTHS-AT-ASSIGNMENT-20261223, second edition §1: a dynamic receiver of Structures holding five elements takes the shorter source's length, 3, and copies its elements)
 StructShrinkLonger:
     import: @layout
     Point:

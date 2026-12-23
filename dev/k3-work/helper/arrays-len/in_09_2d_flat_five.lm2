@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# expect: refused 11 (ARRAY-LENGTHS-AT-ASSIGNMENT-20261223.md section 1 and the simple parts, author 23 Dec: a fixed [2][3]int does not take a flat Array of five)
+TakeTwoDFlatFive:
+    m :[2][3]int
+    return: int
+    calc:
+        return: m[1][0]
+InTwoDFlatFive:
+    import: @layout
+    return: int
+    run:
+        b :[5]int [1 2 3 4 5]
+        if: TakeTwoDFlatFive\calc(m := b) != 4
+            return: 1
+        return: 0
+end: InTwoDFlatFive

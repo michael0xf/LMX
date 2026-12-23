@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# expect: refused 11 (ruling ARRAY-LENGTHS-AT-ASSIGNMENT-20261223, second edition §1 and its list of simple parts: a flat Array of seven is not admitted into [2][3]int; both lengths known at translation)
+LenFlatSevenTo2x3:
+    import: @layout
+    return: int
+    run:
+        a :[2][3]int
+        f :[7]int [1 2 3 4 5 6 7]
+        a := f
+        return: 0
+end: LenFlatSevenTo2x3

@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# expect: refused 11 (ARRAY-LENGTHS-AT-ASSIGNMENT-20261223.md simple parts: an input [][3]int from five elements is invalid, a nonexact division (LMX_semantics.en.md:1946); the page gives no code, 11 is inferred as the code of a translation refusal)
+TakeOpenFive:
+    a :[][3]int
+    return: int
+    calc:
+        return: a[1][2]
+InOpenFive:
+    import: @layout
+    return: int
+    run:
+        b :[5]int [1 2 3 4 5]
+        if: TakeOpenFive\calc(a := b) != 6
+            return: 1
+        return: 0
+end: InOpenFive

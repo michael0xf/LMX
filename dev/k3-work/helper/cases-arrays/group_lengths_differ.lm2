@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# expect: refused 11 (a group: the first receives the shorter [2] fine, the second [2] would receive the longer [3]: refused at translation)
+# expect: refused 11 (ruling ARRAY-LENGTHS-AT-ASSIGNMENT-20261223, second edition §1 in a group: the first [3] would receive the shorter [2] and the second [2] the longer [3]; neither is admitted, so the group is refused at translation)
 GroupLengthsDiffer:
     import: @layout
     return: int

@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# expect: refused 11 (ARRAY-LENGTHS-AT-ASSIGNMENT-20261223.md simple parts, author 23 Dec: a declaration of [2][3]int from a flat Array of seven is not admitted)
+DeclTwoDFlatSeven:
+    import: @layout
+    return: int
+    run:
+        ys :[7]int [1 2 3 4 5 6 7]
+        x :[2][3]int ys
+        return: 0
+end: DeclTwoDFlatSeven

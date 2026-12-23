@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# expect: refused 11 (ruling ARRAY-LENGTHS-AT-ASSIGNMENT-20261223, second edition §1 and its list of simple parts: a flat Array of five is not admitted into [2][3]int; both lengths known at translation)
+LenFlatFiveTo2x3:
+    import: @layout
+    return: int
+    run:
+        a :[2][3]int
+        f :[5]int [1 2 3 4 5]
+        a := f
+        return: 0
+end: LenFlatFiveTo2x3

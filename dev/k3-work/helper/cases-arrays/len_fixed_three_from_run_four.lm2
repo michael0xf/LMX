@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# expect: abort (ruling ARRAY-LENGTHS-AT-ASSIGNMENT-20261223, second edition §2 and §3: [3]int from a []int of 4 at run time fails the check; the run ends by the named failure, 134, naming the operation and the two lengths)
+LenFixedThreeFromRunFour:
+    import: @layout
+    return: int
+    run:
+        u :[]int [1 2 3 4]
+        b :[3]int [0 0 0]
+        b := u
+        if: b[0] != 1 || b[2] != 3
+            return: 1
+        return: 0
+end: LenFixedThreeFromRunFour

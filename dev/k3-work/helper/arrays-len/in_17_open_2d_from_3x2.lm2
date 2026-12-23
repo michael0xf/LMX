@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# expect: not written yet, exit 15 (ARRAY-LENGTHS-AT-ASSIGNMENT-20261223.md section 1: a [3][2]int source into [][3]int is not decided, and the translator answers "not written yet" for this one case)
+TakeOpenFrom3x2:
+    a :[][3]int
+    return: int
+    calc:
+        return: a[1][2]
+InOpenFrom3x2:
+    import: @layout
+    return: int
+    run:
+        b :[3][2]int [[1 2] [3 4] [5 6]]
+        if: TakeOpenFrom3x2\calc(a := b) != 6
+            return: 1
+        return: 0
+end: InOpenFrom3x2

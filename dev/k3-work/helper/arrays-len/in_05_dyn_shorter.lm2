@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# expect: translate, exit 0 (ARRAY-LENGTHS-AT-ASSIGNMENT-20261223.md section 1: a receiver without a fixed length takes an Array of any length, and its length becomes the source's: here 2)
+TakeDynShorter:
+    a :[]int
+    return: int
+    calc:
+        return: cast: (int) length(a)
+InDynShorter:
+    import: @layout
+    return: int
+    run:
+        b :[2]int [1 2]
+        if: TakeDynShorter\calc(a := b) != 2
+            return: 1
+        return: 0
+end: InDynShorter

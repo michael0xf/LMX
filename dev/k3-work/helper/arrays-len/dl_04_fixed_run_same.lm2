@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# expect: translate, exit 0 (ARRAY-LENGTHS-AT-ASSIGNMENT-20261223.md simple parts: [3]int from a []int of 3 at run time is accepted, with a warning at compilation (LMX_semantics.en.md:1975-1979))
+DeclFixedRunSame:
+    import: @layout
+    return: int
+    run:
+        u :[]int [1 2 3]
+        x :[3]int u
+        if: x[0] != 1
+            return: 1
+        return: 0
+end: DeclFixedRunSame

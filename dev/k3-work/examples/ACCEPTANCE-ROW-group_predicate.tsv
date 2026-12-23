@@ -1,0 +1,1 @@
+group_predicate	group_predicate.lm2	GroupPredicate\run	0	dense group gate Builder arena_slot_to_int dense_group: four checks (no names, both element names, the record as a whole, a second dense Array with no names); needs the examples uncommitted dense_group

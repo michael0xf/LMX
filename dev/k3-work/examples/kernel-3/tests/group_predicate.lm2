@@ -1,0 +1,100 @@
+include: "<stddef.h>"
+
+# group_predicate.lm2 (examples, 23 December 2026; written by mac-haiku at the examples' request): the gate that asks whether a slot holds
+# the dense Array record of a type group, Builder arena_slot_to_int dense_group (arena slot). The slot is a one-cell place (@@) holding a
+# record value. The record is built as group_members.lm2 builds it: an Array record of int [2] holding 7 and 8, from one axis of 2 over int.
+# The method reads the name bound at the record's storage (its first element's address) and answers 1 where one is bound, 0 where none is.
+# run returns 0, or the number of the first wrong check:
+#   1 with both element names bound (a and b at the two element addresses) the answer is 1;
+#   2 with no name bound yet, on the same record, the answer is 0 (checked before any name is bound);
+#   3 with one name bound to the record as a whole (at the record's own address, as `a :[2]int [7 8]`) and none to its elements, the answer is 0;
+#   4 a second dense Array, made at run time by the same create and filled, with no names, the answer is 0.
+#   5 and 6 are set-up failures: no arena or types (5); no int, shape, record or names (6).
+# Needs the examples' builder.lm2 with dense_group; that method is their working change and is not on main b6f2a9b11 at the time of writing.
+GroupPredicate:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(512U)
+        if: arena = 0
+            Platform\text\line("group_predicate: no arena")
+            return: 5
+        if: Types\arena_to_int\start(arena) != 0
+            Arena\arena\release(arena)
+            Platform\text\line("group_predicate: the types of the arena did not start")
+            return: 5
+        integer :@KernelLmx Types\arena_to_ref_lmx\integer(arena)
+        axes :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+        if: integer = 0 || axes = 0
+            Arena\arena\release(arena)
+            Platform\text\line("group_predicate: no int and no shape")
+            return: 6
+        two :size_t 2U
+        fields :@@ (cast: (@@) axes\storage)
+        fields[0] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @two)
+        if: fields[0] = 0
+            Arena\arena\release(arena)
+            Platform\text\line("group_predicate: no size for the axis")
+            return: 6
+        description :@KernelLmx Types\arena_element_axes\intern(arena integer axes)
+        name_a :@KernelLmx Names\arena_bytes_count\intern(arena "a" 1U)
+        name_b :@KernelLmx Names\arena_bytes_count\intern(arena "b" 1U)
+        if: description = 0 || name_a = 0 || name_b = 0
+            Arena\arena\release(arena)
+            Platform\text\line("group_predicate: no description of the record and no names")
+            return: 6
+        source :[]int [7 8]
+        record :@KernelLmx Arrays\arena_description_parent_count_source\create(arena description 0 2U @source[0])
+        if: record = 0
+            Arena\arena\release(arena)
+            Platform\text\line("group_predicate: the Array record was not made")
+            return: 6
+        first_address :@byte (cast: (@byte) record\storage)
+        second_address :@byte (cast: (@byte) record\storage) + sizeof(int)
+        # 2. the same record with no name bound yet: not a dense group
+        cell :@ (cast: (@) record)
+        if: Builder\arena_slot_to_int\dense_group(arena @cell) != 0
+            Arena\arena\release(arena)
+            Platform\text\line("group_predicate: a record with no names is taken for a dense group")
+            return: 2
+        # 1. the names bound at both element addresses: a dense group
+        if: Names\arena_address_record\bind(arena first_address name_a) != 0 || Names\arena_address_record\bind(arena second_address name_b) != 0
+            Arena\arena\release(arena)
+            Platform\text\line("group_predicate: the names were not bound to the elements")
+            return: 6
+        if: Builder\arena_slot_to_int\dense_group(arena @cell) != 1
+            Arena\arena\release(arena)
+            Platform\text\line("group_predicate: a record with both element names is not taken for a dense group")
+            return: 1
+        # 3. one name on the record as a whole (its own address, apart from its storage) and none on its elements
+        whole :@KernelLmx Arrays\arena_description_parent_count_source\create(arena description 0 2U @source[0])
+        if: whole = 0 || (cast: (@byte) whole) = (cast: (@byte) whole\storage)
+            Arena\arena\release(arena)
+            Platform\text\line("group_predicate: the record for the whole name was not made apart from its storage")
+            return: 6
+        if: Names\arena_address_record\bind(arena (cast: (@byte) whole) name_a) != 0
+            Arena\arena\release(arena)
+            Platform\text\line("group_predicate: the name of the whole record was not bound")
+            return: 6
+        whole_cell :@ (cast: (@) whole)
+        if: Builder\arena_slot_to_int\dense_group(arena @whole_cell) != 0
+            Arena\arena\release(arena)
+            Platform\text\line("group_predicate: a record named as a whole is taken for a dense group")
+            return: 3
+        # 4. a second dense Array, made at run time by the same create and filled, with no names
+        zeros :[]int [0 0]
+        fourth :@KernelLmx Arrays\arena_description_parent_count_source\create(arena description 0 2U @zeros[0])
+        if: fourth = 0
+            Arena\arena\release(arena)
+            Platform\text\line("group_predicate: the second Array record was not made")
+            return: 6
+        filled :@int (cast: (@int) fourth\storage)
+        filled[0] := 9
+        filled[1] := 10
+        fourth_cell :@ (cast: (@) fourth)
+        if: Builder\arena_slot_to_int\dense_group(arena @fourth_cell) != 0
+            Arena\arena\release(arena)
+            Platform\text\line("group_predicate: a second Array with no names is taken for a dense group")
+            return: 4
+        Arena\arena\release(arena)
+        return: 0

@@ -49,3 +49,18 @@ peak before and after.
 3. The peak of `parser_random` before and after; if it grows much, the test collects between its rounds.
 
 Order: the interpreter slice shared, then step 1.
+
+## Step 1 measured (23 December, 08:25; the files are held in `probe/step1/`)
+
+The service reads and writes: it translates, `parser_service` passes. The gate (`service_text`, every source of `pair-sources`, `pair-corpus`, `printer-sources`, run in
+portions of 200): **1958 sources read, 1956 give one text in place and by the service, 2 differ.**
+
+1. **The two:** `q :@ 4096` (among the literals of every type) and `x :@int 5`. Their pointer cell holds an address that no arena holds, and the copier refuses it
+   (`graph_transfer.lm2`, `owner = 0`, error 3), so the ask to write is never sent; the Writer in place writes the number. **To decide:** does the copier carry such an
+   address as it is, or does the text of such a graph stay refused by the service?
+2. **An asker pays N² for N asks in one turn.** Every joined reply drops the arena's name index (`ownership.lm2:64`, `Names arena_to_int forget`), and the next lookup
+   builds the whole table again in the arena, the old one staying until a collection. 1400 sources in one turn: 86 s and 1.6 GiB. It is any Thread's cost for many
+   received graphs, not the service's alone. **D:** the join adds the incoming rows to the made index instead of dropping it; before the callers change
+   (`parser_random` asks thousands of times in one turn).
+3. **The table above is wrong for the eight tests «unchanged».** Their hand-made Thread starts a service and never asks it. Asked from such a Thread, which runs no
+   turn, no reply came; from a turn of R0, as `parser_service` does, it does. So each of them moves its body into a turn of R0.

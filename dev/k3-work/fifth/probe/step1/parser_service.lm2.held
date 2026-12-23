@@ -250,7 +250,7 @@ immutable:
                 if: kind = ParserService\kinds\writing
                     operand := GraphTransfer\source_destination_graph_eternal_roots\copy(arena donor graph 0)
                 else:
-                    operand := Literal\arena_bytes_count\text(donor text count)
+                    operand := (cast: (@KernelLmx) Literal\arena_bytes_count\text(donor text count))
                 @byte:
                     numbered := Records\arena_description_source\write(donor, Types\arena_to_ref_lmx\size(donor), @number)
                     kinded := Records\arena_description_source\write(donor, Types\arena_to_ref_lmx\integer(donor), @kind)

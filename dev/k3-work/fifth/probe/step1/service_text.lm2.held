@@ -1,4 +1,5 @@
 include: "<stddef.h>"
+include: "<stdlib.h>"
 
 # The service of text writes and reads as the place does (kernel/parser_service.lm2). Every source of the files of the pair and of the printer that reads is written
 # twice, in place and by the service from a copy of its graph, and the two texts are one (or neither has a text); and the graph the service reads from the source is
@@ -13,39 +14,66 @@ immutable:
             same_text :size_t 1U
             differing :size_t 2U
             textless :size_t 3U
+        # asked from a turn of R0, as the service is asked: the mail of a Thread that runs no turn brings it no reply
+        Host :: @(ServiceTextCheck\lexical)
+        bindings:
+            asking :@Host @(ServiceTextCheck\lexical\asking)
         return: int
         run:
-            root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
-            if: root = 0
-                return: 2
-            arena :@KernelArena Arena\chunk_size\create(4096U)
-            if: arena = 0 || Types\arena_to_int\start(arena) != 0 || Names\arena\own_spellings(arena) != 0
+            launch :@KernelLmx Executor\opener_chunk_size_turn_limit_close_limit\open(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) 8192U 600000U 10000U)
+            if: launch = 0
                 return: 3
-            thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 60000U)
-            if: thread = 0 || ParserService\arena_thread\start(arena thread) != 0
+            if: Executor\item_entry\run(launch ServiceTextCheck\bindings\asking) != Executor\status\ok
                 return: 3
-            Thread\item\make_current(thread)
-            tally :@int (cast: (@int) Memory\count_size\allocate(4U sizeof(int)))
-            if: tally = 0
+            # the close is repeated while it answers 1 (deferred), as the executor test does
+            close_result :int Executor\item_to_int\close(launch)
+            close_tries :int 0
+            while: close_result = 1 && close_tries < 5000
+                Platform\ms\milliseconds(1U)
+                close_result := Executor\item_to_int\close(launch)
+                close_tries := close_tries + 1
+            if: close_result != 0
                 return: 3
-            i :size_t 0U
-            while: i < 4U
-                tally[i] := 0
-                i := i + 1U
-            paths :[]@char ["lmx-dev/kernel-3/tests/pair-sources.txt" "lmx-dev/kernel-3/tests/pair-corpus.txt" "lmx-dev/kernel-3/tests/printer-sources.txt"]
-            i := 0U
-            while: i < 3U
-                outcome :int ServiceTextCheck\arena_root_path_tally\file(arena root paths[i] tally)
-                if: outcome != 0
-                    return: outcome
-                i := i + 1U
-            Platform\text_code\line("sources that read" tally[ServiceTextCheck\tallies\sources_read])
-            Platform\text_code\line("one text in place and by the service" tally[ServiceTextCheck\tallies\same_text])
-            Platform\text_code\line("no text either way" tally[ServiceTextCheck\tallies\textless])
-            Platform\text_code\line("differ" tally[ServiceTextCheck\tallies\differing])
-            if: tally[ServiceTextCheck\tallies\differing] != 0 || tally[ServiceTextCheck\tallies\same_text] = 0
-                return: 1
             return: 0
+        lexical:
+            lexical :@KernelLmx
+            return: int
+            asking:
+                item :@KernelLmx Thread\ref_lmx\current()
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(item)
+                root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+                if: root = 0 || Names\arena\own_spellings(arena) != 0
+                    Platform\code\exit(2)
+                tally :@int (cast: (@int) Memory\count_size\allocate(8U sizeof(int)))
+                if: tally = 0
+                    Platform\code\exit(3)
+                i :size_t 0U
+                while: i < 8U
+                    tally[i] := 0
+                    i := i + 1U
+                from :@char Platform\name\environment("SERVICE_FROM")
+                span :@char Platform\name\environment("SERVICE_COUNT")
+                tally[6] := 1000000
+                if: from != 0 && span != 0
+                    tally[5] := c.atoi(from)
+                    tally[6] := c.atoi(span)
+                paths :[]@char ["lmx-dev/kernel-3/tests/pair-sources.txt" "lmx-dev/kernel-3/tests/pair-corpus.txt" "lmx-dev/kernel-3/tests/printer-sources.txt"]
+                i := 0U
+                while: i < 3U
+                    outcome :int ServiceTextCheck\arena_root_path_tally\file(arena root paths[i] tally)
+                    if: outcome != 0
+                        Platform\code\exit(outcome)
+                    i := i + 1U
+                Platform\text_code\line("sources that read" tally[ServiceTextCheck\tallies\sources_read])
+                Platform\text_code\line("one text in place and by the service" tally[ServiceTextCheck\tallies\same_text])
+                Platform\text_code\line("no text either way" tally[ServiceTextCheck\tallies\textless])
+                Platform\text_code\line("differ" tally[ServiceTextCheck\tallies\differing])
+                if: tally[ServiceTextCheck\tallies\differing] != 0 || tally[ServiceTextCheck\tallies\same_text] = 0
+                    Platform\code\exit(1)
+                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(item)
+                Memory\flag_value\store(fields\success 1)
+                return: 0
+        ---
         arena_root_path_tally:
             arena :@KernelArena
             root :@char
@@ -63,6 +91,8 @@ immutable:
                 at :size_t 0U
                 size :size_t 0U
                 end :size_t 0U
+                since :ulong Clock\ulong\now()
+                seen :int 0
                 while: at < count
                     if: ServiceTextCheck\reference_count_at_mark\marked(sources count at "== ") != 0
                         end := ServiceTextCheck\reference_count_at\line_end(sources count at)
@@ -77,8 +107,21 @@ immutable:
                             size := size + end - at - 3U
                             at := end + 1U
                         source[size] := 0
-                        if: ServiceTextCheck\arena_source_count_tally\one(arena source size tally) != 0
-                            return: 3
+                        began :ulong Clock\ulong\now()
+                        tally[4] := tally[4] + 1
+                        if: tally[4] > tally[5] && tally[4] <= tally[5] + tally[6]
+                            if: ServiceTextCheck\arena_source_count_tally\one(arena source size tally) != 0
+                                return: 3
+                            ---
+                        if: Clock\stamp_now\read(began, Clock\ulong\now()) > 1000UL
+                            Platform\text\line("=== slow, the source:")
+                            Platform\text\line(source)
+                            c.fflush(c.NULL)
+                        seen := seen + 1
+                        if: seen % 100 = 0
+                            Platform\text_code\line("sources of this file" seen)
+                            Platform\text_code\line("ms" (cast: (int) Clock\stamp_now\read(since, Clock\ulong\now())))
+                            c.fflush(c.NULL)
                     else:
                         at := ServiceTextCheck\reference_count_at\line_end(sources count at) + 1U
                 Memory\address\free(source)
@@ -139,8 +182,19 @@ immutable:
                 if: tally[ServiceTextCheck\tallies\differing] < 9
                     Platform\text\line("=== differs, the source:")
                     Platform\text\line(source)
+                    Platform\text_code\line("written in place" (cast: (int) (placed != 0)))
                     Platform\text_code\line("written by the service" (cast: (int) (served != 0)))
                     Platform\text_code\line("read by the service" (cast: (int) (read_back != 0)))
+                    Platform\text_code\line("source number" tally[4])
+                    if: served = 0
+                        reply :@KernelLmx ParserService\arena_text_graph_count_kind\exchanged(arena 0 graph 0U ParserService\kinds\writing)
+                        if: reply = 0
+                            Platform\text\line("no reply to the ask to write")
+                        else:
+                            if: length(reply) = ParserService\reply_fields\unwritten_count
+                                cells :@@ (cast: (@@) reply\storage)
+                                Platform\text_code\line("the Writer's refusal" ((cast: (@int) cells[ParserService\reply_fields\code]))@)
+                            ---
                     if: placed != 0 && served != 0
                         Platform\text\line("in place, then by the service:")
                         Platform\text_count\line((cast: (@char) placed\storage) length(placed))

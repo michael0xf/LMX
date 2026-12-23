@@ -7629,6 +7629,24 @@ immutable:
                     return: Walk\state_form_to_int\note(state "frame_unnamed_text")
                 use :int Operations\list_node_to_int\usage(state\ops holder)
                 if: use = 2 && length(holder) = 1U && Printer\arena_name_word\equals(arena name "@") != 0
+                    # `@xs[k]` of an Array of Structures held by value is the address of that element's instance: the address the storage holds, no `&` over it
+                    element_word :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) holder\storage))
+                    if: element_word != 0 && length(element_word) > 1U && ((cast: (@char) element_word\storage))[length(element_word) - 1U] = '['
+                        state\wanted := Names\arena_bytes_count\intern(arena (cast: (@char) element_word\storage) length(element_word) - 1U)
+                        state\found := 0
+                        if: state\wanted != 0 && Walk\state_to_int\find(state) = 1 && state\found != 0 && Walk\arena_type_to_int\array(arena state\found) != 0
+                            array_parts :@KernelTypeFields (cast: (@KernelTypeFields) state\found\storage)
+                            held_one :@KernelLmx (cast: (@KernelLmx) (array_parts\target)@)
+                            if: held_one != 0 && Walk\arena_type_to_int\structure(arena held_one) != 0 && Walk\arena_type_to_int\pointer(arena held_one) = 0 && ((cast: (@KernelTypeFields) held_one\storage))\target != 0
+                                index_holder :@KernelLmx (cast: (@KernelLmx) (cast: (@@) holder\storage)@)
+                                if: LowerOut\text_word_to_int\add(text "((cast: (@@KernelLmx) ") != 0 || LowerOut\text_bytes_count_to_int\add(text (cast: (@char) element_word\storage) length(element_word) - 1U) != 0 || LowerOut\text_word_to_int\add(text "\\storage))[") != 0
+                                    return: 2
+                                index_part :int Walk\state_slot_text_to_int\node(state (cast: (@@) index_holder\storage) text)
+                                if: index_part != 0
+                                    return: index_part
+                                if: LowerOut\text_char_to_int\put(text ']') != 0
+                                    return: 2
+                                return: 0
                     model :@KernelLmx Walk\state_data_to_ref_lmx\node(state (cast: (@@) holder\storage))
                     if: model != 0
                         kept_callee_of :@KernelLmx state\bind_callee

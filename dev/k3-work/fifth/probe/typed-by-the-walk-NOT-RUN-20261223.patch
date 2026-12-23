@@ -1,0 +1,69 @@
+# typed asks the translator's reading of a TYPE head (classify, pointed); 2 check lines. Written in the quiet hour, NOT RUN: apply, translate interpreter_check, then share.
+diff --git a/dev/k3-work/fifth/kernel-3/kernel/interpreter.lm2 b/dev/k3-work/fifth/kernel-3/kernel/interpreter.lm2
+index 39edc51d0..aafca6160 100644
+--- a/dev/k3-work/fifth/kernel-3/kernel/interpreter.lm2
++++ b/dev/k3-work/fifth/kernel-3/kernel/interpreter.lm2
+@@ -365,36 +365,26 @@ immutable:
+                     return: 0
+                 return: found
+         ---
+-        # the TYPE that a head word spells: a system TYPE or a Structure, which is its own TYPE, or pointers to one as often as the word has marks; 0 for any other
++        # THE TYPE OF A HEAD, asked of the translator's one reading of it (Walk state_view_to_ref_lmx classify, the Builder's; state_head_to_ref_lmx pointed for a pointer to a
++        # Structure of the source): a name means one thing in both. 0 where it names no TYPE
+         state_word_to_ref_lmx:
+             state :@InterpreterState
+             word :@KernelLmx
+             return: @KernelLmx
+             typed:
+-                arena :@KernelArena state\arena
+-                if: word = 0
+-                    return: 0
+-                ats :size_t Builder\word\ats(word)
+-                if: ats = 0U
+-                    system :@KernelLmx Types\arena_spelling\system(arena word)
+-                    if: system != 0
+-                        return: system
+-                    return: outside()
+-                if: ats >= length(word)
+-                    return: 0
+-                named :@KernelLmx Names\arena_bytes_count\intern(arena, (cast: (@char) word\storage) + ats, length(word) - ats)
+-                if: named = 0
+-                    return: 0
+-                base :@KernelLmx Types\arena_spelling\system(arena named)
+-                if: base = 0
+-                    return: outside()
+-                return: Builder\arena_type_count\pointers(arena base ats 0)
+-            # a word of no system TYPE: a Structure the source names, or a pointer to it for each @, as the translator's walk reads a head
+-            outside:
+                 walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
+-                if: walking = 0 || state\frame = 0
++                if: word = 0 || walking = 0
++                    return: 0
++                status :int 0
++                read :@KernelLmx Walk\state_view_to_ref_lmx\classify(walking word @status 0 0 Walk\state_head_to_ref_lmx\base(walking word))
++                if: status != 0
+                     return: 0
+-                return: Walk\state_head_to_ref_lmx\structure(walking word)
++                if: read = 0
++                    read := Walk\state_head_to_ref_lmx\pointed(walking word)
++                # a bare head that a Structure of the source bears: that Structure's TYPE
++                if: read = 0 && state\frame != 0
++                    read := Walk\state_head_to_ref_lmx\structure(walking word)
++                return: read
+         ---
+         # the TYPE that the cell at slot spells: a word, or the Frame `@` over one (`return: @int`)
+         state_slot_to_ref_lmx:
+diff --git a/dev/k3-work/fifth/kernel-3/tests/interpreter_check.lm2 b/dev/k3-work/fifth/kernel-3/tests/interpreter_check.lm2
+index e87de387a..edd71abc6 100644
+--- a/dev/k3-work/fifth/kernel-3/tests/interpreter_check.lm2
++++ b/dev/k3-work/fifth/kernel-3/tests/interpreter_check.lm2
+@@ -108,6 +108,9 @@ InterpreterCheck:
+         failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 300\n        y :int (cast: (uint) x)\n        return: (cast: (int) y) + 1" 301 0 "" 0 0)
+         failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 5\n        p :@int @x\n        q :@uint (cast: (@uint) p)\n        if: (cast: (@int) q) = p\n            return: 1\n        return: 2" 1 0 "" 0 0)
+         failed := failed + InterpreterCheck\text_expected_rule_to_int\program("immutable:\n    Lib:\n        f:\n            x :int\n            return: int\n            get:\n                return: x + 1\nmain:\n    return: int\n    run:\n        return: Lib\\f\\get(1) * 10\n" 20 0)
++        # a head of marks alone, the universal pointer, and pointers to pointers are TYPEs as the translator reads them
++        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 5\n        p :@ (cast: (@) @x)\n        if: p != 0\n            return: 1\n        return: 2" 1 0 "" 0 0)
++        failed := failed + InterpreterCheck\text_value_rule_to_int\one("q :@@ 0\n        if: q = 0\n            return: 3\n        return: 4" 3 0 "" 0 0)
+         # a string is a pointer to its characters
+         failed := failed + InterpreterCheck\text_value_rule_to_int\one("s :@char \"abc\"\n        t :@char s\n        if: t = s && s != 0\n            return: 1\n        return: 2" 1 0 "" 0 0)
+         failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    s :@char\n    return: int\n    has:\n        if: s != 0\n            return: 4\n        return: 5\nmain:\n    return: int\n    run:\n        return: r\\has(\"x\")\n" 4 0)

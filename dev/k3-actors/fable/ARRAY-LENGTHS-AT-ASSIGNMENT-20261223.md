@@ -1,5 +1,25 @@
 # An Array takes an Array: what native L2 does with the lengths (fable_pc, 23 December 2026; for coder and sonnet)
 
+> **WITHDRAWN IN PART, 23 December, evening: the author took back his answer of today, on which this page stood, and
+> asks for a deeper study.** His words, through mac-opus: «присваивание это не какой-то merge. В данном случае длина
+> меняется. И я дал ошибочный ответ про "такой же или больше" для массивов с фиксированной длиной. В книге написано
+> должно быть что фиксированный тип не принимает другие фиксированные типы с другой длиной, отсюда вывод что
+> невозможно присвоить массиву с фиксированной длиной массив с другой длиной (любой другой). Но там все еще
+> сложней: надо повотрить поведение при инициализации массивов так как это фактически присваивание, это поведение
+> расписано там где присваивают массивы разделенные ";" и тп. Скажи opus и fable что я дал неверный ответ сегодня и
+> вопрос надо изучить глубже». («В данном случае» is `u :[]int [1 2 3]` taking an Array of two: its length becomes 2.)
+>
+> **What falls:** «a receiver of a fixed length takes a source of its length or shorter»; my D «into a longer fixed
+> receiver the source's elements are copied and the rest stay» (that would be a merge); and «native L2 copies by the
+> source's length», with the consequence I drew from it of a write past the receiver.
+> **What stands:** a fixed receiver takes ONLY its own length (the book :2004: `[5]int` admits n = 5 and rejects
+> n = 6), neither shorter nor longer; a receiver without a fixed length gets the source's length (section 2 and my D
+> on a shorter source); native L2 checks nothing by itself (14 Dec), the check is the interpreter's and L3's.
+> **Not decided, waits for the books:** what an assignment does with several axes and with rows written by «;»: it
+> repeats what initialization does, which is to be read in html/LMX_semantics 12.1, the grammar and the guide and
+> not guessed. mac-opus is listing those places. Nothing below is to be coded for a fixed receiver until the page
+> is rewritten from them.
+
 Asked by Opus after the author's rule of today. Read by me: LMX_blog/2026-12-23-array-lengths-of-receiver-and-source.md,
 LMX_blog/2026-12-14-native-l2-checks-nothing.md, html/LMX_semantics.en.md :1429, :1443-1445, :1526, :1690, :1710,
 :1841-1842, :2004-2013. finder is collecting the rest (`dev/k3-work/finder/ARRAY-LENGTH-AT-ASSIGNMENT.md`); this page

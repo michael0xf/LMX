@@ -15,78 +15,30 @@ The uses cell carries the suffix bit too, so the second list of signs (`Operand 
 **Where.** In the module `Operations` (`kernel/operations.lm2`, component `expression`), in place of the 22 `rows(…)` calls. It stands under the module's `immutable:`.
 It is part of every program that carries the kernel, as the rest of the module is.
 
-**What the Reader walks.** (fable_pc's answer to (1), in place of my root slot.) The table is in the Thread's own graph, `independent: immutable`, and `Operations table(arena)`
-reads it by the ordinary read, once for a reading; `row(name)` and every caller stay; no text is split. The stub's Thread has it in the part the commands built. A Thread
-made later is GIVEN the branch at its making: the maker puts into the child's graph the original physical reference, under the same name, no copy (today
-`ParserService arena_thread start` hands its child an empty graph: that line changes, and the interpreter's service the same way). One method for it, «give a child the
-immutable branches of the maker that its entry reads»; its list is one branch today. Not the canonical arena's root: data does not enter a Thread by a common root
-(LMX_semantics: no hidden shared R0 context; R0 is not global storage), and the table is graph data that fromLmx replaces. Numerals of a row are read as written.
+**What the Reader walks** (fable_pc, 23 Dec; no `independent`, no giving of a reference). `signs` stands under the module's `immutable:`. In the Thread whose program it is,
+`Operations table` reads the rows from that Thread's graph, once for a reading; `row(name)` and every caller stay, no text is split. A child is given a COPY of the rows, made
+in the child's arena at its making, as the named cell `signs` of the root the maker gives: the ordinary merge, which copies («One merge copies the complete used graph with
+required references»; LMX_semantics :2424 for a reference inside the copy). Nothing is read between arenas, nothing is checked, the collector meets nothing foreign. The
+copy is the closure's one map, original to copy, pointed at a branch and an arena. Sharing the rows by reference is an optimisation and waits.
 
-**The child's shell and its graph pointer** (fable_pc's (b) and two points; read in the generated C, nothing run). A child is given the path only: a root and an `Operations`
-with as many fields as the maker's, `signs` at its own number as the original `independent: immutable` reference, names bound, every other slot the ABSENCE record.
-One method builds it; it takes the graph to mirror and the arena that will own the shell, and knows nothing of who the parent Thread
-is: the graph is that of the Thread whose code RUNS the making (in the tool its own, not the asker host's, whose graph is empty). The parser's service and the
-interpreter's call it.
-(1) Today a general entry computes `lm0_graph = Calls\lexical_graph\root(lexical)`, and `lexical` is the parent of the node the body is bound to
-(`Calls arena_graph_result invoke`); `ParserService start` binds `serve` to a root, so the pointer is 0. **D**: the maker makes the child's graph as a node UNDER the shell
-root and binds the body to it: `lexical` is the shell root, and so is `lm0_graph`. The stub's R0 reads its Thread's graph directly and needs nothing. The node is the child's
-own by its `parent` link only, not a cell of the shell root, so it takes no number a compiled path could mean.
-**Two graphs, two roles:** the graph a Thread STANDS IN is the kernel's part its compiled methods are a projection of; a program's graph that the interpreter runs is DATA,
-handed to it by addresses. So the interpreter's Thread is given the kernel's part as the parser's is, from the tool's own graph, never the program's root as `lm0_graph`:
-its listing is not empty (it opens the signs' list, `Operations table`), and the interpreted program already reaches it as an argument (the request's list of checks).
-(2) A read of a place not given ends aloud with the input and the method (`Records owner_index_method_input_to_ref`: no such field, or a skipped position); a slot holding 0
-would answer null, so the shell's other slots hold the absence record, as the part of a graph does already. The completeness proof is cheap: a script over a product's C
-follows from each service's entry (the parser's, the interpreter's) every function that takes `lm0_graph` and lists the field-number paths it reads; the expected set is
-written down, `Operations\signs` and nothing else today, and the check runs with the acceptance, so a graph read added later is named there and not by an abort in a child.
+- The entry (`serve` of the parser's service and of the interpreter's) takes `signs` from its own root by the ordinary lookup by name and passes it as an input;
+  `lm0_graph` stays 0 in a child, so a stray read ends aloud.
+- `Operations table` takes the rows as an input whose default is a call of a method of `Operations` that returns the rows through a local (one comment line says the local
+  stands for a form not written yet). `Reader arena_source_count read` gains the input, defaulted for other callers; `ParserService` `start`, `serve`, `answer`, `reply`;
+  the interpreter's `serve`, `answer`, `run`; `Reader sound` asks its state's own list.
+- **The default must never run in a child:** a kept check of the acceptance, a script over the product's C that follows from each child entry every function taking
+  `lm0_graph` and every default call; expected compiled graph reads from a child's entry: none.
+- **The imprint** is a property of the product: the part the C reads, the rows in it by the closure, then the text where the recipe names none.
 
-**The imprint.** A property of the product: the tool writes the class whether the recipe has the line or not. One rule: the part the C reads, the table in it, then the
-text where the recipe names none. After the text is read, Threads made from then on are given the branch of the new graph; the first part is released when no Thread made
-from it lives. Nothing is put again, and one graph stands for a Thread at any moment. A smaller part for a product that reads its text is an optimisation and waits.
+**Proof.** `tests/signs_table.lm2` (on main: each of the 48 signs asked by `row(name)`), generations equal, the seed reproducing, `reader_check` and `parser_random`
+unchanged, the form gate clean, all cases, and the forced run's line for a case that reads `signs` (to fable_pc).
 
-**Before the code, step 0.** The part cannot be made for every program today (the tool ends 14 where it is not). I force the imprint on every acceptance case and count what
-refuses, by reason; and for one small case the commands, the bytes of the C and the seconds of the TinyCC build against today's. What refuses is mended first, in the imprint.
+**Refused forms met on the way:** `@(Module\Data\rows)` as a default (exit 15, the flat route; since taken by sonnet's path forms) and `return: @(rows)` (exit 11; since
+mended by coder, 693c863d3).
 
-**Proof.** `tests/signs_table.lm2` (written against today's table, it passes: each of the 48 signs asked by `row(name)`), generations equal, the seed reproducing, `reader_check` and `parser_random` unchanged, the form gate clean, all cases.
-
-**Answered.** fable_pc approves with the above; a form of `independent: immutable` that the walk or the builder does not write goes to fable_pc with its refusal, the word
-is not dropped. Opus had answered «yes» to the root slot; fable_pc's «no» is taken unless Opus says otherwise.
-
-## Later the same day (fable_pc's last word; Opus)
-
-- **Form.** `signs` alone, inside the module, in the two-level block `independent:` / `immutable:` / `signs:`. Do not «simplify» it to `independent: immutable:` over a block:
-  by the grammar that is another graph (an empty `immutable` and the block beside it; LMX_grammar :310, :458, :515). Not the whole module: an independent Structure's
-  methods cannot reach names through the removed parent link (:1587), and `Operations` names other modules.
-- **The cut.** The BUILDER gives the value declared under `independent` parent 0 (:242, :1550, :1585 «does not change an existing object's parent»); the written node stays and
-  holds it. The imprint and fromLmx follow from it. No kernel or test source writes `independent` today, so first: generations equal, C of generation 2 byte for byte, and a
-  test of the rule. **Open, asked before the code:** `walk graph_place` makes a read's field numbers by climbing `parent` to the root; at a cut branch the climb stops early
-  and would emit wrong numbers without a refusal.
-- **The giving** asks the branch for both qualifications and parent 0, else refuses aloud (:2431); by what they are known today (marks or written nodes) is said at the method.
-- **Collector** (read, not run): it marks and walks only addresses that the arena's page index finds (`Collection state_address swept`), so a reference into another arena is
-  a terminal, neither walked nor freed (:2923). No mend needed; a test of it comes with the code.
-- **The author's road** (:2919-2921): «Bootstrap may construct an immutable typed Array of translation-known branch references and explicitly supply it to the root Message …
-  The same ordinary Array mechanism works in any L3 Thread arena». The shells are our form of that explicit supply for reads compiled as a path from the root; an Array would
-  ask the walk for another kind of read, shells ask no translator change.
-
-## The form of the child (fable_pc's B, taken; it replaces the shells above)
-
-- `graph_place` takes the chain of HOLDERS by which the name was resolved (`state\want_holder`), not the climb by `parent`; needed anyway, for the stub's own read. The
-  other climbs (imprint, `graph_part`) are sorted into «holder chain» and «lexical chain (stops at 0)» and listed here with the code.
-- The maker gives the child a root with one NAMED cell, `signs`, holding the original reference (both qualifications and parent 0 asked, else refused). `serve` takes it by
-  the ordinary lookup by name and hands it down as an input; `lm0_graph` stays 0, a stray read aborts aloud. The kept listing: from every child entry, compiled graph reads NONE.
-- Changes counted: `Operations table` takes the rows as an input; `Reader arena_source_count read` gains it, defaulted for every other caller; `ParserService`: `start`,
-  `serve`, `answer`, `reply`; the interpreter's `serve`, `answer`, `run`; `Reader sound` asks its state's own list. No mirror method, no absent slots, no node under a root.
-- Found by trial with the shared tool: a default written as a path through a module's name into a group of literals is refused (`statement_literal`, the flat route); a method
-  of `Operations` that returns the rows through a local (`held :@KernelLmx @(signs)`, `return: held`; `return: @(signs)` itself is refused, no route) works as that default.
-
-## Conditions (fable_pc), and the two refused forms
-
-- The default must never run in a child: every call of `read` and of `table` reachable from a child's entry fills the input; the kept listing (compiled graph reads reached
-  from each child entry: none) proves it. It reads the product's C, where a call that leaves the input out IS a call of the default's method, so defaults are followed.
-- The method of `Operations` returns the rows through a local, and one comment line there says the local stands for a form not written yet.
-- Refused form 1, `probe/refused/path_into_literals.lm2`: `given :@KernelLmx @(DfltPath\Data\rows)` → exit 15 «a form is not written yet: statement_literal» in
-  `DfltPath\Data\rows` (the flat route; sonnet's step (iii) removes it).
-- Refused form 2, `probe/refused/return_of_address.lm2`: `return: @(rows)` in a method of `return: @KernelLmx` → exit 11 «the conversion table has no route from the TYPE of
-  the value to the TYPE of the result»; the same value through `held :@KernelLmx @(rows)` / `return: held` passes (returned addresses; coder's step, f70d5bec1).
+**The builder's `independent` cut** is held (`held-independent/`), lands later as its own step (fable_pc's form A): one graph, always cut; the translator asks «who holds
+this» through one method (`parent` where not 0, else a holder found in one descent), every climb goes through it except the name lookups upward, which stop at parent 0.
+`graph_place` stays as it is until then.
 
 ## Step 0, done: `imprint:` forced on every case (shared tool, main; forced, a product reads NO text)
 

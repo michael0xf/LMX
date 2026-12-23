@@ -3554,14 +3554,13 @@ immutable:
                                 return: 1
                             atom_at := atom_at + 1U
                     block_at := block_at + 1U
+                places_list :@PlaceList Walk\state_places_ensure\ensure(state holder)
+                if: places_list = 0
+                    return: 1
                 index :size_t 0U
-                while: index < (cast: (size_t) -1)
-                    state\want_name := 0
-                    state\want_on := 1
+                while: index < places_list\count
                     state\want_at := index
-                    total :size_t 0U
-                    Walk\state_container_cell_size_to_int\before(state holder 0 @total)
-                    state\want_on := 0
+                    Walk\state_places_restore\restore(state places_list index)
                     if: state\want_name = 0
                         break
                     # a name that is a system TYPE too cannot be told from the TYPE where the unit's text reads it: not written yet (html/LMX_grammar :146 refuses only what really prevents compilation)

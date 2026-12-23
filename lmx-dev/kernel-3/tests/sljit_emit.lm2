@@ -1,0 +1,185 @@
+include: "<sljitLir.c>"
+
+# SLJIT slice 1 (plan 20; dev/k3-actors/fable/SLJIT-RUNTIME-BACKEND-20261223.md): machine code of one method over int, taken from the graph of its L1 text as the C printers take it.
+# The module stands beside the kernel: only the test that names it includes it, with third_party/sljit. It writes: up to four formals int, a result int, a body that is one `return:` of
+# one expression: decimal literals, the formals, + - * , the minus of one operand, parentheses. The order of the operators is the one the Reader settled in the graph; no table of
+# precedence stands here. An expression deeper than 32 (each operation that holds a left operand takes 8 bytes of the frame, 256 in all) is 15, as everything else is 15, a form not written yet, and no code. The memory of the code is the library's own allocator, used by one Thread.
+SljitEmit:
+    import: @layout
+    # the Frame of node whose head is word, 0 where there is none
+    node_word:
+        node :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        named:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            cells :@@ (cast: (@@) node\storage)
+            at :size_t 0U
+            while: at < length(node)
+                name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                if: name != 0 && Printer\arena_name_word\equals(arena name word) != 0
+                    return: (cast: (@KernelLmx) cells[at])
+                at := at + 1U
+            return: 0
+    ---
+    # the cells of node that carry something: comments, skipped forms and marks are passed over; the number of them, the first two in one and two
+    node_cells:
+        node :@KernelLmx
+        one :@@@
+        two :@@@
+        return: size_t
+        carried:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            cells :@@ (cast: (@@) node\storage)
+            count :size_t 0U
+            at :size_t 0U
+            while: at < length(node)
+                field :int Printer\arena_place\field(arena cells + at)
+                if: field != Printer\field\comment && field != Printer\field\skip && field != Printer\field\mark && field != Printer\field\string_mark
+                    if: count = 0U
+                        one@ := cells + at
+                    if: count = 1U
+                        two@ := cells + at
+                    count := count + 1U
+                at := at + 1U
+            return: count
+    ---
+    # one expression into R0: 0 written, 15 a form this slice does not write. The left operand of a binary operation waits in the frame at its depth
+    expression:
+        compiler :@
+        formals :@@
+        count :size_t
+        slot :@@
+        depth :int
+        return: int
+        written:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            if: depth >= 32
+                return: 15
+            field :int Printer\arena_place\field(arena slot)
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: field = Printer\field\atom || field = Printer\field\literal
+                if: name = 0
+                    return: 15
+                at :size_t 0U
+                while: at < count
+                    if: (cast: (@KernelLmx) formals[at]) = name
+                        c.sljit_emit_op1(compiler, c.SLJIT_MOV32, c.SLJIT_R0, 0, c.SLJIT_S((cast: (int) at)), 0)
+                        return: 0
+                    at := at + 1U
+                digits :@char (cast: (@char) name\storage)
+                value :long 0
+                i :size_t 0U
+                while: i < length(name)
+                    if: digits[i] < '0' || digits[i] > '9' || value > 214748364
+                        return: 15
+                    value := value * 10 + (cast: (long) (digits[i] - '0'))
+                    i := i + 1U
+                if: length(name) = 0U || value > 2147483647
+                    return: 15
+                c.sljit_emit_op1(compiler, c.SLJIT_MOV32, c.SLJIT_R0, 0, c.SLJIT_IMM, value)
+                return: 0
+            if: field != Printer\field\group && field != Printer\field\frame
+                return: 15
+            node :@KernelLmx (cast: (@KernelLmx) slot@)
+            @@: left := 0, right := 0
+            operands :size_t SljitEmit\node_cells\carried(node @left @right)
+            if: field = Printer\field\group
+                if: operands != 1U
+                    return: 15
+                return: SljitEmit\expression\written(compiler formals count left (depth + 1))
+            operation :int 0
+            if: Printer\arena_name_word\equals(arena name "+") != 0
+                operation := c.SLJIT_ADD32
+            if: Printer\arena_name_word\equals(arena name "-") != 0
+                operation := c.SLJIT_SUB32
+            if: Printer\arena_name_word\equals(arena name "*") != 0
+                operation := c.SLJIT_MUL32
+            if: operation = 0 || operands = 0U || operands > 2U
+                return: 15
+            first :int SljitEmit\expression\written(compiler formals count left (depth + 1))
+            if: first != 0
+                return: first
+            if: operands = 1U
+                if: operation != c.SLJIT_SUB32
+                    return: 15
+                c.sljit_emit_op2(compiler, c.SLJIT_SUB32, c.SLJIT_R0, 0, c.SLJIT_IMM, 0, c.SLJIT_R0, 0)
+                return: 0
+            kept :long (cast: (long) depth) * 8
+            c.sljit_emit_op1(compiler, c.SLJIT_MOV32, c.SLJIT_MEM1(c.SLJIT_SP), kept, c.SLJIT_R0, 0)
+            second :int SljitEmit\expression\written(compiler formals count right (depth + 1))
+            if: second != 0
+                return: second
+            c.sljit_emit_op1(compiler, c.SLJIT_MOV32, c.SLJIT_R1, 0, c.SLJIT_R0, 0)
+            c.sljit_emit_op1(compiler, c.SLJIT_MOV32, c.SLJIT_R0, 0, c.SLJIT_MEM1(c.SLJIT_SP), kept)
+            c.sljit_emit_op2(compiler, operation, c.SLJIT_R0, 0, c.SLJIT_R0, 0, c.SLJIT_R1, 0)
+            return: 0
+    ---
+    # the machine code of method, a Frame of the group whose formals it takes: its address, or 0 with fault 15 (a form not written) or 16 (the library refused)
+    method:
+        group :@KernelLmx
+        body :@KernelLmx
+        fault :@int
+        return: @
+        compile:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            fault@ := 15
+            if: group = 0 || body = 0
+                return: 0
+            number :@KernelLmx Literal\arena_spelled\system(arena "int")
+            formals :@@ (cast: (@@) Memory\count_size\allocate(4U sizeof(@)))
+            if: formals = 0
+                fault@ := 16
+                return: 0
+            count :size_t 0U
+            cells :@@ (cast: (@@) group\storage)
+            at :size_t 0U
+            while: at < length(group)
+                if: Printer\arena_place\field(arena cells + at) = Printer\field\record
+                    if: count >= 4U || WalkText\arena_slot_to_lmx\recorded(arena cells + at) != number
+                        Memory\address\free(formals)
+                        return: 0
+                    formals[count] := (cast: (@) Names\arena_slot\lookup(arena cells + at))
+                    count := count + 1U
+                at := at + 1U
+            result :@KernelLmx SljitEmit\node_word\named(group "return")
+            @@: typed := 0, spare := 0
+            if: result = 0 || SljitEmit\node_cells\carried(result @typed @spare) != 1U || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena typed) "int") = 0
+                Memory\address\free(formals)
+                return: 0
+            @@: statement := 0, other := 0
+            if: SljitEmit\node_cells\carried(body @statement @other) != 1U || Printer\arena_place\field(arena statement) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena statement) "return") = 0
+                Memory\address\free(formals)
+                return: 0
+            @@: value := 0, extra := 0
+            if: SljitEmit\node_cells\carried((cast: (@KernelLmx) statement@) @value @extra) != 1U
+                Memory\address\free(formals)
+                return: 0
+            compiler :@ c.sljit_create_compiler(0)
+            if: compiler = 0
+                fault@ := 16
+                Memory\address\free(formals)
+                return: 0
+            types :int c.SLJIT_ARGS0(32)
+            if: count = 1U
+                types := c.SLJIT_ARGS1(32, 32)
+            if: count = 2U
+                types := c.SLJIT_ARGS2(32, 32, 32)
+            if: count = 3U
+                types := c.SLJIT_ARGS3(32, 32, 32, 32)
+            if: count = 4U
+                types := c.SLJIT_ARGS4(32, 32, 32, 32, 32)
+            c.sljit_emit_enter(compiler, 0, types, 2, (cast: (int) count), 256)
+            written :int SljitEmit\expression\written(compiler formals count value 0)
+            code :@ 0
+            if: written = 0
+                c.sljit_emit_return(compiler, c.SLJIT_MOV32, c.SLJIT_R0, 0)
+                code := c.sljit_generate_code(compiler, 0, 0)
+                written := 16
+                if: code != 0
+                    written := 0
+            c.sljit_free_compiler(compiler)
+            Memory\address\free(formals)
+            fault@ := written
+            return: code
+end: SljitEmit

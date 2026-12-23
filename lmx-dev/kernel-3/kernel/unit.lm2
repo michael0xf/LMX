@@ -194,6 +194,18 @@ immutable:
                     # the groups of the root, listed once for every reader of the declarations
                     group_count :size_t 0U
                     groups :@@ Walk\arena_rooted_to_ref_ref\groups(arena root @group_count)
+                    # a selected Structure (sys.translate) stands apart from the program's root: its own modules are read with the root's
+                    if: groups != 0 && state\code_root != 0 && state\code_root != root
+                        own_count :size_t 0U
+                        own :@@ Walk\arena_rooted_to_ref_ref\groups(arena state\code_root @own_count)
+                        wide :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena, (group_count + own_count + 1U) * sizeof(@), sys.alignof(@)))
+                        if: own = 0 || wide = 0
+                            outcome := 2
+                        else:
+                            Memory\destination_source_count\copy((cast: (@byte) wide) (cast: (@byte) groups) group_count * sizeof(@))
+                            Memory\destination_source_count\copy((cast: (@byte) (wide + group_count)) (cast: (@byte) own) own_count * sizeof(@))
+                            groups := wide
+                            group_count := group_count + own_count
                     if: target = 0 || groups = 0 || LowerOut\text_word_word_to_int\once(declarations "include: " "\"<stddef.h>\"") != 0
                         outcome := 2
                     if: outcome = 0
@@ -209,6 +221,13 @@ immutable:
                         if: aliased_answer = 2
                             outcome := 2
                         if: aliased_answer = 1
+                            outcome := 1
+                            Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "a signature that an alias names has an input with no TYPE text" root)
+                    if: outcome = 0 && state\code_root != 0 && state\code_root != root
+                        own_aliased :int Walk\state_holder_text_to_int\aliases(state state\code_root declarations 0U)
+                        if: own_aliased = 2
+                            outcome := 2
+                        if: own_aliased = 1
                             outcome := 1
                             Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "a signature that an alias names has an input with no TYPE text" root)
                     if: outcome = 0
@@ -318,7 +337,13 @@ immutable:
                 state\callee := open
                 if: Walk\state_slot_text_to_int\named_path(state 0 out) != 0
                     return: 2
-                LowerOut\text_word_to_int\add(out "()\n        if: arena = 0\n            return: 70\n        lm0_graph :@KernelLmx ")
+                LowerOut\text_word_to_int\add(out "()\n        if: arena = 0\n            return: 70\n")
+                # the platforms the program is written for (the rows of `targets` of its recipe), said to its arena before its graph is read: what it asks of sys.translate is judged by them
+                if: arena\platforms != 0
+                    LowerOut\text_word_to_int\add(out "        arena\\platforms := ")
+                    LowerOut\text_number_to_int\write(out (cast: (size_t) arena\platforms))
+                    LowerOut\text_word_to_int\add(out "\n")
+                LowerOut\text_word_to_int\add(out "        lm0_graph :@KernelLmx ")
                 state\callee := load
                 if: Walk\state_slot_text_to_int\named_path(state 0 out) != 0
                     return: 2
@@ -1604,13 +1629,14 @@ immutable:
                     member :@@ (inner + at)
                     state\list := block
                     state\index := at
-                    if: Printer\arena_place\field(arena member) != Printer\field\atom
-                        member_name :@KernelLmx 0
-                        member_value :@@ Builder\arena_member_to_ref_ref\value(state\arena member @member_name)
-                        if: member_value != 0
-                            if: Unit\state_slot_key_to_int\root(state member_value key) != 0
-                                return: 1
-                        else:
+                    member_name :@KernelLmx 0
+                    member_held :@ 0
+                    member_value :@@ Builder\arena_member_to_ref_ref\value(state\arena block at @member_name @member_held)
+                    if: member_value != 0
+                        if: Unit\state_slot_key_to_int\root(state member_value key) != 0
+                            return: 1
+                    else:
+                        if: Printer\arena_place\field(arena member) != Printer\field\atom
                             if: Unit\state_list_key_at_to_int\cell(state block key at) != 0
                                 return: 1
                     at := at + 1U

@@ -573,6 +573,9 @@ immutable:
                     return: 0
                 if: marked != 0 || (digits_only != 0 && n > 1U && first = '0')
                     return: 1
+                # a decimal number with the suffix of a long, too large for a long of 4 bytes, is left as it is written (Literal integer): C reads it on each platform
+                if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\literal_spelling(arena) && (chars[n - 1U] = 'L' || chars[n - 1U] = 'l' || chars[n - 1U] = 'U' || chars[n - 1U] = 'u')
+                    return: 1
                 return: 0
         ---
         # a number of a floating TYPE of the decimal family (2.5, 0.0f, 0.1, 18446744073709551616.0), written at the end of the text: the fewest digits that read the value
@@ -775,7 +778,8 @@ immutable:
                     unsigned_one :int (cast: (int) (class_of = Types\arena_to_ref_lmx\unsigned_class(arena)))
                     if: unsigned_one = 0 && class_of != Types\arena_to_ref_lmx\signed_class(arena)
                         return: refusal\refuse(rule\literal_type(), 0)
-                    if: Types\item\bytes(target) <= sizeof(int)
+                    # by the name of the TYPE and not by its width here: `1L - 2U` is another number than `1 - 2U` where long has 8 bytes
+                    if: Types\item\bytes(target) <= sizeof(int) && Static\arena_type_to_int\rank(arena target) != 2
                         if: unsigned_one != 0
                             suffix_text := "U"
                     else:

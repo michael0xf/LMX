@@ -37,10 +37,10 @@ immutable:
             return: int
             # every root of the list is done, from its leaves (Fold list_values_slot_operand_to_int folded); 0, or -1 where memory is short
             run:
-                values :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(3U sizeof(StaticValue)))
+                values :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(4U sizeof(StaticValue)))
                 if: values = 0
                     return: -1
-                Memory\destination_value_count\fill(values 0 3U * sizeof(StaticValue))
+                Memory\destination_value_count\fill(values 0 4U * sizeof(StaticValue))
                 at :size_t 0U
                 while: at < list\root_count
                     if: Fold\list_values_slot_operand_to_int\folded(list values list\roots + at 0) < 0
@@ -130,6 +130,9 @@ immutable:
                 if: Fold\list_slot_value_to_int\known(list cells first) != Static\states\known
                     return: 0
                 outcome :int 0
+                # the TYPEs as they were read: the operation gives an open side the TYPE that holds it here
+                @KernelLmx: first_type := first\type, second_type := 0
+                two :@StaticValue 0
                 if: length(holder) = 1U
                     outcome := Static\arena_sign_left_right_result_to_int\applied(arena sign first 0 result)
                 else:
@@ -148,8 +151,12 @@ immutable:
                     if: shortcut = 0
                         if: Fold\list_slot_value_to_int\known(list cells + 1U second) != Static\states\known
                             return: 0
+                        two := second
+                        second_type := second\type
                         outcome := Static\arena_sign_left_right_result_to_int\applied(arena sign first second result)
                 if: outcome != Static\outcomes\known
+                    return: 0
+                if: result\floating = 0 && (first_type != 0 || second_type != 0) && Fold\arena_sign_values_to_int\agreed(arena sign first two result values + 3U first_type second_type) = 0
                     return: 0
                 made :@byte Fold\arena_value_to_ref_byte\finished(arena result)
                 if: made = 0
@@ -229,7 +236,8 @@ immutable:
                 if: arm\type = 0 || unread = 0
                     return: 0
                 common :@KernelLmx Static\arena_left_right_to_ref_lmx\arithmetic(arena arm\type unread)
-                if: common = 0
+                # a common TYPE that is another one on another platform of the product is C's to give
+                if: common = 0 || Static\arena_type_other_to_int\parted(arena arm\type unread) != 0
                     return: 0
                 ulonglong: pattern := Static\arena_type_negative_magnitude_to_ulonglong\bits(arena common taken\negative taken\magnitude)
                 taken\type := common
@@ -443,6 +451,32 @@ immutable:
                 Static\value_to_int\normalized(value)
                 value\state := Static\states\known
                 return: value\state
+        ---
+        arena_sign_values_to_int:
+            arena :@KernelArena
+            sign :@ExpressionSign
+            @StaticValue: left right result trial
+            @KernelLmx: left_type right_type
+            return: int
+            # 1 where the operation, counted already into result with the widths of this machine, gives the same number in the same TYPE on every platform of the product (KernelArena platforms); 0
+            # where one of them has another, and then the operation stays as it is written and C counts it: `1L - 2U` is -1 where long has 8 bytes and 4294967295 where it has 4
+            agreed:
+                if: arena\platforms = 0
+                    return: 1
+                same :int 1
+                platform :int 1
+                while: same != 0 && platform < Static\platforms\every
+                    if: (arena\platforms & platform) != 0
+                        left\type := left_type
+                        if: right != 0
+                            right\type := right_type
+                        arena\counting := platform
+                        outcome :int Static\arena_sign_left_right_result_to_int\applied(arena sign left right trial)
+                        arena\counting := 0
+                        if: outcome != Static\outcomes\known || trial\type != result\type || trial\negative != result\negative || trial\magnitude != result\magnitude
+                            same := 0
+                    platform := platform * 2
+                return: same
         ---
         arena_value_to_ref_byte:
             arena :@KernelArena

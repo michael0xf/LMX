@@ -206,6 +206,8 @@ immutable:
             # the platforms the product compiled in this arena is written for, the bits of Static platforms (the rows of `targets` of its recipe; without them every one): a decision that a size
             # takes part in is taken from them, not from the machine this tool runs on. 0: nobody told it, and the product is for this machine
             platforms :int
+            # the one of them that a constant is being counted for (Fold agreed): the widths of the operation are that platform's. 0 at every other time: this machine's
+            counting :int
             # the capacity of the last chunk of the arena's own size that was taken from the heap, 0 before the first: what the next one doubles (kernel/arena.lm2). A
             # chunk made for one large object does not count, nor does a joined chunk
             grown :size_t

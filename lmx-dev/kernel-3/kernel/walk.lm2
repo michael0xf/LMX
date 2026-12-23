@@ -1410,6 +1410,50 @@ immutable:
                     return: 2
                 return: 0
         ---
+        state_structure_whole_to_int:
+            state :@WalkState
+            cell :@@
+            indent :size_t
+            text :@LowerText
+            return: int
+            # `Pair\left := Pair\right`, both paths to Structures of the source: the fields are assigned by position (LMX_semantics 11.3), the right ones held before the first store, since the two may
+            # overlap
+            assigned:
+                arena :@KernelArena state\arena
+                into :@KernelLmx Walk\state_data_to_ref_lmx\node(state cell)
+                from :@KernelLmx Walk\state_data_to_ref_lmx\node(state cell + 1U)
+                if: into = 0 || from = 0 || Walk\state_layout_to_int\differs(state into from) != 0
+                    return: Walk\state_form_to_int\note(state "a Structure assigned whole by a path")
+                duplicate :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "duplicate_fields_to_ref_lmx")
+                copy_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "structure_fields_destination_source_to_int")
+                if: duplicate = 0 || copy_call = 0
+                    return: Walk\state_form_to_int\note(state "array_library_array")
+                state\array_serial := state\array_serial + 1U
+                serial :size_t state\array_serial
+                LowerOut\text_count_to_int\spaces(text indent)
+                if: LowerOut\text_word_to_int\add(text "lm_g") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_word_to_int\add(text " :@KernelLmx ") != 0
+                    return: 2
+                state\callee := duplicate
+                if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+                    return: 2
+                state\callee := 0
+                right :int Walk\state_source_text_to_int\written(state cell + 1U from indent text)
+                if: right != 0
+                    return: right
+                if: LowerOut\text_word_to_int\add(text ")\n") != 0
+                    return: 2
+                LowerOut\text_count_to_int\spaces(text indent)
+                state\callee := copy_call
+                if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+                    return: 2
+                state\callee := 0
+                left :int Walk\state_source_text_to_int\written(state cell into indent text)
+                if: left != 0
+                    return: left
+                if: LowerOut\text_word_to_int\add(text ", lm_g") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_word_to_int\add(text ")\n") != 0
+                    return: 2
+                return: 0
+        ---
         state_array_block_to_int:
             state :@WalkState
             into :@KernelLmx
@@ -1470,7 +1514,9 @@ immutable:
                 base :size_t state\array_serial + 1U
                 while: at < length(holder)
                     kind :int Printer\arena_place\field(arena cells + at)
-                    if: kind = Printer\field\square || kind = Printer\field\group
+                    listed_word :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    # a list inside the list is another row; `u[2]` is an element of an Array
+                    if: (kind = Printer\field\square && (listed_word = 0 || length(listed_word) = 1U)) || kind = Printer\field\group
                         return: Walk\state_form_to_int\note(state "array_element")
                     if: kind != Printer\field\string_mark && kind != Printer\field\comment
                         if: Walk\state_route_into_to_int\routed_into(state element cells + at) = 0
@@ -2036,7 +2082,7 @@ immutable:
                         kind :int Printer\arena_place\field(arena member)
                         if: kind = Printer\field\comment || kind = Printer\field\skip || Walk\state_slot_to_int\disabled(state member) != 0
                             continue
-                        label :@KernelLmx Walk\state_member_to_ref_lmx\declared(state member)
+                        label :@KernelLmx Walk\state_member_to_ref_lmx\declared(state structure k - 1U)
                         if: label = 0
                             asked :c.CellAsked sys.c\zero(c.CellAsked)
                             Graph\cell_asked\fill(arena member @asked)
@@ -4205,7 +4251,7 @@ immutable:
                         member :size_t 0U
                         if: kind = 2
                             while: member < length(block)
-                                label :@KernelLmx Walk\state_member_to_ref_lmx\declared(state inner + member)
+                                label :@KernelLmx Walk\state_member_to_ref_lmx\declared(state block member)
                                 if: label != 0 && Walk\state_index_key_to_int\add(state index label at) != 0
                                     Memory\address\free(held)
                                     return: 1
@@ -4552,7 +4598,7 @@ immutable:
                             at :size_t 0U
                             while: at < length(block)
                                 cell_at :@@ (inner + at)
-                                named :@KernelLmx Walk\state_member_to_ref_lmx\declared(state cell_at)
+                                named :@KernelLmx Walk\state_member_to_ref_lmx\declared(state block at)
                                 if: named != 0
                                     status_member :int Walk\state_places_names_add\add(list 3 named cell_at block at 0 head levels 0 flag_required flag_const flag_context)
                                     if: status_member != 0
@@ -4899,7 +4945,7 @@ immutable:
                 at :size_t 0U
                 while: at < length(block)
                     state\member_cells := state\member_cells + 1U
-                    named :@KernelLmx Walk\state_member_to_ref_lmx\declared(state inner + at)
+                    named :@KernelLmx Walk\state_member_to_ref_lmx\declared(state block at)
                     if: named != 0
                         names := names + 1U
                         if: named = state\wanted && at < limit
@@ -4927,7 +4973,7 @@ immutable:
                         type := Builder\arena_type_count\pointers(arena type levels 0)
                 at := 0U
                 while: matches != 0 && at < length(block) && at < limit
-                    named :@KernelLmx Walk\state_member_to_ref_lmx\declared(state inner + at)
+                    named :@KernelLmx Walk\state_member_to_ref_lmx\declared(state block at)
                     if: named != 0 && named = state\wanted
                         state\found := 0
                         if: known = 1
@@ -5897,6 +5943,11 @@ immutable:
                         state\wanted := place_wanted
                         # the cell is popped, and the next question takes it again: the TYPE of the place is kept by itself
                         place_type :@KernelLmx place_shown\type
+                        # a path that ends at a Structure held by value: assigned whole it takes the fields by position (LMX_semantics 11.3), which is not written yet; its text would not build
+                        place_field :int Printer\arena_place\field(state\arena inner)
+                        place_word :@KernelLmx Names\arena_slot\lookup(state\arena inner)
+                        if: (place_field = Printer\field\frame || (place_word != 0 && Printer\arena_name\composite(state\arena place_word) != 0)) && Walk\state_data_to_ref_lmx\node(state inner) != 0 && (place_type = 0 || Walk\arena_type_to_int\pointer(state\arena place_type) = 0)
+                            return: Walk\state_structure_whole_to_int\assigned(state inner indent text)
                         if: place_outcome = 0 && Walk\state_route_into_to_int\routed_into(state place_type inner + 1U) = 0
                             if: Walk\state_route_into_to_int\filling(state place_type inner + 1U) != 0
                                 return: Walk\state_form_to_int\note(state "a value at the right of an Array fills it")
@@ -6016,7 +6067,7 @@ immutable:
                 # a name of the block is visible to the values after it, as it is to the statements after the block: the cells before the limit of the walk include the block itself while its values are walked
                 state\index := state\index + 1U
                 while: at < length(block)
-                    label :@KernelLmx Walk\state_member_to_ref_lmx\declared(state members + at)
+                    label :@KernelLmx Walk\state_member_to_ref_lmx\declared(state block at)
                     if: label = 0
                         state\index := state\index - 1U
                         return: Walk\state_form_to_int\note(state "block_member")
@@ -6344,12 +6395,13 @@ immutable:
         ---
         state_member_to_ref_lmx:
             state :@WalkState
-            member :@@
+            block :@KernelLmx
+            at :size_t
             return: @KernelLmx
-            # the name that the cell of a block that declares declares, as Builder arena_member_to_ref_ref tells it; 0 for any other cell
+            # the name that member at of the group block declares, as Builder arena_member_to_ref_ref tells it; 0 where it declares none
             declared:
                 name :@KernelLmx 0
-                Builder\arena_member_to_ref_ref\value(state\arena member @name)
+                Builder\arena_member_to_ref_ref\value(state\arena block at @name 0)
                 return: name
         ---
         state_text_to_int:

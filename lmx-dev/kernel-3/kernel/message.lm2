@@ -32,6 +32,8 @@ immutable:
                 if: Types\arena_canonical\start(arena canonical) != 0
                     Arena\arena\release(arena)
                     return: 0
+                if: canonical != 0
+                    arena\platforms := canonical\platforms
                 return: arena
             ---
         arena_item_view:

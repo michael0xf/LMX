@@ -42,5 +42,8 @@ TranslateAsked:
         # not written yet: a written list for an Array of Structures held by value
         if: TranslateAsked\one\ask("Probe:\n    Model:\n        n :int 7\n    return: int\n    run:\n        xs :[2]Model [0 0]\n        return: 0\nProbe\\run()\n", 1U, 15) != 1
             return: 4
+        # refused by the printer of C, not by the walk: a sys operation it does not write
+        if: TranslateAsked\one\ask("Probe:\n    return: int\n    calc:\n        arr :[]int [6 4 3]\n        sys.resize(arr,5)\n        return: length(arr)\nProbe\\calc()\n", 1U, 11) != 1
+            return: 5
         return: 0
 end: TranslateAsked

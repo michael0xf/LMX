@@ -113,6 +113,24 @@ immutable:
                 LowerOut\text_to_int\release(whole)
                 if: first\l1 = 0
                     return: 0
+                if: phase = 0
+                    # what the reader and the printer of C refuse in this unit is a refusal of the source, as the tool answers it: the next phase of sys.compile is run on a Structure of its own, its text is not kept
+                    tried :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(SysCompileFields) / sizeof(@))
+                    if: tried = 0
+                        return: 0
+                    shown :@SysCompileFields (cast: (@SysCompileFields) tried\storage)
+                    shown\errors := 0
+                    shown\l1 := 0
+                    shown\c := 0
+                    shown\unwritten := 0
+                    shown\tests := 0
+                    shown\compared_text := 0
+                    if: Translator\arena_made_declarations_methods_to_ref_lmx\compiled(arena tried declarations methods taken taken_size) = 0
+                        return: 0
+                    if: shown\errors != 0 && length(shown\errors) != 0U
+                        Translator\arena_errors_kind_to_int\stamp(arena shown\errors 11)
+                        first\errors := shown\errors
+                        first\l1 := 0
                 if: phase = 1
                     return: Translator\arena_made_declarations_methods_to_ref_lmx\compiled(arena made declarations methods taken taken_size)
                 return: made

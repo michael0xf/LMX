@@ -279,7 +279,7 @@ immutable:
                     unsigned_type :int ((index % 2U) != 0U)
                     if: (unsigned_suffix != 0 && unsigned_type != 0) || (unsigned_suffix = 0 && (unsigned_type = 0 || radix != 10U))
                         type :@KernelLmx Literal\arena_spelled\system(arena Literal\integer_spelling\of(index))
-                        bytes :size_t Types\item\bytes(type)
+                        bytes :size_t Static\arena_type_platform_to_size_t\bytes(arena type Static\arena_to_platform\foremost(arena))
                         greatest :ulonglong ((cast: (ulonglong) -1) >> (64U - 8U * bytes))
                         if: unsigned_type = 0
                             greatest := greatest >> 1U
@@ -310,6 +310,15 @@ immutable:
                 type :@KernelLmx Literal\arena_radix_value_suffix\target(arena radix value suffix)
                 if: type = 0
                     return: literal
+                # a number that is a long on one platform of the product and a longlong on another, by its size: with its suffix it stays as it is written, and C reads it on each; an open one is held here by
+                # the first TYPE that has the room on this machine
+                if: Static\arena_type_magnitude_to_int\parted(arena type value) != 0
+                    if: suffix >= 2
+                        return: literal
+                    if: Types\item\bytes(type) < sizeof(ulonglong)
+                        type := Literal\arena_spelled\system(arena "longlong")
+                        if: value > 9223372036854775807ULL
+                            type := Literal\arena_spelled\system(arena "ulonglong")
                 narrow :uint (cast: (uint) value)
                 source :@ @value
                 if: Types\item\bytes(type) = sizeof(uint)

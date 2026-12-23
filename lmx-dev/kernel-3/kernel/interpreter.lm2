@@ -1305,6 +1305,9 @@ immutable:
                     state\payload_count := length(given)
                     state\thrown := Names\arena_slot\lookup(arena failure)
                     return: Interpreter\flows\leaving
+                if: word != 0 && Printer\arena_place\field(arena slot) = Printer\field\record && Types\arena_spelling\system(arena word) != 0
+                    if: Interpreter\state_type_to_ref_lmx\element(state Records\value\type_of((cast: (@byte) slot@))) != 0
+                        return: blocked()
                 what :int Builder\list_place_to_int\cell(state\list slot)
                 if: what = Builder\cells\declaration
                     return: declared()
@@ -1726,28 +1729,42 @@ immutable:
                 if: kind = 0
                     return: Interpreter\state_rule_to_int\refuse(state "a statement of this form is not interpreted yet")
                 cells :@@ (cast: (@@) body\storage)
+                # a group of literals may stand as a dense Array record: its members are its elements, and no cell is there to look at
+                dense :int 0
+                if: Records\value\type_of((cast: (@byte) body)) != Types\arena_to_ref_lmx\structure(arena)
+                    dense := 1
                 at :size_t 0U
                 flow :int Interpreter\flows\next
                 while: flow = Interpreter\flows\next && at < length(body)
-                    field :int Printer\arena_place\field(arena cells + at)
+                    field :int Printer\field\atom
+                    if: dense = 0
+                        field := Printer\arena_place\field(arena cells + at)
                     if: field != Printer\field\comment && field != Printer\field\skip && field != Printer\field\mark && field != Printer\field\string_mark
                         # what a member of the group declares, and where its value stands, is told by the one method that every reader of a group asks (Builder
-                        # arena_member_to_ref_ref): no `:=` cell is looked into here
+                        # arena_member_to_ref_ref): no `:=` cell and no element of a dense record is looked into here
                         member_name :@KernelLmx 0
-                        valued :@@ Builder\arena_member_to_ref_ref\value(arena cells + at @member_name)
+                        member_held :@ 0
+                        valued :@@ Builder\arena_member_to_ref_ref\value(arena body at @member_name @member_held)
                         if: member_name = 0
                             flow := Interpreter\state_rule_to_int\refuse(state "a declaration of this form is not interpreted yet")
                         else:
+                            # the cell of the member, or the place of the element, tells one declaration from another of the same name
+                            member :@@ cells + at
+                            if: dense != 0
+                                member := (cast: (@@) ((cast: (@byte) body\storage) + at))
                             if: valued = 0
-                                flow := Interpreter\state_slot_type_name_to_int\bare(state cells + at kind member_name)
+                                flow := Interpreter\state_slot_type_name_to_int\bare(state member kind member_name)
                             else:
-                                flow := Interpreter\state_slot_to_int\computed(state valued)
+                                if: dense != 0
+                                    flow := Interpreter\state_record_value_to_int\loaded(state (cast: (@byte) member_held) state\answer)
+                                else:
+                                    flow := Interpreter\state_slot_to_int\computed(state valued)
                                 if: flow = Interpreter\flows\next
                                     record :@byte Interpreter\state_type_value_to_ref_byte\record(state kind state\answer)
                                     if: record = 0
                                         flow := Interpreter\state_rule_to_int\refuse(state "a place of this TYPE is not interpreted yet")
                                     else:
-                                        flow := Interpreter\state_slot_name_record_to_int\declare(state cells + at member_name record)
+                                        flow := Interpreter\state_slot_name_record_to_int\declare(state member member_name record)
                                     ---
                                 ---
                             ---
@@ -2986,6 +3003,16 @@ immutable:
                     request := (cast: (@KernelLmx) Records\owner_index_to_ref\read(envelope Deliver\envelope_fields\payload))
                 asked :@@ (cast: (@@) request\storage)
                 tests :@KernelLmx (cast: (@KernelLmx) asked[1])
+                # A TURN LENT (PROGRAM-INTO-THE-TOOLS-GRAPH-20261223.md, the last section): a request of three cells is {the lender, the tests, the record of the
+                # verdict}. The checks then stand on the LENDER's arena, which nothing else touches while its turn is lent; the verdict goes into the record and the
+                # turn is given back. A request of two cells is {number, tests}: the checks of this Thread's own arena, answered by a letter
+                lender :@KernelLmx 0
+                ground :@KernelArena arena
+                if: length(request) = 3U
+                    lender := (cast: (@KernelLmx) asked[0])
+                    ground := Thread\item_to_ref_KernelArena\arena(lender)
+                    if: ground = 0
+                        return: 1
                 items :@@ (cast: (@@) tests\storage)
                 code :int 0
                 rule :@char ""
@@ -3002,7 +3029,7 @@ immutable:
                     verdict :@LowerText 0
                     # one the build has no value for (kernel/walk.lm2): not run, and said; no refusal and no silence
                     if: length(item) > 4U && parts[4] != 0
-                        passed :@KernelLmx Names\arena_address\lookup(arena (cast: (@) parts[1]))
+                        passed :@KernelLmx Names\arena_address\lookup(ground (cast: (@) parts[1]))
                         missing :@KernelLmx (cast: (@KernelLmx) parts[4])
                         told :@LowerText LowerOut\to_ref_text\new()
                         if: told != 0
@@ -3016,7 +3043,7 @@ immutable:
                             LowerOut\text_to_int\release(told)
                         at := at + 1U
                         continue
-                    flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena (cast: (@KernelLmx) parts[1]) (cast: (@KernelLmx) parts[2]) (cast: (@KernelLmx) parts[3]) value @said)
+                    flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(ground (cast: (@KernelLmx) parts[1]) (cast: (@KernelLmx) parts[2]) (cast: (@KernelLmx) parts[3]) value @said)
                     if: flow != Interpreter\flows\returned
                         # an uncaught failure does not become a successful check (LMX_semantics :1466): the build stops as at a 0, the failure named
                         if: value\rule != 0
@@ -3049,9 +3076,31 @@ immutable:
                         if: verdict != 0
                             rule := verdict\bytes
                     if: code != 0
-                        name := Names\arena_address\lookup(arena (cast: (@) parts[1]))
+                        name := Names\arena_address\lookup(ground (cast: (@) parts[1]))
                     at := at + 1U
                 Memory\address\free(value)
+                if: lender != 0
+                    # the verdict goes into the lender's place, whose address the request holds, and what a check did is said here as the long way says it
+                    verdict_at :@int (cast: (@int) (cast: (uintptr_t) ((cast: (@size_t) asked[2]))@))
+                    verdict_at@ := code
+                    if: code != 0
+                        line :@LowerText LowerOut\to_ref_text\new()
+                        if: line != 0
+                            LowerOut\text_word_to_int\add(line "tool: the check of the build ")
+                            if: name != 0
+                                LowerOut\text_lmx_to_int\add(line name)
+                            if: code = 16
+                                LowerOut\text_word_to_int\add(line " ")
+                                LowerOut\text_word_to_int\add(line rule)
+                                LowerOut\text_word_to_int\add(line ": the build stops")
+                            else:
+                                LowerOut\text_word_to_int\add(line " did not run: ")
+                                LowerOut\text_word_to_int\add(line rule)
+                            Platform\text_count\line(line\bytes line\used)
+                            LowerOut\text_to_int\release(line)
+                    if: Schedule\item_to_int_lent\returned(Thread\item_to_ref_lmx\schedule(lender)) != 0
+                        return: 1
+                    return: 0
                 donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
                 if: donor = 0
                     return: 1

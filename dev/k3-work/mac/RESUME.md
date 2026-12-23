@@ -101,6 +101,14 @@ They were about the first 228 rows of tools/lmx_dev/acceptance_cases.tsv at d91c
   Order of methods: state_root_to_int (unit.lm2 ~:403), sections at :410; both passes print the same order
   (l1_emit_fn.lm2 unit_text). Thunks can be ordinary L1 methods casting the entry to a fnptr typedef of the shape
   (l1_emit_decl fnptr_def). own_mask ulonglong: done, shared.
+- NEXT, approved by opus (23 December, late): (1) a general L1 form: `const:` over an Array of a record of layout, rows in
+  brackets, a row a group (number, function name, 0), read by our Reader as ordinary LMX, printed `static const T
+  name[N] = {…}` in C99; any other cell: 15 by name; into L1's contract beside `prototype:` and `tls:` (the author,
+  19 December: L1's grammar is LMX's, semantics ours); its own case: a table of three numbers read in a loop. No word made
+  for natives. (2) Thunks as ordinary L1 methods, then the rows {entry, shape} with that form (unit.lm2), 280 shapes;
+  call NativeRows\arena_method_number\bind (mac-sonnet) before the text is written; proof: rows and methods cannot come
+  apart (first, middle, last, several shapes, a long arity), kernel C equal generation 2 to 3. mac-finder asked for the
+  places of top-level declarations in the L1 emitter.
 - Lengths: not mine (coder, sonnet).
 
 ### Order since 23 December, ~15:30 (opus)

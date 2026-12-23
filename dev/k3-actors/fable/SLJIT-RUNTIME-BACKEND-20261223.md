@@ -184,3 +184,28 @@ apart. fifth's chain in the row would bring it to 16-19 %: the chain is not take
   anyone proposes it again); on a 32-bit machine a `longlong` is two words; on WASM an i32 against an i64 traps.
 - merging integers by width gives 257 shapes and a C that differs by platform: no gain.
 The constant thunks leave when SLJIT is in the kernel and can make one at need.
+
+## The ordinal is withdrawn: a row is bound by a reference in the saved graph (23 Dec, late; on Opus's question)
+
+Opus's question: a program reads `<name>.lmx` beside its binary, and the start refuses no changed byte. Where that
+text is edited and a Structure is added or taken away, every later ordinal meets another Structure, and the
+interpreter would call another method's code in silence.
+**The text beside a binary is the saved live graph; editing it is the language's own way** (the introduction; Astra's
+trial of 23 Dec changed a value in it and the same binary answered otherwise). So the binding must survive an edit,
+and a count does not. A guard by the number of inputs would catch some shifts, not all.
+**The rule (D), and it is what the documents already say:**
+- the book, 17.x: «A native descriptor is an ordinary Structure describing machine variants/signatures, module and
+  entry references … An arena service table maps Structure addresses to those descriptors … The table is LMX
+  data»;
+- READ.ME:125: «Native-дескрипторы и capacity — в таблицах арены; toLmx(Thread) сохраняет таблицы его арены».
+So: **the arena's native table is part of the product's saved graph.** Each row there is ordinary LMX data: a
+reference to the method's Structure, written as any reference is, and the number of its row in the binary's
+constant table {entry, shape}. The start restores it as it restores everything, and the builder resolves the
+reference as it resolves any other.
+- An added Structure shifts nothing. A method that is removed or renamed leaves a reference that does not resolve:
+  said by name, and that row is not used. A method added in the text has no row: it is interpreted.
+- No ordinal, no counting, no guard of totals, no chain, no hash; nothing added to the record of a Structure; no
+  names in a running program beyond what the start's reader has anyway.
+- The price, to be measured: about two thousand lines more in the product's text, and their references resolved at
+  a start.
+- The constant C row is {the entry, the number of its shape}; its place in the table is its number.

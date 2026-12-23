@@ -4,7 +4,7 @@ Read only: no source changed, nothing committed, no translator or product run. S
 
 ## How the files were chosen
 
-- Finder's table `dev/k3-work/finder/OUTSIDE-ARENA-LOCK-PAIRS.tsv` holds one lock pair: `post.lm2`, `shut`, `box_to_int\enter(box)` at 116 and `box_to_int\leave(box)` at 147. It lists no other enter or leave line. OUTSIDE-THE-ARENA.md counts them: 31 enter and 36 leave lines in the whole kernel.
+- Finder's table `dev/k3-work/finder/OUTSIDE-ARENA-LOCK-PAIRS.tsv` holds one lock pair: `post.lm2`, `shut`, `box_to_int\enter(box)` at 116 and `box_to_int\leave(box)` at 147. It lists no other enter or leave line. OUTSIDE-THE-ARENA.md gives 31 enter and 36 leave lines; my scan finds the same totals for the whole kernel, the pair's lines included.
 - So the files come from a grep of the kernel for `\enter(` and `\leave(` (the bare `enter(` and `leave(` give the same lines). Four m-z files contain such lines: `post.lm2`, `reader.lm2`, `stub.lm2`, `thread.lm2`. All four are covered here, not only the one the table names.
 - Cross-check: arena.lm2 (3 enter lines), executor.lm2 (1 enter, 1 leave), graph_put.lm2 (4 enter) and graph_tool.lm2 (1 enter inside a string literal, line 1729) account for the rest of the kernel. m-z holds 22 enter and 35 leave lines.
 - Correction to the finder's note on `post.lm2` `shut`: it says no call or loop lies between 116 and 147. That is wrong. The `while:` at 119 and the calls at 125 (`Ownership\arena\release(donor)`) and 132 (`Ownership\arena\release(private_arena)`) lie between them.
@@ -12,7 +12,7 @@ Read only: no source changed, nothing committed, no translator or product run. S
   - `Post\box_to_int\enter` and `\leave` (post.lm2 182-223): a real lock, a re-entrant monitor per box with an owner thread and a depth count. `enter` returns invalid without taking the lock when `fields` or the thread id is 0. A caller that already owns the box adds one to the depth. Otherwise `enter` spins on an atomic flag and yields with `Platform\ms\milliseconds(0U)` after every 64 failed tries, so it blocks while another thread holds the box. `leave` returns invalid and changes nothing when the caller is not the owner or the depth is 0.
   - `...source_destination\enter` and `\leave` (post.lm2 698-722): a pair lock on two boxes, taken in address order (lower address first) and released second, then first.
   - `Thread\item_to_int\enter` and `\leave` (thread.lm2 431-460): a turn guard, not a mutual-exclusion lock. `enter` answers invalid when the Thread is already in its turn (437-438), answers stopped when it is done, not running, or successful (435-441), and otherwise takes the turn and makes the Thread current, saving the previous one (442-446). `leave` gives the turn back and restores the saved current Thread (451-457). It never waits.
-  - `Thread\activation\enter` (thread.lm2 670-671): not a lock. It runs the callback packet. Its context is closed with the arena (`close_context`, 650).
+  - `Thread\activation\enter` (thread.lm2 670-671): not a lock. It runs the callback packet. The activation context is released with its arena (comment at 630-632; `close_context` at 650).
   - `Reader\state_level_first_to_int\enter` (reader.lm2 1285-1296): not a lock. It opens an anonymous Structure one level deeper. The file has no leave for it. A level closes through `reach` (1263), `lower` (1279) or `marker` (1299).
 - No `throw:` occurs in these four files, and grep finds no other exit call. Every exit below is a `return:`. Errors leave a method as status values.
 
@@ -34,7 +34,7 @@ Conventions: "between" means the lines after the enter and before the leave in t
 
 ### Post\arena_box_target_donor\accept
 - File: post.lm2, lines 317-350.
-- Lock: box monitor, entered again by the same thread. The caller `send` already holds this box, so the depth goes up and back down. Enter 325; leaves 330, 335, 349.
+- Lock: box monitor. Enter 325; leaves 330, 335, 349. The caller `send` (741) already holds this box there, so the enter only adds a level (191-193). The other callers, service.lm2:321 and thread_mail.lm2:16, are not checked here; for them the enter may be the first.
 - Exits: 319 and 324 return before the lock (argument; target check); 326 return invalid (enter refused); 331 return invalid (after 330); 336 return result (after 335, `box_to_int\grow` refused at 333); 350 return ok (after 349).
 
 ### Post\arena_box_to_ref_lmx\take_receive
@@ -124,7 +124,7 @@ Conventions: "between" means the lines after the enter and before the leave in t
 - File: thread.lm2, lines 701-731.
 - Enter 709 (turn); leave 724.
 - Exits: 707 return invalid (before the enter); 721 return entered (enter refused, nothing taken); 727 and 730 return invalid (after 724); 731 return ok (after 724).
-- Balanced: every path past the enter reaches 724. Between 709 and 724 there is one call, `item_entry\dispatch(` at 722 (it runs the Thread's body), and no loop. Lines 711-721 are the enter-refused branch.
+- Balanced: every path past the enter reaches 724. On the success path, the only call between 709 and 724 is `item_entry\dispatch(` at 722 (it runs the Thread's body), and there is no loop. Lines 711-721 are the enter-refused branch.
 
 ### Thread\item_ticks_now\step
 - File: thread.lm2, lines 741-761.
@@ -141,7 +141,7 @@ Conventions: "between" means the lines after the enter and before the leave in t
 |---|---|---|---|---|
 | 91 (closable) | 95, 106, 110, 112 | Before the enter: 89 return invalid. Enter refused: 92 return invalid (no leave). After 95: 96 return invalid. After 106, inside the loop: 107 return invalid. After 110: 111 return invalid. After 112: 113 return ok. No throw. | 95: built-in `length(` 94 only. 106: loop `while:` 99-108; calls `length(` 100 and `Ownership\arena\releasable(` 105. 110: loop 99-108; calls 100, 105, and `releasable(` 109. 112: loop 99-108; calls 100, 105, 109. | Enter checked. One leave on each exit after the lock. |
 | 116 (shut) | 126, 133, 147 | No exit before 116. After 126, inside the loop 119-131: 127 return refused. After 133: 134 return refused. After 147: 148 return ok. | 126: loop `while:` 119-131; calls `length(` 120 and `Ownership\arena\release(donor)` 125. 133: loop 119-131; calls 120, 125, built-in `length(` 130, `Ownership\arena\release(private_arena)` 132. 147: loop 119-131; calls 120, 125, 130, 132. | Enter result not checked. It refuses only for fields 0 or thread id 0, and line 117 reads `fields` anyway. The finder table's "no" for 116-147 is wrong. |
-| 325 (accept) | 330, 335, 349 | Before the lock: 319 return invalid (argument 0); 324 return refused (target check). Enter refused: 326 return invalid. After 330: 331 return invalid. After 335: 336 return result (grow refused). After 349: 350 return ok. | 330: call `box_to_ref_PostFields\fields(` 327; built-in `length(` 329. 335: calls 327, built-in `length(` 332, `box_to_int\grow(` 333. 349: calls 327, 333 (only when the inbox is full), built-in `length(` 329, 332, 338. No loop. | Entered again by the same thread: `send` holds this box, so the depth goes up and back (lines 191-193). |
+| 325 (accept) | 330, 335, 349 | Before the lock: 319 return invalid (argument 0); 324 return refused (target check). Enter refused: 326 return invalid. After 330: 331 return invalid. After 335: 336 return result (grow refused). After 349: 350 return ok. | 330: call `box_to_ref_PostFields\fields(` 327; built-in `length(` 329. 335: calls 327, built-in `length(` 332, `box_to_int\grow(` 333. 349: calls 327, 333 (only when the inbox is full), built-in `length(` 329, 332, 338. No loop. | Called from `send` (741), which already holds this box, so the depth goes up and back (lines 191-193). Callers service.lm2:321 and thread_mail.lm2:16 are not checked here. |
 | 376 (take_receive) | 381, 392, 400 | Enter refused: 377 return 0 (no lock). After 381: 382 return 0. After 392: 393 return 0 (attach refused). After 400: 402 return target; `arena_target\received` (401) runs after the release. | 381: call `box_to_ref_PostFields\fields(` 378; built-in `length(` 380. 392: calls 378 and `Ownership\destination_source_handed_count_to_int\attach(` 391 (donor branch). 400: calls 378, 391, and `Ownership\arena\release(donor)` 394 (donor branch). No loop. | Balanced on every path. |
 | 480 (box_to_size_t\inbox) | 484 | Enter refused: 481 return 0U (no lock). After 484: 485 return count. | 484: call `box_to_ref_PostFields\fields(` 482. No loop. | Balanced. |
 | 502 (arena_box_parent\inbox) | 507, 511, 521 | Enter refused: 503 return 0. After 507: 508 return 0. After 511: 512 return 0 (`create_array` gave 0). After 521: 522 return copy. | 507: call `box_to_ref_PostFields\fields(` 504; built-in `length(` 506. 511: calls 504 and `RuntimeRecords\arena_parent_count\create_array(` 509. 521: calls 504, 509; loop `while:` 515-520 (built-in `length(` 516 only). | One leave on each exit after the lock. |
@@ -166,7 +166,7 @@ Conventions: "between" means the lines after the enter and before the leave in t
 
 | enter line | leave line(s) | exits (return / throw / error and where) | between (call or loop, with the line) | note |
 |---|---|---|---|---|
-| 201 (Stub\begin\run) | 30 (Stub\finish\run, another method) | begin\run: 152, 157, 167, 177, 188 return 0 before the enter (with releases); 204 return 0 (enter refused, with releases); 205 return thread, Thread left entered. finish\run: 33 and 40 return result. No throw. | none in code. By design the program's R0 runs between them with the Thread current (comment lines 10-13). No caller of either method under lmx-dev/kernel-3. | Turn guard (`Thread\item_to_int`). Pair across methods, by design. Fault if finish runs after a refused begin (see the section). |
+| 201 (Stub\begin\run) | 30 (Stub\finish\run, another method) | begin\run: 152, 157, 167, 177, 188 return 0 before the enter (157, 167, 177, 188 after releases); 204 return 0 (enter refused, with releases); 205 return thread, Thread left entered. finish\run: 33 and 40 return result. No throw. | none in code. By design the program's R0 runs between them with the Thread current (comment lines 10-13). No caller of either method under lmx-dev/kernel-3. | Turn guard (`Thread\item_to_int`). Pair across methods, by design. Fault if finish runs after a refused begin (see the section). |
 
 ### thread.lm2
 

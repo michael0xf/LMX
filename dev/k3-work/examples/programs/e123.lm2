@@ -1,0 +1,27 @@
+include: "<stddef.h>"
+
+# e123: example 123 (LMX_semantics.en.md:3674)
+E123:
+    import: @layout
+    seen :int 0
+    x :int 5
+    C:
+        \seen := x
+    Main:
+        x := 9
+        C()
+    return: int
+    run:
+        differs :int 0
+        Main()
+        if: E123\seen != 9
+            Platform\text_code\line("e123 seen after Main, book 9" (cast: (int) (E123\seen)))
+            differs := 1
+        if: E123\x != 5
+            Platform\text_code\line("e123 graph x, book 5" (cast: (int) (E123\x)))
+            differs := 1
+        C(x := 12)
+        if: E123\seen != 12
+            Platform\text_code\line("e123 seen after C with 12, book 12" (cast: (int) (E123\seen)))
+            differs := 1
+        return: differs

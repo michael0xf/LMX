@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# p_e109_alone: example 109 (LMX_semantics.en.md:2164)
+P_E109_ALONE:
+    return: int
+    run:
+        S :@ (
+            field :int 10
+            7
+            field :int 20
+            7
+        )
+        i :size_t 1
+        selected :int S\(i)field
+        return: 0

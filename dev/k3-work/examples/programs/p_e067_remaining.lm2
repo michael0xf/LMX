@@ -1,0 +1,20 @@
+include: "<stddef.h>"
+
+# p_e067_remaining (part: the two cells by the path Object\int are not compared): example 67 (LMX_semantics.en.md:391)
+Object:
+    int:
+        count := 1
+        limit := 12
+    return: int
+    remaining:
+        return: limit - count
+P_E067_REMAINING:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :int Object\remaining()
+        if: got != 11
+            Platform\text_code\line("e067 remaining, limit minus count" (cast: (int) (got)))
+            differs := 1
+        return: differs

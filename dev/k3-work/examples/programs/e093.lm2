@@ -1,0 +1,36 @@
+include: "<stddef.h>"
+
+# e093: example 93 (LMX_semantics.en.md:1354); example 94 (LMX_semantics.en.md:1388)
+CoordinateModel:
+    x :int
+    y :int
+
+Scrambled:
+    y :int 7
+    extra :int 91
+    x :int 4
+
+CoordinateProbe:
+    return: int
+    run:
+        # view refers to Scrambled under the CoordinateModel requirement.
+        view :@CoordinateModel @Scrambled
+        # x = 4, y = 7, so before = 47.
+        before :int (view\x * 10 + view\y)
+        # Change x in Scrambled.
+        view\x := 9
+        return: before * 100 + view\x * 10 + view\y
+
+E093:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :int CoordinateProbe\run()
+        if: got != 4797
+            Platform\text_code\line("e093 CoordinateProbe, book 4797" (cast: (int) (got)))
+            differs := 1
+        if: Scrambled\x != 9
+            Platform\text_code\line("e093 Scrambled x after, book 9" (cast: (int) (Scrambled\x)))
+            differs := 1
+        return: differs

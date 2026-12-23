@@ -1,0 +1,35 @@
+include: "<stddef.h>"
+
+# e117: example 117 (LMX_semantics.en.md:3434)
+Example:
+    x :int 1
+    return: int
+    change:
+        x := 10
+        return: x
+    outer:
+        x := 5
+        change()
+        return: x
+
+E117:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        outer :int Example\outer()
+        if: outer != 5
+            Platform\text_code\line("e117 outer, book 5" (cast: (int) (outer)))
+            differs := 1
+        seven :int Example\change(7)
+        if: seven != 10
+            Platform\text_code\line("e117 change of 7, book 10" (cast: (int) (seven)))
+            differs := 1
+        zero :int Example\change(0)
+        if: zero != 10
+            Platform\text_code\line("e117 change of 0, book 10" (cast: (int) (zero)))
+            differs := 1
+        if: Example\x != 1
+            Platform\text_code\line("e117 graph x, book 1" (cast: (int) (Example\x)))
+            differs := 1
+        return: differs

@@ -1,0 +1,29 @@
+include: "<stddef.h>"
+
+# e118: example 118 (LMX_semantics.en.md:3451)
+Example:
+    x :int 1
+    return: int
+    inner1:
+        return: int
+        change:
+            x := 10
+            return: x
+    outer:
+        x := 5
+        inner1\change()
+        return: x
+
+E118:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        outer :int Example\outer()
+        if: outer != 10
+            Platform\text_code\line("e118 outer, book 10" (cast: (int) (outer)))
+            differs := 1
+        if: Example\x != 1
+            Platform\text_code\line("e118 graph x, book 1" (cast: (int) (Example\x)))
+            differs := 1
+        return: differs

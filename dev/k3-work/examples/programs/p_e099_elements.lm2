@@ -1,0 +1,25 @@
+include: "<stddef.h>"
+
+# p_e099_nothrows (part: without the example's `throws:` line): example 99 (LMX_semantics.en.md:1857)
+ArrayCopyProbe:
+    run:
+        destination :[]int [1 2 3]
+        source :[3]int [8 13 21]
+        destination := source
+        reference :@[]int @source
+        reference[0] := 99
+        if: destination[0] != 8 || source[0] != 99 || reference[0] != 99
+            Platform\text\line("e099 elements, book 8 99 99")
+            Seen\differs := 1
+
+Seen:
+    differs :int 0
+
+P_E099_ELEMENTS:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        ArrayCopyProbe\run()
+        differs := Seen\differs
+        return: differs

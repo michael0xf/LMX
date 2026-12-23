@@ -1,0 +1,23 @@
+include: "<stddef.h>"
+
+# e079: example 79 (LMX_semantics.en.md:877)
+Model:
+    x :int 5
+    x :int 8
+    return: int
+    read:
+        return: (1)x
+E079:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        first :int Model\read(5,8)
+        if: first != 8
+            Platform\text_code\line("e079 read by position, book 8" (cast: (int) (first)))
+            differs := 1
+        second :int Model\read((0)x := 5, (1)x := 8)
+        if: second != 8
+            Platform\text_code\line("e079 read by named positions, book 8" (cast: (int) (second)))
+            differs := 1
+        return: differs

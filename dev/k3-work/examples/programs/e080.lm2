@@ -1,0 +1,22 @@
+include: "<stddef.h>"
+
+# e080: example 80 (LMX_semantics.en.md:913)
+E080:
+    import: @layout
+    Counter:
+        steps :int 0
+
+    Step:
+        x :int 5
+        add:
+            Counter\steps := Counter\steps + x
+    return: int
+    run:
+        differs :int 0
+        Step\add()
+        Step\add(x := 2)
+        call(@(Step\add))
+        if: Counter\steps != 12
+            Platform\text_code\line("e080 steps, book 12" (cast: (int) (Counter\steps)))
+            differs := 1
+        return: differs

@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+# dev/k3-work/examples/gen_examples.py (examples, 23 December 2026): one program a row for the author's examples.
+# The example's lines are taken from the two books as they stand, never retyped: {e} is block N as it is, {e|k} the same
+# block moved k levels of four spaces to the right (where the book's lines are CODE or DATA of the check).
+# Blocks are numbered as tests/doc_examples.lm2 reads them: the ```lmx blocks of LMX_grammar.en.md, then of LMX_semantics.en.md.
+# usage (from the repository root): python3 -I dev/k3-work/examples/gen_examples.py
+import pathlib
+import re
+
+root = pathlib.Path(__file__).resolve().parents[3]
+here = pathlib.Path(__file__).resolve().parent
+blocks = []
+for page in ("html/LMX_grammar.en.md", "html/LMX_semantics.en.md"):
+    lines = (root / page).read_text(encoding="utf-8").split("\n")
+    at = 0
+    while at < len(lines):
+        if lines[at].rstrip("\r") == "```lmx":
+            end = at + 1
+            while not lines[end].startswith("```"):
+                end += 1
+            blocks.append((page.split("/")[1], at + 2, [line.rstrip("\r") for line in lines[at + 1:end]]))
+            at = end
+        at += 1
+assert len(blocks) == 124, len(blocks)
+
+
+def block(number, depth=0):
+    body = blocks[number - 1][2]
+    while body and not body[-1].strip():
+        body = body[:-1]
+    return "\n".join(("    " * depth + line) if line.strip() else "" for line in body)
+
+
+def program(name, numbers, text):
+    """text: the program; {e93} is block 93, {e93|2} the same two levels deeper; CHECK(got, want, label) one cell"""
+    def put(found):
+        return block(int(found.group(1)), int(found.group(2) or 0))
+
+    def cell(found):
+        pad, got, want, label = found.group(1), found.group(2), found.group(3), found.group(4)
+        return (f"{pad}if: {got} != {want}\n"
+                f"{pad}    Platform\\text_code\\line(\"{label}\" (cast: (int) ({got})))\n"
+                f"{pad}    differs := 1")
+
+    out = re.sub(r"^( *)CHECK\[(.*?)\]\[(.*?)\]\[(.*?)\]$", cell, text, flags=re.M)
+    # the place of a block is written at column 0: its own indent is given by the depth
+    out = re.sub(r"\{e(\d+)(?:\|(\d+))?\}", put, out)
+    head = [f"# {name}: " + "; ".join(f"example {n} ({blocks[n - 1][0]}:{blocks[n - 1][1]})" for n in numbers)]
+    path = here / "programs" / f"{name}.lm2"
+    path.parent.mkdir(exist_ok=True)
+    path.write_text('include: "<stddef.h>"\n\n' + "\n".join(head) + "\n" + out, encoding="utf-8")
+
+
+def check(name, body, data=""):
+    """the class that calls the example and compares; body is the CODE of run, at two levels"""
+    return (f"{name.upper()}:\n    import: @layout\n{data}    return: int\n    run:\n        differs :int 0\n"
+            f"{body}        return: differs\n")
+
+
+# ---- the first portion: examples for which the book names a value or an outcome
+
+program("e065", [65], "{e65}\n" + check("e065", "        got :int Holder\\anon()\nCHECK_"
+        ).replace("CHECK_", "        CHECK[got][4][e065 anon, book 4]\n"))
+
+program("e067", [67], "{e67}\n" + check("e067",
+        "        CHECK[Object\\int\\count][1][e067 Object-int-count, book 1]\n"
+        "        CHECK[Object\\int\\limit][12][e067 Object-int-limit, book 12]\n"
+        "        got :int Object\\remaining()\n"
+        "        CHECK[got][11][e067 remaining, limit minus count]\n"))
+
+program("e076", [76], check("e076",
+        "{e76|2}\n"
+        "        CHECK[normal][14][e076 normal, book 14]\n"
+        "        CHECK[sequential][20][e076 linear, book 20]\n"))
+
+program("e079", [79], "{e79}\n" + check("e079",
+        "        first :int Model\\read(5,8)\n"
+        "        CHECK[first][8][e079 read by position, book 8]\n"
+        "        second :int Model\\read((0)x := 5, (1)x := 8)\n"
+        "        CHECK[second][8][e079 read by named positions, book 8]\n"))
+
+program("e079_path", [79], "{e79}\n" + check("e079_path",
+        "        CHECK[Model\\(1)int\\x][8][e079 path of the table, book 8]\n"))
+
+program("e080", [80], check("e080",
+        "{e80_calls}"
+        "        CHECK[Counter\\steps][12][e080 steps, book 12]\n",
+        data="{e80_data}\n").replace("{e80_data}", "\n".join(
+            "    " + line if line.strip() else "" for line in block(80).split("\n")[:7])).replace("{e80_calls}", "".join(
+                "        " + line + "\n" for line in block(80).split("\n")[7:] if line.strip())))
+
+program("e085", [82, 85], "SumSignature :: (int: a b; return: int)\n\n{e85}\n\n" + check("e085",
+        "        got :int sumPtr(a := 2, b := 3)\n"
+        "        CHECK[got][5][e085 sumPtr, book 5]\n"))
+
+program("e087", [87], "{e87}\n\n" + check("e087",
+        "        byLabel :int chosen(text := \"x\", count := 3)\n"
+        "        CHECK[byLabel][3][e087 chosen by public labels, book 3]\n"
+        "        direct :int First\\select(s := \"x\", n := 3)\n"
+        "        CHECK[direct][3][e087 direct by its own names, book 3]\n"))
+
+program("e091", [91], "{e91}\n\n" + check("e091",
+        "        a :int stream\\next()\n        b :int stream\\next()\n"
+        "        c :int stream\\next()\n        d :int stream\\next()\n"
+        "        CHECK[a][5][e091 first call, book 5]\n"
+        "        CHECK[b][10][e091 second call, book 10]\n"
+        "        CHECK[c][15][e091 third call, book 15]\n"
+        "        CHECK[d][-1][e091 fourth call, book -1]\n"
+        "        CHECK[stream\\reads][4][e091 reads, book 4]\n"))
+
+program("e093", [93, 94], "{e93}\n\n" + check("e093",
+        "        got :int {e94}\n"
+        "        CHECK[got][4797][e093 CoordinateProbe, book 4797]\n"
+        "        CHECK[Scrambled\\x][9][e093 Scrambled x after, book 9]\n"))
+
+program("e096", [96], "{e96}\n\n" + check("e096",
+        "        got :int LazyConditional\\run()\n"
+        "        CHECK[got][42][e096 lazy conditional, book 42]\n"))
+
+program("e099", [99], "{e99}\n\n" + check("e099",
+        "        a :int 0\n        b :int 0\n        c :int 0\n"
+        "        (a b c) := ArrayCopyProbe\\run()\n"
+        "        CHECK[a][8][e099 destination0, book 8]\n"
+        "        CHECK[b][99][e099 source0, book 99]\n"
+        "        CHECK[c][99][e099 reference0, book 99]\n"))
+
+program("e100", [100], "{e100}\n\n" + check("e100",
+        "        eight :int 8\n"
+        "        half :@int Half\\half(right := @eight)\n"
+        "        CHECK[half@][4][e100 half of 8, book 4]\n"))
+
+program("e109", [109], check("e109",
+        "{e109|2}\n"
+        "        CHECK[selected][20][e109 occurrence 1, book 20]\n"
+        "        zero :int S\\(0)field\n"
+        "        CHECK[zero][10][e109 occurrence 0, book 10]\n"))
+
+program("e110", [110], check("e110",
+        "{e110|2}\n"
+        "        CHECK[c][1][e110 c, book 1]\n"
+        "        CHECK[b][2][e110 b, book 2]\n"
+        "        CHECK[a][3][e110 a, book 3]\n"))
+
+program("e111", [111], check("e111",
+        "        A := B\n"
+        "        CHECK[A\\x][7][e111 A x, book 7]\n"
+        "        CHECK[A\\y][8][e111 A y, book 8]\n"
+        "        CHECK[B\\x][7][e111 B x unchanged]\n"
+        "        CHECK[B\\y][8][e111 B y unchanged]\n",
+        data="\n".join("    " + line if line.strip() else "" for line in block(111).split("\n")[:6]) + "\n"))
+assert block(111).split("\n")[6] == "A := B"
+
+program("e113", [113], "{e113}\n\n" + check("e113",
+        "        got :int SharingProbe\\run()\n"
+        "        CHECK[got][2121][e113 SharingProbe, book 2121]\n"))
+
+program("e117", [117], "{e117}\n\n" + check("e117",
+        "        outer :int Example\\outer()\n"
+        "        CHECK[outer][5][e117 outer, book 5]\n"
+        "        seven :int Example\\change(7)\n"
+        "        CHECK[seven][10][e117 change of 7, book 10]\n"
+        "        zero :int Example\\change(0)\n"
+        "        CHECK[zero][10][e117 change of 0, book 10]\n"
+        "        CHECK[Example\\x][1][e117 graph x, book 1]\n"))
+
+program("e118", [118], "{e118}\n\n" + check("e118",
+        "        outer :int Example\\outer()\n"
+        "        CHECK[outer][10][e118 outer, book 10]\n"
+        "        CHECK[Example\\x][1][e118 graph x, book 1]\n"))
+
+# 119 and 120: the value the book names is a local of the caller's run, so the check lines stand after the example's
+# own last line of that run; no line of the example is changed.
+lines = block(119).split("\n")
+assert lines[3].strip() == "Callee\\work()"
+program("e119", [119], "\n".join(lines[:4]) + "\n"
+        "        if: x != 5\n            Platform\\text_code\\line(\"e119 caller x, book 5\" x)\n"
+        "            Seen\\differs := 1\n" + "\n".join(lines[4:]) + "\n\nSeen:\n    differs :int 0\n\n"
+        + check("e119", "        Caller\\run()\n        differs := Seen\\differs\n"))
+
+lines = block(120).split("\n")
+assert lines[-1].strip() == "Context\\Worker\\work()"
+program("e120", [120], "\n".join(lines) + "\n"
+        "        if: x != 9\n            Platform\\text_code\\line(\"e120 caller x, book 9\" x)\n"
+        "            Seen\\differs := 1\n\nSeen:\n    differs :int 0\n\n"
+        + check("e120", "        Caller\\run()\n        differs := Seen\\differs\n"))
+
+program("e121", [121], "{e121}\n\n" + check("e121",
+        "        got :int Run\\run()\n"
+        "        CHECK[got][31][e121 Run, book 31]\n"))
+
+program("e123", [123], "E123:\n    import: @layout\n{e123|1}\n    return: int\n    run:\n        differs :int 0\n"
+        "        Main()\n"
+        "        CHECK[E123\\seen][9][e123 seen after Main, book 9]\n"
+        "        CHECK[E123\\x][5][e123 graph x, book 5]\n"
+        "        C(x := 12)\n"
+        "        CHECK[E123\\seen][12][e123 seen after C with 12, book 12]\n"
+        "        return: differs\n")
+
+program("e124", [124], "{e124}\n\n" + check("e124",
+        "        a :int F\\f(7)\n        CHECK[a][7][e124 f of 7, book 7]\n"
+        "        b :int F\\f(a := 7)\n        CHECK[b][7][e124 f of a 7, book 7]\n"
+        "        c :int F\\f(0)\n        CHECK[c][0][e124 f of 0, book 0]\n"
+        "        d :int G\\g(7)\n        CHECK[d][7][e124 g of 7, book 7]\n"))
+
+# parts of examples that are refused whole: the part that translates is run, so that a refusal of one form does not hide
+# the values of the rest. A name beginning with p_ is such a part; what it leaves out is in its first comment.
+def part(name, source, label, drop=(), swap=()):
+    text = (here / "programs" / f"{source}.lm2").read_text(encoding="utf-8")
+    for old in drop:
+        assert old in text, (name, old)
+        text = text.replace(old, "", 1)
+    for old, new in swap:
+        assert old in text, (name, old)
+        text = text.replace(old, new)
+    text = text.replace(source.upper(), name.upper()).replace(f"# {source}:", f"# {name} (part: {label}):")
+    (here / "programs" / f"{name}.lm2").write_text(text, encoding="utf-8")
+
+
+def drop_cells(name, *labels):
+    path = here / "programs" / f"{name}.lm2"
+    text = path.read_text(encoding="utf-8")
+    for label in labels:
+        text, done = re.subn(r'        if: [^\n]*\n            Platform\\text_code\\line\("' + re.escape(label)
+                             + r'"[^\n]*\n            differs := 1\n', "", text)
+        assert done == 1, (name, label)
+    path.write_text(text, encoding="utf-8")
+
+
+part("p_e067_remaining", "e067", "the two cells by the path Object\\int are not compared")
+drop_cells("p_e067_remaining", "e067 Object-int-count, book 1", "e067 Object-int-limit, book 12")
+part("p_e076_normal", "e076", "the example's line without `, sequential := linear(...)`",
+     swap=((", sequential := linear(2 + 3 * 4)", ""),))
+drop_cells("p_e076_normal", "e076 linear, book 20")
+# 080 with Counter and Step at the root of the file, as the example writes them, and without its `call(...)` line
+text = (here / "programs" / "e080.lm2").read_text(encoding="utf-8")
+head, rest = text.split("    Counter:\n", 1)
+data, tail = ("    Counter:\n" + rest).split("    return: int\n    run:\n", 1)
+data = "\n".join(line[4:] if line.strip() else line for line in data.split("\n"))
+(here / "programs" / "p_e080_nocall.lm2").write_text(
+    (head.replace("E080:\n    import: @layout\n", "") + data + "P_E080_NOCALL:\n    import: @layout\n    return: int\n    run:\n"
+     + tail).replace("        call(@(Step\\add))\n", "").replace("!= 12", "!= 7").replace("e080 steps, book 12", "e080 two calls, 5 and 2")
+    .replace("# e080:", "# p_e080_nocall (part: without the `call(...)` line; steps is then 7):"), encoding="utf-8")
+part("p_e124_f", "e124", "the block without G", drop=(block(124)[block(124).index("G:"):] + "\n\n", "        d :int G\\g(7)\n"))
+drop_cells("p_e124_f", "e124 g of 7, book 7")
+
+# 099 read inside the example's own run, so that the group result is not taken by a form of the check's own
+lines = block(99).split("\n")
+assert lines[-1].strip().startswith("return: (")
+program("p_e099_inside", [99], "\n".join(lines[:-1]) + "\n"
+        "        if: destination[0] != 8 || source[0] != 99 || reference[0] != 99\n"
+        "            Platform\\text\\line(\"e099 elements, book 8 99 99\")\n"
+        "            Seen\\differs := 1\n" + lines[-1] + "\n\nSeen:\n    differs :int 0\n\n"
+        + check("p_e099_inside", "        ArrayCopyProbe\\run()\n        differs := Seen\\differs\n"))
+part("p_e099_nothrows", "p_e099_inside", "without the example's `throws:` line", drop=(
+    "        throws: copy(@`:=`\\throws) ReceiverIndex\n",))
+part("p_e099_elements", "p_e099_nothrows", "without the example's `throws:`, `return: @` and `return: (...)` lines", drop=(
+    "    return: @\n", "        return: (destination[0] source[0] reference[0])\n"))
+# 109 alone: the example's lines in run and nothing of the check beside them
+program("p_e109_alone", [109], "P_E109_ALONE:\n    return: int\n    run:\n{e109|2}\n        return: 0\n")
+part("p_e079_position", "e079", "without the call by named positions", drop=("        second :int Model\\read((0)x := 5, (1)x := 8)\n",))
+drop_cells("p_e079_position", "e079 read by named positions, book 8")
+
+# the refusals the book names: each of these is expected to be refused at translation
+program("r079_body", [79], "{e79}\n".replace("{e79}", "{e79}").replace("x\n", "x\n") + check("r079_body",
+        "        got :int Model\\read(x := 5)\n        differs := got - got\n"))
+program("r124_f", [124], "{e124}\n\n" + check("r124_f", "        got :int F\\f()\n        differs := got - got\n"))
+program("r124_g", [124], "{e124}\n\n" + check("r124_g", "        got :int G\\g()\n        differs := got - got\n"))
+program("r124_again", [124], "{e124}\n\n" + check("r124_again",
+        "        a :int F\\f(7)\n        b :int F\\f()\n        differs := a - 7 + b - b\n"))
+print(len(list((here / "programs").glob("*.lm2"))), "programs")

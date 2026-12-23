@@ -1,0 +1,64 @@
+# How the kernel's binary comes by its graph (fable_pc, 23 December 2026)
+
+Asked by Opus after the author struck every «part» («Есть только чистый граф в памяти!!! НИКАКИХ ТЕНЕВЫХ И СТАРТОВЫХ
+ЧАСТЕЙ»; «КАКОЕ ТУЛЗА ИМЕЕТ ОТНОШЕНИЕ К РАНТАЙМУ И ПОЛЗОВАТЕЛЬСКОМУ КОДУ»). The seed is a C text; how does the binary
+made from it hold its whole clean graph, and which part of the kernel's program is the imprint.
+
+## The author's sentences (20-22 December, verbatim)
+
+1. «при создании кроссплатформенного генерируемого Си-отпечатка ядра вы имеете полное право написать методы которые
+   печатают Си команды для создавния такого графа в памяти без парсинга LMX … Главное чтобы такой граф был
+   единственным в соответствующем L3 Thread _и потом печатался toLmx для полной самосборки из fromLmx_, при дальнейших
+   же запусках на новой платформе этот бинарник поднимается и строит командами себе тот самый граф».
+2. «надо написать тулзу которая _принимает готовый LMX граф_ … и создает LMX код который уже строит точную копию
+   исходного графа — всё». «граф такой в памятии ничем не отличается от графа который пришел от fromLmx».
+3. «Применяется ограниченно, в ядре только длязапуска самого бинарника ядра — ровно для той части ядра которая
+   требуется как Си-отпечаток для переноса на другие платформы и последующей самодосборки.»
+4. «какая часть — _минимально необходимая для развертывания на новой платформе_, мое интуитивное мнение что это та же
+   самая част которая необходима для старта бинарника».
+5. «ЭТО ОЧЕНЬ ВАЖНО ПОТОМУ ЧТО ЭТО ПРВЕРКА ЗАЯВЛЕННЫХ ВОЗМОЖНОСТЕЙ ЯЗЫКА».
+
+## 1. By what road
+
+**By commands**, for the whole clean graph of the imprint. That is sentence 1, and sentence 5 says why it is not to be
+traded for convenience. The text road is the road of every program, not of the imprint.
+
+## 2. Which part of the kernel's program is the imprint (D, mine)
+
+«Часть ядра» in 3 and 4 is a part of the kernel as a PROGRAM: some of its modules, each whole. It is measured by what
+the binary needs to start on a new platform and then raise the rest by fromLmx.
+- **Today the imprint is the whole of what the seed is**: the tool as one program. Nothing we have separates a smaller
+  program that starts and assembles the rest, so nothing is raised after by fromLmx yet.
+- A smaller imprint is allowed by 3 and is a later step with a page of its own. It is cut by modules, named in the
+  kernel's recipe as components are named today. Never by cells, never from what a method's C reads.
+
+## 3. Until the commands exist (D, mine; the author is told)
+
+Today the tool's class of commands for a graph of the kernel's size (325,628 cells, 15 MB of LMX) does not translate in
+600 s (fifth). The 1288-cell part the kernel stands on is a start part and goes with the others. So for the time
+between: **the kernel's binary takes its graph as every program does, from its own text, by the parser, once, before
+its work** (the text laid beside the seed). One graph, whole, clean; sentence 2 says it is the same graph.
+It is not the road of sentence 1, and it is said to the author as such, not passed off as the imprint.
+
+## 4. What follows for the signs' table
+
+Rows read from the graph by the Reader need a graph before any text is read. On the text road there is none. So the
+table as graph data lands when the kernel's graph comes by commands; until then the Reader's signs stay code. This is
+the one place where the commands are needed and not merely preferred.
+
+## 5. What the translator must learn: measured first
+
+Not known: why the class does not translate, and how large its C is. Before any change:
+1. fifth: the shape of the class GraphTool writes (one method of N statements, or a method per Structure).
+2. helper: the sampler on the class for a graph of two sizes (about 20,000 and 40,000 cells): the growth, the ten
+   heaviest functions with calls. I expect the walk's repeated questions over a long body (WALK-ONE-QUESTION section 1:
+   «a list of a thousand statements read from its first cell for each of them made the walk quadratic»), but it is
+   measured, not assumed.
+3. the size of the C and TinyCC's time on it, from the same two runs, extended to the kernel's size by the growth.
+D: the class is not reshaped to suit the translator before the measure. A translator that is slow on a long body is
+slow for every program with one.
+
+## 6. A cost the author should hear when it is known
+
+The seed today is 2.6 MB of C. With commands for the kernel's whole graph it grows by the C of a 15 MB class. That
+number goes to him with the measure, since a smaller imprint (section 2) is his lever on it.

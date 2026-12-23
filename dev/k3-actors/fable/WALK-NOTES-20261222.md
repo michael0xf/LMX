@@ -913,3 +913,12 @@ No refusal in the third: it cannot be told without reading the chunk lists of ru
 locks but mail); carrying is not reading, and the limit of checks is on the operation that uses the pointer (html
 :1436-1438); and a service's Thread reference given to a child (:2862) is lawfully an address of another live arena.
 Condition: the choice is by `find` alone, never by the cell's TYPE or the look of the number.
+
+## 21a. The author's answer on a declared value of an input (23 Dec)
+
+Verbatim: «Да, вычисляется в кадре при вызове». Asked: whether the site's «only when the initial value is needed»
+(html/LMX_semantics.en.md:865, :1167) is his requirement, given the «not yet computed» state it costs native code.
+My reading (D, mine): computed in the callee's frame, at the call, for an input the caller left out; «needed» is «not
+supplied». No lazy state; not on the caller's side; the unfilled inputs are the frame's first statements in the order
+of their declaration (C's order of statements); one that names a later unfilled input reads a place with no value yet
+(html :1437). Relayed to Opus (for LMX_blog and the site's wording) and to Sonnet.

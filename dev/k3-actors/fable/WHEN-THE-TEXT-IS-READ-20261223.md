@@ -61,3 +61,28 @@ a read are the first to carry their own text only.
 ## Order
 
 After coder's driver: it fixes the kernel's root cells and takes the tool's `Imprint`, which this stands on.
+
+## The author's objection to how the part is chosen (23 Dec, the same evening)
+
+I described the start part to him as «the tool gathers it by looking at the kernel's methods». Verbatim: «на какие
+методы о глядт и куда собирает????? Есть только чистый граф!!!!!!!!!!!!».
+What we have (unit.lm2:319-320): the walk notes the places each method's C reads, GraphPart closes them, GraphTool
+writes the class. That selection of cells is ours (approved by me in 18h), not his.
+My reading (D, mine, told to him): the tool's input is a graph, whole Structures of the clean graph. «The part needed
+to start» is a part of the kernel by its Structures, named by the recipe. Nothing is derived from compiled methods.
+If it holds, the «one open point» above cannot arise, and the selection by reads goes. Not ordered until he confirms.
+
+**Lesson.** A mechanism I approved was described to the author only when it leaked into a sentence. A selection, a
+closure or a table that he did not name is told to him when it is designed, in one line.
+
+## WITHDRAWN WHOLE (23 Dec, later the same evening)
+
+The author, verbatim: «ЧТО ТАКОЕ СТАРТОВАЯ ЧАСТЬ????!!!!!  Есть только чистый граф в памяти!!!!!!!!!1 НИКАКИХ ТЕНЕВЫХ
+И СТАРТОВЫХ ЧАСТЕЙ!!!!!!!!!!!!!!!!!» and «КАКОЕ ТУЛЗА ИМЕЕТ ОТНОШЕНИЕ К РАНТАЙМУ И ПОЛЗОВАТЕЛЬСКОМУ КОДУ??????».
+There is no part of any kind. A binary holds one graph, the clean graph, whole: from its text by the parser, once,
+before native code; the kernel's C imprint alone gets it from the tool's commands. The tool is in no product of a
+program and in no start of one. Everything above that speaks of a part, and my reading «a part by whole Structures
+named by the recipe», is wrong. Also withdrawn: 18h, the ruling A of 18k, «the tool's `Imprint` taken verbatim» and
+the `Imprint`/`Carried` clauses of the root guard in KERNEL-TRANSLATED-ONCE-20261223.md.
+Left to be met directly: the commands class of a whole kernel graph (15 MB) that does not translate in 600 s, and the
+1.03 s of reading and building 2.9 MB. Both are slowness to mend, not reasons to hold less graph.

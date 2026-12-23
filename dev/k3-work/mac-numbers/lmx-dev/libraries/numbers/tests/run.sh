@@ -11,7 +11,8 @@ MODULE=${2:?}
 R=${3:?}
 [ -e "$R" ] && { echo "there already: $R"; exit 2; }
 LIBRARY=$(cd "$(dirname "$0")/.." && pwd)
-DEC=third_party/lmx_c99_compact/vendor/decnumber
+# the folder of the libraries is the caller's: a recipe names a library and its files, never a path of third_party
+export LMX_LIBRARIES="${LMX_LIBRARIES:-$(pwd)/third_party/lmx_c99_compact/vendor}"
 TCC=$HOME/.local/opt/lmx-tcc-mac/bin/tcc
 TOOL=${4:-}
 if [ -z "$TOOL" ]; then
@@ -19,7 +20,7 @@ if [ -z "$TOOL" ]; then
     TOOL=/tmp/lmx-seed-tool-$key/lmx
 fi
 [ -x "$TOOL" ] || { echo "no tool: $TOOL (check:translate of the service builds it)"; exit 2; }
-. tools/lmx_dev/target_row.sh
+. "$LIBRARY/../../../tools/lmx_dev/target_row.sh"
 mkdir -p "$R/case" "$R/product" || exit 2
 R=$(cd "$R" && pwd)
 cp "$LIBRARY"/*.lm2 "$FILE" "$R/case/" || exit 2
@@ -27,7 +28,7 @@ sh tools/lmx_dev/prepare_case.sh lmx-dev/kernel-3 "$R/sources" "$R/case/$(basena
     { echo "$MODULE: not prepared: $(head -n 1 "$R/prepare.out")"; exit 2; }
 # the prepared recipe names no target: the Mac's row is added, with the C files of decNumber where the test needs them
 decimal=
-if grep -q '<decQuad.h>' "$FILE"; then decimal='"decContext.c" "decQuad.c"'; fi
+if grep -q '<decQuad.h>' "$FILE"; then decimal='"decnumber/decContext.c" "decnumber/decQuad.c"'; fi
 components=$(sed -n 's/^    components: //p' "$R/sources/recipe.lm2")
 {
     printf 'recipe:\n    components: %s\n    product: "lmx.c"\n    targets:\n        mac:\n' "$components"
@@ -43,14 +44,7 @@ if [ "$told" != 0 ]; then
     exit 1
 fi
 lmx_target "$R/product/lmx.build"
-# the files the recipe names, in the library's folder, which the caller knows (no path of third_party in a recipe)
-extra=
-sources=
-for name in $(sed -n 's/^mac\.sources=//p' "$R/product/lmx.build"); do
-    extra=-I$DEC
-    sources="$sources $DEC/$name"
-done
-"$TCC" $CFLAGS $extra -o "$R/product/probe" "$R/product/lmx.c" $sources $LIBS > "$R/compile.out" 2>&1 ||
+"$TCC" $CFLAGS -o "$R/product/probe" "$R/product/lmx.c" $LMX_CSOURCES $LIBS > "$R/compile.out" 2>&1 ||
     { echo "$MODULE: translated; TinyCC: $(head -n 2 "$R/compile.out" | sed "s#$R/product/##")"; exit 1; }
 # the program reads the text of its graph beside itself, under its own name with the ending .lmx
 cp "$R/product/lmx.lmx" "$R/product/probe.lmx" || exit 2

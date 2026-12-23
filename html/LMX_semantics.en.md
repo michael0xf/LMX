@@ -1845,7 +1845,7 @@ An assignment first resolves its destination and obtains the required right-hand
 
 For `p :@int`, the assignment `p := 16384` checks address 16384; it does not store the integer into the pointed-to cell. A failed address check does not change that interpretation. Address zero is admitted as null through the same mechanism, so `p := 0` needs no special assignment rule. To write the selected scalar target, use its explicit dereferenced place, for example `p@ := 16384`.
 
-Assignment to a typed Array checks the type, shape and length and saves the required source values before writing. Resizing is a separate operation. The call owns its input place. Passing a pointer allows a shared target.
+Assignment to a typed Array checks the type and the written extents, and saves the required source values before writing. An Array of a fixed length takes only an Array of the same length. An Array without a fixed length gets the length of the source. The call owns its input place. Passing a pointer allows a shared target.
 
 The declaration `held :@ (group)`, including `held :@ ()`, creates a pointer to the written anonymous Structure. To redirect another pointer to a newly constructed group, first write `replacement :@ (copy(@Source))`, then `p := replacement`. The second line has an ordinary pointer value on the right, so pointer assignment applies.
 
@@ -1970,7 +1970,7 @@ An Array TYPE may omit its element type. Its implied element size is `sizeof(uns
 
 The same omitted-element form supports axis requirements: `[](3)` requires three unspecified axes; `[]([2 3])` specifies extents 2 and 3. The parenthesized material describes rank or extents, not a base model. Consuming a constant requirement as TYPE obtains its shared description; each evaluation of a computed requirement creates a frame-local description. An Array instance is constructed when its place is filled under the ordinary rules. When copying a flat typed representation into this byte storage, its byte size and its source element count are different quantities.
 
-For typed Arrays, assignment copies admitted elements into existing destination storage. It preserves descriptor, parent, TypeRef, length, and storage pointer. The current exact-shape requirement is checked, and required RHS values are saved before the first store. Resizing is separate.
+For typed Arrays, assignment copies admitted elements into destination storage. It preserves descriptor, parent, and TypeRef. The same requirements on extents apply as in initialization, and required RHS values are saved before the first store. If the destination has no fixed length, its length becomes the length of the source.
 
 `u :[]int [1 2 3]` and `b :[3]int [0 0 0]` are separate declarations.
 
@@ -2010,7 +2010,7 @@ Compatibility when passing a pointer does not guarantee that the Arrays can be a
 - When all extents are specified, including zero extents, the descriptor and fixed storage are allocated when the instance is created. The length is immutable. The instance has no capacity, so `sys.capacity` and `sys.reserve` do not apply.
 - When any extent is unspecified, storage is dynamic. Its reserve is proportional to the written axes without a prescribed multiplier. Capacity is at least length; `sys.capacity` returns its current value.
 
-`sys.reserve(S,n)` changes dynamic reserve alone. An admitted `sys.resize(S,n)` separately changes dynamic length/backing while retaining descriptor identity and respecting the written extents. It does not turn fixed storage into dynamic storage. Array assignment changes only elements. Raw addresses into backing retain ordinary relocation limitations after a resize.
+`sys.reserve(S,n)` changes dynamic reserve alone. An admitted `sys.resize(S,n)` separately changes dynamic length/backing while retaining descriptor identity and respecting the written extents. It does not turn fixed storage into dynamic storage. Array assignment changes the elements and, where the length is not fixed, the length. Raw addresses into backing retain ordinary relocation limitations after a resize.
 
 Known or uniquely derivable dimensions come from TYPE and current length; capacity is never an access bound. A View keeps its validated instance access context in its system parent, separately from immutable TYPE and reserve. Direct low-level descriptor writes must preserve the same invariants.
 

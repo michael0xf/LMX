@@ -1021,7 +1021,7 @@ A constructed Array has its own descriptor, a record describing its storage. If 
 
 Here S denotes the supplied Array or an already obtained reference to it. `sys.resize(S,n)` changes a dynamic Array's size under its original type and written axis constraints. `sys.reserve(S,n)` changes reserve. Storage may move while descriptor identity and TypeRef remain. A saved raw L2 storage address is not repaired by that move; an L3 element reference retains the Array descriptor and index instead.
 
-Typed Array assignment copies admitted elements into existing destination storage. It checks exact shape and saves demanded right-side values before writing. Descriptor, parent, TypeRef, length and storage pointer remain unchanged; resize is explicit. Passing an Array as an input for the first time constructs its receiving place, while later writes into active Array DATA use this copying rule.
+Typed Array assignment copies admitted elements into destination storage. It checks the written extents and saves demanded right-side values before writing. Descriptor, parent, and TypeRef remain unchanged. An Array of a fixed length takes only an Array of the same length. An Array without a fixed length gets the length of the source. Passing an Array as an input for the first time constructs its receiving place, while later writes into active Array DATA use this copying rule.
 
 The elements of `[]@` store raw addresses; an address alone does not guarantee that it points to a typed value record. The Array's type is determined by its complete declaration head. The variable name, initializer rows and reserved storage are not part of type identity. `satisfies` preserves the source's actual type. Checking length does not add a fixed extent to its type description.
 

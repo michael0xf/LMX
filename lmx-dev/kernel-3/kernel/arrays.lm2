@@ -547,6 +547,26 @@ immutable:
                     Memory\destination_source_count\move(destination\storage, source\storage, bytes)
                 return: 0
         ---
+        # an Array takes a written list of count elements: the count is asked as of another Array, and one with an open extent takes it
+        sized_count_destination_to_int:
+            destination :@KernelLmx
+            count :size_t
+            return: int
+            sized:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0 || destination = 0
+                    return: 1
+                description :@KernelLmx Records\value\type_of((cast: (@byte) destination))
+                size_t: product := 0U, unknown := 0U
+                if: Arrays\arena_description_product_unknown\read(arena description @product @unknown) != 0
+                    return: 1
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
+                if: Arrays\array_shape_count_to_int\takes(arena (cast: (@KernelLmx) (fields\axes)@) count) = 0
+                    Platform\text\abort("lmx: the failure interpreter: an Array assignment of a length the receiver does not admit\n")
+                if: unknown != 0U && count != length(destination) && Arrays\arena_item_count\resize(arena destination count) != 0
+                    Platform\text\abort("lmx: an assignment of an Array: the receiver cannot be resized to the source's length\n")
+                return: 0
+        ---
         # `u := b` of two Arrays: the elements of the source are copied into the storage of the destination, as many as both have; `instances` != 0 = the elements are Structures held by value,
         # whose fields are copied instance by instance
         elements_destination_source_to_int:

@@ -1,0 +1,18 @@
+# an input left out in a call from a block that shadows its name: the value is that of the active frame for the same declaration, the input (7), not the place of the block (3): html/LMX_semantics.en.md 17.3.2, #binding-autofill, source 2
+OmittedUnderShadow:
+    x :int
+    deep :int
+    return: int
+    ask:
+        if: deep = 0
+            return: x
+        if: deep = 1
+            x :int 3
+            return: ask(deep := 0) * 10 + x
+        return: 0
+
+ProbeOmittedUnderShadow:
+    import: @layout
+    return: int
+    run:
+        return: OmittedUnderShadow\ask(7 1) - 73

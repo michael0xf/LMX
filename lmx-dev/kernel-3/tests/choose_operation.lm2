@@ -1,0 +1,55 @@
+include: "<stddef.h>"
+
+# the operations beside it: with a cast, and those whose TYPE is one on every platform. The operation itself, with no choice by its TYPE, is written as ever
+ChooseOperation:
+    return: int
+    kinds:
+        case:
+            int:
+                return: int
+                of:
+                    return: 1
+            ---
+            uint:
+                return: int
+                of:
+                    return: 2
+            ---
+            long:
+                return: int
+                of:
+                    return: 3
+            ---
+            ulong:
+                return: int
+                of:
+                    return: 4
+            ---
+            longlong:
+                return: int
+                of:
+                    return: 5
+            ---
+        ---
+    ---
+    run:
+        a :uint 1U
+        b :long 2
+        i :int 3
+        w :longlong 4
+        if: kinds\(choose(type((cast: (long) (a + b)))))\of() != 3
+            return: 1
+        if: kinds\(choose(type(i + b)))\of() != 3
+            return: 2
+        if: kinds\(choose(type(a + i)))\of() != 2
+            return: 3
+        if: kinds\(choose(type(a + w)))\of() != 5
+            return: 4
+        if: kinds\(choose(type(a + b > 2)))\of() != 1
+            return: 5
+        c :wchar_t 5
+        if: kinds\(choose(type(c + i)))\of() != 1
+            return: 6
+        sum :longlong a + b
+        return: (cast: (int) (sum != 3))
+end: ChooseOperation

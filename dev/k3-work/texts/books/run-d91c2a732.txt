@@ -1,0 +1,115 @@
+# The 114 programs of the author's books (dev/k3-work/examples/programs) on main d91c2a732, run by mac-haiku, 23 December 2026: VALUE, or REFUSED with its number and words
+e064 VALUE
+e065 VALUE
+e066 VALUE
+e067 REFUSED 15: a form is not written yet: path_level int in E067\run 
+e068 VALUE
+e069 VALUE
+e070 VALUE
+e071 VALUE
+e072 REFUSED 15: a form is not written yet: a path through a pointer field of the graph a in E072\run 
+e073 VALUE
+e074 REFUSED 11: the name is not declared nil in operators\acceleration 
+e075 VALUE
+e076 REFUSED 15: a form is not written yet: call_method linear in E076\run 
+e077 REFUSED 15: a form is not written yet: throws list (what is copied is no list and no method of the program) copy in E077\run 
+e078 REFUSED 15: a form is not written yet: throws list (what is copied is no list and no method of the program) copy in E078\run 
+e079 REFUSED 15: a form is not written yet: operand_field read in E079\run 
+e079_path REFUSED 11: the occurrence selects no field of that name int in E079_PATH\run 
+e080 REFUSED 15: a form is not written yet: frame_nogroup Step in the root of the file: the code of the root, R0 
+e082 VALUE
+e083 VALUE
+e084 VALUE
+e085 REFUSED 11: the TYPE of the place names nothing SumSignature in the root of the file: the code of the root, R0 
+e086 REFUSED 15: a form is not written yet: name Priorities in the root of the file: the code of the root, R0 
+e087 REFUSED 11: the TYPE of the place names nothing SelectSignature in the root of the file: the code of the root, R0 
+e088 VALUE
+e089 REFUSED 15: a form is not written yet: declaration iterate in numbers\demo 
+e090 REFUSED 15: a form is not written yet: declaration iteration in numbers\demo 
+e091 VALUE
+e092 VALUE
+e093 REFUSED 15: a form is not written yet: a pointer place takes a target of its Model's own layout: this one is not told to be one view in CoordinateProbe\run 
+e095 VALUE
+e096 VALUE
+e097 VALUE
+e098 VALUE
+e099 REFUSED 11: the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) differs in E099\run 
+e100 VALUE
+e101 REFUSED 15: a form is not written yet: array_element 0 in A\m 
+e102 REFUSED 15: a form is not written yet: square 0 in Holder\m 
+e103 REFUSED 15: a form is not written yet: call_method type in E103\run 
+e104 REFUSED 15: a form is not written yet: call_method type in E104\run 
+e105 REFUSED 15: a form is not written yet: name pixel in E105\run 
+e106 VALUE
+e107 REFUSED 15: a form is not written yet: call_method type in E107\run 
+e109 VALUE
+e110 VALUE
+e111 VALUE
+e112 REFUSED 15: a form is not written yet: path_level x in E112\run 
+e113 REFUSED 15: a form is not written yet: call_method copy in SharingProbe\run 
+e114 REFUSED 15: a form is not written yet: path_level x in E114\run 
+e115 REFUSED 15: a form is not written yet: name limit in Use\get 
+e116 REFUSED 15: a form is not written yet: name Priorities in the root of the file: the code of the root, R0 
+e117 VALUE
+e118 VALUE
+e119 VALUE
+e120 REFUSED 15: a form is not written yet: context_chain 1 in Caller\run 
+e121 REFUSED 15: a form is not written yet: context_chain x in Library\Reader\fromCaller 
+e123 VALUE
+e124 REFUSED 15: a form is not written yet: call_method required in G\g 
+g001 REFUSED 15: a form is not written yet: path_level place in Holder\m 
+g007 VALUE
+g008 VALUE
+g009 VALUE
+g011 VALUE
+g012 VALUE
+g013 VALUE
+g014 VALUE
+g015 VALUE
+g016 VALUE
+g023 REFUSED 15: a form is not written yet: path_level int in G023\run 
+g024 VALUE
+g030 VALUE
+g031 VALUE
+g032 VALUE
+g034 VALUE
+g042 REFUSED 11: return: takes one value; several are written as a group 10 in Example\run 
+g043 REFUSED 15: a form is not written yet: name Area in Calculation\run 
+g044 REFUSED 11: a head that is no word (a group or a language Array) has no C header form (L1_spec section 20) at the name arrayPtr 
+g047 REFUSED 15: a form is not written yet: square [ in G047\run 
+g049 REFUSED 15: a form is not written yet: array_element differs in G049\run 
+g060 VALUE
+g061 VALUE
+g062 VALUE
+g063 VALUE
+p_e067_remaining VALUE
+p_e072_alone VALUE
+p_e076_normal VALUE
+p_e079_path VALUE
+p_e079_position REFUSED 15: an input of the group has no TYPE text for the header of its functions at the name x 
+p_e080_nocall VALUE
+p_e081_alone VALUE
+p_e081_noconst VALUE
+p_e092_checked VALUE
+p_e099_elements VALUE
+p_e099_inside REFUSED 15: a form is not written yet: throws list (what is copied is no list and no method of the program) copy in P_E099_INSIDE\run 
+p_e099_nothrows REFUSED 15: a form is not written yet: group_of_many 1 in ArrayCopyProbe\run 
+p_e101_alone REFUSED 15: a form is not written yet: array_element 0 in A\m 
+p_e106_alone VALUE
+p_e109_alone VALUE
+p_e112_alone VALUE
+p_e115_alone VALUE
+p_e122_given REFUSED 11: the local is read before anything gives it a value missing in Worker\work 
+p_e124_f VALUE
+p_g008_char VALUE
+p_g042_call VALUE
+p_g044_value VALUE
+p_g047_values VALUE
+r075_use REFUSED 15: a form is not written yet: name S1 in R075_USE\run 
+r079_body REFUSED 15: a form is not written yet: name x in R079_BODY\run 
+r081 REFUSED 11: return: value in a method whose group describes no result return in D\const\Inner 
+r106_short REFUSED 11: a step of a path takes a physical field: the field stands under a modifier, which the path has to name double in R106_SHORT\run 
+r122 REFUSED 11: the local is read before anything gives it a value missing in Worker\work 
+r124_again REFUSED 11: the call does not supply a required input a in R124_AGAIN\run 
+r124_f REFUSED 11: the call does not supply a required input a in R124_F\run 
+r124_g REFUSED 15: a form is not written yet: call_method required in G\g 

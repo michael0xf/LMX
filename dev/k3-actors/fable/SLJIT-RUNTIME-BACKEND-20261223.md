@@ -226,3 +226,45 @@ decided against it, rightly:
   descriptor.
 - With the section above: the rows of this one table come from the product's saved text, each bound by a reference;
   the guard by totals falls away with the ordinal.
+
+## Slice 0, first result (sonnet's probe, 23 Dec; not mine)
+
+On arm64 macOS TinyCC 0.9.28rc does not build `sljitLir.c` as it is: `sljitExecAllocatorApple.c:90` uses
+`__builtin_available`, which TinyCC does not have, because TinyCC does not define `MAC_OS_X_VERSION_MIN_REQUIRED`.
+One `-D` is being tried; Linux and Windows are not in yet.
+**The rule for what follows (D): the library's text is not patched.** It is given what it asks through its own
+configuration (a definition on the command line); and where a platform needs more, the kernel supplies the memory
+that may be executed through SLJIT's own setting for an allocator from outside: that memory is a door of the
+platform in any case. A patched copy of a third party's source would have to be carried for ever.
+
+**arm64 macOS is green (sonnet, 23 Dec; not mine):** with `-DMAC_OS_X_VERSION_MIN_REQUIRED=110000` (TinyCC does not
+define the macro; 11.0 is the lowest macOS on arm64), no patch and no allocator of our own, TinyCC builds
+`sljitLir.c`; SLJIT's own test passes whole and a function of sonnet's gives 36 of 36. The library adds about
+228 KB to a binary; it needs the threads library at the link; an ad-hoc signature is enough. Linux x86-64 and
+Windows are not in yet.
+
+**Two facts from the library's own files (sonnet, read, not run):** the 228 KB is ONE target, the machine's own
+(`sljitLir.c` includes only that architecture's file); and the threads library is needed for the lock of SLJIT's
+allocator of executable memory, which its setting `SLJIT_SINGLE_THREADED` removes (`sljitConfig.h:59-62`).
+**Which setting (D):** single-threaded, and it is the author's rule and not a saving. A lock inside the library is
+a lock outside the mail («никаких локов кроме как в почте нигде в ядре нет»). The translator is a service Thread
+(his 18 Dec: «парсер, построитель графа, транслятор -- ЭТО ТАКИЕ ЖЕ L3 THREAD модули»), so SLJIT is used inside
+that one Thread only: a request to compile comes by a letter, and so does the release of old code at a boundary.
+To be proved when slice 4 is written: no call into the library from any other Thread.
+
+## When the saved rows become the arena's table (23 Dec, late; on mac-sonnet's letter by Opus's word)
+
+mac-sonnet's measure (not mine): 1966 rows are 94 KB of the product's text; reading them adds 2.4 % to a start,
+and with their paths resolved 3.6 %.
+- **Turned, as asked:** the rows lie in the text as an ordinary Structure and are read with the whole text as data.
+  The arena's native table is filled from them at the FIRST request for a native descriptor (the interpreter,
+  `sys.native`, later SLJIT), not at the start. A program that interprets nothing makes no row of the table.
+- **Not turned (D): the references are resolved when the text is read**, as every reference in a text is; not at
+  the first request. Between the start and that request the program may edit its graph. A method replaced by a new
+  Structure under the same name would then be found by the old row's path, and the OLD native code would be bound to
+  the NEW method: the book's «Edits do not automatically clear native entries» is about the Structure that was
+  compiled, never about another that took its name. Resolved at the reading, the row holds the address of the
+  Structure that was compiled, and a replacement has no row, which is right.
+- So a program that interprets nothing pays the reading and the resolving: 3.6 % today. The 1.2 % between the two
+  figures is the price of resolving a name, which speed is mending for every reference; it is cut there, not by
+  resolving later.

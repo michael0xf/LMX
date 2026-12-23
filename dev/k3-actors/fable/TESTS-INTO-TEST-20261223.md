@@ -104,6 +104,11 @@ the acceptance shrinks row by row and is never emptied at once.
    after; the peak of memory does not grow. **Owed in it (D):** each row of `errors` carries the KIND of the fault as
    a field (what the tool ends with today: 11, 15, 16), so that a test tells «not written yet» from a refusal by
    data and not by the words of a rule.
+   **Its measure (sonnet, 23 Dec, its own run, not mine):** a call of `sys.translate` on a refused source costs about
+   2.0 million calls of kernel methods, the first, the second and the tenth alike: about 2 % of the program's own
+   start; memory does not grow (about 111 MiB at 0, 1, 2 and 10 calls). So all 109 refusals in one program cost about
+   two of its starts: **the refusals can run with every component's build.** The kind of the fault is a field of the
+   `errors` row (`fault`: 11, 14, 15) and the node is there (`node`); `l1` is there only where there are no errors.
 2. Ten value rows of the kernel as code, from three components, moved; the measure of 3.
 3. The refusals, in batches by component.
 4. With the process door of item 19: the product rows and the five that end badly.

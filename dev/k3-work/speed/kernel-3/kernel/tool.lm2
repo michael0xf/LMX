@@ -704,7 +704,15 @@ immutable:
                 # THE BUILD'S CHECKS, after everything of the product is written (a check may write the graph): the program's arena goes to the interpreter's Thread, and the
                 # tool touches nothing of it any more
                 if: result = 0 && answer\tests != 0
-                    result := Interpreter\arena_tests_to_int\checked(home answer\tests)
+                    # the checks run in a Thread of the interpreter made on the program's arena, and an arena takes one owner: without `components` the program stands
+                    # in the arena of the tool's own Thread
+                    if: components = 0
+                        Platform\text\line("tool: the checks of the build do not run for a recipe without `components`: the program stands in the arena of the tool's own Thread; name the components")
+                        result := 3
+                    else:
+                        result := Interpreter\arena_tests_to_int\checked(home answer\tests)
+                        if: result = 3
+                            Platform\text\line("tool: the checks of the build could not run: the interpreter's Thread could not be made or gave no answer")
                 # the tool says its exit code itself once: the place of a refused text was printed above, by the step that found it
                 if: result != 0
                     Platform\text_code\line("tool: exit", result)

@@ -26,10 +26,6 @@ folder=$(cd "$(dirname "$FILE")" && pwd) || exit 2
 way=long
 [ "${LMX_CASE_WAY:-long}" = short ] && [ "$folder" != "$(cd "$KERNEL3/kernel" && pwd)" ] && way=short
 mkdir -p "$SOURCES" || exit 2
-if [ "$way" = long ]; then
-    mkdir -p "$SOURCES/kernel" || exit 2
-    cp "$KERNEL3"/kernel/*.lm2 "$SOURCES/kernel/" || exit 2
-fi
 name=$(basename "$FILE")
 components=kernel
 if [ "$folder" != "$(cd "$KERNEL3/kernel" && pwd)" ]; then
@@ -43,6 +39,16 @@ if [ "$folder" != "$(cd "$KERNEL3/kernel" && pwd)" ]; then
         mkdir -p "$SOURCES/test" && cp "$folder/$need" "$SOURCES/test/${need##*/}" || exit 2
         components="kernel test"
     done
+fi
+# a program with checks of the build (`test:`) goes the long way: the short one cannot run them (kernel/tool.lm2 says so)
+# It is said, never done silently: the short way is still owed for these cases (dev/k3-actors/fable/PROGRAM-INTO-THE-TOOLS-GRAPH-20261223.md, its last section)
+if [ "$way" = short ] && grep -q '^[[:space:]]*test:' "$FILE" "$SOURCES"/test/* 2>/dev/null; then
+    way=long
+    echo "prepare_case: $name declares a check of the build: prepared the LONG way; the short way does not run checks yet"
+fi
+if [ "$way" = long ]; then
+    mkdir -p "$SOURCES/kernel" || exit 2
+    cp "$KERNEL3"/kernel/*.lm2 "$SOURCES/kernel/" || exit 2
 fi
 csources=
 if [ -f "${FILE%.lm2}.sources" ]; then

@@ -1,0 +1,1737 @@
+scope	file	line	declaration	type_name	declared_in	declared_line
+same_file	layout.lm2	112	arena :@KernelArena, scratch :@KernelArena	KernelArena	layout.lm2	180
+same_file	layout.lm2	125	arena :@KernelArena, scratch :@KernelArena	KernelArena	layout.lm2	180
+same_file	layout.lm2	126	open :@ReadList	ReadList	layout.lm2	145
+same_file	layout.lm2	129	template :@OperationList	OperationList	layout.lm2	616
+same_file	layout.lm2	152	ops :@OperationList	OperationList	layout.lm2	616
+same_file	layout.lm2	186	context :@KernelContext	KernelContext	layout.lm2	225
+same_file	layout.lm2	190	pages :@KernelPages	KernelPages	layout.lm2	193
+same_file	layout.lm2	426	signs :@OperationList	OperationList	layout.lm2	616
+same_file	layout.lm2	463	body :@LowerText	LowerText	layout.lm2	965
+same_file	layout.lm2	574	list :@OperationList	OperationList	layout.lm2	616
+same_file	layout.lm2	575	frame :@InterpreterFrame	InterpreterFrame	layout.lm2	595
+same_file	layout.lm2	588	names :@WalkState	WalkState	layout.lm2	760
+same_file	layout.lm2	781	rows :@LowerText	LowerText	layout.lm2	965
+same_file	layout.lm2	798	unit :@LowerText	LowerText	layout.lm2	965
+same_file	layout.lm2	867	graph_text :@LowerText	LowerText	layout.lm2	965
+same_file	layout.lm2	928	heads :@LowerText	LowerText	layout.lm2	965
+other_file	address_table.lm2	9	table :@AddressTableFields	AddressTableFields	layout.lm2	431
+other_file	address_table.lm2	33	table :@AddressTableFields	AddressTableFields	layout.lm2	431
+other_file	admission.lm2	12	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	admission.lm2	13	type :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	admission.lm2	19	type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)	KernelTypeFields	layout.lm2	26
+other_file	admission.lm2	40	given :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena literal)	KernelLmx	layout.lm2	22
+other_file	admission.lm2	59	type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)	KernelTypeFields	layout.lm2	26
+other_file	admission.lm2	62	string :@KernelLmx (cast: (@KernelLmx) literal)	KernelLmx	layout.lm2	22
+other_file	admission.lm2	64	made :@KernelLmx Admission\arena_element_count\terminated(arena character count)	KernelLmx	layout.lm2	22
+other_file	admission.lm2	83	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	admission.lm2	113	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	admission.lm2	114	type :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	admission.lm2	121	numeric :@KernelLmx Types\item_to_ref_lmx\numeric(type)	KernelLmx	layout.lm2	22
+other_file	admission.lm2	122	fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)	KernelTypeFields	layout.lm2	26
+other_file	admission.lm2	125	source :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena value)	KernelLmx	layout.lm2	22
+other_file	admission.lm2	128	source_numeric :@KernelLmx Types\item_to_ref_lmx\numeric(source)	KernelLmx	layout.lm2	22
+other_file	admission.lm2	154	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	admission.lm2	161	type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)	KernelTypeFields	layout.lm2	26
+other_file	admission.lm2	164	element :@KernelLmx Arrays\arena_description\dense(arena type)	KernelLmx	layout.lm2	22
+other_file	admission.lm2	170	made :@KernelLmx Arrays\arena_description_parent_count_source\create(arena type 0 count 0)	KernelLmx	layout.lm2	22
+other_file	admission.lm2	176	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	admission.lm2	184	type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)	KernelTypeFields	layout.lm2	26
+other_file	admission.lm2	185	shape :@KernelLmx (cast: (@KernelLmx) (type_fields\axes)@)	KernelLmx	layout.lm2	22
+other_file	admission.lm2	187	walk :@AdmissionWalk	AdmissionWalk	layout.lm2	544
+other_file	admission.lm2	216	walk :@AdmissionWalk	AdmissionWalk	layout.lm2	544
+other_file	admission.lm2	217	square :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	admission.lm2	308	walk :@AdmissionWalk	AdmissionWalk	layout.lm2	544
+other_file	admission.lm2	309	square :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	admission.lm2	316	axis :@AdmissionAxis (walk\axis + depth)	AdmissionAxis	layout.lm2	537
+other_file	admission.lm2	323	walk :@AdmissionWalk	AdmissionWalk	layout.lm2	544
+other_file	admission.lm2	328	axis :@AdmissionAxis (walk\axis + depth)	AdmissionAxis	layout.lm2	537
+other_file	admission.lm2	350	walk :@AdmissionWalk	AdmissionWalk	layout.lm2	544
+other_file	admission.lm2	353	wider :@AdmissionRow (cast: (@AdmissionRow) Memory\count_size\allocate(2U * walk\room, sizeof(AdmissionRow)))	AdmissionRow	layout.lm2	540
+other_file	admission.lm2	363	walk :@AdmissionWalk	AdmissionWalk	layout.lm2	544
+other_file	admission.lm2	383	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	admission.lm2	384	square :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	admission.lm2	404	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	admission.lm2	405	type :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	admission.lm2	410	type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)	KernelTypeFields	layout.lm2	26
+other_file	admission.lm2	416	element :@KernelLmx Arrays\arena_description\dense(arena type)	KernelLmx	layout.lm2	22
+other_file	admission.lm2	420	made :@KernelLmx Arrays\arena_description_parent_count_source\create(arena type 0 count 0)	KernelLmx	layout.lm2	22
+other_file	admission.lm2	428	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	admission.lm2	429	type :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	admission.lm2	443	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	admission.lm2	444	type :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	admission.lm2	463	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	admission.lm2	464	element :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	admission.lm2	469	axes :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)	KernelLmx	layout.lm2	22
+other_file	admission.lm2	476	type :@KernelLmx Types\arena_element_axes\intern(arena element axes)	KernelLmx	layout.lm2	22
+other_file	admission.lm2	479	made :@KernelLmx Records\arena_description_parent_count\create(arena, type, 0, count + 1U)	KernelLmx	layout.lm2	22
+other_file	admission.lm2	488	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	admission.lm2	494	type :@KernelLmx Records\value\type_of(value)	KernelLmx	layout.lm2	22
+other_file	admission.lm2	495	type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)	KernelTypeFields	layout.lm2	26
+other_file	admission.lm2	496	family :@KernelLmx type_fields\family	KernelLmx	layout.lm2	22
+other_file	admission.lm2	504	type :@KernelLmx Records\value\type_of(value)	KernelLmx	layout.lm2	22
+other_file	admission.lm2	507	name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) value))	KernelLmx	layout.lm2	22
+other_file	admission.lm2	545	type :@KernelLmx Records\value\type_of(value)	KernelLmx	layout.lm2	22
+other_file	admission.lm2	546	type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)	KernelTypeFields	layout.lm2	26
+other_file	admission.lm2	549	element :@KernelLmx Arrays\arena_description\dense(arena type)	KernelLmx	layout.lm2	22
+other_file	admission.lm2	553	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	admission.lm2	555	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	admission.lm2	579	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	admission.lm2	581	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	admission.lm2	590	body :@KernelLmx (cast: (@KernelLmx) value)	KernelLmx	layout.lm2	22
+other_file	admission.lm2	597	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	admission.lm2	638	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	admission.lm2	639	type :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	admission.lm2	645	bare :@KernelLmx Types\arena_to_ref_lmx\pointer(arena)	KernelLmx	layout.lm2	22
+other_file	admission.lm2	648	counted :@KernelLmx Literal\arena_spelled\system(arena "int")	KernelLmx	layout.lm2	22
+other_file	admission.lm2	651	sized :@KernelLmx Literal\arena_spelled\system(arena "size_t")	KernelLmx	layout.lm2	22
+other_file	admission.lm2	655	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	arena.lm2	14	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	arena.lm2	35	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	arena.lm2	42	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	arena.lm2	44	owner :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	arena.lm2	52	tail :@KernelChunk arena\last	KernelChunk	layout.lm2	167
+other_file	arena.lm2	78	chunk :@KernelChunk	KernelChunk	layout.lm2	167
+other_file	arena.lm2	114	chunk :@KernelChunk	KernelChunk	layout.lm2	167
+other_file	arena.lm2	153	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	arena.lm2	209	chunk :@KernelChunk	KernelChunk	layout.lm2	167
+other_file	arena.lm2	221	chunk :@KernelChunk	KernelChunk	layout.lm2	167
+other_file	arena.lm2	238	chunk :@KernelChunk	KernelChunk	layout.lm2	167
+other_file	arena.lm2	261	chunk :@KernelChunk	KernelChunk	layout.lm2	167
+other_file	arena.lm2	268	end :@KernelOwned Arena\chunk_to_ref_KernelOwned\end(chunk)	KernelOwned	layout.lm2	176
+other_file	arena.lm2	280	entry :@KernelOwned (end - low)	KernelOwned	layout.lm2	176
+other_file	arena.lm2	286	pages :@KernelPages	KernelPages	layout.lm2	193
+other_file	arena.lm2	295	chunk :@KernelChunk	KernelChunk	layout.lm2	167
+other_file	arena.lm2	303	head :@KernelChunk	KernelChunk	layout.lm2	167
+other_file	arena.lm2	307	chunk :@KernelChunk	KernelChunk	layout.lm2	167
+other_file	arena.lm2	333	pages :@KernelPages	KernelPages	layout.lm2	193
+other_file	arena.lm2	334	chunk :@KernelChunk	KernelChunk	layout.lm2	167
+other_file	arena.lm2	348	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	arena.lm2	349	chunk :@KernelChunk	KernelChunk	layout.lm2	167
+other_file	arena.lm2	352	pages :@KernelPages	KernelPages	layout.lm2	193
+other_file	arena.lm2	361	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	arena.lm2	371	pages :@KernelPages	KernelPages	layout.lm2	193
+other_file	arena.lm2	391	chunk :@KernelChunk	KernelChunk	layout.lm2	167
+other_file	arena.lm2	403	head :@KernelChunk	KernelChunk	layout.lm2	167
+other_file	arena.lm2	410	chunk :@KernelChunk	KernelChunk	layout.lm2	167
+other_file	arena.lm2	423	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	arena.lm2	431	pages :@KernelPages	KernelPages	layout.lm2	193
+other_file	arena.lm2	454	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	arena.lm2	469	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	arena.lm2	474	chunk :@KernelChunk	KernelChunk	layout.lm2	167
+other_file	arena.lm2	483	chunk :@KernelChunk	KernelChunk	layout.lm2	167
+other_file	arena.lm2	492	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	array_commit.lm2	9	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	array_commit.lm2	10	item :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	array_commit.lm2	17	description :@KernelLmx Records\value\type_of((cast: (@byte) item))	KernelLmx	layout.lm2	22
+other_file	array_commit.lm2	20	fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)	KernelTypeFields	layout.lm2	26
+other_file	array_commit.lm2	31	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	array_commit.lm2	32	item :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	array_commit.lm2	40	region :@KernelOwned Arena\arena_address_to_ref_KernelOwned\held(arena (cast: (@byte) item\storage))	KernelOwned	layout.lm2	176
+other_file	array_commit.lm2	47	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	array_commit.lm2	52	owner :@KernelArena arena	KernelArena	layout.lm2	180
+other_file	array_commit.lm2	56	description :@KernelLmx Records\value\type_of((cast: (@byte) into))	KernelLmx	layout.lm2	22
+other_file	array_commit.lm2	59	element :@KernelLmx Arrays\arena_description\dense(owner description)	KernelLmx	layout.lm2	22
+other_file	array_snapshot.lm2	16	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	array_snapshot.lm2	17	source :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	array_snapshot.lm2	22	owner :@KernelArena arena	KernelArena	layout.lm2	180
+other_file	array_snapshot.lm2	23	original :@KernelLmx source	KernelLmx	layout.lm2	22
+other_file	array_snapshot.lm2	31	owner :@KernelArena arena	KernelArena	layout.lm2	180
+other_file	array_snapshot.lm2	32	original :@KernelLmx source	KernelLmx	layout.lm2	22
+other_file	array_snapshot.lm2	42	roots :@KernelRootFields (cast: (@KernelRootFields) owner\root\storage)	KernelRootFields	layout.lm2	36
+other_file	array_snapshot.lm2	50	held :@KernelLmx ExecutionRoots\arena_value\retain(owner (cast: (@byte) original))	KernelLmx	layout.lm2	22
+other_file	array_snapshot.lm2	53	description :@KernelLmx Records\value\type_of((cast: (@byte) original))	KernelLmx	layout.lm2	22
+other_file	array_snapshot.lm2	57	kind :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)	KernelTypeFields	layout.lm2	26
+other_file	array_snapshot.lm2	64	element :@KernelLmx Arrays\arena_description\dense(owner description)	KernelLmx	layout.lm2	22
+other_file	array_snapshot.lm2	81	made :@KernelLmx Arrays\arena_description_parent_count_source\create(owner description 0 length(original) original\storage)	KernelLmx	layout.lm2	22
+other_file	array_snapshot.lm2	86	link :@KernelLinkFields (cast: (@KernelLinkFields) held\storage)	KernelLinkFields	layout.lm2	86
+other_file	array_snapshot.lm2	93	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	array_snapshot.lm2	94	token :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	array_snapshot.lm2	97	owner :@KernelArena arena	KernelArena	layout.lm2	180
+other_file	array_snapshot.lm2	98	held :@KernelLmx token	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	7	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	arrays.lm2	8	description :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	14	fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)	KernelTypeFields	layout.lm2	26
+other_file	arrays.lm2	17	shape :@KernelLmx (cast: (@KernelLmx) (fields\axes)@)	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	56	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	arrays.lm2	57	description :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	69	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	arrays.lm2	70	description :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	73	type_fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)	KernelTypeFields	layout.lm2	26
+other_file	arrays.lm2	74	target :@KernelLmx (cast: (@KernelLmx) (type_fields\target)@)	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	79	target_fields :@KernelTypeFields (cast: (@KernelTypeFields) target\storage)	KernelTypeFields	layout.lm2	26
+other_file	arrays.lm2	85	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	arrays.lm2	93	target :@KernelLmx arena_description\dense(arena description)	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	104	type_fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)	KernelTypeFields	layout.lm2	26
+other_file	arrays.lm2	105	shape :@KernelLmx (cast: (@KernelLmx) (type_fields\axes)@)	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	110	item :@KernelLmx Records\arena_description_parent_count\create(arena description parent capacity)	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	124	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	arrays.lm2	130	description :@KernelLmx Records\value\type_of((cast: (@byte) destination))	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	133	target :@KernelLmx arena_description\dense(arena description)	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	146	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	arrays.lm2	147	item :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	153	description :@KernelLmx Records\value\type_of((cast: (@byte) item))	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	165	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	arrays.lm2	166	item :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	173	description :@KernelLmx Records\value\type_of((cast: (@byte) item))	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	177	type_fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)	KernelTypeFields	layout.lm2	26
+other_file	arrays.lm2	178	shape :@KernelLmx (cast: (@KernelLmx) (type_fields\axes)@)	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	193	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	arrays.lm2	194	item :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	201	description :@KernelLmx Records\value\type_of((cast: (@byte) item))	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	205	target :@KernelLmx arena_description\dense(arena description)	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	236	description :@KernelLmx Records\value\type_of((cast: (@byte) item))	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	255	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	arrays.lm2	256	item :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	259	roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)	KernelRootFields	layout.lm2	36
+other_file	arrays.lm2	260	row :@KernelLmx (cast: (@KernelLmx) (roots\reserves)@)	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	269	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	arrays.lm2	270	item :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	276	roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)	KernelRootFields	layout.lm2	36
+other_file	arrays.lm2	278	row :@KernelLmx (cast: (@KernelLmx) previous@)	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	294	fields :@KernelReserveFields (cast: (@KernelReserveFields) row\storage)	KernelReserveFields	layout.lm2	105
+other_file	arrays.lm2	311	arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())	KernelArena	layout.lm2	180
+other_file	arrays.lm2	322	arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())	KernelArena	layout.lm2	180
+other_file	arrays.lm2	325	type :@KernelLmx Literal\arena_spelled\system(arena spelled)	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	337	arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())	KernelArena	layout.lm2	180
+other_file	arrays.lm2	345	arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())	KernelArena	layout.lm2	180
+other_file	arrays.lm2	353	structure :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	354	axes :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	358	arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())	KernelArena	layout.lm2	180
+other_file	arrays.lm2	361	made :@KernelLmx Arrays\structure_levels_axes_count_to_ref_lmx\array(structure := structure, levels := 1U, axes := axes, count := count)	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	397	destination :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	398	source :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	401	arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())	KernelArena	layout.lm2	180
+other_file	arrays.lm2	425	destination :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	426	source :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	430	arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())	KernelArena	layout.lm2	180
+other_file	arrays.lm2	446	element :@KernelLmx Arrays\arena_description\dense(arena Records\value\type_of((cast: (@byte) destination)))	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	454	structure :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	456	axes :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	462	arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())	KernelArena	layout.lm2	180
+other_file	arrays.lm2	463	canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)	KernelArena	layout.lm2	180
+other_file	arrays.lm2	466	element :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\structure(arena) sizeof(KernelLmx) sys.alignof(KernelLmx) structure 0 0 0 0)	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	475	description :@KernelLmx Types\arena_element_axes\intern(arena element axes)	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	482	axes :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	486	arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())	KernelArena	layout.lm2	180
+other_file	arrays.lm2	487	canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)	KernelArena	layout.lm2	180
+other_file	arrays.lm2	490	roots :@KernelRootFields (cast: (@KernelRootFields) canonical\root\storage)	KernelRootFields	layout.lm2	36
+other_file	arrays.lm2	491	element :@KernelLmx roots\pointer	KernelLmx	layout.lm2	22
+other_file	arrays.lm2	502	description :@KernelLmx Types\arena_element_axes\intern(arena element axes)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	12	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	13	root :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	21	steps :@BuilderStep (cast: (@BuilderStep) Memory\count_size\allocate(capacity sizeof(BuilderStep)))	BuilderStep	layout.lm2	551
+other_file	builder.lm2	80	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	81	structure :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	86	spelling :@KernelLmx Names\arena_slot\lookup(arena slot)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	94	type :@KernelLmx Records\value\type_of(made)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	95	fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)	KernelTypeFields	layout.lm2	26
+other_file	builder.lm2	101	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	102	structure :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	112	declared :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	builder.lm2	115	body :@KernelLmx (cast: (@KernelLmx) slot@)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	120	word :@KernelLmx Builder\arena_slot_depth_to_ref_lmx\pointed(arena cells + 1U @marks)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	123	zero :@KernelLmx Names\arena_slot\lookup(arena cells + 2U)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	126	target :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	builder.lm2	127	level :@KernelLmx structure	KernelLmx	layout.lm2	22
+other_file	builder.lm2	142	row :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\structure(arena) sizeof(KernelLmx) sys.alignof(KernelLmx) target 0 0 0 0)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	145	type :@KernelLmx Builder\arena_type_count\pointers(arena row marks 0)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	157	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	158	structure :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	186	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	187	head :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	196	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	197	head :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	200	structure :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	216	made :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	builder.lm2	333	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	334	head :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	392	word :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	428	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	429	head :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	436	holder :@KernelLmx Graph\arena_parent_count\create(arena arena\root 1U)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	442	roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)	KernelRootFields	layout.lm2	36
+other_file	builder.lm2	450	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	456	word :@KernelLmx Builder\arena_slot_depth_to_ref_lmx\pointed(arena slot @marks)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	467	answer :@KernelLmx Names\arena_bytes_count\intern(arena made marks + length(word))	KernelLmx	layout.lm2	22
+other_file	builder.lm2	472	declared :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	builder.lm2	475	body :@KernelLmx (cast: (@KernelLmx) slot@)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	479	word :@KernelLmx Builder\arena_slot_to_ref_lmx\marked(arena cells + 1U)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	482	copy :@KernelLmx Graph\arena_parent_count\create(arena 0 length(body))	KernelLmx	layout.lm2	22
+other_file	builder.lm2	492	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	515	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	522	name :@KernelLmx Names\arena_slot\lookup(arena slot)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	531	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	532	word :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	544	named :@KernelLmx Names\arena_bytes_count\intern(arena, (cast: (@char) word\storage) + ats, length(word) - ats)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	550	word :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	563	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	564	type :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	571	made :@KernelLmx type	KernelLmx	layout.lm2	22
+other_file	builder.lm2	582	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	583	element :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	591	axes :@KernelLmx Graph\arena_parent_count\create(arena 0 count)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	606	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	607	element :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	615	axes :@KernelLmx Graph\arena_parent_count\create(arena 0 count)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	626	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	627	square :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	642	literal :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena written)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	657	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	686	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	687	square :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	725	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	726	square :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	814	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	815	square :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	824	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	826	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	839	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	842	type :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	853	written_name :@KernelLmx Names\arena_slot\lookup(arena slots)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	895	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	896	type :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	905	numeric :@KernelLmx Types\item_to_ref_lmx\numeric(type)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	906	fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)	KernelTypeFields	layout.lm2	26
+other_file	builder.lm2	909	source :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena value)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	912	source_numeric :@KernelLmx Types\item_to_ref_lmx\numeric(source)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	938	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	961	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	962	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	981	list :@OperationList	OperationList	layout.lm2	616
+other_file	builder.lm2	986	arena :@KernelArena list\arena	KernelArena	layout.lm2	180
+other_file	builder.lm2	990	name :@KernelLmx Names\arena_slot\lookup(arena place)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1007	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	1008	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1022	first :@KernelLmx Names\arena_slot\lookup(arena parts)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1035	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	1036	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1050	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	1051	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1061	first :@KernelLmx Names\arena_slot\lookup(arena parts)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1065	rest :@KernelLmx Graph\arena_parent_count\create(arena 0 length(name) - skipped)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1082	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	1083	structure :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1085	declared :@@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1097	before :@KernelLmx Names\arena_slot\lookup(arena @slots[index - 1U])	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1104	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	1106	declared :@@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1117	name :@KernelLmx Names\arena_slot\lookup(arena place)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1123	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	1125	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1126	declared :@@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1143	body :@KernelLmx (cast: (@KernelLmx) place@)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1149	colon :@KernelLmx Names\arena_slot\lookup(arena @cells[0])	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1155	written :@KernelLmx Names\arena_slot\lookup(arena @cells[1])	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1159	marked_word :@KernelLmx Builder\arena_slot_to_ref_lmx\marked(arena @cells[1])	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1162	one :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1170	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	1171	structure :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1173	declared :@@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1183	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	1184	structure :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1196	frame :@KernelLmx (cast: (@KernelLmx) slots[index])	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1197	declared :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1198	head :@KernelLmx Builder\arena_structure_index_pair_to_ref_lmx\head(arena structure index @declared)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1258	made :@KernelLmx Records\value\type_of(record)	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1259	made_fields :@KernelTypeFields (cast: (@KernelTypeFields) made\storage)	KernelTypeFields	layout.lm2	26
+other_file	builder.lm2	1269	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	builder.lm2	1271	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	builder.lm2	1278	written_name :@KernelLmx name	KernelLmx	layout.lm2	22
+other_file	callback.lm2	12	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	callback.lm2	17	owner :@KernelLmx Thread\ref_lmx\current()	KernelLmx	layout.lm2	22
+other_file	callback.lm2	20	item :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(CallbackFields) / sizeof(@))	KernelLmx	layout.lm2	22
+other_file	callback.lm2	23	fields :@CallbackFields (cast: (@CallbackFields) item\storage)	CallbackFields	layout.lm2	335
+other_file	callback.lm2	34	token :@KernelLmx ExecutionRoots\arena_value\retain(arena, (cast: (@byte) item))	KernelLmx	layout.lm2	22
+other_file	callback.lm2	43	packet :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	callback.lm2	52	packet :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	callback.lm2	55	fields :@CallbackFields packet_to_ref_CallbackFields\fields(packet)	CallbackFields	layout.lm2	335
+other_file	callback.lm2	59	owner :@KernelLmx (cast: (@KernelLmx) (fields\owner)@)	KernelLmx	layout.lm2	22
+other_file	callback.lm2	62	previous :@KernelLmx Thread\ref_lmx\current()	KernelLmx	layout.lm2	22
+other_file	callback.lm2	70	fields :@CallbackFields packet_to_ref_CallbackFields\fields(packet)	CallbackFields	layout.lm2	335
+other_file	callback.lm2	77	fields :@CallbackFields packet_to_ref_CallbackFields\fields(packet)	CallbackFields	layout.lm2	335
+other_file	callback.lm2	80	owner :@KernelLmx (cast: (@KernelLmx) (fields\owner)@)	KernelLmx	layout.lm2	22
+other_file	callback.lm2	83	thread :@ThreadFields Thread\item_to_ref_ThreadFields\fields(owner)	ThreadFields	layout.lm2	260
+other_file	callback.lm2	84	arena :@KernelArena Thread\item_to_ref_KernelArena\arena(owner)	KernelArena	layout.lm2	180
+other_file	callback.lm2	85	token :@KernelLmx (cast: (@KernelLmx) (fields\root_token)@)	KernelLmx	layout.lm2	22
+other_file	callback.lm2	96	fields :@CallbackFields packet_to_ref_CallbackFields\fields(packet)	CallbackFields	layout.lm2	335
+other_file	callback.lm2	99	owner :@KernelLmx (cast: (@KernelLmx) (fields\owner)@)	KernelLmx	layout.lm2	22
+other_file	callback.lm2	100	thread :@ThreadFields Thread\item_to_ref_ThreadFields\fields(owner)	ThreadFields	layout.lm2	260
+other_file	callback.lm2	101	arena :@KernelArena Thread\item_to_ref_KernelArena\arena(owner)	KernelArena	layout.lm2	180
+other_file	callback.lm2	104	token :@KernelLmx (cast: (@KernelLmx) (fields\root_token)@)	KernelLmx	layout.lm2	22
+other_file	callback.lm2	134	fields :@CallbackFields packet_to_ref_CallbackFields\fields(packet)	CallbackFields	layout.lm2	335
+other_file	callback.lm2	143	fields :@CallbackFields packet_to_ref_CallbackFields\fields(packet)	CallbackFields	layout.lm2	335
+other_file	callback.lm2	151	fields :@CallbackFields packet_to_ref_CallbackFields\fields(packet)	CallbackFields	layout.lm2	335
+other_file	callback.lm2	160	fields :@CallbackFields packet_to_ref_CallbackFields\fields(packet)	CallbackFields	layout.lm2	335
+other_file	callback.lm2	165	token :@KernelLmx (cast: (@KernelLmx) (fields\root_token)@)	KernelLmx	layout.lm2	22
+other_file	callback.lm2	166	arena :@KernelArena (cast: (@KernelArena) (fields\home)@)	KernelArena	layout.lm2	180
+other_file	callback.lm2	177	packet :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	callback.lm2	181	fields :@CallbackFields packet_to_ref_CallbackFields\fields(packet)	CallbackFields	layout.lm2	335
+other_file	callback.lm2	191	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	callback.lm2	198	item :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(CallbackFields) / sizeof(@))	KernelLmx	layout.lm2	22
+other_file	callback.lm2	201	fields :@CallbackFields (cast: (@CallbackFields) item\storage)	CallbackFields	layout.lm2	335
+other_file	callback.lm2	212	token :@KernelLmx ExecutionRoots\arena_value\retain(arena, (cast: (@byte) item))	KernelLmx	layout.lm2	22
+other_file	calls.lm2	7	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	calls.lm2	8	lexical :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	calls.lm2	12	lexical :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	calls.lm2	16	lexical :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	calls.lm2	19	top :@KernelLmx lexical	KernelLmx	layout.lm2	22
+other_file	calls.lm2	25	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	calls.lm2	26	graph :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	calls.lm2	37	entry :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, graph, sizeof(NativeEntryFields) / sizeof(@))	KernelLmx	layout.lm2	22
+other_file	calls.lm2	40	fields :@NativeEntryFields (cast: (@NativeEntryFields) entry\storage)	NativeEntryFields	layout.lm2	255
+other_file	calls.lm2	47	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	calls.lm2	68	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	calls.lm2	69	graph :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	calls.lm2	79	lexical :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	cdoor.lm2	6	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	cdoor.lm2	7	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	checkpoint.lm2	14	roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)	KernelRootFields	layout.lm2	36
+other_file	checkpoint.lm2	15	point :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(scratch, scratch\root, sizeof(CheckpointFields) / sizeof(@))	KernelLmx	layout.lm2	22
+other_file	checkpoint.lm2	18	saved :@CheckpointFields (cast: (@CheckpointFields) point\storage)	CheckpointFields	layout.lm2	313
+other_file	checkpoint.lm2	37	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	checkpoint.lm2	38	point :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	checkpoint.lm2	45	saved :@CheckpointFields (cast: (@CheckpointFields) point\storage)	CheckpointFields	layout.lm2	313
+other_file	checkpoint.lm2	53	roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)	KernelRootFields	layout.lm2	36
+other_file	checkpoint.lm2	56	chunk :@KernelChunk last\next	KernelChunk	layout.lm2	167
+other_file	child.lm2	14	scratch :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(child_arena) child_arena\chunk_size)	KernelArena	layout.lm2	180
+other_file	child.lm2	17	checkpoint :@KernelLmx Checkpoint\scratch_arena\mark(scratch child_arena)	KernelLmx	layout.lm2	22
+other_file	child.lm2	32	parent :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	child.lm2	39	fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(parent)	ThreadFields	layout.lm2	260
+other_file	child.lm2	46	row :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(source_arena, parent, sizeof(ReservationFields) / sizeof(@))	KernelLmx	layout.lm2	22
+other_file	child.lm2	49	entry :@ReservationFields (cast: (@ReservationFields) row\storage)	ReservationFields	layout.lm2	240
+other_file	child.lm2	58	child :@KernelLmx source_arena_child_arena_graph_eternal_roots_limit\create(source_arena child_arena graph eternal_roots limit)	KernelLmx	layout.lm2	22
+other_file	child.lm2	63	tail :@KernelLmx (cast: (@KernelLmx) (fields\prepared)@)	KernelLmx	layout.lm2	22
+other_file	child.lm2	75	parent :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	child.lm2	76	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	child.lm2	79	fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(parent)	ThreadFields	layout.lm2	260
+other_file	child.lm2	82	row :@KernelLmx (cast: (@KernelLmx) (fields\prepared)@)	KernelLmx	layout.lm2	22
+other_file	child.lm2	95	fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(parent)	ThreadFields	layout.lm2	260
+other_file	child.lm2	97	counted :@KernelLmx (cast: (@KernelLmx) (fields\prepared)@)	KernelLmx	layout.lm2	22
+other_file	child.lm2	123	fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(parent)	ThreadFields	layout.lm2	260
+other_file	child.lm2	124	row :@KernelLmx (cast: (@KernelLmx) (fields\prepared)@)	KernelLmx	layout.lm2	22
+other_file	child.lm2	148	parent :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	child.lm2	151	fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(parent)	ThreadFields	layout.lm2	260
+other_file	child.lm2	154	row :@KernelLmx (cast: (@KernelLmx) (fields\prepared)@)	KernelLmx	layout.lm2	22
+other_file	child.lm2	167	fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(parent)	ThreadFields	layout.lm2	260
+other_file	child.lm2	168	row :@KernelLmx (cast: (@KernelLmx) (fields\prepared)@)	KernelLmx	layout.lm2	22
+other_file	child.lm2	190	message :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	child.lm2	193	fields :@MessageFields Message\item_to_ref_MessageFields\fields(message)	MessageFields	layout.lm2	257
+other_file	collection.lm2	9	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	collection.lm2	10	thread :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	collection.lm2	16	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	collection.lm2	20	fields :@CollectionFields (cast: (@CollectionFields) state\storage)	CollectionFields	layout.lm2	320
+other_file	collection.lm2	58	context :@CollectionFields (cast: (@CollectionFields) state\storage)	CollectionFields	layout.lm2	320
+other_file	collection.lm2	59	scratch :@KernelArena (cast: (@KernelArena) (context\scratch)@)	KernelArena	layout.lm2	180
+other_file	collection.lm2	72	fields :@PostFields (cast: (@PostFields) box\storage)	PostFields	layout.lm2	292
+other_file	collection.lm2	78	context :@CollectionFields (cast: (@CollectionFields) state\storage)	CollectionFields	layout.lm2	320
+other_file	collection.lm2	82	root :@KernelLmx arena\root	KernelLmx	layout.lm2	22
+other_file	collection.lm2	96	roots :@KernelRootFields (cast: (@KernelRootFields) root\storage)	KernelRootFields	layout.lm2	36
+other_file	collection.lm2	103	current_thread :@KernelLmx Thread\ref_lmx\current()	KernelLmx	layout.lm2	22
+other_file	collection.lm2	107	own_thread :@KernelLmx (cast: (@KernelLmx) (roots\thread)@)	KernelLmx	layout.lm2	22
+other_file	collection.lm2	129	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	collection.lm2	132	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	collection.lm2	136	context :@CollectionFields (cast: (@CollectionFields) state\storage)	CollectionFields	layout.lm2	320
+other_file	collection.lm2	138	item :@KernelLmx (cast: (@KernelLmx) head@)	KernelLmx	layout.lm2	22
+other_file	collection.lm2	155	context :@CollectionFields (cast: (@CollectionFields) state\storage)	CollectionFields	layout.lm2	320
+other_file	collection.lm2	157	item :@KernelLmx (cast: (@KernelLmx) head@)	KernelLmx	layout.lm2	22
+other_file	collection.lm2	174	context :@CollectionFields (cast: (@CollectionFields) state\storage)	CollectionFields	layout.lm2	320
+other_file	collection.lm2	176	item :@KernelLmx (cast: (@KernelLmx) head@)	KernelLmx	layout.lm2	22
+other_file	collection.lm2	194	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	collection.lm2	198	context :@CollectionFields (cast: (@CollectionFields) state\storage)	CollectionFields	layout.lm2	320
+other_file	collection.lm2	199	arena :@KernelArena (cast: (@KernelArena) (context\arena)@)	KernelArena	layout.lm2	180
+other_file	collection.lm2	200	chunks :@KernelSet (cast: (@KernelSet) (context\chunks)@)	KernelSet	layout.lm2	198
+other_file	collection.lm2	201	chunk :@KernelChunk arena\first	KernelChunk	layout.lm2	167
+other_file	collection.lm2	218	item :@KernelLmx (cast: (@KernelLmx) head@)	KernelLmx	layout.lm2	22
+other_file	collection.lm2	219	tail :@KernelAssociationFields 0	KernelAssociationFields	layout.lm2	89
+other_file	collection.lm2	235	item :@KernelLmx (cast: (@KernelLmx) head@)	KernelLmx	layout.lm2	22
+other_file	collection.lm2	236	tail :@KernelReserveFields 0	KernelReserveFields	layout.lm2	105
+other_file	collection.lm2	252	context :@CollectionFields (cast: (@CollectionFields) state\storage)	CollectionFields	layout.lm2	320
+other_file	collection.lm2	253	scratch :@KernelArena (cast: (@KernelArena) (context\scratch)@)	KernelArena	layout.lm2	180
+other_file	collection.lm2	268	context :@CollectionFields (cast: (@CollectionFields) state\storage)	CollectionFields	layout.lm2	320
+other_file	collection.lm2	269	arena :@KernelArena (cast: (@KernelArena) (context\arena)@)	KernelArena	layout.lm2	180
+other_file	collection.lm2	270	roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)	KernelRootFields	layout.lm2	36
+other_file	collection.lm2	284	context :@CollectionFields (cast: (@CollectionFields) state\storage)	CollectionFields	layout.lm2	320
+other_file	collection.lm2	285	arena :@KernelArena (cast: (@KernelArena) (context\arena)@)	KernelArena	layout.lm2	180
+other_file	collection.lm2	286	roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)	KernelRootFields	layout.lm2	36
+other_file	collection.lm2	326	canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)	KernelArena	layout.lm2	180
+other_file	collection.lm2	333	scratch :@KernelArena Collection\arena_canonical\scratch(arena canonical)	KernelArena	layout.lm2	180
+other_file	collection.lm2	336	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	collection.lm2	346	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	collection.lm2	349	scratch :@KernelArena	KernelArena	layout.lm2	180
+other_file	collection.lm2	354	state :@KernelLmx Collection\arena_thread\scratch_arena\create(scratch arena)	KernelLmx	layout.lm2	22
+other_file	collection.lm2	357	context :@CollectionFields (cast: (@CollectionFields) state\storage)	CollectionFields	layout.lm2	320
+other_file	collection.lm2	378	made :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)	KernelArena	layout.lm2	180
+other_file	collection.lm2	389	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	collection.lm2	392	set :@KernelSet (cast: (@KernelSet) Arena\arena_count_alignment\allocate(arena sizeof(KernelSet) sys.alignof(KernelSet)))	KernelSet	layout.lm2	198
+other_file	collection.lm2	406	set :@KernelSet	KernelSet	layout.lm2	198
+other_file	collection.lm2	418	set :@KernelSet	KernelSet	layout.lm2	198
+other_file	collection.lm2	425	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	collection.lm2	426	set :@KernelSet	KernelSet	layout.lm2	198
+other_file	collection.lm2	467	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	collection.lm2	473	fields :@CollectionFields (cast: (@CollectionFields) state\storage)	CollectionFields	layout.lm2	320
+other_file	collection.lm2	474	chunk :@KernelChunk Arena\arena_address_count_to_ref_KernelChunk\probe((cast: (@KernelArena) (fields\arena)@), address, count)	KernelChunk	layout.lm2	167
+other_file	collection.lm2	483	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	collection.lm2	492	chunk :@KernelChunk Memory\cell\acquire(@(arena\first))	KernelChunk	layout.lm2	167
+other_file	collection.lm2	504	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	collection.lm2	509	buckets :@KernelLmx (cast: (@KernelLmx) index@)	KernelLmx	layout.lm2	22
+other_file	collection.lm2	515	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	collection.lm2	520	fields :@CollectionFields (cast: (@CollectionFields) state\storage)	CollectionFields	layout.lm2	320
+other_file	collection.lm2	521	chunk :@KernelChunk state_chunk\find(state address count)	KernelChunk	layout.lm2	167
+other_file	collection.lm2	527	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	collection.lm2	531	fields :@CollectionFields (cast: (@CollectionFields) state\storage)	CollectionFields	layout.lm2	320
+other_file	collection.lm2	532	chunk :@KernelChunk state_chunk\find(state, (cast: (@byte) address), 1U)	KernelChunk	layout.lm2	167
+other_file	collection.lm2	539	fields :@CollectionFields (cast: (@CollectionFields) state\storage)	CollectionFields	layout.lm2	320
+other_file	collection.lm2	543	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	collection.lm2	549	fields :@CollectionFields (cast: (@CollectionFields) state\storage)	CollectionFields	layout.lm2	320
+other_file	collection.lm2	555	region :@KernelOwned Arena\arena_address_to_ref_KernelOwned\held((cast: (@KernelArena) (fields\arena)@), (cast: (@byte) value))	KernelOwned	layout.lm2	176
+other_file	collection.lm2	565	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	collection.lm2	572	context :@CollectionFields (cast: (@CollectionFields) state\storage)	CollectionFields	layout.lm2	320
+other_file	collection.lm2	573	arena :@KernelArena (cast: (@KernelArena) (context\arena)@)	KernelArena	layout.lm2	180
+other_file	collection.lm2	614	fields :@CollectionFields (cast: (@CollectionFields) state\storage)	CollectionFields	layout.lm2	320
+other_file	collection.lm2	632	type :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	collection.lm2	646	fields :@CollectionFields (cast: (@CollectionFields) state\storage)	CollectionFields	layout.lm2	320
+other_file	collection.lm2	647	arena :@KernelArena (cast: (@KernelArena) (fields\arena)@)	KernelArena	layout.lm2	180
+other_file	collection.lm2	654	type :@KernelLmx Records\value\type_of(value)	KernelLmx	layout.lm2	22
+other_file	collection.lm2	655	shape :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)	KernelTypeFields	layout.lm2	26
+other_file	collection.lm2	656	family :@KernelLmx shape\family	KernelLmx	layout.lm2	22
+other_file	collection.lm2	692	context :@CollectionFields (cast: (@CollectionFields) state\storage)	CollectionFields	layout.lm2	320
+other_file	collection.lm2	693	arena :@KernelArena (cast: (@KernelArena) (context\arena)@)	KernelArena	layout.lm2	180
+other_file	collection.lm2	696	type :@KernelLmx Records\value\type_of((cast: (@byte) item))	KernelLmx	layout.lm2	22
+other_file	collection.lm2	697	shape :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)	KernelTypeFields	layout.lm2	26
+other_file	conversion_index.lm2	9	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	conversion_index.lm2	18	row :@KernelLmx Records\arena_description_parent_count\create(arena, Types\arena_to_ref_lmx\structure(arena), arena\root, sizeof(KernelIndexedAssociationFields) / sizeof(@))	KernelLmx	layout.lm2	22
+other_file	conversion_index.lm2	21	fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) row\storage)	KernelIndexedAssociationFields	layout.lm2	94
+other_file	conversion_index.lm2	71	row :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	conversion_index.lm2	76	fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) row\storage)	KernelIndexedAssociationFields	layout.lm2	94
+other_file	conversion_index.lm2	96	fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) row\storage)	KernelIndexedAssociationFields	layout.lm2	94
+other_file	conversion_index.lm2	102	other :@KernelLmx row	KernelLmx	layout.lm2	22
+other_file	conversion_index.lm2	110	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	conversion_index.lm2	115	buckets :@KernelLmx Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) arena\root count)	KernelLmx	layout.lm2	22
+other_file	conversion_index.lm2	120	row :@KernelLmx (cast: (@KernelLmx) head@)	KernelLmx	layout.lm2	22
+other_file	conversion_index.lm2	131	buckets :@KernelLmx (cast: (@KernelLmx) index@)	KernelLmx	layout.lm2	22
+other_file	conversion_index.lm2	135	row :@KernelLmx (cast: (@KernelLmx) head@)	KernelLmx	layout.lm2	22
+other_file	conversion_index.lm2	143	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	conversion_index.lm2	145	row :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	conversion_index.lm2	149	buckets :@KernelLmx (cast: (@KernelLmx) index@)	KernelLmx	layout.lm2	22
+other_file	conversion_index.lm2	151	next :@KernelLmx row	KernelLmx	layout.lm2	22
+other_file	conversion_index.lm2	170	row :@KernelLmx (cast: (@KernelLmx) head@)	KernelLmx	layout.lm2	22
+other_file	conversion_table.lm2	16	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	conversion_table.lm2	27	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	conversion_table.lm2	41	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	conversion_table.lm2	47	roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)	KernelRootFields	layout.lm2	36
+other_file	conversion_table.lm2	48	record :@KernelLmx Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) arena\root sizeof(KernelConversionFields) / sizeof(@))	KernelLmx	layout.lm2	22
+other_file	conversion_table.lm2	51	fields :@KernelConversionFields (cast: (@KernelConversionFields) record\storage)	KernelConversionFields	layout.lm2	100
+other_file	conversion_table.lm2	58	older :@KernelLmx ConversionIndex\head_index_key\find(roots\conversion_head roots\conversion_index (cast: (@) source))	KernelLmx	layout.lm2	22
+other_file	conversion_table.lm2	68	older_fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) older\storage)	KernelIndexedAssociationFields	layout.lm2	94
+other_file	conversion_table.lm2	74	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	conversion_table.lm2	81	target :@KernelLmx Types\arena_spelled_description\get(arena number)	KernelLmx	layout.lm2	22
+other_file	conversion_table.lm2	86	source :@KernelLmx Types\arena_spelled_description\get(arena number)	KernelLmx	layout.lm2	22
+other_file	conversion_table.lm2	92	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	conversion_table.lm2	98	roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)	KernelRootFields	layout.lm2	36
+other_file	conversion_table.lm2	99	index_row :@KernelLmx ConversionIndex\head_index_key\find(roots\conversion_head roots\conversion_index (cast: (@) from))	KernelLmx	layout.lm2	22
+other_file	conversion_table.lm2	102	index_fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) index_row\storage)	KernelIndexedAssociationFields	layout.lm2	94
+other_file	conversion_table.lm2	103	candidate :@KernelLmx (cast: (@KernelLmx) index_fields\value)	KernelLmx	layout.lm2	22
+other_file	conversion_table.lm2	113	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	conversion_table.lm2	121	candidate :@KernelLmx ConversionTable\row\find(arena from to)	KernelLmx	layout.lm2	22
+other_file	conversion_table.lm2	124	record :@KernelConversionFields (cast: (@KernelConversionFields) candidate\storage)	KernelConversionFields	layout.lm2	100
+other_file	conversion_table.lm2	128	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	deliver.lm2	33	down :@KernelLmx child()	KernelLmx	layout.lm2	22
+other_file	deliver.lm2	51	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	deliver.lm2	53	donor :@KernelArena	KernelArena	layout.lm2	180
+other_file	deliver.lm2	58	next :@KernelLmx postman_destination_to_ref_lmx\next(postman destination)	KernelLmx	layout.lm2	22
+other_file	deliver.lm2	66	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	deliver.lm2	74	graph :@KernelLmx Graph\arena_parent_count\create(arena 0 envelope_fields\count)	KernelLmx	layout.lm2	22
+other_file	deliver.lm2	77	address_type :@KernelLmx Types\arena_to_ref_lmx\thread_pointer(arena)	KernelLmx	layout.lm2	22
+other_file	deliver.lm2	87	letter :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	deliver.lm2	90	fields :@MessageFields Message\item_to_ref_MessageFields\fields(letter)	MessageFields	layout.lm2	257
+other_file	deliver.lm2	93	graph :@KernelLmx (cast: (@KernelLmx) (fields\graph)@)	KernelLmx	layout.lm2	22
+other_file	deliver.lm2	105	description :@KernelLmx Records\value\type_of(record)	KernelLmx	layout.lm2	22
+other_file	deliver.lm2	108	roots :@KernelRootFields (cast: (@KernelRootFields) parent(description)\storage)	KernelRootFields	layout.lm2	36
+other_file	deliver.lm2	109	type :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)	KernelTypeFields	layout.lm2	26
+other_file	deliver.lm2	113	result :@KernelLmx (cast: (@KernelLmx) pointer@)	KernelLmx	layout.lm2	22
+other_file	deliver.lm2	119	service :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	deliver.lm2	127	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	deliver.lm2	137	item :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, arena\root, sizeof(DeliverServiceFields) / sizeof(@))	KernelLmx	layout.lm2	22
+other_file	deliver.lm2	140	fields :@DeliverServiceFields (cast: (@DeliverServiceFields) item\storage)	DeliverServiceFields	layout.lm2	311
+other_file	deliver.lm2	148	service :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	deliver.lm2	152	fields :@DeliverServiceFields service_to_ref_DeliverServiceFields\fields(service)	DeliverServiceFields	layout.lm2	311
+other_file	deliver.lm2	159	donor :@KernelArena	KernelArena	layout.lm2	180
+other_file	deliver.lm2	162	fields :@DeliverServiceFields service_to_ref_DeliverServiceFields\fields(service)	DeliverServiceFields	layout.lm2	311
+other_file	deliver.lm2	165	postman :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	deliver.lm2	167	arena :@KernelArena Thread\item_to_ref_KernelArena\arena(postman)	KernelArena	layout.lm2	180
+other_file	deliver.lm2	175	service :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	deliver.lm2	178	binding :@DeliverServiceFields service_to_ref_DeliverServiceFields\fields(service)	DeliverServiceFields	layout.lm2	311
+other_file	deliver.lm2	184	postman :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	deliver.lm2	187	thread :@ThreadFields Thread\item_to_ref_ThreadFields\fields(postman)	ThreadFields	layout.lm2	260
+other_file	deliver.lm2	188	arena :@KernelArena Thread\item_to_ref_KernelArena\arena(postman)	KernelArena	layout.lm2	180
+other_file	deliver.lm2	191	box :@KernelLmx (cast: (@KernelLmx) (thread\mail)@)	KernelLmx	layout.lm2	22
+other_file	deliver.lm2	195	cursor :@KernelLmx Post\arena_box_to_ref_lmx\open(arena box)	KernelLmx	layout.lm2	22
+other_file	deliver.lm2	225	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	deliver.lm2	231	graph :@KernelLmx Graph\arena_parent_count\create(arena 0 0U)	KernelLmx	layout.lm2	22
+other_file	deliver.lm2	234	item :@KernelLmx Thread\arena_graph_limit\create(arena graph limit)	KernelLmx	layout.lm2	22
+other_file	deliver.lm2	243	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	deliver.lm2	244	lexical :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	execution_roots.lm2	5	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	execution_roots.lm2	13	roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)	KernelRootFields	layout.lm2	36
+other_file	execution_roots.lm2	14	token :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, arena\root, sizeof(KernelLinkFields) / sizeof(@))	KernelLmx	layout.lm2	22
+other_file	execution_roots.lm2	17	fields :@KernelLinkFields (cast: (@KernelLinkFields) token\storage)	KernelLinkFields	layout.lm2	86
+other_file	execution_roots.lm2	26	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	execution_roots.lm2	27	token :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	execution_roots.lm2	32	roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)	KernelRootFields	layout.lm2	36
+other_file	execution_roots.lm2	33	row :@KernelLmx (cast: (@KernelLmx) (roots\execution_roots)@)	KernelLmx	layout.lm2	22
+other_file	execution_roots.lm2	34	previous :@KernelLinkFields 0	KernelLinkFields	layout.lm2	86
+other_file	executor.lm2	17	item :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	executor.lm2	27	opener :@KernelArena	KernelArena	layout.lm2	180
+other_file	executor.lm2	35	parent :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	executor.lm2	66	canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(opener)	KernelArena	layout.lm2	180
+other_file	executor.lm2	84	thread :@KernelLmx Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve(parent parent_arena arena 0 parent_graph 0 turn_limit)	KernelLmx	layout.lm2	22
+other_file	executor.lm2	94	item :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, thread, sizeof(ExecutorFields) / sizeof(@))	KernelLmx	layout.lm2	22
+other_file	executor.lm2	98	fields :@ExecutorFields (cast: (@ExecutorFields) item\storage)	ExecutorFields	layout.lm2	234
+other_file	executor.lm2	116	schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(thread)	KernelLmx	layout.lm2	22
+other_file	executor.lm2	120	token :@KernelLmx ExecutionRoots\arena_value\retain(arena, (cast: (@byte) item))	KernelLmx	layout.lm2	22
+other_file	executor.lm2	138	thread :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	executor.lm2	143	row :@KernelLmx Executor\thread_to_ref_lmx\entry(thread)	KernelLmx	layout.lm2	22
+other_file	executor.lm2	147	root :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)	ThreadFields	layout.lm2	260
+other_file	executor.lm2	152	row :@KernelLmx Executor\thread_to_ref_lmx\entry(thread)	KernelLmx	layout.lm2	22
+other_file	executor.lm2	157	row :@KernelLmx Executor\thread_to_ref_lmx\entry(thread)	KernelLmx	layout.lm2	22
+other_file	executor.lm2	161	root :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)	ThreadFields	layout.lm2	260
+other_file	executor.lm2	164	row :@KernelLmx Executor\thread_to_ref_lmx\entry(thread)	KernelLmx	layout.lm2	22
+other_file	executor.lm2	168	root :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)	ThreadFields	layout.lm2	260
+other_file	executor.lm2	171	thread :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	executor.lm2	174	parent :@KernelLmx Thread\item_to_ref_lmx\parent(thread)	KernelLmx	layout.lm2	22
+other_file	executor.lm2	177	registry :@KernelLmx Thread\item_to_ref_lmx\service(parent)	KernelLmx	layout.lm2	22
+other_file	executor.lm2	182	item :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	executor.lm2	188	fields :@ExecutorFields item_to_ref_ExecutorFields\fields(item)	ExecutorFields	layout.lm2	234
+other_file	executor.lm2	191	thread :@KernelLmx (cast: (@KernelLmx) (fields\thread)@)	KernelLmx	layout.lm2	22
+other_file	executor.lm2	205	item :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	executor.lm2	209	fields :@ExecutorFields item_to_ref_ExecutorFields\fields(item)	ExecutorFields	layout.lm2	234
+other_file	executor.lm2	215	item :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	executor.lm2	242	fields :@ExecutorFields	ExecutorFields	layout.lm2	234
+other_file	executor.lm2	245	parent_arena :@KernelArena (cast: (@KernelArena) (fields\parent_arena)@)	KernelArena	layout.lm2	180
+other_file	executor.lm2	250	arena :@KernelArena (cast: (@KernelArena) (fields\arena)@)	KernelArena	layout.lm2	180
+other_file	executor.lm2	251	roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)	KernelRootFields	layout.lm2	36
+other_file	executor.lm2	252	row :@KernelLmx (cast: (@KernelLmx) (roots\execution_roots)@)	KernelLmx	layout.lm2	22
+other_file	executor.lm2	253	own :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	executor.lm2	271	item :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	executor.lm2	276	fields :@ExecutorFields item_to_ref_ExecutorFields\fields(item)	ExecutorFields	layout.lm2	234
+other_file	executor.lm2	295	item :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	executor.lm2	301	fields :@ExecutorFields item_to_ref_ExecutorFields\fields(item)	ExecutorFields	layout.lm2	234
+other_file	executor.lm2	348	fields :@ExecutorFields item_to_ref_ExecutorFields\fields(item)	ExecutorFields	layout.lm2	234
+other_file	executor_mail.lm2	9	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	executor_mail.lm2	10	parent :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	executor_mail.lm2	17	item :@KernelLmx Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\characters(arena) parent count)	KernelLmx	layout.lm2	22
+other_file	executor_mail.lm2	25	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	executor_mail.lm2	34	branch :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(ExecutorEnvironmentFields) / sizeof(@))	KernelLmx	layout.lm2	22
+other_file	executor_mail.lm2	38	fields :@ExecutorEnvironmentFields (cast: (@ExecutorEnvironmentFields) branch\storage)	ExecutorEnvironmentFields	layout.lm2	368
+other_file	executor_mail.lm2	46	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	executor_mail.lm2	52	graph :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(ExecutorEnvelopeFields) / sizeof(@))	KernelLmx	layout.lm2	22
+other_file	executor_mail.lm2	55	pointer_type :@KernelLmx Types\arena_to_ref_lmx\message_pointer(arena)	KernelLmx	layout.lm2	22
+other_file	executor_mail.lm2	56	fields :@ExecutorEnvelopeFields (cast: (@ExecutorEnvelopeFields) graph\storage)	ExecutorEnvelopeFields	layout.lm2	352
+other_file	executor_mail.lm2	65	item :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	executor_mail.lm2	70	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	executor_mail.lm2	71	sender :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	executor_mail.lm2	74	environment :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	executor_mail.lm2	93	fields :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) payload\storage)	ExecutorSettingsFields	layout.lm2	366
+other_file	executor_mail.lm2	100	fields :@ExecutorFields Executor\item_to_ref_ExecutorFields\fields(item)	ExecutorFields	layout.lm2	234
+other_file	executor_mail.lm2	108	environment :@KernelLmx ExecutorMail\arena\create(donor)	KernelLmx	layout.lm2	22
+other_file	executor_mail.lm2	112	letter :@KernelLmx arena_sender_argc_argv_environment\create(donor, (cast: (@KernelLmx) (fields\parent)@), argc, argv, environment)	KernelLmx	layout.lm2	22
+other_file	executor_mail.lm2	117	registry :@KernelLmx Thread\item_to_ref_lmx\service((cast: (@KernelLmx) (fields\parent)@))	KernelLmx	layout.lm2	22
+other_file	executor_mail.lm2	126	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	executor_mail.lm2	134	payload :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(ExecutorExitFields) / sizeof(@))	KernelLmx	layout.lm2	22
+other_file	executor_mail.lm2	137	fields :@ExecutorExitFields (cast: (@ExecutorExitFields) payload\storage)	ExecutorExitFields	layout.lm2	370
+other_file	executor_mail.lm2	146	item :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	executor_mail.lm2	154	fields :@ExecutorFields Executor\item_to_ref_ExecutorFields\fields(item)	ExecutorFields	layout.lm2	234
+other_file	executor_mail.lm2	174	item :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	executor_mail.lm2	179	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	executor_mail.lm2	183	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	executor_mail.lm2	184	item :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	executor_mail.lm2	188	description :@KernelLmx Retention\owner_value\read(arena, (cast: (@byte) item))	KernelLmx	layout.lm2	22
+other_file	executor_mail.lm2	191	fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)	KernelTypeFields	layout.lm2	26
+other_file	executor_mail.lm2	197	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	executor_mail.lm2	198	item :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	executor_mail.lm2	201	description :@KernelLmx Retention\owner_value\read(arena, (cast: (@byte) item))	KernelLmx	layout.lm2	22
+other_file	executor_mail.lm2	204	fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)	KernelTypeFields	layout.lm2	26
+other_file	executor_mail.lm2	214	envelope :@ExecutorEnvelopeFields (cast: (@ExecutorEnvelopeFields) graph\storage)	ExecutorEnvelopeFields	layout.lm2	352
+other_file	executor_mail.lm2	215	sender_type :@KernelLmx Retention\owner_value\read(arena, (cast: (@byte) envelope\sender))	KernelLmx	layout.lm2	22
+other_file	executor_mail.lm2	218	sender_shape :@KernelTypeFields (cast: (@KernelTypeFields) sender_type\storage)	KernelTypeFields	layout.lm2	26
+other_file	executor_mail.lm2	221	payload :@KernelLmx envelope\payload	KernelLmx	layout.lm2	22
+other_file	executor_mail.lm2	224	actual :@ExecutorExitFields (cast: (@ExecutorExitFields) payload\storage)	ExecutorExitFields	layout.lm2	370
+other_file	executor_mail.lm2	233	payload :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	executor_mail.lm2	237	fields :@ExecutorExitFields (cast: (@ExecutorExitFields) payload\storage)	ExecutorExitFields	layout.lm2	370
+other_file	executor_mail.lm2	250	fields :@ExecutorFields Executor\item_to_ref_ExecutorFields\fields(item)	ExecutorFields	layout.lm2	234
+other_file	executor_mail.lm2	253	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	executor_mail.lm2	274	r0 :@MessageFields Message\item_to_ref_MessageFields\fields(thread)	MessageFields	layout.lm2	257
+other_file	fold.lm2	36	list :@OperationList	OperationList	layout.lm2	616
+other_file	fold.lm2	54	list :@OperationList	OperationList	layout.lm2	616
+other_file	fold.lm2	55	values :@StaticValue	StaticValue	layout.lm2	559
+other_file	fold.lm2	63	arena :@KernelArena list\arena	KernelArena	layout.lm2	180
+other_file	fold.lm2	67	holder :@KernelLmx (cast: (@KernelLmx) held)	KernelLmx	layout.lm2	22
+other_file	fold.lm2	68	name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) holder))	KernelLmx	layout.lm2	22
+other_file	fold.lm2	120	arena :@KernelArena list\arena	KernelArena	layout.lm2	180
+other_file	fold.lm2	121	holder :@KernelLmx (cast: (@KernelLmx) slot@)	KernelLmx	layout.lm2	22
+other_file	fold.lm2	122	name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) holder))	KernelLmx	layout.lm2	22
+other_file	fold.lm2	123	sign :@ExpressionSign Operations\list_name_to_ref_sign\row(list name)	ExpressionSign	layout.lm2	609
+other_file	fold.lm2	126	first :@StaticValue values	StaticValue	layout.lm2	559
+other_file	fold.lm2	127	second :@StaticValue values + 1U	StaticValue	layout.lm2	559
+other_file	fold.lm2	128	result :@StaticValue values + 2U	StaticValue	layout.lm2	559
+other_file	fold.lm2	167	arena :@KernelArena list\arena	KernelArena	layout.lm2	180
+other_file	fold.lm2	168	holder :@KernelLmx (cast: (@KernelLmx) slot@)	KernelLmx	layout.lm2	22
+other_file	fold.lm2	170	first :@StaticValue values	StaticValue	layout.lm2	559
+other_file	fold.lm2	171	arm :@StaticValue values + 1U	StaticValue	layout.lm2	559
+other_file	fold.lm2	172	other :@StaticValue values + 2U	StaticValue	layout.lm2	559
+other_file	fold.lm2	184	unread :@KernelLmx other\type	KernelLmx	layout.lm2	22
+other_file	fold.lm2	196	taken :@StaticValue arm	StaticValue	layout.lm2	559
+other_file	fold.lm2	218	wide :@KernelLmx Literal\arena_spelled\system(arena "wchar_t")	KernelLmx	layout.lm2	22
+other_file	fold.lm2	231	common :@KernelLmx Static\arena_left_right_to_ref_lmx\arithmetic(arena arm\type unread)	KernelLmx	layout.lm2	22
+other_file	fold.lm2	246	arena :@KernelArena list\arena	KernelArena	layout.lm2	180
+other_file	fold.lm2	247	out :@StaticValue values + 2U	StaticValue	layout.lm2	559
+other_file	fold.lm2	266	list :@OperationList	OperationList	layout.lm2	616
+other_file	fold.lm2	268	value :@StaticValue	StaticValue	layout.lm2	559
+other_file	fold.lm2	276	arena :@KernelArena list\arena	KernelArena	layout.lm2	180
+other_file	fold.lm2	358	holder :@KernelLmx (cast: (@KernelLmx) held)	KernelLmx	layout.lm2	22
+other_file	fold.lm2	366	value :@StaticValue	StaticValue	layout.lm2	559
+other_file	fold.lm2	448	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	fold.lm2	449	value :@StaticValue	StaticValue	layout.lm2	559
+other_file	fold.lm2	457	spelling :@KernelLmx Fold\arena_value_to_ref_lmx\spelled(arena value)	KernelLmx	layout.lm2	22
+other_file	fold.lm2	460	kept :@KernelLmx value\type	KernelLmx	layout.lm2	22
+other_file	fold.lm2	475	spelling :@KernelLmx Fold\arena_value_to_ref_lmx\real_spelled(arena value)	KernelLmx	layout.lm2	22
+other_file	fold.lm2	484	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	fold.lm2	485	value :@StaticValue	StaticValue	layout.lm2	559
+other_file	fold.lm2	525	spelling :@KernelLmx Names\arena_bytes_count\intern(arena buffer + at 48U - at)	KernelLmx	layout.lm2	22
+other_file	fold.lm2	537	spelling :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	fold.lm2	544	list :@OperationList	OperationList	layout.lm2	616
+other_file	fold.lm2	553	arena :@KernelArena list\arena	KernelArena	layout.lm2	180
+other_file	fold.lm2	557	holder :@KernelLmx (cast: (@KernelLmx) held)	KernelLmx	layout.lm2	22
+other_file	fold.lm2	558	name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) holder))	KernelLmx	layout.lm2	22
+other_file	frame_types.lm2	12	frame_arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	frame_types.lm2	44	item :@KernelLmx Records\arena_description_parent_count\create(frame_arena Types\arena_to_ref_lmx\meta(frame_arena) frame_arena\root sizeof(KernelTypeFields) / sizeof(@))	KernelLmx	layout.lm2	22
+other_file	frame_types.lm2	47	saved :@KernelLmx Graph\arena_parent_count\create(frame_arena item length(axes))	KernelLmx	layout.lm2	22
+other_file	graph.lm2	7	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	graph.lm2	8	parent :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph.lm2	14	result :@KernelLmx Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) parent count)	KernelLmx	layout.lm2	22
+other_file	graph.lm2	17	absent_type :@KernelLmx Types\arena_to_ref_lmx\absent_pointer(arena)	KernelLmx	layout.lm2	22
+other_file	graph.lm2	30	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	graph.lm2	31	owner :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph.lm2	47	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	graph.lm2	48	source :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph.lm2	50	destination :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph.lm2	58	structure_type :@KernelLmx Types\arena_to_ref_lmx\structure(arena)	KernelLmx	layout.lm2	22
+other_file	graph.lm2	76	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	graph.lm2	78	asked :@CellAsked	CellAsked	layout.lm2	737
+other_file	graph.lm2	83	family :@KernelLmx Types\value_to_ref_lmx\family(value)	KernelLmx	layout.lm2	22
+other_file	graph.lm2	97	name :@KernelLmx asked\name	KernelLmx	layout.lm2	22
+other_file	graph.lm2	98	type :@KernelLmx asked\type	KernelLmx	layout.lm2	22
+other_file	graph.lm2	99	family :@KernelLmx asked\family	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	24	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	graph_put.lm2	31	made :@GraphPutState (cast: (@GraphPutState) Memory\count_size\allocate(1U sizeof(GraphPutState)))	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	54	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	85	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	96	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	110	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	graph_put.lm2	182	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	197	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	213	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	231	owner :@KernelLmx (cast: (@KernelLmx) put\stack[top])	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	257	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	267	spelling :@KernelLmx Names\arena_bytes_count\intern(put\arena text Memory\text\measure(text))	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	293	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	294	type :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	296	parent :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	300	made :@KernelLmx Records\arena_description_parent_count\create(put\arena type parent count)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	315	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	321	parent :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	326	made :@KernelLmx GraphPut\put_type_count_parent\make(put Types\arena_to_ref_lmx\structure(put\arena) count parent)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	336	parent :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	341	made :@KernelLmx GraphPut\put_type_count_parent\make(put Types\arena_to_ref_lmx\structure(put\arena) count parent)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	345	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	352	parent :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	357	made :@KernelLmx GraphPut\put_type_count_parent\make(put GraphPut\arena_held_index\type(put\arena put\held type) count parent)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	367	parent :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	372	made :@KernelLmx GraphPut\put_type_count_parent\make(put GraphPut\arena_held_index\type(put\arena put\held type) count parent)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	376	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	386	parent :@KernelLmx GraphPut\put_int\parent(put above)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	387	made :@KernelLmx GraphPut\put_type_count_parent\make(put GraphPut\arena_held_index\type(put\arena put\held type) count parent)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	400	parent :@KernelLmx GraphPut\put_int\parent(put above)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	401	made :@KernelLmx GraphPut\put_type_count_parent\make(put GraphPut\arena_held_index\type(put\arena put\held type) count parent)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	405	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	411	parent :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	424	made :@KernelLmx GraphPut\put_type_count_parent\make(put Types\arena_to_ref_lmx\structure(put\arena) count parent)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	452	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	487	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	500	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	511	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	526	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	536	pointed :@KernelLmx (cast: (@KernelLmx) put\objects[target])	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	541	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	547	made :@KernelLmx Names\arena_bytes_count\intern(put\arena chars count)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	554	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	561	parent :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	566	made :@KernelLmx Records\arena_description_parent_count\create(put\arena Types\arena_to_ref_lmx\characters(put\arena) parent count)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	574	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	588	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	597	pointed :@KernelLmx (cast: (@KernelLmx) put\objects[target])	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	602	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	612	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	626	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	637	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	647	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	657	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	667	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	677	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	687	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	697	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	707	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	717	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	719	value :longlong	longlong	static.lm2	828
+other_file	graph_put.lm2	727	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	737	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	747	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	757	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	767	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	777	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	779	value :wchar_t	wchar_t	literal.lm2	370
+other_file	graph_put.lm2	787	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	797	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	807	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	817	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	827	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	837	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	847	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	857	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	867	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	887	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	911	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	943	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	952	parent :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	957	description :@KernelLmx GraphPut\arena_held_index\type(put\arena put\held type)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	958	made :@KernelLmx Records\arena_description_parent_count\create(put\arena description parent capacity)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	972	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	977	item :@KernelLmx GraphPut\put_number_to_ref_lmx\object(put number)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	978	description :@KernelLmx Records\value\type_of((cast: (@byte) item))	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	979	element :@KernelLmx Arrays\arena_description\dense(put\arena description)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	987	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	993	item :@KernelLmx GraphPut\put_number_to_ref_lmx\object(put number)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	994	description :@KernelLmx Records\value\type_of((cast: (@byte) item))	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	995	element :@KernelLmx Arrays\arena_description\dense(put\arena description)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	1005	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	1011	item :@KernelLmx GraphPut\put_number_to_ref_lmx\object(put number)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	1012	description :@KernelLmx Records\value\type_of((cast: (@byte) item))	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	1013	element :@KernelLmx Arrays\arena_description\dense(put\arena description)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	1046	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	1051	item :@KernelLmx GraphPut\put_number_to_ref_lmx\object(put number)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	1052	description :@KernelLmx Records\value\type_of((cast: (@byte) item))	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	1053	element :@KernelLmx Arrays\arena_description\dense(put\arena description)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	1066	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	1072	item :@KernelLmx GraphPut\put_number_to_ref_lmx\object(put number)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	1073	description :@KernelLmx Records\value\type_of((cast: (@byte) item))	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	1074	element :@KernelLmx Arrays\arena_description\dense(put\arena description)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	1086	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	1092	item :@KernelLmx GraphPut\put_number_to_ref_lmx\object(put number)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	1093	description :@KernelLmx Records\value\type_of((cast: (@byte) item))	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	1094	element :@KernelLmx Arrays\arena_description\dense(put\arena description)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	1111	put :@GraphPutState	GraphPutState	layout.lm2	437
+other_file	graph_put.lm2	1117	item :@KernelLmx GraphPut\put_number_to_ref_lmx\object(put number)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	1118	description :@KernelLmx Records\value\type_of((cast: (@byte) item))	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	1119	element :@KernelLmx Arrays\arena_description\dense(put\arena description)	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	1126	pointed :@KernelLmx (cast: (@KernelLmx) put\objects[target])	KernelLmx	layout.lm2	22
+other_file	graph_put.lm2	1136	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	graph_put.lm2	1137	axes :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	56	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	86	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	graph_tool.lm2	87	item :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	94	roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)	KernelRootFields	layout.lm2	36
+other_file	graph_tool.lm2	159	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	graph_tool.lm2	160	type :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	166	fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)	KernelTypeFields	layout.lm2	26
+other_file	graph_tool.lm2	322	text :@LowerText	LowerText	layout.lm2	965
+other_file	graph_tool.lm2	323	value :longlong	longlong	static.lm2	828
+other_file	graph_tool.lm2	335	text :@LowerText	LowerText	layout.lm2	965
+other_file	graph_tool.lm2	359	text :@LowerText	LowerText	layout.lm2	965
+other_file	graph_tool.lm2	414	text :@LowerText	LowerText	layout.lm2	965
+other_file	graph_tool.lm2	426	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	427	type :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	446	over :@KernelLmx type	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	496	whole :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)	KernelTypeFields	layout.lm2	26
+other_file	graph_tool.lm2	497	target :@KernelLmx (cast: (@KernelLmx) (whole\target)@)	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	507	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	graph_tool.lm2	508	axes :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	527	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	552	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	557	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	graph_tool.lm2	579	made :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	592	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	593	type :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	594	text :@LowerText	LowerText	layout.lm2	965
+other_file	graph_tool.lm2	621	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	629	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	630	text :@LowerText	LowerText	layout.lm2	965
+other_file	graph_tool.lm2	631	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	646	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	647	object :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	655	open :@KernelLmx (cast: (@KernelLmx) state\cells\met[state\numbers[state\depth - 1U]])	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	665	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	681	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	687	name :@KernelLmx state\named	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	704	type :@KernelLmx (cast: (@KernelLmx) state\held\met[number])	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	705	fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)	KernelTypeFields	layout.lm2	26
+other_file	graph_tool.lm2	706	axes :@KernelLmx (cast: (@KernelLmx) (fields\axes)@)	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	712	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	713	parent :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	725	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	737	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	770	object :@KernelLmx (cast: (@KernelLmx) state\cells\met[state\numbers[top]])	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	780	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	805	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	826	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	graph_tool.lm2	827	object :@KernelLmx (cast: (@KernelLmx) state\at)	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	828	type :@KernelLmx Records\value\type_of(state\at)	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	829	element :@KernelLmx Arrays\arena_description\dense(arena type)	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	836	text :@LowerText state\body	LowerText	layout.lm2	965
+other_file	graph_tool.lm2	906	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	916	text :@LowerText state\body	LowerText	layout.lm2	965
+other_file	graph_tool.lm2	946	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	951	text :@LowerText state\body	LowerText	layout.lm2	965
+other_file	graph_tool.lm2	959	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	969	text :@LowerText state\body	LowerText	layout.lm2	965
+other_file	graph_tool.lm2	1008	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	1019	text :@LowerText state\body	LowerText	layout.lm2	965
+other_file	graph_tool.lm2	1060	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	1069	text :@LowerText state\body	LowerText	layout.lm2	965
+other_file	graph_tool.lm2	1117	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	1122	object :@KernelLmx (cast: (@KernelLmx) state\at)	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	1151	object :@KernelLmx (cast: (@KernelLmx) state\at)	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	1157	text :@LowerText state\body	LowerText	layout.lm2	965
+other_file	graph_tool.lm2	1195	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	1206	name :@KernelLmx state\walk\name	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	1252	text :@LowerText state\body	LowerText	layout.lm2	965
+other_file	graph_tool.lm2	1269	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	graph_tool.lm2	1277	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	1278	text :@LowerText	LowerText	layout.lm2	965
+other_file	graph_tool.lm2	1284	object :@KernelLmx (cast: (@KernelLmx) state\at)	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	1303	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	1317	object :@KernelLmx (cast: (@KernelLmx) state\at)	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	1336	object :@KernelLmx (cast: (@KernelLmx) state\at)	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	1350	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	graph_tool.lm2	1351	object :@KernelLmx (cast: (@KernelLmx) state\at)	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	1365	type :@KernelLmx Records\value\type_of(state\at)	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	1366	element :@KernelLmx Arrays\arena_description\dense(arena type)	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	1379	region :@KernelOwned Arena\arena_address_to_ref_KernelOwned\read(arena (cast: (@byte) object\storage))	KernelOwned	layout.lm2	176
+other_file	graph_tool.lm2	1395	text :@LowerText state\body	LowerText	layout.lm2	965
+other_file	graph_tool.lm2	1438	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	graph_tool.lm2	1440	type :@KernelLmx Records\value\type_of(at)	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	1441	fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)	KernelTypeFields	layout.lm2	26
+other_file	graph_tool.lm2	1443	target :@KernelLmx (cast: (@KernelLmx) (fields\target)@)	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	1491	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	1505	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	1513	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	graph_tool.lm2	1520	region :@KernelOwned Arena\arena_address_to_ref_KernelOwned\read(arena (cast: (@byte) pointed))	KernelOwned	layout.lm2	176
+other_file	graph_tool.lm2	1532	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	1545	type :@KernelLmx Records\value\type_of((cast: (@byte) address))	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	1546	canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(state\arena)	KernelArena	layout.lm2	180
+other_file	graph_tool.lm2	1559	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	1560	object :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	1575	over :@KernelLmx object\parent	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	1577	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	graph_tool.lm2	1619	named :@KernelLmx state\named	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	1632	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	1633	object :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	1641	type :@KernelLmx Records\value\type_of((cast: (@byte) object))	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	1680	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	1687	named :@KernelLmx state\named	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	1700	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	1716	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	1771	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	1784	text :@LowerText state\body	LowerText	layout.lm2	965
+other_file	graph_tool.lm2	1805	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	graph_tool.lm2	1806	structure :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	1809	out :@LowerText	LowerText	layout.lm2	965
+other_file	graph_tool.lm2	1817	found :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	1830	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	graph_tool.lm2	1831	structure :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	1834	out :@LowerText	LowerText	layout.lm2	965
+other_file	graph_tool.lm2	1836	targets :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	1837	found :@@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	1842	state :@GraphToolState (cast: (@GraphToolState) Memory\count_size\allocate(1U sizeof(GraphToolState)))	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	1965	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	1966	out :@LowerText	LowerText	layout.lm2	965
+other_file	graph_tool.lm2	1972	top :@LowerText (cast: (@LowerText) state\bodies[0])	LowerText	layout.lm2	965
+other_file	graph_tool.lm2	2057	state :@GraphToolState	GraphToolState	layout.lm2	457
+other_file	graph_tool.lm2	2059	text :@LowerText	LowerText	layout.lm2	965
+other_file	graph_tool.lm2	2065	type :@KernelLmx (cast: (@KernelLmx) state\held\met[number])	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	2066	fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)	KernelTypeFields	layout.lm2	26
+other_file	graph_tool.lm2	2067	axes :@KernelLmx (cast: (@KernelLmx) (fields\axes)@)	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	2126	pairs :@GraphToolPairs	GraphToolPairs	layout.lm2	491
+other_file	graph_tool.lm2	2127	left :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	2128	right :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	2143	one :@KernelTypeFields (cast: (@KernelTypeFields) left\storage)	KernelTypeFields	layout.lm2	26
+other_file	graph_tool.lm2	2144	two :@KernelTypeFields (cast: (@KernelTypeFields) right\storage)	KernelTypeFields	layout.lm2	26
+other_file	graph_tool.lm2	2212	pairs :@GraphToolPairs	GraphToolPairs	layout.lm2	491
+other_file	graph_tool.lm2	2213	one :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	2214	two :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	2221	type :@KernelLmx Records\value\type_of((cast: (@byte) one))	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	2238	name :@KernelLmx Names\arena_address\lookup(pairs\arena (cast: (@) one))	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	2239	other :@KernelLmx Names\arena_address\lookup(pairs\other (cast: (@) two))	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	2300	element :@KernelLmx Arrays\arena_description\dense(pairs\arena Records\value\type_of((cast: (@byte) one)))	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	2322	pairs :@GraphToolPairs	GraphToolPairs	layout.lm2	491
+other_file	graph_tool.lm2	2334	region :@KernelOwned Arena\arena_address_to_ref_KernelOwned\read(pairs\arena (cast: (@byte) one))	KernelOwned	layout.lm2	176
+other_file	graph_tool.lm2	2335	other :@KernelOwned Arena\arena_address_to_ref_KernelOwned\read(pairs\other (cast: (@byte) two))	KernelOwned	layout.lm2	176
+other_file	graph_tool.lm2	2368	type :@KernelLmx Records\value\type_of((cast: (@byte) one))	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	2418	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	graph_tool.lm2	2419	other :@KernelArena	KernelArena	layout.lm2	180
+other_file	graph_tool.lm2	2420	left :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	2421	right :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_tool.lm2	2432	pairs :@GraphToolPairs (cast: (@GraphToolPairs) Memory\count_size\allocate(1U sizeof(GraphToolPairs)))	GraphToolPairs	layout.lm2	491
+other_file	graph_transfer.lm2	11	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	graph_transfer.lm2	19	roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)	KernelRootFields	layout.lm2	36
+other_file	graph_transfer.lm2	32	canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)	KernelArena	layout.lm2	180
+other_file	graph_transfer.lm2	40	owner :@KernelArena	KernelArena	layout.lm2	180
+other_file	graph_transfer.lm2	46	region :@KernelOwned Arena\arena_address_to_ref_KernelOwned\read(owner address)	KernelOwned	layout.lm2	176
+other_file	graph_transfer.lm2	59	sets :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	74	owner :@KernelArena	KernelArena	layout.lm2	180
+other_file	graph_transfer.lm2	82	eternal_roots :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	86	eternal_roots :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	89	sets :@KernelLmx RuntimeRecords\arena_parent_count\create_array(scratch scratch\root 0U)	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	112	sets :@KernelLmx scratch_view_eternal_roots\expand(scratch source eternal_roots)	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	118	places :@KernelLmx RuntimeRecords\arena_parent_count\create_array(scratch item 0U)	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	119	table :@AddressTableFields (cast: (@AddressTableFields) Memory\count_size\allocate(1U sizeof(AddressTableFields)))	AddressTableFields	layout.lm2	431
+other_file	graph_transfer.lm2	123	fields :@TransferFields (cast: (@TransferFields) item\storage)	TransferFields	layout.lm2	245
+other_file	graph_transfer.lm2	141	context :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	147	fields :@TransferFields (cast: (@TransferFields) context\storage)	TransferFields	layout.lm2	245
+other_file	graph_transfer.lm2	148	table :@AddressTableFields (cast: (@AddressTableFields) (fields\map)@)	AddressTableFields	layout.lm2	431
+other_file	graph_transfer.lm2	157	context :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	162	fields :@TransferFields (cast: (@TransferFields) context\storage)	TransferFields	layout.lm2	245
+other_file	graph_transfer.lm2	163	table :@AddressTableFields (cast: (@AddressTableFields) (fields\map)@)	AddressTableFields	layout.lm2	431
+other_file	graph_transfer.lm2	167	places :@KernelLmx (cast: (@KernelLmx) (fields\places)@)	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	172	context :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	176	known :@KernelLmx GraphTransfer\context_row\exact(context source)	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	182	fields :@TransferFields (cast: (@TransferFields) context\storage)	TransferFields	layout.lm2	245
+other_file	graph_transfer.lm2	185	owner :@KernelArena GraphTransfer\arena_address\find((cast: (@KernelArena) (fields\source)@) source)	KernelArena	layout.lm2	180
+other_file	graph_transfer.lm2	199	pairs :@KernelLmx (cast: (@KernelLmx) (fields\pairs)@)	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	217	context :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	218	description :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	223	fields :@TransferFields (cast: (@TransferFields) context\storage)	TransferFields	layout.lm2	245
+other_file	graph_transfer.lm2	230	own :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)	KernelTypeFields	layout.lm2	26
+other_file	graph_transfer.lm2	233	target :@KernelLmx (cast: (@KernelLmx) (own\target)@)	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	249	fields :@TransferFields (cast: (@TransferFields) context\storage)	TransferFields	layout.lm2	245
+other_file	graph_transfer.lm2	252	arena :@KernelArena (cast: (@KernelArena) (fields\destination)@)	KernelArena	layout.lm2	180
+other_file	graph_transfer.lm2	253	native :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, copied, sizeof(NativeEntryFields) / sizeof(@))	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	256	entry :@NativeEntryFields (cast: (@NativeEntryFields) native\storage)	NativeEntryFields	layout.lm2	255
+other_file	graph_transfer.lm2	270	fields :@TransferFields (cast: (@TransferFields) context\storage)	TransferFields	layout.lm2	245
+other_file	graph_transfer.lm2	284	context :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	291	context :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	293	description :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	297	fields :@TransferFields (cast: (@TransferFields) context\storage)	TransferFields	layout.lm2	245
+other_file	graph_transfer.lm2	298	scratch :@KernelArena (cast: (@KernelArena) (fields\scratch)@)	KernelArena	layout.lm2	180
+other_file	graph_transfer.lm2	299	pairs :@KernelLmx (cast: (@KernelLmx) (fields\pairs)@)	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	302	row :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(scratch, pairs, sizeof(TransferPairFields) / sizeof(@))	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	305	pair :@TransferPairFields (cast: (@TransferPairFields) row\storage)	TransferPairFields	layout.lm2	250
+other_file	graph_transfer.lm2	316	table :@AddressTableFields (cast: (@AddressTableFields) (fields\map)@)	AddressTableFields	layout.lm2	431
+other_file	graph_transfer.lm2	319	places :@KernelLmx (cast: (@KernelLmx) (fields\places)@)	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	328	context :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	335	known :@KernelLmx GraphTransfer\context_row\exact(context target)	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	341	fields :@TransferFields (cast: (@TransferFields) context\storage)	TransferFields	layout.lm2	245
+other_file	graph_transfer.lm2	379	session :@KernelLmx context	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	380	fields :@TransferFields (cast: (@TransferFields) session\storage)	TransferFields	layout.lm2	245
+other_file	graph_transfer.lm2	383	known :@KernelLmx GraphTransfer\context_row\exact(session source)	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	399	owner :@KernelArena arena_address\find(source_arena source)	KernelArena	layout.lm2	180
+other_file	graph_transfer.lm2	400	description :@KernelLmx GraphTransfer\owner_value\description(owner source)	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	425	carried_type :@KernelLmx GraphTransfer\context_description\localize(session description)	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	429	type_fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)	KernelTypeFields	layout.lm2	26
+other_file	graph_transfer.lm2	430	family :@KernelLmx type_fields\family	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	516	context :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	517	old :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	518	copied :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	522	fields :@TransferFields (cast: (@TransferFields) context\storage)	TransferFields	layout.lm2	245
+other_file	graph_transfer.lm2	523	owner :@KernelArena GraphTransfer\arena_address\find((cast: (@KernelArena) (fields\source)@) (cast: (@byte) old))	KernelArena	layout.lm2	180
+other_file	graph_transfer.lm2	556	fields :@TransferFields (cast: (@TransferFields) context\storage)	TransferFields	layout.lm2	245
+other_file	graph_transfer.lm2	557	owner :@KernelArena GraphTransfer\arena_address\find((cast: (@KernelArena) (fields\source)@) (cast: (@byte) old))	KernelArena	layout.lm2	180
+other_file	graph_transfer.lm2	558	destination :@KernelArena (cast: (@KernelArena) (fields\destination)@)	KernelArena	layout.lm2	180
+other_file	graph_transfer.lm2	581	context :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	582	owner :@KernelArena	KernelArena	layout.lm2	180
+other_file	graph_transfer.lm2	587	fields :@TransferFields (cast: (@TransferFields) context\storage)	TransferFields	layout.lm2	245
+other_file	graph_transfer.lm2	588	spelled :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	603	context :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	606	context :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	617	fields :@TransferFields (cast: (@TransferFields) context\storage)	TransferFields	layout.lm2	245
+other_file	graph_transfer.lm2	618	owner :@KernelArena arena_address\find((cast: (@KernelArena) (fields\source)@) old)	KernelArena	layout.lm2	180
+other_file	graph_transfer.lm2	630	fields :@TransferFields (cast: (@TransferFields) context\storage)	TransferFields	layout.lm2	245
+other_file	graph_transfer.lm2	631	source :@KernelArena (cast: (@KernelArena) (fields\source)@)	KernelArena	layout.lm2	180
+other_file	graph_transfer.lm2	632	pairs :@KernelLmx (cast: (@KernelLmx) (fields\pairs)@)	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	689	scratch :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(source) source\chunk_size)	KernelArena	layout.lm2	180
+other_file	graph_transfer.lm2	692	scratch_root :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	694	owner :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	696	checkpoint :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	698	context :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_transfer.lm2	700	result :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_walk.lm2	17	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	graph_walk.lm2	18	structure :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_walk.lm2	24	walk :@GraphWalkState (cast: (@GraphWalkState) Memory\count_size\allocate(1U sizeof(GraphWalkState)))	GraphWalkState	layout.lm2	388
+other_file	graph_walk.lm2	35	walk :@GraphWalkState	GraphWalkState	layout.lm2	388
+other_file	graph_walk.lm2	37	structure :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_walk.lm2	63	walk :@GraphWalkState	GraphWalkState	layout.lm2	388
+other_file	graph_walk.lm2	87	walk :@GraphWalkState	GraphWalkState	layout.lm2	388
+other_file	graph_walk.lm2	88	address :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	graph_walk.lm2	127	walk :@GraphWalkState	GraphWalkState	layout.lm2	388
+other_file	graph_walk.lm2	140	walk :@GraphWalkState	GraphWalkState	layout.lm2	388
+other_file	interpreter.lm2	28	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	39	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	51	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	57	wider :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(state\room * 2U, sizeof(StaticValue)))	StaticValue	layout.lm2	559
+other_file	interpreter.lm2	68	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	69	frame :@InterpreterFrame	InterpreterFrame	layout.lm2	595
+other_file	interpreter.lm2	70	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	83	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	84	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	87	at :@InterpreterFrame state\frame	InterpreterFrame	layout.lm2	595
+other_file	interpreter.lm2	96	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	97	here :@KernelLmx state\frame\group	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	110	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	111	group :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	114	at :@InterpreterFrame state\frame	InterpreterFrame	layout.lm2	595
+other_file	interpreter.lm2	121	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	122	structure :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	123	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	127	found :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	140	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	141	base :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	145	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	157	name :@KernelLmx Names\arena_slot\lookup(arena asked)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	164	branch :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	172	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	177	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	178	holder :@KernelLmx (cast: (@KernelLmx) slot@)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	195	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	196	from :@InterpreterFrame	InterpreterFrame	layout.lm2	595
+other_file	interpreter.lm2	201	owner :@InterpreterFrame from	InterpreterFrame	layout.lm2	595
+other_file	interpreter.lm2	223	bare :@InterpreterFrame from	InterpreterFrame	layout.lm2	595
+other_file	interpreter.lm2	235	holds :@InterpreterFrame from	InterpreterFrame	layout.lm2	595
+other_file	interpreter.lm2	249	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	250	holder :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	254	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	258	start :@KernelLmx Names\arena_slot\lookup(arena steps)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	259	base :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	293	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	295	base :@KernelLmx (cast: (@KernelLmx) state\target)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	296	last :@KernelLmx Names\arena_slot\lookup(arena steps + length(holder) - 1U)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	313	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	315	type :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	316	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	319	nothing :@StaticValue state\answer	StaticValue	layout.lm2	559
+other_file	interpreter.lm2	340	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	342	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	346	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	347	frame :@InterpreterFrame state\frame	InterpreterFrame	layout.lm2	595
+other_file	interpreter.lm2	392	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	393	value :@StaticValue	StaticValue	layout.lm2	559
+other_file	interpreter.lm2	411	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	412	value :@StaticValue	StaticValue	layout.lm2	559
+other_file	interpreter.lm2	413	type :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	417	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	457	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	480	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	483	whole_part :longlong (cast: (longlong) value\real)	longlong	static.lm2	828
+other_file	interpreter.lm2	496	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	497	sign :@ExpressionSign	ExpressionSign	layout.lm2	609
+other_file	interpreter.lm2	501	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	513	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	515	real_single :@KernelLmx Literal\arena_spelled\system(arena "float")	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	516	real_double :@KernelLmx Literal\arena_spelled\system(arena "double")	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	518	taken :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	607	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	608	type :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	611	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	619	fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)	KernelTypeFields	layout.lm2	26
+other_file	interpreter.lm2	625	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	636	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	637	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	640	walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)	WalkState	layout.lm2	760
+other_file	interpreter.lm2	643	found :@KernelLmx Walk\state_name_to_ref_lmx\structure(walking name)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	650	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	651	place :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	652	given :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	659	any :@KernelLmx Types\arena_to_ref_lmx\pointer(state\arena)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	665	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	666	word :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	669	walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)	WalkState	layout.lm2	760
+other_file	interpreter.lm2	673	read :@KernelLmx Walk\state_view_to_ref_lmx\classify(walking word @status 0 0 Walk\state_head_to_ref_lmx\base(walking word))	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	685	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	689	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	690	word :@KernelLmx Names\arena_slot\lookup(arena slot)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	693	holder :@KernelLmx (cast: (@KernelLmx) slot@)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	696	inner :@KernelLmx Interpreter\state_slot_to_ref_lmx\spelled(state (cast: (@@) holder\storage))	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	703	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	705	value :@StaticValue	StaticValue	layout.lm2	559
+other_file	interpreter.lm2	708	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	709	type :@KernelLmx Records\value\type_of(record)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	712	holding :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)	KernelTypeFields	layout.lm2	26
+other_file	interpreter.lm2	752	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	753	type :@KernelLmx Records\value\type_of(record)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	799	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	800	type :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	801	value :@StaticValue	StaticValue	layout.lm2	559
+other_file	interpreter.lm2	804	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	831	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	855	answer :@StaticValue state\answer	StaticValue	layout.lm2	559
+other_file	interpreter.lm2	865	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	870	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	871	word :@KernelLmx Names\arena_slot\lookup(arena slot)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	917	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	954	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	955	holder :@KernelLmx (cast: (@KernelLmx) slot@)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	957	name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) holder))	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	970	sign :@ExpressionSign Operations\list_name_to_ref_sign\row(state\list name)	ExpressionSign	layout.lm2	609
+other_file	interpreter.lm2	1015	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	1016	holder :@KernelLmx (cast: (@KernelLmx) slot@)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1017	word :@KernelLmx Names\arena_slot\lookup(arena slot)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1018	actuals :@KernelLmx holder	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1019	callee :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1124	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	1125	holder :@KernelLmx (cast: (@KernelLmx) slot@)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1128	kind :@KernelLmx Interpreter\state_slot_to_ref_lmx\spelled(state (cast: (@@) holder\storage))	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1140	answer :@StaticValue state\answer	StaticValue	layout.lm2	559
+other_file	interpreter.lm2	1151	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	1152	holder :@KernelLmx (cast: (@KernelLmx) slot@)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1156	over :@KernelLmx (cast: (@KernelLmx) cells[0])	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1157	kind :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1166	answer :@StaticValue state\answer	StaticValue	layout.lm2	559
+other_file	interpreter.lm2	1188	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	1189	name :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1190	type :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1217	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	1218	holder :@KernelLmx (cast: (@KernelLmx) slot@)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1219	word :@KernelLmx Names\arena_slot\lookup(arena slot)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1220	kind :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1221	body :@KernelLmx holder	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1269	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	1279	holder :@KernelLmx (cast: (@KernelLmx) slot@)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1287	answer :@StaticValue state\answer	StaticValue	layout.lm2	559
+other_file	interpreter.lm2	1300	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	1301	holder :@KernelLmx (cast: (@KernelLmx) slot@)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1332	type :@KernelLmx Builder\arena_type_count\pointers(arena Records\value\type_of(record) 1U 0)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1335	answer :@StaticValue state\answer	StaticValue	layout.lm2	559
+other_file	interpreter.lm2	1345	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	1346	path :@KernelLmx (cast: (@KernelLmx) (cast: (@@) (cast: (@KernelLmx) slot@)\storage)@)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1350	base :@KernelLmx (cast: (@KernelLmx) state\target)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1351	last :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) path\storage) + length(path) - 1U)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1362	aimed :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1375	answer :@StaticValue state\answer	StaticValue	layout.lm2	559
+other_file	interpreter.lm2	1385	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	1386	holder :@KernelLmx (cast: (@KernelLmx) slot@)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1387	word :@KernelLmx Names\arena_slot\lookup(arena slot)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1429	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	1430	holder :@KernelLmx (cast: (@KernelLmx) slot@)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1431	word :@KernelLmx Names\arena_slot\lookup(arena slot)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1445	answer :@StaticValue state\answer	StaticValue	layout.lm2	559
+other_file	interpreter.lm2	1461	holder :@KernelLmx (cast: (@KernelLmx) slot@)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1468	answer :@StaticValue state\answer	StaticValue	layout.lm2	559
+other_file	interpreter.lm2	1476	holder :@KernelLmx (cast: (@KernelLmx) slot@)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1495	holder :@KernelLmx (cast: (@KernelLmx) slot@)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1504	type :@KernelLmx state\frame\type	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1505	result :@StaticValue state\result	StaticValue	layout.lm2	559
+other_file	interpreter.lm2	1524	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	1525	code :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1572	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	1573	code :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1574	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1579	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	1597	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	1598	group :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1599	label :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1605	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	1634	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	1638	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	1641	word :@KernelLmx Names\arena_slot\lookup(arena slot)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1642	holder :@KernelLmx (cast: (@KernelLmx) slot@)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1653	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	1655	word :@KernelLmx Names\arena_slot\lookup(arena slot)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1660	pair :@KernelLmx (cast: (@KernelLmx) slot@)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1665	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	1666	word :@KernelLmx Names\arena_slot\lookup(arena slot)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1684	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	1685	group :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1686	same :@InterpreterFrame	InterpreterFrame	layout.lm2	595
+other_file	interpreter.lm2	1693	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	1748	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	1750	kind :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1751	same :@InterpreterFrame	InterpreterFrame	layout.lm2	595
+other_file	interpreter.lm2	1757	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	1758	name :@KernelLmx Interpreter\state_block_to_ref_lmx\named(state slot)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1759	answer :@StaticValue state\answer	StaticValue	layout.lm2	559
+other_file	interpreter.lm2	1801	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	1803	same :@InterpreterFrame	InterpreterFrame	layout.lm2	595
+other_file	interpreter.lm2	1809	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	1812	name :@KernelLmx Names\arena_slot\lookup(arena slot)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1814	type :@KernelLmx Records\value\type_of(source)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1815	type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)	KernelTypeFields	layout.lm2	26
+other_file	interpreter.lm2	1820	answer :@StaticValue state\answer	StaticValue	layout.lm2	559
+other_file	interpreter.lm2	1845	label :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1846	head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(state\arena slot @label)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1847	holder :@KernelLmx (cast: (@KernelLmx) slot@)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1851	kind :@KernelLmx Interpreter\state_word_to_ref_lmx\typed(state head)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1852	given :@StaticValue state\answer	StaticValue	layout.lm2	559
+other_file	interpreter.lm2	1892	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	1893	from :@InterpreterFrame	InterpreterFrame	layout.lm2	595
+other_file	interpreter.lm2	1894	method :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1897	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	1963	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	1965	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1966	seen :@AddressTableFields	AddressTableFields	layout.lm2	431
+other_file	interpreter.lm2	1970	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	1971	word :@KernelLmx Names\arena_slot\lookup(arena slot)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1974	holder :@KernelLmx (cast: (@KernelLmx) slot@)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1982	arena :@KernelArena state\arena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	1996	holder :@KernelLmx (cast: (@KernelLmx) slot@)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	1999	word :@KernelLmx Names\arena_slot\lookup(arena slot)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	2019	callee :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	2053	state :@InterpreterState	InterpreterState	layout.lm2	572
+other_file	interpreter.lm2	2054	group :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	2055	method :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	2061	frame :@InterpreterFrame (cast: (@InterpreterFrame) Memory\count_size\allocate(1U sizeof(InterpreterFrame)))	InterpreterFrame	layout.lm2	595
+other_file	interpreter.lm2	2072	same :@InterpreterFrame Interpreter\state_group_to_ref_InterpreterFrame\active(state group)	InterpreterFrame	layout.lm2	595
+other_file	interpreter.lm2	2073	caller :@InterpreterFrame state\frame	InterpreterFrame	layout.lm2	595
+other_file	interpreter.lm2	2098	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	2100	result :@StaticValue	StaticValue	layout.lm2	559
+other_file	interpreter.lm2	2158	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	2159	tests :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	2162	previous :@KernelLmx Thread\ref_lmx\current()	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	2163	outer :@KernelArena Thread\item_to_ref_KernelArena\arena(previous)	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	2166	home :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(outer), outer\chunk_size)	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	2169	asker :@KernelLmx Thread\arena_graph_limit\create(home, Graph\arena_parent_count\create(home 0 0U), (cast: (ulong) -1))	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	2170	graph :@KernelLmx Graph\arena_parent_count\create(arena 0 0U)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	2173	service :@KernelLmx Thread\arena_graph_limit\create(arena, graph, (cast: (ulong) -1))	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	2178	schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(service)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	2196	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	2201	fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(asker)	ThreadFields	layout.lm2	260
+other_file	interpreter.lm2	2206	donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	2209	request :@KernelLmx Graph\arena_parent_count\create(donor 0 2U)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	2211	letter :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	2220	reply :@KernelLmx ParserService\arena_asker_service_number\awaited(arena asker service number)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	2244	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	2245	lexical :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	2249	service :@KernelLmx Thread\ref_lmx\current()	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	2259	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	2264	asker :@KernelLmx Deliver\letter\read(letter)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	2267	message :@MessageFields Message\item_to_ref_MessageFields\fields(letter)	MessageFields	layout.lm2	257
+other_file	interpreter.lm2	2272	tests :@KernelLmx (cast: (@KernelLmx) asked[1])	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	2276	name :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	2277	value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))	StaticValue	layout.lm2	559
+other_file	interpreter.lm2	2297	donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)	KernelArena	layout.lm2	180
+other_file	interpreter.lm2	2300	reply :@KernelLmx Graph\arena_parent_count\create(donor 0 5U)	KernelLmx	layout.lm2	22
+other_file	interpreter.lm2	2301	answered :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	16	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_decl.lm2	17	body :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	19	signature_name :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	25	refused_node :@@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	68	named :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	80	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_decl.lm2	82	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	89	head :@KernelLmx L1Graph\declaration_head\of(arena cell)	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	166	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_decl.lm2	173	system :@KernelLmx Types\arena_bytes_description\get(arena text count)	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	185	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_decl.lm2	186	declared :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	189	current :@KernelLmx declared	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	200	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_decl.lm2	221	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_decl.lm2	223	name :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	240	head :@KernelLmx L1Graph\declaration_head\of(arena current)	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	251	declared :@KernelLmx L1Graph\declaration_type\record(arena current)	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	302	written_name :@KernelLmx name	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	335	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_decl.lm2	336	structure :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	357	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_decl.lm2	358	structure :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	374	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	383	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_decl.lm2	384	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	397	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_decl.lm2	398	value :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	401	name :@KernelLmx L1Headers\frame\name\of(arena value)	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	414	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_decl.lm2	415	value :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	441	params_value :@KernelLmx params_cell@	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	450	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_decl.lm2	451	value :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	454	first :@@ L1Headers\cells\nth(arena value 0U)	L1Headers	l1_headers.lm2	8
+other_file	l1_emit_decl.lm2	457	alias :@KernelLmx L1State\types\word\of(arena first)	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	463	part :@@ L1Headers\cells\nth(arena value at)	L1Headers	l1_headers.lm2	8
+other_file	l1_emit_decl.lm2	505	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_decl.lm2	506	value :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	511	vtype :@KernelLmx Records\value\type_of((cast: (@byte) value))	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	514	literal :@KernelTypeFields (cast: (@KernelTypeFields) vtype\storage)	KernelTypeFields	layout.lm2	26
+other_file	l1_emit_decl.lm2	519	target_cell :@KernelLmx (cast: (@KernelLmx) literal\target)	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	522	target :@KernelLmx (cast: (@KernelLmx) (cast: (@@) target_cell)[0])	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	525	numeric :@KernelLmx Types\item_to_ref_lmx\numeric(target)	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	537	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_decl.lm2	538	value :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	541	name :@KernelLmx L1Headers\frame\name\of(arena value)	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	544	items :@KernelLmx L1Headers\frame\fields\of(arena value)	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	583	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_decl.lm2	587	value :@KernelLmx cell@	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	595	name :@KernelLmx L1Graph\cell_name\lookup(arena cell)	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	614	group_value :@KernelLmx cell@	KernelLmx	layout.lm2	22
+other_file	l1_emit_decl.lm2	631	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_decl.lm2	692	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_decl.lm2	743	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_decl.lm2	744	elements :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	17	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_expr.lm2	18	body :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	20	refused_node :@@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	24	literal_value :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	27	jobs :@L1ExprJob 0	L1ExprJob	layout.lm2	505
+other_file	l1_emit_expr.lm2	44	c_uses :@L1CUses 0	L1CUses	layout.lm2	501
+other_file	l1_emit_expr.lm2	46	operations :@OperationList 0	OperationList	layout.lm2	616
+other_file	l1_emit_expr.lm2	110	named :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	187	list :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	202	job :@L1ExprJob (jobs + count)	L1ExprJob	layout.lm2	505
+other_file	l1_emit_expr.lm2	218	job :@L1ExprJob (jobs + top)	L1ExprJob	layout.lm2	505
+other_file	l1_emit_expr.lm2	242	list :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	243	sign :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	250	job :@L1ExprJob (jobs + (count - 1U))	L1ExprJob	layout.lm2	505
+other_file	l1_emit_expr.lm2	260	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	303	sign :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	318	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	340	job :@L1ExprJob (jobs + (count - 1U))	L1ExprJob	layout.lm2	505
+other_file	l1_emit_expr.lm2	351	named :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	354	begin_job :@L1ExprJob (jobs + (count - 1U))	L1ExprJob	layout.lm2	505
+other_file	l1_emit_expr.lm2	416	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	435	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_expr.lm2	436	list :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	453	value :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	465	value :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	533	value :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	551	value :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	554	spelling :@KernelLmx Names\arena_address\lookup(arena (cast: (@) value))	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	583	value :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	624	value :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	627	kind_type :@KernelLmx Records\value\type_of((cast: (@byte) value))	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	628	fields :@KernelTypeFields (cast: (@KernelTypeFields) kind_type\storage)	KernelTypeFields	layout.lm2	26
+other_file	l1_emit_expr.lm2	630	target :@KernelLmx kind_type	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	698	value :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	701	kind_type :@KernelLmx Records\value\type_of((cast: (@byte) value))	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	702	fields :@KernelTypeFields (cast: (@KernelTypeFields) kind_type\storage)	KernelTypeFields	layout.lm2	26
+other_file	l1_emit_expr.lm2	705	target :@KernelLmx kind_type	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	863	value_type :@KernelLmx Records\value\type_of((cast: (@byte) literal_value))	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	885	job :@L1ExprJob (jobs + (count - 1U))	L1ExprJob	layout.lm2	505
+other_file	l1_emit_expr.lm2	890	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	1021	job :@L1ExprJob (jobs + (count - 1U))	L1ExprJob	layout.lm2	505
+other_file	l1_emit_expr.lm2	1031	job :@L1ExprJob (jobs + top)	L1ExprJob	layout.lm2	505
+other_file	l1_emit_expr.lm2	1271	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	1337	under_name :@KernelLmx L1Graph\cell_name\lookup(arena under)	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	1346	list :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	1353	cell :@@ L1Graph\slot_at\address(list index)	L1Graph	l1_graph.lm2	9
+other_file	l1_emit_expr.lm2	1354	name :@KernelLmx L1Graph\cell_name\lookup(arena cell)	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	1361	list :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	1367	cell :@@ L1Graph\slot_at\address(list index)	L1Graph	l1_graph.lm2	9
+other_file	l1_emit_expr.lm2	1368	value :@KernelLmx cell@	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	1376	list :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	1413	argument :@KernelLmx L1Graph\cell_name\lookup(arena slot)	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	1427	list :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	1431	call_cell :@@ L1Graph\slot_at\address(list call)	L1Graph	l1_graph.lm2	9
+other_file	l1_emit_expr.lm2	1432	call_value :@KernelLmx call_cell@	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	1433	child_slot :@@ L1Graph\slot_at\address(call_value 0U)	L1Graph	l1_graph.lm2	9
+other_file	l1_emit_expr.lm2	1434	child_name :@KernelLmx L1Graph\cell_name\lookup(arena child_slot)	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	1462	value :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	1468	child_slot :@@ L1Graph\slot_at\address(value 0U)	L1Graph	l1_graph.lm2	9
+other_file	l1_emit_expr.lm2	1469	child_name :@KernelLmx L1Graph\cell_name\lookup(arena child_slot)	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	1485	child_slot :@@ L1Graph\slot_at\address(value 0U)	L1Graph	l1_graph.lm2	9
+other_file	l1_emit_expr.lm2	1521	list :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_expr.lm2	1524	current :@KernelLmx list	KernelLmx	layout.lm2	22
+other_file	l1_emit_fn.lm2	11	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_fn.lm2	15	refused_node :@@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	l1_emit_fn.lm2	26	unit_body :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	l1_emit_fn.lm2	27	operations :@OperationList 0	OperationList	layout.lm2	616
+other_file	l1_emit_fn.lm2	30	c_uses :@L1CUses 0	L1CUses	layout.lm2	501
+other_file	l1_emit_fn.lm2	59	named :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_fn.lm2	75	node :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_fn.lm2	177	unit :@L1FnUnitFields	L1FnUnitFields	layout.lm2	524
+other_file	l1_emit_fn.lm2	183	node :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_fn.lm2	193	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_fn.lm2	230	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_fn.lm2	273	interned :@KernelLmx Names\arena_bytes_count\intern(arena c_text Memory\text\measure(c_text))	KernelLmx	layout.lm2	22
+other_file	l1_emit_fn.lm2	283	fnode :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_fn.lm2	289	every_group :@KernelLmx fnode\parent	KernelLmx	layout.lm2	22
+other_file	l1_emit_fn.lm2	292	every_module :@KernelLmx every_group\parent	KernelLmx	layout.lm2	22
+other_file	l1_emit_fn.lm2	299	fnode :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_fn.lm2	302	group :@KernelLmx fnode\parent	KernelLmx	layout.lm2	22
+other_file	l1_emit_fn.lm2	305	group_name :@KernelLmx in_parent\name(group)	KernelLmx	layout.lm2	22
+other_file	l1_emit_fn.lm2	312	holder :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_fn.lm2	315	container :@KernelLmx holder\parent	KernelLmx	layout.lm2	22
+other_file	l1_emit_fn.lm2	329	unit :@L1FnUnitFields	L1FnUnitFields	layout.lm2	524
+other_file	l1_emit_fn.lm2	330	value :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_fn.lm2	339	unit :@L1FnUnitFields	L1FnUnitFields	layout.lm2	524
+other_file	l1_emit_fn.lm2	340	fnode :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_fn.lm2	364	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_fn.lm2	368	value :@KernelLmx cell@	KernelLmx	layout.lm2	22
+other_file	l1_emit_fn.lm2	383	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_fn.lm2	389	value :@KernelLmx cell@	KernelLmx	layout.lm2	22
+other_file	l1_emit_fn.lm2	410	unit :@L1FnUnitFields (cast: (@L1FnUnitFields) Memory\count_size\allocate(1U sizeof(L1FnUnitFields)))	L1FnUnitFields	layout.lm2	524
+other_file	l1_emit_fn.lm2	424	twins :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	l1_emit_fn.lm2	602	twins :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_fn.lm2	603	fnode :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_fn.lm2	621	holder :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_fn.lm2	622	wanted :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_fn.lm2	641	unit :@L1FnUnitFields	L1FnUnitFields	layout.lm2	524
+other_file	l1_emit_fn.lm2	665	unit :@L1FnUnitFields	L1FnUnitFields	layout.lm2	524
+other_file	l1_emit_fn.lm2	674	unit :@L1FnUnitFields	L1FnUnitFields	layout.lm2	524
+other_file	l1_emit_fn.lm2	675	value :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_fn.lm2	696	unit :@L1FnUnitFields	L1FnUnitFields	layout.lm2	524
+other_file	l1_emit_fn.lm2	704	unit :@L1FnUnitFields	L1FnUnitFields	layout.lm2	524
+other_file	l1_emit_fn.lm2	710	node :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_header.lm2	13	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_header.lm2	14	unit :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_header.lm2	19	refused_node :@@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	l1_emit_header.lm2	20	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_header.lm2	53	named :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_header.lm2	144	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_header.lm2	148	fields :@KernelLmx L1Headers\frame\fields\of(arena value)	KernelLmx	layout.lm2	22
+other_file	l1_emit_header.lm2	152	item :@@ L1Headers\cells\nth(arena fields at)	L1Headers	l1_headers.lm2	8
+other_file	l1_emit_header.lm2	161	params_cell :@@ L1Headers\cells\nth(arena value 1U)	L1Headers	l1_headers.lm2	8
+other_file	l1_emit_header.lm2	162	params :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	l1_emit_header.lm2	174	ret_cell :@@ L1Headers\cells\nth(arena value 2U)	L1Headers	l1_headers.lm2	8
+other_file	l1_emit_header.lm2	194	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_header.lm2	200	value :@KernelLmx cell@	KernelLmx	layout.lm2	22
+other_file	l1_emit_header.lm2	213	item :@@ L1Headers\top\nth(arena unit 0U)	L1Headers	l1_headers.lm2	8
+other_file	l1_emit_header.lm2	246	item :@@ L1Headers\top\nth(arena unit 0U)	L1Headers	l1_headers.lm2	8
+other_file	l1_emit_header.lm2	300	item :@@ L1Headers\top\nth(arena unit 0U)	L1Headers	l1_headers.lm2	8
+other_file	l1_emit_header.lm2	315	item :@@ L1Headers\top\nth(arena unit 0U)	L1Headers	l1_headers.lm2	8
+other_file	l1_emit_header.lm2	330	item :@@ L1Headers\top\nth(arena unit 0U)	L1Headers	l1_headers.lm2	8
+other_file	l1_emit_header.lm2	391	probe :@@ L1Headers\top\nth(arena unit 0U)	L1Headers	l1_headers.lm2	8
+other_file	l1_emit_header.lm2	409	item :@@ L1Headers\top\nth(arena unit 0U)	L1Headers	l1_headers.lm2	8
+other_file	l1_emit_stmt.lm2	12	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_stmt.lm2	13	list :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	19	refused_node :@@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	26	frames :@L1StmtFrame 0	L1StmtFrame	layout.lm2	531
+other_file	l1_emit_stmt.lm2	31	c_uses :@L1CUses 0	L1CUses	layout.lm2	501
+other_file	l1_emit_stmt.lm2	32	callee_root :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	34	operations :@OperationList 0	OperationList	layout.lm2	616
+other_file	l1_emit_stmt.lm2	37	control_names :@@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	92	named :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	162	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	173	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	191	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	204	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	218	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	226	first_name :@KernelLmx L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(name 0U))	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	229	last_name :@KernelLmx L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(name count - 1U))	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	236	source :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	251	source :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	274	source :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	345	source :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	393	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	402	source :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	417	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	433	source :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	437	cell :@@ L1Graph\slot_at\address(source index)	L1Graph	l1_graph.lm2	9
+other_file	l1_emit_stmt.lm2	525	source :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	580	value :@KernelLmx cell@	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	593	args :@KernelLmx cell@	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	596	target_cell :@@ L1Graph\slot_at\address(args 0U)	L1Graph	l1_graph.lm2	9
+other_file	l1_emit_stmt.lm2	597	target :@KernelLmx L1Graph\cell_name\lookup(arena target_cell)	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	620	source :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	622	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	635	target :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	695	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_emit_stmt.lm2	704	kind :@KernelLmx Records\value\type_of((cast: (@byte) value))	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	707	fields :@KernelTypeFields (cast: (@KernelTypeFields) kind\storage)	KernelTypeFields	layout.lm2	26
+other_file	l1_emit_stmt.lm2	713	source :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	822	source :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	838	fresh :@L1StmtFrame (frames + depth)	L1StmtFrame	layout.lm2	531
+other_file	l1_emit_stmt.lm2	850	source :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_emit_stmt.lm2	933	source :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	15	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_graph.lm2	19	signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @signs_count)	ExpressionSign	layout.lm2	609
+other_file	l1_graph.lm2	25	list :@OperationList	OperationList	layout.lm2	616
+other_file	l1_graph.lm2	33	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_graph.lm2	34	list :@OperationList	OperationList	layout.lm2	616
+other_file	l1_graph.lm2	40	node :@KernelLmx cell@	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	41	name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) node))	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	65	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_graph.lm2	74	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_graph.lm2	81	refusal :@P0Document 0	P0Document	layout.lm2	111
+other_file	l1_graph.lm2	82	graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena bytes count @refusal)	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	88	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_graph.lm2	91	refusal :@@P0Document	P0Document	layout.lm2	111
+other_file	l1_graph.lm2	105	document :@P0Document Reader\arena_source_count\read(arena bytes count)	P0Document	layout.lm2	111
+other_file	l1_graph.lm2	111	graph :@KernelLmx document\root	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	118	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_graph.lm2	119	text :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	133	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_graph.lm2	144	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_graph.lm2	150	name :@KernelLmx L1Graph\cell_name\lookup(arena cell)	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	159	structure :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	167	structure :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	176	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_graph.lm2	177	structure :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	188	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_graph.lm2	189	structure :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	205	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_graph.lm2	206	head :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	218	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_graph.lm2	219	head :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	231	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_graph.lm2	247	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_graph.lm2	253	declared :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	254	head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena cell @declared)	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	262	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_graph.lm2	263	head :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	296	whole :@KernelLmx Names\arena_bytes_count\intern(arena marked levels)	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	303	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_graph.lm2	318	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_graph.lm2	335	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_graph.lm2	347	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_graph.lm2	361	value :@KernelLmx cell@	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	375	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_graph.lm2	376	type :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	380	current :@KernelLmx type	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	391	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_graph.lm2	392	type :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	395	current :@KernelLmx type	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	407	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_graph.lm2	443	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_graph.lm2	449	first_name :@KernelLmx L1Graph\cell_name\lookup(arena cell)	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	482	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_graph.lm2	502	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_graph.lm2	503	code :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	504	list :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	506	name :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	563	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_graph.lm2	574	a :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	575	b :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	586	code :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_graph.lm2	587	list :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	11	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	12	head :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	30	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	31	structure :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	39	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	40	structure :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	65	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	66	structure :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	86	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	87	unit :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	100	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	101	registry :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	119	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	120	body :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	130	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	131	body :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	137	value :@KernelLmx second@	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	146	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	147	body :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	160	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	161	declarations :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	185	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	195	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	196	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	204	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	205	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	210	name :@KernelLmx Names\arena_bytes_count\intern(arena text count)	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	215	item :@KernelLmx (cast: (@KernelLmx) heads[2])	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	227	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	228	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	231	kind :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	256	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	257	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	272	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	278	canonical :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) name\storage) length(name))	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	281	item :@KernelLmx (cast: (@KernelLmx) heads[3])	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	291	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	312	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	339	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	340	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	343	root :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	362	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	363	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	368	name :@KernelLmx Names\arena_bytes_count\intern(arena path count)	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	373	item :@KernelLmx (cast: (@KernelLmx) heads[4])	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	387	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	391	value :@KernelLmx cell@	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	400	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	401	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	414	spelled :@KernelLmx L1Headers\spell\head(arena at)	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	421	spec :@KernelLmx L1Headers\types\kind_of\get(arena state (cast: (@char) spelled\storage) length(spelled))	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	428	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	429	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	433	word :@KernelLmx L1State\types\word\of(arena cell)	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	446	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	447	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	453	value :@KernelLmx cell@	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	456	head :@KernelLmx L1Graph\cell_name\lookup(arena cell)	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	464	bodies :@@KernelLmx (cast: (@@KernelLmx) Memory\count_size\allocate(room sizeof(@)))	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	467	result :@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	507	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	511	fields :@KernelLmx L1Headers\frame\fields\of(arena body)	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	525	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	532	params :@KernelLmx params_cell@	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	552	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	553	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	644	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	645	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	660	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	661	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	688	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	705	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	740	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	741	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_headers.lm2	773	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	913	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_headers.lm2	960	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_path.lm2	9	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_path.lm2	15	refused_node :@@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	l1_path.lm2	34	named :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_path.lm2	46	holder :@KernelLmx structure	KernelLmx	layout.lm2	22
+other_file	l1_receivers.lm2	12	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_receivers.lm2	15	refused_node :@@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	l1_receivers.lm2	42	named :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_receivers.lm2	105	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_receivers.lm2	106	structure :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_receivers.lm2	124	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_receivers.lm2	125	structure :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_receivers.lm2	138	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_receivers.lm2	141	path :@KernelLmx first\of(arena holder)	KernelLmx	layout.lm2	22
+other_file	l1_receivers.lm2	157	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_receivers.lm2	166	word :@KernelLmx L1State\types\word\of(arena child)	KernelLmx	layout.lm2	22
+other_file	l1_receivers.lm2	169	system :@KernelLmx Types\arena_bytes_description\get(arena (cast: (@char) word\storage) length(word))	KernelLmx	layout.lm2	22
+other_file	l1_receivers.lm2	177	numeric :@KernelLmx Types\item_to_ref_lmx\numeric(system)	KernelLmx	layout.lm2	22
+other_file	l1_receivers.lm2	231	registry :@KernelLmx L1Headers\arena_unit\tls(arena unit)	KernelLmx	layout.lm2	22
+other_file	l1_receivers.lm2	261	registry :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_state.lm2	11	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_state.lm2	23	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_state.lm2	24	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_state.lm2	34	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_state.lm2	35	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_state.lm2	54	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_state.lm2	58	value :@KernelLmx cell@	KernelLmx	layout.lm2	22
+other_file	l1_state.lm2	69	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_state.lm2	79	value :@KernelLmx cell@	KernelLmx	layout.lm2	22
+other_file	l1_state.lm2	82	spelled :@KernelLmx L1State\types\word\of(arena cell)	KernelLmx	layout.lm2	22
+other_file	l1_state.lm2	87	head :@KernelLmx L1Graph\cell_name\lookup(arena cell)	KernelLmx	layout.lm2	22
+other_file	l1_state.lm2	100	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_state.lm2	110	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_state.lm2	111	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_state.lm2	135	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_state.lm2	136	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_state.lm2	144	name :@KernelLmx Names\arena_bytes_count\intern(arena path count)	KernelLmx	layout.lm2	22
+other_file	l1_state.lm2	149	item :@KernelLmx (cast: (@KernelLmx) heads[list])	KernelLmx	layout.lm2	22
+other_file	l1_state.lm2	159	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_state.lm2	165	top :@KernelLmx (cast: (@KernelLmx) heads[0])	KernelLmx	layout.lm2	22
+other_file	l1_state.lm2	174	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_state.lm2	188	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_state.lm2	216	name :@KernelLmx Names\arena_bytes_count\intern(arena joined total)	KernelLmx	layout.lm2	22
+other_file	l1_state.lm2	227	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_state.lm2	228	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_state.lm2	233	name :@KernelLmx Names\arena_bytes_count\intern(arena path count)	KernelLmx	layout.lm2	22
+other_file	l1_state.lm2	237	item :@KernelLmx (cast: (@KernelLmx) heads[5])	KernelLmx	layout.lm2	22
+other_file	l1_state.lm2	246	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_state.lm2	247	state :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_state.lm2	250	target :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_state.lm2	271	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_state.lm2	272	structure :@KernelLmx	KernelLmx	layout.lm2	22
+other_file	l1_state.lm2	296	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_unit.lm2	11	arena :@KernelArena	KernelArena	layout.lm2	180
+other_file	l1_unit.lm2	15	refused_node :@@KernelLmx 0	KernelLmx	layout.lm2	22
+other_file	l1_unit.lm2	17	operations :@OperationList 0	OperationList	layout.lm2	616
+other_file	l1_unit.lm2	33	tls_registry :@KernelLmx L1Headers\arena_unit\tls(arena declarations)	KernelLmx	layout.lm2	22
+other_file	unit.lm2	258	module :@@ Walk\arena_rooted_to_ref_ref\group_at(arena root 0U)	Walk	walk.lm2	10

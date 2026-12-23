@@ -1,0 +1,22 @@
+include: "<stddef.h>"
+
+# e112: example 112 (LMX_semantics.en.md:2366)
+Original:
+    x :int 5
+    y :int 8
+
+Copied:
+    copy(@Original)
+
+E112:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        if: Copied\x != 5
+            Platform\text_code\line("e112 copied x, 5" (cast: (int) (Copied\x)))
+            differs := 1
+        if: Copied\y != 8
+            Platform\text_code\line("e112 copied y, 8" (cast: (int) (Copied\y)))
+            differs := 1
+        return: differs

@@ -1,0 +1,23 @@
+include: "<stddef.h>"
+
+# p_e115_alone: example 115 (LMX_semantics.en.md:2782)
+Library:
+    const: limit :int 10
+    counter :int 0
+    Settings:
+        width :int 2
+
+Other:
+    Tool:
+        value :int 3
+
+Use:
+    import: @Library @Other
+
+P_E115_ALONE:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        differs := 0
+        return: differs

@@ -1,0 +1,37 @@
+include: "<stddef.h>"
+
+# e092: example 92 (LMX_semantics.en.md:1305)
+Item:
+    length :size_t 5
+
+reserve_query:
+    arena :int
+    item :@Item
+    return: @size_t
+    find:
+        return: 0
+
+Holder:
+    return: int
+    m:
+        arena :int 0
+        item :@Item @Item
+        cell :size_t 0
+        result :@size_t @cell
+        place :@size_t reserve_query\find(arena item)
+        if: place = 0
+            result@ := item\length
+        else:
+            result@ := place@
+        return: 0
+
+E092:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        code :int Holder\m()
+        if: code != 0
+            Platform\text_code\line("e092 return, book 0" (cast: (int) (code)))
+            differs := 1
+        return: differs

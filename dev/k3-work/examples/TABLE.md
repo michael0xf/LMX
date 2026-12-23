@@ -1,7 +1,7 @@
 # Примеры автора как исполняемые программы
 
 examples, 23 декабря 2026. Порция 1: 23 строки (24 блока; 93 и 94 — одна программа), блоки `LMX_semantics.en.md`, для которых
-книга называет значение или отказ. Порция 2: 20 блоков семантики от 64 до 90. Разобрано 44 блока из 124.
+книга называет значение или отказ. Порция 2: 20 блоков семантики от 64 до 90. Порция 3: остальные 17 блоков семантики (92–122). Разобран 61 блок из 124: вся семантика.
 
 Номер блока — порядковый номер блока ```` ```lmx ```` по обеим книгам (сначала грамматика, потом семантика), как читает
 `tests/doc_examples.lm2`. Строка — первая строка текста блока. «Целая» — в блоке есть и объявления, и вызов; «фрагмент» — одни
@@ -98,7 +98,40 @@ Mac M1, инструмент агента `mac` `~/.local/opt/lmx-mac-tool` (BAS
 | 89, :1199 | 7.7.1 An iterator | фрагмент | «demo returns 12, with four next calls, three body executions and final position 3» | `e089` → 15 `dereference total` в `numbers\demo` |
 | 90, :1244 | 7.7.1 (вместо позиционной записи в 89) | фрагмент | «The named equivalent supplies the same two arguments» | `e090` → 15 `dereference total` |
 
-## Отказы по словам (обе порции): порядок для Sonnet
+## Порция 3: блоки 92–122 семантики
+
+Тот же инструмент (BASE `9cea97ad8`).
+
+| исход | строк | блоки |
+|---|---|---|
+| названное книгой значение совпало | 1 | 92 |
+| книга значения не называет; переводится | 2 | 95, 97 |
+| объявления переводятся, обращение к ним отказано | 4 | 106, 112, 114, 115 |
+| отказ переводчика | 8 | 98, 101, 102, 103, 104, 105, 107, 116 |
+| **принято то, что книга отвергает** | 1 | 122 |
+| программы нет | 1 | 108 |
+
+| блок, строка | раздел | вид | что говорит книга | программа → исход |
+|---|---|---|---|---|
+| 92, :1305 | 8.2 Block levels, return and end | фрагмент тела метода | «When `place = 0`, `result@` receives the length of the item»; «Both branches reach the same `return: 0`» | `p_e092_checked` → значение (имена фрагмента объявлены в программе; ветвь `place = 0`) |
+| 95, :1461 | 9.1.5 Analytical checking: `test` | фрагмент | «A stored `test:` form remains data» (значения нет) | `e095` переводится |
+| 97, :1681 | 10.3.1 Sharing a failure description | фрагмент | «A consumer writes `throws: copy(@SharedFailures)`» (значения нет) | `e097` переводится |
+| 98, :1726 | 10.3.3 Shared DATA and calls to handlers | фрагмент | «Each zero-valued call reaches its block's RetryGreeting handler» | `e098` → 15 `call_method catch` |
+| 101, :1927 | 12.1.2 Axis requirements | четыре отдельных примера | «These separate examples have the same ordered payload» | `e101`, `p_e101_alone` (одно объявление `:[][3]int`) → 15 `array_element 0` |
+| 102, :2035 | 12.1.5 Indexing and addresses | фрагмент | «This replaces the address stored in destination slot 0» | `e102` → 15 `square 0` |
+| 103, :2064 | 12.1.6 Inspecting a type | фрагмент | «Both queried descriptions are the same `[]int` type» | `e103` → 15 `call_method type` |
+| 104, :2082 | 12.2 The shared description of a type | фрагмент | «`savedType`, `typeInfo`, and `currentTypeInfo` refer to the same immutable type description» | `e104` → 15 `call_method type` |
+| 105, :2105 | 13.1 Following a path | фрагмент (объявления — блок 58) | «A computed slot receives the current path Structure as its selection context» (255 — мой вывод из блока 58) | `e105` → 15 `path_noname light` |
+| 106, :2126 | `case` branches | фрагмент | «`choose` considers only `case` branches in order» (значения нет) | `p_e106_alone` переводится; `e106` (`math\double\sqrt(4.0)` — мой вызов) → 15 `path_level double` |
+| 107, :2143 | `case` branches | фрагмент | «`choose` returns a pointer for the next transition» (значения нет) | `e107` → 15 `call_method type` |
+| 108, :2153 | `case` branches | один вызов без объявлений | «`dispatch` selects a variant using the supplied data, invokes it and returns the call result» (значения нет) | программы нет: `methods`, `code`, `args` в книге не объявлены |
+| 112, :2366 | 14.3.1 Shallow copying | фрагмент | «Copied receives new slots that initially hold Original's addresses» (5 и 8 — мой вывод) | `p_e112_alone` переводится; `e112` (читает `Copied\x`) → 15 `path_level x` |
+| 114, :2407 | 14.3.2 A merge's model and result order | фрагмент (с `Original` из 112) | «This replaces the model's y within one composition» (9 и 5 — мой вывод) | `e114` → 15 `path_level x` |
+| 115, :2782 | 15.3.2 `import` | фрагмент | «Use exposes `limit`, `Settings`, and `Tool`» (15 = 10+2+3 — мой вывод) | `p_e115_alone` переводится; `e115` (метод в `Use` читает `limit`) → 15 `name limit` |
+| 116, :2804 | 15.3.2 | фрагмент | «The three imported root names are `PrioritiesTemplate`, `PrioritySignature`, and `Priorities`» (значения нет) | `e116` → 15 `name Priorities` |
+| 122, :3637 | 17.3.7 Declaration scope | фрагмент | «ordinary int admission rejects consumption when initializing seen»; «`missing :int 9` permits the use» | `r122` → **переводится и исполняется** (должен быть отказ); `p_e122_given` переводится и исполняется |
+
+## Отказы по словам (порции 1–3): порядок для Sonnet
 
 Число — сколько блоков книги первым отказом получают эти слова. Слово после `group_of_many` и `dereference` — это, по всему
 судя, не имя отказанного, а соседняя лексема (`dereference 0`, `group_of_many 3`).
@@ -108,18 +141,26 @@ Mac M1, инструмент агента `mac` `~/.local/opt/lmx-mac-tool` (BAS
 | `dereference …` | 4 | 89, 90, 91, 123 | чтение или запись поля с ведущей `\` в вызываемом методе: `return: \reads`, `\position := 0` |
 | `call_result …` | 4 | 69, 70, 71, 74 | вызов метода с `return: T`, хоть и без приёма результата: `Identity\identity(5)` |
 | `group_of_many …` | 3 | 99, 109, 110 | `(b a) := (a b)`; `return: (a a)`; в 109 — группа `S :@ (…)` (с одним полем тот же кусок даёт `declaration field`) |
+| `call_method type` | 3 | 103, 104, 107 | `t :lmx type(x)` |
+| `path_level …` | 4 | 67, 106, 112, 114 | чтение поля по пути сквозь группу `int:` или сквозь `copy`: `Object\\int\\count`, `C\\x` при `C: copy(@O)`; в 106 — мой вызов `math\\double\\sqrt` |
+| `array_element …` | 1 | 101 | `values :[][3]int [1 2 3 4 5 6]` в методе |
+| `square …` | 1 | 102 | `m :[2][3]int`, затем `m[1][0]` |
+| `call_method catch` | 1 | 98 | `catch:` |
+| `path_noname light` | 1 | 105 | `light\\(choose(type(pixel)))\\white()` |
 | `call_method throws` | 3 | 77, 78, 96 | строка `throws: E` в вызываемом методе (ещё 99 после `group_of_many`) |
 | `sign` | 3 | 82, 84, 88 | два объявления `имя :: …` в корне файла; одно переводится |
-| `name …` | 2 | 86, 111 | `A := B` для двух объявленных Structure; `d :@T @P` для Structure `P` (`priorities_data :@PrioritiesTemplate @Priorities`) |
+| `name …` | 4 | 86, 111, 115, 116 | `A := B` для двух объявленных Structure; `d :@T @P` для Structure `P`; имя, пришедшее по `import:` |
 | 11 «the TYPE of the place names nothing …» | 2 | 85, 87 | `S :: (int: a b; return: int)`, затем `p :@S` |
 | `context_chain …` | 2 | 120, 121 | вызов `Context\Worker\work()`, `Library\Reader\fromCaller()`; свой `context:` со своим значением переводится |
 | «a pointer place takes a target of its Model's own layout» | 1 | 93 | `v :@M @S`, где `S` — другая Structure, даже с тем же одним полем `x :int` |
-| `path_level int` | 1 | 67 | чтение `Object\int\count` |
 | `call_method linear` | 1 | 76 | `linear(2 + 3 * 4)` |
 | `operand_field read`, «an input of the group has no TYPE text» | 1 | 79 | два `x :int` в DATA, метод читает `(1)x`, вызов `read(5, 8)` |
 | `frame_nogroup Step`, `call_method call` | 1 | 80 | `Step\add()`, когда `Step` вложен в класс программы (в корне файла проходит); `call(@(Step\add))` |
 | `call_method copy` | 1 | 113 | `copied :@ (copy(@SharedValue))` |
 | `call_method required` | 1 | 124 | строка `required: a` в вызываемом методе |
+
+**Молчаливо неверное (перевод 0, прогон 0):** 122 — `int: missing seen := missing` в вызываемом методе исполняется, `seen`
+печатается мусором (79403472; внутри `if:` книги — 1). То же `a :int`, затем `b :int a`.
 
 **Неверный C (перевод exit 0):** 119 — вход `context: x :int`, метод объявлен `(void)`, вызов передаёт `x`; 72 — чтение
 `Holder\model\a` из другого метода при `model :@Model @Model`: «'Holder' undeclared».

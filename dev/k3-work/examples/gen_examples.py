@@ -327,4 +327,57 @@ program("e090", [89, 90], "\n".join(lines[:at]) + "\n{e90|2}\n" + "\n".join(line
 # 072: the example alone; e072 adds a read of Holder\\model\\a from the check, and the C of that read does not compile
 program("p_e072_alone", [72], "{e72}\n\n" + check("p_e072_alone", "        differs := 0\n"))
 
+# ---- the third portion: the rest of LMX_semantics.en.md (92-122)
+# 092 is the inside of a method: the names it uses (reserve_query, arena, item, result) are given here
+program("e092", [92], "Item:\n    length :size_t 5\n\nreserve_query:\n    arena :int\n    item :@Item\n    return: @size_t\n"
+        "    find:\n        return: 0\n\nHolder:\n    return: int\n    m:\n        arena :int 0\n        item :@Item @Item\n        cell :size_t 0\n"
+        "        result :@size_t @cell\n{e92|2}\n\n" + check("e092",
+        "        code :int Holder\\m()\n        CHECK[code][0][e092 return, book 0]\n"))
+# the value the book names for 092 is read before the example's own last line
+text = (here / "programs" / "e092.lm2").read_text(encoding="utf-8")
+assert block(92).split("\n")[-1] == "return: 0" and "place@\n        return: 0\n" in text
+text = text.replace("place@\n        return: 0\n", "place@\n        if: cell != 5\n            return: 1\n        return: 0\n", 1)
+(here / "programs" / "p_e092_checked.lm2").write_text(text.replace("E092", "P_E092_CHECKED").replace("# e092:",
+    "# p_e092_checked (the cell result points to is read before `return: 0`):"), encoding="utf-8")
+program("e095", [95], "checkIncrement:\n    return: int\n    run:\n        return: 1\n\nHolder:\n    op :int 1\n{e95|1}\n\n"
+        + check("e095", "        differs := 0\n"))
+program("e097", [97], "{e97}\n\n" + check("e097", "        differs := 0\n"))
+lines = block(98).split("\n")
+assert lines[-1].strip() == "observed :int badValue"
+program("e098", [98], "{e98}\n\n" + check("e098", "        Hello\\run()\n"))
+lines = block(101).split("\n")
+assert len(lines) == 5
+program("e101", [101], "A:\n    return: int\n    m:\n        " + lines[0] + "\n        return: values[1][0]\n"
+        "B:\n    return: int\n    m:\n        " + lines[1] + "\n        return: values[1][0]\n"
+        "C:\n    return: int\n    m:\n        " + lines[2] + "\n        return: values[1][0]\n"
+        "D:\n    return: int\n    m:\n        " + lines[3] + "\n        " + lines[4] + "\n        return: values[1][0]\n\n"
+        + check("e101", "".join(f"        {v} :int {n}\\m()\n        CHECK[{v}][4][e101 {n} row 1 column 0, 4]\n"
+                                for v, n in (("a", "A"), ("b", "B"), ("c", "C"), ("d", "D")))))
+program("e102", [102], "myStruct:\n    a :int 1\ntemplates:\n    b :int 2\n\nHolder:\n    return: int\n    m:\n{e102|2}\n"
+        "        return: 0\n\n" + check("e102", "        Holder\\m()\n"))
+program("e103", [103], check("e103", "{e103|2}\n        CHECK[shortType != longerType][0][e103 one description, book]\n"))
+program("e104", [104], check("e104", "{e104|2}\n"))
+program("e105", [58, 105], "{e58}\n\n" + check("e105",
+        "        got :int light\\(choose(type(pixel)))\\white()\n        CHECK[got][255][e105 int branch, 255]\n"))
+program("e106", [106], "{e106}\n\n" + check("e106",
+        "        got :double math\\double\\sqrt(4.0)\n        CHECK[got][2.0][e106 sqrt of 4]\n"))
+program("e107", [106, 107], "{e106}\n\n" + check("e107", "        x :double 4.0\n{e107|2}\n"))
+program("e112", [112], "{e112}\n\n" + check("e112",
+        "        CHECK[Copied\\x][5][e112 copied x, 5]\n        CHECK[Copied\\y][8][e112 copied y, 8]\n"))
+program("e114", [112, 114], "{e112}\n{e114}\n\n" + check("e114",
+        "        CHECK[Combined\\x][5][e114 x of the model, 5]\n        CHECK[Combined\\y][9][e114 y replaced, 9]\n"))
+program("e115", [115], "{e115}\n    return: int\n    get:\n        return: limit + Settings\\width + Tool\\value\n\n"
+        + check("e115", "        got :int Use\\get()\n        CHECK[got][15][e115 limit width value, 10 2 3]\n"))
+program("p_e101_alone", [101], "A:\n    return: int\n    m:\n        " + block(101).split("\n")[0] + "\n        return: 0\n\n"
+        + check("p_e101_alone", "        A\\m()\n"))
+program("p_e106_alone", [106], "{e106}\n\n" + check("p_e106_alone", "        differs := 0\n"))
+program("p_e112_alone", [112], "{e112}\n\n" + check("p_e112_alone", "        differs := 0\n"))
+program("p_e115_alone", [115], "{e115}\n\n" + check("p_e115_alone", "        differs := 0\n"))
+program("e116", [116], "{e116}\n\n" + check("e116", "        differs := 0\n"))
+program("r122", [122], "{e122}\n\n" + check("r122", "        Worker\\work()\n"))
+# :3644 "`missing :int 9` permits the use and leaves outer x at 5": written in Worker's DATA
+lines = block(122).split("\n")
+program("p_e122_given", [122], "\n".join(lines[:1]) + "\n    missing :int 9\n" + "\n".join(lines[1:]) + "\n\n"
+        + check("p_e122_given", "        Worker\\work()\n"))
+
 print(len(list((here / "programs").glob("*.lm2"))), "programs")

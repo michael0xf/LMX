@@ -1,0 +1,26 @@
+include: "<stddef.h>"
+
+# e107: example 106 (LMX_semantics.en.md:2126); example 107 (LMX_semantics.en.md:2143)
+math:
+    case:
+        double:
+            x :double
+            return: double
+            sqrt:
+                return: c.sqrt(x)
+        float:
+            x :float
+            return: float
+            sqrt:
+                return: c.sqrtf(x)
+
+E107:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        x :double 4.0
+        T :lmx type(x)
+        math\(choose(T))\sqrt(x)
+        math\(choose(type(x)))\sqrt(x)
+        return: differs

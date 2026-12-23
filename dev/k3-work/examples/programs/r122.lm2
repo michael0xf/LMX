@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+# r122: example 122 (LMX_semantics.en.md:3637)
+Worker:
+    work:
+        x :int 5
+        if: x = 5
+            int: missing seen := missing
+
+R122:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        Worker\work()
+        return: differs

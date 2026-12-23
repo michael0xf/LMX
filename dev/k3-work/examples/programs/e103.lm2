@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# e103: example 103 (LMX_semantics.en.md:2064)
+E103:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        []int: short := [1 2], longer := [1 2 3]
+        lmx: shortType := type(short), longerType := type(longer)
+        if: shortType != longerType != 0
+            Platform\text_code\line("e103 one description, book" (cast: (int) (shortType != longerType)))
+            differs := 1
+        return: differs

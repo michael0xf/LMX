@@ -7,7 +7,7 @@
 --jobs is how many processes the run keeps busy at once (its own `--jobs N`; 1 for the generations and for a single case),
 --minutes how long it takes, about. A run starts when the jobs of all runs together stay within the cores of the machine and
 its memory (--mib, else 220 MiB for a job) fits into what is free, with a reserve. The order is that of arrival; a run of at
-most 5 minutes may go before a longer one that does not fit yet. The exit is that of the command. A run that dies gives its
+most 5 minutes may go before a longer one that does not fit yet. More than half of the machine's memory for one run is refused. The exit is that of the command. A run that dies gives its
 window back by itself: each one holds a lock on its own ticket, and the system lets go of it. Nobody writes START or DONE.
 """
 import argparse
@@ -24,6 +24,8 @@ import time
 PLACE = Path(os.environ.get("LMX_WINDOW_DIR") or Path.home() / ".cache" / "lmx-window")
 CORES = int(os.environ.get("LMX_WINDOW_JOBS") or os.cpu_count() or 4)
 JOB_MIB, RESERVE_MIB, SHORT_MINUTES, PAUSE = 220, 512, 5, 2.0
+# the most one run can ask for: half of the machine's memory, since the system and the sessions hold the rest. More would never fit
+MOST_MIB = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") // (1024 * 1024) // 2
 
 
 def free_mib():
@@ -88,7 +90,8 @@ def write(path, record):
 def why_not(own, mine, all_tickets):
     """The reason the run may not start now, or None."""
     running = [r for p, r in all_tickets if r["state"] == "running"]
-    before = [r for p, r in all_tickets if r["state"] == "waiting" and p < own]
+    # one that asks for more than can ever be free holds nobody up
+    before = [r for p, r in all_tickets if r["state"] == "waiting" and p < own and r["mib"] <= MOST_MIB]
     if before and mine["minutes"] > SHORT_MINUTES:
         return "before it waits: " + before[0]["name"]
     busy = sum(r["jobs"] for r in running)
@@ -107,6 +110,8 @@ def run(args):
     if not command:
         sys.exit("no command after --")
     jobs = min(args.jobs, CORES)
+    if (args.mib or 0) > MOST_MIB:
+        sys.exit(f"window: --mib {args.mib} is more than one run can have here ({MOST_MIB} MiB); give the peak the run really has, the log says it")
     record = {"name": args.name, "jobs": jobs, "minutes": args.minutes, "mib": args.mib or jobs * JOB_MIB,
               "pid": os.getpid(), "state": "waiting", "asked": time.time()}
     with Desk():

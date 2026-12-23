@@ -1,4 +1,4 @@
-# `a := b` for Arrays does what initialization does (texts, 23 December 2026; for fable_pc to judge)
+# `a := b` for Arrays does what initialization does (texts, 23 December 2026; judged by fable_pc)
 
 Read: html/LMX_semantics.en.md 11.3, 12.1.1-12.1.4; html/LMX_grammar.en.md 5.4; html/LMX_semantics_guide.en.md 6.2;
 LMX_blog/2026-12-23-array-lengths-of-receiver-and-source.md. Nothing run. What is marked D is a conclusion of mine.
@@ -32,11 +32,11 @@ LMX_blog/2026-12-23-array-lengths-of-receiver-and-source.md. Nothing run. What i
 | `[][]int` | rows `1 2 3; 4 5 6` | takes them: the rows are rectangular, laid flat | an Array has no written rows: takes a `[2][3]int`, the length becomes 6 |
 | `[2][3]int` | rows `1 2 3; 4 5 6` | takes them | takes a `[2][3]int` |
 
-## Open: the places above do not decide it
+## Decided by fable_pc, 23 December
 
-- a. `[2][3]int` from a flat `[]int` of length 6. docs/spec/ARRAY_STORAGE.en.md, the table of admission, says «Not an error: the length matches»; the sentence of 12.1.4 on the flat six-element Array speaks against it.
-- b. `[2][3]int` from `[3][2]int`, and `[][3]int` from `[3][2]int` or `[2][2]…`: the count fits and the axes differ. docs/spec refuses the first; the book calls them «different ordered axis constraints».
-- c. `[][]int` that held a shape known to the program and takes another count: what coordinate operations then know.
+- a. `[2][3]int` does not take a flat `[]int` of length 6 (the sentence of 12.1.4 on the flat Array). Our table in docs/spec said otherwise and is mended.
+- b. `[3][2]int` goes neither into `[2][3]int` nor into `[][3]int`: the axes of the source stand as written rows do.
+- A length known only when the program runs: a warning at compilation where a general TYPE meets a fixed one (12.1.3, `b := u`), the check in the interpreter and L3. In compiled L2 the check stays if it costs no more than 10% of an average operation (the author, LMX_blog/2026-12-23-native-check-within-ten-percent.md); to be measured.
 
 ## Where the book does not agree with the author's word yet (for the list to the author; html/ is not touched)
 

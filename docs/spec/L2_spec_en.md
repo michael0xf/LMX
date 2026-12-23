@@ -303,7 +303,7 @@ equals length, but it remains dynamic. Fixed Arrays do not obtain synthetic capa
 from length. Rank/axis constraints belong to shared TYPE; reserve and access/lifetime
 context belong to the instance and do not create a reserve-specific TYPE.
 
-`A := B` copies elements into A's storage. L3 and interpreted L2 check the [rule of lengths](ARRAY_STORAGE.en.md#array-lengths) and element admission first; native L2 does not check them. The necessary right-side values are retained before the first write. The destination's header, parent, and TypeRef remain in place. Passing the Array itself by reference uses a pointer.
+`A := B` copies elements into A's storage. L3 and interpreted L2 check the [rule of lengths](ARRAY_STORAGE.en.md#array-lengths) and element admission first; compiled L2 checks the length only if the check costs no more than 10% of an average operation. The necessary right-side values are retained before the first write. The destination's header, parent, and TypeRef remain in place. Passing the Array itself by reference uses a pointer.
 
 A pointer supports its target's admitted operations. Assignment obtains the right side once, then uses its actual type to determine the action. A pointer value assigns the pointer; a number is treated as an address. Bare `@` admits every numeric address. In L3 and interpreted L2 a typed pointer checks the target through conversions and `satisfies`; native L2 stores the address as it is. The target TypeRef is stored before its value at a stable address.
 
@@ -325,7 +325,7 @@ available; only an operation needing missing dimensions diagnoses them.
 
 Type admission is directed and does not retag an actual value. It is separate
 from copying elements into an existing Array, which additionally checks its
-prepared destination shape and keeps its destination TYPE. `[2][3]int` satisfies flat `[]int`. Passing `[]int` of length 6 into `[2][3]int` is not an error: L3 and the L2 interpreter accept it, `L2 native` does not check, and compilation emits only a `warning`, a compiler message; the program is accepted. Pointer passing preserves the original object. Neither admission
+prepared destination shape and keeps its destination TYPE. `[2][3]int` satisfies flat `[]int`. A flat `[]int` of length 6 does not go into `[2][3]int`: its length alone does not imply that shape. `[]int` of length 3 goes into `[3]int`; compilation emits a `warning`, and the program is accepted. [Rule of lengths](ARRAY_STORAGE.en.md#array-lengths). Pointer passing preserves the original object. Neither admission
 nor assignment replaces an Array header.
 
 Copy preserves stored addresses in distinct graph slots without cloning their

@@ -30,7 +30,7 @@ L3 поддерживает изменение графа, структурны�
 | L2 | Те же обёртки; для `c.*` — проверки интерпретатора на стороне вызова. | Операции без этих проверок, как в C. |
 
 <a id="automatic-check-limit"></a>
-**Предел автоматических проверок.** Нативный L2 автоматически не проверяет ничего. Интерпретатор L2 и L3 проверяют не больше, чем проверяет JVM; это и есть максимум.
+**Предел автоматических проверок.** Нативный L2 автоматически не проверяет ничего: проверка всего подряд замедляла его. Проверка длин при присваивании массивов остаётся в скомпилированном коде, если она стоит не больше 10% средней операции ([автор, 23 декабря 2026 года](../../LMX_blog/2026-12-23-native-check-within-ten-percent.md)). Интерпретатор L2 и L3 проверяют не больше, чем проверяет JVM; это и есть максимум.
 
 - При выполнении операция проверяет только свои операнды и на своём месте: нулевой указатель, индекс массива, неподходящий тип при приведении или при записи элемента в массив, целочисленное деление на ноль, отрицательный размер массива, исчерпание стека или памяти.
 - Типы операндов, чтение локального места, которому ещё не дали значения, доступ и запись в константу по имени компилируемый L3 проверяет один раз, при компиляции. Интерпретатора графа в JVM нет, в этом и отличие: он проверяет это, когда доходит до операции.
@@ -131,7 +131,7 @@ L3 supports graph mutation, structural calls, arrays, pointers, tables, messages
 | L2 | The same wrappers; for `c.*`, interpreter checks on the calling side. | Operations without these checks, as in C. |
 
 <a id="automatic-check-limit"></a>
-**The limit of automatic checks.** Native L2 checks nothing automatically. Interpreted L2 and L3 check no more than the JVM does; this is the maximum.
+**The limit of automatic checks.** Native L2 checks nothing automatically: checking everything made it slow. The check of lengths at the assignment of Arrays stays in compiled code if it costs no more than 10% of an average operation ([the author, 23 December 2026](../../LMX_blog/2026-12-23-native-check-within-ten-percent.md)). Interpreted L2 and L3 check no more than the JVM does; this is the maximum.
 
 - While running, an operation checks only its own operands, at its own place: a null pointer, an array index, a type that does not fit in a cast or in an element written to an array, integer division by zero, a negative array size, and the end of the stack or memory.
 - The types of operands, reading a local place that has no value yet, access, and writing to a constant by name are checked by compiled L3 once, when the code is compiled. The JVM has no interpreter of the graph; this is the difference. The interpreter checks them when it reaches the operation.

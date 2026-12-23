@@ -347,6 +347,50 @@ immutable:
                     return: 0
                 return: Records\arena_description\fresh(arena Types\arena_to_ref_lmx\absent_size(arena))
         ---
+        # an Array of Structures held by value: every element is an instance of its own, the places of the Model copied with their values and their names, the Array its parent; the storage holds the
+        # addresses of the instances, as that of `[]@Model` does
+        structure_instances_axes_count_to_ref_lmx:
+            structure :@KernelLmx
+            axes :@KernelLmx
+            count :size_t
+            return: @KernelLmx
+            array:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0 || structure = 0 || axes = 0
+                    return: 0
+                made :@KernelLmx Arrays\structure_levels_axes_count_to_ref_lmx\array(structure := structure, levels := 1U, axes := axes, count := count)
+                if: made = 0
+                    return: 0
+                elements :@@ (cast: (@@) made\storage)
+                fields :@@ (cast: (@@) structure\storage)
+                at :size_t 0U
+                while: at < count
+                    instance :@KernelLmx Records\arena_description_parent_count\create(arena Records\value\type_of((cast: (@byte) structure)) made length(structure))
+                    if: instance = 0
+                        return: 0
+                    instance\length := length(structure)
+                    into :@@ (cast: (@@) instance\storage)
+                    index :size_t 0U
+                    while: index < length(structure)
+                        child :@byte (cast: (@byte) fields[index])
+                        if: child = 0
+                            into[index] := 0
+                        else:
+                            kind :@KernelLmx Records\value\type_of(child)
+                            if: Types\item\bytes(kind) = 0U
+                                into[index] := Records\arena_description\fresh(arena kind)
+                            else:
+                                into[index] := Records\arena_description_source\write(arena kind child)
+                            if: into[index] = 0
+                                return: 0
+                        named :@KernelLmx Names\arena_slot\lookup(arena @fields[index])
+                        if: named != 0 && Names\arena_slot_record\bind(arena @into[index] named) != 0
+                            return: 0
+                        index := index + 1U
+                    elements[at] := instance
+                    at := at + 1U
+                return: made
+        ---
         structure_levels_axes_count_to_ref_lmx:
             structure :@KernelLmx
             levels :size_t

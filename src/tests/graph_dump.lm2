@@ -735,7 +735,7 @@ GraphDump:
             type :@KernelLmx
             add:
                 # the head as it was written where the TYPE has a template (written by the printer that writes every head), the internal name where it has one; the chain otherwise
-                named :@KernelLmx Printer\arena_head\text(arena Types\arena_type_to_ref_lmx\template_name(arena type))
+                named :@KernelLmx Writer\arena_head\text(arena Types\arena_type_to_ref_lmx\template_name(arena type))
                 if: named = 0
                     named := Types\arena_type_to_ref_lmx\internal_name(arena type)
                 if: named != 0

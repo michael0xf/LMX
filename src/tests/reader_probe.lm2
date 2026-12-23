@@ -57,7 +57,7 @@ ReaderProbe:
                 LowerOut\text_word_to_int\add(line "A|")
                 LowerOut\text_bytes_count_to_int\add(line source count)
                 LowerOut\text_char_to_int\put(line '|')
-                shown :@KernelLmx Printer\arena_structure\text(own document\root)
+                shown :@KernelLmx Writer\arena_structure\text(own document\root)
                 if: shown != 0
                     shown_chars :@char (cast: (@char) shown\storage)
                     shown_at :size_t 0U

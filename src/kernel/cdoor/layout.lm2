@@ -424,6 +424,28 @@ immutable:
             met_count :size_t, met_room :size_t
             table :@size_t
             table_room :size_t
+        # the state of the part of a graph in the making (kernel/graph_part.lm2): the graph and the places asked, the Structures held whole and those that hold one of
+        # them, the copy of every Structure made (at its number in made), and how many Structures each kind of reference brought in
+        GraphPartState:
+            arena :@KernelArena
+            root :@KernelLmx
+            numbers :@size_t
+            starts :@size_t
+            lengths :@size_t
+            count :size_t
+            way :@size_t
+            deepest :size_t
+            whole :@GraphToolTable
+            needed :@GraphToolTable
+            made :@GraphToolTable
+            filled :@GraphToolTable
+            # the Structures a pass of marking has walked: each once, whatever refers to it
+            seen :@GraphToolTable
+            copies :@@
+            copies_room :size_t
+            changed :int
+            why :int
+            by :@size_t
         # the state of the code that builds a copy of a graph (kernel/graph_put.lm2): the arena, the table of the TYPE descriptions the code
         # holds, the objects the code numbered (the copy of the object of a number stands at that number; room one more than the greatest
         # number), the Structures open (a Structure and the number of the slot its next cell takes, the deepest first) and room for them, the
@@ -469,6 +491,8 @@ immutable:
             queue :@size_t
             queue_count :size_t, queue_room :size_t
             queue_first :size_t
+            # the Structures of the graph that a TYPE of it names as its target, made before the TYPEs; 0 where there is none
+            targets :@KernelLmx
             refused :int
             refused_at :@KernelLmx
             # the cell being written: the cell itself, its name, and the offset of the byte a pointer points at into what it points at: from
@@ -828,6 +852,8 @@ immutable:
             array_name :@KernelLmx
             array_square :@@
             # 1 while the expression walked holds a reference to a method (@(M)): it has no TYPE of the walk's, and is written as the address of its C function
+            # the element the path reads through is held by value: its address is the one in the Array's storage
+            held_elements :int
             method_ref_seen :int
             # the head of the typed block that declares the input found by want_at, and the number of the @ over it (`@KernelLmx: a b` is the head KernelLmx and 1): 0 for a record or a declaration, which holds its own TYPE
             want_head :@KernelLmx

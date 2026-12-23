@@ -8,8 +8,10 @@ A value whose TYPE is a pointer to a callable of LMX is the NODE's address, in a
 it is the dynamic call: the native descriptor of the node (`html/LMX_semantics.en.md:2232`, `:3384`), the entry, `parent(node)`.
 A direct C call where the target is known stays, as an optimisation. C addresses live in the descriptors and at C's own TYPEs.
 
-One sentence to read with you: `:869` says «Two pointers holding the same C address use the same parent». Under D it is true of
-the descriptor's address, not of the pointer's value. If the author's «pointer variable» there holds a C address, D does not hold.
+`:867` and `:869` are for D, not against it (fable_pc): «The selected occurrence keeps its identity, physical parent and lexical
+scope regardless of the path used to reach it or the address of a shared native function.» «A pointer variable calls its stored
+target. Two pointers holding the same C address use the same parent, however their values were obtained.» A native function may
+be shared by several occurrences (`:867`, `:2925`), so only an address that identifies the OCCURRENCE, the node, keeps `:869` true.
 
 ## Today
 
@@ -35,26 +37,39 @@ Places that take a method's address, 8:
 Calls through an alias TYPE read back from kernel records: callback.lm2 (two), calls.lm2:62 (`body`), running_work.lm2:120, and
 the `Host`, `OwnedMatch`, `ReceiveAdmit` formals.
 
-## Your point 4: by which TYPE the walk tells the two
+## Point 4: by which TYPE the walk tells the two — decided (i)
 
-The alias form cannot tell: every kernel alias names an LMX group, as a program's alias does. So the TYPE of the PLACE has to
-say it, and there are two ways:
+An alias `S :: @Shape` is an LMX callable: its value is the node. A place that keeps or hands a C entry says a C function TYPE,
+and a call through such a value stays a C call through a pointer. `@(M)` keeps its text at both: at a callable TYPE it is M's
+node, at a C function TYPE it is M's entry, a C constant; `sys.native(@x)` is for a node VALUE only.
 
-- **(i)** An alias `S :: @Shape` is an LMX callable: its value is the node. A place that keeps or hands a C address says C's
-  TYPE, written as a C function TYPE (`fnptr:` of the foreign declarations). Price: the 9 kernel aliases are read through
-  one by one; the 8 takes above become `sys.native(@M)` (the explicit query node -> entry) or keep a C TYPE; every
-  dynamic call of the kernel pays the descriptor lookup.
-- **(ii)** The same alias, and the representation follows the module's `immutable` mark: an `immutable` kernel cannot
-  change which body a name has, so there the C address is the optimisation of D's point 2 everywhere, and no kernel line
-  moves; a place that is not `immutable` holds the node. Price: two representations of one TYPE meet where a value passes
-  from a mutable table into the kernel, and the walk has to convert there (node -> entry, explicit).
+**What is missing.** L1 has the form (`fnptr: Name (formals) result`, `docs/spec/L1_spec_en.md:435`), and the unit writes it
+itself from each alias. L2 source has no way to say it: no `.lm2` of the kernel holds a `fnptr:`, and the `layout:` registry
+carries records and `foreign:` scalars only. The smallest addition that brings no new word: the registry takes a third kind of
+item, `fnptr:` in L1's own spelling, which `UnitDeclarations` writes into the unit's declarations as it stands. The example:
 
-I lean to (i): one TYPE, one representation, as your point 2 says, and the conversion is written in the source where it
-happens. (ii) puts a second representation behind a mark the reader of a signature does not see.
+```
+layout:
+    fnptr: CallbackEntry (argument :@) int      # in place of `Entry :: @(Callback\arguments)` of Callback
+    ...
+Callback:
+    arguments:                                   # stays: the shape of the formals, an LMX method
+        argument :@
+        return: int
+    maker:
+        entry :@CallbackEntry                    # was entry :@Entry
+```
 
-## Order of writing, after your word
+The same for the other eight aliases; the eight takes keep their text. Is the third kind of the registry the form you allow, or
+do you see one that is there already?
 
-1. The record: a kept `@(method)` declaration of a place that is not `immutable` gets `{@Op node}` when the graph is built.
-2. The call through a node value: descriptor, entry, `parent(node)`; the generated table of node and body is filled by the
-   translator for the methods whose reference is taken, the same relation as `Calls\arena_graph_body`.
-3. The kernel's places, by the way you choose. `method_table_by_path` turns to expected 0.
+## Order of writing (yours)
+
+1. The kernel first: the nine aliases to C function TYPEs, the eight takes unchanged; generations equal, the C of generation 2
+   byte for byte. After it no kernel line stands at an LMX callable alias.
+2. The record: a kept `@(method)` declaration of a place that is not `immutable` gets `{@Op node}` when the graph is built.
+3. The call through a node value: descriptor, entry, `parent(node)`. The relation node -> entry is bound each time a graph is
+   stood up — by the commands at start, and again when `fromLmx` replaces the graph — from a generated table by NAME
+   (`:2847`: «old machine addresses are not copied»); the table belongs to the Thread's arena (`:2830`). A node with no entry
+   called in a native Thread stops aloud with the node's name (`:3384`); no fallback to an address.
+4. Cases: `method_table_by_path` turns to 0; beside it, `\first := @(M\other)` at run, then a call through `first` calls `other`.

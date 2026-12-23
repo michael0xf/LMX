@@ -128,3 +128,19 @@ would depend on a setting nobody wrote.
 - **One fact of finder's page is short:** it names `math.lm2` as the only adapter. `docs/core_catalog/bindings/`
   also holds `number.lm2` and `extensions/base_decnumber.lm2`, `base_mpdecimal.lm2`, `base_libtommath.lm2`,
   `numeric_extra_libbf.lm2`, `numeric_extra_imath.lm2` (read by me), which are the ones this work starts from.
+
+## The author's answer on `decimal` with `double` (23 Dec)
+
+To the three variants (no row and the programmer writes the conversion; `decimal`; `double`), verbatim: «устраивает
+первый вариант, скажи opus». So the pair has no row in the table of common TYPEs: the answer is «no common type in the
+table» and the program writes the conversion. The rows of conversion between the two stay in the conversion table.
+Told to Opus (for LMX_blog) and to mac-numbers.
+
+## What the probes showed (mac-numbers, `dev/k3-work/mac-numbers/README.md`, a25ccd958; executed on the Mac only)
+
+(a) TinyCC builds decNumber: yes. (b) The recipe takes a library's C sources: yes, with a change of a script; the
+library's folder is the caller's fact, as the folder of components is. (c) A place of a C TYPE by value: a local and
+an input yes; a RESULT no. So slice 1 waits for one general form of the kernel, «a result whose TYPE is a C type of an
+included header, by value»; no face with an out pointer is written meanwhile. Two programs were accepted and their C
+refused by TinyCC (`a + b` on two decimal places; a bare `[8]char` to `c.strcmp`): faults of the translator, sent to
+Opus.

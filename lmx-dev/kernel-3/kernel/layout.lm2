@@ -355,8 +355,10 @@ immutable:
         # the answers of sys.translate and sys.compile (kernel-implementation.en.md:1092-1101), ordinary Structures in the arena of
         # the Thread: the L1 text of the unit of the entry and an Array of its diagnostics, empty where the source stands; compile
         # adds `c`, the C text. With a diagnostic `l1` holds 0 and no `c` is made. A diagnostic names the rule refused and the node
+        # it refuses, and whose fault it is: `fault` 1 where the translator wrote a unit that its own reader refuses (a fault of the
+        # translator: the tool exits 14), 0 where a rule of the program refuses
         SysDiagnosticFields:
-            rule :@KernelLmx, node :@KernelLmx
+            rule :@KernelLmx, node :@KernelLmx, fault :int
         SysTranslateFields:
             l1 :@KernelLmx, errors :@KernelLmx
         SysCompileFields:

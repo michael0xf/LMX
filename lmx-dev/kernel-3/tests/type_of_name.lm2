@@ -1,0 +1,40 @@
+include: "<stddef.h>"
+
+# tests/type_of_name.lm2: `type(name)` as the TYPE head of an input and of a result: the declared TYPE of the name, which is a place of the same group (html/LMX_semantics.en.md :439, the block `LikeSample`; :447
+# «A computed description preserves its source expressions and lexical bindings»). `sample` is an ordinary first input
+LikeSample:
+    sample :double
+    arg :type(sample)
+    return: type(sample)
+    identity:
+        return: arg
+Counted:
+    n :int 0
+    m :type(n)
+    return: type(n)
+    add:
+        return: m + 1
+Pointed:
+    v :int 7
+    p :@type(v)
+    return: int
+    read:
+        return: p@
+TypeOfName:
+    import: @layout
+    return: int
+    run:
+        first :double LikeSample\identity(0.0, 2.5)
+        if: first != 2.5
+            return: 1
+        second :double LikeSample\identity(1.0, 0.5)
+        if: second != 0.5
+            return: 2
+        third :int Counted\add(0, 41)
+        if: third != 42
+            return: 3
+        x :int 9
+        fourth :int Pointed\read(1, @x)
+        if: fourth != 9
+            return: 4
+        return: 0

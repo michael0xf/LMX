@@ -32,7 +32,8 @@ include: "<stddef.h>"
 # recipe is refused by the parser. 6 a field of the recipe is absent. 7 the recipe names an executed check: «The first
 # translator refuses a source that needs an executed check» (docs/spec/CORE.md:271-273). 8 a source is unreadable. 9 the
 # sources are refused by the parser: the file among the sources and the line inside it. 10 the operator could not work. 11 the
-# source is refused on its way to C: the operator has reported the place. 12 the product cannot be written. A refusal of a text prints its place first (Platform\path_line_text_detail), and the tool
+# source is refused on its way to C: the operator has reported the place. 12 the product cannot be written. 14 the translator wrote a
+# unit that its own reader refuses: a fault of the translator, not a refusal of the program (the acceptance counts it apart). A refusal of a text prints its place first (Platform\path_line_text_detail), and the tool
 # says its exit code once.
 immutable:
     Tool:
@@ -388,6 +389,20 @@ immutable:
                 return: text\failed
             ---
         ---
+        # whether one diagnostic of the errors is the translator's own fault (its `fault` is 1): the tool exits 14 then, not 11
+        arena_errors_faults:
+            errors :@KernelLmx
+            return: int
+            faulted:
+                at :size_t 0U
+                while: at < length(errors)
+                    slots :@@ (cast: (@@) errors\storage)
+                    diagnostic :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[at])\storage)
+                    if: diagnostic\fault != 0
+                        return: 1
+                    at := at + 1U
+                return: 0
+        ---
         arena_components_folder_path_whole_index_root:
             arena :@KernelArena
             components :@KernelLmx
@@ -505,11 +520,14 @@ immutable:
                 answer :@SysCompileFields (cast: (@SysCompileFields) made\storage)
                 pending :int (cast: (int) (answer\unwritten != 0 && length(answer\unwritten) != 0U))
                 if: length(answer\errors) != 0U || pending != 0
-                    # 11 where a rule refuses the text, 15 where only forms that this kernel does not translate yet stand in it
+                    # 11 where a rule refuses the text, 15 where only forms that this kernel does not translate yet stand in it, 14 where
+                    # the translator's own reader refuses the unit it wrote (a fault of the translator)
                     Tool\arena_errors\report(arena answer\errors)
                     if: pending != 0
                         Tool\arena_errors\report(arena answer\unwritten)
                     if: length(answer\errors) != 0U
+                        if: Tool\arena_errors_faults\faulted(answer\errors) != 0
+                            return: 14
                         return: 11
                     return: 15
                 made_out@ := made

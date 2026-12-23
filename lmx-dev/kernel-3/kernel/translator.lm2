@@ -37,6 +37,7 @@ immutable:
                 fields :@SysDiagnosticFields (cast: (@SysDiagnosticFields) made\storage)
                 fields\rule := Translator\arena_parent_bytes_count\text(arena made rule Memory\text\measure(rule))
                 fields\node := node
+                fields\fault := 0
                 if: fields\rule = 0
                     return: 0
                 return: made
@@ -138,10 +139,10 @@ immutable:
                 if: status = 1
                     refused :@KernelLmx 0
                     if: detail != 0
-                        refused := Translator\arena_made_rule_node_to_ref_lmx\refused(arena made detail 0)
+                        refused := Translator\arena_made_rule_node_to_ref_lmx\faulted(arena made detail 0)
                         Memory\address\free(detail)
                     if: refused = 0
-                        refused := Translator\arena_made_rule_node_to_ref_lmx\refused(arena made "the L1 text of the unit is refused by the reader and names no rule" 0)
+                        refused := Translator\arena_made_rule_node_to_ref_lmx\faulted(arena made "the translator wrote a unit that its own reader refuses, and the reader names no rule" 0)
                     return: refused
                 printed :@char L1Unit\write(arena := arena, declarations := declaration_graph, methods := method_graph, source := "R0", refused_rule := @detail, refused_node := @culprit, every := 1)
                 if: printed = 0
@@ -275,6 +276,46 @@ immutable:
                 LowerOut\text_char_to_int\put(text ')')
                 return: text\failed
         ---
+        # the line of the unit that the reader refused (`line`, counted from 1) is written into `text`, and the header it stands under
+        # where there is one: the nearest line above it that is less indented and ends with a colon
+        unit_line_text:
+            bytes :@char
+            count :size_t
+            line :size_t
+            text :@LowerText
+            return: int
+            refused_line:
+                start :size_t 0U
+                seen :size_t 1U
+                while: seen < line && start < count
+                    if: (cast: (int) bytes[start]) = 10
+                        seen := seen + 1U
+                    start := start + 1U
+                stop :size_t start
+                while: stop < count && (cast: (int) bytes[stop]) != 10
+                    stop := stop + 1U
+                indent :size_t 0U
+                while: start + indent < stop && bytes[start + indent] = ' '
+                    indent := indent + 1U
+                LowerOut\text_word_to_int\add(text "; the line of the unit: ")
+                LowerOut\text_bytes_count_to_int\add(text bytes + start stop - start)
+                at :size_t start
+                found :int 0
+                while: at > 0 && found = 0
+                    above_end :size_t at - 1U
+                    above_start :size_t above_end
+                    while: above_start > 0 && (cast: (int) bytes[above_start - 1U]) != 10
+                        above_start := above_start - 1U
+                    lead :size_t 0U
+                    while: above_start + lead < above_end && bytes[above_start + lead] = ' '
+                        lead := lead + 1U
+                    if: above_start + lead < above_end && lead < indent && bytes[above_end - 1U] = ':'
+                        LowerOut\text_word_to_int\add(text "; under: ")
+                        LowerOut\text_bytes_count_to_int\add(text bytes + (above_start + lead) above_end - (above_start + lead))
+                        found := 1
+                    at := above_start
+                return: 0
+        ---
         # one text of the unit read back by the one Reader in this arena: 0 read, the graph made in the arena; 1 refused, and the rule
         # says which text, the message, the line and the column (a heap char: the caller frees it); 2 where memory is short
         arena_bytes_count_name_out_out_to_int:
@@ -293,10 +334,12 @@ immutable:
                     text :@LowerText LowerOut\to_ref_text\new()
                     if: text = 0
                         return: 2
-                    LowerOut\text_word_to_int\add(text "the reader refuses the ")
+                    LowerOut\text_word_to_int\add(text "the translator wrote a unit that its own reader refuses: the reader refuses the ")
                     LowerOut\text_word_to_int\add(text name)
                     LowerOut\text_word_to_int\add(text " of the unit: ")
                     Translator\document_text_to_int\refusal(document text)
+                    # the line of the unit that the reader refused, and the header it stands under where there is one
+                    Translator\unit_line_text\refused_line(bytes count document\line text)
                     held :@char (cast: (@char) Memory\count_size\allocate(text\used + 1U 1U))
                     if: held = 0
                         LowerOut\text_to_int\release(text)
@@ -327,6 +370,20 @@ immutable:
                 slots[0] := Translator\arena_parent_rule_node\diagnostic(arena made rule node)
                 if: slots[0] = 0
                     return: 0
+                fields :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+                fields\errors := errors
+                return: made
+            # the same answer with its one diagnostic marked as the translator's own fault: the reader refuses a unit the walk wrote
+            faulted:
+                errors :@KernelLmx RuntimeRecords\arena_parent_count\create_array(arena made 1U)
+                if: errors = 0
+                    return: 0
+                slots :@@ (cast: (@@) errors\storage)
+                slots[0] := Translator\arena_parent_rule_node\diagnostic(arena made rule node)
+                if: slots[0] = 0
+                    return: 0
+                marked :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[0])\storage)
+                marked\fault := 1
                 fields :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
                 fields\errors := errors
                 return: made

@@ -154,7 +154,6 @@ float_printer	float_printer.lm2	FloatPrinterCheck\all\run	0	the integer printer 
 walk_v3_hand9	walk_v3_hand9.lm2	WalkV3Hand9\run	0	nine methods by hand (version 3), compiled and run: every value holds; W10 is walk_v3_refused_p2_pointer.lm2
 walk_v3_hand9_negative_control	walk_v3_hand9_negative_control.lm2	WalkV3Hand9Control\run	1	control: W4 expects one more than its value; must fail with 1
 walk_v3_refused_p2_pointer	walk_v3_refused_p2_pointer.lm2	WalkV3RefusedP2Pointer\run	refused:15	family P2 through a pointer, p\(1)n: not written yet (a counted step of a value p)
-walk_v3_refused_p4_local	walk_v3_refused_p4_local.lm2	WalkV3RefusedP4Local\run	refused:15	family P4, return of a local address: not written yet (return_local_address), lawful by the author
 walk_v3_p5_slots	walk_v3_p5_slots.lm2	WalkV3P5Slots\run	0	family P5, slots[n] := p with the extent 2 (LMX_semantics 1421): the value of cell is read through the slot
 walk_v3_p5_slots_negative_control	walk_v3_p5_slots_negative_control.lm2	WalkV3P5SlotsControl\run	1	control: expects 6 where cell holds 5; must fail with 1
 walk_v3_s1	walk_v3_s1.lm2	WalkV3Check1\run	0	walk_random version 3, generator seed 1: ten methods, every value holds
@@ -211,7 +210,15 @@ thread_methods	thread_methods.lm2	ThreadMethodsCheck\run	0	methods of Thread tha
 repair_graph	repair_graph.lm2	RepairGraphCheck\run	0	contract assertions of the new constructors; a wrong literal gives exit 2 (haiku probe, 22 Dec)
 terra_arena_page_index	terra_arena_page_index.lm2	TerraArenaPageIndexCheck\run	0	page-index control; a wrong literal gives exit 2 (haiku probe, 22 Dec)
 losses_return_no_result	losses_return_no_result.lm2	LossesReturnNoResult\run	refused:11	return: x in a method whose group declares no result is refused (the refusal is the test)
+returned_local	returned_local.lm2	ReturnedLocalCheck\check\run	0	a local returned by address, by alias, an input and through a call keeps its value
+losses_return_local	losses_return_local.lm2	LossesReturnLocal\run	0	a returned address of a local place has its cell
+losses_return_input	losses_return_input.lm2	LossesReturnInput\run	0	a returned address of an input has its cell
 refused_test_of_requirement	refused_test_of_requirement.lm2	TestOfRequirement\run	refused:15	a test of a requirement is not executed yet and is said at the admission
+stack_left	stack_left.lm2	StackLeftCheck\check\run	0	the stack of the current thread left, less where the call stands deeper
+returned_value	returned_value.lm2	ReturnedValueCheck\check\run	0	return: @(E) keeps the value of E in a cell of the result TYPE
+losses_return_expression	losses_return_expression.lm2	LossesReturnExpression\run	0	a returned address of an expression has its cell
+losses_return_local_array	losses_return_local_array.lm2	LossesReturnLocalArray\run	0	a local Array is returned by its header's address
+walk_v3_refused_p4_local	walk_v3_refused_p4_local.lm2	WalkV3RefusedP4Local\run	0	family P4, return of a local address: not written yet (return_local_address), lawful by the author
 interpreter_random_s1	interpreter_random_s1.lm2	InterpreterRandomCheck\run	0	helper: random methods by both roads, seed 1, with its control
 interpreter_random_s2	interpreter_random_s2.lm2	InterpreterRandomCheck2\run	0	helper: random methods by both roads, seed 2, with its control
 interpreter_random_s3	interpreter_random_s3.lm2	InterpreterRandomCheck3\run	0	helper: random methods by both roads, seed 3, with its control

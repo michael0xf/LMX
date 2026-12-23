@@ -578,6 +578,8 @@ layout:
         top :size_t
         taken :int
         margin :size_t
+        # the record that a write or a dereference found
+        target :@byte
     # one activation: its group, its places (an ordinary Structure, each slot a {type value} record named in the table) and how many are filled, for each the cell that
     # declared it, the TYPE of the result, and the frame of the lexical owner that the call carried
     InterpreterFrame:
@@ -612,6 +614,8 @@ layout:
         holder :@KernelLmx
         index :size_t
         waiting :@KernelLmx
+        # the names of the method being emitted that stand in cells (`lm_cells:`), 0 outside one
+        cells :@KernelLmx
         slot :size_t
         # of a depth modifier: the head `.`, the group that waits for its operation, and the Structure that the last value was put in by it
         dot :@KernelLmx, depth :@KernelLmx, wrapped :@KernelLmx
@@ -786,6 +790,9 @@ layout:
         type_mark :size_t
         # the method that a path names and does not call (`@(PlacesCheck\pair\sum)`): its address is the address of its C function; 0 where the path names none
         method_ref :@KernelLmx
+        # the names of the method being written whose address is taken, and their TYPEs: a returned one stands in a cell
+        cell_names :@@, cell_types :@@, cell_inputs :@@
+        cell_count :size_t, cell_room :size_t
         # the TYPE of the Array that a declaration cell heads (a declaration the Builder did not admit as a record), given to array_local: 0 where the cell is a record that holds its own TYPE
         array_kind :@KernelLmx
         # the name and the square of the elements of a typed block of an Array (`[]@char: names := ["a" "b"]`), given to array_local with its TYPE (array_kind): 0 where the declaration cell holds them

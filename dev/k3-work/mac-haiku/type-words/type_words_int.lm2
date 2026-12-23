@@ -1,0 +1,56 @@
+include: "<stddef.h>"
+
+# tests/type_words_int.lm2 (mac-haiku, 23 December 2026, for mac-numbers): the word `int`, a TYPE of the language, used where a name
+# stands. Six checks, each with its value fixed beforehand: 1, a local named `int`; 2, a method input named `int`; 3, a field `int` of a
+# Structure, read by path; 4, a method named `int`; 5, a path member with an argument, IntArea\int(3); 6, a local named `int` beside a
+# real use of the TYPE. run returns the number of the first check that does not hold, 0 where all hold.
+IntLocal:
+    return: int
+    check:
+        int :int 7
+        if: int != 7
+            return: 1
+        return: 0
+IntInput:
+    int :int
+    return: int
+    get:
+        return: int
+IntField:
+    int :int 6
+IntNamed:
+    return: int
+    int:
+        return: 5
+IntArea:
+    k :int
+    return: int
+    int:
+        return: k * 2
+IntBeside:
+    return: int
+    check:
+        int :int 7
+        n :int 2
+        if: n != 2
+            return: 1
+        if: int != 7
+            return: 1
+        return: 0
+NumbersWordsInt:
+    import: @layout
+    return: int
+    run:
+        if: IntLocal\check() != 0
+            return: 1
+        if: IntInput\get(3) != 3
+            return: 2
+        if: IntField\int != 6
+            return: 3
+        if: IntNamed\int() != 5
+            return: 4
+        if: IntArea\int(3) != 6
+            return: 5
+        if: IntBeside\check() != 0
+            return: 6
+        return: 0

@@ -1,0 +1,59 @@
+include: "<stddef.h>"
+
+# tests/type_words_decimal.lm2 (mac-haiku, 23 December 2026, for mac-numbers): the word `decimal`, a TYPE of the language, used where a name
+# stands. Six checks, each with its value fixed beforehand: 1, a local named `decimal`; 2, a method input named `decimal`; 3, a field `decimal` of a
+# Structure, read by path; 4, a method named `decimal`; 5, a path member with an argument, DecimalArea\decimal(3); 6, a local named `decimal` beside a
+# real use of the TYPE. run returns the number of the first check that does not hold, 0 where all hold.
+DecimalLocal:
+    return: int
+    check:
+        decimal :int 7
+        if: decimal != 7
+            return: 1
+        return: 0
+DecimalInput:
+    decimal :int
+    return: int
+    get:
+        return: decimal
+DecimalField:
+    decimal :int 6
+DecimalNamed:
+    return: int
+    decimal:
+        return: 5
+DecimalArea:
+    k :int
+    return: int
+    decimal:
+        return: k * 2
+DecimalBeside:
+    return: int
+    check:
+        decimal :int 7
+        d :decimal
+        n :int 2
+        if: sizeof(decimal) != 16U
+            return: 1
+        if: decimal != 7
+            return: 1
+        if: n != 2
+            return: 1
+        return: 0
+NumbersWordsDecimal:
+    import: @layout
+    return: int
+    run:
+        if: DecimalLocal\check() != 0
+            return: 1
+        if: DecimalInput\get(3) != 3
+            return: 2
+        if: DecimalField\decimal != 6
+            return: 3
+        if: DecimalNamed\decimal() != 5
+            return: 4
+        if: DecimalArea\decimal(3) != 6
+            return: 5
+        if: DecimalBeside\check() != 0
+            return: 6
+        return: 0

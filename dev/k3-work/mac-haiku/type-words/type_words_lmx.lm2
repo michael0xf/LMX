@@ -1,0 +1,56 @@
+include: "<stddef.h>"
+
+# tests/type_words_lmx.lm2 (mac-haiku, 23 December 2026, for mac-numbers): the word `lmx`, a TYPE of the language, used where a name
+# stands. Six checks, each with its value fixed beforehand: 1, a local named `lmx`; 2, a method input named `lmx`; 3, a field `lmx` of a
+# Structure, read by path; 4, a method named `lmx`; 5, a path member with an argument, LmxArea\lmx(3); 6, a local named `lmx` beside a
+# real use of the TYPE. run returns the number of the first check that does not hold, 0 where all hold.
+LmxLocal:
+    return: int
+    check:
+        lmx :int 7
+        if: lmx != 7
+            return: 1
+        return: 0
+LmxInput:
+    lmx :int
+    return: int
+    get:
+        return: lmx
+LmxField:
+    lmx :int 6
+LmxNamed:
+    return: int
+    lmx:
+        return: 5
+LmxArea:
+    k :int
+    return: int
+    lmx:
+        return: k * 2
+LmxBeside:
+    return: int
+    check:
+        lmx :int 7
+        n :int 2
+        if: n != 2
+            return: 1
+        if: lmx != 7
+            return: 1
+        return: 0
+NumbersWordsLmx:
+    import: @layout
+    return: int
+    run:
+        if: LmxLocal\check() != 0
+            return: 1
+        if: LmxInput\get(3) != 3
+            return: 2
+        if: LmxField\lmx != 6
+            return: 3
+        if: LmxNamed\lmx() != 5
+            return: 4
+        if: LmxArea\lmx(3) != 6
+            return: 5
+        if: LmxBeside\check() != 0
+            return: 6
+        return: 0

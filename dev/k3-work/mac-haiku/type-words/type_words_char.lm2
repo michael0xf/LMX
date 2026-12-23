@@ -1,0 +1,56 @@
+include: "<stddef.h>"
+
+# tests/type_words_char.lm2 (mac-haiku, 23 December 2026, for mac-numbers): the word `char`, a TYPE of the language, used where a name
+# stands. Six checks, each with its value fixed beforehand: 1, a local named `char`; 2, a method input named `char`; 3, a field `char` of a
+# Structure, read by path; 4, a method named `char`; 5, a path member with an argument, CharArea\char(3); 6, a local named `char` beside a
+# real use of the TYPE. run returns the number of the first check that does not hold, 0 where all hold.
+CharLocal:
+    return: int
+    check:
+        char :int 7
+        if: char != 7
+            return: 1
+        return: 0
+CharInput:
+    char :int
+    return: int
+    get:
+        return: char
+CharField:
+    char :int 6
+CharNamed:
+    return: int
+    char:
+        return: 5
+CharArea:
+    k :int
+    return: int
+    char:
+        return: k * 2
+CharBeside:
+    return: int
+    check:
+        char :int 7
+        n :int 2
+        if: n != 2
+            return: 1
+        if: char != 7
+            return: 1
+        return: 0
+NumbersWordsChar:
+    import: @layout
+    return: int
+    run:
+        if: CharLocal\check() != 0
+            return: 1
+        if: CharInput\get(3) != 3
+            return: 2
+        if: CharField\char != 6
+            return: 3
+        if: CharNamed\char() != 5
+            return: 4
+        if: CharArea\char(3) != 6
+            return: 5
+        if: CharBeside\check() != 0
+            return: 6
+        return: 0

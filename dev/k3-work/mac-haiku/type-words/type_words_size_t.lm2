@@ -1,0 +1,56 @@
+include: "<stddef.h>"
+
+# tests/type_words_size_t.lm2 (mac-haiku, 23 December 2026, for mac-numbers): the word `size_t`, a TYPE of the language, used where a name
+# stands. Six checks, each with its value fixed beforehand: 1, a local named `size_t`; 2, a method input named `size_t`; 3, a field `size_t` of a
+# Structure, read by path; 4, a method named `size_t`; 5, a path member with an argument, SizeTArea\size_t(3); 6, a local named `size_t` beside a
+# real use of the TYPE. run returns the number of the first check that does not hold, 0 where all hold.
+SizeTLocal:
+    return: int
+    check:
+        size_t :int 7
+        if: size_t != 7
+            return: 1
+        return: 0
+SizeTInput:
+    size_t :int
+    return: int
+    get:
+        return: size_t
+SizeTField:
+    size_t :int 6
+SizeTNamed:
+    return: int
+    size_t:
+        return: 5
+SizeTArea:
+    k :int
+    return: int
+    size_t:
+        return: k * 2
+SizeTBeside:
+    return: int
+    check:
+        size_t :int 7
+        n :int 2
+        if: n != 2
+            return: 1
+        if: size_t != 7
+            return: 1
+        return: 0
+NumbersWordsSizeT:
+    import: @layout
+    return: int
+    run:
+        if: SizeTLocal\check() != 0
+            return: 1
+        if: SizeTInput\get(3) != 3
+            return: 2
+        if: SizeTField\size_t != 6
+            return: 3
+        if: SizeTNamed\size_t() != 5
+            return: 4
+        if: SizeTArea\size_t(3) != 6
+            return: 5
+        if: SizeTBeside\check() != 0
+            return: 6
+        return: 0

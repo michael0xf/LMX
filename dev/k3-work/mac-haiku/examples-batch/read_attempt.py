@@ -70,7 +70,7 @@ def main():
     elif status_file.startswith("RAN"):
         out = text_of(work / "run.out")
         for name in names:
-            hits = re.findall(r"^" + re.escape(name) + r" (-?[0-9]+)$", out, re.M)
+            hits = re.findall(r"^" + re.escape(name) + r"\s+(-?[0-9]+)\s*$", out, re.M)
             result["lines"][name] = int(hits[0]) if len(hits) == 1 else (None if not hits else "MULTI " + ",".join(hits))
     print(json.dumps(result, ensure_ascii=False, indent=1))
 

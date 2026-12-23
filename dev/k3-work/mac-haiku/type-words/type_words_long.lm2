@@ -1,0 +1,56 @@
+include: "<stddef.h>"
+
+# tests/type_words_long.lm2 (mac-haiku, 23 December 2026, for mac-numbers): the word `long`, a TYPE of the language, used where a name
+# stands. Six checks, each with its value fixed beforehand: 1, a local named `long`; 2, a method input named `long`; 3, a field `long` of a
+# Structure, read by path; 4, a method named `long`; 5, a path member with an argument, LongArea\long(3); 6, a local named `long` beside a
+# real use of the TYPE. run returns the number of the first check that does not hold, 0 where all hold.
+LongLocal:
+    return: int
+    check:
+        long :int 7
+        if: long != 7
+            return: 1
+        return: 0
+LongInput:
+    long :int
+    return: int
+    get:
+        return: long
+LongField:
+    long :int 6
+LongNamed:
+    return: int
+    long:
+        return: 5
+LongArea:
+    k :int
+    return: int
+    long:
+        return: k * 2
+LongBeside:
+    return: int
+    check:
+        long :int 7
+        n :int 2
+        if: n != 2
+            return: 1
+        if: long != 7
+            return: 1
+        return: 0
+NumbersWordsLong:
+    import: @layout
+    return: int
+    run:
+        if: LongLocal\check() != 0
+            return: 1
+        if: LongInput\get(3) != 3
+            return: 2
+        if: LongField\long != 6
+            return: 3
+        if: LongNamed\long() != 5
+            return: 4
+        if: LongArea\long(3) != 6
+            return: 5
+        if: LongBeside\check() != 0
+            return: 6
+        return: 0

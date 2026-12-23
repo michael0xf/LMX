@@ -1,0 +1,56 @@
+include: "<stddef.h>"
+
+# tests/type_words_double.lm2 (mac-haiku, 23 December 2026, for mac-numbers): the word `double`, a TYPE of the language, used where a name
+# stands. Six checks, each with its value fixed beforehand: 1, a local named `double`; 2, a method input named `double`; 3, a field `double` of a
+# Structure, read by path; 4, a method named `double`; 5, a path member with an argument, DoubleArea\double(3); 6, a local named `double` beside a
+# real use of the TYPE. run returns the number of the first check that does not hold, 0 where all hold.
+DoubleLocal:
+    return: int
+    check:
+        double :int 7
+        if: double != 7
+            return: 1
+        return: 0
+DoubleInput:
+    double :int
+    return: int
+    get:
+        return: double
+DoubleField:
+    double :int 6
+DoubleNamed:
+    return: int
+    double:
+        return: 5
+DoubleArea:
+    k :int
+    return: int
+    double:
+        return: k * 2
+DoubleBeside:
+    return: int
+    check:
+        double :int 7
+        n :int 2
+        if: n != 2
+            return: 1
+        if: double != 7
+            return: 1
+        return: 0
+NumbersWordsDouble:
+    import: @layout
+    return: int
+    run:
+        if: DoubleLocal\check() != 0
+            return: 1
+        if: DoubleInput\get(3) != 3
+            return: 2
+        if: DoubleField\double != 6
+            return: 3
+        if: DoubleNamed\double() != 5
+            return: 4
+        if: DoubleArea\double(3) != 6
+            return: 5
+        if: DoubleBeside\check() != 0
+            return: 6
+        return: 0

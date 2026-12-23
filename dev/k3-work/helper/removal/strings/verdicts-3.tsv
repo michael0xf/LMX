@@ -1,0 +1,24 @@
+file	line	group	method	verdict	evidence	reason
+graph_put.lm2	803	put_type_uint8_t_name	write	CALL	graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text "write") != 0 || LowerOut\text_word_to_int\add(text "(put ") != 0	scalar command 17 emits GraphPut\put_type_uint8_t_name\write as call text
+graph_put.lm2	813	put_type_int16_t_name	write	CALL	graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text "write") != 0 || LowerOut\text_word_to_int\add(text "(put ") != 0	scalar command 18 emits GraphPut\put_type_int16_t_name\write as call text
+graph_put.lm2	823	put_type_uint16_t_name	write	CALL	graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text "write") != 0 || LowerOut\text_word_to_int\add(text "(put ") != 0	scalar command 19 emits GraphPut\put_type_uint16_t_name\write as call text
+graph_put.lm2	833	put_type_int32_t_name	write	CALL	graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text "write") != 0 || LowerOut\text_word_to_int\add(text "(put ") != 0	scalar command 20 emits GraphPut\put_type_int32_t_name\write as call text
+graph_put.lm2	843	put_type_uint32_t_name	write	CALL	graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text "write") != 0 || LowerOut\text_word_to_int\add(text "(put ") != 0	scalar command 21 emits GraphPut\put_type_uint32_t_name\write as call text
+graph_put.lm2	853	put_type_int64_t_name	write	CALL	graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text "write") != 0 || LowerOut\text_word_to_int\add(text "(put ") != 0	scalar command 22 emits GraphPut\put_type_int64_t_name\write as call text
+graph_put.lm2	863	put_type_uint64_t_name	write	CALL	graph_tool.lm2:1033: if: LowerOut\text_word_to_int\add(text "write") != 0 || LowerOut\text_word_to_int\add(text "(put ") != 0	default command spelling uint64_t emits GraphPut\put_type_uint64_t_name\write as call text
+graph_put.lm2	351	put_type_count_name	shaped	CALL	graph_tool.lm2:1325: spelled := "shaped"	short command emits GraphPut\put_type_count_name\shaped as call text
+graph_put.lm2	335	put_count_name	kept	CALL	graph_tool.lm2:1342: if: GraphTool\state_text_index\head(state state\body index "kept") != 0	head emits GraphPut\put_count_name\kept as the short command for that kind
+graph_put.lm2	366	put_type_count_name	kept	CALL	graph_tool.lm2:1342: if: GraphTool\state_text_index\head(state state\body index "kept") != 0	head emits GraphPut\put_type_count_name\kept for other structure kinds
+l1_headers.lm2	259	reset	run	WORD	interpreter_check.lm2:312: method := InterpreterCheck\arena_structure_word_to_ref_lmx\named(own group "run")	all 23 are test-program name lookups, module group, parse dumps or Python keys
+layout.lm2	15	layout	timespec	CALL	platform.lm2:462: c.timespec: reading := sys.c\zero(c.timespec)	door c.timespec resolves to this layout record by tail name (walk.lm2:9187)
+modifiers.lm2	57	arena_head_children	mark	WORD	catalogue_rows.lm2:165: word := "mark"	field-kind label; arena_head_children has no caller; other hits are MIX words
+operand.lm2	78	left_right_allowed_to_int	usage	WORD	test_native_syntax.py:200: self.assertEqual(ns.parse_line("usage"), {"text": "usage"})	plain text value in a parser test; group has no caller anywhere
+record_words.lm2	26	RecordWord	code	WORD	catalogue.py:154: files[int(number) - 1] = {"code": int(code), "nodes": [], "diag": []}	dict keys and a header comment; no code path calls RecordWord\code
+records.lm2	171	owner_index_to_ref_ref	address	WORD	walk.lm2:10090: return: Walk\state_form_to_int\note(state "address")	form label stored as text by note for an unwritten form
+syntax_graph.lm2	73	arena_parent_type_name_names_count_source	group	WORD	walk.lm2:1397: if: Translator\arena_bytes_count_name_out_out_to_int\read(arena made\bytes made\used "group" @graph @detail) != 0	label printed in a refusal message; the read method only prints it
+thread.lm2	75	item_to_ref_lmx	first	WORD	parser-set-reference.txt:1160: frame head="first" body=structure fields=3	local variable declared first :int in a parser test, not the group's method
+thread.lm2	77	item_to_ref_lmx	next	WORD	parser-set-reference.txt:1692: frame head="next" body=structure fields=0	member of numbers in a parse-only test; no kernel call reaches this group method
+thread.lm2	171	arena_item_graph_mail_schedule	bind	WORD	catalogue.json:433: "bind",	search alias of a spec operation in catalogue.json; not an LMX call
+tool.lm2	46	path	name	WORD	walk.lm2:7400: return: Walk\state_form_to_int\note(state "name")	form label, dict key, or query field in all 125; no LMX path or join
+types.lm2	1025	arena_record_to_ref_lmx	characters	WORD	pair.lm2:1118: return: "characters"	TYPE word returned as data; kernel calls to characters use another group
+unit.lm2	1296	state_holder_to_int	depth	WORD	walk.lm2:4138: return: Walk\state_form_to_int\note(state "depth")	all 22 are form labels, field-kind labels or word lists

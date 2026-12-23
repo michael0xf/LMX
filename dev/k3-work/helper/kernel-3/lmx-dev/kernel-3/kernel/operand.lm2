@@ -1,0 +1,56 @@
+# One DATA header describes a method. Only a use in an expression has
+# a prefix, suffix or infix form. Built-in signs keep their own syntax.
+immutable:
+    Operand:
+        import: @layout
+        class:
+            absent :int 0
+            operation :int 1
+            type :int 2
+            value :int 3
+        ---
+        # Bit masks for syntactic uses, never templates of user methods.
+        uses:
+            infix :int 1
+            prefix :int 2
+            suffix :int 4
+        ---
+        arena_slot_to_lmx:
+            arena :@KernelArena
+            slot :@@
+            return: @KernelLmx
+        ---
+        arena_data_name_to_int:
+            arena :@KernelArena
+            @KernelLmx: data name
+            return: int
+        ---
+        row_to_int:
+            row :@ExpressionSign
+            return: int
+        ---
+        arena_name_to_int:
+            arena :@KernelArena
+            name :@KernelLmx
+            return: int
+            # whether a built-in sign is registered with the suffix use (Operand uses): it takes its argument from the left and has no right one, a postfix operation, which leaves a value as the operand it took did.
+            # The one list of them: the rows of the table of signs of Expression take the suffix bit from it, and Binding asks it for what a sign leaves
+            suffix:
+                if: name = 0
+                    return: 0
+                return: (cast: (int) (Printer\arena_name_word\equals(arena name "@") != 0 || Printer\arena_name_word\equals(arena name "++") != 0 || Printer\arena_name_word\equals(arena name "--") != 0))
+        ---
+        left_right_allowed_to_int:
+            int: left right allowed
+            return: int
+            # Candidate availability is checked only after the frontend selected
+            # adjacency/fixity. It cannot turn an unspaced binary sign into infix.
+            usage:
+                if: left = Operand\class\value
+                    if: right = Operand\class\value && (allowed & Operand\uses\infix) != 0
+                        return: Operand\uses\infix
+                    if: (allowed & Operand\uses\suffix) != 0
+                        return: Operand\uses\suffix
+                if: right = Operand\class\value
+                    return: allowed & Operand\uses\prefix
+                return: 0

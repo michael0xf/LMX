@@ -1,0 +1,624 @@
+# The signs' table with the children's copies by GraphTransfer (fifth, 23 Dec). Stops at tests/parser_service exit 1: the Executor's launch arena has its own canonical
+# arena, and GraphTransfer copies only between arenas of one canonical (diag: maker canonical same 0, rows owned by maker 1). Apply over the kernel of d9631a2b9 with the interpreter work.
+--- a/lmx-dev/kernel-3/kernel/operations.lm2
++++ b/lmx-dev/kernel-3/kernel/operations.lm2
+@@ -33,6 +33,60 @@
+             other :int 10
+             word :int 11
+         ---
++        # THE TABLE OF THE SIGNS, ordinary data of the graph (fifth, 23 December): one row for one sign, five cells: the text of the sign; its uses, the bits of Operand uses (infix
++        # 1, prefix 2, suffix 4; several add); its priority; 1 where it takes its operands rightward; the threshold of the argument of its prefix form. Arithmetic and comparison
++        # are C's; a matrix operator `[op]` is the operator op of the common namespace (docs/spec/TENSOR_EXPRESSIONS.md 5.0: «Матричный оператор — обычный оператор LMX»), so its
++        # row is the row of op: `[*]`, `[/]`, `[%]` as `*`; `[+]` and `[-]` as `+ -` (prefix `[-]A`); `[**]` as `**` (LMX_grammar 5.7)
++        signs:
++            (":=" 1 10 1 0)
++            (".:" 1 10 1 0)
++            ("+=" 1 10 1 0)
++            ("-=" 1 10 1 0)
++            ("*=" 1 10 1 0)
++            ("/=" 1 10 1 0)
++            ("%=" 1 10 1 0)
++            ("<<=" 1 10 1 0)
++            (">>=" 1 10 1 0)
++            ("&=" 1 10 1 0)
++            ("|=" 1 10 1 0)
++            ("^=" 1 10 1 0)
++            ("**=" 1 10 1 0)
++            ("::" 1 10 1 0)
++            ("?:" 1 15 1 0)
++            (":" 0 15 0 0)
++            ("||" 1 20 0 0)
++            ("&&" 1 30 0 0)
++            ("|" 1 40 0 0)
++            ("^" 1 50 0 0)
++            ("&" 1 60 0 0)
++            ("=" 1 70 0 0)
++            ("!=" 1 70 0 0)
++            ("<" 1 80 0 0)
++            ("<=" 1 80 0 0)
++            (">" 1 80 0 0)
++            (">=" 1 80 0 0)
++            ("<<" 1 90 0 0)
++            (">>" 1 90 0 0)
++            ("->" 1 100 0 0)
++            ("+" 3 100 0 130)
++            ("-" 3 100 0 130)
++            ("*" 1 110 0 0)
++            ("/" 1 110 0 0)
++            ("%" 1 110 0 0)
++            ("**" 1 131 1 0)
++            ("~" 2 0 0 130)
++            ("!" 2 0 0 140)
++            ("@" 6 155 0 160)
++            ("\\" 3 150 0 140)
++            ("++" 6 150 0 140)
++            ("--" 6 150 0 140)
++            ("[*]" 1 110 0 0)
++            ("[/]" 1 110 0 0)
++            ("[%]" 1 110 0 0)
++            ("[+]" 3 100 0 130)
++            ("[-]" 3 100 0 130)
++            ("[**]" 1 131 1 0)
++        ---
+         # what a node is, once it is typed: nothing known, a value, or a TYPE written as an operand
+         sorts:
+             value :int 1, type :int 2
+@@ -118,91 +172,91 @@
+             arena :@KernelArena
+             count :@size_t
+             return: @ExpressionSign
+-            # the table of the signs of the language, for the reader that has no walk of Binding to ask: the words, uses, priorities, directions and thresholds of the rows of
+-            # Expression binding_to_ref_walk make (the kind, which only the typing of Expression reads, stays 0); the count is given back; 0 where memory is short
++            # the table of the signs from the rows in the graph of the program
+             table:
+-                # the rows are counted first (with no table), then written into a table of exactly that number
+-                count@ := 0U
+-                if: Operations\arena_signs_count_to_int\all(arena 0 count) != 0
+-                    return: 0
+-                signs :@ExpressionSign (cast: (@ExpressionSign) Memory\count_size\allocate(count@ sizeof(ExpressionSign)))
+-                if: signs = 0
+-                    return: 0
+-                count@ := 0U
+-                if: Operations\arena_signs_count_to_int\all(arena signs count) != 0
+-                    Memory\address\free(signs)
+-                    return: 0
+-                return: signs
++                return: Operations\arena_to_ref_sign_lmx\table(arena count Operations\arena_to_ref_lmx\rows(arena))
+         ---
+-        arena_signs_count_to_int:
++        arena_to_ref_sign_lmx:
+             arena :@KernelArena
+-            signs :@ExpressionSign
+             count :@size_t
++            given :@KernelLmx
++            return: @ExpressionSign
++            # the table of the signs of the language, read from the rows of `signs` for the reader that has no walk of Binding to ask: the words, uses, priorities, directions and
++            # thresholds of the rows of Expression binding_to_ref_walk make (the kind, which only the typing of Expression reads, stays 0); the count is given back; 0 where memory
++            # is short or a row is not of its five cells. `given` is the rows: of the program's graph, or a child's copy of them
++            table:
++                if: arena = 0 || count = 0 || given = 0
++                    return: 0
++                count@ := length(given)
++                made :@ExpressionSign (cast: (@ExpressionSign) Memory\count_size\allocate(count@ sizeof(ExpressionSign)))
++                if: made = 0
++                    return: 0
++                cells :@@ (cast: (@@) given\storage)
++                i :size_t 0U
++                while: i < count@
++                    if: Operations\arena_row_sign_to_int\read(arena (cast: (@KernelLmx) cells[i]) (made + i)) != 0
++                        Memory\address\free(made)
++                        return: 0
++                    i := i + 1U
++                return: made
++        ---
++        record_to_int:
++            record :@byte
+             return: int
+-            # every row of the language, into signs, or counted only where signs is 0: 0, or 1 where memory is short
+-            all:
+-                refused :int 0
+-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count ":= .: += -= *= /= %= <<= >>= &= |= ^= **= ::" Operand\uses\infix 10 1 0)
+-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "?:" Operand\uses\infix 15 1 0)
+-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count ":" 0 15 0 0)
+-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "||" Operand\uses\infix 20 0 0)
+-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "&&" Operand\uses\infix 30 0 0)
+-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "|" Operand\uses\infix 40 0 0)
+-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "^" Operand\uses\infix 50 0 0)
+-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "&" Operand\uses\infix 60 0 0)
+-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "= !=" Operand\uses\infix 70 0 0)
+-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "< <= > >=" Operand\uses\infix 80 0 0)
+-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "<< >>" Operand\uses\infix 90 0 0)
+-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "->" Operand\uses\infix 100 0 0)
+-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "+ -" Operand\uses\infix | Operand\uses\prefix 100 0 130)
+-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "* / %" Operand\uses\infix 110 0 0)
+-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "**" Operand\uses\infix 131 1 0)
+-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "~" Operand\uses\prefix 0 0 130)
+-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "!" Operand\uses\prefix 0 0 140)
+-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "@" Operand\uses\prefix 155 0 160)
+-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "\\" Operand\uses\infix | Operand\uses\prefix 150 0 140)
+-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "++ --" Operand\uses\prefix 150 0 140)
+-                # the matrix operator `[op]` is the operator op of the common namespace (docs/spec/TENSOR_EXPRESSIONS.md 5.0: «Матричный оператор — обычный оператор LMX»),
+-                # so its row is the row of op: `[*]`, `[/]`, `[%]` as `*`; `[+]` and `[-]` as `+ -` (prefix `[-]A`); `[**]` as `**` (LMX_grammar 5.7)
+-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "[*] [/] [%]" Operand\uses\infix 110 0 0)
+-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "[+] [-]" Operand\uses\infix | Operand\uses\prefix 100 0 130)
+-                refused := refused + Operations\arena_signs_count_text_uses_priority_rightward_threshold_to_int\rows(arena signs count "[**]" Operand\uses\infix 131 1 0)
+-                return: refused != 0
++            # the number a record of the rows holds, read by the bytes of its carrier alone (the target of its TYPE, or the TYPE itself): the parser's service reads with
++            # the donor arena of its answer, which does not know the TYPEs of the arena that holds the rows; -1 where it holds no such number
++            number:
++                type :@KernelLmx Records\value\type_of(record)
++                fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
++                carrier :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
++                if: carrier = 0
++                    carrier := type
++                width :size_t Types\item\bytes(carrier)
++                if: width = 0U || width > 8U
++                    return: -1
++                held :ulonglong Types\byte_size_t_to_ulonglong\read(record width)
++                if: held > (cast: (ulonglong) 2147483647)
++                    return: -1
++                return: (cast: (int) held)
+         ---
+-        arena_signs_count_text_uses_priority_rightward_threshold_to_int:
++        arena_to_ref_lmx:
+             arena :@KernelArena
+-            signs :@ExpressionSign
+-            count :@size_t
+-            text :@char
+-            int: uses priority rightward threshold
+-            return: int
+-            # the rows for the words of `text`, separated by one space, each with the uses, the priority, the direction and the threshold given (the suffix use of a sign that
+-            # has one is added): 0, or 1 where memory is short
++            return: @KernelLmx
++            # the rows in the graph of the program the Thread that runs was started on
+             rows:
+-                at :size_t 0U
+-                while: text[at] != 0
+-                    end :size_t at
+-                    while: text[end] != 0 && text[end] != ' '
+-                        end := end + 1U
+-                    name :@KernelLmx Names\arena_bytes_count\intern(arena text + at end - at)
+-                    if: name = 0
+-                        return: 1
+-                    if: signs != 0
+-                        row :@ExpressionSign (signs + count@)
+-                        row\name := name
+-                        row\uses := uses
+-                        if: Operand\arena_name_to_int\suffix(arena name) != 0
+-                            row\uses := row\uses | Operand\uses\suffix
+-                        row\priority := priority
+-                        row\rightward := rightward
+-                        row\threshold := threshold
+-                        row\kind := 0
+-                    count@ := count@ + 1U
+-                    at := end
+-                    if: text[at] = ' '
+-                        at := at + 1U
+-                return: 0
++                return: @(Operations\signs)
+         ---
++        arena_row_sign_to_int:
++            arena :@KernelArena
++            row :@KernelLmx
++            sign :@ExpressionSign
++            return: int
++            # one row of `signs` into the row of the table: 0, or 1 where the row is not of five cells, a number is no whole number or memory is short
++            read:
++                if: row = 0 || length(row) != 5
++                    return: 1
++                cells :@@ (cast: (@@) row\storage)
++                text :@KernelLmx (cast: (@KernelLmx) cells[0])
++                sign\name := Names\arena_bytes_count\intern(arena (cast: (@char) text\storage) length(text))
++                if: sign\name = 0
++                    return: 1
++                numbers :@int (cast: (@int) Memory\count_size\allocate(4U sizeof(int)))
++                if: numbers = 0
++                    return: 1
++                failed :int 0
++                i :size_t 0U
++                while: i < 4U
++                    numbers[i] := Operations\record_to_int\number((cast: (@byte) cells[i + 1U]))
++                    if: numbers[i] < 0
++                        failed := 1
++                    i := i + 1U
++                sign\uses := numbers[0]
++                sign\priority := numbers[1]
++                sign\rightward := numbers[2]
++                sign\threshold := numbers[3]
++                sign\kind := 0
++                Memory\address\free(numbers)
++                return: failed
+         ---
+         list_to_int:
+             list :@OperationList
+--- a/lmx-dev/kernel-3/kernel/reader.lm2
++++ b/lmx-dev/kernel-3/kernel/reader.lm2
+@@ -31,7 +31,17 @@
+             const: source :@char
+             count :size_t
+             return: @P0Document
+-            # the whole text read once. A line ends with LF and CR is ignored (LMX_grammar 7.1: «A line ends with LF; CR is ignored.»): where the text holds a CR byte,
++            # the whole text read once, with the table of the signs in the graph of the program
++            read:
++                return: Reader\arena_source_count_lmx\read(arena source count Operations\arena_to_ref_lmx\rows(arena))
++        ---
++        arena_source_count_lmx:
++            arena :@KernelArena
++            const: source :@char
++            count :size_t
++            given :@KernelLmx
++            return: @P0Document
++            # the whole text read once, `given` the rows of the signs' table (a child's copy of them). A line ends with LF and CR is ignored (LMX_grammar 7.1: «A line ends with LF; CR is ignored.»): where the text holds a CR byte,
+             # the reader reads a copy of it without those bytes, so that no CR counts as a character, a line or a place of the graph
+             read:
+                 input :@char (cast: (@char) source)
+@@ -67,12 +77,13 @@
+                 state\end := count
+                 state\line := 1U
+                 state\arena := arena
++                state\rows := given
+                 state\scratch := document\scratch
+                 state\columns := columns
+                 state\column_count := 1U
+                 state\column_room := 8U
+                 size_t: signs_count := 0U
+-                signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @signs_count)
++                signs :@ExpressionSign Operations\arena_to_ref_sign_lmx\table(arena @signs_count given)
+                 state\template := Operations\arena_signs_count_to_ref_list\open(arena signs signs_count)
+                 state\hold := Graph\arena_parent_count\create(arena 0 0U)
+                 if: signs = 0 || state\template = 0 || state\hold = 0
+@@ -3473,7 +3484,7 @@
+                         bracket[0] := '['
+                         Memory\destination_source_count\copy(bracket + 1U, text + at + 1U, inner)
+                         bracket[inner + 1U] := ']'
+-                        document :@P0Document Reader\arena_source_count\read(arena bracket inner + 2U)
++                        document :@P0Document Reader\arena_source_count_lmx\read(arena bracket inner + 2U state\rows)
+                         if: document = 0
+                             Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                             return: 0
+@@ -3523,7 +3534,7 @@
+             path:
+                 text :@char state\text
+                 arena :@KernelArena state\arena
+-                document :@P0Document Reader\arena_source_count\read(arena text + at past - at)
++                document :@P0Document Reader\arena_source_count_lmx\read(arena text + at past - at state\rows)
+                 if: document = 0
+                     Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                     return: 0
+@@ -3549,7 +3560,7 @@
+                     Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                     return: 0
+                 Memory\destination_source_count\copy(body, text + at + 1U, inner)
+-                document :@P0Document Reader\arena_source_count\read(arena body inner)
++                document :@P0Document Reader\arena_source_count_lmx\read(arena body inner state\rows)
+                 if: document = 0
+                     Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                     return: 0
+@@ -3571,13 +3582,10 @@
+             return: int
+             # 1 where no operation of the expression in `value` has an empty operand (`[1 -]`): such a tree is no size, and is refused as malformed at `at`, never kept
+             sound:
+-                size_t: signs_count := 0U
+-                signs :@ExpressionSign Operations\arena_to_ref_sign\table(state\arena @signs_count)
+-                if: signs = 0
+-                    Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+-                    return: 0
++                # the table of the reading's own list
++                size_t: signs_count := state\template\sign_count
++                signs :@ExpressionSign state\template\signs
+                 empty :int Reader\expression_absent_operand\walk(state\arena signs signs_count value)
+-                Memory\address\free(signs)
+                 if: empty != 0
+                     Reader\state_code_at_message\refuse(state 34 at "an operation in a square leaves an operand empty")
+                     return: 0
+@@ -3603,7 +3611,7 @@
+                 while: count != 0U && Text\value\is_horizontal_space(quoted_value[from]) != 0
+                     from := from + 1U
+                     count := count - 1U
+-                document :@P0Document Reader\arena_source_count\read(state\arena quoted_value + from count)
++                document :@P0Document Reader\arena_source_count_lmx\read(state\arena quoted_value + from count state\rows)
+                 if: document = 0
+                     return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                 code :int document\code
+@@ -3706,7 +3714,7 @@
+                     while: count != 0U && Text\value\is_horizontal_space(text[from]) != 0
+                         from := from + 1U
+                         count := count - 1U
+-                    document :@P0Document Reader\arena_source_count\read(state\arena text + from count)
++                    document :@P0Document Reader\arena_source_count_lmx\read(state\arena text + from count state\rows)
+                     if: document = 0
+                         return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                     code :int document\code
+--- a/lmx-dev/kernel-3/kernel/parser_service.lm2
++++ b/lmx-dev/kernel-3/kernel/parser_service.lm2
+@@ -33,7 +33,15 @@
+                 own :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+                 if: own = 0
+                     return: 1
+-                graph :@KernelLmx Graph\arena_parent_count\create(own 0 0U)
++                # the child's graph is a copy of the signs' rows made in its arena by the kernel's one copier: it reads nothing of its maker's
++                maker :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
++                if: maker = 0
++                    Ownership\arena\release(own)
++                    return: 1
++                graph :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(maker own Operations\arena_to_ref_lmx\rows(maker) 0)
++                if: graph = 0
++                    Ownership\arena\release(own)
++                    return: 1
+                 # a service has no time of its own to run out: its asker bounds the wait, the close of R0 the tree
+                 service :@KernelLmx Thread\arena_graph_limit\create(own, graph, (cast: (ulong) -1))
+                 if: service = 0
+@@ -58,17 +66,23 @@
+             # a turn of the parser: every request in its mailbox gets its reply
+             serve:
+                 service :@KernelLmx Thread\ref_lmx\current()
++                # the rows the maker gave: this Thread's graph
++                held :@KernelLmx Thread\item_to_ref_lmx\graph(service)
++                if: held = 0
++                    result@ := 1
++                    return: 0
+                 while: 1
+                     letter :@KernelLmx ThreadMail\item_queue_to_ref_lmx\take(service Post\lane\inbox)
+                     if: letter = 0
+                         break
+-                    ParserService\arena_service_letter\answer(arena service letter)
++                    ParserService\arena_service_letter\answer(arena service letter held)
+                 result@ := 0
+                 return: 0
+             ---
+         arena_service_letter:
+             arena :@KernelArena
+             @KernelLmx: service letter
++            rows :@KernelLmx
+             return: int
+             # the source of a request read in an arena of its own, which the reply takes to the asker; without memory for
+             # it the asker gets none and its wait ends
+@@ -83,7 +97,7 @@
+                 donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+                 if: donor = 0
+                     return: 1
+-                @KernelLmx: reply := ParserService\arena_service_request\reply(donor service request), answered := 0
++                @KernelLmx: reply := ParserService\arena_service_request\reply(donor service request rows), answered := 0
+                 if: reply != 0
+                     answered := Deliver\arena_destination_payload\create(donor asker reply)
+                 if: answered = 0 || Deliver\arena_postman_letter_destination_donor\send(arena service answered asker donor) != Deliver\status\ok
+@@ -94,6 +108,7 @@
+         arena_service_request:
+             arena :@KernelArena
+             @KernelLmx: service request
++            rows :@KernelLmx
+             return: @KernelLmx
+             # the payload of the reply, in arena: the graph read from the source of the request, or its refusal
+             reply:
+@@ -101,7 +116,7 @@
+                 text :@KernelLmx (cast: (@KernelLmx) asked[ParserService\request_fields\text])
+                 if: Names\arena\own_spellings(arena) != 0
+                     return: 0
+-                document :@P0Document Reader\arena_source_count\read(arena, (cast: (@char) text\storage), length(text))
++                document :@P0Document Reader\arena_source_count_lmx\read(arena (cast: (@char) text\storage) length(text) rows)
+                 if: document = 0
+                     return: 0
+                 count :size_t ParserService\reply_fields\read_count
+--- a/lmx-dev/kernel-3/kernel/interpreter.lm2
++++ b/lmx-dev/kernel-3/kernel/interpreter.lm2
+@@ -1149,13 +1149,24 @@
+             result :@StaticValue
+             rule :@@char
+             return: int
++            # a run with the table of the signs of the program's graph
++            run:
++                return: Interpreter\arena_group_method_arguments_result_rule_to_int_lmx\run(arena group method arguments result rule Operations\arena_to_ref_lmx\rows(arena))
++        ---
++        arena_group_method_arguments_result_rule_to_int_lmx:
++            arena :@KernelArena
++            @KernelLmx: group method arguments
++            result :@StaticValue
++            rule :@@char
++            given :@KernelLmx
++            return: int
+             run:
+                 rule@ := 0
+                 state :@InterpreterState (cast: (@InterpreterState) Memory\count_size\allocate(1U sizeof(InterpreterState)))
+                 if: state = 0
+                     return: Interpreter\flows\memory
+                 signed :size_t 0U
+-                signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @signed)
++                signs :@ExpressionSign Operations\arena_to_ref_sign_lmx\table(arena @signed given)
+                 state\arena := arena
+                 state\result := result
+                 state\frame := 0
+@@ -1212,7 +1223,8 @@
+                 if: home = 0
+                     return: 3
+                 asker :@KernelLmx Thread\arena_graph_limit\create(home, Graph\arena_parent_count\create(home 0 0U), (cast: (ulong) -1))
+-                graph :@KernelLmx Graph\arena_parent_count\create(arena 0 0U)
++                # the interpreter's graph is a copy of the signs' rows made in its arena by the kernel's one copier
++                graph :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(outer arena Operations\arena_to_ref_lmx\rows(outer) 0)
+                 if: asker = 0 || graph = 0
+                     return: 3
+                 service :@KernelLmx Thread\arena_graph_limit\create(arena, graph, (cast: (ulong) -1))
+@@ -1292,17 +1304,22 @@
+             return: int
+             serve:
+                 service :@KernelLmx Thread\ref_lmx\current()
++                held :@KernelLmx Thread\item_to_ref_lmx\graph(service)
++                if: held = 0
++                    result@ := 1
++                    return: 0
+                 while: 1
+                     letter :@KernelLmx ThreadMail\item_queue_to_ref_lmx\take(service Post\lane\inbox)
+                     if: letter = 0
+                         break
+-                    Interpreter\arena_service_letter\answer(arena service letter)
++                    Interpreter\arena_service_letter\answer(arena service letter held)
+                 result@ := 0
+                 return: 0
+             ---
+         arena_service_letter:
+             arena :@KernelArena
+             @KernelLmx: service letter
++            signed :@KernelLmx
+             return: int
+             # the checks of a request run in their order; the reply is {service, number, code, rule, name} of the first that did not return 1, or code 0
+             answer:
+@@ -1327,7 +1344,7 @@
+                     item :@KernelLmx (cast: (@KernelLmx) items[at])
+                     parts :@@ (cast: (@@) item\storage)
+                     said :@char 0
+-                    flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena (cast: (@KernelLmx) parts[1]) (cast: (@KernelLmx) parts[2]) (cast: (@KernelLmx) parts[3]) value @said)
++                    flow :int Interpreter\arena_group_method_arguments_result_rule_to_int_lmx\run(arena (cast: (@KernelLmx) parts[1]) (cast: (@KernelLmx) parts[2]) (cast: (@KernelLmx) parts[3]) value @said signed)
+                     if: flow != Interpreter\flows\returned
+                         code := 17
+                         if: said != 0
+--- a/lmx-dev/kernel-3/kernel/layout.lm2
++++ b/lmx-dev/kernel-3/kernel/layout.lm2
+@@ -112,6 +112,8 @@
+         # and the refusal, kept as a code, the place it was found at and its words (the line and the column are counted from the place once, when it is reported)
+         ReadState:
+             text :@char, end :size_t
++            # the rows of the signs' table the reading took its table from, for the readings it starts inside the text
++            rows :@KernelLmx
+             at :size_t, line :size_t
+             arena :@KernelArena, scratch :@KernelArena
+             open :@ReadList
+--- a/lmx-dev/kernel-3/kernel/stub.lm2
++++ b/lmx-dev/kernel-3/kernel/stub.lm2
+@@ -1,118 +1,28 @@
+ include: "<stddef.h>"
+ 
+ # The stub of the first build (dev/k3-actors/fable/BUILD-TOOL-20261218.md, section (f) as the lead decided on 20 December): the work of
+-# the `main` of the product in two ordinary methods of the kernel, which the walk writes like every method and names as it names the
+-# others. start makes the Thread the program runs on: one Message with its arena, one empty root Structure, the bare Thread on it (a
+-# Thread record and nothing of the mail, the schedule or the manager), and the launch record {mainArgs, environment} —
+-# the arguments of the program and its environment — written into the slot `launch` of the Thread. Where it cannot begin, it releases
+-# what it took and answers 0, and `main` answers 70. finish releases what start took and answers the exit value of the program. Between
+-# the two, `main` calls the function of R0 with the Thread as its one runtime parameter; start enters the Thread, so that it is the
+-# current one while R0 runs, and finish leaves it before the arena is released.
++# the `main` of the product in ordinary methods of the kernel, which the walk writes like every method and names as it names the
++# others. open makes what the program stands in: the canonical arena and the arena of the program. `main` builds there the part of the
++# program's graph that its C reads (kernel/imprint.lm2) and holds the pointer to it, and begin makes the Thread the program runs on:
++# one empty root Structure or the graph read from the text, the bare Thread on it (a Thread record and nothing of the mail, the
++# schedule or the manager), and the launch record {mainArgs, environment} — the arguments of the program and its environment —
++# written into the slot `launch` of the Thread. Where one of them cannot, it releases what was taken and answers 0, and `main`
++# answers 70. finish releases what they took and answers the exit value of the program. Between, `main` calls the function of R0 with
++# the Thread as its one runtime parameter; begin enters the Thread, so that it is the current one while R0 runs, and finish leaves it
++# before the arena is released.
+ #
+ # The `main` of C itself is not here: the seam of the unit writes it (kernel/unit.lm2, Unit\arena_state_root_to_out\entry) with the
+-# three calls, and reaches these two methods as a call reaches its callee. The entry of generation 1 stands apart, in the test file
++# three calls, and reaches these methods as a call reaches its callee. The entry of generation 1 stands apart, in the test file
+ # tests/tool_entry.lm2: the bootstrap prints a `main` of its own.
+ immutable:
+     Stub:
+         import: @layout
+-        start:
+-            argc :int
+-            argv :@@char
+-            return: @KernelLmx
+-            run:
+-                # THE KEY OF THE THREAD-LOCAL PLACES is made here, before anything reads one, while the process has one thread; every
+-                # later thread only reads it. The block of this first thread is made with it
+-                if: Platform\tls_key\make() != 0
+-                    return: 0
+-                if: Platform\tls_block\current() = 0
+-                    return: 0
+-                canonical :@KernelArena Message\chunk_size\open(4096U)
+-                if: canonical = 0
+-                    return: 0
+-                arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+-                if: arena = 0
+-                    Ownership\arena\release(canonical)
+-                    return: 0
+-                # THE GRAPH OF THE PROGRAM (CORE, the graph is data; kernel/imprint.lm2). The binary builds first, by commands, the part of its graph that its C reads: every
+-                # product carries it, so that what reads a graph before any text is read has one. Where the recipe names the stand-in, that part is the graph of the program
+-                # and no text is read. Elsewhere the text beside the binary is read next, under the name the binary was started by (the Reader, then the Builder:
+-                # sys.fromLmx), and the graph it gives is the root of the Thread. Where it is not read, the program does not start: the method that read it has said why,
+-                # with the name of the file, and `main` answers 70; there is no empty root in its place
+-                part :@KernelLmx Imprint\start\build(arena)
+-                root :@KernelLmx part
+-                if: part = 0 && Carried\text\alone() != 0
+-                    Platform\text\line("the program does not start: it was built to stand on the part of its graph that it carries, and that part is not built")
+-                    Ownership\arena\release(arena)
+-                    Ownership\arena\release(canonical)
+-                    return: 0
+-                if: Carried\text\alone() = 0
+-                    root := 0
+-                    program :@char 0
+-                    if: argc > 0
+-                        program := argv[0]
+-                    if: program = 0
+-                        Platform\text\line("the program does not start: it was started under no name, and its text stands beside the program under that name")
+-                    else:
+-                        root := Stub\program_to_ref_lmx\read(arena program)
+-                if: root = 0
+-                    Ownership\arena\release(arena)
+-                    Ownership\arena\release(canonical)
+-                    return: 0
+-                thread :@KernelLmx Message\arena_graph\thread(arena root)
+-                # the launch record: the arguments of the program and its environment
+-                record :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena 0 sizeof(ExecutorSettingsFields) / sizeof(@))
+-                @KernelLmx:
+-                    arguments := RuntimeRecords\arena_parent_count\create_array(arena record (cast: (size_t) argc))
+-                    environment := ExecutorMail\arena\create(arena)
+-                if: thread = 0 || record = 0 || arguments = 0 || environment = 0
+-                    Ownership\arena\release(arena)
+-                    Ownership\arena\release(canonical)
+-                    return: 0
+-                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+-                # THE ARENA OF THE THREAD: the kernel reads it from the schedule slot of the Thread (Thread\item_to_ref_KernelArena\arena),
+-                # and the root code asks the Thread for it (tool-program.lm2). The bare Thread has an empty slot, and so answered no arena:
+-                # the Thread of the first build gets one record of a schedule that holds the arena, and nothing more of the schedule (no
+-                # mailbox, no manager, no clock); the limit stands for the one nobody reads (generation 2, 20 December)
+-                slot :@KernelLmx Schedule\arena_owner_limit\create(arena thread 3600000U)
+-                if: fields = 0 || slot = 0
+-                    Ownership\arena\release(arena)
+-                    Ownership\arena\release(canonical)
+-                    return: 0
+-                fields\slot[0] := slot
+-                # one entry of the record for each argument of the program
+-                slots :@@ (cast: (@@) arguments\storage)
+-                index :int 0
+-                while: index < argc
+-                    bytes :@char argv[index]
+-                    argument :@KernelLmx ExecutorMail\arena_parent_bytes_count\create(arena arguments bytes Memory\text\measure(bytes))
+-                    if: argument = 0
+-                        Ownership\arena\release(arena)
+-                        Ownership\arena\release(canonical)
+-                        return: 0
+-                    slots[index] := argument
+-                    index += 1
+-                settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) record\storage)
+-                settings\mainArgs := arguments
+-                settings\environment := environment
+-                # the write goes through the pointer field by its index: the dereference of the language as the writers of the flat unit take
+-                # the target of an assignment. The cell of the bare Thread is made already and empty: the ADDRESS of the record goes into it —
+-                # not what RuntimeRecords\arena_value_to_ref_ref\make answers, which is the address of another cell that holds the record
+-                # (generation 2 read the record's fields at that cell: a fault at once; 20 December)
+-                fields\launch[0] := record
+-                # the Thread is the current one from here to finish: what R0 reads through the current Thread (the arena of the program,
+-                # a local Array of the language) asks for it, and a Thread that was never entered answers nothing
+-                if: Thread\item_to_int\enter(thread) != Thread\status\ok
+-                    Ownership\arena\release(arena)
+-                    Ownership\arena\release(canonical)
+-                    return: 0
+-                return: thread
+-            ---
+         finish:
+             thread :@KernelLmx
+             result :int
+             return: int
+             run:
+-                # the arena of the Thread and the canonical arena start opened; the Thread stands in the first, so both are released
++                # the arena of the Thread and the canonical arena `open` opened; the Thread stands in the first, so both are released
+                 # here and nowhere before
+                 # the Thread is not the current one from here: its arena is released below, and no current Thread may be read whose
+                 # arena is gone
+@@ -213,7 +123,7 @@
+             argv :@@char
+             return: @KernelLmx
+             # the program started on the arena `open` gave, with the part of its graph that `main` built there and holds: what reads the program's graph while the
+-            # text is read reads that part. What `start` does from there on; 0, with everything released, where it cannot begin
++            # text is read reads that part. 0, with everything released, where the program cannot begin
+             run:
+                 if: arena = 0
+                     return: 0

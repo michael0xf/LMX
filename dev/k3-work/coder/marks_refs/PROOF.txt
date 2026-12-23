@@ -1,0 +1,12 @@
+l1_emit_fn	line 77	old 144 bytes sha256 e1632faa9919d960	new 254 bytes	2 mark lines	new without them = old
+l1_emit_fn	line 137	old 39 bytes sha256 31133f3c848b19d6	new 68 bytes	1 mark lines	new without them = old
+l1_emit_header	line 151	old 155 bytes sha256 77f255057e9e3f04	new 166 bytes	1 mark lines	new without them = old
+l1_emit_header	line 165	old 268 bytes sha256 fb476b6f11ccefb9	new 312 bytes	4 mark lines	new without them = old
+l1_emit_header	header-p0-expected.txt	old 5550 bytes sha256 6d0ce1757ca29926	new 6177 bytes	57 mark lines	new without them = old
+l1_receivers	line 63	old 154 bytes sha256 fd7fca2ee5fa622d	new 176 bytes	2 mark lines	new without them = old
+l1_receivers	line 76	old 157 bytes sha256 7bfd5239fc07c1b3	new 179 bytes	2 mark lines	new without them = old
+l1_unit	line 119	old 251 bytes sha256 9e98f5f5021f8dc3	new 435 bytes	6 mark lines	new without them = old
+l1_unit	line 189	old 501 bytes sha256 c49b068a4c49b13c	new 834 bytes	8 mark lines	new without them = old
+l1_unit	line 199	old 411 bytes sha256 be5e3ee986bd0ebf	new 639 bytes	6 mark lines	new without them = old
+l1_unit	line 213	old 350 bytes sha256 badc0d99912224b7	new 495 bytes	6 mark lines	new without them = old
+forms	tls_places	old 267 bytes sha256 0cbff93fea92dd08	new 289 bytes	2 mark lines	new without them = old

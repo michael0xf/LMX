@@ -40,3 +40,5 @@ reader_check changed, and lexer-reference.txt did not change.
   over for a mark); no other kind and no refusal of the Reader moved. `pair.lm2` no longer knows that refusal.
 - `tests/printer-known.lmx`: its one kind «a conditional inside the index of a head before a colon» (`f(x[a ? 1 : 2]: b)`) is removed:
   the Writer writes a composite head by its parts itself (part E of the Printer is gone), and the text reads back. `known:` is empty.
+
+- 23.12: the five tests of the emitter's text (forms case tls_places, l1_emit_fn, l1_emit_header with header-p0-expected.txt, l1_receivers, l1_unit) hold the mark lines of 6fb07d2e7; 12 texts, each equal to the old one byte for byte with its mark lines taken out (moved by marks_refs/move.py, the list in marks_refs/PROOF.txt). The five belong to the named cases of every change of the emitter.

@@ -246,8 +246,8 @@ pointer_return_imprint	pointer_return.lm2	PointerReturn\run	imprint:0	the same c
 walk_v3_p1_explicit_imprint	walk_v3_p1_explicit.lm2	WalkV3P1Explicit\run	imprint:0	the same case, the binary carrying only the part of its graph it reads
 walk_v3_p1_explicit_negative_control_imprint	walk_v3_p1_explicit_negative_control.lm2	WalkV3P1ExplicitControl\run	imprint:1	the same case, the binary carrying only the part of its graph it reads
 data_rows_imprint	data_rows.lm2	DataRows\run	imprint:0	the same case, the binary carrying only the part of its graph it reads
-running_imprint	running.lm2	RunningCheck\run	imprint:known:50	the same case, the binary carrying only the part of its graph it reads; known red: it takes its root from its Thread, which no path read shows
-climbed_parent_imprint	climbed_parent.lm2	ClimbedParent\run	imprint:known:1	known red: the climb by parent is not seen, not written yet
+running_imprint	running.lm2	RunningCheck\run	imprint-root:0	the same case, the binary carrying its whole graph (the recipe names the root): it reaches it by another road than its paths
+climbed_parent_imprint	climbed_parent.lm2	ClimbedParent\run	imprint-root:0	the same case, the binary carrying its whole graph (the recipe names the root): it reaches it by another road than its paths
 writer_marks	writer_marks.lm2	WriterMarksCheck\run	0	every record of the reader sets that holds a mark of Mix, written and read again, gives the same graph
 refused_repeated_group	refused_repeated_group.lm2	RefusedRepeatedGroup\run	refused:11	a repeated name at one level without an occurrence
 refused_repeated_module	refused_repeated_module.lm2	RefusedRepeatedModule\run	refused:11	two modules of one name, each under its own immutable:, are a repeated name

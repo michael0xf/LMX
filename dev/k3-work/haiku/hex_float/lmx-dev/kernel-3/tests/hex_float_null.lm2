@@ -1,0 +1,19 @@
+include: "<stdio.h>"
+
+# The readers called at run time with a spelling and no end (c.NULL), as a program that reads a number from text does: 0x10 (double),
+# 0x20 (float) and 0x30 (ldouble) must read to 16, 32 and 48. The translator folds a numeral in a program, so this program is the one
+# that runs the readers on the machine. Run prints the values and returns 0 where they are right; otherwise 1.
+HexNullEndCheck:
+    import: @layout
+    return: int
+    run:
+        x :double Memory\text_end_to_double\parse("0x10" c.NULL)
+        y :float Memory\text_end_to_float\parse("0x20" c.NULL)
+        z :ldouble Memory\text_end_to_ldouble\parse("0x30" c.NULL)
+        c.printf("x = %.17g\n" x)
+        c.printf("y = %.17g\n" (cast: (double) y))
+        c.printf("z = %.17g\n" (cast: (double) z))
+        if: x != 16.0 || y != 32.0 || z != 48.0
+            return: 1
+        return: 0
+    ---

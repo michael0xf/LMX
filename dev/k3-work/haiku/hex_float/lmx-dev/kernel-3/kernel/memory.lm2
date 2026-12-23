@@ -100,8 +100,8 @@ immutable:
                 # lowest bit when it is not 0 (a sticky bit: the rounding below then sees that the value lies above the digits kept),
                 # and it is otherwise dropped. The ulonglong is converted to double once, rounding to nearest even, and c.ldexp scales
                 # it exactly, except where the result is subnormal: ldexp then rounds a second time, and this reader does not solve it.
-                # Where there is no hexadecimal digit, or no p or P followed by a decimal exponent, the spelling is read as strtod
-                # reads its 0 alone: the value is 0 with the sign, and nothing after the 0 is read. Any other spelling is read by strtod.
+                # Without any hexadecimal digit the value is 0 with the sign, and the spelling ends after its 0, as strtod's does.
+                # A spelling that does not begin with 0x or 0X after the optional sign is read by strtod.
                 text_end_to_double:
                     text :@char
                     end :@@char
@@ -137,30 +137,34 @@ immutable:
                                     if: digit != 0ULL
                                         mantissa := mantissa | 1ULL
                             at := at + 1U
-                        valid :int 0
-                        power :int 0
-                        if: seen != 0 && (text[at] = 'p' || text[at] = 'P')
-                            q :size_t at + 1U
-                            sign :int 1
-                            if: text[q] = '+' || text[q] = '-'
-                                if: text[q] = '-'
-                                    sign := -1
-                                q := q + 1U
-                            digits :int 0
-                            while: text[q] >= '0' && text[q] <= '9'
-                                if: power < 100000
-                                    power := power * 10 + (cast: (int) text[q]) - 48
-                                digits := digits + 1
-                                q := q + 1U
-                            if: digits != 0
-                                valid := 1
-                                at := q
-                                exponent := exponent + sign * power
-                        if: seen = 0 || valid = 0
-                            end@ := text + (zero + 1U)
-                            return: (cast: (double) 0) * minus
-                        end@ := text + at
-                        return: c.ldexp((cast: (double) mantissa) exponent) * minus
+                        value :double (cast: (double) 0)
+                        if: seen = 0
+                            at := zero + 1U
+                        else:
+                            # the binary exponent is optional (C99 7.20.1.3): a p, an optional sign and decimal digits after it add
+                            # their value to the exponent; a p without a digit is not read, so the spelling ends before it
+                            if: text[at] = 'p' || text[at] = 'P'
+                                q :size_t at + 1U
+                                sign :int 1
+                                if: text[q] = '+' || text[q] = '-'
+                                    if: text[q] = '-'
+                                        sign := -1
+                                    q := q + 1U
+                                power :int 0
+                                digits :int 0
+                                while: text[q] >= '0' && text[q] <= '9'
+                                    if: power < 100000
+                                        power := power * 10 + (cast: (int) text[q]) - 48
+                                    digits := digits + 1
+                                    q := q + 1U
+                                if: digits != 0
+                                    at := q
+                                    exponent := exponent + sign * power
+                            value := c.ldexp((cast: (double) mantissa) exponent)
+                        # the end is written only where the caller asks for it: a caller may give no end (c.NULL), as strtod allows
+                        if: end != 0
+                            end@ := text + at
+                        return: value * minus
                     ---
                 # msvcrt has no strtold, and long double is double there: its reader is the double reader above
                 text_end_to_long:

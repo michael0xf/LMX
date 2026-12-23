@@ -124,7 +124,16 @@ immutable:
             arena :@KernelArena
             @KernelLmx: left right
             return: @KernelLmx
-            # the usual arithmetic conversions of C99 (6.3.1.8) on two numbers: the floating one of the higher rank, else the wider integer one after
+            # the usual arithmetic conversions of C99 (6.3.1.8) on two numbers, on the machine this tool runs on
+            arithmetic:
+                return: Static\arena_left_right_platform_to_ref_lmx\arithmetic(arena left right 0)
+        ---
+        arena_left_right_platform_to_ref_lmx:
+            arena :@KernelArena
+            @KernelLmx: left right
+            platform :int
+            return: @KernelLmx
+            # the same on a platform (Static platforms; 0 is this machine): the floating one of the higher rank, else the wider integer one after
             # the promotions, the unsigned one where both are as wide; none where one is no number
             arithmetic:
                 if: left = 0 || right = 0 || Types\item_to_ref_lmx\numeric(left) = 0 || Types\item_to_ref_lmx\numeric(right) = 0
@@ -147,9 +156,10 @@ immutable:
                     other := Static\arena_type_to_ref_lmx\promoted(arena right)
                 if: wide = other
                     return: wide
-                if: Types\item\bytes(wide) > Types\item\bytes(other)
+                size_t: wide_bytes := arena_type_platform_to_size_t\bytes(arena wide platform), other_bytes := arena_type_platform_to_size_t\bytes(arena other platform)
+                if: wide_bytes > other_bytes
                     return: wide
-                if: Types\item\bytes(other) > Types\item\bytes(wide)
+                if: other_bytes > wide_bytes
                     return: other
                 # as wide, of one sign: the one of the higher rank
                 if: Types\item_to_ref_lmx\numeric(wide) = Types\item_to_ref_lmx\numeric(other)
@@ -206,6 +216,8 @@ immutable:
             return: size_t
             # the bytes of a system TYPE on a platform, measured on each (dev/k3-work/mac-haiku/profile): four TYPEs differ, every other has the bytes it has here
             bytes:
+                if: platform = 0
+                    return: Types\item\bytes(type)
                 if: type = Literal\arena_spelled\system(arena "long") || type = Literal\arena_spelled\system(arena "ulong")
                     if: platform = platforms\win
                         return: 4U
@@ -234,6 +246,38 @@ immutable:
                         return: 0
                     platform := platform * 2
                 return: 1
+            # whether the usual arithmetic conversions of the two, promoted already, give one TYPE on one platform of the product and another on another
+            parted:
+                if: arena\platforms = 0 || type = 0 || other = 0
+                    return: 0
+                first :@KernelLmx 0
+                platform :int 1
+                while: platform < platforms\every
+                    if: (arena\platforms & platform) != 0
+                        made :@KernelLmx Static\arena_left_right_platform_to_ref_lmx\arithmetic(arena type other platform)
+                        if: made = 0
+                            return: 0
+                        if: first = 0
+                            first := made
+                        if: made != first && (Types\item_to_ref_lmx\numeric(made) != Types\item_to_ref_lmx\numeric(first) || Static\arena_type_other_to_int\as_wide(arena made first) = 0)
+                            return: 1
+                    platform := platform * 2
+                return: 0
+        ---
+        arena_type_magnitude_to_int:
+            arena :@KernelArena
+            type :@KernelLmx
+            magnitude :ulonglong
+            return: int
+            # whether a written integer that is a long or a ulong here is a longlong or a ulonglong on another platform of the product, by its size (C99 6.4.4.1)
+            parted:
+                if: (arena\platforms & platforms\win) = 0 || arena\platforms = platforms\win
+                    return: 0
+                if: type = Literal\arena_spelled\system(arena "long")
+                    return: (cast: (int) (magnitude > 2147483647ULL))
+                if: type = Literal\arena_spelled\system(arena "ulong")
+                    return: (cast: (int) (magnitude > 4294967295ULL))
+                return: 0
         ---
         arena_type_negative_magnitude_to_int:
             arena :@KernelArena

@@ -33,8 +33,8 @@ of a constant. On the day something does, `default` is two profiles.
 ## Slices
 
 1. **Written and proved over e356eeb3c** (`apply.py`; three generations equal, main's C byte for byte, 43 of 43 cases), laid over d91c2a732. The set, the table, and `same` (1). Cases: `pointer_long` refused with no `targets`, taken with `mac` alone; `choose` of a `uint` before `ulong`.
-2. The TYPE of an operation and of a bare numeral: one or several (2, 3). Case: `choose(type(uint + long))`.
-3. The constants that the translator counts (4).
+2. **Written and proved over d91c2a732** (`apply2.py`; three generations equal, main's C byte for byte, 51 of 51 cases). The TYPE of an operation and of a bare numeral: one or several (2, 3). Case: `choose(type(uint + long))`.
+3. Written, not built yet (`apply3.py`). The constants that the translator counts (4): fold.lm2 `computed`, the one place that decides (mac-finder, FOLD-SITES.md).
 
 **Proof for each:** the kernel's C byte for byte; the acceptance; the three programs; and the tool with a `long` of 4 bytes (`cases_by_machine.sh`) writes the same C as the plain one for every case: that is
 the rule itself, said as a test.

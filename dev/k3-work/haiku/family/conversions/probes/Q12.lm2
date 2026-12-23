@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+Q12:
+    import: @layout
+    return: int
+    run:
+        x :long 1099511627783L
+        y :long x
+        if: y != x
+            return: 1
+        return: 0
+end: Q12

@@ -1,0 +1,288 @@
+include: "<stddef.h>"
+ConvR03:
+    import: @layout
+    return: int
+    run:
+        x622 :uint16_t 60001U
+        y622 :float x622
+        if: y622 != y622
+            Platform\text_code\line("never", 622)
+        x623 :uint16_t 60001U
+        y623 :float 0.0
+        y623 := x623
+        if: y623 != y623
+            Platform\text_code\line("never", 623)
+        x624 :uint16_t 60001U
+        y624 :float (cast: (float) x624)
+        if: y624 != y624
+            Platform\text_code\line("never", 624)
+        x625 :uint16_t 60001U
+        y625 :double x625
+        if: y625 != y625
+            Platform\text_code\line("never", 625)
+        x626 :uint16_t 60001U
+        y626 :double 0.0
+        y626 := x626
+        if: y626 != y626
+            Platform\text_code\line("never", 626)
+        x627 :uint16_t 60001U
+        y627 :double (cast: (double) x627)
+        if: y627 != y627
+            Platform\text_code\line("never", 627)
+        w628 :long 4000000001
+        x628 :uint32_t (cast: (uint32_t) w628)
+        y628 :bool x628
+        if: y628 != y628
+            Platform\text_code\line("never", 628)
+        w629 :long 4000000001
+        x629 :uint32_t (cast: (uint32_t) w629)
+        y629 :bool 0
+        y629 := x629
+        if: y629 != y629
+            Platform\text_code\line("never", 629)
+        w630 :long 4000000001
+        x630 :uint32_t (cast: (uint32_t) w630)
+        y630 :bool (cast: (bool) x630)
+        if: y630 != y630
+            Platform\text_code\line("never", 630)
+        w679 :long 4000000001
+        x679 :uint32_t (cast: (uint32_t) w679)
+        y679 :float x679
+        if: y679 != y679
+            Platform\text_code\line("never", 679)
+        w680 :long 4000000001
+        x680 :uint32_t (cast: (uint32_t) w680)
+        y680 :float 0.0
+        y680 := x680
+        if: y680 != y680
+            Platform\text_code\line("never", 680)
+        w681 :long 4000000001
+        x681 :uint32_t (cast: (uint32_t) w681)
+        y681 :float (cast: (float) x681)
+        if: y681 != y681
+            Platform\text_code\line("never", 681)
+        w685 :long 1099511627783
+        x685 :uint64_t (cast: (uint64_t) w685)
+        y685 :bool x685
+        if: y685 != y685
+            Platform\text_code\line("never", 685)
+        w686 :long 1099511627783
+        x686 :uint64_t (cast: (uint64_t) w686)
+        y686 :bool 0
+        y686 := x686
+        if: y686 != y686
+            Platform\text_code\line("never", 686)
+        w687 :long 1099511627783
+        x687 :uint64_t (cast: (uint64_t) w687)
+        y687 :bool (cast: (bool) x687)
+        if: y687 != y687
+            Platform\text_code\line("never", 687)
+        w736 :long 1099511627783
+        x736 :uint64_t (cast: (uint64_t) w736)
+        y736 :float x736
+        if: y736 != y736
+            Platform\text_code\line("never", 736)
+        w737 :long 1099511627783
+        x737 :uint64_t (cast: (uint64_t) w737)
+        y737 :float 0.0
+        y737 := x737
+        if: y737 != y737
+            Platform\text_code\line("never", 737)
+        w738 :long 1099511627783
+        x738 :uint64_t (cast: (uint64_t) w738)
+        y738 :float (cast: (float) x738)
+        if: y738 != y738
+            Platform\text_code\line("never", 738)
+        x742 :uint 4000000001U
+        y742 :bool x742
+        if: y742 != y742
+            Platform\text_code\line("never", 742)
+        x743 :uint 4000000001U
+        y743 :bool 0
+        y743 := x743
+        if: y743 != y743
+            Platform\text_code\line("never", 743)
+        x744 :uint 4000000001U
+        y744 :bool (cast: (bool) x744)
+        if: y744 != y744
+            Platform\text_code\line("never", 744)
+        x793 :uint 4000000001U
+        y793 :float x793
+        if: y793 != y793
+            Platform\text_code\line("never", 793)
+        x794 :uint 4000000001U
+        y794 :float 0.0
+        y794 := x794
+        if: y794 != y794
+            Platform\text_code\line("never", 794)
+        x795 :uint 4000000001U
+        y795 :float (cast: (float) x795)
+        if: y795 != y795
+            Platform\text_code\line("never", 795)
+        x796 :uint 4000000001U
+        y796 :double x796
+        if: y796 != y796
+            Platform\text_code\line("never", 796)
+        x797 :uint 4000000001U
+        y797 :double 0.0
+        y797 := x797
+        if: y797 != y797
+            Platform\text_code\line("never", 797)
+        x798 :uint 4000000001U
+        y798 :double (cast: (double) x798)
+        if: y798 != y798
+            Platform\text_code\line("never", 798)
+        x799 :ulong 1099511627783UL
+        y799 :bool x799
+        if: y799 != y799
+            Platform\text_code\line("never", 799)
+        x800 :ulong 1099511627783UL
+        y800 :bool 0
+        y800 := x800
+        if: y800 != y800
+            Platform\text_code\line("never", 800)
+        x801 :ulong 1099511627783UL
+        y801 :bool (cast: (bool) x801)
+        if: y801 != y801
+            Platform\text_code\line("never", 801)
+        x850 :ulong 1099511627783UL
+        y850 :float x850
+        if: y850 != y850
+            Platform\text_code\line("never", 850)
+        x851 :ulong 1099511627783UL
+        y851 :float 0.0
+        y851 := x851
+        if: y851 != y851
+            Platform\text_code\line("never", 851)
+        x852 :ulong 1099511627783UL
+        y852 :float (cast: (float) x852)
+        if: y852 != y852
+            Platform\text_code\line("never", 852)
+        x853 :ulong 1099511627783UL
+        y853 :double x853
+        if: y853 != y853
+            Platform\text_code\line("never", 853)
+        x854 :ulong 1099511627783UL
+        y854 :double 0.0
+        y854 := x854
+        if: y854 != y854
+            Platform\text_code\line("never", 854)
+        x855 :ulong 1099511627783UL
+        y855 :double (cast: (double) x855)
+        if: y855 != y855
+            Platform\text_code\line("never", 855)
+        x856 :size_t 1099511627783UL
+        y856 :bool x856
+        if: y856 != y856
+            Platform\text_code\line("never", 856)
+        x857 :size_t 1099511627783UL
+        y857 :bool 0
+        y857 := x857
+        if: y857 != y857
+            Platform\text_code\line("never", 857)
+        x858 :size_t 1099511627783UL
+        y858 :bool (cast: (bool) x858)
+        if: y858 != y858
+            Platform\text_code\line("never", 858)
+        x907 :size_t 1099511627783UL
+        y907 :float x907
+        if: y907 != y907
+            Platform\text_code\line("never", 907)
+        x908 :size_t 1099511627783UL
+        y908 :float 0.0
+        y908 := x908
+        if: y908 != y908
+            Platform\text_code\line("never", 908)
+        x909 :size_t 1099511627783UL
+        y909 :float (cast: (float) x909)
+        if: y909 != y909
+            Platform\text_code\line("never", 909)
+        x910 :size_t 1099511627783UL
+        y910 :double x910
+        if: y910 != y910
+            Platform\text_code\line("never", 910)
+        x911 :size_t 1099511627783UL
+        y911 :double 0.0
+        y911 := x911
+        if: y911 != y911
+            Platform\text_code\line("never", 911)
+        x912 :size_t 1099511627783UL
+        y912 :double (cast: (double) x912)
+        if: y912 != y912
+            Platform\text_code\line("never", 912)
+        w913 :long -8589934597
+        x913 :ssize_t (cast: (ssize_t) w913)
+        y913 :bool x913
+        if: y913 != y913
+            Platform\text_code\line("never", 913)
+        w914 :long -8589934597
+        x914 :ssize_t (cast: (ssize_t) w914)
+        y914 :bool 0
+        y914 := x914
+        if: y914 != y914
+            Platform\text_code\line("never", 914)
+        w915 :long -8589934597
+        x915 :ssize_t (cast: (ssize_t) w915)
+        y915 :bool (cast: (bool) x915)
+        if: y915 != y915
+            Platform\text_code\line("never", 915)
+        w964 :long -8589934597
+        x964 :ssize_t (cast: (ssize_t) w964)
+        y964 :float x964
+        if: y964 != y964
+            Platform\text_code\line("never", 964)
+        w965 :long -8589934597
+        x965 :ssize_t (cast: (ssize_t) w965)
+        y965 :float 0.0
+        y965 := x965
+        if: y965 != y965
+            Platform\text_code\line("never", 965)
+        w966 :long -8589934597
+        x966 :ssize_t (cast: (ssize_t) w966)
+        y966 :float (cast: (float) x966)
+        if: y966 != y966
+            Platform\text_code\line("never", 966)
+        w967 :long -8589934597
+        x967 :ssize_t (cast: (ssize_t) w967)
+        y967 :double x967
+        if: y967 != y967
+            Platform\text_code\line("never", 967)
+        w968 :long -8589934597
+        x968 :ssize_t (cast: (ssize_t) w968)
+        y968 :double 0.0
+        y968 := x968
+        if: y968 != y968
+            Platform\text_code\line("never", 968)
+        w969 :long -8589934597
+        x969 :ssize_t (cast: (ssize_t) w969)
+        y969 :double (cast: (double) x969)
+        if: y969 != y969
+            Platform\text_code\line("never", 969)
+        x970 :float 2.75
+        y970 :bool x970
+        if: y970 != y970
+            Platform\text_code\line("never", 970)
+        x971 :float 2.75
+        y971 :bool 0
+        y971 := x971
+        if: y971 != y971
+            Platform\text_code\line("never", 971)
+        x972 :float 2.75
+        y972 :bool (cast: (bool) x972)
+        if: y972 != y972
+            Platform\text_code\line("never", 972)
+        x973 :float -2.75
+        y973 :char x973
+        if: y973 != y973
+            Platform\text_code\line("never", 973)
+        x974 :float -2.75
+        y974 :char 0
+        y974 := x974
+        if: y974 != y974
+            Platform\text_code\line("never", 974)
+        x975 :float -2.75
+        y975 :char (cast: (char) x975)
+        if: y975 != y975
+            Platform\text_code\line("never", 975)
+        return: 0
+end: ConvR03

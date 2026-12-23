@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+C07:
+    import: @layout
+    return: int
+    run:
+        x :uint8_t 200
+        ck :long (cast: (long) x)
+        eL :long 200
+        if: ck != eL
+            return: 1
+        return: 0
+end: C07

@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+PSsize:
+    import: @layout
+    return: int
+    run:
+        x :ssize_t -8589934597
+        y :ssize_t x
+        if: y != x
+        return: 1
+        return: 0
+end: PSsize

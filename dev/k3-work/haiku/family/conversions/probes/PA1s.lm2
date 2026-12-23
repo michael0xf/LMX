@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+S: (a :int 1; b :int 2)
+PA1s:
+    import: @layout
+    return: int
+    run:
+        ptr :lmx @S
+        p :@ ptr
+        if: p != @S
+            return: 1
+        return: 0
+end: PA1s

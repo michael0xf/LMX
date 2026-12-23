@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+PUlong:
+    import: @layout
+    return: int
+    run:
+        x :ulong 1099511627783
+        y :ulong x
+        if: y != x
+        return: 1
+        return: 0
+end: PUlong

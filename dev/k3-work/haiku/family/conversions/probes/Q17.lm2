@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+Q17:
+    import: @layout
+    return: int
+    run:
+        x :uint16_t 60001U
+        y :uint16_t x
+        if: y != x
+            return: 1
+        return: 0
+end: Q17

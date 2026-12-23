@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+C01:
+    import: @layout
+    return: int
+    run:
+        x :char -100
+        ck :long (cast: (long) x)
+        eL :long -100
+        if: ck != eL
+            return: 1
+        return: 0
+end: C01

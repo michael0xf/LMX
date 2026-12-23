@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+Q15:
+    import: @layout
+    return: int
+    run:
+        x :ulonglong 1099511627783ULL
+        y :ulonglong x
+        if: y != x
+            return: 1
+        return: 0
+end: Q15

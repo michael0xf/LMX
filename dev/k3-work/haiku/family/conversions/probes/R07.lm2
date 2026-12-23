@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+R07:
+    import: @layout
+    return: int
+    run:
+        x :uint64_t 1000000001UL
+        y :uint64_t x
+        if: y != x
+            return: 1
+        return: 0
+end: R07

@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+PUint:
+    import: @layout
+    return: int
+    run:
+        x :uint 4000000001
+        y :uint x
+        if: y != x
+        return: 1
+        return: 0
+end: PUint

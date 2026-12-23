@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+PFlt:
+    import: @layout
+    return: int
+    run:
+        x :float 2.75
+        y :float x
+        if: y != x
+            return: 1
+        return: 0
+end: PFlt

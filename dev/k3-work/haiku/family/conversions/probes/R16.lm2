@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+R16:
+    import: @layout
+    return: int
+    run:
+        w :long 4000000001
+        x :uint32_t w
+        y :uint32_t x
+        if: y != x
+            return: 1
+        return: 0
+end: R16

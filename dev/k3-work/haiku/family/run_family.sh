@@ -33,7 +33,7 @@ if [ "$told" != 0 ]; then
     exit 4
 fi
 if ! ( ulimit -v $((1212 * 1024)) && exec nice -n 19 timeout 300 "$TCC" -B"$TL" -DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1 -o "$W/product/lmx" "$W/product/lmx.c" "$AT" -pthread ) > "$W/compile.out" 2>&1; then
-    echo "TCC: $(grep -m1 -v '^[[:space:]]*$' "$W/compile.out")"
+    echo "TCC: $(grep -m1 'error:' "$W/compile.out" || grep -m1 -v '^[[:space:]]*$' "$W/compile.out")"
     exit 5
 fi
 t2=$(date +%s)

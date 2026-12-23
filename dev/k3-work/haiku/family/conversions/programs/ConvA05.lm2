@@ -1,0 +1,573 @@
+include: "<stddef.h>"
+ConvA05:
+    import: @layout
+    return: int
+    run:
+        x370 :int16_t -30001
+        y370 :uint8_t x370
+        eL370 :long 207
+        ck370 :long (cast: (long) y370)
+        if: ck370 != eL370
+            Platform\text_code\line("differs", 370)
+        x371 :int16_t -30001
+        y371 :uint8_t 0U
+        y371 := x371
+        eL371 :long 207
+        ck371 :long (cast: (long) y371)
+        if: ck371 != eL371
+            Platform\text_code\line("differs", 371)
+        x372 :int16_t -30001
+        y372 :uint8_t (cast: (uint8_t) x372)
+        eL372 :long 207
+        ck372 :long (cast: (long) y372)
+        if: ck372 != eL372
+            Platform\text_code\line("differs", 372)
+        x373 :int16_t -30001
+        y373 :uint16_t x373
+        eL373 :long 35535
+        ck373 :long (cast: (long) y373)
+        if: ck373 != eL373
+            Platform\text_code\line("differs", 373)
+        x374 :int16_t -30001
+        y374 :uint16_t 0U
+        y374 := x374
+        eL374 :long 35535
+        ck374 :long (cast: (long) y374)
+        if: ck374 != eL374
+            Platform\text_code\line("differs", 374)
+        x375 :int16_t -30001
+        y375 :uint16_t (cast: (uint16_t) x375)
+        eL375 :long 35535
+        ck375 :long (cast: (long) y375)
+        if: ck375 != eL375
+            Platform\text_code\line("differs", 375)
+        x376 :int16_t -30001
+        y376 :uint32_t x376
+        eL376 :long 4294937295
+        ck376 :long (cast: (long) y376)
+        if: ck376 != eL376
+            Platform\text_code\line("differs", 376)
+        x377 :int16_t -30001
+        z377 :long 0
+        y377 :uint32_t (cast: (uint32_t) z377)
+        y377 := x377
+        eL377 :long 4294937295
+        ck377 :long (cast: (long) y377)
+        if: ck377 != eL377
+            Platform\text_code\line("differs", 377)
+        x378 :int16_t -30001
+        y378 :uint32_t (cast: (uint32_t) x378)
+        eL378 :long 4294937295
+        ck378 :long (cast: (long) y378)
+        if: ck378 != eL378
+            Platform\text_code\line("differs", 378)
+        x382 :int16_t -30001
+        y382 :uint x382
+        eL382 :long 4294937295
+        ck382 :long (cast: (long) y382)
+        if: ck382 != eL382
+            Platform\text_code\line("differs", 382)
+        x383 :int16_t -30001
+        y383 :uint 0U
+        y383 := x383
+        eL383 :long 4294937295
+        ck383 :long (cast: (long) y383)
+        if: ck383 != eL383
+            Platform\text_code\line("differs", 383)
+        x384 :int16_t -30001
+        y384 :uint (cast: (uint) x384)
+        eL384 :long 4294937295
+        ck384 :long (cast: (long) y384)
+        if: ck384 != eL384
+            Platform\text_code\line("differs", 384)
+        x391 :int16_t -30001
+        y391 :ssize_t x391
+        eL391 :long -30001
+        ck391 :long (cast: (long) y391)
+        if: ck391 != eL391
+            Platform\text_code\line("differs", 391)
+        x392 :int16_t -30001
+        z392 :long 0
+        y392 :ssize_t (cast: (ssize_t) z392)
+        y392 := x392
+        eL392 :long -30001
+        ck392 :long (cast: (long) y392)
+        if: ck392 != eL392
+            Platform\text_code\line("differs", 392)
+        x393 :int16_t -30001
+        y393 :ssize_t (cast: (ssize_t) x393)
+        eL393 :long -30001
+        ck393 :long (cast: (long) y393)
+        if: ck393 != eL393
+            Platform\text_code\line("differs", 393)
+        w403 :long -2000000001
+        x403 :int32_t (cast: (int32_t) w403)
+        sc403 :long (cast: (long) x403)
+        if: sc403 != w403
+            Platform\text_code\line("source", 403)
+        y403 :char x403
+        eL403 :long -1
+        ck403 :long (cast: (long) y403)
+        if: ck403 != eL403
+            Platform\text_code\line("differs", 403)
+        w404 :long -2000000001
+        x404 :int32_t (cast: (int32_t) w404)
+        sc404 :long (cast: (long) x404)
+        if: sc404 != w404
+            Platform\text_code\line("source", 404)
+        y404 :char 0
+        y404 := x404
+        eL404 :long -1
+        ck404 :long (cast: (long) y404)
+        if: ck404 != eL404
+            Platform\text_code\line("differs", 404)
+        w405 :long -2000000001
+        x405 :int32_t (cast: (int32_t) w405)
+        sc405 :long (cast: (long) x405)
+        if: sc405 != w405
+            Platform\text_code\line("source", 405)
+        y405 :char (cast: (char) x405)
+        eL405 :long -1
+        ck405 :long (cast: (long) y405)
+        if: ck405 != eL405
+            Platform\text_code\line("differs", 405)
+        w406 :long -2000000001
+        x406 :int32_t (cast: (int32_t) w406)
+        sc406 :long (cast: (long) x406)
+        if: sc406 != w406
+            Platform\text_code\line("source", 406)
+        y406 :short x406
+        eL406 :long 27647
+        ck406 :long (cast: (long) y406)
+        if: ck406 != eL406
+            Platform\text_code\line("differs", 406)
+        w407 :long -2000000001
+        x407 :int32_t (cast: (int32_t) w407)
+        sc407 :long (cast: (long) x407)
+        if: sc407 != w407
+            Platform\text_code\line("source", 407)
+        y407 :short 0
+        y407 := x407
+        eL407 :long 27647
+        ck407 :long (cast: (long) y407)
+        if: ck407 != eL407
+            Platform\text_code\line("differs", 407)
+        w408 :long -2000000001
+        x408 :int32_t (cast: (int32_t) w408)
+        sc408 :long (cast: (long) x408)
+        if: sc408 != w408
+            Platform\text_code\line("source", 408)
+        y408 :short (cast: (short) x408)
+        eL408 :long 27647
+        ck408 :long (cast: (long) y408)
+        if: ck408 != eL408
+            Platform\text_code\line("differs", 408)
+        w409 :long -2000000001
+        x409 :int32_t (cast: (int32_t) w409)
+        sc409 :long (cast: (long) x409)
+        if: sc409 != w409
+            Platform\text_code\line("source", 409)
+        y409 :int x409
+        eL409 :long -2000000001
+        ck409 :long (cast: (long) y409)
+        if: ck409 != eL409
+            Platform\text_code\line("differs", 409)
+        w410 :long -2000000001
+        x410 :int32_t (cast: (int32_t) w410)
+        sc410 :long (cast: (long) x410)
+        if: sc410 != w410
+            Platform\text_code\line("source", 410)
+        y410 :int 0
+        y410 := x410
+        eL410 :long -2000000001
+        ck410 :long (cast: (long) y410)
+        if: ck410 != eL410
+            Platform\text_code\line("differs", 410)
+        w411 :long -2000000001
+        x411 :int32_t (cast: (int32_t) w411)
+        sc411 :long (cast: (long) x411)
+        if: sc411 != w411
+            Platform\text_code\line("source", 411)
+        y411 :int (cast: (int) x411)
+        eL411 :long -2000000001
+        ck411 :long (cast: (long) y411)
+        if: ck411 != eL411
+            Platform\text_code\line("differs", 411)
+        w412 :long -2000000001
+        x412 :int32_t (cast: (int32_t) w412)
+        sc412 :long (cast: (long) x412)
+        if: sc412 != w412
+            Platform\text_code\line("source", 412)
+        y412 :long x412
+        eL412 :long -2000000001
+        ck412 :long (cast: (long) y412)
+        if: ck412 != eL412
+            Platform\text_code\line("differs", 412)
+        w413 :long -2000000001
+        x413 :int32_t (cast: (int32_t) w413)
+        sc413 :long (cast: (long) x413)
+        if: sc413 != w413
+            Platform\text_code\line("source", 413)
+        y413 :long 0
+        y413 := x413
+        eL413 :long -2000000001
+        ck413 :long (cast: (long) y413)
+        if: ck413 != eL413
+            Platform\text_code\line("differs", 413)
+        w414 :long -2000000001
+        x414 :int32_t (cast: (int32_t) w414)
+        sc414 :long (cast: (long) x414)
+        if: sc414 != w414
+            Platform\text_code\line("source", 414)
+        y414 :long (cast: (long) x414)
+        eL414 :long -2000000001
+        ck414 :long (cast: (long) y414)
+        if: ck414 != eL414
+            Platform\text_code\line("differs", 414)
+        w415 :long -2000000001
+        x415 :int32_t (cast: (int32_t) w415)
+        sc415 :long (cast: (long) x415)
+        if: sc415 != w415
+            Platform\text_code\line("source", 415)
+        y415 :int8_t x415
+        eL415 :long -1
+        ck415 :long (cast: (long) y415)
+        if: ck415 != eL415
+            Platform\text_code\line("differs", 415)
+        w416 :long -2000000001
+        x416 :int32_t (cast: (int32_t) w416)
+        sc416 :long (cast: (long) x416)
+        if: sc416 != w416
+            Platform\text_code\line("source", 416)
+        y416 :int8_t 0
+        y416 := x416
+        eL416 :long -1
+        ck416 :long (cast: (long) y416)
+        if: ck416 != eL416
+            Platform\text_code\line("differs", 416)
+        w417 :long -2000000001
+        x417 :int32_t (cast: (int32_t) w417)
+        sc417 :long (cast: (long) x417)
+        if: sc417 != w417
+            Platform\text_code\line("source", 417)
+        y417 :int8_t (cast: (int8_t) x417)
+        eL417 :long -1
+        ck417 :long (cast: (long) y417)
+        if: ck417 != eL417
+            Platform\text_code\line("differs", 417)
+        w418 :long -2000000001
+        x418 :int32_t (cast: (int32_t) w418)
+        sc418 :long (cast: (long) x418)
+        if: sc418 != w418
+            Platform\text_code\line("source", 418)
+        y418 :int16_t x418
+        eL418 :long 27647
+        ck418 :long (cast: (long) y418)
+        if: ck418 != eL418
+            Platform\text_code\line("differs", 418)
+        w419 :long -2000000001
+        x419 :int32_t (cast: (int32_t) w419)
+        sc419 :long (cast: (long) x419)
+        if: sc419 != w419
+            Platform\text_code\line("source", 419)
+        y419 :int16_t 0
+        y419 := x419
+        eL419 :long 27647
+        ck419 :long (cast: (long) y419)
+        if: ck419 != eL419
+            Platform\text_code\line("differs", 419)
+        w420 :long -2000000001
+        x420 :int32_t (cast: (int32_t) w420)
+        sc420 :long (cast: (long) x420)
+        if: sc420 != w420
+            Platform\text_code\line("source", 420)
+        y420 :int16_t (cast: (int16_t) x420)
+        eL420 :long 27647
+        ck420 :long (cast: (long) y420)
+        if: ck420 != eL420
+            Platform\text_code\line("differs", 420)
+        w421 :long -2000000001
+        x421 :int32_t (cast: (int32_t) w421)
+        sc421 :long (cast: (long) x421)
+        if: sc421 != w421
+            Platform\text_code\line("source", 421)
+        y421 :int32_t x421
+        eL421 :long -2000000001
+        ck421 :long (cast: (long) y421)
+        if: ck421 != eL421
+            Platform\text_code\line("differs", 421)
+        w422 :long -2000000001
+        x422 :int32_t (cast: (int32_t) w422)
+        sc422 :long (cast: (long) x422)
+        if: sc422 != w422
+            Platform\text_code\line("source", 422)
+        z422 :long 0
+        y422 :int32_t (cast: (int32_t) z422)
+        y422 := x422
+        eL422 :long -2000000001
+        ck422 :long (cast: (long) y422)
+        if: ck422 != eL422
+            Platform\text_code\line("differs", 422)
+        w423 :long -2000000001
+        x423 :int32_t (cast: (int32_t) w423)
+        sc423 :long (cast: (long) x423)
+        if: sc423 != w423
+            Platform\text_code\line("source", 423)
+        y423 :int32_t (cast: (int32_t) x423)
+        eL423 :long -2000000001
+        ck423 :long (cast: (long) y423)
+        if: ck423 != eL423
+            Platform\text_code\line("differs", 423)
+        w424 :long -2000000001
+        x424 :int32_t (cast: (int32_t) w424)
+        sc424 :long (cast: (long) x424)
+        if: sc424 != w424
+            Platform\text_code\line("source", 424)
+        y424 :int64_t x424
+        eL424 :long -2000000001
+        ck424 :long (cast: (long) y424)
+        if: ck424 != eL424
+            Platform\text_code\line("differs", 424)
+        w425 :long -2000000001
+        x425 :int32_t (cast: (int32_t) w425)
+        sc425 :long (cast: (long) x425)
+        if: sc425 != w425
+            Platform\text_code\line("source", 425)
+        z425 :long 0
+        y425 :int64_t (cast: (int64_t) z425)
+        y425 := x425
+        eL425 :long -2000000001
+        ck425 :long (cast: (long) y425)
+        if: ck425 != eL425
+            Platform\text_code\line("differs", 425)
+        w426 :long -2000000001
+        x426 :int32_t (cast: (int32_t) w426)
+        sc426 :long (cast: (long) x426)
+        if: sc426 != w426
+            Platform\text_code\line("source", 426)
+        y426 :int64_t (cast: (int64_t) x426)
+        eL426 :long -2000000001
+        ck426 :long (cast: (long) y426)
+        if: ck426 != eL426
+            Platform\text_code\line("differs", 426)
+        w427 :long -2000000001
+        x427 :int32_t (cast: (int32_t) w427)
+        sc427 :long (cast: (long) x427)
+        if: sc427 != w427
+            Platform\text_code\line("source", 427)
+        y427 :uint8_t x427
+        eL427 :long 255
+        ck427 :long (cast: (long) y427)
+        if: ck427 != eL427
+            Platform\text_code\line("differs", 427)
+        w428 :long -2000000001
+        x428 :int32_t (cast: (int32_t) w428)
+        sc428 :long (cast: (long) x428)
+        if: sc428 != w428
+            Platform\text_code\line("source", 428)
+        y428 :uint8_t 0U
+        y428 := x428
+        eL428 :long 255
+        ck428 :long (cast: (long) y428)
+        if: ck428 != eL428
+            Platform\text_code\line("differs", 428)
+        w429 :long -2000000001
+        x429 :int32_t (cast: (int32_t) w429)
+        sc429 :long (cast: (long) x429)
+        if: sc429 != w429
+            Platform\text_code\line("source", 429)
+        y429 :uint8_t (cast: (uint8_t) x429)
+        eL429 :long 255
+        ck429 :long (cast: (long) y429)
+        if: ck429 != eL429
+            Platform\text_code\line("differs", 429)
+        w430 :long -2000000001
+        x430 :int32_t (cast: (int32_t) w430)
+        sc430 :long (cast: (long) x430)
+        if: sc430 != w430
+            Platform\text_code\line("source", 430)
+        y430 :uint16_t x430
+        eL430 :long 27647
+        ck430 :long (cast: (long) y430)
+        if: ck430 != eL430
+            Platform\text_code\line("differs", 430)
+        w431 :long -2000000001
+        x431 :int32_t (cast: (int32_t) w431)
+        sc431 :long (cast: (long) x431)
+        if: sc431 != w431
+            Platform\text_code\line("source", 431)
+        y431 :uint16_t 0U
+        y431 := x431
+        eL431 :long 27647
+        ck431 :long (cast: (long) y431)
+        if: ck431 != eL431
+            Platform\text_code\line("differs", 431)
+        w432 :long -2000000001
+        x432 :int32_t (cast: (int32_t) w432)
+        sc432 :long (cast: (long) x432)
+        if: sc432 != w432
+            Platform\text_code\line("source", 432)
+        y432 :uint16_t (cast: (uint16_t) x432)
+        eL432 :long 27647
+        ck432 :long (cast: (long) y432)
+        if: ck432 != eL432
+            Platform\text_code\line("differs", 432)
+        w433 :long -2000000001
+        x433 :int32_t (cast: (int32_t) w433)
+        sc433 :long (cast: (long) x433)
+        if: sc433 != w433
+            Platform\text_code\line("source", 433)
+        y433 :uint32_t x433
+        eL433 :long 2294967295
+        ck433 :long (cast: (long) y433)
+        if: ck433 != eL433
+            Platform\text_code\line("differs", 433)
+        w434 :long -2000000001
+        x434 :int32_t (cast: (int32_t) w434)
+        sc434 :long (cast: (long) x434)
+        if: sc434 != w434
+            Platform\text_code\line("source", 434)
+        z434 :long 0
+        y434 :uint32_t (cast: (uint32_t) z434)
+        y434 := x434
+        eL434 :long 2294967295
+        ck434 :long (cast: (long) y434)
+        if: ck434 != eL434
+            Platform\text_code\line("differs", 434)
+        w435 :long -2000000001
+        x435 :int32_t (cast: (int32_t) w435)
+        sc435 :long (cast: (long) x435)
+        if: sc435 != w435
+            Platform\text_code\line("source", 435)
+        y435 :uint32_t (cast: (uint32_t) x435)
+        eL435 :long 2294967295
+        ck435 :long (cast: (long) y435)
+        if: ck435 != eL435
+            Platform\text_code\line("differs", 435)
+        w439 :long -2000000001
+        x439 :int32_t (cast: (int32_t) w439)
+        sc439 :long (cast: (long) x439)
+        if: sc439 != w439
+            Platform\text_code\line("source", 439)
+        y439 :uint x439
+        eL439 :long 2294967295
+        ck439 :long (cast: (long) y439)
+        if: ck439 != eL439
+            Platform\text_code\line("differs", 439)
+        w440 :long -2000000001
+        x440 :int32_t (cast: (int32_t) w440)
+        sc440 :long (cast: (long) x440)
+        if: sc440 != w440
+            Platform\text_code\line("source", 440)
+        y440 :uint 0U
+        y440 := x440
+        eL440 :long 2294967295
+        ck440 :long (cast: (long) y440)
+        if: ck440 != eL440
+            Platform\text_code\line("differs", 440)
+        w441 :long -2000000001
+        x441 :int32_t (cast: (int32_t) w441)
+        sc441 :long (cast: (long) x441)
+        if: sc441 != w441
+            Platform\text_code\line("source", 441)
+        y441 :uint (cast: (uint) x441)
+        eL441 :long 2294967295
+        ck441 :long (cast: (long) y441)
+        if: ck441 != eL441
+            Platform\text_code\line("differs", 441)
+        w448 :long -2000000001
+        x448 :int32_t (cast: (int32_t) w448)
+        sc448 :long (cast: (long) x448)
+        if: sc448 != w448
+            Platform\text_code\line("source", 448)
+        y448 :ssize_t x448
+        eL448 :long -2000000001
+        ck448 :long (cast: (long) y448)
+        if: ck448 != eL448
+            Platform\text_code\line("differs", 448)
+        w449 :long -2000000001
+        x449 :int32_t (cast: (int32_t) w449)
+        sc449 :long (cast: (long) x449)
+        if: sc449 != w449
+            Platform\text_code\line("source", 449)
+        z449 :long 0
+        y449 :ssize_t (cast: (ssize_t) z449)
+        y449 := x449
+        eL449 :long -2000000001
+        ck449 :long (cast: (long) y449)
+        if: ck449 != eL449
+            Platform\text_code\line("differs", 449)
+        w450 :long -2000000001
+        x450 :int32_t (cast: (int32_t) w450)
+        sc450 :long (cast: (long) x450)
+        if: sc450 != w450
+            Platform\text_code\line("source", 450)
+        y450 :ssize_t (cast: (ssize_t) x450)
+        eL450 :long -2000000001
+        ck450 :long (cast: (long) y450)
+        if: ck450 != eL450
+            Platform\text_code\line("differs", 450)
+        w460 :long -8589934597
+        x460 :int64_t (cast: (int64_t) w460)
+        sc460 :long (cast: (long) x460)
+        if: sc460 != w460
+            Platform\text_code\line("source", 460)
+        y460 :char x460
+        eL460 :long -5
+        ck460 :long (cast: (long) y460)
+        if: ck460 != eL460
+            Platform\text_code\line("differs", 460)
+        w461 :long -8589934597
+        x461 :int64_t (cast: (int64_t) w461)
+        sc461 :long (cast: (long) x461)
+        if: sc461 != w461
+            Platform\text_code\line("source", 461)
+        y461 :char 0
+        y461 := x461
+        eL461 :long -5
+        ck461 :long (cast: (long) y461)
+        if: ck461 != eL461
+            Platform\text_code\line("differs", 461)
+        w462 :long -8589934597
+        x462 :int64_t (cast: (int64_t) w462)
+        sc462 :long (cast: (long) x462)
+        if: sc462 != w462
+            Platform\text_code\line("source", 462)
+        y462 :char (cast: (char) x462)
+        eL462 :long -5
+        ck462 :long (cast: (long) y462)
+        if: ck462 != eL462
+            Platform\text_code\line("differs", 462)
+        w463 :long -8589934597
+        x463 :int64_t (cast: (int64_t) w463)
+        sc463 :long (cast: (long) x463)
+        if: sc463 != w463
+            Platform\text_code\line("source", 463)
+        y463 :short x463
+        eL463 :long -5
+        ck463 :long (cast: (long) y463)
+        if: ck463 != eL463
+            Platform\text_code\line("differs", 463)
+        w464 :long -8589934597
+        x464 :int64_t (cast: (int64_t) w464)
+        sc464 :long (cast: (long) x464)
+        if: sc464 != w464
+            Platform\text_code\line("source", 464)
+        y464 :short 0
+        y464 := x464
+        eL464 :long -5
+        ck464 :long (cast: (long) y464)
+        if: ck464 != eL464
+            Platform\text_code\line("differs", 464)
+        w465 :long -8589934597
+        x465 :int64_t (cast: (int64_t) w465)
+        sc465 :long (cast: (long) x465)
+        if: sc465 != w465
+            Platform\text_code\line("source", 465)
+        y465 :short (cast: (short) x465)
+        eL465 :long -5
+        ck465 :long (cast: (long) y465)
+        if: ck465 != eL465
+            Platform\text_code\line("differs", 465)
+        return: 0
+end: ConvA05

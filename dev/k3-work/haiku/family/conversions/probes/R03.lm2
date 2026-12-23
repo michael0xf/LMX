@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+R03:
+    import: @layout
+    return: int
+    run:
+        x :ssize_t -2000000001
+        y :ssize_t x
+        if: y != x
+            return: 1
+        return: 0
+end: R03

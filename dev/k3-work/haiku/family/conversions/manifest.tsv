@@ -1,0 +1,1087 @@
+cell	source	target	form	value	rule	expected	reason	group
+1	bool	bool	decl	1	admit	1	identity row	A01
+2	bool	bool	assign	1	admit	1	identity row	A01
+3	bool	bool	cast	1	admit	1	identity row	A01
+4	bool	char	decl	1	refuse		no row bool->char	R01
+5	bool	char	assign	1	refuse		no row bool->char	R01
+6	bool	char	cast	1	refuse		no row bool->char	R01
+7	bool	short	decl	1	refuse		no row bool->short	R01
+8	bool	short	assign	1	refuse		no row bool->short	R01
+9	bool	short	cast	1	refuse		no row bool->short	R01
+10	bool	int	decl	1	admit	1	flag row	A01
+11	bool	int	assign	1	admit	1	flag row	A01
+12	bool	int	cast	1	admit	1	flag row	A01
+13	bool	long	decl	1	refuse		no row bool->long	R01
+14	bool	long	assign	1	refuse		no row bool->long	R01
+15	bool	long	cast	1	refuse		no row bool->long	R01
+16	bool	int8_t	decl	1	admit	1	flag row	A01
+17	bool	int8_t	assign	1	admit	1	flag row	A01
+18	bool	int8_t	cast	1	admit	1	flag row	A01
+19	bool	int16_t	decl	1	refuse		no row bool->int16_t	R01
+20	bool	int16_t	assign	1	refuse		no row bool->int16_t	R01
+21	bool	int16_t	cast	1	refuse		no row bool->int16_t	R01
+22	bool	int32_t	decl	1	refuse		no row bool->int32_t	R01
+23	bool	int32_t	assign	1	refuse		no row bool->int32_t	R01
+24	bool	int32_t	cast	1	refuse		no row bool->int32_t	R01
+25	bool	int64_t	decl	1	refuse		no row bool->int64_t	R01
+26	bool	int64_t	assign	1	refuse		no row bool->int64_t	R01
+27	bool	int64_t	cast	1	refuse		no row bool->int64_t	R01
+28	bool	uint8_t	decl	1	refuse		no row bool->uint8_t	R01
+29	bool	uint8_t	assign	1	refuse		no row bool->uint8_t	R01
+30	bool	uint8_t	cast	1	refuse		no row bool->uint8_t	R01
+31	bool	uint16_t	decl	1	refuse		no row bool->uint16_t	R01
+32	bool	uint16_t	assign	1	refuse		no row bool->uint16_t	R01
+33	bool	uint16_t	cast	1	refuse		no row bool->uint16_t	R01
+34	bool	uint32_t	decl	1	refuse		no row bool->uint32_t	R01
+35	bool	uint32_t	assign	1	refuse		no row bool->uint32_t	R01
+36	bool	uint32_t	cast	1	refuse		no row bool->uint32_t	R01
+37	bool	uint64_t	decl	1	refuse		no row bool->uint64_t	R01
+38	bool	uint64_t	assign	1	refuse		no row bool->uint64_t	R01
+39	bool	uint64_t	cast	1	refuse		no row bool->uint64_t	R01
+40	bool	uint	decl	1	refuse		no row bool->uint	R01
+41	bool	uint	assign	1	refuse		no row bool->uint	R01
+42	bool	uint	cast	1	refuse		no row bool->uint	R01
+43	bool	ulong	decl	1	refuse		no row bool->ulong	R01
+44	bool	ulong	assign	1	refuse		no row bool->ulong	R01
+45	bool	ulong	cast	1	refuse		no row bool->ulong	R01
+46	bool	size_t	decl	1	refuse		no row bool->size_t	R01
+47	bool	size_t	assign	1	refuse		no row bool->size_t	R01
+48	bool	size_t	cast	1	refuse		no row bool->size_t	R01
+49	bool	ssize_t	decl	1	refuse		no row bool->ssize_t	R01
+50	bool	ssize_t	assign	1	refuse		no row bool->ssize_t	R01
+51	bool	ssize_t	cast	1	refuse		no row bool->ssize_t	R01
+52	bool	float	decl	1	refuse		no row bool->float	R01
+53	bool	float	assign	1	refuse		no row bool->float	R01
+54	bool	float	cast	1	refuse		no row bool->float	R01
+55	bool	double	decl	1	refuse		no row bool->double	R01
+56	bool	double	assign	1	refuse		no row bool->double	R01
+57	bool	double	cast	1	refuse		no row bool->double	R01
+58	char	bool	decl	-100	refuse		no row char->bool	R01
+59	char	bool	assign	-100	refuse		no row char->bool	R01
+60	char	bool	cast	-100	refuse		no row char->bool	R01
+61	char	char	decl	-100	admit	-100	built-in integer pair	A01
+62	char	char	assign	-100	admit	-100	built-in integer pair	A01
+63	char	char	cast	-100	admit	-100	built-in integer pair	A01
+64	char	short	decl	-100	admit	-100	built-in integer pair, low bits	A01
+65	char	short	assign	-100	admit	-100	built-in integer pair, low bits	A01
+66	char	short	cast	-100	admit	-100	built-in integer pair, low bits	A01
+67	char	int	decl	-100	admit	-100	built-in integer pair, low bits	A01
+68	char	int	assign	-100	admit	-100	built-in integer pair, low bits	A01
+69	char	int	cast	-100	admit	-100	built-in integer pair, low bits	A01
+70	char	long	decl	-100	admit	-100	built-in integer pair, low bits	A01
+71	char	long	assign	-100	admit	-100	built-in integer pair, low bits	A01
+72	char	long	cast	-100	admit	-100	built-in integer pair, low bits	A01
+73	char	int8_t	decl	-100	admit	-100	built-in integer pair, low bits	A01
+74	char	int8_t	assign	-100	admit	-100	built-in integer pair, low bits	A01
+75	char	int8_t	cast	-100	admit	-100	built-in integer pair, low bits	A01
+76	char	int16_t	decl	-100	admit	-100	built-in integer pair, low bits	A01
+77	char	int16_t	assign	-100	admit	-100	built-in integer pair, low bits	A01
+78	char	int16_t	cast	-100	admit	-100	built-in integer pair, low bits	A01
+79	char	int32_t	decl	-100	admit	-100	built-in integer pair, low bits	A01
+80	char	int32_t	assign	-100	admit	-100	built-in integer pair, low bits	A01
+81	char	int32_t	cast	-100	admit	-100	built-in integer pair, low bits	A01
+82	char	int64_t	decl	-100	admit	-100	built-in integer pair, low bits	A01
+83	char	int64_t	assign	-100	admit	-100	built-in integer pair, low bits	A01
+84	char	int64_t	cast	-100	admit	-100	built-in integer pair, low bits	A01
+85	char	uint8_t	decl	-100	admit	156	built-in integer pair, low bits	A01
+86	char	uint8_t	assign	-100	admit	156	built-in integer pair, low bits	A01
+87	char	uint8_t	cast	-100	admit	156	built-in integer pair, low bits	A01
+88	char	uint16_t	decl	-100	admit	65436	built-in integer pair, low bits	A01
+89	char	uint16_t	assign	-100	admit	65436	built-in integer pair, low bits	A01
+90	char	uint16_t	cast	-100	admit	65436	built-in integer pair, low bits	A01
+91	char	uint32_t	decl	-100	admit	4294967196	built-in integer pair, low bits	A01
+92	char	uint32_t	assign	-100	admit	4294967196	built-in integer pair, low bits	A01
+93	char	uint32_t	cast	-100	admit	4294967196	built-in integer pair, low bits	A01
+94	char	uint64_t	decl	-100	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+95	char	uint64_t	assign	-100	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+96	char	uint64_t	cast	-100	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+97	char	uint	decl	-100	admit	4294967196	built-in integer pair, low bits	A01
+98	char	uint	assign	-100	admit	4294967196	built-in integer pair, low bits	A01
+99	char	uint	cast	-100	admit	4294967196	built-in integer pair, low bits	A01
+100	char	ulong	decl	-100	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+101	char	ulong	assign	-100	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+102	char	ulong	cast	-100	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+103	char	size_t	decl	-100	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+104	char	size_t	assign	-100	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+105	char	size_t	cast	-100	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+106	char	ssize_t	decl	-100	admit	-100	built-in integer pair, low bits	A01
+107	char	ssize_t	assign	-100	admit	-100	built-in integer pair, low bits	A01
+108	char	ssize_t	cast	-100	admit	-100	built-in integer pair, low bits	A01
+109	char	float	decl	-100	refuse		no row char->float	R01
+110	char	float	assign	-100	refuse		no row char->float	R01
+111	char	float	cast	-100	refuse		no row char->float	R01
+112	char	double	decl	-100	refuse		no row char->double	R01
+113	char	double	assign	-100	refuse		no row char->double	R01
+114	char	double	cast	-100	refuse		no row char->double	R01
+115	short	bool	decl	-30001	refuse		no row short->bool	R01
+116	short	bool	assign	-30001	refuse		no row short->bool	R01
+117	short	bool	cast	-30001	refuse		no row short->bool	R01
+118	short	char	decl	-30001	admit	-49	built-in integer pair, low bits	A01
+119	short	char	assign	-30001	admit	-49	built-in integer pair, low bits	A01
+120	short	char	cast	-30001	admit	-49	built-in integer pair, low bits	A01
+121	short	short	decl	-30001	admit	-30001	built-in integer pair	A01
+122	short	short	assign	-30001	admit	-30001	built-in integer pair	A01
+123	short	short	cast	-30001	admit	-30001	built-in integer pair	A01
+124	short	int	decl	-30001	admit	-30001	built-in integer pair, low bits	A01
+125	short	int	assign	-30001	admit	-30001	built-in integer pair, low bits	A01
+126	short	int	cast	-30001	admit	-30001	built-in integer pair, low bits	A01
+127	short	long	decl	-30001	admit	-30001	built-in integer pair, low bits	A01
+128	short	long	assign	-30001	admit	-30001	built-in integer pair, low bits	A01
+129	short	long	cast	-30001	admit	-30001	built-in integer pair, low bits	A01
+130	short	int8_t	decl	-30001	admit	-49	built-in integer pair, low bits	A02
+131	short	int8_t	assign	-30001	admit	-49	built-in integer pair, low bits	A02
+132	short	int8_t	cast	-30001	admit	-49	built-in integer pair, low bits	A02
+133	short	int16_t	decl	-30001	admit	-30001	built-in integer pair, low bits	A02
+134	short	int16_t	assign	-30001	admit	-30001	built-in integer pair, low bits	A02
+135	short	int16_t	cast	-30001	admit	-30001	built-in integer pair, low bits	A02
+136	short	int32_t	decl	-30001	admit	-30001	built-in integer pair, low bits	A02
+137	short	int32_t	assign	-30001	admit	-30001	built-in integer pair, low bits	A02
+138	short	int32_t	cast	-30001	admit	-30001	built-in integer pair, low bits	A02
+139	short	int64_t	decl	-30001	admit	-30001	built-in integer pair, low bits	A02
+140	short	int64_t	assign	-30001	admit	-30001	built-in integer pair, low bits	A02
+141	short	int64_t	cast	-30001	admit	-30001	built-in integer pair, low bits	A02
+142	short	uint8_t	decl	-30001	admit	207	built-in integer pair, low bits	A02
+143	short	uint8_t	assign	-30001	admit	207	built-in integer pair, low bits	A02
+144	short	uint8_t	cast	-30001	admit	207	built-in integer pair, low bits	A02
+145	short	uint16_t	decl	-30001	admit	35535	built-in integer pair, low bits	A02
+146	short	uint16_t	assign	-30001	admit	35535	built-in integer pair, low bits	A02
+147	short	uint16_t	cast	-30001	admit	35535	built-in integer pair, low bits	A02
+148	short	uint32_t	decl	-30001	admit	4294937295	built-in integer pair, low bits	A02
+149	short	uint32_t	assign	-30001	admit	4294937295	built-in integer pair, low bits	A02
+150	short	uint32_t	cast	-30001	admit	4294937295	built-in integer pair, low bits	A02
+151	short	uint64_t	decl	-30001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+152	short	uint64_t	assign	-30001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+153	short	uint64_t	cast	-30001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+154	short	uint	decl	-30001	admit	4294937295	built-in integer pair, low bits	A02
+155	short	uint	assign	-30001	admit	4294937295	built-in integer pair, low bits	A02
+156	short	uint	cast	-30001	admit	4294937295	built-in integer pair, low bits	A02
+157	short	ulong	decl	-30001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+158	short	ulong	assign	-30001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+159	short	ulong	cast	-30001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+160	short	size_t	decl	-30001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+161	short	size_t	assign	-30001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+162	short	size_t	cast	-30001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+163	short	ssize_t	decl	-30001	admit	-30001	built-in integer pair, low bits	A02
+164	short	ssize_t	assign	-30001	admit	-30001	built-in integer pair, low bits	A02
+165	short	ssize_t	cast	-30001	admit	-30001	built-in integer pair, low bits	A02
+166	short	float	decl	-30001	refuse		no row short->float	R02
+167	short	float	assign	-30001	refuse		no row short->float	R02
+168	short	float	cast	-30001	refuse		no row short->float	R02
+169	short	double	decl	-30001	refuse		no row short->double	R02
+170	short	double	assign	-30001	refuse		no row short->double	R02
+171	short	double	cast	-30001	refuse		no row short->double	R02
+172	int	bool	decl	-2000000001	admit	1	flag row	A02
+173	int	bool	assign	-2000000001	admit	1	flag row	A02
+174	int	bool	cast	-2000000001	admit	1	flag row	A02
+175	int	char	decl	-2000000001	admit	-1	built-in integer pair, low bits	A02
+176	int	char	assign	-2000000001	admit	-1	built-in integer pair, low bits	A02
+177	int	char	cast	-2000000001	admit	-1	built-in integer pair, low bits	A02
+178	int	short	decl	-2000000001	admit	27647	built-in integer pair, low bits	A02
+179	int	short	assign	-2000000001	admit	27647	built-in integer pair, low bits	A02
+180	int	short	cast	-2000000001	admit	27647	built-in integer pair, low bits	A02
+181	int	int	decl	-2000000001	admit	-2000000001	built-in integer pair	A02
+182	int	int	assign	-2000000001	admit	-2000000001	built-in integer pair	A02
+183	int	int	cast	-2000000001	admit	-2000000001	built-in integer pair	A02
+184	int	long	decl	-2000000001	admit	-2000000001	built-in integer pair, low bits	A02
+185	int	long	assign	-2000000001	admit	-2000000001	built-in integer pair, low bits	A02
+186	int	long	cast	-2000000001	admit	-2000000001	built-in integer pair, low bits	A02
+187	int	int8_t	decl	-2000000001	admit	-1	built-in integer pair, low bits	A02
+188	int	int8_t	assign	-2000000001	admit	-1	built-in integer pair, low bits	A02
+189	int	int8_t	cast	-2000000001	admit	-1	built-in integer pair, low bits	A02
+190	int	int16_t	decl	-2000000001	admit	27647	built-in integer pair, low bits	A02
+191	int	int16_t	assign	-2000000001	admit	27647	built-in integer pair, low bits	A02
+192	int	int16_t	cast	-2000000001	admit	27647	built-in integer pair, low bits	A02
+193	int	int32_t	decl	-2000000001	admit	-2000000001	built-in integer pair, low bits	A02
+194	int	int32_t	assign	-2000000001	admit	-2000000001	built-in integer pair, low bits	A02
+195	int	int32_t	cast	-2000000001	admit	-2000000001	built-in integer pair, low bits	A02
+196	int	int64_t	decl	-2000000001	admit	-2000000001	built-in integer pair, low bits	A02
+197	int	int64_t	assign	-2000000001	admit	-2000000001	built-in integer pair, low bits	A02
+198	int	int64_t	cast	-2000000001	admit	-2000000001	built-in integer pair, low bits	A02
+199	int	uint8_t	decl	-2000000001	admit	255	built-in integer pair, low bits	A02
+200	int	uint8_t	assign	-2000000001	admit	255	built-in integer pair, low bits	A02
+201	int	uint8_t	cast	-2000000001	admit	255	built-in integer pair, low bits	A02
+202	int	uint16_t	decl	-2000000001	admit	27647	built-in integer pair, low bits	A02
+203	int	uint16_t	assign	-2000000001	admit	27647	built-in integer pair, low bits	A02
+204	int	uint16_t	cast	-2000000001	admit	27647	built-in integer pair, low bits	A02
+205	int	uint32_t	decl	-2000000001	admit	2294967295	built-in integer pair, low bits	A03
+206	int	uint32_t	assign	-2000000001	admit	2294967295	built-in integer pair, low bits	A03
+207	int	uint32_t	cast	-2000000001	admit	2294967295	built-in integer pair, low bits	A03
+208	int	uint64_t	decl	-2000000001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+209	int	uint64_t	assign	-2000000001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+210	int	uint64_t	cast	-2000000001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+211	int	uint	decl	-2000000001	admit	2294967295	built-in integer pair, low bits	A03
+212	int	uint	assign	-2000000001	admit	2294967295	built-in integer pair, low bits	A03
+213	int	uint	cast	-2000000001	admit	2294967295	built-in integer pair, low bits	A03
+214	int	ulong	decl	-2000000001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+215	int	ulong	assign	-2000000001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+216	int	ulong	cast	-2000000001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+217	int	size_t	decl	-2000000001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+218	int	size_t	assign	-2000000001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+219	int	size_t	cast	-2000000001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+220	int	ssize_t	decl	-2000000001	admit	-2000000001	built-in integer pair, low bits	A03
+221	int	ssize_t	assign	-2000000001	admit	-2000000001	built-in integer pair, low bits	A03
+222	int	ssize_t	cast	-2000000001	admit	-2000000001	built-in integer pair, low bits	A03
+223	int	float	decl	-2000000001	refuse		loss of precision (209)	R02
+224	int	float	assign	-2000000001	refuse		loss of precision (209)	R02
+225	int	float	cast	-2000000001	refuse		loss of precision (209)	R02
+226	int	double	decl	-2000000001	admit	-2000000001.0	row int->double, exact	A03
+227	int	double	assign	-2000000001	admit	-2000000001.0	row int->double, exact	A03
+228	int	double	cast	-2000000001	admit	-2000000001.0	row int->double, exact	A03
+229	long	bool	decl	-8589934597	refuse		no row long->bool	R02
+230	long	bool	assign	-8589934597	refuse		no row long->bool	R02
+231	long	bool	cast	-8589934597	refuse		no row long->bool	R02
+232	long	char	decl	-8589934597	admit	-5	built-in integer pair, low bits	A03
+233	long	char	assign	-8589934597	admit	-5	built-in integer pair, low bits	A03
+234	long	char	cast	-8589934597	admit	-5	built-in integer pair, low bits	A03
+235	long	short	decl	-8589934597	admit	-5	built-in integer pair, low bits	A03
+236	long	short	assign	-8589934597	admit	-5	built-in integer pair, low bits	A03
+237	long	short	cast	-8589934597	admit	-5	built-in integer pair, low bits	A03
+238	long	int	decl	-8589934597	admit	-5	built-in integer pair, low bits	A03
+239	long	int	assign	-8589934597	admit	-5	built-in integer pair, low bits	A03
+240	long	int	cast	-8589934597	admit	-5	built-in integer pair, low bits	A03
+241	long	long	decl	-8589934597	admit	-8589934597	built-in integer pair	A03
+242	long	long	assign	-8589934597	admit	-8589934597	built-in integer pair	A03
+243	long	long	cast	-8589934597	admit	-8589934597	built-in integer pair	A03
+244	long	int8_t	decl	-8589934597	admit	-5	built-in integer pair, low bits	A03
+245	long	int8_t	assign	-8589934597	admit	-5	built-in integer pair, low bits	A03
+246	long	int8_t	cast	-8589934597	admit	-5	built-in integer pair, low bits	A03
+247	long	int16_t	decl	-8589934597	admit	-5	built-in integer pair, low bits	A03
+248	long	int16_t	assign	-8589934597	admit	-5	built-in integer pair, low bits	A03
+249	long	int16_t	cast	-8589934597	admit	-5	built-in integer pair, low bits	A03
+250	long	int32_t	decl	-8589934597	admit	-5	built-in integer pair, low bits	A03
+251	long	int32_t	assign	-8589934597	admit	-5	built-in integer pair, low bits	A03
+252	long	int32_t	cast	-8589934597	admit	-5	built-in integer pair, low bits	A03
+253	long	int64_t	decl	-8589934597	admit	-8589934597	built-in integer pair, low bits	A03
+254	long	int64_t	assign	-8589934597	admit	-8589934597	built-in integer pair, low bits	A03
+255	long	int64_t	cast	-8589934597	admit	-8589934597	built-in integer pair, low bits	A03
+256	long	uint8_t	decl	-8589934597	admit	251	built-in integer pair, low bits	A03
+257	long	uint8_t	assign	-8589934597	admit	251	built-in integer pair, low bits	A03
+258	long	uint8_t	cast	-8589934597	admit	251	built-in integer pair, low bits	A03
+259	long	uint16_t	decl	-8589934597	admit	65531	built-in integer pair, low bits	A03
+260	long	uint16_t	assign	-8589934597	admit	65531	built-in integer pair, low bits	A03
+261	long	uint16_t	cast	-8589934597	admit	65531	built-in integer pair, low bits	A03
+262	long	uint32_t	decl	-8589934597	admit	4294967291	built-in integer pair, low bits	A03
+263	long	uint32_t	assign	-8589934597	admit	4294967291	built-in integer pair, low bits	A03
+264	long	uint32_t	cast	-8589934597	admit	4294967291	built-in integer pair, low bits	A03
+265	long	uint64_t	decl	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+266	long	uint64_t	assign	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+267	long	uint64_t	cast	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+268	long	uint	decl	-8589934597	admit	4294967291	built-in integer pair, low bits	A03
+269	long	uint	assign	-8589934597	admit	4294967291	built-in integer pair, low bits	A03
+270	long	uint	cast	-8589934597	admit	4294967291	built-in integer pair, low bits	A03
+271	long	ulong	decl	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+272	long	ulong	assign	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+273	long	ulong	cast	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+274	long	size_t	decl	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+275	long	size_t	assign	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+276	long	size_t	cast	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+277	long	ssize_t	decl	-8589934597	admit	-8589934597	built-in integer pair, low bits	A03
+278	long	ssize_t	assign	-8589934597	admit	-8589934597	built-in integer pair, low bits	A03
+279	long	ssize_t	cast	-8589934597	admit	-8589934597	built-in integer pair, low bits	A03
+280	long	float	decl	-8589934597	refuse		no row long->float	R02
+281	long	float	assign	-8589934597	refuse		no row long->float	R02
+282	long	float	cast	-8589934597	refuse		no row long->float	R02
+283	long	double	decl	-8589934597	admit	-8589934597.0	row long->double, exact	A03
+284	long	double	assign	-8589934597	admit	-8589934597.0	row long->double, exact	A03
+285	long	double	cast	-8589934597	admit	-8589934597.0	row long->double, exact	A03
+286	int8_t	bool	decl	-100	admit	1	flag row	A03
+287	int8_t	bool	assign	-100	admit	1	flag row	A03
+288	int8_t	bool	cast	-100	admit	1	flag row	A03
+289	int8_t	char	decl	-100	admit	-100	built-in integer pair, low bits	A03
+290	int8_t	char	assign	-100	admit	-100	built-in integer pair, low bits	A03
+291	int8_t	char	cast	-100	admit	-100	built-in integer pair, low bits	A03
+292	int8_t	short	decl	-100	admit	-100	built-in integer pair, low bits	A04
+293	int8_t	short	assign	-100	admit	-100	built-in integer pair, low bits	A04
+294	int8_t	short	cast	-100	admit	-100	built-in integer pair, low bits	A04
+295	int8_t	int	decl	-100	admit	-100	built-in integer pair, low bits	A04
+296	int8_t	int	assign	-100	admit	-100	built-in integer pair, low bits	A04
+297	int8_t	int	cast	-100	admit	-100	built-in integer pair, low bits	A04
+298	int8_t	long	decl	-100	admit	-100	built-in integer pair, low bits	A04
+299	int8_t	long	assign	-100	admit	-100	built-in integer pair, low bits	A04
+300	int8_t	long	cast	-100	admit	-100	built-in integer pair, low bits	A04
+301	int8_t	int8_t	decl	-100	admit	-100	built-in integer pair	A04
+302	int8_t	int8_t	assign	-100	admit	-100	built-in integer pair	A04
+303	int8_t	int8_t	cast	-100	admit	-100	built-in integer pair	A04
+304	int8_t	int16_t	decl	-100	admit	-100	built-in integer pair, low bits	A04
+305	int8_t	int16_t	assign	-100	admit	-100	built-in integer pair, low bits	A04
+306	int8_t	int16_t	cast	-100	admit	-100	built-in integer pair, low bits	A04
+307	int8_t	int32_t	decl	-100	admit	-100	built-in integer pair, low bits	A04
+308	int8_t	int32_t	assign	-100	admit	-100	built-in integer pair, low bits	A04
+309	int8_t	int32_t	cast	-100	admit	-100	built-in integer pair, low bits	A04
+310	int8_t	int64_t	decl	-100	admit	-100	built-in integer pair, low bits	A04
+311	int8_t	int64_t	assign	-100	admit	-100	built-in integer pair, low bits	A04
+312	int8_t	int64_t	cast	-100	admit	-100	built-in integer pair, low bits	A04
+313	int8_t	uint8_t	decl	-100	admit	156	built-in integer pair, low bits	A04
+314	int8_t	uint8_t	assign	-100	admit	156	built-in integer pair, low bits	A04
+315	int8_t	uint8_t	cast	-100	admit	156	built-in integer pair, low bits	A04
+316	int8_t	uint16_t	decl	-100	admit	65436	built-in integer pair, low bits	A04
+317	int8_t	uint16_t	assign	-100	admit	65436	built-in integer pair, low bits	A04
+318	int8_t	uint16_t	cast	-100	admit	65436	built-in integer pair, low bits	A04
+319	int8_t	uint32_t	decl	-100	admit	4294967196	built-in integer pair, low bits	A04
+320	int8_t	uint32_t	assign	-100	admit	4294967196	built-in integer pair, low bits	A04
+321	int8_t	uint32_t	cast	-100	admit	4294967196	built-in integer pair, low bits	A04
+322	int8_t	uint64_t	decl	-100	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+323	int8_t	uint64_t	assign	-100	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+324	int8_t	uint64_t	cast	-100	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+325	int8_t	uint	decl	-100	admit	4294967196	built-in integer pair, low bits	A04
+326	int8_t	uint	assign	-100	admit	4294967196	built-in integer pair, low bits	A04
+327	int8_t	uint	cast	-100	admit	4294967196	built-in integer pair, low bits	A04
+328	int8_t	ulong	decl	-100	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+329	int8_t	ulong	assign	-100	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+330	int8_t	ulong	cast	-100	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+331	int8_t	size_t	decl	-100	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+332	int8_t	size_t	assign	-100	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+333	int8_t	size_t	cast	-100	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+334	int8_t	ssize_t	decl	-100	admit	-100	built-in integer pair, low bits	A04
+335	int8_t	ssize_t	assign	-100	admit	-100	built-in integer pair, low bits	A04
+336	int8_t	ssize_t	cast	-100	admit	-100	built-in integer pair, low bits	A04
+337	int8_t	float	decl	-100	refuse		no row int8_t->float	R02
+338	int8_t	float	assign	-100	refuse		no row int8_t->float	R02
+339	int8_t	float	cast	-100	refuse		no row int8_t->float	R02
+340	int8_t	double	decl	-100	refuse		no row int8_t->double	R02
+341	int8_t	double	assign	-100	refuse		no row int8_t->double	R02
+342	int8_t	double	cast	-100	refuse		no row int8_t->double	R02
+343	int16_t	bool	decl	-30001	refuse		no row int16_t->bool	R02
+344	int16_t	bool	assign	-30001	refuse		no row int16_t->bool	R02
+345	int16_t	bool	cast	-30001	refuse		no row int16_t->bool	R02
+346	int16_t	char	decl	-30001	admit	-49	built-in integer pair, low bits	A04
+347	int16_t	char	assign	-30001	admit	-49	built-in integer pair, low bits	A04
+348	int16_t	char	cast	-30001	admit	-49	built-in integer pair, low bits	A04
+349	int16_t	short	decl	-30001	admit	-30001	built-in integer pair, low bits	A04
+350	int16_t	short	assign	-30001	admit	-30001	built-in integer pair, low bits	A04
+351	int16_t	short	cast	-30001	admit	-30001	built-in integer pair, low bits	A04
+352	int16_t	int	decl	-30001	admit	-30001	built-in integer pair, low bits	A04
+353	int16_t	int	assign	-30001	admit	-30001	built-in integer pair, low bits	A04
+354	int16_t	int	cast	-30001	admit	-30001	built-in integer pair, low bits	A04
+355	int16_t	long	decl	-30001	admit	-30001	built-in integer pair, low bits	A04
+356	int16_t	long	assign	-30001	admit	-30001	built-in integer pair, low bits	A04
+357	int16_t	long	cast	-30001	admit	-30001	built-in integer pair, low bits	A04
+358	int16_t	int8_t	decl	-30001	admit	-49	built-in integer pair, low bits	A04
+359	int16_t	int8_t	assign	-30001	admit	-49	built-in integer pair, low bits	A04
+360	int16_t	int8_t	cast	-30001	admit	-49	built-in integer pair, low bits	A04
+361	int16_t	int16_t	decl	-30001	admit	-30001	built-in integer pair	A04
+362	int16_t	int16_t	assign	-30001	admit	-30001	built-in integer pair	A04
+363	int16_t	int16_t	cast	-30001	admit	-30001	built-in integer pair	A04
+364	int16_t	int32_t	decl	-30001	admit	-30001	built-in integer pair, low bits	A04
+365	int16_t	int32_t	assign	-30001	admit	-30001	built-in integer pair, low bits	A04
+366	int16_t	int32_t	cast	-30001	admit	-30001	built-in integer pair, low bits	A04
+367	int16_t	int64_t	decl	-30001	admit	-30001	built-in integer pair, low bits	A04
+368	int16_t	int64_t	assign	-30001	admit	-30001	built-in integer pair, low bits	A04
+369	int16_t	int64_t	cast	-30001	admit	-30001	built-in integer pair, low bits	A04
+370	int16_t	uint8_t	decl	-30001	admit	207	built-in integer pair, low bits	A05
+371	int16_t	uint8_t	assign	-30001	admit	207	built-in integer pair, low bits	A05
+372	int16_t	uint8_t	cast	-30001	admit	207	built-in integer pair, low bits	A05
+373	int16_t	uint16_t	decl	-30001	admit	35535	built-in integer pair, low bits	A05
+374	int16_t	uint16_t	assign	-30001	admit	35535	built-in integer pair, low bits	A05
+375	int16_t	uint16_t	cast	-30001	admit	35535	built-in integer pair, low bits	A05
+376	int16_t	uint32_t	decl	-30001	admit	4294937295	built-in integer pair, low bits	A05
+377	int16_t	uint32_t	assign	-30001	admit	4294937295	built-in integer pair, low bits	A05
+378	int16_t	uint32_t	cast	-30001	admit	4294937295	built-in integer pair, low bits	A05
+379	int16_t	uint64_t	decl	-30001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+380	int16_t	uint64_t	assign	-30001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+381	int16_t	uint64_t	cast	-30001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+382	int16_t	uint	decl	-30001	admit	4294937295	built-in integer pair, low bits	A05
+383	int16_t	uint	assign	-30001	admit	4294937295	built-in integer pair, low bits	A05
+384	int16_t	uint	cast	-30001	admit	4294937295	built-in integer pair, low bits	A05
+385	int16_t	ulong	decl	-30001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+386	int16_t	ulong	assign	-30001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+387	int16_t	ulong	cast	-30001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+388	int16_t	size_t	decl	-30001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+389	int16_t	size_t	assign	-30001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+390	int16_t	size_t	cast	-30001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+391	int16_t	ssize_t	decl	-30001	admit	-30001	built-in integer pair, low bits	A05
+392	int16_t	ssize_t	assign	-30001	admit	-30001	built-in integer pair, low bits	A05
+393	int16_t	ssize_t	cast	-30001	admit	-30001	built-in integer pair, low bits	A05
+394	int16_t	float	decl	-30001	refuse		no row int16_t->float	R02
+395	int16_t	float	assign	-30001	refuse		no row int16_t->float	R02
+396	int16_t	float	cast	-30001	refuse		no row int16_t->float	R02
+397	int16_t	double	decl	-30001	refuse		no row int16_t->double	R02
+398	int16_t	double	assign	-30001	refuse		no row int16_t->double	R02
+399	int16_t	double	cast	-30001	refuse		no row int16_t->double	R02
+400	int32_t	bool	decl	-2000000001	refuse		no row int32_t->bool	R02
+401	int32_t	bool	assign	-2000000001	refuse		no row int32_t->bool	R02
+402	int32_t	bool	cast	-2000000001	refuse		no row int32_t->bool	R02
+403	int32_t	char	decl	-2000000001	admit	-1	built-in integer pair, low bits	A05
+404	int32_t	char	assign	-2000000001	admit	-1	built-in integer pair, low bits	A05
+405	int32_t	char	cast	-2000000001	admit	-1	built-in integer pair, low bits	A05
+406	int32_t	short	decl	-2000000001	admit	27647	built-in integer pair, low bits	A05
+407	int32_t	short	assign	-2000000001	admit	27647	built-in integer pair, low bits	A05
+408	int32_t	short	cast	-2000000001	admit	27647	built-in integer pair, low bits	A05
+409	int32_t	int	decl	-2000000001	admit	-2000000001	built-in integer pair, low bits	A05
+410	int32_t	int	assign	-2000000001	admit	-2000000001	built-in integer pair, low bits	A05
+411	int32_t	int	cast	-2000000001	admit	-2000000001	built-in integer pair, low bits	A05
+412	int32_t	long	decl	-2000000001	admit	-2000000001	built-in integer pair, low bits	A05
+413	int32_t	long	assign	-2000000001	admit	-2000000001	built-in integer pair, low bits	A05
+414	int32_t	long	cast	-2000000001	admit	-2000000001	built-in integer pair, low bits	A05
+415	int32_t	int8_t	decl	-2000000001	admit	-1	built-in integer pair, low bits	A05
+416	int32_t	int8_t	assign	-2000000001	admit	-1	built-in integer pair, low bits	A05
+417	int32_t	int8_t	cast	-2000000001	admit	-1	built-in integer pair, low bits	A05
+418	int32_t	int16_t	decl	-2000000001	admit	27647	built-in integer pair, low bits	A05
+419	int32_t	int16_t	assign	-2000000001	admit	27647	built-in integer pair, low bits	A05
+420	int32_t	int16_t	cast	-2000000001	admit	27647	built-in integer pair, low bits	A05
+421	int32_t	int32_t	decl	-2000000001	admit	-2000000001	built-in integer pair	A05
+422	int32_t	int32_t	assign	-2000000001	admit	-2000000001	built-in integer pair	A05
+423	int32_t	int32_t	cast	-2000000001	admit	-2000000001	built-in integer pair	A05
+424	int32_t	int64_t	decl	-2000000001	admit	-2000000001	built-in integer pair, low bits	A05
+425	int32_t	int64_t	assign	-2000000001	admit	-2000000001	built-in integer pair, low bits	A05
+426	int32_t	int64_t	cast	-2000000001	admit	-2000000001	built-in integer pair, low bits	A05
+427	int32_t	uint8_t	decl	-2000000001	admit	255	built-in integer pair, low bits	A05
+428	int32_t	uint8_t	assign	-2000000001	admit	255	built-in integer pair, low bits	A05
+429	int32_t	uint8_t	cast	-2000000001	admit	255	built-in integer pair, low bits	A05
+430	int32_t	uint16_t	decl	-2000000001	admit	27647	built-in integer pair, low bits	A05
+431	int32_t	uint16_t	assign	-2000000001	admit	27647	built-in integer pair, low bits	A05
+432	int32_t	uint16_t	cast	-2000000001	admit	27647	built-in integer pair, low bits	A05
+433	int32_t	uint32_t	decl	-2000000001	admit	2294967295	built-in integer pair, low bits	A05
+434	int32_t	uint32_t	assign	-2000000001	admit	2294967295	built-in integer pair, low bits	A05
+435	int32_t	uint32_t	cast	-2000000001	admit	2294967295	built-in integer pair, low bits	A05
+436	int32_t	uint64_t	decl	-2000000001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+437	int32_t	uint64_t	assign	-2000000001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+438	int32_t	uint64_t	cast	-2000000001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+439	int32_t	uint	decl	-2000000001	admit	2294967295	built-in integer pair, low bits	A05
+440	int32_t	uint	assign	-2000000001	admit	2294967295	built-in integer pair, low bits	A05
+441	int32_t	uint	cast	-2000000001	admit	2294967295	built-in integer pair, low bits	A05
+442	int32_t	ulong	decl	-2000000001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+443	int32_t	ulong	assign	-2000000001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+444	int32_t	ulong	cast	-2000000001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+445	int32_t	size_t	decl	-2000000001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+446	int32_t	size_t	assign	-2000000001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+447	int32_t	size_t	cast	-2000000001	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+448	int32_t	ssize_t	decl	-2000000001	admit	-2000000001	built-in integer pair, low bits	A05
+449	int32_t	ssize_t	assign	-2000000001	admit	-2000000001	built-in integer pair, low bits	A05
+450	int32_t	ssize_t	cast	-2000000001	admit	-2000000001	built-in integer pair, low bits	A05
+451	int32_t	float	decl	-2000000001	refuse		no row int32_t->float	R02
+452	int32_t	float	assign	-2000000001	refuse		no row int32_t->float	R02
+453	int32_t	float	cast	-2000000001	refuse		no row int32_t->float	R02
+454	int32_t	double	decl	-2000000001	refuse		no row int32_t->double	R02
+455	int32_t	double	assign	-2000000001	refuse		no row int32_t->double	R02
+456	int32_t	double	cast	-2000000001	refuse		no row int32_t->double	R02
+457	int64_t	bool	decl	-8589934597	refuse		no row int64_t->bool	R02
+458	int64_t	bool	assign	-8589934597	refuse		no row int64_t->bool	R02
+459	int64_t	bool	cast	-8589934597	refuse		no row int64_t->bool	R02
+460	int64_t	char	decl	-8589934597	admit	-5	built-in integer pair, low bits	A05
+461	int64_t	char	assign	-8589934597	admit	-5	built-in integer pair, low bits	A05
+462	int64_t	char	cast	-8589934597	admit	-5	built-in integer pair, low bits	A05
+463	int64_t	short	decl	-8589934597	admit	-5	built-in integer pair, low bits	A05
+464	int64_t	short	assign	-8589934597	admit	-5	built-in integer pair, low bits	A05
+465	int64_t	short	cast	-8589934597	admit	-5	built-in integer pair, low bits	A05
+466	int64_t	int	decl	-8589934597	admit	-5	built-in integer pair, low bits	A06
+467	int64_t	int	assign	-8589934597	admit	-5	built-in integer pair, low bits	A06
+468	int64_t	int	cast	-8589934597	admit	-5	built-in integer pair, low bits	A06
+469	int64_t	long	decl	-8589934597	admit	-8589934597	built-in integer pair, low bits	A06
+470	int64_t	long	assign	-8589934597	admit	-8589934597	built-in integer pair, low bits	A06
+471	int64_t	long	cast	-8589934597	admit	-8589934597	built-in integer pair, low bits	A06
+472	int64_t	int8_t	decl	-8589934597	admit	-5	built-in integer pair, low bits	A06
+473	int64_t	int8_t	assign	-8589934597	admit	-5	built-in integer pair, low bits	A06
+474	int64_t	int8_t	cast	-8589934597	admit	-5	built-in integer pair, low bits	A06
+475	int64_t	int16_t	decl	-8589934597	admit	-5	built-in integer pair, low bits	A06
+476	int64_t	int16_t	assign	-8589934597	admit	-5	built-in integer pair, low bits	A06
+477	int64_t	int16_t	cast	-8589934597	admit	-5	built-in integer pair, low bits	A06
+478	int64_t	int32_t	decl	-8589934597	admit	-5	built-in integer pair, low bits	A06
+479	int64_t	int32_t	assign	-8589934597	admit	-5	built-in integer pair, low bits	A06
+480	int64_t	int32_t	cast	-8589934597	admit	-5	built-in integer pair, low bits	A06
+481	int64_t	int64_t	decl	-8589934597	admit	-8589934597	built-in integer pair	A06
+482	int64_t	int64_t	assign	-8589934597	admit	-8589934597	built-in integer pair	A06
+483	int64_t	int64_t	cast	-8589934597	admit	-8589934597	built-in integer pair	A06
+484	int64_t	uint8_t	decl	-8589934597	admit	251	built-in integer pair, low bits	A06
+485	int64_t	uint8_t	assign	-8589934597	admit	251	built-in integer pair, low bits	A06
+486	int64_t	uint8_t	cast	-8589934597	admit	251	built-in integer pair, low bits	A06
+487	int64_t	uint16_t	decl	-8589934597	admit	65531	built-in integer pair, low bits	A06
+488	int64_t	uint16_t	assign	-8589934597	admit	65531	built-in integer pair, low bits	A06
+489	int64_t	uint16_t	cast	-8589934597	admit	65531	built-in integer pair, low bits	A06
+490	int64_t	uint32_t	decl	-8589934597	admit	4294967291	built-in integer pair, low bits	A06
+491	int64_t	uint32_t	assign	-8589934597	admit	4294967291	built-in integer pair, low bits	A06
+492	int64_t	uint32_t	cast	-8589934597	admit	4294967291	built-in integer pair, low bits	A06
+493	int64_t	uint64_t	decl	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+494	int64_t	uint64_t	assign	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+495	int64_t	uint64_t	cast	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+496	int64_t	uint	decl	-8589934597	admit	4294967291	built-in integer pair, low bits	A06
+497	int64_t	uint	assign	-8589934597	admit	4294967291	built-in integer pair, low bits	A06
+498	int64_t	uint	cast	-8589934597	admit	4294967291	built-in integer pair, low bits	A06
+499	int64_t	ulong	decl	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+500	int64_t	ulong	assign	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+501	int64_t	ulong	cast	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+502	int64_t	size_t	decl	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+503	int64_t	size_t	assign	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+504	int64_t	size_t	cast	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+505	int64_t	ssize_t	decl	-8589934597	admit	-8589934597	built-in integer pair, low bits	A06
+506	int64_t	ssize_t	assign	-8589934597	admit	-8589934597	built-in integer pair, low bits	A06
+507	int64_t	ssize_t	cast	-8589934597	admit	-8589934597	built-in integer pair, low bits	A06
+508	int64_t	float	decl	-8589934597	refuse		no row int64_t->float	R02
+509	int64_t	float	assign	-8589934597	refuse		no row int64_t->float	R02
+510	int64_t	float	cast	-8589934597	refuse		no row int64_t->float	R02
+511	int64_t	double	decl	-8589934597	refuse		no row int64_t->double	R02
+512	int64_t	double	assign	-8589934597	refuse		no row int64_t->double	R02
+513	int64_t	double	cast	-8589934597	refuse		no row int64_t->double	R02
+514	uint8_t	bool	decl	200	refuse		no row uint8_t->bool	R02
+515	uint8_t	bool	assign	200	refuse		no row uint8_t->bool	R02
+516	uint8_t	bool	cast	200	refuse		no row uint8_t->bool	R02
+517	uint8_t	char	decl	200	admit	-56	built-in integer pair, low bits	A06
+518	uint8_t	char	assign	200	admit	-56	built-in integer pair, low bits	A06
+519	uint8_t	char	cast	200	admit	-56	built-in integer pair, low bits	A06
+520	uint8_t	short	decl	200	admit	200	built-in integer pair, low bits	A06
+521	uint8_t	short	assign	200	admit	200	built-in integer pair, low bits	A06
+522	uint8_t	short	cast	200	admit	200	built-in integer pair, low bits	A06
+523	uint8_t	int	decl	200	admit	200	built-in integer pair, low bits	A06
+524	uint8_t	int	assign	200	admit	200	built-in integer pair, low bits	A06
+525	uint8_t	int	cast	200	admit	200	built-in integer pair, low bits	A06
+526	uint8_t	long	decl	200	admit	200	built-in integer pair, low bits	A06
+527	uint8_t	long	assign	200	admit	200	built-in integer pair, low bits	A06
+528	uint8_t	long	cast	200	admit	200	built-in integer pair, low bits	A06
+529	uint8_t	int8_t	decl	200	admit	-56	built-in integer pair, low bits	A06
+530	uint8_t	int8_t	assign	200	admit	-56	built-in integer pair, low bits	A06
+531	uint8_t	int8_t	cast	200	admit	-56	built-in integer pair, low bits	A06
+532	uint8_t	int16_t	decl	200	admit	200	built-in integer pair, low bits	A06
+533	uint8_t	int16_t	assign	200	admit	200	built-in integer pair, low bits	A06
+534	uint8_t	int16_t	cast	200	admit	200	built-in integer pair, low bits	A06
+535	uint8_t	int32_t	decl	200	admit	200	built-in integer pair, low bits	A06
+536	uint8_t	int32_t	assign	200	admit	200	built-in integer pair, low bits	A06
+537	uint8_t	int32_t	cast	200	admit	200	built-in integer pair, low bits	A06
+538	uint8_t	int64_t	decl	200	admit	200	built-in integer pair, low bits	A06
+539	uint8_t	int64_t	assign	200	admit	200	built-in integer pair, low bits	A06
+540	uint8_t	int64_t	cast	200	admit	200	built-in integer pair, low bits	A06
+541	uint8_t	uint8_t	decl	200	admit	200	built-in integer pair	A06
+542	uint8_t	uint8_t	assign	200	admit	200	built-in integer pair	A06
+543	uint8_t	uint8_t	cast	200	admit	200	built-in integer pair	A06
+544	uint8_t	uint16_t	decl	200	admit	200	built-in integer pair, low bits	A07
+545	uint8_t	uint16_t	assign	200	admit	200	built-in integer pair, low bits	A07
+546	uint8_t	uint16_t	cast	200	admit	200	built-in integer pair, low bits	A07
+547	uint8_t	uint32_t	decl	200	admit	200	built-in integer pair, low bits	A07
+548	uint8_t	uint32_t	assign	200	admit	200	built-in integer pair, low bits	A07
+549	uint8_t	uint32_t	cast	200	admit	200	built-in integer pair, low bits	A07
+550	uint8_t	uint64_t	decl	200	admit	200	built-in integer pair, low bits	A07
+551	uint8_t	uint64_t	assign	200	admit	200	built-in integer pair, low bits	A07
+552	uint8_t	uint64_t	cast	200	admit	200	built-in integer pair, low bits	A07
+553	uint8_t	uint	decl	200	admit	200	built-in integer pair, low bits	A07
+554	uint8_t	uint	assign	200	admit	200	built-in integer pair, low bits	A07
+555	uint8_t	uint	cast	200	admit	200	built-in integer pair, low bits	A07
+556	uint8_t	ulong	decl	200	admit	200	built-in integer pair, low bits	A07
+557	uint8_t	ulong	assign	200	admit	200	built-in integer pair, low bits	A07
+558	uint8_t	ulong	cast	200	admit	200	built-in integer pair, low bits	A07
+559	uint8_t	size_t	decl	200	admit	200	built-in integer pair, low bits	A07
+560	uint8_t	size_t	assign	200	admit	200	built-in integer pair, low bits	A07
+561	uint8_t	size_t	cast	200	admit	200	built-in integer pair, low bits	A07
+562	uint8_t	ssize_t	decl	200	admit	200	built-in integer pair, low bits	A07
+563	uint8_t	ssize_t	assign	200	admit	200	built-in integer pair, low bits	A07
+564	uint8_t	ssize_t	cast	200	admit	200	built-in integer pair, low bits	A07
+565	uint8_t	float	decl	200	refuse		no row uint8_t->float	R02
+566	uint8_t	float	assign	200	refuse		no row uint8_t->float	R02
+567	uint8_t	float	cast	200	refuse		no row uint8_t->float	R02
+568	uint8_t	double	decl	200	refuse		no row uint8_t->double	R02
+569	uint8_t	double	assign	200	refuse		no row uint8_t->double	R02
+570	uint8_t	double	cast	200	refuse		no row uint8_t->double	R02
+571	uint16_t	bool	decl	60001	refuse		no row uint16_t->bool	R02
+572	uint16_t	bool	assign	60001	refuse		no row uint16_t->bool	R02
+573	uint16_t	bool	cast	60001	refuse		no row uint16_t->bool	R02
+574	uint16_t	char	decl	60001	admit	97	built-in integer pair, low bits	A07
+575	uint16_t	char	assign	60001	admit	97	built-in integer pair, low bits	A07
+576	uint16_t	char	cast	60001	admit	97	built-in integer pair, low bits	A07
+577	uint16_t	short	decl	60001	admit	-5535	built-in integer pair, low bits	A07
+578	uint16_t	short	assign	60001	admit	-5535	built-in integer pair, low bits	A07
+579	uint16_t	short	cast	60001	admit	-5535	built-in integer pair, low bits	A07
+580	uint16_t	int	decl	60001	admit	60001	built-in integer pair, low bits	A07
+581	uint16_t	int	assign	60001	admit	60001	built-in integer pair, low bits	A07
+582	uint16_t	int	cast	60001	admit	60001	built-in integer pair, low bits	A07
+583	uint16_t	long	decl	60001	admit	60001	built-in integer pair, low bits	A07
+584	uint16_t	long	assign	60001	admit	60001	built-in integer pair, low bits	A07
+585	uint16_t	long	cast	60001	admit	60001	built-in integer pair, low bits	A07
+586	uint16_t	int8_t	decl	60001	admit	97	built-in integer pair, low bits	A07
+587	uint16_t	int8_t	assign	60001	admit	97	built-in integer pair, low bits	A07
+588	uint16_t	int8_t	cast	60001	admit	97	built-in integer pair, low bits	A07
+589	uint16_t	int16_t	decl	60001	admit	-5535	built-in integer pair, low bits	A07
+590	uint16_t	int16_t	assign	60001	admit	-5535	built-in integer pair, low bits	A07
+591	uint16_t	int16_t	cast	60001	admit	-5535	built-in integer pair, low bits	A07
+592	uint16_t	int32_t	decl	60001	admit	60001	built-in integer pair, low bits	A07
+593	uint16_t	int32_t	assign	60001	admit	60001	built-in integer pair, low bits	A07
+594	uint16_t	int32_t	cast	60001	admit	60001	built-in integer pair, low bits	A07
+595	uint16_t	int64_t	decl	60001	admit	60001	built-in integer pair, low bits	A07
+596	uint16_t	int64_t	assign	60001	admit	60001	built-in integer pair, low bits	A07
+597	uint16_t	int64_t	cast	60001	admit	60001	built-in integer pair, low bits	A07
+598	uint16_t	uint8_t	decl	60001	admit	97	built-in integer pair, low bits	A07
+599	uint16_t	uint8_t	assign	60001	admit	97	built-in integer pair, low bits	A07
+600	uint16_t	uint8_t	cast	60001	admit	97	built-in integer pair, low bits	A07
+601	uint16_t	uint16_t	decl	60001	admit	60001	built-in integer pair	A07
+602	uint16_t	uint16_t	assign	60001	admit	60001	built-in integer pair	A07
+603	uint16_t	uint16_t	cast	60001	admit	60001	built-in integer pair	A07
+604	uint16_t	uint32_t	decl	60001	admit	60001	built-in integer pair, low bits	A07
+605	uint16_t	uint32_t	assign	60001	admit	60001	built-in integer pair, low bits	A07
+606	uint16_t	uint32_t	cast	60001	admit	60001	built-in integer pair, low bits	A07
+607	uint16_t	uint64_t	decl	60001	admit	60001	built-in integer pair, low bits	A07
+608	uint16_t	uint64_t	assign	60001	admit	60001	built-in integer pair, low bits	A07
+609	uint16_t	uint64_t	cast	60001	admit	60001	built-in integer pair, low bits	A07
+610	uint16_t	uint	decl	60001	admit	60001	built-in integer pair, low bits	A07
+611	uint16_t	uint	assign	60001	admit	60001	built-in integer pair, low bits	A07
+612	uint16_t	uint	cast	60001	admit	60001	built-in integer pair, low bits	A07
+613	uint16_t	ulong	decl	60001	admit	60001	built-in integer pair, low bits	A08
+614	uint16_t	ulong	assign	60001	admit	60001	built-in integer pair, low bits	A08
+615	uint16_t	ulong	cast	60001	admit	60001	built-in integer pair, low bits	A08
+616	uint16_t	size_t	decl	60001	admit	60001	built-in integer pair, low bits	A08
+617	uint16_t	size_t	assign	60001	admit	60001	built-in integer pair, low bits	A08
+618	uint16_t	size_t	cast	60001	admit	60001	built-in integer pair, low bits	A08
+619	uint16_t	ssize_t	decl	60001	admit	60001	built-in integer pair, low bits	A08
+620	uint16_t	ssize_t	assign	60001	admit	60001	built-in integer pair, low bits	A08
+621	uint16_t	ssize_t	cast	60001	admit	60001	built-in integer pair, low bits	A08
+622	uint16_t	float	decl	60001	refuse		no row uint16_t->float	R03
+623	uint16_t	float	assign	60001	refuse		no row uint16_t->float	R03
+624	uint16_t	float	cast	60001	refuse		no row uint16_t->float	R03
+625	uint16_t	double	decl	60001	refuse		no row uint16_t->double	R03
+626	uint16_t	double	assign	60001	refuse		no row uint16_t->double	R03
+627	uint16_t	double	cast	60001	refuse		no row uint16_t->double	R03
+628	uint32_t	bool	decl	4000000001	refuse		no row uint32_t->bool	R03
+629	uint32_t	bool	assign	4000000001	refuse		no row uint32_t->bool	R03
+630	uint32_t	bool	cast	4000000001	refuse		no row uint32_t->bool	R03
+631	uint32_t	char	decl	4000000001	admit	1	built-in integer pair, low bits	A08
+632	uint32_t	char	assign	4000000001	admit	1	built-in integer pair, low bits	A08
+633	uint32_t	char	cast	4000000001	admit	1	built-in integer pair, low bits	A08
+634	uint32_t	short	decl	4000000001	admit	10241	built-in integer pair, low bits	A08
+635	uint32_t	short	assign	4000000001	admit	10241	built-in integer pair, low bits	A08
+636	uint32_t	short	cast	4000000001	admit	10241	built-in integer pair, low bits	A08
+637	uint32_t	int	decl	4000000001	admit	-294967295	built-in integer pair, low bits	A08
+638	uint32_t	int	assign	4000000001	admit	-294967295	built-in integer pair, low bits	A08
+639	uint32_t	int	cast	4000000001	admit	-294967295	built-in integer pair, low bits	A08
+640	uint32_t	long	decl	4000000001	admit	4000000001	built-in integer pair, low bits	A08
+641	uint32_t	long	assign	4000000001	admit	4000000001	built-in integer pair, low bits	A08
+642	uint32_t	long	cast	4000000001	admit	4000000001	built-in integer pair, low bits	A08
+643	uint32_t	int8_t	decl	4000000001	admit	1	built-in integer pair, low bits	A08
+644	uint32_t	int8_t	assign	4000000001	admit	1	built-in integer pair, low bits	A08
+645	uint32_t	int8_t	cast	4000000001	admit	1	built-in integer pair, low bits	A08
+646	uint32_t	int16_t	decl	4000000001	admit	10241	built-in integer pair, low bits	A08
+647	uint32_t	int16_t	assign	4000000001	admit	10241	built-in integer pair, low bits	A08
+648	uint32_t	int16_t	cast	4000000001	admit	10241	built-in integer pair, low bits	A08
+649	uint32_t	int32_t	decl	4000000001	admit	-294967295	built-in integer pair, low bits	A08
+650	uint32_t	int32_t	assign	4000000001	admit	-294967295	built-in integer pair, low bits	A08
+651	uint32_t	int32_t	cast	4000000001	admit	-294967295	built-in integer pair, low bits	A08
+652	uint32_t	int64_t	decl	4000000001	admit	4000000001	built-in integer pair, low bits	A08
+653	uint32_t	int64_t	assign	4000000001	admit	4000000001	built-in integer pair, low bits	A08
+654	uint32_t	int64_t	cast	4000000001	admit	4000000001	built-in integer pair, low bits	A08
+655	uint32_t	uint8_t	decl	4000000001	admit	1	built-in integer pair, low bits	A08
+656	uint32_t	uint8_t	assign	4000000001	admit	1	built-in integer pair, low bits	A08
+657	uint32_t	uint8_t	cast	4000000001	admit	1	built-in integer pair, low bits	A08
+658	uint32_t	uint16_t	decl	4000000001	admit	10241	built-in integer pair, low bits	A08
+659	uint32_t	uint16_t	assign	4000000001	admit	10241	built-in integer pair, low bits	A08
+660	uint32_t	uint16_t	cast	4000000001	admit	10241	built-in integer pair, low bits	A08
+661	uint32_t	uint32_t	decl	4000000001	admit	4000000001	built-in integer pair	A08
+662	uint32_t	uint32_t	assign	4000000001	admit	4000000001	built-in integer pair	A08
+663	uint32_t	uint32_t	cast	4000000001	admit	4000000001	built-in integer pair	A08
+664	uint32_t	uint64_t	decl	4000000001	admit	4000000001	built-in integer pair, low bits	A08
+665	uint32_t	uint64_t	assign	4000000001	admit	4000000001	built-in integer pair, low bits	A08
+666	uint32_t	uint64_t	cast	4000000001	admit	4000000001	built-in integer pair, low bits	A08
+667	uint32_t	uint	decl	4000000001	admit	4000000001	built-in integer pair, low bits	A08
+668	uint32_t	uint	assign	4000000001	admit	4000000001	built-in integer pair, low bits	A08
+669	uint32_t	uint	cast	4000000001	admit	4000000001	built-in integer pair, low bits	A08
+670	uint32_t	ulong	decl	4000000001	admit	4000000001	built-in integer pair, low bits	A08
+671	uint32_t	ulong	assign	4000000001	admit	4000000001	built-in integer pair, low bits	A08
+672	uint32_t	ulong	cast	4000000001	admit	4000000001	built-in integer pair, low bits	A08
+673	uint32_t	size_t	decl	4000000001	admit	4000000001	built-in integer pair, low bits	A08
+674	uint32_t	size_t	assign	4000000001	admit	4000000001	built-in integer pair, low bits	A08
+675	uint32_t	size_t	cast	4000000001	admit	4000000001	built-in integer pair, low bits	A08
+676	uint32_t	ssize_t	decl	4000000001	admit	4000000001	built-in integer pair, low bits	A08
+677	uint32_t	ssize_t	assign	4000000001	admit	4000000001	built-in integer pair, low bits	A08
+678	uint32_t	ssize_t	cast	4000000001	admit	4000000001	built-in integer pair, low bits	A08
+679	uint32_t	float	decl	4000000001	refuse		no row uint32_t->float	R03
+680	uint32_t	float	assign	4000000001	refuse		no row uint32_t->float	R03
+681	uint32_t	float	cast	4000000001	refuse		no row uint32_t->float	R03
+682	uint32_t	double	decl	4000000001	admit	4000000001.0	row uint32_t->double, exact	A08
+683	uint32_t	double	assign	4000000001	admit	4000000001.0	row uint32_t->double, exact	A08
+684	uint32_t	double	cast	4000000001	admit	4000000001.0	row uint32_t->double, exact	A08
+685	uint64_t	bool	decl	1099511627783	refuse		no row uint64_t->bool	R03
+686	uint64_t	bool	assign	1099511627783	refuse		no row uint64_t->bool	R03
+687	uint64_t	bool	cast	1099511627783	refuse		no row uint64_t->bool	R03
+688	uint64_t	char	decl	1099511627783	admit	7	built-in integer pair, low bits	A09
+689	uint64_t	char	assign	1099511627783	admit	7	built-in integer pair, low bits	A09
+690	uint64_t	char	cast	1099511627783	admit	7	built-in integer pair, low bits	A09
+691	uint64_t	short	decl	1099511627783	admit	7	built-in integer pair, low bits	A09
+692	uint64_t	short	assign	1099511627783	admit	7	built-in integer pair, low bits	A09
+693	uint64_t	short	cast	1099511627783	admit	7	built-in integer pair, low bits	A09
+694	uint64_t	int	decl	1099511627783	admit	7	built-in integer pair, low bits	A09
+695	uint64_t	int	assign	1099511627783	admit	7	built-in integer pair, low bits	A09
+696	uint64_t	int	cast	1099511627783	admit	7	built-in integer pair, low bits	A09
+697	uint64_t	long	decl	1099511627783	admit	1099511627783	built-in integer pair, low bits	A09
+698	uint64_t	long	assign	1099511627783	admit	1099511627783	built-in integer pair, low bits	A09
+699	uint64_t	long	cast	1099511627783	admit	1099511627783	built-in integer pair, low bits	A09
+700	uint64_t	int8_t	decl	1099511627783	admit	7	built-in integer pair, low bits	A09
+701	uint64_t	int8_t	assign	1099511627783	admit	7	built-in integer pair, low bits	A09
+702	uint64_t	int8_t	cast	1099511627783	admit	7	built-in integer pair, low bits	A09
+703	uint64_t	int16_t	decl	1099511627783	admit	7	built-in integer pair, low bits	A09
+704	uint64_t	int16_t	assign	1099511627783	admit	7	built-in integer pair, low bits	A09
+705	uint64_t	int16_t	cast	1099511627783	admit	7	built-in integer pair, low bits	A09
+706	uint64_t	int32_t	decl	1099511627783	admit	7	built-in integer pair, low bits	A09
+707	uint64_t	int32_t	assign	1099511627783	admit	7	built-in integer pair, low bits	A09
+708	uint64_t	int32_t	cast	1099511627783	admit	7	built-in integer pair, low bits	A09
+709	uint64_t	int64_t	decl	1099511627783	admit	1099511627783	built-in integer pair, low bits	A09
+710	uint64_t	int64_t	assign	1099511627783	admit	1099511627783	built-in integer pair, low bits	A09
+711	uint64_t	int64_t	cast	1099511627783	admit	1099511627783	built-in integer pair, low bits	A09
+712	uint64_t	uint8_t	decl	1099511627783	admit	7	built-in integer pair, low bits	A09
+713	uint64_t	uint8_t	assign	1099511627783	admit	7	built-in integer pair, low bits	A09
+714	uint64_t	uint8_t	cast	1099511627783	admit	7	built-in integer pair, low bits	A09
+715	uint64_t	uint16_t	decl	1099511627783	admit	7	built-in integer pair, low bits	A09
+716	uint64_t	uint16_t	assign	1099511627783	admit	7	built-in integer pair, low bits	A09
+717	uint64_t	uint16_t	cast	1099511627783	admit	7	built-in integer pair, low bits	A09
+718	uint64_t	uint32_t	decl	1099511627783	admit	7	built-in integer pair, low bits	A09
+719	uint64_t	uint32_t	assign	1099511627783	admit	7	built-in integer pair, low bits	A09
+720	uint64_t	uint32_t	cast	1099511627783	admit	7	built-in integer pair, low bits	A09
+721	uint64_t	uint64_t	decl	1099511627783	admit	1099511627783	built-in integer pair	A09
+722	uint64_t	uint64_t	assign	1099511627783	admit	1099511627783	built-in integer pair	A09
+723	uint64_t	uint64_t	cast	1099511627783	admit	1099511627783	built-in integer pair	A09
+724	uint64_t	uint	decl	1099511627783	admit	7	built-in integer pair, low bits	A09
+725	uint64_t	uint	assign	1099511627783	admit	7	built-in integer pair, low bits	A09
+726	uint64_t	uint	cast	1099511627783	admit	7	built-in integer pair, low bits	A09
+727	uint64_t	ulong	decl	1099511627783	admit	1099511627783	built-in integer pair, low bits	A09
+728	uint64_t	ulong	assign	1099511627783	admit	1099511627783	built-in integer pair, low bits	A09
+729	uint64_t	ulong	cast	1099511627783	admit	1099511627783	built-in integer pair, low bits	A09
+730	uint64_t	size_t	decl	1099511627783	admit	1099511627783	built-in integer pair, low bits	A09
+731	uint64_t	size_t	assign	1099511627783	admit	1099511627783	built-in integer pair, low bits	A09
+732	uint64_t	size_t	cast	1099511627783	admit	1099511627783	built-in integer pair, low bits	A09
+733	uint64_t	ssize_t	decl	1099511627783	admit	1099511627783	built-in integer pair, low bits	A09
+734	uint64_t	ssize_t	assign	1099511627783	admit	1099511627783	built-in integer pair, low bits	A09
+735	uint64_t	ssize_t	cast	1099511627783	admit	1099511627783	built-in integer pair, low bits	A09
+736	uint64_t	float	decl	1099511627783	refuse		no row uint64_t->float	R03
+737	uint64_t	float	assign	1099511627783	refuse		no row uint64_t->float	R03
+738	uint64_t	float	cast	1099511627783	refuse		no row uint64_t->float	R03
+739	uint64_t	double	decl	1099511627783	admit	1099511627783.0	row uint64_t->double, exact	A09
+740	uint64_t	double	assign	1099511627783	admit	1099511627783.0	row uint64_t->double, exact	A09
+741	uint64_t	double	cast	1099511627783	admit	1099511627783.0	row uint64_t->double, exact	A09
+742	uint	bool	decl	4000000001	refuse		no row uint->bool	R03
+743	uint	bool	assign	4000000001	refuse		no row uint->bool	R03
+744	uint	bool	cast	4000000001	refuse		no row uint->bool	R03
+745	uint	char	decl	4000000001	admit	1	built-in integer pair, low bits	A09
+746	uint	char	assign	4000000001	admit	1	built-in integer pair, low bits	A09
+747	uint	char	cast	4000000001	admit	1	built-in integer pair, low bits	A09
+748	uint	short	decl	4000000001	admit	10241	built-in integer pair, low bits	A09
+749	uint	short	assign	4000000001	admit	10241	built-in integer pair, low bits	A09
+750	uint	short	cast	4000000001	admit	10241	built-in integer pair, low bits	A09
+751	uint	int	decl	4000000001	admit	-294967295	built-in integer pair, low bits	A09
+752	uint	int	assign	4000000001	admit	-294967295	built-in integer pair, low bits	A09
+753	uint	int	cast	4000000001	admit	-294967295	built-in integer pair, low bits	A09
+754	uint	long	decl	4000000001	admit	4000000001	built-in integer pair, low bits	A10
+755	uint	long	assign	4000000001	admit	4000000001	built-in integer pair, low bits	A10
+756	uint	long	cast	4000000001	admit	4000000001	built-in integer pair, low bits	A10
+757	uint	int8_t	decl	4000000001	admit	1	built-in integer pair, low bits	A10
+758	uint	int8_t	assign	4000000001	admit	1	built-in integer pair, low bits	A10
+759	uint	int8_t	cast	4000000001	admit	1	built-in integer pair, low bits	A10
+760	uint	int16_t	decl	4000000001	admit	10241	built-in integer pair, low bits	A10
+761	uint	int16_t	assign	4000000001	admit	10241	built-in integer pair, low bits	A10
+762	uint	int16_t	cast	4000000001	admit	10241	built-in integer pair, low bits	A10
+763	uint	int32_t	decl	4000000001	admit	-294967295	built-in integer pair, low bits	A10
+764	uint	int32_t	assign	4000000001	admit	-294967295	built-in integer pair, low bits	A10
+765	uint	int32_t	cast	4000000001	admit	-294967295	built-in integer pair, low bits	A10
+766	uint	int64_t	decl	4000000001	admit	4000000001	built-in integer pair, low bits	A10
+767	uint	int64_t	assign	4000000001	admit	4000000001	built-in integer pair, low bits	A10
+768	uint	int64_t	cast	4000000001	admit	4000000001	built-in integer pair, low bits	A10
+769	uint	uint8_t	decl	4000000001	admit	1	built-in integer pair, low bits	A10
+770	uint	uint8_t	assign	4000000001	admit	1	built-in integer pair, low bits	A10
+771	uint	uint8_t	cast	4000000001	admit	1	built-in integer pair, low bits	A10
+772	uint	uint16_t	decl	4000000001	admit	10241	built-in integer pair, low bits	A10
+773	uint	uint16_t	assign	4000000001	admit	10241	built-in integer pair, low bits	A10
+774	uint	uint16_t	cast	4000000001	admit	10241	built-in integer pair, low bits	A10
+775	uint	uint32_t	decl	4000000001	admit	4000000001	built-in integer pair, low bits	A10
+776	uint	uint32_t	assign	4000000001	admit	4000000001	built-in integer pair, low bits	A10
+777	uint	uint32_t	cast	4000000001	admit	4000000001	built-in integer pair, low bits	A10
+778	uint	uint64_t	decl	4000000001	admit	4000000001	built-in integer pair, low bits	A10
+779	uint	uint64_t	assign	4000000001	admit	4000000001	built-in integer pair, low bits	A10
+780	uint	uint64_t	cast	4000000001	admit	4000000001	built-in integer pair, low bits	A10
+781	uint	uint	decl	4000000001	admit	4000000001	built-in integer pair	A10
+782	uint	uint	assign	4000000001	admit	4000000001	built-in integer pair	A10
+783	uint	uint	cast	4000000001	admit	4000000001	built-in integer pair	A10
+784	uint	ulong	decl	4000000001	admit	4000000001	built-in integer pair, low bits	A10
+785	uint	ulong	assign	4000000001	admit	4000000001	built-in integer pair, low bits	A10
+786	uint	ulong	cast	4000000001	admit	4000000001	built-in integer pair, low bits	A10
+787	uint	size_t	decl	4000000001	admit	4000000001	built-in integer pair, low bits	A10
+788	uint	size_t	assign	4000000001	admit	4000000001	built-in integer pair, low bits	A10
+789	uint	size_t	cast	4000000001	admit	4000000001	built-in integer pair, low bits	A10
+790	uint	ssize_t	decl	4000000001	admit	4000000001	built-in integer pair, low bits	A10
+791	uint	ssize_t	assign	4000000001	admit	4000000001	built-in integer pair, low bits	A10
+792	uint	ssize_t	cast	4000000001	admit	4000000001	built-in integer pair, low bits	A10
+793	uint	float	decl	4000000001	refuse		no row uint->float	R03
+794	uint	float	assign	4000000001	refuse		no row uint->float	R03
+795	uint	float	cast	4000000001	refuse		no row uint->float	R03
+796	uint	double	decl	4000000001	refuse		no row uint->double	R03
+797	uint	double	assign	4000000001	refuse		no row uint->double	R03
+798	uint	double	cast	4000000001	refuse		no row uint->double	R03
+799	ulong	bool	decl	1099511627783	refuse		no row ulong->bool	R03
+800	ulong	bool	assign	1099511627783	refuse		no row ulong->bool	R03
+801	ulong	bool	cast	1099511627783	refuse		no row ulong->bool	R03
+802	ulong	char	decl	1099511627783	admit	7	built-in integer pair, low bits	A10
+803	ulong	char	assign	1099511627783	admit	7	built-in integer pair, low bits	A10
+804	ulong	char	cast	1099511627783	admit	7	built-in integer pair, low bits	A10
+805	ulong	short	decl	1099511627783	admit	7	built-in integer pair, low bits	A10
+806	ulong	short	assign	1099511627783	admit	7	built-in integer pair, low bits	A10
+807	ulong	short	cast	1099511627783	admit	7	built-in integer pair, low bits	A10
+808	ulong	int	decl	1099511627783	admit	7	built-in integer pair, low bits	A10
+809	ulong	int	assign	1099511627783	admit	7	built-in integer pair, low bits	A10
+810	ulong	int	cast	1099511627783	admit	7	built-in integer pair, low bits	A10
+811	ulong	long	decl	1099511627783	admit	1099511627783	built-in integer pair, low bits	A10
+812	ulong	long	assign	1099511627783	admit	1099511627783	built-in integer pair, low bits	A10
+813	ulong	long	cast	1099511627783	admit	1099511627783	built-in integer pair, low bits	A10
+814	ulong	int8_t	decl	1099511627783	admit	7	built-in integer pair, low bits	A10
+815	ulong	int8_t	assign	1099511627783	admit	7	built-in integer pair, low bits	A10
+816	ulong	int8_t	cast	1099511627783	admit	7	built-in integer pair, low bits	A10
+817	ulong	int16_t	decl	1099511627783	admit	7	built-in integer pair, low bits	A10
+818	ulong	int16_t	assign	1099511627783	admit	7	built-in integer pair, low bits	A10
+819	ulong	int16_t	cast	1099511627783	admit	7	built-in integer pair, low bits	A10
+820	ulong	int32_t	decl	1099511627783	admit	7	built-in integer pair, low bits	A10
+821	ulong	int32_t	assign	1099511627783	admit	7	built-in integer pair, low bits	A10
+822	ulong	int32_t	cast	1099511627783	admit	7	built-in integer pair, low bits	A10
+823	ulong	int64_t	decl	1099511627783	admit	1099511627783	built-in integer pair, low bits	A11
+824	ulong	int64_t	assign	1099511627783	admit	1099511627783	built-in integer pair, low bits	A11
+825	ulong	int64_t	cast	1099511627783	admit	1099511627783	built-in integer pair, low bits	A11
+826	ulong	uint8_t	decl	1099511627783	admit	7	built-in integer pair, low bits	A11
+827	ulong	uint8_t	assign	1099511627783	admit	7	built-in integer pair, low bits	A11
+828	ulong	uint8_t	cast	1099511627783	admit	7	built-in integer pair, low bits	A11
+829	ulong	uint16_t	decl	1099511627783	admit	7	built-in integer pair, low bits	A11
+830	ulong	uint16_t	assign	1099511627783	admit	7	built-in integer pair, low bits	A11
+831	ulong	uint16_t	cast	1099511627783	admit	7	built-in integer pair, low bits	A11
+832	ulong	uint32_t	decl	1099511627783	admit	7	built-in integer pair, low bits	A11
+833	ulong	uint32_t	assign	1099511627783	admit	7	built-in integer pair, low bits	A11
+834	ulong	uint32_t	cast	1099511627783	admit	7	built-in integer pair, low bits	A11
+835	ulong	uint64_t	decl	1099511627783	admit	1099511627783	built-in integer pair, low bits	A11
+836	ulong	uint64_t	assign	1099511627783	admit	1099511627783	built-in integer pair, low bits	A11
+837	ulong	uint64_t	cast	1099511627783	admit	1099511627783	built-in integer pair, low bits	A11
+838	ulong	uint	decl	1099511627783	admit	7	built-in integer pair, low bits	A11
+839	ulong	uint	assign	1099511627783	admit	7	built-in integer pair, low bits	A11
+840	ulong	uint	cast	1099511627783	admit	7	built-in integer pair, low bits	A11
+841	ulong	ulong	decl	1099511627783	admit	1099511627783	built-in integer pair	A11
+842	ulong	ulong	assign	1099511627783	admit	1099511627783	built-in integer pair	A11
+843	ulong	ulong	cast	1099511627783	admit	1099511627783	built-in integer pair	A11
+844	ulong	size_t	decl	1099511627783	admit	1099511627783	built-in integer pair, low bits	A11
+845	ulong	size_t	assign	1099511627783	admit	1099511627783	built-in integer pair, low bits	A11
+846	ulong	size_t	cast	1099511627783	admit	1099511627783	built-in integer pair, low bits	A11
+847	ulong	ssize_t	decl	1099511627783	admit	1099511627783	built-in integer pair, low bits	A11
+848	ulong	ssize_t	assign	1099511627783	admit	1099511627783	built-in integer pair, low bits	A11
+849	ulong	ssize_t	cast	1099511627783	admit	1099511627783	built-in integer pair, low bits	A11
+850	ulong	float	decl	1099511627783	refuse		no row ulong->float	R03
+851	ulong	float	assign	1099511627783	refuse		no row ulong->float	R03
+852	ulong	float	cast	1099511627783	refuse		no row ulong->float	R03
+853	ulong	double	decl	1099511627783	refuse		no row ulong->double	R03
+854	ulong	double	assign	1099511627783	refuse		no row ulong->double	R03
+855	ulong	double	cast	1099511627783	refuse		no row ulong->double	R03
+856	size_t	bool	decl	1099511627783	refuse		no row size_t->bool	R03
+857	size_t	bool	assign	1099511627783	refuse		no row size_t->bool	R03
+858	size_t	bool	cast	1099511627783	refuse		no row size_t->bool	R03
+859	size_t	char	decl	1099511627783	admit	7	built-in integer pair, low bits	A11
+860	size_t	char	assign	1099511627783	admit	7	built-in integer pair, low bits	A11
+861	size_t	char	cast	1099511627783	admit	7	built-in integer pair, low bits	A11
+862	size_t	short	decl	1099511627783	admit	7	built-in integer pair, low bits	A11
+863	size_t	short	assign	1099511627783	admit	7	built-in integer pair, low bits	A11
+864	size_t	short	cast	1099511627783	admit	7	built-in integer pair, low bits	A11
+865	size_t	int	decl	1099511627783	admit	7	built-in integer pair, low bits	A11
+866	size_t	int	assign	1099511627783	admit	7	built-in integer pair, low bits	A11
+867	size_t	int	cast	1099511627783	admit	7	built-in integer pair, low bits	A11
+868	size_t	long	decl	1099511627783	admit	1099511627783	built-in integer pair, low bits	A11
+869	size_t	long	assign	1099511627783	admit	1099511627783	built-in integer pair, low bits	A11
+870	size_t	long	cast	1099511627783	admit	1099511627783	built-in integer pair, low bits	A11
+871	size_t	int8_t	decl	1099511627783	admit	7	built-in integer pair, low bits	A11
+872	size_t	int8_t	assign	1099511627783	admit	7	built-in integer pair, low bits	A11
+873	size_t	int8_t	cast	1099511627783	admit	7	built-in integer pair, low bits	A11
+874	size_t	int16_t	decl	1099511627783	admit	7	built-in integer pair, low bits	A11
+875	size_t	int16_t	assign	1099511627783	admit	7	built-in integer pair, low bits	A11
+876	size_t	int16_t	cast	1099511627783	admit	7	built-in integer pair, low bits	A11
+877	size_t	int32_t	decl	1099511627783	admit	7	built-in integer pair, low bits	A11
+878	size_t	int32_t	assign	1099511627783	admit	7	built-in integer pair, low bits	A11
+879	size_t	int32_t	cast	1099511627783	admit	7	built-in integer pair, low bits	A11
+880	size_t	int64_t	decl	1099511627783	admit	1099511627783	built-in integer pair, low bits	A11
+881	size_t	int64_t	assign	1099511627783	admit	1099511627783	built-in integer pair, low bits	A11
+882	size_t	int64_t	cast	1099511627783	admit	1099511627783	built-in integer pair, low bits	A11
+883	size_t	uint8_t	decl	1099511627783	admit	7	built-in integer pair, low bits	A11
+884	size_t	uint8_t	assign	1099511627783	admit	7	built-in integer pair, low bits	A11
+885	size_t	uint8_t	cast	1099511627783	admit	7	built-in integer pair, low bits	A11
+886	size_t	uint16_t	decl	1099511627783	admit	7	built-in integer pair, low bits	A11
+887	size_t	uint16_t	assign	1099511627783	admit	7	built-in integer pair, low bits	A11
+888	size_t	uint16_t	cast	1099511627783	admit	7	built-in integer pair, low bits	A11
+889	size_t	uint32_t	decl	1099511627783	admit	7	built-in integer pair, low bits	A11
+890	size_t	uint32_t	assign	1099511627783	admit	7	built-in integer pair, low bits	A11
+891	size_t	uint32_t	cast	1099511627783	admit	7	built-in integer pair, low bits	A11
+892	size_t	uint64_t	decl	1099511627783	admit	1099511627783	built-in integer pair, low bits	A12
+893	size_t	uint64_t	assign	1099511627783	admit	1099511627783	built-in integer pair, low bits	A12
+894	size_t	uint64_t	cast	1099511627783	admit	1099511627783	built-in integer pair, low bits	A12
+895	size_t	uint	decl	1099511627783	admit	7	built-in integer pair, low bits	A12
+896	size_t	uint	assign	1099511627783	admit	7	built-in integer pair, low bits	A12
+897	size_t	uint	cast	1099511627783	admit	7	built-in integer pair, low bits	A12
+898	size_t	ulong	decl	1099511627783	admit	1099511627783	built-in integer pair, low bits	A12
+899	size_t	ulong	assign	1099511627783	admit	1099511627783	built-in integer pair, low bits	A12
+900	size_t	ulong	cast	1099511627783	admit	1099511627783	built-in integer pair, low bits	A12
+901	size_t	size_t	decl	1099511627783	admit	1099511627783	built-in integer pair	A12
+902	size_t	size_t	assign	1099511627783	admit	1099511627783	built-in integer pair	A12
+903	size_t	size_t	cast	1099511627783	admit	1099511627783	built-in integer pair	A12
+904	size_t	ssize_t	decl	1099511627783	admit	1099511627783	built-in integer pair, low bits	A12
+905	size_t	ssize_t	assign	1099511627783	admit	1099511627783	built-in integer pair, low bits	A12
+906	size_t	ssize_t	cast	1099511627783	admit	1099511627783	built-in integer pair, low bits	A12
+907	size_t	float	decl	1099511627783	refuse		no row size_t->float	R03
+908	size_t	float	assign	1099511627783	refuse		no row size_t->float	R03
+909	size_t	float	cast	1099511627783	refuse		no row size_t->float	R03
+910	size_t	double	decl	1099511627783	refuse		no row size_t->double	R03
+911	size_t	double	assign	1099511627783	refuse		no row size_t->double	R03
+912	size_t	double	cast	1099511627783	refuse		no row size_t->double	R03
+913	ssize_t	bool	decl	-8589934597	refuse		no row ssize_t->bool	R03
+914	ssize_t	bool	assign	-8589934597	refuse		no row ssize_t->bool	R03
+915	ssize_t	bool	cast	-8589934597	refuse		no row ssize_t->bool	R03
+916	ssize_t	char	decl	-8589934597	admit	-5	built-in integer pair, low bits	A12
+917	ssize_t	char	assign	-8589934597	admit	-5	built-in integer pair, low bits	A12
+918	ssize_t	char	cast	-8589934597	admit	-5	built-in integer pair, low bits	A12
+919	ssize_t	short	decl	-8589934597	admit	-5	built-in integer pair, low bits	A12
+920	ssize_t	short	assign	-8589934597	admit	-5	built-in integer pair, low bits	A12
+921	ssize_t	short	cast	-8589934597	admit	-5	built-in integer pair, low bits	A12
+922	ssize_t	int	decl	-8589934597	admit	-5	built-in integer pair, low bits	A12
+923	ssize_t	int	assign	-8589934597	admit	-5	built-in integer pair, low bits	A12
+924	ssize_t	int	cast	-8589934597	admit	-5	built-in integer pair, low bits	A12
+925	ssize_t	long	decl	-8589934597	admit	-8589934597	built-in integer pair, low bits	A12
+926	ssize_t	long	assign	-8589934597	admit	-8589934597	built-in integer pair, low bits	A12
+927	ssize_t	long	cast	-8589934597	admit	-8589934597	built-in integer pair, low bits	A12
+928	ssize_t	int8_t	decl	-8589934597	admit	-5	built-in integer pair, low bits	A12
+929	ssize_t	int8_t	assign	-8589934597	admit	-5	built-in integer pair, low bits	A12
+930	ssize_t	int8_t	cast	-8589934597	admit	-5	built-in integer pair, low bits	A12
+931	ssize_t	int16_t	decl	-8589934597	admit	-5	built-in integer pair, low bits	A12
+932	ssize_t	int16_t	assign	-8589934597	admit	-5	built-in integer pair, low bits	A12
+933	ssize_t	int16_t	cast	-8589934597	admit	-5	built-in integer pair, low bits	A12
+934	ssize_t	int32_t	decl	-8589934597	admit	-5	built-in integer pair, low bits	A12
+935	ssize_t	int32_t	assign	-8589934597	admit	-5	built-in integer pair, low bits	A12
+936	ssize_t	int32_t	cast	-8589934597	admit	-5	built-in integer pair, low bits	A12
+937	ssize_t	int64_t	decl	-8589934597	admit	-8589934597	built-in integer pair, low bits	A12
+938	ssize_t	int64_t	assign	-8589934597	admit	-8589934597	built-in integer pair, low bits	A12
+939	ssize_t	int64_t	cast	-8589934597	admit	-8589934597	built-in integer pair, low bits	A12
+940	ssize_t	uint8_t	decl	-8589934597	admit	251	built-in integer pair, low bits	A12
+941	ssize_t	uint8_t	assign	-8589934597	admit	251	built-in integer pair, low bits	A12
+942	ssize_t	uint8_t	cast	-8589934597	admit	251	built-in integer pair, low bits	A12
+943	ssize_t	uint16_t	decl	-8589934597	admit	65531	built-in integer pair, low bits	A12
+944	ssize_t	uint16_t	assign	-8589934597	admit	65531	built-in integer pair, low bits	A12
+945	ssize_t	uint16_t	cast	-8589934597	admit	65531	built-in integer pair, low bits	A12
+946	ssize_t	uint32_t	decl	-8589934597	admit	4294967291	built-in integer pair, low bits	A12
+947	ssize_t	uint32_t	assign	-8589934597	admit	4294967291	built-in integer pair, low bits	A12
+948	ssize_t	uint32_t	cast	-8589934597	admit	4294967291	built-in integer pair, low bits	A12
+949	ssize_t	uint64_t	decl	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+950	ssize_t	uint64_t	assign	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+951	ssize_t	uint64_t	cast	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+952	ssize_t	uint	decl	-8589934597	admit	4294967291	built-in integer pair, low bits	A12
+953	ssize_t	uint	assign	-8589934597	admit	4294967291	built-in integer pair, low bits	A12
+954	ssize_t	uint	cast	-8589934597	admit	4294967291	built-in integer pair, low bits	A12
+955	ssize_t	ulong	decl	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+956	ssize_t	ulong	assign	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+957	ssize_t	ulong	cast	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+958	ssize_t	size_t	decl	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+959	ssize_t	size_t	assign	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+960	ssize_t	size_t	cast	-8589934597	unwritable		expected value beyond the 64-bit range; not written in this slice	-
+961	ssize_t	ssize_t	decl	-8589934597	admit	-8589934597	built-in integer pair	A12
+962	ssize_t	ssize_t	assign	-8589934597	admit	-8589934597	built-in integer pair	A12
+963	ssize_t	ssize_t	cast	-8589934597	admit	-8589934597	built-in integer pair	A12
+964	ssize_t	float	decl	-8589934597	refuse		no row ssize_t->float	R03
+965	ssize_t	float	assign	-8589934597	refuse		no row ssize_t->float	R03
+966	ssize_t	float	cast	-8589934597	refuse		no row ssize_t->float	R03
+967	ssize_t	double	decl	-8589934597	refuse		no row ssize_t->double	R03
+968	ssize_t	double	assign	-8589934597	refuse		no row ssize_t->double	R03
+969	ssize_t	double	cast	-8589934597	refuse		no row ssize_t->double	R03
+970	float	bool	decl	2.75	refuse		no row float->bool	R03
+971	float	bool	assign	2.75	refuse		no row float->bool	R03
+972	float	bool	cast	2.75	refuse		no row float->bool	R03
+973	float	char	decl	-2.75	refuse		no row float->char	R03
+974	float	char	assign	-2.75	refuse		no row float->char	R03
+975	float	char	cast	-2.75	refuse		no row float->char	R03
+976	float	short	decl	-2.75	refuse		no row float->short	R04
+977	float	short	assign	-2.75	refuse		no row float->short	R04
+978	float	short	cast	-2.75	refuse		no row float->short	R04
+979	float	int	decl	-2.75	admit	-2	trunc row, toward zero	A12
+980	float	int	assign	-2.75	admit	-2	trunc row, toward zero	A12
+981	float	int	cast	-2.75	admit	-2	trunc row, toward zero	A12
+982	float	long	decl	-2.75	refuse		no row float->long	R04
+983	float	long	assign	-2.75	refuse		no row float->long	R04
+984	float	long	cast	-2.75	refuse		no row float->long	R04
+985	float	int8_t	decl	-2.75	refuse		no row float->int8_t	R04
+986	float	int8_t	assign	-2.75	refuse		no row float->int8_t	R04
+987	float	int8_t	cast	-2.75	refuse		no row float->int8_t	R04
+988	float	int16_t	decl	-2.75	refuse		no row float->int16_t	R04
+989	float	int16_t	assign	-2.75	refuse		no row float->int16_t	R04
+990	float	int16_t	cast	-2.75	refuse		no row float->int16_t	R04
+991	float	int32_t	decl	-2.75	refuse		no row float->int32_t	R04
+992	float	int32_t	assign	-2.75	refuse		no row float->int32_t	R04
+993	float	int32_t	cast	-2.75	refuse		no row float->int32_t	R04
+994	float	int64_t	decl	-2.75	refuse		no row float->int64_t	R04
+995	float	int64_t	assign	-2.75	refuse		no row float->int64_t	R04
+996	float	int64_t	cast	-2.75	refuse		no row float->int64_t	R04
+997	float	uint8_t	decl	2.75	refuse		no row float->uint8_t	R04
+998	float	uint8_t	assign	2.75	refuse		no row float->uint8_t	R04
+999	float	uint8_t	cast	2.75	refuse		no row float->uint8_t	R04
+1000	float	uint16_t	decl	2.75	refuse		no row float->uint16_t	R04
+1001	float	uint16_t	assign	2.75	refuse		no row float->uint16_t	R04
+1002	float	uint16_t	cast	2.75	refuse		no row float->uint16_t	R04
+1003	float	uint32_t	decl	2.75	refuse		no row float->uint32_t	R04
+1004	float	uint32_t	assign	2.75	refuse		no row float->uint32_t	R04
+1005	float	uint32_t	cast	2.75	refuse		no row float->uint32_t	R04
+1006	float	uint64_t	decl	2.75	refuse		no row float->uint64_t	R04
+1007	float	uint64_t	assign	2.75	refuse		no row float->uint64_t	R04
+1008	float	uint64_t	cast	2.75	refuse		no row float->uint64_t	R04
+1009	float	uint	decl	2.75	refuse		no row float->uint	R04
+1010	float	uint	assign	2.75	refuse		no row float->uint	R04
+1011	float	uint	cast	2.75	refuse		no row float->uint	R04
+1012	float	ulong	decl	2.75	refuse		no row float->ulong	R04
+1013	float	ulong	assign	2.75	refuse		no row float->ulong	R04
+1014	float	ulong	cast	2.75	refuse		no row float->ulong	R04
+1015	float	size_t	decl	2.75	refuse		no row float->size_t	R04
+1016	float	size_t	assign	2.75	refuse		no row float->size_t	R04
+1017	float	size_t	cast	2.75	refuse		no row float->size_t	R04
+1018	float	ssize_t	decl	-2.75	refuse		no row float->ssize_t	R04
+1019	float	ssize_t	assign	-2.75	refuse		no row float->ssize_t	R04
+1020	float	ssize_t	cast	-2.75	refuse		no row float->ssize_t	R04
+1021	float	float	decl	2.75	refuse		no identity row for float	R04
+1022	float	float	assign	2.75	refuse		no identity row for float	R04
+1023	float	float	cast	2.75	refuse		no identity row for float	R04
+1024	float	double	decl	2.75	admit	2.75	row float->double, exact	A12
+1025	float	double	assign	2.75	admit	2.75	row float->double, exact	A12
+1026	float	double	cast	2.75	admit	2.75	row float->double, exact	A12
+1027	double	bool	decl	2.75	refuse		no row double->bool	R04
+1028	double	bool	assign	2.75	refuse		no row double->bool	R04
+1029	double	bool	cast	2.75	refuse		no row double->bool	R04
+1030	double	char	decl	-2.75	refuse		no row double->char	R04
+1031	double	char	assign	-2.75	refuse		no row double->char	R04
+1032	double	char	cast	-2.75	refuse		no row double->char	R04
+1033	double	short	decl	-2.75	refuse		no row double->short	R04
+1034	double	short	assign	-2.75	refuse		no row double->short	R04
+1035	double	short	cast	-2.75	refuse		no row double->short	R04
+1036	double	int	decl	-2.75	admit	-2	trunc row, toward zero	A13
+1037	double	int	assign	-2.75	admit	-2	trunc row, toward zero	A13
+1038	double	int	cast	-2.75	admit	-2	trunc row, toward zero	A13
+1039	double	long	decl	-2.75	admit	-2	trunc row, toward zero	A13
+1040	double	long	assign	-2.75	admit	-2	trunc row, toward zero	A13
+1041	double	long	cast	-2.75	admit	-2	trunc row, toward zero	A13
+1042	double	int8_t	decl	-2.75	refuse		no row double->int8_t	R04
+1043	double	int8_t	assign	-2.75	refuse		no row double->int8_t	R04
+1044	double	int8_t	cast	-2.75	refuse		no row double->int8_t	R04
+1045	double	int16_t	decl	-2.75	refuse		no row double->int16_t	R04
+1046	double	int16_t	assign	-2.75	refuse		no row double->int16_t	R04
+1047	double	int16_t	cast	-2.75	refuse		no row double->int16_t	R04
+1048	double	int32_t	decl	-2.75	refuse		no row double->int32_t	R05
+1049	double	int32_t	assign	-2.75	refuse		no row double->int32_t	R05
+1050	double	int32_t	cast	-2.75	refuse		no row double->int32_t	R05
+1051	double	int64_t	decl	-2.75	refuse		no row double->int64_t	R05
+1052	double	int64_t	assign	-2.75	refuse		no row double->int64_t	R05
+1053	double	int64_t	cast	-2.75	refuse		no row double->int64_t	R05
+1054	double	uint8_t	decl	2.75	refuse		no row double->uint8_t	R05
+1055	double	uint8_t	assign	2.75	refuse		no row double->uint8_t	R05
+1056	double	uint8_t	cast	2.75	refuse		no row double->uint8_t	R05
+1057	double	uint16_t	decl	2.75	refuse		no row double->uint16_t	R05
+1058	double	uint16_t	assign	2.75	refuse		no row double->uint16_t	R05
+1059	double	uint16_t	cast	2.75	refuse		no row double->uint16_t	R05
+1060	double	uint32_t	decl	2.75	admit	2	trunc row, toward zero	A13
+1061	double	uint32_t	assign	2.75	admit	2	trunc row, toward zero	A13
+1062	double	uint32_t	cast	2.75	admit	2	trunc row, toward zero	A13
+1063	double	uint64_t	decl	2.75	refuse		no row double->uint64_t	R05
+1064	double	uint64_t	assign	2.75	refuse		no row double->uint64_t	R05
+1065	double	uint64_t	cast	2.75	refuse		no row double->uint64_t	R05
+1066	double	uint	decl	2.75	refuse		no row double->uint	R05
+1067	double	uint	assign	2.75	refuse		no row double->uint	R05
+1068	double	uint	cast	2.75	refuse		no row double->uint	R05
+1069	double	ulong	decl	2.75	refuse		no row double->ulong	R05
+1070	double	ulong	assign	2.75	refuse		no row double->ulong	R05
+1071	double	ulong	cast	2.75	refuse		no row double->ulong	R05
+1072	double	size_t	decl	2.75	refuse		no row double->size_t	R05
+1073	double	size_t	assign	2.75	refuse		no row double->size_t	R05
+1074	double	size_t	cast	2.75	refuse		no row double->size_t	R05
+1075	double	ssize_t	decl	-2.75	refuse		no row double->ssize_t	R05
+1076	double	ssize_t	assign	-2.75	refuse		no row double->ssize_t	R05
+1077	double	ssize_t	cast	-2.75	refuse		no row double->ssize_t	R05
+1078	double	float	decl	2.75	admit	2.75	row double->float, exact	A13
+1079	double	float	assign	2.75	admit	2.75	row double->float, exact	A13
+1080	double	float	cast	2.75	admit	2.75	row double->float, exact	A13
+1081	double	double	decl	2.75	admit	2.75	identity row	A13
+1082	double	double	assign	2.75	admit	2.75	identity row	A13
+1083	double	double	cast	2.75	admit	2.75	identity row	A13
+1084	double	float	decl	0.1	refuse		loss of precision (209), value 0.1	R05
+1085	double	float	assign	0.1	refuse		loss of precision (209), value 0.1	R05
+1086	double	float	cast	0.1	refuse		loss of precision (209), value 0.1	R05

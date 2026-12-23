@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+PBool:
+    import: @layout
+    return: int
+    run:
+        x :bool 1
+        y :bool x
+        if: y != x
+            return: 1
+        return: 0
+end: PBool

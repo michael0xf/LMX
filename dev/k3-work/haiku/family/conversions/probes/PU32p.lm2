@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+PU32p:
+    import: @layout
+    return: int
+    run:
+        x :uint32_t 2000000001
+        y :uint32_t x
+        if: y != x
+        return: 1
+        return: 0
+end: PU32p

@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+R12:
+    import: @layout
+    return: int
+    run:
+        w :long -8589934597
+        x :int64_t (cast: (int64_t) w)
+        y :int64_t x
+        if: y != x
+            return: 1
+        return: 0
+end: R12

@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+C14:
+    import: @layout
+    return: int
+    run:
+        w :long 4000000001
+        x :uint32_t (cast: (uint32_t) w)
+        ck :long (cast: (long) x)
+        eL :long 4000000001
+        if: ck != eL
+            return: 1
+        return: 0
+end: C14

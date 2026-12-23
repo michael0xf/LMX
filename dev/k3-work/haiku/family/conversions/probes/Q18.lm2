@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+Q18:
+    import: @layout
+    return: int
+    run:
+        x :uint8_t 200UL
+        y :uint8_t x
+        if: y != x
+            return: 1
+        return: 0
+end: Q18

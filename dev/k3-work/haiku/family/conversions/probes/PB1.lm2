@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+S: (a :int 1, b :int 2)
+Take:
+    q :lmx
+    return: int
+    calc:
+        p2 :@ q
+        if: p2 != @S
+            return: 2
+        return: 1
+PB1:
+    import: @layout
+    return: int
+    run:
+        ptr :lmx @S
+        return: Take\calc(ptr)
+end: PB1

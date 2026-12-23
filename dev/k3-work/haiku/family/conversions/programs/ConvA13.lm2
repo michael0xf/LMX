@@ -1,0 +1,97 @@
+include: "<stddef.h>"
+ConvA13:
+    import: @layout
+    return: int
+    run:
+        x1036 :double -2.75
+        y1036 :int x1036
+        eL1036 :long -2
+        ck1036 :long (cast: (long) y1036)
+        if: ck1036 != eL1036
+            Platform\text_code\line("differs", 1036)
+        x1037 :double -2.75
+        y1037 :int 0
+        y1037 := x1037
+        eL1037 :long -2
+        ck1037 :long (cast: (long) y1037)
+        if: ck1037 != eL1037
+            Platform\text_code\line("differs", 1037)
+        x1038 :double -2.75
+        y1038 :int (cast: (int) x1038)
+        eL1038 :long -2
+        ck1038 :long (cast: (long) y1038)
+        if: ck1038 != eL1038
+            Platform\text_code\line("differs", 1038)
+        x1039 :double -2.75
+        y1039 :long x1039
+        eL1039 :long -2
+        ck1039 :long (cast: (long) y1039)
+        if: ck1039 != eL1039
+            Platform\text_code\line("differs", 1039)
+        x1040 :double -2.75
+        y1040 :long 0
+        y1040 := x1040
+        eL1040 :long -2
+        ck1040 :long (cast: (long) y1040)
+        if: ck1040 != eL1040
+            Platform\text_code\line("differs", 1040)
+        x1041 :double -2.75
+        y1041 :long (cast: (long) x1041)
+        eL1041 :long -2
+        ck1041 :long (cast: (long) y1041)
+        if: ck1041 != eL1041
+            Platform\text_code\line("differs", 1041)
+        x1060 :double 2.75
+        y1060 :uint32_t x1060
+        eL1060 :long 2
+        ck1060 :long (cast: (long) y1060)
+        if: ck1060 != eL1060
+            Platform\text_code\line("differs", 1060)
+        x1061 :double 2.75
+        z1061 :long 0
+        y1061 :uint32_t (cast: (uint32_t) z1061)
+        y1061 := x1061
+        eL1061 :long 2
+        ck1061 :long (cast: (long) y1061)
+        if: ck1061 != eL1061
+            Platform\text_code\line("differs", 1061)
+        x1062 :double 2.75
+        y1062 :uint32_t (cast: (uint32_t) x1062)
+        eL1062 :long 2
+        ck1062 :long (cast: (long) y1062)
+        if: ck1062 != eL1062
+            Platform\text_code\line("differs", 1062)
+        x1078 :double 2.75
+        y1078 :float x1078
+        e1078 :float 2.75
+        if: y1078 != e1078
+            Platform\text_code\line("differs", 1078)
+        x1079 :double 2.75
+        y1079 :float 0.0
+        y1079 := x1079
+        e1079 :float 2.75
+        if: y1079 != e1079
+            Platform\text_code\line("differs", 1079)
+        x1080 :double 2.75
+        y1080 :float (cast: (float) x1080)
+        e1080 :float 2.75
+        if: y1080 != e1080
+            Platform\text_code\line("differs", 1080)
+        x1081 :double 2.75
+        y1081 :double x1081
+        e1081 :double 2.75
+        if: y1081 != e1081
+            Platform\text_code\line("differs", 1081)
+        x1082 :double 2.75
+        y1082 :double 0.0
+        y1082 := x1082
+        e1082 :double 2.75
+        if: y1082 != e1082
+            Platform\text_code\line("differs", 1082)
+        x1083 :double 2.75
+        y1083 :double (cast: (double) x1083)
+        e1083 :double 2.75
+        if: y1083 != e1083
+            Platform\text_code\line("differs", 1083)
+        return: 0
+end: ConvA13

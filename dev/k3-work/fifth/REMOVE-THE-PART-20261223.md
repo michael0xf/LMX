@@ -47,3 +47,16 @@ stay for the kernel, the tool that writes it has to become far smaller or the tr
 - At the head of `graph_tool.lm2`, one line: no refusal is one a graph read from a text can produce, so a new kind of cell the builder learns to make needs its command.
 - When the class of the kernel's whole graph translates, `graph_copy_bytes`' two builds take the kernel's text as their source: that run is the proof of the imprint.
 
+## Step B written (09:30, UNRUN)
+
+**Delete in the merge** (my folder holds changed files only, so these are named here):
+
+- `lmx-dev/kernel-3/kernel/graph_part.lm2`, `kernel/imprint.lm2`, `kernel/carried.lm2`
+- `lmx-dev/kernel-3/tests/graph_part.lm2`, `tests/graph_part_cases.lm2`
+
+Changed, in the folder: kernel `unit`, `tool` (on 8bfd70b30; to be laid again on coder's merge), `walk`, `translator`, `layout`, `recipe`, `stub`, `splice`, `graph_tool`;
+`recipe.lm2` of the kernel; tests `graph_tool`, `graph_copy_make`; `build_from_seed.sh`, `layout_src.sh`, `generations_wsl.sh`, `form_gate_wsl.sh`, `syntax_build_wsl.sh`,
+the table (row `graph_part` out, `graph_copy_bytes` in); `docs/spec/CORE.md`, `kernel-implementation` both editions, `seed/README.md`.
+
+The seed's second file, `seed/linux/lmx.lmx`, comes from step B's own self-build, beside its `lmx.c`.
+

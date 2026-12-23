@@ -66,7 +66,6 @@ definition_collision_check	definition_collision_check.lm2	DefinitionCollisionChe
 graph_tool_types	graph_tool_types.lm2	GraphToolTypes\check	0	
 walk_check	walk_check.lm2	WalkCheck\run	0	
 extents	extents.lm2	ExtentsCheck\run	0	
-graph_part	graph_part_cases.lm2	GraphPartCases\run	0	
 skip_read	skip_read.lm2	SkipRead\run	abort	a read of a skipped position ends aloud
 types_arenas	types_arenas.lm2	TypesArenas\run	0	
 test_uncalled	test_uncalled.lm2	CheckStored\run	0	a test: in a method nothing calls is stored data
@@ -252,6 +251,17 @@ test_of_requirement	test_of_requirement.lm2	TestOfRequirement\run	3	a check of a
 pointer_part	pointer_part.lm2	PointerPart\run	0	a Structure read by its path holds a string pointer: the part brings its target
 refused_unknown_type_pointer	refused_unknown_type_pointer.lm2	RefusedUnknownTypePointer\run	refused:11	an unknown TYPE of a pointer local is refused by the name
 splice_check	splice_check.lm2	SpliceCheck\check\run	0	the join of two marked C texts
+nested_same_name	nested_same_name.lm2	NestedSameName\run	0	a path call of an outer group's method of the caller's own name
+element_copy	element_copy.lm2	ElementCopy\run	0	a copy into an element of an Array of Structures held by value
+int_family	family/int_family.lm2	IntFamily\run	0	the matrix of int: every operator and place, each cell against the value the books give (haiku)
+int_control	control/int_control.lm2	IntFamily\run	1	its control: one expected value changed, one line that names the cell
+pointer_family	family/pointer_family.lm2	PointerFamily\run	0	the matrix of pointer: every operator and place, each cell against the value the books give (haiku)
+pointer_control	control/pointer_control.lm2	PointerFamily\run	1	its control: one expected value changed, one line that names the cell
+double_family	family/double_family.lm2	DoubleFamily\run	0	the matrix of double: every operator and place, each cell against the value the books give (haiku)
+double_control	control/double_control.lm2	DoubleFamily\run	1	its control: one expected value changed, one line that names the cell
+int_pow	single/int_pow_L.lm2	Cell\run	refused:15	the power of int waits for the author (LMX_blog/q/current)
+double_pow	single/double_dpow_L.lm2	Cell\run	refused:15	the power of double waits for the author
+element_list	element_list.lm2	ElementList\run	0	a written list of an Array of Structures held by value
 join_index	join_index.lm2	JoinIndexCheck\run	0	a join adds its rows to the made indexes of names and TYPE rows, which are not made again
 copy_address	copy_address.lm2	CopyAddressCheck\run	0	an address the copier does not place is carried as a number
 graph_copy_bytes	graph_copy_make.lm2	GraphCopyMake\run	two:graph_copy_run.lm2:GraphCopyRun\run:0	a graph built from its text and built by the tool's commands print the same bytes by toLmx

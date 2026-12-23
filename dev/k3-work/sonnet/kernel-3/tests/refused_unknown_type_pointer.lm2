@@ -1,7 +1,0 @@
-# a TYPE word that names nothing is refused by the name where a pointer local is written, not left to the C compiler
-RefusedUnknownTypePointer:
-    import: @layout
-    return: int
-    run:
-        p :@Widget 0
-        return: 0

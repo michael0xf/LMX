@@ -348,3 +348,7 @@ unset_then_written	unset_then_written.lm2	UnsetThenWritten\run	0	a local written
 refused_unset_branch	refused_unset_branch.lm2	RefusedUnsetBranch\run	refused:11	a read in a branch of a local with no value is refused
 unset_shadowed	unset_shadowed.lm2	UnsetShadowed\run	0	an inner place of the same name is its own
 refused_unset_after_block	refused_unset_after_block.lm2	RefusedUnsetAfterBlock\run	refused:11	the write of an inner place gives the outer one nothing
+array_input	array_input.lm2	ArrayInput\run	0	an Array formal receives copied elements; a left-out one keeps its written elements
+refused_array_input_length	refused_array_input_length.lm2	RefusedArrayInputLength\run	refused:11	an Array of another length is no actual of a sized Array input
+refused_array_result	refused_array_result.lm2	RefusedArrayResult\run	refused:15	an Array result is not written yet
+refused_array_result_assigned	refused_array_result_assigned.lm2	RefusedArrayResultAssigned\run	refused:15	an Array result assigned to an Array is not written yet

@@ -1371,6 +1371,9 @@ immutable:
             # the cell of the computed declared value of the input whose cell is this, 0 where it has a written literal or none
             value:
                 arena :@KernelArena state\arena
+                listed :@KernelLmx Walk\state_formal_to_ref_lmx\declared(state cell)
+                if: listed != 0 && Walk\arena_type_to_int\array(arena listed) != 0 && Walk\arena_type_to_int\pointer(arena listed) = 0
+                    return: 0
                 field :int Printer\arena_place\field(arena cell)
                 last :@@ 0
                 if: field = Printer\field\frame
@@ -1613,6 +1616,78 @@ immutable:
                         if: LowerOut\text_word_to_int\add(text ",\n") != 0
                             return: 2
                     index := index + 1U
+                state\want_on := 0
+                state\want_name := 0
+                return: 0
+        ---
+        # the Array formals of a group in the body of its method: each is the method's own Array, declared from the formal's TYPE and written value, and the elements of a given one are copied into it
+        state_array_inputs_text_to_int:
+            state :@WalkState
+            holder :@KernelLmx
+            text :@LowerText
+            indent :size_t
+            return: int
+            copies:
+                arena :@KernelArena state\arena
+                places_list :@PlaceList Walk\state_places_ensure\ensure(state holder)
+                if: places_list = 0
+                    return: 2
+                index :size_t 0U
+                while: index < places_list\count
+                    state\want_at := index
+                    Walk\state_places_restore\restore(state places_list index)
+                    if: state\want_name = 0
+                        break
+                    input_name :@KernelLmx state\want_name
+                    input_cell :@@ state\want_cell
+                    state\want_on := 0
+                    state\want_name := 0
+                    index := index + 1U
+                    if: input_cell = 0
+                        continue
+                    listed :@KernelLmx Walk\state_formal_to_ref_lmx\declared(state input_cell)
+                    if: listed = 0 || Walk\arena_type_to_int\array(arena listed) = 0 || Walk\arena_type_to_int\pointer(arena listed) != 0
+                        continue
+                    # a declaration cell is read by its parts with the TYPE given; a record holds its own TYPE
+                    if: Printer\arena_place\field(arena input_cell) = Printer\field\declaration
+                        state\array_kind := listed
+                    state\array_name := input_name
+                    made :int Walk\state_slot_indent_text_to_int\array_local(state input_cell indent text)
+                    if: made != 0
+                        return: made
+                    elements_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "elements_destination_source_to_int")
+                    if: elements_call = 0
+                        return: Walk\state_form_to_int\note(state "array_library_array")
+                    open_product :size_t 0U
+                    open_unknown :size_t 0U
+                    if: Arrays\arena_description_product_unknown\read(arena listed @open_product @open_unknown) != 0
+                        return: Walk\state_form_to_int\note(state "array_form")
+                    if: open_unknown != 0U
+                        copied_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "source_to_ref_lmx")
+                        listed_fields :@KernelTypeFields (cast: (@KernelTypeFields) listed\storage)
+                        if: copied_call = 0 || listed_fields\family = Types\arena_to_ref_lmx\characters(arena) && listed_fields\target = 0
+                            return: Walk\state_form_to_int\note(state "array_library_array")
+                        LowerOut\text_count_to_int\spaces(text indent)
+                        if: LowerOut\text_word_to_int\add(text "if: lm_in_") != 0 || LowerOut\text_lmx_to_int\add(text input_name) != 0 || LowerOut\text_word_to_int\add(text " != 0\n") != 0
+                            return: 2
+                        LowerOut\text_count_to_int\spaces(text indent + 4U)
+                        if: LowerOut\text_lmx_to_int\add(text input_name) != 0 || LowerOut\text_word_to_int\add(text " := ") != 0
+                            return: 2
+                        state\callee := copied_call
+                        if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_word_to_int\add(text "(lm_in_") != 0 || LowerOut\text_lmx_to_int\add(text input_name) != 0 || LowerOut\text_word_to_int\add(text ")\n") != 0
+                            return: 2
+                        state\callee := 0
+                        continue
+                    LowerOut\text_count_to_int\spaces(text indent)
+                    if: LowerOut\text_word_to_int\add(text "if: lm_in_") != 0 || LowerOut\text_lmx_to_int\add(text input_name) != 0 || LowerOut\text_word_to_int\add(text " != 0\n") != 0
+                        return: 2
+                    LowerOut\text_count_to_int\spaces(text indent + 4U)
+                    state\callee := elements_call
+                    if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0 || LowerOut\text_lmx_to_int\add(text input_name) != 0
+                        return: 2
+                    state\callee := 0
+                    if: LowerOut\text_word_to_int\add(text ", lm_in_") != 0 || LowerOut\text_lmx_to_int\add(text input_name) != 0 || LowerOut\text_word_to_int\add(text ", 0U != 0U)\n") != 0
+                        return: 2
                 state\want_on := 0
                 state\want_name := 0
                 return: 0
@@ -4061,6 +4136,10 @@ immutable:
                             source_cell := given_last
                         state\wanted := kept_wanted
                         state\found := kept_found
+                    # a value that is a call or another name is not read above: said, never the zeros in its place
+                    if: source_cell = 0 && given_parts = 3U && given_last != 0 && (Printer\arena_place\field(arena given_last) = Printer\field\frame || Printer\arena_place\field(arena given_last) = Printer\field\atom)
+                        LowerOut\text_to_int\release(element_text)
+                        return: Walk\state_form_to_int\note(state "an Array declared from a value that is no written list and no Array name")
                 if: source_cell != 0
                     given_value := 0
                 # a written value of a char Array that is not the literal read above must never pass silently
@@ -4428,6 +4507,19 @@ immutable:
                     # the address of a place of the frame of this very call, or of the result of an expression, is no value the caller can keep («the storage for a returned local is the language's, and the collector
                     # frees it», LMX_blog 2026-12-20-returned-local-storage; html #returned-local-storage): the C would return `&x` of a frame local, a wrong program that no one is told of. The form is
                     # refused with its name until that storage is built. The address of an element of heap storage (`@slots[i]`) or a field through a pointer is no such case
+                    if: length(body) = 1U && state\group != 0
+                        # an Array as the result is not written yet: said, never a silent zero. The TYPE is read in the group's `return:` line: the name of an Array TYPE begins with `[` (`[]@` is a view)
+                        group_cells :@@ (cast: (@@) state\group\storage)
+                        line_at :size_t 0U
+                        while: line_at < length(state\group)
+                            if: Printer\arena_place\field(arena group_cells + line_at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena group_cells + line_at) "return") != 0
+                                line_holder :@KernelLmx (cast: (@KernelLmx) (group_cells + line_at)@)
+                                if: length(line_holder) = 1U
+                                    typed_name :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) line_holder\storage))
+                                    if: typed_name != 0 && length(typed_name) > 2U && Memory\left_right_count\compare((cast: (@char) typed_name\storage) "[" 1U) = 0 && Memory\left_right_count\compare((cast: (@char) typed_name\storage) "[]@" 3U) != 0
+                                        state\wanted := typed_name
+                                        return: Walk\state_form_to_int\note(state "an Array result")
+                            line_at := line_at + 1U
                     if: length(body) = 1U && Walk\state_slot_to_int\frame_address(state inner) != 0 && Walk\state_slot_to_int_cells\celled(state inner) = 0
                         # `return: @(E)`: E is evaluated once into a cell of the result's TYPE at this line
                         evaluated :int Walk\state_slot_indent_text_to_int_cells\returned(state inner indent text)
@@ -5220,6 +5312,16 @@ immutable:
                         state\wanted := state\want_name
                         Walk\state_form_to_int\note(state "a pointer to a Structure of the source in a header")
                         return: 1
+                    # an Array formal receives copied elements (LMX_semantics :1501): the function takes the given Array and the method declares its own
+                    array_of :@KernelLmx 0
+                    if: state\want_head = 0
+                        array_of := Walk\state_formal_to_ref_lmx\declared(state state\want_cell)
+                    if: array_of != 0 && Walk\arena_type_to_int\array(arena array_of) != 0 && Walk\arena_type_to_int\pointer(arena array_of) = 0
+                        LowerOut\text_count_to_int\spaces(text indent)
+                        if: LowerOut\text_word_to_int\add(text "lm_in_") != 0 || LowerOut\text_lmx_to_int\add(text state\want_name) != 0 || LowerOut\text_word_to_int\add(text " :@KernelLmx\n") != 0
+                            return: 2
+                        index := index + 1U
+                        continue
                     LowerOut\text_count_to_int\spaces(text indent)
                     if: state\want_head = 0
                         header_kind :int Printer\arena_place\field(arena state\want_cell)
@@ -10882,6 +10984,30 @@ immutable:
                         state\wanted := formal_name
                         return: Walk\state_rule_to_int\refuse(state "the call does not supply a required input")
                     if: values[at] != 0
+                        wanted_array :@KernelLmx Walk\state_formal_to_ref_lmx\declared(state formal_cell)
+                        if: wanted_array != 0 && Walk\arena_type_to_int\array(arena wanted_array) != 0 && Walk\arena_type_to_int\pointer(arena wanted_array) = 0
+                            given_slot :@@ (cast: (@@) values[at])
+                            had_array :@KernelLmx 0
+                            if: Printer\arena_place\field(arena given_slot) = Printer\field\atom
+                                kept_sought :@KernelLmx state\wanted
+                                kept_hit :@KernelLmx state\found
+                                state\wanted := Names\arena_slot\lookup(arena given_slot)
+                                state\found := 0
+                                if: state\wanted != 0 && Walk\state_to_int\find(state) = 1 && state\found != 0 && Walk\arena_type_to_int\array(arena state\found) != 0 && Walk\arena_type_to_int\pointer(arena state\found) = 0
+                                    had_array := state\found
+                                state\wanted := kept_sought
+                                state\found := kept_hit
+                            if: had_array = 0
+                                state\wanted := formal_name
+                                return: Walk\state_form_to_int\note(state "an Array actual that is no named Array")
+                            size_t: want_product := 0U, want_unknown := 0U, have_product := 0U, have_unknown := 0U
+                            if: Arrays\arena_description_product_unknown\read(arena wanted_array @want_product @want_unknown) != 0 || Arrays\arena_description_product_unknown\read(arena had_array @have_product @have_unknown) != 0
+                                return: Walk\state_form_to_int\note(state "array_form")
+                            wanted_parts :@KernelTypeFields (cast: (@KernelTypeFields) wanted_array\storage)
+                            had_parts :@KernelTypeFields (cast: (@KernelTypeFields) had_array\storage)
+                            if: (cast: (@byte) (wanted_parts\target)@) != (cast: (@byte) (had_parts\target)@) || (want_unknown = 0U && have_unknown = 0U && want_product != have_product)
+                                state\wanted := formal_name
+                                return: Walk\state_rule_to_int\refuse(state "the Array of the actual does not have the element TYPE and length of the Array input")
                         formal_model :@KernelLmx Walk\state_model_to_ref_lmx\of_cell(state 0 formal_cell)
                         if: formal_model != 0 && Walk\state_admission_to_int\admits(state formal_model (cast: (@@) values[at])) = 0
                             state\wanted := formal_name
@@ -10958,7 +11084,13 @@ immutable:
                             # literal places only is its constants, which stay the literals): the declared value is only what the graph was built with
                             # the input that the read is made for names itself in the loud refusal of a place the graph does not hold
                             state\want_name := formal_name
-                            graph_part :int Walk\state_slot_text_to_int\graph_input(state slot text)
+                            formal_array :int 0
+                            formal_type :@KernelLmx Walk\state_formal_to_ref_lmx\declared(state formal_cell)
+                            if: formal_type != 0 && Walk\arena_type_to_int\array(arena formal_type) != 0 && Walk\arena_type_to_int\pointer(arena formal_type) = 0
+                                formal_array := 1
+                            graph_part :int -1
+                            if: formal_array = 0
+                                graph_part := Walk\state_slot_text_to_int\graph_input(state slot text)
                             if: graph_part < 0
                                 computed_value :@@ Walk\state_default_to_ref\value(state formal_cell)
                                 if: computed_value != 0
@@ -10968,7 +11100,12 @@ immutable:
                                     if: LowerOut\text_char_to_int\put(text '0') != 0
                                         return: 2
                                 else:
-                                    initial_part :int Walk\state_slot_text_to_int\initial(state slot text)
+                                    initial_part :int 0
+                                    if: formal_array != 0
+                                        if: LowerOut\text_char_to_int\put(text '0') != 0
+                                            return: 2
+                                    else:
+                                        initial_part := Walk\state_slot_text_to_int\initial(state slot text)
                                     if: initial_part != 0
                                         return: initial_part
                             else:

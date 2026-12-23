@@ -1,0 +1,21 @@
+include: "<stddef.h>"
+include: "<string.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+
+# The library's operations of `decimal`, by direct calls: the values are known beforehand.
+NumbersDecimalOps:
+    return: int
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+        b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
+        sum :decimal Decimal\left_right_to_decimal\add(a b)
+        text :[64]char
+        c.decQuadToString((cast: (@c.decQuad) @sum) @text[0])
+        if: c.strcmp(@text[0] "0.30") != 0
+            return: 1
+        return: 0

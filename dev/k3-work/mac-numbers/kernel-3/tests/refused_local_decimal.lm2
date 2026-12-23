@@ -1,6 +1,0 @@
-# a local named `decimal` is refused as a local named `int` is
-RefusedLocalDecimal:
-    return: int
-    run:
-        decimal :int 2
-        return: (cast: (int) (decimal != 2))

@@ -175,3 +175,10 @@ haiku, tree j150, five rounds, user time, with the check against without: median
 1, 2, 4, 16, 256 elements; one program varies up to twice between rounds, so the numbers say nothing yet. The measure
 loops the assignment inside the program until a run takes a second or more. It does not decide whether there is a
 check: it shows that the check is cheap, in nanoseconds for an assignment.
+
+## In the documents (23 Dec, evening)
+
+The rule is in our contract, docs/spec/ARRAY_STORAGE.en.md #array-lengths and #array-limits (mac-opus), read by me:
+it agrees with this page. The book has the author's approved edits («Внести правки», ad68d49fc): the lines cited
+above moved: :1436 is :1435 now, :1979 is :1981, :2346 is :2348-2352; «compiled L2 does not check» and «matching
+shapes» are gone from it. Owed in the contract: one sentence on elements of another TYPE (step 5).

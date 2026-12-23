@@ -104,3 +104,31 @@ tool (the graph built by compiled commands, with no parsing) is the right he gav
 - The measure of the Builder's share before and after the narrower pass.
 - The case of `continued` whose Builder fails after the new cells are in.
 Not simple, speed's own: the narrower pass itself, the tool's short way, the request with `program:`.
+
+## The checks of a build by the short way (23 Dec, on speed's question; nothing run)
+
+The fact (speed): by the short way the program's graph continues the tool's graph, so it stands in the arena of the
+tool's own Thread; the build's checks make the interpreter's Thread on the program's arena, an arena takes one owner,
+and five cases end with 3. Two ways were offered: (a) the tool, being the owner, calls the interpreter itself; (b) a
+fresh arena and a copy of the tool's graph (229 924 Structures, 384 540 names, 110 MB: the start's memory doubled).
+
+**The author decided this on 18 December** (LMX_blog/2026-12-18-names-only-in-tool-threads-native-default.md):
+- «выбор интерпретировать или запускать native делается на endturn … интерпретатор это сам отдельный L3 Thread (даже
+  если он запускает много своих независимых дублей для кажого интерпретуемого актора) то очевидно он не может
+  одновременно с native использовать тот же граф»;
+- «если даже ветвь интерпретации передает свой thread в пользование интерпретатору …»;
+- «интерпретатор это очевидно как минимум отдельный актор, если не набор акторов, и нативная откомпилированная часть
+  не должна о нем ничего знать»; «НЕ СУЙТЕ В КАЖДЫЙ АКТОР ВСЕ ЯДРО!!!!!! ЯДРО САМО ПОДЕЛЕНО НА АКТОРЫ!!!!».
+
+So neither (a) nor (b). (a) is a call of the interpreter from the tool's native code inside the tool's Thread: native
+code that knows the interpreter, on a graph that native code is using. (b) is a copy of a graph to get round an owner.
+**The rule (his; the reading D, mine):** the checks are a TURN of the Thread that owns the graph, and that turn is run
+by the interpreter; who runs a turn is chosen at the turn's boundary. By the long way the owner is a new Thread on the
+program's fresh arena, as today. By the short way the owner is the tool's own Thread: it ends its turn when the
+product is written, its next turn is the interpreter's (the checks), and the turn after that is native again and
+reads the answer. One rule for both; the short way is not named in it.
+
+It needs two things that are not written: the end of a turn from inside the tool (`sys.endturn`, slice 1 of the
+`running` work) and the choice at the boundary of who runs the next turn of a Thread (the executor and the
+interpreter). Until then the named refusal stands for the checks of a build by the short way; no silent turn to the
+long way. The five cases are owed and listed, not counted as passed.

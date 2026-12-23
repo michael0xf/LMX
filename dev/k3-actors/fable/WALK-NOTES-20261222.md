@@ -428,3 +428,179 @@ from memory, its store and address are ordinary.
 **To settle on paper before (ii):** whether a modifier's node stands in an explicit path (:1558 and :2284 write the
 step `const`; :933 speaks of the lexical lookup of a name). If it does, the mark must sit above what the kernel's
 paths name, or every use changes. If the three sentences leave it open, it is a question for the author.
+
+## 18. The table of the signs: fifth's half page judged (evening)
+
+`dev/k3-work/fifth/SIGNS-TABLE-HALFPAGE-20261222.md` (a19696458). Approved: one group of rows of literals in the
+module `Operations`, one reading site, the imprint a property of the product, step 0 (force the imprint on every
+case and count the refusals). Two answers.
+
+**(1) The table's address does not stand in the canonical arena's root.** A slot every Thread reads is data that
+enters a Thread by a common root. Our contract says otherwise: «Other data and physical references enter the …
+`lmx_thread` arena under its explicit construction contract» and «there is no hidden shared R0 context»
+(`docs/spec/LMX_semantics.en.md`, the sentences quoted on 21 December); the author, 6 December: «У нас межу
+аренами читаются только неизменяемые independent: immutable». **D**: the stub's own Thread reads the table in the
+part its commands built, by the ordinary read. A Thread made later is given it at its making: the maker already
+builds the child's graph itself (`parser_service.lm2` :33-38, an empty graph today) and puts into it the reference
+of the immutable branch the child's code reads, the original reference, no copy. One method for it, used by the
+parser's and the interpreter's services. The branch is written `independent: immutable`; a form of that which is
+not written yet is reported, not dropped. Nothing is «put again» after the text is read.
+
+**(2) One rule for every product:** the part is what its C reads, then the text where the product reads one. A
+smaller part for a product that reads its text is an optimisation and waits (the author: «надо различать
+зависимость и оптимизацию»). Step 0 also measures its cost on one small case: commands, bytes of C, seconds.
+
+Asked besides: the five cells of a row and the bits of `uses` declared in LMX at the table.
+
+### 18a. The obstacle fifth brought: a compiled read goes by numbers, not by name
+
+«Under the same name» was too little: a compiled read of a graph place is a constant path of field numbers from
+the root (`GRAPH-POINTER-20261221.md`, section 2, point 4), so an empty child graph with one named cell is not
+found by it. Fifth's two options, my answer:
+
+- **(a), the child's root with the slot of `Operations` holding the whole module: not lawful** while the module is
+  `immutable:` only. Its `parent` is the maker's root, a physical chain into the mutable graph of another arena;
+  `independent` (parent 0) is what cuts it, and the module cannot be independent, since its methods name other
+  modules upward.
+- **(b), shells down the path with `signs` alone referenced: yes.** `signs` is `independent: immutable`. The
+  shells are the merge of the used graph in its smallest form («copies the complete used graph with required
+  references and lexical chains to a zero parent», our contract): copies owned by the child's arena, with the
+  count of fields of what they stand for, the given cells at their own numbers, the other slots absent. **D**: the
+  maker builds them by walking its own graph, so the numbers agree by construction. One method for every service.
+
+Owed on fifth's page before code: what the hidden graph pointer of the child's compiled code is (a general entry
+takes `parent` of the Structure its body is bound to, 0 for a root made with no parent), and what a read of a place
+that was not given does, with the list of graph reads reached from the service's entry shown to be `signs` alone.
+
+### 18b. Fifth's page on the child's graph (c082ad5fa), and the interpreter's two graphs
+
+Agreed for the parser's service: the child's node stands under the shell root by its `parent` link only (no cell,
+so no number is taken), the body bound to it, so the general entry's climb by `lexical` gives the root the maker
+gave. A read of a place not given aborts aloud; every slot not given holds the absence record, none holds 0. The
+list of graph reads reached from the entry is made by a script over the product's C and kept as a check with an
+expected set (`Operations\signs` alone today).
+
+**D, the interpreter.** Its Thread stands in the arena of the program it interprets and owns that graph. That
+graph is data. The interpreter's compiled methods are a projection of the KERNEL's graph, and their numbers of
+fields mean the kernel's root; with the body bound under the program's root, a compiled read of a graph place
+would take the kernel's numbers into another program's graph (another version of the kernel's sources, or none).
+So «no shell for the interpreter» stands only while the listing from its entry is empty; if it names a place,
+that entry is given the kernel's part like the parser's and the program's graph comes as an argument, which is a
+decision to bring to me first.
+
+## 19. ONE-WRITER slice 4: the least signed value (Coder's measurement)
+
+The Writer equals the Printer over the kernel except one `prototype:` frame (block against brackets, C the same)
+and one real difference: the folded least int, `(-2147483647 - 1)` by the Printer and `-2147483648` by the Writer.
+Decided for the numeral: the first is a group over an operation and reads back as another graph than the record
+it came from (`html/LMX_semantics.en.md` :2830-2832); it is C's rule of constants (C99 6.4.4.1) leaked into the
+writer of LMX. The C spelling moves to the L1→C writer, by TYPE and value for every signed integer TYPE (the
+least longlong is the case C cannot write at all). Proof: C of generation 2 byte for byte, since the spelling
+moves and does not change; the three expectations rewritten by script and read back.
+
+### 18c. `independent`: who cuts the link, and why the module cannot carry it (late evening)
+
+Opus proposed `independent: immutable:` over the whole of `operations.lm2`; fifth tried it in a scratch tree and
+found that `independent` does nothing today (the module's parent is the `immutable` node; no kernel code cuts).
+My word, from `html/LMX_semantics.en.md`:
+
+- **The builder cuts, at the building of the declared value.** «`independent` constructs a root with parent = 0,
+  retaining its fields and internal links. It does not change an existing object's parent» (:1585); «When executed,
+  `independent` cuts the constructed value's outer lexical link» (:242). Not the maker at the giving (that would
+  change an existing object's parent), and no rule of the imprint's own: its commands and fromLmx reproduce what
+  the builder made.
+- **The module cannot be independent.** «External names reached only through the removed parent link are
+  unavailable» (:1587), and the methods of `Operations` name other modules through the root. The scratch tree
+  translated only because nothing cuts. `signs` alone stands under `independent:` / `immutable:`.
+- **The giving checks.** Both qualifications and parent 0, refused otherwise: «failed qualification is refused
+  rather than disguised by a copy» (:2431). The child's collector treats the reference as an external terminal
+  (:2923); fifth checks what it does today before anything is given.
+- **The author's own road** is an Array of branch references supplied to the root Message (:2919-2921). **D**: the
+  shells are that explicit supply shaped on the compiled path. Fifth: the shells need no change of the translator,
+  the Array would need another kind of compiled read; so shells, with both sentences on his page.
+- **The one-line `independent: immutable:` over a block is another graph, and the Reader is right**: nested forms
+  within a line do not change the line's level (`html/LMX_grammar.en.md` :460), the block is an anonymous
+  Structure beside the empty `immutable` (:310, :458, :515). The source is written in two levels.
+
+No `independent` stands in a kernel or test source today (my grep), so the builder's change is proved by the same
+C of generation 2 before `signs` goes under it, then by a test of the rule itself.
+
+### 18d. The shells withdrawn (night)
+
+Sections 18a and 18b gave the child a mirror of the path («shells»). Withdrawn before any code. No sentence asks
+that a child read the table by the same compiled path as the maker; that was my wish for one reading site, and it
+grew a mirror method, absent slots and a node under the shell root. The lesson of section 16 again: before a shape,
+ask which sentence demands the property.
+
+**The form (D).** The root of the graph the maker gives IS the author's table of references («an immutable typed
+Array of translation-known branch references … explicitly suppl[ied] to the root Message»,
+`html/LMX_semantics.en.md` :2919-2921): one named cell for each given branch, `signs` today, holding the original
+reference. The service's entry takes it from its own root by the kernel's ordinary lookup of a cell by name and
+passes it to `Operations table` as an input; in the stub's Thread the caller leaves that input to its graph place.
+The kept listing says for every child entry: compiled graph reads, none. If fifth shows the shells are smaller in
+the code, they stand.
+
+**Needed in any case: `graph_place` goes by holders.** Fifth found that the translator builds a path by climbing
+`parent`, which stops at an independent root. A path to a place is the chain of holders by which the name was
+resolved (`D\const\Inner`, :1558); `parent` is the lexical link and differs from the holder exactly at an
+independent root (:1585). The walk keeps the holder of what it resolved; the other climbs (imprint, graph_part) are
+sorted into «holder chain» and «lexical chain».
+
+**The collector** stops at an address of another arena today (fifth, reading `collection.lm2`): no mend first, a
+test with the code.
+
+### 18e. Step 0 of the table (fifth's run, b779161c6), and what the part must hold
+
+Fifth forced the imprint on 223 cases, so that a product reads no text: 216 pass. Three «part NOT MADE, exit 14»
+with no reason (holder_field, pointer_field, pointer_field_zero). Four red at run: pointer_return,
+walk_v3_p1_explicit and its control (134, a field read through an address of a graph Structure is not in the
+part), running (50, it walks the whole graph). All seven pass where the text is read. Cost on data_rows: C +8%,
+TinyCC 22 to 23 ms, 673 commands of which 669 make empty slots.
+
+Fifth asked: mend, or a refusal at build for a binary without a text. **Mend.** The gap is not of test programs
+only: `Operations table` obtains `signs` and walks its rows, and by today's rule the part holds the cell and not
+the rows.
+
+**D, the rule.** The part is what the reached C reads by path, and for every graph Structure whose reference the
+reached C obtains, that Structure whole, downward. Where the reached C climbs from a graph reference, the
+Structure climbed to is obtained too; where that cannot be bounded, the part is the whole graph, which is always
+a correct part (the author: «надо различать зависимость и оптимизацию»). No build is refused for it; the abort at
+a slot not given stays as the last defence. Every «not made» names its place and form.
+
+Order given: the three «not made», the closure rule with the seven cases forced, `independent` in the builder and
+`graph_place` by holders, then the table.
+
+### 19a. Section 19 corrected (night): the test is «reads back to the same record»
+
+My reason in section 19 was half wrong. `(-2147483647 - 1)` does read back to the record: reading back is the
+Reader and the builder, and the builder «stores all fully determined primitives in `{type value}` records»
+(`html/LMX_semantics.en.md` :180-182). It was the one spelling of that value inside the C99 model of numbers, not
+a leak of C. Coder's finding that showed it: as a source, `x :longlong -9223372036854775808LL` answers 15 on both
+tools, while the same without a suffix passes and `-9223372036854775807LL - 1` folds.
+
+**D, the test:** a record written by the Writer, read and built, is the same record, TYPE and value.
+
+- In a declaration that writes the TYPE the bare numeral, with no suffix: the destination gives the
+  representation (:197).
+- Standalone, the spelling alone carries the TYPE, and a bare `-2147483648` comes back with a wider TYPE; there
+  the form is `(-max - 1)` with the TYPE's suffix, int included.
+
+Asked of Coder before he shares slice 4: whether the places where the two writers differ are declarations or
+standalone values, compared by the TYPE of the record read back.
+
+Stands from section 19: the L1→C writer's rule by TYPE and value. Found by it (Coder): the former tool wrote
+`-9223372036854775808LL` into C for a folded initial value, which C99 cannot type. For a later step, my reading:
+a decimal numeral whose suffix names a TYPE that does not hold it is an error of the numeral (grammar 1.3,
+«values outside the range»), not 15 «not written yet».
+
+### 19b. Measured by Coder, and the rule as it stands
+
+All three records are standalone (`run: -2147483647 - 1` as a statement). Coder's measure by the walk on a
+standalone source line: `-2147483648` builds `{int}` (the sign is the number's; my «a wider TYPE» was wrong for
+int), `2147483648` builds long, `-9223372036854775808` builds long, the two suffixed forms are refused. The last
+two are facts of LP64.
+
+The rule, by TYPE and not by the table of the machine that writes: int by its bare numeral on every target; the
+least value of long and of longlong always `(-max - 1)` with `L` or `LL`; every other value by its numeral with
+its suffix. The text is carried between machines, and long is 32 bits on Windows, where its least value written
+bare would build int.

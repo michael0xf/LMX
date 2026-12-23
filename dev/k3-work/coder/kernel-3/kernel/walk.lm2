@@ -53,6 +53,24 @@ immutable:
         state_to_int:
             state :@WalkState
             return: int
+            # 1 where the method whose text is written is the system's: its cell of the root is one of those that `components` gave (KernelArena system_end), or
+            # nobody told where that is. The code of the root is the program's
+            system_method:
+                if: state\arena\system_end = 0U
+                    return: 1
+                top :@KernelLmx state\method
+                if: top = 0 || top\parent = 0
+                    return: 0
+                while: top\parent\parent != 0
+                    top := top\parent
+                root :@KernelLmx top\parent
+                cells :@@ (cast: (@@) root\storage)
+                at :size_t 0U
+                while: at < state\arena\system_end && at < length(root)
+                    if: (cast: (@byte) cells[at]) = (cast: (@byte) top)
+                        return: 1
+                    at := at + 1U
+                return: 0
             # the row of the methods looked into has room for one more: 1 where no place could be had for it
             reads_place:
                 if: state\reads_depth = state\reads_room
@@ -5312,6 +5330,49 @@ immutable:
                     child := child + 1U
                 return: 0
             # a statement at `indent`. Where a call that can fail stands inside a larger expression of it, what was written is taken back and the statement is written again after that call (fault_inner)
+            # the head of the body of a loop: the turn is taken from the budget of the method, and where the budget is spent the flag of the Thread is read
+            # (Thread\work_to_int\again). Only in a loop of the program: a loop of the system goes over things that are counted, and a stop in it would leave a record half written
+            polled:
+                arena :@KernelArena state\arena
+                if: Walk\state_to_int\system_method(state) != 0
+                    return: 0
+                again :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "work_to_int" "again")
+                if: again = 0
+                    return: Walk\state_form_to_int\note(state "the check of running: the tree has no Thread\\work_to_int\\again")
+                if: state\heads = 0
+                    state\heads := LowerOut\to_ref_text\new()
+                if: state\heads = 0
+                    return: 2
+                # one budget for the loops of the method, declared at its head
+                line :@char "    lm_work :int "
+                size :size_t Memory\text\measure(line)
+                seen :int 0
+                at :size_t 0U
+                while: seen = 0 && at + size <= state\heads\used
+                    if: Memory\left_right_count\compare(state\heads\bytes + at line size) = 0
+                        seen := 1
+                    at := at + 1U
+                if: seen = 0
+                    if: LowerOut\text_word_to_int\add(state\heads line) != 0 || LowerOut\text_number_to_int\write(state\heads (cast: (size_t) Thread\poll\work)) != 0 || LowerOut\text_char_to_int\put(state\heads '\n') != 0
+                        return: 2
+                weight :size_t Walk\arena_slot_to_size_t\weight(arena slot)
+                if: weight > (cast: (size_t) Thread\poll\work)
+                    weight := (cast: (size_t) Thread\poll\work)
+                LowerOut\text_count_to_int\spaces(text indent)
+                LowerOut\text_word_to_int\add(text "lm_work := lm_work - ")
+                LowerOut\text_number_to_int\write(text weight)
+                LowerOut\text_char_to_int\put(text '\n')
+                LowerOut\text_count_to_int\spaces(text indent)
+                LowerOut\text_word_to_int\add(text "if: lm_work < 0\n")
+                LowerOut\text_count_to_int\spaces(text indent + 4U)
+                LowerOut\text_word_to_int\add(text "lm_work := ")
+                callee :@KernelLmx state\callee
+                state\callee := again
+                written :int Walk\state_slot_text_to_int\named_path(state 0 text)
+                state\callee := callee
+                if: written != 0 || LowerOut\text_word_to_int\add(text "()\n") != 0
+                    return: 2
+                return: 0
             statement:
                 # A `test:` AMONG THE STATEMENTS is the association it is in DATA (LMX_semantics :1466, :1468): it is listed for the build-test phase and nothing of it goes
                 # into the C. An asker with no place for the checks (sys.translate, :3779) runs none: the method is translated as without the line
@@ -5578,6 +5639,10 @@ immutable:
                         return: condition
                     if: LowerOut\text_char_to_int\put(text '\n') != 0
                         return: 2
+                    if: said = Builder\cells\word_while
+                        polled :int Walk\state_slot_indent_text_to_int\polled(state slot indent + 4U text)
+                        if: polled != 0
+                            return: polled
                     at :size_t 1U
                     while: at < length(body)
                         state\list := body
@@ -6063,16 +6128,11 @@ immutable:
             state :@WalkState
             member :@@
             return: @KernelLmx
-            # the name that the cell of a block that declares declares: an atom is its own name, an assignment `a := v` has the name at its left; 0 for any other cell
+            # the name that the cell of a block that declares declares, as Builder arena_member_to_ref_ref tells it; 0 for any other cell
             declared:
-                arena :@KernelArena state\arena
-                if: Printer\arena_place\field(arena member) = Printer\field\atom
-                    return: Names\arena_slot\lookup(arena member)
-                if: Printer\arena_place\field(arena member) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena member) ":=") != 0
-                    operation :@KernelLmx (cast: (@KernelLmx) member@)
-                    if: length(operation) = 2U && Printer\arena_place\field(arena (cast: (@@) operation\storage)) = Printer\field\atom
-                        return: Names\arena_slot\lookup(arena (cast: (@@) operation\storage))
-                return: 0
+                name :@KernelLmx 0
+                Builder\arena_member_to_ref_ref\value(state\arena member @name)
+                return: name
         ---
         state_text_to_int:
             state :@WalkState
@@ -6606,6 +6666,28 @@ immutable:
         # no place of the graph). «Операция получает те значения, которые действительно требуются её контракту» (html/LMX_semantics.ru.md:558): a group needs a place only where a method of it names the place,
         # or names a group or a method (below the same owner, found as the walk finds it, by the levels of its Structure) that needs it; every other group takes no formal for it, so that a method of it has the one
         # TYPE its signature says and its address is an ordinary function. The names of the cells are read once for each Structure met; the table lives in the state of the walk (needs) and is given back with it
+        arena_slot_to_size_t:
+            arena :@KernelArena
+            slot :@@
+            return: size_t
+            # what a turn of the loop at slot weighs: every operation, call or group under it counts 1, a loop inside it more (Thread poll nested)
+            weight:
+                field :int Printer\arena_place\field(arena slot)
+                if: field != Printer\field\frame && field != Printer\field\group && field != Printer\field\square && field != Printer\field\declaration && field != Printer\field\depth
+                    return: 0U
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: holder = 0
+                    return: 0U
+                cells :@@ (cast: (@@) holder\storage)
+                total :size_t 1U
+                at :size_t 0U
+                while: at < length(holder)
+                    total := total + Walk\arena_slot_to_size_t\weight(arena cells + at)
+                    if: Printer\arena_place\field(arena cells + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "while") != 0
+                        total := total + (cast: (size_t) Thread\poll\nested)
+                    at := at + 1U
+                return: total
+        ---
         # an array that grows with its count: a new one of wanted bytes with the used bytes of the old, the rest zero, the old one given back; 0 where memory is short, the old one as it was
         address_size_to_ref:
             old :@
@@ -9124,8 +9206,34 @@ immutable:
                         return: 1
                     at := at + 1U
                 return: 0
-            # whether word is the automatic TYPE input of the DATA holder, whose name heads a block of declarations as a TYPE does (`T: a b c`), whether or not its TYPE is bound here
+            # whether word is the automatic TYPE input of the DATA holder, whose name heads a block of declarations as a TYPE does (`T: a b c`), whether or not its TYPE is bound here.
+            # The name is asked first: only where an `lmx` input of this very name stands in holder can the answer be yes, and only then is it looked whether another input
+            # takes it as its TYPE (of_group reads the whole holder once for every `lmx` cell of it, and the walk asks this at every head whose TYPE it does not know)
             opens:
+                arena :@KernelArena state\arena
+                group :@KernelLmx holder
+                while: group != 0 && group\parent != 0 && Modifiers\arena_name_to_int\modifier(arena Names\arena_address\lookup(arena (cast: (@) group))) != 0
+                    group := group\parent
+                if: group = 0
+                    return: 0
+                cells :@@ (cast: (@@) group\storage)
+                at :size_t 0U
+                named :int 0
+                while: named = 0 && at < length(group)
+                    # the name of the cell is the declared name of a record and of a declaration alike: it is compared before the cell is classified
+                    declared :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: declared != 0 && Walk\state_auto_word_to_int\same(state word declared) != 0
+                        kind :int Printer\arena_place\field(arena cells + at)
+                        if: kind = Printer\field\record && WalkText\arena_slot_to_lmx\recorded(arena cells + at) = Types\arena_to_ref_lmx\structure(arena)
+                            named := 1
+                        if: kind = Printer\field\declaration
+                            name_declared :@KernelLmx 0
+                            typed :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena cells + at @name_declared)
+                            if: typed != 0 && name_declared != 0 && Printer\arena_name_word\equals(arena typed "lmx") != 0
+                                named := 1
+                    at := at + 1U
+                if: named = 0
+                    return: 0
                 automatic :@KernelLmx Walk\state_auto_to_ref_lmx\of_group(state holder)
                 if: automatic = 0
                     return: 0
